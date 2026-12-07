@@ -2,7 +2,7 @@
  * The project a design-harness command runs in, found from the working directory:
  *
  * - the project root is `git rev-parse --show-toplevel` (a worktree's own root
- *   inside a worktree), and holds the profile, design-harness.json;
+ *   inside a worktree), and holds the settings file, design-harness.json;
  * - the main tree is the parent of `git rev-parse --path-format=absolute
  *   --git-common-dir`, so a worktree finds the main tree's state;
  * - the tree's name is the worktree's name (its folder under the common git
@@ -16,7 +16,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 
 import { HarnessError } from './errors.mjs';
 
-export const PROFILE_FILE = 'design-harness.json';
+export const SETTINGS_FILE = 'design-harness.json';
 export const STATE_DIR = '.design-harness';
 
 function git(args, cwd) {
@@ -78,7 +78,7 @@ export function projectContext(cwd = process.cwd()) {
     projectRoot: root,
     mainTree: main,
     tree: treeName(cwd),
-    profilePath: join(root, PROFILE_FILE),
+    settingsPath: join(root, SETTINGS_FILE),
     stateDir: join(main, STATE_DIR),
     projectSlug: projectSlug(main),
   };

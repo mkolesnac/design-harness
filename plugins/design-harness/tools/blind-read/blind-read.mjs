@@ -51,7 +51,8 @@ import { dirname, join } from 'node:path';
 
 import { resolveSurface, runMain } from '../../lib/browser/surface.mjs';
 import { cliReplyText, mapLimit } from '../../lib/claudeCli.mjs';
-import { loadPreset, loadSchema, PLUGIN_ROOT } from '../../lib/config.mjs';
+import { loadPreset, PLUGIN_ROOT } from '../../lib/config.mjs';
+import { DEFAULTS } from '../../lib/defaults.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
 import { markdownSection } from '../../lib/markdown.mjs';
 import {
@@ -85,7 +86,7 @@ async function readerQuestion(parsed) {
   const preset = config ? config.languagePreset : await loadPreset('languages', 'en');
   const verdictFolders = config
     ? config.calibration.verdictFolders
-    : loadSchema().properties.calibration.properties.verdictFolders.default;
+    : DEFAULTS.calibration.verdictFolders;
 
   let readerText = null;
   if (needsPersona(kind)) {

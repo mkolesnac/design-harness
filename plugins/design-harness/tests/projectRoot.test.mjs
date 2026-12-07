@@ -32,7 +32,7 @@ describe('project root and main tree', () => {
       projectRoot: wt,
       mainTree: repo,
       tree: 'feature-x',
-      profilePath: join(wt, 'design-harness.json'),
+      settingsPath: join(wt, 'design-harness.json'),
       stateDir: join(repo, '.design-harness'),
     });
   });

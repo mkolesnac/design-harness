@@ -1,6 +1,6 @@
 /**
  * An error the dispatcher prints as one line (`design-harness: <message>`) and
- * exits with `exitCode`, without a stack: a missing profile, an invalid key, a
+ * exits with `exitCode`, without a stack: a missing settings file, an invalid key, a
  * command used wrongly. Anything else is a bug and keeps its stack.
  */
 export class HarnessError extends Error {

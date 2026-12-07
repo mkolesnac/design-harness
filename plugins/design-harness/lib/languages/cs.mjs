@@ -48,4 +48,11 @@ export default {
   glyphSubset: 'latin-ext',
   /** Letters a face must carry; many faces lack ě ř ů ť ď ň. */
   requiredGlyphs: 'áčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ',
+  /**
+   * Route names that mean the sign-in page, for `design-harness setup`'s `signIn`
+   * (compared without case, accents, hyphens or underscores).
+   */
+  signInWords: ['přihlášení', 'přihlásit', 'přihlásit-se', 'prihlaseni'],
+  /** Frequent words of the language, by which `setup` tells the language of a surface's records. */
+  commonWords: ['je', 'se', 'na', 'že', 'pro', 'který', 'která', 'které', 'jsou', 'není', 'nebo', 'jak', 'také', 'když'],
 };

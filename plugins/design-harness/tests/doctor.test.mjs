@@ -1,7 +1,11 @@
-import { describe, expect, test } from 'vitest';
+import { afterAll, describe, expect, test } from 'vitest';
 
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { main } from '../lib/cli.mjs';
 import { defaultProbe, formatDoctor, runDoctor } from '../lib/doctor.mjs';
-import { PLUGIN_ROOT } from './helpers.mjs';
+import { cleanup, makeRepo, PLUGIN_ROOT } from './helpers.mjs';
 
 const ALL = ['git', 'playwright-cli', 'claude', 'ffmpeg', 'python3', 'jq'];
 
@@ -23,6 +27,11 @@ function fakeProbe({ onPath = ALL, signedIn = true, packages = true, launcher = 
 }
 
 const byName = (checks) => Object.fromEntries(checks.map((c) => [c.name, c]));
+
+afterAll(cleanup);
+
+/** The checks by name on a complete machine, with `settings` as the project's settings state. */
+const doctorWith = async (settings) => byName(await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', probe: fakeProbe(), settings }));
 
 describe('doctor', () => {
   test('a complete machine: every check ok, exit 0', async () => {
@@ -87,9 +96,28 @@ describe('doctor', () => {
     expect(absent.jq.without).toBeUndefined();
   });
 
-  test('a profile line is information only', async () => {
-    const checks = await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', probe: fakeProbe(), profilePath: '/repo/design-harness.json' });
-    expect(byName(checks).profile).toMatchObject({ status: 'info' });
+  test('the settings line: ok when version 2 holds; degraded, naming setup, when missing, version 1, invalid or stale', async () => {
+    const ok = await doctorWith({ state: 'ok', path: '/r/design-harness.json', detail: '/r/design-harness.json: version 2, web (site)' });
+    expect(ok.settings).toMatchObject({ status: 'ok', detail: '/r/design-harness.json: version 2, web (site)' });
+    for (const state of ['none', 'old', 'invalid', 'stale']) {
+      const c = await doctorWith({ state, path: '/r/design-harness.json', detail: `the ${state} detail` });
+      expect(c.settings.status, state).toBe('degraded');
+      expect(c.settings.detail, state).toContain(`the ${state} detail`);
+      expect(c.settings.without, state).toMatch(/run `design-harness setup`/);
+    }
+    expect((await doctorWith({ state: 'stale', path: '/r', detail: 'x' })).settings.detail).toMatch(/^stale — /);
+    expect(byName(await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', probe: fakeProbe() })).settings).toBeUndefined();
+  });
+
+  test('doctor in a project reports its settings file through the dispatcher', async () => {
+    const repo = makeRepo();
+    const out = [];
+    await main(['doctor'], { pluginRoot: PLUGIN_ROOT, cwd: repo, out: (s) => out.push(s), err: () => {} });
+    expect(out.join('\n')).toMatch(/\[degraded\] *settings +no .*design-harness\.json: the project has no settings file yet — without it: no surface is known to a run until it is written: run `design-harness setup`/);
+    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ language: 'en' }));
+    const old = [];
+    await main(['doctor'], { pluginRoot: PLUGIN_ROOT, cwd: repo, out: (s) => old.push(s), err: () => {} });
+    expect(old.join('\n')).toMatch(/\[degraded\] *settings +.*is a version-1 settings file/);
   });
 
   test("sharp and resvg load from the plugin's own node_modules", async () => {

@@ -1,5 +1,5 @@
 /**
- * Shared test helpers: throwaway git repositories (with the fixture profile
+ * Shared test helpers: throwaway git repositories (with the fixture project
  * when asked) under the system temp folder, removed after each test file.
  */
 import { execFileSync } from 'node:child_process';
@@ -34,7 +34,7 @@ export function git(args, cwd) {
   ).trim();
 }
 
-/** A git repository with one commit; with `fixture`, it holds the fixture profile and its records. */
+/** A git repository with one commit; with `fixture`, it holds the fixture project: its settings file and its records. */
 export function makeRepo({ fixture = false } = {}) {
   const dir = tempDir('dh-repo-');
   git(['init', '-q', '-b', 'main'], dir);

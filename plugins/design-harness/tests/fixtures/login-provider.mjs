@@ -1,6 +1,6 @@
-// The app's login provider (lib/browser/login.mjs documents the interface):
-// signs an account in on the app's own login page and, with a workspace,
-// switches to it. Read by app-shots, measure and detect-overlay with --account.
+// A login provider (lib/browser/login.mjs documents the interface), the fixture of
+// lib/browser/login.test.mjs: signs an account in on an app's own login page and,
+// with a workspace, switches to it.
 
 /** The password the app's demo accounts share; --password overrides it. */
 const DEMO_PASSWORD = 'demo-password';

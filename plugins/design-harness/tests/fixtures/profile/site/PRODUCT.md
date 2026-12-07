@@ -63,6 +63,21 @@ Only screens the product really has.
 
 The invoice is the hero.
 
-## The craft bar — the owner's words
+## The craft bar
 
-None recorded yet.
+The sites whose craft this one is held to, one per line with the owner's reason.
+
+- https://stripe.com/ — every section says one thing, and the pictures are of the product.
+- https://linear.app/ — the type does the work; the grounds stay quiet.
+- https://mercury.com/ — money shown as plainly as a bank statement.
+
+## Design-run instructions
+
+Rules every design run on this site follows, beyond the plugin's procedure.
+
+- A page that pictures the invoice shows the invoice screen as the app has it, never a
+  redrawn one.
+
+### 3 — Diagnose
+
+Read the invoice screen before judging any page that pictures it.

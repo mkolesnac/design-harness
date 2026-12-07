@@ -1,0 +1,606 @@
+# The settings file, the records and the plugin's defaults
+
+A project gives the plugin two things: its **records** — the files that say what the
+product is, who it is for, what it looks like and how a design run on it must go — and
+one small **settings file**, `design-harness.json` at the project root
+(`git rev-parse --show-toplevel`), which the plugin writes itself. Everything else a run
+needs — the viewports, the craft-bar limits, the copy evaluator's model and cap, the
+gallery's verdict folders — is one of the plugin's **defaults**, listed below. No
+setting names a command, a hook or a module of the project's own: what a project wants
+a run to do beyond the procedure, it writes in its records (`PRODUCT.md` →
+„Design-run instructions").
+
+- **Writing it.** `design-harness setup` detects the project's surfaces, shows the owner
+  what it found, one question per surface, and writes the file (below, „How setup
+  detects"). Step 0 of any skill runs it when the file is missing, is version 1, or
+  records a path that is gone. The file is not edited by hand in the normal course: a
+  correction is an answer to setup's question, and setup rewrites the file.
+- **Reading it.** Every step resolves the settings once, with `design-harness config
+  show --surface <s> --port auto`, and names values by their dotted path
+  (`surfaces.<s>.start`); nothing re-reads `design-harness.json`. The output has the
+  records resolved to absolute paths, the defaults and presets merged, and `{port}` and
+  `{tree}` filled (below, „What `config show` adds").
+- **Checking it.** `design-harness config check` validates the file against
+  `schema/design-harness.schema.json` and the checks the schema cannot express (a
+  language preset exists for each surface's language; `signIn` is a `ui` surface's),
+  then checks every path the file records and every record of the layout: a missing
+  folder, a missing `recordPaths` entry or a missing `PRODUCT.md` is an error; a missing
+  record with a fallback is a warning; a record that is normally absent until a run
+  fills it is not checked. `design-harness doctor` reports the file's state on its last
+  line: missing, version 1, invalid, stale (a recorded path gone), or ok.
+- **Paths** in the file are relative to the project root, never absolute.
+- **Adding a key** is done in three places: the schema, this doc and the fixture
+  settings file `tests/fixtures/profile/design-harness.json`, which sets every key
+  (`tests/config.test.mjs` fails otherwise); `lib/settingsDoc.test.mjs` fails when a key,
+  a record or a default has no entry here. A key is added only for what setup can
+  detect or must ask and what differs between projects; anything else is a default.
+
+## The settings file
+
+```json
+{
+  "version": 2,
+  "surfaces": {
+    "web": {
+      "kind": "site",
+      "root": "site",
+      "records": "site",
+      "recordPaths": { "facts": "docs/product-facts.md" },
+      "start": "npm --prefix site run dev -- --port {port}",
+      "url": "http://localhost:{port}",
+      "urlCommand": null,
+      "language": "en",
+      "checks": ["npm --prefix site run check", "npm --prefix site test", "npm --prefix site run build"],
+      "signIn": null
+    }
+  }
+}
+```
+
+Each entry gives: **Type** (and **Default** where the key may be left out); **Setup**
+(how `design-harness setup` finds it); **Read by**; **When absent or null**.
+„The engine" is `docs/engine/steps.md`; „the site procedure" is `docs/site/*.md` with
+the skills `site-look`, `site-improve` and `site-settle`.
+
+### `version`
+
+- **Type:** the number `2`. Required.
+- **Setup:** writes it.
+- **Read by:** the loader. A file without `version` is the hand-written profile of
+  design-harness 1.x: the loader refuses it with „run `design-harness setup`", and setup
+  replaces it (below, „A version-1 file").
+
+### `surfaces`
+
+- **Type:** object of at least one surface, keyed by a name (`^[a-z][a-z0-9-]*$`).
+- **Setup:** one entry per surface it detects and the owner keeps. The name is the one
+  the current file gives the same folder; else the folder's name; else, for the project
+  root, `web` for a site and `app` for anything else.
+- **Read by:** every command that takes `--surface <s>`; a site skill takes the one
+  `site` surface where none is named. Below, `<s>` is a surface's name.
+
+### `surfaces.<s>.kind`
+
+- **Type:** `"site"` or `"ui"`. Required.
+- **Setup:** `site` where the records describe a marketing site — an `IDENTITY.md` in
+  the records folder, or a `PRODUCT.md` that names a visitor and a conversion path (a
+  trial, a sign-up, a demo, a purchase, pricing); `ui` otherwise.
+- **Read by:** the skills' routing: a `site` surface runs the marketing procedure
+  (`site-look`, `site-improve`: the argument, the look, the compositions); a `ui`
+  surface runs the product-UI procedure (`ui-improve`). A site for end users that sells
+  nothing — a documentation site, a help centre — is `ui`. The kind also
+  picks the viewports (`defaults.viewports.site`, `defaults.viewports.ui`) and whether
+  `IDENTITY.md` is a record of the surface.
+
+### `surfaces.<s>.root`
+
+- **Type:** path to a folder: the surface's own folder. Required.
+- **Setup:** a folder whose `package.json` depends on a web framework (Astro, Next,
+  Nuxt, SvelteKit, Remix, Vite); a folder holding `PRODUCT.md` or `DESIGN.md` that
+  belongs to no such folder is a surface of its own (records with no framework: no
+  server, no checks).
+- **Read by:** the loader, which derives from it the framework and its preset, the
+  folder of routes and the source glob („What `config show` adds"); the engine's steps
+  1 and 5; `config check` (it must exist).
+
+### `surfaces.<s>.records`
+
+- **Type:** path to a folder: where the surface's records follow the layout (below,
+  „The records"). Required.
+- **Setup:** the folder in the surface's root holding `PRODUCT.md` (else `DESIGN.md`),
+  the shallowest one; in a one-site project, records at the project root belong to the
+  site; with none found, the surface's root.
+- **Read by:** the loader, which resolves every record under it.
+  `config check`: it must exist.
+
+### `surfaces.<s>.recordPaths`
+
+- **Type:** object, record name → path, for records that live outside the records
+  folder. **Default:** `{}`. Its keys are the records' names (below, „The records"):
+  `product`, `design`, `identity`, `facts`, `personas`, `voice`, `reader`,
+  `calibration`, `copyExamples`, `imageStyles`, and `audience`, the folder of the three
+  audience records. A record's own key wins over `audience`.
+- **Setup:** for each record not found in the layout, the place it is found instead:
+  first the current file's own `recordPaths` (or, in a version-1 file, its record keys —
+  `product.factsFile`, `audience.*File`, `calibration.dir`, `copy.examplesDir`,
+  `images.stylesDir`), then where design-harness 1.x put it (`docs/product-facts.md`,
+  `docs/design/audience/`, `docs/design/site-calibration/`, `docs/design/copy-examples/`,
+  `docs/design/image-styles/`). Only a path that exists is recorded.
+- **Read by:** the loader. `config check`: each path must exist; one that is gone makes
+  the file stale, and step 0 runs setup again.
+
+### `surfaces.<s>.start`
+
+- **Type:** string, a shell command run from the project root, or `null`. Required.
+  Placeholders `{port}` (a free port the run picks, `config show --port auto`) and
+  `{tree}` (the worktree's name, `main` in the main tree).
+- **Setup:** the surface's `dev` script, through the project's package manager (the
+  first lockfile from the surface's folder up to the project root: pnpm, yarn, bun,
+  else npm), with `--port {port}`: `npm --prefix <root> run dev -- --port {port}`.
+- **Read by:** the engine's step 1, started in the background where no server answers
+  at the URL.
+- **When `null`:** the surface has no server of its own (records with no framework);
+  a run takes the URL it is given.
+
+### `surfaces.<s>.url`
+
+- **Type:** string, the URL the started server answers at; placeholders as `start`.
+  Required.
+- **Setup:** the default `defaults.url`, `http://localhost:{port}`.
+- **Read by:** every capture, walk and check of the run (the engine's step 1).
+
+### `surfaces.<s>.urlCommand`
+
+- **Type:** string (a shell command run from the project root; placeholders as
+  `start`) or `null`. **Default:** `null`.
+- **Setup:** never detected: kept from the current file (or a version-1 file's
+  `devServer.urlCommand`), else set by the owner's answer. For a project whose
+  worktrees get their own server address.
+- **Read by:** `config show`, which runs it and prints the last line it prints as
+  `surfaces.<s>.url` (with `urlFrom: urlCommand`). The command exits non-zero when no
+  server runs; `url` is then `null`, the reason is `urlError`, and the run stops at
+  step 1.
+- **When `null`:** `url` with its placeholders filled.
+
+### `surfaces.<s>.language`
+
+- **Type:** a language code (`^[a-z]{2,3}$`) naming a preset in `lib/languages/`
+  (`en`, `cs`). Required.
+- **Setup:** the `lang` of the `<html>` element of a built page (`dist/index.html` and
+  the like), else of a source page or layout; else the records' language, by the
+  presets' `commonWords` in `PRODUCT.md` and `DESIGN.md`; else asked (under `--yes`
+  setup stops and names the key).
+- **Read by:** the loader, which merges the preset as `surfaces.<s>.languagePreset`
+  („Presets"); the copy, written in it (`docs/site/core.md` → 3; `docs/site/page.md` →
+  3 → „Hooks"); `design-harness evaluate-copy` (its `--lang` default and the copy
+  examples file `copy-examples/<language>.md`); `design-harness blind-read` (the line
+  telling a reader the language); the non-breaking-space hook and `design-harness
+  nbsp-diff` (`nbspRules`); a typeface's glyph check (`docs/site/records.md` → „The
+  code's rules"). A code with no preset fails `config check`, naming the known ones.
+
+### `surfaces.<s>.checks`
+
+- **Type:** array of shell commands run from the project root (placeholders as
+  `start`). Required (may be `[]`).
+- **Setup:** the surface's `package.json` scripts named `check`, `typecheck`, `lint`,
+  `test` and `build` (`defaults.checkScripts`), in that order, through the package
+  manager.
+- **Read by:** the engine after every build phase (step 5) and before reporting.
+- **When `[]`:** nothing is checked; the report says so.
+
+### `surfaces.<s>.signIn`
+
+- **Type:** string, the sign-in page's path (`/login`), or `null`. `ui` surfaces only.
+  **Default:** `null`.
+- **Setup:** a route named `login` or `signin` in the surface's routes folder — a file
+  or folder of that name, route groups and `+page` files aside — or one of the language
+  preset's `signInWords`; else a route literal of that name in the source (`path:
+  '/login'`); else `null`.
+- **Read by:** `design-harness login <surface>` (signs in once and keeps the browser
+  state per tree); the product-UI procedure, which captures signed-in screens.
+- **When `null`:** the surface signs no one in, or its sign-in page is unknown; a run
+  captures what an anonymous visitor sees.
+
+## How setup detects
+
+`design-harness setup [--surface <name>] [--yes] [--dry-run] [--json] [--set
+<s>.<key>=<value>]... [--drop <s>]...` — its usage in full is `design-harness setup
+--help`.
+
+1. **It scans the project** to a depth of four folders (skipping hidden folders,
+   `node_modules`, build output and `public`): every `package.json` whose dependencies
+   name a web framework is a surface's root; the project root is one only when it is
+   the only one or has a `dev` script of its own. Every folder holding `PRODUCT.md` or
+   `DESIGN.md` is a records folder: the surface it lies in takes it; one in no surface
+   belongs to the project's single surface where there is one, and is a surface of its
+   own otherwise.
+2. **Per surface** it detects each key as its entry above says, and keeps where each
+   value came from.
+3. **A second run** keeps every value of the current file that still holds — the
+   owner's corrections survive — and detects again only a folder or a record path that
+   is gone, and a surface the file does not have. With `--surface <name>` only that
+   surface is detected and asked about; the file's other surfaces are kept.
+4. **It asks.** It prints each surface's values with where each came from, and asks one
+   question per surface: confirm, correct (`key=value` pairs: `kind=ui language=cs
+   checks=[] signIn=/login recordPaths.facts=docs/facts.md`), or leave the surface out
+   (`skip`). A correction that does not hold — an unknown preset, a folder that is not
+   there — is named and asked again. On a terminal the CLI asks; a skill's step 0 runs
+   `setup --dry-run --json`, asks the owner with `AskUserQuestion` (one question per
+   surface, „Other" for a correction), then runs `setup --yes` with the answers as
+   `--set`; under `auto` the detection is taken as it is (`--yes`), and a value it
+   cannot detect (a language) stops the run with the key named.
+5. **It writes** `design-harness.json` and prints it, then any warning of `config
+   check`. With `--dry-run` it writes nothing.
+
+### A version-1 file
+
+A file without `version` — the hand-written profile of design-harness 1.x — is
+replaced. It is kept as `<main tree>/.design-harness/design-harness.v1.json`. From it,
+setup takes the surface names (by root), each surface's `devServer.urlCommand`, the
+record keys (as `recordPaths` candidates) and the language where none is detected. What
+the settings file does not hold is printed, each with where it belongs now: the craft
+bar's sites → `PRODUCT.md` → „The craft bar"; `siteRules` → `PRODUCT.md` →
+„Design-run instructions"; `product.oneParagraph` → the product facts → „In one
+paragraph"; `canvasHex` → `DESIGN.md`'s frontmatter colour `canvas`; and every hook,
+walks or login module, capture command, extra copy mode and counts command as dropped,
+with the built-in behaviour that replaces it („What 1.0.0's extension points became").
+Setup does not edit the records: moving those values in is the owner's (or a migration
+run's) work.
+
+## The records
+
+The layout, per surface, under its records folder (`surfaces.<s>.records`); any record
+may live elsewhere, named in `surfaces.<s>.recordPaths`:
+
+```
+<records>/PRODUCT.md              who it is for, what may be claimed, Voice, the trust list,
+                                  „What binds every design direction", „The craft bar",
+                                  „Design-run instructions"
+<records>/DESIGN.md               the look as built (or the app's design rules), Impeccable's format
+<records>/IDENTITY.md             site surfaces only: line 1 `look: …`, „Pages", „Fixed and open"
+<records>/product-facts.md        the stamp line, what the product does, may claim, never does
+<records>/audience/personas.md    persona cards
+<records>/audience/voice.md       optional: the counted voice digest
+<records>/audience/reader.md      the blind readers' persona paragraphs, by question kind
+<records>/calibration/            the gallery: README.md and the verdict folders
+<records>/copy-examples/<lang>.md native headings and leads, filled by the engine on first need
+<records>/image-styles/           <style>.json and <style>/refs/
+```
+
+`config show` prints each record's absolute path as `surfaces.<s>.records.<name>`
+(and the folder as `surfaces.<s>.records.folder`). Each entry below gives what the
+record holds, who writes it, which step reads it, and the fallback when it is absent;
+what each holds in full is `docs/site/records.md`.
+
+### `PRODUCT.md` (`product`)
+
+- **Holds:** Impeccable's product schema (marker `<!-- impeccable:product-schema 1 -->`):
+  Platform, Stack, what the file binds, „What binds every design direction", Users,
+  Product Purpose, Positioning, Operating Context, Capabilities and Constraints, Brand
+  Commitments (Perception checks, Trust is content, Voice, Pictures), Evidence on Hand,
+  Product Principles, Accessibility & Inclusion — and two sections of the plugin's:
+  - **„The craft bar"** — the sites this one's craft is held to, one URL per bullet,
+    each with the owner's reason (`- https://example.com/ — why`). The one list of them:
+    `config show` prints its sites as `surfaces.<s>.craftBar`, a host with its path
+    where it has one. Read by `design-harness craft-bar` (what it snapshots and saves),
+    the run's look at the craft bar (`docs/site/core.md` → 3) and the section lists
+    (`docs/site/core.md` → 2b, item 7). **Absent or empty:** the run looks at no craft
+    bar; the section lists, crops and type tables are skipped and step 4 says so, and
+    the craft-bar readings place nothing.
+  - **„Design-run instructions"** — the project's own rules every design run of the
+    surface follows, beyond the plugin's procedure: a rule that binds the whole run as a
+    bullet, a rule that binds one step under a `###` heading naming the step (`### 3 —
+    Diagnose`). It is where a project says which other files of its own a run must read
+    (its product principles, its component library's rules, its support replies' rules).
+    Read by the engine at step 0 and held through the run, each rule applied at the step
+    its heading names. Written by the owner, and by step 8 when a run's lesson is a
+    project-specific procedural rule. **Absent:** nothing is added; where the procedure
+    leaves a choice to the project's rules, its default applies.
+- **Written by:** site-init from the owner's interview (open slots as
+  `Open — needs the owner`); then the owner, and a run only where the owner asks for a
+  standing rule in so many words (`docs/site/records.md` → „Four places").
+- **Read by:** every run of the surface (the visitor, the honesty rules, the trust list,
+  the craft bar, the instructions); Assessment A and the writer (`docs/site/core.md` →
+  3); `design-harness evaluate-copy` („Users" and „Voice", `defaults.copy.readerSection`
+  and `defaults.copy.voiceSection`).
+- **When absent:** `config check` fails; a run stops at step 0 and names it.
+
+### `DESIGN.md` (`design`)
+
+- **Holds:** Impeccable's design schema: optional YAML frontmatter of tokens, then the
+  look as built (a site) or the app's design rules (a `ui` surface), naming no code. The
+  frontmatter colour `canvas` (else `background`, `surface`, `paper` or `ground`,
+  `defaults.canvasTokens`) is the page's ground, `surfaces.<s>.canvasHex`.
+- **Written by:** the first build of a look, then every build that changes it
+  (`docs/site/records.md` → „`DESIGN.md`"); step 8 (a token).
+- **Read by:** the implementer and every fix within the look; the engine's `auto` rule
+  check; `design-harness lightest-pixel` (the canvas).
+- **When absent:** a warning in `config check`; a run on a new surface has no look to
+  keep and builds the one the owner picks; the canvas is `defaults.canvasHex`.
+
+### `IDENTITY.md` (`identity`)
+
+- **Holds:** site surfaces only. Line 1 the look's mode (`look: exploring` | `look:
+  settled <date>`); „Pages", one row per page with its `composition:` mode; „Fixed and
+  open"; „Built so far"; the look by part.
+- **Written by:** site-init (a stub: `look: exploring`); the builds;
+  `/design-harness:site-settle`.
+- **Read by:** step 0 of every site run — the routing (`skills/site-improve/SKILL.md` →
+  „Two modes"); setup (its presence makes a surface a `site`).
+- **When absent:** a warning in `config check`; a site run reads the look as
+  `exploring` with no page settled, and the first build writes the file.
+
+### The product facts, `product-facts.md` (`facts`)
+
+- **Holds:** the title `# What <product> does — …` (the product's name is read from
+  it), the stamp line (matched by `defaults.facts.stampPattern`), „In one paragraph"
+  (the product's paragraph for prompts, `defaults.facts.paragraphSection`), „Plans and
+  price", „What it does", „What the product never does", „What the visitor has today,
+  and what they believe", the benefits `B1`…`Bn`, „Ranking" (per page), „Checkable
+  numbers", „Open — needs the owner".
+- **Written by:** site-init (minimal, an owner-dated stamp); then only
+  `/design-harness:site-facts`, with the owner's yes. A run never starts it.
+- **Read by:** the facts check (`docs/site/core.md` → 1): a run only reads the facts and
+  reports staleness — when the stamp's commit is older than commits touching any `ui`
+  surface's root, or, with no `ui` surface, when the stamp is older than
+  `defaults.facts.maxAgeDays` — and goes on; Assessment A and the writer; the hooks
+  agent; the substance test; `design-harness evaluate-copy` (the paragraph).
+- **When absent:** a warning in `config check`; the run says so at step 4, writes no
+  claim it cannot rest on a fact, and names `/design-harness:site-facts`.
+
+### The persona cards, `audience/personas.md` (`personas`)
+
+- **Holds:** one card per visitor: a `## <visitor>` heading, `Market: <market>.`, who
+  they are, what they do today instead, their objection, how they arrive. „A lens, not
+  evidence": no hook cites a card as evidence.
+- **Written by:** site-init; the owner.
+- **Read by:** the hooks agent (`docs/site/page.md` → 3 → „Hooks", the cards of the
+  page's market); `/design-harness:site-voice`'s segments.
+- **When absent:** a warning in `config check`; the hooks name no visitor by card and
+  rest on „Users" in `PRODUCT.md`.
+
+### The voice digest, `audience/voice.md` (`voice`)
+
+- **Holds:** the stamp (export day, the days covered, rows per kind of source, the
+  source), why they said no counted per segment, objections by theme, what decided a
+  demo or a purchase, the words they used, what the digest does not say; no names,
+  organisations, towns, phone numbers, e-mails or registry numbers.
+- **Written by:** `/design-harness:site-voice` only. A run never starts it.
+- **Read by:** the hooks agent, as committed in the run's own tree (`docs/site/page.md`
+  → 3 → „Hooks"); step 4's print of the hooks.
+- **When absent, or older than `defaults.voice.maxAgeMonths`:** not checked by `config
+  check` (it is optional). The hooks cite the product facts only, the persona cards
+  naming whom each is for; the report says so and names `/design-harness:site-voice`;
+  an argument's „real evidence" is owner-stated figures or none.
+
+### The blind readers' paragraphs, `audience/reader.md` (`reader`)
+
+- **Holds:** `## headline`, `## piece`, `## section`, `## understand`: one second-person
+  paragraph each, naming no product.
+- **Written by:** site-init, from the first persona card; the owner.
+- **Read by:** `design-harness blind-read`, which puts the paragraph of its question's
+  kind in front of a persona question; the copy path's section reader
+  (`docs/site/core.md` → 3).
+- **When absent:** a warning in `config check`; a persona question stops naming the
+  file, and the run reads without blind readers and says so.
+
+### The audience folder, `audience/` (`audience`)
+
+Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`.
+`recordPaths.audience` moves all three at once; a record's own key wins over it.
+
+### The calibration gallery, `calibration/` (`calibration`)
+
+- **Holds:** `README.md` (a line per picture on why it is there, grouped by verdict and,
+  for a look's pictures, by the look) and one folder per verdict,
+  `defaults.calibration.verdictFolders`.
+- **Written by:** site-init (the folders, the README, the craft bar's crops in
+  `references/`); step 8 and `/design-harness:site-settle` file the pictures the owner
+  supplies, keeps or rejects (an owner's reaction goes to the gallery as pictures).
+- **Read by:** the gallery reading (`docs/site/core.md` → 3 → „Judged against the
+  calibration gallery, not counted"); the anchors of the craft-bar readings
+  (`anchors/`, `design-harness blind-set`); the picture agent's `liked/` and
+  `approved/`; the settle (`liked/` → `approved/`).
+- **When absent:** a warning in `config check`; with every verdict folder empty or
+  absent the gallery reading is skipped and said so; with no anchors the craft-bar
+  readings place nothing. A verdict folder is made when its first picture is filed.
+
+### The copy examples, `copy-examples/<language>.md` (`copyExamples`)
+
+- **Holds:** real headings and leads from sites first written in the language, each
+  with its URL and the date it was read.
+- **Written by:** the engine, before the copy path's first evaluator run in a language
+  (`docs/site/core.md` → 3 → „A language without examples").
+- **Read by:** the writer and `design-harness evaluate-copy`.
+- **When absent, or quoting no heading and lead:** not checked by `config check`; the
+  run fills it first.
+
+### The image styles, `image-styles/` (`imageStyles`)
+
+- **Holds:** `<style>.json` (description, prompt, rules, palette, default engine,
+  aspect) with its references in `<style>/refs/` (`docs/site/pictures.md` → „Styles").
+- **Written by:** a run that earns a style.
+- **Read by:** `design-harness image` (`styles`, `generate <style>`, `adopt`, `train`,
+  `animate`); the picture briefs.
+- **When absent or empty:** not checked by `config check`; no style yet — a run starts
+  one when a candidate round earns it.
+
+## The plugin's defaults
+
+Values every project gets, the same for all; `config show` prints them as `defaults`.
+Each was a key of the 1.0.0 profile (named in brackets) or is new in 2.0.0. A project
+that needs a value to differ for one rule says so in `PRODUCT.md` → „Design-run
+instructions", and the run follows it.
+
+- **`defaults.url`** — `http://localhost:{port}`, the URL setup writes (was
+  `surfaces.<s>.devServer.url`).
+- **`defaults.viewports.site`** — default `1366x768`, `390x844`; judging `1366x768`;
+  wide `1920x1080`; owner none (was `surfaces.<s>.viewports.*`). Read by every capture
+  tool's default viewports, the judging captures and readings, the wide checks
+  (`docs/site/verification.md`) and the owner's-width checks, which are skipped and said
+  so while `owner` is empty.
+- **`defaults.viewports.ui`** — default `1440x900`, `390x844`; judging `1440x900`; no
+  wide or owner viewports.
+- **`defaults.canvasHex`** — `#ffffff`, the page's ground where `DESIGN.md` names no
+  canvas colour (was `surfaces.<s>.canvasHex`); **`defaults.canvasTokens`** — the
+  frontmatter colours read as the canvas, first found: `canvas`, `background`,
+  `surface`, `paper`, `ground`. Read by `design-harness lightest-pixel`.
+- **`defaults.indexPage`** — `index`, the homepage's page name (was
+  `surfaces.<s>.indexPage`); **`defaults.samplePages`** — `["index"]`, a whole-site
+  run's capture sample before its structure pass reads the pages (was
+  `surfaces.<s>.samplePages`).
+- **`defaults.facts.stampPattern`** — `Verified (?:against the code|by the owner):
+  (?<date>\d{4}-\d{2}-\d{2})(?:, at commit (?<sha>[0-9a-f]+))?`, the facts' stamp line
+  (was `product.facts.stampPattern`). Read by the facts check and
+  `/design-harness:site-facts`; a stamp it does not find counts as behind.
+- **`defaults.facts.paragraphSection`** — `## In one paragraph`, the facts' section the
+  product's paragraph is read from (was `product.oneParagraph`, a copy of it).
+- **`defaults.facts.maxAgeDays`** — `60`: with no `ui` surface whose commits date the
+  facts, a stamp older than this is reported (new; 1.0.0 read `product.facts.codePaths`,
+  now the `ui` surfaces' roots).
+- **`defaults.voice.maxAgeMonths`** — `2`; a digest older is reported (was
+  `audience.voiceMaxAgeMonths`).
+- **`defaults.calibration.verdictFolders`** — `approved`, `liked`, `references`,
+  `too-quiet`, `too-loud`, `too-analogue`, `wireframe-like`, `anchors` (was
+  `calibration.verdictFolders`). Read by the gallery reading and `design-harness
+  blind-read --question gallery` (every folder but `anchors/`).
+- **`defaults.craftBar.section`** — `The craft bar`, the start of `PRODUCT.md`'s heading
+  the sites are read from (was `craftBar.sites`, the list itself).
+- **`defaults.craftBar.maxAgeDays`** — `30`: a capture this old is taken again (was
+  `craftBar.maxAgeDays`); **`defaults.craftBar.minCrops`** — `6`, and
+  **`defaults.craftBar.minCropSites`** — `3`: the crops' floor, that many crops from at
+  least that many sites, under which the craft-bar readings place nothing (were
+  `craftBar.minCrops`, `craftBar.minCropSites`). Read by `design-harness craft-bar` and
+  `design-harness blind-set`.
+- **`defaults.copy.model`** — `claude-opus-5-5` (was `copy.model`);
+  **`defaults.copy.maxRequests`** — `150`, the cap over which a batch is refused before
+  anything is sent (was `copy.maxRequests`); **`defaults.copy.readerSection`** —
+  `## Users` and **`defaults.copy.voiceSection`** — `### Voice`, the sections of
+  `PRODUCT.md` the copy is judged by (were `copy.modes.site.*`). Read by `design-harness
+  evaluate-copy`.
+- **`defaults.images.clipCap`** — `2` clips per brief (was `images.clipCap`). Read by
+  `design-harness image animate` and the engine's step 4.
+- **`defaults.instructionsSection`** — `Design-run instructions`, the heading of
+  `PRODUCT.md` the engine reads at step 0 (was `surfaces.<s>.records.siteRules`, a file).
+- **`defaults.checkScripts`** — `check`, `typecheck`, `lint`, `test`, `build`: the
+  scripts setup takes as `checks`, in this order (was `surfaces.<s>.build.gates`).
+
+### Every 1.0.0 profile key, and what it became
+
+| 1.0.0 key | 2.0.0 |
+|---|---|
+| `language` | `surfaces.<s>.language`, per surface |
+| `market` | the persona cards' `Market:` lines |
+| `product.name` | the product facts' title |
+| `product.oneParagraph` | the product facts → „In one paragraph" |
+| `product.factsFile` | the record `facts` |
+| `product.facts.stampPattern` | `defaults.facts.stampPattern` |
+| `product.facts.codePaths` | the `ui` surfaces' roots; `defaults.facts.maxAgeDays` where there is none |
+| `product.facts.countsCommand` | dropped: no run starts a project command |
+| `audience.personasFile`, `voiceFile`, `readerFile` | the records `personas`, `voice`, `reader` |
+| `audience.voiceMaxAgeMonths` | `defaults.voice.maxAgeMonths` |
+| `calibration.dir` | the record `calibration` |
+| `calibration.verdictFolders` | `defaults.calibration.verdictFolders` |
+| `craftBar.sites` | `PRODUCT.md` → „The craft bar" |
+| `craftBar.maxAgeDays`, `minCrops`, `minCropSites` | `defaults.craftBar.*` |
+| `copy.examplesDir` | the record `copyExamples` |
+| `copy.model`, `copy.maxRequests` | `defaults.copy.*` |
+| `copy.modes.site.*` | `defaults.copy.readerSection`, `voiceSection`; the facts' paragraph |
+| `copy.modes.<mode>` | `design-harness evaluate-copy --context`, `--rules-file`, `--rules-section` |
+| `images.stylesDir` | the record `imageStyles` |
+| `images.clipCap` | `defaults.images.clipCap` |
+| `pictures.appCapture` | captures from a `ui` surface with a saved sign-in |
+| `surfaces.<s>.kind` | `surfaces.<s>.kind`: `marketing-site` → `site`, `product-ui` → `ui` |
+| `surfaces.<s>.root` | `surfaces.<s>.root` |
+| `surfaces.<s>.framework` | derived from the root's `package.json` |
+| `surfaces.<s>.pagesDir` | derived: the framework's routes folder |
+| `surfaces.<s>.indexPage`, `samplePages` | `defaults.indexPage`, `defaults.samplePages` |
+| `surfaces.<s>.records.product`, `design`, `identity` | the records, through `records` and `recordPaths` |
+| `surfaces.<s>.records.instructions` | the surface's own `CLAUDE.md`, read as any project file |
+| `surfaces.<s>.records.siteRules` | `PRODUCT.md` → „Design-run instructions" |
+| `surfaces.<s>.devServer.start`, `url`, `urlCommand` | `surfaces.<s>.start`, `url`, `urlCommand` |
+| `surfaces.<s>.devServer.env` | dropped: variables go in `start` |
+| `surfaces.<s>.build.gates` | `surfaces.<s>.checks` |
+| `surfaces.<s>.viewports.*` | `defaults.viewports.<kind>` |
+| `surfaces.<s>.canvasHex` | `DESIGN.md`'s frontmatter, else `defaults.canvasHex` |
+| `surfaces.<s>.srcGlob` | derived: `<root>/src/**` |
+| `surfaces.<s>.productionDomain` | dropped: it was never fetched |
+| `surfaces.<s>.walks` | the built-in walker |
+| `surfaces.<s>.inboundSources` | `PRODUCT.md` → „Design-run instructions" |
+| `surfaces.<s>.login` | `surfaces.<s>.signIn` and `design-harness login <surface>` |
+| `hooks.*` | built-in behaviour (below) |
+
+### What 1.0.0's extension points became
+
+| 1.0.0 extension point | 2.0.0 built-in behaviour |
+|---|---|
+| `hooks.isolation` | A run that edits enters a git worktree with `EnterWorktree` unless the session is already in one; reading-only runs do not. |
+| `hooks.landing`, `hooks.settle` | `site-settle` runs at the end of a run that built a candidate or reworked an exploring page: the question is asked there (never under `auto`, where it is a decision-stop item). |
+| `hooks.learnings` | Step 8 files the run's lessons itself: an owner's reaction → the gallery as pictures; a judging criterion → `PRODUCT.md` only on the owner's words; a token → `DESIGN.md`; a project-specific procedural rule → `PRODUCT.md` → „Design-run instructions"; a gap in the method → named in the report as a proposed plugin change; a description of today's composition → nowhere. |
+| `hooks.plan` | A structural change is built inside the run: a phased spec in the run's scratch folder, one implementer per phase in order, the surface's `checks` after each. |
+| `hooks.landing` (merging) | A run that built commits its work on its worktree's branch and ends with the branch name and the preview link; it never merges. |
+| `hooks.factsRefresh`, `hooks.voiceRefresh` | A run only reads the facts and the voice digest and reports staleness (above, the records); `site-facts` and `site-voice` stay commands the owner starts. |
+| `surfaces.<s>.login` | `design-harness login <surface>`: signs in once and saves the browser state per tree. |
+| `surfaces.<s>.walks` | A built-in walker that finds the page's forms and step-by-step flows and walks them, never sending a form. |
+| `pictures.appCapture` | Pictures of the product are captured from a `ui` surface with a saved sign-in (a demo account the owner names at that time). |
+| `copy.modes` | `evaluate-copy` takes `--context <text>`, `--rules-file <path>` and `--rules-section <heading>`. |
+| `records.siteRules` | `PRODUCT.md` → „Design-run instructions". |
+| `craftBar.sites` | `PRODUCT.md` → „The craft bar". |
+
+## Presets
+
+`config show` merges two presets per surface, by name; both are plain data.
+
+- **`surfaces.<s>.languagePreset`** (`lib/languages/<language>.mjs`): `code`, `name`,
+  `diacritics` and `transcriptionNote` (the transcription question), `nbspRules` (where
+  a plain space must be U+00A0), `abbreviations` (the copy evaluator's sentence
+  splitting), `glyphSubset` and `requiredGlyphs` (a typeface's check), `signInWords`
+  (route names setup reads as the sign-in page) and `commonWords` (by which setup tells
+  the records' language).
+- **`surfaces.<s>.frameworkPreset`** (`lib/frameworks/<preset>.mjs`, `astro` for an
+  Astro surface, `none` for any other): `devToolbarCss` (hidden in every capture),
+  `devOnlyStrips` (removed from a served page saved as a static file), `islandTag` (the
+  element that wraps an interactive island), and `notes` — short rules for how the
+  site's code rules apply in the framework (`docs/site/records.md` → „The code's
+  rules").
+
+A new preset is one file in that folder, with the keys of the others.
+
+## What `config show` adds
+
+Besides every key of the file, resolved: `settingsPath`, `projectRoot`, `mainTree` (the
+parent of the git common dir), `tree` (the worktree's name, `main` in the main tree),
+`stateDir` (`<main tree>/.design-harness/`, the tools' project state — the craft-bar
+store, the spend ledger, the pending image generations, a replaced version-1 file; one
+`.gitignore` line), `userStateDir` (`~/.cache/design-harness/<project-slug>/`), `port`
+(with `--port`), `surface` (with `--surface`) and `defaults`. Per surface:
+
+- `records` — the records folder as `records.folder` and every record's absolute path
+  by its name;
+- `urlFrom` (`url` or `urlCommand`) and, where `urlCommand` failed, `urlError`;
+- `languagePreset` and `frameworkPreset` („Presets"); `framework`, the framework found
+  in the root's `package.json` (`none` without one);
+- `pagesDir`, the folder of routes (the framework's: `src/pages` for Astro, `src/routes`
+  for SvelteKit, …; else the first of `src/pages`, `src/routes`, `src/app`,
+  `app/routes`, `app`, `pages`, `routes`; else the root);
+- `srcGlob`, the surface's source relative to the project root (`<root>/src/**`, or
+  `<root>/**` without a `src` folder), which the non-breaking-space hook and
+  `design-harness nbsp-diff` scope by;
+- `viewports`, the kind's (`defaults.viewports.<kind>`); `canvasHex`, `DESIGN.md`'s
+  canvas colour or `defaults.canvasHex`; `craftBar`, the sites of `PRODUCT.md` → „The
+  craft bar".
+
+### Names kept from 1.0.0
+
+Until every tool and procedure doc reads the names above, the resolved config also
+carries the 1.0.0 profile's names, each derived — none is a setting, and none can be set:
+`profilePath` (= `settingsPath`), `language` and `languagePreset` (the named surface's,
+else the first site's), `product` (`name` and `oneParagraph` from the facts, `factsFile`,
+`facts.stampPattern`, `facts.codePaths` = the `ui` roots, `facts.countsCommand` null),
+`audience` (the audience records; `voiceFile` null while the digest is absent),
+`calibration`, `craftBar`, `copy` (with the `site` mode only), `images`, `pictures`
+(`appCapture` null), `hooks` (`isolation` `worktree`, every other null); and per surface
+`records.instructions` (the root's `CLAUDE.md`), `records.siteRules` (null),
+`indexPage`, `samplePages`, `devServer` (`start`, `url`, `urlCommand`, `env` `{}`,
+`urlFrom`), `build.gates` (= `checks`), `productionDomain`, `walks` and `login` (null),
+`inboundSources` (`[]`). They go when their last reader reads the version-2 names.

@@ -1,20 +1,29 @@
-import { writeFileSync } from 'node:fs';
+import { copyFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
-import { cleanup, makeRepo } from '../../tests/helpers.mjs';
+import { cleanup, makeRepo, PLUGIN_ROOT } from '../../tests/helpers.mjs';
 import { HarnessError, UsageError } from '../errors.mjs';
 import { checkProviderEnv, loadLoginProvider, providerCode, providerProblems, signInCode } from './login.mjs';
 import { resolveSurface } from './surface.mjs';
 
 afterAll(cleanup);
 
-/** The fixture project with the app surface's login module replaced by `source` (or left as it is). */
+/**
+ * The fixture project's app surface with a login module: the fixture provider
+ * (tests/fixtures/login-provider.mjs), or `source`. The version-2 settings file names
+ * no login module, so the module is put on the resolved surface here, as the
+ * login provider's callers find it.
+ */
 async function appSurface(source) {
   const repo = makeRepo({ fixture: true });
-  if (source !== undefined) writeFileSync(join(repo, 'app', 'login.mjs'), source);
-  return { repo, found: await resolveSurface({ cwd: repo, surface: 'app' }) };
+  const file = join(repo, 'app', 'login.mjs');
+  if (source !== undefined) writeFileSync(file, source);
+  else copyFileSync(join(PLUGIN_ROOT, 'tests', 'fixtures', 'login-provider.mjs'), file);
+  const found = await resolveSurface({ cwd: repo, surface: 'app' });
+  found.surface.login = file;
+  return { repo, found };
 }
 
 describe('loadLoginProvider', () => {

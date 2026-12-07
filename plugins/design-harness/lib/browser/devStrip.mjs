@@ -5,7 +5,7 @@
  * values live in the framework preset (lib/frameworks/<name>.mjs) named by
  * `surfaces.<s>.framework`; this module turns a preset into what the tools use.
  *
- * A tool run outside a project (no profile) gets the `none` preset: nothing
+ * A tool run outside a project (no settings file) gets the `none` preset: nothing
  * hidden, nothing stripped, no island tag.
  */
 import nonePreset from '../frameworks/none.mjs';

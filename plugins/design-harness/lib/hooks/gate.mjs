@@ -7,7 +7,7 @@
  *     Code session run on claude.ai's infrastructure (a scheduled task in a fresh
  *     clone, unattended), where these hooks exit 0 first thing, as the hooks this
  *     plugin was extracted from do; and
- *   - the session's project root holds the profile, `design-harness.json`. The
+ *   - the session's project root holds the settings file, `design-harness.json`. The
  *     project root is `git rev-parse --show-toplevel` of the session's working
  *     directory (the payload's `cwd`, else the hook's own), falling back to
  *     `CLAUDE_PROJECT_DIR` outside a git repository.

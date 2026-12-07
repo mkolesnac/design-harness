@@ -24,14 +24,14 @@ describe('takeSurfaceOption', () => {
 });
 
 describe('resolveSurface', () => {
-  test('outside a git repository, and in one without a profile, there is no surface', async () => {
+  test('outside a git repository, and in one without a settings file, there is no surface', async () => {
     expect(await resolveSurface({ cwd: tempDir() })).toBeNull();
     expect(await resolveSurface({ cwd: makeRepo() })).toBeNull();
   });
 
-  test('--surface without a profile is an error naming what is missing', async () => {
+  test('--surface without a settings file is an error naming what is missing', async () => {
     await expect(resolveSurface({ cwd: tempDir(), surface: 'web' })).rejects.toThrow(/not inside a git repository/);
-    await expect(resolveSurface({ cwd: makeRepo(), surface: 'web' })).rejects.toThrow(/design-harness\.json does not exist/);
+    await expect(resolveSurface({ cwd: makeRepo(), surface: 'web' })).rejects.toThrow(/no settings file to read it from \(.*design-harness\.json does not exist; run `design-harness setup`\)/);
   });
 
   test('the first surface by default, a named one on request, from any folder of the project', async () => {
@@ -40,20 +40,23 @@ describe('resolveSurface', () => {
     const first = await resolveSurface({ cwd: deep });
     expect(first.name).toBe('web');
     expect(first.surface.frameworkPreset.name).toBe('astro');
-    expect(first.surface.walks).toBe(join(repo, 'site', 'walks.mjs'));
+    expect(first.surface.records.product).toBe(join(repo, 'site', 'PRODUCT.md'));
     const app = await resolveSurface({ cwd: repo, surface: 'app' });
     expect(app.name).toBe('app');
-    expect(app.surface.login).toBe(join(repo, 'app', 'login.mjs'));
+    expect(app.surface.signIn).toBe('/login');
     await expect(resolveSurface({ cwd: repo, surface: 'docs' })).rejects.toThrow(/no such surface .* \(it has: web, app\)/);
   });
 
-  test('an invalid profile is an error, never a silent default', async () => {
+  test('a version-1 or invalid settings file is an error, never a silent default', async () => {
     const repo = makeRepo();
     writeFileSync(join(repo, 'design-harness.json'), '{"language":"en"}');
     await expect(resolveSurface({ cwd: repo })).rejects.toThrow(HarnessError);
+    await expect(resolveSurface({ cwd: repo })).rejects.toThrow(/run `design-harness setup`/);
+    writeFileSync(join(repo, 'design-harness.json'), '{"version":2,"surfaces":{"web":{}}}');
+    await expect(resolveSurface({ cwd: repo })).rejects.toThrow(/incomplete or invalid/);
   });
 
-  test("the defaults a tool takes: the surface's viewports and canvas colour, or the tool's own", async () => {
+  test("the defaults a tool takes: the surface's viewports (the plugin's, by kind) and canvas colour (DESIGN.md's), or the tool's own", async () => {
     const repo = makeRepo({ fixture: true });
     mkdirSync(join(repo, 'x'), { recursive: true });
     const web = await resolveSurface({ cwd: repo });

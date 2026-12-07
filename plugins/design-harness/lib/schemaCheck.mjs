@@ -1,5 +1,5 @@
 /**
- * A small JSON Schema checker for the profile schema — the subset
+ * A small JSON Schema checker for the settings file's schema — the subset
  * schema/design-harness.schema.json uses: type (one or a list), properties,
  * required, additionalProperties (false or a schema), propertyNames, items,
  * enum, const, pattern, minLength, minimum, maximum, minItems, maxItems,
@@ -86,7 +86,7 @@ function describeType(type) {
 export function validate(value, schema, root = schema, path = '') {
   const s = deref(schema, root);
   const errors = [];
-  const at = path || '(profile)';
+  const at = path || '(settings)';
 
   if (s.anyOf || s.oneOf) {
     const branches = s.anyOf || s.oneOf;

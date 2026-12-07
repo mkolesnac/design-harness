@@ -122,6 +122,14 @@ describe('nbsp scoping', () => {
     expect(surfaceForFile('site/src/a.astro', { surfaces: 'no' })).toBeNull();
   });
 
+  test('a version-2 surface is judged under <root>/src/**', () => {
+    const settings = { version: 2, surfaces: { web: { root: 'site' }, app: { root: './app/' }, top: { root: '.' } } };
+    expect(surfaceForFile('site/src/pages/index.astro', settings)).toEqual({ name: 'web', srcGlob: 'site/src/**' });
+    expect(surfaceForFile('app/src/routes/x.html', settings)).toEqual({ name: 'app', srcGlob: 'app/src/**' });
+    expect(surfaceForFile('site/PRODUCT.md', settings)).toBeNull();
+    expect(surfaceForFile('src/main.ts', settings)).toEqual({ name: 'top', srcGlob: 'src/**' });
+  });
+
   test('paths outside the project root are not judged', () => {
     expect(relativeTo('/p', '/p/site/src/a.astro')).toBe('site/src/a.astro');
     expect(relativeTo('/p', '/q/site/src/a.astro')).toBeNull();

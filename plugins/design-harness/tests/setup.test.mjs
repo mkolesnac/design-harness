@@ -1,0 +1,398 @@
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+
+import { afterAll, describe, expect, test } from 'vitest';
+
+import { main } from '../lib/cli.mjs';
+import { loadConfig } from '../lib/config.mjs';
+import { HarnessError } from '../lib/errors.mjs';
+import { detectSurfaces, htmlLang, notCarriedOver, parseAnswer, parseSetupArgs, recordsLanguage, runSetup, scriptCommand } from '../lib/setup.mjs';
+import cs from '../lib/languages/cs.mjs';
+import en from '../lib/languages/en.mjs';
+import { BIN, cleanup, FIXTURE_PROFILE, makeRepo, PLUGIN_ROOT } from './helpers.mjs';
+
+afterAll(cleanup);
+
+/** Writes `files` (path → text, or an object written as JSON) into `root`. */
+function write(root, files) {
+  for (const [path, content] of Object.entries(files)) {
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    writeFileSync(join(root, path), typeof content === 'string' ? content : JSON.stringify(content, null, 2));
+  }
+  return root;
+}
+
+const ENGLISH = 'Who the product is for, and what it does for them. The visitor is a translator who bills agencies; it is for them that the site exists, and what they need is a trial.';
+
+/** setup with captured output; `answers` are what the terminal question gets, in order. */
+async function setup(cwd, args, answers) {
+  const out = [];
+  const asked = [];
+  const queue = answers ? [...answers] : null;
+  const io = {
+    cwd,
+    pluginRoot: PLUGIN_ROOT,
+    out: (s) => out.push(s),
+    err: (s) => out.push(s),
+    ask: queue
+      ? async (q) => {
+          asked.push(q);
+          return queue.shift() ?? '';
+        }
+      : undefined,
+  };
+  let code;
+  let error = null;
+  try {
+    code = await runSetup(args, io);
+  } catch (err) {
+    if (!(err instanceof HarnessError)) throw err;
+    error = err;
+    code = err.exitCode;
+  }
+  return { code, out: out.join('\n'), asked, error, file: existsSync(join(cwd, 'design-harness.json')) ? JSON.parse(readFileSync(join(cwd, 'design-harness.json'), 'utf8')) : null };
+}
+
+const singleSite = () =>
+  write(makeRepo(), {
+    'package.json': { name: 'site', scripts: { dev: 'astro dev', build: 'astro build', test: 'node --test', lint: 'eslint .' }, dependencies: { astro: '^5' } },
+    'PRODUCT.md': `# Product\n\n${ENGLISH}\n`,
+    'IDENTITY.md': 'look: exploring\n',
+    'src/layouts/Base.astro': '---\n---\n<html lang="cs-CZ"><body><slot /></body></html>\n',
+    'src/pages/index.astro': '<h1>x</h1>\n',
+  });
+
+const monorepo = () =>
+  write(makeRepo(), {
+    'package.json': { name: 'mono', private: true, workspaces: ['packages/*'], devDependencies: { vite: '^7' } },
+    'pnpm-lock.yaml': 'lockfileVersion: 9\n',
+    'docs/product-facts.md': '# What Wordbill does — the facts\n',
+    'packages/web/package.json': { scripts: { dev: 'astro dev', check: 'astro check', build: 'astro build' }, dependencies: { astro: '^5' } },
+    'packages/web/PRODUCT.md': `# Product\n\n${ENGLISH}\n`,
+    'packages/web/IDENTITY.md': 'look: exploring\n',
+    'packages/web/src/pages/index.astro': '<h1>x</h1>\n',
+    'packages/web/src/layouts/Base.astro': '<html lang="en"><slot /></html>\n',
+    'packages/app/package.json': { scripts: { dev: 'vite dev', typecheck: 'svelte-check', test: 'vitest run', build: 'vite build' }, devDependencies: { '@sveltejs/kit': '^2', vite: '^7' } },
+    'packages/app/PRODUCT.md': '# Product\n\nThe signed-in app for translators: what they see is their invoices and their clients, and what it does is bill.\n',
+    'packages/app/DESIGN.md': '# Design\n',
+    'packages/app/src/app.html': '<!doctype html><html lang="en"><body>%sveltekit.body%</body></html>\n',
+    'packages/app/src/routes/+page.svelte': '<h1>Invoices</h1>\n',
+    'packages/app/src/routes/(auth)/sign-in/+page.svelte': '<form></form>\n',
+  });
+
+describe('detection', () => {
+  test('a single-site repository: one site surface at the root', async () => {
+    const repo = singleSite();
+    const { surfaces } = await detectSurfaces(repo);
+    expect(surfaces).toHaveLength(1);
+    const [web] = surfaces;
+    expect(web.name).toBe('web');
+    expect(web.settings).toEqual({
+      kind: 'site',
+      root: '.',
+      records: '.',
+      recordPaths: {},
+      start: 'npm run dev -- --port {port}',
+      url: 'http://localhost:{port}',
+      urlCommand: null,
+      language: 'cs',
+      checks: ['npm run lint', 'npm test', 'npm run build'],
+      signIn: null,
+    });
+    expect(web.from.kind).toMatch(/IDENTITY\.md/);
+    expect(web.from.language).toBe('<html lang="cs"> in src/layouts/Base.astro');
+  });
+
+  test('a monorepo with a site and an app: two surfaces, each with its own records, kind, checks and sign-in page', async () => {
+    const repo = monorepo();
+    const { surfaces } = await detectSurfaces(repo);
+    expect(surfaces.map((s) => s.name)).toEqual(['web', 'app']);
+    const [web, app] = surfaces.map((s) => s.settings);
+    expect(web).toMatchObject({
+      kind: 'site',
+      root: 'packages/web',
+      records: 'packages/web',
+      recordPaths: { facts: 'docs/product-facts.md' },
+      start: 'pnpm --dir packages/web run dev --port {port}',
+      language: 'en',
+      checks: ['pnpm --dir packages/web run check', 'pnpm --dir packages/web run build'],
+      signIn: null,
+    });
+    expect(app).toMatchObject({
+      kind: 'ui',
+      root: 'packages/app',
+      records: 'packages/app',
+      start: 'pnpm --dir packages/app run dev --port {port}',
+      language: 'en',
+      checks: ['pnpm --dir packages/app run typecheck', 'pnpm --dir packages/app run test', 'pnpm --dir packages/app run build'],
+      signIn: '/sign-in',
+    });
+    expect(surfaces[1].from.signIn).toBe('the route packages/app/src/routes/(auth)/sign-in');
+    expect(surfaces[1].from.kind).toMatch(/no visitor with a conversion path/);
+  });
+
+  test('a repository with records but no framework: a ui surface with no server and no checks, its language read from the records', async () => {
+    const repo = write(makeRepo(), {
+      'docs/design/PRODUCT.md': `# Product\n\n${ENGLISH.replace('The visitor is', 'The user is').replace(', and what they need is a trial', '')} It is a tool that the team uses with care, and what it shows is the work of the day.\n`,
+      'docs/design/DESIGN.md': '# Design\n',
+    });
+    const { surfaces } = await detectSurfaces(repo);
+    expect(surfaces).toHaveLength(1);
+    expect(surfaces[0].name).toBe('design');
+    expect(surfaces[0].settings).toMatchObject({ kind: 'ui', root: 'docs/design', records: 'docs/design', start: null, checks: [], language: 'en', signIn: null });
+    expect(surfaces[0].from.language).toBe('the records read as English (PRODUCT.md, DESIGN.md)');
+    expect(surfaces[0].from.start).toMatch(/no dev script/);
+  });
+
+  test('records at the root of a one-site repository belong to that site', async () => {
+    const repo = write(makeRepo(), {
+      'PRODUCT.md': `# Product\n\n${ENGLISH}\n`,
+      'site/package.json': { scripts: { dev: 'next dev' }, dependencies: { next: '15' } },
+      'site/app/layout.tsx': 'export default function L({ children }) { return <html lang="en"><body>{children}</body></html>; }\n',
+    });
+    const { surfaces } = await detectSurfaces(repo);
+    expect(surfaces).toHaveLength(1);
+    expect(surfaces[0].settings).toMatchObject({ root: 'site', records: '.', kind: 'site', language: 'en' });
+    expect(surfaces[0].from.kind).toMatch(/visitor and a conversion path/);
+  });
+
+  test('a sign-in route only in the code (a client router), and by a language preset\'s words', async () => {
+    const repo = write(makeRepo(), {
+      'app/package.json': { scripts: { dev: 'vite' }, devDependencies: { vite: '^7' } },
+      'app/index.html': '<html lang="en"><body><div id="root"></div></body></html>\n',
+      'app/src/main.tsx': "const routes = [{ path: '/', element: <Home /> }, { path: '/log-in', element: <SignIn /> }];\n",
+      'app/PRODUCT.md': '# Product\n',
+    });
+    const { surfaces } = await detectSurfaces(repo);
+    expect(surfaces[0].settings.signIn).toBe('/log-in');
+    expect(surfaces[0].from.signIn).toBe('the route /log-in in app/src/main.tsx');
+    const words = write(makeRepo(), {
+      'app/package.json': { scripts: { dev: 'vite' }, devDependencies: { vite: '^7' } },
+      'app/src/pages/account/logon.html': '<html lang="en"></html>\n',
+    });
+    expect((await detectSurfaces(words)).surfaces[0].settings.signIn).toBe('/account/logon');
+  });
+
+  test('the fixture project is detected as its settings file says, but for the URL command no detection can know', async () => {
+    const repo = makeRepo({ fixture: true });
+    const expected = JSON.parse(readFileSync(join(FIXTURE_PROFILE, 'design-harness.json'), 'utf8'));
+    // Without the current file, a surface is named by its folder (`site`, not the file's `web`).
+    const { surfaces } = await detectSurfaces(repo);
+    expect(surfaces.map((s) => s.name)).toEqual(['site', 'app']);
+    expected.surfaces.app.urlCommand = null;
+    expect(surfaces.map((s) => s.settings)).toEqual(Object.values(expected.surfaces));
+  });
+
+  test('pure helpers: the html lang, the records language, the package manager commands, the answers', () => {
+    expect(htmlLang('<!doctype html><html class="x" lang="en-GB">')).toBe('en');
+    expect(htmlLang('<html lang={lang}>')).toBeNull();
+    expect(htmlLang("export default { app: { head: { htmlAttrs: { lang: 'de' } } } }")).toBe('de');
+    expect(recordsLanguage(ENGLISH, [cs, en])).toMatchObject({ code: 'en' });
+    expect(recordsLanguage('Short.', [cs, en])).toBeNull();
+    expect(scriptCommand('npm', 'site', 'test')).toBe('npm --prefix site test');
+    expect(scriptCommand('npm', 'site', 'dev', '--port {port}')).toBe('npm --prefix site run dev -- --port {port}');
+    expect(scriptCommand('yarn', 'site', 'build')).toBe('yarn --cwd site build');
+    expect(scriptCommand('bun', '.', 'check')).toBe('bun run check');
+    expect(parseAnswer('kind=ui language=cs checks=["npm test", "npm run build"] signIn=null recordPaths.facts=docs/f.md')).toEqual([
+      ['kind', 'ui'],
+      ['language', 'cs'],
+      ['checks', ['npm test', 'npm run build']],
+      ['signIn', null],
+      ['recordPaths.facts', 'docs/f.md'],
+    ]);
+    expect(parseAnswer("start='npm run serve -- -p {port}'")).toEqual([['start', 'npm run serve -- -p {port}']]);
+    expect(() => parseAnswer('yes please')).toThrow(/not a correction/);
+    expect(parseSetupArgs(['--yes', '--set', 'web.kind=ui', '--drop=app', '--surface', 'web'])).toMatchObject({
+      yes: true,
+      surface: 'web',
+      drop: ['app'],
+      set: [{ surface: 'web', key: 'kind', value: 'ui' }],
+    });
+    expect(() => parseSetupArgs(['--set', 'kind=ui'])).toThrow(/<surface>\.<key>=<value>/);
+    expect(() => parseSetupArgs(['--frobnicate'])).toThrow(/unknown argument/);
+  });
+});
+
+describe('setup writes the settings file', () => {
+  test('--yes takes the detection, writes the file, prints it, and the file loads', async () => {
+    const repo = monorepo();
+    const r = await setup(repo, ['--yes']);
+    expect(r.code).toBe(0);
+    expect(r.out).toContain('Surface "web":');
+    expect(r.out).toContain('Surface "app":');
+    expect(r.out).toContain(`Wrote ${join(repo, 'design-harness.json')}:`);
+    expect(r.out).toContain('"version": 2');
+    expect(Object.keys(r.file.surfaces)).toEqual(['web', 'app']);
+    const { config } = await loadConfig({ cwd: repo, runUrl: false });
+    expect(config.surfaces.app.signIn).toBe('/sign-in');
+  });
+
+  test('--dry-run writes nothing; --json prints the detection as JSON', async () => {
+    const repo = singleSite();
+    const dry = await setup(repo, ['--dry-run']);
+    expect(dry.code).toBe(0);
+    expect(dry.file).toBeNull();
+    expect(dry.out).toContain('--dry-run: nothing written');
+    const json = await setup(repo, ['--dry-run', '--json']);
+    const parsed = JSON.parse(json.out);
+    expect(parsed).toMatchObject({ previous: 'none', written: false, surfaces: { web: { settings: { kind: 'site' } } }, file: { version: 2 } });
+    expect(parsed.surfaces.web.from.kind).toMatch(/IDENTITY\.md/);
+  });
+
+  test('on a terminal, one question per surface: Enter confirms, key=value corrects, skip leaves it out', async () => {
+    const repo = monorepo();
+    const r = await setup(repo, [], ['kind=ui language=cs', '', 'skip']);
+    expect(r.code).toBe(0);
+    expect(r.asked).toHaveLength(3);
+    expect(r.asked[0]).toMatch(/^Confirm "web"\? Enter = confirm/);
+    expect(r.file.surfaces).toEqual({ web: expect.objectContaining({ kind: 'ui', language: 'cs' }) });
+    expect(r.out).toMatch(/kind {8}ui {3}\(corrected by the owner\)/);
+  });
+
+  test('a correction that does not hold is asked again; an unknown key is named', async () => {
+    const repo = singleSite();
+    const r = await setup(repo, [], ['language=xx', 'colour=red', 'language=en', '']);
+    expect(r.code).toBe(0);
+    expect(r.out).toContain('to correct: surfaces.web.language: no language preset "xx" (known: cs, en)');
+    expect(r.out).toContain('"colour" is no key of a surface');
+    expect(r.file.surfaces.web.language).toBe('en');
+  });
+
+  test('a language that cannot be detected: --yes refuses and writes nothing; --set supplies it', async () => {
+    const repo = write(makeRepo(), {
+      'site/package.json': { scripts: { dev: 'astro dev' }, dependencies: { astro: '^5' } },
+      'site/IDENTITY.md': 'look: exploring\n',
+    });
+    const r = await setup(repo, ['--yes']);
+    expect(r.code).toBe(1);
+    expect(r.error.message).toMatch(/surface "site" cannot be written as detected; nothing was written/);
+    expect(r.error.details[0]).toMatch(/^surfaces\.site\.language: not detected — answer language=<code> \(known: cs, en\)/);
+    expect(r.file).toBeNull();
+    const fixed = await setup(repo, ['--yes', '--set', 'site.language=en']);
+    expect(fixed.code).toBe(0);
+    expect(fixed.file.surfaces.site.language).toBe('en');
+    expect(fixed.out).toMatch(/language {4}en {3}\(set on the command line\)/);
+  });
+
+  test('without a terminal and without --yes or --dry-run it is a usage error; nothing found is an error', async () => {
+    const repo = singleSite();
+    await expect(runSetup([], { cwd: repo, out: () => {}, pluginRoot: PLUGIN_ROOT })).rejects.toThrow(/pass --yes .* or --dry-run/);
+    const empty = await setup(makeRepo(), ['--yes']);
+    expect(empty.code).toBe(1);
+    expect(empty.error.message).toMatch(/no surface found .*no package\.json with a web framework .* and no folder holding PRODUCT\.md or DESIGN\.md/);
+  });
+
+  test('a second run keeps what the owner corrected and still holds; --surface redoes one surface and keeps the others', async () => {
+    const repo = monorepo();
+    await setup(repo, ['--yes', '--set', 'web.checks=["pnpm --dir packages/web run build"]', '--set', 'app.urlCommand=node scripts/url.mjs {tree}']);
+    const again = await setup(repo, ['--yes']);
+    expect(again.file.surfaces.web.checks).toEqual(['pnpm --dir packages/web run build']);
+    expect(again.file.surfaces.app.urlCommand).toBe('node scripts/url.mjs {tree}');
+    expect(again.out).toMatch(/checks .* \(kept from the current file \(detected: \["pnpm --dir packages\/web run check","pnpm --dir packages\/web run build"\]\)\)/);
+    const one = await setup(repo, ['--yes', '--surface', 'app', '--set', 'app.kind=site', '--set', 'app.signIn=null']);
+    expect(one.file.surfaces.web).toEqual(again.file.surfaces.web);
+    expect(one.file.surfaces.app.kind).toBe('site');
+    expect((await setup(repo, ['--yes', '--surface', 'blog'])).error.message).toMatch(/--surface blog: no such surface detected \(detected: web, app\)/);
+  });
+
+  test('a version-1 file: refused by the loader, replaced by setup, kept in the state folder, what it held listed with where it goes', async () => {
+    const repo = write(makeRepo(), {
+      'site/package.json': { scripts: { dev: 'astro dev', build: 'astro build' }, dependencies: { astro: '^5' } },
+      'site/PRODUCT.md': `# Product\n\n${ENGLISH}\n`,
+      'site/IDENTITY.md': 'look: exploring\n',
+      'site/src/layouts/Base.astro': '<html lang="en"></html>\n',
+      'notes/facts.md': '# What Wordbill does\n',
+      'docs/design/audience/personas.md': '# Personas\n',
+      'docs/design/audience/reader.md': '# Readers\n',
+      'docs/design/site-calibration/README.md': '# Gallery\n',
+      'site/rules.md': '# Rules\n',
+      'design-harness.json': {
+        language: 'en',
+        market: 'us',
+        product: { name: 'Wordbill', oneParagraph: 'It bills.', factsFile: 'notes/facts.md', facts: { stampPattern: 'x(?<date>y)' } },
+        audience: { personasFile: 'docs/design/audience/personas.md', readerFile: 'docs/design/audience/reader.md' },
+        calibration: { dir: 'docs/design/site-calibration' },
+        craftBar: { sites: ['stripe.com', 'linear.app'] },
+        copy: { examplesDir: 'docs/design/copy-examples', model: 'm', modes: { site: {}, replies: { rulesFile: 'r.md' } } },
+        images: { stylesDir: 'docs/design/image-styles' },
+        surfaces: {
+          marketing: {
+            kind: 'marketing-site',
+            root: 'site',
+            records: { siteRules: 'site/rules.md' },
+            devServer: { start: 'x', url: 'y', urlCommand: 'node url.mjs {tree}' },
+            viewports: { owner: ['2560x1440'] },
+            canvasHex: '#fbfaf7',
+            walks: 'site/walks.mjs',
+          },
+        },
+        hooks: { isolation: 'worktree', landing: '/land', plan: ['/plan', '/build'] },
+      },
+    });
+    await expect(loadConfig({ cwd: repo })).rejects.toThrow(/is a version-1 settings file .*: run `design-harness setup` to replace it/);
+    const before = readFileSync(join(repo, 'design-harness.json'), 'utf8');
+    const r = await setup(repo, ['--yes']);
+    expect(r.code).toBe(0);
+    expect(r.out).toContain('is version 1 (design-harness 1.x): it is replaced.');
+    expect(r.file.surfaces).toEqual({
+      marketing: {
+        kind: 'site',
+        root: 'site',
+        records: 'site',
+        recordPaths: { audience: 'docs/design/audience', facts: 'notes/facts.md', calibration: 'docs/design/site-calibration' },
+        start: 'npm --prefix site run dev -- --port {port}',
+        url: 'http://localhost:{port}',
+        urlCommand: 'node url.mjs {tree}',
+        language: 'en',
+        checks: ['npm --prefix site run build'],
+        signIn: null,
+      },
+    });
+    const kept = join(repo, '.design-harness', 'design-harness.v1.json');
+    expect(readFileSync(kept, 'utf8')).toBe(before);
+    expect(r.out).toContain(`The version-1 file is kept as ${kept}.`);
+    for (const line of [
+      'craftBar.sites (stripe.com, linear.app) → site/PRODUCT.md → „The craft bar"',
+      'surfaces.marketing.records.siteRules (site/rules.md) → site/PRODUCT.md → „Design-run instructions"',
+      'surfaces.marketing.walks (site/walks.mjs) → dropped',
+      'surfaces.marketing.viewports.owner (2560x1440) → dropped',
+      'surfaces.marketing.canvasHex (#fbfaf7) → DESIGN.md',
+      'hooks.landing ("/land") → dropped',
+      'hooks.plan (["/plan","/build"]) → dropped',
+      'copy.modes.replies → dropped',
+    ]) {
+      expect(r.out).toContain(line);
+    }
+    expect(r.out).not.toContain('hooks.isolation');
+    await expect(loadConfig({ cwd: repo, runUrl: false })).resolves.toBeTruthy();
+  });
+
+  test('notCarriedOver says nothing of a version-2 file or nothing', () => {
+    expect(notCarriedOver(null)).toEqual([]);
+    expect(notCarriedOver({ hooks: { isolation: 'worktree', landing: null } })).toEqual([]);
+  });
+});
+
+describe('the dispatcher', () => {
+  test('setup --help prints its usage; help lists setup', async () => {
+    const r = spawnSync(BIN, ['setup', '--help'], { encoding: 'utf8' });
+    expect(r.status).toBe(0);
+    expect(r.stdout).toMatch(/^setup — detects the project's surfaces and writes design-harness\.json/);
+    expect(r.stdout).toContain('design-harness setup [--surface <name>] [--yes] [--dry-run] [--json]');
+    const help = spawnSync(BIN, ['help'], { encoding: 'utf8' });
+    expect(help.stdout).toContain('  setup [--surface <name>] [--yes]');
+  });
+
+  test('setup without a terminal exits 2; with --yes it writes; a wrong flag exits 2', async () => {
+    const repo = singleSite();
+    const noTty = spawnSync(BIN, ['setup'], { cwd: repo, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
+    expect(noTty.status).toBe(2);
+    expect(noTty.stderr).toMatch(/design-harness: setup asks the owner on a terminal/);
+    const out = [];
+    const code = await main(['setup', '--yes'], { pluginRoot: PLUGIN_ROOT, cwd: repo, out: (s) => out.push(s), err: (s) => out.push(s), ask: null });
+    expect(code).toBe(0);
+    expect(JSON.parse(readFileSync(join(repo, 'design-harness.json'), 'utf8')).version).toBe(2);
+    expect(await main(['setup', '--bogus'], { pluginRoot: PLUGIN_ROOT, cwd: repo, out: () => {}, err: () => {}, ask: null })).toBe(2);
+  });
+});

@@ -1,7 +1,7 @@
 /**
  * Reading a record's sections: the copy evaluator cuts the reader and the voice
  * out of a surface's PRODUCT.md, the blind readers their persona paragraph out
- * of the profile's `audience.readerFile`.
+ * of the surface's audience record `reader.md`.
  */
 
 /**

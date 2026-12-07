@@ -1,10 +1,12 @@
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
-import { checkProfile, flatten, loadConfig, loadSchema, presetNames, substitute, validateProfile } from '../lib/config.mjs';
+import { checkSettings, flatten, loadConfig, loadSchema, presetNames, settingsStatus, substitute, validateSettings } from '../lib/config.mjs';
+import { DEFAULTS, RECORD_PATH_KEYS, RECORDS } from '../lib/defaults.mjs';
 import { HarnessError } from '../lib/errors.mjs';
+import { canvasFromDesign, craftBarSites, oneParagraph, productName, recordFiles } from '../lib/records.mjs';
 import { deref, unsupportedKeywords } from '../lib/schemaCheck.mjs';
 import { addWorktree, cleanup, FIXTURE_PROFILE, makeRepo, PLUGIN_ROOT } from './helpers.mjs';
 
@@ -12,12 +14,12 @@ afterAll(cleanup);
 
 const fixture = () => JSON.parse(readFileSync(join(FIXTURE_PROFILE, 'design-harness.json'), 'utf8'));
 
-/** A fixture repository whose profile is `edit(profile)` (edited in place). */
+/** A fixture repository whose settings file is `edit(settings)` (edited in place). */
 function repoWith(edit) {
   const repo = makeRepo({ fixture: true });
-  const profile = fixture();
-  edit(profile);
-  writeFileSync(join(repo, 'design-harness.json'), JSON.stringify(profile, null, 2));
+  const settings = fixture();
+  edit(settings);
+  writeFileSync(join(repo, 'design-harness.json'), JSON.stringify(settings, null, 2));
   return repo;
 }
 
@@ -30,244 +32,257 @@ async function loadError(options) {
   throw new Error('loadConfig did not fail');
 }
 
-describe('the schema and the fixture profile', () => {
+describe('the schema and the fixture settings file', () => {
   test('the schema uses only keywords the checker understands', () => {
     expect(unsupportedKeywords(loadSchema())).toEqual([]);
   });
 
-  test('the fixture profile is valid', () => {
-    expect(validateProfile(fixture())).toEqual([]);
+  test('the schema is version 2 only: the two top-level keys and the ten keys of a surface', () => {
+    const schema = loadSchema();
+    expect(Object.keys(schema.properties)).toEqual(['version', 'surfaces']);
+    expect(schema.properties.version).toEqual(expect.objectContaining({ const: 2 }));
+    expect(Object.keys(schema.$defs.surface.properties)).toEqual(['kind', 'root', 'records', 'recordPaths', 'start', 'url', 'urlCommand', 'language', 'checks', 'signIn']);
+    const text = JSON.stringify(schema);
+    for (const old of ['hooks', 'siteRules', 'appCapture', 'walks', 'login', 'craftBar', 'stylesDir', 'devServer', 'viewports', 'canvasHex', '"market"', 'framework"']) {
+      expect(text, old).not.toContain(old);
+    }
   });
 
-  test('the fixture profile sets every key the schema knows (each surface key in at least one surface)', () => {
+  test('recordPaths takes every record of the layout and the audience folder', () => {
+    expect(Object.keys(loadSchema().$defs.surface.properties.recordPaths.properties).sort()).toEqual([...RECORD_PATH_KEYS].sort());
+  });
+
+  test('the fixture settings file is valid', () => {
+    expect(validateSettings(fixture())).toEqual([]);
+  });
+
+  test('the fixture sets every key the schema knows (each surface key in at least one surface), with a real value', () => {
     const schema = loadSchema();
-    const missing = [];
-    const walk = (schemaNode, values, path) => {
-      const s = deref(schemaNode, schema);
-      const objectBranch = s.anyOf ? s.anyOf.map((b) => deref(b, schema)).find((b) => b.properties) : s;
-      if (!objectBranch?.properties) return;
-      for (const [key, child] of Object.entries(objectBranch.properties)) {
-        if (key === '$schema') continue;
-        const present = values.filter((v) => v && typeof v === 'object' && key in v);
-        if (present.length === 0) missing.push(`${path}${key}`);
-        else walk(child, present.map((v) => v[key]), `${path}${key}.`);
-      }
-      if (objectBranch.additionalProperties && typeof objectBranch.additionalProperties === 'object') {
-        const entries = values.flatMap((v) => Object.entries(v).filter(([k]) => !(k in objectBranch.properties)).map(([, x]) => x));
-        if (entries.length) walk(objectBranch.additionalProperties, entries, `${path}*.`);
-      }
-    };
-    walk(schema, [fixture()], '');
+    const surfaceSchema = deref(schema.$defs.surface, schema);
     const surfaces = Object.values(fixture().surfaces);
-    walk(schema.$defs.surface, surfaces, 'surfaces.*.');
-    expect(missing).toEqual([]);
-    // Every optional key is given a real value somewhere, not only null.
-    expect(surfaces.some((s) => s.records.siteRules)).toBe(true);
-    expect(surfaces.some((s) => s.devServer.urlCommand)).toBe(true);
-    expect(surfaces.some((s) => s.walks)).toBe(true);
-    expect(surfaces.some((s) => s.login)).toBe(true);
-    expect(fixture().copy.modes.text).not.toBeNull();
-    expect(fixture().pictures.appCapture).not.toBeNull();
+    expect(Object.keys(fixture()).sort()).toEqual(Object.keys(schema.properties).sort());
+    for (const key of Object.keys(surfaceSchema.properties)) {
+      expect(surfaces.some((s) => key in s), key).toBe(true);
+    }
+    // Every optional key is given a real value somewhere, not only null or {}.
+    expect(surfaces.some((s) => s.urlCommand)).toBe(true);
+    expect(surfaces.some((s) => s.signIn)).toBe(true);
+    expect(surfaces.some((s) => Object.keys(s.recordPaths).length)).toBe(true);
+    expect(new Set(surfaces.map((s) => s.kind))).toEqual(new Set(['site', 'ui']));
+  });
+
+  test('the fixture records carry „The craft bar“ and „Design-run instructions“', () => {
+    for (const surface of ['site', 'app']) {
+      const product = readFileSync(join(FIXTURE_PROFILE, surface, 'PRODUCT.md'), 'utf8');
+      expect(product, surface).toMatch(/^## The craft bar$/m);
+      expect(product, surface).toMatch(/^## Design-run instructions$/m);
+    }
   });
 
   test('the fixture product is English', () => {
-    expect(fixture().language).toBe('en');
+    expect(Object.values(fixture().surfaces).map((s) => s.language)).toEqual(['en', 'en']);
   });
 });
 
 describe('loadConfig', () => {
-  test('a missing profile fails naming the file it looked for', async () => {
+  test('a missing settings file fails naming the file it looked for and setup', async () => {
     const repo = makeRepo();
     const err = await loadError({ cwd: repo });
     expect(err).toBeInstanceOf(HarnessError);
     expect(err.message).toContain(join(repo, 'design-harness.json'));
     expect(err.message).toMatch(/does not exist/);
+    expect(err.message).toContain('run `design-harness setup`');
   });
 
-  test('a profile that is not JSON fails naming the file', async () => {
+  test('a file that is not JSON fails naming the file', async () => {
     const repo = makeRepo();
-    writeFileSync(join(repo, 'design-harness.json'), '{ "language": "en", }');
+    writeFileSync(join(repo, 'design-harness.json'), '{ "version": 2, }');
     const err = await loadError({ cwd: repo });
     expect(err.message).toContain('is not valid JSON');
+  });
+
+  test('a version-1 file is refused with „run `design-harness setup`“', async () => {
+    const repo = makeRepo();
+    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ language: 'en', market: 'us', surfaces: { web: { kind: 'marketing-site', root: 'site' } } }));
+    const err = await loadError({ cwd: repo });
+    expect(err).toBeInstanceOf(HarnessError);
+    expect(err.message).toBe(
+      `${join(repo, 'design-harness.json')} is a version-1 settings file (the hand-written profile of design-harness 1.x); this plugin reads version 2: run \`design-harness setup\` to replace it`,
+    );
+    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ version: 3, surfaces: {} }));
+    expect((await loadError({ cwd: repo })).message).toMatch(/has version 3; .*run `design-harness setup`/);
   });
 
   test('an unknown key, a missing key and a wrong type are each named by path', async () => {
     const repo = repoWith((p) => {
       p.surfaces.web.bogus = true;
-      delete p.surfaces.web.devServer.start;
-      p.copy.maxRequests = 'many';
+      delete p.surfaces.web.start;
+      p.surfaces.app.checks = 'npm test';
+      p.surfaces.app.recordPaths.gallery = 'x';
     });
     const err = await loadError({ cwd: repo });
-    expect(err).toBeInstanceOf(HarnessError);
-    expect(err.message).toMatch(/incomplete or invalid \(3 problems\)/);
+    expect(err.message).toMatch(/incomplete or invalid \(4 problems\); run `design-harness setup`/);
     expect(err.details).toEqual(
       expect.arrayContaining([
         expect.stringMatching(/^surfaces\.web\.bogus: unknown key/),
-        'surfaces.web.devServer.start: required key missing',
-        'copy.maxRequests: expected integer, got string',
+        'surfaces.web.start: required key missing',
+        'surfaces.app.checks: expected array, got string',
+        expect.stringMatching(/^surfaces\.app\.recordPaths\.gallery: unknown key \(allowed here: product, design, identity, facts, audience/),
       ]),
     );
   });
 
-  test('a top-level key missing is named', async () => {
-    const repo = repoWith((p) => delete p.copy);
-    const err = await loadError({ cwd: repo });
-    expect(err.details).toEqual(['copy: required key missing']);
-  });
-
-  test('an unknown language or framework preset is named with the known ones', async () => {
+  test('an unknown language preset is named with the known ones; signIn on a site is refused', async () => {
     const repo = repoWith((p) => {
-      p.language = 'xx';
-      p.surfaces.web.framework = 'vue';
+      p.surfaces.web.language = 'xx';
+      p.surfaces.web.signIn = '/login';
     });
     const err = await loadError({ cwd: repo });
     expect(err.details).toEqual([
-      'language: no language preset "xx" (known: cs, en)',
-      'surfaces.web.framework: no framework preset "vue" (known: astro, none)',
+      'surfaces.web.language: no language preset "xx" (known: cs, en)',
+      'surfaces.web.signIn: is for ui surfaces only (a marketing site signs no one in)',
     ]);
   });
 
-  test('the stamp pattern must compile and carry a date group; contextFrom must name a text key', async () => {
-    const repo = repoWith((p) => {
-      p.product.facts.stampPattern = 'Verified (';
-      p.copy.modes.site.contextFrom = 'product.missing';
-    });
-    const err = await loadError({ cwd: repo });
-    expect(err.details).toEqual([
-      expect.stringMatching(/^product\.facts\.stampPattern: is not a valid regular expression/),
-      'copy.modes.site.contextFrom: "product.missing" does not name a text key of the profile',
-    ]);
-  });
-
-  test('every record path is made absolute against the project root', async () => {
+  test('each record resolves through the layout, recordPaths and the audience folder, absolute', async () => {
     const repo = makeRepo({ fixture: true });
-    const { config } = await loadConfig({ cwd: join(repo, 'site') });
+    const { config } = await loadConfig({ cwd: join(repo, 'site'), runUrl: false });
     expect(config.projectRoot).toBe(repo);
-    expect(config.product.factsFile).toBe(join(repo, 'docs/product-facts.md'));
-    expect(config.product.facts.codePaths).toEqual([join(repo, 'app/src')]);
-    expect(config.audience.voiceFile).toBe(join(repo, 'docs/design/audience/voice.md'));
-    expect(config.copy.modes.text.rulesFile).toBe(join(repo, 'docs/support-replies.md'));
-    expect(config.surfaces.web.records).toEqual({
+    const web = config.surfaces.web;
+    expect(web.root).toBe(join(repo, 'site'));
+    expect(web.records).toMatchObject({
+      folder: join(repo, 'site'),
       product: join(repo, 'site/PRODUCT.md'),
       design: join(repo, 'site/DESIGN.md'),
       identity: join(repo, 'site/IDENTITY.md'),
-      instructions: join(repo, 'site/CLAUDE.md'),
-      siteRules: join(repo, 'site/site-rules.md'),
+      facts: join(repo, 'docs/product-facts.md'),
+      personas: join(repo, 'docs/design/audience/personas.md'),
+      voice: join(repo, 'docs/design/audience/voice.md'),
+      reader: join(repo, 'docs/design/audience/reader.md'),
+      calibration: join(repo, 'docs/design/site-calibration'),
+      copyExamples: join(repo, 'docs/design/copy-examples'),
+      imageStyles: join(repo, 'docs/design/image-styles'),
     });
-    expect(config.surfaces.web.walks).toBe(join(repo, 'site/walks.mjs'));
-    expect(config.surfaces.web.inboundSources).toEqual([join(repo, 'docs/help-center')]);
-    expect(config.surfaces.app.login).toBe(join(repo, 'app/login.mjs'));
-    expect(config.surfaces.web.srcGlob).toBe('site/src/**');
+    const app = config.surfaces.app;
+    expect(app.records).toMatchObject({
+      product: join(repo, 'app/PRODUCT.md'),
+      facts: join(repo, 'docs/product-facts.md'),
+      personas: join(repo, 'app/audience/personas.md'),
+      reader: join(repo, 'app/audience/reader.md'),
+      calibration: join(repo, 'app/calibration'),
+    });
     expect(config.stateDir).toBe(join(repo, '.design-harness'));
     expect(config.tree).toBe('main');
   });
 
-  test('from a worktree, paths resolve in the worktree and project state in the main tree', async () => {
+  test('recordFiles: a record path wins over its group folder, the group folder over the layout', () => {
+    const files = recordFiles('/p', 'web', { audience: 'shared/audience', reader: 'docs/readers.md' });
+    expect(files.personas).toBe('/p/shared/audience/personas.md');
+    expect(files.voice).toBe('/p/shared/audience/voice.md');
+    expect(files.reader).toBe('/p/docs/readers.md');
+    expect(files.product).toBe('/p/web/PRODUCT.md');
+    expect(Object.keys(files).sort()).toEqual(['folder', ...Object.keys(RECORDS)].sort());
+  });
+
+  test('what the loader derives: the framework, the routes folder, the source glob, the viewports, the canvas, the craft bar', async () => {
+    const repo = makeRepo({ fixture: true });
+    const { config } = await loadConfig({ cwd: repo, runUrl: false });
+    const { web, app } = config.surfaces;
+    expect(web).toMatchObject({ framework: 'astro', pagesDir: join(repo, 'site/src/pages'), srcGlob: 'site/src/**', canvasHex: '#fbfaf7' });
+    expect(web.viewports).toEqual(DEFAULTS.viewports.site);
+    expect(web.craftBar).toEqual(['stripe.com', 'linear.app', 'mercury.com']);
+    expect(web.frameworkPreset.name).toBe('astro');
+    expect(web.languagePreset).toMatchObject({ code: 'en', glyphSubset: 'latin' });
+    expect(app).toMatchObject({ framework: 'vite', pagesDir: join(repo, 'app/src/routes'), srcGlob: 'app/src/**', canvasHex: '#ffffff', signIn: '/login' });
+    expect(app.viewports).toEqual(DEFAULTS.viewports.ui);
+    expect(app.frameworkPreset).toEqual({ name: 'none', devToolbarCss: '', devOnlyStrips: [], islandTag: null, notes: [] });
+    expect(config.defaults).toEqual(DEFAULTS);
+  });
+
+  test('from a worktree, paths resolve in the worktree and project state in the main tree; urlCommand runs with {tree}', async () => {
     const repo = makeRepo({ fixture: true });
     const wt = addWorktree(repo, 'hero-rework');
     const { config } = await loadConfig({ cwd: join(wt, 'site', 'src') });
     expect(config.projectRoot).toBe(wt);
-    expect(config.profilePath).toBe(join(wt, 'design-harness.json'));
+    expect(config.settingsPath).toBe(join(wt, 'design-harness.json'));
     expect(config.mainTree).toBe(repo);
     expect(config.stateDir).toBe(join(repo, '.design-harness'));
     expect(config.tree).toBe('hero-rework');
     expect(config.surfaces.web.records.product).toBe(join(wt, 'site/PRODUCT.md'));
-    expect(config.surfaces.web.devServer.env).toEqual({ WORDBILL_TREE: 'hero-rework' });
     // urlCommand runs in place of url, with {tree} substituted; the fixture's command
     // prints the URL only where a server answers there, and otherwise fails saying so.
-    expect(config.surfaces.app.devServer.urlCommand).toBe('node scripts/dev-url.mjs hero-rework');
-    expect(config.surfaces.app.devServer.urlFrom).toBe('urlCommand');
-    const app = config.surfaces.app.devServer;
+    const app = config.surfaces.app;
+    expect(app.urlCommand).toBe('node scripts/dev-url.mjs hero-rework');
+    expect(app.urlFrom).toBe('urlCommand');
     if (app.url === null) expect(app.urlError).toMatch(/no server answers at http:\/\/hero-rework\.app\.localhost:5173/);
     else expect(app.url).toBe('http://hero-rework.app.localhost:5173');
   });
 
-  test('presets are merged: the language preset at the top, each surface its framework preset', async () => {
-    const repo = makeRepo({ fixture: true });
-    const { config } = await loadConfig({ cwd: repo });
-    expect(config.languagePreset).toMatchObject({ code: 'en', glyphSubset: 'latin' });
-    expect(config.surfaces.web.frameworkPreset).toMatchObject({
-      name: 'astro',
-      devToolbarCss: 'astro-dev-toolbar{display:none!important}',
-      islandTag: 'astro-island',
-    });
-    expect(config.surfaces.web.frameworkPreset.devOnlyStrips.length).toBeGreaterThan(0);
-    expect(config.surfaces.web.frameworkPreset.notes).toEqual(expect.arrayContaining([expect.stringMatching(/^A locked palette/)]));
-    expect(config.surfaces.app.frameworkPreset).toEqual({ name: 'none', devToolbarCss: '', devOnlyStrips: [], islandTag: null, notes: [] });
-  });
-
-  test('a profile in another language gets that preset', async () => {
+  test('a surface in another language gets that preset', async () => {
     const repo = repoWith((p) => {
-      p.language = 'cs';
+      p.surfaces.app.language = 'cs';
     });
-    const { config } = await loadConfig({ cwd: repo });
-    expect(config.languagePreset.code).toBe('cs');
-    expect(config.languagePreset.glyphSubset).toBe('latin-ext');
+    const { config } = await loadConfig({ cwd: repo, runUrl: false });
+    expect(config.surfaces.app.languagePreset.code).toBe('cs');
+    expect(config.surfaces.app.languagePreset.glyphSubset).toBe('latin-ext');
+    expect(config.surfaces.web.languagePreset.code).toBe('en');
   });
 
   test('omitted optional keys take their defaults', async () => {
     const repo = repoWith((p) => {
-      delete p.hooks;
-      delete p.pictures;
-      delete p.audience.voiceFile;
-      delete p.audience.voiceMaxAgeMonths;
-      delete p.copy.maxRequests;
-      delete p.craftBar.minCrops;
-      delete p.calibration.verdictFolders;
-      delete p.product.facts.countsCommand;
-      delete p.surfaces.web.records.siteRules;
-      delete p.surfaces.web.devServer.urlCommand;
-      delete p.surfaces.web.devServer.env;
-      delete p.surfaces.web.viewports.owner;
-      delete p.surfaces.web.walks;
+      delete p.surfaces.app.recordPaths;
+      delete p.surfaces.app.urlCommand;
+      delete p.surfaces.app.signIn;
     });
-    const { config } = await loadConfig({ cwd: repo, surface: 'web' });
-    expect(config.hooks).toEqual({ isolation: 'worktree', landing: null, learnings: null, plan: null, factsRefresh: null, voiceRefresh: null, settle: null });
-    expect(config.pictures).toEqual({ appCapture: null });
-    expect(config.audience.voiceFile).toBeNull();
-    expect(config.audience.voiceMaxAgeMonths).toBe(2);
-    expect(config.copy.maxRequests).toBe(150);
-    expect(config.craftBar.minCrops).toBe(6);
-    expect(config.calibration.verdictFolders).toHaveLength(8);
-    expect(config.product.facts.countsCommand).toBeNull();
-    expect(config.surfaces.web.records.siteRules).toBeNull();
-    expect(config.surfaces.web.devServer).toMatchObject({ urlCommand: null, env: {}, urlFrom: 'url' });
-    expect(config.surfaces.web.viewports.owner).toEqual([]);
-    expect(config.surfaces.web.walks).toBeNull();
+    const { config } = await loadConfig({ cwd: repo, surface: 'app' });
+    expect(config.surfaces.app).toMatchObject({ recordPaths: {}, urlCommand: null, signIn: null, urlFrom: 'url' });
+    expect(config.surfaces.app.records.facts).toBe(join(repo, 'app/product-facts.md'));
   });
 
-  test('--surface keeps one surface; an unknown one is named with the known ones', async () => {
+  test('--surface keeps one surface; an unknown one is named with the known ones and setup', async () => {
     const repo = makeRepo({ fixture: true });
     const { config } = await loadConfig({ cwd: repo, surface: 'web' });
     expect(Object.keys(config.surfaces)).toEqual(['web']);
     expect(config.surface).toBe('web');
     const err = await loadError({ cwd: repo, surface: 'blog' });
-    expect(err.message).toMatch(/surfaces\.blog: no such surface .* \(it has: web, app\)/);
+    expect(err.message).toMatch(/surfaces\.blog: no such surface .* \(it has: web, app\); run `design-harness setup` --surface blog/);
   });
 
-  test('{port} is substituted when a port is given, picked with "auto", and kept otherwise', async () => {
-    const repo = makeRepo({ fixture: true });
+  test('{port} is substituted in start, url and checks when a port is given, picked with "auto", and kept otherwise', async () => {
+    const repo = repoWith((p) => {
+      p.surfaces.web.checks = ['npm --prefix site run check -- --port {port} --tree {tree}'];
+    });
     const kept = (await loadConfig({ cwd: repo, surface: 'web' })).config;
-    expect(kept.surfaces.web.devServer.start).toBe('npm --prefix site run dev -- --port {port}');
+    expect(kept.surfaces.web.start).toBe('npm --prefix site run dev -- --port {port}');
+    expect(kept.surfaces.web.checks).toEqual(['npm --prefix site run check -- --port {port} --tree main']);
     expect(kept.port).toBeNull();
     const given = (await loadConfig({ cwd: repo, surface: 'web', port: '4321' })).config;
-    expect(given.surfaces.web.devServer.start).toBe('npm --prefix site run dev -- --port 4321');
-    expect(given.surfaces.web.devServer.url).toBe('http://localhost:4321');
+    expect(given.surfaces.web.start).toBe('npm --prefix site run dev -- --port 4321');
+    expect(given.surfaces.web.url).toBe('http://localhost:4321');
+    expect(given.surfaces.web.checks).toEqual(['npm --prefix site run check -- --port 4321 --tree main']);
     const auto = (await loadConfig({ cwd: repo, surface: 'web', port: 'auto' })).config;
     expect(auto.port).toBeGreaterThan(0);
-    expect(auto.surfaces.web.devServer.url).toBe(`http://localhost:${auto.port}`);
+    expect(auto.surfaces.web.url).toBe(`http://localhost:${auto.port}`);
     const err = await loadError({ cwd: repo, port: 'eighty' });
     expect(err.exitCode).toBe(2);
   });
 
-  test('a failing urlCommand leaves url null with the reason, and warns', async () => {
-    const repo = repoWith((p) => {
-      p.surfaces.web.devServer.urlCommand = 'echo "no server running" >&2; exit 3';
+  test('urlCommand: its last line is the URL; a failing one leaves url null with the reason, and warns', async () => {
+    const good = repoWith((p) => {
+      p.surfaces.web.urlCommand = 'echo starting; echo http://{tree}.web.localhost:{port}';
     });
-    const { config, warnings } = await loadConfig({ cwd: repo, surface: 'web' });
-    expect(config.surfaces.web.devServer.url).toBeNull();
-    expect(config.surfaces.web.devServer.urlError).toBe('devServer.urlCommand exited 3: no server running');
-    expect(warnings).toEqual(['surfaces.web.devServer.url: devServer.urlCommand exited 3: no server running']);
+    const ok = await loadConfig({ cwd: good, surface: 'web', port: '4000' });
+    expect(ok.config.surfaces.web).toMatchObject({ url: 'http://main.web.localhost:4000', urlFrom: 'urlCommand' });
+    expect(ok.warnings).toEqual([]);
+    const bad = repoWith((p) => {
+      p.surfaces.web.urlCommand = 'echo "no server running" >&2; exit 3';
+    });
+    const { config, warnings } = await loadConfig({ cwd: bad, surface: 'web' });
+    expect(config.surfaces.web.url).toBeNull();
+    expect(config.surfaces.web.urlError).toBe('urlCommand exited 3: no server running');
+    expect(warnings).toEqual(['surfaces.web.url: urlCommand exited 3: no server running']);
+    const notRun = await loadConfig({ cwd: bad, surface: 'web', runUrl: false });
+    expect(notRun.config.surfaces.web).toMatchObject({ url: 'http://localhost:{port}', urlFrom: 'urlCommand' });
   });
 
   test('substitute replaces only the two placeholders', () => {
@@ -285,54 +300,179 @@ describe('loadConfig', () => {
   });
 });
 
-describe('checkProfile', () => {
-  test('the fixture passes with no warnings', async () => {
-    const repo = makeRepo({ fixture: true });
-    const r = await checkProfile({ cwd: repo });
-    expect(r.errors).toEqual([]);
-    expect(r.warnings).toEqual([]);
-    expect(r.checked).toBeGreaterThan(20);
+describe('values read out of the records', () => {
+  test('the craft bar: one site per bullet with a URL, host and path, no scheme or www', () => {
+    const product = [
+      '# Product',
+      '',
+      '## The craft bar — the owner\'s words',
+      '',
+      'The sites, with why.',
+      '',
+      '- https://www.stripe.com/ — sections.',
+      '- <https://linear.app/method> — type.',
+      '- mercury.com — money, plainly.',
+      '- the owner\'s own note, no URL',
+      '- https://stripe.com — again',
+      '',
+      '## Design-run instructions',
+      '',
+      '- https://not-the-craft-bar.example/',
+    ].join('\n');
+    expect(craftBarSites(product)).toEqual(['stripe.com', 'linear.app/method', 'mercury.com']);
+    expect(craftBarSites('# Product\n\n## Users\n\n- https://x.example/\n')).toEqual([]);
   });
 
-  test('a missing required record is an error naming its key; a missing DESIGN.md only a warning', async () => {
+  test("the product's name and one paragraph come from the facts", () => {
+    const facts = '# What Wordbill does — the facts\n\n**Verified by the owner: 2026-12-01.**\n\n## In one paragraph\n\nIt bills.\n\n## Plans and price\n\n- $1.\n';
+    expect(productName(facts)).toBe('Wordbill');
+    expect(oneParagraph(facts)).toBe('It bills.');
+    expect(productName('# Facts')).toBeNull();
+    expect(oneParagraph('# Facts')).toBeNull();
+  });
+
+  test("the canvas colour comes from DESIGN.md's frontmatter, first of the canvas tokens", () => {
+    expect(canvasFromDesign('---\nname: x\ncolors:\n  ink: "#000000"\n  background: "#F4F1EA"\n  canvas: \'#fbfaf7\'\ntypography: {}\n---\n# D')).toBe('#fbfaf7');
+    expect(canvasFromDesign('---\ncolors:\n  surface: "#eeeeee"\n---\n')).toBe('#eeeeee');
+    expect(canvasFromDesign('# Design\n\ncanvas: #ffffff')).toBeNull();
+    expect(canvasFromDesign('---\ncolors:\n  canvas: "oklch(98% 0 0)"\n---\n')).toBeNull();
+  });
+});
+
+describe('the 1.0.0 names the resolved config still carries', () => {
+  test('each derived from the version-2 file, the records and the defaults', async () => {
     const repo = makeRepo({ fixture: true });
-    rmSync(join(repo, 'site/IDENTITY.md'));
+    const { config } = await loadConfig({ cwd: repo, runUrl: false });
+    expect(config.profilePath).toBe(config.settingsPath);
+    expect(config.language).toBe('en');
+    expect(config.product).toEqual({
+      name: 'Wordbill',
+      oneParagraph: expect.stringMatching(/^Wordbill is invoicing for freelance translators/),
+      factsFile: join(repo, 'docs/product-facts.md'),
+      facts: { stampPattern: DEFAULTS.facts.stampPattern, codePaths: [join(repo, 'app')], countsCommand: null },
+    });
+    expect(config.audience).toEqual({
+      personasFile: join(repo, 'docs/design/audience/personas.md'),
+      voiceFile: join(repo, 'docs/design/audience/voice.md'),
+      voiceMaxAgeMonths: 2,
+      readerFile: join(repo, 'docs/design/audience/reader.md'),
+    });
+    expect(config.calibration).toEqual({ dir: join(repo, 'docs/design/site-calibration'), verdictFolders: DEFAULTS.calibration.verdictFolders });
+    expect(config.craftBar).toEqual({ sites: ['stripe.com', 'linear.app', 'mercury.com'], maxAgeDays: 30, minCrops: 6, minCropSites: 3 });
+    expect(config.copy).toEqual({
+      examplesDir: join(repo, 'docs/design/copy-examples'),
+      model: 'claude-opus-5-5',
+      maxRequests: 150,
+      modes: { site: { contextFrom: 'product.oneParagraph', readerSection: '## Users', voiceSection: '### Voice' } },
+    });
+    expect(config.images).toEqual({ stylesDir: join(repo, 'docs/design/image-styles'), clipCap: 2 });
+    expect(config.hooks.isolation).toBe('worktree');
+    expect(config.surfaces.web).toMatchObject({
+      devServer: { start: 'npm --prefix site run dev -- --port {port}', url: 'http://localhost:{port}', urlCommand: null, env: {}, urlFrom: 'url' },
+      build: { gates: fixture().surfaces.web.checks },
+      walks: null,
+      login: null,
+      inboundSources: [],
+      indexPage: 'index',
+      samplePages: ['index'],
+    });
+    expect(config.surfaces.web.records.instructions).toBe(join(repo, 'site/CLAUDE.md'));
+  });
+
+  test('the top-level names follow the named surface, else the first site', async () => {
+    const repo = makeRepo({ fixture: true });
+    const app = (await loadConfig({ cwd: repo, surface: 'app', runUrl: false })).config;
+    expect(app.audience.readerFile).toBe(join(repo, 'app/audience/reader.md'));
+    expect(app.audience.voiceFile).toBeNull();
+    expect(app.craftBar.sites).toEqual(['linear.app']);
+  });
+});
+
+describe('checkSettings', () => {
+  test('the fixture passes with no warnings', async () => {
+    const repo = makeRepo({ fixture: true });
+    const r = await checkSettings({ cwd: repo });
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([]);
+    expect(r.checked).toBeGreaterThan(15);
+  });
+
+  test('a missing PRODUCT.md is an error; a missing DESIGN.md, IDENTITY.md or gallery a warning; a voice digest not even that', async () => {
+    const repo = makeRepo({ fixture: true });
+    rmSync(join(repo, 'app/PRODUCT.md'));
     rmSync(join(repo, 'site/DESIGN.md'));
-    rmSync(join(repo, 'docs/design/site-calibration/anchors'), { recursive: true });
-    const r = await checkProfile({ cwd: repo });
-    expect(r.errors).toEqual([`surfaces.web.records.identity: ${join(repo, 'site/IDENTITY.md')} does not exist`]);
+    rmSync(join(repo, 'site/IDENTITY.md'));
+    rmSync(join(repo, 'app/calibration'), { recursive: true });
+    rmSync(join(repo, 'docs/design/audience/voice.md'));
+    const r = await checkSettings({ cwd: repo });
+    expect(r.errors).toEqual([`surfaces.app.records → product: ${join(repo, 'app/PRODUCT.md')} does not exist`]);
     expect(r.warnings).toEqual([
-      `calibration.verdictFolders (anchors): ${join(repo, 'docs/design/site-calibration/anchors')} does not exist`,
-      `surfaces.web.records.design: ${join(repo, 'site/DESIGN.md')} does not exist`,
+      `surfaces.web.records → design: ${join(repo, 'site/DESIGN.md')} does not exist`,
+      `surfaces.web.records → identity: ${join(repo, 'site/IDENTITY.md')} does not exist`,
+      `surfaces.app.records → calibration: ${join(repo, 'app/calibration')} does not exist`,
     ]);
+  });
+
+  test('a recorded path that is gone is an error: the file is stale', async () => {
+    const repo = makeRepo({ fixture: true });
+    rmSync(join(repo, 'docs/design/site-calibration'), { recursive: true });
+    rmSync(join(repo, 'app'), { recursive: true });
+    const r = await checkSettings({ cwd: repo });
+    expect(r.errors).toEqual(
+      expect.arrayContaining([
+        `surfaces.web.recordPaths.calibration: ${join(repo, 'docs/design/site-calibration')} does not exist`,
+        `surfaces.app.root: ${join(repo, 'app')} does not exist`,
+        `surfaces.app.records: ${join(repo, 'app')} does not exist`,
+      ]),
+    );
   });
 
   test('a file where a directory belongs is an error', async () => {
     const repo = repoWith((p) => {
-      p.surfaces.web.pagesDir = 'site/PRODUCT.md';
+      p.surfaces.web.recordPaths.calibration = 'site/PRODUCT.md';
     });
-    const r = await checkProfile({ cwd: repo });
-    expect(r.errors).toEqual([`surfaces.web.pagesDir: ${join(repo, 'site/PRODUCT.md')} is a file, expected a directory`]);
+    const r = await checkSettings({ cwd: repo });
+    expect(r.errors).toEqual([`surfaces.web.recordPaths.calibration: ${join(repo, 'site/PRODUCT.md')} is a file, expected a directory`]);
   });
 
-  test('schema errors are reported without checking files', async () => {
+  test('schema errors and a version-1 file are reported without checking paths', async () => {
     const repo = repoWith((p) => {
-      p.surfaces.web.canvasHex = 'white';
+      p.surfaces.web.kind = 'marketing-site';
     });
-    const r = await checkProfile({ cwd: repo });
-    expect(r.errors).toEqual(['surfaces.web.canvasHex: "white" does not match ^#[0-9a-fA-F]{6}$']);
+    const r = await checkSettings({ cwd: repo });
+    expect(r.errors).toEqual(['surfaces.web.kind: must be one of "site", "ui", got "marketing-site"']);
+    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ language: 'en' }));
+    expect((await checkSettings({ cwd: repo })).errors).toEqual([expect.stringMatching(/^version: is a version-1 settings file .*run `design-harness setup`/)]);
   });
 
-  test('a missing profile throws naming the file', async () => {
+  test('a missing settings file throws naming the file', async () => {
     const repo = makeRepo();
-    await expect(checkProfile({ cwd: repo })).rejects.toThrow(join(repo, 'design-harness.json'));
+    await expect(checkSettings({ cwd: repo })).rejects.toThrow(join(repo, 'design-harness.json'));
   });
 
-  test('the profile is read from the worktree, not the main tree', async () => {
+  test('the file is read from the worktree, not the main tree', async () => {
     const repo = makeRepo({ fixture: true });
-    const wt = addWorktree(repo, 'no-identity');
-    rmSync(join(wt, 'site/IDENTITY.md'));
-    expect((await checkProfile({ cwd: repo })).errors).toEqual([]);
-    expect((await checkProfile({ cwd: wt })).errors).toEqual([`surfaces.web.records.identity: ${join(wt, 'site/IDENTITY.md')} does not exist`]);
+    const wt = addWorktree(repo, 'no-product');
+    rmSync(join(wt, 'site/PRODUCT.md'));
+    expect((await checkSettings({ cwd: repo })).errors).toEqual([]);
+    expect((await checkSettings({ cwd: wt })).errors).toEqual([`surfaces.web.records → product: ${join(wt, 'site/PRODUCT.md')} does not exist`]);
+  });
+});
+
+describe('settingsStatus', () => {
+  test('none, old, invalid, stale and ok', async () => {
+    const repo = makeRepo();
+    expect(await settingsStatus({ cwd: repo })).toMatchObject({ state: 'none' });
+    writeFileSync(join(repo, 'design-harness.json'), '{"language":"en"}');
+    expect(await settingsStatus({ cwd: repo })).toMatchObject({ state: 'old', detail: expect.stringMatching(/version-1 settings file/) });
+    writeFileSync(join(repo, 'design-harness.json'), '{"version":2,"surfaces":{}}');
+    expect(await settingsStatus({ cwd: repo })).toMatchObject({ state: 'invalid', detail: expect.stringMatching(/surfaces: needs at least 1 entry/) });
+    writeFileSync(join(repo, 'design-harness.json'), 'nope');
+    expect(await settingsStatus({ cwd: repo })).toMatchObject({ state: 'invalid' });
+    const fx = makeRepo({ fixture: true });
+    expect(await settingsStatus({ cwd: fx })).toMatchObject({ state: 'ok', detail: expect.stringMatching(/version 2, web \(site\), app \(ui\)$/) });
+    mkdirSync(join(fx, 'elsewhere'));
+    rmSync(join(fx, 'docs/product-facts.md'));
+    expect(await settingsStatus({ cwd: fx })).toMatchObject({ state: 'stale', detail: expect.stringMatching(/recordPaths\.facts: .* does not exist \(and 1 more\)/) });
   });
 });

@@ -3,11 +3,11 @@
  * it: the framework's dev strip, the viewports, the canvas colour, the walks
  * module and the login provider.
  *
- * A tool takes `--surface <name>`; without it the profile's first surface is
+ * A tool takes `--surface <name>`; without it the settings file's first surface is
  * used. Outside a project — no git repository, or no design-harness.json at its
  * root — a tool still runs on its own built-in defaults (a folder of mocks needs
- * no profile); `--surface` then is an error. A profile that is present but
- * invalid is always an error, naming every bad key.
+ * no settings); `--surface` then is an error. A settings file that is present but
+ * version 1 or invalid is always an error, naming every bad key.
  */
 import { existsSync } from 'node:fs';
 
@@ -35,7 +35,7 @@ export function takeSurfaceOption(argv) {
       rest.push(a);
       continue;
     }
-    if (value === undefined || value === '' || value.startsWith('--')) throw new UsageError('--surface needs the name of a surface of the profile');
+    if (value === undefined || value === '' || value.startsWith('--')) throw new UsageError('--surface needs the name of a surface of the settings file');
     if (surface !== undefined) throw new UsageError('--surface is given twice');
     surface = value;
   }
@@ -43,8 +43,8 @@ export function takeSurfaceOption(argv) {
 }
 
 /**
- * The project's profile resolved for one surface, or null when the working
- * directory has no profile. Returns `{ name, surface, config }`.
+ * The project's settings resolved for one surface, or null when the working
+ * directory has no settings file. Returns `{ name, surface, config }`.
  */
 export async function resolveSurface({ cwd = process.cwd(), surface, pluginRoot = PLUGIN_ROOT } = {}) {
   let ctx = null;
@@ -53,10 +53,10 @@ export async function resolveSurface({ cwd = process.cwd(), surface, pluginRoot 
   } catch {
     ctx = null;
   }
-  if (!ctx || !existsSync(ctx.profilePath)) {
+  if (!ctx || !existsSync(ctx.settingsPath)) {
     if (surface !== undefined) {
-      const where = ctx ? `${ctx.profilePath} does not exist` : `${cwd} is not inside a git repository`;
-      throw new HarnessError(`--surface ${surface}: no profile to read it from (${where})`);
+      const where = ctx ? `${ctx.settingsPath} does not exist; run \`design-harness setup\`` : `${cwd} is not inside a git repository`;
+      throw new HarnessError(`--surface ${surface}: no settings file to read it from (${where})`);
     }
     return null;
   }
@@ -64,7 +64,7 @@ export async function resolveSurface({ cwd = process.cwd(), surface, pluginRoot 
   const names = Object.keys(all.surfaces);
   const name = surface ?? names[0];
   if (!(name in all.surfaces)) {
-    throw new HarnessError(`surfaces.${name}: no such surface in ${all.profilePath} (it has: ${names.join(', ')})`);
+    throw new HarnessError(`surfaces.${name}: no such surface in ${all.settingsPath} (it has: ${names.join(', ')})`);
   }
   return { name, surface: all.surfaces[name], config: all };
 }
@@ -87,7 +87,7 @@ export function canvasHex(found, fallback) {
 /**
  * Runs a tool's `main` and exits with the code it returns. A HarnessError is
  * printed as `<tool>: <message>` (and its detail lines) and exits 1 (a usage
- * error, an invalid profile) or its own code; anything else exits 2.
+ * error, an unusable settings file) or its own code; anything else exits 2.
  */
 export function runMain(tool, main) {
   Promise.resolve()
@@ -99,7 +99,7 @@ export function runMain(tool, main) {
       if (err instanceof HarnessError) {
         console.error(`${tool}: ${err.message}`);
         for (const d of err.details) console.error(`  ${d}`);
-        // A tool's own convention: 1 for bad arguments or an unusable profile.
+        // A tool's own convention: 1 for bad arguments or an unusable settings file.
         process.exit(err instanceof UsageError ? 1 : err.exitCode);
       }
       console.error(`${tool}: ${err && err.message ? err.message : err}`);

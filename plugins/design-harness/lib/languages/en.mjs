@@ -29,4 +29,11 @@ export default {
   glyphSubset: 'latin',
   /** Letters beyond ASCII a face must carry (none for English). */
   requiredGlyphs: '',
+  /**
+   * Route names that mean the sign-in page, for `design-harness setup`'s `signIn`
+   * (compared without case, accents, hyphens or underscores).
+   */
+  signInWords: ['login', 'log-in', 'signin', 'sign-in', 'logon'],
+  /** Frequent words of the language, by which `setup` tells the language of a surface's records. */
+  commonWords: ['the', 'and', 'of', 'to', 'is', 'for', 'with', 'that', 'what', 'who', 'it', 'are'],
 };

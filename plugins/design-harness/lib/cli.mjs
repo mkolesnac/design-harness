@@ -2,6 +2,8 @@
  * The dispatcher behind bin/design-harness. `route` decides what an argv asks
  * for; `main` does it and returns the exit code.
  *
+ *   design-harness setup [--surface <name>] [--yes] [--dry-run] [--json] [--set …] [--drop …]
+ *   design-harness setup --help         its usage (lib/setup.mjs's header comment)
  *   design-harness config show [--surface <name>] [--json] [--port <n>|auto]
  *   design-harness config check
  *   design-harness docs path <name> | docs list
@@ -10,7 +12,7 @@
  *   design-harness <tool> --help        the tool's header comment (not impeccable)
  *   design-harness help
  *
- * Exit codes: 0 done · 1 the command failed (an incomplete profile, a missing
+ * Exit codes: 0 done · 1 the command failed (a missing, version-1 or invalid settings file, a missing
  * file, a failed check) · 2 used wrongly · 127 the tool is not in this copy of
  * the plugin · otherwise the tool's own exit code.
  */
@@ -19,23 +21,25 @@ import { existsSync, readFileSync } from 'node:fs';
 import { constants } from 'node:os';
 import { join } from 'node:path';
 
-import { checkProfile, flatten, loadConfig } from './config.mjs';
+import { checkSettings, flatten, loadConfig, settingsStatus } from './config.mjs';
 import { docPath, listDocs } from './docs.mjs';
 import { formatDoctor, runDoctor } from './doctor.mjs';
 import { HarnessError, UsageError } from './errors.mjs';
-import { PROFILE_FILE, projectRoot } from './projectRoot.mjs';
+import { runSetup, terminalAsk } from './setup.mjs';
 import { TOOLS } from './tools.mjs';
 
-export const BUILTINS = ['config', 'docs', 'doctor', 'help'];
+export const BUILTINS = ['setup', 'config', 'docs', 'doctor', 'help'];
 
 export function usage(pluginRoot, tools = TOOLS) {
   const width = Math.max(10, ...tools.map((t) => t.name.length));
   return [
     'usage: design-harness <command> [args]',
     '',
+    '  setup [--surface <name>] [--yes] [--dry-run] [--json] [--set <s>.<key>=<v>] [--drop <s>]',
+    '                       detect the surfaces, ask the owner, write design-harness.json (setup --help)',
     '  config show [--surface <name>] [--json] [--port <n>|auto]',
-    '                       the resolved profile (presets merged, paths absolute)',
-    '  config check         validate design-harness.json and every file it references',
+    '                       the resolved settings (records, defaults and presets merged, paths absolute)',
+    '  config check         validate design-harness.json and every path it records',
     '  docs path <name>     the absolute path of a plugin doc (engine/steps, site/core, …)',
     '  docs list            every plugin doc name',
     '  doctor               check the prerequisites and say what is degraded without each',
@@ -113,14 +117,14 @@ async function configCommand(args, io) {
   }
   if (sub === 'check') {
     if (rest.length) throw new UsageError(`config check takes no arguments (got ${rest.join(' ')})`);
-    const { profilePath, errors, warnings, checked } = await checkProfile({ cwd: io.cwd, pluginRoot: io.pluginRoot });
+    const { settingsPath, errors, warnings, checked } = await checkSettings({ cwd: io.cwd, pluginRoot: io.pluginRoot });
     for (const w of warnings) io.out(`warning: ${w}`);
     for (const e of errors) io.out(`error: ${e}`);
     if (errors.length) {
-      io.out(`config check: ${profilePath}: ${errors.length} error(s), ${warnings.length} warning(s)`);
+      io.out(`config check: ${settingsPath}: ${errors.length} error(s), ${warnings.length} warning(s); run \`design-harness setup\` to rewrite it`);
       return 1;
     }
-    io.out(`config check: ${profilePath} is valid; ${checked} referenced path(s) checked, ${warnings.length} warning(s)`);
+    io.out(`config check: ${settingsPath} is valid; ${checked} referenced path(s) checked, ${warnings.length} warning(s)`);
     return 0;
   }
   throw new UsageError(`config: unknown subcommand "${sub ?? ''}" (show, check)`);
@@ -145,13 +149,9 @@ function docsCommand(args, io) {
 
 async function doctorCommand(args, io) {
   if (args.length) throw new UsageError('doctor takes no arguments');
-  let profilePath = null;
-  try {
-    profilePath = join(projectRoot(io.cwd), PROFILE_FILE);
-  } catch {
-    // outside a git repository: no profile line
-  }
-  const checks = await runDoctor({ pluginRoot: io.pluginRoot, env: io.env, profilePath });
+  // Outside a git repository there is no settings line.
+  const settings = await settingsStatus({ cwd: io.cwd, pluginRoot: io.pluginRoot });
+  const checks = await runDoctor({ pluginRoot: io.pluginRoot, env: io.env, settings });
   const { lines, exitCode } = formatDoctor(checks);
   io.out(lines.join('\n'));
   return exitCode;
@@ -221,6 +221,7 @@ export async function main(argv, io) {
       return 0;
     }
     if (r.kind === 'tool') return await runTool(r.tool, r.args, { pluginRoot: ctx.pluginRoot, cwd: ctx.cwd, env: ctx.env, stdio: ctx.stdio });
+    if (r.command === 'setup') return await runSetup(r.args, { ...ctx, ask: 'ask' in ctx ? ctx.ask : terminalAsk() });
     if (r.command === 'config') return await configCommand(r.args, ctx);
     if (r.command === 'docs') return docsCommand(r.args, ctx);
     if (r.command === 'doctor') return await doctorCommand(r.args, ctx);

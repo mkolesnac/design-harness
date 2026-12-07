@@ -60,6 +60,7 @@ describe('route', () => {
     expect(route(['config', 'show', '--json'], tools)).toEqual({ kind: 'builtin', command: 'config', args: ['show', '--json'] });
     expect(route(['docs', 'list'], tools)).toEqual({ kind: 'builtin', command: 'docs', args: ['list'] });
     expect(route(['doctor'], tools)).toEqual({ kind: 'builtin', command: 'doctor', args: [] });
+    expect(route(['setup', '--yes'], tools)).toEqual({ kind: 'builtin', command: 'setup', args: ['--yes'] });
   });
 
   test('a tool row routes with every argument after its name, untouched', () => {
@@ -187,7 +188,7 @@ describe('main', () => {
     const json = await run(['config', 'show', '--surface', 'web', '--json', '--port', '4000'], { cwd: repo });
     expect(json.code).toBe(0);
     const config = JSON.parse(json.out);
-    expect(config.surfaces.web.devServer.url).toBe('http://localhost:4000');
+    expect(config.surfaces.web.url).toBe('http://localhost:4000');
     const text = await run(['config', 'show', '--surface=web'], { cwd: repo });
     expect(text.out.split('\n')).toContain(`surfaces.web.records.product: ${join(repo, 'site/PRODUCT.md')}`);
   });
@@ -195,10 +196,18 @@ describe('main', () => {
   test('config check reports and exits 1 on an error', async () => {
     const repo = makeRepo({ fixture: true });
     expect((await run(['config', 'check'], { cwd: repo })).code).toBe(0);
-    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ language: 'en' }));
+    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ version: 2, surfaces: { web: { kind: 'site' } } }));
     const bad = await run(['config', 'check'], { cwd: repo });
     expect(bad.code).toBe(1);
-    expect(bad.out).toContain('error: market: required key missing');
+    expect(bad.out).toContain('error: surfaces.web.root: required key missing');
+    expect(bad.out).toMatch(/run `design-harness setup` to rewrite it$/);
+    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ language: 'en' }));
+    const old = await run(['config', 'check'], { cwd: repo });
+    expect(old.code).toBe(1);
+    expect(old.out).toMatch(/error: version: is a version-1 settings file .*run `design-harness setup` to replace it/);
+    const show = await run(['config', 'show'], { cwd: repo });
+    expect(show.code).toBe(1);
+    expect(show.err).toMatch(/^design-harness: .*design-harness\.json is a version-1 settings file .*run `design-harness setup` to replace it$/);
   });
 
   test('parseShowArgs', () => {
@@ -224,11 +233,12 @@ describe('bin/design-harness', () => {
     expect(readFileSync(BIN, 'utf8')).not.toMatch(/process\.env\.CLAUDE_PLUGIN_ROOT/);
   });
 
-  test('config check without a profile exits 1 naming the missing file', () => {
+  test('config check without a settings file exits 1 naming the missing file and setup', () => {
     const repo = makeRepo();
     const r = runBin(['config', 'check'], { cwd: repo });
     expect(r.code).toBe(1);
-    expect(r.err).toContain(`no profile: ${join(repo, 'design-harness.json')} does not exist`);
+    expect(r.err).toContain(`no settings file: ${join(repo, 'design-harness.json')} does not exist`);
+    expect(r.err).toContain('run `design-harness setup` to write it');
   });
 
   test.runIf(!existsSync(join(PLUGIN_ROOT, 'skills/impeccable/scripts/impeccable')))('impeccable says the skill is not vendored yet (until it is)', () => {

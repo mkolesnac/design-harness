@@ -5,9 +5,14 @@
  *   ok        present and working
  *   degraded  absent; runs still work, with the loss named on the line
  *   missing   absent; the tools or steps named on the line cannot run (exit 1)
- *   info      not a prerequisite: the profile of the current project, and `jq`,
- *             which nothing in the plugin needs any more (its hooks are Node and
- *             python3) and which is shown only for scripts of a project's own
+ *   info      not a prerequisite: `jq`, which nothing in the plugin needs any more
+ *             (its hooks are Node and python3) and which is shown only for scripts
+ *             of a project's own
+ *
+ * Inside a project, a last line reports its settings file (design-harness.json):
+ * ok when it is version 2 and every path it records is there; degraded when it is
+ * missing, version 1, invalid or stale (a recorded path gone) — `design-harness
+ * setup` writes it, and a skill's step 0 runs setup when it finds it so.
  *
  * Every probe goes through `probe` so the checks can be tested without the
  * machine's own tools. No key value is ever printed.
@@ -83,7 +88,7 @@ export async function runDoctor({
   home = homedir(),
   nodeVersion = process.versions.node,
   probe = defaultProbe,
-  profilePath = null,
+  settings = null,
 }) {
   const checks = [];
   const add = (name, status, detail, without) => checks.push({ name, status, detail, ...(without ? { without } : {}) });
@@ -108,7 +113,7 @@ export async function runDoctor({
     return path;
   };
 
-  onPath('git', { status: 'missing', without: 'no project root, main tree or worktree state; every command that reads the profile fails', versionArgs: ['--version'] });
+  onPath('git', { status: 'missing', without: 'no project root, main tree or worktree state; every command that reads the settings fails', versionArgs: ['--version'] });
   onPath('playwright-cli', {
     status: 'missing',
     without: 'no browser captures or measurements (mock-shots, app-shots, measure, page-mock, page-set, detect-overlay, site-walks, craft-bar, pw-walk)',
@@ -184,8 +189,13 @@ export async function runDoctor({
   if (fal) add('fal key', 'ok', fal);
   else add('fal key', 'degraded', `neither FAL_KEY nor ${falFile}`, 'no `design-harness image` (generate, adopt, train, animate): what it would make falls back as docs/site/core.md → „Build paths" → „Without image generation" says');
 
-  if (profilePath) {
-    add('profile', 'info', probe.exists(profilePath) ? `${profilePath} (validate it with \`design-harness config check\`)` : `no ${profilePath} (run /design-harness:site-init)`);
+  if (settings) {
+    const fix = 'no surface is known to a run until it is written: run `design-harness setup` (a skill\'s step 0 runs it too)';
+    if (settings.state === 'ok') add('settings', 'ok', settings.detail);
+    else if (settings.state === 'none') add('settings', 'degraded', `${settings.detail}: the project has no settings file yet`, fix);
+    else if (settings.state === 'old') add('settings', 'degraded', `${settings.detail}`, fix);
+    else if (settings.state === 'stale') add('settings', 'degraded', `stale — ${settings.detail}`, fix);
+    else add('settings', 'degraded', `invalid — ${settings.detail}`, fix);
   }
   return checks;
 }

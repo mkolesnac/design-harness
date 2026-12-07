@@ -26,6 +26,15 @@ describe('language presets', () => {
     expect(cs.diacritics).toContain('ů');
     expect(en.requiredGlyphs).toBe('');
   });
+
+  test('every preset names its sign-in route words and its common words', () => {
+    for (const p of [cs, en]) {
+      expect(p.signInWords.length, p.code).toBeGreaterThan(0);
+      expect(p.commonWords.length, p.code).toBeGreaterThanOrEqual(10);
+    }
+    expect(en.signInWords).toContain('sign-in');
+    expect(cs.signInWords).toContain('přihlášení');
+  });
 });
 
 describe('Czech in the copy evaluator', () => {

@@ -4,7 +4,7 @@
 
 ## In one paragraph
 
-Wordbill counts the words of a translator's source files, applies each client's per-word rate and minimum fee, and sends a dated invoice with the count attached.
+Wordbill is invoicing for freelance translators: it counts the words of each source file, applies the client's per-word rate and minimum fee, and sends a dated invoice with the word count attached, so a translator bills a job in a minute instead of an evening.
 
 ## Plans and price
 
