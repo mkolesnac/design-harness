@@ -1,131 +1,119 @@
 #!/usr/bin/env node
 /**
- * site-walks — walk a site's interactive parts like a wizard and capture every
- * screen: a question flow from its first screen to its result (once per answer
- * profile), a form to the point of sending, a header's menus open — whatever the
- * walk definitions it is given declare.
+ * site-walks — the plugin's walker: on each page of a run's sample it finds the
+ * interactive parts itself and walks them, shooting every screen. No project
+ * definitions: it finds every `<form>`, every step-by-step flow (a container
+ * whose buttons advance a sequence of screens without leaving the page — told by
+ * pressing its primary button and seeing the container's content change), the
+ * header's menus and the page's other disclosure widgets.
  *
  * Usage:
  *   design-harness site-walks --base http://localhost:4321 --out <scratch>/walks \
- *        --definitions FILE [--viewports 1366x768,390x844] [--walks estimate,nav] \
- *        [--profiles solo,agency] [--session NAME] [--no-send] [--surface NAME] [--list]
+ *        [--pages /,/estimate/] [--viewports 1366x768,390x844] [--surface NAME] \
+ *        [--signed-out] [--session NAME]
  *
- * The walks are declared, as data, by the module `--definitions FILE` names:
- * which pages, which steps (by selector or accessible name), which answer
- * profiles, where to capture, and which states cannot be reached locally (named
- * „unjudged" in the manifest). `siteWalksLib.mjs` documents the module's shape.
- * No setting names a walks module: without `--definitions` there is nothing to
- * walk, the interactive parts are captured at rest and named unwalked, and the
- * command says so and exits 1.
+ * `--pages` names the run's sample (default `/`, the surface's index page). At
+ * each viewport (default the surface's `viewports.default`, outside a project
+ * 1366x768 and 390x844), each form and each flow is walked twice from a fresh
+ * load — once taking the first option at every choice, once the last (once only
+ * when it offers no choice of two or more options) — screen by screen: at rest,
+ * filled (text fields get plausible values from the surface language's preset: a
+ * name, an e-mail at example.com, a short sentence, …), its folds open, then the
+ * way forward pressed. It never presses a control that would send data off the
+ * page — the submit of a form with an `action` or a `method`, or a button whose
+ * label has one of the preset's send words (English ones too, always): the walk
+ * stops there and names it „sent state not walked". A press that leaves the page
+ * is undone (back), and the part named a link, not a flow. Header menus and
+ * disclosure widgets are opened and shot. The dev chrome of the surface's
+ * framework preset is hidden after every load. A `ui` surface is walked with its
+ * saved sign-in (`design-harness login <surface>`); `--signed-out` walks it as an
+ * anonymous visitor.
  *
- * Defaults from the settings (`--surface`, else the first `site` surface): the
- * viewports are `surfaces.<s>.viewports.default`,
- * and the dev chrome of the surface's framework preset is hidden after every
- * load. `--walks` picks walks by name (default: all, in the module's order);
- * `--profiles` picks answer profiles (default: the module's defaultProfiles);
- * `--no-send` skips every `sends` block (a form stops at „filled"); `--list`
- * prints the module's walks and profiles and exits.
+ * Output: one line per file — absolute path · what it shows — then the manifest:
+ * a line per part and walk, `walked · <page> · <part> · <first|last> options · N
+ * screens · at <widths>`, `opened · …` for a menu or a disclosure, and
+ * `not walked · <page> · <part> · <reason> · at <widths>` for every part or rest
+ * of a walk not walked („sent state not walked", „no screen change after the
+ * primary button", „the primary button leaves the page: a link, not a flow",
+ * „hidden at this width", „the walk stopped (<error>)", …).
  *
- * Output: one line per file — absolute path · what it shows — then the
- * manifest lines (result links, skipped steps, unjudged states). Exit codes: 0
- * every capture written · 1 bad arguments, an invalid settings file or walks module ·
- * 2 the walk or the browser failed (the error is printed, with the files
- * written before it).
+ * Exit codes: 0 every page read and every capture written (parts not walked are
+ * named, not failures) · 1 bad arguments or an invalid settings file · 2 the
+ * browser failed, a page could not be read or a capture is missing (printed, with
+ * the files written before it) · 3 the surface needs a sign-in it does not have
+ * (none saved for this tree, or expired).
  *
- * The pure halves (arguments, the module's check, file names, the engine, the
- * Playwright code, reading the result back) are in `siteWalksLib.mjs`, tested
- * by `site-walks.test.mjs`.
+ * The pure halves (arguments, the deciders, file names, the manifest, the engine
+ * and the code that runs in the page) are in `siteWalksLib.mjs`, tested by
+ * `site-walks.test.mjs`.
  */
-import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 
+import { loadPreset, presetNames } from '../../lib/config.mjs';
 import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
 import { pwSync as pw } from '../../lib/browser/playwright.mjs';
+import { checkSignedIn, loadSignIn, savedSignIn, takeSignedOutOption, wrapForSignIn } from '../../lib/browser/signIn.mjs';
 import { defaultViewports, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
-import { HarnessError } from '../../lib/errors.mjs';
-import { buildWalkCode, checkDefinitions, DEFAULT_VIEWPORTS, parseArgs, parseWalkError, parseWalkResult, selectRun } from './siteWalksLib.mjs';
+import { buildWalkCode, DEFAULT_VIEWPORTS, manifestLines, parseArgs, parseWalkError, parseWalkResult, walkerWords } from './siteWalksLib.mjs';
 
-const USAGE =
-  'usage: design-harness site-walks --base http://localhost:PORT --out DIR --definitions FILE [--viewports 1366x768,390x844] [--walks a,b] [--profiles a,b] [--session NAME] [--no-send] [--surface NAME] [--list]';
-
-/** The walk definitions: the module --definitions names. */
-function definitionsFile(opts) {
-  if (opts.definitions) return resolve(opts.definitions);
-  throw new HarnessError(
-    'no walks to run: pass --definitions <module>. Without walk definitions the interactive parts are captured at rest (mock-shots) and named unwalked',
-  );
-}
-
-async function loadDefinitions(file) {
-  if (!existsSync(file)) throw new HarnessError(`the walks module ${file} does not exist`);
-  let mod;
-  try {
-    mod = await import(pathToFileURL(file).href);
-  } catch (err) {
-    throw new HarnessError(`the walks module ${file} could not be loaded: ${err.message}`);
-  }
-  const checked = checkDefinitions(mod);
-  if (checked.errors) throw new HarnessError(`the walks module ${file} is not valid:`, { details: checked.errors });
-  for (const w of checked.warnings) console.error(`site-walks: warning: ${w}`);
-  return checked.def;
-}
+const USAGE = `usage: design-harness site-walks --base http://localhost:PORT --out DIR [--pages /,/a/] [--viewports 1366x768,390x844]
+       [--surface NAME] [--signed-out] [--session NAME]
+  Finds each page's forms, step-by-step flows, header menus and disclosures and walks them: every
+  form and flow twice (first option at every choice, then last), each screen shot at each viewport;
+  never presses a control that would send (named „sent state not walked").`;
 
 async function main() {
-  const { surface, rest } = takeSurfaceOption(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  if (argv.includes('--help') || argv.includes('-h')) {
+    console.log(USAGE);
+    return 0;
+  }
+  const { surface, rest: afterSurface } = takeSurfaceOption(argv);
+  const { signedOut, rest } = takeSignedOutOption(afterSurface);
   const found = await resolveSurface({ surface });
   const opts = parseArgs(rest, { viewports: defaultViewports(found, DEFAULT_VIEWPORTS) });
   if (opts.error) {
     console.error(`site-walks: ${opts.error}\n${USAGE}`);
     return 1;
   }
-  const file = definitionsFile(opts);
-  const def = await loadDefinitions(file);
-  if (opts.list) {
-    console.log(`walks (${file}):`);
-    for (const w of def.walks) console.log(`  ${w.name}${w.perProfile ? ' (once per profile)' : ''}`);
-    const names = Object.keys(def.profiles);
-    console.log(names.length ? 'profiles:' : 'profiles: none');
-    for (const n of names) console.log(`  ${n}${def.defaultProfiles.includes(n) ? ' (default)' : ''} — ${def.profiles[n].label}`);
-    return 0;
-  }
-  const chosen = selectRun(def, { walks: opts.walks, profiles: opts.profiles });
-  if (chosen.error) {
-    console.error(`site-walks: ${chosen.error}`);
-    return 1;
-  }
+  const all = await Promise.all(presetNames('languages').map((n) => loadPreset('languages', n)));
+  const words = walkerWords(found?.surface.languagePreset ?? null, all);
   const { hideCss } = devStripForSurface(found?.surface);
+  // Before anything opens: a ui surface with no saved sign-in stops here.
+  const signIn = savedSignIn(found, { base: opts.base, signedOut });
   const outDir = resolve(opts.out);
   mkdirSync(outDir, { recursive: true });
   const codeFile = join(outDir, `_site-walks-${process.pid}.js`);
   writeFileSync(
     codeFile,
-    buildWalkCode({ base: opts.base, outDir, viewports: opts.viewports, walks: chosen.walks, runs: chosen.runs, send: opts.send, hideCss, fullSuffix: def.fullSuffix }),
+    wrapForSignIn(signIn, buildWalkCode({ base: opts.base, outDir, pages: opts.pages, viewports: opts.viewports, words, hideCss }), opts.pages.map((p) => opts.base + p)),
   );
 
   let failed = false;
-  let files = [];
-  let notes = [];
-  const opened = pw(opts.session, ['open', 'about:blank']);
-  if (opened.status !== 0) {
-    console.error(opened.stdout, opened.stderr);
-    console.error('site-walks: playwright-cli open failed');
-    return 2;
-  }
+  let result = null;
   try {
+    const opened = pw(opts.session, ['open', 'about:blank']);
+    if (opened.status !== 0) {
+      console.error(opened.stdout, opened.stderr);
+      console.error('site-walks: playwright-cli open failed');
+      return 2;
+    }
+    await loadSignIn(pw, opts.session, signIn);
     const run = pw(opts.session, ['run-code', `--filename=${codeFile}`]);
-    const result = parseWalkResult(run.stdout);
-    if (run.status !== 0 || !result || result.error) {
+    result = parseWalkResult(run.stdout);
+    checkSignedIn(signIn, run.stdout, [codeFile, ...(result?.files ?? []).map((f) => f.file)]);
+    if (run.status !== 0 || !result) {
       failed = true;
-      const why = result?.error ?? parseWalkError(run.stdout) ?? (run.stderr.trim() || 'no result');
+      const why = parseWalkError(run.stdout) ?? (run.stderr.trim() || 'no result');
       console.error(`site-walks: the walk stopped — ${why}`);
     }
-    files = result?.files ?? [];
-    notes = result?.notes ?? [];
   } finally {
+    signIn?.cleanup();
     pw(opts.session, ['close']);
+    rmSync(codeFile, { force: true });
   }
-  for (const f of files) {
+  for (const f of result?.files ?? []) {
     try {
       statSync(f.file);
       console.log(`${f.file} · ${f.what}`);
@@ -134,7 +122,11 @@ async function main() {
       failed = true;
     }
   }
-  for (const n of notes) console.log(n);
+  for (const line of manifestLines(result?.events ?? [])) console.log(line);
+  for (const e of result?.errors ?? []) {
+    console.error(`site-walks: ${e}`);
+    failed = true;
+  }
   return failed ? 2 : 0;
 }
 

@@ -105,7 +105,7 @@ export const TOOLS = [
     name: 'site-walks',
     run: 'node',
     path: 'tools/site-walks/site-walks.mjs',
-    summary: "walk the site's interactive parts as given walk definitions declare, capturing every screen",
+    summary: "find and walk each page's forms, step-by-step flows, header menus and disclosures, shooting every screen; never sends",
   },
   {
     name: 'pw-walk',

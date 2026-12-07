@@ -68,11 +68,12 @@ Joins step 2 of every whole-site run, on both routes.
   look and the words; which pages the site has is judged from every page, by the
   structure pass (below).
 - **An interactive surface in the sample is walked, never captured at rest**: each part
-  the plugin's walker walks — a question flow from its first question through every
-  screen to the result, a form to the point of sending, never sent — each screen at the
-  judging and the phone viewport, in one command: `design-harness site-walks --surface
-  <s> --base <dev server URL> --out <scratchpad>/walks` (a form's sent state:
-  `docs/site/core.md` → 2 → „The interactive parts are sequences"). A cover captured at
+  the plugin's walker finds and walks — a question flow from its first question through
+  every screen to the result, a form to the point of sending, never sent, each twice
+  (the first option at every choice, then the last) — each screen at the judging and
+  the phone viewport, in one command: `design-harness site-walks --surface <s> --base
+  <dev server URL> --out <scratchpad>/walks --pages <the sample's pages>` (a form's
+  sent state: `docs/site/core.md` → 2 → „The interactive parts are sequences"). A cover captured at
   rest is not a judgement of the tool behind it (`PRODUCT.md` → Operating Context). Such
   a page is captured by its walk alone: its walk's first screen stands for its first
   screen in the sample and in the site map (below, „The structure pass" → „The site
@@ -81,7 +82,7 @@ Joins step 2 of every whole-site run, on both routes.
   Assessment A (`docs/site/core.md` → 2b, item 6) are its walk's screens at the judging
   viewport, each the part in one of its states, never a `mock-shots` capture at rest;
   a picture of the app on it shown only in a walked state is captured as that item
-  says. A part the walker does not walk is captured at rest and named unwalked, as
+  says. What the walker could not get through is named not walked, with its reason, as
   `docs/site/core.md` → 2 says. Each walked surface also gets the shared steps'
   page-level Intent methods: its states are checked against fortify's state catalog (the
   shared step 2), and Assessment A runs evaluate's cognitive walkthrough (the shared step

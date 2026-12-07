@@ -289,7 +289,18 @@ surface, else the first surface:
   each line of a heading's text sits), never a hand-written `run-code` script;
 - a region of a capture (one section, the page from the hero down to a given section):
   `design-harness crop` from the box `measure` gives, never a hand-written sharp
-  script.
+  script;
+- a page's interactive parts — its forms, its step-by-step flows, the header's menus,
+  its disclosure widgets: `design-harness site-walks --surface <s> --pages <the
+  pages>`, the plugin's walker, never a hand-written loop. It finds the parts itself,
+  walks each form and flow twice from its first screen — the first option at every
+  choice, then the last — filling its fields with plausible values, shooting every
+  screen at the viewports, and opens the menus and the folds. It never presses a
+  control that would send data off the page. It prints one line per file, then a
+  manifest: what it walked, and every part or rest of a walk it could not get
+  through, with why („sent state not walked", „no screen change after the primary
+  button", „the primary button leaves the page: a link, not a flow", „hidden at this
+  width").
 
 **Signing in.** A `ui` surface whose `surfaces.<s>.signIn` names its sign-in page is
 captured signed in: every tool above run with `--surface <s>` against its server loads
@@ -341,8 +352,12 @@ The rules:
   Each one the surface can reach is on the list; offline and network states are not
   captured.
 - **A sequence** (a wizard, a form or a check walked screen by screen) **is not a
-  state.** Walk it from the first screen past the last answer, capturing every step,
-  every branch an answer opens and the completion screen.
+  state.** It is walked by the walker (above) from the first screen past the last
+  answer, every screen captured, the completion screen too. What the walker could not
+  get through is named not walked in the capture list, with its reason, never guessed
+  at: a form's sent state (it never sends), a flow whose primary button changes
+  nothing, a press that leaves the page, a branch neither the first nor the last option
+  opens. Such a state is reached with `app-shots` steps only where no step sends.
 - **A collapsed block is not judged until it is open** — expand it in the capture, or
   name it unjudged.
 - **Read at most four screenshots per response**; a result reading
@@ -686,9 +701,9 @@ without seeing any screenshot:
   - captures and measurements go through the dispatcher's tools, each that takes it
     with `--surface <s>` (step 2) (`design-harness mock-shots --surface <s>` with
     `--css` to hide or override elements, `design-harness measure --surface <s>
-    --overflow`, `design-harness site-walks --surface <s>` for open menus and other
-    interactive parts — a part it does not walk is captured at rest and named
-    unwalked — `design-harness crop`), never a `run-code` script;
+    --overflow`, `design-harness site-walks --surface <s>` for open menus and the other
+    interactive parts — what it could not get through is named not walked, with its
+    reason — `design-harness crop`), never a `run-code` script;
   - run `design-harness impeccable detect --json` over the changed markup and fix what
     is real;
   - commit the build on the run's branch (one sentence in the project's style; nothing

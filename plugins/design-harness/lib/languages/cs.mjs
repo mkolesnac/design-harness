@@ -55,4 +55,43 @@ export default {
   signInWords: ['přihlášení', 'přihlásit', 'přihlásit-se', 'prihlaseni'],
   /** Frequent words of the language, by which `setup` tells the language of a surface's records. */
   commonWords: ['je', 'se', 'na', 'že', 'pro', 'který', 'která', 'které', 'jsou', 'není', 'nebo', 'jak', 'také', 'když'],
+  /**
+   * The walker's send words (`design-harness site-walks`): a button whose label has a
+   * word beginning with one of these (case and accents ignored; a phrase matches its
+   * words in order) would send data off the page, and is never pressed. Stems, so
+   * one covers a verb's forms (odeslat, odešlete, odeslání).
+   */
+  sendWords: [
+    'odesl', 'odešl', 'posl', 'pošl', 'zasl', 'zašl', 'přihlás', 'odhlás', 'registr', 'zaregistr',
+    'objedn', 'koup', 'kup', 'zakoup', 'zaplat', 'platb', 'rezerv', 'zarezerv', 'odebír', 'odběr',
+    'požád', 'popt', 'potvrd', 'ulož', 'smaz', 'nahr', 'zveřejn', 'daruj', 'darov', 'pozv', 'kontaktuj',
+    'vytvořit účet',
+  ],
+  /** The walker's back words: a button labelled with one goes back a step and is never taken as the way forward. */
+  backWords: ['zpět', 'zpátky', 'předchozí'],
+  /**
+   * The values the walker types into a form's fields: a name, an e-mail at
+   * example.com, a phone number, a number, a company, a short sentence, and a word
+   * or two for any other text field.
+   */
+  fillValues: {
+    name: 'Jana Nováková',
+    email: 'jana.novakova@example.com',
+    phone: '+420 601 123 456',
+    number: '12',
+    company: 'Příklad s.r.o.',
+    sentence: 'Krátká poznámka, aby byl formulář vidět vyplněný.',
+    text: 'Ukázka',
+  },
+  /**
+   * Words in a field's label or placeholder that say which value it takes, beyond
+   * the English ones the walker knows (name, email, phone, company, message …).
+   */
+  fieldWords: {
+    name: ['jméno', 'příjmení'],
+    email: ['e-mail', 'mail'],
+    phone: ['telefon', 'mobil'],
+    company: ['firma', 'společnost', 'organizace'],
+    sentence: ['zpráva', 'poznámka', 'dotaz', 'popis', 'vzkaz'],
+  },
 };

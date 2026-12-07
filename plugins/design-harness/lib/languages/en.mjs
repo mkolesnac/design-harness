@@ -36,4 +36,36 @@ export default {
   signInWords: ['login', 'log-in', 'signin', 'sign-in', 'logon'],
   /** Frequent words of the language, by which `setup` tells the language of a surface's records. */
   commonWords: ['the', 'and', 'of', 'to', 'is', 'for', 'with', 'that', 'what', 'who', 'it', 'are'],
+  /**
+   * The walker's send words (`design-harness site-walks`): a button whose label has a
+   * word beginning with one of these (case and accents ignored; a phrase matches its
+   * words in order) would send data off the page, and is never pressed.
+   */
+  sendWords: [
+    'send', 'submit', 'subscribe', 'sign up', 'signup', 'sign in', 'log in', 'login', 'sign out', 'log out',
+    'register', 'join', 'request', 'book', 'reserve', 'pay', 'buy', 'order', 'checkout', 'check out',
+    'purchase', 'donate', 'apply', 'confirm', 'post', 'publish', 'upload', 'save', 'delete', 'invite',
+    'contact', 'enrol', 'enroll', 'get a quote',
+  ],
+  /** The walker's back words: a button labelled with one goes back a step and is never taken as the way forward. */
+  backWords: ['back', 'previous', 'prev', 'go back'],
+  /**
+   * The values the walker types into a form's fields: a name, an e-mail at
+   * example.com, a phone number, a number, a company, a short sentence, and a word
+   * or two for any other text field.
+   */
+  fillValues: {
+    name: 'Jane Doe',
+    email: 'jane.doe@example.com',
+    phone: '+1 555 0100',
+    number: '12',
+    company: 'Example Ltd',
+    sentence: 'A short note, to see the form filled in.',
+    text: 'Sample text',
+  },
+  /**
+   * Words in a field's label or placeholder that say which value it takes, beyond
+   * the English ones the walker knows (name, email, phone, company, message …).
+   */
+  fieldWords: { name: [], email: [], phone: [], company: [], sentence: [] },
 };

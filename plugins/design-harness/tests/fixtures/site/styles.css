@@ -24,7 +24,7 @@ a { color: var(--accent); }
    pictures     .picture (a designed piece of the app, drawn in SVG in the page),
                 .estimate-result__preview (the estimate's result, shown only in its walked state)
    panels       .card, .plan (.plan--picked), .estimate, .estimate-result
-   doors        .button (.button--quiet), .signup, .estimate-send */
+   doors        .button (.button--quiet), .signup, .estimate-send, .contact-form */
 
 .site-header { position: sticky; top: 0; z-index: 10; background: rgba(251, 250, 247, 0.94); border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
@@ -94,6 +94,11 @@ a { color: var(--accent); }
 .estimate-send { display: grid; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
 .estimate-send input[type=email] { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
 .estimate-send__status { margin: 0; color: var(--muted); }
+.contact-form { display: grid; gap: 8px; max-width: 520px; }
+.contact-form input, .contact-form select, .contact-form textarea { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.contact-form fieldset { border: 0; padding: 0; margin: 8px 0; display: flex; gap: 18px; }
+.contact-form legend { font-weight: 600; margin-bottom: 6px; }
+.contact-form input[type=radio], .contact-form input[type=checkbox] { padding: 0; }
 
 /* A stand-in for a framework's dev toolbar: the astro preset hides it in a capture and strips it from a static copy. */
 astro-dev-toolbar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 100; display: flex; gap: 14px; padding: 10px 18px; border-radius: 999px; background: #17191c; color: #f0f0f0; font: 13px/1 ui-monospace, monospace; }

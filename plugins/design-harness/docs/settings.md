@@ -176,7 +176,9 @@ the skills `site-look`, `site-improve` and `site-settle`.
   examples file `copy-examples/<language>.md`); `design-harness blind-read` (the line
   telling a reader the language); the non-breaking-space hook and `design-harness
   nbsp-diff` (`nbspRules`); a typeface's glyph check (`docs/site/records.md` → „The
-  code's rules"). A code with no preset fails `config check`, naming the known ones.
+  code's rules"); `design-harness site-walks` (the send words it never presses, the
+  values it fills a form with). A code with no preset fails `config check`, naming the
+  known ones.
 
 ### `surfaces.<s>.checks`
 
@@ -552,7 +554,7 @@ instructions", and the run follows it.
 | `hooks.landing` (merging) | A run that built commits its work on its worktree's branch and ends with the branch name and the preview link; it never merges. |
 | `hooks.factsRefresh`, `hooks.voiceRefresh` | A run only reads the facts and the voice digest and reports staleness (above, the records); `site-facts` and `site-voice` stay commands the owner starts. |
 | `surfaces.<s>.login` | `design-harness login <surface>`: signs in once and saves the browser state per tree. |
-| `surfaces.<s>.walks` | A built-in walker that finds the page's forms and step-by-step flows and walks them, never sending a form. |
+| `surfaces.<s>.walks` | The built-in walker, `design-harness site-walks`, finds each page's forms, step-by-step flows, header menus and disclosures and walks them, never sending a form; what it could not get through is named not walked. |
 | `pictures.appCapture` | Pictures of the product are captured from a `ui` surface with a saved sign-in (a demo account the owner names at that time). |
 | `copy.modes` | `evaluate-copy` takes `--context <text>`, `--rules-file <path>` and `--rules-section <heading>`. |
 | `records.siteRules` | `PRODUCT.md` → „Design-run instructions". |
@@ -566,8 +568,13 @@ instructions", and the run follows it.
   `diacritics` and `transcriptionNote` (the transcription question), `nbspRules` (where
   a plain space must be U+00A0), `abbreviations` (the copy evaluator's sentence
   splitting), `glyphSubset` and `requiredGlyphs` (a typeface's check), `signInWords`
-  (route names setup reads as the sign-in page) and `commonWords` (by which setup tells
-  the records' language).
+  (route names setup reads as the sign-in page), `commonWords` (by which setup tells
+  the records' language), and the walker's words (`design-harness site-walks`):
+  `sendWords` (a button whose label has a word beginning with one is never pressed —
+  it would send), `backWords` (a button that goes back a step, never taken as the way
+  forward), `fillValues` (what it types into a form: a name, an e-mail at
+  `example.com`, a phone, a number, a company, a short sentence, a word or two) and
+  `fieldWords` (label words that say which of those a field takes).
 - **`surfaces.<s>.frameworkPreset`** (`lib/frameworks/<preset>.mjs`, `astro` for an
   Astro surface, `none` for any other): `devToolbarCss` (hidden in every capture),
   `devOnlyStrips` (removed from a served page saved as a static file), `islandTag` (the

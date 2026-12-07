@@ -1,431 +1,575 @@
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
-import { BIN, cleanup, makeRepo, PLUGIN_ROOT } from '../../tests/helpers.mjs';
+import cs from '../../lib/languages/cs.mjs';
+import en from '../../lib/languages/en.mjs';
+import { BIN, cleanup, makeRepo } from '../../tests/helpers.mjs';
 import {
   buildWalkCode,
-  checkDefinitions,
-  DEFAULT_FULL_SUFFIX,
+  chooseAdvance,
+  chooseToggle,
+  classifyScreen,
+  DEFAULT_PAGES,
   DEFAULT_VIEWPORTS,
+  describeShot,
+  ENGINE_HELPERS,
+  fieldValue,
+  isBackControl,
+  isSendControl,
+  manifestLines,
+  matchesWords,
+  MAX_DISCLOSURES,
+  normaliseLabel,
   parseArgs,
   parseWalkError,
   parseWalkResult,
-  selectRun,
-  stepProblems,
-  targetProblems,
-  unjudgedLine,
-  urlNoteLine,
+  planFields,
+  planParts,
+  runSiteWalks,
+  walkerWords,
   walkFileName,
 } from './siteWalksLib.mjs';
 
 afterAll(cleanup);
 
-const FIXTURE_WALKS = join(PLUGIN_ROOT, 'tests', 'fixtures', 'site', 'walks.mjs');
+const WORDS = walkerWords(en, [cs, en]);
 
 describe('parseArgs', () => {
-  test('defaults: the viewports, every walk, the default profiles, sending on', () => {
-    const o = parseArgs(['--base', 'http://localhost:5302/', '--out', '/tmp/w']);
-    expect(o.base).toBe('http://localhost:5302');
+  test("defaults: the index page, the viewports, a session of this process's own", () => {
+    const o = parseArgs(['--base', 'http://localhost:47311/', '--out', '/tmp/w']);
+    expect(o.base).toBe('http://localhost:47311');
+    expect(o.pages).toEqual(DEFAULT_PAGES);
     expect(o.viewports).toEqual(DEFAULT_VIEWPORTS);
-    expect(o.walks).toBeNull();
-    expect(o.profiles).toBeNull();
-    expect(o.definitions).toBeNull();
-    expect(o.send).toBe(true);
     expect(o.session).toBe(`site-walks-${process.pid}`);
   });
 
-  test("takes lists, --no-send, --definitions, and the surface's viewports as the default", () => {
-    const o = parseArgs(['--base', 'http://h:1', '--out', '/w', '--walks', 'estimate,nav', '--profiles', 'bare', '--viewports', '390x844', '--no-send', '--definitions', 'w.mjs']);
-    expect(o).toMatchObject({ walks: ['estimate', 'nav'], profiles: ['bare'], viewports: ['390x844'], send: false, definitions: 'w.mjs' });
+  test("takes the sample's pages, and the surface's viewports as the default", () => {
+    const o = parseArgs(['--base', 'http://h:1', '--out', '/w', '--pages', '/,/estimate/', '--viewports', '390x844']);
+    expect(o).toMatchObject({ pages: ['/', '/estimate/'], viewports: ['390x844'] });
     expect(parseArgs(['--base', 'http://h:1', '--out', '/w'], { viewports: ['1440x900'] }).viewports).toEqual(['1440x900']);
   });
 
-  test('--list needs no base or out', () => {
-    expect(parseArgs(['--list']).list).toBe(true);
-  });
-
-  test('refuses what it cannot walk', () => {
+  test('refuses what it cannot walk, and the removed definitions flags', () => {
     expect(parseArgs(['--out', '/w']).error).toMatch(/--base/);
-    expect(parseArgs(['--base', 'localhost:5302', '--out', '/w']).error).toMatch(/http/);
+    expect(parseArgs(['--base', 'localhost:47311', '--out', '/w']).error).toMatch(/http/);
     expect(parseArgs(['--base', 'http://h', '--out', '/w', '--viewports', 'wide']).error).toMatch(/bad viewport/);
     expect(parseArgs(['--base', 'http://h']).error).toMatch(/--out/);
-    expect(parseArgs(['--base', 'http://h', '--out', '/w', '--surfaces', 'x']).error).toMatch(/unknown argument/);
-    expect(parseArgs(['--base', 'http://h', '--out', '/w', '--walks']).error).toMatch(/needs a value/);
+    expect(parseArgs(['--base', 'http://h', '--out', '/w', '--pages', 'estimate']).error).toMatch(/starts with "\/"/);
+    expect(parseArgs(['--base', 'http://h', '--out', '/w', '--pages']).error).toMatch(/needs a value/);
+    for (const flag of ['--definitions', '--walks', '--profiles', '--no-send', '--list']) {
+      expect(parseArgs(['--base', 'http://h', '--out', '/w', flag, 'x']).error).toMatch(/unknown argument/);
+    }
   });
 });
 
-describe('names and manifest lines', () => {
-  test('a file names walk, run, step, state and width, with -full for the whole page', () => {
-    expect(walkFileName({ surface: 'estimate', run: 'solo', step: 3, state: 'choice', width: 1366 })).toBe('estimate-solo-03-choice-1366.png');
-    expect(walkFileName({ surface: 'contact', step: 1, state: 'empty', width: 390, full: true })).toBe('contact-01-empty-390-full.png');
+describe('the words the walker goes by', () => {
+  test("the surface's preset with English send and back words added; every preset's without a surface", () => {
+    const czech = walkerWords(cs, [cs, en]);
+    expect(czech.fill).toEqual(cs.fillValues);
+    expect(czech.send).toEqual(expect.arrayContaining([...cs.sendWords, 'send', 'submit']));
+    expect(czech.back).toEqual(expect.arrayContaining(['back']));
+    const none = walkerWords(null, [cs, en]);
+    expect(none.send).toEqual(expect.arrayContaining([...cs.sendWords, ...en.sendWords]));
+    expect(none.fill).toEqual(en.fillValues);
+    expect(WORDS.send).toEqual(en.sendWords);
   });
 
-  test('a result link is one line, run first, the whole url last; an unjudged state names why', () => {
-    const url = `http://localhost:5302/estimate/?r=${'x'.repeat(900)}`;
-    expect(urlNoteLine('solo', 'result link', url)).toBe(`solo result link · ${url}`);
-    expect(unjudgedLine('contact', 'sent', 'production only')).toBe('unjudged · contact · sent · production only');
-  });
-});
-
-describe('the definitions check', () => {
-  test('the fixture walks module is valid, with its defaults filled', async () => {
-    const mod = await import(pathToFileURL(FIXTURE_WALKS).href);
-    const { def, errors, warnings } = checkDefinitions(mod);
-    expect(errors).toBeUndefined();
-    expect(warnings).toEqual([]);
-    expect(def.walks.map((w) => w.name)).toEqual(['estimate', 'nav', 'signup']);
-    expect(def.defaultProfiles).toEqual(['solo', 'agency']);
-    expect(def.fullSuffix).toBe(' (full page)');
-  });
-
-  test('named exports work as a default export does; defaults are filled', () => {
-    const { def } = checkDefinitions({ walks: [{ name: 'a', steps: [{ goto: '/' }] }] });
-    expect(def).toEqual({ walks: [{ name: 'a', steps: [{ goto: '/' }] }], profiles: {}, defaultProfiles: [], fullSuffix: DEFAULT_FULL_SUFFIX });
-  });
-
-  test.each([
-    [{}, /exports no walks/],
-    [{ walks: [] }, /declares no walks/],
-    [{ walks: [{ name: 'a b', steps: [{ goto: '/' }] }] }, /walks\[0\]\.name/],
-    [{ walks: [{ name: 'a', steps: [{ goto: '/' }] }, { name: 'a', steps: [{ goto: '/' }] }] }, /declared twice/],
-    [{ walks: [{ name: 'a', steps: [] }] }, /non-empty list of steps/],
-    [{ walks: [{ name: 'a', perProfile: true, steps: [{ goto: '/' }] }] }, /perProfile needs answer profiles/],
-    [{ walks: [{ name: 'a', steps: [{ goto: 'x' }] }] }, /starting with "\/"/],
-    [{ walks: [{ name: 'a', steps: [{ teleport: '/' }] }] }, /one of goto/],
-    [{ walks: [{ name: 'a', steps: [{ shot: 'a b' }] }] }, /file-name-safe/],
-    [{ walks: [{ name: 'a', steps: [{ within: 'form' }] }] }, /within needs "steps"/],
-    [{ walks: [{ name: 'a', steps: [{ ifPresent: 'form', then: [{ goto: '/' }], steps: [] }] }] }, /does not take "steps"/],
-    [{ profiles: { p: { label: 'P', rules: [{ heading: '(', option: 'x' }] } }, walks: [{ name: 'a', steps: [{ goto: '/' }] }] }, /rules\[0\]\.heading/],
-    [{ profiles: { p: { label: 'P', rules: [], tick: -1 } }, walks: [{ name: 'a', steps: [{ goto: '/' }] }] }, /tick/],
-    [{ profiles: { p: { label: 'P', rules: [] } }, defaultProfiles: ['q'], walks: [{ name: 'a', steps: [{ goto: '/' }] }] }, /no profile "q"/],
-  ])('refuses %j', (def, message) => {
-    expect(checkDefinitions(def).errors.join('\n')).toMatch(message);
-  });
-
-  test('targets: a selector, or exactly one way of naming an element', () => {
-    expect(targetProblems('form.x', 't')).toEqual([]);
-    expect(targetProblems({ role: 'button', name: 'Send' }, 't')).toEqual([]);
-    expect(targetProblems({ role: 'button', nameRe: '^(A|B)$' }, 't')).toEqual([]);
-    expect(targetProblems({ self: true }, 't')).toEqual([]);
-    expect(targetProblems({ role: 'button', label: 'x' }, 't')[0]).toMatch(/exactly one/);
-    expect(targetProblems({ text: 'x', name: 'y' }, 't')[0]).toMatch(/go with role/);
-    expect(targetProblems({ role: 'button', nameRe: '(' }, 't')[0]).toMatch(/does not compile/);
-    expect(targetProblems({ selector: 'a', nth: -1 }, 't')[0]).toMatch(/nth/);
-  });
-
-  test('a wizard names its screens, and back names one of them', () => {
-    const wizard = (w) => stepProblems({ wizard: { heading: 'h', done: '.d', screens: [{ type: 'choice', when: '.c', options: '.c' }], ...w } }, 's');
-    expect(wizard({})).toEqual([]);
-    expect(wizard({ screens: [{ type: 'radio', when: '.c' }] })[0]).toMatch(/type is one of/);
-    expect(wizard({ back: { after: 'ticks', button: 'b', forward: 'f' } })[0]).toMatch(/names no screen/);
+  test('a label matches a word at the start of one of its words, case, accents and punctuation ignored', () => {
+    expect(normaliseLabel('  Sign-up!  ')).toBe('sign up');
+    expect(matchesWords('Sign-up now', WORDS.send)).toBe(true);
+    expect(matchesWords('Send the estimate', WORDS.send)).toBe(true);
+    expect(matchesWords('Booking a call', WORDS.send)).toBe(true);
+    expect(matchesWords('Show my estimate', WORDS.send)).toBe(false);
+    expect(matchesWords('Continue', WORDS.send)).toBe(false);
+    expect(matchesWords('Resend', WORDS.send)).toBe(false);
   });
 });
 
-describe('selectRun', () => {
-  const def = checkDefinitions({
-    profiles: { a: { label: 'A', rules: [] }, b: { label: 'B', rules: [] } },
-    defaultProfiles: ['a'],
-    walks: [{ name: 'x', steps: [{ goto: '/' }] }, { name: 'y', steps: [{ goto: '/' }] }],
-  }).def;
+/** A control as the scope collector describes it. */
+const ctl = (c, label, extra = {}) => ({ c, label, tag: 'button', type: 'button', role: '', pressed: null, expanded: null, cls: '', parent: 0, form: null, formAction: false, formMethod: false, visible: true, disabled: false, ...extra });
 
-  test('every walk and the default profiles, or the ones named', () => {
-    expect(selectRun(def).walks.map((w) => w.name)).toEqual(['x', 'y']);
-    expect(selectRun(def).runs).toEqual([{ name: 'a', label: 'A', rules: [] }]);
-    expect(selectRun(def, { walks: ['y'], profiles: ['b', 'a'] })).toMatchObject({ walks: [{ name: 'y' }], runs: [{ name: 'b' }, { name: 'a' }] });
+describe('what would send', () => {
+  test('the submit of a form with an action or a method, whatever its label', () => {
+    expect(isSendControl(ctl(0, 'Go', { type: 'submit', form: 1, formAction: true }), WORDS)).toBe(true);
+    expect(isSendControl(ctl(0, 'Go', { type: '', form: 1, formMethod: true }), WORDS)).toBe(true);
+    expect(isSendControl(ctl(0, 'Go', { type: 'submit', form: 1 }), WORDS)).toBe(false);
+    expect(isSendControl(ctl(0, 'Go', { type: 'button', form: 1, formAction: true }), WORDS)).toBe(false);
   });
 
-  test('refuses a walk or a profile the module does not declare', () => {
-    expect(selectRun(def, { walks: ['z'] }).error).toMatch(/unknown walk z \(known: x, y\)/);
-    expect(selectRun(def, { profiles: ['c'] }).error).toMatch(/unknown profile c/);
+  test('a button with a send word; never a toggle, whose label is an answer', () => {
+    expect(isSendControl(ctl(0, 'Sign up'), WORDS)).toBe(true);
+    expect(isSendControl(ctl(0, 'Pay now'), WORDS)).toBe(true);
+    expect(isSendControl(ctl(0, 'A purchase order number', { pressed: 'false' }), WORDS)).toBe(false);
+    expect(isSendControl(ctl(0, 'Order', { role: 'tab' }), WORDS)).toBe(false);
+  });
+
+  test('a back button by its word or its arrow', () => {
+    expect(isBackControl(ctl(0, '← Back'), WORDS)).toBe(true);
+    expect(isBackControl(ctl(0, '‹'), WORDS)).toBe(true);
+    expect(isBackControl(ctl(0, 'Previous step'), WORDS)).toBe(true);
+    expect(isBackControl(ctl(0, 'Continue'), WORDS)).toBe(false);
+  });
+});
+
+describe('a screen: its choices, toggles and the way forward', () => {
+  const choiceScreen = [0, 1, 2].map((i) => ctl(i, ['1 to 5 clients', '6 to 20 clients', 'More than 20 clients'][i], { cls: 'estimate__choice' }));
+  const tickScreen = [
+    ...['Per-word rates', 'Minimum fees', 'Rush surcharges', 'Hourly proofreading'].map((l, i) => ctl(i, l, { pressed: 'false', parent: 1 })),
+    ctl(4, '← Back', { cls: 'estimate__back', parent: 2 }),
+    ctl(5, 'Continue', { cls: 'button estimate__next', parent: 2 }),
+  ];
+  const resultScreen = [ctl(0, 'Send the estimate', { cls: 'button', type: 'submit', form: 1 }), ctl(1, 'What you bill for', { tag: 'summary' })];
+
+  test('a group of like sibling buttons is a choice; the first or the last option goes forward', () => {
+    const s = classifyScreen(choiceScreen, WORDS);
+    expect(s.choices.map((c) => c.c)).toEqual([0, 1, 2]);
+    expect(s.primary).toBeNull();
+    expect(chooseAdvance(s, 'first', WORDS)).toMatchObject({ kind: 'choice', control: { c: 0 }, options: 3 });
+    expect(chooseAdvance(s, 'last', WORDS)).toMatchObject({ kind: 'choice', control: { c: 2 } });
+  });
+
+  test('toggles are ticked (the first or the last); the styled button goes forward, never back', () => {
+    const s = classifyScreen(tickScreen, WORDS);
+    expect(s.toggles).toHaveLength(4);
+    expect(s.backs.map((c) => c.c)).toEqual([4]);
+    expect(chooseToggle(s, 'first').label).toBe('Per-word rates');
+    expect(chooseToggle(s, 'last').label).toBe('Hourly proofreading');
+    expect(chooseAdvance(s, 'first', WORDS)).toMatchObject({ kind: 'primary', control: { label: 'Continue' }, choose: null });
+  });
+
+  test('a screen whose only way on is a send stops there; a fold is no way on', () => {
+    expect(chooseAdvance(classifyScreen(resultScreen, WORDS), 'first', WORDS)).toMatchObject({ kind: 'send', control: { label: 'Send the estimate' } });
+    expect(chooseAdvance(classifyScreen([ctl(0, 'More', { expanded: 'false' })], WORDS), 'first', WORDS)).toEqual({ kind: 'none' });
+  });
+
+  test('options and a primary button: the option is chosen, the primary goes forward; an option that would send is skipped', () => {
+    const cards = [ctl(0, 'Monthly', { cls: 'card' }), ctl(1, 'Yearly', { cls: 'card' }), ctl(2, 'Buy it', { cls: 'card' }), ctl(3, 'Next', { cls: 'btn', parent: 1 })];
+    const s = classifyScreen(cards, WORDS);
+    expect(s.choices.map((c) => c.c)).toEqual([0, 1, 2]);
+    expect(chooseAdvance(s, 'last', WORDS)).toMatchObject({ kind: 'primary', control: { c: 3 }, choose: { c: 1 }, options: 2 });
+  });
+});
+
+describe('filling a form', () => {
+  const f = (c, extra) => ({ c, tag: 'input', type: 'text', name: '', id: '', autocomplete: '', label: '', placeholder: '', min: null, max: null, maxLength: null, value: '', checked: false, disabled: false, readOnly: false, options: null, ...extra });
+  const contact = [
+    f(0, { name: 'name', label: 'Your name', autocomplete: 'name' }),
+    f(1, { type: 'email', name: 'email', label: 'Email' }),
+    f(2, { tag: 'select', type: '', name: 'topic', options: [{ label: 'Choose a topic', value: '' }, { label: 'Rates', value: 'rates' }, { label: 'Files', value: 'files' }, { label: 'Billing', value: 'billing' }] }),
+    f(3, { type: 'radio', name: 'reply', label: 'By email' }),
+    f(4, { type: 'radio', name: 'reply', label: 'By phone' }),
+    f(5, { tag: 'textarea', type: '', name: 'message', label: 'Message' }),
+    f(6, { type: 'checkbox', name: 'consent', label: 'You may keep my address' }),
+  ];
+
+  test('plausible values from the preset, by type and by what the field is called', () => {
+    expect(fieldValue(f(0, { type: 'email' }), WORDS)).toBe(en.fillValues.email);
+    expect(en.fillValues.email).toMatch(/@example\.com$/);
+    expect(fieldValue(f(0, { label: 'Your name' }), WORDS)).toBe(en.fillValues.name);
+    expect(fieldValue(f(0, { label: 'Company name' }), WORDS)).toBe(en.fillValues.company);
+    expect(fieldValue(f(0, { name: 'mobile' }), WORDS)).toBe(en.fillValues.phone);
+    expect(fieldValue(f(0, { tag: 'textarea', type: '' }), WORDS)).toBe(en.fillValues.sentence);
+    expect(fieldValue(f(0, { type: 'number', min: '50' }), WORDS)).toBe('50');
+    expect(fieldValue(f(0, { maxLength: 4 }), WORDS)).toBe(en.fillValues.text.slice(0, 4));
+    expect(fieldValue(f(0, { type: 'password' }), WORDS)).toBeNull();
+    expect(fieldValue(f(0, { value: 'kept' }), WORDS)).toBeNull();
+  });
+
+  test('the first walk takes the first options, the last the last; a lone checkbox (consent) is ticked in both', () => {
+    const first = planFields(contact, 'first', WORDS);
+    expect(first.varied).toBe(true);
+    expect(first.actions).toEqual([
+      { c: 0, do: 'fill', value: en.fillValues.name, label: 'Your name' },
+      { c: 1, do: 'fill', value: en.fillValues.email, label: 'Email' },
+      { c: 2, do: 'select', index: 1, label: 'Rates' },
+      { c: 5, do: 'fill', value: en.fillValues.sentence, label: 'Message' },
+      { c: 3, do: 'check', kind: 'radio', label: 'By email' },
+      { c: 6, do: 'check', kind: 'checkbox', label: 'You may keep my address' },
+    ]);
+    const last = planFields(contact, 'last', WORDS);
+    expect(last.actions.find((a) => a.c === 2)).toMatchObject({ index: 3, label: 'Billing' });
+    expect(last.actions.some((a) => a.c === 4)).toBe(true);
+    expect(last.actions.some((a) => a.c === 6)).toBe(true);
+  });
+
+  test('a signup with one field and a consent has nothing to choose between', () => {
+    const signup = [f(0, { type: 'email' }), f(1, { type: 'checkbox', name: 'consent' })];
+    expect(planFields(signup, 'first', WORDS).varied).toBe(false);
+  });
+});
+
+describe('the parts of a page', () => {
+  const snap = {
+    forms: [{ f: 0, hasAction: false, hasMethod: false, label: 'Monthly notes', visible: true, chrome: false }],
+    controls: [
+      ctl(0, 'Product', { tag: 'summary', chrome: true, scope: 0 }),
+      ctl(1, 'Sign up', { type: 'submit', form: 0, scope: 1 }),
+      ctl(2, '1 to 5', { scope: 2, cls: 'choice' }),
+      ctl(3, '6 to 20', { scope: 2, cls: 'choice' }),
+      ctl(4, 'Open the menu', { expanded: 'false', chrome: true, scope: 0 }),
+      ctl(5, 'Hidden', { scope: 3, visible: false }),
+    ],
+    scopes: [
+      { s: 0, tag: 'body', label: '', chrome: true, outer: false },
+      { s: 1, tag: 'form', label: '', chrome: false, outer: false },
+      { s: 2, tag: 'astro-island', label: 'Estimate your invoicing time', chrome: false, outer: true },
+      { s: 3, tag: 'section', label: 'Later', chrome: false, outer: false },
+    ],
+    menus: [{ m: 0, label: 'Product', kind: 'details', visible: true }, { m: 1, label: 'Help', kind: 'details', visible: false }],
+    disclosures: [{ d: 0, label: 'Which files?', kind: 'details', visible: true, inPart: false }, { d: 1, label: 'Inside a form', kind: 'details', visible: true, inPart: true }],
+  };
+
+  test('forms, then flows (outside the header and forms), then header menus, then disclosures', () => {
+    const { parts, capped } = planParts(snap);
+    expect(capped).toBe(false);
+    expect(parts.map((p) => [p.key, p.visible, p.sel])).toEqual([
+      ['form1', true, '[data-dh-f="0"]'],
+      ['flow1', true, '[data-dh-s="2"]'],
+      ['flow2', false, '[data-dh-s="3"]'],
+      ['menu1', true, '[data-dh-m="0"]'],
+      ['menu2', false, '[data-dh-m="1"]'],
+      ['disclosure1', true, '[data-dh-d="0"]'],
+    ]);
+    expect(parts[1]).toMatchObject({ label: 'Estimate your invoicing time', outer: '[data-dh-o="2"]' });
+  });
+
+  test(`at most ${MAX_DISCLOSURES} disclosures a page`, () => {
+    const many = { ...snap, disclosures: Array.from({ length: MAX_DISCLOSURES + 3 }, (_, d) => ({ d, label: `Q${d}`, kind: 'details', visible: true, inPart: false })) };
+    const { parts, capped } = planParts(many);
+    expect(parts.filter((p) => p.kind === 'disclosure')).toHaveLength(MAX_DISCLOSURES);
+    expect(capped).toBe(true);
+  });
+});
+
+describe('names, descriptions and the manifest', () => {
+  const part = { kind: 'flow', n: 1, label: 'Estimate your invoicing time' };
+
+  test('a file names page, part, walk, screen, state and width', () => {
+    expect(walkFileName({ page: 'estimate', part: 'flow1', pass: 'first', screen: 2, state: 'filled', width: 1366 })).toBe('estimate-flow1-first-02-filled-1366.png');
+    expect(walkFileName({ page: 'home', part: 'menu1', state: 'open', width: 390 })).toBe('home-menu1-open-390.png');
+    expect(walkFileName({ page: 'estimate', part: 'flow1', pass: 'last', screen: 4, state: 'open', width: 390, whole: true })).toBe('estimate-flow1-last-04-open-390-whole.png');
+  });
+
+  test('what a capture shows, in one line', () => {
+    expect(describeShot({ path: '/estimate/', part, pass: 'first', screen: 2, state: 'filled', heading: 'What do you bill for?', detail: 'ticked „Per-word rates"' })).toBe(
+      '/estimate/ · flow 1 „Estimate your invoicing time" · first options · screen 2 „What do you bill for?" · filled · ticked „Per-word rates"',
+    );
+    expect(describeShot({ path: '/', part: { kind: 'menu', n: 1, label: 'Product' }, state: 'opened' })).toBe('/ · menu 1 „Product" · open');
+  });
+
+  test('one line per outcome, its widths gathered, page by page', () => {
+    const menu = { kind: 'menu', n: 1, label: 'Product' };
+    const lines = manifestLines([
+      { path: '/estimate/', part, pass: 'first', width: 1366, status: 'walked', screens: 4 },
+      { path: '/estimate/', part, pass: 'first', width: 1366, status: 'not walked', reason: 'sent', detail: '„Send the estimate" would send' },
+      { path: '/', part: menu, width: 1366, status: 'opened' },
+      { path: '/estimate/', part, pass: 'first', width: 390, status: 'walked', screens: 4 },
+      { path: '/estimate/', part, pass: 'first', width: 390, status: 'not walked', reason: 'sent', detail: '„Send the estimate" would send' },
+      { path: '/', part: menu, width: 390, status: 'not walked', reason: 'hidden' },
+      { path: '/', part: { kind: 'form', n: 1, label: '' }, pass: 'first', onePass: true, width: 390, status: 'walked', screens: 1 },
+    ]);
+    expect(lines).toEqual([
+      'walked · /estimate/ · flow 1 „Estimate your invoicing time" · first options · 4 screens · at 1366, 390',
+      'not walked · /estimate/ · flow 1 „Estimate your invoicing time" · first options · sent state not walked („Send the estimate" would send) · at 1366, 390',
+      'opened · / · menu 1 „Product" · at 1366',
+      'not walked · / · menu 1 „Product" · hidden at this width · at 390',
+      'walked · / · form 1 · first options (nothing to choose between: one walk) · 1 screen · at 390',
+    ]);
   });
 });
 
 describe('buildWalkCode', () => {
-  test('is JavaScript that parses, with the settings, the dev chrome CSS and the engine baked in', async () => {
-    const { def } = checkDefinitions(await import(pathToFileURL(FIXTURE_WALKS).href));
-    const { walks, runs } = selectRun(def);
-    const code = buildWalkCode({ base: 'http://localhost:5302', outDir: '/w', viewports: ['1366x768', '390x844'], walks, runs, send: true, hideCss: 'astro-dev-toolbar{display:none!important}' });
+  test('is JavaScript that parses, with the pages, the words, the dev chrome CSS, the deciders and the collectors baked in', () => {
+    const code = buildWalkCode({ base: 'http://localhost:47311', outDir: '/w', pages: ['/', '/estimate/'], viewports: ['1366x768', '390x844'], words: WORDS, hideCss: 'astro-dev-toolbar{display:none!important}' });
     expect(code.startsWith('async page => {')).toBe(true);
     expect(() => new Function(`return (${code})`)).not.toThrow();
-    expect(code).toContain('"base":"http://localhost:5302"');
-    expect(code).toContain('"name":"solo"');
+    expect(code).toContain('"base":"http://localhost:47311"');
+    expect(code).toContain('"pages":["/","/estimate/"]');
     expect(code).toContain('"hideCss":"astro-dev-toolbar{display:none!important}"');
-    expect(code).toContain('const runWalks = async function runWalks(');
+    expect(code).toContain('"jane.doe@example.com"');
+    expect(code).toContain('const runSiteWalks = async function runSiteWalks(');
+    expect(code).toContain('const classifyScreen = function classifyScreen(');
+    expect(code).toContain('collectPage: "(function collectPage()');
+    for (const fn of ['collectScope', 'frameScope', 'pageBox', 'openFolds', 'fingerprintOf']) expect(code).toContain(`${fn}: "(function ${fn}(`);
+  });
+
+  test("each collector's expression parses on its own", () => {
+    const code = buildWalkCode({ base: 'http://h', outDir: '/w', pages: ['/'], viewports: ['390x844'], words: WORDS });
+    const src = /const SRC = \{([\s\S]*?)\n {2}\};/.exec(code)[1];
+    for (const m of src.matchAll(/^\s*(\w+): ("(?:[^"\\]|\\.)*"),$/gm)) {
+      expect(() => new Function(`return ${JSON.parse(m[2])}`), m[1]).not.toThrow();
+    }
   });
 });
 
 // ---------------------------------------------------------------------------
-// The engine, run as inlined, on a scripted fake page.
+// The engine on a scripted fake page: the fixture site's four cases — a
+// three-step flow with choices, a contact form with an action, a newsletter
+// signup, a header menu — and a press that leaves the page, one that changes
+// nothing.
 
-/**
- * A fake page over a tiny scripted world: an element is a key (a selector, or
- * `role:<role>:<name>` for an accessible name) with count/text/click/visible,
- * resolved relative to its parent's key inside within/forEach.
- */
-function fakeWorld() {
-  const w = { screen: 0, url: 'about:blank', log: [], shots: [], styles: [], media: [], ticks: { 1: [], 2: [] } };
-  const SCREENS = [
-    { heading: 'How many clients?', count: '1 of 3' },
-    { heading: 'What do you bill for?', count: '2 of 3', rows: ['Rates', 'Minimums', 'Rush'] },
-    { heading: 'What do you send?', count: '3 of 3', rows: ['Count', 'File name'] },
-  ];
-  const onTicks = () => w.screen === 1 || w.screen === 2;
-  w.els = {
-    '.q': { count: () => (w.screen < 3 ? 1 : 0), text: () => SCREENS[w.screen].heading },
-    '.p': { count: () => (w.screen < 3 ? 1 : 0), text: () => SCREENS[w.screen].count },
-    '.done': { count: () => (w.screen === 3 ? 1 : 0) },
-    '.verdict': { count: () => (w.screen === 3 ? 1 : 0), text: () => 'About 2 hours a month' },
-    'button.choice': {
-      count: () => (w.screen === 0 ? 3 : 0),
-      text: (i) => ['1 to 5', '6 to 20', 'More than 20'][i],
-      click: (i) => {
-        w.clients = i;
-        w.screen = 1;
-      },
-    },
-    '[aria-pressed]': { count: () => (onTicks() ? SCREENS[w.screen].rows.length : 0), text: (i) => SCREENS[w.screen].rows[i], click: (i) => w.ticks[w.screen].push(i) },
-    'role:button:^(Continue|None)$': {
-      count: () => (onTicks() ? 1 : 0),
-      click: () => {
-        w.screen += 1;
-        if (w.screen === 3) w.url = 'http://h/estimate/?r=1';
-      },
-    },
-    'role:button:Back': { count: () => (onTicks() ? 1 : 0), click: () => (w.screen -= 1) },
-    'form.send': { count: () => (w.screen === 3 ? 1 : 0) },
-    'form.send >> button[type=submit]': { count: () => 1, click: () => w.log.push('submit') },
-    'header details': { count: () => 2, visible: (i) => i === 1 },
-    'header details >> summary': { count: () => 1, text: (i, at) => (at === 1 ? 'Help' : 'Product') },
-    'footer form': { count: () => 0 },
-  };
-  const lookup = (key) => w.els[key] || { count: () => 0 };
-  const roleKey = (role, o) => `role:${role}:${o && o.name instanceof RegExp ? o.name.source : (o?.name ?? '')}`;
-  const loc = (key, idx = null, parentIdx = null) => {
-    const el = () => lookup(key);
-    const at = idx ?? 0;
-    const child = (k) => loc(`${key} >> ${k}`, null, at);
+function fakeSite() {
+  const w = { path: null, state: 0, mark: null, clicks: [], filled: [], shots: [], styles: [], back: 0, ticks: [] };
+  const choice = (i, label) => ctl(i, label, { cls: 'estimate__choice' });
+  const estimate = () => {
+    if (w.state === 0) return { heading: 'How many clients?', controls: ['1 to 5', '6 to 20', 'More than 20'].map((l, i) => choice(i, l)), fields: [], closedFolds: 0 };
+    if (w.state === 1 || w.state === 2) {
+      const rows = w.state === 1 ? ['Rates', 'Minimums', 'Rush'] : ['Count', 'A purchase order number'];
+      return {
+        heading: w.state === 1 ? 'What do you bill for?' : 'What do you send?',
+        controls: [...rows.map((l, i) => ctl(i, l, { pressed: 'false', parent: 1 })), ctl(rows.length, '← Back', { parent: 2 }), ctl(rows.length + 1, 'Continue', { cls: 'button', parent: 2 })],
+        fields: [],
+        closedFolds: 0,
+      };
+    }
     return {
-      count: async () => (idx === null ? el().count() : at < el().count() ? 1 : 0),
-      nth: (i) => loc(key, i, parentIdx),
-      first: () => loc(key, 0, parentIdx),
-      click: async () => {
-        w.log.push(`click ${key}#${at}`);
-        el().click?.(at);
-      },
-      hover: async () => w.log.push(`hover ${key}`),
-      check: async () => w.log.push(`check ${key}`),
-      fill: async (v) => w.log.push(`fill ${key} ${v}`),
-      innerText: async () => el().text(at, parentIdx),
-      allInnerTexts: async () => Array.from({ length: el().count() }, (_, i) => el().text(i, parentIdx)),
-      waitFor: async () => {
-        if (!el().count()) throw new Error(`timeout waiting for ${key}`);
-      },
-      isVisible: async () => (el().visible ? el().visible(at) : true),
-      scrollIntoViewIfNeeded: async () => {},
-      evaluateAll: async () => w.log.push(`open ${key}`),
-      locator: (sel) => child(sel),
-      getByRole: (role, o) => child(roleKey(role, o)),
-      getByText: (t) => child(`text:${t}`),
-      getByLabel: (t) => child(`label:${t}`),
-      getByPlaceholder: (t) => child(`placeholder:${t}`),
+      heading: '',
+      controls: [ctl(0, 'Send the estimate', { type: 'submit', form: 1, cls: 'button' })],
+      fields: [{ c: 1, tag: 'input', type: 'email', name: '', id: 'send-email', label: 'Email me this estimate' }, { c: 2, tag: 'input', type: 'checkbox', name: '', label: 'You may email me' }],
+      closedFolds: w.foldsOpen ? 0 : 2,
     };
   };
-  const page = (label = 'main') => ({
-    setViewportSize: async (vp) => w.log.push(`viewport ${vp.width}`),
-    goto: async (url) => {
-      w.url = url;
-      if (url.endsWith('/estimate/')) w.screen = 0;
-      w.log.push(`${label} goto ${url}`);
+  const PAGES = {
+    '/': {
+      snap: {
+        forms: [{ f: 0, hasAction: false, hasMethod: false, label: 'Monthly notes', visible: true, chrome: false }],
+        controls: [
+          ctl(0, 'Product', { tag: 'summary', chrome: true, scope: 0 }),
+          ctl(1, 'Sign up', { type: 'submit', form: 0, scope: 1 }),
+          ctl(2, 'See how it works', { scope: 2 }),
+          ctl(3, 'Show more', { scope: 3 }),
+        ],
+        scopes: [
+          { s: 0, tag: 'body', label: '', chrome: true, outer: false },
+          { s: 1, tag: 'form', label: '', chrome: false, outer: false },
+          { s: 2, tag: 'section', label: 'How it works', chrome: false, outer: false },
+          { s: 3, tag: 'aside', label: 'Footer', chrome: false, outer: false },
+        ],
+        menus: [{ m: 0, label: 'Product', kind: 'details', visible: true }],
+        disclosures: [],
+      },
+      scope: (sel) => {
+        if (sel === '[data-dh-f="0"]') {
+          return {
+            heading: '',
+            controls: [ctl(0, 'Sign up', { type: 'submit', form: 1, cls: 'button' })],
+            fields: [{ c: 1, tag: 'input', type: 'email', label: 'Monthly notes' }, { c: 2, tag: 'input', type: 'checkbox', name: 'consent', label: 'Send me the notes' }],
+            closedFolds: 0,
+          };
+        }
+        if (sel === '[data-dh-s="2"]') return { heading: 'How it works', controls: [ctl(0, 'See how it works', { cls: 'button' })], fields: [], closedFolds: 0 };
+        return { heading: '', controls: [ctl(0, 'Show more')], fields: [], closedFolds: 0 };
+      },
+      click: (sel) => {
+        if (sel === '[data-dh-s="2"] 0') return 'navigate';
+        return null;
+      },
     },
-    reload: async () => w.log.push(`${label} reload`),
+    '/estimate/': {
+      snap: {
+        forms: [],
+        controls: [0, 1, 2].map((i) => ctl(i, ['1 to 5', '6 to 20', 'More than 20'][i], { scope: 0, cls: 'estimate__choice' })),
+        scopes: [{ s: 0, tag: 'astro-island', label: 'Estimate your invoicing time', chrome: false, outer: true }],
+        menus: [],
+        disclosures: [],
+      },
+      scope: () => estimate(),
+      click: (sel, c) => {
+        const s = estimate();
+        const hit = s.controls.find((x) => x.c === c);
+        if (!hit) return null;
+        if (w.state === 0) {
+          w.clients = c;
+          w.state = 1;
+        } else if (hit.pressed !== null) w.ticks.push(`${w.state}:${hit.label}`);
+        else if (hit.label === 'Continue') w.state += 1;
+        else if (hit.label === 'Send the estimate') w.sent = true;
+        return null;
+      },
+    },
+    '/contact/': {
+      snap: {
+        forms: [{ f: 0, hasAction: true, hasMethod: true, label: 'Write to us', visible: true, chrome: false }],
+        controls: [ctl(0, 'Send message', { type: 'submit', form: 0, scope: 0 })],
+        scopes: [{ s: 0, tag: 'form', label: '', chrome: false, outer: false }],
+        menus: [],
+        disclosures: [],
+      },
+      scope: () => ({
+        heading: '',
+        controls: [ctl(0, 'Send message', { type: 'submit', form: 1, formAction: true, formMethod: true, cls: 'button' })],
+        fields: [
+          { c: 1, tag: 'input', type: 'text', name: 'name', label: 'Your name' },
+          { c: 2, tag: 'select', type: '', name: 'topic', options: [{ label: 'Choose', value: '' }, { label: 'Rates', value: 'r' }, { label: 'Billing', value: 'b' }] },
+        ],
+        closedFolds: 0,
+      }),
+      click: (sel, c) => {
+        if (c === 0) w.sent = true;
+        return null;
+      },
+    },
+  };
+  let current = { sel: null };
+  const fingerprint = () => `${w.path}|${w.state}|${w.ticks.length}`;
+  const inPage = async (pg, name, arg) => {
+    const p = PAGES[w.path];
+    if (name === 'collectPage') return structuredClone(p.snap);
+    if (name === 'collectScope') {
+      current = arg;
+      return { found: true, fingerprint: fingerprint(), ...p.scope(arg.sel) };
+    }
+    if (name === 'frameScope') return { found: true, tall: false };
+    if (name === 'pageBox') return { x: 0, y: 0, width: 10, height: 10 };
+    if (name === 'openFolds') {
+      w.foldsOpen = true;
+      return 2;
+    }
+    if (name === 'fingerprintOf') return fingerprint();
+    throw new Error(`no collector ${name}`);
+  };
+  const locator = (sel) => {
+    const m = /^\[data-dh-c="(\d+)"\]$/.exec(sel);
+    const c = m ? Number(m[1]) : null;
+    const api = {
+      first: () => api,
+      count: async () => 1,
+      click: async () => {
+        w.clicks.push(`${w.path} ${c === null ? sel : `${current.sel} ${c}`}`);
+        if (c === null) return;
+        const r = PAGES[w.path].click(`${current.sel} ${c}`, c);
+        if (r === 'navigate') {
+          w.before = w.path;
+          w.path = '/how/';
+          w.mark = null;
+        }
+      },
+      fill: async (v) => w.filled.push(`${c}=${v}`),
+      check: async () => w.filled.push(`${c}=checked`),
+      selectOption: async ({ index }) => w.filled.push(`${c}=option ${index}`),
+    };
+    return api;
+  };
+  const page = {
+    setViewportSize: async () => {},
+    goto: async (url) => {
+      w.path = url.replace('http://h', '');
+      w.state = 0;
+      w.foldsOpen = false;
+      w.mark = null;
+    },
+    waitForLoadState: async () => {},
+    goBack: async () => {
+      w.back += 1;
+      w.path = w.before;
+    },
     addStyleTag: async ({ content }) => w.styles.push(content),
     waitForTimeout: async () => {},
-    screenshot: async ({ path, fullPage }) => w.shots.push(`${label}:${path.split('/').pop()}${fullPage ? ' (full)' : ''}`),
-    url: () => w.url,
-    emulateMedia: async ({ media }) => w.media.push(media),
-    keyboard: { press: async (k) => w.log.push(`press ${k}`) },
-    context: () => ({ browser: () => ({ newContext: async () => ({ newPage: async () => page('fresh'), close: async () => w.log.push('fresh closed') }) }) }),
-    locator: (sel) => loc(sel),
-    getByRole: (role, o) => loc(roleKey(role, o)),
-    getByText: (t) => loc(`text:${t}`),
-    getByLabel: (t) => loc(`label:${t}`),
-    getByPlaceholder: (t) => loc(`placeholder:${t}`),
-  });
-  return { w, page: page() };
+    screenshot: async ({ path }) => w.shots.push(path.split('/').pop()),
+    evaluate: async (expr) => {
+      const set = /^window\.__dhMark = "(.*)"$/.exec(expr);
+      if (set) {
+        w.mark = set[1];
+        return undefined;
+      }
+      if (expr === 'window.__dhMark') return w.mark;
+      throw new Error(`unexpected evaluate ${expr}`);
+    },
+    locator,
+  };
+  return { w, page, inPage };
 }
 
-const WALKS = {
-  profiles: {
-    many: { label: 'many clients, all ticked', rules: [{ heading: 'clients', option: 'more than' }], tick: 'all' },
-    none: { label: 'first answer, nothing ticked', rules: [], tick: 0 },
-  },
-  walks: [
-    {
-      name: 'est',
-      perProfile: true,
-      steps: [
-        { goto: '/estimate/' },
-        {
-          wizard: {
-            heading: '.q',
-            count: '.p',
-            done: '.done',
-            screens: [
-              { type: 'choice', when: 'button.choice', options: 'button.choice', shot: { state: 'choice', what: 'Q: {heading}', full: true } },
-              {
-                type: 'ticks',
-                when: '[aria-pressed]',
-                rows: '[aria-pressed]',
-                next: { role: 'button', nameRe: '^(Continue|None)$' },
-                shot: { state: 'ticks', what: 'T: {heading}' },
-                ticked: { state: 'ticked', what: 'Ticked {n}' },
-              },
-            ],
-            back: { after: 'ticks', from: 1, button: { role: 'button', name: 'Back' }, forward: { role: 'button', nameRe: '^(Continue|None)$' }, shot: { state: 'back', what: 'Back: {previous}' } },
-          },
-        },
-        { shot: { state: 'result', what: 'R: {text}', textOf: '.verdict', full: true } },
-        { open: 'details.fold' },
-        { noteUrl: 'result link' },
-        { reload: true },
-        { waitFor: { selector: '.missing', orNote: '{run} reloaded · no result' } },
-        { fresh: [{ shot: { state: 'forwarded', what: 'F' } }] },
-        { media: 'print', steps: [{ shot: { state: 'print', what: 'P (full page)', full: 'only' } }] },
-        {
-          within: 'form.send',
-          prefix: 'send',
-          steps: [{ shot: 'empty' }, { sends: [{ click: 'button[type=submit]' }, { shot: 'sent' }] }, { unjudged: { state: 'sent', why: 'production only' } }],
-        },
-      ],
-    },
-    {
-      name: 'nav',
-      steps: [
-        { goto: '/' },
-        { shot: 'closed' },
-        { forEach: 'header details', visibleOnly: true, label: 'summary', steps: [{ click: 'summary' }, { shot: { state: 'open', what: 'Menu {label}' } }] },
-        { step: [{ shot: 'a' }, { shot: 'b' }] },
-        { ifPresent: 'footer form', then: [{ shot: 'x' }], else: [{ note: 'nav · no footer form' }] },
-      ],
-    },
-  ],
-};
-
-async function walk({ profiles = ['many', 'none'], send = true, hideCss = 'dev{display:none}' } = {}) {
-  const { def } = checkDefinitions(WALKS);
-  const { walks, runs } = selectRun(def, { profiles });
-  const code = buildWalkCode({ base: 'http://h', outDir: '/w', viewports: ['1366x768'], walks, runs, send, hideCss });
-  const fake = fakeWorld();
-  const out = JSON.parse(await (0, eval)(`(${code})`)(fake.page));
+async function walkFake(pages, hideCss = 'dev{display:none}') {
+  const fake = fakeSite();
+  const C = { base: 'http://h', outDir: '/w', pages, viewports: [{ width: 1366, height: 768 }], words: WORDS, hideCss, instantCss: 'html{scroll-behavior:auto}', maxScreens: 15, maxDisclosures: MAX_DISCLOSURES, settleMs: 0, changeTries: 3 };
+  const out = JSON.parse(await runSiteWalks(fake.page, C, { ...ENGINE_HELPERS, inPage: fake.inPage }));
   return { out, ...fake };
 }
 
-describe('the walk engine, as inlined', () => {
-  test('walks the wizard by the profile, numbers each screen once, and goes back once', async () => {
-    const { out, w } = await walk({ profiles: ['many'] });
-    expect(out.error).toBeUndefined();
+describe('the walk engine', () => {
+  test('a three-step flow with choices, walked twice: first options, then last, each screen shot, stopping before the send', async () => {
+    const { out, w } = await walkFake(['/estimate/']);
+    expect(out.errors).toEqual([]);
+    expect(w.shots).toEqual([
+      'estimate-flow1-first-01-screen-1366.png',
+      'estimate-flow1-first-02-screen-1366.png',
+      'estimate-flow1-first-02-filled-1366.png',
+      'estimate-flow1-first-03-screen-1366.png',
+      'estimate-flow1-first-03-filled-1366.png',
+      'estimate-flow1-first-04-screen-1366.png',
+      'estimate-flow1-first-04-filled-1366.png',
+      'estimate-flow1-first-04-open-1366.png',
+      'estimate-flow1-last-01-screen-1366.png',
+      'estimate-flow1-last-02-screen-1366.png',
+      'estimate-flow1-last-02-filled-1366.png',
+      'estimate-flow1-last-03-screen-1366.png',
+      'estimate-flow1-last-03-filled-1366.png',
+      'estimate-flow1-last-04-screen-1366.png',
+      'estimate-flow1-last-04-filled-1366.png',
+      'estimate-flow1-last-04-open-1366.png',
+    ]);
     expect(w.clients).toBe(2);
-    expect(w.ticks[1]).toEqual([0, 1, 2]);
-    expect(w.shots.slice(0, 9)).toEqual([
-      'main:est-many-01-choice-1366.png',
-      'main:est-many-01-choice-1366-full.png (full)',
-      'main:est-many-02-ticks-1366.png',
-      'main:est-many-02-ticked-1366.png',
-      'main:est-many-02-back-1366.png',
-      'main:est-many-03-ticks-1366.png',
-      'main:est-many-03-ticked-1366.png',
-      'main:est-many-04-result-1366.png',
-      'main:est-many-04-result-1366-full.png (full)',
+    expect(w.ticks).toEqual(['1:Rates', '2:Count', '1:Rush', '2:A purchase order number']);
+    expect(w.sent).toBeUndefined();
+    expect(w.filled).toContain(`1=${en.fillValues.email}`);
+    const lines = manifestLines(out.events);
+    expect(lines).toEqual([
+      'walked · /estimate/ · flow 1 „Estimate your invoicing time" · first options · 4 screens · at 1366',
+      'not walked · /estimate/ · flow 1 „Estimate your invoicing time" · first options · sent state not walked („Send the estimate" would send) · at 1366',
+      'walked · /estimate/ · flow 1 „Estimate your invoicing time" · last options · 4 screens · at 1366',
+      'not walked · /estimate/ · flow 1 „Estimate your invoicing time" · last options · sent state not walked („Send the estimate" would send) · at 1366',
     ]);
     const what = Object.fromEntries(out.files.map((f) => [f.file.split('/').pop(), f.what]));
-    expect(what['est-many-01-choice-1366.png']).toBe('Q: How many clients? (1 of 3)');
-    expect(what['est-many-01-choice-1366-full.png']).toBe('Q: How many clients? (1 of 3) (full page)');
-    expect(what['est-many-02-ticked-1366.png']).toBe('Ticked 3');
-    expect(what['est-many-02-back-1366.png']).toBe('Back: What do you bill for? (2 of 3)');
-    expect(what['est-many-04-result-1366.png']).toBe('R: About 2 hours a month');
+    expect(what['estimate-flow1-last-02-filled-1366.png']).toBe('/estimate/ · flow 1 „Estimate your invoicing time" · last options · screen 2 „What do you bill for?" · filled · ticked „Rush"');
   });
 
-  test('after the wizard: open, the result link, reload, a fresh browser, print, and a form under its own prefix', async () => {
-    const { out, w } = await walk({ profiles: ['many'] });
-    expect(w.log).toContain('open details.fold');
-    expect(w.log).toContain('main reload');
-    expect(w.log).toContain('fresh goto http://h/estimate/?r=1');
-    expect(w.log).toContain('fresh closed');
-    expect(w.media).toEqual(['print', null]);
-    expect(w.shots).toContain('fresh:est-many-05-forwarded-1366.png');
-    expect(w.shots).toContain('main:est-many-06-print-1366-full.png (full)');
-    expect(w.shots).toContain('main:send-many-01-empty-1366.png');
-    expect(w.shots).toContain('main:send-many-02-sent-1366.png');
-    expect(w.log).toContain('click form.send >> button[type=submit]#0');
-    expect(out.notes).toEqual(['many result link · http://h/estimate/?r=1', 'many reloaded · no result', 'unjudged · many · sent · production only', 'nav · no footer form']);
-    const print = out.files.find((f) => f.file.endsWith('est-many-06-print-1366-full.png'));
-    expect(print.what).toBe('P (full page)');
+  test('a contact form with an action: filled, never submitted, its sent state named', async () => {
+    const { out, w } = await walkFake(['/contact/']);
+    expect(w.sent).toBeUndefined();
+    expect(w.shots).toEqual(['contact-form1-first-01-empty-1366.png', 'contact-form1-first-01-filled-1366.png', 'contact-form1-last-01-empty-1366.png', 'contact-form1-last-01-filled-1366.png']);
+    expect(w.filled).toEqual([`1=${en.fillValues.name}`, '2=option 1', `1=${en.fillValues.name}`, '2=option 2']);
+    expect(manifestLines(out.events)).toContain('not walked · /contact/ · form 1 „Write to us" · last options · sent state not walked („Send message" would submit the form off the page) · at 1366');
   });
 
-  test('the dev chrome CSS and instant scrolling go on after every load, the fresh browser too', async () => {
-    const { w } = await walk({ profiles: ['many'] });
-    expect(w.styles.filter((s) => s === 'dev{display:none}').length).toBe(4);
-    expect(w.styles.filter((s) => s.includes('scroll-behavior:auto')).length).toBe(4);
-    const { w: bare } = await walk({ profiles: ['many'], hideCss: '' });
+  test('the newsletter signup, the header menu, a link and a dead button on the index page', async () => {
+    const { out, w } = await walkFake(['/']);
+    expect(w.clicks.filter((c) => /Sign up/.test(c))).toEqual([]);
+    expect(w.shots).toEqual([
+      'home-form1-first-01-empty-1366.png',
+      'home-form1-first-01-filled-1366.png',
+      'home-flow1-first-01-screen-1366.png',
+      'home-flow2-first-01-screen-1366.png',
+      'home-menu1-open-1366.png',
+    ]);
+    expect(w.back).toBe(1);
+    expect(manifestLines(out.events)).toEqual([
+      'walked · / · form 1 „Monthly notes" · first options (nothing to choose between: one walk) · 1 screen · at 1366',
+      'not walked · / · form 1 „Monthly notes" · first options (nothing to choose between: one walk) · sent state not walked („Sign up" would send) · at 1366',
+      'walked · / · flow 1 „How it works" · first options (nothing to choose between: one walk) · 1 screen · at 1366',
+      'not walked · / · flow 1 „How it works" · first options (nothing to choose between: one walk) · the primary button leaves the page: a link, not a flow („See how it works") · at 1366',
+      'walked · / · flow 2 „Footer" · first options (nothing to choose between: one walk) · 1 screen · at 1366',
+      'not walked · / · flow 2 „Footer" · first options (nothing to choose between: one walk) · no screen change after the primary button („Show more") · at 1366',
+      'opened · / · menu 1 „Product" · at 1366',
+    ]);
+    expect(w.clicks).toContain('/ [data-dh-m="0"]');
+  });
+
+  test('the dev chrome CSS and instant scrolling go on after every load', async () => {
+    const { w } = await walkFake(['/contact/']);
+    expect(w.styles.filter((s) => s === 'dev{display:none}').length).toBe(3);
+    expect(w.styles.filter((s) => s.includes('scroll-behavior')).length).toBe(3);
+    const { w: bare } = await walkFake(['/contact/'], '');
     expect(bare.styles.every((s) => s.includes('scroll-behavior'))).toBe(true);
-  });
-
-  test('without --no-send a sends block runs; with it, it is skipped', async () => {
-    const { w } = await walk({ profiles: ['many'], send: false });
-    expect(w.shots).not.toContain('main:send-many-02-sent-1366.png');
-    expect(w.log).not.toContain('click form.send >> button[type=submit]#0');
-  });
-
-  test('a profile with no rule takes the first option and ticks nothing; the back pair still runs', async () => {
-    const { w, out } = await walk({ profiles: ['none'] });
-    expect(out.error).toBeUndefined();
-    expect(w.clients).toBe(0);
-    expect(w.ticks[1]).toEqual([]);
-    expect(w.shots).not.toContain('main:est-none-02-ticked-1366.png');
-    expect(w.shots).toContain('main:est-none-02-back-1366.png');
-  });
-
-  test('forEach skips a hidden match and labels the rest; a step group shares one number', async () => {
-    const { w, out } = await walk({ profiles: ['none'] });
-    const nav = w.shots.filter((s) => s.startsWith('main:nav-'));
-    expect(nav).toEqual(['main:nav-01-closed-1366.png', 'main:nav-02-open-1366.png', 'main:nav-03-a-1366.png', 'main:nav-03-b-1366.png']);
-    expect(out.files.find((f) => f.file.endsWith('nav-02-open-1366.png')).what).toBe('Menu Help');
-    expect(w.log).toContain('click header details >> summary#0');
-  });
-
-  test('every profile runs a perProfile walk; a plain walk runs once', async () => {
-    const { w } = await walk();
-    expect(w.shots.filter((s) => s.includes('-closed-')).length).toBe(1);
-    expect(w.shots.some((s) => s.includes('est-many-01'))).toBe(true);
-    expect(w.shots.some((s) => s.includes('est-none-01'))).toBe(true);
-  });
-
-  test('a screen it does not recognise stops the walk, keeping the files before it and naming the place', async () => {
-    const def = structuredClone(WALKS);
-    def.walks[0].steps[1].wizard.screens = def.walks[0].steps[1].wizard.screens.slice(0, 1);
-    delete def.walks[0].steps[1].wizard.back;
-    const { walks, runs } = selectRun(checkDefinitions(def).def, { profiles: ['many'] });
-    const code = buildWalkCode({ base: 'http://h', outDir: '/w', viewports: ['1366x768'], walks, runs, send: true });
-    const fake = fakeWorld();
-    const out = JSON.parse(await (0, eval)(`(${code})`)(fake.page));
-    expect(out.error).toBe('est (many) at 1366 · wizard: est: unknown screen „What do you bill for? (2 of 3)"');
-    expect(out.files.map((f) => f.file)).toEqual(['/w/est-many-01-choice-1366.png', '/w/est-many-01-choice-1366-full.png']);
   });
 });
 
 describe('reading the result back', () => {
   test('reads the returned string under „### Result"', () => {
-    const value = JSON.stringify({ files: [{ file: '/w/a.png', what: 'Question: How many clients?' }], notes: ['n'] });
-    const stdout = `### Result\n${JSON.stringify(value)}\n### Ran Playwright code\n…`;
-    expect(parseWalkResult(stdout)).toEqual({ files: [{ file: '/w/a.png', what: 'Question: How many clients?' }], notes: ['n'], error: null });
-  });
-
-  test('carries the walk error with the files before it', () => {
-    const value = JSON.stringify({ files: [{ file: '/w/a.png', what: 'x' }], error: 'estimate: unknown screen „X"' });
-    expect(parseWalkResult(`### Result\n${JSON.stringify(value)}`).error).toMatch(/unknown screen/);
+    const value = JSON.stringify({ files: [{ file: '/w/a.png', what: 'x' }], events: [{ status: 'opened' }], errors: [] });
+    expect(parseWalkResult(`### Result\n${JSON.stringify(value)}\n### Ran Playwright code\n…`)).toEqual({ files: [{ file: '/w/a.png', what: 'x' }], events: [{ status: 'opened' }], errors: [] });
   });
 
   test('no result and a thrown error read as such', () => {
@@ -435,12 +579,15 @@ describe('reading the result back', () => {
   });
 });
 
-describe('the CLI against the fixture project', () => {
-  test('no setting names a walks module: without --definitions there is nothing to walk', () => {
+describe('the CLI', () => {
+  test('--help prints the usage; the removed definitions flags are refused', () => {
     const repo = makeRepo({ fixture: true });
-    const r = spawnSync(process.execPath, [BIN, 'site-walks', '--base', 'http://localhost:1', '--out', join(repo, 'walks')], { cwd: repo, encoding: 'utf8' });
-    expect(r.status).toBe(1);
-    expect(r.stderr).toMatch(/no walks to run: pass --definitions <module>/);
-    expect(r.stderr).toMatch(/captured at rest .* and named unwalked/);
+    const help = spawnSync(process.execPath, [BIN, 'site-walks', '--help'], { cwd: repo, encoding: 'utf8' });
+    expect(help.status).toBe(0);
+    expect(help.stdout).toMatch(/design-harness site-walks --base/);
+    expect(help.stdout).toMatch(/sent state not walked/);
+    const old = spawnSync(process.execPath, [BIN, 'site-walks', '--base', 'http://localhost:1', '--out', join(repo, 'walks'), '--definitions', 'walks.mjs'], { cwd: repo, encoding: 'utf8' });
+    expect(old.status).toBe(1);
+    expect(old.stderr).toMatch(/unknown argument --definitions/);
   });
 });

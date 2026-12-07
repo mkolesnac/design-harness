@@ -477,12 +477,18 @@ A rework's comp round, and what its comps become without image generation:
   in place (step 1).
 - **The phone viewport always**, beside the judging one.
 - **The interactive parts are sequences** (the site's islands: a question flow, a
-  form, a newsletter signup, the header's menus): each is walked like a wizard, from the
-  first screen past the last answer, with `design-harness site-walks --surface <s>`,
-  the plugin's walker, never a hand-written loop — it captures every screen of a question
-  flow, each form's states and the header's menus, and prints one line per file. It
-  never sends a form: a form is walked to the point of sending, and its sent state is
-  named unjudged. A part it does not walk is captured at rest and named unwalked.
+  form, a newsletter signup, the header's menus, a fold): each is walked by the
+  plugin's walker, `design-harness site-walks --surface <s> --base <url> --pages <the
+  run's pages>`, never a hand-written loop. It finds the parts on each page itself and
+  walks every form and flow twice — the first option at every choice, then the last —
+  from its first screen past the last answer, filling its fields with plausible values
+  and shooting each screen at the viewports; it opens the header's menus and the
+  disclosures; it prints one line per file and a manifest. It never sends: a form is
+  walked to the point of sending, and its sent state is named not walked („sent state
+  not walked"). What it could not get through — a flow whose primary button changes
+  nothing, a press that leaves the page, a part hidden at a width, a branch neither the
+  first nor the last option opens — is named not walked with the walker's reason, in
+  the capture list and the report, and is not judged.
 - **Scroll through a page before a full-page capture** — a picture that animates into
   view shows its rewound start until it has been in view.
 
@@ -530,8 +536,8 @@ from the layout component the page imports). A whole-site run's inventory:
    empty for a comp's reference — with `design-harness page-mock --surface <s> --replace
    "<the part's root>=<fragment>" --strip-scripts`, the stand-in named so beside the
    candidates and on the sheet. Step 6 reads the built piece in its walked state, captured the same
-   way. Where the part is not walked the state is not reached: the piece is named
-   unwalked and not redrawn, and the report says so. **The header is captured alone too** (a page with
+   way. Where the walker did not reach the state the piece is not reached: it is named
+   not walked and not redrawn, and the report says so. **The header is captured alone too** (a page with
    no header, as a new site's scaffold, names it so in the capture list), at the
    judging and the phone viewport, at the top and after the first scroll, for its
    verdict: `design-harness app-shots` without an account, a `scroll` step past the
