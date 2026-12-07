@@ -4,7 +4,9 @@ import { join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
-import { BUILTINS, main, parseShowArgs, route, toolCommand, toolHeader } from '../lib/cli.mjs';
+import { createServer } from 'node:http';
+
+import { BUILTINS, main, parseShowArgs, route, toolCommand, toolHeader, waitForUrl } from '../lib/cli.mjs';
 import { TOOLS } from '../lib/tools.mjs';
 import { BIN, cleanup, makeRepo, PLUGIN_ROOT, tempDir } from './helpers.mjs';
 
@@ -195,7 +197,11 @@ describe('main', () => {
 
   test('config check reports and exits 1 on an error', async () => {
     const repo = makeRepo({ fixture: true });
-    expect((await run(['config', 'check'], { cwd: repo })).code).toBe(0);
+    const first = await run(['config', 'check'], { cwd: repo });
+    expect(first.code).toBe(0);
+    expect(first.out).toContain('git now ignores .design-harness/, .impeccable/, .playwright-cli/, .claude/worktrees/ in this clone');
+    const again = await run(['config', 'check'], { cwd: repo });
+    expect(again.out).not.toContain('git now ignores');
     writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ version: 2, surfaces: { web: { kind: 'site' } } }));
     const bad = await run(['config', 'check'], { cwd: repo });
     expect(bad.code).toBe(1);
@@ -213,7 +219,42 @@ describe('main', () => {
   test('parseShowArgs', () => {
     expect(parseShowArgs(['--surface', 'web', '--json', '--port=auto'])).toEqual({ surface: 'web', json: true, port: 'auto' });
     expect(() => parseShowArgs(['--surface'])).toThrow(/needs a value/);
+    expect(parseShowArgs(['--surface', 'web', '--port', '4000', '--wait', '90'])).toEqual({ surface: 'web', json: false, port: '4000', wait: 90 });
+    expect(() => parseShowArgs(['--wait', '90'])).toThrow(/needs --surface/);
+    expect(() => parseShowArgs(['--surface', 'web', '--port', 'auto', '--wait', '9'])).toThrow(/not --port auto/);
+    expect(() => parseShowArgs(['--surface', 'web', '--wait', 'soon'])).toThrow(/number of seconds/);
   });
+
+  test('waitForUrl resolves again until the URL answers, then stops at its deadline', async () => {
+    let t = 0;
+    const urls = [null, 'http://a', 'http://a', 'http://a'];
+    let calls = 0;
+    const load = async () => ({ config: { surfaces: { app: { url: urls[Math.min(calls++, 3)] } } }, warnings: [] });
+    const pause = async (ms) => { t += ms; };
+    const got = await waitForUrl({ load, surface: 'app', seconds: 10, probe: async () => calls >= 3, pause, now: () => t });
+    expect(got.answered).toBe(true);
+    expect(calls).toBe(3);
+    const never = await waitForUrl({ load: async () => ({ config: { surfaces: { app: { url: null } } }, warnings: ['w'] }), surface: 'app', seconds: 5, pause, now: () => t });
+    expect(never.answered).toBe(false);
+    expect(never.warnings).toEqual(['w']);
+  });
+
+  test('config show --wait prints the settings once a server answers, exits 1 when none does', async () => {
+    const repo = makeRepo({ fixture: true });
+    const server = createServer((req, res) => res.end('ok'));
+    await new Promise((r) => server.listen(0, '127.0.0.1', r));
+    const { port } = server.address();
+    try {
+      const up = await run(['config', 'show', '--surface', 'web', '--port', String(port), '--wait', '5'], { cwd: repo });
+      expect(up.code).toBe(0);
+      expect(up.out).toContain(`surfaces.web.url: http://localhost:${port}`);
+    } finally {
+      await new Promise((r) => server.close(r));
+    }
+    const down = await run(['config', 'show', '--surface', 'web', '--port', String(port), '--wait', '1'], { cwd: repo });
+    expect(down.code).toBe(1);
+    expect(down.err).toContain(`nothing answered at surfaces.web.url (http://localhost:${port}) within 1 s`);
+  }, 15000);
 });
 
 describe('bin/design-harness', () => {

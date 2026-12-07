@@ -101,6 +101,7 @@ describe('what would send', () => {
   test('a button with a send word; never a toggle, whose label is an answer', () => {
     expect(isSendControl(ctl(0, 'Sign up'), WORDS)).toBe(true);
     expect(isSendControl(ctl(0, 'Pay now'), WORDS)).toBe(true);
+    expect(isSendControl(ctl(0, 'Create invoice'), WORDS)).toBe(true);
     expect(isSendControl(ctl(0, 'A purchase order number', { pressed: 'false' }), WORDS)).toBe(false);
     expect(isSendControl(ctl(0, 'Order', { role: 'tab' }), WORDS)).toBe(false);
   });
@@ -233,6 +234,37 @@ describe('the parts of a page', () => {
       ['disclosure1', true, '[data-dh-d="0"]'],
     ]);
     expect(parts[1]).toMatchObject({ label: 'Estimate your invoicing time', outer: '[data-dh-o="2"]' });
+  });
+
+  test("a control of the page's first form is in a form: no flow of its own beside the form", () => {
+    const formFirst = {
+      forms: [{ f: 0, hasAction: false, hasMethod: false, label: 'New invoice', visible: true, chrome: false }],
+      controls: [ctl(0, 'Continue', { form: 0, scope: 1 }), ctl(1, 'Add a line', { form: 0, scope: 2 })],
+      scopes: [
+        { s: 1, tag: 'section', label: 'Who is it for?', chrome: false, outer: false },
+        { s: 2, tag: 'section', label: 'What did you deliver?', chrome: false, outer: false },
+      ],
+      menus: [],
+      disclosures: [],
+    };
+    expect(planParts(formFirst).parts.map((p) => p.key)).toEqual(['form1']);
+  });
+
+  test('a form hidden behind a tab not selected names its tab, and is walked with the tab selected', () => {
+    const tabbed = {
+      forms: [
+        { f: 0, hasAction: false, hasMethod: false, label: 'Profile', visible: true, tab: null, chrome: false },
+        { f: 1, hasAction: false, hasMethod: false, label: 'Invoices', visible: false, tab: 'Invoices', chrome: false },
+      ],
+      controls: [],
+      scopes: [],
+      menus: [],
+      disclosures: [],
+    };
+    expect(planParts(tabbed).parts.map((p) => [p.key, p.visible, p.tab])).toEqual([
+      ['form1', true, null],
+      ['form2', false, 'Invoices'],
+    ]);
   });
 
   test(`at most ${MAX_DISCLOSURES} disclosures a page`, () => {

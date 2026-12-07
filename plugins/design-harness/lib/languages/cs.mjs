@@ -65,7 +65,7 @@ export default {
     'odesl', 'odešl', 'posl', 'pošl', 'zasl', 'zašl', 'přihlás', 'odhlás', 'registr', 'zaregistr',
     'objedn', 'koup', 'kup', 'zakoup', 'zaplat', 'platb', 'rezerv', 'zarezerv', 'odebír', 'odběr',
     'požád', 'popt', 'potvrd', 'ulož', 'smaz', 'nahr', 'zveřejn', 'daruj', 'darov', 'pozv', 'kontaktuj',
-    'vytvořit účet',
+    'vytvoř',
   ],
   /** The walker's back words: a button labelled with one goes back a step and is never taken as the way forward. */
   backWords: ['zpět', 'zpátky', 'předchozí'],

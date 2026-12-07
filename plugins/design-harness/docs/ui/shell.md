@@ -48,7 +48,10 @@ changes is below.
   correctly is the product's own tests' question, not a design run's. A job with no path
   is a finding of the first tier, above anything visual. A role with no account to sign
   in with is named unjudged, and so is each of its jobs; so is the person in several
-  workspaces where „Design-run instructions" name no such account.
+  workspaces where „Design-run instructions" name no such account. The screens and
+  steps a job passes through are captured and judged for that job, though they lie
+  outside the sample (this replaces, for them, the sentence „What lies outside the
+  sample" of `docs/ui/whole-surface.md` → 2 → „Steps 2b–2d are skipped").
 - **A press that writes for several workspaces at once** (a setup started for each
   ticked workspace) is not made: the screens behind it are named unjudged
   (`docs/ui/core.md` → 2 → „Reaching a state").

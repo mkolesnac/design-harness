@@ -26,7 +26,8 @@ a run to do beyond the procedure, it writes in its records (`PRODUCT.md` →
   then checks every path the file records and every record of the layout: a missing
   folder, a missing `recordPaths` entry or a missing `PRODUCT.md` is an error; a missing
   record with a fallback is a warning; a record that is normally absent until a run
-  fills it is not checked. `design-harness doctor` reports the file's state on its last
+  fills it is not checked. It also has git ignore the folders runs write into a tree
+  („How setup detects", item 5). `design-harness doctor` reports the file's state on its last
   line: missing, version 1, invalid, stale (a recorded path gone), or ok.
 - **Paths** in the file are relative to the project root, never absolute.
 - **What has no setting.** How a run goes is its arguments' — a scope, a note,
@@ -143,9 +144,10 @@ the skills `site-look`, `site-improve` and `site-settle`.
   else npm), with `--port {port}`: `npm --prefix <root> run dev -- --port {port}`.
 - **Read by:** the engine's step 1 (`docs/engine/steps.md` → 1 → „The surface's dev
   server"): where no server answers at the surface's URL, the run starts this command
-  in the background with `{port}` and `{tree}` filled, asks for the URL again with that
-  port, and stops the server at the run's end unless its report's preview link points at
-  it.
+  in the background with `{port}` and `{tree}` filled, waits for it with `config show
+  --surface <s> --port <that port> --wait 90` (the URL resolved again until a server
+  answers there), and stops the server before the report unless the report's preview
+  link points at it (under `auto`, in every case).
 - **When `null`:** the surface has no server of its own (records with no framework);
   a run takes the URL it is given, and stops at step 1 where nothing answers there.
 
@@ -176,8 +178,9 @@ the skills `site-look`, `site-improve` and `site-settle`.
   `surfaces.<s>.url` (with `urlFrom: urlCommand`). A command that needs `{port}` is run
   only when a port is given (`config show --port`): without one, `url` is `null`, with
   no warning and no `urlError`. Where it exits non-zero, `url` is
-  `null` and the reason is `urlError`; the engine's step 1 then starts `start` and runs
-  `config show` again with that port, and stops only where the server still does not
+  `null` and the reason is `urlError`; the engine's step 1 then starts `start` and waits
+  with `config show --surface <s> --port <that port> --wait 90`, which runs it again
+  until a server answers at the URL it prints, and stops only where the server still does not
   answer (`docs/engine/steps.md` → 1 → „The surface's dev server").
 - **When `null`:** `url` with its placeholders filled.
 
@@ -263,7 +266,13 @@ the skills `site-look`, `site-improve` and `site-settle`.
    `--set`; under `auto` the detection is taken as it is (`--yes`), and a value it
    cannot detect (a language) stops the run with the key named.
 5. **It writes** `design-harness.json` and prints it, then any warning of `config
-   check`. With `--dry-run` it writes nothing.
+   check`. It also has git ignore the folders design runs write into a tree — the state
+   folder `.design-harness/`, Impeccable's `.impeccable/`, playwright-cli's
+   `.playwright-cli/` and the runs' worktrees, `.claude/worktrees/` — where the project does not already: it adds them to the clone's
+   own `.git/info/exclude` (every worktree of the clone reads it; no tracked file
+   changes) and says so; `design-harness config check`, which every run's step 0 runs,
+   does the same, so a clone that received a current settings file and never ran
+   `setup` ignores them too. With `--dry-run` it writes nothing.
 
 ### A version-1 file
 
@@ -409,8 +418,8 @@ what each holds in full is `docs/site/records.md`.
   page's market); `/design-harness:site-voice`'s segments. A `ui` surface's runs read
   none of the audience records: their readers' paragraph is the instructions' or
   `PRODUCT.md` → Users'.
-- **When absent:** a warning in `config check`; the hooks name no visitor by card and
-  rest on „Users" in `PRODUCT.md`.
+- **When absent:** a warning in `config check` on a `site` surface (a `ui` surface does
+  not read it); the hooks name no visitor by card and rest on „Users" in `PRODUCT.md`.
 
 ### The voice digest, `audience/voice.md` (`voice`)
 
@@ -434,8 +443,10 @@ what each holds in full is `docs/site/records.md`.
 - **Read by:** `design-harness blind-read`, which puts the paragraph of its question's
   kind in front of a persona question; the copy path's section reader
   (`docs/site/core.md` → 3).
-- **When absent:** a warning in `config check`; a persona question stops naming the
-  file, and the run reads without blind readers and says so.
+- **When absent:** a warning in `config check` on a `site` surface (a `ui` surface's
+  readers take their paragraph from its instructions or `PRODUCT.md` → Users); a
+  persona question stops naming the file, and the run reads without blind readers and
+  says so.
 
 ### The audience folder, `audience/` (`audience`)
 
@@ -654,7 +665,7 @@ Besides every key of the file, resolved: `settingsPath`, `projectRoot`, `mainTre
 parent of the git common dir), `tree` (the worktree's name, `main` in the main tree),
 `stateDir` (`<main tree>/.design-harness/`, the tools' project state — the craft-bar
 store, the spend ledger, the pending image generations, a replaced version-1 file, and
-the saved sign-ins; one `.gitignore` line), `userStateDir` (`~/.cache/design-harness/<project-slug>/`), `port`
+the saved sign-ins; git ignores it through the clone's `.git/info/exclude`, „How setup detects", item 5), `userStateDir` (`~/.cache/design-harness/<project-slug>/`), `port`
 (with `--port`), `surface` (with `--surface`) and `defaults`. Per surface:
 
 - `records` — the records folder as `records.folder` and every record's absolute path

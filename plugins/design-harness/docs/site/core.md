@@ -180,7 +180,9 @@ The site inventory").
 ### Who does what
 
 The orchestrator also runs one git restore, the copy-fit pass's: it puts back the files
-that pass inserted lines into, and no other (3 → „The copy-fit pass").
+that pass inserted lines into, and no other (3 → „The copy-fit pass"); the reset that
+starts a new worktree at the session's commit (`docs/engine/steps.md` → 1 →
+„Isolation") is no restore.
 
 The shared rows extend so:
 
@@ -1737,7 +1739,9 @@ from the layout component the page imports). A whole-site run's inventory:
   built") — is committed on the run's branch before the
   report's last line, so it goes in with the work when the owner merges the branch.
 - **The branch and the preview link.** The report ends with the run's branch, every
-  commit on it, and the dev server's URL serving it, followed only by the settle line
+  commit on it, and the dev server's URL serving it — with, where the run started that
+  server, what `docs/engine/steps.md` → 7 → „The branch and the preview link" adds to
+  it — followed only by the settle line
   where the run asks the settle question (`skills/site-settle/SKILL.md` → „Who asks it,
   and when"); nothing is merged (`docs/engine/steps.md` → 7).
 

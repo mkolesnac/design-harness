@@ -35,7 +35,8 @@ for the look's exploring mode, `skills/site-look/SKILL.md`). This file adds:
 - **A settled page made a page rework** (the skill's „Two modes" → „A page's own
   mode"). The run writes the line back to `composition: exploring`, with the owner's
   words, at step 5 together with the build of the picked composition, or of the picked
-  structure for a page it changes; where the owner keeps today's page, the line stays
+  structure for a page it changes (the spec names the line among the records the
+  build's commit takes, and the implementer writes it); where the owner keeps today's page, the line stays
   settled with its date.
 
 ## Where a site run stops

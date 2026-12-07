@@ -5,7 +5,8 @@
  * definitions: it finds every `<form>`, every step-by-step flow (a container
  * whose buttons advance a sequence of screens without leaving the page — told by
  * pressing its primary button and seeing the container's content change), the
- * header's menus and the page's other disclosure widgets.
+ * header's menus and the page's other disclosure widgets. A form in a tab panel
+ * not selected is walked with its tab selected first.
  *
  * Usage:
  *   design-harness site-walks --base http://localhost:4321 --out <scratch>/walks \

@@ -8,8 +8,10 @@
  * its kind, root, records folder, recordPaths, start command, URL, language, checks
  * and sign-in page; prints the detection with where each value came from; asks the
  * owner to confirm or correct it, one question per surface; writes the file
- * (version 2) and prints it. docs/settings.md → „How setup detects" says how each
- * value is found.
+ * (version 2) and prints it, and has git ignore the folders runs write into a
+ * tree (.design-harness/, .impeccable/, .playwright-cli/, .claude/worktrees/) through the clone's
+ * .git/info/exclude where the project does not already. docs/settings.md →
+ * „How setup detects" says how each value is found.
  *
  *   --surface <name>   detect and ask about that surface only; the current file's
  *                      other surfaces are kept as they are
@@ -35,7 +37,8 @@
  * Exit codes: 0 written (or printed, with --dry-run) · 1 nothing to detect, or the
  * result is invalid · 2 used wrongly.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 
@@ -754,6 +757,7 @@ export async function runSetup(args, io) {
     }
     writeFileSync(ctx.settingsPath, content);
   }
+  const excluded = opts.dryRun ? [] : excludeRunFolders(ctx.projectRoot);
 
   if (opts.json) {
     io.out(
@@ -765,6 +769,7 @@ export async function runSetup(args, io) {
           surfaces: Object.fromEntries(found.map((s) => [s.name, { settings: s.settings, from: s.from, ...(s.skipped ? { skipped: true } : {}) }])),
           notCarriedOver: notCarried,
           written: !opts.dryRun,
+          excluded,
           ...(backup ? { previousKeptAt: backup } : {}),
           file,
         },
@@ -782,11 +787,45 @@ export async function runSetup(args, io) {
   if (backup) io.out(`The version-1 file is kept as ${backup}.`);
   io.out(opts.dryRun ? `Would write ${ctx.settingsPath} (--dry-run: nothing written):` : `Wrote ${ctx.settingsPath}:`);
   io.out(content.trimEnd());
+  if (excluded.length) io.out(`git now ignores ${excluded.join(', ')} in this clone (added to its .git/info/exclude): design runs write them into the tree.`);
   if (!opts.dryRun) {
     const check = await checkSettings({ cwd: io.cwd, pluginRoot });
     for (const w of check.warnings) io.out(`warning: ${w}`);
   }
   return 0;
+}
+
+/**
+ * The folders runs write into a tree that git must not track: the plugin's state
+ * folder, Impeccable's run-state folder (`.impeccable/`, in a surface's root),
+ * playwright-cli's (`.playwright-cli/`, in the folder a browser tool runs from) and
+ * Claude Code's worktrees (`.claude/worktrees/`, where EnterWorktree makes a run's tree).
+ */
+export const UNTRACKED_FOLDERS = ['.design-harness/', '.impeccable/', '.playwright-cli/', '.claude/worktrees/'];
+
+/**
+ * Adds each of UNTRACKED_FOLDERS that git does not ignore yet to the repository's
+ * own exclude file (`<git common dir>/info/exclude`: this clone and every worktree
+ * of it, never a tracked file). Returns the patterns added.
+ */
+export function excludeRunFolders(projectRoot) {
+  const git = (args) => execFileSync('git', args, { cwd: projectRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  const ignored = (pattern) => {
+    try {
+      git(['check-ignore', '-q', '--no-index', `${pattern}probe`]);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const missing = UNTRACKED_FOLDERS.filter((p) => !ignored(p));
+  if (!missing.length) return [];
+  const exclude = join(git(['rev-parse', '--path-format=absolute', '--git-common-dir']), 'info', 'exclude');
+  mkdirSync(dirname(exclude), { recursive: true });
+  const before = existsSync(exclude) ? readFileSync(exclude, 'utf8') : '';
+  const lead = before && !before.endsWith('\n') ? '\n' : '';
+  appendFileSync(exclude, `${lead}# design-harness: folders design runs write into a tree\n${missing.join('\n')}\n`);
+  return missing;
 }
 
 /** The usage text: this file's header comment. */

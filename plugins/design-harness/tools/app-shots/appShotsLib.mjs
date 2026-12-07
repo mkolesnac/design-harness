@@ -272,7 +272,8 @@ export function buildRunCode({ hideCss = '', plan }) {
     '    const measured = [];',
     '    const reports = [];',
     '    await page.setViewportSize({ width: c.viewport.width, height: c.viewport.height });',
-    "    await page.goto(c.url, { waitUntil: 'networkidle' });",
+    "    await page.goto(c.url, { waitUntil: 'load' });",
+    "    await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});",
     // The page's smooth scrolling off: under it every scroll below holds
     // Playwright ~400 ms (`INSTANT_SCROLL_CSS` in mockShotsLib.mjs says more).
     `    await page.addStyleTag({ content: ${JSON.stringify(INSTANT_SCROLL_CSS)} });`,

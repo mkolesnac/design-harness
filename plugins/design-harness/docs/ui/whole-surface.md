@@ -34,7 +34,10 @@ the incumbent design.
   screen-level Intent methods: each sampled screen is captured in the one state named here,
   not checked against fortify's state catalogue, and the flow's step is captured as a
   state, not walked, and gets no cognitive walkthrough — all of these belong to the
-  screen runs in the queue.
+  screen runs in the queue. What lies outside the sample — a flow's other steps, a
+  screen's other tabs and states — is not judged in this run, not from its source
+  either (`docs/engine/steps.md` → 2: never judge from source): step 7 names it not
+  judged, for a run of its screen.
 
 ## 3 — Diagnose
 
@@ -51,7 +54,8 @@ the incumbent design.
     shape a verdict or a status takes everywhere — gives the most lift per screen;
   - the way around the surface, by `skills/organize/SKILL.md` → "3. Labeling systems"
     and "5. Wayfinding design": does each navigation entry and tab name what the user
-    finds under it, do the sample's screen titles, breadcrumbs and labels name one thing
+    finds under it (judged where what lies under it is in the sample; an entry or tab
+    whose screen is not is named not judged at step 7, for a run of its screen), do the sample's screen titles, breadcrumbs and labels name one thing
     one way, and does every sampled screen say where the user is. A finding here joins
     the surface-wide tier when it changes a rule every screen follows (the navigation's
     grouping, how a screen names itself), the screen queue otherwise;

@@ -291,7 +291,9 @@ its `PRODUCT.md`, its kind from its `IDENTITY.md` and its language from its page
    <s>.<key>=<value>` and each skipped surface as `--drop <s>`. A value setup cannot
    detect and nobody answered (a language) stops the run with the key named.
 4. Add `.design-harness/`, `.playwright-cli/`, `.claude/worktrees/` and `.impeccable/`
-   to the root `.gitignore` (create it where there is none): the tools' state lives in
+   to the root `.gitignore` (create it where there is none) — setup has git ignore them
+   in this clone only (its `.git/info/exclude`); the `.gitignore` does so for every
+   clone of the new project: the tools' state lives in
    the first, `playwright-cli` leaves its page snapshots and console logs in the
    second, a design run's worktrees (`EnterWorktree`) are made in the third, and
    Impeccable keeps its run state in the fourth, in the site's folder
@@ -408,7 +410,8 @@ Then the report, in this order:
   „Open — needs the owner" section, each with the record it stands in. The site runs
   treat each as an open slot, never filled with a stand-in.
 - **Before the first design run:** commit these files — a site run that edits works in a
-  worktree (`EnterWorktree`) made from the last commit, which would not hold them. This
+  worktree (`EnterWorktree`) started at the commit the session sits on, which would not
+  hold them. This
   skill never commits.
 - **Next:** `/design-harness:site-look` — it explores the site's design language on the
   homepage. Answer the open lines first where they are the visitor, the offer or the

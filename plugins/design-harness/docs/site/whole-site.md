@@ -146,7 +146,7 @@ was, the hooks go unused and the report says so in one line.
   the site's `PRODUCT.md` → „Design-run instructions" name as sending visitors to it
   (the product's code, its e-mails, the project's other surfaces, a map of the old
   site's redirects — a search of each for the page's path), the links an interactive
-  part of the site shares (as its walk records them), and search where the run holds data on it — where it holds
+  part of the site shares (the address a result or a state is given to send or copy, read by the inventory agent from the part's code — a walk records screens, not addresses), and search where the run holds data on it — where it holds
   none, it says so and reads the page's search value from what it is about (a named
   topic, a free tool and a reference entry are searched for; a page listing other pages
   is not). Where „Design-run instructions" name no such places, the outside arrivals

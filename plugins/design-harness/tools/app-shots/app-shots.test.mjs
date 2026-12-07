@@ -177,7 +177,8 @@ describe('buildRunCode', () => {
   test('opens each route of the plan and captures it, signing no one in', () => {
     const code = buildRunCode({ plan });
     expect(code.startsWith('async page => {')).toBe(true);
-    expect(code).toContain("await page.goto(c.url, { waitUntil: 'networkidle' });");
+    expect(code).toContain("await page.goto(c.url, { waitUntil: 'load' });");
+    expect(code).toContain("await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});");
     expect(code).toContain('"/o/team-1366-first.png"');
     expect(code).not.toContain('Sign in');
     expect(code).not.toContain('addInitScript');

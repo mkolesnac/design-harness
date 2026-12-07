@@ -4,8 +4,8 @@
  *
  *   design-harness setup [--surface <name>] [--yes] [--dry-run] [--json] [--set …] [--drop …]
  *   design-harness setup --help         its usage (lib/setup.mjs's header comment)
- *   design-harness config show [--surface <name>] [--json] [--port <n>|auto]
- *   design-harness config check
+ *   design-harness config show [--surface <name>] [--json] [--port <n>|auto] [--wait <seconds>]
+ *   design-harness config check        (also has git ignore the folders runs write into a tree)
  *   design-harness docs path <name> | docs list
  *   design-harness doctor
  *   design-harness <tool> [args]        one row of lib/tools.mjs each
@@ -25,7 +25,8 @@ import { checkSettings, flatten, loadConfig, settingsStatus } from './config.mjs
 import { docPath, listDocs } from './docs.mjs';
 import { formatDoctor, runDoctor } from './doctor.mjs';
 import { HarnessError, UsageError } from './errors.mjs';
-import { runSetup, terminalAsk } from './setup.mjs';
+import { projectContext } from './projectRoot.mjs';
+import { excludeRunFolders, runSetup, terminalAsk } from './setup.mjs';
 import { TOOLS } from './tools.mjs';
 
 export const BUILTINS = ['setup', 'config', 'docs', 'doctor', 'help'];
@@ -37,7 +38,7 @@ export function usage(pluginRoot, tools = TOOLS) {
     '',
     '  setup [--surface <name>] [--yes] [--dry-run] [--json] [--set <s>.<key>=<v>] [--drop <s>]',
     '                       detect the surfaces, ask the owner, write design-harness.json (setup --help)',
-    '  config show [--surface <name>] [--json] [--port <n>|auto]',
+    '  config show [--surface <name>] [--json] [--port <n>|auto] [--wait <seconds>]',
     '                       the resolved settings (records, defaults and presets merged, paths absolute)',
     '  config check         validate design-harness.json and every path it records',
     '  docs path <name>     the absolute path of a plugin doc (engine/steps, site/core, …)',
@@ -100,23 +101,69 @@ export function parseShowArgs(args) {
     if (flag === '--json') opts.json = true;
     else if (flag === '--surface') opts.surface = value();
     else if (flag === '--port') opts.port = value();
-    else throw new UsageError(`config show: unknown argument "${a}" (takes --surface <name>, --json, --port <n>|auto)`);
+    else if (flag === '--wait') {
+      const v = value();
+      if (!/^\d+$/.test(v) || Number(v) < 1) throw new UsageError(`--wait takes a number of seconds (got ${v})`);
+      opts.wait = Number(v);
+    } else throw new UsageError(`config show: unknown argument "${a}" (takes --surface <name>, --json, --port <n>|auto, --wait <seconds>)`);
   }
+  if (opts.wait !== undefined && !opts.surface) throw new UsageError('config show --wait needs --surface <name>: it waits for that surface\'s URL');
+  if (opts.wait !== undefined && opts.port === 'auto') throw new UsageError('config show --wait takes the port the server was started on (--port <n>), not --port auto');
   return opts;
+}
+
+/** Whether anything answers at a URL over HTTP (any status counts). */
+export async function answers(url, timeoutMs = 3000) {
+  try {
+    await fetch(url, { method: 'GET', redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * `config show --wait <seconds>`: resolves the settings again — running the surface's
+ * urlCommand again — until a server answers at its URL, for at most that long, in one
+ * command (a run waits on it, never in a loop of its own). Returns the last resolution
+ * and whether it answered.
+ */
+export async function waitForUrl({ load, surface, seconds, probe = answers, pause = (ms) => new Promise((r) => setTimeout(r, ms)), now = Date.now }) {
+  const deadline = now() + seconds * 1000;
+  for (;;) {
+    const got = await load();
+    const url = got.config.surfaces?.[surface]?.url;
+    if (url && (await probe(url))) return { ...got, answered: true };
+    if (now() >= deadline) return { ...got, answered: false };
+    await pause(2000);
+  }
 }
 
 async function configCommand(args, io) {
   const [sub, ...rest] = args;
   if (sub === 'show') {
     const opts = parseShowArgs(rest);
-    const { config, warnings } = await loadConfig({ cwd: io.cwd, surface: opts.surface, port: opts.port, pluginRoot: io.pluginRoot });
+    const load = () => loadConfig({ cwd: io.cwd, surface: opts.surface, port: opts.port, pluginRoot: io.pluginRoot });
+    const got = opts.wait === undefined ? { ...(await load()), answered: true } : await waitForUrl({ load, surface: opts.surface, seconds: opts.wait });
+    const { config, warnings } = got;
     for (const w of warnings) io.err(`design-harness: warning: ${w}`);
     if (opts.json) io.out(JSON.stringify(config, null, 2));
     else io.out(flatten(config).join('\n'));
+    if (!got.answered) {
+      io.err(`design-harness: nothing answered at surfaces.${opts.surface}.url (${config.surfaces?.[opts.surface]?.url ?? 'no URL'}) within ${opts.wait} s`);
+      return 1;
+    }
     return 0;
   }
   if (sub === 'check') {
     if (rest.length) throw new UsageError(`config check takes no arguments (got ${rest.join(' ')})`);
+    let excluded = [];
+    try {
+      excluded = excludeRunFolders(projectContext(io.cwd).projectRoot);
+    } catch {
+      // not a git clone: nothing to have git ignore
+    }
+    if (excluded.length) io.out(`git now ignores ${excluded.join(', ')} in this clone (added to its .git/info/exclude): design runs write them into the tree.`);
     const { settingsPath, errors, warnings, checked } = await checkSettings({ cwd: io.cwd, pluginRoot: io.pluginRoot });
     for (const w of warnings) io.out(`warning: ${w}`);
     for (const e of errors) io.out(`error: ${e}`);

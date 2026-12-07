@@ -224,6 +224,7 @@ describe('buildRunCode', () => {
     const page = {
       setViewportSize: async () => {},
       goto: async (url) => ({ status: () => (url.includes('invoice/') ? 404 : 200) }),
+      waitForLoadState: async () => {},
       addStyleTag: async () => {},
       waitForTimeout: async () => {},
       waitForFunction: async () => {},

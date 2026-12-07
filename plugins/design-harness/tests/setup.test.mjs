@@ -228,6 +228,21 @@ describe('setup writes the settings file', () => {
     expect(config.surfaces.app.signIn).toBe('/sign-in');
   });
 
+  test('the folders runs write into a tree are ignored through the clone\'s own exclude file, once', async () => {
+    const repo = singleSite();
+    writeFileSync(join(repo, '.gitignore'), '.design-harness/\n');
+    const first = await setup(repo, ['--yes']);
+    expect(first.out).toContain('git now ignores .impeccable/, .playwright-cli/, .claude/worktrees/');
+    const exclude = readFileSync(join(repo, '.git', 'info', 'exclude'), 'utf8');
+    expect(exclude).toContain('.impeccable/\n.playwright-cli/\n.claude/worktrees/\n');
+    expect(exclude).not.toContain('.design-harness/');
+    const again = await setup(repo, ['--yes']);
+    expect(again.out).not.toContain('git now ignores');
+    expect(readFileSync(join(repo, '.git', 'info', 'exclude'), 'utf8')).toBe(exclude);
+    const dry = await setup(singleSite(), ['--dry-run', '--json']);
+    expect(JSON.parse(dry.out).excluded).toEqual([]);
+  });
+
   test('--dry-run writes nothing; --json prints the detection as JSON', async () => {
     const repo = singleSite();
     const dry = await setup(repo, ['--dry-run']);

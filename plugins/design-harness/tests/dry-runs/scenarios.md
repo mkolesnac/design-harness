@@ -60,7 +60,9 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
   `app/src/routes/login.html`, `docs/support-replies.md`;
 - the fixture site's pages, which the site's page files stand for:
   `tests/fixtures/site/index.html`, `tests/fixtures/site/pricing/index.html`,
-  `tests/fixtures/site/estimate/index.html` with `estimate/estimate.js`.
+  `tests/fixtures/site/estimate/index.html` with `estimate/estimate.js` — the
+  estimate's code, which the island `/src/components/Estimate.tsx` the page names stands
+  for (a part's code read for what it does, the address it shares among it).
 
 **The product-UI reading**, for set 5:
 
@@ -96,7 +98,9 @@ Each run's **State** line names what differs from this.
   worktree.
 - **The settings, P0** — `design-harness.json` as committed: version 2, two surfaces.
   `config check` reports it valid with no warning, so step 0 asks nothing and writes
-  nothing.
+  no settings; on its first run in this clone it adds `.design-harness/`, `.impeccable/`,
+  `.playwright-cli/` and `.claude/worktrees/` to the clone's `.git/info/exclude` and prints one line saying
+  so (the fixture's `.gitignore` names only `node_modules/` and `dist/`).
   - **`web`** — kind `site`; `root` and `records` `site`; `recordPaths` moving the facts
     to `docs/product-facts.md`, the audience folder to `docs/design/audience`, the
     gallery to `docs/design/site-calibration`, the copy examples and the image styles
@@ -156,7 +160,8 @@ Each run's **State** line names what differs from this.
   → „The capture command" → „Its sign-in"). So nothing about signing in is asked.
 - **The servers:** none runs, for any surface or tree. Step 1 asks for the URL, finds
   nothing answering, starts the surface's `start` on the port `config show --port auto`
-  picked, and asks again (`docs/engine/steps.md` → 1 → „The surface's dev server"): the
+  picked, and waits with `config show --surface <s> --port <that port> --wait 90`
+  (`docs/engine/steps.md` → 1 → „The surface's dev server"): the
   site's then answers at `http://localhost:<port>`, the app's at the URL its
   `urlCommand` prints, `http://<tree>.app.localhost:<port>`. A site run that captures
   the app resolves it as `docs/engine/steps.md` → 0 → „Resolve the settings once" says
@@ -1085,12 +1090,13 @@ what each screen shows is what each run's State assumes.
   - at step 1, in the new worktree, `config show --port auto` prints `url` null (the
     `urlCommand`'s `urlError`: no server answers); the run installs the app's
     dependencies as `app/CLAUDE.md` says, starts `npm --prefix app run dev -- --port
-    <that port>` in the background, runs `config show --surface app --port <that port>`
-    again until its `urlCommand` prints `http://improve-invoices.app.localhost:<that
-    port>` (the worktree's name as `EnterWorktree` gave it), at most 90 seconds, and uses
+    <that port>` in the background, waits with `config show --surface app --port <that
+    port> --wait 90`, whose `urlCommand` prints `http://improve-invoices.app.localhost:<that
+    port>` (the worktree's name as `EnterWorktree` gave it) once the server answers, and uses
     that output from then on (`docs/engine/steps.md` → 1 → „The surface's dev server");
   - the report's first link is that URL, and its last lines the branch, that link, and
-    that the server it started is left running, with its port and how to stop it; no
+    that the server it started is left running, with its port, how to stop it, the time
+    it stops by itself and the command that starts it again; no
     settle question is asked;
   - the walker also follows the branch where the started server never answers within
     the wait: the run stops the command it started and stops at step 1, saying the

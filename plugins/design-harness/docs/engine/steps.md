@@ -129,7 +129,8 @@ files to their agents and override their interactive steps:
   way Impeccable's new-work and `document` reference say; a change to product
   behaviour goes where the procedure says. No Impeccable design.json and no direction
   contract is left in the repo. A surface brief Impeccable writes into its own
-  run-state folder stays untracked (git ignores that folder).
+  run-state folder stays untracked (`design-harness config check`, which step 0 runs,
+  has git ignore that folder, `.impeccable/`).
 - **Context:** run `design-harness impeccable context --target <path>` once, from the
   surface's project root (`surfaces.<s>.root`), then `cd` back to the project root
   before the next agent starts (subagents start in the session's current directory,
@@ -170,7 +171,7 @@ a browser or writing files goes to a background agent (Agent tool, `general-purp
 has not seen this conversation) and whose return is short: file paths with one line
 each, or a written table, never a transcript. Agents never call `EnterWorktree`; they
 work in this tree, on its port and (where the surface signs in) its account. Every
-agent prompt carries this rule verbatim — a blind agent's too (0 → „The surface's own
+agent prompt carries these two rules verbatim — a blind agent's too (0 → „The surface's own
 rules"), save a reading run through `design-harness blind-read`, whose reader runs no
 command and whose question file is the procedure's alone: it says nothing about what
 the agent judges:
@@ -179,7 +180,12 @@ the agent judges:
   foreground with a timeout long enough for it — several at once as separate calls in
   one message — and never end your turn while a command you started in the background
   is still running: the end of your turn is your return, and in an unattended session
-  (`claude -p`) a command left running is stopped when the session ends.
+  (`claude -p`) a command left running keeps the session open, or is stopped when it
+  ends.
+- **The dev server is the orchestrator's.** Where a dev server's URL you were given
+  does not answer, return at once, saying so and naming what you could not do; never
+  run a surface's `start`, and never start a server in its place (a `design-harness`
+  tool that serves what it needs inside its own command is not one).
 
 Once the run sits in a worktree (step 1), every agent prompt — a blind agent's too, a
 `blind-read` question aside — also carries these two rules verbatim:
@@ -217,12 +223,19 @@ step 3 → „Rework" says), and two builders in one tree would edit the same sh
 per decision, and only the single screenshots a finding or a miss points at — at most
 four per response.
 
+**The orchestrator waits on its agents' completion notices**, never on a timed wake-up
+(`ScheduleWakeup`) it sets for itself: a wake-up still pending when the run has reported
+wakes the run again after its work is done, and keeps an unattended session (`claude
+-p`) open until it fires.
+
 ## 0 — Scope and the user's notes
 
 The procedure reads the argument and sets the scope. Then:
 
 - **The settings file is current.** The plugin writes `design-harness.json` itself.
-  Where it is missing, is version 1, or records a path that is gone (`design-harness
+  Run `design-harness config check` from the project root (it also has git ignore the
+  folders runs write into a tree, `docs/settings.md` → „How setup detects", item 5).
+  Where the file is missing, is version 1, or records a path that is gone (`design-harness
   config check` fails), run `design-harness setup --dry-run --json` and ask the owner
   one question per surface it detected, four to an `AskUserQuestion` call: „Confirm
   (Recommended)" first, the detected values in its description, then „Leave this
@@ -253,8 +266,8 @@ The procedure reads the argument and sets the scope. Then:
   --surface <u> --port auto` run in the run's tree once this surface's server answers
   (so its port is another), and finds or starts `<u>`'s server as step 1 → „The
   surface's dev server" says, for `<u>`; that output is `<u>`'s for the rest of the run.
-  A server the run started for another surface is stopped before the run ends: no
-  preview link points at it.
+  A server the run started for another surface is stopped before the report (7), once
+  no step left needs it: no preview link points at it.
 - **The surface's own rules.** Read `PRODUCT.md` → „Design-run instructions"
   (`surfaces.<s>.records.product`) now and hold it through the run: a bullet outside a
   step's heading binds the whole run (or, where it names the steps it binds, those
@@ -306,7 +319,23 @@ The procedure reads the argument and sets the scope. Then:
 
 - **Isolation.** A run that may edit **enters a worktree now** (`EnterWorktree`, named
   for the surface and the scope, e.g. `improve-homepage`) unless this session already
-  sits in one, and runs step 0's two `config show` commands once more inside it. Every capture,
+  sits in one, in this order:
+  1. Before entering, it reads the commit the session sits on (`git rev-parse HEAD`).
+  2. It enters. The new worktree starts where Claude Code's `worktree.baseRef` puts it —
+     by default the remote's default branch, not that commit: where the new tree's `git
+     rev-parse HEAD` differs from it, the orchestrator moves the new branch to it
+     itself (`git reset --hard <commit>` in the new tree, the commit written out), so the
+     run designs on the tree it was started from.
+  3. Where step 0 wrote the settings file, the new worktree does not hold it (a
+     worktree holds only what is committed): the run writes it there the same way —
+     `design-harness setup --yes` with step 0's `--set` and `--drop` — and commits it on
+     the run's branch, its first commit, for the owner to merge with the rest. The
+     report (7) then says what the main tree's copy needs before the merge: a file step 0
+     created is deleted (git refuses to overwrite an untracked file); a tracked file step
+     0 rewrote is restored (`git checkout -- design-harness.json`).
+  4. It runs step 0's two `config show` commands once more inside it.
+
+  Every capture,
   every change made to reach a state and its revert, the build and the user's review
   then happen in one tree, on its own branch (on the account this session alone uses,
   where the surface signs in). If the run ends on „Verdict only", offer to remove the
@@ -317,13 +346,19 @@ The procedure reads the argument and sets the scope. Then:
   `surfaces.<s>.url` line of step 0's `config show` (run with `--port auto`, so `{port}`
   is a free port picked for this tree and `{tree}` the tree's name) — what
   `surfaces.<s>.urlCommand` prints, where one is set, else `surfaces.<s>.url` with its
-  placeholders filled. Where a server answers there, the run uses it. Otherwise it starts
+  placeholders filled. Where the line holds a URL and a server answers there (`curl -s -o
+  /dev/null <url>` exits 0), the run uses it; a `url` resolved to null, its `urlError`
+  set, is nothing answering. Otherwise it starts
   the server itself: `surfaces.<s>.start` as that same output fills it (the same
   `{port}`, this tree's `{tree}`), from the project root, in the background (Bash
-  `run_in_background`), and asks for the URL again every few seconds until a server
-  answers there, for at most 90 seconds: `design-harness config show --surface <s>
-  --port <that port>`, which runs `urlCommand` again (else fills `url` with that port);
-  the output that answers replaces step 0's. A new worktree holds none of the files git ignores, so the surface's
+  `run_in_background`, its `timeout` set to two hours, `7200000`: a background command
+  is stopped when its timeout runs out), and waits for a server to answer, for at most
+  90 seconds, in one command that waits by itself — no loop, no timed wake-up:
+  `design-harness config show --surface <s> --port <that port> --wait 90` (its Bash
+  `timeout` above the wait, `150000`), which
+  resolves the settings again (running `urlCommand` again, where one is set) until a
+  server answers at the URL, and exits non-zero where none does; its output replaces
+  step 0's. A new worktree holds none of the files git ignores, so the surface's
   installed dependencies are not in it: where they are missing, they are installed in
   this tree before the server starts — as the surface's „Design-run instructions" say
   they are installed, where the run reads them (for another surface a run captures, 0 →
@@ -332,14 +367,39 @@ The procedure reads the argument and sets the scope. Then:
   runs (`npm ci`, `pnpm install --frozen-lockfile` … in the folder of its lockfile). Only where the server
   still does not answer after the wait does the run stop here: it stops the command it
   started, and says the command, what it printed last, and what `config show` printed
-  for the URL (its `urlError`, where `urlCommand` failed). A surface whose `start` is null has no server
+  for the URL (its `urlError`, where `urlCommand` failed); a worktree it entered at
+  this step it offers in one line to remove (`ExitWorktree`), and under `auto` removes.
+  A surface whose `start` is null has no server
   the run can start: where nothing answers at its URL, the run stops here at once,
   saying so. Every step below that names „the dev server" means the URL that answered.
-  **A server the run started** is the run's to stop: it is stopped before the run ends,
-  unless the report's preview link points at it (a run that built, but under `auto`,
-  whose report to its caller carries no preview link; a `--verify` run) —
-  then it is left running, and the report says so, with its port and how to stop it
-  (stop the process listening on that port, or end the session).
+  **A server the run started ends when its timeout runs out**, two hours after it was
+  started, and a stop waits on the owner as long as the owner takes: so a step that
+  needs the dev server after a stop or after any agent returns first checks that it
+  still answers (`curl -s -o /dev/null <url>`, its URL, exits 0), and where it does not, the run starts it again as above, on
+  the same port, before that step goes on — for each server the run started, this
+  surface's and another's it captures, and before the report's preview link too; a
+  capture that failed on it is taken again. Where such a restart does not answer within
+  the wait, the run stops the command and goes on without that server, never stopping
+  at step 1 or offering to remove its tree: the step that needed it names what it could
+  not capture or check (not judged), and the report gives, in place of the preview link,
+  the command that starts it and what it printed last. An agent that finds a server not answering
+  returns, as „Who does what" has every agent prompt say; the run starts it again as
+  above and resumes that agent's work. The notice of a server that ended on its own
+  before the run has reported is answered by nothing: the next step that needs it starts
+  it again. The completion notice of the server the report's preview link points at, reaching
+  the session after the run has reported, is answered with one line — the preview has
+  stopped, and the command that starts it again — and nothing else (a start after the
+  report gives its new stop time); the notice of a
+  server the run stopped itself is not answered.
+  **A server the run started** is the run's to stop: it is stopped before the report
+  (7), unless the report's preview link points at it (a run that built; a `--verify` run) —
+  then it is left running, and the report says so, with its port, how to stop it
+  (stop the process listening on that port, or end the session), the time it stops by
+  itself (two hours after it was last started) and the command that starts it again
+  (`surfaces.<s>.start` as the run filled it, from the tree's project root). Under `auto` it is
+  stopped in every case: the report to the caller carries no preview link, and in an
+  unattended session (`claude -p`) a server left running keeps the session open until
+  its timeout runs out.
 - Run Impeccable's context command (above) and note its directives.
 
 ## 2 — Capture
@@ -413,7 +473,9 @@ procedure asks whose sign-in it is (a site's pictures of the product:
   account (under `### 2 — Capture`), or what the owner told the session for this tree.
   Where the session has none, ask the owner once (`AskUserQuestion`: the account's
   e-mail and password, or „I'll sign in myself in the browser"). Under `auto` nobody
-  is asked: with no credentials in the session and no sign-in saved for this tree,
+  is asked: with no credentials in the session and no sign-in saved for this tree —
+  save a site run's capture of another surface for its pictures of the product, which
+  takes no capture and goes on (`docs/site/app-pictures.md` → „Which account") —
   nothing behind the sign-in is captured or judged and nothing is built; the run stops
   the server it started, leaves no worktree it entered (`ExitWorktree`, removing it),
   and ends with a decision-stop item naming the variables the
@@ -984,10 +1046,13 @@ for steps 2–5, and the build is someone else's:
 - What the procedure adds to the report, and every staleness the run noticed in a
   record it only reads (the product facts, the voice digest), with the command the
   owner starts to refresh it.
+- Where the run committed the settings file step 0 wrote (1 → „Isolation", item 3),
+  what the main tree's copy needs before the merge.
 - **The branch and the preview link.** A run that built has committed its work on its
   worktree's branch; the report ends with the branch's name and the preview link above
-  — with, where the run started the server the link points at, its port and how to stop
-  it (1 → „The surface's dev server") — followed only by the one line the procedure
+  — with, where the run started the server the link points at, its port, how to stop
+  it, the time it stops by itself and the command that starts it again (1 → „The
+  surface's dev server") — followed only by the one line the procedure
   names for a question it asks at the end of the run, where it asks one (the site's
   settle line, `skills/site-settle/SKILL.md` → „Who asks it, and when"). A run that
   built nothing but committed something alone on its branch (a record a step wrote, a
@@ -1009,7 +1074,9 @@ report names the command the owner runs for it once the build is merged.
   open, the „not judged" list, the questions left for the owner, any staleness, and the
   command that checks the build once the project has made it:
   `/design-harness:<the skill> <the scope> --verify <file>`.
-- **`--verify`:** the one link first is the dev server serving the verified build. Then
+- **`--verify`:** the one link first is the dev server serving the verified build (under
+  `auto`, the command that serves it: `surfaces.<s>.start` as step 1 filled it, from the
+  project root of the tree holding the build, with that tree's branch and commit). Then
   the score before (the spec's) → after as above, each acceptance criterion pass or miss
   with the picture that shows it, what the blind readers found, every finding open, the
   fix list (6 → „Under `--verify`"), and the „not judged" list.

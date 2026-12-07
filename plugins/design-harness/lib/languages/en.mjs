@@ -44,7 +44,7 @@ export default {
   sendWords: [
     'send', 'submit', 'subscribe', 'sign up', 'signup', 'sign in', 'log in', 'login', 'sign out', 'log out',
     'register', 'join', 'request', 'book', 'reserve', 'pay', 'buy', 'order', 'checkout', 'check out',
-    'purchase', 'donate', 'apply', 'confirm', 'post', 'publish', 'upload', 'save', 'delete', 'invite',
+    'purchase', 'donate', 'apply', 'confirm', 'post', 'publish', 'upload', 'save', 'delete', 'invite', 'create',
     'contact', 'enrol', 'enroll', 'get a quote',
   ],
   /** The walker's back words: a button labelled with one goes back a step and is never taken as the way forward. */

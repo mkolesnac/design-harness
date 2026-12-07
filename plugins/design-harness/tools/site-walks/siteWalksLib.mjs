@@ -336,12 +336,12 @@ export function planParts(snap) {
     return t.length > 60 ? `${t.slice(0, 57)}…` : t;
   };
   snap.forms.forEach((f, i) => {
-    parts.push({ key: `form${i + 1}`, kind: 'form', n: i + 1, label: clip(f.label), visible: f.visible, sel: `[data-dh-f="${f.f}"]` });
+    parts.push({ key: `form${i + 1}`, kind: 'form', n: i + 1, label: clip(f.label), visible: f.visible, tab: f.tab ? clip(f.tab) : null, sel: `[data-dh-f="${f.f}"]` });
   });
   let n = 0;
   for (const s of snap.scopes) {
     if (s.chrome || s.tag === 'form') continue;
-    const own = snap.controls.filter((c) => c.scope === s.s && !c.form && !c.chrome && !isDisclosureControl(c));
+    const own = snap.controls.filter((c) => c.scope === s.s && (c.form === null || c.form === undefined) && !c.chrome && !isDisclosureControl(c));
     if (!own.length) continue;
     const visible = own.filter((c) => c.visible);
     n += 1;
@@ -449,7 +449,10 @@ export function collectPage() {
     while (p && !isScope(p)) p = p.parentElement;
     return p || document.body;
   };
-  const headingIn = (el) => text(el.querySelector('h1, h2, h3, h4, h5, h6, [role=heading]'));
+  const headingIn = (el) => {
+    const all = [...el.querySelectorAll('h1, h2, h3, h4, h5, h6, [role=heading]')];
+    return text(all.find((h) => visible(h)) || all[0]);
+  };
   const labelledBy = (el) => {
     const ids = (el.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean);
     return ids.map((id) => text(document.getElementById(id))).join(' ').trim();
@@ -461,16 +464,28 @@ export function collectPage() {
   const labelOfControl = (el) => (el.getAttribute('aria-label') || text(el) || el.value || el.getAttribute('title') || '').trim();
   const parents = new Map();
   const scopes = new Map();
+  // The tab that shows a hidden tab panel: the tab naming it in aria-controls, or the one its aria-labelledby names.
+  const tabOf = (el) => {
+    const panel = el.closest('[role=tabpanel]');
+    if (!panel) return null;
+    const byControls = panel.id ? [...document.querySelectorAll('[role=tab]')].find((t) => (t.getAttribute('aria-controls') || '').split(/\s+/).includes(panel.id)) : null;
+    const byLabel = (panel.getAttribute('aria-labelledby') || '').split(/\s+/).map((id) => document.getElementById(id)).find((t) => t && t.getAttribute('role') === 'tab');
+    const tab = byControls || byLabel || null;
+    return tab && visible(tab) ? tab : null;
+  };
   const forms = [...document.querySelectorAll('form')];
   const formData = forms.map((f, i) => {
     f.setAttribute('data-dh-f', String(i));
     const firstLabel = text(f.querySelector('label'));
+    const shown = visible(f);
+    const tab = shown ? null : tabOf(f);
     return {
       f: i,
       hasAction: f.hasAttribute('action'),
       hasMethod: f.hasAttribute('method'),
       label: f.getAttribute('aria-label') || labelledBy(f) || headingIn(f) || sectionHeading(f) || firstLabel,
-      visible: visible(f),
+      visible: shown,
+      tab: tab ? (tab.getAttribute('aria-label') || text(tab)) : null,
       chrome: chrome(f),
     };
   });
@@ -615,7 +630,8 @@ export function collectScope({ sel, outer }) {
     n += 1;
   }
   const closed = [...el.querySelectorAll('details')].filter((d) => !d.open && visible(d)).length;
-  const heading = text(el.querySelector('h1, h2, h3, h4, h5, h6, [role=heading]'));
+  const headings = [...el.querySelectorAll('h1, h2, h3, h4, h5, h6, [role=heading]')];
+  const heading = text(headings.find((h) => visible(h)) || headings[0]);
   const values = [...el.querySelectorAll('input, textarea, select')].map((f) => `${f.value}:${f.checked ? 1 : 0}`).join(',');
   return {
     found: true,
@@ -625,6 +641,24 @@ export function collectScope({ sel, outer }) {
     fields,
     closedFolds: closed,
   };
+}
+
+/**
+ * Selects the tab that shows `sel`'s hidden tab panel (the tab naming the panel
+ * in `aria-controls`, or the one its `aria-labelledby` names), as a user would
+ * click it. Returns whether a tab was clicked.
+ */
+export function revealTab({ sel }) {
+  const el = document.querySelector(sel);
+  const panel = el ? el.closest('[role=tabpanel]') : null;
+  if (!panel) return false;
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const tab =
+    (panel.id && tabs.find((t) => (t.getAttribute('aria-controls') || '').split(/\s+/).includes(panel.id))) ||
+    (panel.getAttribute('aria-labelledby') || '').split(/\s+/).map((id) => document.getElementById(id)).find((t) => t && t.getAttribute('role') === 'tab');
+  if (!tab) return false;
+  tab.click();
+  return true;
 }
 
 /**
@@ -759,8 +793,15 @@ export async function runSiteWalks(page, C, H) {
   const walkPart = async (path, stem, part, pass, vp) => {
     const base = { path, part: { kind: part.kind, n: part.n, label: part.label }, pass, width: vp.width };
     await load(path);
-    const snap = await H.inPage(pg, 'collectPage', {});
-    const again = H.planParts(snap).parts.find((p) => p.key === part.key);
+    let snap = await H.inPage(pg, 'collectPage', {});
+    let again = H.planParts(snap).parts.find((p) => p.key === part.key);
+    // A form behind a tab not selected: select its tab first, as a user would.
+    if (again && !again.visible && again.tab) {
+      await H.inPage(pg, 'revealTab', { sel: again.sel });
+      await pg.waitForTimeout(C.settleMs);
+      snap = await H.inPage(pg, 'collectPage', {});
+      again = H.planParts(snap).parts.find((p) => p.key === part.key);
+    }
     if (!again || !again.visible) {
       events.push({ ...base, status: 'not walked', reason: again ? 'hidden' : 'gone' });
       return { varied: false };
@@ -906,7 +947,7 @@ export async function runSiteWalks(page, C, H) {
       if (!plan.parts.length) events.push({ path, name: 'no form, flow, menu or disclosure', status: 'nothing to walk', width: vp.width });
       for (const part of plan.parts) {
         const base = { path, part: { kind: part.kind, n: part.n, label: part.label }, width: vp.width };
-        if (!part.visible) {
+        if (!part.visible && !part.tab) {
           if (part.kind !== 'flow') events.push({ ...base, status: 'not walked', reason: 'hidden' });
           continue;
         }
@@ -952,7 +993,7 @@ export const ENGINE_HELPERS = {
 };
 
 /** The collectors run in the page. */
-const COLLECTORS = { collectPage, collectScope, frameScope, pageBox, openFolds, fingerprintOf };
+const COLLECTORS = { collectPage, collectScope, revealTab, frameScope, pageBox, openFolds, fingerprintOf };
 
 /**
  * The Playwright code for one call (`async page => {…}`): the pages, the

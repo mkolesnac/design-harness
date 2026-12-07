@@ -452,7 +452,11 @@ export function buildRunCode({
     '  const missing = [];',
     '  for (const s of steps) {',
     '    await page.setViewportSize({ width: s.viewport.width, height: s.viewport.height });',
-    "    const resp = await page.goto(s.url, { waitUntil: 'networkidle' });",
+    // Load, then wait for the network to go quiet for at most ten seconds: a page
+    // that never goes quiet (analytics, a socket — most live sites the craft bar
+    // names) is captured once loaded rather than failing on the goto's timeout.
+    "    const resp = await page.goto(s.url, { waitUntil: 'load' });",
+    "    await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});",
     "    if (resp && resp.status() >= 400) { missing.push(resp.status() + ' ' + s.url); continue; }",
     ...hideCssLines(hideCss, '    '),
     `    await page.addStyleTag({ content: ${JSON.stringify(INSTANT_SCROLL_CSS)} });`,
@@ -493,7 +497,8 @@ export function buildRunCode({
   if (compare) {
     lines.push(
       `  await page.setViewportSize({ width: ${COMPARE_SHEET_WIDTH}, height: 1000 });`,
-      `  await page.goto(${JSON.stringify(baseUrl)} + '/' + ${JSON.stringify(compare.htmlFile)}, { waitUntil: 'networkidle' });`,
+      `  await page.goto(${JSON.stringify(baseUrl)} + '/' + ${JSON.stringify(compare.htmlFile)}, { waitUntil: 'load' });`,
+      "  await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});",
       '  await page.waitForTimeout(800);',
       `  await page.screenshot({ path: ${JSON.stringify(compare.pngPath)}, fullPage: true });`,
     );
@@ -518,7 +523,8 @@ function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, cs
   const restore = keepFixed ? [] : [`        await page.evaluate(${RESTORE_FIXED_FN});`];
   if (frames > 0) {
     out.push(
-      "      await page.goto(s.url, { waitUntil: 'networkidle' });",
+      "      await page.goto(s.url, { waitUntil: 'load' });",
+      "      await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});",
       ...hideCssLines(hideCss, '      '),
       `      await page.addStyleTag({ content: ${JSON.stringify(INSTANT_SCROLL_CSS)} });`,
       ...injectedCssLines(css, '      '),
