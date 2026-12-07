@@ -1,0 +1,140 @@
+# Pictures of the app's own screens — composed captures
+
+Read only where the profile sets `pictures.appCapture`: then a picture of the app may
+also be a **composed capture**, a tightly cropped detail of a real screen of the app,
+captured from its demo account. Without `pictures.appCapture` no capture is taken, no
+brief carries one, and the pictures of the app are designed pieces and generated
+pictures alone (`docs/site/core.md` → its opening); a designed piece is then checked
+against the app's code and strings rather than against a capture, and nothing below
+applies.
+
+This file adds to `docs/site/core.md` and `docs/site/pictures.md` at the places they
+name it, under the same step numbers; it replaces no sentence of either. Which form a
+picture of the app takes — a composed capture, a designed piece or a generated picture —
+is the brief's, under the site's `PRODUCT.md`'s pictures' rules, which name none
+preferred; how the look stages a capture and the size it is shown at are the identity
+record's (`IDENTITY.md`, its capture rule); paths written `docs/…` are under the plugin
+root.
+
+## The capture command
+
+`pictures.appCapture.command` is the project's own tool. It signs in as the demo account
+(`pictures.appCapture.demoAccount`), enters each shot's records through the app, and
+saves the screen at 2× to the OS temp directory. The procedure calls it so:
+
+- `<command> --list` — the shots it holds, each a screen of the app in one state at one
+  window size (its own; a new or changed shot is a repo edit, made in the project);
+- `<command> <shot> --out <dir>` — that shot's still, into `<dir>` (the run's scratchpad);
+- `<command> --record <shot> --out <dir>` — its clip, where the shot has one;
+- `--base <url>` on any of them where the app's server is not the command's default: a
+  product-ui surface's `devServer` in the profile where the project has one, else the
+  server the project's command documents.
+
+Its output — a still, or a clip with `--record` — is what a designed piece is checked
+against, and what a composed capture is cut from. Who may be captured, with which
+records, and in what state: `docs/site/pictures.md` → „Captures of the app".
+
+**A composed capture** is a tightly cropped detail of a shot's still: the app's chrome
+cut away, cut at whole rows or blocks so no sentence is cut off, clear of every label
+and control at its edges — a small detail or most of a screen, shown large. It is
+prepared as WebP (`design-harness prepare-web <in.png> <out.webp> --no-whiten`) under the
+site's served public folder, under 120 KB, and recorded with its shot and its cut in the
+sources record of the site's captures (`docs/site/pictures.md` → „Records beside, never
+in, the served folder"), which also gives each file's pixel size. An uncropped capture is
+never committed under the served folder. A state the shot lacks is entered through the
+app and captured again; where no shot can hold it without a change to the command, the
+brief says so (below).
+
+## The brief's screen
+
+The brief's „The screen" line (`docs/site/core.md` → 3 → „Every picture of the app
+starts as a brief") carries, beside the screen and its strings, a capture of it from
+the demo account (`<command> <shot> --out <scratchpad>`, the shots named by `--list`),
+and whether its words pass the plain-words rule (`PRODUCT.md`'s pictures' rules), which
+decides whether a capture can be the picture's form: among a picture agent's candidates
+(`docs/site/core.md` → 2b, item 6), or on a first screen (C). Where no shot covers that
+screen in the state or the window the picture needs, the brief says „no capture taken",
+no capture is among the picture's candidates, and the reason is printed beside them or,
+at C, on the sheet, the shot it needs named in the report (`docs/site/core.md` → 7 →
+„New stagings and missing shots").
+
+**Its chrome:** none, as for every form (`docs/site/core.md` → the brief's „The
+chrome"): the capture is cut to a region of the screen without the app's sidebar,
+header or window frame.
+
+**Its records:** what is on the captured region — names, numbers with their units,
+dates and states — are the demo account's, entered for this picture through the app
+(`docs/site/pictures.md` → „Captures of the app"). No crop shows a person's name where
+`PRODUCT.md`'s pictures' rules forbid one; the crop is cut to a region that shows none.
+
+## Among the candidates, and on a first screen
+
+Where a screen of the app holds the claim in words a visitor understands, a composed
+capture of it is one of a picture agent's candidates (`docs/site/core.md` → 2b, item 6).
+It takes no comp, since it shows its screen as captured, and it counts as the one
+candidate of rows of names and states where it captures a list screen. On a first screen
+(C) and in a coded language pair it is built from the brief as captured.
+
+**Its words** are neither reworded nor sent through the copy checks of the words inside a
+designed piece (`docs/site/core.md` → 3 → „The words inside a designed piece are copy"):
+a capture cannot reword the app, so it shows a region whose words already pass the
+plain-words rule, and the blind picture reader judges it as it judges every piece.
+
+**Its staging.** A composed capture shows its words and its screen as captured,
+uncovered by any layering, a mark the brief declares aside (a wash laid across the rows
+still owed, a ring round the row a message is about — each named in its provenance
+comment, `docs/site/pictures.md` → „Provenance"). What stands round it — a halo ring, a
+glass frame, a piece laid beside it — leaves it uncovered and at its size, and the
+ground it stands on stays its section's.
+
+## The capture band
+
+A capture is believed because it looks like the app at its own size, so it is shown at
+about its real size — the size the app itself draws it at, half the 2× file's pixels —
+within the band the identity record's capture rule sets (`IDENTITY.md`); where that
+record names none, about 0.9 of the real size at the least, so its labels stay readable,
+and about 1.25 at the most, so its buttons and empty fields keep the app's own
+proportions instead of reading as a zoomed browser. Inside the band, the words the
+picture rests on — the app's sentence, the row names, the readings — render at 14 px or
+more; the app's smaller labels (a column's range under its name, a unit, a date line)
+follow the band and stay at the size the app gives them. The piece scale's floor in
+`DESIGN.md` is for designed pieces, whose sizes the site sets.
+
+- **Size comes from the crop, never from scaling the screen.** A capture that would
+  shrink below the band is cut narrower — fewer columns, fewer rows — rather than set
+  smaller; one that would have to grow past it to fill its place is captured again at a
+  wider window of the app, or cut to hold more columns or rows, or its place is
+  narrowed.
+- **At the phone width** a desktop capture rarely fits in the band: the picture is then
+  the app's own phone capture of the same screen (a shot of the command at the phone
+  viewport, or a new one), or a crop narrow enough to fit — one column, the rows that
+  carry the claim.
+
+## The scale, measured
+
+A capture's scale is the rendered width of the whole capture file — the file's,
+whatever a CSS crop hides — over half its pixel width (the command records at 2×; the
+captures' sources record gives each file's size): its share of the app's real size.
+
+- **In the picture agent's candidates** (`docs/site/core.md` → 2b, item 6 (3)): each
+  composed capture's scale is measured in its section mock, a capture outside the band is
+  recut once, and one still outside it is dropped from the candidates with its reason
+  printed beside the picture's candidates.
+- **On every first screen at C**, before its sheet: a capture outside the band is
+  recut there once, and one still outside it goes on the sheet marked with its measure.
+- **On the built page** (step 6), on a desktop capture at the judging viewport and a
+  phone capture at the phone viewport, measured with `design-harness measure --surface
+  <s> --select <the capture's element>` beside the file's size; printed in the report. Outside the
+  band it is a miss of the run where the build set the capture's size, and an open
+  finding where it did not.
+
+## In the build
+
+A region the owner picked as a composed capture is built as one (`docs/site/core.md` → 5
+→ „The spec"): the picked crop, prepared and recorded as „The capture command" says, set
+in its staging, its provenance comment naming the shot and the cut. The implementer
+reads this file on a build that places a composed capture.
+
+A clip of the app (`--record`) reaches a page only where the site's `PRODUCT.md`'s
+pictures' rules let the app be shown by a recording; otherwise a recording is a
+reference only.

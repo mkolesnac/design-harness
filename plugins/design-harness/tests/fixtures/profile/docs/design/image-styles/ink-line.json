@@ -1,0 +1,17 @@
+{
+  "description": "A stub style for the fixture product: thin ink lines on warm paper — a translator's desk objects (a sheet of paper, a pen, a cup) drawn in a few confident strokes, one muted accent colour, a calm empty stretch where the page lays its words.",
+  "prompt": "A quiet hand-drawn illustration in thin dark ink lines on warm off-white paper, a few confident strokes, flat and airy, lots of empty paper, one small muted blue accent.",
+  "rules": [
+    "Objects are a freelance translator's own and few: a sheet of paper, a fountain pen, a cup, a small stack of pages.",
+    "The objects stand at one side; at least half of the picture is empty paper.",
+    "No people, no hands, no faces."
+  ],
+  "palette": [
+    { "hex": "#fbfaf7", "name": "warm off-white paper" },
+    { "hex": "#1d1c1a", "name": "near-black ink" },
+    { "hex": "#5a7186", "name": "muted slate blue" }
+  ],
+  "defaultEngine": "vector",
+  "aspect": "4:3",
+  "vector": { "style": "digital_illustration/hand_drawn", "styleId": null }
+}

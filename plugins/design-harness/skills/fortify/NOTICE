@@ -1,0 +1,12 @@
+Intent's `fortify` skill, vendored into the design-harness plugin
+
+Upstream:  Intent, https://github.com/ghaida/intent (skills/fortify/SKILL.md)
+Pinned:    1.7.4 (upstream tag v1.7.4)
+License:   CC0 1.0 Universal (LICENSE in this folder, copied from the upstream
+           repository at that tag)
+
+Modified in one line: `disable-model-invocation: true` is added to the
+SKILL.md frontmatter under `user-invocable: true`, so the skill never triggers
+on its own; the procedure reads it by path, section by section. Otherwise the
+file is byte-for-byte upstream's at v1.7.4. Updating it:
+docs/maintaining.md -> "Updating Impeccable and Intent".

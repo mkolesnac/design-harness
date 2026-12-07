@@ -1,0 +1,457 @@
+import { describe, expect, test } from 'vitest';
+
+import {
+  COMPARE_SHEET_WIDTH,
+  DEFAULT_ELEMENT_WAIT_MS,
+  DEFAULT_FRAME_INTERVAL_MS,
+  DEFAULT_VIEWPORTS,
+  INSTANT_SCROLL_CSS,
+  SCROLL_SETTLE_CAP_MS,
+  buildCompareHtml,
+  isNumberedCapture,
+  parseElementGroup,
+  joinInjectedCss,
+  buildRunCode,
+  HIDE_FIXED_OUTSIDE_FN,
+  captureName,
+  compareLabel,
+  elementPrefix,
+  pageStem,
+  pageUrl,
+  parseArgs,
+  parseCompareSpec,
+  parseViewport,
+  planCaptures,
+  resolveCompareImages,
+} from './mockShotsLib.mjs';
+
+/** The dev chrome CSS of a framework preset, as the CLI passes it in. */
+const HIDE_DEV_TOOLBAR_CSS = 'dev-toolbar{display:none!important}';
+
+describe('parseArgs', () => {
+  test('a dir with pages uses the default viewports and session', () => {
+    const o = parseArgs(['/tmp/mock', '--pages', 'd1.html,d2.html']);
+    expect(o.dir).toBe('/tmp/mock');
+    expect(o.pages).toEqual(['d1.html', 'd2.html']);
+    expect(o.viewports).toEqual(DEFAULT_VIEWPORTS);
+    expect(o.session).toBe(`mock-shots-${process.pid}`);
+    expect(o.port).toBe(0);
+    expect(o.compare).toBeNull();
+  });
+
+  test('viewports, session, port, out and compare are read', () => {
+    const o = parseArgs([
+      'm', '--pages', 'a.html', '--viewports', '1920x1080', '--session', 's1', '--port', '4871',
+      '--out', '/x/shots', '--compare', 'sheet:a@1920-first,/abs/ref.png',
+    ]);
+    expect(o.viewports).toEqual(['1920x1080']);
+    expect(o.session).toBe('s1');
+    expect(o.port).toBe(4871);
+    expect(o.out).toBe('/x/shots');
+    expect(o.compare).toEqual({ name: 'sheet', images: ['a@1920-first', '/abs/ref.png'] });
+  });
+
+  test('a second --compare in one call is refused rather than overwriting the first sheet', () => {
+    const o = parseArgs(['m', '--compare', 'one:/a.png', '--compare', 'two:/b.png']);
+    expect(o.error).toMatch(/one --compare per call/);
+  });
+
+  test('--base takes a running site and --slices asks for viewport-height slices', () => {
+    const o = parseArgs(['/tmp/shots', '--base', 'http://localhost:5302/', '--pages', '/,/pricing,/features/invoices/', '--slices']);
+    expect(o.base).toBe('http://localhost:5302');
+    expect(o.pages).toEqual(['/', '/pricing', '/features/invoices/']);
+    expect(o.slices).toBe(true);
+    expect(parseArgs(['/tmp/shots', '--base', 'localhost:5302', '--pages', '/']).error).toMatch(/server URL/);
+    expect(parseArgs(['/tmp/shots', '--base', 'http://h', '--pages', 'd1.html']).error).toMatch(/path starting with/);
+  });
+
+  test('refuses a missing dir, two dirs, a bad viewport, an unknown flag and an idle run', () => {
+    expect(parseArgs(['--pages', 'a.html']).error).toMatch(/one <dir>/);
+    expect(parseArgs(['a', 'b', '--pages', 'a.html']).error).toMatch(/one <dir>/);
+    expect(parseArgs(['m', '--pages', 'a.html', '--viewports', 'wide']).error).toMatch(/WIDTHxHEIGHT/);
+    expect(parseArgs(['m', '--pages', 'a.html', '--bogus']).error).toMatch(/unknown option/);
+    expect(parseArgs(['m']).error).toMatch(/nothing to do/);
+    expect(parseArgs(['m', '--pages', 'a.html', '--port', 'x']).error).toMatch(/port/);
+  });
+});
+
+describe("the surface's viewports", () => {
+  test('stand in for the built-in default, and --viewports still wins', () => {
+    expect(parseArgs(['m', '--pages', 'a.html'], { viewports: ['1440x900'] }).viewports).toEqual(['1440x900']);
+    expect(parseArgs(['m', '--pages', 'a.html', '--viewports', '390x844'], { viewports: ['1440x900'] }).viewports).toEqual(['390x844']);
+  });
+});
+
+describe('viewports and names', () => {
+  test('parseViewport accepts WIDTHxHEIGHT only', () => {
+    expect(parseViewport('1366x768')).toEqual({ width: 1366, height: 768 });
+    expect(parseViewport('390x844')).toEqual({ width: 390, height: 844 });
+    expect(parseViewport('1366')).toBeNull();
+    expect(parseViewport('13x7')).toBeNull();
+  });
+
+  test('pageStem drops the extension and flattens folders', () => {
+    expect(pageStem('d1.html')).toBe('d1');
+    expect(pageStem('dir/sub/page.htm')).toBe('dir-sub-page');
+    expect(pageStem('odd name!.html')).toBe('odd_name_');
+  });
+
+  test('pageStem names a site path by its segments, the root as index, without a query', () => {
+    expect(pageStem('/')).toBe('index');
+    expect(pageStem('/features/invoices/')).toBe('features-invoices');
+    expect(pageStem('/tools/rate-check/?v=1&x=2')).toBe('tools-rate-check');
+    expect(pageUrl('/pricing', { base: 'http://localhost:5302', serverUrl: 'http://127.0.0.1:1' })).toBe('http://localhost:5302/pricing');
+    expect(pageUrl('d1.html', { base: null, serverUrl: 'http://127.0.0.1:1' })).toBe('http://127.0.0.1:1/d1.html');
+  });
+
+  test('captureName follows <stem>-<width>-<kind>.png', () => {
+    expect(captureName('d1.html', '1366x768', 'first')).toBe('d1-1366-first.png');
+    expect(captureName('d1.html', { width: 390 }, 'full')).toBe('d1-390-full.png');
+  });
+
+  test('planCaptures yields first and full per page and viewport, in order', () => {
+    const plan = planCaptures(['a.html', 'b.html'], ['1366x768', '390x844']);
+    expect(plan.map((c) => c.file)).toEqual([
+      'a-1366-first.png', 'a-1366-full.png', 'a-390-first.png', 'a-390-full.png',
+      'b-1366-first.png', 'b-1366-full.png', 'b-390-first.png', 'b-390-full.png',
+    ]);
+    expect(plan[0].viewport).toEqual({ width: 1366, height: 768 });
+  });
+});
+
+describe('comparison sheet', () => {
+  test('parseCompareSpec splits the name from the images', () => {
+    expect(parseCompareSpec('sheet:a.png,b.png')).toEqual({ name: 'sheet', images: ['a.png', 'b.png'] });
+    expect(parseCompareSpec('a.png').error).toMatch(/NAME:/);
+    expect(parseCompareSpec('bad name:a.png').error).toMatch(/letters/);
+    expect(parseCompareSpec('x:').error).toMatch(/at least one/);
+  });
+
+  test('resolveCompareImages maps capture references to paths and leaves paths alone', () => {
+    expect(resolveCompareImages(['d1@1366-first', '/abs/ref.png', 'rel/cur.png'], '/m/shots')).toEqual([
+      '/m/shots/d1-1366-first.png', '/abs/ref.png', 'rel/cur.png',
+    ]);
+  });
+
+  test('compareLabel is the file name without its extension', () => {
+    expect(compareLabel('/a/b/home-1366-first.png')).toBe('home-1366-first');
+    expect(compareLabel('ref.jpg')).toBe('ref');
+  });
+
+  test('buildCompareHtml renders one labelled cell per image and escapes', () => {
+    const html = buildCompareHtml([
+      { label: 'A <now>', src: 'x"y.png' },
+      { label: 'B', src: 'b.png' },
+    ]);
+    expect(html).toContain('<h4>A &lt;now&gt;</h4>');
+    expect(html).toContain('src="x&quot;y.png"');
+    expect((html.match(/<div class="c">/g) || []).length).toBe(2);
+  });
+});
+
+describe('buildRunCode', () => {
+  test('bakes one step per page and viewport with both file paths, and the sheet when asked', () => {
+    const captures = planCaptures(['d1.html'], ['1366x768']);
+    const code = buildRunCode({
+      baseUrl: 'http://localhost:4871',
+      captures,
+      shotsDir: '/m/shots',
+      compare: { htmlFile: '_compare-sheet.html', pngPath: '/m/shots/sheet.png' },
+    });
+    expect(code.startsWith('async page => {')).toBe(true);
+    expect(code).toContain('"first":"/m/shots/d1-1366-first.png"');
+    expect(code).toContain('"full":"/m/shots/d1-1366-full.png"');
+    expect(code).toContain(`width: ${COMPARE_SHEET_WIDTH}`);
+    expect(code).toContain('_compare-sheet.html');
+    expect(code).toContain('"/m/shots/sheet.png"');
+    // The code is JavaScript: it must at least parse.
+    expect(() => new Function(`return (${code})`)).not.toThrow();
+  });
+
+  test('omits the sheet when no comparison was asked for', () => {
+    const code = buildRunCode({ baseUrl: 'http://h', captures: [], shotsDir: '/s', compare: null });
+    expect(code).not.toContain('_compare');
+  });
+
+  test('with --base loads each page from that site, and with --slices bakes a slice prefix per step', () => {
+    const captures = planCaptures(['/', '/pricing'], ['1366x768']);
+    const code = buildRunCode({ baseUrl: 'http://127.0.0.1:1', base: 'http://localhost:5302', slices: true, captures, shotsDir: '/s', compare: null });
+    expect(code).toContain('"url":"http://localhost:5302/"');
+    expect(code).toContain('"url":"http://localhost:5302/pricing"');
+    expect(code).toContain('"slicePrefix":"/s/index-1366-s"');
+    expect(code).toContain('"slicePrefix":"/s/pricing-1366-s"');
+    expect(code).toContain("padStart(2, '0')");
+    expect(() => new Function(`return (${code})`)).not.toThrow();
+    const mock = buildRunCode({ baseUrl: 'http://127.0.0.1:1', captures: planCaptures(['d1.html'], ['390x844']), shotsDir: '/s', compare: null });
+    expect(mock).toContain('"url":"http://127.0.0.1:1/d1.html"');
+    expect(mock).toContain('"slicePrefix":null');
+  });
+
+  test("hides the framework's dev chrome on every page it loads, before any capture", () => {
+    const code = buildRunCode({ baseUrl: 'http://127.0.0.1:1', base: 'http://localhost:5302', hideCss: HIDE_DEV_TOOLBAR_CSS, captures: planCaptures(['/'], ['1366x768']), shotsDir: '/s', compare: null });
+    const hide = code.indexOf(`addStyleTag({ content: ${JSON.stringify(HIDE_DEV_TOOLBAR_CSS)} })`);
+    expect(hide).toBeGreaterThan(code.indexOf('page.goto(s.url'));
+    expect(hide).toBeLessThan(code.indexOf('page.screenshot('));
+  });
+
+  test('a framework with no dev chrome adds no hiding rule', () => {
+    const code = buildRunCode({ baseUrl: 'http://127.0.0.1:1', captures: planCaptures(['d1.html'], ['1366x768']), shotsDir: '/s', compare: null });
+    expect(code.split('addStyleTag').length - 1).toBe(1);
+    expect(code).not.toContain('dev-toolbar');
+  });
+
+  test('turns smooth scrolling off before the scroll-through, and ends it by waiting for motion to stop', () => {
+    const code = buildRunCode({ baseUrl: 'http://127.0.0.1:1', base: 'http://localhost:5302', captures: planCaptures(['/'], ['1366x768']), shotsDir: '/s', compare: null });
+    expect(INSTANT_SCROLL_CSS).toContain('scroll-behavior:auto');
+    const instant = code.indexOf(`addStyleTag({ content: ${JSON.stringify(INSTANT_SCROLL_CSS)} })`);
+    expect(instant).toBeGreaterThan(code.indexOf('page.goto(s.url'));
+    expect(instant).toBeLessThan(code.indexOf('window.scrollTo(0, yy)'));
+    const settle = code.indexOf(`{ timeout: ${SCROLL_SETTLE_CAP_MS} }`);
+    expect(settle).toBeGreaterThan(code.indexOf('window.scrollTo(0, yy)'));
+    expect(settle).toBeLessThan(code.indexOf('page.screenshot('));
+    expect(code).toContain('document.getAnimations()');
+  });
+
+  test('skips a page that answers 404, captures the rest, then fails naming it', async () => {
+    const code = buildRunCode({
+      baseUrl: 'http://127.0.0.1:1',
+      base: 'http://localhost:5302',
+      captures: planCaptures(['/features/invoice/', '/pricing/'], ['1366x768']),
+      shotsDir: '/s',
+      compare: null,
+    });
+    const shots = [];
+    const page = {
+      setViewportSize: async () => {},
+      goto: async (url) => ({ status: () => (url.includes('invoice/') ? 404 : 200) }),
+      addStyleTag: async () => {},
+      waitForTimeout: async () => {},
+      waitForFunction: async () => {},
+      evaluate: async () => 768,
+      screenshot: async ({ path }) => shots.push(path),
+    };
+    const run = (0, eval)(code);
+    await expect(run(page)).rejects.toThrow('page not found: 404 http://localhost:5302/features/invoice/');
+    expect(shots.some((p) => p.includes('pricing'))).toBe(true);
+    expect(shots.some((p) => p.includes('invoice'))).toBe(false);
+  });
+});
+
+describe('--element: every match captured alone', () => {
+  test('reads the selector and the wait, and refuses a missing selector or a bad wait', () => {
+    const o = parseArgs(['d', '--base', 'http://localhost:5302', '--pages', '/', '--element', 'figure.vig', '--element-wait', '4500']);
+    expect(o.element).toBe('figure.vig');
+    expect(o.elementWait).toBe(4500);
+    expect(parseArgs(['d', '--pages', 'a.html']).elementWait).toBe(DEFAULT_ELEMENT_WAIT_MS);
+    expect(parseArgs(['d', '--pages', 'a.html', '--element']).error).toMatch(/selector/);
+    expect(parseArgs(['d', '--pages', 'a.html', '--element-wait', 'soon']).error).toMatch(/milliseconds/);
+  });
+
+  test('names the captures <stem>-<width>-elNN in document order', () => {
+    expect(elementPrefix('/features/invoices/', '1366x768')).toBe('features-invoices-1366-el');
+    expect(elementPrefix('/', { width: 390 })).toBe('index-390-el');
+  });
+
+  test('scrolls each match into view and waits for motion to stop, at most the wait, before its screenshot', () => {
+    const code = buildRunCode({
+      baseUrl: 'http://127.0.0.1:1', base: 'http://localhost:5302', element: 'figure.vig', elementWait: 4500,
+      captures: planCaptures(['/'], ['1366x768']), shotsDir: '/s', compare: null,
+    });
+    expect(code).toContain('"elGroups":[{"selector":"figure.vig","prefix":"/s/index-1366-el"}]');
+    expect(code).toContain('page.locator(g.selector)');
+    const scroll = code.indexOf("scrollIntoView({ block: 'center' })");
+    expect(scroll).toBeGreaterThan(0);
+    expect(code.indexOf('{ timeout: 4500 }')).toBeGreaterThan(scroll);
+    expect(code.indexOf('el.screenshot(')).toBeGreaterThan(code.indexOf('{ timeout: 4500 }'));
+    expect(() => new Function(`return (${code})`)).not.toThrow();
+    const none = buildRunCode({ baseUrl: 'http://127.0.0.1:1', captures: planCaptures(['d1.html'], ['390x844']), shotsDir: '/s', compare: null });
+    expect(none).toContain('"elGroups":null');
+  });
+});
+
+describe('--element groups: several selectors from one load', () => {
+  test('reads NAME=SELECTOR, keeps a bare selector as el, and refuses a reserved or repeated name', () => {
+    const o = parseArgs(['d', '--pages', '/', '--element', 'sections=section[aria-labelledby="docs-title"], footer.x', '--element', 'pictures=figure.y:has(img)']);
+    expect(o.elements).toEqual([
+      { name: 'sections', selector: 'section[aria-labelledby="docs-title"], footer.x' },
+      { name: 'pictures', selector: 'figure.y:has(img)' },
+    ]);
+    expect(o.element).toBe('section[aria-labelledby="docs-title"], footer.x');
+    expect(parseElementGroup('section[data-x="a=b"]')).toEqual({ name: 'el', selector: 'section[data-x="a=b"]' });
+    expect(parseElementGroup('s=.x').error).toMatch(/reserved/);
+    expect(parseArgs(['d', '--pages', '/', '--element', '.a', '--element', '.b']).error).toMatch(/twice/);
+  });
+
+  test('captures every group from the same load of each page and viewport', () => {
+    const code = buildRunCode({
+      baseUrl: 'http://127.0.0.1:1', base: 'http://localhost:5302',
+      elements: [{ name: 'sections', selector: 'section' }, { name: 'pictures', selector: 'figure' }],
+      captures: planCaptures(['/'], ['1366x768']), shotsDir: '/s', compare: null,
+    });
+    expect(code).toContain('{"selector":"section","prefix":"/s/index-1366-sections"},{"selector":"figure","prefix":"/s/index-1366-pictures"}');
+    expect(code.match(/page\.goto\(s\.url/g)).toHaveLength(1);
+    expect(code).toContain('for (const g of s.elGroups)');
+    expect(() => new Function(`return (${code})`)).not.toThrow();
+  });
+
+  test('lists a prefix\'s numbered captures exactly, never another group\'s or the slices\'', () => {
+    expect(isNumberedCapture('index-1366-el01.png', 'index-1366-el')).toBe(true);
+    expect(isNumberedCapture('index-1366-el03-f02.png', 'index-1366-el')).toBe(true);
+    expect(isNumberedCapture('index-1366-elements01.png', 'index-1366-el')).toBe(false);
+    expect(isNumberedCapture('index-1366-sections01.png', 'index-1366-s')).toBe(false);
+    expect(isNumberedCapture('index-1366-s04.png', 'index-1366-s')).toBe(true);
+    expect(elementPrefix('/', '1366x768', 'sections')).toBe('index-1366-sections');
+  });
+});
+
+describe('--element hides a floating header over the match', () => {
+  test('hides fixed and sticky elements outside the match right before each shot, and restores them after', () => {
+    const code = buildRunCode({
+      baseUrl: 'http://127.0.0.1:1', base: 'http://localhost:5302', element: 'figure.vig',
+      captures: planCaptures(['/'], ['1366x768']), shotsDir: '/s', compare: null,
+    });
+    const hide = code.indexOf('data-mockshots-hidden');
+    const shot = code.indexOf('el.screenshot(');
+    expect(hide).toBeGreaterThan(code.indexOf('{ timeout: 3000 }'));
+    expect(shot).toBeGreaterThan(hide);
+    expect(code.indexOf('removeAttribute', shot)).toBeGreaterThan(shot);
+    expect(() => new Function(`return (${code})`)).not.toThrow();
+  });
+
+  test('--keep-fixed leaves them in place, and the frames path hides them too', () => {
+    expect(parseArgs(['d', '--pages', 'a.html', '--element', '.x', '--keep-fixed']).keepFixed).toBe(true);
+    expect(parseArgs(['d', '--pages', 'a.html']).keepFixed).toBe(false);
+    const kept = buildRunCode({
+      baseUrl: 'http://127.0.0.1:1', element: '.x', keepFixed: true,
+      captures: planCaptures(['d.html'], ['390x844']), shotsDir: '/s', compare: null,
+    });
+    expect(kept).not.toContain('data-mockshots-hidden');
+    const strip = buildRunCode({
+      baseUrl: 'http://127.0.0.1:1', element: '.x', frames: 4,
+      captures: planCaptures(['d.html'], ['390x844']), shotsDir: '/s', compare: null,
+    });
+    expect(strip.indexOf('data-mockshots-hidden')).toBeLessThan(strip.indexOf("'-f'"));
+  });
+
+  test('the hide function skips the match, its ancestors and its descendants', () => {
+    const fn = new Function(`return (${HIDE_FIXED_OUTSIDE_FN})`)();
+    const mk = (pos, kids = []) => {
+      const n = { pos, kids, parent: null, style: { v: '', setProperty(_, val) { this.v = val; }, getPropertyValue() { return ''; } }, attrs: {},
+        setAttribute(k, v) { this.attrs[k] = v; },
+        contains(o) { for (let x = o; x; x = x.parent) if (x === this) return true; return false; } };
+      kids.forEach((k) => { k.parent = n; });
+      return n;
+    };
+    const header = mk('fixed');
+    const target = mk('static');
+    const stickyInside = mk('sticky');
+    target.kids.push(stickyInside); stickyInside.parent = target;
+    const wrapper = mk('sticky', [target]);
+    const all = [header, wrapper, target, stickyInside];
+    globalThis.document = { querySelectorAll: () => all };
+    globalThis.getComputedStyle = (n) => ({ position: n.pos });
+    try {
+      expect(fn(target)).toBe(1);
+      expect(header.style.v).toBe('hidden');
+      expect(wrapper.style.v).toBe('');
+      expect(stickyInside.style.v).toBe('');
+    } finally {
+      delete globalThis.document;
+      delete globalThis.getComputedStyle;
+    }
+  });
+});
+
+describe('--frames: a filmstrip of each element', () => {
+  test('reads the count and the interval, and refuses frames without an element or out of range', () => {
+    const o = parseArgs(['d', '--pages', 'a.html', '--element', '.loop', '--frames', '8', '--frame-interval', '250']);
+    expect(o.frames).toBe(8);
+    expect(o.frameInterval).toBe(250);
+    const plain = parseArgs(['d', '--pages', 'a.html']);
+    expect(plain.frames).toBe(0);
+    expect(plain.frameInterval).toBe(DEFAULT_FRAME_INTERVAL_MS);
+    expect(parseArgs(['d', '--pages', 'a.html', '--frames', '8']).error).toMatch(/--element/);
+    expect(parseArgs(['d', '--pages', 'a.html', '--element', '.x', '--frames', '1']).error).toMatch(/2–60/);
+    expect(parseArgs(['d', '--pages', 'a.html', '--element', '.x', '--frames', '4', '--frame-interval', '10']).error).toMatch(/50–10000/);
+  });
+
+  test('reloads the page, then captures N frames from entry, an interval apart, and one at rest', () => {
+    const code = buildRunCode({
+      baseUrl: 'http://127.0.0.1:1', element: '.loop', elementWait: 3000, frames: 4, frameInterval: 500,
+      captures: planCaptures(['d1.html'], ['1366x768']), shotsDir: '/s', compare: null,
+    });
+    const elBlock = code.slice(code.indexOf('if (s.elGroups)'));
+    expect(elBlock.indexOf("page.goto(s.url")).toBeGreaterThan(0);
+    expect(elBlock.indexOf("page.goto(s.url")).toBeLessThan(elBlock.indexOf('page.locator(g.selector)'));
+    expect(elBlock).toContain('for (let f = 0; f < 4; f += 1)');
+    expect(elBlock).toContain('if (f > 0) await page.waitForTimeout(500);');
+    expect(elBlock).toContain("'-f' + String(f + 1).padStart(2, '0') + '.png'");
+    // What is left of the 3000 ms wait after three 500 ms gaps.
+    expect(elBlock).toContain('await page.waitForTimeout(1500);');
+    expect(() => new Function(`return (${code})`)).not.toThrow();
+  });
+
+  test('a filmstrip longer than the wait leaves no wait before the capture at rest', () => {
+    const code = buildRunCode({
+      baseUrl: 'http://127.0.0.1:1', element: '.loop', elementWait: 1000, frames: 10, frameInterval: 400,
+      captures: planCaptures(['d1.html'], ['1366x768']), shotsDir: '/s', compare: null,
+    });
+    expect(code).toContain('await page.waitForTimeout(0);');
+  });
+});
+
+describe('--css: a stylesheet added to every page before it is captured', () => {
+  const HIDE = '.hero__words > *{visibility:hidden!important}';
+
+  test('parseArgs collects repeated --css rules and --css-file paths in order', () => {
+    const opts = parseArgs(['dir', '--pages', 'a.html', '--css', HIDE, '--css-file', 'x.css', '--css', 'html{font-size:16px}']);
+    expect(opts.css).toEqual([HIDE, 'html{font-size:16px}']);
+    expect(opts.cssFiles).toEqual(['x.css']);
+    expect(parseArgs(['dir', '--pages', 'a.html']).css).toEqual([]);
+    expect(parseArgs(['dir', '--pages', 'a.html', '--css']).error).toMatch(/--css needs/);
+    expect(parseArgs(['dir', '--pages', 'a.html', '--css-file']).error).toMatch(/--css-file needs/);
+  });
+
+  test('joinInjectedCss puts the rules first, then each file, and drops blanks', () => {
+    expect(joinInjectedCss([HIDE, '  '], ['a{color:red}\n', ''])).toBe(`${HIDE}\na{color:red}`);
+    expect(joinInjectedCss()).toBe('');
+  });
+
+  test('the stylesheet is added after the page loads and before the first capture', () => {
+    const code = buildRunCode({
+      baseUrl: 'http://127.0.0.1:1',
+      base: 'http://localhost:5302',
+      css: HIDE,
+      hideCss: HIDE_DEV_TOOLBAR_CSS,
+      captures: planCaptures(['/'], ['1366x768']),
+      shotsDir: '/s',
+      compare: null,
+    });
+    const added = code.indexOf(JSON.stringify(HIDE));
+    expect(added).toBeGreaterThan(code.indexOf('page.goto(s.url'));
+    expect(added).toBeGreaterThan(code.indexOf(JSON.stringify(HIDE_DEV_TOOLBAR_CSS)));
+    expect(added).toBeLessThan(code.indexOf('page.screenshot'));
+  });
+
+  test('a filmstrip reloads the page, so the stylesheet is added again there', () => {
+    const code = buildRunCode({
+      baseUrl: 'http://127.0.0.1:1',
+      element: 'figure.win',
+      frames: 3,
+      css: HIDE,
+      captures: planCaptures(['d1.html'], ['1366x768']),
+      shotsDir: '/s',
+      compare: null,
+    });
+    expect(code.split(JSON.stringify(HIDE)).length - 1).toBe(2);
+  });
+
+  test('without --css the page script carries only the dev-toolbar and instant-scroll rules, and the sheet never gets one', () => {
+    const plain = buildRunCode({ baseUrl: 'http://127.0.0.1:1', hideCss: HIDE_DEV_TOOLBAR_CSS, captures: planCaptures(['d1.html'], ['390x844']), shotsDir: '/s', compare: null });
+    expect(plain.split('addStyleTag').length - 1).toBe(2);
+    const sheet = buildRunCode({ baseUrl: 'http://h', css: HIDE, captures: [], shotsDir: '/s', compare: { htmlFile: '_compare-x.html', pngPath: '/s/x.png' } });
+    // The rule sits in the per-page loop only, before the sheet's own load.
+    expect(sheet.split(JSON.stringify(HIDE)).length - 1).toBe(1);
+    expect(sheet.indexOf(JSON.stringify(HIDE))).toBeLessThan(sheet.indexOf('_compare-x.html'));
+  });
+});

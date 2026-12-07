@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "design-harness",
+  "description": "The design-harness plugin: a design-run engine and a marketing-site procedure for Claude Code.",
+  "owner": {
+    "name": "design-harness maintainers"
+  },
+  "plugins": [
+    {
+      "name": "design-harness",
+      "description": "Design runs for a product's marketing site and UI: a profile-driven procedure, capture and image tools behind one dispatcher, and the site skills.",
+      "source": "./plugins/design-harness"
+    }
+  ]
+}

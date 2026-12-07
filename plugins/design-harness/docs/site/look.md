@@ -1,0 +1,212 @@
+# The site procedure — the look route
+
+Read by a run of `/design-harness:site-look` after `docs/engine/steps.md`,
+`docs/site/core.md` and `docs/site/page.md`, when its routing table sends it here
+(`skills/site-look/SKILL.md` → „The routing table"): while the look is exploring, a run
+with no note or a note that judges the look („dull", „loud", „busy"), which renders three
+design directions — on a run on one page, on that page; on a whole-site run, on the
+homepage, after the structure pass where it runs (with no note; a note that judges the
+look skips it: `docs/site/whole-site.md` → „The structure pass"). This file holds what
+only such a run does: the language. Everything a direction run shares with a page
+rework — the hooks and the several arguments, stage A, stage C, the build and the
+report — is `docs/site/page.md`'s, and a direction run follows it there. It adds to the
+steps and sections of those files under the same numbers and names, and replaces no
+sentence of any of them.
+
+## Two modes
+
+What the exploring mode lets a run do: the skill's „Two modes"
+(`skills/site-look/SKILL.md`). This file adds:
+
+- **`look: exploring`.** A run on one page renders its directions on that page, its
+  head standing for the hero; since the site holds one identity, a picked language is
+  built into the site's frame (tokens, header, footer, close), on this page, and in the
+  same session on every other page's frame and head (consecutive builders, the shared
+  step 5), so the site does not land in two looks. A page whose body then needs a
+  composition of its own goes to the report's queue as a run that builds on the
+  candidate. Its stage C also draws one other page's head in the language, where the
+  site has another page, and on a run
+  outside the homepage the homepage's hero with today's homepage copy, so the owner sees
+  the frames it changes.
+
+## Where a site run stops
+
+- **The language sheet** (3 → „B. The language"), drawn in the picked argument — an
+  exploring run that renders directions. One call, one question, „Which design
+  language?": one option per direction, the one the run reads as strongest first and
+  marked „(Recommended)", then „Keep today's language" — offered only where a candidate
+  is recorded (3 → „B. The language"). Picking a direction as it stands ends this stop. A
+  pair that comes back changed, and a new round after all three were turned down, are
+  asked the same way, the redrawn pairs as the options and „Keep today's language" last.
+  The stop is asked at most three times in all, its re-asks included: a third „Other"
+  answer is drawn as the owner words it and taken as the language (3 → „B. The
+  language"), and nothing further is asked about it.
+
+The run's other stops — the arguments, as text, before the sheet, and the first screens
+after it, among those it reaches — are asked where `docs/site/core.md` → „Where a site
+run stops" lists them. At the first screens of a direction run, „Keep today's page —
+build nothing" keeps today's language and today's lines too: nothing is built, the
+picked language is not carried into the site's frame, no candidate is recorded, and the
+run asks nothing about settling (a picture the diagnosis marked is still redrawn,
+`docs/site/core.md` → 3 → „Assessment A"); where nothing is then left to build, the run
+ends as `docs/site/core.md` → „Where a site run stops" → „The redrawn pictures" says a
+run with nothing left to build ends. A run whose owner keeps today's language and
+today's argument at the language sheet (3 → „B. The language") draws no section: it
+builds the lines the copy path changed on today's argument into today's layout
+(`docs/site/core.md` → 3 → „The copy-fit pass") and the pictures picked at the redrawn
+pictures, as fixes, and where neither is left to build it ends the same way. After a
+structure pick that changed what the homepage carries, either keep keeps today's
+structure too: `skills/site-improve/SKILL.md` → „Two modes" → „The owner's structure
+pick".
+
+## 3 — Diagnose
+
+- **B. The language, on two screens.** While the look is exploring, every rework renders
+  new directions here, whatever candidate `IDENTITY.md` records; that candidate is one
+  point of comparison. (A run whose note asks to build on the current candidate renders
+  none: `docs/site/page.md` → 3 → „B, on a run that builds on the candidate".) Three
+  design directions, each a complete language (3a), rendered as the same two screens at
+  full size: the hero and one representative feature section, each one screen at the
+  judging viewport (`design-harness impeccable generate-image --size 1536x864 --quality
+  high`, into the scratchpad). All three carry the same copy in the site's language
+  (`language`) — the hero and that section of the argument the owner picked
+  (`docs/site/page.md` → 3 → „A. The argument, as text") — so among the three the
+  language is the one thing that differs; the candidate's two screens stand beside them
+  in today's copy, which the sheet says where the picked argument is another. **With no
+  candidate recorded** (`IDENTITY.md` → „Built so far" names nothing built in a look, as
+  on a new site), the pairs stand beside today's page's first screen alone, or beside
+  nothing where that page is a placeholder, the sheet saying so; there is no language to
+  keep, so „Keep today's language" is not offered at the language sheet and the run goes
+  on to C in the picked direction.
+  - **Each prompt carries** what the product is in one paragraph
+    (`product.oneParagraph`), the two screens' copy, the direction's language as 3a
+    writes it, and the brief of each screen's picture, where it has one
+    (`docs/site/page.md` → 3 → „A picture of the app on a language pair and on a first
+    screen"). **No prompt describes a liked or built page, its modules or its stagings,
+    and no gallery picture goes in as a reference**: a direction described from a kept
+    arrangement returns that arrangement. A third-party capture never goes to an image
+    generator; a reader that only judges pictures may see the gallery's `references/`.
+  - **One sheet**, the three pairs side by side beside the current candidate's same two
+    screens, each labelled by its direction, with the run's read of each in a line and
+    the one it reads as strongest — made once the pairs' readings are back, so the
+    strongest it names is the run's own read after them and the option the stop
+    recommends, not the directions agent's pick before anything was drawn. The owner
+    picks a direction, combines two, names what to change, rejects all three (a new
+    round, the owner's words in its brief), or keeps the current candidate's language
+    (the run then goes on to C in it when the picked argument is other than today's,
+    and builds no section when both stay — the lines the copy path changed and a
+    picture the diagnosis marked, redrawn by the picture agent, are still built: „Where a site run stops", above). A direction picked as it stands is the language, and the run builds
+    it in code. A direction picked with a change, or two combined, comes back as its pair
+    again — redrawn to the note, at a quieter and a richer step where the note is about
+    strength („too much", „more life") — and the owner is asked again, until one is
+    picked as it stands or the stop's last answer sets it („Where a site run stops" →
+    „The language sheet"). Nothing beyond the two screens is drawn before then.
+  - **Then the pair is built in code**: HTML and CSS in the scratchpad, the direction's
+    real faces and colours, any picture of the app made from the same brief in its form
+    (`docs/site/core.md` → 3 → „Every picture of the app starts as a brief"), data an
+    account of the app could hold in it (the demo account,
+    `pictures.appCapture.demoAccount`, where that is set), screenshotted at the judging
+    width and at the owner's width (the first of `surfaces.<s>.viewports.owner`; the
+    judging width alone where that list is empty), and set on a sheet of its own — the
+    coded pair's sheet, linked in a message and not asked: the language goes on to C
+    after it without a stop. Its type is measured at both widths as the references'
+    were (`docs/site/core.md` → 3 → „Before the directions or the compositions"), and
+    the message that links the coded pair's sheet states the headline's and the body's
+    size at the owner's width beside theirs, where the craft bar has any (with
+    `craftBar.sites` empty, alone): a wide capture shrunk onto a sheet hides
+    how large the page is. A generated comp promises a finish; the coded pair proves it,
+    and its pieces' places beside the craft bar's captures (the blind reader,
+    `docs/site/core.md` → 3 → „Beside the craft bar") are printed on the coded pair's
+    sheet before the language goes on to C. **Where the direction moves**, the motion is built here and
+    captured as a filmstrip (`design-harness mock-shots <dir> --surface <s> --pages
+    <section>/index.html --element <selector> --frames 8`) beside a link the owner can
+    open, named in one line: what moves and what it tells the visitor.
+  - A note that the last set was dull, loud or busy goes into the directions' brief, and
+    a sheet the owner supplies or names goes into the calibration gallery
+    (`calibration.dir`, under the verdict folder of `calibration.verdictFolders` that
+    names the reaction, with a row in the gallery's `README.md` giving the owner's words)
+    before the directions are written — a sheet of the run's that sets the candidate's
+    two screens beside the pairs is filed without them, so the candidate stays out of
+    the readings as its `liked/` pictures do (`docs/site/core.md` → 3 → „Judged against
+    the calibration gallery, not counted"); with none, nothing is filed.
+    The report names what it filed, or says in one line that nothing was filed, and the
+    note adds no rule to this procedure.
+
+  Then C draws the page's first screens in the picked language and argument
+  (`docs/site/page.md` → 3 → „C").
+
+## 3a — A design language per direction
+
+While the look is exploring (the skill's „Two modes"), each of a round's three
+directions (3 → „B. The language") is a complete design language of its own: none is the
+current candidate's language with changes, and none is another direction with one part
+swapped. The directions differ where a design is decided — in composition and in what
+leads the page — from one another and from the candidate: two whose hero, or whose
+feature section, shares a layout and a lead and differs in face and colour are one
+direction, and the second is rewritten before anything is rendered. No kind of lead is
+asked for or ruled out: the product, a photograph, an illustration, a gradient under the
+type and type alone all work, and a direction may be modelled on one craft-bar site's
+design language (`craftBar.sites`, the owner's reasons in `PRODUCT.md` → Brand
+Commitments: what it leads with, how strong its colour is, its type and its depth — its
+language, not its sections), saying so on its card. Each is as committed as those sites
+are — one visual world carried through its two screens, more than an accent on a
+neutral template — and what makes it a language is that its parts are visually
+compatible and read as one polished site. Type and palette follow from each direction's
+own idea of how this page sells to this audience; two directions may share a face or a
+hue, and neither is changed only to tell the directions apart. It is written one
+sentence per part, and the parts hold together as one system:
+
+- **its type** — the faces and their roles, the scale from the headline down, with the
+  craft bar's measured tables as reference where there are any, and how headings, leads and labels differ;
+- **its palette** — the colours the direction chooses, each with its job named on the
+  card; where `PRODUCT.md` → Brand Commitments names an action colour the owner has
+  fixed for the product, it is the default, and a direction that departs from it says
+  so;
+- **its grounds** — what the page stands on and how its sections are told apart; every
+  ground clears 1.3 : 1 against its parent (`PRODUCT.md`'s perception checks);
+- **its composition and spacing** — the grid, the measure, the space between and inside
+  sections, and where a large element breaks the column. The hero's layout is the
+  direction's own choice for its content and design — a centred stack, the words beside
+  the picture, or another — read as `PRODUCT.md`'s perception checks say a hero reads,
+  where they say;
+- **what it leads with** — the product, a photograph, an illustration, a gradient or
+  atmosphere under the type, or type alone — and how that returns down the page; where
+  seeing the app is the proof, how the app is shown;
+- **its components** — the few panels, cards, buttons, labels and lists every section is
+  built from;
+- **where it moves**, if it does, and what the motion tells the visitor (proved in code
+  on the pair — 3 → „B. The language").
+
+What every direction keeps is listed once, in `PRODUCT.md` → „What binds every design
+direction": the audience truths, the owner's standing rules, the honesty rules, the
+perception checks and, once the look is settled, the identity's fixed core. Each
+direction's card carries that list whole, copied from the file, never retyped from
+memory or from this one; on a run that reads the look as exploring — the owner's „new
+design language" included, whatever `IDENTITY.md`'s line still says until step 5 — the
+list's item on the identity's fixed core binds nothing, and the card says so. A prompt written from the card carries those of its rules a
+picture can break, in the list's own words — the product's mark aside, since a comp's
+logo is a placeholder (`docs/site/core.md` → „Build paths"). Within those, a direction
+is judged only by how well its page sells to the audience (`PRODUCT.md` → Users) — a
+gradient, a large visualization or purposeful motion is modern design, and an art piece
+fails that test, not a rule.
+
+- **Where the reference sites' colour and motion come from** is read from the craft
+  bar's lists — a material, an image, a gradient or a flat fill; what moves and why — as
+  a source of directions.
+- **The run names the direction it reads as strongest**, with the reason, on the
+  language sheet.
+- **Measured before it is built:** every text-on-ground pair of the picked direction with
+  `design-harness contrast '#fg' '#bg' …`. A ground under 1.3 : 1 against what it sits
+  on is darkened or given an edge, and a colour that carries small text only below
+  4.5 : 1 gets a deeper step for it.
+- **Recorded when the owner has a candidate built:** the palette with each colour's job
+  and its measured ratios, the grounds, the motion and the picture style go into
+  `IDENTITY.md` as the current candidate, with the pages that carry it in „Built so
+  far", the line staying `look: exploring`; the pictures' style into `images.stylesDir`
+  (step 5; `docs/site/pictures.md` → „Styles"); the first screens and the built page
+  into the calibration gallery's `liked/` folder, with a row each in the gallery's
+  `README.md` under a heading naming the candidate (its look and the day it was built),
+  committed as `docs/site/core.md` → 7 → „What the run files after the build's commit"
+  says. When the owner settles on it
+  (`skills/site-settle/SKILL.md`, which writes the line and moves the pictures), its
+  fixed-core values become the fixed core and its other treatments its examples.

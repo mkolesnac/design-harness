@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing – Wordbill</title>
+  <meta name="description" content="One price per translator, no per-invoice fees.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/">Word<span>bill</span></a>
+      <nav class="nav" aria-label="Main">
+        <details data-nav-menu class="nav__wide">
+          <summary>Product</summary>
+          <div><a href="/#how">How it works</a><a href="/#features">What it counts</a><a href="/estimate/">Estimate your invoicing</a></div>
+        </details>
+        <details data-nav-menu>
+          <summary>Help</summary>
+          <div><a href="/pricing/#faq">Questions</a><a href="mailto:help@wordbill.example">Write to us</a></div>
+        </details>
+        <a href="/pricing/">Pricing</a>
+        <a class="button" href="/estimate/">Try the estimate</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="section" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 id="pricing-title">One price per translator</h2>
+        <p class="lead">No per-invoice fees and no lock-in. Cancel any month.</p>
+        <div class="plans">
+          <article class="plan">
+            <h3>Monthly</h3>
+            <p class="plan__price">$12</p>
+            <ul><li>Unlimited clients and invoices</li><li>Word counts for .docx, .xliff, .txt</li></ul>
+            <a class="button button--quiet" href="/estimate/">Estimate first</a>
+          </article>
+          <article class="plan plan--picked">
+            <h3>Yearly</h3>
+            <p class="plan__price">$120</p>
+            <ul><li>Two months free</li><li>Everything in Monthly</li></ul>
+            <a class="button" href="/estimate/">Estimate first</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Questions</h2>
+        <details><summary>Which files does it count?</summary><p>Word documents, XLIFF files and plain text. A PDF is counted after you export it.</p></details>
+        <details><summary>Can a client have two rates?</summary><p>Yes: a rate per language pair, and a rush surcharge on top.</p></details>
+        <details><summary>Where are my invoices kept?</summary><p>In your account, and as PDFs you can download at any time.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Wordbill · invoicing for freelance translators<br>An invented product: the fixture site of the design-harness plugin.</p>
+    </div>
+  </footer>
+  <astro-dev-toolbar><span>dev toolbar</span><span>⚙</span><span>✕</span></astro-dev-toolbar>
+</body>
+</html>

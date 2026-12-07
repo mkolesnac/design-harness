@@ -1,0 +1,239 @@
+/**
+ * The pure half of `blind-read`: reading its arguments, assembling the reader's
+ * question, building each reading's CLI call and naming its answer file.
+ * Tested by `blind-read.test.mjs`.
+ *
+ * The question. The plugin ships its questions in `tools/questions/` (rank,
+ * gallery, transcribe, headline, piece, section, understand). Four of them —
+ * headline, piece, section, understand — are read by someone the site is for,
+ * and are written persona-free: `blind-read` puts the reader paragraph for that
+ * question kind (the `## <kind>` section of the profile's `audience.readerFile`)
+ * in front of the body, then one line naming the site's language (from the
+ * profile's `language` preset). `gallery` lists the verdict folders of
+ * `calibration.verdictFolders`; `transcribe` names the diacritics of the
+ * language preset. A question file of the caller's own is used as written,
+ * with a persona put in front only when `--reader <kind>` asks for one.
+ */
+import { basename, dirname, resolve } from 'node:path';
+
+export const DEFAULT_MODEL = 'claude-opus-5-5';
+export const DEFAULT_CONCURRENCY = 6;
+
+/** The shipped questions, by name (`tools/questions/<name>.md`). */
+export const QUESTIONS = ['rank', 'gallery', 'transcribe', 'headline', 'piece', 'section', 'understand'];
+
+/** The question kinds read by someone the site is for: each takes a reader paragraph from `audience.readerFile`. */
+export const PERSONA_KINDS = ['headline', 'piece', 'section', 'understand'];
+
+/** The verdict folders a gallery reading leaves out: `anchors` are `blind-set`'s pool, never placed against. */
+const NOT_GALLERY = new Set(['anchors']);
+
+/**
+ * `--question <name|file>` (required), `--reader <kind>`, `--model`, `--effort`,
+ * `--concurrency`, `--out-dir`, `--print-question`, then one or more
+ * `<label>=<a.png>[,<b.png>…]` groups — each group is one reading, its pictures
+ * seen together by one reader. With `--print-question` no group is needed.
+ * @param {string[]} argv
+ */
+export function parseBlindReadArgs(argv) {
+  let question = null;
+  let reader = null;
+  let model = DEFAULT_MODEL;
+  let effort = null;
+  let concurrency = DEFAULT_CONCURRENCY;
+  let outDir = null;
+  let printQuestion = false;
+  const groups = [];
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--print-question') {
+      printQuestion = true;
+      continue;
+    }
+    if (['--question', '--reader', '--model', '--effort', '--concurrency', '--out-dir'].includes(arg)) {
+      const value = argv[++i];
+      if (!value || value.startsWith('--')) return { error: `${arg} needs a value` };
+      if (arg === '--question') question = value;
+      else if (arg === '--reader') {
+        if (!PERSONA_KINDS.includes(value)) return { error: `--reader must be one of ${PERSONA_KINDS.join(', ')}` };
+        reader = value;
+      } else if (arg === '--model') model = value;
+      else if (arg === '--effort') effort = value;
+      else if (arg === '--out-dir') outDir = value;
+      else {
+        concurrency = Number(value);
+        if (!Number.isInteger(concurrency) || concurrency < 1) return { error: '--concurrency must be a whole number ≥ 1' };
+      }
+      continue;
+    }
+    if (arg.startsWith('--')) return { error: `unknown option ${arg}` };
+    const eq = arg.indexOf('=');
+    if (eq < 1) return { error: `"${arg}" is not <label>=<picture>[,<picture>…]` };
+    const label = arg.slice(0, eq);
+    if (!/^[\w.-]+$/.test(label)) return { error: `label "${label}" may hold only letters, digits, "-", "_" and "."` };
+    if (groups.some((g) => g.label === label)) return { error: `label "${label}" is given twice` };
+    const pictures = arg.slice(eq + 1).split(',').map((p) => p.trim()).filter(Boolean);
+    if (pictures.length === 0) return { error: `label "${label}" has no picture` };
+    groups.push({ label, pictures: pictures.map((p) => resolve(p)) });
+  }
+  if (!question) {
+    return { error: `--question <name|file> is required: a shipped question (${QUESTIONS.join(', ')}) or the reader's whole brief as a file` };
+  }
+  if (groups.length === 0 && !printQuestion) return { error: 'give at least one <label>=<picture>[,<picture>…]' };
+  return { question, reader, model, effort, concurrency, outDir, printQuestion, groups };
+}
+
+/**
+ * Which question `--question` names: a shipped one by its name (`section`, or
+ * `section.md`) or by its path under the questions folder, else a file of the
+ * caller's. Returns `{ path, kind, shipped }`; `kind` is the shipped question's
+ * name, or `reader` (from `--reader`) for a file of the caller's.
+ * @param {string} arg
+ * @param {{ questionsDir: string, cwd?: string, reader?: string|null }} where
+ */
+export function resolveQuestion(arg, { questionsDir, cwd = process.cwd(), reader = null }) {
+  const bare = arg.replace(/\.md$/, '');
+  if (!arg.includes('/') && QUESTIONS.includes(bare)) {
+    return { path: resolve(questionsDir, `${bare}.md`), kind: reader ?? bare, shipped: true };
+  }
+  const path = resolve(cwd, arg);
+  const name = basename(path).replace(/\.md$/, '');
+  if (dirname(path) === resolve(questionsDir) && QUESTIONS.includes(name)) {
+    return { path, kind: reader ?? name, shipped: true };
+  }
+  return { path, kind: reader, shipped: false };
+}
+
+/** Whether a question of this kind is read by someone the site is for. */
+export function needsPersona(kind) {
+  return PERSONA_KINDS.includes(kind);
+}
+
+/** The line that tells a persona reader the site's language. */
+export function languageLine(preset) {
+  const name = preset.name;
+  if (preset.code === 'en') return `The website is in ${name}; quote its words exactly as they are written.`;
+  return `The website is in ${name}; quote its words exactly as they are written, in ${name}.`;
+}
+
+/** What a gallery reading says each verdict folder holds (folders not named here read by their name). */
+const KEPT = ['approved', 'liked'];
+const TURNED_DOWN_WHY = {
+  'too-analogue': 'too analogue: read as stationery or a brand from the past rather than software',
+  'wireframe-like': 'wireframe-like: read as a wireframe, a generated template or a dashboard rather than a finished site',
+};
+
+const listWords = (names) => {
+  const quoted = names.map((n) => `\`${n}\``);
+  return quoted.length > 1 ? `${quoted.slice(0, -1).join(', ')} and ${quoted.at(-1)}` : quoted[0];
+};
+
+/**
+ * The gallery question's list of verdict folders, one Markdown bullet per kind,
+ * from `calibration.verdictFolders`: the kept ones, the references, those turned
+ * down (`too-…` and `wireframe-like`, with what the less obvious names mean),
+ * then any other folder by its own name. `anchors` is left out.
+ * @param {string[]} verdictFolders
+ */
+export function galleryFolderLines(verdictFolders) {
+  const folders = verdictFolders.filter((f) => !NOT_GALLERY.has(f));
+  const kept = folders.filter((f) => KEPT.includes(f));
+  const refs = folders.filter((f) => f === 'references');
+  const down = folders.filter((f) => f.startsWith('too-') || f === 'wireframe-like');
+  const other = folders.filter((f) => !kept.includes(f) && !refs.includes(f) && !down.includes(f));
+  const lines = [];
+  if (kept.length) lines.push(`- ${listWords(kept)} — pages the site's owner kept;`);
+  if (refs.length) lines.push("- `references` — sections of other companies' websites the owner pointed at for their finish;");
+  if (down.length) {
+    const why = down.filter((f) => TURNED_DOWN_WHY[f]).map((f) => TURNED_DOWN_WHY[f]);
+    lines.push(`- ${listWords(down)} — pages the owner turned down for that reason${why.length ? ` (${why.join('; ')})` : ''};`);
+  }
+  for (const f of other) lines.push(`- \`${f}\` — pages the owner filed under that name, which is the owner's verdict on them;`);
+  return lines.join('\n');
+}
+
+/**
+ * Replaces every `{{name}}` in a question with its value; a placeholder with no
+ * value is an error naming it.
+ * @param {string} text
+ * @param {Record<string, string>} values
+ */
+export function fillPlaceholders(text, values) {
+  return text.replace(/\{\{(\w+)\}\}/g, (_, name) => {
+    if (!(name in values)) throw new Error(`the question has a placeholder {{${name}}} the tool does not fill`);
+    return values[name];
+  });
+}
+
+/** The placeholder values of the shipped questions, from the profile (or its defaults). */
+export function questionValues({ preset, verdictFolders }) {
+  return {
+    verdictFolders: galleryFolderLines(verdictFolders),
+    diacritics: preset.diacritics.length ? ` (${preset.diacritics.join(', ')})` : '',
+    transcriptionNote: preset.transcriptionNote ? ` (${preset.transcriptionNote})` : '',
+  };
+}
+
+/**
+ * The reader's whole system prompt: for a persona kind, the reader paragraph
+ * (the `## <kind>` section of `audience.readerFile`, given as `readerText`) and
+ * the language line in front of the body; the body alone otherwise. The body's
+ * placeholders are filled from `values`.
+ * @param {{ body: string, kind: string|null, readerText?: string|null, preset: { code: string, name: string }, values: Record<string, string> }} input
+ */
+export function assembleQuestion({ body, kind, readerText = null, preset, values }) {
+  const filled = fillPlaceholders(body.trim(), values);
+  if (!needsPersona(kind)) return filled;
+  if (!readerText || !readerText.trim()) throw new Error(`the ${kind} question needs its reader paragraph`);
+  return `${readerText.trim()}\n\n${languageLine(preset)}\n\n${filled}`;
+}
+
+/**
+ * One reading's call to the Claude Code CLI: the question as the whole system prompt, the
+ * Read tool alone (allowed without asking, on the pictures' folders only), no settings (so
+ * no hooks, no CLAUDE.md, no memory) and no saved session — so the reader sees nothing of
+ * the repository, the run or the brief behind the pictures. The CLI must be started
+ * outside the repository (the caller's `cwd`), or the project's CLAUDE.md is read in.
+ * @param {{ model: string, question: string, pictures: string[], effort?: string|null }} input
+ * @returns {{ args: string[], input: string }}
+ */
+export function buildReadCall({ model, question, pictures, effort = null }) {
+  const dirs = [...new Set(pictures.map((p) => dirname(p)))];
+  const args = [
+    '-p',
+    '--model', model,
+    '--system-prompt', question,
+    '--tools', 'Read',
+    '--allowedTools', 'Read',
+    ...dirs.flatMap((d) => ['--add-dir', d]),
+    '--setting-sources', '',
+    '--no-session-persistence',
+    '--output-format', 'json',
+  ];
+  if (effort) args.push('--effort', effort);
+  const list = pictures.map((p) => `- ${p}`).join('\n');
+  const noun = pictures.length === 1 ? 'this picture' : `these ${pictures.length} pictures, together`;
+  return {
+    args,
+    input: `Open ${noun} with the Read tool, and no other file, then answer:\n${list}`,
+  };
+}
+
+/**
+ * Where a reading's answer is written: `<label>.reading.md` in `--out-dir`, else beside
+ * the group's first picture.
+ * @param {{ label: string, pictures: string[] }} group
+ * @param {string|null} outDir
+ */
+export function readingPath(group, outDir) {
+  return resolve(outDir ?? dirname(group.pictures[0]), `${group.label}.reading.md`);
+}
+
+/**
+ * The answer file's text: the pictures read, then the reader's answer verbatim.
+ * @param {{ label: string, pictures: string[] }} group
+ * @param {string} answer
+ */
+export function readingFile(group, answer) {
+  return `# ${group.label}\n\nPictures: ${group.pictures.map((p) => basename(p)).join(', ')}\n\n${answer.trim()}\n`;
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordbill – invoicing for freelance translators</title>
+  <meta name="description" content="Wordbill counts the words, applies the rate and sends the invoice.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/">Word<span>bill</span></a>
+      <nav class="nav" aria-label="Main">
+        <details data-nav-menu class="nav__wide">
+          <summary>Product</summary>
+          <div><a href="/#how">How it works</a><a href="/#features">What it counts</a><a href="/estimate/">Estimate your invoicing</a></div>
+        </details>
+        <details data-nav-menu>
+          <summary>Help</summary>
+          <div><a href="/pricing/#faq">Questions</a><a href="mailto:help@wordbill.example">Write to us</a></div>
+        </details>
+        <a href="/pricing/">Pricing</a>
+        <a class="button" href="/estimate/">Try the estimate</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <h1 id="hero-title">Bill a translation job in a minute, not an evening</h1>
+          <p>Wordbill counts the words of each source file, applies your client's per-word rate and minimum fee, and sends a dated invoice with the count attached.</p>
+          <a class="button" href="/estimate/">Estimate your invoicing time</a>
+          <a class="button button--quiet" href="/pricing/">See the price</a>
+        </div>
+        <figure class="picture">
+          <svg xmlns="http://www.w3.org/2000/svg" width="560" height="400" viewBox="0 0 560 400" role="img" aria-label="An invoice with its word count attached">
+            <rect width="560" height="400" fill="#f4f7f5"/>
+            <rect x="60" y="40" width="300" height="320" rx="10" fill="#ffffff" stroke="#d9ded9" stroke-width="2"/>
+            <rect x="84" y="66" width="120" height="16" rx="4" fill="#1f6f5c"/>
+            <rect x="84" y="100" width="240" height="8" rx="4" fill="#d9ded9"/>
+            <rect x="84" y="118" width="200" height="8" rx="4" fill="#d9ded9"/>
+            <g fill="#5d6b64">
+              <rect x="84" y="160" width="150" height="8" rx="4"/><rect x="270" y="160" width="54" height="8" rx="4"/>
+              <rect x="84" y="186" width="130" height="8" rx="4"/><rect x="270" y="186" width="54" height="8" rx="4"/>
+              <rect x="84" y="212" width="170" height="8" rx="4"/><rect x="270" y="212" width="54" height="8" rx="4"/>
+            </g>
+            <rect x="84" y="250" width="240" height="2" fill="#1d2a24"/>
+            <rect x="200" y="268" width="124" height="18" rx="4" fill="#1d2a24"/>
+            <rect x="300" y="190" width="200" height="150" rx="10" fill="#e3efe8" stroke="#1f6f5c" stroke-width="2"/>
+            <text x="320" y="228" font-family="system-ui, sans-serif" font-size="16" fill="#1d2a24">Word count</text>
+            <text x="320" y="272" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#1f6f5c">12,480</text>
+            <text x="320" y="310" font-family="system-ui, sans-serif" font-size="14" fill="#5d6b64">source.docx · per-word rate</text>
+          </svg>
+          <figcaption>Every invoice carries the count it was billed on.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">What it counts for you</h2>
+        <p class="lead">The sums a translator does by hand at the end of every month, done as each job is delivered.</p>
+        <div class="cards">
+          <article class="card"><h3>Words per file</h3><p>Drop in a .docx, .xliff or .txt and get the count your client will check.</p></article>
+          <article class="card"><h3>Rates and minimums</h3><p>Each client's per-word rate, rush surcharge and minimum fee, applied for you.</p></article>
+          <article class="card"><h3>Dated invoices</h3><p>Numbered in order, dated on delivery, sent with the count attached.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>Add a client once: their rate, their minimum fee, their address.</li>
+          <li>Deliver a job and drop the source file into Wordbill.</li>
+          <li>Check the invoice it drafts and send it.</li>
+        </ol>
+      </div>
+    </section>
+    <section class="section band" aria-labelledby="band-title">
+      <div class="wrap">
+        <h2 id="band-title">Three questions, one estimate</h2>
+        <p class="lead">See how much of your month invoicing takes now, and how much it would take with Wordbill.</p>
+        <a class="button" href="/estimate/">Start the estimate</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Wordbill · invoicing for freelance translators<br>An invented product: the fixture site of the design-harness plugin.</p>
+      <form class="signup" novalidate>
+        <label for="signup-email">Monthly notes on billing translation work</label>
+        <input id="signup-email" type="email" name="email" placeholder="you@example.com">
+        <label><input type="checkbox" name="consent"> Send me the notes</label>
+        <button class="button" type="submit">Sign up</button>
+        <p class="field-error" hidden></p>
+      </form>
+    </div>
+  </footer>
+  <astro-dev-toolbar><span>dev toolbar</span><span>⚙</span><span>✕</span></astro-dev-toolbar>
+  <script>
+    for (const form of document.querySelectorAll('form.signup')) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const error = form.querySelector('.field-error');
+        const email = form.querySelector('input[type=email]').value.trim();
+        const consent = form.querySelector('input[type=checkbox]').checked;
+        error.hidden = false;
+        error.textContent = !email ? 'Enter your email address.' : !consent ? 'Tick the box to say we may send the notes.' : 'Signing up is switched off on this local copy.';
+      });
+    }
+  </script>
+</body>
+</html>

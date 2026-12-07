@@ -1,0 +1,260 @@
+import { spawnSync } from 'node:child_process';
+import { existsSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { afterAll, describe, expect, test } from 'vitest';
+
+import { loadConfig } from '../../lib/config.mjs';
+import { BIN, cleanup, makeRepo, tempDir } from '../../tests/helpers.mjs';
+
+import {
+  cropFloor,
+  daysBetween,
+  describeParts,
+  filesToSave,
+  filesToSnapshot,
+  freshness,
+  localDay,
+  missingParts,
+  captureFolders,
+  floorRetakes,
+  newestCapture,
+  nextCaptureFolder,
+  prunableFolders,
+  parseCraftBarArgs,
+  partsOf,
+} from './craftBarLib.mjs';
+
+afterAll(cleanup);
+
+describe('the craft-bar sites and limits come from the profile', () => {
+  test('the fixture profile names its sites, age and crop floor', async () => {
+    const { config } = await loadConfig({ cwd: makeRepo({ fixture: true }), runUrl: false });
+    expect(config.craftBar).toEqual({ sites: ['stripe.com', 'linear.app', 'mercury.com'], maxAgeDays: 30, minCrops: 6, minCropSites: 3 });
+  });
+});
+
+describe('days and folders', () => {
+  test('counts whole calendar days across a month and a DST change', () => {
+    expect(daysBetween('2026-11-03', '2026-12-03')).toBe(30);
+    expect(daysBetween('2026-10-20', '2026-10-27')).toBe(7);
+    expect(daysBetween('2026-12-03', '2026-12-03')).toBe(0);
+  });
+
+  test('orders capture folders by day, then a same-day capture after the first', () => {
+    const entries = ['2026-11-20.10', '2026-10-01', 'notes.md', '2026-11-20', '2026-11-20.2', '.DS_Store'];
+    expect(captureFolders(entries)).toEqual(['2026-10-01', '2026-11-20', '2026-11-20.2', '2026-11-20.10']);
+    expect(newestCapture(entries)).toBe('2026-11-20.10');
+    expect(newestCapture(['tmp'])).toBeNull();
+  });
+
+  test('a second capture of one day gets the next free suffix', () => {
+    expect(nextCaptureFolder(['2026-11-20'], '2026-12-03')).toBe('2026-12-03');
+    expect(nextCaptureFolder(['2026-12-03', '2026-12-03.2'], '2026-12-03')).toBe('2026-12-03.3');
+  });
+
+  test('prunes every stale capture but the newest', () => {
+    expect(prunableFolders(['2026-09-01', '2026-10-20', '2026-11-20'], '2026-12-03', 30)).toEqual([
+      '2026-09-01',
+      '2026-10-20',
+    ]);
+    expect(prunableFolders(['2026-09-01'], '2026-12-03', 30)).toEqual([]);
+  });
+
+  test('formats a local day', () => {
+    expect(localDay(new Date(2026, 0, 5, 23, 30))).toBe('2026-01-05');
+  });
+});
+
+describe('partsOf', () => {
+  test('counts slices and top-level crops, reads crops done and each page kind', () => {
+    const parts = partsOf([
+      'home/index-1366-slice-1.png',
+      'home/index-1366-slice-2.png',
+      'home/done.md',
+      'sections.md',
+      'crops/hero.png',
+      'crops/done.md',
+      'crops/frames/hero-1.png',
+      'type.md',
+      'pages/pricing/sections.md',
+      'pages/pricing/slice-1.png',
+      'pages/about/none.md',
+      'pages/product/slice-1.png',
+      'notes.md',
+    ]);
+    expect(parts).toEqual({
+      home: 2,
+      homeDone: true,
+      sections: true,
+      crops: 1,
+      cropsDone: true,
+      type: true,
+      pages: { pricing: 'taken', about: 'none' },
+    });
+    expect(describeParts(parts)).toBe('home 2 · sections · crops 1 · type · page:about (none) · page:pricing');
+    expect(describeParts(partsOf(['crops/a.png', 'home/a.png']))).toBe('home 1 (not done) · crops 1 (not done)');
+  });
+});
+
+describe('what a run takes', () => {
+  test('a capture is fresh under the max age and stale at it', () => {
+    expect(freshness('2026-11-04', '2026-12-03', 30)).toEqual({ state: 'fresh', age: 29 });
+    expect(freshness('2026-11-03', '2026-12-03', 30)).toEqual({ state: 'stale', age: 30 });
+    expect(freshness(null, '2026-12-03', 30)).toEqual({ state: 'missing', age: null });
+  });
+
+  test('crops count as taken only once done, and a page kind the site lacks counts as taken', () => {
+    const need = ['home', 'sections', 'crops', 'type', 'page:pricing'];
+    expect(missingParts(partsOf(['home/a.png', 'home/done.md', 'sections.md', 'crops/a.png']), need)).toEqual([
+      'crops',
+      'type',
+      'page:pricing',
+    ]);
+    expect(
+      missingParts(
+        partsOf(['home/a.png', 'home/done.md', 'sections.md', 'crops/done.md', 'type.md', 'pages/pricing/none.md']),
+        need,
+      ),
+    ).toEqual([]);
+    expect(missingParts(null, ['home'])).toEqual(['home']);
+    expect(missingParts(partsOf(['home/a.png']), ['home'])).toEqual(['home']);
+  });
+
+  test('the crop floor counts only done sites and needs six from three by default', () => {
+    const site = (n, done = true) =>
+      partsOf([...Array.from({ length: n }, (_, i) => `crops/c${i}.png`), ...(done ? ['crops/done.md'] : [])]);
+    expect(cropFloor([site(3), site(3)])).toEqual({ crops: 6, sites: 2, met: false });
+    expect(cropFloor([site(2), site(2), site(2), site(0)])).toEqual({ crops: 6, sites: 3, met: true });
+    expect(cropFloor([site(4), site(4, false), site(1), null])).toEqual({ crops: 5, sites: 2, met: false });
+    expect(cropFloor([site(3), site(3)], { minCrops: 6, minSites: 2 })).toEqual({ crops: 6, sites: 2, met: true });
+  });
+});
+
+describe('filesToSnapshot', () => {
+  test('adds only parts the snapshot lacks, keeps notes, never brings back a removed file', () => {
+    expect(
+      filesToSnapshot({
+        sourceFiles: ['home/a.png', 'sections.md', 'crops/a.png', 'crops/c.png', 'crops/done.md', 'type.md', 'notes.md'],
+        snapshotFiles: ['home/a.png', 'sections.md', 'crops/a.png', 'crops/done.md'],
+        copied: ['home/a.png', 'sections.md', 'crops/a.png', 'crops/b.png', 'crops/done.md'],
+      }),
+    ).toEqual(['type.md', 'notes.md']);
+    expect(
+      filesToSnapshot({ sourceFiles: ['crops/a.png', 'crops/done.md'], snapshotFiles: [], copied: [] }),
+    ).toEqual(['crops/a.png', 'crops/done.md']);
+  });
+});
+
+describe('floorRetakes', () => {
+  const rows = [
+    { site: 'a.com', cropsFromStore: true, recutBefore: false },
+    { site: 'b.com', cropsFromStore: true, recutBefore: true },
+    { site: 'c.com', cropsFromStore: false, recutBefore: false },
+  ];
+
+  test('under the floor, asks each capture whose crops came from the store once', () => {
+    expect(floorRetakes(rows, { floorMet: false, pending: false })).toEqual(['a.com']);
+  });
+
+  test('asks nothing once the floor is met, or while a site still has crops to take', () => {
+    expect(floorRetakes(rows, { floorMet: true, pending: false })).toEqual([]);
+    expect(floorRetakes(rows, { floorMet: false, pending: true })).toEqual([]);
+  });
+});
+
+describe('filesToSave', () => {
+  test('copies what is new or changed, removes what the run took and dropped, never the manifest', () => {
+    const inStore = new Set(['home/a.png', 'sections.md']);
+    expect(
+      filesToSave({
+        snapshotFiles: ['craft-bar.json', 'home/a.png', 'sections.md', 'crops/new.png', 'type.md'],
+        copied: ['home/a.png', 'sections.md', 'crops/cut.png'],
+        inStore: (f) => inStore.has(f),
+        sameInStore: (f) => inStore.has(f),
+      }),
+    ).toEqual({ copy: ['crops/new.png', 'type.md'], remove: ['crops/cut.png'] });
+  });
+
+  test('never puts back a file it took that another run has removed from the store', () => {
+    expect(
+      filesToSave({
+        snapshotFiles: ['crops/a.png', 'crops/gone.png'],
+        copied: ['crops/a.png', 'crops/gone.png'],
+        inStore: (f) => f === 'crops/a.png',
+        sameInStore: (f) => f === 'crops/a.png',
+      }),
+    ).toEqual({ copy: [], remove: [] });
+  });
+});
+
+describe('parseCraftBarArgs', () => {
+  test('needs home and sections unless told otherwise', () => {
+    expect(parseCraftBarArgs(['status'])).toMatchObject({ command: 'status', need: ['home', 'sections'], maxAge: 30 });
+    expect(parseCraftBarArgs(['snapshot', '/s/craft-bar', '--need', 'crops,page:pricing', '--max-age', '14'])).toMatchObject({
+      command: 'snapshot',
+      dir: '/s/craft-bar',
+      need: ['crops', 'page:pricing'],
+      maxAge: 14,
+    });
+    expect(parseCraftBarArgs(['save', '/s/craft-bar'])).toMatchObject({ command: 'save', dir: '/s/craft-bar' });
+    expect(parseCraftBarArgs(['snapshot', '/s', '--refresh', 'stripe.com, linear.app']).refresh).toEqual([
+      'stripe.com',
+      'linear.app',
+    ]);
+    expect(parseCraftBarArgs(['status', '--refresh', 'stripe.com']).error).toMatch(/unknown option/);
+    expect(parseCraftBarArgs(['status'], { maxAge: 14 }).maxAge).toBe(14);
+  });
+
+  test('refuses an unknown command, part or option, a bad age and a missing folder', () => {
+    expect(parseCraftBarArgs([]).error).toMatch(/status, snapshot, save or path/);
+    expect(parseCraftBarArgs(['status', '--need', 'slices']).error).toMatch(/unknown part/);
+    expect(parseCraftBarArgs(['status', '--max-age', '0']).error).toMatch(/--max-age/);
+    expect(parseCraftBarArgs(['status', '--fast']).error).toMatch(/unknown option/);
+    expect(parseCraftBarArgs(['snapshot']).error).toMatch(/snapshot folder/);
+    expect(parseCraftBarArgs(['status', 'extra']).error).toMatch(/unexpected/);
+  });
+});
+
+describe('the CLI against the fixture profile', () => {
+  const run = (args, cwd) => spawnSync(process.execPath, [BIN, 'craft-bar', ...args], { cwd, encoding: 'utf8' });
+
+  test('the store is under the main tree\'s .design-harness/; snapshot, a capture and save round-trip', () => {
+    const repo = makeRepo({ fixture: true });
+    const store = join(repo, '.design-harness', 'craft-bar');
+    expect(run(['path'], repo).stdout.trim()).toBe(store);
+
+    const snap = join(tempDir(), 'craft-bar');
+    const first = run(['snapshot', snap, '--need', 'home'], repo);
+    expect(first.status).toBe(3);
+    expect(first.stdout).toMatch(/stripe\.com\s+missing/);
+    expect(first.stdout).toMatch(/max age 30 d/);
+    for (const site of ['stripe.com', 'linear.app', 'mercury.com']) expect(existsSync(join(snap, site, 'home'))).toBe(true);
+
+    // A run captures one site's homepage into the snapshot, then saves it.
+    writeFileSync(join(snap, 'stripe.com', 'home', 'index-1366-s01.png'), 'png');
+    writeFileSync(join(snap, 'stripe.com', 'home', 'done.md'), 'opened, no dialog\n');
+    const saved = run(['save', snap], repo);
+    expect(saved.status).toBe(0);
+    expect(saved.stdout).toMatch(/stripe\.com: 2 saved, 0 removed → .*craft-bar\/stripe\.com\/\d{4}-\d{2}-\d{2}/);
+    expect(saved.stdout).toMatch(/linear\.app: nothing captured, nothing saved/);
+    expect(readdirSync(join(store, 'stripe.com'))).toHaveLength(1);
+
+    // A second run's snapshot takes it from the store.
+    const again = run(['snapshot', join(tempDir(), 'craft-bar'), '--need', 'home'], repo);
+    expect(again.stdout).toMatch(/stripe\.com\s+fresh\s+\S+ \(0 d\)\s+home 1/);
+    const status = run(['status', '--need', 'home,crops'], repo);
+    expect(status.status).toBe(0);
+    expect(status.stdout).toMatch(/floor 6 from 3: NOT met/);
+  });
+
+  test('a site not in craftBar.sites cannot be refreshed; outside a project there are no sites', () => {
+    const repo = makeRepo({ fixture: true });
+    const r = run(['snapshot', join(tempDir(), 'cb'), '--refresh', 'example.org'], repo);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toMatch(/example\.org is not in the craft bar \(stripe\.com, linear\.app, mercury\.com\)/);
+    const outside = run(['status'], makeRepo());
+    expect(outside.status).toBe(1);
+    expect(outside.stderr).toMatch(/craftBar\.sites/);
+  });
+});

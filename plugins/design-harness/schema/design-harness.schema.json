@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-harness.local/schema/design-harness.schema.json",
+  "title": "design-harness profile",
+  "description": "design-harness.json at the project root. Every path is relative to the project root. docs/profile.md documents each key.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["language", "market", "product", "audience", "calibration", "craftBar", "copy", "images", "surfaces"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "language": {
+      "description": "The site's language; selects lib/languages/<code>.mjs.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}$"
+    },
+    "market": { "description": "The market the site sells to (ISO country code, lower case).", "type": "string", "minLength": 1 },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "oneParagraph", "factsFile", "facts"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "oneParagraph": { "description": "What the product is, in one paragraph, for prompts that need one.", "type": "string", "minLength": 1 },
+        "factsFile": { "$ref": "#/$defs/relPath" },
+        "facts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["stampPattern"],
+          "properties": {
+            "stampPattern": { "description": "A regular expression matching the facts file's stamp line, with named groups date and (optionally) sha.", "type": "string", "minLength": 1 },
+            "codePaths": { "description": "Paths whose git log since the stamp is read; [] = owner-dated stamp only.", "type": "array", "items": { "$ref": "#/$defs/relPath" }, "default": [] },
+            "countsCommand": { "description": "Optional: a command that prints counts a page may state.", "type": ["string", "null"], "minLength": 1, "default": null }
+          }
+        }
+      }
+    },
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["personasFile", "readerFile"],
+      "properties": {
+        "personasFile": { "$ref": "#/$defs/relPath" },
+        "voiceFile": { "description": "Optional: the counted voice digest; absent = hooks cite persona cards and facts only.", "$ref": "#/$defs/optionalRelPath", "default": null },
+        "voiceMaxAgeMonths": { "type": "integer", "minimum": 1, "default": 2 },
+        "readerFile": { "description": "The blind readers' persona paragraph(s), by question kind.", "$ref": "#/$defs/relPath" }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dir"],
+      "properties": {
+        "dir": { "$ref": "#/$defs/relPath" },
+        "verdictFolders": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "default": ["approved", "liked", "references", "too-quiet", "too-loud", "too-analogue", "wireframe-like", "anchors"]
+        }
+      }
+    },
+    "craftBar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sites"],
+      "properties": {
+        "sites": { "description": "The craft-bar sites (host names), the one list of them.", "type": "array", "items": { "type": "string", "pattern": "^[A-Za-z0-9.-]+(/[^\\s]*)?$" } },
+        "maxAgeDays": { "type": "integer", "minimum": 1, "default": 30 },
+        "minCrops": { "type": "integer", "minimum": 0, "default": 6 },
+        "minCropSites": { "type": "integer", "minimum": 0, "default": 3 }
+      }
+    },
+    "copy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["examplesDir", "model", "modes"],
+      "properties": {
+        "examplesDir": { "$ref": "#/$defs/relPath" },
+        "model": { "type": "string", "minLength": 1 },
+        "maxRequests": { "type": "integer", "minimum": 1, "default": 150 },
+        "modes": {
+          "type": "object",
+          "required": ["site"],
+          "properties": {
+            "site": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["contextFrom", "readerSection", "voiceSection"],
+              "properties": {
+                "contextFrom": { "description": "The profile key whose value is the product context, e.g. product.oneParagraph.", "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*(\\.[A-Za-z][A-Za-z0-9]*)*$" },
+                "readerSection": { "type": "string", "minLength": 1 },
+                "voiceSection": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "additionalProperties": {
+            "description": "Optional extra modes (null = not used).",
+            "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/extraCopyMode" }]
+          }
+        }
+      }
+    },
+    "images": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stylesDir"],
+      "properties": {
+        "stylesDir": { "$ref": "#/$defs/relPath" },
+        "clipCap": { "type": "integer", "minimum": 0, "default": 2 }
+      }
+    },
+    "pictures": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "appCapture": {
+          "description": "Optional: how pictures of the product's own app are captured; enables docs/site/app-pictures.md.",
+          "default": null,
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["command", "demoAccount"],
+              "properties": {
+                "command": { "type": "string", "minLength": 1 },
+                "demoAccount": { "type": "string", "minLength": 1 }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "surfaces": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+      "additionalProperties": { "$ref": "#/$defs/surface" }
+    },
+    "hooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "isolation": { "type": "string", "enum": ["worktree", "none"], "default": "worktree" },
+        "landing": { "$ref": "#/$defs/optionalCommand", "default": null },
+        "learnings": { "$ref": "#/$defs/optionalCommand", "default": null },
+        "plan": {
+          "description": "A project plan-and-build pair for structural changes, e.g. [\"/plan\", \"/run-plan\"].",
+          "default": null,
+          "anyOf": [
+            { "type": "null" },
+            { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 2, "maxItems": 2 }
+          ]
+        },
+        "factsRefresh": { "$ref": "#/$defs/optionalCommand", "default": null },
+        "voiceRefresh": { "$ref": "#/$defs/optionalCommand", "default": null },
+        "settle": { "$ref": "#/$defs/optionalCommand", "default": null }
+      }
+    }
+  },
+  "$defs": {
+    "relPath": { "description": "A path relative to the project root.", "type": "string", "minLength": 1, "pattern": "^(?!/)" },
+    "optionalRelPath": { "type": ["string", "null"], "minLength": 1, "pattern": "^(?!/)" },
+    "optionalCommand": { "type": ["string", "null"], "minLength": 1 },
+    "viewport": { "type": "string", "pattern": "^[1-9][0-9]*x[1-9][0-9]*$" },
+    "extraCopyMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rulesFile", "rulesSection", "context"],
+      "properties": {
+        "rulesFile": { "$ref": "#/$defs/relPath" },
+        "rulesSection": { "type": "string", "minLength": 1 },
+        "context": { "type": "string", "minLength": 1 }
+      }
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "root", "framework", "pagesDir", "indexPage", "records", "devServer", "build", "viewports", "canvasHex", "srcGlob", "samplePages"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["marketing-site", "product-ui"] },
+        "root": { "$ref": "#/$defs/relPath" },
+        "framework": { "description": "Selects lib/frameworks/<name>.mjs.", "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "pagesDir": { "$ref": "#/$defs/relPath" },
+        "indexPage": { "type": "string", "minLength": 1 },
+        "records": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["product", "design", "identity", "instructions"],
+          "properties": {
+            "product": { "$ref": "#/$defs/relPath" },
+            "design": { "$ref": "#/$defs/relPath" },
+            "identity": { "$ref": "#/$defs/relPath" },
+            "instructions": { "$ref": "#/$defs/relPath" },
+            "siteRules": { "description": "Optional: project additions to the site procedure, one ## heading per engine step.", "$ref": "#/$defs/optionalRelPath", "default": null }
+          }
+        },
+        "devServer": {
+          "description": "Placeholders: {port} (a free port the run picks), {tree} (the worktree's name, \"main\" in the main tree).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start", "url"],
+          "properties": {
+            "start": { "type": "string", "minLength": 1 },
+            "url": { "type": "string", "minLength": 1 },
+            "urlCommand": { "description": "Optional: a command that prints the running server's URL, used instead of url.", "$ref": "#/$defs/optionalCommand", "default": null },
+            "env": { "type": "object", "additionalProperties": { "type": "string" }, "default": {} }
+          }
+        },
+        "build": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gates"],
+          "properties": {
+            "gates": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "viewports": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["default", "judging"],
+          "properties": {
+            "default": { "type": "array", "items": { "$ref": "#/$defs/viewport" }, "minItems": 1 },
+            "judging": { "$ref": "#/$defs/viewport" },
+            "wide": { "type": "array", "items": { "$ref": "#/$defs/viewport" }, "default": [] },
+            "owner": { "type": "array", "items": { "$ref": "#/$defs/viewport" }, "default": [] }
+          }
+        },
+        "canvasHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "srcGlob": { "description": "A glob, relative to the project root, of the surface's source.", "type": "string", "minLength": 1 },
+        "productionDomain": { "description": "Never fetched during a run.", "type": ["string", "null"], "minLength": 1, "default": null },
+        "samplePages": { "description": "A whole-site run's capture sample.", "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "walks": { "description": "Optional: a module exporting interactive-sequence definitions.", "$ref": "#/$defs/optionalRelPath", "default": null },
+        "inboundSources": { "description": "Paths searched for links into the site (the structure pass).", "type": "array", "items": { "$ref": "#/$defs/relPath" }, "default": [] },
+        "login": { "description": "Optional: a module exporting a login provider (product-UI surfaces).", "$ref": "#/$defs/optionalRelPath", "default": null }
+      }
+    }
+  }
+}

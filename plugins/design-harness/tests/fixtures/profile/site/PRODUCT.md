@@ -1,0 +1,68 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Users
+
+Freelance translators who bill agencies per source word.
+
+- **How they arrive:** a search for „invoice per word" (knows the chore, not the
+  product); a colleague's link (knows a translator uses it); the estimate's shared result
+  link (knows their own month's numbers).
+- **Why they say no:** „my spreadsheet already does it."
+- **The outcome a design is ranked by:** a sceptical translator starting the estimate,
+  then a trial.
+
+## Product Purpose
+
+Bill a translation job in a minute.
+
+**The one-subject rule:** a page is about Wordbill and the trust in the company behind
+it; a section that neither makes the visitor trust the company nor understand what
+Wordbill does for them is cut. The estimate lives on its own page and in the navigation.
+
+## Positioning
+
+Invoicing built for per-word billing, sold to freelance translators who bill agencies.
+The way into the product, and the header's main door: the estimate, then a trial.
+
+## Operating Context
+
+Built with Astro (the mechanics: `site/CLAUDE.md`). The estimate is a part a visitor
+works in rather than reads: its job is to give a translator their month's invoicing time
+in three questions and a result worth sending to themselves, judged as walked.
+
+## Brand Commitments
+
+### Perception checks
+
+- A section is seen to be one before it is read: on the page's thumbnail the sections
+  can be counted.
+- Every ground differs from what it sits on by 1.3 : 1 at least; small text 4.5 : 1.
+- One palette, one type pairing through every section.
+- Not text-heavy: one idea per module.
+
+### Trust is content
+
+1. **The company, stated** — Wordbill Ltd, 12 Example Street, Exampletown; written once.
+2. **Proof from peers** — absent: no testimonial yet.
+3. **A public record of expertise** — absent.
+4. **Accountability in writing** — the price as a plain fact on the pricing page; no
+   guarantee yet.
+5. **A human path** — help@wordbill.example, answered within a working day.
+
+### Voice
+
+Plain, specific, a little dry.
+
+### Pictures — what a picture may show and claim
+
+Only screens the product really has.
+
+## What binds every design direction
+
+The invoice is the hero.
+
+## The craft bar — the owner's words
+
+None recorded yet.

@@ -1,0 +1,170 @@
+/**
+ * The dispatcher's tool table: one row per `design-harness <name>` command
+ * that runs a program shipped in the plugin. A new tool is one new row.
+ *
+ *   name     the command name (today's script name: mock-shots, crop, …)
+ *   run      how the program is started:
+ *              'node' — `node <path> [args]` with the dispatcher's own Node
+ *              'sh'   — `sh <path> [args]` (a shell script, e.g. pw-walk)
+ *              'exec' — the file itself, which must be executable
+ *   path     the program, relative to the plugin root
+ *   summary  one line for `design-harness help`
+ *   missing  optional: what to print when `path` is not in the plugin
+ *
+ * The program runs in the caller's working directory with the caller's
+ * arguments and stdio; DESIGN_HARNESS_PLUGIN_ROOT is set to the plugin root.
+ * Its exit code is the dispatcher's.
+ */
+export const TOOLS = [
+  {
+    name: 'impeccable',
+    run: 'exec',
+    path: 'skills/impeccable/scripts/impeccable',
+    summary: 'pass a verb through to the vendored Impeccable launcher (IMPECCABLE_BIN is left to the launcher)',
+    missing: 'the vendored Impeccable skill is missing from this copy of the plugin (expected skills/impeccable/scripts/impeccable); reinstall the plugin',
+  },
+  {
+    name: 'static-server',
+    run: 'node',
+    path: 'tools/static-server/static-server.mjs',
+    summary: 'serve a folder of local pages over HTTP until stopped (prints its URL)',
+  },
+  {
+    name: 'mock-shots',
+    run: 'node',
+    path: 'tools/mock-shots/mock-shots.mjs',
+    summary: 'screenshot mocks or a running site at the surface viewports: first screen, full page, slices, elements, filmstrips, a comparison sheet',
+  },
+  {
+    name: 'app-shots',
+    run: 'node',
+    path: 'tools/app-shots/app-shots.mjs',
+    summary: 'capture routes state by state, signed in through the surface login provider (--account) or not at all',
+  },
+  {
+    name: 'measure',
+    run: 'node',
+    path: 'tools/measure/measure.mjs',
+    summary: 'measure boxes, computed styles, text lines and sideways overflow on pages, at viewports or swept across widths',
+  },
+  {
+    name: 'crop',
+    run: 'node',
+    path: 'tools/crop/crop.mjs',
+    summary: 'cut a region out of a picture (CSS px with --scale), or flatten a transparent one on a colour',
+  },
+  {
+    name: 'page-mock',
+    run: 'node',
+    path: 'tools/page-mock/page-mock.mjs',
+    summary: 'a static copy of a served page with elements swapped for candidate fragments',
+  },
+  {
+    name: 'page-text',
+    run: 'node',
+    path: 'tools/page-text/page-text.mjs',
+    summary: "a served page's words in rendered order: headings, links, landmarks, alt text, islands",
+  },
+  {
+    name: 'page-set',
+    run: 'node',
+    path: 'tools/page-set/page-set.mjs',
+    summary: 'the reading folders of a whole-page understanding reading: full pages cut into screens, in every order, keyed outside',
+  },
+  {
+    name: 'option-sheet',
+    run: 'node',
+    path: 'tools/option-sheet/option-sheet.mjs',
+    summary: "put a choice's pictures on one image, one column per option, for the owner",
+  },
+  {
+    name: 'lightest-pixel',
+    run: 'node',
+    path: 'tools/lightest-pixel/lightest-pixel.mjs',
+    summary: "the lightest pixel of a region and its contrast against the surface's canvas colour (--stats, --grid)",
+  },
+  {
+    name: 'contrast',
+    run: 'node',
+    path: 'tools/contrast/contrast.mjs',
+    summary: 'WCAG contrast of hex colour pairs against the text, large/UI and ground floors',
+  },
+  {
+    name: 'detect-overlay',
+    run: 'node',
+    path: 'tools/detect-overlay/detect-overlay.mjs',
+    summary: "Impeccable's detector overlay on the pages of a running site: screenshots and findings",
+  },
+  {
+    name: 'site-walks',
+    run: 'node',
+    path: 'tools/site-walks/site-walks.mjs',
+    summary: "walk the site's interactive parts as the surface's walks module declares, capturing every screen",
+  },
+  {
+    name: 'pw-walk',
+    run: 'sh',
+    path: 'tools/pw-walk/pw-walk.sh',
+    summary: 'click a button in a playwright-cli session until the page text matches',
+  },
+  {
+    name: 'blind-read',
+    run: 'node',
+    path: 'tools/blind-read/blind-read.mjs',
+    summary: 'blind readings of pictures by `claude -p` readers that see only the question (shipped or your own) and the pictures',
+  },
+  {
+    name: 'blind-set',
+    run: 'node',
+    path: 'tools/blind-set/blind-set.mjs',
+    summary: "the picture sets of the craft-bar readings: ours, the craft bar's crops and drawn anchors, shuffled under neutral names, keyed outside",
+  },
+  {
+    name: 'evaluate-copy',
+    run: 'node',
+    path: 'tools/evaluate-copy/evaluate-copy.mjs',
+    summary: 'a blind native reading of copy, sentence by sentence (carried over from another language? how would a native write it?)',
+  },
+  {
+    name: 'craft-bar',
+    run: 'node',
+    path: 'tools/craft-bar/craft-bar.mjs',
+    summary: "the shared store of the craft-bar sites' captures: snapshot what is fresh, save what a run took, status",
+  },
+  {
+    name: 'openai-usage',
+    run: 'node',
+    path: 'tools/openai-usage/openai-usage.mjs',
+    summary: "what the project's OpenAI calls spent, from the ledger: evaluator runs and generated images by day",
+  },
+  {
+    name: 'image',
+    run: 'node',
+    path: 'tools/image/image.mjs',
+    summary: 'generate pictures through fal.ai in a style of images.stylesDir: styles, generate, adopt, train, animate, finish',
+  },
+  {
+    name: 'prepare-web',
+    run: 'node',
+    path: 'tools/prepare-web/prepare-web.mjs',
+    summary: "an approved picture as the WebP a page serves, its paper stretched to white for mix-blend-mode: multiply",
+  },
+  {
+    name: 'composite-masked',
+    run: 'node',
+    path: 'tools/composite-masked/composite-masked.mjs',
+    summary: 'put clips back into their still, let through only where the animated thing moves (needs ffmpeg)',
+  },
+  {
+    name: 'composite-edit',
+    run: 'node',
+    path: 'tools/composite-edit/composite-edit.mjs',
+    summary: "put a generated edit's region back onto the picture it was made from, the rest the picture's own pixels",
+  },
+  {
+    name: 'nbsp-diff',
+    run: 'node',
+    path: 'tools/nbsp-diff/nbsp-diff.mjs',
+    summary: "which changed files of the surface's source (srcGlob) lost non-breaking spaces against a git ref",
+  },
+];

@@ -1,0 +1,19 @@
+---
+/*
+ * The homepage — a placeholder. One section: the product's name and its one
+ * paragraph (product.oneParagraph in design-harness.json), so the site builds and
+ * serves before its first design run. The first /design-harness:site-look run
+ * writes the page's argument and composition and replaces this comment with the
+ * page's own: its sections in order, their measure and their copy.
+ */
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="{{product.name}}">
+  <main>
+    <section>
+      <h1>{{product.name}}</h1>
+      <p>{{product.oneParagraph}}</p>
+    </section>
+  </main>
+</Base>

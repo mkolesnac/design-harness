@@ -1,0 +1,28 @@
+/*
+ * The site's stylesheet: the token layer (@theme) and the component layer.
+ *
+ * The token block clears Tailwind's built-in palette (--color-*: initial), so only
+ * the colours declared here exist: an off-system colour class emits no CSS. Every
+ * value is documented in its comment, with how it was measured. Until the first
+ * /design-harness:site-look run builds a design language, the two below are
+ * placeholders that let the placeholder page read, and bind nothing.
+ */
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+
+  /* The canvas: the page's ground (the profile's surfaces.<s>.canvasHex). Placeholder. */
+  --color-canvas: #ffffff;
+  /* Body text on the canvas: 18.9 : 1 against it (design-harness contrast). Placeholder. */
+  --color-ink: #111111;
+}
+
+@layer components {
+  /*
+   * Role index — one line per role, naming its classes. A new class goes on its
+   * role's line here; DESIGN.md never names one.
+   *
+   * (no roles yet)
+   */
+}

@@ -1,0 +1,195 @@
+# Pictures on the site — making, recording and placing them
+
+The general method behind every picture a marketing site carries: the code and records
+behind each kind, and the steps that make one. The implementer reads it on a build that
+makes or places a picture (`docs/site/core.md` → 5 → „The implementer"), and a picture
+agent reads it before it makes a candidate. Paths written `docs/…` are under the plugin
+root; the site's own paths — where its pieces, its served public folder and its sources
+records live — are its instructions file's (`surfaces.<s>.records.instructions`).
+
+What a picture of the app may be and claim is the site's `PRODUCT.md` (its pictures'
+rules); how the look stages one, its `IDENTITY.md`; how each kind looks today, its
+`DESIGN.md` (its pictures); which picture a page holds, the page's and its components'
+header comments (`docs/site/records.md` → „Four places, each holding one kind of
+thing"). Pictures of the app's own screens, captured: `docs/site/app-pictures.md`,
+where `pictures.appCapture` is set.
+
+## Where the pieces live
+
+A picture of the app is a designed piece built in the page's own code — CSS and SVG —
+with no image file but the composed captures (`docs/site/app-pictures.md`), the
+photographs and the generated pictures of the app's output. Each piece is composed from
+the classes the stylesheet's role index names for pieces, and each is drawn from a
+written brief (`docs/site/core.md` → 3 → „Every picture of the app starts as a brief"),
+kept as its provenance comment (below). The stagings' classes — a photograph panel or
+tile, an inset ground, a halo, a lit panel, whatever the look stages pieces with — stand
+on their lines of the role index. A new piece comes through a design run and is looked
+at on a scratch page at every width before it is placed (`docs/site/records.md` →
+„Scratch pages").
+
+## Styles
+
+Every generated picture belongs to a **style**: a file `<style>.json` in
+`images.stylesDir` — the style prompt, its rules, its palette, the default engine and
+aspect — with its reference images in `<style>/refs/` beside it. `design-harness image
+styles` lists them; `design-harness image generate <style> "<subject>"` makes a picture
+in one. One style serves every generated picture of one kind on the site, so a later
+picture matches the first.
+
+- **A new kind of picture starts its own style** — a painting, an illustration, a kind
+  of photograph, a generated picture of the app's output — when a candidate round earns
+  it. A direction may bring a style of its own through a design run.
+- **A scratch style** is a style file outside `images.stylesDir`, given to any command by
+  its path instead of a name (`design-harness image generate /abs/scratch/<name>.json
+  "…"`), its reference images in a folder of the same name beside it
+  (`/abs/scratch/<name>/refs/`), the layout the styles folder uses, so `adopt` and
+  `train` work on it too. A run keeps it in its scratchpad until the owner picks what it
+  made; committing it is copying the file and the folder into `images.stylesDir`. A run
+  falls back to one when a direction proposes paintings and has no comp to make them
+  from (no image generation for comps); without the image tool's key it makes none
+  (both: `docs/site/core.md` → „Build paths" → „Without image generation").
+- **A style recorded from finished pictures.** A direction's pictures are usually made
+  from its comp with Impeccable's own generator (`design-harness impeccable
+  generate-image`), not with the image tool. When such a direction ships, its style is
+  recorded anyway: a style file written from the pictures' prompts and the brief's
+  pictures rule, with the approved pictures as its reference images (PNG, through
+  `design-harness image adopt <style> <picture.png>`). From then on later pictures in
+  that style, and their motion, are made with `design-harness image` and match them.
+- **A consistent set.** Generate three or four candidates for the first subject; judge
+  each on the page where it will stand — dropped into its slot and screenshot at the
+  judging viewport, never as a bare file — against the style's rules and palette and
+  for every detail of the subject being plausible; a person approves before anything is
+  committed under the served folder; then `adopt` the approved picture and `train` the
+  style, so later subjects match it. A set made without that drifts: every prompt gets a
+  different illustrator.
+- **A style out of use** stays in `images.stylesDir` with its reference images, so it
+  can be read or taken up again; its pictures' records stay in the history of the
+  sources record.
+
+**Reference images.** A reference image teaches everything in it, faults included: a
+lamp or a glow in the reference comes back in every scene until the reference is
+replaced, so when a set is regenerated for a fault, the reference is regenerated and
+swapped first. A capture of another site never goes to an image generator as a
+reference (`docs/site/core.md` → 3 → „Before the directions or the compositions").
+
+**Never run Impeccable's `embed-prompt` on a file under the served folder:** the prompt
+and the provenance live in the sources record, and anything embedded in a served file
+ships at a public URL.
+
+## Captures of the app
+
+Only where `pictures.appCapture` is set (`docs/site/app-pictures.md` → „The capture
+command"). A capture is taken from the demo account alone
+(`pictures.appCapture.demoAccount`), never from a test account: a test account's names
+and seeded rows must not reach a piece. The screen is filled with real records entered
+through the app's interface rather than data invented in the database, and no state is
+staged suspiciously perfect — five of six done reads as a real morning, six of six as a
+mockup. The capture is the reference for a designed piece's labels and states; the
+piece chooses its rows and states for the one beat it shows (`PRODUCT.md`'s pictures'
+rules), with the same caution.
+
+## Provenance
+
+A comment above each piece's markup names the app screen it abstracts and what it was
+checked against — the capture's shot, or the app's source strings, or, where nothing of
+the app is at hand, the product facts (`docs/site/core.md` → 3 → „Every picture of the
+app starts as a brief" → „The screen"). Whenever that screen
+changes, every name, description and state in the piece is checked again against a new
+capture or the strings: a piece never updates itself. Decoration and staging take no
+entry; a mark laid on any form that carries a state or a label the app does not draw (a
+wash across rows, a ring and a tag on one row) is named there. A generated picture's
+provenance comment, on the component that places it, starts from its brief and points
+to its sources record.
+
+## Clips
+
+One kind of clip reaches a page: a generated picture's own motion loop — made with
+`design-harness image animate <style> <still.png> "<what moves>" --brief <brief.json>`
+and finished with `design-harness image finish`, then a masked clip composited back onto
+the picture with `design-harness composite-masked`, so only what moves changes and the
+rest stays the still's own pixels. The picture's file is its poster and its
+reduced-motion still. It reaches a page only in the design run's order: the still
+approved first, then the clip, made only on the owner's word, since a clip is paid for
+(`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
+picture is built as its still"; `images.clipCap` clips per brief at most).
+
+No script is needed to place one:
+
+```html
+<video class="loop" autoplay muted loop playsinline preload="metadata" poster="…/x.webp" aria-hidden="true">
+  <source src="…/x.webm" type="video/webm" />
+  <source src="…/x.mp4" type="video/mp4" />
+</video>
+<img class="loop-still" src="…/x.webp" alt="" />
+```
+
+```css
+.loop-still { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .loop { display: none; }
+  .loop-still { display: block; }
+}
+```
+
+The poster and the reduced-motion still are the same picture prepared with
+`design-harness prepare-web`. A clip's two video files stay together under about
+600 KB. A clip is decoration, so it is `aria-hidden` and the page's words carry the
+meaning.
+
+Motion built in the page's own code (a CSS or SVG animation) is not a clip: it ships with
+the page, reads as its final frame under reduced motion, and is judged from a filmstrip
+(`design-harness mock-shots --surface <s> … --element <selector> --frames 8`).
+
+## Photographs
+
+A generated photograph — a ground, a tile, a panel's picture — is made in the site's
+photograph style (a style of `images.stylesDir`, its approved pictures its reference
+images) and recorded in the sources record of the site's photographs with its prompt,
+engine and cut. A new photograph in the style takes the style's reference images, is
+judged on a screenshot of the page that shows it, and is approved on that screenshot;
+a new set is the owner's to pick (`docs/site/core.md` → 5 → „A new set of
+photographs").
+
+- **Prepared from the whole render, never cropped:** the page frames it (CSS
+  `object-position`), so one render serves every crop a page asks of it. It is prepared
+  with `design-harness prepare-web <render.png> <out.webp> --no-whiten` as WebP under
+  120 KB (`--quality` lowered for a file over it), with no JPEG fallback, and set as a
+  plain decorative `<img>` (empty `alt`) under `DESIGN.md`'s picture rules. Nobody
+  pictured is presented as a customer, and none is captioned or named.
+- **Neighbours differ:** two neighbouring blocks or cards show different photographs, or
+  one photograph in different crops.
+- **The exposure is part of the picture.** A photograph that stands as a ground is set at
+  a fixed exposure in the stylesheet's rule for its panel, so its lightest point holds
+  the ground's floor against what it sits on (`PRODUCT.md`'s perception checks), and the
+  words laid over it hold their floor at the lightest pixel under them. A new or
+  re-cropped one is checked on the built page as `docs/site/verification.md` → „Grounds
+  and text, measured" says.
+
+**A generated picture of the app's output** — a document on paper, a message on a phone,
+made as `docs/site/core.md` → „Build paths" says — is a cutout prepared from its picked
+render, never rendered again: `design-harness prepare-web <render.png> <out.webp>
+--no-whiten --width <twice its CSS width on the page> --alpha-quality 80 --alpha-floor
+<N>`, under 120 KB. Lossless alpha is most of a soft-edged cutout's bytes, and 80 keeps
+its edges clean; `--alpha-floor` clears every pixel fainter than N, the faint haze or the
+painted transparency checkerboard a generated cutout can carry round its object, which
+shows on a dark ground (raise it until the haze is gone on the built page; 160 is a
+common value). It is recorded in the same sources record as the photographs, with its
+lettering's list and its check, and its words laid over it in HTML stay HTML.
+
+**A stock photograph** goes in only under the same rule — a candidate that earned its
+slot on a rendered screenshot. It is found and fetched under the licence's terms and the
+project's own editorial rules (the site's instructions file names its tooling, where it
+has one); a kept photograph's original, at least 2000 px wide, is downloaded from its
+photo page. It is committed under the served folder as WebP under 300 KB with a JPEG
+fallback, credited where the licence requires, with its source, author and licence
+recorded in the photographs' sources record beside the generated ones. A testimonial's
+consented photograph is the one place a recognisable customer's face may appear.
+
+## Records beside, never in, the served folder
+
+The site's served public folder is served verbatim, a `README` included. A note about an
+asset — its source render, its prompt, its licence, its lettering's check, a capture's
+shot and cut — goes in a sources record (`SOURCES.md`) in a folder per kind of asset
+outside the served folder, where the site's instructions file says those records live,
+never in a file beside the asset. A record per kind: the generated pictures and
+photographs, the captures, an illustration's own kind.

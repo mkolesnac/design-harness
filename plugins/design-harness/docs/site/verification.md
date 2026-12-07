@@ -1,0 +1,117 @@
+# Checking a visual change on the site
+
+Every visual change to the site is screenshot before it lands (`docs/site/records.md` →
+„Screenshot every visual change before landing"); a site run's step 6 does it with its
+readers and measures (`docs/site/core.md` → 6). This file says what to read in the
+picture and how to take it. Paths written `docs/…` are under the plugin root; values —
+the viewports, the dev server, the language, the framework — are the profile's, resolved
+with `design-harness config show --surface <s>`.
+
+## What to read in the picture
+
+**Read the picture for, on any design** — these hold whatever the composition:
+
+- **The standing rules:** every item of the site's `PRODUCT.md` → „What binds every
+  design direction" that a picture can show, read on the picture — what the owner fixed
+  about the look, the item of Impeccable's „Refuse" list no brief earns where the list
+  carries one, the identity's fixed core once the look is settled.
+- **Sections and text:** the sections countable on the whole page shrunk to a
+  thumbnail, the count matching the page's header comment — checked with the dev
+  server's sample content in place and, where `surfaces.<s>.devServer.env` turns on
+  content the live site may not have yet (sample quotes), once more on a build without
+  it; every ground and every text at its floor, measured (below, „Grounds and text,
+  measured"); no horizontal scroll at any width from 320 to 1920 (`design-harness
+  measure --overflow --sweep 320-1920:8`).
+- **Pictures of the app:** labels readable at every width, no ellipsis or clipped text;
+  cropped alone, the piece still makes sense; every picture of the app on the page —
+  new, redrawn, reframed or untouched — has its place beside the craft-bar sites'
+  product pictures read and reported, and one the build touched that ranks more than
+  three places lower than at its pick is a miss (`docs/site/core.md` → 3 → „Beside the
+  craft bar", and 6); a document shown is as `PRODUCT.md`'s pictures' rules say a
+  document shown is — its template's text with the demo account's data, no placeholder,
+  no row invented. Composed captures at their band: `docs/site/app-pictures.md` → „The
+  scale, measured".
+- **Generated pictures:** no lettering but the short words lying in the scene that the
+  picture's sources record lists, each read letter by letter on the render
+  (`docs/site/core.md` → „Build paths"); no person presented as a customer, a colleague
+  or a real customer's business.
+- **The page's language** (`language`) everywhere: nothing in another language; every
+  letter the language preset lists among its diacritics drawn on every label (the face
+  carries the preset's `glyphSubset`, `docs/site/records.md` → „The glyph subset gates a
+  new typeface"); non-breaking spaces where the preset's `nbspRules` put them
+  (`design-harness nbsp-diff` after a full-file rewrite); the language's longest words
+  checked at every width.
+- **What the site's `siteRules` adds under step 6** — checks of the project's own (a
+  tool's result inside the first screen, a build check of its own) — read with the rest.
+
+**Read the picture for today's look** — these describe the site as built; a build that
+changes the look rewrites them with it, and a design direction or a redrawn picture is
+not held to them:
+
+- **Each page and block against its header comment** — the page's, its layout's and
+  each block's component: what it holds, in which order, its sizes, insets, gaps and
+  ground ratios, and how it stacks on a phone, measured with `design-harness measure`
+  at the judging viewport, at each of `surfaces.<s>.viewports.owner` and at the phone
+  viewport.
+- **One frame on every page:** the faces at their roles (`DESIGN.md`'s typography); the
+  same canvas, header and footer on the page measure; the header's logo and button on
+  the same edges as every block below, at the judging width and the owner's widths
+  (`docs/site/records.md` → „One measure").
+- **The pieces:** nothing under the floor `DESIGN.md` sets for a piece's words but the
+  words inside a generated picture, which scale with it; each cropped alone still says
+  what it shows, and each holds up beside the pieces it shares the page with, one
+  finish; a piece laid across a tile's or a card's edge whole, its box clear of the edge.
+- **Colour:** no colour outside the tokens (`docs/site/records.md` → „A locked
+  palette"); each colour at the one job `IDENTITY.md`'s palette gives it.
+
+## Grounds and text, measured
+
+Every ground — a panel, a band, a field, a photograph — holds its floor against what it
+sits on at its lightest point, and every text its floor at the lightest pixel under it
+(the floors are `PRODUCT.md`'s perception checks, its accessibility floor for small
+text): measured, never judged by eye, with `design-harness lightest-pixel --surface <s>
+<png> <x> <y> <w> <h> [refHex] --stats --grid N` on the ground's region — the objects
+on it hidden through `design-harness mock-shots --css`, a panel's rounded corners left
+out of the region — and `design-harness contrast` on the colour pairs. A photograph's exposure
+(`docs/site/pictures.md` → „Photographs") is checked so on the built page, and the white
+text laid over it at the lightest pixel under that text.
+
+## How to take the screenshots
+
+- `playwright-cli resize <the judging viewport>` before judging layout; look at the wide
+  viewports (`surfaces.<s>.viewports.wide`) for any surface that does not fill its
+  container, at the owner's width (`surfaces.<s>.viewports.owner`) for any stage that
+  grows with the window, and at the phone viewport for wrapping. When a head changes,
+  measure its title block against its object column at the judging and the wide width.
+- **Judge every page in the state the site is designed for** — the dev server with
+  `surfaces.<s>.devServer.env` set (`docs/site/core.md` → 1), sample content in place
+  where the site shows it only under a development flag. A production build without that
+  content is a fallback the site's tests and build keep honest; it is not judged as a
+  design. It is what production serves until the real content is published, so a change
+  to what stands directly before or after such a section (a gap, a field or an element
+  placed against it) is captured once without the flag and checked for defects: the
+  site built without it, then `design-harness mock-shots` in folder mode on the built
+  folder (`--pages index.html`).
+- **Every piece of the app** is looked at on its scratch page at its widths
+  (`docs/site/records.md` → „Scratch pages"), then cropped alone from the page that
+  shows it (does it make sense with the section's words covered?) and beside the pieces
+  nearest to it on the page (one frame, so one finish); the shared blocks on theirs.
+- **A framework's dev toolbar** at the foot of a dev-server capture is not the page:
+  `design-harness mock-shots`, `design-harness site-walks` and the other capture tools,
+  called with `--surface <s>` (`docs/engine/steps.md` → 2), hide it on every capture
+  with the framework preset's `devToolbarCss`; only a hand-written capture still shows
+  it.
+- **Scroll through a page before a full-page capture** (`docs/site/core.md` → 2): a
+  piece that animates into view shows its rewound start until it has been in view, and
+  a capture taken before it plays is not a bug.
+- **A component's edited style that does not reach the page** (the browser's injected
+  style still shows the old rules while a direct fetch of the stylesheet is current):
+  `touch` the component to re-trigger hot reload before judging the screenshot; a new
+  browser session alone does not clear it.
+- **Spot-checks by `getComputedStyle`** where a picture cannot settle it: the faces on
+  every read element and every UI element at the roles `DESIGN.md` gives them; the
+  weights of the headline, the section headings and the display figures a page's header
+  comment names; body at its floor and labels no smaller than theirs; the language's
+  longest words against the headline's size cap; no colour outside the declared tokens
+  — where the palette is locked, an off-system class emits no CSS, so a *missing*
+  background is the symptom.

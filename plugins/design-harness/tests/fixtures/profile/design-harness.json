@@ -1,0 +1,112 @@
+{
+  "$schema": "../../../schema/design-harness.schema.json",
+  "language": "en",
+  "market": "us",
+  "product": {
+    "name": "Wordbill",
+    "oneParagraph": "Wordbill is invoicing for freelance translators: it counts the words of each source file, applies the client's per-word rate and minimum fee, and sends a dated invoice with the word count attached, so a translator bills a job in a minute instead of an evening.",
+    "factsFile": "docs/product-facts.md",
+    "facts": {
+      "stampPattern": "Verified against the code: (?<date>\\d{4}-\\d{2}-\\d{2}), at commit (?<sha>[0-9a-f]+)",
+      "codePaths": ["app/src"],
+      "countsCommand": "node scripts/counts.mjs"
+    }
+  },
+  "audience": {
+    "personasFile": "docs/design/audience/personas.md",
+    "voiceFile": "docs/design/audience/voice.md",
+    "voiceMaxAgeMonths": 3,
+    "readerFile": "docs/design/audience/reader.md"
+  },
+  "calibration": {
+    "dir": "docs/design/site-calibration",
+    "verdictFolders": ["approved", "liked", "references", "too-quiet", "too-loud", "too-analogue", "wireframe-like", "anchors"]
+  },
+  "craftBar": { "sites": ["stripe.com", "linear.app", "mercury.com"], "maxAgeDays": 30, "minCrops": 6, "minCropSites": 3 },
+  "copy": {
+    "examplesDir": "docs/design/copy-examples",
+    "model": "claude-opus-5-5",
+    "maxRequests": 150,
+    "modes": {
+      "site": { "contextFrom": "product.oneParagraph", "readerSection": "## Users", "voiceSection": "### Voice" },
+      "text": {
+        "rulesFile": "docs/support-replies.md",
+        "rulesSection": "## How a reply is written",
+        "context": "A support reply to a translator who wrote in about an invoice."
+      }
+    }
+  },
+  "images": { "stylesDir": "docs/design/image-styles", "clipCap": 2 },
+  "pictures": {
+    "appCapture": { "command": "node scripts/app-capture.mjs", "demoAccount": "demo@wordbill.example" }
+  },
+  "surfaces": {
+    "web": {
+      "kind": "marketing-site",
+      "root": "site",
+      "framework": "astro",
+      "pagesDir": "site/src/pages",
+      "indexPage": "index",
+      "records": {
+        "product": "site/PRODUCT.md",
+        "design": "site/DESIGN.md",
+        "identity": "site/IDENTITY.md",
+        "instructions": "site/CLAUDE.md",
+        "siteRules": "site/site-rules.md"
+      },
+      "devServer": {
+        "start": "npm --prefix site run dev -- --port {port}",
+        "url": "http://localhost:{port}",
+        "urlCommand": null,
+        "env": { "WORDBILL_TREE": "{tree}" }
+      },
+      "build": { "gates": ["npm --prefix site run check", "npm --prefix site test", "npm --prefix site run build"] },
+      "viewports": { "default": ["1366x768", "390x844"], "judging": "1366x768", "wide": ["1920x1080"], "owner": ["2540x1400", "1728x1117"] },
+      "canvasHex": "#fbfaf7",
+      "srcGlob": "site/src/**",
+      "productionDomain": "wordbill.example",
+      "samplePages": ["index", "pricing", "estimate"],
+      "walks": "site/walks.mjs",
+      "inboundSources": ["docs/help-center"],
+      "login": null
+    },
+    "app": {
+      "kind": "product-ui",
+      "root": "app",
+      "framework": "none",
+      "pagesDir": "app/src/routes",
+      "indexPage": "invoices",
+      "records": {
+        "product": "app/PRODUCT.md",
+        "design": "app/DESIGN.md",
+        "identity": "app/IDENTITY.md",
+        "instructions": "app/CLAUDE.md",
+        "siteRules": null
+      },
+      "devServer": {
+        "start": "npm --prefix app run dev -- --port {port}",
+        "url": "http://localhost:{port}",
+        "urlCommand": "node scripts/dev-url.mjs {tree}",
+        "env": {}
+      },
+      "build": { "gates": ["npm --prefix app test"] },
+      "viewports": { "default": ["1440x900"], "judging": "1440x900", "wide": [], "owner": [] },
+      "canvasHex": "#ffffff",
+      "srcGlob": "app/src/**",
+      "productionDomain": "app.wordbill.example",
+      "samplePages": ["invoices"],
+      "walks": null,
+      "inboundSources": [],
+      "login": "app/login.mjs"
+    }
+  },
+  "hooks": {
+    "isolation": "worktree",
+    "landing": "/ship-it",
+    "learnings": "/note-learnings",
+    "plan": ["/plan", "/build-plan"],
+    "factsRefresh": "/refresh-facts",
+    "voiceRefresh": "/refresh-voice",
+    "settle": "/settle-look"
+  }
+}

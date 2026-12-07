@@ -1,0 +1,98 @@
+Impeccable, vendored into the design-harness plugin
+====================================================
+
+Upstream:  Impeccable, https://github.com/pbakaus/impeccable
+           Copyright 2025 Paul Bakaus
+License:   Apache License 2.0 (LICENSE in this folder, copied from the upstream
+           repository at the tag below)
+Pinned:    skill 4.8.0 (upstream tag skill-v4.8.0; `version: 4.8.0` in SKILL.md)
+           engine 0.1.18 (scripts/VERSION; upstream ENGINE_VERSION at that tag)
+
+Unmodified copy. Every file in this folder except LICENSE and this NOTICE is
+byte-for-byte the upstream `.claude/skills/impeccable/` folder at tag
+skill-v4.8.0 (58 files, compared by git blob hash). Do not edit these files;
+an update replaces the folder (docs/maintaining.md -> "Updating Impeccable and
+Intent").
+
+Left out: `scripts/bin/`, the engine binary. The launcher (`scripts/impeccable`,
+run as `design-harness impeccable <verb>`) downloads the binary for this
+platform from the upstream release `engine-v0.1.18` into
+`~/.impeccable/bin/0.1.18/` on first run and refuses it unless its SHA-256
+matches `scripts/engine-checksums.txt`.
+
+The two agents in the plugin's `agents/` folder, `impeccable-finish-reviewer.md`
+and `impeccable-asset-producer.md`, are upstream's `.claude/agents/` files at
+the same tag, under the same license. One of them is modified: in
+`impeccable-asset-producer.md` the four commands that ran the launcher by its
+path inside the skill folder now run it as `design-harness impeccable <verb>`;
+a comment line in its frontmatter says so. `impeccable-finish-reviewer.md` is
+unchanged.
+
+
+Upstream's own notices
+----------------------
+
+Upstream's NOTICE.md at tag skill-v4.8.0 reads, in full:
+
+    # Third-Party Notices
+
+    This project includes content derived from third-party work, used under
+    the terms of its original license.
+
+    ## Platform Design Skills
+
+    The `skill/reference/ios.md` and `skill/reference/android.md` platform
+    reference files are distilled from ehmo's `platform-design-skills` (Apple
+    Human Interface Guidelines and Material Design 3 rules), rewritten in
+    Impeccable's voice.
+
+    **Original work:** https://github.com/ehmo/platform-design-skills
+    **Original license:** MIT
+    **Author:** ehmo
+
+(In this copy those files are `reference/ios.md` and `reference/android.md`.)
+Upstream's later NOTICE.md adds sections about its browser extension, which is
+not part of this copy.
+
+
+Files without a license header
+------------------------------
+
+Two files of the copy carry no license header of their own. What was found
+upstream (checked 2026-12-07):
+
+scripts/modern-screenshot.umd.js
+    Third-party code. It is byte-for-byte `dist/index.js` of the npm package
+    `modern-screenshot` 4.7.0 (https://github.com/qq15725/modern-screenshot),
+    compared by SHA-256. Upstream's NOTICE.md does not mention it. Its license:
+
+    The MIT License (MIT)
+
+    Copyright (c) 2021-present wxm
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to permit
+    persons to whom the Software is furnished to do so, subject to the
+    following conditions:
+
+    The above copyright notice and this permission notice shall be included
+    in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+    NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+    DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+    OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+    USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+scripts/live-browser.js
+    Upstream's own code: the browser script of Impeccable's live mode,
+    maintained as readable source in the upstream repository
+    (`skill/scripts/live-browser.js`, changed by upstream's own feature
+    commits). It holds no third-party license, copyright or bundled-library
+    marker, so it falls under the repository's Apache License 2.0. It loads
+    modern-screenshot at run time from the live server rather than bundling it.

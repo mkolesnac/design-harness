@@ -1,0 +1,194 @@
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { afterAll, describe, expect, test } from 'vitest';
+
+import cs from '../../lib/languages/cs.mjs';
+import en from '../../lib/languages/en.mjs';
+import { BIN, cleanup, makeRepo, PLUGIN_ROOT, tempDir } from '../../tests/helpers.mjs';
+import {
+  DEFAULT_CONCURRENCY,
+  DEFAULT_MODEL,
+  PERSONA_KINDS,
+  QUESTIONS,
+  assembleQuestion,
+  buildReadCall,
+  fillPlaceholders,
+  galleryFolderLines,
+  languageLine,
+  parseBlindReadArgs,
+  questionValues,
+  readingFile,
+  readingPath,
+  resolveQuestion,
+} from './blindReadLib.mjs';
+
+afterAll(cleanup);
+
+const QUESTIONS_DIR = join(PLUGIN_ROOT, 'tools', 'questions');
+const DEFAULT_FOLDERS = ['approved', 'liked', 'references', 'too-quiet', 'too-loud', 'too-analogue', 'wireframe-like', 'anchors'];
+
+describe('parseBlindReadArgs', () => {
+  test('reads the question, the options and each labelled group', () => {
+    const r = parseBlindReadArgs(['--question', 'q.md', '--concurrency', '3', 'hero=/a/h.png', 'pair=/a/l.png,/b/r.png']);
+    expect(r.error).toBeUndefined();
+    expect(r.question).toBe('q.md');
+    expect(r.model).toBe(DEFAULT_MODEL);
+    expect(r.concurrency).toBe(3);
+    expect(r.reader).toBeNull();
+    expect(r.groups).toEqual([
+      { label: 'hero', pictures: ['/a/h.png'] },
+      { label: 'pair', pictures: ['/a/l.png', '/b/r.png'] },
+    ]);
+  });
+
+  test('defaults the concurrency; --print-question needs no group', () => {
+    expect(parseBlindReadArgs(['--question', 'q.md', 'x=/a.png']).concurrency).toBe(DEFAULT_CONCURRENCY);
+    expect(parseBlindReadArgs(['--question', 'section', '--print-question'])).toMatchObject({ printQuestion: true, groups: [] });
+  });
+
+  test('requires a question and at least one group', () => {
+    expect(parseBlindReadArgs(['x=/a.png']).error).toMatch(/--question/);
+    expect(parseBlindReadArgs(['--question', 'q.md']).error).toMatch(/at least one/);
+  });
+
+  test('refuses a malformed group, a repeated label, an unknown option and an unknown reader', () => {
+    expect(parseBlindReadArgs(['--question', 'q.md', '/a.png']).error).toMatch(/is not <label>/);
+    expect(parseBlindReadArgs(['--question', 'q.md', 'x=']).error).toMatch(/no picture/);
+    expect(parseBlindReadArgs(['--question', 'q.md', 'a b=/a.png']).error).toMatch(/may hold only/);
+    expect(parseBlindReadArgs(['--question', 'q.md', 'x=/a.png', 'x=/b.png']).error).toMatch(/twice/);
+    expect(parseBlindReadArgs(['--question', 'q.md', '--fast', 'x=/a.png']).error).toMatch(/unknown option/);
+    expect(parseBlindReadArgs(['--question', 'q.md', '--concurrency', '0', 'x=/a.png']).error).toMatch(/whole number/);
+    expect(parseBlindReadArgs(['--question', 'q.md', '--reader', 'rank', 'x=/a.png']).error).toMatch(/--reader must be one of/);
+  });
+});
+
+describe('the shipped questions', () => {
+  test('every one is in tools/questions/, and the persona kinds are persona-free', () => {
+    expect(readdirSync(QUESTIONS_DIR).sort()).toEqual(QUESTIONS.map((q) => `${q}.md`).sort());
+    for (const kind of PERSONA_KINDS) {
+      const body = readFileSync(join(QUESTIONS_DIR, `${kind}.md`), 'utf8');
+      // No reader is named in the body: "You are a …" opens the persona paragraph, never the body.
+      expect(body).not.toMatch(/\bYou are an? /);
+      expect(body).not.toMatch(/\btranslator\b/i); // the fixture product's reader
+    }
+  });
+
+  test('a name, a name with .md or a path into the folder is shipped; anything else is the caller\'s', () => {
+    expect(resolveQuestion('section', { questionsDir: QUESTIONS_DIR })).toEqual({ path: join(QUESTIONS_DIR, 'section.md'), kind: 'section', shipped: true });
+    expect(resolveQuestion('rank.md', { questionsDir: QUESTIONS_DIR }).kind).toBe('rank');
+    expect(resolveQuestion(join(QUESTIONS_DIR, 'piece.md'), { questionsDir: QUESTIONS_DIR }).shipped).toBe(true);
+    expect(resolveQuestion('mine.md', { questionsDir: QUESTIONS_DIR, cwd: '/s' })).toEqual({ path: '/s/mine.md', kind: null, shipped: false });
+    expect(resolveQuestion('./section.md', { questionsDir: QUESTIONS_DIR, cwd: '/s' }).shipped).toBe(false);
+    expect(resolveQuestion('mine.md', { questionsDir: QUESTIONS_DIR, cwd: '/s', reader: 'piece' }).kind).toBe('piece');
+  });
+});
+
+describe('assembling the question', () => {
+  const values = questionValues({ preset: en, verdictFolders: DEFAULT_FOLDERS });
+
+  test('a persona kind: the reader paragraph, the language line, then the body', () => {
+    const q = assembleQuestion({ body: 'You land on a page.\n', kind: 'headline', readerText: 'You are a translator.', preset: en, values });
+    expect(q).toBe('You are a translator.\n\nThe website is in English; quote its words exactly as they are written.\n\nYou land on a page.');
+    expect(() => assembleQuestion({ body: 'B', kind: 'section', readerText: ' ', preset: en, values })).toThrow(/reader paragraph/);
+  });
+
+  test('another kind is the body alone, its placeholders filled', () => {
+    expect(assembleQuestion({ body: 'Folders:\n{{verdictFolders}}', kind: 'gallery', preset: en, values })).toMatch(/^Folders:\n- `approved` and `liked`/);
+    expect(assembleQuestion({ body: 'Plain.', kind: null, preset: en, values })).toBe('Plain.');
+  });
+
+  test('a language other than English names itself in the quote line', () => {
+    expect(languageLine(cs)).toBe('The website is in Czech; quote its words exactly as they are written, in Czech.');
+  });
+
+  test('the gallery lists the verdict folders of the profile, never the anchors', () => {
+    expect(galleryFolderLines(DEFAULT_FOLDERS).split('\n')).toEqual([
+      "- `approved` and `liked` — pages the site's owner kept;",
+      "- `references` — sections of other companies' websites the owner pointed at for their finish;",
+      '- `too-quiet`, `too-loud`, `too-analogue` and `wireframe-like` — pages the owner turned down for that reason (too analogue: read as stationery or a brand from the past rather than software; wireframe-like: read as a wireframe, a generated template or a dashboard rather than a finished site);',
+    ]);
+    expect(galleryFolderLines(['liked', 'too-busy', 'kept-for-later']).split('\n')).toEqual([
+      "- `liked` — pages the site's owner kept;",
+      '- `too-busy` — pages the owner turned down for that reason;',
+      "- `kept-for-later` — pages the owner filed under that name, which is the owner's verdict on them;",
+    ]);
+  });
+
+  test('transcription names the preset\'s diacritics and its note, and nothing for English', () => {
+    const body = readFileSync(join(QUESTIONS_DIR, 'transcribe.md'), 'utf8');
+    const english = assembleQuestion({ body, kind: 'transcribe', preset: en, values });
+    expect(english).toContain('keeping every diacritic as it appears and every space');
+    expect(english).toContain('part of that letter; a mark standing apart');
+    const czech = assembleQuestion({ body, kind: 'transcribe', preset: cs, values: questionValues({ preset: cs, verdictFolders: DEFAULT_FOLDERS }) });
+    expect(czech).toContain(`as it appears (${cs.diacritics.join(', ')}) and`);
+    expect(czech).toContain(`part of that letter (${cs.transcriptionNote});`);
+  });
+
+  test('a placeholder the tool does not fill is an error', () => {
+    expect(() => fillPlaceholders('{{nope}}', values)).toThrow(/\{\{nope\}\}/);
+  });
+});
+
+describe('buildReadCall', () => {
+  test('gives the reader the question as its whole prompt, Read alone and no settings', () => {
+    const { args, input } = buildReadCall({ model: 'm', question: 'Q?', pictures: ['/s/a.png', '/s/b.png', '/t/c.png'] });
+    expect(args.slice(0, 5)).toEqual(['-p', '--model', 'm', '--system-prompt', 'Q?']);
+    expect(args).toContain('--no-session-persistence');
+    expect(args[args.indexOf('--tools') + 1]).toBe('Read');
+    expect(args[args.indexOf('--allowedTools') + 1]).toBe('Read');
+    expect(args[args.indexOf('--setting-sources') + 1]).toBe('');
+    expect(args.filter((a) => a === '--add-dir')).toHaveLength(2);
+    expect(args).not.toContain('--effort');
+    expect(input).toContain('these 3 pictures, together');
+    expect(input).toContain('- /t/c.png');
+  });
+
+  test('passes the effort when given and names one picture in the singular', () => {
+    const { args, input } = buildReadCall({ model: 'm', question: 'Q', pictures: ['/s/a.png'], effort: 'high' });
+    expect(args[args.indexOf('--effort') + 1]).toBe('high');
+    expect(input).toMatch(/^Open this picture/);
+  });
+});
+
+describe('readingPath and readingFile', () => {
+  const group = { label: 'hero', pictures: ['/shots/hero-1366.png'] };
+  test('writes beside the first picture unless an out-dir is given', () => {
+    expect(readingPath(group, null)).toBe('/shots/hero.reading.md');
+    expect(readingPath(group, '/out')).toBe('/out/hero.reading.md');
+  });
+  test('keeps the answer verbatim under the label and the pictures read', () => {
+    expect(readingFile(group, '  It shows a card.\n')).toBe('# hero\n\nPictures: hero-1366.png\n\nIt shows a card.\n');
+  });
+});
+
+describe('the CLI against the fixture profile (no call is sent)', () => {
+  const run = (args, cwd) => spawnSync(process.execPath, [BIN, 'blind-read', ...args], { cwd, encoding: 'utf8' });
+
+  test('--print-question puts the fixture reader and the language line in front of the section body', () => {
+    const repo = makeRepo({ fixture: true });
+    const r = run(['--question', 'section', '--print-question'], repo);
+    expect(r.status).toBe(0);
+    expect(r.stdout).toMatch(/^You are a freelance translator who bills agencies per source word\.\n\nThe website is in English;/);
+    expect(r.stdout).toContain('You are seeing this company\'s website for the first time.');
+  });
+
+  test('a persona question outside a project, or with no paragraph for its kind, is refused', () => {
+    const outside = run(['--question', 'piece', '--print-question'], tempDir());
+    expect(outside.status).toBe(1);
+    expect(outside.stderr).toMatch(/audience\.readerFile/);
+    const repo = makeRepo({ fixture: true });
+    execFileSync('sh', ['-c', 'printf "# Readers\\n\\n## headline\\n\\nSomeone.\\n" > docs/design/audience/reader.md'], { cwd: repo });
+    const r = run(['--question', 'understand', '--print-question'], repo);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toMatch(/no "## understand" section/);
+  });
+
+  test('the gallery question outside a project lists the default folders', () => {
+    const r = run(['--question', 'gallery', '--print-question'], tempDir());
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain('- `approved` and `liked` — pages');
+    expect(r.stdout).not.toContain('{{');
+  });
+});

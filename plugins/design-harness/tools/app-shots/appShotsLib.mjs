@@ -1,0 +1,401 @@
+/**
+ * Pure halves of `app-shots` — no browser, no file system — so they can be
+ * unit-tested (`app-shots.test.mjs`): the argument parsing, the states file's
+ * validation, the capture plan and file names, and the Playwright code the CLI
+ * hands to `playwright-cli run-code`.
+ *
+ * The CLI exists because every design pass and verification on a product UI
+ * captures signed-in routes, and each session would otherwise write that loop
+ * again by hand: sign in, set the viewport, scroll the page through so lazy
+ * content renders, screenshot.
+ *
+ * Signing in is the surface's login provider's (`lib/browser/login.mjs`): the
+ * CLI passes its `loginCode` lines in as `login` and its `afterGotoCode` lines
+ * as `afterGoto`. Without `--account` the run signs in nowhere (a site that
+ * needs no login) and hides the dev chrome of the surface's framework preset
+ * (`hideCss`) on every page it opens.
+ */
+
+import { INSTANT_SCROLL_CSS, parseViewport } from '../mock-shots/mockShotsLib.mjs';
+
+/** Viewports captured when neither the run, a state nor the surface names any. */
+export const DEFAULT_VIEWPORTS = ['1366x768'];
+
+/** What is captured per viewport: the first screen at rest, the whole page after scrolling. */
+export const CAPTURE_KINDS = ['first', 'full'];
+
+/**
+ * The lines that hide the framework's dev chrome on every page the run opens,
+ * from an init script (so a page opened by a click is covered too); nothing
+ * when the framework has none.
+ */
+export function hideDevChromeCode(hideCss) {
+  if (!hideCss) return '';
+  return [
+    '  await page.addInitScript((css) => {',
+    "    const hide = () => { const s = document.createElement('style'); s.textContent = css; document.documentElement.appendChild(s); };",
+    "    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hide); else hide();",
+    `  }, ${JSON.stringify(hideCss)});`,
+  ].join('\n');
+}
+
+/**
+ * Parse `argv` (without node and the script) into the run's options.
+ * `viewports` is the default when `--viewports` is absent (the CLI passes the
+ * surface's judging viewport). `--password` and `--workspace` are passed to the
+ * login provider as given. Returns `{ error }` for anything the CLI should
+ * refuse, so the caller prints usage without this module touching `process`.
+ */
+export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
+  const opts = {
+    base: null,
+    account: null,
+    password: null,
+    workspace: null,
+    out: null,
+    routes: [],
+    statesFile: null,
+    viewports: [...viewports],
+    kinds: [...CAPTURE_KINDS],
+    session: `app-shots-${process.pid}`, // per process: session names are machine-wide
+    keepOpen: false,
+  };
+  let sessionNamed = false;
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    const next = () => {
+      i += 1;
+      return i < argv.length ? argv[i] : undefined;
+    };
+    if (arg === '--base') {
+      const v = next();
+      if (!v || !/^https?:\/\//.test(v)) return { error: '--base needs the app URL, e.g. http://localhost:5173' };
+      opts.base = v.replace(/\/+$/, '');
+    } else if (arg === '--account') {
+      const v = next();
+      if (!v || v.startsWith('--') || !v.trim()) return { error: '--account needs the account to sign in' };
+      opts.account = v;
+    } else if (arg === '--password') {
+      const v = next();
+      if (!v) return { error: '--password needs a value' };
+      opts.password = v;
+    } else if (arg === '--workspace') {
+      const v = next();
+      if (!v || v.startsWith('--')) return { error: '--workspace needs a value (what it names is the login provider\'s)' };
+      opts.workspace = v;
+    } else if (arg === '--out') {
+      const v = next();
+      if (!v) return { error: '--out needs a directory' };
+      opts.out = v;
+    } else if (arg === '--routes') {
+      const v = next();
+      if (!v) return { error: '--routes needs a comma-separated list of paths' };
+      opts.routes = splitList(v);
+    } else if (arg === '--states') {
+      const v = next();
+      if (!v) return { error: '--states needs a JSON file' };
+      opts.statesFile = v;
+    } else if (arg === '--viewports') {
+      const v = next();
+      if (!v) return { error: '--viewports needs a comma-separated list like 1366x768,390x844' };
+      opts.viewports = splitList(v);
+    } else if (arg === '--kinds') {
+      const v = next();
+      if (!v) return { error: '--kinds needs first, full or first,full' };
+      opts.kinds = splitList(v);
+    } else if (arg === '--session') {
+      const v = next();
+      if (!v) return { error: '--session needs a name' };
+      opts.session = v;
+      sessionNamed = true;
+    } else if (arg === '--keep-open') {
+      opts.keepOpen = true;
+    } else {
+      return { error: `unknown argument: ${arg}` };
+    }
+  }
+  if (!opts.base) return { error: '--base is required' };
+  // No --account: a site that needs no login (a marketing site), run as given.
+  if (!opts.account && opts.workspace) return { error: '--workspace needs --account' };
+  if (!opts.out) return { error: '--out is required' };
+  if (opts.routes.length === 0 && !opts.statesFile) return { error: 'give --routes or --states' };
+  if (opts.routes.length > 0 && opts.statesFile) return { error: 'give --routes or --states, not both' };
+  // The caller goes on in the session with its own playwright-cli calls, so it
+  // must know the name beforehand: the default one carries this process's pid.
+  if (opts.keepOpen && !sessionNamed) return { error: '--keep-open needs --session <name>, the session the caller continues in' };
+  for (const r of opts.routes) if (!r.startsWith('/')) return { error: `a route starts with "/": ${r}` };
+  for (const v of opts.viewports) if (!parseViewport(v)) return { error: `bad viewport: ${v}` };
+  for (const k of opts.kinds) if (!CAPTURE_KINDS.includes(k)) return { error: `bad kind: ${k} (first or full)` };
+  return opts;
+}
+
+function splitList(value) {
+  return value.split(',').map((s) => s.trim()).filter(Boolean);
+}
+
+/** `/team/abc?x=1` → `team-abc-x-1`; `/` → `home`. A file-name-safe stem for a route. */
+export function routeStem(route) {
+  const stem = route
+    .replace(/^\/+/, '')
+    .replace(/[^A-Za-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .toLowerCase();
+  return stem || 'home';
+}
+
+/** States for a plain `--routes` run: one per route, named by its stem, no steps. */
+export function statesFromRoutes(routes) {
+  return routes.map((route) => ({ name: routeStem(route), route, steps: [] }));
+}
+
+const STEP_KEYS = ['click', 'hover', 'fill', 'type', 'press', 'measure', 'shot', 'report', 'scroll', 'wait', 'waitFor'];
+
+/** A computed-style property a `measure` step may read: camelCase, as `getComputedStyle` names it. */
+const STYLE_PROP = /^[a-z][A-Za-z]*$/;
+
+/** A `shot` or `report` step's label: it names a file or a printed block. */
+const LABEL_PATTERN = /^[A-Za-z0-9._-]+$/;
+
+/** A `report` step's limits, so a long dialog cannot flood the caller's context. */
+export const REPORT_TEXT_CAP = 400;
+export const REPORT_LIST_CAP = 12;
+
+/** How many names of each kind a failed step prints — what is on screen when a locator missed. */
+export const ON_SCREEN_LIST_CAP = 40;
+
+/** A key Playwright's `keyboard.press` takes: a named key or one character, `+`-joined for chords. */
+const KEY_PATTERN = /^(?:(?:Shift|Control|Alt|Meta|ControlOrMeta)\+)*(?:[A-Z][A-Za-z0-9]+|.)$/u;
+
+/** A click or measure target: a role + name, a visible text, or a field's placeholder. */
+function hasTarget(value) {
+  return Boolean(value && (value.name || value.text || value.placeholder));
+}
+
+/**
+ * Validate a states file's parsed JSON. A state is
+ * `{ name, route, viewports?, kinds?, steps? }`; a step is one of
+ * `{ click: { role?, name?, text?, placeholder?, nth? } }`,
+ * `{ hover: { role?, name?, text?, placeholder?, nth? } }` (rests the pointer
+ * on the element and leaves it there, so later `shot`, `measure` and the
+ * captures show the hovered state),
+ * `{ fill: { label | placeholder, value } }`,
+ * `{ type: { label | placeholder, value } }` (focuses the field and types key by
+ * key, so an autocomplete opens as it does for a person),
+ * `{ press: 'Enter' | 'ArrowDown' | 'Shift+Tab' | … }` (a key on whatever has
+ * focus — walking a keyboard flow),
+ * `{ measure: { role?, name?, text?, placeholder?, nth?, props? } }` (prints the
+ * element's page box at that moment, and the page height; `props` — e.g.
+ * `["backgroundColor", "boxShadow"]` — adds those computed styles),
+ * `{ shot: <label> }` (a screenshot of the screen at that moment, written as
+ * `<name>-<label>-<width>.png` — several moments of one flow from one run),
+ * `{ report: <label> }` (prints what the screen says at that moment: the focused
+ * field, each open dialog's text and field values, toasts, lit rows and the
+ * scroll position, each clipped),
+ * `{ scroll: 'top' | 'bottom' | <css selector> }`, `{ wait: <ms> }`,
+ * `{ waitFor: <text> }`. `"kinds": []` measures without capturing.
+ * Returns `{ states }` or `{ error }`.
+ */
+export function validateStates(json) {
+  if (!Array.isArray(json) || json.length === 0) return { error: 'the states file must be a non-empty JSON array' };
+  const names = new Set();
+  for (const [i, s] of json.entries()) {
+    const where = `state ${i + 1}`;
+    if (!s || typeof s !== 'object') return { error: `${where} is not an object` };
+    if (typeof s.name !== 'string' || !/^[A-Za-z0-9._-]+$/.test(s.name)) {
+      return { error: `${where}: "name" must be a file-name-safe string` };
+    }
+    if (names.has(s.name)) return { error: `${where}: duplicate name "${s.name}"` };
+    names.add(s.name);
+    if (typeof s.route !== 'string' || !s.route.startsWith('/')) return { error: `${where}: "route" must start with "/"` };
+    for (const v of s.viewports ?? []) if (!parseViewport(v)) return { error: `${where}: bad viewport ${v}` };
+    for (const k of s.kinds ?? []) if (!CAPTURE_KINDS.includes(k)) return { error: `${where}: bad kind ${k}` };
+    const shots = new Set();
+    for (const [j, step] of (s.steps ?? []).entries()) {
+      const keys = step && typeof step === 'object' ? Object.keys(step) : [];
+      if (keys.length !== 1 || !STEP_KEYS.includes(keys[0])) {
+        return { error: `${where}, step ${j + 1}: one of ${STEP_KEYS.join(', ')}` };
+      }
+      const [key] = keys;
+      const value = step[key];
+      if ((key === 'click' || key === 'hover' || key === 'measure') && !hasTarget(value)) {
+        return { error: `${where}, step ${j + 1}: ${key} needs "name" (with optional "role"), "text" or "placeholder"` };
+      }
+      if (key === 'measure' && value.props !== undefined) {
+        if (!Array.isArray(value.props) || value.props.length === 0 || !value.props.every((p) => typeof p === 'string' && STYLE_PROP.test(p))) {
+          return { error: `${where}, step ${j + 1}: measure "props" is a list of camelCase style names such as "backgroundColor"` };
+        }
+      }
+      if ((key === 'fill' || key === 'type') && !(value && (value.label || value.placeholder) && typeof value.value === 'string')) {
+        return { error: `${where}, step ${j + 1}: ${key} needs "label" or "placeholder", and a string "value"` };
+      }
+      if (key === 'press' && !(typeof value === 'string' && KEY_PATTERN.test(value))) {
+        return { error: `${where}, step ${j + 1}: press needs a key name such as "Enter", "ArrowDown" or "Shift+Tab"` };
+      }
+      if ((key === 'shot' || key === 'report') && !(typeof value === 'string' && LABEL_PATTERN.test(value))) {
+        return { error: `${where}, step ${j + 1}: ${key} needs a file-name-safe label` };
+      }
+      if (key === 'shot') {
+        if (CAPTURE_KINDS.includes(value)) return { error: `${where}, step ${j + 1}: shot "${value}" is the name of a capture kind` };
+        if (shots.has(value)) return { error: `${where}, step ${j + 1}: duplicate shot "${value}"` };
+        shots.add(value);
+      }
+      if (key === 'wait' && !(Number.isInteger(value) && value >= 0 && value <= 30_000)) {
+        return { error: `${where}, step ${j + 1}: wait is milliseconds, 0–30000` };
+      }
+      if ((key === 'scroll' || key === 'waitFor') && (typeof value !== 'string' || !value)) {
+        return { error: `${where}, step ${j + 1}: ${key} needs a string` };
+      }
+    }
+  }
+  return { states: json };
+}
+
+/** `<name>-<width>-<kind>.png` — the width alone names the viewport, as `mock-shots` does. */
+export function captureName(name, viewport, kind) {
+  return `${name}-${viewport.width}-${kind}.png`;
+}
+
+/**
+ * The capture plan: one entry per state × viewport, carrying the files it
+ * writes. A state's own viewports and kinds win over the run's.
+ */
+export function planCaptures(states, { viewports, kinds, outDir, base }) {
+  const plan = [];
+  for (const s of states) {
+    for (const v of s.viewports ?? viewports) {
+      const viewport = parseViewport(v);
+      const files = {};
+      for (const kind of s.kinds ?? kinds) files[kind] = `${outDir}/${captureName(s.name, viewport, kind)}`;
+      // A `shot` step's file sits beside the state's own captures, under a key no kind can take.
+      for (const step of s.steps ?? []) {
+        if (step.shot) files[`shot:${step.shot}`] = `${outDir}/${s.name}-${step.shot}-${viewport.width}.png`;
+      }
+      plan.push({ name: s.name, url: `${base}${s.route}`, viewport, steps: s.steps ?? [], files });
+    }
+  }
+  return plan;
+}
+
+/**
+ * The Playwright code `playwright-cli run-code` runs: sign in once (`login`,
+ * the provider's lines; none without an account), hide the dev chrome
+ * (`hideCss`), then for each planned capture set the viewport, open the route,
+ * run the provider's after-goto check (`afterGoto`), scroll the page through so
+ * lazy content renders, return to the top, play the state's steps, and write
+ * the captures.
+ */
+export function buildRunCode({ login = '', afterGoto = '', hideCss = '', plan }) {
+  const afterGotoLines = afterGoto ? [`    await (async (requested) => {\n${afterGoto}\n    })(c.url);`] : [];
+  return [
+    'async page => {',
+    ...(login ? [login] : []),
+    ...(hideCss ? [hideDevChromeCode(hideCss)] : []),
+    `  const plan = ${JSON.stringify(plan)};`,
+    '  const locate = (t) => t.placeholder',
+    '    ? page.getByPlaceholder(t.placeholder, { exact: true })',
+    '    : t.role ? page.getByRole(t.role, { name: t.name, exact: true }) : page.getByText(t.text ?? t.name, { exact: true });',
+    '  const results = [];',
+    '  for (const c of plan) {',
+    '    const measured = [];',
+    '    const reports = [];',
+    '    await page.setViewportSize({ width: c.viewport.width, height: c.viewport.height });',
+    "    await page.goto(c.url, { waitUntil: 'networkidle' });",
+    ...afterGotoLines,
+    // The page's smooth scrolling off: under it every scroll below holds
+    // Playwright ~400 ms (`INSTANT_SCROLL_CSS` in mockShotsLib.mjs says more).
+    `    await page.addStyleTag({ content: ${JSON.stringify(INSTANT_SCROLL_CSS)} });`,
+    '    await page.waitForTimeout(500);',
+    '    const total = await page.evaluate(() => document.documentElement.scrollHeight);',
+    '    for (let y = 0; y < total; y += Math.floor(c.viewport.height * 0.8)) {',
+    '      await page.evaluate((yy) => window.scrollTo(0, yy), y);',
+    '      await page.waitForTimeout(120);',
+    '    }',
+    '    await page.evaluate(() => window.scrollTo(0, 0));',
+    '    await page.waitForTimeout(300);',
+    '    for (const step of c.steps) {',
+    '      try {',
+    '      if (step.click) {',
+    '        await locate(step.click).nth(step.click.nth ?? 0).click();',
+    '        await page.waitForTimeout(500);',
+    '      } else if (step.hover) {',
+    '        await locate(step.hover).nth(step.hover.nth ?? 0).hover();',
+    '        await page.waitForTimeout(300);',
+    '      } else if (step.fill) {',
+    '        const f = step.fill;',
+    '        const field = f.placeholder ? page.getByPlaceholder(f.placeholder, { exact: true }) : page.getByLabel(f.label, { exact: true });',
+    '        await field.first().fill(f.value);',
+    '        await page.waitForTimeout(300);',
+    '      } else if (step.type) {',
+    '        const f = step.type;',
+    '        const field = f.placeholder ? page.getByPlaceholder(f.placeholder, { exact: true }) : page.getByLabel(f.label, { exact: true });',
+    '        await field.first().click();',
+    '        await page.keyboard.type(f.value, { delay: 40 });',
+    '        await page.waitForTimeout(600);',
+    '      } else if (step.press) {',
+    '        await page.keyboard.press(step.press);',
+    '        await page.waitForTimeout(300);',
+    '      } else if (step.measure) {',
+    '        const t = step.measure;',
+    '        const box = await locate(t).nth(t.nth ?? 0).evaluate((n, props) => {',
+    '          const r = n.getBoundingClientRect();',
+    '          const out = { x: Math.round(r.left + window.scrollX), y: Math.round(r.top + window.scrollY), width: Math.round(r.width), height: Math.round(r.height) };',
+    '          if (props) { const cs = window.getComputedStyle(n); out.styles = Object.fromEntries(props.map((p) => [p, cs[p]])); }',
+    '          return out;',
+    '        }, t.props ?? null);',
+    '        measured.push({ target: t.placeholder ?? t.name ?? t.text, ...box });',
+    '      } else if (step.shot) {',
+    "        await page.screenshot({ path: c.files['shot:' + step.shot] });",
+    '      } else if (step.report) {',
+    '        const facts = await page.evaluate(({ cap, max }) => {',
+    "          const clip = (s) => String(s ?? '').replace(/\\s+/g, ' ').trim().slice(0, cap);",
+    "          const labelOf = (n) => n.getAttribute('aria-label') || n.getAttribute('placeholder') || (n.labels && n.labels[0] && n.labels[0].innerText) || '';",
+    '          const a = document.activeElement;',
+    "          const dialogs = [...document.querySelectorAll('[role=dialog],[role=alertdialog]')].slice(0, max);",
+    '          return {',
+    '            focus: !a || a === document.body ? null : clip(labelOf(a) || a.innerText || a.tagName),',
+    '            dialogs: dialogs.map((d) => clip(d.innerText)),',
+    "            fields: dialogs.flatMap((d) => [...d.querySelectorAll('input:not([type=hidden]),textarea')]).slice(0, max)",
+    "              .map((i) => clip((labelOf(i) || i.type) + '=' + (i.type === 'checkbox' || i.type === 'radio' ? i.checked : i.value))),",
+    "            toasts: [...document.querySelectorAll('.mantine-Notification-root,[role=alert]')].slice(0, max).map((n) => clip(n.innerText)).filter(Boolean),",
+    "            lit: [...document.querySelectorAll('[data-lit=\"true\"]')].slice(0, max).map((n) => clip(n.innerText)),",
+    '            scrollY: Math.round(window.scrollY),',
+    '          };',
+    `        }, { cap: ${REPORT_TEXT_CAP}, max: ${REPORT_LIST_CAP} });`,
+    '        reports.push({ label: step.report, ...facts });',
+    "      } else if (step.scroll === 'top') {",
+    '        await page.evaluate(() => window.scrollTo(0, 0));',
+    "      } else if (step.scroll === 'bottom') {",
+    '        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));',
+    '      } else if (step.scroll) {',
+    "        await page.locator(step.scroll).first().scrollIntoViewIfNeeded();",
+    '      } else if (step.wait !== undefined) {',
+    '        await page.waitForTimeout(step.wait);',
+    '      } else if (step.waitFor) {',
+    '        await page.getByText(step.waitFor).first().waitFor({ timeout: 15000 });',
+    '      }',
+    '      } catch (err) {',
+    // A missed locator is almost always a name written differently from the screen;
+    // print what IS there so the caller corrects it in one run instead of probing.
+    '        const onScreen = await page.evaluate((max) => {',
+    '          const vis = (n) => { const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0; };',
+    "          const name = (n) => (n.getAttribute('aria-label') || n.getAttribute('placeholder') || n.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 80);",
+    '          const pick = (sel) => [...new Set([...document.querySelectorAll(sel)].filter(vis).map(name).filter(Boolean))].slice(0, max);',
+    "          return { dialogs: pick('[role=dialog] h2,.mantine-Modal-title,.mantine-Drawer-title'), buttons: pick('button,[role=button]'), links: pick('a[href]'), fields: pick('input:not([type=hidden]),textarea') };",
+    `        }, ${ON_SCREEN_LIST_CAP}).catch(() => null);`,
+    "        const first = String((err && err.message) || err).split('\\n')[0];",
+    "        throw new Error(first + '\\nOn screen at step ' + JSON.stringify(step) + ': ' + JSON.stringify(onScreen));",
+    '      }',
+    '    }',
+    '    await page.waitForTimeout(300);',
+    '    if (c.files.first) await page.screenshot({ path: c.files.first });',
+    '    if (c.files.full) await page.screenshot({ path: c.files.full, fullPage: true });',
+    '    const size = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, docHeight: document.documentElement.scrollHeight }));',
+    '    const entry = { name: c.name, width: c.viewport.width, url: page.url(), ...size };',
+    '    if (measured.length > 0) entry.measured = measured;',
+    '    if (reports.length > 0) entry.reports = reports;',
+    '    results.push(entry);',
+    '  }',
+    '  return JSON.stringify(results);',
+    '}',
+  ].join('\n');
+}

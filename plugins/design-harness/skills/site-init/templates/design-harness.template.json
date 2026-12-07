@@ -1,0 +1,75 @@
+{
+  "language": "{{language}}",
+  "market": "{{market}}",
+  "product": {
+    "name": "{{product.name}}",
+    "oneParagraph": "{{product.oneParagraph}}",
+    "factsFile": "docs/product-facts.md",
+    "facts": {
+      "stampPattern": "Verified (?:against the code|by the owner): (?<date>\\d{4}-\\d{2}-\\d{2})(?:, at commit (?<sha>[0-9a-f]+))?",
+      "codePaths": {{codePaths}},
+      "countsCommand": null
+    }
+  },
+  "audience": {
+    "personasFile": "docs/design/audience/personas.md",
+    "voiceFile": null,
+    "voiceMaxAgeMonths": 2,
+    "readerFile": "docs/design/audience/reader.md"
+  },
+  "calibration": {
+    "dir": "docs/design/site-calibration",
+    "verdictFolders": ["approved", "liked", "references", "too-quiet", "too-loud", "too-analogue", "wireframe-like", "anchors"]
+  },
+  "craftBar": { "sites": {{craftBar.sites}}, "maxAgeDays": 30, "minCrops": 6, "minCropSites": 3 },
+  "copy": {
+    "examplesDir": "docs/design/copy-examples",
+    "model": "claude-opus-5-5",
+    "maxRequests": 150,
+    "modes": {
+      "site": { "contextFrom": "product.oneParagraph", "readerSection": "## Users", "voiceSection": "### Voice" }
+    }
+  },
+  "images": { "stylesDir": "docs/design/image-styles", "clipCap": 2 },
+  "pictures": { "appCapture": null },
+  "surfaces": {
+    "web": {
+      "kind": "marketing-site",
+      "root": "{{folder}}",
+      "framework": "{{framework}}",
+      "pagesDir": "{{pagesDir}}",
+      "indexPage": "index",
+      "records": {
+        "product": "{{folder}}/PRODUCT.md",
+        "design": "{{folder}}/DESIGN.md",
+        "identity": "{{folder}}/IDENTITY.md",
+        "instructions": "{{folder}}/CLAUDE.md",
+        "siteRules": null
+      },
+      "devServer": {
+        "start": "{{devServer.start}}",
+        "url": "http://localhost:{port}",
+        "urlCommand": null,
+        "env": {}
+      },
+      "build": { "gates": {{build.gates}} },
+      "viewports": { "default": ["1366x768", "390x844"], "judging": "1366x768", "wide": ["1920x1080"], "owner": [] },
+      "canvasHex": "{{canvasHex}}",
+      "srcGlob": "{{folder}}/src/**",
+      "productionDomain": {{productionDomain}},
+      "samplePages": ["index"],
+      "walks": null,
+      "inboundSources": [],
+      "login": null
+    }
+  },
+  "hooks": {
+    "isolation": "worktree",
+    "landing": null,
+    "learnings": null,
+    "plan": null,
+    "factsRefresh": null,
+    "voiceRefresh": null,
+    "settle": null
+  }
+}

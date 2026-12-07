@@ -1,0 +1,205 @@
+/**
+ * `design-harness doctor`: one line per prerequisite, and what a run loses
+ * without it.
+ *
+ *   ok        present and working
+ *   degraded  absent; runs still work, with the loss named on the line
+ *   missing   absent; the tools or steps named on the line cannot run (exit 1)
+ *   info      not a prerequisite: the profile of the current project, and `jq`,
+ *             which nothing in the plugin needs any more (its hooks are Node and
+ *             python3) and which is shown only for scripts of a project's own
+ *
+ * Every probe goes through `probe` so the checks can be tested without the
+ * machine's own tools. No key value is ever printed.
+ */
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { homedir } from 'node:os';
+import { delimiter, join, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+export const MIN_NODE_MAJOR = 24;
+
+function whichOnPath(name, env = process.env) {
+  for (const dir of (env.PATH || '').split(delimiter)) {
+    if (!dir) continue;
+    const candidate = join(dir, name);
+    if (existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+function run(cmd, args, { env, timeout = 20000 } = {}) {
+  const r = spawnSync(cmd, args, { encoding: 'utf8', env, timeout });
+  return { status: r.error ? null : r.status, stdout: r.stdout || '', stderr: r.stderr || '', error: r.error?.message };
+}
+
+/** Loads `pkg` from the plugin's own node_modules and exercises it once. */
+async function loadFromPlugin(pluginRoot, pkg) {
+  const require = createRequire(join(pluginRoot, 'package.json'));
+  let resolved;
+  try {
+    resolved = require.resolve(pkg);
+  } catch (err) {
+    return { ok: false, error: `not installed in ${join(pluginRoot, 'node_modules')} (${err.code || err.message})` };
+  }
+  if (!resolved.startsWith(join(pluginRoot, 'node_modules') + sep)) {
+    return { ok: false, error: `resolves outside the plugin (${resolved})` };
+  }
+  try {
+    const mod = await import(pathToFileURL(resolved).href);
+    const version = JSON.parse(readFileSync(join(pluginRoot, 'node_modules', ...pkg.split('/'), 'package.json'), 'utf8')).version;
+    if (pkg === 'sharp') {
+      const sharp = mod.default;
+      await sharp({ create: { width: 1, height: 1, channels: 3, background: '#ffffff' } }).png().toBuffer();
+    } else if (pkg === '@resvg/resvg-js') {
+      const Resvg = mod.Resvg || mod.default?.Resvg;
+      new Resvg('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>').render().asPng();
+    }
+    return { ok: true, version };
+  } catch (err) {
+    return { ok: false, error: `fails to load: ${err.message.split('\n')[0]}` };
+  }
+}
+
+export const defaultProbe = {
+  which: (name, env) => whichOnPath(name, env),
+  run,
+  loadFromPlugin,
+  exists: existsSync,
+  readFile: (p) => readFileSync(p, 'utf8'),
+};
+
+const firstLine = (s) => (s || '').trim().split('\n')[0];
+
+/**
+ * Runs every check; returns [{ name, status, detail, without? }].
+ * `nodeVersion`, `env`, `home` and `probe` are injectable for tests.
+ */
+export async function runDoctor({
+  pluginRoot,
+  env = process.env,
+  home = homedir(),
+  nodeVersion = process.versions.node,
+  probe = defaultProbe,
+  profilePath = null,
+}) {
+  const checks = [];
+  const add = (name, status, detail, without) => checks.push({ name, status, detail, ...(without ? { without } : {}) });
+
+  const major = Number(nodeVersion.split('.')[0]);
+  if (major >= MIN_NODE_MAJOR) add('node', 'ok', `${nodeVersion} (needs ${MIN_NODE_MAJOR} or later)`);
+  else add('node', 'missing', `${nodeVersion} is older than ${MIN_NODE_MAJOR}`, 'the dispatcher and every tool need Node 24 or later');
+
+  const onPath = (name, { status, without, versionArgs }) => {
+    const path = probe.which(name, env);
+    if (!path) {
+      add(name, status, 'not on PATH', without);
+      return null;
+    }
+    let detail = path;
+    if (versionArgs) {
+      const v = probe.run(path, versionArgs, { env });
+      const line = firstLine(v.stdout) || firstLine(v.stderr);
+      if (v.status === 0 && line) detail = `${line} (${path})`;
+    }
+    add(name, 'ok', detail);
+    return path;
+  };
+
+  onPath('git', { status: 'missing', without: 'no project root, main tree or worktree state; every command that reads the profile fails', versionArgs: ['--version'] });
+  onPath('playwright-cli', {
+    status: 'missing',
+    without: 'no browser captures or measurements (mock-shots, app-shots, measure, page-mock, page-set, detect-overlay, site-walks, craft-bar, pw-walk)',
+    versionArgs: ['--version'],
+  });
+
+  const claude = probe.which('claude', env);
+  if (!claude) {
+    add('claude', 'missing', 'not on PATH', 'no blind reads or copy evaluation (blind-read, blind-set, evaluate-copy call `claude -p`)');
+  } else {
+    const r = probe.run(claude, ['auth', 'status', '--json'], { env });
+    let loggedIn = false;
+    let method = '';
+    try {
+      const status = JSON.parse(r.stdout);
+      loggedIn = status.loggedIn === true;
+      method = status.authMethod ? ` (${status.authMethod})` : '';
+    } catch {
+      // not JSON: treated as signed out below
+    }
+    if (loggedIn) add('claude', 'ok', `signed in${method} (${claude})`);
+    else add('claude', 'missing', `not signed in: run \`claude auth login\` (${claude})`, 'no blind reads or copy evaluation (blind-read, blind-set, evaluate-copy call `claude -p`)');
+  }
+
+  onPath('ffmpeg', {
+    status: 'degraded',
+    without: 'no video: `image animate` and `image finish` cannot encode clips and `composite-masked` cannot write one; still pictures are unaffected',
+    versionArgs: ['-version'],
+  });
+  onPath('python3', { status: 'missing', without: "the plugin's hooks cannot parse shell invocations", versionArgs: ['--version'] });
+  // No hook, tool or skill of the plugin calls jq (the hooks read their payloads in
+  // Node and python3); the line is information for a project's own scripts.
+  const jq = probe.which('jq', env);
+  if (jq) {
+    const v = probe.run(jq, ['--version'], { env });
+    const line = firstLine(v.stdout) || firstLine(v.stderr);
+    add('jq', 'info', `${v.status === 0 && line ? `${line} (${jq})` : jq} — not needed by the plugin`);
+  } else {
+    add('jq', 'info', 'not on PATH — not needed by the plugin (its hooks read their payloads in Node and python3)');
+  }
+
+  for (const pkg of ['sharp', '@resvg/resvg-js']) {
+    const r = await probe.loadFromPlugin(pluginRoot, pkg);
+    if (r.ok) add(pkg, 'ok', `${r.version}, loads from the plugin's node_modules`);
+    else add(pkg, 'missing', `${r.error}; run \`npm ci\` in ${pluginRoot}`, 'no image processing (crop, contrast, lightest-pixel, option-sheet, prepare-web, composites, SVG previews)');
+  }
+
+  const launcher = join(pluginRoot, 'skills', 'impeccable', 'scripts', 'impeccable');
+  if (!probe.exists(launcher)) {
+    add('impeccable', 'missing', `the vendored Impeccable skill is not in this copy of the plugin (no ${launcher})`, 'no `design-harness impeccable` verbs: no context load, detection or live mode');
+  } else {
+    const r = probe.run(launcher, ['engine-probe'], { env: { ...env, IMPECCABLE_LAUNCHER_PROBE: '1' } });
+    const line = firstLine(r.stdout);
+    if (r.status === 0 && line.startsWith('impeccable-engine')) add('impeccable', 'ok', `${line} (${launcher})`);
+    else {
+      add(
+        'impeccable',
+        'degraded',
+        `engine not available yet (${firstLine(r.stderr) || r.error || `exit ${r.status}`}); the first \`design-harness impeccable\` run downloads and verifies it`,
+        'until it is downloaded, every `design-harness impeccable` verb starts with the download',
+      );
+    }
+  }
+
+  const openai = (env.OPENAI_API_KEY || '').trim() !== '';
+  if (openai) add('OPENAI_API_KEY', 'ok', 'set');
+  else add('OPENAI_API_KEY', 'degraded', 'not set', 'no Impeccable image generation: comps are skipped or drawn as HTML sketches, generated pieces drawn in HTML (docs/site/core.md → „Build paths" → „Without image generation")');
+
+  const falFile = join(home, '.config', 'fal', 'key');
+  let fal = null;
+  if ((env.FAL_KEY || '').trim() !== '') fal = 'FAL_KEY set';
+  else if (probe.exists(falFile) && probe.readFile(falFile).trim() !== '') fal = `key file ${falFile}`;
+  if (fal) add('fal key', 'ok', fal);
+  else add('fal key', 'degraded', `neither FAL_KEY nor ${falFile}`, 'no `design-harness image` (generate, adopt, train, animate): what it would make falls back as docs/site/core.md → „Build paths" → „Without image generation" says');
+
+  if (profilePath) {
+    add('profile', 'info', probe.exists(profilePath) ? `${profilePath} (validate it with \`design-harness config check\`)` : `no ${profilePath} (run /design-harness:site-init)`);
+  }
+  return checks;
+}
+
+/** The report's lines and its exit code (1 when anything is missing). */
+export function formatDoctor(checks) {
+  const width = Math.max(...checks.map((c) => c.name.length));
+  const lines = checks.map((c) => {
+    const tag = `[${c.status}]`.padEnd(11);
+    const without = c.without ? ` — without it: ${c.without}` : '';
+    return `${tag}${c.name.padEnd(width)}  ${c.detail}${without}`;
+  });
+  const count = (s) => checks.filter((c) => c.status === s).length;
+  const missing = count('missing');
+  lines.push(`doctor: ${count('ok')} ok, ${count('degraded')} degraded, ${missing} missing`);
+  return { lines, exitCode: missing > 0 ? 1 : 0 };
+}

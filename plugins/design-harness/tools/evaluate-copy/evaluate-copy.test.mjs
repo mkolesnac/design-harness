@@ -1,0 +1,413 @@
+import { spawnSync } from 'node:child_process';
+import { rmSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { afterAll, describe, expect, test } from 'vitest';
+
+import { BIN, cleanup, makeRepo, tempDir } from '../../tests/helpers.mjs';
+import {
+  DEFAULT_EFFORT,
+  DEFAULT_MAX_REQUESTS,
+  DEFAULT_RUNS,
+  VERDICT_SCHEMA,
+  aggregateRuns,
+  buildSentenceCall,
+  copyBrief,
+  formatCopyReport,
+  languageName,
+  modeBrief,
+  needsMoreRuns,
+  parseCopyArgs,
+  parseCopyFile,
+  parseSentenceVerdict,
+  profileValue,
+  requestPlan,
+  sentenceJobs,
+  siteSourceLanguage,
+  sourceLanguages,
+  splitSentences,
+} from './evaluateCopyLib.mjs';
+
+afterAll(cleanup);
+
+const DEFAULTS = { lang: 'en', model: 'claude-opus-5-5', maxRequests: 150, modes: ['site', 'text'] };
+
+describe('parseCopyArgs', () => {
+  test('reads the language, model, runs, output, concurrency and file', () => {
+    expect(parseCopyArgs(['--lang', 'de', '--model', 'm', '--runs', '5', '--out', 'r.json', '--concurrency', '2', 'copy.txt'], DEFAULTS)).toEqual({
+      mode: 'site',
+      lang: 'de',
+      model: 'm',
+      runs: 5,
+      out: 'r.json',
+      concurrency: 2,
+      effort: DEFAULT_EFFORT,
+      maxRequests: 150,
+      file: 'copy.txt',
+      printBrief: false,
+    });
+  });
+
+  test('takes the language, model and cap from the profile unless told otherwise', () => {
+    expect(parseCopyArgs(['c.txt'], { ...DEFAULTS, maxRequests: 40 })).toMatchObject({ lang: 'en', model: 'claude-opus-5-5', maxRequests: 40, runs: DEFAULT_RUNS });
+    expect(parseCopyArgs(['--lang', 'de', '-'], DEFAULTS)).toMatchObject({ lang: 'de', file: '-' });
+  });
+
+  test('reads the effort and the request cap, and refuses bad ones', () => {
+    expect(parseCopyArgs(['--effort', 'xhigh', '--max-requests', '400', 'c.txt'], DEFAULTS)).toMatchObject({ effort: 'xhigh', maxRequests: 400 });
+    expect(parseCopyArgs(['--effort', 'minimal', 'c.txt'], DEFAULTS).error).toMatch(/--effort must be one of/);
+    expect(parseCopyArgs(['--max-requests', '0', 'c.txt'], DEFAULTS).error).toMatch(/--max-requests/);
+  });
+
+  test('--for picks a mode of copy.modes, and refuses anything else', () => {
+    expect(parseCopyArgs(['--for', 'text', 'r.txt'], DEFAULTS)).toMatchObject({ mode: 'text', file: 'r.txt' });
+    expect(parseCopyArgs(['--for', 'mail', 'r.txt'], DEFAULTS).error).toMatch(/--for must be one of site, text/);
+    expect(parseCopyArgs(['--for', 'text', 'r.txt']).error).toMatch(/--for must be one of site \(/);
+  });
+
+  test('refuses what it cannot read', () => {
+    expect(parseCopyArgs(['copy.txt']).error).toMatch(/--lang is required/);
+    expect(parseCopyArgs(['--lang', 'de', 'copy.txt']).error).toMatch(/--model is required/);
+    expect(parseCopyArgs([], DEFAULTS).error).toMatch(/copy file/);
+    expect(parseCopyArgs(['a.txt', 'b.txt'], DEFAULTS).error).toMatch(/one copy file/);
+    expect(parseCopyArgs(['--lang'], DEFAULTS).error).toMatch(/needs a value/);
+    expect(parseCopyArgs(['--runs', '0', 'a.txt'], DEFAULTS).error).toMatch(/--runs/);
+    expect(parseCopyArgs(['--concurrency', 'x', 'a.txt'], DEFAULTS).error).toMatch(/--concurrency/);
+    expect(parseCopyArgs(['--tone', 'x'], DEFAULTS).error).toMatch(/unknown option/);
+  });
+
+  test('--print-brief needs no copy file', () => {
+    expect(parseCopyArgs(['--print-brief'], DEFAULTS)).toMatchObject({ printBrief: true, file: null });
+  });
+});
+
+test('languageName maps a code and passes a name through', () => {
+  expect(languageName('de')).toBe('German');
+  expect(languageName('SK')).toBe('Slovak');
+  expect(languageName('slovenian')).toBe('Slovenian');
+});
+
+describe('the copy file', () => {
+  test('reads sections, their notes and their lines; drops empty sections', () => {
+    const text = ['# Hero', '> The invoice is ready.', '> Nothing to learn.', 'Headline', '', 'Lead one. Lead two.', '# Empty', '# Docs', 'Heading'].join('\n');
+    expect(parseCopyFile(text)).toEqual([
+      { label: 'Hero', note: 'The invoice is ready. Nothing to learn.', lines: ['Headline', 'Lead one. Lead two.'] },
+      { label: 'Docs', note: null, lines: ['Heading'] },
+    ]);
+  });
+
+  test('puts lines before the first section under „(untitled)"', () => {
+    expect(parseCopyFile('Just a line')).toEqual([{ label: '(untitled)', note: null, lines: ['Just a line'] }]);
+  });
+});
+
+describe('splitSentences', () => {
+  test('cuts at a full stop, question or exclamation mark before a capital', () => {
+    expect(splitSentences('It counts the words. It sends the invoice! Why? Because.')).toEqual(['It counts the words.', 'It sends the invoice!', 'Why?', 'Because.']);
+  });
+
+  test('keeps dates, titles and a semicolon inside one sentence', () => {
+    expect(splitSentences('Due on 8. 12. 2026 and Dr. Novak knows it.')).toEqual(['Due on 8. 12. 2026 and Dr. Novak knows it.']);
+    expect(splitSentences('The form is filled in; you send it.')).toEqual(['The form is filled in; you send it.']);
+  });
+
+  test("a language's own abbreviations keep a sentence whole", () => {
+    expect(splitSentences('See sect. Four for the rates.')).toEqual(['See sect.', 'Four for the rates.']);
+    expect(splitSentences('See sect. Four for the rates.', ['sect'])).toEqual(['See sect. Four for the rates.']);
+  });
+
+  test('cuts after a closing quote and collapses whitespace, non-breaking spaces included', () => {
+    expect(splitSentences('He said „yes.“ Then he left.')).toEqual(['He said „yes.“', 'Then he left.']);
+  });
+
+  test('a heading without a full stop is one sentence; a one-word sentence is cut', () => {
+    expect(splitSentences('Bill a translation job in a minute')).toEqual(['Bill a translation job in a minute']);
+    expect(splitSentences('Yes. Wordbill counts every file.')).toEqual(['Yes.', 'Wordbill counts every file.']);
+  });
+});
+
+test('sentenceJobs gives every sentence its section, note, line and the section as context', () => {
+  const jobs = sentenceJobs([{ label: 'Docs', note: 'n', lines: ['Heading', 'One. Two.'] }]);
+  expect(jobs.map((j) => [j.sentence, j.lineIndex])).toEqual([
+    ['Heading', 0],
+    ['One.', 1],
+    ['Two.', 1],
+  ]);
+  expect(jobs[2]).toMatchObject({ section: 'Docs', note: 'n', context: 'Heading\nOne. Two.' });
+});
+
+describe('the briefs', () => {
+  test('the site brief names the language, carries the product, the audience and the voice, and asks for no comparison', () => {
+    const brief = copyBrief({ language: 'German', audience: 'Translators, freelance.', voice: '- Plain words.', context: 'Wordbill is invoicing.' });
+    expect(brief).toContain('native German copywriter');
+    expect(brief).toContain('marketing website of this product:\nWordbill is invoicing.');
+    expect(brief).toContain('Translators, freelance.');
+    expect(brief).toContain('- Plain words.');
+    expect(brief).toContain('carried over from English');
+    expect(brief).toMatch(/do not judge the\s+sentence by how it compares/);
+  });
+
+  test('English copy is tested for carrying over from another language, not from English', () => {
+    expect(siteSourceLanguage('German')).toBe('English');
+    expect(siteSourceLanguage('English')).toBe('another language');
+    const brief = copyBrief({ language: 'English', audience: 'A', voice: 'V', context: 'C' });
+    expect(brief).toContain('carried over from another language');
+    expect(brief).not.toContain('carried over from English');
+  });
+
+  test("an extra mode is judged against English and, outside the product's language, that language too", () => {
+    expect(sourceLanguages('German', 'German')).toBe('English');
+    expect(sourceLanguages('Polish', 'German')).toBe('English or German');
+    expect(sourceLanguages('Polish', 'English')).toBe('English');
+    expect(sourceLanguages('English', 'German')).toBe('German');
+    expect(sourceLanguages('English', 'English')).toBe('another language');
+    const brief = modeBrief({ language: 'Polish', rules: 'RULES-TEXT', context: 'A support reply.', productName: 'Wordbill', productLanguage: 'German' });
+    expect(brief).toContain('native Polish writer');
+    expect(brief).toContain('The text: A support reply.');
+    expect(brief).toContain('carried over from English or German');
+    expect(brief).toContain('RULES-TEXT');
+    expect(brief).toContain('which is in German: they stay as written');
+    expect(brief).toContain('Neither is the product name Wordbill.');
+  });
+
+  test('profileValue reads a dotted key', () => {
+    expect(profileValue({ product: { oneParagraph: 'P' } }, 'product.oneParagraph')).toBe('P');
+    expect(profileValue({ product: {} }, 'product.missing.deeper')).toBeUndefined();
+  });
+});
+
+describe('buildSentenceCall', () => {
+  const after = (args, flag) => args[args.indexOf(flag) + 1];
+
+  test('sends the brief as the whole system prompt, the schema, and the context then the one sentence on stdin', () => {
+    const call = buildSentenceCall({ model: 'm', brief: 'BRIEF', job: { sentence: 'Two.', context: 'One. Two.' } });
+    expect(call.args[0]).toBe('-p');
+    expect(after(call.args, '--model')).toBe('m');
+    expect(after(call.args, '--system-prompt')).toBe('BRIEF');
+    expect(JSON.parse(after(call.args, '--json-schema'))).toEqual(VERDICT_SCHEMA);
+    expect(after(call.args, '--output-format')).toBe('json');
+    expect(call.input).toBe('Context (the whole section — do not judge it):\nOne. Two.\n\nThe sentence to judge:\nTwo.');
+  });
+
+  test('keeps the reader blind: no tools, no settings, no saved session', () => {
+    const { args } = buildSentenceCall({ model: 'm', brief: 'B', job: { sentence: 'a', context: 'a' } });
+    expect(after(args, '--tools')).toBe('');
+    expect(after(args, '--setting-sources')).toBe('');
+    expect(args).toContain('--no-session-persistence');
+  });
+
+  test('leaves the CLI default effort unless one is given', () => {
+    expect(DEFAULT_EFFORT).toBeNull();
+    expect(buildSentenceCall({ model: 'm', brief: 'B', job: { sentence: 'a', context: 'a' } }).args).not.toContain('--effort');
+    expect(after(buildSentenceCall({ model: 'm', brief: 'B', job: { sentence: 'a', context: 'a' }, effort: 'high' }).args, '--effort')).toBe('high');
+  });
+});
+
+describe('which sentences get more runs', () => {
+  test('a clean first run is the verdict; a FAIL, an edit or no answer gets the rest', () => {
+    expect(needsMoreRuns({ result: { fails: false, edit: false } })).toBe(false);
+    expect(needsMoreRuns({ result: { fails: true, edit: false } })).toBe(true);
+    expect(needsMoreRuns({ result: { fails: false, edit: true } })).toBe(true);
+    expect(needsMoreRuns({ error: 'the CLI exited 1 without a JSON result' })).toBe(true);
+  });
+
+  test('the plan counts the first pass and the worst case', () => {
+    expect(requestPlan(41, 3)).toEqual({ firstPass: 41, worstCase: 123 });
+    expect(requestPlan(50, 3).worstCase).toBe(DEFAULT_MAX_REQUESTS);
+  });
+
+  test('one clean run aggregates to a pass, as three did', () => {
+    const job = { section: 'S', note: null, lineIndex: 0, sentence: 'We match payments automatically.' };
+    const clean = { verdict: 'natural', translated: false, carried_over: '', problems: [], rewrite: job.sentence, difference: 'none', back_translation: job.sentence, rewrite_back_translation: '', fails: false, edit: false };
+    expect(aggregateRuns(job, [{ result: clean }])).toMatchObject({ fails: false, edit: false, runs: 1 });
+  });
+});
+
+describe('parseSentenceVerdict', () => {
+  const sentence = 'It tells you what concerns you.';
+  const reply = (over) =>
+    JSON.stringify({
+      verdict: 'natural',
+      translated: 'no',
+      carried_over: '',
+      problems: [],
+      rewrite: sentence,
+      difference: 'none',
+      back_translation: sentence,
+      rewrite_back_translation: '',
+      ...over,
+    });
+
+  test('a natural sentence with its own words as the rewrite passes', () => {
+    expect(parseSentenceVerdict(reply({}), sentence)).toMatchObject({ verdict: 'natural', difference: 'none', translated: false, fails: false, edit: false });
+  });
+
+  test('a sentence carried over fails, with what gives it away', () => {
+    const v = parseSentenceVerdict(reply({ verdict: 'awkward', translated: 'yes', carried_over: '„what concerns you" — a calque' }), 'It gives you to know.');
+    expect(v).toMatchObject({ fails: true, edit: false, carried_over: '„what concerns you" — a calque' });
+  });
+
+  test('an awkward verdict or a material rewrite of a sentence not carried over is an edit, not a fail', () => {
+    expect(parseSentenceVerdict(reply({ verdict: 'awkward', difference: 'minor' }), 'You will no longer have to.')).toMatchObject({ fails: false, edit: true });
+    expect(parseSentenceVerdict(reply({ difference: 'material' }), 'You will no longer have to.')).toMatchObject({ fails: false, edit: true });
+  });
+
+  test('a rewrite that changes only punctuation or case is „none" whatever the model said', () => {
+    const v = parseSentenceVerdict(reply({ difference: 'material', rewrite: 'it tells you what concerns you!' }), sentence);
+    expect(v).toMatchObject({ difference: 'none', fails: false, edit: false });
+  });
+
+  test('tolerates a fence and refuses a reply of the wrong shape', () => {
+    expect(parseSentenceVerdict('```json\n' + reply({}) + '\n```', sentence).verdict).toBe('natural');
+    expect(() => parseSentenceVerdict('{"verdict":"natural"}', 'x')).toThrow(/translated/);
+    expect(() => parseSentenceVerdict(reply({ verdict: 'fine' }), 'x')).toThrow(/unknown verdict/);
+  });
+});
+
+describe('aggregateRuns', () => {
+  const job = { section: 'Docs', note: 'n', lineIndex: 1, sentence: 'It gives you to know.' };
+  const run = (fails, rewrite, problems = [], edit = false) => ({
+    result: {
+      verdict: fails || edit ? 'awkward' : 'natural',
+      fails,
+      edit,
+      translated: fails,
+      carried_over: fails ? 'a calque' : '',
+      difference: fails || edit ? 'material' : 'none',
+      rewrite,
+      problems,
+      back_translation: 'EN',
+      rewrite_back_translation: `EN ${rewrite}`,
+    },
+  });
+
+  test('fails on a majority of runs and lists distinct rewrites, most frequent first', () => {
+    const a = aggregateRuns(job, [
+      run(true, 'B', [{ words: 'gives you to know', why: 'calque' }]),
+      run(true, 'A', [{ words: 'gives you to know', why: 'calque again' }]),
+      run(true, 'A'),
+    ]);
+    expect(a).toMatchObject({ fails: true, edit: false, failingRuns: 3, runs: 3, back_translation: 'EN', carriedOver: ['a calque'] });
+    expect(a.rewrites).toEqual([
+      { text: 'A', count: 2, back_translation: 'EN A' },
+      { text: 'B', count: 1, back_translation: 'EN B' },
+    ]);
+    expect(a.problems).toEqual([{ words: 'gives you to know', why: 'calque' }]);
+  });
+
+  test('passes when only a minority fails, and leaves out unchanged rewrites', () => {
+    const a = aggregateRuns(job, [run(true, 'A'), run(false, job.sentence), run(false, job.sentence)]);
+    expect(a.fails).toBe(false);
+    expect(a.rewrites.map((r) => r.text)).toEqual(['A']);
+  });
+
+  test('a majority of edits without a majority carried over marks an edit, not a fail', () => {
+    expect(aggregateRuns(job, [run(false, 'A', [], true), run(false, 'A', [], true), run(true, 'B')])).toMatchObject({ fails: false, edit: true });
+  });
+
+  test('a tie of runs that answered is not a majority; an errored run does not count', () => {
+    expect(aggregateRuns(job, [run(true, 'A'), run(false, job.sentence), { error: 'x' }]).fails).toBe(false);
+    expect(aggregateRuns(job, [{ error: 'boom' }, { error: 'later' }])).toMatchObject({ error: 'boom' });
+  });
+});
+
+test('formatCopyReport prints the note, the verdicts, problems, rewrites and the count', () => {
+  const results = [
+    {
+      section: 'Docs',
+      note: 'They get invoices.',
+      sentence: 'It gives you to know.',
+      fails: true,
+      edit: false,
+      failingRuns: 3,
+      runs: 3,
+      carriedOver: ['„gives you to know" — a calque'],
+      back_translation: 'It gives you to know.',
+      problems: [{ words: 'gives you to know', why: 'calque' }],
+      rewrites: [{ text: 'It lets you know.', count: 3, back_translation: 'It lets you know.' }],
+    },
+    { section: 'Docs', note: 'They get invoices.', sentence: 'Two.', error: 'the API answered 500: x' },
+    {
+      section: 'Hero',
+      note: null,
+      sentence: 'Henceforth you know.',
+      fails: false,
+      edit: true,
+      failingRuns: 1,
+      runs: 3,
+      carriedOver: [],
+      back_translation: 'Henceforth you know.',
+      problems: [{ words: 'Henceforth', why: 'stiff' }],
+      rewrites: [{ text: 'Now you know.', count: 2, back_translation: 'Now you know.' }],
+    },
+    { section: 'Hero', note: null, sentence: 'Hi.', fails: false, edit: false, failingRuns: 0, runs: 3, back_translation: 'Hi.', problems: [], rewrites: [] },
+  ];
+  expect(formatCopyReport(results)).toBe(
+    [
+      '== Docs',
+      '   note: They get invoices.',
+      '   FAIL  [3/3 carried over]  It gives you to know.',
+      '          EN: It gives you to know.',
+      '          ✗ „gives you to know" — a calque',
+      '          ! „gives you to know" — calque',
+      '          → It lets you know.  (3×)',
+      '            EN: It lets you know.',
+      '   ERROR  Two.',
+      '          the API answered 500: x',
+      '',
+      '== Hero',
+      '   edit  [1/3 carried over]  Henceforth you know.',
+      '          EN: Henceforth you know.',
+      '          ! „Henceforth" — stiff',
+      '          → Now you know.  (2×)',
+      '            EN: Now you know.',
+      '   pass  [0/3 carried over]  Hi.',
+      '          EN: Hi.',
+      '',
+      '1 of 4 sentences fail (carried over from another language), 1 an editor would change, 1 could not be judged.',
+    ].join('\n'),
+  );
+});
+
+describe('the CLI against the fixture profile (no call is sent)', () => {
+  const run = (args, cwd) => spawnSync(process.execPath, [BIN, 'evaluate-copy', ...args], { cwd, encoding: 'utf8' });
+
+  test('the site brief reads the reader and the voice from the surface PRODUCT.md and the product paragraph', () => {
+    const repo = makeRepo({ fixture: true });
+    const r = run(['--print-brief'], repo);
+    expect(r.stderr).toBe('');
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain('native English copywriter');
+    expect(r.stdout).toContain('Wordbill is invoicing for freelance translators');
+    expect(r.stdout).toContain('Who reads it:\nFreelance translators who bill agencies per source word.');
+    expect(r.stdout).toContain('holds itself to:\nPlain, specific, a little dry.');
+  });
+
+  test('an extra mode reads its rules section and its context', () => {
+    const repo = makeRepo({ fixture: true });
+    const r = run(['--for', 'text', '--lang', 'de', '--print-brief'], repo);
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain('native German writer');
+    expect(r.stdout).toContain('The text: A support reply to a translator who wrote in about an invoice.');
+    expect(r.stdout).toContain('Answer the question in the first sentence');
+    expect(r.stdout).toContain('Neither is the product name Wordbill.');
+  });
+
+  test('a missing section, a language without copy examples, a cap and no profile are reported', () => {
+    const repo = makeRepo({ fixture: true });
+    const copy = join(tempDir(), 'copy.txt');
+    spawnSync('sh', ['-c', `printf '# Hero\\nOne. Two. Three.\\n' > ${copy}`]);
+    const capped = run(['--max-requests', '2', copy], repo);
+    expect(capped.status).toBe(1);
+    expect(capped.stderr).toMatch(/3 sentences × up to 3 runs could send 9 requests, over the cap of 2/);
+    rmSync(join(repo, 'docs/design/copy-examples/en.md'));
+    const uncalibrated = run(['--max-requests', '2', copy], repo);
+    expect(uncalibrated.status).toBe(1);
+    expect(uncalibrated.stderr).toMatch(/no copy examples for "en" .* uncalibrated for this language/);
+    spawnSync('sh', ['-c', "printf '# Product\\n' > site/PRODUCT.md"], { cwd: repo });
+    const noSection = run(['--print-brief'], repo);
+    expect(noSection.status).toBe(1);
+    expect(noSection.stderr).toMatch(/records\.product: .* has no "## Users" section/);
+    expect(run(['--print-brief'], tempDir()).stderr).toMatch(/inside a project with a design-harness\.json/);
+  });
+});

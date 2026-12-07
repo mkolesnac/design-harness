@@ -1,0 +1,233 @@
+import { describe, expect, test } from 'vitest';
+
+import {
+  DEFAULT_VIEWPORTS,
+  DEFAULT_WAIT_MS,
+  buildRunCode,
+  failingContrast,
+  flattenFindings,
+  formatFindings,
+  overlayName,
+  parseArgs,
+  parseLiveServerOutput,
+  parseRunResult,
+  resultKey,
+} from './detectOverlayLib.mjs';
+
+describe('parseArgs', () => {
+  test('base, pages and out with the defaults', () => {
+    const o = parseArgs(['--base', 'http://localhost:5302/', '--pages', '/,/pricing/', '--out', '/tmp/b']);
+    expect(o.base).toBe('http://localhost:5302');
+    expect(o.pages).toEqual(['/', '/pricing/']);
+    expect(o.viewports).toEqual(DEFAULT_VIEWPORTS);
+    expect(o.out).toBe('/tmp/b');
+    expect(o.session).toBe(`detect-overlay-${process.pid}`);
+    expect(o.waitMs).toBe(DEFAULT_WAIT_MS);
+  });
+
+  test("the surface's viewports stand in for the built-in default", () => {
+    expect(parseArgs(['--base', 'http://h:1', '--pages', '/', '--out', '/o'], { viewports: ['1440x900'] }).viewports).toEqual(['1440x900']);
+  });
+
+  test('viewports, session and wait override the defaults', () => {
+    const o = parseArgs([
+      '--base', 'http://localhost:5302', '--pages', '/', '--out', '/tmp/b',
+      '--viewports', '1920x1080', '--session', 'assess-b', '--wait', '1500',
+    ]);
+    expect(o.viewports).toEqual(['1920x1080']);
+    expect(o.session).toBe('assess-b');
+    expect(o.waitMs).toBe(1500);
+  });
+
+  test.each([
+    [['--pages', '/', '--out', '/tmp/b'], /--base is required/],
+    [['--base', 'localhost:5302', '--pages', '/', '--out', '/tmp/b'], /http\(s\) URL/],
+    [['--base', 'http://localhost:5302', '--out', '/tmp/b'], /--pages is required/],
+    [['--base', 'http://localhost:5302', '--pages', '/'], /--out is required/],
+    [['--base', 'http://localhost:5302', '--pages', '/', '--out', '/tmp/b', '--viewports', 'wide'], /bad viewport wide/],
+    [['--base', 'http://localhost:5302', '--pages', '/', '--out', '/tmp/b', '--wait', 'soon'], /--wait/],
+    [['--base'], /--base needs a value/],
+    [['--frobnicate'], /unknown argument/],
+    [['--base', 'http://localhost:5205', '--pages', '/', '--out', '/tmp/b', '--account', ''], /--account needs/],
+    [['--base', 'http://localhost:5205', '--pages', '/', '--out', '/tmp/b', '--workspace', 'studio-2'], /--workspace needs --account/],
+  ])('rejects %j', (argv, message) => {
+    expect(parseArgs(argv).error).toMatch(message);
+  });
+
+  test("an account is signed in by the provider's lines, before the jobs", () => {
+    const o = parseArgs(['--base', 'http://localhost:5205', '--pages', '/', '--out', '/tmp/b', '--account', 'demo@wordbill.example']);
+    expect(o.account).toBe('demo@wordbill.example');
+    expect(o.password).toBeNull();
+    const login = "  await page.goto('http://localhost:5205/');\n  await page.getByRole('button', { name: 'Sign in' }).click();";
+    const code = buildRunCode({ ...o, out: '/tmp/b', detectUrl: 'http://localhost:8400/detect.js', login });
+    expect(code.indexOf("name: 'Sign in'")).toBeLessThan(code.indexOf('const jobs ='));
+    // eslint-disable-next-line no-new-func
+    expect(() => new Function(`return (${code});`)).not.toThrow();
+  });
+});
+
+describe('parseLiveServerOutput', () => {
+  test('reads the connection line', () => {
+    expect(parseLiveServerOutput('{"pid":64954,"port":8400,"token":"1aad"}\n')).toEqual({ pid: 64954, port: 8400 });
+  });
+
+  test('skips other output before it', () => {
+    expect(parseLiveServerOutput('starting…\n{"pid":1,"port":8401,"token":"x"}')).toEqual({ pid: 1, port: 8401 });
+  });
+
+  test('null when there is no port', () => {
+    expect(parseLiveServerOutput('Error: something failed')).toBeNull();
+    expect(parseLiveServerOutput('{"pid":1}')).toBeNull();
+  });
+});
+
+describe('names', () => {
+  test('overlay file name follows mock-shots page stems', () => {
+    expect(overlayName('/', '1366x768')).toBe('overlay-index-1366.png');
+    expect(overlayName('/features/invoices/', { width: 390, height: 844 })).toBe('overlay-features-invoices-390.png');
+  });
+
+  test('a page and the same page with a query string get different files', () => {
+    expect(overlayName('/invoices', '1366x768')).toBe('overlay-invoices-1366.png');
+    expect(overlayName('/invoices?add=1', '1366x768')).toBe('overlay-invoices_add-1-1366.png');
+    expect(overlayName('/invoices?count=1&row=a:b', '390x844')).toBe('overlay-invoices_count-1-row-a_b-390.png');
+  });
+
+  test('a long query becomes a short name with a hash, and two long queries stay apart', () => {
+    const long = (seed) => `/tools/rate-check/?r=${seed}${'abcdefghij'.repeat(90)}`;
+    const a = overlayName(long('a'), '1366x768');
+    const b = overlayName(long('b'), '1366x768');
+    expect(long('a').length).toBeGreaterThan(900);
+    expect(a.length).toBeLessThan(120);
+    expect(b.length).toBeLessThan(120);
+    expect(a).not.toBe(b);
+    expect(a).toMatch(/^overlay-tools-rate-check_r-a[A-Za-z0-9_.-]*_[0-9a-f]{8}-1366\.png$/);
+    expect(overlayName(long('a'), '1366x768')).toBe(a);
+  });
+
+  test('result key is the path and the width', () => {
+    expect(resultKey('/pricing/', '390x844')).toBe('/pricing/@390');
+  });
+});
+
+describe('buildRunCode', () => {
+  const code = buildRunCode({
+    base: 'http://localhost:5302',
+    pages: ['/', '/pricing/'],
+    viewports: ['1366x768', '390x844'],
+    out: '/tmp/b/',
+    detectUrl: 'http://localhost:8400/detect.js',
+    waitMs: 2500,
+  });
+
+  test('runs every viewport × page, in viewport order', () => {
+    const jobs = JSON.parse(/const jobs = (\[.*\]);/.exec(code)[1]);
+    expect(jobs.map((j) => j.key)).toEqual(['/@1366', '/pricing/@1366', '/@390', '/pricing/@390']);
+    expect(jobs[1]).toEqual({
+      width: 1366,
+      height: 768,
+      url: 'http://localhost:5302/pricing/',
+      key: '/pricing/@1366',
+      path: '/tmp/b/overlay-pricing-1366.png',
+    });
+  });
+
+  test('injects the detector from the live server and waits', () => {
+    expect(code).toContain('addScriptTag({ url: "http://localhost:8400/detect.js" })');
+    expect(code).toContain('waitForTimeout(2500)');
+  });
+
+  test("hides the framework's dev chrome after each load only when it has any", () => {
+    expect(code.split('addStyleTag').length - 1).toBe(1);
+    const dev = buildRunCode({ base: 'http://h:1', pages: ['/'], viewports: ['1366x768'], out: '/o', detectUrl: 'http://h:2/detect.js', waitMs: 1, hideCss: 'x-bar{display:none}' });
+    expect(dev.indexOf('"x-bar{display:none}"')).toBeGreaterThan(dev.indexOf('page.goto(job.url'));
+    expect(() => new Function(`return (${dev});`)).not.toThrow();
+  });
+
+  test('keeps only impeccable console lines and returns them marked', () => {
+    expect(code).toContain('/impeccable/i.test(t)');
+    expect(code).toContain('"@@DETECT@@"');
+  });
+});
+
+describe('parseRunResult', () => {
+  const results = { '/@1366': ['[impeccable] 2 findings: "nested-cards"'] };
+  const marked = `@@DETECT@@${JSON.stringify(results)}@@END@@`;
+
+  test('reads the JSON-encoded string playwright-cli prints under ### Result', () => {
+    const stdout = `### Result\n${JSON.stringify(marked)}\n### Ran Playwright code\n\`\`\`js\n…\n\`\`\``;
+    expect(parseRunResult(stdout)).toEqual(results);
+  });
+
+  test('reads a raw marked string too', () => {
+    expect(parseRunResult(`noise ${marked} noise`)).toEqual(results);
+  });
+
+  test('null when the result is missing', () => {
+    expect(parseRunResult('### Error\nTimeout 30000ms exceeded')).toBeNull();
+  });
+});
+
+describe('flattenFindings and failingContrast', () => {
+  const findings = [
+    {
+      selector: 'body',
+      tagName: 'body',
+      findings: [{ type: 'cream-palette', severity: 'warning', advisory: false, detail: 'cream/beige page background' }],
+    },
+    {
+      selector: '.docs .vig-stage',
+      findings: [
+        { type: 'nested-cards', severity: 'warning', detail: 'card inside a card' },
+        { type: 'design-system-font-size', severity: 'info', advisory: true, detail: '1.35rem' },
+      ],
+    },
+  ];
+
+  test('one row per finding, with its element', () => {
+    expect(flattenFindings(findings)).toEqual([
+      { selector: 'body', type: 'cream-palette', severity: 'warning', advisory: false, detail: 'cream/beige page background' },
+      { selector: '.docs .vig-stage', type: 'nested-cards', severity: 'warning', advisory: false, detail: 'card inside a card' },
+      { selector: '.docs .vig-stage', type: 'design-system-font-size', severity: 'info', advisory: true, detail: '1.35rem' },
+    ]);
+  });
+
+  test('nothing when detect.js returned nothing', () => {
+    expect(flattenFindings(null)).toEqual([]);
+    expect(failingContrast(undefined)).toEqual([]);
+  });
+
+  test('only contrast reads that did not pass', () => {
+    expect(
+      failingContrast([
+        { selector: 'h1', ratio: 9.96, threshold: 3, status: 'pass' },
+        { selector: '.lead', ratio: 3.1, threshold: 4.5, status: 'fail' },
+        { selector: '.btn', status: 'unresolved' },
+      ]),
+    ).toEqual([
+      { selector: '.lead', ratio: 3.1, threshold: 4.5, status: 'fail' },
+      { selector: '.btn', ratio: null, threshold: null, status: 'unresolved' },
+    ]);
+  });
+});
+
+describe('formatFindings', () => {
+  test('one header per page × viewport, each finding and failing contrast read indented', () => {
+    const results = {
+      '/@1366': {
+        console: ['%c[impeccable] 1 anti-pattern found'],
+        findings: [{ selector: 'body', findings: [{ type: 'cream-palette', detail: 'cream canvas' }] }],
+        contrast: [{ selector: '.lead', ratio: 3.1, threshold: 4.5, status: 'fail' }],
+      },
+      '/@390': { console: [], findings: null, contrast: null },
+    };
+    expect(formatFindings(results)).toBe(
+      [
+        '/@1366 · 1 finding(s) · 1 contrast read(s) not passing',
+        '    cream-palette · body · cream canvas',
+        '    contrast fail · .lead · 3.1 : 1 (needs 4.5)',
+        '/@390 · 0 finding(s) · 0 contrast read(s) not passing · detect.js returned nothing',
+      ].join('\n'),
+    );
+  });
+});

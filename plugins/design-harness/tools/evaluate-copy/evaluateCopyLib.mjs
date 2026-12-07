@@ -1,0 +1,573 @@
+/**
+ * The pure half of `evaluate-copy`: reading its arguments and the copy file,
+ * cutting the copy into sentences, the brief (for the site, built round the
+ * reader and the voice cut from the surface's PRODUCT.md and the product's
+ * paragraph; for an extra mode of `copy.modes`, round the rules section of its
+ * `rulesFile` and its `context`), the request per sentence, and the reading and
+ * printing of the model's replies. No process spawning and no file reads here;
+ * the CLI does both. Tested by `evaluate-copy.test.mjs`.
+ *
+ * `cliReplyText` and `mapLimit` live in `lib/claudeCli.mjs` (shared with
+ * `blind-read`); `markdownSection` in `lib/markdown.mjs`.
+ */
+
+/**
+ * A flagged sentence is judged this many times in all, each in its own request. Whether it
+ * reads as carried over from English is steady between runs, the rewrite is not: a sentence
+ * fails on a majority of runs, and rewrites that point different ways mark a call the
+ * evaluator itself is unsure of. Every sentence gets one run first; only one that run flags
+ * (a FAIL or an edit) gets the rest (`needsMoreRuns`) — most sentences pass on the first,
+ * and three runs of every sentence would make most of the evaluator's spend.
+ */
+export const DEFAULT_RUNS = 3;
+
+/** The CLI's effort level for each call. Null leaves the CLI's own default. */
+export const DEFAULT_EFFORT = null;
+const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
+
+/**
+ * A run refuses to start when its worst case — every sentence flagged and given every run —
+ * would send more requests than this (`copy.maxRequests` in the profile). A larger batch
+ * passes `--max-requests` deliberately.
+ */
+export const DEFAULT_MAX_REQUESTS = 150;
+
+/** The mode a run judges when `--for` is not given: the marketing site's copy. */
+export const DEFAULT_MODE = 'site';
+
+/** Language names the brief uses for codes without a preset; any other value is taken as the language's name as given. */
+const LANGUAGES = {
+  cs: 'Czech',
+  sk: 'Slovak',
+  pl: 'Polish',
+  de: 'German',
+  en: 'English',
+  hu: 'Hungarian',
+  fr: 'French',
+  es: 'Spanish',
+  it: 'Italian',
+  nl: 'Dutch',
+};
+
+/** `de` → `German`; a name passes through, first letter raised. */
+export function languageName(code) {
+  const key = String(code).trim().toLowerCase();
+  if (LANGUAGES[key]) return LANGUAGES[key];
+  return key.charAt(0).toUpperCase() + key.slice(1);
+}
+
+/**
+ * Reads `[--lang <code>] [--for <mode>] [--model m] [--runs n] [--effort e] [--max-requests n]
+ * [--out file] [--concurrency n] [--print-brief] <copy.txt | ->`. `defaults` come from the profile: the
+ * language (`language`), the model (`copy.model`), the cap (`copy.maxRequests`) and the
+ * modes a run may pick (the non-null keys of `copy.modes`).
+ * Returns `{ lang, mode, model, out, concurrency, runs, effort, maxRequests, file, printBrief }` or `{ error }`.
+ * @param {string[]} argv
+ * @param {{ lang?: string|null, model?: string|null, maxRequests?: number, modes?: string[] }} [defaults]
+ */
+export function parseCopyArgs(argv, defaults = {}) {
+  const modes = defaults.modes ?? [DEFAULT_MODE];
+  let lang = defaults.lang ?? null;
+  let mode = DEFAULT_MODE;
+  let model = defaults.model ?? null;
+  let out = null;
+  let concurrency = 4;
+  let runs = DEFAULT_RUNS;
+  let effort = DEFAULT_EFFORT;
+  let maxRequests = defaults.maxRequests ?? DEFAULT_MAX_REQUESTS;
+  let file = null;
+  let printBrief = false;
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--print-brief') {
+      printBrief = true;
+      continue;
+    }
+    if (['--lang', '--for', '--model', '--out', '--concurrency', '--runs', '--effort', '--max-requests'].includes(arg)) {
+      const value = argv[i + 1];
+      if (!value || value.startsWith('--')) return { error: `${arg} needs a value` };
+      if (arg === '--lang') lang = value;
+      else if (arg === '--for') {
+        if (!modes.includes(value)) return { error: `--for must be one of ${modes.join(', ')} (the modes of copy.modes)` };
+        mode = value;
+      } else if (arg === '--model') model = value;
+      else if (arg === '--out') out = value;
+      else if (arg === '--effort') {
+        if (!EFFORTS.includes(value)) return { error: `--effort must be one of ${EFFORTS.join(', ')}` };
+        effort = value;
+      } else if (arg === '--max-requests') {
+        maxRequests = Number(value);
+        if (!Number.isInteger(maxRequests) || maxRequests < 1) return { error: '--max-requests must be a whole number ≥ 1' };
+      } else if (arg === '--runs') {
+        runs = Number(value);
+        if (!Number.isInteger(runs) || runs < 1) return { error: '--runs must be a whole number ≥ 1' };
+      } else {
+        concurrency = Number(value);
+        if (!Number.isInteger(concurrency) || concurrency < 1) return { error: '--concurrency must be a whole number ≥ 1' };
+      }
+      i++;
+      continue;
+    }
+    if (arg.startsWith('--')) return { error: `unknown option ${arg}` };
+    if (file) return { error: 'give one copy file (or - for stdin)' };
+    file = arg;
+  }
+  if (!lang) return { error: '--lang is required (for example --lang de): the evaluator judges the copy as that language' };
+  if (!model) return { error: '--model is required outside a profile (copy.model names it)' };
+  if (!file && !printBrief) return { error: 'give the copy file (or - for stdin)' };
+  return { lang, mode, model, out, concurrency, runs, effort, maxRequests, file, printBrief };
+}
+
+/**
+ * The copy file: `# Label` opens a section; `> text` is that section's message note
+ * (what the visitor should take away — echoed beside the back-translation, never sent
+ * to the model); every other non-empty line is one string of copy (a heading, a lead,
+ * a caption). Lines before the first `# ` belong to a section labelled „(untitled)".
+ * @param {string} text
+ * @returns {{ label: string, note: string|null, lines: string[] }[]}
+ */
+export function parseCopyFile(text) {
+  const sections = [];
+  let current = null;
+  const open = (label) => {
+    current = { label, note: null, lines: [] };
+    sections.push(current);
+  };
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith('# ')) {
+      open(line.slice(2).trim());
+      continue;
+    }
+    if (!current) open('(untitled)');
+    if (line.startsWith('>')) {
+      const note = line.slice(1).trim();
+      current.note = current.note ? `${current.note} ${note}` : note;
+      continue;
+    }
+    current.lines.push(line);
+  }
+  return sections.filter((s) => s.lines.length > 0);
+}
+
+/**
+ * Titles and abbreviations whose full stop does not end a sentence, in any language.
+ * A language preset adds its own (`abbreviations`); a missed one only merges two
+ * sentences into one job.
+ */
+export const ABBREVIATIONS = ['Dr', 'prof', 'Prof', 'Mr', 'Mrs', 'Ms', 'St', 'Hr', 'Fr', 'bzw', 'ca'];
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** The regular expression that tells a sentence ending in an abbreviation. */
+export function abbreviationPattern(extra = []) {
+  const words = [...new Set([...extra, ...ABBREVIATIONS])].map(escapeRe);
+  return new RegExp(`(?:^|\\s)(?:${words.join('|')})\\.$`, 'u');
+}
+
+/**
+ * One string of copy cut into sentences: at `.`, `!`, `?` or `…` (a closing quote or
+ * bracket allowed) followed by space and a capital letter, except after a title or
+ * abbreviation (ABBREVIATIONS and the language's). Dates („8. 12. 2026") never split,
+ * since a digit follows.
+ * @param {string} line
+ * @param {string[]} [abbreviations] the language preset's own
+ */
+export function splitSentences(line, abbreviations = []) {
+  const abbreviation = abbreviationPattern(abbreviations);
+  const text = line.replace(/\s+/g, ' ').trim();
+  if (!text) return [];
+  const out = [];
+  let start = 0;
+  const boundary = /[.!?…]["“”»)\]]?(?= \p{Lu})/gu;
+  let m;
+  while ((m = boundary.exec(text))) {
+    const end = m.index + m[0].length;
+    if (abbreviation.test(text.slice(start, end))) continue;
+    out.push(text.slice(start, end).trim());
+    start = end;
+  }
+  const rest = text.slice(start).trim();
+  if (rest) out.push(rest);
+  return out;
+}
+
+/**
+ * Every sentence to judge, each with the rest of its section as context only.
+ * @param {{ label: string, note: string|null, lines: string[] }[]} sections
+ * @param {string[]} [abbreviations]
+ */
+export function sentenceJobs(sections, abbreviations = []) {
+  const jobs = [];
+  for (const section of sections) {
+    section.lines.forEach((line, lineIndex) => {
+      for (const sentence of splitSentences(line, abbreviations)) {
+        jobs.push({
+          section: section.label,
+          note: section.note,
+          lineIndex,
+          sentence,
+          context: section.lines.join('\n'),
+        });
+      }
+    });
+  }
+  return jobs;
+}
+
+/** A dotted profile key's value (`product.oneParagraph`), or undefined. */
+export function profileValue(config, dotted) {
+  return dotted.split('.').reduce((o, k) => (o && typeof o === 'object' ? o[k] : undefined), config);
+}
+
+/**
+ * The language a sentence of the site may carry a construction over from: English, or —
+ * when the site is in English — any other.
+ * @param {string} language the copy's language name
+ */
+export function siteSourceLanguage(language) {
+  return language === 'English' ? 'another language' : 'English';
+}
+
+/**
+ * The brief every sentence of the site is judged by: who reads it (the reader section of
+ * the surface's PRODUCT.md), the house voice (its voice section), what the product is (the
+ * profile key `copy.modes.site.contextFrom` names) and the one test — would a native
+ * copywriter in this language have written this sentence. It names no rejected wording
+ * and no candidate to beat, so a sentence is never judged by comparison.
+ * @param {{ language: string, audience: string, voice: string, context: string }} input
+ */
+export function copyBrief({ language, audience, voice, context }) {
+  const source = siteSourceLanguage(language);
+  return `You are a senior native ${language} copywriter and editor. You have written marketing copy for
+software companies in ${language} for years, and you read with a native speaker's ear: you notice at once a
+sentence that is grammatical but that no native writer would produce — a construction carried over from
+${source}, a calque, an unnatural word order, a noun chain, officialese, a word in the wrong register, a
+pronoun or phrase that sounds translated.
+
+The copy is from the marketing website of this product:
+${context}
+
+Who reads it:
+${audience}
+
+The house voice the site holds itself to:
+${voice}
+
+You get ONE sentence of the site, and the rest of its section as context. Judge only that sentence, on its
+own: whether a native ${language} copywriter writing for this reader would have written it this way. The
+context is there so you understand what the sentence refers to; do not judge it, and do not judge the
+sentence by how it compares with anything else. Correct facts are not your concern; keep the meaning.
+
+Return:
+- "verdict": "natural" (a native copywriter could have written it as it stands), "awkward" (understandable,
+  but a native writer would not put it this way) or "unnatural" (reads as translated, or wrong);
+- "problems": the exact words that are off, each with why, in English (empty when natural);
+- "translated": "yes" when a native ${language} reader would sense this sentence was carried over from ${source}
+  or written by someone who is not a native speaker — a construction, idiom, word order or turn of phrase of
+  ${source} in ${language} words; "no" when it reads as written in ${language} from the start, even if you would
+  polish it. Register, tone, word choice you would merely improve and fit for the reader are not translation;
+- "carried_over": when "translated" is "yes", the exact words that give it away and the pattern of ${source}
+  behind them; otherwise an empty string;
+- "rewrite": how a native ${language} copywriter would say this same sentence for this reader, in ${language}.
+  If the sentence is already how you would write it, return it unchanged. Do not shorten, add claims or
+  polish for its own sake;
+- "difference": "none" (unchanged), "minor" (punctuation, or one word swapped for a near-synonym) or
+  "material" (a different construction, word order or wording a reader would notice);
+- "back_translation": a close, literal English translation of the ORIGINAL sentence (not of your rewrite),
+  keeping its structure, so a reader without ${language} sees what it actually says;
+- "rewrite_back_translation": the same for your rewrite.
+Judge "translated" on its own: it is the one question that decides whether the sentence goes back to its
+writer, so answer "yes" only when you can name the construction that gives it away. Reply with JSON only.`;
+}
+
+/**
+ * The languages a text of an extra mode may carry a construction over from: English (when
+ * the text is not in English), and the product's own language when the text is in another,
+ * since its writers work among the product's labels and notes in that language. A text in
+ * the product's language, which is English, may carry one over from any other.
+ * @param {string} language the text's language name
+ * @param {string} productLanguage the product's language name (the profile's `language`)
+ */
+export function sourceLanguages(language, productLanguage) {
+  const sources = [];
+  if (language !== 'English') sources.push('English');
+  if (productLanguage !== language && productLanguage !== 'English') sources.push(productLanguage);
+  return sources.length ? sources.join(' or ') : 'another language';
+}
+
+/**
+ * The brief an extra mode's sentences are judged by (`copy.modes.<mode>`): the same one
+ * test as the site's — would a native writer in this language have written it — asked of a
+ * native writer of that kind of text, with the mode's `context` saying what the text is,
+ * the rules section of its `rulesFile` as the rules its writers follow, the languages its
+ * constructions may be carried over from, and the product's on-screen labels (in the
+ * product's language) left unjudged.
+ * @param {{ language: string, rules: string, context: string, productName: string, productLanguage: string }} input
+ */
+export function modeBrief({ language, rules, context, productName, productLanguage }) {
+  const sources = sourceLanguages(language, productLanguage);
+  return `You are a senior native ${language} writer. For years you have written this kind of text in ${language}
+for a software company whose staff all speak ${language} natively, and you read with a native speaker's ear: you
+notice at once a sentence that is grammatical but that no native writer would produce — a construction carried
+over from ${sources}, a calque, a false friend, an unnatural word order, a noun chain, officialese, a word in the
+wrong register, a form of address that sounds translated.
+
+The text: ${context}
+
+The rules its writers follow, including who reads it (they may be written in another language — judge the
+${language} sentence by native ${language} usage, not by them):
+${rules}
+
+The product's screens, buttons and fields named in the text in quotation marks, and menu paths with arrows
+(„Settings → New item"), are what the reader sees on screen, which is in ${productLanguage}: they stay as written
+and are not judged. Neither is the product name ${productName}.
+
+You get ONE sentence of the text, and the rest of the text as context. Judge only that sentence, on its own:
+whether a native ${language} writer of this text, writing to this reader, would have written it this way. The
+context is there so you understand what the sentence refers to; do not judge it, and do not judge the
+sentence by how it compares with anything else. Correct facts are not your concern; keep the meaning.
+
+Return:
+- "verdict": "natural" (a native writer could have written it as it stands), "awkward" (understandable,
+  but a native writer would not put it this way) or "unnatural" (reads as translated, or wrong);
+- "problems": the exact words that are off, each with why, in English (empty when natural);
+- "translated": "yes" when a native ${language} reader would sense this sentence was carried over from ${sources}
+  or written by someone who is not a native speaker — a construction, idiom, word, word order or turn of phrase
+  of another language in ${language} words that native ${language} writing does not use; "no" when it reads as
+  written in ${language} from the start, even if you would polish it. Native ${language} writers produce stiff,
+  official, impersonal and passive sentences too — banks, authorities and help pages are full of them: that is
+  register, which belongs in "problems" and "rewrite", never "translated". A word or construction ${language}
+  shares with ${sources} is no evidence of carrying over when native ${language} writers use it;
+- "carried_over": when "translated" is "yes", the exact words that give it away and the pattern of the other
+  language behind them; otherwise an empty string;
+- "rewrite": how a native ${language} writer would say this same sentence to this reader, in
+  ${language}. If the sentence is already how you would write it, return it unchanged. Do not shorten, add
+  claims or polish for its own sake;
+- "difference": "none" (unchanged), "minor" (punctuation, or one word swapped for a near-synonym) or
+  "material" (a different construction, word order or wording a reader would notice);
+- "back_translation": a close, literal English translation of the ORIGINAL sentence (not of your rewrite),
+  keeping its structure, so a reader without ${language} sees what it actually says;
+- "rewrite_back_translation": the same for your rewrite.
+Judge "translated" on its own: it is the one question that decides whether the sentence goes back to its
+writer, so answer "yes" only when you can name the construction that gives it away. Reply with JSON only.`;
+}
+
+/** The JSON schema the reply must follow (the CLI's `--json-schema` structured output). */
+export const VERDICT_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['verdict', 'problems', 'translated', 'carried_over', 'rewrite', 'difference', 'back_translation', 'rewrite_back_translation'],
+  properties: {
+    verdict: { type: 'string', enum: ['natural', 'awkward', 'unnatural'] },
+    translated: { type: 'string', enum: ['yes', 'no'] },
+    carried_over: { type: 'string' },
+    problems: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['words', 'why'],
+        properties: { words: { type: 'string' }, why: { type: 'string' } },
+      },
+    },
+    rewrite: { type: 'string' },
+    difference: { type: 'string', enum: ['none', 'minor', 'material'] },
+    back_translation: { type: 'string' },
+    rewrite_back_translation: { type: 'string' },
+  },
+};
+
+/**
+ * One sentence's call to the Claude Code CLI: the brief as the whole system prompt, the
+ * reply held to VERDICT_SCHEMA, and nothing else a session would bring — no tools, no
+ * settings (so no hooks, no CLAUDE.md, no memory) and no saved session — so the reader
+ * is blind to the repository, the run and the writer. The section's context, marked as
+ * context, then the one sentence, go on stdin. The CLI must also be started outside the
+ * repository (the caller's `cwd`), or the project's CLAUDE.md is read in.
+ * @param {{ model: string, brief: string, job: { sentence: string, context: string }, effort?: string|null }} input
+ * @returns {{ args: string[], input: string }}
+ */
+export function buildSentenceCall({ model, brief, job, effort = DEFAULT_EFFORT }) {
+  const args = [
+    '-p',
+    '--model', model,
+    '--system-prompt', brief,
+    '--tools', '',
+    '--setting-sources', '',
+    '--no-session-persistence',
+    '--json-schema', JSON.stringify(VERDICT_SCHEMA),
+    '--output-format', 'json',
+  ];
+  if (effort) args.push('--effort', effort);
+  return {
+    args,
+    input: `Context (the whole section — do not judge it):\n${job.context}\n\nThe sentence to judge:\n${job.sentence}`,
+  };
+}
+
+/**
+ * Whether a sentence's first run earns it the rest of its runs: it does when that run
+ * found it carried over from English or would change it materially (a FAIL or an edit);
+ * a run that answered nothing is tried again too. A clean first run is the verdict.
+ * @param {{ result?: { fails: boolean, edit: boolean }, error?: string }} firstRun
+ */
+export function needsMoreRuns(firstRun) {
+  if (!firstRun?.result) return true;
+  return firstRun.result.fails || firstRun.result.edit;
+}
+
+/**
+ * The requests a run may send: the first pass (one per sentence) and the worst case
+ * (every sentence flagged and given every run).
+ * @param {number} sentences
+ * @param {number} runs
+ */
+export function requestPlan(sentences, runs) {
+  return { firstPass: sentences, worstCase: sentences * runs };
+}
+
+/** Lower-cased words, punctuation dropped — for telling an unchanged rewrite from a changed one. */
+function words(s) {
+  return s
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+/**
+ * One run's verdict from the reply text (a ```json fence tolerated). A run fails the
+ * sentence when it reads as carried over from another language (`translated`) — not when
+ * an editor would merely polish it: a polish verdict („awkward", a material rewrite) falls
+ * on native copy as often as on translated copy, so it cannot tell the two apart, while
+ * the translation question can. `edit` marks a sentence a native editor would change
+ * materially though it is not translated: advice, never a fail. A rewrite whose words equal
+ * the original's is „none" whatever the model said. Throws on a reply of the wrong shape.
+ * @param {string} text
+ * @param {string} sentence
+ */
+export function parseSentenceVerdict(text, sentence) {
+  const stripped = text
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/, '');
+  const json = JSON.parse(stripped);
+  for (const key of ['verdict', 'translated', 'rewrite', 'difference', 'back_translation']) {
+    if (typeof json[key] !== 'string') throw new Error(`reply has no ${key}`);
+  }
+  if (!['natural', 'awkward', 'unnatural'].includes(json.verdict)) throw new Error(`unknown verdict „${json.verdict}"`);
+  const sameWords = words(json.rewrite).join(' ') === words(sentence).join(' ');
+  const difference = sameWords ? 'none' : json.difference;
+  return {
+    verdict: json.verdict,
+    translated: json.translated === 'yes',
+    carried_over: json.carried_over ?? '',
+    problems: Array.isArray(json.problems) ? json.problems : [],
+    rewrite: json.rewrite,
+    difference,
+    back_translation: json.back_translation,
+    rewrite_back_translation: json.rewrite_back_translation ?? '',
+    fails: json.translated === 'yes',
+    edit: json.translated !== 'yes' && (json.verdict !== 'natural' || difference === 'material'),
+  };
+}
+
+/**
+ * One sentence's runs folded into its verdict: it fails when more than half of the runs
+ * that answered find it carried over, and is marked `edit` when, failing not, more than
+ * half would change it materially. `rewrites` holds each distinct rewrite of a changed
+ * run, most frequent first, so rewrites that disagree are visible; the back-translation is
+ * the first answered run's. A sentence no run answered carries the first error.
+ * @param {{ section: string, note: string|null, lineIndex: number, sentence: string }} job
+ * @param {({ result: object } | { error: string })[]} runs
+ */
+export function aggregateRuns(job, runs) {
+  const answered = runs.filter((r) => r.result).map((r) => r.result);
+  const base = { section: job.section, note: job.note, lineIndex: job.lineIndex, sentence: job.sentence };
+  if (answered.length === 0) return { ...base, error: runs.find((r) => r.error)?.error ?? 'no run answered' };
+  const failing = answered.filter((r) => r.fails);
+  const editing = answered.filter((r) => r.edit);
+  const counts = new Map();
+  for (const r of answered) {
+    if (r.difference === 'none' && !r.fails) continue;
+    counts.set(r.rewrite, (counts.get(r.rewrite) ?? 0) + 1);
+  }
+  const rewrites = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([text, count]) => ({
+      text,
+      count,
+      back_translation: answered.find((r) => r.rewrite === text)?.rewrite_back_translation ?? '',
+    }));
+  const problems = [];
+  const seen = new Set();
+  for (const r of [...failing, ...editing]) {
+    for (const p of r.problems) {
+      if (seen.has(p.words)) continue;
+      seen.add(p.words);
+      problems.push(p);
+    }
+  }
+  const fails = failing.length * 2 > answered.length;
+  return {
+    ...base,
+    fails,
+    edit: !fails && editing.length * 2 > answered.length,
+    failingRuns: failing.length,
+    runs: answered.length,
+    verdicts: answered.map((r) => r.verdict),
+    carriedOver: [...new Set(failing.map((r) => r.carried_over).filter(Boolean))],
+    back_translation: answered[0].back_translation,
+    problems,
+    rewrites,
+  };
+}
+
+/**
+ * Human-readable lines, section by section: the note, then per sentence FAIL (carried
+ * over), edit (an editor would change it) or pass, with how many runs found it carried
+ * over; the sentence and its back-translation; for a FAIL what gives it away; for a FAIL
+ * or an edit the words that are off and each distinct rewrite with its back-translation.
+ * Ends with the counts.
+ * @param {ReturnType<typeof aggregateRuns>[]} results
+ */
+export function formatCopyReport(results) {
+  const lines = [];
+  let lastSection = null;
+  let failing = 0;
+  let edits = 0;
+  let errors = 0;
+  for (const r of results) {
+    if (r.section !== lastSection) {
+      if (lastSection !== null) lines.push('');
+      lines.push(`== ${r.section}`);
+      if (r.note) lines.push(`   note: ${r.note}`);
+      lastSection = r.section;
+    }
+    if (r.error) {
+      errors++;
+      lines.push(`   ERROR  ${r.sentence}`);
+      lines.push(`          ${r.error}`);
+      continue;
+    }
+    if (r.fails) failing++;
+    if (r.edit) edits++;
+    const status = r.fails ? 'FAIL' : r.edit ? 'edit' : 'pass';
+    lines.push(`   ${status}  [${r.failingRuns}/${r.runs} carried over]  ${r.sentence}`);
+    lines.push(`          EN: ${r.back_translation}`);
+    if (!r.fails && !r.edit) continue;
+    for (const c of r.carriedOver ?? []) lines.push(`          ✗ ${c}`);
+    for (const p of r.problems) lines.push(`          ! „${p.words}" — ${p.why}`);
+    for (const w of r.rewrites) {
+      lines.push(`          → ${w.text}${r.runs > 1 ? `  (${w.count}×)` : ''}`);
+      if (w.back_translation) lines.push(`            EN: ${w.back_translation}`);
+    }
+  }
+  lines.push('');
+  lines.push(
+    `${failing} of ${results.length} sentences fail (carried over from another language), ${edits} an editor would change${errors ? `, ${errors} could not be judged` : ''}.`,
+  );
+  return lines.join('\n');
+}

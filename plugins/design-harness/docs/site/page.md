@@ -1,0 +1,631 @@
+# The site procedure — the page route
+
+Read by a site run after `docs/engine/steps.md` and `docs/site/core.md`, when the
+routing table of the skill that routes the run sends it here
+(`skills/site-improve/SKILL.md` → „The routing table"): once the look is settled, a
+**page rework** — a page whose own line reads exploring, with no note or a note about
+the page as a whole, and a page of either line whose note asks for a new composition in
+so many words or whose content the owner's structure pick changes; while the look is
+exploring, a run whose note asks to **build on the current candidate** (to carry it to a
+page, or to rework or improve a page within it), which starts at stage C in the
+candidate's language. A run that explores the look itself (`/design-harness:site-look`)
+reads it too, before `docs/site/look.md`: the arguments, the hooks, stage C, the build
+and the report of a rework are this file's, and that file adds the language. A
+whole-site run whose structure pass runs (`docs/site/whole-site.md` → „The structure
+pass": every whole-site run whose note is neither about the look alone nor a change
+inside one part of the site) also reads it from step 0, beside the route its homepage's
+line gives, since its structure stop may make the homepage a page rework, and follows it
+for the homepage from the structure stop where the pick changes what the homepage
+carries (`skills/site-improve/SKILL.md` → „The files a run reads"). It adds to the steps
+and sections of those two files under the same numbers and names, and replaces no
+sentence of either.
+
+## Two modes
+
+What each mode lets a run do: the skill's „Two modes" (`skills/site-improve/SKILL.md`;
+for the look's exploring mode, `skills/site-look/SKILL.md`). This file adds:
+
+- **A frame a picked composition changes** — the header, the close, the footer, the
+  heads — is built on every page, settled ones included, since the sheet showed it on
+  another page's head and the homepage's hero (3 → „C"); a settled page's body stays as
+  it is. A page rework of a page other than the homepage after that keeps the built
+  frame unless its note asks for another (the homepage's compositions each arrange the
+  header afresh, 3 → „C"), and reads the craft bar's nearest pages of the same kind (a
+  product page, a pricing page, an about page; 2b, item 7).
+- **A settled page made a page rework** (the skill's „Two modes" → „A page's own
+  mode"). The run writes the line back to `composition: exploring`, with the owner's
+  words, at step 5 together with the build of the picked composition, or of the picked
+  structure for a page it changes; where the owner keeps today's page, the line stays
+  settled with its date.
+
+## Where a site run stops
+
+- **The arguments, as text** (3 → „A. The argument, as text"), asked with the diagnosis
+  and before any direction or composition is drawn — an exploring run that renders
+  directions (`docs/site/look.md`), a run that builds on the candidate and was asked for
+  new content (3 → „B, on a run that builds on the candidate"), and a page rework in the
+  settled look. One call, one question, „Which argument?": „Keep today's argument" first
+  and marked „(Recommended)", then the arguments by their angle, the strongest first —
+  save where the argument agent names real evidence that an argument sells better than
+  today's (3 → „Several arguments on a rework"): that one then comes first and carries
+  the mark, the evidence in its description, and „Keep today's argument" follows it. The
+  tool holds four options: where four arguments were written beside „Keep today's
+  argument", the question's text names the lowest-ranked as the one to ask for under
+  „Other". A combined or changed argument is taken as the pick and asked no more (3 →
+  „What the owner's words change"); a new round, all turned down under „Other", is
+  written and asked the same way, the stop asked at most three times in all, a third
+  „Other" answer written as the owner words it and taken. After a structure pick that
+  changed what the homepage carries, „Keep today's argument" keeps today's belief, lead
+  benefit and lines, and the argument agent fits its proofs to what the pick gives the
+  homepage, the question's text saying so. **On a page that makes no argument today** —
+  a placeholder (`IDENTITY.md` → „Built so far" names nothing built on it, as a new
+  site's scaffold), or a page the run adds — „Keep today's argument" is not offered: the
+  options are the arguments, the one the run ranks first marked „(Recommended)" — by
+  real evidence where there is any (3 → „Several arguments on a rework"), else by the
+  product facts' ranking for the page, or, where that is open, by the benefits' order —
+  and the question's text says the page makes no argument today.
+- **The compositions** (3 → „C"), in a page rework in the settled look, before any
+  composition is drawn in code. One call, one question, „Which composition?": one option
+  per dealt composition, named by its structure in a few words, the one the run reads as
+  strongest first and marked „(Recommended)", then „Keep today's page — build nothing",
+  whose description says that no composition is built, which changed lines still go
+  into today's layout (`docs/site/core.md` → 3 → „The copy-fit pass": today's
+  argument's, or none after a structure pick that changed what the homepage carries),
+  and that A's page-local fixes are reported open (`docs/site/core.md` → „Where a site
+  run stops" → „The first screens");
+  where a picture on the page is marked to redraw, the question's text says that a kept
+  page still has it redrawn and asked next (`docs/site/core.md` → 3 → „Assessment A").
+  Under „Other", the question's text says, the owner combines two, names a change, or
+  asks for a new hand — plain, safer or bolder — which re-runs the roll (3 → „C" → „The
+  comps"); a changed or combined card comes back as its comps, a new hand as three
+  cards, and is asked the same way. The stop is asked at most three times: a third
+  „Other" answer is comped and drawn as the owner words it (3 → „C"). The picked
+  composition is then drawn and asked at the first screens (below).
+- **The first screens** (the question: `docs/site/core.md` → „Where a site run stops" →
+  „The first screens"). In a page rework, „Keep today's page" comes first and carries the
+  mark „(Recommended)" where the sheet's recommendation is today's page (3 → „C" → „The
+  sheet, and the recommendation"), and „Build it" carries it otherwise. Where a
+  structure pick changed what the homepage carries, the question's text at this stop and
+  at „The compositions" says what „Keep today's page" then keeps, as the skill's „Two
+  modes" → „The owner's structure pick" states it.
+
+The settle question at landing, after a run that built a new candidate or ran a page
+rework on a page whose own mode is exploring at the run's end: `skills/site-settle/SKILL.md` (the
+project's `hooks.settle` command in its place where that is set).
+
+## Build paths
+
+A site rework's comp round is — the language pairs while the look is exploring
+(`docs/site/look.md` → 3 → „B. The language"), the roll's comps of a page rework once the
+look is settled, then, after the owner's pick, the picked composition's section comps (3
+→ „C") — and the comps are the target the drawn first screens are checked against before
+the owner picks them, as Impeccable's comp contract checks a build. Without image
+generation (`docs/site/core.md` → „Build paths" → „Without image generation"), the
+language pairs and the roll's comps are HTML sketches of the same screens, the picked
+composition's section comps are skipped and the builder draws from the card. A run that
+builds on the candidate has no comp round: the candidate's built pages and its
+stylesheet as built are what its first screens are drawn in and checked against (3 →
+„C").
+
+## 2b — The site inventory
+
+7. **The craft bar's sections, listed** (`docs/site/core.md` → 2b, item 7). On a
+   rework of a page other than the homepage — a page rework, or a direction run on that
+   page (`docs/site/look.md` → „Two modes") — each site's nearest page of that kind (a
+   product page, a pricing page, an about page) is taken and listed the same way
+   (`design-harness craft-bar snapshot` with `--need page:<kind>` — `page:product`,
+   `page:pricing` or `page:about` — its slices and sections.md in the site's snapshot
+   folder under `pages/<kind>/`), where the site has one — where it has none, a none.md
+   there says so.
+
+## 3 — Diagnose
+
+- **Assessment A.** While exploring, and in a page rework once settled, a run that goes
+  on to C redraws every section anyway, and the verdicts stay out of the directions' and
+  the compositions' prompts (`docs/site/look.md` → 3a, 3 → „C"). In a page rework once
+  the look is settled — and, on a whole-site run in the settled look whose structure
+  pass runs, on the homepage whatever its own mode, since its structure stop may make it
+  one — Assessment
+  A also says of today's page, with the logo covered,
+  whether it reads as an established company and how it stands beside the craft bar,
+  naming what makes it less finished, for the composition sheet; and it reviews the
+  drawn composition at C (3 → „C" → „The drawn composition's review").
+- **The page's sections, read as a sequence** — what follows from the page-level
+  finding:
+  - **Once the look is settled**, a page rework (the skill's „Two modes") draws every
+    section anyway, from a blank start: A's list is printed in step 4 beside the craft
+    bar's lists, and on the compositions' sheet beside each composition's own, and stays
+    out of the compositions' cards (3 → „C").
+- **Hooks — what moves this audience, before any argument.** On every run that writes
+  several arguments (below, „Several arguments on a rework"), a hooks agent starts with
+  Assessment A and the argument agent, seeing neither's output, the page or its
+  captures. Prompt: the voice digest (`audience.voiceFile`, as committed in the run's own
+  tree — what the audience said, on calls, in demos or interviews as the digest records
+  them, counted, its export day in its stamp; absent until the voice command has run,
+  `hooks.voiceRefresh` or `/design-harness:site-voice` where that is null), the product
+  facts (`product.factsFile`: what the visitor has today and believes, the benefits with
+  their ranking, what the product never does, and how strongly a page may sell and what
+  it may not promise where the file says), `PRODUCT.md` → Users, and the persona cards
+  of the page's market (`audience.personasFile`; the market is `market`, the one the
+  page's language serves). It writes ten to fifteen
+  hooks that differ from one another, each numbered and:
+  - the promise, one sentence in the site's language (`language`), as the site's
+    visitor (`PRODUCT.md` → Users) would want to hear it;
+  - the benefit it rests on, by its number in the product facts, and nothing they
+    forbid;
+  - the belief or objection it answers, with its evidence: a theme of the digest with
+    its count, or a belief the product facts name (their „What the visitor has today,
+    and what they believe");
+  - the cards it is for.
+
+  Where the digest is missing (`audience.voiceFile` unset or absent), or the export day
+  in its stamp is more than `audience.voiceMaxAgeMonths` months back, the hooks are
+  written with the product facts as their only evidence — a belief they name — the
+  persona cards still naming who each is for, and step 4 says so (4, below). The
+  orchestrator resumes the argument agent with the hooks (below).
+- **Several arguments on a rework** (the skill's „Two modes"). On a rework that renders
+  directions, on a page rework in the settled look, and on a run that builds on the
+  candidate and was asked for new content (3 → „B, on a run that builds on the
+  candidate"), the argument agent (`docs/site/core.md` → 3 → „Argument and copy") also
+  writes three or four arguments that differ from one another and from today's page:
+  each leaves a different belief and leads with a different benefit, chooses and orders
+  its own proofs and their carriers, and has its own notes, from which the writer writes
+  its headline (three ranked candidates, `docs/site/core.md` → 3 → „The writer"), hero
+  lead and section headings and leads, each through the copy path (`docs/site/core.md`
+  → 3 → „The copy path"). They are written from the hooks (above, „Hooks"): the agent's
+  first prompt leaves them out, and it is resumed with the hooks once its first return is
+  in and any check of the writer's lines it is running has returned, so one agent takes
+  one message at a time and the hooks stage holds the page's own copy path back in
+  nothing. On a whole-site run whose structure pass ran, that resume also carries the
+  structure the owner picked (`docs/site/whole-site.md` → „Where a site run stops" →
+  „The site's structure"): which proofs the homepage carries whole and which have a page
+  of their own to send the visitor to. Each argument leads with one hook, named, and
+  answers in its proofs the objection that hook's evidence names. Each also starts from
+  the audience (`PRODUCT.md` → Users, and what the product facts say the visitor has
+  today and believes) and from everything the product facts say the product does, never
+  from the current page's copy, and is named by its angle in a few words — for example
+  „set up in an afternoon", „no more chasing approvals", „every change on the record",
+  „live before the quarter ends"; examples, not a list to pick from.
+  - **The one test of an argument is how well it sells the product (`product.name`) to
+    this audience.** The product facts' ranking for the page — the homepage's order, or
+    its area's lead benefit — is one candidate among them; an argument that leads with
+    something else says so in one line.
+  - **Today's argument is the recommendation unless real evidence says another sells
+    better.** Real evidence is what real visitors and customers did or said — a count
+    from the voice digest — or a figure the owner gives (a free tool's runs, sign-ups);
+    how a model reading as a visitor answers a sentence is not evidence. With no voice
+    digest, or one past `audience.voiceMaxAgeMonths`, real evidence is the figures the
+    owner gives, or none, and then today's
+    argument is the recommendation. The agent ranks its arguments by that evidence and
+    says, in one line for the strongest, whether it clears today's argument and on which
+    count; where none does, „Keep today's argument" is the recommendation („Where a site
+    run stops" → „The arguments, as text"; on a page that makes no argument today, that
+    stop says which is).
+  - **Honesty binds every argument as it binds the page:** claims only from the product
+    facts, a guarantee only in its own words, no invented testimonial, count or number,
+    no promise the product facts or `PRODUCT.md` rule out, and no threat.
+- **What the owner's words change.** An argument the owner combines or changes at the
+  argument stop gets its new lines through the copy path before the language sheet or
+  the compositions are drawn; a runner-up swapped in afterwards is read once more beside
+  its lead.
+- **Synthesis.** On a rework in either look mode the owner picks the argument as text,
+  before anything is drawn (3 → „A. The argument, as text") — save a run that builds on
+  the candidate, which starts at C with today's argument and asks it only where its note
+  asks for new content (3 → „B, on a run that builds on the candidate"); where it does
+  not ask, a finding against today's argument goes to the report's queue as a run that
+  builds on the candidate whose note asks for that content.
+- **A rework** may restructure the whole page. **The world is the site's one identity**
+  (`PRODUCT.md` → Brand Commitments): the palette, type, shape and depth and the
+  treatment of every picture of the app, recorded with its mode (the skill's „Two
+  modes") in `IDENTITY.md`. While the look is exploring, each direction brings its own
+  design language (`docs/site/look.md` → 3a), judged on the hero and one feature section
+  at full size before any page is drawn; once settled, the run works inside the fixed
+  core and a page rework deals the page three compositions and draws the one the owner
+  picks (C). **While the look is exploring there is no `concept-seed` roll:** at
+  direction scope a roll deals worlds from Impeccable's catalogue, and here the
+  directions (`docs/site/look.md` → 3 → „B. The language") are the exploration, written
+  from the diagnosis, the argument and the craft bar. Once it is settled, a page rework's
+  compositions are dealt by the roll at surface scope, where the world is settled and the
+  roll deals structures (C). What `DESIGN.md` records beyond the identity — its
+  compositions, modules and components — is the site as built today: a direction is
+  written from its own idea, owes that record nothing, and lists nothing it replaces; a
+  composition (C) likewise.
+
+  **Three stages.** A rework settles, in order, the structure, the argument, the
+  language and the page, each before the next is drawn. The structure comes first only
+  on a whole-site run whose structure pass runs: the site's structure is picked from
+  that pass (`docs/site/whole-site.md` → „The structure pass"), so the homepage is argued
+  and drawn for the pages the site will have. **While the look is exploring, a rework
+  then runs in three stages: the argument, the language, the page.** The argument is
+  picked as text first, since it decides what the pictures are of (A; a run that builds
+  on the candidate: B, below); the language is
+  then settled on two screens in that argument, before a page exists — three directions
+  rendered in the picked argument on the hero and one feature section, written without a
+  roll and read against the calibration gallery, until the owner keeps one, which is
+  then built in code (B, `docs/site/look.md` → 3 → „B. The language"); then the page's
+  first screens in the picked argument and language, one per section, and the page is
+  built from the picked screens (C). **Once the look is settled, a page rework runs in
+  two: the argument, then the page** — A as below, no B (the fixed core is the
+  language), and C dealt as three compositions, shown as comps, the picked one drawn and
+  its first screens picked. What a whole-site rework draws at each stage:
+  `docs/site/whole-site.md` → 3.
+
+  **A. The argument, as text.** The argument agent's three or four arguments (above)
+  reach the owner as text with the diagnosis (step 4), before any direction or
+  composition is drawn: for each, its angle, the hook it leads with, the belief it
+  leaves, its ranked headline candidates, the hero lead, and the section headings and
+  leads in order with each proof's carrier. No argument is rendered. The owner picks
+  one, combines two, or keeps today's page's. What is drawn next waits for this answer:
+  the argument sets the headline's length, which proof leads and what the hero's picture
+  shows, so a direction or a composition drawn round another argument is judged on
+  content that will not ship.
+
+  **B, on a run that builds on the candidate.** While the look is exploring, every
+  rework renders new directions at B (`docs/site/look.md` → 3 → „B. The language"),
+  whatever candidate `IDENTITY.md` records; that candidate is one point of comparison.
+  Only when the owner's note asks to build on the current candidate (to carry it to
+  another page, or to rework or improve a page within it) are its language and its
+  prototype — the site as built in it — this stage's output; that run starts at C with
+  today's argument, and where the note asks for new content (words, sections or proofs
+  the page does not carry today — a new section, a claim to add, the page's content
+  rewritten — and not a rework of the page's layout or body alone, such as „keep the
+  current look and rework this page's body"), A runs before C.
+
+  **C. The page's first screens, in the picked language and argument.** Once both are
+  picked, the page's mock (`docs/site/core.md` → 3 → „C") is extended from the
+  language's coded pair — the picked direction's (`docs/site/look.md` → 3 → „B. The
+  language"), or, on a run that builds on the candidate, the candidate's own stylesheet
+  as built — whose CSS is the language. **Every section is built in the one language** —
+  its type, palette, shape and depth — and a section may bring a module of its own kind
+  (a number, a quote, a timeline, an accordion) drawn in that language.
+
+  **In a page rework once the look is settled, C deals three compositions of the whole
+  page with Impeccable's roll, shows them as comps, and draws the one the owner picks.**
+  The directions agent (the agent table) starts once the owner has picked the argument (a
+  combined or changed one once its lines have passed the copy path) and runs
+  `design-harness impeccable concept-seed --scope surface --mode persuade` from the
+  site's root (`surfaces.<s>.root`), following what it prints and new-work's surface
+  round (`skills/impeccable/reference/new-work.md`) up to the choice, which is the
+  owner's at „The compositions" („Where a site run stops") rather than on a
+  `serve-question` page. It orders its own grounded candidates for the page by resonance
+  — structures that tell the picked argument, each a grouping of the proofs into
+  sections, what carries each section, the rhythm of grounds down the page and how the
+  app is staged — and the dice deal three of them. It fuses each challenger the roll
+  deals and weighs it against the dealt three on audience identification and product
+  clarity; a challenger lends a form and its discipline, not its clothes, so its palette
+  and materials are carried into the fixed core or into new treatments the card names
+  (`docs/site/core.md` → 3 → „The identity's open layer"), and a declined one still
+  raises the dealt structure it beats in one discipline, named on that card. The agent
+  returns the seed reference with the cards; a set without one was written by hand and
+  is redone. A dealt structure whose sections share their carriers and order with
+  today's page, or with another dealt one, is replaced by the next of the agent's own
+  ranked candidates, named so on the sheet. A project's overrides of Impeccable's
+  passages (`docs/site/core.md` → 3 → „Impeccable's passages a project overrides") hold
+  for what the roll deals and prints too.
+
+  **The argument and the structure split the page.** The argument fixes the belief, the
+  proofs and their ranking, and the lines; where today's argument is kept, the card
+  takes its proofs, their ranking and its lines — two of its proofs that share one
+  carrier merged as „One proof per thing shown" says (`docs/site/core.md` → 3 →
+  „Argument and copy") — and leaves today's sections, their order and their carriers
+  behind. The dealt structure sets the rest: how the proofs are grouped into sections and
+  in what order, what carries each, its density, how its grounds alternate down the
+  page, how large its product stands and how it is staged, and how its header, its heads
+  and its close are arranged. A section the grouping creates or merges, whose heading or
+  lead the argument does not hold, goes through the copy path (the argument agent's
+  note, the writer, the checks) before its screen is drawn. **The craft bar lends
+  ambition, not a skeleton:** the card reads from its captures (`docs/site/core.md` → 3 →
+  „Before the directions or the compositions") what each site leads with, how strong its
+  colour is, its materials, how its product stands and how finished its pictures are,
+  and takes no site's section list as its own.
+
+  **What carries each section's finish is on the card.** A section looks finished
+  because of how it is staged far more than because of its order. For each section the
+  card names its ground (a photograph, an art picture, a texture, a light field, a
+  colour field), how its product or graphic stands on that ground (framed, tilted,
+  overlapping, at what size against it) and how much each picture holds — in the fixed
+  core, or as a new treatment with its one job. An arrangement drawn without what
+  carries its finish reads unfinished — three numbers on a grainy art picture drawn as
+  one number on a bare gradient, product windows framed in a photograph drawn as cards
+  centred alike on a plain panel — and pictures in different sections standing alike on
+  alike grounds read as one repeated module, whatever their content.
+
+  **The header is on the card too.** It is the one frame every page shares and the first
+  thing on every screen, so each card of a homepage rework arranges it from its own idea
+  of the page as it stages a section: what the bar is (its surface on the canvas and how
+  it meets the hero, a ground of its own being a new treatment with its one job), which
+  doors it holds and where — the main door among them, the way into the product
+  (`PRODUCT.md` → Positioning) — and how it changes once the page scrolls. A card that
+  arrives at today's header names it as it names any of today's stagings (below, „Each
+  starts blank"), with what its composition gains by it. A rework of another page takes
+  its header as „Two modes" (above) says, and its card names it so.
+
+  **Each starts blank.** Its card carries the argument's proofs, ranking and lines with
+  their notes, the owner's note where it is about the page as a whole, on a whole-site
+  run the picked structure (what the homepage carries, the navigation's items), the
+  fixed core (`IDENTITY.md` → „Fixed and open"), the dealt structure with what carries
+  each section's finish, the pictures' briefs, and `PRODUCT.md` → „What binds every
+  design direction" copied whole. The homepage's header comment, `DESIGN.md`'s
+  compositions, `IDENTITY.md`'s „Built so far" and its open layer's examples stay out of
+  it, and the
+  gallery's pictures of today's look stay out of the card and of the readers' set
+  (`docs/site/core.md` → 3 → „Judged against the calibration gallery, not counted"), so a
+  composition is placed by the page it is rather than by its distance from today's. A
+  composition may still arrive at one of today's stagings or pictures on its own idea,
+  naming each on its card.
+
+  **The comps.** Each card is shown as two comps — its hero and the body section the
+  card names as its signature — each one screen at the judging viewport at full
+  fidelity, made with `design-harness impeccable generate-image --size 1536x864
+  --quality high` into the scratchpad under `skills/impeccable/reference/visualize.md`'s
+  comp discipline and the COMPS rules the roll printed for this mode, the three cards'
+  comps together. Each prompt carries what the product is in one paragraph
+  (`product.oneParagraph`), the two screens' copy from the picked argument, the card's
+  structure and finish for those sections and, on the hero, its header, each picture of
+  the app described from its brief as a language pair carries it (below, „A picture of
+  the app on a language pair and on a first screen"), and the fixed core's values — its
+  faces, the canvas, its action colour — with a screenshot of a page other than the one
+  under rework (another page's head) as `--ref`, the prompt saying the reference gives
+  the faces, the colours and the finish of the photographs and the type, and leaves the
+  arrangement and each piece's surface to the card's briefs; for a hero whose card
+  arranges the header, the reference is captured with today's header hidden
+  (`design-harness mock-shots --css` on its root element), so the comp draws the card's
+  bar and not today's. At most two renders per comp; a comp that shrinks the app to a
+  small floating card is rendered again within them. Lettering in a comp is not read as
+  copy (image models garble lettering). **One sheet:** the three cards side by side, each
+  its two comps, its section list beside the craft bar's lists and today's page's
+  (`docs/site/core.md` → 3 → „The page's sections, read as a sequence"), the run's read
+  of each in a line and the one it reads as strongest with its reason; no label carries
+  the roll's own metadata. The owner picks one, combines two, names a change or asks for
+  a new hand („Where a site run stops" → „The compositions"): a change or a combination
+  is redrawn as its card's comps; a new hand re-runs `concept-seed` with `--from <the
+  seed key> --reroll <n>` (counting up from 1) and, where the owner asked for one,
+  `--register safer` or `--register bolder`, and is drawn as three new cards.
+
+  **The picked composition's other sections are comped before any is drawn.** Once the
+  owner has picked a composition at „The compositions" — or a third „Other" answer has
+  set one, its card then comped as worded, hero and signature with the rest — the
+  directions agent comps every section of the composition that its two comps do not
+  show, the same way: one screen at the judging viewport each, `design-harness
+  impeccable generate-image --size 1536x864 --quality high`, the same page head as
+  `--ref` with the same sentence on what it gives, the prompt carrying what the product
+  is, the section's lines, the card's structure and finish for that section („What
+  carries each section's finish is on the card", above), each picture of the app
+  described from its brief, and the fixed core's values and the roll's COMPS rules as
+  the first two comps carry them. Before any is rendered, every section of the
+  composition whose heading or lead the argument does not hold, an uncomped one
+  included, goes through the copy path once, together (above); the builder's return
+  (below) is then only for a section the lines left out by mistake. A staging written on
+  a card and drawn from words alone comes out flat — a large number alone at one end of
+  an empty gradient — so every section the builder draws has a picture of its finish to
+  reach for. A section goes uncomped only where its finish is its type alone: its card
+  names its carrier as type alone and gives it no ground, panel or picture of its own
+  (the questions' accordion, the footer); a number, a quote or a staging on a ground is
+  comped. Such a section is drawn in the comps' finish and named so beside its screen on
+  the sheet, since an image model garbles lettering and a comp of words shows nothing
+  the fixed core does not. The `--ref` stays the page head, not the hero's comp: a
+  reference image anchors its own layout, and every section would come back arranged as
+  the hero. At most two renders per comp, a comp that shrinks the app to a small
+  floating card rendered again within them. The section comps are rendered together, and
+  the owner is not asked about them: they are the builder's targets and reach the owner
+  on the sheet, each beside the screen drawn to it. In a page rework, a screen the owner
+  names to redo at the first screens, in a section that is comped, is comped afresh for
+  each of its two alternatives — the two differing in composition, each comp's prompt
+  carrying the owner's words — at most two renders each, each comp beside its screen on
+  the redo question, so a screen redone because its comp missed is not drawn to that
+  comp again.
+
+  **The picked composition is drawn.** One builder draws it as C draws a page — one
+  screen at the judging viewport per section in its own order, its real copy in the
+  site's language and its pictures from their briefs, the whole page also at the phone
+  width — in a scratchpad mock whose CSS is the site's own design tokens, without
+  today's component layer, with the card's new treatments written in the mock. Its comps
+  are its target: each comped section is drawn to match its comp, and a section left
+  uncomped in the comps' finish. A builder that meets a section without lines returns it
+  to the orchestrator for the copy path and resumes on the lines (a fresh builder past
+  ~250k `subagent_tokens`, handed the card, the comps and what was drawn). A composition
+  that changes the header, the heads or the close also draws one other page's head in it
+  at the judging width and, on a run outside the homepage, the homepage's hero. Every
+  check and reader of C runs on it.
+
+  **One round, for defects and for the comps.** Once drawn, the page is read once: the
+  picture reader on each piece, the headline reader on the hero, the section reader on
+  each screen, the copy checks on the words inside its pieces (for a generated picture,
+  already before its render), the measured checks (every ground at 1.3 : 1 against its
+  parent, small text at 4.5 : 1, nothing inside a piece under 14 px but the lettering
+  inside a generated picture, whose legibility the picture reader judges, each capture's
+  scale, no horizontal scroll at the phone width, the sections countable on the
+  thumbnail), and the directions agent beside the comps, naming for each comped section
+  what its comp dared that the drawn screen did not (Impeccable's comp contract). The
+  builder answers all of it in one redraw; what a reader still names after it reaches
+  the sheet marked with its words. Then the craft-bar readings put its pieces and
+  graphics beside the craft bar's and the anchors (`docs/site/core.md` → 3 → „Beside the
+  craft bar") and the gallery reader places the page (`docs/site/core.md` → 3 → „Judged
+  against the calibration gallery, not counted"); both are printed on the sheet beside
+  its screens and send nothing back.
+
+  **The drawn composition's review.** The readers above each answer one narrow question,
+  and a page can pass all of them and still look unfinished: a section the section
+  reader passes — a large number alone at one end of an empty field — can be marked
+  recompose by Assessment A under the same test word for word, from the whole page with
+  the craft bar beside it. So once the round is done, Assessment A reviews the drawn
+  composition as it reviews today's page at the diagnosis (`docs/site/core.md` → 3 →
+  „Assessment A"). Its inputs differ: in place of `DESIGN.md`, the site inventory and
+  today's captures it reads the fixed core (`IDENTITY.md` → „Fixed and open", and the
+  look's parts — its palette, type, shape and depth — as far as they are fixed; „Built so
+  far" and the open layer's examples stay out of it as they stay out of the card), the
+  craft bar's slices and cut-out pictures, the composition's comps, and the
+  composition's own captures, which the capture agent makes — its first screens and
+  whole page at the judging and the phone width, each section and each picture cropped
+  alone, its header alone at the top and after the first scroll as `docs/site/core.md` →
+  2b, item 6 captures today's, the other page's head it draws — with its words in
+  rendered order taken from the mock's text with the markup and its comments stripped,
+  so no note of the card's or the builder's reaches it. It walks no interactive part and
+  proposes no change across pages. It is told that the argument is the owner's pick:
+  what it would change in the argument (its belief, its lead, which proof leads) it
+  lists apart, printed on the sheet, marking nothing. Beside the critique's
+  deliverables, its section verdicts and its header verdict it says, with the logo
+  covered, whether the page reads as an established company, and whether, held beside
+  the craft bar, it looks as finished as those sites, naming exactly what makes it less
+  so (the ground, the object, the type, the spacing, the amount of text, how the pieces
+  are staged). Its review is printed on the sheet beside the screens. A P0 issue goes
+  back to the builder once and is read again by Assessment A; everything else is the
+  owner's to weigh at the first-screens stop, where a screen to redo is named under
+  „Other".
+
+  **The sheet, and the recommendation.** The sheet sets the drawn composition as its
+  whole page shrunk to a thumbnail above its screens (and those other frames), each
+  section's screen beside the comp it was drawn to (an uncomped section named so; a
+  frame drawn as the second frame has none), and beside today's page as its thumbnail
+  and screens alone, with each one's height at the judging width and three section lists
+  side by side: the composition's, the craft bar's and today's page's. Each carries its
+  design review in the same few lines — the established-company line, the craft-bar
+  line, the „recompose" verdicts and the P0 and P1 issues still standing — today's page
+  from the diagnosis (3 → „Assessment A"), the composition from its own review, so both
+  were judged by the same reviewer on the same questions. Before it names a
+  recommendation, the orchestrator opens every first screen of the composition and of
+  today's page at the judging width itself, four to a response (`docs/site/core.md` →
+  „What the site adds to the shared steps" → „Who does what").
+  - **A blind understanding reading decides.** The capture agent captures both whole
+    pages at the judging width — the composition's last draw and today's page — and
+    builds the readings with `design-harness page-set`: each page cut into screen-height
+    slices, one folder per reading in that reading's own order of the two under neutral
+    names, the key outside the folders, four readings. The orchestrator runs them through
+    `design-harness blind-read --question understand`: each reader, the site's visitor
+    as the understanding reader's paragraph of `audience.readerFile` (its `##
+    understand`) describes them, says page by page what the product does for them, where
+    they got lost and which pictures they could not read, and ranks the pages by how
+    quickly and surely they understood it. A reading that fails, or ends on no ranking
+    line naming both pages, is taken once more; one still without a ranking is left out
+    and the sheet names it. The recommendation is the page with the lower mean place
+    across the readings that answered; on a tie, the one with fewer layout marks (below),
+    then the one whose first screens the orchestrator, having opened them, reads more as
+    an established company at a glance. A page with a P0 layout mark standing is not the
+    recommendation. Today's page is read under a neutral name like the other —
+    candidates are ranked by that outcome, not by closeness to the current site
+    (`PRODUCT.md` → Product Purpose). A note that asks for a new composition, or names a
+    fault today's page holds, outranks the reading as the shared step 0 says: today's
+    page is then not the recommendation, and the sheet prints where it ranked. After a
+    structure pick that changed what the homepage carries, today's page is read beside
+    the composition but is not the recommendation either, since keeping it undoes the
+    pick (the skill's „Two modes" → „The owner's structure pick"); where it ranks first
+    the sheet says so. Where no reading answered, the layout marks and the
+    orchestrator's reading of the first screens decide, and the sheet says the readings
+    failed.
+  - **Layout marks are printed, break a tie, and a P0 rules a candidate out** (above),
+    the same for both, today's page from the diagnosis (3 → „Assessment A"), the
+    composition from its design review: a section marked „recompose", a header marked
+    „rework", or a P0 or P1 issue about how the page looks or reads — its staging,
+    grounds, density, repetition, a section whose blocks do not read together (not one
+    failing only for a proof its heading does not say) — rather than about its argument
+    or about content the site does not yet have, such as a quote. A page-level finding
+    counts once; a „recompose" given only for a section's words is a copy finding
+    (`docs/site/core.md` → 3 → „Assessment A") and counts as none. Only marks on the page
+    under rework count: one on another page's head, drawn as the composition's second
+    frame, is printed beside that head and goes with the frame to the build or the
+    queue.
+  - **A picture's place beside the craft bar is not a layout mark.** A piece the
+    craft-bar readings place below their median, or another reader still names, is
+    printed beside its screen with the readers' words and leaves the composition open to
+    the recommendation; built as the owner picked it, it is reported as an open finding,
+    not a miss (step 6), and goes to the report's queue as a run whose note names it,
+    where a picture agent redraws it if the owner starts that run.
+
+  The sheet prints, for each page, its places in the understanding readings with every
+  reader's words on where they got lost, its standing layout marks, its pictures' places
+  apart, and the other readers' marks and the review's other findings beside their
+  screens, and names what held back the page it does not recommend. The gallery reader
+  places a page by how much it carries, what kind of company it reads as and whether it
+  reads as a finished site or a wireframe, from the whole page at a glance; how finished
+  each piece looks is the craft-bar readings', and where the two disagree the sheet
+  prints both. The owner builds the page, names screens to redo or keeps today's page
+  (`docs/site/core.md` → „Where a site run stops" → „The first screens"); the picked
+  composition's screens are the build's targets, and a frame it changes — the header, a
+  head, the close, the footer — is built on every page in the same session („Two
+  modes", above).
+
+- **The identity's open layer** (`docs/site/core.md` → 3 → „The identity's open layer").
+  A candidate the owner has built is recorded as `docs/site/look.md` → 3a → „Recorded
+  when the owner has a candidate built" says.
+- **Pages may cut.** Its argument ranks the proofs; the page carries the belief and the
+  leading proofs, and which of the rest get a section of their own, shrink to a line
+  inside another, or move to the page about that part of the product is its own — its
+  card names each proof it leaves off the page and where it goes instead. It never carries a proof
+  it gives no form of its own just to keep the list complete. On a whole-site run whose
+  structure pass ran, the proofs the picked structure gives the homepage stay on it, and
+  a cut moves a proof only to a page that structure keeps. On a whole-site run, where the
+  directions are drawn and in which order a rework's stages run is „Three stages"
+  (above) and `docs/site/whole-site.md` → 3.
+- **A picture of the app on a language pair and on a first screen.** On a generated
+  language pair (`docs/site/look.md` → 3 → „B. The language") it is described in its
+  prompt from its brief — the screen, its records, the names, numbers and states the
+  model is to draw — as Impeccable's comps carry real content
+  (`skills/impeccable/reference/visualize.md`); where `pictures.appCapture` is set, the
+  brief's capture may go in as a reference image (`--ref`), the prompt saying it gives
+  the screen's content and structure, not the look (`docs/site/app-pictures.md`). The
+  pair sets where the app stands, how large, and the ambition of its treatment — its
+  surface, depth, density, ground and crop. An image model tends to draw the app as a
+  small floating card; the prompt asks for the app at the scale and in the treatment the
+  screen wants, and a pair that shrinks it to a card is rendered again. Lettering in a
+  generated pair is never read as copy (image models garble lettering). In the coded
+  pair and on a first screen: `docs/site/core.md` → 3 → „A picture of the app on a first
+  screen".
+- **Length is judged.** A homepage carries the argument in the fewest sections that hold
+  its proofs; the report states the built page's height beside the current page's, so a
+  longer page is a choice the owner sees.
+
+## 4 — The recommendation
+
+On a run that wrote several arguments, next print the hooks (3 → „Hooks") — each hook's
+promise, its evidence and the objection it answers — with the voice digest's export day
+from its stamp; where there was no digest, or its export day is more than
+`audience.voiceMaxAgeMonths` months back, one line says the hooks rest on the product
+facts alone and names the voice command (`hooks.voiceRefresh`, or
+`/design-harness:site-voice` where that is null). Then each argument the same way as the
+page's, one block per angle, naming the hook it leads with and the real evidence, where
+there is any, that it sells better than today's argument (3 → „Several arguments on a
+rework"). On a run that will render directions or compositions this report is printed
+before any is drawn and ends on the argument question; the directions agent starts on
+the answer (for a combined or changed argument, once its lines have passed the copy
+path).
+
+## 5 — Build
+
+A rework that replaces the look rewrites `DESIGN.md` from the built site; a built
+composition rewrites its compositions, and every passage of `IDENTITY.md` that describes
+the page it replaced („Built so far" and the examples it gives of the open layer — the
+palette's, the grounds', the compositions', the stagings' and the graphic's), the same
+way. A build on the current candidate adds each page it carried the candidate to — its
+body as well as its frame and head — to `IDENTITY.md` → „Built so far", the line staying
+`look: exploring`; the „already met" exit (`skills/site-improve/SKILL.md` → „Two modes") reads that
+line.
+
+**The implementer** (`docs/site/core.md` → 5 → „The implementer"). On a build of a
+picked composition, `IDENTITY.md`'s fixed core binds, the picked screens and the
+composition's card are the design record for everything above it, and `DESIGN.md`'s
+compositions describe the page being replaced and bind nothing. On a build that
+replaces the look, the picked language — its card and its coded pair's CSS
+(`docs/site/look.md` → 3 → „B. The language") — is the design record: `DESIGN.md` and
+`IDENTITY.md` describe the look being replaced and bind nothing, the spec carries no
+list of deviations from them, and the build rewrites both from the built site.
+
+## 7 — Report
+
+- **The settle question** after a run that built a new candidate, or a page rework on a
+  page whose own mode is exploring at the run's end (a picked composition built, or
+  „Keep today's page"): `skills/site-settle/SKILL.md` → „When it is asked" and „Who asks it, and when"
+  — the report ends with the line that skill names.
+- **A built composition is recorded.** Its first screens and the built page go into the
+  calibration gallery's `liked/` folder with a row in its `README.md`, committed as
+  `docs/site/core.md` → 7 → „What the run files after the build's commit" says (they move to
+  `approved/` when the owner settles the page, `skills/site-settle/SKILL.md`), and
+  where the built homepage orders the benefits differently from the product facts'
+  ranking, the report names the difference for a run of the facts command
+  (`hooks.factsRefresh`, or `/design-harness:site-facts` where that is null), which asks
+  the owner.
+- **A build on the current candidate is recorded** with the candidate's own pictures:
+  its first screens and the built page go into the calibration gallery's `liked/` with
+  a row each in its `README.md` under the candidate's heading, as
+  `docs/site/look.md` → 3a → „Recorded when the owner has a candidate built" files a
+  candidate's, committed as `docs/site/core.md` → 7 → „What the run files after the
+  build's commit" says; the pages it carried go into „Built so far" (5, above).

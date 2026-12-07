@@ -1,0 +1,106 @@
+# The site procedure — the maintain route
+
+Read by a site run after `docs/engine/steps.md` and `docs/site/core.md` when the routing
+table (`skills/site-improve/SKILL.md` → „The routing table") sends it here, to work
+within the recorded look and composition: while the look is exploring, a run whose note
+names a change on the current page (a size, a word, a picture), which makes fixes only;
+once the look is settled, a run on a page whose own line reads settled, with no note or a
+note about the page as a whole, which improves the page within today's composition and
+argument, and a run on a page of either line whose note names a part of the page — a
+picture, a section, a line, or a kind of picture. A whole-site run is routed by its
+homepage's line; one whose structure pass runs also reads `docs/site/page.md` from step
+0 and follows it for the homepage from the structure stop where the pick changes what
+the homepage carries (`skills/site-improve/SKILL.md` → „The files a run reads"). The
+picture agent, the redrawn-pictures stop with its kept-pictures ending, the
+first-screens stop's question, the copy-fit pass and step 5's build of picked pictures
+and screens are shared with the page route and live in `docs/site/core.md`. This file
+adds to the steps and sections of the skill and `docs/site/core.md` under the same
+numbers and names, and replaces no sentence of either. A **fixes run**, wherever these
+files name one, is a run whose note names a change on the current page
+(`skills/site-improve/SKILL.md` → „The routing table") and that draws no first screen
+for it; where the files set a run whose note names only pictures apart from it, they
+call that one a pictures-only run.
+
+## Two modes
+
+- **A settled page, with no note or a note about the page as a whole** (the skill's „Two
+  modes" → „A page's own mode"). Its page-level finding and any finding against the
+  argument go into the report as a proposal for a new composition, with the evidence,
+  and are not drawn.
+
+## Where a site run stops
+
+- **The first screens** (the question: `docs/site/core.md` → „Where a site run stops" →
+  „The first screens"). In a settled run that is not a page rework, a screen drawn only
+  because Assessment A marked that section to recompose at the diagnosis (3 →
+  Assessment A) is asked on its own in the same call: „Build this screen" first and
+  marked „(Recommended)", then „Keep today's section" — save where the screen's section
+  reader still fails it on the sheet (`docs/site/core.md` → 3 → „Every section is read
+  blind, whole"): „Keep today's section" then comes first and carries the mark — with
+  A's verdict and the readers' marks in the question's text; a kept section builds
+  nothing. When these are the only screens the run draws, the call holds only these
+  questions; where it also holds „Build the page from these screens?", „Keep today's
+  page" answers only the screens the note named. C draws at
+  most three such screens, the first in A's order (the run says which); the rest go to
+  the report's queue as a run that draws their first screen.
+
+## 2b — The site inventory
+
+6. **What a note that names a kind of picture marks** (`docs/site/core.md` → 2b, item
+   6). A note that names a kind of picture („the pictures", „the pictures of the app",
+   „the homepage's designed pieces") names each picture of that kind on the pages it
+   names, or on every page the run reads where it names none, and marks to redraw those
+   of them the diagnosis fails — a reader, or a finding of Assessment A against the
+   piece — and, where the note compares them with the craft bar, those placed below the
+   craft bar's median; the report names the others with their places beside the craft
+   bar. A note that asks for all of them in so many words („every picture", „redraw all
+   the pictures") marks them all, and so does a note that names the photographs as a
+   kind, since no reader places a photograph at the diagnosis.
+
+## 3 — Diagnose
+
+- **Assessment A — a section marked to recompose** (`docs/site/core.md` → 3 →
+  Assessment A). In a settled run that is not a page rework, the run draws that
+  section's first screen at C, beside any the note asks for, and the owner builds or
+  keeps it at the first-screens stop: a verdict widens a note's scope only through that
+  pick. A section holding a picture the note marks to redraw is not drawn for A's mark
+  alone: the picture agent takes that picture, and the mark goes to the report's queue.
+- **The page's sections, read as a sequence** — what follows from the page-level finding
+  (`docs/site/core.md` → 3 → „The page's sections, read as a sequence"):
+  - **A settled run that is not a page rework** does what its note asks; the finding is
+    printed in step 4 with the two lists and goes to the report's queue as a run on that
+    page with no note — a page rework while the page's own mode is exploring; on a
+    settled page it is the proposal „Two modes" (above) describes.
+- **What the owner's words change** (`docs/site/core.md` → 3 → „What the owner's words
+  change"). In a fixes run the lines that change are those the note names plus those a
+  FAIL or a reader flag marks; the report lists the ones the note did not ask for. A run
+  whose note names only pictures changes no heading or lead and starts no writer: the
+  copy path checks the words inside the pictures, and its findings on the page's lines
+  go to the report as a copy run.
+- **Synthesis** (`docs/site/core.md` → 3 → „Synthesis"). In a settled run that is not a
+  page rework, and in a fixes run while the look is exploring, the page carries today's
+  argument, and a finding against it goes to the report's queue as the page-level
+  finding does (3 → „The page's sections, read as a sequence"; while exploring,
+  `docs/site/core.md` → 3 → „The page's sections, read as a sequence" → „While
+  exploring").
+- **C. The page's first screens** (`docs/site/core.md` → 3 → „C. The page's first
+  screens"). **In a settled run that is not a page rework** — its note names part of the
+  page, or the page's own mode is settled — the screens are drawn by the directions
+  agent, started once the synthesis has set which screens the run draws and the copy
+  path is done, and C draws only the sections the note names (a note that names a
+  picture names its section only where it asks for the section's layout — how the
+  section's pictures stand or what they stand on counts as layout; otherwise the picture
+  agent takes the picture) and those Assessment A marked to recompose at the
+  diagnosis, as screens in the site's own stylesheet. No comp round
+  precedes them: the site's own stylesheet is what they are drawn in and checked
+  against, as on a run that builds on the candidate (`docs/site/page.md` → „Build
+  paths"), and a picture of the app a screen carries is drawn from its brief
+  (`docs/site/core.md` → 3 → „A picture of the app on a first screen"). Where the note
+  asks to change a section's layout — how its pictures stand or what they stand on
+  included — that section gets two screens that differ in composition, each drawn from
+  the section's words and briefs rather than from today's arrangement; at most three
+  sections take two screens, the first in the note's order, or the page's where the note
+  names none; the rest are drawn once. The owner builds or keeps each at the
+  first-screens stop (`docs/site/core.md` → „Where a site run stops" → „The first
+  screens"), today's section always among the answers, and the rest of the page keeps
+  its composition.

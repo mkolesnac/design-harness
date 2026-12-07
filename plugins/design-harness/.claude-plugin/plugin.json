@@ -1,0 +1,9 @@
+{
+  "name": "design-harness",
+  "description": "Design runs for a product's marketing site and UI: a profile-driven procedure (design-harness.json), capture and image tools behind the design-harness dispatcher, and the site skills.",
+  "author": {
+    "name": "design-harness maintainers"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/mkolesnac/design-harness"
+}

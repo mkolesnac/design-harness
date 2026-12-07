@@ -1,0 +1,212 @@
+#!/usr/bin/env node
+/**
+ * mock-shots — screenshot standalone mock pages (a design pass's direction
+ * mocks) or the pages of a running site at the surface's viewports, and compose
+ * a comparison sheet.
+ *
+ * Usage:
+ *   design-harness mock-shots <dir> --pages d1.html,d2.html \
+ *        [--viewports 1366x768,390x844] [--out <dir>/shots] [--session NAME] [--port 0] \
+ *        [--compare sheet:d1@1366-first,d2@1366-first,/abs/current-1366-first.png] [--surface NAME]
+ *   design-harness mock-shots <dir> --base http://localhost:4321 \
+ *        --pages /,/pricing/,/features/invoices/ --viewports 1366x768,1920x1080,390x844 --slices
+ *   design-harness mock-shots <dir> --base http://localhost:4321 \
+ *        --pages /,/pricing/ --element "figure.picture" [--element-wait 3000]
+ *   design-harness mock-shots <dir> --base http://localhost:4321 \
+ *        --pages / --css ".hero h1{visibility:hidden!important}"
+ *
+ * Defaults from the profile (`--surface`, else the first surface): the
+ * viewports are `surfaces.<s>.viewports.default`, and the dev chrome hidden on
+ * every page is the CSS of the `surfaces.<s>.framework` preset. Outside a
+ * project: 1366x768,390x844 and nothing hidden.
+ *
+ * What it does, in one process:
+ *   1. serves <dir> over HTTP on --port (0 = a free one) with the shared static
+ *      server (no python, no second terminal); with --base the pages come from
+ *      that running site instead (each --pages entry a path), and <dir> only
+ *      holds the captures and any comparison sheet;
+ *   2. opens its OWN named playwright-cli session (--session), so no other
+ *      session's browser is touched and none of ours is left behind;
+ *   3. for every page × viewport: resizes, loads, hides the dev chrome, turns
+ *      the page's smooth scrolling off, scrolls through (so anything that plays
+ *      on entry has played), returns to the top, and saves
+ *      <out>/<page>-<width>-first.png and <out>/<page>-<width>-full.png — and
+ *      with --slices also <out>/<page>-<width>-s01.png, -s02.png, … one viewport
+ *      height apart, the page at its rendered size for reading section by section —
+ *      and with --element SELECTOR also every match alone, <out>/<page>-<width>-el01.png,
+ *      -el02.png … in document order, each scrolled to the screen's middle and held
+ *      until nothing on the page animates, at most --element-wait ms (3000);
+ *      --element repeats as NAME=SELECTOR, each group filed as
+ *      <page>-<width>-NAME01.png …, all from the same load of the page; every
+ *      fixed or sticky element outside the match (a floating header) is hidden
+ *      for the shot unless --keep-fixed is passed; with --frames N also a
+ *      filmstrip of each match, <out>/<page>-<width>-el01-f01.png … -f0N.png,
+ *      --frame-interval ms apart (400) from the moment it enters view on a freshly
+ *      loaded page — how a session that cannot watch motion judges it; with
+ *      --css RULES (repeatable) or --css-file PATH every page gets that
+ *      stylesheet before anything is captured (never the comparison sheet);
+ *   4. with --compare NAME:…, writes <dir>/_compare-NAME.html — a 3-column grid of
+ *      the named images (a path, or `page@WIDTH-first|full` for a capture of this
+ *      run) — and screenshots it to <out>/NAME.png at 1800 px wide;
+ *   5. closes the session and the server, and prints every file it wrote as an
+ *      absolute path, one per line.
+ *
+ * Exit codes: 0 all captures written · 1 bad arguments or an invalid profile ·
+ * 2 a capture or the browser failed (the playwright-cli output is printed).
+ *
+ * The pure halves are in `mockShotsLib.mjs`, tested by `mock-shots.test.mjs`.
+ */
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
+import { pwAsync as pw } from '../../lib/browser/playwright.mjs';
+import { defaultViewports, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
+import { listen, serveFolder } from '../static-server/staticServerLib.mjs';
+import {
+  buildCompareHtml,
+  buildRunCode,
+  compareLabel,
+  DEFAULT_VIEWPORTS,
+  elementPrefix,
+  isNumberedCapture,
+  joinInjectedCss,
+  pageStem,
+  parseArgs,
+  planCaptures,
+  resolveCompareImages,
+} from './mockShotsLib.mjs';
+
+const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS]] [--css RULES]… [--css-file PATH]… [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME]`;
+
+/** Rewrites an image path so the static server can serve it: absolute → /abs/…, relative → as is. */
+function sheetSrc(path) {
+  return path.startsWith('/') ? `/abs${path}` : path;
+}
+
+async function main() {
+  const { surface, rest } = takeSurfaceOption(process.argv.slice(2));
+  const found = await resolveSurface({ surface });
+  const opts = parseArgs(rest, { viewports: defaultViewports(found, DEFAULT_VIEWPORTS) });
+  if (opts.error) {
+    console.error(`mock-shots: ${opts.error}\n${USAGE}`);
+    return 1;
+  }
+  const { hideCss } = devStripForSurface(found?.surface);
+  const dir = resolve(opts.dir);
+  const shotsDir = resolve(opts.out || join(dir, 'shots'));
+  mkdirSync(shotsDir, { recursive: true });
+
+  const captures = planCaptures(opts.pages, opts.viewports);
+  let css = '';
+  try {
+    css = joinInjectedCss(opts.css, opts.cssFiles.map((f) => readFileSync(resolve(f), 'utf8')));
+  } catch (err) {
+    console.error(`mock-shots: --css-file could not be read: ${err.message}\n${USAGE}`);
+    return 1;
+  }
+
+  let compare = null;
+  if (opts.compare) {
+    const images = resolveCompareImages(opts.compare.images, shotsDir).map((p) => (p.startsWith('/') ? p : resolve(p)));
+    // A missing image renders an empty slot, and a sheet of empty slots reaches a
+    // blind reader as if it were the comparison. A capture of this run
+    // (page@WIDTH-kind) is made below, so only plain paths are checked here.
+    const isPlainPath = (i) => resolve(opts.compare.images[i]) === images[i];
+    const missing = images.filter((p, i) => isPlainPath(i) && !existsSync(p));
+    if (missing.length > 0) {
+      console.error(`mock-shots: --compare: no such image (a relative path is read from the current directory, not from <dir>):\n  ${missing.join('\n  ')}`);
+      return 1;
+    }
+    const htmlFile = `_compare-${opts.compare.name}.html`;
+    const entries = images.map((src) => ({ label: compareLabel(src), src: sheetSrc(src) }));
+    writeFileSync(join(dir, htmlFile), buildCompareHtml(entries));
+    compare = { htmlFile, pngPath: join(shotsDir, `${opts.compare.name}.png`) };
+  }
+
+  const server = serveFolder(dir);
+  const port = await listen(server, opts.port);
+  // Addressed as localhost (the server listens on 127.0.0.1, which localhost reaches):
+  // a mock asks the site's dev server for its photographs and fonts on localhost, and
+  // a dev server may refuse a cross-site request, so the mock must be the same site.
+  const baseUrl = `http://localhost:${port}`;
+  const written = [];
+  let failed = false;
+  try {
+    const opened = await pw(opts.session, ['open', 'about:blank']);
+    if (opened.status !== 0) {
+      console.error(opened.stdout, opened.stderr);
+      throw new Error('playwright-cli open failed');
+    }
+    const code = buildRunCode({
+      baseUrl,
+      base: opts.base,
+      slices: opts.slices,
+      element: opts.element,
+      elements: opts.elements,
+      elementWait: opts.elementWait,
+      frames: opts.frames,
+      frameInterval: opts.frameInterval,
+      keepFixed: opts.keepFixed,
+      css,
+      hideCss,
+      captures,
+      shotsDir,
+      compare,
+    });
+    const codeFile = join(shotsDir, `_mock-shots-${process.pid}.js`);
+    writeFileSync(codeFile, code);
+    let run;
+    try {
+      run = await pw(opts.session, ['run-code', `--filename=${codeFile}`]);
+    } finally {
+      // The run-code script is only the browser's input: it is not left among the captures.
+      rmSync(codeFile, { force: true });
+    }
+    if (run.status !== 0 || /### Error/.test(run.stdout || '')) {
+      console.error(run.stdout, run.stderr);
+      failed = true;
+    }
+    for (const c of captures) written.push(join(shotsDir, c.file));
+    if (opts.slices) {
+      // The slice count depends on each page's height, so the files are listed
+      // after the run rather than planned before it.
+      const all = readdirSync(shotsDir);
+      for (const page of opts.pages) {
+        for (const vp of opts.viewports) {
+          const prefix = `${pageStem(page)}-${vp.split('x')[0]}-s`;
+          for (const f of all.filter((n) => isNumberedCapture(n, prefix)).sort()) written.push(join(shotsDir, f));
+        }
+      }
+    }
+    if (opts.elements.length) {
+      const all = readdirSync(shotsDir);
+      for (const page of opts.pages) {
+        for (const vp of opts.viewports) {
+          for (const g of opts.elements) {
+            const prefix = elementPrefix(page, vp, g.name);
+            const found = all.filter((n) => isNumberedCapture(n, prefix)).sort();
+            if (found.length === 0) console.error(`no match for ${g.selector} on ${page} at ${vp}`);
+            for (const f of found) written.push(join(shotsDir, f));
+          }
+        }
+      }
+    }
+    if (compare) written.push(compare.pngPath);
+  } finally {
+    await pw(opts.session, ['close']);
+    server.close();
+  }
+  for (const f of written) {
+    try {
+      statSync(f);
+      console.log(f);
+    } catch {
+      console.error(`missing: ${f}`);
+      failed = true;
+    }
+  }
+  return failed ? 2 : 0;
+}
+
+runMain('mock-shots', main);

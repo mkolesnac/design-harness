@@ -1,0 +1,195 @@
+---
+name: site-facts
+description: "Use to bring a product's facts file (design-harness product.factsFile, what every page of the marketing site is written from) up to date with the product: what changed in the product's code since the file's stamp, filtered to what a visitor would notice, proposed as Now/New text and applied only with the owner's yes. Called by a site run whose facts check finds the product moved, and on request."
+argument-hint: "[note…] [auto]"
+---
+
+# /design-harness:site-facts
+
+The product facts (`product.factsFile`) are what every page of the site is written from:
+what the product does, its price, what it never does, its benefits and their ranking,
+the numbers a page may state. Sessions working on the product never edit them — each
+would draw its own line between a feature and a detail, so the file would bloat and
+still go stale. This skill brings it up to date in one batch, against one relevance test,
+with the owner's approval.
+
+**Its output is a proposal, then edits to the facts file.** It never edits a page, never
+commits, and writes nothing to the file before the owner's yes.
+
+**Where things are.** This skill belongs to the `design-harness` plugin, whose root is
+`${CLAUDE_PLUGIN_ROOT}`; every `docs/…` path in this file is under that root
+(`design-harness docs path <name>` prints a doc's absolute path). Every key below is its
+value in the calling site run's step-0 `design-harness config show` output (rerun in its
+worktree); run on its own, this skill runs `design-harness config show` itself. Where the
+project's `hooks.factsRefresh` names a command of its own, the site procedure calls that
+command instead of this skill; run by name, this skill says in one line that the project
+has its own and goes on.
+
+**When it runs.** On request; from a site run's step 1, when the facts check finds
+commits on `product.facts.codePaths` since the stamp (`docs/site/core.md` → 1 → „Check
+the product facts are current first"); and from `/design-harness:site-settle` or a run's
+report when a built homepage orders the benefits differently from the facts' ranking —
+the caller names the difference, and it becomes an item of its own (step 4).
+
+## Arguments
+
+`[note…] [auto]` — a note from the caller (a ranking difference, a capability the owner
+says changed) is read as an item to judge in step 2, never as text to apply. `auto` last:
+an unattended caller (below, „Under `auto`").
+
+## Step 1 — What changed
+
+Read the stamp at the top of `product.factsFile` with `product.facts.stampPattern`: its
+`date` group, and its `sha` group where the pattern has one. Then:
+
+```
+git log --no-merges --date=short --format='%h %ad %s' <sha>..HEAD -- <each path of product.facts.codePaths>
+```
+
+Commit subjects are the input. Open a commit (`git show --stat <sha>`, then the diff)
+only when its subject is too vague to judge. No stamp, or a sha the log cannot resolve,
+means a full re-read: treat every section of the file as unverified and check it against
+the code.
+
+**With `product.facts.codePaths` empty**, the product's code is not in this repository
+and the stamp is the owner's dated word: there is no log to read. Print the file's
+claims section by section — the paragraph, plans and price, what it does, what it never
+does, what the visitor has today and believes, the benefits, the checkable numbers — and
+ask the owner, with one `AskUserQuestion`, whether
+they still hold: „All still true" first and marked „(Recommended)", then „Something
+changed" with the change typed under „Other". A change named goes through steps 2 and 4 as an item; „All still true"
+goes to step 5, which writes the owner-dated stamp.
+
+If nothing is listed, go to step 3: labels and counts can still have moved under the
+existing claims.
+
+## Step 2 — Keep only what a visitor would notice
+
+Put every change through one test: **would it change what a visitor believes about the
+product, or what a page may say?** A change passes when it is one of these:
+
+- a capability a customer did not have before, or one removed;
+- a change to how an existing capability works that a page states (an export's
+  contents, what a message says, a deadline the product counts);
+- a renamed label that the file quotes;
+- a changed count among the checkable numbers;
+- a change to the plans or the price.
+
+It fails, and is dropped without a line, when it is a refactor, a bug fix, a performance
+or test change, a copy tweak inside the product that the file does not quote, a design
+run on a product screen, a migration with no new capability, a change to which customers
+see a screen or to how a screen is laid out, or a change to internal tools or tooling. A
+sentence of the file such a change makes false is still corrected (step 3), by removing
+the mechanics rather than restating them.
+
+Write the result as a short list: each kept change, the section of the file it lands
+in, and the benefit it touches (`B1`…`Bn`, the file's own numbering), or „new benefit?"
+when it fits none.
+
+**For a new capability, read its plan for the why.** A commit says what changed, not why
+a customer needed it, and the why is what makes a benefit's outcome. Look for the
+project's written plan or design note of the change: a file the commit adds or changes
+under the folder where the project keeps them, one that landed in a nearby commit, or a
+search of that folder for a term from the commit subject. From it take only the problem
+the customer had and what they did before. A plan is a historical record: every fact
+taken from one is confirmed in the code before it reaches the file, and a plan's scope,
+phases, and anything it deferred or excluded are never read as what the product does.
+No plan found means the benefit is drafted from the commit and the code alone, and the
+proposal says so.
+
+## Step 3 — Re-check what the file already says
+
+- **Every quoted label and every cited path** in the file: search the code under
+  `product.facts.codePaths` for each label the file quotes as the product's own, and
+  check each path it cites exists. A label assembled from parts is an expected miss —
+  confirm it by reading its source. A renamed label gets its new wording; a moved path
+  its new home.
+- **The checkable numbers**, recounted: where `product.facts.countsCommand` is set, run
+  it from the project root and hold every number it prints against the file's
+  „Checkable numbers"; a number it does not print is counted by hand from the code, and
+  one that cannot be counted from here is named in the proposal as unverified, never
+  kept silently.
+
+With `codePaths` empty there is no code to search: this step checks only that every
+checkable number has the source the file gives it.
+
+## Step 4 — Propose the edit
+
+One message, in three groups: **add**, **change** and **remove**. Each item gives the
+file's section and the commit or file it rests on, plus:
+
+- **add** — the new text in full, and the bullet or line it goes after;
+- **change** — the current text quoted verbatim from the file („Now:"), then the
+  replacement in full („New:"). When only a few words of a long line change, mark them
+  in both. When one item rewrites several bullets, pair each old bullet with its new
+  one, and label any bullet with no counterpart as added or dropped;
+- **remove** — the text being removed, quoted verbatim.
+
+Then one `AskUserQuestion`: „Apply all" first — marked „(Recommended)" where every item
+rests on the code or a file it cites, and otherwise unmarked, the question's text naming
+the items that do not — then „Apply nothing"; „Other" applies with changes.
+
+**The owner approves text they can read, never a description of it.** Write every item
+out as reply text before the question. Never reduce the proposal to a sentence such as
+„I'll include the X bullet and the Y additions", and never leave it in your thinking,
+which the owner does not see. The question dialog can cover the text above it, so also
+put the whole proposal — the groups, each item's section and its text — in the
+`preview` of the „Apply all" option, in the same Now/New pairs, each on a line of its
+own (the preview is narrow, so never side by side): the dialog then shows exactly what a
+yes applies. A question that only names the items is not enough, and neither is showing
+only the new text of a change.
+
+The file's own rules bind every proposed line:
+
+- **One bullet per capability**, in its section, in the file's register: what the
+  product does, with the product's real label in the site's language (`language`), and
+  a source path where the file cites them.
+- **A moment only when it makes a benefit concrete.**
+- **No implementation detail** beyond the source path: no step ids, columns or
+  components.
+- **No product mechanics a visitor never sees on a page:** which customers a screen
+  appears for or what stays hidden until when, how a screen is laid out (tabs, drawers,
+  a pager, the order of its sections), and how one screen leads to another. Real
+  labels, what a feature does, and the screen a moment happens on stay.
+- **Never a word about build state.** A feature is described as what the product does.
+  The file never says unfinished, coming, behind a flag or in testing, so no page can
+  repeat it.
+- **Benefits and their ranking are the owner's.** Propose a new benefit or a re-ranking
+  — a caller's ranking difference among them — as an item of its own, never folded
+  into a section's edit.
+- **A removed capability is removed everywhere it is stated:** its bullet, every
+  benefit and moment that names it, and the checkable numbers.
+- **An open slot stays open** until the owner fills it: a line under „Open — needs the
+  owner" leaves that list only with the owner's text in its place.
+
+## Step 5 — Apply and stamp
+
+Apply what the owner approved. Then:
+
+- **Move the stamp** to today's date, in the form `product.facts.stampPattern` matches:
+  with `codePaths` set, the commit the check covered — `git rev-parse --short HEAD`,
+  read before this edit is committed (with the project's default pattern, `Verified
+  against the code: <date>, at commit <sha>.`); with `codePaths` empty, the owner's dated
+  word (`Verified by the owner: <date>.`). Check the new line matches the pattern and
+  carries the `sha` group where `codePaths` is set.
+- **Re-run step 3's checks**; every checkable number must hold.
+- **Report** what changed in one line per group. Run on its own, the edit is left
+  uncommitted for the owner; run from a site run's step 1, it is left in the run's tree
+  and committed with the run's work — alone on the run's branch where the run builds
+  nothing (`docs/site/core.md` → „What the site adds to the shared steps" →
+  „Constraints"); run from the project's landing command
+  (`hooks.landing`), that command commits it.
+
+If the owner applies nothing, still move the stamp: the commits were judged, and the
+next run should not judge them again. When step 2 kept nothing and step 3 found nothing
+to fix, there is no proposal at all: move the stamp without asking, and say so in one
+line.
+
+## Under `auto`
+
+An unattended caller cannot approve text. Nothing is applied and the stamp does not
+move: the proposal of step 4 is printed in full as above and returned to the caller as a
+decision-stop item (`docs/engine/steps.md` → „Unattended runs (`auto`)") — the items, „Apply
+all" as the recommendation where every item rests on the code, and the rule that the
+owner approves text they can read. With nothing to propose, the stamp moves as in step 5
+and the caller is told so in one line.

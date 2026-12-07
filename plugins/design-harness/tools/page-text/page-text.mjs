@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+/**
+ * page-text — a served page's words in rendered order, for reading what a page
+ * says without a screenshot or a hand-written HTML stripper.
+ *
+ * Usage:
+ *   design-harness page-text --base http://localhost:4321 \
+ *     --pages /,/pricing/,/features/invoices/ [--out <dir>] [--surface NAME]
+ *
+ * For each page: its path and HTTP status, `<title>`, meta description, then the
+ * visible text one block per line — headings as `#h1 …`, links as
+ * `text → href`, landmarks as `«section #id .class @label»`, images with alt
+ * text as `[img: …]`, and an interactive island (the element the surface's
+ * framework preset names as its island tag) as `[island Name]` … `[/island]` in
+ * its server-rendered first state (its later screens are `site-walks`'s).
+ * Without `--out` everything is printed; with it each page is written to
+ * `<dir>/<stem>.txt` (stems as `mock-shots` names them: `/` → `index`,
+ * `/features/invoices/` → `features-invoices`) and only the paths are printed.
+ *
+ * It fetches the HTML (no browser), so it reads what the page ships, not what
+ * CSS hides; the framework preset's dev-only pieces (a dev toolbar) are
+ * stripped first, as `page-mock` strips them. Use it on this worktree's own dev server, never the deployed site.
+ *
+ * Exit codes: 0 every page read · 1 bad arguments or an invalid profile · 2 a
+ * page answered 4xx/5xx or could not be fetched (the others are still read and
+ * printed).
+ *
+ * The pure half is `pageTextLib.mjs`, tested by `page-text.test.mjs`.
+ */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
+import { resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
+import { formatPage, htmlToOutline, pageStem, parsePageTextArgs } from './pageTextLib.mjs';
+
+async function main() {
+  const { surface, rest } = takeSurfaceOption(process.argv.slice(2));
+  const found = await resolveSurface({ surface });
+  const opts = parsePageTextArgs(rest);
+  if (opts.error) {
+    console.error(`page-text: ${opts.error}`);
+    return 1;
+  }
+  const devStrip = devStripForSurface(found?.surface);
+  const outDir = opts.out ? resolve(opts.out) : null;
+  if (outDir) mkdirSync(outDir, { recursive: true });
+  const failed = [];
+  for (const page of opts.pages) {
+    const url = `${opts.base}${page}`;
+    let res;
+    try {
+      res = await fetch(url);
+    } catch (err) {
+      failed.push(`${url} (${err.message})`);
+      continue;
+    }
+    if (!res.ok) {
+      failed.push(`${res.status} ${url}`);
+      continue;
+    }
+    const block = formatPage(page, res.status, htmlToOutline(devStrip.strip(await res.text()), { islandTag: devStrip.islandTag }));
+    if (outDir) {
+      const file = join(outDir, `${pageStem(page)}.txt`);
+      writeFileSync(file, block);
+      console.log(file);
+    } else {
+      console.log(block);
+    }
+  }
+  if (failed.length > 0) {
+    for (const f of failed) console.error(`page-text: not read: ${f}`);
+    return 2;
+  }
+  return 0;
+}
+
+runMain('page-text', main);

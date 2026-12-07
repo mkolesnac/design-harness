@@ -1,0 +1,151 @@
+/**
+ * The pure half of `blind-set`: reading its arguments, drawing the anchors and the
+ * shuffled order of each reading, and refusing an output folder whose name would tell a
+ * reader which side a picture came from. Tested by `blind-set.test.mjs`.
+ *
+ * The side words and the path tokeniser are shared with `page-set` (`lib/sideWords.mjs`).
+ */
+import { basename, dirname, resolve } from 'node:path';
+
+import { pathTokens, SIDE_WORDS } from '../../lib/sideWords.mjs';
+
+export const DEFAULT_ANCHOR_COUNT = 4;
+export const DEFAULT_READINGS = ['r1', 'r2'];
+/**
+ * Below this many craft-bar pictures the readings place nothing in the set: the
+ * profile's `craftBar.minCrops`, this outside a project.
+ */
+export const MIN_CRAFT_PICTURES = 6;
+
+const IMAGE_EXT = /\.(png|jpe?g|webp)$/i;
+
+export function isImageFile(name) {
+  return IMAGE_EXT.test(name);
+}
+
+/**
+ * `--ours a,b` and `--craft c,d` (each repeatable), `--anchors-dir`, `--anchors N`,
+ * `--out <folder>`, `--key <file>`, `--readings r1,r2`.
+ * @param {string[]} argv
+ */
+export function parseBlindSetArgs(argv) {
+  const ours = [];
+  const craft = [];
+  let anchorsDir = null;
+  let anchorCount = DEFAULT_ANCHOR_COUNT;
+  let out = null;
+  let key = null;
+  let readings = DEFAULT_READINGS;
+  const list = (v) => v.split(',').map((s) => s.trim()).filter(Boolean);
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (!['--ours', '--craft', '--anchors-dir', '--anchors', '--out', '--key', '--readings'].includes(arg)) {
+      return { error: `unknown argument ${arg}` };
+    }
+    const value = argv[++i];
+    if (!value || value.startsWith('--')) return { error: `${arg} needs a value` };
+    if (arg === '--ours') ours.push(...list(value).map((p) => resolve(p)));
+    else if (arg === '--craft') craft.push(...list(value).map((p) => resolve(p)));
+    else if (arg === '--anchors-dir') anchorsDir = resolve(value);
+    else if (arg === '--out') out = resolve(value);
+    else if (arg === '--key') key = resolve(value);
+    else if (arg === '--readings') readings = list(value);
+    else {
+      anchorCount = Number(value);
+      if (!Number.isInteger(anchorCount) || anchorCount < 0) return { error: '--anchors must be a whole number ≥ 0' };
+    }
+  }
+  if (ours.length === 0) return { error: '--ours <picture>[,<picture>…] is required' };
+  if (craft.length === 0) return { error: '--craft <picture>[,<picture>…] is required' };
+  if (!out) return { error: '--out <folder> is required: the readings\' folders are made inside it' };
+  if (!key) return { error: '--key <file> is required: which neutral name is which picture, kept outside --out' };
+  if (key === out || key.startsWith(`${out}/`)) return { error: '--key must lie outside --out, where no reader is given it' };
+  if (readings.length === 0) return { error: '--readings needs at least one name' };
+  for (const r of readings) {
+    if (!/^[a-z0-9-]+$/.test(r)) return { error: `reading name "${r}" may hold only a–z, digits and "-"` };
+    if (pathTokens(r).some((t) => SIDE_WORDS.has(t))) return { error: `reading name "${r}" names a side` };
+  }
+  if (new Set(readings).size !== readings.length) return { error: '--readings names a reading twice' };
+  const all = [...ours, ...craft];
+  if (new Set(all).size !== all.length) return { error: 'a picture is given twice' };
+  const notImage = all.filter((p) => !isImageFile(p));
+  if (notImage.length > 0) return { error: `not a .png, .jpg or .webp picture: ${notImage.join(', ')}` };
+  return { ours, craft, anchorsDir, anchorCount, out, key, readings };
+}
+
+/**
+ * The tokens of each picture's file and folder name that one side has and another lacks —
+ * a site's name in a craft crop, a composition's in ours, a round's in an anchor. Shared
+ * tokens (a run's scratchpad folder) name no side.
+ * @param {Record<string, string[]>} sides
+ */
+export function distinguishingTokens(sides) {
+  const sets = Object.values(sides)
+    .filter((files) => files.length > 0)
+    .map((files) => new Set(files.flatMap((f) => [...pathTokens(basename(f).replace(IMAGE_EXT, '')), ...pathTokens(basename(dirname(f)))])));
+  const out = new Set();
+  for (const set of sets) for (const t of set) if (!sets.every((s) => s.has(t))) out.add(t);
+  return out;
+}
+
+/**
+ * Why the output folder would tell a reader a side, or null. Every segment of the path is
+ * checked for a side word; its last two segments (the folder this run names) also for any
+ * token that tells the sides' own file and folder names apart.
+ * @param {string} out an absolute path
+ * @param {Record<string, string[]>} sides
+ */
+export function outPathLeak(out, sides) {
+  const segments = out.split('/').filter(Boolean);
+  const named = segments.slice(-2);
+  const telling = distinguishingTokens(sides);
+  for (const segment of segments) {
+    const word = pathTokens(segment).find((t) => SIDE_WORDS.has(t));
+    if (word) return `"${segment}" in --out names a side ("${word}")`;
+  }
+  for (const segment of named) {
+    const word = pathTokens(segment).find((t) => telling.has(t));
+    if (word) return `"${segment}" in --out carries "${word}", which only some of the pictures' own names hold`;
+  }
+  return null;
+}
+
+/** Fisher–Yates on a copy. `rng()` returns [0, 1). */
+export function shuffle(items, rng) {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/**
+ * Each reading's pictures in an order and under names of its own: ours, every craft-bar
+ * picture and its own random draw of anchors, shuffled, named p01…, with the key.
+ * `minCraft` is the floor under which the readings place nothing (`craftBar.minCrops`).
+ * @param {{ ours: string[], craft: string[], anchorsPool: string[], anchorCount: number, readings: string[], rng: () => number, minCraft?: number }} input
+ */
+export function planBlindSet({ ours, craft, anchorsPool, anchorCount, readings, rng, minCraft = MIN_CRAFT_PICTURES }) {
+  const warnings = [];
+  if (craft.length < minCraft) {
+    warnings.push(`only ${craft.length} craft-bar picture(s): below ${minCraft} the readings place nothing in this set`);
+  }
+  if (anchorCount > 0 && anchorsPool.length === 0) {
+    warnings.push('no anchors filed: no reading can be trusted, so the readings place nothing in this set');
+  } else if (anchorsPool.length < anchorCount) {
+    warnings.push(`only ${anchorsPool.length} anchor(s) filed: each reading holds all of them`);
+  }
+  const plan = readings.map((reading) => {
+    const anchors = shuffle(anchorsPool, rng).slice(0, Math.min(anchorCount, anchorsPool.length));
+    const entries = [
+      ...ours.map((source) => ({ role: 'ours', source })),
+      ...craft.map((source) => ({ role: 'craft', source })),
+      ...anchors.map((source) => ({ role: 'anchor', source })),
+    ];
+    const width = Math.max(2, String(entries.length).length);
+    const pictures = shuffle(entries, rng).map((e, i) => ({ name: `p${String(i + 1).padStart(width, '0')}.png`, ...e }));
+    return { reading, pictures };
+  });
+  return { plan, warnings };
+}

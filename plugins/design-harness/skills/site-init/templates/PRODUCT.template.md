@@ -1,0 +1,198 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+The product truth every design run on {{product.name}}'s site is judged against. It
+points to the product facts (`{{paths.factsFile}}`) for what the product does and to
+`DESIGN.md` for the look, and copies the detail of neither.
+
+## Platform
+
+web
+
+## Stack
+
+{{stack}}
+
+## What this file binds, and what it never holds
+
+This file binds what a visitor must believe, what the site may claim, and how its words
+and pictures stay honest. It holds no rule about composition — layout, kinds of module,
+grounds, palette, type or kinds of picture: the look is `DESIGN.md`'s and
+`IDENTITY.md`'s. The owner's reactions to a design never become rules here; a new
+standing rule enters this file only when the owner asks for one, in the owner's words.
+It does not fix the site's pages either: which pages exist is today's site, which a
+whole-site run's structure pass may change.
+
+## What binds every design direction
+
+The one list every other record points to, copied whole into each direction's brief.
+
+- **The audience truths** — „Users", below.
+- **The owner's standing rules** — {{standingRules}}
+- **The honesty rules** — „Capabilities and Constraints", „Voice" and „Pictures — what
+  a picture may show and claim", below, and the product facts' „What the product never
+  does".
+- **The perception checks** — below.
+- **The item of the „Refuse" list no brief earns back** — {{refuseItem}}
+- **The identity's fixed core** — none while the look is exploring (`IDENTITY.md`, line
+  1); once the owner settles the look, `IDENTITY.md` → „Fixed and open".
+
+Everything else about the look is a direction's to choose.
+
+## Users
+
+- **Who they are:** {{users.who}}
+- **What moves them, and what does not:** {{users.moves}}
+- **How they arrive, and what each arrival already knows:** {{users.arrive}}
+- **How they read:** {{users.read}}
+- **Why they buy:** {{users.whyBuy}}
+- **Why they say no:** {{users.whyNo}}
+- **What they must come to believe, in order** — by the end of the first screen, by the
+  end of the first scroll, and at the page's close where they decide:
+  {{users.beliefs}}
+- **The outcome a design is ranked by:** {{users.outcome}}
+
+The persona cards (`{{paths.personasFile}}`) are a lens, not evidence.
+
+## Product Purpose
+
+- **The site's job, ranked:** {{purpose.siteJob}}
+- **The one-subject rule.** A page is about its product and the trust in the company
+  behind it. Every section passes one test — does it make the visitor more likely to
+  trust the company or to understand what the product does for them? — and is cut if
+  neither, however good it is on its own. A free tool, a feed or an article index lives
+  on its own page and in the navigation.
+
+## Positioning
+
+- **What the product is sold as:** {{positioning.soldAs}}
+- **Today's homepage argument:** none yet — the first `/design-harness:site-look` run
+  writes the arguments as text and the owner picks one.
+- **What holds for every argument:** it rests on the benefits of the product facts in
+  their ranking, and promises nothing their „What the product never does" rules out.
+
+## Operating Context
+
+- **Built with:** {{stack}} The mechanics — how the site loads, builds, tests and is
+  served — are the instructions file's (`{{paths.instructions}}`).
+- **Parts a visitor works in rather than reads** (a tool, a form): none yet. Once one
+  exists it is declared as a walk (`surfaces.{{surface}}.walks`) and judged as walked.
+
+## Capabilities and Constraints
+
+- **The site's language:** {{languageLine}}
+- **Never claim what the product does not do:** the product facts' „What the product
+  never does".
+- **One writer per fact:** a fact that copy depends on has one module that writes it
+  and one component that sets it; no page types it.
+- **The numbers a page may print:** the price, dates, and the product facts' „Checkable
+  numbers"; no other number.
+
+## Brand Commitments
+
+- **Three words the visitor must come away believing:** {{brand.threeWords}}
+- **What the owner has fixed about the look:** {{brand.lookFixed}}
+- **The craft bar — the owner's words.** The sites themselves are the profile's
+  `craftBar.sites` (the one list of them); here, why the owner holds each up:
+{{brand.craftBarQuotes}}
+
+### Perception checks
+
+What the visitor must be able to see, never how a page achieves it:
+
+- **A section is seen to be one before it is read:** shrink the whole page to a
+  thumbnail, and the sections can be counted and the count matches the page's — the
+  gap between two sections larger than any gap inside one.
+- **A ground is measured against what it sits on**, as text is against its ground: a
+  panel, a band or a field differs from its parent by its floor (1.3 : 1), at its
+  lightest point where it carries a gradient, checked by number; judged with every
+  ground flattened to its parent, a boundary that disappears was never there. An object
+  meets a ground's edge inside it, flush with it, or across it by a step the eye cannot
+  miss, judged at the owner's width, where a sliver is widest.
+- **The page reads as one system:** one palette a visitor could say the meaning of, one
+  type pairing through every section.
+- **Not text-heavy:** one idea per module; a subject that needs more words gets its own
+  module or its own page.
+- Small text at its accessibility floor on its ground (4.5 : 1).
+
+### Trust is content
+
+Five slots, each present or absent; an absence is a finding, not a style note.
+
+1. **The company, stated** — {{trust.company}}
+2. **Proof from peers** — {{trust.peers}} Testimonials are real, named and consented,
+   or unpublished; a run that lacks them names collecting them as the open item and
+   never designs the proof away.
+3. **A public record of expertise** — {{trust.record}}
+4. **Accountability in writing** — {{trust.accountability}} The price is stated as a
+   plain fact, once, where the visitor decides (the product facts' „Plans and price").
+5. **A human path** — {{trust.humanPath}}
+
+### Voice
+
+The interface's copy rules the site adopts, and on top of them its discipline: active
+voice, things named by what the visitor controls; the hero's headline names what the
+visitor gets in a few words of everyday language, in one plain clause; a section's
+heading says one thing the visitor gets, in one plain clause with a verb; a lead says
+what the visitor gets in one or two plain sentences, the how only where it is the proof,
+in one clause, and runs past no more than a few lines; a claim stands without a
+footnote; no sentence threatens; no number but the price, a date or one a visitor could
+check. {{voice.owner}}
+
+**Every line says something.** Every section rests on a fact of the product facts, and a
+section whose fact is „Open — needs the owner" is an open slot, never filled with a
+stand-in. **The substance test**, on every heading, lead and caption, current and
+proposed — a line fails if it is:
+
+1. **vague** — it names no thing the product does;
+2. **unbacked** — its specifics are not in the product facts, or the facts' „never does"
+   rules it out;
+3. **nothing new** — the visitor learns nothing they did not know;
+4. **swappable** — it would stand unchanged on a competitor's site;
+5. **a repeat** — it restates the heading above it or the line before it;
+6. **inside** — it explains how the app behaves to a visitor who has not seen it.
+
+A failing line is quoted with its replacement, or „cut — nothing needs to say this".
+Concrete is not longer: the substance goes into the nouns, not into more sentences. A
+picture that claims something shows a fact the page states.
+
+### Pictures — what a picture may show and claim
+
+The rules bind truth, never style.
+
+- **One glance:** a picture is understood in one glance, without reading; the first
+  screen is won by its picture, a confident display line, a number or a quote, never by
+  paragraphs, and a section needs no picture to be seen. Every kind of picture is open,
+  in any style.
+- **The forms** a picture of the product may take: a designed piece, or a generated
+  picture of the product's output{{pictures.captureForm}}. What the owner fixes about
+  showing the product: {{pictures.ownerFixed}}
+- **The standalone test:** a piece of the product makes sense on its own — cropped from
+  the page with the section's heading and lead covered, a stranger can still say in one
+  sentence what it shows and why it helps.
+- **True to the product in what it claims, free in how it looks:** every label and state
+  is one the product shows today; a designed piece may simplify, restyle and decorate in
+  the page's palette.
+- **No insider words:** everything a piece shows is said in words a visitor who has
+  never opened the product understands at once; where the product's own label is jargon,
+  a designed piece says the same thing in everyday words.
+- **A person** in a picture is never presented as a customer or a colleague unless they
+  are one and consented.
+- **Moving pictures as stills first:** a generated moving picture is proposed as its
+  still, and its clip made only on the owner's word; motion built in the page's own code
+  is part of the design.
+
+## Evidence on Hand
+
+{{evidence}}
+
+## Product Principles
+
+{{principles}}
+
+## Accessibility & Inclusion
+
+- **Who reads the site, and on what:** {{access.who}}
+- **The accessibility floor:** the body text at a generous floor, small text at 4.5 : 1
+  on its ground, and every surface working at the phone width.
