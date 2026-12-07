@@ -196,10 +196,21 @@ the skills `site-look`, `site-improve` and `site-settle`.
   or folder of that name, route groups and `+page` files aside — or one of the language
   preset's `signInWords`; else a route literal of that name in the source (`path:
   '/login'`); else `null`.
-- **Read by:** `design-harness login <surface>` (signs in once and keeps the browser
-  state per tree); the product-UI procedure, which captures signed-in screens.
+- **Read by:** `design-harness login <surface>`, which opens this page, signs in —
+  as the account it is given (`--user`, `--password`: it fills the first visible
+  e-mail or text field and the password field, sends the form and waits for a page
+  that is not this one), or by the owner in a headed browser — and saves the browser
+  state for the tree (below, „What `config show` adds" → `stateDir`). Then the
+  browser tools run with `--surface <s>` (`app-shots`, `measure`, `detect-overlay`,
+  `mock-shots` against a running server) load that state before their first page,
+  so the product-UI procedure captures signed-in screens; a tool with no saved state
+  for its tree stops (exit 3) naming `design-harness login <s>`, and a page that lands
+  on this path — the app has expired the state — stops it the same way, its pictures
+  removed. `--signed-out` on a tool captures as an anonymous visitor (this page
+  itself, a public page).
 - **When `null`:** the surface signs no one in, or its sign-in page is unknown; a run
-  captures what an anonymous visitor sees.
+  captures what an anonymous visitor sees. `design-harness login <s> --path <page>`
+  still saves a state, which the tools then load — but cannot tell expired.
 
 ## How setup detects
 
@@ -566,13 +577,30 @@ instructions", and the run follows it.
 
 A new preset is one file in that folder, with the keys of the others.
 
+## The saved sign-ins
+
+`design-harness login <surface>` saves the browser's storage state after sign-in — its
+cookies and each origin's local storage, Playwright's `storageState` format, nothing
+else — to `<main tree>/.design-harness/sign-in/<tree>/<surface>.json`, one file per
+tree and surface (`<tree>` is the worktree's name, `main` in the main tree), so two
+worktrees signed in as different accounts never share one. The file **holds live
+session cookies**: it is readable by its owner only, and `sign-in/` carries its own
+`.gitignore` (`*`), so it stays out of git even where the project's `.gitignore` lacks
+the `.design-harness/` line. No credential is written anywhere — not to the state
+file, a file of the run, a log or the output: `login` hands the account to the
+browser through a one-shot server of its own process on 127.0.0.1 and prints no
+account name. Signing in again replaces the file; deleting it signs the tree out. A
+state saved against one port of a local server is loaded on another (`config show
+--port auto` picks a new one per run): its local storage moves to the run's origin,
+and cookies belong to the host, not the port.
+
 ## What `config show` adds
 
 Besides every key of the file, resolved: `settingsPath`, `projectRoot`, `mainTree` (the
 parent of the git common dir), `tree` (the worktree's name, `main` in the main tree),
 `stateDir` (`<main tree>/.design-harness/`, the tools' project state — the craft-bar
-store, the spend ledger, the pending image generations, a replaced version-1 file; one
-`.gitignore` line), `userStateDir` (`~/.cache/design-harness/<project-slug>/`), `port`
+store, the spend ledger, the pending image generations, a replaced version-1 file, and
+the saved sign-ins; one `.gitignore` line), `userStateDir` (`~/.cache/design-harness/<project-slug>/`), `port`
 (with `--port`), `surface` (with `--surface`) and `defaults`. Per surface:
 
 - `records` — the records folder as `records.folder` and every record's absolute path

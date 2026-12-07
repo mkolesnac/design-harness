@@ -84,9 +84,10 @@ ships at a public URL.
 Only where the project has a `ui` surface (`docs/site/app-pictures.md` → „The capture
 command"). A capture is taken from the demo account alone — the account the owner names
 when the run first needs a capture, signed in with the surface's saved sign-in
-(`design-harness login <u>`) — never from a test account: a test account's names
-and seeded rows must not reach a piece. The screen is filled with real records entered
-through the app's interface rather than data invented in the database, and no state is
+(`design-harness login <u>`, `docs/engine/steps.md` → 2 → „Signing in") — never from a
+test account: a test account's names and seeded rows must not reach a piece. The screen
+is filled with real records entered through the app's interface rather than data
+invented in the database, and no state is
 staged suspiciously perfect — five of six done reads as a real morning, six of six as a
 mockup. The capture is the reference for a designed piece's labels and states; the
 piece chooses its rows and states for the one beat it shows (`PRODUCT.md`'s pictures'

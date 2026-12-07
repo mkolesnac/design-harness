@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoices – Wordbill</title>
+  <script>
+    // A page behind the fixture's sign-in (/login/): without the cookie
+    // `wordbill_session`, or with one whose time has passed (the app expired
+    // the session), it goes to the sign-in page, as an app's server would.
+    (() => {
+      const m = /(?:^|; )wordbill_session=(\d+)/.exec(document.cookie);
+      if (!m || Number(m[1]) < Date.now()) location.replace('/login/?next=' + encodeURIComponent(location.pathname));
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/invoices/">Word<span>bill</span></a>
+      <nav class="nav" aria-label="App"><span id="workspace"></span><a href="/login/">Sign out</a></nav>
+    </div>
+  </header>
+  <main class="section">
+    <div class="wrap">
+      <h1>Invoices</h1>
+      <p class="lead">Three sent this month, one waiting for its word count.</p>
+      <div class="cards">
+        <article class="card"><h3>Lindqvist Legal</h3><p>4,210 words · $0.11 per word · $463.10 · Sent 3 Nov</p></article>
+        <article class="card"><h3>Atelier Morel</h3><p>1,980 words · minimum fee · $250.00 · Sent 12 Nov</p></article>
+        <article class="card"><h3>Northgate Press</h3><p>Counting 2 source files … · Draft</p></article>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.getElementById('workspace').textContent = localStorage.getItem('wordbill.workspace') || '';
+  </script>
+</body>
+</html>

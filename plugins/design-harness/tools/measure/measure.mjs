@@ -11,7 +11,7 @@
  *        [--viewports 1366x768,390x844] \
  *        [--select ".nav__link" --select "text=Sign in"] [--props font-size,gap,padding-left] [--lines] \
  *        [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--limit 20] [--out FILE.json] \
- *        [--session NAME] [--wait 300] [--surface NAME]
+ *        [--session NAME] [--wait 300] [--surface NAME] [--signed-out]
  *   design-harness measure <mock folder> --pages a-plan/index.html --select "figure.picture"
  *
  *   <folder>   in place of --base: serves that folder of local pages (a design
@@ -36,13 +36,18 @@
  *
  * Defaults from the settings (`--surface`, else the first `site` surface): the
  * viewports are `surfaces.<s>.viewports.default`; the dev chrome of the
- * surface's framework preset is hidden. Each page is scrolled through and back
+ * surface's framework preset is hidden. With --base, a `ui` surface's pages are
+ * measured with its saved sign-in for this tree (`design-harness login
+ * <surface>`); where the surface records a sign-in page and none is saved, or a
+ * page lands on the sign-in page (the state expired), it stops with exit 3
+ * naming `design-harness login <surface>`. `--signed-out` loads none. Each page is scrolled through and back
  * before it is measured, so anything that plays on entry has played (a sweep
  * skips that). Runs in its OWN named playwright-cli session (--session) and
  * closes only that one; the run-code file goes to the OS temp folder.
  *
  * Exit codes: 0 measured · 1 bad arguments or an invalid settings file ·
- * 2 the browser or a page failed (the output is printed).
+ * 2 the browser or a page failed (the output is printed) · 3 the surface needs
+ * a sign-in it does not have (none saved for this tree, or expired).
  *
  * The pure halves are in `measureLib.mjs`, tested by `measure.test.mjs`.
  */
@@ -51,14 +56,16 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
+import { HarnessError } from '../../lib/errors.mjs';
 import { pwAsync as pw } from '../../lib/browser/playwright.mjs';
+import { checkSignedIn, loadSignIn, savedSignIn, takeSignedOutOption, wrapForSignIn } from '../../lib/browser/signIn.mjs';
 import { defaultViewports, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { joinInjectedCss } from '../mock-shots/mockShotsLib.mjs';
 import { listen, serveFolder } from '../static-server/staticServerLib.mjs';
 import { buildRunCode, DEFAULT_VIEWPORTS, formatResults, isNavigationRace, parseArgs, parseRunResult } from './measureLib.mjs';
 
 const USAGE =
-  'usage: design-harness measure (<dir> | --base http://host:port) --pages /,/a/ [--viewports 1366x768,390x844] [--select CSS|text=…]… [--props a,b] [--lines] [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--css RULES]… [--css-file PATH]… [--limit N] [--out FILE.json] [--session NAME] [--wait MS] [--surface NAME] [--help]';
+  'usage: design-harness measure (<dir> | --base http://host:port) --pages /,/a/ [--viewports 1366x768,390x844] [--select CSS|text=…]… [--props a,b] [--lines] [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--css RULES]… [--css-file PATH]… [--limit N] [--out FILE.json] [--session NAME] [--wait MS] [--surface NAME] [--signed-out] [--help]';
 
 async function main() {
   const argv = process.argv.slice(2);
@@ -66,7 +73,8 @@ async function main() {
     console.log(USAGE);
     return 0;
   }
-  const { surface, rest } = takeSurfaceOption(argv);
+  const { surface, rest: afterSurface } = takeSurfaceOption(argv);
+  const { signedOut, rest } = takeSignedOutOption(afterSurface);
   const found = await resolveSurface({ surface });
   const opts = parseArgs(rest, { viewports: defaultViewports(found, DEFAULT_VIEWPORTS) });
   if (opts.error) {
@@ -82,6 +90,8 @@ async function main() {
     return 1;
   }
   const { hideCss } = devStripForSurface(found?.surface);
+  // A folder of mocks is no page of the app: only a run against --base signs in.
+  const signIn = opts.dir ? null : savedSignIn(found, { base: opts.base, signedOut });
 
   let failed = false;
   let results = null;
@@ -97,21 +107,27 @@ async function main() {
       console.error(opened.stdout, opened.stderr);
       throw new Error('playwright-cli open failed');
     }
+    await loadSignIn(pw, opts.session, signIn);
     const codeFile = join(mkdtempSync(join(tmpdir(), 'measure-')), 'run.js');
-    writeFileSync(codeFile, buildRunCode({ ...opts, css, hideCss }));
+    const targets = opts.pages.map((p) => `${opts.base}${p}`);
+    writeFileSync(codeFile, wrapForSignIn(signIn, buildRunCode({ ...opts, css, hideCss }), targets));
     let run = await pw(opts.session, ['run-code', `--filename=${codeFile}`]);
     // A page that navigates while it is measured (a dev server reloading it
     // after its first load) destroys the evaluation; the page is measured once more.
     if (isNavigationRace(run.stdout)) run = await pw(opts.session, ['run-code', `--filename=${codeFile}`]);
+    checkSignedIn(signIn, run.stdout);
     results = parseRunResult(run.stdout);
     if (run.status !== 0 || /### Error/.test(run.stdout || '') || !results) {
       console.error(run.stdout, run.stderr);
       failed = true;
     }
   } catch (err) {
+    // A missing or expired sign-in is the caller's to fix: it ends the run with its own message.
+    if (err instanceof HarnessError) throw err;
     console.error(`measure: ${err.message}`);
     failed = true;
   } finally {
+    signIn?.cleanup();
     await pw(opts.session, ['close']);
     if (server) server.close();
   }

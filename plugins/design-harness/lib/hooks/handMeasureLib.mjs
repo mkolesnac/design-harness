@@ -1,7 +1,7 @@
 // Pure half of the `refuse-hand-measure` hook (`hooks/refuse-hand-measure.mjs`): recognises a
 // hand-written Playwright script that loads a page and reads element boxes or computed styles —
 // the job `design-harness measure` already does (repeatable `--select`, `--props`, `--viewports`,
-// `--lines`, `--overflow`, `--sweep`; a folder of mocks; `--account` for a signed-in route).
+// `--lines`, `--overflow`, `--sweep`; a folder of mocks; a signed-in route with `--surface <ui surface>`).
 //
 // Why a refusal: in the project this was extracted from, a design session wrote four such scripts
 // in four subagents although their briefs named the measuring tool, and 36 earlier sessions over
@@ -46,5 +46,5 @@ export function isExemptPath(filePath) {
 export const REFUSAL =
   'This script loads a page and reads element boxes or computed styles — `design-harness measure` does that, tested: ' +
   '`design-harness measure --base <url> --pages / --viewports 1366x768,390x844 --select "<css>" --select "<css>" --props font-size,color [--lines] [--overflow] [--sweep 320-1920:8]` ' +
-  '(a folder of mocks: `design-harness measure <dir> --pages a/index.html …`; a signed-in route of a product-UI surface: add `--account <account> [--workspace <id>]`; measuring after a click or a fill: `design-harness app-shots` with `measure` steps). ' +
+  '(a folder of mocks: `design-harness measure <dir> --pages a/index.html …`; a signed-in route of a product-UI surface: add `--surface <s>`, which loads its saved sign-in (`design-harness login <s>` saves it); measuring after a click or a fill: `design-harness app-shots` with `measure` steps). ' +
   'See `design-harness measure --help`. If neither can do it, put a comment line `measure cannot: <reason>` in the script and write it again.';

@@ -280,9 +280,9 @@ surface, else the first surface:
   prints the focused field, the open dialogs' text and values, toasts and lit rows
   then, so one states file covers a flow's several moments; `--session <name>
   --keep-open` leaves the session open for a flow that has to be probed step by step).
-  The signed-in screens of a `ui` surface are captured with its saved sign-in
-  (`design-harness login <s>`, `surfaces.<s>.signIn`); a surface that signs no one in
-  — a marketing site — is captured as served pages;
+  The signed-in screens of a `ui` surface are captured with its saved sign-in (below,
+  „Signing in"); a surface that signs no one in — a marketing site — is captured as
+  served pages;
 - an element's box, gap or computed style, and whether a page scrolls sideways at any
   width (`--overflow --sweep 320-1920:8`): `design-harness measure --surface <s>` (a
   folder of mocks passed as its first argument, as to `mock-shots`; `--lines` for where
@@ -290,6 +290,34 @@ surface, else the first surface:
 - a region of a capture (one section, the page from the hero down to a given section):
   `design-harness crop` from the box `measure` gives, never a hand-written sharp
   script.
+
+**Signing in.** A `ui` surface whose `surfaces.<s>.signIn` names its sign-in page is
+captured signed in: every tool above run with `--surface <s>` against its server loads
+the surface's saved sign-in for this tree (`docs/settings.md` → „The saved sign-ins")
+before its first page. Before the capture agent is spawned, the orchestrator makes
+sure one is saved, once per tree and surface; where `<stateDir>/sign-in/<tree>/<s>.json`
+exists (`config show` gives `stateDir` and `tree`), nothing is asked:
+
+- **The account** is the one the procedure names (as whom, below) — for pictures of the
+  product on a marketing site, the demo account the owner names
+  (`docs/site/app-pictures.md`). Its credentials come from the session: variables of
+  the environment that name them, or what the owner told the session for this tree.
+  Where the session has none, ask the owner once (`AskUserQuestion`: the account's
+  e-mail and password, or „I'll sign in myself in the browser"). Under `auto` nobody
+  is asked: with no credentials in the session, nothing behind the sign-in is captured
+  or judged, and a decision-stop item names `design-harness login <s>`. Never write
+  the credentials down — not in the scratchpad, a states file, the report or a record;
+  where the session has them as variables, pass the variables, not their values
+  (`--user "$<VAR>" --password "$<VAR>"`).
+- **Sign in** with `design-harness login <s> --base <the surface's URL> --user <u>
+  --password <p>`; with the owner's „I'll sign in myself", `design-harness login <s>
+  --base <URL>` run in the background — a headed browser opens on the sign-in page,
+  and the state is saved once the owner has signed in. A failed sign-in exits 2 with
+  the page's text and its error message: show it to the owner and ask again once.
+- **A tool that stops with exit 3** has no saved sign-in for this tree, or the app has
+  expired it (a page went to the sign-in page): sign in again as above, then run the
+  tool again. A screen of the signed-out app — the sign-in page itself — is captured
+  with `--signed-out`.
 
 The rules:
 
@@ -441,8 +469,9 @@ the captures and the inventories are back.**
   `surfaces.<s>.viewports.default` — its screenshots are of the overlay only, never
   plain captures of states step 2 already holds — run with
   `design-harness detect-overlay --surface <s> --base <dev server URL> --pages <paths>
-  --out <dir>` (its viewports default to `surfaces.<s>.viewports.default`; a signed-in
-  route of a `ui` surface is overlaid with its saved sign-in, as step 2 captures it),
+  --out <dir>` (its viewports default to `surfaces.<s>.viewports.default`; a `ui`
+  surface's routes are overlaid with its saved sign-in, as step 2 → „Signing in"
+  captures them, and an exit 3 is handled as there),
   never a hand-written injection script; it ends with `design-harness impeccable
   live-server stop --keep-inject` itself.
 

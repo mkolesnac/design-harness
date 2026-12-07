@@ -214,8 +214,8 @@ describe('loadConfig', () => {
     const app = config.surfaces.app;
     expect(app.urlCommand).toBe('node scripts/dev-url.mjs hero-rework');
     expect(app.urlFrom).toBe('urlCommand');
-    if (app.url === null) expect(app.urlError).toMatch(/no server answers at http:\/\/hero-rework\.app\.localhost:5173/);
-    else expect(app.url).toBe('http://hero-rework.app.localhost:5173');
+    if (app.url === null) expect(app.urlError).toMatch(/no server answers at http:\/\/hero-rework\.app\.localhost:47913/);
+    else expect(app.url).toBe('http://hero-rework.app.localhost:47913');
   });
 
   test('a surface in another language gets that preset', async () => {

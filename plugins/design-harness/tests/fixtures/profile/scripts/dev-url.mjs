@@ -3,7 +3,7 @@
 // prints the tree's server URL only where a server answers there, and otherwise exits
 // non-zero saying so — the contract of `docs/settings.md` → „`urlCommand`".
 const tree = process.argv[2] || 'main';
-const url = `http://${tree}.app.localhost:5173`;
+const url = `http://${tree}.app.localhost:47913`;
 
 try {
   await fetch(url, { signal: AbortSignal.timeout(2000) });

@@ -20,11 +20,27 @@ root.
 ## The capture command
 
 The captures are taken from the `ui` surface (`<u>` below) with the plugin's own tools,
-never with a command of the project's. The surface is signed in once with its saved
-sign-in — `design-harness login <u>`, as the demo account the owner names when the run
-first needs a capture (never a test account, whose names and data are made up) — and
-every capture of the run is taken in that state, on the surface's server
-(`surfaces.<u>.url`, started as `docs/engine/steps.md` → 1 starts a surface's server):
+never with a command of the project's, on the surface's server (`surfaces.<u>.url`,
+started as `docs/engine/steps.md` → 1 starts a surface's server), signed in as the
+**demo account** — the account the owner names for pictures of the product, never a
+test account, whose names and data are made up:
+
+- **Which account.** When the run first needs a capture, it asks the owner once which
+  account is the demo account, unless the session already knows it for this tree; the
+  answer holds for the run.
+- **Its sign-in** is saved once per tree, as `docs/engine/steps.md` → 2 → „Signing
+  in" says: the credentials from the session (variables of the environment, or what
+  the owner told the session for this tree), else asked of the owner once — or the
+  owner signs in in the browser — then `design-harness login <u> --base <its URL>
+  [--user … --password …]`. They are never written down. Where a sign-in of
+  `<u>` is already saved for this tree, the run asks whether it is the demo account's
+  before it captures, and signs in again when it is not.
+- **Every capture** of the run is taken in that state: `app-shots`, `measure` and
+  `mock-shots` run with `--surface <u>` load it. A tool that stops with exit 3 (no
+  saved sign-in, or one the app has expired) is answered by signing in again, never by
+  capturing signed out.
+
+What is captured, and how:
 
 - **A shot** is one screen of the app in one state at one window size, written as one
   state of a states file in the run's scratchpad (`design-harness app-shots --help`

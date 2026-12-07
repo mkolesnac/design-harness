@@ -36,6 +36,12 @@ export const TOOLS = [
     summary: 'screenshot mocks or a running site at the surface viewports: first screen, full page, slices, elements, filmstrips, a comparison sheet',
   },
   {
+    name: 'login',
+    run: 'node',
+    path: 'tools/login/login.mjs',
+    summary: "sign in to a ui surface once (as the account given, or by the owner in a browser) and save the browser state for this tree, which the browser tools load",
+  },
+  {
     name: 'app-shots',
     run: 'node',
     path: 'tools/app-shots/app-shots.mjs',

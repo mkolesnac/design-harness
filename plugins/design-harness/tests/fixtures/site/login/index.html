@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in – Wordbill</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>.signup input[type=password] { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }</style>
+</head>
+<body>
+  <!--
+    The fixture's sign-in page, for `design-harness login`. A static site has no
+    server session, so the page plays one: the demo account (demo@example.com,
+    password demo) gets the cookie `wordbill_session`, whose value is the time it
+    expires (eight hours on), and a remembered workspace in local storage; then it
+    goes to `?next=` or /invoices/. Anything else shows an error and stays here.
+  -->
+  <header class="site-header">
+    <div class="wrap"><a class="logo" href="/">Word<span>bill</span></a></div>
+  </header>
+  <main class="section">
+    <div class="wrap">
+      <h1>Sign in to Wordbill</h1>
+      <form class="signup" id="sign-in" novalidate>
+        <label hidden>Search the help <input type="search" name="q"></label>
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password">
+        <p class="field-error" id="error" role="alert" hidden></p>
+        <button class="button" type="submit">Sign in</button>
+      </form>
+    </div>
+  </main>
+  <script>
+    document.getElementById('sign-in').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const error = document.getElementById('error');
+      if (email !== 'demo@example.com' || password !== 'demo') {
+        error.textContent = 'That e-mail and password do not match an account.';
+        error.hidden = false;
+        return;
+      }
+      const expires = Date.now() + 8 * 60 * 60 * 1000;
+      document.cookie = `wordbill_session=${expires}; path=/; max-age=${8 * 60 * 60}; SameSite=Lax`;
+      localStorage.setItem('wordbill.workspace', 'Demo translations');
+      const next = new URLSearchParams(location.search).get('next');
+      setTimeout(() => location.assign(next && next.startsWith('/') ? next : '/invoices/'), 300);
+    });
+  </script>
+</body>
+</html>

@@ -7,7 +7,7 @@
  * Usage:
  *   design-harness mock-shots <dir> --pages d1.html,d2.html \
  *        [--viewports 1366x768,390x844] [--out <dir>/shots] [--session NAME] [--port 0] \
- *        [--compare sheet:d1@1366-first,d2@1366-first,/abs/current-1366-first.png] [--surface NAME]
+ *        [--compare sheet:d1@1366-first,d2@1366-first,/abs/current-1366-first.png] [--surface NAME] [--signed-out]
  *   design-harness mock-shots <dir> --base http://localhost:4321 \
  *        --pages /,/pricing/,/features/invoices/ --viewports 1366x768,1920x1080,390x844 --slices
  *   design-harness mock-shots <dir> --base http://localhost:4321 \
@@ -18,7 +18,12 @@
  * Defaults from the settings (`--surface`, else the first `site` surface): the
  * viewports are `surfaces.<s>.viewports.default`, and the dev chrome hidden on
  * every page is the CSS of the `surfaces.<s>.framework` preset. Outside a
- * project: 1366x768,390x844 and nothing hidden.
+ * project: 1366x768,390x844 and nothing hidden. With --base and a `ui` surface,
+ * the pages are captured with the surface's saved sign-in for this tree
+ * (`design-harness login <surface>`); where the surface records a sign-in page
+ * and none is saved, or a page lands on the sign-in page (the state expired),
+ * it stops with exit 3 naming `design-harness login <surface>`. `--signed-out`
+ * loads none; a folder of mocks never loads one.
  *
  * What it does, in one process:
  *   1. serves <dir> over HTTP on --port (0 = a free one) with the shared static
@@ -52,7 +57,8 @@
  *      absolute path, one per line.
  *
  * Exit codes: 0 all captures written · 1 bad arguments or an invalid settings file ·
- * 2 a capture or the browser failed (the playwright-cli output is printed).
+ * 2 a capture or the browser failed (the playwright-cli output is printed) ·
+ * 3 the surface needs a sign-in it does not have (none saved for this tree, or expired).
  *
  * The pure halves are in `mockShotsLib.mjs`, tested by `mock-shots.test.mjs`.
  */
@@ -61,6 +67,7 @@ import { join, resolve } from 'node:path';
 
 import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
 import { pwAsync as pw } from '../../lib/browser/playwright.mjs';
+import { checkSignedIn, loadSignIn, savedSignIn, takeSignedOutOption, wrapForSignIn } from '../../lib/browser/signIn.mjs';
 import { defaultViewports, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { listen, serveFolder } from '../static-server/staticServerLib.mjs';
 import {
@@ -77,7 +84,7 @@ import {
   resolveCompareImages,
 } from './mockShotsLib.mjs';
 
-const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS]] [--css RULES]… [--css-file PATH]… [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME]`;
+const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS]] [--css RULES]… [--css-file PATH]… [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME] [--signed-out]`;
 
 /** Rewrites an image path so the static server can serve it: absolute → /abs/…, relative → as is. */
 function sheetSrc(path) {
@@ -85,7 +92,8 @@ function sheetSrc(path) {
 }
 
 async function main() {
-  const { surface, rest } = takeSurfaceOption(process.argv.slice(2));
+  const { surface, rest: afterSurface } = takeSurfaceOption(process.argv.slice(2));
+  const { signedOut, rest } = takeSignedOutOption(afterSurface);
   const found = await resolveSurface({ surface });
   const opts = parseArgs(rest, { viewports: defaultViewports(found, DEFAULT_VIEWPORTS) });
   if (opts.error) {
@@ -93,6 +101,8 @@ async function main() {
     return 1;
   }
   const { hideCss } = devStripForSurface(found?.surface);
+  // Only the pages of a running app sign in; a folder of mocks is served as it is.
+  const signIn = opts.base ? savedSignIn(found, { base: opts.base, signedOut }) : null;
   const dir = resolve(opts.dir);
   const shotsDir = resolve(opts.out || join(dir, 'shots'));
   mkdirSync(shotsDir, { recursive: true });
@@ -138,6 +148,7 @@ async function main() {
       console.error(opened.stdout, opened.stderr);
       throw new Error('playwright-cli open failed');
     }
+    await loadSignIn(pw, opts.session, signIn);
     const code = buildRunCode({
       baseUrl,
       base: opts.base,
@@ -155,13 +166,20 @@ async function main() {
       compare,
     });
     const codeFile = join(shotsDir, `_mock-shots-${process.pid}.js`);
-    writeFileSync(codeFile, code);
+    writeFileSync(codeFile, wrapForSignIn(signIn, code, opts.base ? opts.pages.map((p) => `${opts.base}${p}`) : []));
     let run;
     try {
       run = await pw(opts.session, ['run-code', `--filename=${codeFile}`]);
     } finally {
       // The run-code script is only the browser's input: it is not left among the captures.
       rmSync(codeFile, { force: true });
+    }
+    if (signIn) {
+      // A page that went to the sign-in page was captured under the name of the page asked for:
+      // every capture of this run's pages goes, so no such picture is left to be read as the page.
+      const stems = opts.pages.map((p) => `${pageStem(p)}-`);
+      const ours = readdirSync(shotsDir).filter((n) => n.endsWith('.png') && stems.some((st) => n.startsWith(st)));
+      checkSignedIn(signIn, run.stdout, [...ours.map((n) => join(shotsDir, n)), ...(compare ? [compare.pngPath] : [])]);
     }
     if (run.status !== 0 || /### Error/.test(run.stdout || '')) {
       console.error(run.stdout, run.stderr);
@@ -194,6 +212,7 @@ async function main() {
     }
     if (compare) written.push(compare.pngPath);
   } finally {
+    signIn?.cleanup();
     await pw(opts.session, ['close']);
     server.close();
   }

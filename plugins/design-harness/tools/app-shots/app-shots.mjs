@@ -4,7 +4,7 @@
  * the viewports a pass judges at.
  *
  *   design-harness app-shots --base http://localhost:5173 --out <scratch>/captures \
- *     [--surface NAME] \
+ *     [--surface NAME] [--signed-out] \
  *     [--viewports 1366x768,1920x1080,390x844] [--kinds first,full] [--session NAME] [--keep-open] \
  *     (--routes /invoices,/invoices/<id> | --states <states.json>)
  *
@@ -15,8 +15,14 @@
  * surface's judging viewport (`surfaces.<s>.viewports.judging`; 1366x768
  * outside a project).
  *
- * It signs no one in, and hides the dev chrome of the surface's framework
- * preset on every page it opens.
+ * It hides the dev chrome of the surface's framework preset on every page it
+ * opens. For a `ui` surface it loads the surface's saved sign-in for this tree
+ * (`design-harness login <surface>` saves it) before the first page, so the
+ * routes are captured signed in; where the surface records a sign-in page
+ * (`signIn`) and none is saved, or a page lands on the sign-in page (the app
+ * has expired the state), it stops with exit 3 naming `design-harness login
+ * <surface>`. `--signed-out` loads none: the routes as an anonymous visitor
+ * sees them (the sign-in page itself, a public page).
  *
  * A states file is a JSON array:
  *
@@ -48,18 +54,21 @@
  *
  * Exit codes: 0 every capture written; 1 bad usage or an invalid settings
  * file; 2 the browser failed or a capture is missing (the
- * playwright-cli output is printed).
+ * playwright-cli output is printed); 3 the surface needs a sign-in it does
+ * not have (none saved for this tree, or expired).
  */
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
 import { pwSync as pw } from '../../lib/browser/playwright.mjs';
+import { checkSignedIn, loadSignIn, savedSignIn, takeSignedOutOption, wrapForSignIn } from '../../lib/browser/signIn.mjs';
 import { judgingViewport, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { buildRunCode, DEFAULT_VIEWPORTS, parseArgs, planCaptures, statesFromRoutes, validateStates } from './appShotsLib.mjs';
 
-const USAGE = `usage: design-harness app-shots --base <url> --out <dir> [--surface <name>]
-  The framework's dev chrome is hidden on every page.
+const USAGE = `usage: design-harness app-shots --base <url> --out <dir> [--surface <name>] [--signed-out]
+  The framework's dev chrome is hidden on every page. A ui surface is captured with its saved
+  sign-in (design-harness login <surface>); --signed-out captures it as an anonymous visitor.
   [--viewports 1366x768,…] [--kinds first,full] [--session <name>]
   [--keep-open]  with --session: leave the session open (on the last captured
                  state) for your own playwright-cli calls; you close it
@@ -78,7 +87,8 @@ async function main() {
     console.log(USAGE);
     return 0;
   }
-  const { surface, rest } = takeSurfaceOption(argv);
+  const { surface, rest: afterSurface } = takeSurfaceOption(argv);
+  const { signedOut, rest } = takeSignedOutOption(afterSurface);
   const found = await resolveSurface({ surface });
   const opts = parseArgs(rest, { viewports: [judgingViewport(found, DEFAULT_VIEWPORTS[0])] });
   if (opts.error) {
@@ -105,11 +115,13 @@ async function main() {
   }
 
   const { hideCss } = devStripForSurface(found?.surface);
+  // Before anything opens: a ui surface with no saved sign-in stops here.
+  const signIn = savedSignIn(found, { base: opts.base, signedOut });
   const outDir = resolve(opts.out);
   mkdirSync(outDir, { recursive: true });
   const plan = planCaptures(states, { viewports: opts.viewports, kinds: opts.kinds, outDir, base: opts.base });
   const codeFile = join(outDir, `_app-shots-${process.pid}.js`);
-  writeFileSync(codeFile, buildRunCode({ hideCss, plan }));
+  writeFileSync(codeFile, wrapForSignIn(signIn, buildRunCode({ hideCss, plan }), plan.map((c) => c.url)));
 
   let failed = false;
   try {
@@ -118,7 +130,9 @@ async function main() {
       console.error(opened.stdout, opened.stderr);
       throw new Error('playwright-cli open failed');
     }
+    await loadSignIn(pw, opts.session, signIn);
     const run = pw(opts.session, ['run-code', `--filename=${codeFile}`]);
+    checkSignedIn(signIn, run.stdout, [codeFile, ...plan.flatMap((c) => Object.values(c.files))]);
     if (run.status !== 0 || /### Error/.test(run.stdout || '')) {
       console.error(run.stdout, run.stderr);
       failed = true;
@@ -127,7 +141,11 @@ async function main() {
       const result = /### Result\s*\n([\s\S]*?)(?:\n###|$)/.exec(run.stdout || '');
       if (result) console.log(result[1].trim());
     }
+  } catch (err) {
+    failed = true;
+    throw err;
   } finally {
+    signIn?.cleanup();
     if (opts.keepOpen && !failed) {
       console.log(`session left open: ${opts.session} — close it with: playwright-cli -s=${opts.session} close`);
     } else {
