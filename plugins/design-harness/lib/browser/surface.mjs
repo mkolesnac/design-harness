@@ -69,6 +69,36 @@ export async function resolveSurface({ cwd = process.cwd(), surface, pluginRoot 
   return { name, surface: all.surfaces[name], config: all };
 }
 
+/**
+ * The URL the surface's server answers at: `base` where the run names one, else
+ * the surface's resolved `url` (its `urlCommand` run). Throws a HarnessError
+ * (exit 1) naming `--base` where the surface has no URL a run can use.
+ */
+export async function surfaceBase(found, base, { cwd = process.cwd() } = {}) {
+  if (base) return base;
+  const { config } = await loadConfig({ cwd, surface: found.name, runUrl: true });
+  const s = config.surfaces[found.name];
+  if (!s.url && s.urlCommand?.includes('{port}')) {
+    throw new HarnessError(`surfaces.${found.name}.urlCommand needs the run's {port}: give --base <the URL the surface's server answers at>`);
+  }
+  if (!s.url) throw new HarnessError(`surfaces.${found.name}.url: ${s.urlError ?? 'no URL'}; start the surface's server, or give --base <its URL>`);
+  if (s.url.includes('{port}')) {
+    throw new HarnessError(`surfaces.${found.name}.url is ${s.url}: give --base <the URL the surface's server answers at> (its {port} is the run's)`);
+  }
+  return s.url.replace(/\/+$/, '');
+}
+
+/**
+ * A tool's arguments with `--base <the surface's URL>` in front where the run
+ * names no `--base` of its own and a surface was resolved: a tool that takes
+ * `--surface` needs no `--base` for a surface whose URL the settings give.
+ * Without a surface (no settings file) the arguments are returned as they are.
+ */
+export async function withSurfaceBase(found, argv, opts = {}) {
+  if (!found || argv.includes('--base')) return argv;
+  return ['--base', await surfaceBase(found, undefined, opts), ...argv];
+}
+
 /** `surfaces.<s>.viewports.default`, or `fallback` without a surface. */
 export function defaultViewports(found, fallback) {
   return found ? [...found.surface.viewports.default] : [...fallback];

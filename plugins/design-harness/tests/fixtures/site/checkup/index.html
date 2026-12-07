@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoicing check-up – Wordbill</title>
+  <meta name="description" content="Eleven questions and seven checklists about how you invoice, then a result you can send to yourself.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/">Word<span>bill</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/pricing/">Pricing</a>
+        <a class="button" href="/estimate/">Try the estimate</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="section estimate-page" aria-labelledby="checkup-title">
+      <div class="wrap">
+        <h2 id="checkup-title">Invoicing check-up</h2>
+        <p class="lead">Eleven questions, then seven checklists, then your result. A long flow on one page: it saves your place in this browser, so a reload brings you back to where you were.</p>
+        <astro-island uid="checkup-1" component-url="/src/components/Checkup.tsx" client="load">
+          <div class="estimate" id="checkup">
+            <p class="estimate__progress">Question 1 of 11</p>
+            <h3 class="estimate__question">How many clients do you invoice in a month?</h3>
+            <div class="estimate__choices">
+              <button class="estimate__choice" type="button" data-i="0">Rarely</button>
+              <button class="estimate__choice" type="button" data-i="1">Sometimes</button>
+              <button class="estimate__choice" type="button" data-i="2">Always</button>
+            </div>
+          </div>
+        </astro-island>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Wordbill · invoicing for freelance translators<br>An invented product: the fixture site of the design-harness plugin.</p>
+    </div>
+  </footer>
+  <astro-dev-toolbar><span>dev toolbar</span><span>⚙</span><span>✕</span></astro-dev-toolbar>
+  <script src="/checkup/checkup.js"></script>
+</body>
+</html>

@@ -48,8 +48,16 @@ export const DEFAULT_VIEWPORTS = ['1366x768', '390x844'];
 /** The pages walked when the run names none: the surface's index page. */
 export const DEFAULT_PAGES = ['/'];
 
-/** A walk that has not reached its end after this many screens stops there. */
-export const MAX_SCREENS = 15;
+/**
+ * A walk that has not reached its end after this many screens stops there
+ * (`--max-screens N` sets it). High enough for a real questionnaire — a score
+ * of questions, the lists after them, the result — while a flow that never ends
+ * still stops.
+ */
+export const MAX_SCREENS = 60;
+
+/** The most `--max-screens` takes. */
+export const MAX_SCREENS_LIMIT = 500;
 
 /** At most this many disclosures are opened on one page (each is a capture per viewport). */
 export const MAX_DISCLOSURES = 12;
@@ -59,7 +67,8 @@ export const REASONS = {
   sent: 'sent state not walked',
   nochange: 'no screen change after the primary button',
   link: 'the primary button leaves the page: a link, not a flow',
-  max: `no end after ${MAX_SCREENS} screens`,
+  max: 'no end within the screen limit',
+  repeat: 'the way forward goes back to a screen already walked',
   gone: 'not found again after a reload',
   hidden: 'hidden at this width',
   cap: `more than ${MAX_DISCLOSURES} disclosures on the page: the first ${MAX_DISCLOSURES} opened`,
@@ -73,9 +82,10 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     out: null,
     pages: [...DEFAULT_PAGES],
     viewports: [...viewports],
+    maxScreens: MAX_SCREENS,
     session: `site-walks-${process.pid}`, // per process: session names are machine-wide
   };
-  const withValue = ['--base', '--out', '--pages', '--viewports', '--session'];
+  const withValue = ['--base', '--out', '--pages', '--viewports', '--session', '--max-screens'];
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     let v;
@@ -89,7 +99,10 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     else if (a === '--pages') opts.pages = splitList(v);
     else if (a === '--viewports') opts.viewports = splitList(v);
     else if (a === '--session') opts.session = v;
-    else return { error: `unknown argument ${a}` };
+    else if (a === '--max-screens') {
+      opts.maxScreens = Number(v);
+      if (!/^\d+$/.test(v) || opts.maxScreens < 1 || opts.maxScreens > MAX_SCREENS_LIMIT) return { error: `--max-screens takes a whole number from 1 to ${MAX_SCREENS_LIMIT}, got ${v}` };
+    } else return { error: `unknown argument ${a}` };
   }
   if (!opts.base) return { error: '--base <site url> is required' };
   if (!/^https?:\/\//.test(opts.base)) return { error: `--base must be an http(s) URL, got ${opts.base}` };
@@ -211,6 +224,25 @@ export function classifyScreen(controls, words) {
   const styled = others.filter((c) => looksPrimary(c));
   const primary = styled.length ? styled[styled.length - 1] : others.length ? others[others.length - 1] : null;
   return { toggles, choices, primary, sends, backs };
+}
+
+/**
+ * What tells a screen from another: the page's address and the words on it
+ * (`identity`, from the scope collector) without the labels of the buttons that
+ * act — the way forward, a back button, a send — which change with what was
+ * ticked ("None of these yet" becomes "Continue"). A walk that arrives on a
+ * screen with a key it has met has gone back.
+ */
+export function screenKey(identity, screen) {
+  const squash = (x) => String(x ?? '').replace(/\s+/g, ' ').trim();
+  const labels = [screen.primary, ...screen.backs, ...screen.sends]
+    .filter(Boolean)
+    .map((c) => squash(c.label))
+    .filter((l) => l !== '')
+    .sort((a, b) => b.length - a.length);
+  let key = squash(identity);
+  for (const l of labels) key = key.split(l).join(' ');
+  return squash(key);
 }
 
 /** Index of the first or the last of `n` items. */
@@ -552,7 +584,9 @@ export function collectPage() {
 
 /**
  * Describes one part's container as it is now (`sel`, else `outer` where the
- * container replaced itself): its heading, a fingerprint of its content, its
+ * container replaced itself): its heading, its `identity` (the page's address
+ * and the container's text: the same screen whatever is typed or ticked on it,
+ * so a walk tells a screen it has shot from a new one), a fingerprint of its content, its
  * visible controls and fields (marked `data-dh-c` afresh) and its closed folds.
  * Returns `{ found: false }` when neither is on the page.
  */
@@ -636,6 +670,8 @@ export function collectScope({ sel, outer }) {
   return {
     found: true,
     heading: heading.length > 60 ? `${heading.slice(0, 57)}…` : heading,
+    // Which screen this is, apart from what was typed or ticked on it: the address and the words on it.
+    identity: `${location.pathname}${location.search}|${text(el)}`,
     fingerprint: `${text(el)}|${el.querySelectorAll('*').length}|${values}`,
     controls,
     fields,
@@ -708,6 +744,57 @@ export function openFolds({ sel, outer = null }) {
   return closed.length;
 }
 
+/**
+ * Empties the origin's browser storage on a page that runs none of the site's
+ * own code: localStorage (then `keep` — the `{ name, value }` entries a saved
+ * sign-in holds — put back), sessionStorage, every IndexedDB database but
+ * `keepDatabases`, the Cache Storage and the service workers. What a walk's
+ * earlier screens saved must not reach the next walk.
+ */
+export async function clearBrowserState({ keep = [], keepDatabases = [] }) {
+  try {
+    window.localStorage.clear();
+    for (const e of keep) window.localStorage.setItem(e.name, e.value);
+  } catch (e) {
+    // storage not available on this origin: nothing to clear
+  }
+  try {
+    window.sessionStorage.clear();
+  } catch (e) {
+    // as above
+  }
+  try {
+    const dbs = indexedDB.databases ? await indexedDB.databases() : [];
+    await Promise.all(
+      dbs
+        .filter((d) => d.name && !keepDatabases.includes(d.name))
+        .map(
+          (d) =>
+            new Promise((done) => {
+              const request = indexedDB.deleteDatabase(d.name);
+              request.onsuccess = done;
+              request.onerror = done;
+              request.onblocked = done;
+              setTimeout(done, 1500);
+            }),
+        ),
+    );
+  } catch (e) {
+    // no IndexedDB
+  }
+  try {
+    if (window.caches) for (const k of await window.caches.keys()) await window.caches.delete(k);
+  } catch (e) {
+    // no Cache Storage
+  }
+  try {
+    if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+  } catch (e) {
+    // no service workers
+  }
+  return true;
+}
+
 /** The content fingerprint of `sel` (or `outer`), or null when neither is on the page. */
 export function fingerprintOf({ sel, outer = null }) {
   let el = document.querySelector(sel);
@@ -732,7 +819,36 @@ export async function runSiteWalks(page, C, H) {
   const events = [];
   const errors = [];
   const pg = page;
+  // What the browser holds before the first page opens — a saved sign-in's cookies and storage — is what every
+  // walk starts from; whatever a walk saves after that (progress in storage, a cookie, a database) is cleared.
+  const ctx = pg.context();
+  let baseline = { cookies: [], origins: [] };
+  try {
+    baseline = await ctx.storageState({ indexedDB: true });
+  } catch (e) {
+    try {
+      baseline = await ctx.storageState();
+    } catch (e2) {
+      // no baseline: every walk starts from nothing
+    }
+  }
+  const origin = ((/^(https?:\/\/[^/?#]+)/i.exec(C.base) || [])[1] || '').toLowerCase();
+  const kept = (baseline.origins || []).find((o) => String(o.origin).toLowerCase() === origin) || {};
+  const blank = C.base + '/__design-harness-blank__';
+  /** A clean browser for the next page: on a blank page of the site's origin (none of its scripts run, so none writes state back as it unloads). */
+  const freshBrowser = async () => {
+    await ctx.route(blank, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>.</title>' }));
+    try {
+      await pg.goto(blank, { waitUntil: 'load' });
+      await ctx.clearCookies();
+      await H.inPage(pg, 'clearBrowserState', { keep: kept.localStorage || [], keepDatabases: (kept.indexedDB || []).map((d) => d.name) });
+      if ((baseline.cookies || []).length) await ctx.addCookies(baseline.cookies);
+    } finally {
+      await ctx.unroute(blank);
+    }
+  };
   const load = async (path) => {
+    await freshBrowser();
     await pg.goto(C.base + path, { waitUntil: 'load' });
     await pg.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
     if (C.hideCss) await pg.addStyleTag({ content: C.hideCss });
@@ -784,6 +900,19 @@ export async function runSiteWalks(page, C, H) {
       if (now === null) return 'gone';
       if (now !== before) {
         await pg.waitForTimeout(C.settleMs);
+        // A screen that draws itself in steps is shot once it has stopped changing.
+        let last = now;
+        for (let k = 0; k < C.stableTries; k += 1) {
+          await pg.waitForTimeout(150);
+          let again;
+          try {
+            again = await H.inPage(pg, 'fingerprintOf', where);
+          } catch (e) {
+            break;
+          }
+          if (again === null || again === last) break;
+          last = again;
+        }
         return 'changed';
       }
     }
@@ -810,12 +939,23 @@ export async function runSiteWalks(page, C, H) {
     let varied = false;
     let screens = 0;
     let outcome = { reason: 'max' };
+    // Each screen walked, by its identity: a press that lands on one of them again went back, and the walk is at its end.
+    const seen = new Map();
+    let arrivedOn = null;
+    let pressed = '';
     for (let screen = 1; screen <= C.maxScreens; screen += 1) {
       let s = await H.inPage(pg, 'collectScope', where);
       if (!s.found) {
         outcome = { reason: null };
         break;
       }
+      const key = H.screenKey(s.identity, H.classifyScreen(s.controls, C.words));
+      if (key !== arrivedOn && seen.has(key)) {
+        outcome = { reason: 'repeat', detail: `„${pressed}" led back to screen ${seen.get(key)}` };
+        break;
+      }
+      arrivedOn = key;
+      if (!seen.has(key)) seen.set(key, screen);
       screens = screen;
       const name = (state) => ({ page: stem, part: part.key, pass, screen, state, width: vp.width });
       const info = (state, detail) => ({ path, part: base.part, pass, screen, state, heading: s.heading, detail });
@@ -890,7 +1030,12 @@ export async function runSiteWalks(page, C, H) {
         outcome = { reason: 'sent', detail: `„${go.control.label}" would ${off ? 'submit the form off the page' : 'send'}` };
         break;
       }
+      if (screen >= C.maxScreens) {
+        outcome = { reason: 'max', detail: `stopped on screen ${screen}${s.heading ? ` „${s.heading}"` : ''}; --max-screens raises the limit` };
+        break;
+      }
       if (go.kind === 'choice' && go.options >= 2) varied = true;
+      pressed = go.control.label;
       const before = await H.inPage(pg, 'fingerprintOf', where);
       const token = await mark();
       await at(go.control.c).click({ timeout: 5000, noWaitAfter: true });
@@ -981,6 +1126,7 @@ export const ENGINE_HELPERS = {
   looksPrimary,
   classifyScreen,
   pickIndex,
+  screenKey,
   chooseAdvance,
   chooseToggle,
   fieldValue,
@@ -993,7 +1139,7 @@ export const ENGINE_HELPERS = {
 };
 
 /** The collectors run in the page. */
-const COLLECTORS = { collectPage, collectScope, revealTab, frameScope, pageBox, openFolds, fingerprintOf };
+const COLLECTORS = { collectPage, collectScope, revealTab, frameScope, pageBox, openFolds, fingerprintOf, clearBrowserState };
 
 /**
  * The Playwright code for one call (`async page => {…}`): the pages, the
@@ -1001,7 +1147,7 @@ const COLLECTORS = { collectPage, collectScope, revealTab, frameScope, pageBox, 
  * engine inlined, each collector handed to `page.evaluate` as an expression.
  * Returns the engine's JSON string.
  */
-export function buildWalkCode({ base, outDir, pages, viewports, words, hideCss = '' }) {
+export function buildWalkCode({ base, outDir, pages, viewports, words, hideCss = '', maxScreens = MAX_SCREENS }) {
   const C = {
     base,
     outDir,
@@ -1010,10 +1156,11 @@ export function buildWalkCode({ base, outDir, pages, viewports, words, hideCss =
     words,
     hideCss,
     instantCss: INSTANT_SCROLL_CSS,
-    maxScreens: MAX_SCREENS,
+    maxScreens,
     maxDisclosures: MAX_DISCLOSURES,
     settleMs: 400,
     changeTries: 20,
+    stableTries: 8,
   };
   const MAX = `const MAX_DISCLOSURES = ${MAX_DISCLOSURES};`;
   const helperLines = Object.entries(ENGINE_HELPERS).map(([name, fn]) => `  const ${name} = ${fn.toString()};`);

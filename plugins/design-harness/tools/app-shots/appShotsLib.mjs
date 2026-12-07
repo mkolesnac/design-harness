@@ -11,6 +11,7 @@
  * (`hideCss`) on every page it opens.
  */
 
+import { pathOfUrl } from '../../lib/browser/signIn.mjs';
 import { INSTANT_SCROLL_CSS, parseViewport } from '../mock-shots/mockShotsLib.mjs';
 
 /** Viewports captured when neither the run, a state nor the surface names any. */
@@ -251,6 +252,32 @@ export function planCaptures(states, { viewports, kinds, outDir, base }) {
     }
   }
   return plan;
+}
+
+/**
+ * One warning line per capture whose page ended on another path than the
+ * route asked for (the server redirected: a sign-in page, a canonical path),
+ * whose picture is saved under the requested route's name all the same.
+ * `resultJson` is the run's returned JSON (one entry per planned capture, in
+ * order); an entry it cannot read is skipped.
+ */
+export function redirectWarnings(plan, resultJson) {
+  let results;
+  try {
+    results = JSON.parse(resultJson);
+    if (typeof results === 'string') results = JSON.parse(results);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(results)) return [];
+  const lines = [];
+  results.forEach((r, i) => {
+    const asked = plan[i] ? pathOfUrl(plan[i].url) : null;
+    const got = r && r.url ? pathOfUrl(r.url) : null;
+    if (asked === null || got === null || asked === got) return;
+    lines.push(`app-shots: warning: ${r.name} at ${r.width}: asked for ${asked}, the page ended on ${got} (a redirect); the captures are saved under „${r.name}"`);
+  });
+  return lines;
 }
 
 /**

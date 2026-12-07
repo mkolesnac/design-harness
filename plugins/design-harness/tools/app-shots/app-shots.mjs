@@ -3,7 +3,7 @@
  * app-shots — capture routes of a product UI or of a site, state by state, at
  * the viewports a pass judges at.
  *
- *   design-harness app-shots --base http://localhost:5173 --out <scratch>/captures \
+ *   design-harness app-shots [--base http://localhost:5173] --out <scratch>/captures \
  *     [--surface NAME] [--signed-out] \
  *     [--viewports 1366x768,1920x1080,390x844] [--kinds first,full] [--session NAME] [--keep-open] \
  *     (--routes /invoices,/invoices/<id> | --states <states.json>)
@@ -14,6 +14,12 @@
  * `<name>-<width>-full.png` (the whole page). The default viewport is the
  * surface's judging viewport (`surfaces.<s>.viewports.judging`; 1366x768
  * outside a project).
+ *
+ * `--base` defaults to the surface's resolved URL (`surfaces.<s>.url`, its
+ * `urlCommand` run) — as `login` takes it — so `--surface NAME` alone suffices;
+ * outside a project it is required. A route the server redirects elsewhere is
+ * still saved under the route's name: the run prints a warning line naming the
+ * requested and the final path.
  *
  * It hides the dev chrome of the surface's framework preset on every page it
  * opens. For a `ui` surface it loads the surface's saved sign-in for this tree
@@ -63,10 +69,11 @@ import { join, resolve } from 'node:path';
 import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
 import { pwSync as pw } from '../../lib/browser/playwright.mjs';
 import { checkSignedIn, loadSignIn, savedSignIn, takeSignedOutOption, wrapForSignIn } from '../../lib/browser/signIn.mjs';
-import { judgingViewport, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
-import { buildRunCode, DEFAULT_VIEWPORTS, parseArgs, planCaptures, statesFromRoutes, validateStates } from './appShotsLib.mjs';
+import { judgingViewport, resolveSurface, runMain, takeSurfaceOption, withSurfaceBase } from '../../lib/browser/surface.mjs';
+import { buildRunCode, DEFAULT_VIEWPORTS, parseArgs, planCaptures, redirectWarnings, statesFromRoutes, validateStates } from './appShotsLib.mjs';
 
-const USAGE = `usage: design-harness app-shots --base <url> --out <dir> [--surface <name>] [--signed-out]
+const USAGE = `usage: design-harness app-shots [--base <url>] --out <dir> [--surface <name>] [--signed-out]
+  --base defaults to the surface's URL (surfaces.<s>.url); a route that redirects is warned about.
   The framework's dev chrome is hidden on every page. A ui surface is captured with its saved
   sign-in (design-harness login <surface>); --signed-out captures it as an anonymous visitor.
   [--viewports 1366x768,…] [--kinds first,full] [--session <name>]
@@ -90,7 +97,7 @@ async function main() {
   const { surface, rest: afterSurface } = takeSurfaceOption(argv);
   const { signedOut, rest } = takeSignedOutOption(afterSurface);
   const found = await resolveSurface({ surface });
-  const opts = parseArgs(rest, { viewports: [judgingViewport(found, DEFAULT_VIEWPORTS[0])] });
+  const opts = parseArgs(await withSurfaceBase(found, rest), { viewports: [judgingViewport(found, DEFAULT_VIEWPORTS[0])] });
   if (opts.error) {
     console.error(`app-shots: ${opts.error}\n${USAGE}`);
     return 1;
@@ -139,7 +146,10 @@ async function main() {
     } else {
       // The run's return value: per capture, the final URL and the scrollWidth.
       const result = /### Result\s*\n([\s\S]*?)(?:\n###|$)/.exec(run.stdout || '');
-      if (result) console.log(result[1].trim());
+      if (result) {
+        console.log(result[1].trim());
+        for (const line of redirectWarnings(plan, result[1].trim())) console.error(line);
+      }
     }
   } catch (err) {
     failed = true;

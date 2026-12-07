@@ -1,11 +1,11 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { cleanup, makeRepo, tempDir } from '../../tests/helpers.mjs';
 import { HarnessError, UsageError } from '../errors.mjs';
-import { canvasHex, defaultViewports, judgingViewport, resolveSurface, takeSurfaceOption } from './surface.mjs';
+import { canvasHex, defaultViewports, judgingViewport, resolveSurface, surfaceBase, takeSurfaceOption, withSurfaceBase } from './surface.mjs';
 
 afterAll(cleanup);
 
@@ -20,6 +20,36 @@ describe('takeSurfaceOption', () => {
     expect(() => takeSurfaceOption(['--surface'])).toThrow(UsageError);
     expect(() => takeSurfaceOption(['--surface', '--pages', '/'])).toThrow(/needs the name/);
     expect(() => takeSurfaceOption(['--surface', 'a', '--surface=b'])).toThrow(/twice/);
+  });
+});
+
+describe('the surface URL as --base', () => {
+  const withUrl = (repo, url) => {
+    const file = join(repo, 'design-harness.json');
+    const settings = JSON.parse(readFileSync(file, 'utf8'));
+    settings.surfaces.web.url = url;
+    writeFileSync(file, JSON.stringify(settings));
+  };
+
+  test("--base is the surface's resolved URL where the run names none, and the run's own where it does", async () => {
+    const repo = makeRepo({ fixture: true });
+    withUrl(repo, 'http://localhost:4455/');
+    const found = await resolveSurface({ cwd: repo });
+    expect(await surfaceBase(found, undefined, { cwd: repo })).toBe('http://localhost:4455');
+    expect(await surfaceBase(found, 'http://localhost:1', { cwd: repo })).toBe('http://localhost:1');
+    expect(await withSurfaceBase(found, ['--out', '/o'], { cwd: repo })).toEqual(['--base', 'http://localhost:4455', '--out', '/o']);
+    const own = ['--out', '/o', '--base', 'http://localhost:1'];
+    expect(await withSurfaceBase(found, own, { cwd: repo })).toBe(own);
+  });
+
+  test('without a surface the arguments are left as they are', async () => {
+    expect(await withSurfaceBase(null, ['--out', '/o'])).toEqual(['--out', '/o']);
+  });
+
+  test("a surface whose URL needs the run's port says to give --base", async () => {
+    const repo = makeRepo({ fixture: true });
+    const found = await resolveSurface({ cwd: repo });
+    await expect(withSurfaceBase(found, ['--out', '/o'], { cwd: repo })).rejects.toThrow(/give --base <the URL/);
   });
 });
 

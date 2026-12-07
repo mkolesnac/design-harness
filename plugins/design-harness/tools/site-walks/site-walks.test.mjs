@@ -21,6 +21,7 @@ import {
   manifestLines,
   matchesWords,
   MAX_DISCLOSURES,
+  MAX_SCREENS,
   normaliseLabel,
   parseArgs,
   parseWalkError,
@@ -28,6 +29,7 @@ import {
   planFields,
   planParts,
   runSiteWalks,
+  screenKey,
   walkerWords,
   walkFileName,
 } from './siteWalksLib.mjs';
@@ -61,6 +63,16 @@ describe('parseArgs', () => {
     for (const flag of ['--definitions', '--walks', '--profiles', '--no-send', '--list']) {
       expect(parseArgs(['--base', 'http://h', '--out', '/w', flag, 'x']).error).toMatch(/unknown argument/);
     }
+  });
+
+  test('the screen limit is high enough for a long questionnaire, and --max-screens sets it', () => {
+    expect(MAX_SCREENS).toBeGreaterThanOrEqual(40);
+    expect(parseArgs(['--base', 'http://h', '--out', '/w']).maxScreens).toBe(MAX_SCREENS);
+    expect(parseArgs(['--base', 'http://h', '--out', '/w', '--max-screens', '120']).maxScreens).toBe(120);
+    for (const bad of ['0', '501', 'many', '2.5', '-3']) {
+      expect(parseArgs(['--base', 'http://h', '--out', '/w', '--max-screens', bad]).error, bad).toMatch(/--max-screens takes a whole number from 1 to 500/);
+    }
+    expect(parseArgs(['--base', 'http://h', '--out', '/w', '--max-screens']).error).toMatch(/needs a value/);
   });
 });
 
@@ -150,6 +162,27 @@ describe('a screen: its choices, toggles and the way forward', () => {
     const s = classifyScreen(cards, WORDS);
     expect(s.choices.map((c) => c.c)).toEqual([0, 1, 2]);
     expect(chooseAdvance(s, 'last', WORDS)).toMatchObject({ kind: 'primary', control: { c: 3 }, choose: { c: 1 }, options: 2 });
+  });
+});
+
+describe('which screen is this', () => {
+  const screen = (controls) => classifyScreen(controls, WORDS);
+  const list = (primary) => screen([ctl(0, 'Rates', { pressed: 'false' }), ctl(1, '← Back'), ctl(2, primary, { cls: 'button' })]);
+
+  test('the words on the page, apart from the labels of the buttons that act: ticking a list does not make it another screen', () => {
+    const text = (label) => `/check/|Checklist 3 of 7 Getting paid Rates Fees ← Back ${label}`;
+    expect(screenKey(text('None of these yet'), list('None of these yet'))).toBe(screenKey(text('Continue'), list('Continue')));
+    expect(screenKey(text('Continue'), list('Continue'))).toBe('/check/|Checklist 3 of 7 Getting paid Rates Fees');
+  });
+
+  test('another page, another heading, another screen', () => {
+    const a = screenKey('/check/|Checklist 3 of 7 Getting paid Continue', list('Continue'));
+    expect(screenKey('/check/|Checklist 4 of 7 Reminders Continue', list('Continue'))).not.toBe(a);
+    expect(screenKey('/other/|Checklist 3 of 7 Getting paid Continue', list('Continue'))).not.toBe(a);
+  });
+
+  test('a screen with no acting button keeps all its words', () => {
+    expect(screenKey('/check/|Question 2 of 11  How long?', screen([ctl(0, 'Rarely', { cls: 'estimate__choice' }), ctl(1, 'Always', { cls: 'estimate__choice' })]))).toBe('/check/|Question 2 of 11 How long?');
   });
 });
 
@@ -310,6 +343,24 @@ describe('names, descriptions and the manifest', () => {
       'walked · / · form 1 · first options (nothing to choose between: one walk) · 1 screen · at 390',
     ]);
   });
+
+  test('a walk ended by a press that went back, and one stopped by the screen limit, say so', () => {
+    const part = { kind: 'flow', n: 1, label: 'Check-up' };
+    const base = { path: '/check/', part, pass: 'first', width: 1366 };
+    expect(
+      manifestLines([
+        { ...base, status: 'walked', screens: 19 },
+        { ...base, status: 'not walked', reason: 'repeat', detail: '„Edit my answers" led back to screen 18' },
+        { ...base, pass: 'last', status: 'walked', screens: 5 },
+        { ...base, pass: 'last', status: 'not walked', reason: 'max', detail: 'stopped on screen 5 „Question 5"; --max-screens raises the limit' },
+      ]),
+    ).toEqual([
+      'walked · /check/ · flow 1 „Check-up" · first options · 19 screens · at 1366',
+      'not walked · /check/ · flow 1 „Check-up" · first options · the way forward goes back to a screen already walked („Edit my answers" led back to screen 18) · at 1366',
+      'walked · /check/ · flow 1 „Check-up" · last options · 5 screens · at 1366',
+      'not walked · /check/ · flow 1 „Check-up" · last options · no end within the screen limit (stopped on screen 5 „Question 5"; --max-screens raises the limit) · at 1366',
+    ]);
+  });
 });
 
 describe('buildWalkCode', () => {
@@ -325,6 +376,14 @@ describe('buildWalkCode', () => {
     expect(code).toContain('const classifyScreen = function classifyScreen(');
     expect(code).toContain('collectPage: "(function collectPage()');
     for (const fn of ['collectScope', 'frameScope', 'pageBox', 'openFolds', 'fingerprintOf']) expect(code).toContain(`${fn}: "(function ${fn}(`);
+  });
+
+  test('the screen limit and the storage clearing are baked in', () => {
+    const dflt = buildWalkCode({ base: 'http://h', outDir: '/w', pages: ['/'], viewports: ['390x844'], words: WORDS });
+    expect(dflt).toContain(`"maxScreens":${MAX_SCREENS}`);
+    expect(buildWalkCode({ base: 'http://h', outDir: '/w', pages: ['/'], viewports: ['390x844'], words: WORDS, maxScreens: 7 })).toContain('"maxScreens":7');
+    expect(dflt).toContain('clearBrowserState: "(async function clearBrowserState(');
+    expect(dflt).toContain('const screenKey = function screenKey(');
   });
 
   test("each collector's expression parses on its own", () => {
@@ -343,7 +402,7 @@ describe('buildWalkCode', () => {
 // nothing.
 
 function fakeSite() {
-  const w = { path: null, state: 0, mark: null, clicks: [], filled: [], shots: [], styles: [], back: 0, ticks: [] };
+  const w = { path: null, state: 0, mark: null, clicks: [], filled: [], shots: [], styles: [], back: 0, ticks: [], saved: null, log: [], cleared: [], cookies: [], pressed: [] };
   const choice = (i, label) => ctl(i, label, { cls: 'estimate__choice' });
   const estimate = () => {
     if (w.state === 0) return { heading: 'How many clients?', controls: ['1 to 5', '6 to 20', 'More than 20'].map((l, i) => choice(i, l)), fields: [], closedFolds: 0 };
@@ -363,7 +422,54 @@ function fakeSite() {
       closedFolds: w.foldsOpen ? 0 : 2,
     };
   };
+  // A long flow whose progress the site saves in the browser (`w.saved`, what a reload restores): eleven questions,
+  // seven tick lists, a result whose „Edit my answers" goes back to the last list.
+  const Q = 11;
+  const L = 7;
+  const checkup = () => {
+    const n = w.state;
+    if (n < Q) return { heading: `Question ${n + 1}`, controls: ['Rarely', 'Sometimes', 'Always'].map((l, i) => choice(i, l)), fields: [], closedFolds: 0 };
+    if (n < Q + L) {
+      const k = n - Q;
+      return {
+        heading: `List ${k + 1}`,
+        controls: [
+          ctl(0, 'Rates', { pressed: 'false', parent: 1 }),
+          ctl(1, 'Fees', { pressed: 'false', parent: 1 }),
+          ctl(2, '← Back', { parent: 2 }),
+          ctl(3, w.listTicked ? 'Continue' : 'None of these yet', { cls: 'button', parent: 2 }),
+        ],
+        fields: [],
+        closedFolds: 0,
+      };
+    }
+    return { heading: 'Your check-up', controls: [ctl(0, 'Copy my link', { cls: 'button', parent: 1 }), ctl(1, 'Edit my answers', { cls: 'button button--quiet', parent: 1 })], fields: [], closedFolds: 0 };
+  };
   const PAGES = {
+    '/checkup/': {
+      snap: {
+        forms: [],
+        controls: [0, 1, 2].map((i) => ctl(i, ['Rarely', 'Sometimes', 'Always'][i], { scope: 0, cls: 'estimate__choice' })),
+        scopes: [{ s: 0, tag: 'astro-island', label: 'Invoicing check-up', chrome: false, outer: true }],
+        menus: [],
+        disclosures: [],
+      },
+      scope: () => checkup(),
+      click: (sel, c) => {
+        const hit = checkup().controls.find((x) => x.c === c);
+        if (!hit) return null;
+        w.pressed.push(hit.label);
+        if (hit.pressed !== null) w.listTicked = true;
+        else if (hit.label === 'Edit my answers') w.state = Q + L - 1;
+        else if (hit.label === 'Copy my link') return null;
+        else {
+          w.state += 1;
+          w.listTicked = false;
+        }
+        w.saved = w.state; // the site saves its place in the browser
+        return null;
+      },
+    },
     '/': {
       snap: {
         forms: [{ f: 0, hasAction: false, hasMethod: false, label: 'Monthly notes', visible: true, chrome: false }],
@@ -451,7 +557,8 @@ function fakeSite() {
     if (name === 'collectPage') return structuredClone(p.snap);
     if (name === 'collectScope') {
       current = arg;
-      return { found: true, fingerprint: fingerprint(), ...p.scope(arg.sel) };
+      const scope = p.scope(arg.sel);
+      return { found: true, identity: `${w.path}|${w.state}|${scope.heading}`, fingerprint: fingerprint(), ...scope };
     }
     if (name === 'frameScope') return { found: true, tall: false };
     if (name === 'pageBox') return { x: 0, y: 0, width: 10, height: 10 };
@@ -460,6 +567,12 @@ function fakeSite() {
       return 2;
     }
     if (name === 'fingerprintOf') return fingerprint();
+    if (name === 'clearBrowserState') {
+      w.log.push('clear storage');
+      w.cleared.push(arg);
+      w.saved = null;
+      return true;
+    }
     throw new Error(`no collector ${name}`);
   };
   const locator = (sel) => {
@@ -487,11 +600,25 @@ function fakeSite() {
   const page = {
     setViewportSize: async () => {},
     goto: async (url) => {
+      w.log.push(`goto ${url.replace('http://h', '')}`);
       w.path = url.replace('http://h', '');
-      w.state = 0;
+      if (w.path === '/__design-harness-blank__') return;
+      w.state = w.saved ?? 0; // a page opens on the screen the browser's storage says
+      w.listTicked = false;
       w.foldsOpen = false;
       w.mark = null;
     },
+    context: () => ({
+      // a saved sign-in: a cookie, a local-storage entry and a database of the site's origin
+      storageState: async () => ({ cookies: [{ name: 'sid', value: '1', domain: 'h', path: '/' }], origins: [{ origin: 'http://h', localStorage: [{ name: 'token', value: 't' }], indexedDB: [{ name: 'auth' }] }] }),
+      route: async (url) => w.log.push(`route ${url.replace('http://h', '')}`),
+      unroute: async (url) => w.log.push(`unroute ${url.replace('http://h', '')}`),
+      clearCookies: async () => w.log.push('clear cookies'),
+      addCookies: async (c) => {
+        w.log.push('add cookies');
+        w.cookies.push(c.map((x) => x.name));
+      },
+    }),
     waitForLoadState: async () => {},
     goBack: async () => {
       w.back += 1;
@@ -514,9 +641,9 @@ function fakeSite() {
   return { w, page, inPage };
 }
 
-async function walkFake(pages, hideCss = 'dev{display:none}') {
+async function walkFake(pages, hideCss = 'dev{display:none}', over = {}) {
   const fake = fakeSite();
-  const C = { base: 'http://h', outDir: '/w', pages, viewports: [{ width: 1366, height: 768 }], words: WORDS, hideCss, instantCss: 'html{scroll-behavior:auto}', maxScreens: 15, maxDisclosures: MAX_DISCLOSURES, settleMs: 0, changeTries: 3 };
+  const C = { base: 'http://h', outDir: '/w', pages, viewports: [{ width: 1366, height: 768 }], words: WORDS, hideCss, instantCss: 'html{scroll-behavior:auto}', maxScreens: 40, maxDisclosures: MAX_DISCLOSURES, settleMs: 0, changeTries: 3, stableTries: 2, ...over };
   const out = JSON.parse(await runSiteWalks(fake.page, C, { ...ENGINE_HELPERS, inPage: fake.inPage }));
   return { out, ...fake };
 }
@@ -598,6 +725,60 @@ describe('the walk engine', () => {
   });
 });
 
+describe('the walk engine on a long flow that saves its place in the browser', () => {
+  const screenShots = (w, pass) => w.shots.filter((f) => f.includes(`-${pass}-`) && f.includes('-screen-'));
+
+  test('every walk starts from nothing the site saved: its sign-in kept, its progress gone', async () => {
+    const { out, w } = await walkFake(['/checkup/']);
+    expect(out.errors).toEqual([]);
+    // first walk and last walk both begin at question 1, though the first left the site's saved place on its result
+    expect(screenShots(w, 'first')[0]).toBe('checkup-flow1-first-01-screen-1366.png');
+    expect(screenShots(w, 'last')[0]).toBe('checkup-flow1-last-01-screen-1366.png');
+    const what = Object.fromEntries(out.files.map((f) => [f.file.split('/').pop(), f.what]));
+    expect(what['checkup-flow1-first-01-screen-1366.png']).toContain('screen 1 „Question 1"');
+    expect(what['checkup-flow1-last-01-screen-1366.png']).toContain('screen 1 „Question 1"');
+    // the page is opened by one clean-up each time: on a blank page of the site's origin, cookies and storage cleared, the sign-in put back
+    const opens = w.log.flatMap((e, i) => (e.startsWith('goto /checkup/') ? [i] : []));
+    expect(opens).toHaveLength(3); // the discovery load, then each walk's
+    for (const i of opens) {
+      expect(w.log.slice(i - 6, i + 1)).toEqual(['route /__design-harness-blank__', 'goto /__design-harness-blank__', 'clear cookies', 'clear storage', 'add cookies', 'unroute /__design-harness-blank__', w.log[i]]);
+    }
+    expect(w.cleared).toHaveLength(opens.length);
+    for (const c of w.cleared) expect(c).toEqual({ keep: [{ name: 'token', value: 't' }], keepDatabases: ['auth'] });
+    expect(w.cookies).toEqual(opens.map(() => ['sid']));
+  });
+
+  test('every viewport starts from nothing as well', async () => {
+    const fake = fakeSite();
+    const C = { base: 'http://h', outDir: '/w', pages: ['/checkup/'], viewports: [{ width: 1366, height: 768 }, { width: 390, height: 844 }], words: WORDS, hideCss: '', instantCss: '', maxScreens: 40, maxDisclosures: MAX_DISCLOSURES, settleMs: 0, changeTries: 3, stableTries: 2 };
+    await runSiteWalks(fake.page, C, { ...ENGINE_HELPERS, inPage: fake.inPage });
+    expect(fake.w.shots.filter((f) => f.endsWith('-01-screen-390.png'))).toEqual(['checkup-flow1-first-01-screen-390.png', 'checkup-flow1-last-01-screen-390.png']);
+  });
+
+  test('a press that goes back to a screen already walked ends the walk: nineteen screens, each shot once, no loop to the limit', async () => {
+    const { out, w } = await walkFake(['/checkup/']);
+    expect(screenShots(w, 'first')).toHaveLength(19);
+    expect(screenShots(w, 'first').pop()).toBe('checkup-flow1-first-19-screen-1366.png');
+    expect(w.shots.filter((f) => f.includes('-20-'))).toEqual([]);
+    expect(w.pressed.filter((l) => l === 'Edit my answers')).toHaveLength(2); // once per walk, never to go round again
+    expect(manifestLines(out.events)).toEqual([
+      'walked · /checkup/ · flow 1 „Invoicing check-up" · first options · 19 screens · at 1366',
+      'not walked · /checkup/ · flow 1 „Invoicing check-up" · first options · the way forward goes back to a screen already walked („Edit my answers" led back to screen 18) · at 1366',
+      'walked · /checkup/ · flow 1 „Invoicing check-up" · last options · 19 screens · at 1366',
+      'not walked · /checkup/ · flow 1 „Invoicing check-up" · last options · the way forward goes back to a screen already walked („Edit my answers" led back to screen 18) · at 1366',
+    ]);
+  });
+
+  test('reaching the screen limit names the screen it stopped on, and presses nothing past it', async () => {
+    const { out, w } = await walkFake(['/checkup/'], '', { maxScreens: 5 });
+    expect(screenShots(w, 'first')).toHaveLength(5);
+    const lines = manifestLines(out.events);
+    expect(lines[0]).toBe('walked · /checkup/ · flow 1 „Invoicing check-up" · first options · 5 screens · at 1366');
+    expect(lines[1]).toBe('not walked · /checkup/ · flow 1 „Invoicing check-up" · first options · no end within the screen limit (stopped on screen 5 „Question 5"; --max-screens raises the limit) · at 1366');
+    expect(w.pressed).toHaveLength(8); // four presses per walk (screens 1 to 4); the fifth is not pressed
+  });
+});
+
 describe('reading the result back', () => {
   test('reads the returned string under „### Result"', () => {
     const value = JSON.stringify({ files: [{ file: '/w/a.png', what: 'x' }], events: [{ status: 'opened' }], errors: [] });
@@ -616,8 +797,9 @@ describe('the CLI', () => {
     const repo = makeRepo({ fixture: true });
     const help = spawnSync(process.execPath, [BIN, 'site-walks', '--help'], { cwd: repo, encoding: 'utf8' });
     expect(help.status).toBe(0);
-    expect(help.stdout).toMatch(/design-harness site-walks --base/);
+    expect(help.stdout).toMatch(/design-harness site-walks \[--base/);
     expect(help.stdout).toMatch(/sent state not walked/);
+    expect(help.stdout).toMatch(/\[--max-screens N\]/);
     const old = spawnSync(process.execPath, [BIN, 'site-walks', '--base', 'http://localhost:1', '--out', join(repo, 'walks'), '--definitions', 'walks.mjs'], { cwd: repo, encoding: 'utf8' });
     expect(old.status).toBe(1);
     expect(old.stderr).toMatch(/unknown argument --definitions/);

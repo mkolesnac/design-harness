@@ -52,8 +52,7 @@ import { createInterface } from 'node:readline';
 
 import { pwAsync as pw } from '../../lib/browser/playwright.mjs';
 import { prepareStateFolder, protectStateFile, statePath } from '../../lib/browser/signIn.mjs';
-import { resolveSurface, runMain } from '../../lib/browser/surface.mjs';
-import { loadConfig } from '../../lib/config.mjs';
+import { resolveSurface, runMain, surfaceBase } from '../../lib/browser/surface.mjs';
 import { HarnessError, UsageError } from '../../lib/errors.mjs';
 import {
   buildSignInCode,
@@ -94,21 +93,6 @@ function credentialServer(credentials) {
     server.on('error', reject);
     server.listen(0, '127.0.0.1', () => resolveServer({ url: `http://127.0.0.1:${server.address().port}/${token}`, close: () => server.close() }));
   });
-}
-
-/** The URL the surface's server answers at: --base, else its resolved `url`. */
-async function baseFor(found, base) {
-  if (base) return base;
-  const { config } = await loadConfig({ surface: found.name, runUrl: true });
-  const s = config.surfaces[found.name];
-  if (!s.url && s.urlCommand?.includes('{port}')) {
-    throw new HarnessError(`surfaces.${found.name}.urlCommand needs the run's {port}: give --base <the URL the surface's server answers at>`);
-  }
-  if (!s.url) throw new HarnessError(`surfaces.${found.name}.url: ${s.urlError ?? 'no URL'}; start the surface's server, or give --base <its URL>`);
-  if (s.url.includes('{port}')) {
-    throw new HarnessError(`surfaces.${found.name}.url is ${s.url}: give --base <the URL the surface's server answers at> (its {port} is the run's)`);
-  }
-  return s.url.replace(/\/+$/, '');
 }
 
 /** Resolves 'enter' on a line from stdin, 'eof' when stdin ends without one. */
@@ -231,7 +215,7 @@ async function main() {
       `surfaces.${found.name}.signIn is null: give --path <the sign-in page's path>, or record it with \`design-harness setup --surface ${found.name} --set ${found.name}.signIn=/login\``,
     );
   }
-  const base = await baseFor(found, opts.base);
+  const base = await surfaceBase(found, opts.base);
   const url = signInUrl(base, signInPath);
   const file = statePath({ stateDir: found.config.stateDir, tree: found.config.tree, surface: found.name });
   const run = opts.user !== null ? withCredentials : byOwner;

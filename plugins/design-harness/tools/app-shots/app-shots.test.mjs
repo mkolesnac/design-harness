@@ -7,6 +7,7 @@ import {
   captureName,
   parseArgs,
   planCaptures,
+  redirectWarnings,
   routeStem,
   statesFromRoutes,
   validateStates,
@@ -166,6 +167,28 @@ describe('planCaptures', () => {
 
   test('captureName uses the width alone', () => {
     expect(captureName('team', { width: 390, height: 844 }, 'first')).toBe('team-390-first.png');
+  });
+});
+
+describe('redirectWarnings', () => {
+  const plan = planCaptures(
+    [{ name: 'invoices', route: '/invoices?status=open', steps: [] }, { name: 'team', route: '/team/', steps: [] }, { name: 'home', route: '/', steps: [] }],
+    { viewports: ['1366x768'], kinds: ['first'], outDir: '/o', base: 'http://h' },
+  );
+  const result = (urls) => JSON.stringify(urls.map((url, i) => ({ name: plan[i].name, width: 1366, url })));
+
+  test('names the route asked for and the path the page ended on, once per capture that was sent elsewhere', () => {
+    const lines = redirectWarnings(plan, result(['http://h/login?next=%2Finvoices', 'http://h/team', 'http://h/welcome']));
+    expect(lines).toEqual([
+      'app-shots: warning: invoices at 1366: asked for /invoices, the page ended on /login (a redirect); the captures are saved under „invoices"',
+      'app-shots: warning: home at 1366: asked for /, the page ended on /welcome (a redirect); the captures are saved under „home"',
+    ]);
+  });
+
+  test('a query, a hash or a trailing slash is no redirect, and unreadable output is no warning', () => {
+    expect(redirectWarnings(plan, result(['http://h/invoices?status=paid#top', 'http://h/team?x=1', 'http://h/']))).toEqual([]);
+    expect(redirectWarnings(plan, 'not json')).toEqual([]);
+    expect(redirectWarnings(plan, JSON.stringify(result(['http://h/login', 'http://h/team', 'http://h/'])))).toHaveLength(1);
   });
 });
 

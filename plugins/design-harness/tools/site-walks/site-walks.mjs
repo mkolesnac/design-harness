@@ -9,11 +9,13 @@
  * not selected is walked with its tab selected first.
  *
  * Usage:
- *   design-harness site-walks --base http://localhost:4321 --out <scratch>/walks \
+ *   design-harness site-walks [--base http://localhost:4321] --out <scratch>/walks \
  *        [--pages /,/estimate/] [--viewports 1366x768,390x844] [--surface NAME] \
- *        [--signed-out] [--session NAME]
+ *        [--max-screens N] [--signed-out] [--session NAME]
  *
- * `--pages` names the run's sample (default `/`, the surface's index page). At
+ * `--base` defaults to the surface's resolved URL (`surfaces.<s>.url`, its
+ * `urlCommand` run); outside a project it is required. `--pages` names the run's
+ * sample (default `/`, the surface's index page). At
  * each viewport (default the surface's `viewports.default`, outside a project
  * 1366x768 and 390x844), each form and each flow is walked twice from a fresh
  * load — once taking the first option at every choice, once the last (once only
@@ -24,11 +26,20 @@
  * page — the submit of a form with an `action` or a `method`, or a button whose
  * label has one of the preset's send words (English ones too, always): the walk
  * stops there and names it „sent state not walked". A press that leaves the page
- * is undone (back), and the part named a link, not a flow. Header menus and
+ * is undone (back), and the part named a link, not a flow. A press that lands on
+ * a screen the walk has already shot (a result page's „edit my answers") ends the
+ * walk there: the screen it came from was its end. A walk stops after 60 screens
+ * (`--max-screens N`, up to 500), naming the screen it stopped on. Header menus and
  * disclosure widgets are opened and shot. The dev chrome of the surface's
  * framework preset is hidden after every load. A `ui` surface is walked with its
  * saved sign-in (`design-harness login <surface>`); `--signed-out` walks it as an
  * anonymous visitor.
+ *
+ * Every walk starts in a clean browser: before each page opens, the cookies,
+ * localStorage, sessionStorage, IndexedDB, Cache Storage and service workers a
+ * walk (or a viewport before it) left are cleared, so a site that saves progress
+ * in the browser starts at its first screen each time. What the saved sign-in
+ * holds is put back; nothing else survives.
  *
  * Output: one line per file — absolute path · what it shows — then the manifest:
  * a line per part and walk, `walked · <page> · <part> · <first|last> options · N
@@ -36,7 +47,8 @@
  * `not walked · <page> · <part> · <reason> · at <widths>` for every part or rest
  * of a walk not walked („sent state not walked", „no screen change after the
  * primary button", „the primary button leaves the page: a link, not a flow",
- * „hidden at this width", „the walk stopped (<error>)", …).
+ * „the way forward goes back to a screen already walked", „no end within the
+ * screen limit", „hidden at this width", „the walk stopped (<error>)", …).
  *
  * Exit codes: 0 every page read and every capture written (parts not walked are
  * named, not failures) · 1 bad arguments or an invalid settings file · 2 the
@@ -55,11 +67,13 @@ import { loadPreset, presetNames } from '../../lib/config.mjs';
 import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
 import { pwSync as pw } from '../../lib/browser/playwright.mjs';
 import { checkSignedIn, loadSignIn, savedSignIn, takeSignedOutOption, wrapForSignIn } from '../../lib/browser/signIn.mjs';
-import { defaultViewports, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
+import { defaultViewports, resolveSurface, runMain, takeSurfaceOption, withSurfaceBase } from '../../lib/browser/surface.mjs';
 import { buildWalkCode, DEFAULT_VIEWPORTS, manifestLines, parseArgs, parseWalkError, parseWalkResult, walkerWords } from './siteWalksLib.mjs';
 
-const USAGE = `usage: design-harness site-walks --base http://localhost:PORT --out DIR [--pages /,/a/] [--viewports 1366x768,390x844]
-       [--surface NAME] [--signed-out] [--session NAME]
+const USAGE = `usage: design-harness site-walks [--base http://localhost:PORT] --out DIR [--pages /,/a/] [--viewports 1366x768,390x844]
+       [--surface NAME] [--max-screens N] [--signed-out] [--session NAME]
+  --base defaults to the surface's URL (surfaces.<s>.url). A walk starts in a clean browser (only a saved sign-in is kept),
+  ends at a press that goes back to a screen already walked, and stops after 60 screens (--max-screens N).
   Finds each page's forms, step-by-step flows, header menus and disclosures and walks them: every
   form and flow twice (first option at every choice, then last), each screen shot at each viewport;
   never presses a control that would send (named „sent state not walked").`;
@@ -73,7 +87,7 @@ async function main() {
   const { surface, rest: afterSurface } = takeSurfaceOption(argv);
   const { signedOut, rest } = takeSignedOutOption(afterSurface);
   const found = await resolveSurface({ surface });
-  const opts = parseArgs(rest, { viewports: defaultViewports(found, DEFAULT_VIEWPORTS) });
+  const opts = parseArgs(await withSurfaceBase(found, rest), { viewports: defaultViewports(found, DEFAULT_VIEWPORTS) });
   if (opts.error) {
     console.error(`site-walks: ${opts.error}\n${USAGE}`);
     return 1;
@@ -88,7 +102,7 @@ async function main() {
   const codeFile = join(outDir, `_site-walks-${process.pid}.js`);
   writeFileSync(
     codeFile,
-    wrapForSignIn(signIn, buildWalkCode({ base: opts.base, outDir, pages: opts.pages, viewports: opts.viewports, words, hideCss }), opts.pages.map((p) => opts.base + p)),
+    wrapForSignIn(signIn, buildWalkCode({ base: opts.base, outDir, pages: opts.pages, viewports: opts.viewports, words, hideCss, maxScreens: opts.maxScreens }), opts.pages.map((p) => opts.base + p)),
   );
 
   let failed = false;
