@@ -48,21 +48,9 @@ describe('parseArgs', () => {
     [['--base', 'http://localhost:5302', '--pages', '/', '--out', '/tmp/b', '--wait', 'soon'], /--wait/],
     [['--base'], /--base needs a value/],
     [['--frobnicate'], /unknown argument/],
-    [['--base', 'http://localhost:5205', '--pages', '/', '--out', '/tmp/b', '--account', ''], /--account needs/],
-    [['--base', 'http://localhost:5205', '--pages', '/', '--out', '/tmp/b', '--workspace', 'studio-2'], /--workspace needs --account/],
+    [['--base', 'http://localhost:5205', '--pages', '/', '--out', '/tmp/b', '--account', 'demo@wordbill.example'], /unknown argument --account/],
   ])('rejects %j', (argv, message) => {
     expect(parseArgs(argv).error).toMatch(message);
-  });
-
-  test("an account is signed in by the provider's lines, before the jobs", () => {
-    const o = parseArgs(['--base', 'http://localhost:5205', '--pages', '/', '--out', '/tmp/b', '--account', 'demo@wordbill.example']);
-    expect(o.account).toBe('demo@wordbill.example');
-    expect(o.password).toBeNull();
-    const login = "  await page.goto('http://localhost:5205/');\n  await page.getByRole('button', { name: 'Sign in' }).click();";
-    const code = buildRunCode({ ...o, out: '/tmp/b', detectUrl: 'http://localhost:8400/detect.js', login });
-    expect(code.indexOf("name: 'Sign in'")).toBeLessThan(code.indexOf('const jobs ='));
-    // eslint-disable-next-line no-new-func
-    expect(() => new Function(`return (${code});`)).not.toThrow();
   });
 });
 

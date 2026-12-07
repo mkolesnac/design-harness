@@ -7,13 +7,9 @@
  * Usage:
  *   design-harness detect-overlay --base http://localhost:4321 \
  *        --pages /,/pricing/,/features/invoices/ --out <scratch>/assessment-b \
- *        [--viewports 1366x768,390x844] [--session NAME] [--wait 3000] [--surface NAME] \
- *        [--account ACCOUNT [--workspace ID] [--password PW]]
+ *        [--viewports 1366x768,390x844] [--session NAME] [--wait 3000] [--surface NAME]
  *
- * `--account` signs that account in first through the surface's login provider
- * (`surfaces.<s>.login`), so a signed-in route of a product-UI surface is
- * overlaid rather than its login page; a surface without one refuses it.
- * Defaults from the profile: the viewports are `surfaces.<s>.viewports.default`,
+ * Defaults from the settings (`--surface`, else the first `site` surface): the viewports are `surfaces.<s>.viewports.default`,
  * and the dev chrome of the surface's framework preset is hidden.
  *
  * What it does, in one process:
@@ -34,8 +30,8 @@
  * The CLI scan (`design-harness impeccable detect --json <markup files>`) is a
  * separate call; this tool does only the browser overlay.
  *
- * Exit codes: 0 every overlay written · 1 bad arguments, an invalid profile or
- * no login provider · 2 the live server, the browser or a capture failed (the
+ * Exit codes: 0 every overlay written · 1 bad arguments or an invalid settings
+ * file · 2 the live server, the browser or a capture failed (the
  * output is printed).
  *
  * The pure halves are in `detectOverlayLib.mjs`, tested by `detect-overlay.test.mjs`.
@@ -45,7 +41,6 @@ import { mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
-import { signInCode } from '../../lib/browser/login.mjs';
 import { pwAsync as pw } from '../../lib/browser/playwright.mjs';
 import { defaultViewports, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { PLUGIN_ROOT } from '../../lib/config.mjs';
@@ -61,7 +56,7 @@ import {
 } from './detectOverlayLib.mjs';
 
 const USAGE =
-  'usage: design-harness detect-overlay --base http://host:port --pages /,/a/ --out DIR [--viewports 1366x768,390x844] [--session NAME] [--wait MS] [--surface NAME] [--account ACCOUNT [--workspace ID] [--password PW]]';
+  'usage: design-harness detect-overlay --base http://host:port --pages /,/a/ --out DIR [--viewports 1366x768,390x844] [--session NAME] [--wait MS] [--surface NAME]';
 
 const pluginRoot = process.env.DESIGN_HARNESS_PLUGIN_ROOT || PLUGIN_ROOT;
 const DISPATCHER = join(pluginRoot, 'bin', 'design-harness');
@@ -94,7 +89,6 @@ async function main() {
     return 1;
   }
   const { hideCss } = devStripForSurface(found?.surface);
-  const { code: login } = await signInCode(found, { ...opts, cwd: process.cwd(), tool: 'detect-overlay' });
   const out = resolve(opts.out);
   mkdirSync(out, { recursive: true });
 
@@ -120,7 +114,6 @@ async function main() {
       out,
       detectUrl: `http://localhost:${server.port}/detect.js`,
       waitMs: opts.waitMs,
-      login,
       hideCss,
     });
     const codeFile = join(out, `_detect-overlay-${process.pid}.js`);

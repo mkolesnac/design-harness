@@ -516,7 +516,7 @@ instructions", and the run follows it.
 | `surfaces.<s>.pagesDir` | derived: the framework's routes folder |
 | `surfaces.<s>.indexPage`, `samplePages` | `defaults.indexPage`, `defaults.samplePages` |
 | `surfaces.<s>.records.product`, `design`, `identity` | the records, through `records` and `recordPaths` |
-| `surfaces.<s>.records.instructions` | the surface's own `CLAUDE.md`, read as any project file |
+| `surfaces.<s>.records.instructions` | `PRODUCT.md` → „Design-run instructions", and the files of the project it names |
 | `surfaces.<s>.records.siteRules` | `PRODUCT.md` → „Design-run instructions" |
 | `surfaces.<s>.devServer.start`, `url`, `urlCommand` | `surfaces.<s>.start`, `url`, `urlCommand` |
 | `surfaces.<s>.devServer.env` | dropped: variables go in `start` |
@@ -589,18 +589,3 @@ store, the spend ledger, the pending image generations, a replaced version-1 fil
 - `viewports`, the kind's (`defaults.viewports.<kind>`); `canvasHex`, `DESIGN.md`'s
   canvas colour or `defaults.canvasHex`; `craftBar`, the sites of `PRODUCT.md` → „The
   craft bar".
-
-### Names kept from 1.0.0
-
-Until every tool and procedure doc reads the names above, the resolved config also
-carries the 1.0.0 profile's names, each derived — none is a setting, and none can be set:
-`profilePath` (= `settingsPath`), `language` and `languagePreset` (the named surface's,
-else the first site's), `product` (`name` and `oneParagraph` from the facts, `factsFile`,
-`facts.stampPattern`, `facts.codePaths` = the `ui` roots, `facts.countsCommand` null),
-`audience` (the audience records; `voiceFile` null while the digest is absent),
-`calibration`, `craftBar`, `copy` (with the `site` mode only), `images`, `pictures`
-(`appCapture` null), `hooks` (`isolation` `worktree`, every other null); and per surface
-`records.instructions` (the root's `CLAUDE.md`), `records.siteRules` (null),
-`indexPage`, `samplePages`, `devServer` (`start`, `url`, `urlCommand`, `env` `{}`,
-`urlFrom`), `build.gates` (= `checks`), `productionDomain`, `walks` and `login` (null),
-`inboundSources` (`[]`). They go when their last reader reads the version-2 names.

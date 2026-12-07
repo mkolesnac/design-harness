@@ -16,7 +16,7 @@
  * loading from the dev server, so it must be up; a fragment's own relative
  * paths resolve next to `--out`. Prints the file's absolute path.
  *
- * Exit 0 written · 1 bad arguments, an invalid profile or an unreadable file ·
+ * Exit 0 written · 1 bad arguments, an invalid settings file or an unreadable file ·
  * 2 the page did not load or a selector matched nothing.
  * Pure half in `pageMockLib.mjs`, tested by `page-mock.test.mjs`.
  */

@@ -20,7 +20,6 @@ import {
   parseCopyArgs,
   parseCopyFile,
   parseSentenceVerdict,
-  profileValue,
   requestPlan,
   sentenceJobs,
   siteSourceLanguage,
@@ -30,7 +29,7 @@ import {
 
 afterAll(cleanup);
 
-const DEFAULTS = { lang: 'en', model: 'claude-opus-5-5', maxRequests: 150, modes: ['site', 'text'] };
+const DEFAULTS = { lang: 'en', model: 'claude-opus-5-5', maxRequests: 150 };
 
 describe('parseCopyArgs', () => {
   test('reads the language, model, runs, output, concurrency and file', () => {
@@ -45,10 +44,13 @@ describe('parseCopyArgs', () => {
       maxRequests: 150,
       file: 'copy.txt',
       printBrief: false,
+      context: null,
+      rulesFile: null,
+      rulesSection: null,
     });
   });
 
-  test('takes the language, model and cap from the profile unless told otherwise', () => {
+  test('takes the language, model and cap from the settings unless told otherwise', () => {
     expect(parseCopyArgs(['c.txt'], { ...DEFAULTS, maxRequests: 40 })).toMatchObject({ lang: 'en', model: 'claude-opus-5-5', maxRequests: 40, runs: DEFAULT_RUNS });
     expect(parseCopyArgs(['--lang', 'de', '-'], DEFAULTS)).toMatchObject({ lang: 'de', file: '-' });
   });
@@ -59,10 +61,23 @@ describe('parseCopyArgs', () => {
     expect(parseCopyArgs(['--max-requests', '0', 'c.txt'], DEFAULTS).error).toMatch(/--max-requests/);
   });
 
-  test('--for picks a mode of copy.modes, and refuses anything else', () => {
-    expect(parseCopyArgs(['--for', 'text', 'r.txt'], DEFAULTS)).toMatchObject({ mode: 'text', file: 'r.txt' });
-    expect(parseCopyArgs(['--for', 'mail', 'r.txt'], DEFAULTS).error).toMatch(/--for must be one of site, text/);
-    expect(parseCopyArgs(['--for', 'text', 'r.txt']).error).toMatch(/--for must be one of site \(/);
+  test('--context stands in for the product paragraph; --rules-file judges another text by its rules', () => {
+    expect(parseCopyArgs(['--context', ' Invoicing for translators. ', 'c.txt'], DEFAULTS)).toMatchObject({ mode: 'site', context: 'Invoicing for translators.', rulesFile: null });
+    expect(parseCopyArgs(['--context', 'A support reply.', '--rules-file', 'docs/replies.md', '--rules-section', '## How a reply is written', 'r.txt'], DEFAULTS)).toMatchObject({
+      mode: 'rules',
+      context: 'A support reply.',
+      rulesFile: 'docs/replies.md',
+      rulesSection: '## How a reply is written',
+      file: 'r.txt',
+    });
+    expect(parseCopyArgs(['--context', 'A reply.', '--rules-file', 'r.md', 'r.txt'], DEFAULTS)).toMatchObject({ mode: 'rules', rulesSection: null });
+    expect(parseCopyArgs(['--rules-file', 'r.md', 'r.txt'], DEFAULTS).error).toMatch(/--rules-file needs --context/);
+    expect(parseCopyArgs(['--rules-section', '## Voice', 'r.txt'], DEFAULTS).error).toMatch(/--rules-section needs --rules-file/);
+    expect(parseCopyArgs(['--context', ' ', 'r.txt'], DEFAULTS).error).toMatch(/--context needs a value/);
+  });
+
+  test('no copy mode is picked by name any more: --for is an unknown option', () => {
+    expect(parseCopyArgs(['--for', 'text', 'r.txt'], DEFAULTS).error).toMatch(/unknown option --for/);
   });
 
   test('refuses what it cannot read', () => {
@@ -155,7 +170,7 @@ describe('the briefs', () => {
     expect(brief).not.toContain('carried over from English');
   });
 
-  test("an extra mode is judged against English and, outside the product's language, that language too", () => {
+  test("a text judged by its own rules is read against English and, outside the product's language, that language too", () => {
     expect(sourceLanguages('German', 'German')).toBe('English');
     expect(sourceLanguages('Polish', 'German')).toBe('English or German');
     expect(sourceLanguages('Polish', 'English')).toBe('English');
@@ -168,11 +183,7 @@ describe('the briefs', () => {
     expect(brief).toContain('RULES-TEXT');
     expect(brief).toContain('which is in German: they stay as written');
     expect(brief).toContain('Neither is the product name Wordbill.');
-  });
-
-  test('profileValue reads a dotted key', () => {
-    expect(profileValue({ product: { oneParagraph: 'P' } }, 'product.oneParagraph')).toBe('P');
-    expect(profileValue({ product: {} }, 'product.missing.deeper')).toBeUndefined();
+    expect(modeBrief({ language: 'Polish', rules: 'R', context: 'C', productName: null, productLanguage: 'German' })).not.toContain('Neither is the product name');
   });
 });
 
@@ -369,7 +380,7 @@ test('formatCopyReport prints the note, the verdicts, problems, rewrites and the
   );
 });
 
-describe('the CLI against the fixture profile (no call is sent)', () => {
+describe('the CLI against the fixture project (no call is sent)', () => {
   const run = (args, cwd) => spawnSync(process.execPath, [BIN, 'evaluate-copy', ...args], { cwd, encoding: 'utf8' });
 
   test('the site brief reads the reader and the voice from the surface PRODUCT.md and the product paragraph', () => {
@@ -383,20 +394,35 @@ describe('the CLI against the fixture profile (no call is sent)', () => {
     expect(r.stdout).toContain('holds itself to:\nPlain, specific, a little dry.');
   });
 
-  // 1.0.0's extra copy modes (`copy.modes.<mode>` in the profile) are no setting of the
-  // version-2 settings file; evaluate-copy takes --context, --rules-file and
-  // --rules-section in their place, and this test is rewritten with them.
-  test.skip('an extra mode reads its rules section and its context', () => {
+  test('--context replaces the product paragraph in the site brief', () => {
     const repo = makeRepo({ fixture: true });
-    const r = run(['--for', 'text', '--lang', 'de', '--print-brief'], repo);
+    const r = run(['--print-brief', '--context', 'Wordbill, for the estimate page.'], repo);
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain('marketing website of this product:\nWordbill, for the estimate page.');
+    expect(r.stdout).not.toContain('Wordbill is invoicing for freelance translators');
+  });
+
+  test('another text is judged by the section of its rules file and its context', () => {
+    const repo = makeRepo({ fixture: true });
+    const args = ['--lang', 'de', '--context', 'A support reply to a translator who wrote in about an invoice.', '--rules-file', 'docs/support-replies.md'];
+    const r = run([...args, '--rules-section', '## How a reply is written', '--print-brief'], repo);
+    expect(r.stderr).toBe('');
     expect(r.status).toBe(0);
     expect(r.stdout).toContain('native German writer');
     expect(r.stdout).toContain('The text: A support reply to a translator who wrote in about an invoice.');
     expect(r.stdout).toContain('Answer the question in the first sentence');
+    expect(r.stdout).not.toContain('# Support replies');
+    expect(r.stdout).toContain('which is in English: they stay as written');
     expect(r.stdout).toContain('Neither is the product name Wordbill.');
+    const whole = run([...args, '--print-brief'], repo);
+    expect(whole.stdout).toContain('# Support replies');
+    const missing = run([...args, '--rules-section', '## Tone', '--print-brief'], repo);
+    expect(missing.status).toBe(1);
+    expect(missing.stderr).toMatch(/--rules-file: .*support-replies\.md has no "## Tone" section/);
+    expect(run([...args.slice(0, 2), '--rules-file', 'docs/support-replies.md', '--print-brief'], repo).stderr).toMatch(/--rules-file needs --context/);
   });
 
-  test('a missing section, a language without copy examples, a cap and no profile are reported', () => {
+  test('a missing section, a language without copy examples, a cap and no settings file are reported', () => {
     const repo = makeRepo({ fixture: true });
     const copy = join(tempDir(), 'copy.txt');
     spawnSync('sh', ['-c', `printf '# Hero\\nOne. Two. Three.\\n' > ${copy}`]);

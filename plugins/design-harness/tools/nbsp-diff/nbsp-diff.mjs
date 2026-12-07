@@ -7,8 +7,8 @@
  *   design-harness nbsp-diff <path> …                         # only these files (relative to the project root)
  *
  * The files checked are those `git diff --name-only <base>` and the untracked files name
- * under the surface's `srcGlob` (`surfaces.<s>.srcGlob`; `--surface`, else the profile's
- * first surface). It counts U+00A0, the ` ` escape and `&nbsp;` in each file at the
+ * under the surface's `srcGlob` (`surfaces.<s>.srcGlob`; `--surface`, else the settings' first
+ * `site` surface). It counts U+00A0, the ` ` escape and `&nbsp;` in each file at the
  * base and in the working tree, and prints every file whose count fell, with both counts.
  * Run it after a full-file rewrite of the site's source: the Write and Edit tools turn a
  * literal U+00A0 into a plain space. A fall can also be copy that was removed on purpose,
@@ -49,7 +49,7 @@ async function main() {
   if (opts.paths.length === 0) {
     const found = await resolveSurface({ surface: surfaceName });
     if (!found) {
-      console.error(`nbsp-diff: no profile to take the surface's srcGlob from; give the files to check\n${USAGE}`);
+      console.error(`nbsp-diff: no settings file to take the surface's srcGlob from; give the files to check\n${USAGE}`);
       return 2;
     }
     const spec = srcPathspec(found.surface.srcGlob);

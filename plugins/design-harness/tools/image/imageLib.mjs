@@ -6,6 +6,8 @@
 
 import { basename, dirname, join, resolve } from 'node:path'
 
+import { DEFAULTS } from '../../lib/defaults.mjs'
+
 export const ENGINES = ['vector', 'raster']
 
 export const ENDPOINTS = {
@@ -392,10 +394,9 @@ export function resolveAnimateOptions(flags) {
 
 // A clip is the expensive half of a moving picture, so `animate` runs only
 // against a brief the owner approved — the still and one sentence of motion —
-// and a brief gets a capped number of clips: the profile's `images.clipCap`
-// (this its default). A miss at the cap goes back to the owner with the frame
+// and a brief gets a capped number of clips: the plugin's `defaults.images.clipCap`. A miss at the cap goes back to the owner with the frame
 // sheets rather than another paid run.
-export const ANIMATE_CLIP_CAP = 2
+export const ANIMATE_CLIP_CAP = DEFAULTS.images.clipCap
 
 // fal's prices for the two models: Seedance ≈ US$0.13 per 5 s.
 export const VIDEO_PRICE_PER_SECOND_USD = { seedance: 0.026, kling: 0.14 }
@@ -676,12 +677,13 @@ export function runFolderName(styleName, subject, now = new Date()) {
   return `${stamp}-${styleName}-${slugify(subject, 30)}`
 }
 
-// Where a style lives. A bare name is a committed style, `<images.stylesDir>/<name>.json`.
+// Where a style lives. A bare name is a committed style, `<imageStyles>/<name>.json`
+// (the surface's image-styles record, `surfaces.<s>.records.imageStyles`).
 // An argument ending in `.json` is a style file anywhere — a scratch style a
 // design run keeps in its scratchpad until the owner picks its direction. Either
 // way the reference images sit in `<name>/refs/` beside the file, so a scratch
 // style is committed by copying the file and that folder into the styles folder.
-// A bare name with no styles folder (no profile) is an error.
+// A bare name with no styles folder (no settings file) is an error.
 export function resolveStyleLocation(arg, stylesDir) {
   if (arg.endsWith('.json')) {
     const json = resolve(arg)
@@ -689,7 +691,7 @@ export function resolveStyleLocation(arg, stylesDir) {
     return { name, json, refs: join(dirname(json), name, 'refs') }
   }
   if (!stylesDir) {
-    throw new Error(`No styles folder: "${arg}" names a committed style, and they live in the profile's images.stylesDir. Run inside a project with a design-harness.json, or give a style file by its path ending in .json.`)
+    throw new Error(`No styles folder: "${arg}" names a committed style, and they live in the surface's image-styles record (surfaces.<s>.records.imageStyles). Run inside a project with a design-harness.json, or give a style file by its path ending in .json.`)
   }
   return { name: arg, json: join(stylesDir, `${arg}.json`), refs: join(stylesDir, arg, 'refs') }
 }

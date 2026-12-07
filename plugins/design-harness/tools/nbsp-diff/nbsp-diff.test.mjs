@@ -60,7 +60,7 @@ describe('parseArgs and the pathspec', () => {
   });
 });
 
-describe('the CLI against the fixture profile', () => {
+describe('the CLI against the fixture project', () => {
   const run = (args, cwd) => spawnSync(process.execPath, [BIN, 'nbsp-diff', ...args], { cwd, encoding: 'utf8' });
 
   test("checks the changed files under the surface's srcGlob only", () => {

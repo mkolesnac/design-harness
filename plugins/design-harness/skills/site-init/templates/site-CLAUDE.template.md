@@ -1,9 +1,11 @@
-# {{product.name}}'s marketing site
+# {{productName}}'s marketing site
 
-The marketing site of {{product.name}}, in `{{folder}}/`: {{stackShort}}. It is a
-design-harness surface (`surfaces.{{surface}}` in `design-harness.json` at the project
-root), designed with `/design-harness:site-look` and `/design-harness:site-improve`. A
-plugin doc named here is read at the path `design-harness docs path <name>` prints.
+The marketing site of {{productName}}, in `{{folder}}/`: {{stackShort}}. It is a
+design-harness surface (`{{surface}}` in the settings file `design-harness.json` at the
+project root, which `design-harness setup` writes), designed with
+`/design-harness:site-look` and `/design-harness:site-improve`, whose runs read this
+file because `PRODUCT.md` → „Design-run instructions" names it. A plugin doc named here
+is read at the path `design-harness docs path <name>` prints.
 
 ## How it loads, builds and is served
 
@@ -39,7 +41,8 @@ goes), never `DESIGN.md`. The whole convention: `design-harness docs path site/r
   check, a capture's shot and cut — goes in a sources record, `SOURCES.md`, in
   `{{paths.sourcesDir}}<kind>/`, outside the served folder; never in a file beside the
   picture.
-- The generated pictures' styles live in `images.stylesDir` (`{{paths.stylesDir}}`).
+- The generated pictures' styles live in the image styles record
+  (`{{paths.stylesDir}}`).
 
 ## The product's mark
 
@@ -63,7 +66,7 @@ linked from nowhere. How, in this framework: „The framework's notes", below.
 
 - **The glyph subset gates a new typeface.** Before a face is chosen, confirm it carries
   the `{{glyphSubset}}` subset with the letters the language preset lists as
-  `requiredGlyphs` (`design-harness config show` → `languagePreset`) — for a face from
+  `requiredGlyphs` (`design-harness config show` → `surfaces.<s>.languagePreset`) — for a face from
   the Fontsource catalogue, `https://api.fontsource.org/v1/fonts/<font-id>`, whose
   `subsets` must include it.
 - **A locked palette.** `{{paths.stylesheet}}` clears the CSS framework's built-in
@@ -78,10 +81,9 @@ linked from nowhere. How, in this framework: „The framework's notes", below.
   script expression, and after any full-file rewrite `design-harness nbsp-diff` lists
   every changed file that lost one.
 - **Testimonials are real or unpublished.** A testimonial is real, named and consented,
-  or it is not published. Sample quotes exist for design work only, under a development
-  flag set in the dev server's `env` (`surfaces.{{surface}}.devServer.env`), never in a
-  production build.
-- **Screenshot every visual change before landing**, with `playwright-cli` in a named
+  or it is not published. Sample quotes exist for design work only, behind a flag that
+  is true only while the dev server runs, never in a production build.
+- **Screenshot every visual change before it is committed**, with `playwright-cli` in a named
   session against this tree's dev server; what to read in the picture, at which widths
   and with which tools: `design-harness docs path site/verification`.
 

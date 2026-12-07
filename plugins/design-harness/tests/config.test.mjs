@@ -339,52 +339,45 @@ describe('values read out of the records', () => {
   });
 });
 
-describe('the 1.0.0 names the resolved config still carries', () => {
-  test('each derived from the version-2 file, the records and the defaults', async () => {
+describe('no 1.0.0 name is left on the resolved config', () => {
+  test('the top level holds the context, the surfaces and the defaults only', async () => {
     const repo = makeRepo({ fixture: true });
     const { config } = await loadConfig({ cwd: repo, runUrl: false });
-    expect(config.profilePath).toBe(config.settingsPath);
-    expect(config.language).toBe('en');
-    expect(config.product).toEqual({
-      name: 'Wordbill',
-      oneParagraph: expect.stringMatching(/^Wordbill is invoicing for freelance translators/),
-      factsFile: join(repo, 'docs/product-facts.md'),
-      facts: { stampPattern: DEFAULTS.facts.stampPattern, codePaths: [join(repo, 'app')], countsCommand: null },
-    });
-    expect(config.audience).toEqual({
-      personasFile: join(repo, 'docs/design/audience/personas.md'),
-      voiceFile: join(repo, 'docs/design/audience/voice.md'),
-      voiceMaxAgeMonths: 2,
-      readerFile: join(repo, 'docs/design/audience/reader.md'),
-    });
-    expect(config.calibration).toEqual({ dir: join(repo, 'docs/design/site-calibration'), verdictFolders: DEFAULTS.calibration.verdictFolders });
-    expect(config.craftBar).toEqual({ sites: ['stripe.com', 'linear.app', 'mercury.com'], maxAgeDays: 30, minCrops: 6, minCropSites: 3 });
-    expect(config.copy).toEqual({
-      examplesDir: join(repo, 'docs/design/copy-examples'),
-      model: 'claude-opus-5-5',
-      maxRequests: 150,
-      modes: { site: { contextFrom: 'product.oneParagraph', readerSection: '## Users', voiceSection: '### Voice' } },
-    });
-    expect(config.images).toEqual({ stylesDir: join(repo, 'docs/design/image-styles'), clipCap: 2 });
-    expect(config.hooks.isolation).toBe('worktree');
-    expect(config.surfaces.web).toMatchObject({
-      devServer: { start: 'npm --prefix site run dev -- --port {port}', url: 'http://localhost:{port}', urlCommand: null, env: {}, urlFrom: 'url' },
-      build: { gates: fixture().surfaces.web.checks },
-      walks: null,
-      login: null,
-      inboundSources: [],
-      indexPage: 'index',
-      samplePages: ['index'],
-    });
-    expect(config.surfaces.web.records.instructions).toBe(join(repo, 'site/CLAUDE.md'));
+    for (const old of ['profilePath', 'language', 'languagePreset', 'product', 'audience', 'calibration', 'craftBar', 'copy', 'images', 'pictures', 'hooks']) {
+      expect(config, old).not.toHaveProperty(old);
+    }
+    for (const old of ['devServer', 'build', 'walks', 'login', 'inboundSources', 'productionDomain', 'indexPage', 'samplePages']) {
+      expect(config.surfaces.web, old).not.toHaveProperty(old);
+    }
+    expect(config.surfaces.web.records).not.toHaveProperty('instructions');
+    expect(config.surfaces.web.records).not.toHaveProperty('siteRules');
   });
 
-  test('the top-level names follow the named surface, else the first site', async () => {
+  test('what they named is read from the surface, its records and the defaults', async () => {
     const repo = makeRepo({ fixture: true });
-    const app = (await loadConfig({ cwd: repo, surface: 'app', runUrl: false })).config;
-    expect(app.audience.readerFile).toBe(join(repo, 'app/audience/reader.md'));
-    expect(app.audience.voiceFile).toBeNull();
-    expect(app.craftBar.sites).toEqual(['linear.app']);
+    const { config } = await loadConfig({ cwd: repo, runUrl: false });
+    const web = config.surfaces.web;
+    expect(web.language).toBe('en');
+    expect(web.records.facts).toBe(join(repo, 'docs/product-facts.md'));
+    expect(web.records.reader).toBe(join(repo, 'docs/design/audience/reader.md'));
+    expect(web.records.calibration).toBe(join(repo, 'docs/design/site-calibration'));
+    expect(web.records.copyExamples).toBe(join(repo, 'docs/design/copy-examples'));
+    expect(web.records.imageStyles).toBe(join(repo, 'docs/design/image-styles'));
+    expect(web.craftBar).toEqual(['stripe.com', 'linear.app', 'mercury.com']);
+    expect(web.checks).toEqual(fixture().surfaces.web.checks);
+    expect(config.defaults).toMatchObject({ indexPage: 'index', samplePages: ['index'], images: { clipCap: 2 }, instructionsSection: 'Design-run instructions' });
+    expect(config.defaults.facts.stampPattern).toBe(DEFAULTS.facts.stampPattern);
+  });
+
+  test('a tool without --surface takes the first site surface', async () => {
+    const repo = makeRepo({ fixture: true });
+    const { resolveSurface } = await import('../lib/browser/surface.mjs');
+    expect((await resolveSurface({ cwd: repo })).name).toBe('web');
+    const p = fixture();
+    p.surfaces = { app: p.surfaces.app, web: p.surfaces.web };
+    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify(p));
+    expect((await resolveSurface({ cwd: repo })).name).toBe('web');
+    expect((await resolveSurface({ cwd: repo, surface: 'app' })).name).toBe('app');
   });
 });
 

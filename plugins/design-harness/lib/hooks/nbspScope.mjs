@@ -6,7 +6,7 @@
  * typed into a file through them is silently lost (a full-file rewrite of a home
  * page once dropped every one). The hook judges a file only when it lies under a
  * surface's source — `<root>/src/**` of a surface of the settings file (relative to
- * the project root; a 1.0.0 file's `surfaces.<s>.srcGlob` is read as given) — and warns
+ * the project root) — and warns
  * when the file holds fewer non-breaking spaces than its committed copy. Counting is
  * `design-harness nbsp-diff`'s (`countNbsp`: U+00A0, the ` ` escape and
  * `&nbsp;`), so the hook and the tool it names agree.
@@ -20,10 +20,9 @@ export function relativeTo(root, path) {
   return rel.split(sep).join('/');
 }
 
-/** A surface's source glob: its `srcGlob` where it has one, else `<root>/src/**`, else null. */
+/** A surface's source glob, `<root>/src/**`, or null without a root. */
 export function srcGlobOf(surface) {
   if (!surface || typeof surface !== 'object') return null;
-  if (typeof surface.srcGlob === 'string') return surface.srcGlob;
   if (typeof surface.root !== 'string' || !surface.root) return null;
   const root = surface.root.replace(/^\.\/?/, '').replace(/\/+$/, '');
   return root ? `${root}/src/**` : 'src/**';
@@ -32,7 +31,7 @@ export function srcGlobOf(surface) {
 /**
  * The first surface whose source glob matches `rel` (a path relative to the project
  * root), as `{ name, srcGlob }`, or null. A settings file that is not an object, a
- * surface with neither `srcGlob` nor `root`, and a glob that does not parse are skipped.
+ * surface without a `root`, and a glob that does not parse are skipped.
  */
 export function surfaceForFile(rel, settings) {
   if (!rel || !settings || typeof settings !== 'object') return null;

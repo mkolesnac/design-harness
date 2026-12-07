@@ -1,6 +1,6 @@
 ---
 name: site-look
-description: "Use to explore the design language of a product's marketing site (a design-harness surface of kind marketing-site) while its look is exploring, or when the owner asks for a „new design language\": the page's arguments as text, three design directions on two screens, the language sheet, the picked language built in code and carried to the page's first screens and the site's frame, then the settle question. On the whole site it also runs the structure pass, unless its note judges the look. Page reworks in a settled look, fixes and builds on the current candidate are /design-harness:site-improve's."
+description: "Use to explore the design language of a product's marketing site (a design-harness surface of kind site) while its look is exploring, or when the owner asks for a „new design language\": the page's arguments as text, three design directions on two screens, the language sheet, the picked language built in code and carried to the page's first screens and the site's frame, then the settle question. On the whole site it also runs the structure pass, unless its note judges the look. Page reworks in a settled look, fixes and builds on the current candidate are /design-harness:site-improve's."
 argument-hint: "[<surface>[/<page>]] [note…] [auto]"
 ---
 
@@ -40,18 +40,24 @@ not `auto` the user's note (on a run whose first word names no surface, a note t
 judges the look, with no page named, runs on the homepage), `auto` last an unattended
 run.
 
-## Step 0 — the profile and the three inputs
+## Step 0 — the settings and the three inputs
 
-1. **Resolve the profile** from the project root:
-   `design-harness config show --surface <s> --port auto` (`docs/engine/steps.md` → 0 →
-   „Resolve the profile once"). A project with no `design-harness.json` has no profile:
-   the run says so in one line, names `/design-harness:site-init`, and ends; a profile
-   that does not resolve stops the run with the message the command prints.
-2. **Read the three inputs**: the look's line (the first line of
+1. **Check the settings**, and write them where they are missing, version 1 or stale, as
+   `skills/site-improve/SKILL.md` → „Step 0 — the settings and the three inputs", item
+   1, says: `design-harness config check`; then `design-harness setup --dry-run --json`,
+   one `AskUserQuestion` per surface (confirm, or correct through „Other" as `key=value`
+   pairs), and `design-harness setup --yes --set <s>.<key>=<value> …`; under `auto`,
+   `design-harness setup --yes`. A project with no `PRODUCT.md` and no site has nothing
+   to design yet: the run says so in one line, names `/design-harness:site-init`, and
+   ends.
+2. **Resolve the settings** from the project root:
+   `design-harness config show --surface <s> --port auto` (`docs/engine/steps.md` → 0);
+   settings that do not resolve stop the run with the message the command prints.
+3. **Read the three inputs**: the look's line (the first line of
    `surfaces.<s>.records.identity`, `IDENTITY.md`), the page's own line (`IDENTITY.md` →
    „Pages"; read only once the look is settled and the note does not hold the owner's
    „new design language"), and the owner's note.
-3. **Route** by „The routing table" (below). A run handed to
+4. **Route** by „The routing table" (below). A run handed to
    `/design-harness:site-improve` is handed over here, before step 1 — nothing has been
    captured and no worktree entered.
 
@@ -66,12 +72,12 @@ skill's run writes the notes down (`docs/engine/steps.md` → 0).
   candidate (those are `/design-harness:site-improve`'s): three design directions, each
   its own language (`docs/site/look.md` → 3a), on the hero and one feature section
   (`docs/site/look.md` → 3 → „B. The language"), since nothing is settled. Today's site,
-  whatever was built and landed last, is the current candidate and one point of
+  whatever was built and merged last, is the current candidate and one point of
   comparison — never a target, and never a reason to skip the directions; „good as it
   is" is not a verdict an exploring run reaches unless its note's request is already
-  met. A candidate the owner wants to see in a browser is built and landed as one
-  candidate; landing it does not settle anything — only the owner's answer to the settle
-  question does (`skills/site-settle/SKILL.md`).
+  met. A candidate the owner wants to see in a browser is built as one candidate, on the
+  run's branch; merging it does not settle anything — only the owner's answer to the
+  settle question does (`skills/site-settle/SKILL.md`).
 - **On a whole-site run**, while the look is exploring, the run renders variants: three
   design directions on the homepage's hero and one feature section, each its own
   language (`docs/site/look.md` → 3a); the current candidate, on the homepage or on
@@ -106,10 +112,10 @@ together with the build (a run that ends building nothing commits that line alon
 the run's branch before it ends). The page lines stay as they are and are not read while
 the look is exploring. Today's settled look is then the current candidate the directions
 stand beside, and „Keep today's language" keeps it: kept with today's argument, no
-section is drawn, and the line lands with the changed lines and picked pictures that
-run builds, or alone where it builds nothing (`docs/site/look.md` → „Where a site run
-stops"); kept with another argument, the run goes on to C in it and the line lands with
-that build (`docs/site/look.md` → 3 → „B. The language"). Either way no new candidate is
+section is drawn, and the line is committed with the changed lines and picked pictures
+that run builds, or alone where it builds nothing (`docs/site/look.md` → „Where a site
+run stops"); kept with another argument, the run goes on to C in it and the line is
+committed with that build (`docs/site/look.md` → 3 → „B. The language"). Either way no new candidate is
 built, and the run asks nothing about
 settling (below, „The end of a run").
 
@@ -131,14 +137,14 @@ site doc.
    build and the report a direction run shares with a page rework.
 4. **`docs/site/look.md`** — the language: stage B, section 3a, the language sheet.
 5. **`docs/site/whole-site.md`**, on a whole-site run.
-6. **The project's `siteRules`**, at each step: where `surfaces.<s>.records.siteRules` is
-   set, its heading for a step is part of that step and is read with it, by whoever
-   reads the step (`docs/engine/steps.md` → 0 → „The surface's own rules"); null adds
-   nothing.
+6. **The surface's „Design-run instructions"** (`PRODUCT.md` →
+   „Design-run instructions"), read at step 0 and held through the run, each rule under a
+   step's heading read with that step, as `skills/site-improve/SKILL.md` → „The files a
+   run reads", item 5, says (`docs/engine/steps.md` → 0).
 
 The docs `docs/site/core.md` hands to its agents — `docs/site/records.md`,
 `docs/site/pictures.md`, `docs/site/verification.md`, and `docs/site/app-pictures.md`
-only where `pictures.appCapture` is set — are read where it names them.
+only where the project has a `ui` surface — are read where it names them.
 
 ## Where a site run stops
 
@@ -147,15 +153,19 @@ the stops it lists, each with the doc that holds it; the run stops nowhere else.
 them, a direction run can reach the product facts, the site's structure (a whole-site
 run whose structure pass runs), a fix a binding rule blocks, the arguments, as text,
 the language sheet (`docs/site/look.md`), the first screens, the redrawn pictures, a
-new set of photographs, the stop after the build, the learnings (with
-`hooks.learnings` null) and the settle question.
+new set of photographs, the stop after the build, the learnings (`docs/engine/steps.md`
+→ 8) and the settle question.
 
 ## The end of a run
 
 A run that built a new candidate — a language the owner picked on its two screens —
-ends with the settle step, timed as `skills/site-settle/SKILL.md` → „Who asks it, and
-when" says; the question is that skill's, or the project's `hooks.settle` command's
-where that is set. A run that kept
-today's language at the language sheet, or today's page at the first screens
-(`docs/site/look.md` → „Where a site run stops"), built no new candidate and asks
-nothing about settling.
+ends with the settle question, asked by the run itself at its end, as
+`skills/site-settle/SKILL.md` → „Who asks it, and when" says — never under `auto`, where
+it is a decision-stop item. A run that kept today's language at the language sheet, or
+today's page at the first screens (`docs/site/look.md` → „Where a site run stops"),
+built no new candidate and asks nothing about settling.
+
+Every run that built ends as `skills/site-improve/SKILL.md` → „The end of a run" says:
+its work committed on the worktree's branch, the report naming that branch beside the
+preview link, never a merge — the owner merges the branch with the project's own
+workflow.

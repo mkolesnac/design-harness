@@ -3,22 +3,23 @@
  * site-walks — walk a site's interactive parts like a wizard and capture every
  * screen: a question flow from its first screen to its result (once per answer
  * profile), a form to the point of sending, a header's menus open — whatever the
- * project's walks module declares.
+ * walk definitions it is given declare.
  *
  * Usage:
  *   design-harness site-walks --base http://localhost:4321 --out <scratch>/walks \
- *        [--viewports 1366x768,390x844] [--walks estimate,nav] [--profiles solo,agency] \
- *        [--session NAME] [--no-send] [--surface NAME | --definitions FILE] [--list]
+ *        --definitions FILE [--viewports 1366x768,390x844] [--walks estimate,nav] \
+ *        [--profiles solo,agency] [--session NAME] [--no-send] [--surface NAME] [--list]
  *
- * The walks are declared, as data, by the module `surfaces.<s>.walks` names
- * (`--definitions FILE` names one directly): which pages, which steps (by
- * selector or accessible name), which answer profiles, where to capture, and
- * which states cannot be reached locally (named „unjudged" in the manifest).
- * `siteWalksLib.mjs` documents the module's shape. A surface without a walks
- * module has nothing to walk: its interactive parts are captured at rest and
- * named unwalked; the command says so and exits 1.
+ * The walks are declared, as data, by the module `--definitions FILE` names:
+ * which pages, which steps (by selector or accessible name), which answer
+ * profiles, where to capture, and which states cannot be reached locally (named
+ * „unjudged" in the manifest). `siteWalksLib.mjs` documents the module's shape.
+ * No setting names a walks module: without `--definitions` there is nothing to
+ * walk, the interactive parts are captured at rest and named unwalked, and the
+ * command says so and exits 1.
  *
- * Defaults from the profile: the viewports are `surfaces.<s>.viewports.default`,
+ * Defaults from the settings (`--surface`, else the first `site` surface): the
+ * viewports are `surfaces.<s>.viewports.default`,
  * and the dev chrome of the surface's framework preset is hidden after every
  * load. `--walks` picks walks by name (default: all, in the module's order);
  * `--profiles` picks answer profiles (default: the module's defaultProfiles);
@@ -27,7 +28,7 @@
  *
  * Output: one line per file — absolute path · what it shows — then the
  * manifest lines (result links, skipped steps, unjudged states). Exit codes: 0
- * every capture written · 1 bad arguments, an invalid profile or walks module ·
+ * every capture written · 1 bad arguments, an invalid settings file or walks module ·
  * 2 the walk or the browser failed (the error is printed, with the files
  * written before it).
  *
@@ -46,20 +47,14 @@ import { HarnessError } from '../../lib/errors.mjs';
 import { buildWalkCode, checkDefinitions, DEFAULT_VIEWPORTS, parseArgs, parseWalkError, parseWalkResult, selectRun } from './siteWalksLib.mjs';
 
 const USAGE =
-  'usage: design-harness site-walks --base http://localhost:PORT --out DIR [--viewports 1366x768,390x844] [--walks a,b] [--profiles a,b] [--session NAME] [--no-send] [--surface NAME | --definitions FILE] [--list]';
+  'usage: design-harness site-walks --base http://localhost:PORT --out DIR --definitions FILE [--viewports 1366x768,390x844] [--walks a,b] [--profiles a,b] [--session NAME] [--no-send] [--surface NAME] [--list]';
 
-/** The walks module: --definitions, else surfaces.<s>.walks. */
-function definitionsFile(opts, found) {
+/** The walk definitions: the module --definitions names. */
+function definitionsFile(opts) {
   if (opts.definitions) return resolve(opts.definitions);
-  if (!found) {
-    throw new HarnessError('no walks to run: there is no design-harness.json here to name surfaces.<s>.walks; pass --definitions <module>');
-  }
-  if (!found.surface.walks) {
-    throw new HarnessError(
-      `surfaces.${found.name}.walks is not set: this surface declares no walks, so its interactive parts are captured at rest (mock-shots) and named unwalked`,
-    );
-  }
-  return found.surface.walks;
+  throw new HarnessError(
+    'no walks to run: pass --definitions <module>. Without walk definitions the interactive parts are captured at rest (mock-shots) and named unwalked',
+  );
 }
 
 async function loadDefinitions(file) {
@@ -84,7 +79,7 @@ async function main() {
     console.error(`site-walks: ${opts.error}\n${USAGE}`);
     return 1;
   }
-  const file = definitionsFile(opts, found);
+  const file = definitionsFile(opts);
   const def = await loadDefinitions(file);
   if (opts.list) {
     console.log(`walks (${file}):`);

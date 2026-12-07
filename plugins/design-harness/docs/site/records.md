@@ -3,13 +3,15 @@
 What a marketing site's records hold, which record holds which kind of thing, and the
 rules every build keeps in the site's code. The implementer reads it on every build
 (`docs/site/core.md` → 5 → „The implementer"); `/design-harness:site-init` writes a new
-site's records and its instructions file from it („What a new site's records hold",
-below). The records are the profile's: `PRODUCT.md` (`surfaces.<s>.records.product`),
-`DESIGN.md` (`surfaces.<s>.records.design`), `IDENTITY.md`
-(`surfaces.<s>.records.identity`), the instructions file
-(`surfaces.<s>.records.instructions`), the product facts (`product.factsFile`) and the
-optional `siteRules` (`surfaces.<s>.records.siteRules`). Paths written `docs/…` are
-under the plugin root.
+site's records from it („What a new site's records hold", below). The records follow
+the layout of `docs/settings.md` → „The records", under the surface's records folder
+(any record elsewhere named in `surfaces.<s>.recordPaths`), and `design-harness config
+show --surface <s>` prints each one's path: `PRODUCT.md` (`surfaces.<s>.records.product`)
+with its sections „The craft bar" and „Design-run instructions", `DESIGN.md`
+(`surfaces.<s>.records.design`), `IDENTITY.md` (`surfaces.<s>.records.identity`), the
+product facts (`surfaces.<s>.records.facts`), the audience records, the calibration
+gallery, the copy examples and the image styles. Paths written `docs/…` are under the
+plugin root.
 
 ## Four places, each holding one kind of thing
 
@@ -31,19 +33,21 @@ under the plugin root.
   component layer of the site's stylesheet, one line per role naming its classes. The
   same file is the token layer; its comments document every value and how it was
   measured.
-- **The instructions file and the docs it names hold the mechanics** — how the site
-  loads, builds, tests and is served, where its pictures and their records live, and
-  which writer holds each code contract. They may name files, routes, components and
-  classes, and every one must exist: a refactor that moves a file fixes the sentence
-  naming it.
+- **`PRODUCT.md` → „Design-run instructions" and the files it names hold the
+  mechanics** — how the site loads, builds, tests and is served, how the product's mark
+  is drawn, where its pictures and their records live, its scratch pages, and which
+  writer holds each code contract: written in the section, or in a file of the project's
+  own it names (the site's own `CLAUDE.md`, say). They may name files, routes,
+  components and classes, and every one must exist: a refactor that moves a file fixes
+  the sentence naming it.
 
 **Adding a class, a token or a contract means updating the role index** (and, where a
-mechanic changed, the writer's header comment, and the instructions file when a writer
-is added or goes), **never `DESIGN.md`.** `DESIGN.md` changes only when a rule changes,
+mechanic changed, the writer's header comment, and „Design-run instructions" — or the
+file they name — when a writer is added or goes), **never `DESIGN.md`.** `DESIGN.md` changes only when a rule changes,
 and then the rule is written by kind; its frontmatter tokens change with the
 stylesheet's token block. A build that changes the look rewrites `DESIGN.md`, a
-component's header comment and every record the instructions file names as describing
-what is built, as descriptions of what now ships (`docs/site/core.md` → „What the site
+component's header comment and every record „Design-run instructions" name as
+describing what is built, as descriptions of what now ships (`docs/site/core.md` → „What the site
 adds to the shared steps" → 5).
 
 **The owner's reactions to a design never become rules.** `PRODUCT.md` holds no rule
@@ -51,7 +55,8 @@ about composition — layout, kinds of module, grounds, palette, type or kinds o
 picture. When the owner rejects a design, the rejection is about that design, not a ban
 on the parts it was made of: the same parts may work in another composition. A run
 records the owner's reactions in its own spec, where they bind that run only, and as
-pictures in the calibration gallery (`calibration.dir`, `docs/engine/steps.md` → 5 →
+pictures in the calibration gallery (`surfaces.<s>.records.calibration`,
+`docs/engine/steps.md` → 5 →
 „The owner's reactions stay in the run"). A new standing rule enters `PRODUCT.md` only
 when the owner explicitly asks for one, in the owner's words.
 
@@ -92,15 +97,14 @@ neither. Its sections:
   free tool, a feed or an article index lives on its own page and in the navigation.
 - **Positioning** — what the product is sold as; today's homepage argument as one
   candidate while the homepage is explored; what holds for every argument.
-- **Operating Context** — what the site is built with (the mechanics are the
-  instructions file's), and any part a visitor works in rather than reads (a tool, a
-  form), judged as walked (`surfaces.<s>.walks`).
-- **Capabilities and Constraints** — the site's language (`language`); never claim what
+- **Operating Context** — what the site is built with (the mechanics: „Design-run
+  instructions", below), and any part a visitor works in rather than reads (a tool, a
+  form), judged as walked (`design-harness site-walks`).
+- **Capabilities and Constraints** — the site's language (`surfaces.<s>.language`); never claim what
   the app does not do (the product facts' „never does"); one writer per fact (below);
   which numbers a page may print (the price, dates, the facts' checkable numbers).
 - **Brand Commitments** — three words the visitor must come away believing; what the
-  owner has fixed about the look itself, dated; the standing craft bar's owner quotes
-  (the list itself is `craftBar.sites`: one writer); and the subsections below.
+  owner has fixed about the look itself, dated; and the subsections below.
 - **Perception checks** any composition passes — what the visitor must be able to see,
   never how a page achieves it:
   - **A section is seen to be one before it is read:** shrink the whole page to a
@@ -161,7 +165,7 @@ neither. Its sections:
     by paragraphs, and a section needs no picture to be seen. Every kind of picture is
     open, in any style.
   - **The forms** a picture of the app may take — a designed piece, a generated picture
-    of the app's output, and, where `pictures.appCapture` is set, a composed capture
+    of the app's output, and, where the project has a `ui` surface, a composed capture
     (`docs/site/app-pictures.md`) — and what the owner fixes about showing the app.
   - **The standalone test:** a piece of the app makes sense on its own — cropped from
     the page with the section's heading and lead covered, a stranger can still say in
@@ -188,6 +192,19 @@ neither. Its sections:
 - **Accessibility & Inclusion** — **the accessibility floor**: who reads the site and
   on what (older laptops in bright rooms, phones), the body text's generous floor, small
   text at 4.5 : 1, and every surface working at the phone width.
+- **The craft bar** — the sites this one's craft is held to, one URL per bullet, each
+  with the owner's reason (`- https://example.com/ — why`): the one list of them
+  (`design-harness config show` prints it as `surfaces.<s>.craftBar`), read by
+  `design-harness craft-bar`, the run's look at the craft bar (`docs/site/core.md` → 3)
+  and the section lists (`docs/site/core.md` → 2b, item 7). Empty, the run looks at no
+  craft bar and says so.
+- **Design-run instructions** — the project's own rules every design run of the site
+  follows beyond this procedure: a rule that binds the whole run as a bullet, a rule
+  that binds one step under a `###` heading naming the step (`### 3 — Diagnose`). The
+  engine reads it at step 0 and holds it through the run (`docs/engine/steps.md` → 0);
+  it holds the site's mechanics or names the files that do („Four places", above), and
+  the other files of the project a run must read. Written by the owner, and by step 8
+  when a run's lesson is a project-specific procedural rule the owner approves.
 
 ## `IDENTITY.md`
 
@@ -196,8 +213,8 @@ The look the site is built in, and the mode the procedure reads it in.
 **Line 1 is the look's mode**: `look: exploring` or `look: settled <date>`, with the
 owner's words and the date on the line under it once settled. The modes form one
 machine: a new site starts `exploring`; every look built while exploring is a candidate;
-the owner settles it only when asked at landing, after a run that built a candidate
-(`skills/site-settle/SKILL.md`, or the project's `hooks.settle`), which writes `look:
+the owner settles it only when asked at the end of a run that built a candidate
+(`skills/site-settle/SKILL.md`'s question, asked by the run), which writes `look:
 settled <date>`; only the owner's call for a new design language writes `exploring`
 again (the skill's „Two modes"). What each mode lets a run do: the skill's „Two modes".
 
@@ -237,7 +254,7 @@ Then the look itself by part, each with what is fixed and what is today's: its p
 (each colour with its value, its one job and its measured contrast,
 `design-harness contrast`), its type, shape and depth, grounds and atmosphere, the
 look's examples of composition, motion, the app's capture rule and stagings (where
-`pictures.appCapture` is set, its band: `docs/site/app-pictures.md` → „The capture
+the project has a `ui` surface, its band: `docs/site/app-pictures.md` → „The capture
 band"), and its graphic language and pictures. On a brand-new site it is a stub: line 1
 `look: exploring` and an empty Pages section.
 
@@ -265,7 +282,8 @@ records these, whatever its look:
 
 ## The code's rules
 
-Kept by every build, stated in the site's instructions file for the site's own sessions:
+Kept by every build, and stated where the site's „Design-run instructions" keep its
+mechanics, for the site's own sessions:
 
 - **The glyph subset gates a new typeface.** Many characterful faces ship a basic Latin
   subset only. Before a face is chosen, confirm it carries the language preset's
@@ -276,8 +294,8 @@ Kept by every build, stated in the site's instructions file for the site's own s
   its stylesheet locks the palette, how an interactive island and a component are
   styled, how a scratch page stays out of the build — are the framework preset's
   `notes` (`lib/frameworks/<framework>.mjs`, printed by `design-harness config show
-  --surface <s>` as `surfaces.<s>.frameworkPreset.notes`); the instructions file
-  `/design-harness:site-init` writes copies them, and the implementer reads them with
+  --surface <s>` as `surfaces.<s>.frameworkPreset.notes`); the mechanics
+  `/design-harness:site-init` writes copy them, and the implementer reads them with
   this section. A preset with no notes (`none`) leaves the rules as written here.
 - **A locked palette.** Where the stylesheet's token block clears the CSS framework's
   built-in palette (the scaffold `/design-harness:site-init` writes does; how, and its
@@ -305,8 +323,8 @@ Kept by every build, stated in the site's instructions file for the site's own s
 - **Testimonials are real or unpublished.** A testimonial is real, named and consented,
   or it is not published: a fabricated review presented as genuine misleads the visitor
   and breaks the law in most markets. Pages read quotes only through their one writer.
-  Sample quotes exist for design work only, shown under a development flag set in
-  `surfaces.<s>.devServer.env`, never in a production build or CI; design and review
+  Sample quotes exist for design work only, shown under a development flag set in the
+  surface's start command (`surfaces.<s>.start`), never in a production build or CI; design and review
   run with them in place (`docs/site/core.md` → 1).
 - **The served public folder** is served verbatim: `docs/site/pictures.md` → „Records
   beside, never in, the served folder".
@@ -316,7 +334,7 @@ Kept by every build, stated in the site's instructions file for the site's own s
   while the dev server runs, and emitted by no build. Never link them; a new scratch page
   is one more path in that route.
 - **Screenshot every visual change before landing**, with `playwright-cli` in a named
-  session against the tree's dev server (`surfaces.<s>.devServer`); what to read in the
+  session against the tree's dev server (`surfaces.<s>.url`); what to read in the
   picture, at which widths and with which tools: `docs/site/verification.md`.
 
 ## What a new site's records hold
@@ -330,16 +348,19 @@ Kept by every build, stated in the site's instructions file for the site's own s
 - **`IDENTITY.md`** as a stub: line 1 `look: exploring`, an empty Pages section, and
   „Fixed and open" with nothing fixed.
 - **`DESIGN.md`**: none until the first build of a look writes it.
-- **The instructions file** in the four places' convention (above): how the site loads,
-  builds, tests and is served; how the product's mark is drawn in a build and in a
-  mock; where its pictures and their sources records live; its writers and their contracts; its scratch pages; the code's rules (above) as they apply
-  to its framework, the framework preset's notes copied in; and that every visual change
-  is screenshot before landing.
-- **The product facts** (`product.factsFile`), the persona cards
-  (`audience.personasFile`), the blind readers' paragraphs (`audience.readerFile`), the
-  calibration gallery's `README.md` and verdict folders with `references/` holding the
-  craft bar's cut-out pictures, an empty image-styles folder, and an empty copy-examples
-  folder (`copy.examplesDir`, filled before the copy path's first evaluator run in the
-  language:
-  `docs/site/core.md` → 3 → „A language without examples"). Every key and record
-  the profile names, with who writes it and which step reads it: `docs/profile.md`.
+- **The mechanics** in the four places' convention (above), in `PRODUCT.md` →
+  „Design-run instructions" or a file of the site's own it names: how the site loads,
+  builds, tests and is served; how the product's mark is drawn in a build and in a mock;
+  where its pictures and their sources records live; its writers and their contracts;
+  its scratch pages; the code's rules (above) as they apply to its framework, the
+  framework preset's notes copied in; and that every visual change is screenshot before
+  it is committed.
+- **The product facts** (`product-facts.md`), the persona cards
+  (`audience/personas.md`), the blind readers' paragraphs (`audience/reader.md`), the
+  calibration gallery (`calibration/`: its `README.md` and verdict folders with
+  `references/` holding the craft bar's cut-out pictures), an empty `image-styles/`
+  folder, and an empty `copy-examples/` folder (filled before the copy path's first
+  evaluator run in the language: `docs/site/core.md` → 3 → „A language without
+  examples"), each where the records layout puts it; then `design-harness setup`
+  writes the settings file. Every record, setting and default, with who writes it and
+  which step reads it: `docs/settings.md`.

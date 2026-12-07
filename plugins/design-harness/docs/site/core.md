@@ -1,6 +1,6 @@
 # The site procedure — the core
 
-Read by every run of the marketing-site procedure (a surface of kind `marketing-site`),
+Read by every run of the marketing-site procedure (a surface of kind `site`),
 after `docs/engine/steps.md` — the steps every design run takes — and the skill that
 routes the run (`/design-harness:site-look` or `/design-harness:site-improve`, whose
 `SKILL.md` reads the run's inputs at step 0, sets its route and names the files the run
@@ -15,22 +15,24 @@ In the site docs, „the shared step N" is `docs/engine/steps.md` step N as this
 procedure extends it, and „the agent table" is that file's table („Who does what") with
 this file's rows (below, „What the site adds to the shared steps" → „Who does what").
 Paths written `docs/…`, `skills/…` and `agents/…` are under the plugin root, which
-`design-harness help` prints on its last line. Profile keys are named by their path in
-`design-harness.json`, `<s>` being the run's surface; step 0 resolves them once
-(`docs/engine/steps.md` → 0), and every value below — a record's path, a viewport, the
-dev server's URL — is taken from that output, and every `design-harness` tool that
-takes `--surface` is called with `--surface <s>` (`docs/engine/steps.md` → 2). The
-site's records are its `PRODUCT.md`
-(`surfaces.<s>.records.product`), `DESIGN.md` (`surfaces.<s>.records.design`),
-`IDENTITY.md` (`surfaces.<s>.records.identity`) and instructions file
-(`surfaces.<s>.records.instructions`), and the product facts (`product.factsFile`).
-Where the site's `siteRules` file (`surfaces.<s>.records.siteRules`) holds a heading for
-a step, it is read with that step, by whoever reads the step.
+`design-harness help` prints on its last line. Settings are named by their path in
+the output of `design-harness config show` (`docs/settings.md`), `<s>` being the run's
+surface; step 0 resolves them once (`docs/engine/steps.md` → 0), and every value below
+— a record's path, a viewport, the dev server's URL — is taken from that output, and
+every `design-harness` tool that takes `--surface` is called with `--surface <s>`
+(`docs/engine/steps.md` → 2). The site's records are its `PRODUCT.md`
+(`surfaces.<s>.records.product`), `DESIGN.md` (`surfaces.<s>.records.design`) and
+`IDENTITY.md` (`surfaces.<s>.records.identity`), and the product facts
+(`surfaces.<s>.records.facts`). The site's own rules for a run are `PRODUCT.md` →
+„Design-run instructions", read at step 0 and held through the run: a rule under a
+heading naming a step (`### 3 — Diagnose`) is read with that step, by whoever reads the
+step, and a file the section names is read where the section says.
 
-„The app" is the product the site sells (`product.name`), and „a picture of the app"
-any picture of it on the site: a designed piece built in the page, a generated picture,
-or — only where `pictures.appCapture` is set — a composed capture of its screen
-(`docs/site/app-pictures.md`, which a run reads only then; without it the pictures of
+„The app" is the product the site sells (the product facts' title names it), and „a
+picture of the app" any picture of it on the site: a designed piece built in the page, a
+generated picture, or — only where the project has a `ui` surface — a composed capture
+of its screen, captured from that surface with its saved sign-in
+(`docs/site/app-pictures.md`, which a run reads only then; without one the pictures of
 the app are designed pieces and generated pictures alone). „The judging viewport" is
 `surfaces.<s>.viewports.judging` and „the phone viewport" the phone-wide viewport of
 `surfaces.<s>.viewports.default` (1366 × 768 and 390 × 844 in the plugin's examples);
@@ -42,7 +44,6 @@ The shared „The user is asked only which direction to take" (`docs/engine/step
 Constraints) is, on the site, the stops listed here, and a run stops nowhere else. The
 stops, each with the doc whose „Where a site run stops" holds it:
 
-- **The product facts** — this file.
 - **The site's structure** — `docs/site/whole-site.md`.
 - **The arguments, as text** — `docs/site/page.md`.
 - **The language sheet** — `docs/site/look.md`.
@@ -54,9 +55,9 @@ stops, each with the doc whose „Where a site run stops" holds it:
 - **The redrawn pictures** — this file.
 - **A new set of photographs** — this file.
 - **After the build** — this file.
-- **The learnings**, where `hooks.learnings` is null — `docs/engine/steps.md` → 8.
-- **At landing, settle or keep exploring** — `skills/site-settle/SKILL.md` (the
-  project's `hooks.settle` command in its place where that is set).
+- **The learnings** — `docs/engine/steps.md` → 8.
+- **At the end of the run, settle or keep exploring** — `skills/site-settle/SKILL.md`,
+  whose question the run asks itself at its end.
 
 **Every stop is asked with one `AskUserQuestion` call** (a stop of more than four
 questions asks the rest in further calls, each straight after the one before), made
@@ -65,9 +66,6 @@ after the message that prints the arguments or links the sheet (the shared step 
 turn on a written request for an answer. „Other" takes what the options cannot hold:
 two combined, a change named, all rejected for a new round.
 
-- **The product facts**, only when they are behind the product's code (step 1); the
-  facts command — `hooks.factsRefresh`, or `/design-harness:site-facts` where that is
-  null — asks its own question.
 - **The first screens** (3 → C). One call, one question, „Build the page from these
   screens?": „Build it" first and marked „(Recommended)", then „Keep today's page —
   build nothing" (in a page rework the order and the mark are `docs/site/page.md`'s,
@@ -127,11 +125,10 @@ two combined, a change named, all rejected for a new round.
   builds nothing; where nothing is then left to build, the run builds and verifies
   nothing and ends as a run on „Verdict only" does: its report prints the before score
   alone with each kept picture, its readers' marks and the queue, it offers to remove
-  the worktree (with `hooks.isolation` `worktree`; none where it committed something
-  alone on its branch, „What the site adds to the shared steps" → „Constraints", and
-  none on a page rework of a page whose line reads exploring, whose report ends as 4 →
-  „Good as it is" says, on the settle line), and it takes its learnings where the
-  shared step 8 says (`hooks.learnings`, or the run's own proposal where that is null).
+  the worktree (none where it committed something alone on its branch, „What the site
+  adds to the shared steps" → „Constraints", and none on a page rework of a page whose
+  line reads exploring, whose report ends as 4 → „Good as it is" says, on the settle
+  line), and it proposes its learnings where the shared step 8 says.
   Under `auto` nothing is asked: the recommended option is taken — keeping today's
   picture builds nothing for it — and the print says it was taken on recommendation.
 - **A new set of photographs**, when the run brings one (step 5): the new set, and
@@ -140,9 +137,8 @@ two combined, a change named, all rejected for a new round.
   or where a miss's fix would change the look the owner picked — a picked screen's or
   picture's ground, picture or staging (the shared step 6, item 4): its two or three
   variants as the options.
-- **The learnings**, where `hooks.learnings` is null and the run proposes any, as
-  `docs/engine/steps.md` → 8 asks them: when the owner says the work is done, before
-  the settle question.
+- **The learnings**, where the run proposes any, as `docs/engine/steps.md` → 8 asks
+  them: when the owner says the work is done, before the settle question.
 
 ## What the site adds to the shared steps
 
@@ -164,8 +160,8 @@ The site inventory").
 - **The design record** is the site's `DESIGN.md`, rewritten by a look-changing rework
   under its rule that it names no code. The site reads no implementation skill of
   another surface (a product UI's design-system skill): where the site's `PRODUCT.md`
-  adopts a section of one, its `siteRules` names that section under the step that reads
-  it, and only that section is read.
+  adopts a section of one, its „Design-run instructions" name that section under the
+  step that reads it, and only that section is read.
 - **Context root:** `surfaces.<s>.root`. A record too long to inline is named in the
   context output and read from its path, as the shared „How Impeccable is driven here"
   says.
@@ -185,7 +181,7 @@ The shared rows extend so:
 - **Capture** — again with the sections the copy changed, the craft bar's product
   pictures where the page holds a picture of the app, and the craft bar's homepages for
   their section lists (2b, item 7), both in the run's craft-bar snapshot, captured only
-  where the store lacks them or holds them from `craftBar.maxAgeDays` days ago or more
+  where the store lacks them or holds them from `defaults.craftBar.maxAgeDays` days ago or more
   (3 → „The craft-bar store"); on a page rework, the drawn composition's captures and
   stripped words for its design review, then its whole page and today's and the
   understanding readings' folders (`design-harness page-set`; `docs/site/page.md` → 3 →
@@ -214,11 +210,11 @@ The site's own agents:
 | Agent | Step | Starts when | Returns |
 |---|---|---|---|
 | Structure (whole-site run only) | 3 | the site map is back (`docs/site/whole-site.md` → „The structure pass"), beside Assessment A; resumed with a change the owner names at the structure stop | today's structure as a site map, its findings, and two or three structures ranked, each with its URLs that go, their 301s, the code tied to them, its gain and its cost |
-| Hooks | 3 | on a run that writes several arguments, beside Assessment A | ten to fifteen hooks, each with its benefit, its evidence from the voice digest (`audience.voiceFile`) or the product facts, and the persona cards (`audience.personasFile`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no `voiceFile`, or one past `audience.voiceMaxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
+| Hooks | 3 | on a run that writes several arguments, beside Assessment A | ten to fifteen hooks, each with its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
 | Argument and copy | 3 | captures and inventories are back; on a run that writes several arguments, resumed with the hooks for them | the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts) and of the lines the fix round changed |
-| Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`language`) from the notes and the product facts, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator") |
+| Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes and the product facts, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator") |
 | Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags (3 → „The copy reader") |
-| Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where `pictures.appCapture` is set, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
+| Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
 
 **What runs together.** The argument agent starts beside the design review. The copy
 path (writer, then the evaluator, the argument agent's check and the copy reader
@@ -253,7 +249,7 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
 ### 3 — Diagnose
 
 - **Assessment A** loads no implementation skill beyond a section the site's
-  `siteRules` names under step 3 (above, „How Impeccable is driven here"). What follows
+  „Design-run instructions" name under step 3 (above, „How Impeccable is driven here"). What follows
   from a page-level finding is 3 → „The page's sections, read as a sequence"; each
   structural proposal names what the visitor gains and what it costs, as 3 → Assessment
   A, „A structural proposal" says.
@@ -262,8 +258,8 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   pass").
 - **Rework.** Whether „fixes only" is an option is decided by the run's mode (the
   skill's „Two modes"). `docs/site/page.md` → 3 → „A rework" is how the site renders the
-  shared step 3's rework: hooks written from the audience's voice (`audience.voiceFile`;
-  without one, from the product facts, the persona cards naming whom each is for), then
+  shared step 3's rework: hooks written from the audience's voice (the voice digest,
+  `surfaces.<s>.records.voice`; without one, from the product facts, the persona cards naming whom each is for), then
   three or four
   arguments built from them, given to the owner as text and picked first, today's
   argument the recommendation unless real evidence backs another; then, while the look
@@ -272,7 +268,7 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   picked argument on the hero and one feature section at full size, written without a
   roll, and the picked one built in code (`docs/site/look.md`); then the page's first
   screens in the picked argument and language, judged against the calibration gallery
-  (`calibration.dir`), and the page built from the picked screens; once the site's look
+  (`surfaces.<s>.records.calibration`), and the page built from the picked screens; once the site's look
   is settled, no directions: on a page still being explored, the arguments, then three
   compositions of the whole page dealt by Impeccable's `concept-seed` and shown as comps
   in the settled look, the picked one drawn and its first screens picked. Its
@@ -328,17 +324,17 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
 - **Named deviations:** a build that replaces the look names none: the picked language
   is its design record (`docs/site/page.md` → 5 → „The implementer").
 - **Records a build rewrites** besides `DESIGN.md`: a component's header comment, and
-  every record the site's instructions file names as describing what is built (a
+  every record the site's „Design-run instructions" name as describing what is built (a
   pictures README, its own screenshot checks), as descriptions of what now ships.
 - **The owner's reactions** are also recorded as pictures in the calibration gallery
-  (`calibration.dir`): only a sheet the owner supplies or names (`docs/site/look.md` → 3
+  (`surfaces.<s>.records.calibration`): only a sheet the owner supplies or names (`docs/site/look.md` → 3
   → „B. The language"), and what the owner keeps to see (`docs/site/look.md` → 3a →
   „Recorded when the owner has a candidate built"; `docs/site/page.md` → 7 → „A built
   composition is recorded" and „A build on the current candidate is recorded"). Nothing
   else is filed, at the learnings neither
   (`docs/engine/steps.md` → 8).
 - **Consecutive builders:** the first also takes the hero.
-- **The implementer's skill and gates:** 5 → „The implementer".
+- **The implementer's skill and checks:** 5 → „The implementer".
 
 ### 6 — Verify
 
@@ -360,20 +356,19 @@ The content to make (7 → „Content to make").
 
 - **Before step 5** the artifacts also include comps and paintings, and the craft-bar
   store `design-harness craft-bar save` writes (under `<main tree>/.design-harness/`,
-  which git ignores; 3 → „The craft-bar store"). Four exceptions to „no repo edits": a
+  which git ignores; 3 → „The craft-bar store"). Three exceptions to „no repo edits": a
   rejected sheet put into the calibration gallery as `docs/site/look.md` → 3 → „B. The
-  language" says; the product facts' edit the facts command applies at step 1 (1 →
-  „Check the product facts are current first"); the copy examples a language without
-  them is given (3 → „A language without examples"); and the copy-fit pass puts the
-  changed lines into the page in the run's tree for its screenshots, and the
-  orchestrator takes them out again before the synthesis, or before the build where the
-  pass runs after a keep (3 → „The copy-fit pass"). The first three are written in the
-  run's tree and land with the run's work: the spec names them and the build's commit
+  language" says; the copy examples a language without them is given (3 → „A language
+  without examples"); and the copy-fit pass puts the changed lines into the page in the
+  run's tree for its screenshots, and the orchestrator takes them out again before the
+  synthesis, or before the build where the pass runs after a keep (3 → „The copy-fit
+  pass"). The first two are written in the run's tree and are committed with the run's work: the spec names them and the build's commit
   takes them (step 5), or, where the run builds nothing, they are committed alone on the
   run's branch before the run ends. A run that builds nothing but has committed
   something alone on its branch — these, or the look's line
   (`skills/site-look/SKILL.md` → „The owner's „new design language"") — offers no
-  worktree removal where it would otherwise offer one: the branch holds work to land.
+  worktree removal where it would otherwise offer one: the branch holds work for the
+  owner to merge.
 - **The user is asked** at the stops of „Where a site run stops" (above), as it says. A
   further `AskUserQuestion` is also allowed for revised pictures at the redrawn-pictures
   stop, a revised structure at the structure stop and a new round of arguments at the
@@ -426,8 +421,9 @@ run, no lettering is verified, so a piece that would carry it is drawn in HTML a
 report says so. Step 6 reads the built page's lettering once more. A comp's logo is a
 placeholder: its prompt leaves the product's mark to the image model, the readers and
 the checks pass over it, and every mock, drawn screen and build sets the product's mark
-in its place, as the site's instructions file says it is drawn — a build through the
-site's logo component, a scratchpad mock as that file says a mock draws it. Fixes are
+in its place, as the site's „Design-run instructions" (or a file they name) say it is
+drawn — a build through the site's logo component, a scratchpad mock as they say a mock
+draws it; where they say nothing, as the site's layout sets it today, its markup copied. Fixes are
 code-led as on any surface.
 
 **Without image generation.** Two generators make the site's pictures: Impeccable's
@@ -454,44 +450,39 @@ A rework's comp round, and what its comps become without image generation:
 
 ## 1 — Worktree and context
 
-- **The dev server** is `surfaces.<s>.devServer`, found or started as the shared step 1
-  says, with its `env` set. A project puts in `env` what makes the site serve the state
-  it is designed for — sample content in place where the site shows it only under a
-  development flag (sample quotes in place of testimonials it does not hold yet). That
-  state is the one captured and judged; never judge the fallback the flag turns off (a
-  page with no quotes).
-- **Check the product facts are current first.** Read the stamp at the top of
-  `product.factsFile` by `product.facts.stampPattern` and run `git log --no-merges
-  --oneline <sha>..HEAD -- <each path of product.facts.codePaths>` (`<sha>` the stamp's
-  `sha` group). If it lists anything, run the facts command — `hooks.factsRefresh` where
-  it is set, else `/design-harness:site-facts` — (Skill tool) before diagnosing and wait
-  for the owner's answer („Where a site run stops" → „The product facts"). A follow-up
-  the facts command names beyond the facts themselves (another command to start once
-  they are applied) is not run inside this run; the report names it, to start
-  afterwards. With `codePaths` empty, the stamp is the owner's dated word and there is no
-  code to compare: the check lists nothing and the run goes on. A stamp the pattern does
-  not find, or one with no commit while `codePaths` names paths, counts as behind.
+- **The dev server** is `surfaces.<s>.start` at `surfaces.<s>.url`, found or started as
+  the shared step 1 says. The state the site is designed for — sample content in place
+  where the site shows it only under a development flag (sample quotes in place of
+  testimonials it does not hold yet) — is the one its start command serves, the flag set
+  in that command, or the one the site's „Design-run instructions" name. That state is
+  the one captured and judged; never judge the fallback the flag turns off (a page with
+  no quotes).
+- **Check the product facts are current first.** Read the stamp at the top of the
+  product facts (`surfaces.<s>.records.facts`) by `defaults.facts.stampPattern`. Where
+  the project has a `ui` surface, run `git log --no-merges --oneline <sha>..HEAD --
+  <the root of each ui surface>` (`<sha>` the stamp's `sha` group); where it has none,
+  the stamp is the owner's dated word, and it is behind when its date is more than
+  `defaults.facts.maxAgeDays` days old. A stamp the pattern does not find, or one with no
+  commit while there is a `ui` surface, counts as behind. The run only reads the facts:
+  when they are behind, it goes on with them as they are, and its report says so in one
+  line, naming the commits or the stamp's age and `/design-harness:site-facts`, which the
+  owner starts. No run starts it.
 
 ## 2 — Capture
 
 - **Only the site, served from this tree.** Every capture, walk and check — a page, a
   path, a redirect — is made on this tree's dev server or a local build of it. The
-  deployed domain (`surfaces.<s>.productionDomain`) is never fetched: it lags the tree
-  the run is changing.
-- **No account** (a marketing site signs no one in: its `login` is null), the dev
-  server's `env` state in place (step 1).
+  deployed site is never fetched: it lags the tree the run is changing.
+- **No account** (a marketing site signs no one in), the state its start command serves
+  in place (step 1).
 - **The phone viewport always**, beside the judging one.
 - **The interactive parts are sequences** (the site's islands: a question flow, a
   form, a newsletter signup, the header's menus): each is walked like a wizard, from the
-  first screen past the last answer, with `design-harness site-walks`, never a
-  hand-written loop — it walks what the module `surfaces.<s>.walks` declares (which
-  pages, which steps, which answer profiles, which states a local server cannot reach),
-  captures every screen of a question flow for each answer profile, each form's states
-  and the header's menus, and prints one line per file. A form whose sent state cannot be
-  reached on a local server (a bot check that refuses a local origin, as the site's
-  instructions file says) is walked to the point of sending, and its sent state is named
-  unjudged. With `walks` null, the interactive parts are captured at rest and named
-  unwalked.
+  first screen past the last answer, with `design-harness site-walks --surface <s>`,
+  the plugin's walker, never a hand-written loop — it captures every screen of a question
+  flow, each form's states and the header's menus, and prints one line per file. It
+  never sends a form: a form is walked to the point of sending, and its sent state is
+  named unjudged. A part it does not walk is captured at rest and named unwalked.
 - **Scroll through a page before a full-page capture** — a picture that animates into
   view shows its rewound start until it has been in view.
 
@@ -514,7 +505,7 @@ from the layout component the page imports). A whole-site run's inventory:
    absent.
 4. **The conversion path**: every door on the page (sign-up, contact, a free tool), in
    order of commitment, and whether the page ends on one.
-5. **The product, from `product.factsFile`** — never from the site's own copy, which is
+5. **The product, from the product facts** (`surfaces.<s>.records.facts`) — never from the site's own copy, which is
    what earlier runs wrote: what this page should carry, area by area.
 6. **Every section captured alone** at the judging viewport, whole, for Assessment A's
    section verdicts (3 → „Every section is read blind, whole" says how; not cut from the
@@ -529,8 +520,8 @@ from the layout component the page imports). A whole-site run's inventory:
    state** of an interactive part (a tool's result) is not on the page at rest, and no
    capture tool sets a fragment into a state a walk reaches. Today's piece is captured
    in that state with `design-harness app-shots` without an account — a states file
-   whose steps answer the part's questions as one answer profile of the walks module
-   (`surfaces.<s>.walks`) does, then a `measure` step on the piece and a `shot` — and cut
+   whose steps answer the part's questions as the walk of that part answered them
+   (step 2), then a `measure` step on the piece and a `shot` — and cut
    with `design-harness crop` from the measured box. A picture agent's candidates for
    it, its comps' `--ref` and its section mock ((1), (3) and (7) below) are made on a
    static stand-in of that state: the page as served, the part's root replaced by a
@@ -539,8 +530,8 @@ from the layout component the page imports). A whole-site run's inventory:
    empty for a comp's reference — with `design-harness page-mock --surface <s> --replace
    "<the part's root>=<fragment>" --strip-scripts`, the stand-in named so beside the
    candidates and on the sheet. Step 6 reads the built piece in its walked state, captured the same
-   way. With `walks` null the state is not reached: the piece is named unwalked and not
-   redrawn, and the report says so. **The header is captured alone too** (a page with
+   way. Where the part is not walked the state is not reached: the piece is named
+   unwalked and not redrawn, and the report says so. **The header is captured alone too** (a page with
    no header, as a new site's scaffold, names it so in the capture list), at the
    judging and the phone viewport, at the top and after the first scroll, for its
    verdict: `design-harness app-shots` without an account, a `scroll` step past the
@@ -580,8 +571,8 @@ from the layout component the page imports). A whole-site run's inventory:
    example they draw (which records, which documents), not only in its arrangement, and
    each is read blind (step 3) before one is recommended, by readers the orchestrator
    starts on the picture agent's crops — three arrangements of one example fail the
-   reading together. Where `pictures.appCapture` is set, a composed capture of the screen
-   is one of them where a screen of the app holds the claim in words a visitor
+   reading together. Where the project has a `ui` surface, a composed capture of the
+   screen is one of them where a screen of the app holds the claim in words a visitor
    understands (`docs/site/app-pictures.md`). Their staging is open as well (3 →
    „Every picture of the app starts as a brief" → „The staging"; `PRODUCT.md`'s
    pictures' rules: true to the app in what a picture claims, free in how it looks),
@@ -599,7 +590,7 @@ from the layout component the page imports). A whole-site run's inventory:
    Assessment A marked it to recompose, and otherwise to the report's queue as a run that
    draws that section's first screen, where its pictures and what they stand on are
    staged together. Before the briefs, the picture agent reads the calibration gallery's
-   (`calibration.dir`) `liked/` and `approved/` for the finish the owner kept — not their
+   (`surfaces.<s>.records.calibration`) `liked/` and `approved/` for the finish the owner kept — not their
    surface or arrangement — its `too-loud/` for the noise the owner turned down and its
    `too-quiet/` for the flatness the owner turned down; a folder that holds nothing yet
    is skipped, and the agent says so. Today's piece's grammar binds no redraw; every
@@ -653,7 +644,7 @@ from the layout component the page imports). A whole-site run's inventory:
    (Impeccable's comp contract), any new render within the round's two; measures each
    composed capture's scale and recuts one outside the band once, dropping one still
    outside it with its reason printed beside the picture's candidates
-   (`docs/site/app-pictures.md`, where `pictures.appCapture` is set); crops them; copies
+   (`docs/site/app-pictures.md`, where the project has a `ui` surface); crops them; copies
    them for the craft-bar readings beside the craft bar's product-picture crops in the
    run's craft-bar snapshot, taken first where it lacks them (3 → „The craft-bar store"),
    the anchors (3 → „Beside the craft bar") and today's piece, cropped from the diagnosis
@@ -734,7 +725,7 @@ from the layout component the page imports). A whole-site run's inventory:
 
 ## 3 — Diagnose
 
-- **Assessment A** also gets the product facts (`product.factsFile`: what the visitor
+- **Assessment A** also gets the product facts (`surfaces.<s>.records.facts`: what the visitor
   has today, the benefits and their ranking, what the product never does, the checkable
   numbers), and once the look is settled `IDENTITY.md`, whose fixed core binds its
   proposals. Its improvements are ranked by the outcome `PRODUCT.md` names — for a site,
@@ -749,7 +740,8 @@ from the layout component the page imports). A whole-site run's inventory:
   proofs, a page that only lists other pages gone, the homepage carrying what a sceptic
   needs to decide) beside what it costs: each URL that goes, with what reaches it from
   outside the site (search, links from the product and its e-mails, shared links) and
-  the 301 it needs as the site's instructions file says redirects are made, the code
+  the 301 it needs as the site's „Design-run instructions" say redirects are made (else
+  as the site's framework makes them), the code
   tied to the page, and the length it adds to the page that takes its content. The
   site's own links are rewritten in the same build and cost nothing. On a page run, or a
   whole-site run whose structure pass is skipped, A's structural proposals are not built
@@ -826,7 +818,7 @@ from the layout component the page imports). A whole-site run's inventory:
 - **Assessment B:** a picture of the app shows the app's screen, so a „card inside a
   card" on one is expected. A detector finding on an item of Impeccable's „Refuse" list
   (`skills/impeccable/reference/craft-floor.md` → Refuse) that the site's brief earns —
-  as its `siteRules` file says under step 3 — or a direction named is reported, not
+  as its „Design-run instructions" say under step 3 — or a direction named is reported, not
   counted as a defect.
 - **Hooks**, on a run that writes several arguments: `docs/site/page.md` → 3 →
   „Hooks".
@@ -834,7 +826,7 @@ from the layout component the page imports). A whole-site run's inventory:
   started with Assessment A and seeing neither assessment's output, because no layout
   makes a weak argument convincing and an agent that writes the argument and then judges
   the design against it anchors one judgement on the other. Prompt: `PRODUCT.md`, the
-  product facts (`product.factsFile`), the site inventory (2b), the captures with what
+  product facts (`surfaces.<s>.records.facts`), the site inventory (2b), the captures with what
   each shows, and the page's strings in rendered order (`design-harness page-text`). It
   judges no layout, type or colour, and does three things:
   - **The argument.** It starts from the argument the page makes today: the question
@@ -905,13 +897,13 @@ from the layout component the page imports). A whole-site run's inventory:
   - **The writer — the page's lines, in one voice.** A fourth agent, started when the
     notes are back. It gets the notes, the product facts, `PRODUCT.md` (its Users and
     Voice sections), the page's kept lines in rendered order, and the native examples
-    for the language (`<copy.examplesDir>/<language>.md`: real headings and leads from
+    for the language (`<surfaces.<s>.records.copyExamples>/<language>.md`: real headings and leads from
     sites written in that language, each one the evaluator passed) — not the app, the
     pictures or the argument agent's reasoning. It writes the page's changed lines — on
     a rework, an argument's whole page, headline to close — as one piece in one voice, as
     a native copywriter would say the notes to the site's visitor (`PRODUCT.md`'s Users)
     who has not opened the app, the facts telling it what is true and the notes what
-    each section must leave. It writes in the page's language (`language`) from the first
+    each section must leave. It writes in the page's language (`surfaces.<s>.language`) from the first
     draft, with no version in another language in between. For the hero headline and
     every changed heading it writes three candidates, each passing Voice, ranks them and
     returns the best first with one line on why it beats the others; leads, captions and
@@ -921,7 +913,8 @@ from the layout component the page imports). A whole-site run's inventory:
   - **The copy evaluator — a blind ear.** The writer and the agents that judge it read
     each line beside the page, the notes and the run, and a reader in that position
     passes a sentence carried over from another language word for word. So the writer
-    runs `design-harness evaluate-copy` (the language is `language`; `--lang` names
+    runs `design-harness evaluate-copy --surface <s>` (the language is
+    `surfaces.<s>.language`; `--lang` names
     another) on the lines that would ship — for each heading the candidate it ranks
     first, and each lead and caption — and on a runner-up only when the candidate ranked
     above it FAILs; the argument agent runs it on today's lines before it decides which
@@ -929,7 +922,7 @@ from the layout component the page imports). A whole-site run's inventory:
     call that sees only the brief and the sentence's section — no tools, no settings, no
     CLAUDE.md, nothing of the run: one run, and two more only for a sentence that first
     run flags, so a majority decides every flag. A file whose worst case would pass the
-    request cap (`copy.maxRequests`) is refused before anything is sent; the run splits
+    request cap (`defaults.copy.maxRequests`) is refused before anything is sent; the run splits
     it rather than raising the cap. Each candidate goes in a section of its own in the
     copy file, with the lines rendered beside it and its note as the section's `>` line,
     so no sentence is judged beside its rivals.
@@ -957,7 +950,7 @@ from the layout component the page imports). A whole-site run's inventory:
     facts, the argument, the notes, the app nor the pictures. It gets only the words of
     each section in rendered order — its heading and its lead — and, reading as the
     site's visitor who has not opened the app (the section reader's paragraph of
-    `audience.readerFile`, its `## section`), writes for each section: in one sentence,
+    `surfaces.<s>.records.reader`, its `## section`), writes for each section: in one sentence,
     what the visitor gets; every phrase it had to read twice or cannot explain; and
     every sentence that tells how the app behaves where it should say what the visitor
     gets. Whether a sentence is natural in the language is the evaluator's call, since
@@ -974,13 +967,13 @@ from the layout component the page imports). A whole-site run's inventory:
     → 3 → „What the owner's words change". An argument the owner combines or changes:
     `docs/site/page.md` → 3 → „What the owner's words change".
   - **A language without examples.** Before the copy path's first evaluator run in a
-    language whose `<copy.examplesDir>/<language>.md` is missing or quotes no heading
+    language whose `<surfaces.<s>.records.copyExamples>/<language>.md` is missing or quotes no heading
     and lead — the argument agent's run on today's lines (above, „The copy evaluator"),
     which comes before the writer's — the run fills it: a dozen or more headings
     and leads quoted from three or more sites first written in that language (a company
     founded where it is spoken, not a site localised from another language), each kept
     only where the evaluator passes it, with its URL and the date it was read. The file
-    is written in the run's tree and lands with the run's work („What the site adds to
+    is written in the run's tree and is committed with the run's work („What the site adds to
     the shared steps" → „Constraints"); the report names the file and the sites it
     quotes, in one line.
 - **The copy-fit pass — Assessment A on the new lines, before the synthesis.**
@@ -1026,9 +1019,8 @@ from the layout component the page imports). A whole-site run's inventory:
   - **The orchestrator puts each file back** with `git checkout -- <file>` (its literal
     path) in the run's tree: only the files the capture agent returned as edited by this
     pass — what this run inserted — and never a file it did not write. It runs the
-    restore itself, as the session that holds the tree (where `hooks.isolation` is
-    `worktree`, the tree's isolation guard allows that session's restore of a literal
-    path), and restores each file byte for byte, where an Edit back would turn its
+    restore itself, as the session that holds the tree (in a worktree, its isolation
+    guard allows that session's restore of a literal path), and restores each file byte for byte, where an Edit back would turn its
     non-breaking spaces into plain ones. It then checks that `git status --porcelain
     <surfaces.<s>.root>` lists none of those files, so step 2's captures stay the before
     state and the build sets the lines from the spec (step 5). Where the restore is
@@ -1070,8 +1062,8 @@ from the layout component the page imports). A whole-site run's inventory:
   the type tables are for a
   run that renders directions or first screens or builds, since step 6 measures the
   built page beside them; the section lists are taken at 2b, item 7, in every run on a
-  page): the reference sites of `craftBar.sites` (the one list of them; `PRODUCT.md`
-  keeps the owner's reasons), read from the run's craft-bar snapshot (below, „The
+  page): the reference sites of `PRODUCT.md` → „The craft bar" (the one list of them,
+  each with the owner's reason; `config show` prints them as `surfaces.<s>.craftBar`), read from the run's craft-bar snapshot (below, „The
   craft-bar store") or captured top to bottom with `design-harness mock-shots --surface
   <s> --base <site> --pages / --viewports <the judging viewport> --slices` into its snapshot
   folder's `home/` (a site whose capture does not settle is captured in a named
@@ -1097,7 +1089,7 @@ from the layout component the page imports). A whole-site run's inventory:
   <selector> --frames 8`): every picture of a product the slices show, cropped whole with
   `design-harness crop` into the site's snapshot folder's crops (a filmstrip into
   crops/frames), with a crops/done.md once every one the slices show is cut — none, for
-  a site that shows none — at least `craftBar.minCrops` across the sites. They are what
+  a site that shows none — at least `defaults.craftBar.minCrops` across the sites. They are what
   every picture of the app in the run is put beside („Beside the craft bar" below), for
   how finished it looks; a composition (`docs/site/page.md` → 3 → „C") may take one
   site's way of staging its product, carried into the fixed core. **Their type and
@@ -1113,8 +1105,8 @@ from the layout component the page imports). A whole-site run's inventory:
   rests on, which a thumbnail hides. The built page is measured the same way (step 6).
   The numbers inform; they never set the page's scale, which is its own. These captures,
   lists, crops and tables serve the directions (`docs/site/look.md` → 3a), the page's
-  screens and the build alike. With `craftBar.sites` empty the run looks at no craft
-  bar: the section lists, the crops and the type tables are skipped and step 4 says so,
+  screens and the build alike. With „The craft bar" absent or empty the run looks at no
+  craft bar: the section lists, the crops and the type tables are skipped and step 4 says so,
   and the craft-bar readings place nothing, as where the crops stay under the floor
   (below).
 
@@ -1125,8 +1117,8 @@ from the layout component the page imports). A whole-site run's inventory:
   <parts>`, the parts this run reads — `home` and `sections` on every run on a page,
   `crops` where it puts a picture of the app beside the craft bar, `type` where it
   renders directions or first screens or builds, `page:<kind>` where
-  `docs/site/page.md` → 2b, item 7 takes it. That copies each site's capture under `craftBar.maxAgeDays`
-  days old into a folder per site inside it and prints what each still lacks, exiting 3
+  `docs/site/page.md` → 2b, item 7 takes it. That copies each site's capture under
+  `defaults.craftBar.maxAgeDays` days old into a folder per site inside it and prints what each still lacks, exiting 3
   while anything is (a list to take, not a failure); the agent takes only that, into
   those folders as above (the consent `--css` the printed notes give reused), then runs
   `design-harness craft-bar save` on the same folder, which writes what it took back to
@@ -1134,8 +1126,8 @@ from the layout component the page imports). A whole-site run's inventory:
   step 6's `type` on a run that took none) calls `snapshot` again with that part and
   `save` after. Every step of the run reads the craft bar from the snapshot alone, so
   what the diagnosis read is what step 6 reads whatever another run saves meanwhile.
-  Where the crops are under the floor (`craftBar.minCrops` crops from
-  `craftBar.minCropSites` sites) once no site has crops left to take, `snapshot` lists
+  Where the crops are under the floor (`defaults.craftBar.minCrops` crops from
+  `defaults.craftBar.minCropSites` sites) once no site has crops left to take, `snapshot` lists
   each site whose crops came from the store to cut every product picture its slices
   show again, once per capture; where they stay under it, the readings place nothing in
   that set, as below. Where the user's notes say a craft-bar site has changed, its first
@@ -1149,8 +1141,9 @@ from the layout component the page imports). A whole-site run's inventory:
   argument, as text"; `docs/site/look.md` → 3 → „B. The language".
 - **C. The page's first screens.** The page is built as one HTML mock in the scratchpad:
   one screen at the judging viewport per section in the argument's order, each with its
-  real copy in the page's language (`language`), its facts and its pictures — designed
-  pieces, generated pictures and, where `pictures.appCapture` is set, composed captures,
+  real copy in the page's language (`surfaces.<s>.language`), its facts and its pictures
+  — designed pieces, generated pictures and, where the project has a `ui` surface,
+  composed captures,
   from their briefs (below). A generated image of a whole section draws its interface as
   small, approximate fragments. What C is drawn in on a run that explores (the
   candidate's language, or a direction's), and the compositions a page rework deals and
@@ -1178,9 +1171,10 @@ from the layout component the page imports). A whole-site run's inventory:
   redone screen comes back as two alternatives. The picked screens are the build's
   targets (step 5).
 - **Judged against the calibration gallery, not counted.** The calibration gallery
-  (`calibration.dir`) holds pictures: what the owner liked or settled on, the reference
-  sections the owner pointed at, and the pages the owner rejected, each in the verdict
-  folder that names the reaction (`calibration.verdictFolders`), with a line on why (its
+  (`surfaces.<s>.records.calibration`) holds pictures: what the owner liked or settled
+  on, the reference sections the owner pointed at, and the pages the owner rejected,
+  each in the verdict folder that names the reaction (its subfolders;
+  `defaults.calibration.verdictFolders` names the usual ones), with a line on why (its
   `README.md`). The run reads the pictures before it writes the directions' prompts, for
   how much a page carries, never as a layout to describe. With the gallery empty — no
   picture in any verdict folder — the reading is skipped, the run says so on the sheet
@@ -1209,7 +1203,7 @@ from the layout component the page imports). A whole-site run's inventory:
   `approved/` either; in a page rework once settled, neither includes the pictures of
   today's pages in `approved/`, for the same reason. What a reader's answer is printed as — which answers mark a page as misplaced
   or unfinished, and what else of the page is judged on the picture for what the owner
-  fixed — are the project's gallery rules, in its `siteRules` under step 3; without
+  fixed — are the project's gallery rules, in its „Design-run instructions" under step 3; without
   them, each reader's answers are printed as given. **A direction's pair reaches the
   owner as drawn**, marked with the reader's placement and reason: choosing among
   directions is the owner's, and a pair redrawn towards the middle first is a direction
@@ -1240,22 +1234,23 @@ from the layout component the page imports). A whole-site run's inventory:
   while the look is exploring and reopened after it settles only by the owner's „new
   design language" (the skill's „Two modes"). How a candidate the owner has built is
   recorded: `docs/site/look.md` → 3a → „Recorded when the owner has a candidate built".
-- **Impeccable's passages a project overrides.** A project's `siteRules` may override
+- **Impeccable's passages a project overrides.** A project's „Design-run instructions"
+  may override
   named Impeccable passages — rules that push a page away from its category or each
   render further than the last, items of Impeccable's „Refuse" list
   (`skills/impeccable/reference/craft-floor.md` → Refuse) its brief earns, and the like
   — each named with the file it stands in and what replaces it; read them at this step.
   An override holds on every site run, in whatever Impeccable file the run reads the
   passage, the roll's own output and the COMPS rules it prints included, and the agents
-  that read the passage get the override with it. Without a `siteRules` heading for the
-  step, Impeccable's passages hold as written. What a direction and a dealt composition
+  that read the passage get the override with it. Without a rule of „Design-run
+  instructions" for the step, Impeccable's passages hold as written. What a direction and a dealt composition
   are new in: `docs/site/look.md` → 3a and `docs/site/page.md` → 3 → „C".
 
   **Impeccable's „Refuse" list on this site.** Once the look is settled, every
   treatment `IDENTITY.md` records is earned as recorded and needs no card line, though
   Impeccable's list names some of them (soft rounded cards, icon-heading-text cards)
-  among its defaults. Every other item on the list that the project's `siteRules` does
-  not name as earned stays open to a direction that names in its card why it uses it,
+  among its defaults. Every other item on the list that the project's „Design-run
+  instructions" do not name as earned stays open to a direction that names in its card why it uses it,
   save an item `PRODUCT.md` → „What binds every design direction" carries as no brief's
   to earn. A detector finding (Assessment B) on an earned or named item is reported in
   step 6, not fixed.
@@ -1276,8 +1271,8 @@ from the layout component the page imports). A whole-site run's inventory:
     pictures' rules): a generated picture where the piece is a physical thing with few
     words lying in its scene; a designed piece in HTML where it carries a lot of text,
     shows a screen of the app or states words the site holds in one place, laid on a
-    generated render where the object's material is its appeal; and, where
-    `pictures.appCapture` is set, a composed capture where the real screen says it best.
+    generated render where the object's material is its appeal; and, where the
+    project has a `ui` surface, a composed capture where the real screen says it best.
     A look at a glance whose appeal is rendered material — paper, light, depth, texture,
     glass — leans to the generated form or a generated render, since that material
     redrawn in CSS comes out as flat boxes and HTML words fitted onto a rendered
@@ -1286,15 +1281,15 @@ from the layout component the page imports). A whole-site run's inventory:
     image generation („Build paths" → „Without image generation"), or where the blind
     call cannot run and the piece letters words, the form is HTML.
   - **The claim** it proves: the section's proof from the argument (above) and the
-    moment in the product facts (`product.factsFile`) it stages.
+    moment in the product facts (`surfaces.<s>.records.facts`) it stages.
   - **The screen:** the app screen or message it is drawn from, by the name the app
-    gives it, and the app's strings for it, read from the app's code. Where
-    `pictures.appCapture` is set, the brief also carries a capture of it and whether its
+    gives it, and the app's strings for it, read from the app's code. Where the
+    project has a `ui` surface, the brief also carries a capture of it and whether its
     words pass the plain-words rule, which decides whether a capture can be the picture's
     form (`docs/site/app-pictures.md` → „The brief's screen"). Where nothing of the app
-    is at hand — its code not in the repository (`product.facts.codePaths` empty) and
-    `pictures.appCapture` null — the screen, its states and its records are those the
-    product facts (`product.factsFile`) describe, named in the visitor's words rather
+    is at hand — the project has no `ui` surface, so the app's code is not in the
+    repository and no screen of it can be captured — the screen, its states and its
+    records are those the product facts (`surfaces.<s>.records.facts`) describe, named in the visitor's words rather
     than as the app's labels; a label or a state the facts do not name is not drawn. The
     brief then says „checked against the product facts, not the app", and the report
     lists each such piece for the owner to check against the app.
@@ -1303,11 +1298,12 @@ from the layout component the page imports). A whole-site run's inventory:
     in a visitor's words (`PRODUCT.md`'s pictures' rules). A first screen that draws the
     app's chrome around any other picture is a miss and is redrawn before the owner sees
     it. The product's own mark, where the piece's subject shows one — a sender's avatar,
-    a phone's app bar — is set in HTML as the site's instructions file says the mark is
-    drawn, and a generated render carries none: the HTML laid over it carries the mark.
+    a phone's app bar — is set in HTML as the site's „Design-run instructions" (or a file
+    they name) say the mark is drawn, else as the site's layout sets it, and a generated render carries none: the HTML laid over it carries the mark.
   - **The records:** what is on that screen in this picture — the names, numbers with
     their units, dates and states — each one an account of the app could hold (the demo
-    account, `pictures.appCapture.demoAccount`, where that is set) and every state one
+    account the owner names when the `ui` surface's sign-in is saved, where there is
+    one) and every state one
     the app shows, checked against the app's code (`PRODUCT.md`'s pictures' rules), or,
     where nothing of the app is at hand, against the product facts („The screen", above).
   - **The first look:** the one thing a visitor notices first, in a sentence.
@@ -1349,7 +1345,7 @@ from the layout component the page imports). A whole-site run's inventory:
   declared in the brief. The agent that drew the piece — the picture agent, or the agent
   that drew the language pair or the first screens, resumed — writes one section per
   piece into a copy file, the brief's claim as its `>` note, and runs `design-harness
-  evaluate-copy` on it (in `language`); the argument agent, resumed with the strings and
+  evaluate-copy --surface <s>` on it (in `surfaces.<s>.language`); the argument agent, resumed with the strings and
   the evaluator's JSON, holds each string to `PRODUCT.md`'s plain-words rule (would the
   site's visitor, `PRODUCT.md`'s Users, who has not yet opened the app understand it?)
   and checks it against the product facts. A string that fails is reworded by the agent
@@ -1368,8 +1364,8 @@ from the layout component the page imports). A whole-site run's inventory:
   `docs/site/page.md` → 3 → „A picture of the app on a language pair and on a first
   screen"). In the coded pair and on a first screen (C) the picture is built from the
   same brief in its form — a designed piece, a generated picture of the app's output
-  rendered there as „Build paths" says, that render the asset, or, where
-  `pictures.appCapture` is set, a composed capture — its words and states the brief's,
+  rendered there as „Build paths" says, that render the asset, or, where the project
+  has a `ui` surface, a composed capture — its words and states the brief's,
   checked against the app (`PRODUCT.md`'s pictures' rules).
 - **Graphics built in the page, and their motion.** A direction may carry pictures made
   in the page's own code — a diagram, a composition of chips, icons and labels, a loop
@@ -1425,7 +1421,7 @@ from the layout component the page imports). A whole-site run's inventory:
   blind-read --question section`, as above) that has not seen the brief, the first
   screens, the spec, any component's header comment, the product facts or the other
   sections; it gets that one crop and, as the site's visitor seeing the product for the
-  first time (the section reader's paragraph of `audience.readerFile`), looking for ten
+  first time (the section reader's paragraph of `surfaces.<s>.records.reader`), looking for ten
   seconds, writes: the order its eye took, naming each element it stopped on (first,
   second, third and on); in one sentence what the section tells the visitor; each
   separate thing the section claims or proves, and for each whether the heading or the
@@ -1482,8 +1478,8 @@ from the layout component the page imports). A whole-site run's inventory:
   heading, a phone, a card or a logo, and each is a picture of a product or a designed
   graphic rather than a company's customer photographs alone; a cut crop is taken again
   once, its file in the snapshot replaced, or deleted from the snapshot (`save` then
-  drops it from the store), and at least `craftBar.minCrops` must remain, from at least
-  `craftBar.minCropSites` of the sites; where fewer remain, the readings place nothing in
+  drops it from the store), and at least `defaults.craftBar.minCrops` must remain, from
+  at least `defaults.craftBar.minCropSites` of the sites; where fewer remain, the readings place nothing in
   that set and the report says so. **Each picture reaches the reader as its own file at
   its own size**, not shrunk onto a sheet, where a reader judges the shrinking and the
   cut edges instead of the finish: every picture — ours, the craft bar's and the anchors
@@ -1546,7 +1542,7 @@ from the layout component the page imports). A whole-site run's inventory:
   picture, each judged on a screenshot of the screen it stands in, never as a bare file.
   In a section whose first screen the run does not draw (a fixes run), the picture agent
   makes it after the synthesis with `design-harness image generate`, in the style the
-  site's photographs are recorded in (a style of `images.stylesDir`, its approved
+  site's photographs are recorded in (a style of `surfaces.<s>.records.imageStyles`, its approved
   pictures as references; `docs/site/pictures.md` → „Styles"), at most two renders, and
   puts each into a scratchpad mock of its section — the page's own markup and
   stylesheet, the copy path's lines in place — captured at the judging and the phone
@@ -1574,7 +1570,7 @@ from the layout component the page imports). A whole-site run's inventory:
   caused one included — so the owner can name a runner-up afterwards and have it swapped
   without another run. This is printed, never asked.
 - **Copy.** Every line passes the substance test (`PRODUCT.md` → Voice) and rests on a
-  fact in the product facts (`product.factsFile`); a line that needs one marked there
+  fact in the product facts (`surfaces.<s>.records.facts`); a line that needs one marked there
   „Open — needs the owner" is left out, never filled with a stand-in, and listed as a
   question at the end of the report. Material the argument needs and nobody has made yet
   — a customer's own words, a recording of a task in the app, a real document or case
@@ -1593,8 +1589,8 @@ from the layout component the page imports). A whole-site run's inventory:
   pictures" is the target for its section, named with its candidate's mock file; their
   copy is step 4's, as printed. A region showing the app is built in the form its picked
   screen or candidate shows — a designed piece drawn in code, a generated picture of the
-  app's output, alone or under a designed piece's HTML, or, where `pictures.appCapture`
-  is set, a composed capture (`docs/site/app-pictures.md` → „In the build"), as
+  app's output, alone or under a designed piece's HTML, or, where the project has a
+  `ui` surface, a composed capture (`docs/site/app-pictures.md` → „In the build"), as
   `PRODUCT.md`'s pictures' rules allow. The
   picked candidate's render, or the one a first screen's draw made at C, is the asset,
   prepared and not rendered again — prepared with `design-harness prepare-web`
@@ -1609,15 +1605,17 @@ from the layout component the page imports). A whole-site run's inventory:
   one its first screen carries (3 → „A generated picture on the page"), prepared with
   `design-harness prepare-web` into the site's served public folder under 120 KB,
   recorded in its sources record (`docs/site/pictures.md` → „Records beside, never in,
-  the served folder"), and its style written into `images.stylesDir` — a style file from
+  the served folder"), and its style written into the image styles
+  (`surfaces.<s>.records.imageStyles`) — a style file from
   the pictures' prompts with the approved pictures as its reference images, so a later
   picture and any motion match them. A photograph is recorded as `docs/site/pictures.md`
   → „Photographs" says. The owner approves the pictures on screenshots of the built
-  page, and they land with the build (`hooks.landing`, or the owner's merge where it is
-  null). A build that replaces the look or builds a picked composition also rewrites the
-  records: `docs/site/page.md` → 5. A build that changes the canvas token also sets
-  `surfaces.<s>.canvasHex` in `design-harness.json` to its value, in the same commit, so
-  later runs measure grounds against the canvas the page has (`docs/profile.md`).
+  page, and they go in with the build when the owner merges the run's branch. A build
+  that replaces the look or builds a picked composition also rewrites the records:
+  `docs/site/page.md` → 5. A build that changes the canvas token also writes its value
+  as the colour `canvas` in `DESIGN.md`'s frontmatter, in the same commit, so later runs
+  measure grounds against the canvas the page has (`surfaces.<s>.canvasHex`;
+  `docs/settings.md` → „`DESIGN.md` (`design`)").
 - **A new set of photographs is the owner's to pick, whatever the route.** Even in a
   fixes run, photographs are shown on one sheet, beside the current set where the page
   has one, and asked as step 4's question („keep the current" always an option) before
@@ -1631,9 +1629,10 @@ from the layout component the page imports). A whole-site run's inventory:
   its header comment.
 - **A site-wide change** is the shared step 5's three-part deliverable with the site's
   parts: the stylesheet with its role index (the token source), the rule in `DESIGN.md`,
-  and the redone checks that attach to it, as the site's instructions file names them.
-- **The implementer** reads the site's instructions file
-  (`surfaces.<s>.records.instructions`) for the mechanics and `docs/site/records.md` for
+  and the redone checks that attach to it, as the site's „Design-run instructions" name
+  them (else the checks of `docs/site/records.md` and `docs/site/verification.md`).
+- **The implementer** reads the site's „Design-run instructions" and the files they
+  name for the mechanics and `docs/site/records.md` for
   the rules every site's records and code keep, on every build, and
   `docs/site/pictures.md` on a build that makes or places a picture (with
   `docs/site/app-pictures.md` where it places a composed capture). On fixes, on a build
@@ -1651,7 +1650,7 @@ from the layout component the page imports). A whole-site run's inventory:
   language, composition or piece the design record, that record is the incumbent visual
   world polish preserves and the system it reads for agreement, in place of what
   `DESIGN.md` says of the look, composition or pieces being replaced. The implementer
-  runs `surfaces.<s>.build.gates` as its gates. It measures a ground's or a gradient's
+  runs the surface's checks, `surfaces.<s>.checks`, in order, before it reports. It measures a ground's or a gradient's
   strength with `design-harness lightest-pixel … --stats --grid N`, never a hand-written
   pixel probe.
 
@@ -1688,7 +1687,7 @@ from the layout component the page imports). A whole-site run's inventory:
   not like-for-like, as information. A piece the build touched that ranks
   more than three places lower than at its pick is a miss — the build departed from what
   the owner picked; every other place is information for the owner.
-- **Every composed capture's scale is measured**, where `pictures.appCapture` is set:
+- **Every composed capture's scale is measured**, where the project has a `ui` surface:
   `docs/site/app-pictures.md` → „The scale, measured".
 - **Every section is read whole** on the after page at the judging width, a fresh
   reader per section, as part of the shared step 6 (1–2); which failure is a miss, and
@@ -1708,17 +1707,21 @@ from the layout component the page imports). A whole-site run's inventory:
   list the owner works through, since the page ships without it.
 - **New stagings and missing shots:** each staging a built picture brought that the
   site did not show before, so the owner can keep it as an example (`IDENTITY.md` →
-  „Fixed and open"), and, where `pictures.appCapture` is set, each shot a brief found
+  „Fixed and open"), and, where the project has a `ui` surface, each shot a brief found
   missing („no capture taken"), with the screen it would cover.
 - **What the run files after the build's commit** — the first screens and the built
   page put into the calibration gallery with their `README.md` rows (`docs/site/page.md`
   → 7 → „A built composition is recorded" and „A build on the current candidate is
   recorded"; `docs/site/look.md` → 3a → „Recorded when the owner has a candidate
   built") — is committed on the run's branch before the
-  report's last line, so it lands with the work.
+  report's last line, so it goes in with the work when the owner merges the branch.
+- **The branch and the preview link.** The report ends with the run's branch, every
+  commit on it, and the dev server's URL serving it; nothing is merged
+  (`docs/engine/steps.md` → 7).
 
-The settle question at landing: `skills/site-settle/SKILL.md` (the project's
-`hooks.settle` command in its place where that is set); a built composition's record:
+The settle question at the end of a run that built a candidate or reworked an exploring
+page: `skills/site-settle/SKILL.md`, asked by the run itself (under `auto`, a
+decision-stop item); a built composition's record:
 `docs/site/page.md` → 7.
 
 ## Constraints

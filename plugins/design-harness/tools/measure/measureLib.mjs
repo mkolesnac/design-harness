@@ -3,9 +3,8 @@
  * code `playwright-cli run-code` runs, reading its result back, and the printed
  * report. Tested by `measure.test.mjs`.
  *
- * The sign-in lines for `--account` come from the surface's login provider
- * (`lib/browser/login.mjs`) and the dev chrome hidden on every page from its
- * framework preset (`lib/browser/devStrip.mjs`); the CLI passes both in.
+ * The dev chrome hidden on every page comes from the surface's framework
+ * preset (`lib/browser/devStrip.mjs`); the CLI passes it in.
  */
 import { hideCssLines } from '../../lib/browser/devStrip.mjs';
 import { injectedCssLines, pageUrl, parseViewport } from '../mock-shots/mockShotsLib.mjs';
@@ -50,11 +49,9 @@ export function parseSweep(value) {
 
 /**
  * argv → `{ dir, base, pages, viewports, selectors, props, overflow, sweep,
- * out, session, waitMs, limit, account, password, workspace }`, or `{ error }`.
+ * out, session, waitMs, limit }`, or `{ error }`.
  * `--select` repeats; a value starting with `text=` matches by visible text
- * instead of CSS. `--account` (with `--password` and `--workspace`, whose
- * meaning is the login provider's) signs an account in first, for a route of a
- * product-UI surface. A bare first argument is a folder of local pages (mocks)
+ * instead of CSS. A bare first argument is a folder of local pages (mocks)
  * to serve instead of `--base`; its `--pages` are file paths in it, each given
  * a leading slash. `viewports` is the default when `--viewports` is absent.
  */
@@ -62,9 +59,6 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   const opts = {
     dir: null,
     base: null,
-    account: null,
-    password: null,
-    workspace: null,
     pages: [],
     viewports: [...viewports],
     selectors: [],
@@ -80,7 +74,7 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     css: [],
     cssFiles: [],
   };
-  const withValue = ['--base', '--pages', '--viewports', '--select', '--props', '--sweep', '--out', '--session', '--wait', '--limit', '--account', '--password', '--workspace', '--css', '--css-file'];
+  const withValue = ['--base', '--pages', '--viewports', '--select', '--props', '--sweep', '--out', '--session', '--wait', '--limit', '--css', '--css-file'];
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     const value = argv[i + 1];
@@ -103,9 +97,6 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     else if (arg === '--session') opts.session = value;
     else if (arg === '--wait') opts.waitMs = Number(value);
     else if (arg === '--limit') opts.limit = Number(value);
-    else if (arg === '--account') opts.account = value;
-    else if (arg === '--password') opts.password = value;
-    else if (arg === '--workspace') opts.workspace = value;
     else if (arg === '--css') opts.css.push(value);
     else if (arg === '--css-file') opts.cssFiles.push(value);
     else if (i === 0 && !arg.startsWith('-')) opts.dir = arg;
@@ -113,11 +104,8 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   }
   if (opts.dir !== null) {
     if (opts.base) return { error: 'give a folder or --base, not both' };
-    if (opts.account !== null) return { error: '--account needs --base (a folder of mocks has no login)' };
     opts.pages = opts.pages.map((p) => (p.startsWith('/') ? p : `/${p}`));
   }
-  if (opts.account !== null && !opts.account.trim()) return { error: '--account needs the account to sign in' };
-  if (opts.workspace !== null && opts.account === null) return { error: '--workspace needs --account' };
   if (!opts.base && opts.dir === null) {
     return { error: '--base is required (the running site or app, e.g. http://localhost:4321), or a folder of mocks as the first argument' };
   }
@@ -170,18 +158,16 @@ export function buildJobs({ base, pages, viewports, sweep, sweepReload = false }
 
 /**
  * The Playwright code `playwright-cli run-code` runs. It returns every job's
- * result as one marked JSON string, read by `parseRunResult`. `login` is the
- * login provider's sign-in lines ('' without `--account`); `hideCss` the
+ * result as one marked JSON string, read by `parseRunResult`. `hideCss` is the
  * framework preset's dev-chrome CSS ('' for none).
  */
-export function buildRunCode({ base, pages, viewports, selectors, props, lines, overflow, sweep, sweepReload, waitMs, limit, login = '', hideCss = '', css = '' }) {
+export function buildRunCode({ base, pages, viewports, selectors, props, lines, overflow, sweep, sweepReload, waitMs, limit, hideCss = '', css = '' }) {
   // `css` is the run's own stylesheet as one string (`joinInjectedCss`); the
   // CLI passes it in place of the parsed `--css` list.
   const loaded = [...hideCssLines(hideCss, '      '), ...injectedCssLines(typeof css === 'string' ? css : '', '      ')].join('\n');
   const jobs = buildJobs({ base, pages, viewports, sweep, sweepReload });
-  const signIn = login ? `${login}\n` : '';
   return `async (page) => {
-${signIn}  const jobs = ${JSON.stringify(jobs)};
+  const jobs = ${JSON.stringify(jobs)};
   const selectors = ${JSON.stringify(selectors)};
   const props = ${JSON.stringify(props)};
   const wantOverflow = ${JSON.stringify(Boolean(overflow))};

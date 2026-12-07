@@ -7,7 +7,7 @@
  * validator dependency; anything the schema adds beyond this subset must be
  * added here, and the schema test fails on an unsupported keyword.
  *
- * Errors name the key by its dotted path (`surfaces.web.devServer.start`), so a
+ * Errors name the key by its dotted path (`surfaces.web.recordPaths.facts`), so a
  * procedure or an owner can find it in design-harness.json.
  */
 

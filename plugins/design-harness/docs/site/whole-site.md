@@ -52,8 +52,8 @@ Joins the stops of both routes, in step 3.
 Joins step 2 of every whole-site run, on both routes.
 
 - **Sample instead of a surface — one page per frame the site has.** The sample is
-  `surfaces.<s>.samplePages` — the homepage and one page of each frame the site has (a
-  page of each kind built on a shared layout, the price page, the trust pages, one
+  the homepage (`defaults.samplePages`) and one page of each frame the site has (a page
+  of each kind built on a shared layout, the price page, the trust pages, one
   article, every interactive tool) — plus the header, navigation and footer as they
   appear on any of them. A kind served by one route for many pages (an article, a tag)
   is sampled by an instance picked from the site's live routes at run time. Capture each
@@ -68,11 +68,10 @@ Joins step 2 of every whole-site run, on both routes.
   look and the words; which pages the site has is judged from every page, by the
   structure pass (below).
 - **An interactive surface in the sample is walked, never captured at rest**: each part
-  the walks module declares (`surfaces.<s>.walks`) — a question flow from its first
-  question through every screen to the result, a form to the point of sending — each
-  screen at the judging and the phone viewport, in one command: `design-harness
-  site-walks --surface <s> --base <dev server URL> --out <scratchpad>/walks` (a form's
-  sent state:
+  the plugin's walker walks — a question flow from its first question through every
+  screen to the result, a form to the point of sending, never sent — each screen at the
+  judging and the phone viewport, in one command: `design-harness site-walks --surface
+  <s> --base <dev server URL> --out <scratchpad>/walks` (a form's sent state:
   `docs/site/core.md` → 2 → „The interactive parts are sequences"). A cover captured at
   rest is not a judgement of the tool behind it (`PRODUCT.md` → Operating Context). Such
   a page is captured by its walk alone: its walk's first screen stands for its first
@@ -82,9 +81,8 @@ Joins step 2 of every whole-site run, on both routes.
   Assessment A (`docs/site/core.md` → 2b, item 6) are its walk's screens at the judging
   viewport, each the part in one of its states, never a `mock-shots` capture at rest;
   a picture of the app on it shown only in a walked state is captured as that item
-  says. With `walks` null, the
-  interactive parts are captured at rest and named
-  unwalked, as `docs/site/core.md` → 2 says. Each walked surface also gets the shared steps'
+  says. A part the walker does not walk is captured at rest and named unwalked, as
+  `docs/site/core.md` → 2 says. Each walked surface also gets the shared steps'
   page-level Intent methods: its states are checked against fortify's state catalog (the
   shared step 2), and Assessment A runs evaluate's cognitive walkthrough (the shared step
   3) on its job over the walked screens. The static pages in the sample get neither.
@@ -142,22 +140,22 @@ was, the hooks go unused and the report says so in one line.
   page's as 2 → „An interactive surface in the sample is walked" says), its height at
   the judging
   width, how many clicks it lies from the homepage, and every page that links to it.
-  Beside each URL, what reaches it from outside the site: links to it from the paths of
-  `surfaces.<s>.inboundSources` (the product's code, its e-mails, the project's other
-  surfaces, a map of the old site's redirects — a search of each for the page's path),
-  the links an interactive part of the site shares (as the walks module declares them,
-  where `walks` is set), and search where the run holds data on it — where it holds
+  Beside each URL, what reaches it from outside the site: links to it from the places
+  the site's `PRODUCT.md` → „Design-run instructions" name as sending visitors to it
+  (the product's code, its e-mails, the project's other surfaces, a map of the old
+  site's redirects — a search of each for the page's path), the links an interactive
+  part of the site shares (as its walk records them), and search where the run holds data on it — where it holds
   none, it says so and reads the page's search value from what it is about (a named
   topic, a free tool and a reference entry are searched for; a page listing other pages
-  is not). With `inboundSources` empty, the outside arrivals are the shared links and
-  search alone, and the site map says so. And each craft-bar site's page set, read from
+  is not). Where „Design-run instructions" name no such places, the outside arrivals
+  are the shared links and search alone, and the site map says so. And each craft-bar site's page set, read from
   the header and footer of its homepage in the craft bar's captures (`docs/site/core.md`
   → 2b, item 7): how many pages it splits its product across, and whether its homepage
   carries the product or sends the visitor elsewhere for it.
 - **The structure agent**, isolated, started with Assessment A, seeing none of the other
   agents' output and none of the user's notes. Prompt: `PRODUCT.md` (Users, Product
   Purpose with the one-subject rule, Positioning), the product facts
-  (`product.factsFile`: the benefits and their ranking, what the visitor has today and
+  (`surfaces.<s>.records.facts`: the benefits and their ranking, what the visitor has today and
   believes), the site map with each URL's outside arrivals, the craft-bar sites' page
   sets, and `skills/organize/SKILL.md` → „1. Navigation pattern design", „2. Taxonomy
   design", „3. Labeling systems" and „5. Wayfinding design". Today's pages are one
@@ -179,8 +177,8 @@ was, the hooks go unused and the report says so in one line.
   their labels alone. Each is a site map — the navigation's items, every page that
   exists, what the homepage carries and what goes to a page of its own — with every URL
   that goes and its 301 target, the code tied to a page that goes or moves (the site's
-  instructions file, `surfaces.<s>.records.instructions`, names each writer of a fact
-  the site states, `docs/site/records.md` → „One writer per trust fact", and the
+  „Design-run instructions", or the file they name for the mechanics, name each writer
+  of a fact the site states, `docs/site/records.md` → „One writer per trust fact", and the
   writer's header comment what it ties to a page — a link an interactive part shares, a
   page head another file writes — with the tests that hold them), what the visitor gains
   and what it costs (`docs/site/core.md` → 3 → Assessment A, „A structural proposal").
@@ -264,8 +262,8 @@ structural tiers are built at step 5.
 - **Verdict, three tiers.** A **site-wide tier**: the identity (the settled look, or the
   candidate being built), the picked first screens and each change they are made of,
   each with its blast radius (every page on that frame, the site's designed pieces, and
-  whatever else mirrors the site's tokens, as its instructions file names it — a share
-  image, say) — built through step 5 on the sample and carried to every other page's
+  whatever else mirrors the site's tokens, as its „Design-run instructions" name it — a
+  share image, say) — built through step 5 on the sample and carried to every other page's
   frame and head in the same session, so the site does not land in two looks
   (`docs/site/look.md` → „Two modes"), with the picked first screens as the target
   (`docs/site/core.md` → 5). A **structural tier**: the structure the owner picked at
@@ -275,9 +273,9 @@ structural tiers are built at step 5.
   site-wide tier are built through one plan (the shared step 5 → „Any structural
   proposal ticked"), so the homepage drawn for the new structure and its 301s land
   together, and the plan's brief names `docs/site/core.md` → 5 for the implementer's
-  reading and, where `hooks.plan` is null, its gates (with it set, the build command's
-  own gates run: the shared step 6); „Keep today's structure" leaves this tier empty and the site-wide
-  tier is built as before. A **content tier**: the homepage's argument as settled, the
+  reading and the surface's checks each phase runs (`surfaces.<s>.checks`: the shared
+  step 5); „Keep today's structure" leaves this tier empty and the site-wide tier is
+  built as before. A **content tier**: the homepage's argument as settled, the
   claims the product facts do not back, the filler with its replacements, the open slots
   with their questions for the owner, and the content to make across the sampled pages
   (`docs/site/core.md` → 4), ranked by how much of the argument each item would carry.

@@ -38,7 +38,6 @@ describe('parseArgs', () => {
     expect(o.limit).toBe(DEFAULT_LIMIT);
     expect(o.session).toBe(`measure-${process.pid}`);
     expect(o.overflow).toBe(false);
-    expect(o.password).toBeNull();
   });
 
   test("the surface's viewports stand in for the built-in default", () => {
@@ -53,9 +52,8 @@ describe('parseArgs', () => {
     expect(o.pages).toEqual(['/a-plan/index.html', '/b.html']);
   });
 
-  test('a folder with --base, or with --account, is refused; neither is refused too', () => {
+  test('a folder with --base is refused; neither is refused too', () => {
     expect(parseArgs(['/tmp/mocks', '--base', 'http://x:1', '--pages', 'a.html', '--overflow']).error).toMatch(/not both/);
-    expect(parseArgs(['/tmp/mocks', '--account', 'a@b.example', '--pages', 'a.html', '--overflow']).error).toMatch(/needs --base/);
     expect(parseArgs(['--pages', 'a.html', '--overflow']).error).toMatch(/--base is required/);
     expect(parseArgs(['--pages', '/', 'stray', '--overflow']).error).toMatch(/unknown argument stray/);
   });
@@ -77,20 +75,9 @@ describe('parseArgs', () => {
     [['--base', 'http://x:1', '--pages', '/', '--overflow', '--limit', '0'], /--limit/],
     [['--base', 'http://x:1', '--pages', '/', '--select'], /--select needs a value/],
     [['--base', 'http://x:1', '--pages', '/', '--frobnicate'], /unknown argument/],
-    [['--base', 'http://x:1', '--pages', '/', '--overflow', '--account', ' '], /--account needs/],
-    [['--base', 'http://x:1', '--pages', '/', '--overflow', '--workspace', 'acme'], /--workspace needs --account/],
+    [['--base', 'http://x:1', '--pages', '/', '--overflow', '--account', 'a@b.example'], /unknown argument --account/],
   ])('%j → %s', (argv, re) => {
     expect(parseArgs(argv).error).toMatch(re);
-  });
-
-  test('an account, a password and a workspace are taken for an app route, as given (the provider reads them)', () => {
-    const o = parseArgs([
-      '--base', 'http://localhost:5205', '--pages', '/invoices/new', '--select', 'text=Rate',
-      '--account', 'demo@wordbill.example', '--workspace', 'studio-2', '--password', 'pw',
-    ]);
-    expect(o.account).toBe('demo@wordbill.example');
-    expect(o.workspace).toBe('studio-2');
-    expect(o.password).toBe('pw');
   });
 });
 
@@ -154,17 +141,6 @@ describe('buildRunCode', () => {
     expect(code).toContain('page.waitForTimeout(resizeOnly ? 150 : 300)');
     expect(code).toContain('"load":true');
     expect(code).toContain('"load":false');
-    // eslint-disable-next-line no-new-func
-    expect(() => new Function(`return (${code});`)).not.toThrow();
-  });
-
-  test("with the provider's sign-in lines it signs in first, and stays valid JavaScript", () => {
-    const login = "  await page.goto('http://x:1/login');\n  await page.getByRole('button', { name: 'Sign in' }).click();";
-    const code = buildRunCode({
-      base: 'http://x:1', pages: ['/'], viewports: ['1366x768'], selectors: ['text=b'], props: [],
-      overflow: false, sweep: null, waitMs: 100, limit: 5, login,
-    });
-    expect(code.indexOf("name: 'Sign in'")).toBeLessThan(code.indexOf('const jobs ='));
     // eslint-disable-next-line no-new-func
     expect(() => new Function(`return (${code});`)).not.toThrow();
   });

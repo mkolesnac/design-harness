@@ -1,17 +1,17 @@
 /**
- * The surface a browser or image tool runs for, and the defaults it takes from
- * it: the framework's dev strip, the viewports, the canvas colour, the walks
- * module and the login provider.
+ * The surface a tool runs for, and the defaults it takes from it: the
+ * framework's dev strip, the viewports, the canvas colour and the records it
+ * reads.
  *
- * A tool takes `--surface <name>`; without it the settings file's first surface is
- * used. Outside a project — no git repository, or no design-harness.json at its
- * root — a tool still runs on its own built-in defaults (a folder of mocks needs
+ * A tool takes `--surface <name>`; without it the settings file's first `site`
+ * surface is used, else its first surface. Outside a project — no git
+ * repository, or no design-harness.json at its root — a tool still runs on its own built-in defaults (a folder of mocks needs
  * no settings); `--surface` then is an error. A settings file that is present but
  * version 1 or invalid is always an error, naming every bad key.
  */
 import { existsSync } from 'node:fs';
 
-import { loadConfig, PLUGIN_ROOT } from '../config.mjs';
+import { loadConfig, PLUGIN_ROOT, primarySurface } from '../config.mjs';
 import { HarnessError, UsageError } from '../errors.mjs';
 import { projectContext } from '../projectRoot.mjs';
 
@@ -62,7 +62,7 @@ export async function resolveSurface({ cwd = process.cwd(), surface, pluginRoot 
   }
   const { config: all } = await loadConfig({ cwd, runUrl: false, pluginRoot });
   const names = Object.keys(all.surfaces);
-  const name = surface ?? names[0];
+  const name = primarySurface(all, surface);
   if (!(name in all.surfaces)) {
     throw new HarnessError(`surfaces.${name}: no such surface in ${all.settingsPath} (it has: ${names.join(', ')})`);
   }

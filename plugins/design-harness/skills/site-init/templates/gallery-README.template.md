@@ -1,6 +1,6 @@
 # Calibration gallery
 
-Pictures, one folder per verdict (`calibration.verdictFolders`), each with a line here
+Pictures, one folder per verdict (the folders below), each with a line here
 on why it is there. A design run reads them for how much a page carries, never as a
 layout to describe (`docs/site/core.md` → 3 → „Judged against the calibration gallery,
 not counted"). Only a sheet the owner supplies or names, and what the owner keeps, is
@@ -19,7 +19,6 @@ filed; the run's own drafts never are.
 
 The craft bar's product pictures and designed graphics, cut out whole from each site's
 homepage by `/design-harness:site-init` on {{date}}, each with the owner's reason for
-holding the site up (`PRODUCT.md` → Brand Commitments → „The craft bar — the owner's
-words").
+holding the site up (`PRODUCT.md` → „The craft bar").
 
 {{references}}

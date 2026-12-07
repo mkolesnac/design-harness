@@ -1,5 +1,5 @@
 /**
- * The hooks' profile gate and the nbsp scoping: the pure halves, then each hook
+ * The hooks' settings gate and the nbsp scoping: the pure halves, then each hook
  * script run as Claude Code runs it (a JSON payload on stdin) in a throwaway git
  * repository with and without design-harness.json.
  */
@@ -37,7 +37,7 @@ function runHook(script, payload, { env = {}, cwd } = {}) {
 
 const MEASURING = `async (page) => { await page.goto('http://localhost:4321/'); return page.evaluate(() => document.querySelector('h1').getBoundingClientRect().top); }`;
 
-describe('the profile gate', () => {
+describe('the settings gate', () => {
   const files = new Set(['/p/design-harness.json']);
   const exists = (p) => files.has(p);
 
@@ -69,7 +69,7 @@ describe('the profile gate', () => {
     expect(parsePayload('not json')).toBeNull();
   });
 
-  test('every hook is silent in a repository without the profile and in a cloud session', () => {
+  test('every hook is silent in a repository without the settings file and in a cloud session', () => {
     const bare = makeRepo();
     const profiled = makeRepo({ fixture: true });
     const write = { hook_event_name: 'PreToolUse', tool_name: 'Write', tool_input: { file_path: join(bare, 'm.js'), content: MEASURING } };
@@ -111,13 +111,13 @@ describe('refuse-hand-measure', () => {
 });
 
 describe('nbsp scoping', () => {
-  const profile = { surfaces: { web: { srcGlob: 'site/src/**' }, app: { srcGlob: './app/src/**' }, odd: {} } };
+  const settings2 = { version: 2, surfaces: { web: { root: 'site' }, app: { root: './app' }, odd: {} } };
 
-  test("a file is judged under the first surface whose srcGlob matches it, and only there", () => {
-    expect(surfaceForFile('site/src/pages/index.astro', profile)).toEqual({ name: 'web', srcGlob: 'site/src/**' });
-    expect(surfaceForFile('app/src/routes/invoices.html', profile)).toEqual({ name: 'app', srcGlob: './app/src/**' });
-    expect(surfaceForFile('site/PRODUCT.md', profile)).toBeNull();
-    expect(surfaceForFile('docs/site/src/x.md', profile)).toBeNull();
+  test("a file is judged under the first surface whose source holds it, and only there", () => {
+    expect(surfaceForFile('site/src/pages/index.astro', settings2)).toEqual({ name: 'web', srcGlob: 'site/src/**' });
+    expect(surfaceForFile('app/src/routes/invoices.html', settings2)).toEqual({ name: 'app', srcGlob: 'app/src/**' });
+    expect(surfaceForFile('site/PRODUCT.md', settings2)).toBeNull();
+    expect(surfaceForFile('docs/site/src/x.md', settings2)).toBeNull();
     expect(surfaceForFile('site/src/a.astro', null)).toBeNull();
     expect(surfaceForFile('site/src/a.astro', { surfaces: 'no' })).toBeNull();
   });
@@ -162,6 +162,8 @@ describe('nbsp scoping', () => {
     expect(warned.code).toBe(0);
     expect(warned.stdout).toContain('site/src/pages/speed.astro now has 0 non-breaking spaces; the committed copy has 2.');
     expect(warned.stdout).toContain('design-harness nbsp-diff --surface web');
+    // the surface's language (surfaces.web.language, en) names where it keeps one
+    expect(warned.stdout).toContain('English keeps one between a number and its unit');
     expect(runHook('warn-lost-nbsp.mjs', edit(outside))).toEqual({ code: 0, stdout: '', stderr: '' });
 
     // the escape written in place of the character keeps the count: no warning

@@ -180,7 +180,7 @@ export function surfaceLayout(projectRoot, rootAbs) {
   };
 }
 
-/** The surface the top-level values of the resolved config are read from: the named one, else the first site, else the first. */
+/** The surface a tool takes when none is named: the named one, else the first `site` surface, else the first. */
 export function primarySurface(settings, surface) {
   if (surface !== undefined) return surface;
   const entries = Object.entries(settings.surfaces);
@@ -202,7 +202,6 @@ export async function resolveSettings(settings, ctx, { surface, port, runUrl = t
     names = [surface];
   }
   const surfaces = {};
-  const recordValuesOf = {};
   const warnings = [];
   for (const name of names) {
     const raw = settings.surfaces[name];
@@ -231,7 +230,6 @@ export async function resolveSettings(settings, ctx, { surface, port, runUrl = t
       canvasHex: values.canvasHex ?? DEFAULTS.canvasHex,
       craftBar: values.craftBar,
     };
-    recordValuesOf[name] = values;
     if (s.urlCommand && runUrl) {
       s.urlFrom = 'urlCommand';
       const got = runUrlCommand(s.urlCommand, { cwd: root });
@@ -258,70 +256,7 @@ export async function resolveSettings(settings, ctx, { surface, port, runUrl = t
     surfaces,
     defaults: structuredClone(DEFAULTS),
   };
-  const primary = primarySurface(settings, surface);
-  addLegacyNames(config, surfaces[primary], recordValuesOf[primary], settings);
   return { config, warnings };
-}
-
-/*
- * ---------------------------------------------------------------------------
- * 1.0.0 names, derived. The tools and procedure docs not yet rewritten for the
- * version-2 settings read the resolved config by the 1.0.0 profile's key names;
- * addLegacyNames puts those names on the resolved config, each derived from the
- * version-2 file, the records layout and the plugin defaults. None of them is a
- * setting. They go when their last reader reads the version-2 names
- * (docs/settings.md → „Names kept from 1.0.0").
- * ---------------------------------------------------------------------------
- */
-function addLegacyNames(config, primary, values, settings) {
-  const r = primary.records;
-  const exists = (p) => existsSync(p);
-  const uiRoots = Object.values(settings.surfaces)
-    .filter((s) => s.kind === 'ui')
-    .map((s) => resolve(config.projectRoot, s.root));
-  config.profilePath = config.settingsPath;
-  config.language = primary.language;
-  config.languagePreset = primary.languagePreset;
-  config.product = {
-    name: values.productName,
-    oneParagraph: values.oneParagraph,
-    factsFile: r.facts,
-    facts: { stampPattern: DEFAULTS.facts.stampPattern, codePaths: uiRoots, countsCommand: null },
-  };
-  config.audience = {
-    personasFile: r.personas,
-    voiceFile: exists(r.voice) ? r.voice : null,
-    voiceMaxAgeMonths: DEFAULTS.voice.maxAgeMonths,
-    readerFile: r.reader,
-  };
-  config.calibration = { dir: r.calibration, verdictFolders: [...DEFAULTS.calibration.verdictFolders] };
-  config.craftBar = {
-    sites: [...primary.craftBar],
-    maxAgeDays: DEFAULTS.craftBar.maxAgeDays,
-    minCrops: DEFAULTS.craftBar.minCrops,
-    minCropSites: DEFAULTS.craftBar.minCropSites,
-  };
-  config.copy = {
-    examplesDir: r.copyExamples,
-    model: DEFAULTS.copy.model,
-    maxRequests: DEFAULTS.copy.maxRequests,
-    modes: { site: { contextFrom: 'product.oneParagraph', readerSection: DEFAULTS.copy.readerSection, voiceSection: DEFAULTS.copy.voiceSection } },
-  };
-  config.images = { stylesDir: r.imageStyles, clipCap: DEFAULTS.images.clipCap };
-  config.pictures = { appCapture: null };
-  config.hooks = { isolation: 'worktree', landing: null, learnings: null, plan: null, factsRefresh: null, voiceRefresh: null, settle: null };
-  for (const s of Object.values(config.surfaces)) {
-    s.records.instructions = join(s.root, 'CLAUDE.md');
-    s.records.siteRules = null;
-    s.indexPage = DEFAULTS.indexPage;
-    s.samplePages = [...DEFAULTS.samplePages];
-    s.devServer = { start: s.start, url: s.url, urlCommand: s.urlCommand, env: {}, urlFrom: s.urlFrom, ...(s.urlError ? { urlError: s.urlError } : {}) };
-    s.build = { gates: [...s.checks] };
-    s.productionDomain = null;
-    s.walks = null;
-    s.inboundSources = [];
-    s.login = null;
-  }
 }
 
 /**

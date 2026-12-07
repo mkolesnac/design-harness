@@ -4,15 +4,10 @@
  * validation, the capture plan and file names, and the Playwright code the CLI
  * hands to `playwright-cli run-code`.
  *
- * The CLI exists because every design pass and verification on a product UI
- * captures signed-in routes, and each session would otherwise write that loop
- * again by hand: sign in, set the viewport, scroll the page through so lazy
- * content renders, screenshot.
- *
- * Signing in is the surface's login provider's (`lib/browser/login.mjs`): the
- * CLI passes its `loginCode` lines in as `login` and its `afterGotoCode` lines
- * as `afterGoto`. Without `--account` the run signs in nowhere (a site that
- * needs no login) and hides the dev chrome of the surface's framework preset
+ * The CLI exists because every design pass and verification captures routes
+ * state by state, and each session would otherwise write that loop again by
+ * hand: set the viewport, scroll the page through so lazy content renders,
+ * screenshot. The run hides the dev chrome of the surface's framework preset
  * (`hideCss`) on every page it opens.
  */
 
@@ -42,16 +37,12 @@ export function hideDevChromeCode(hideCss) {
 /**
  * Parse `argv` (without node and the script) into the run's options.
  * `viewports` is the default when `--viewports` is absent (the CLI passes the
- * surface's judging viewport). `--password` and `--workspace` are passed to the
- * login provider as given. Returns `{ error }` for anything the CLI should
+ * surface's judging viewport). Returns `{ error }` for anything the CLI should
  * refuse, so the caller prints usage without this module touching `process`.
  */
 export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   const opts = {
     base: null,
-    account: null,
-    password: null,
-    workspace: null,
     out: null,
     routes: [],
     statesFile: null,
@@ -71,18 +62,6 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
       const v = next();
       if (!v || !/^https?:\/\//.test(v)) return { error: '--base needs the app URL, e.g. http://localhost:5173' };
       opts.base = v.replace(/\/+$/, '');
-    } else if (arg === '--account') {
-      const v = next();
-      if (!v || v.startsWith('--') || !v.trim()) return { error: '--account needs the account to sign in' };
-      opts.account = v;
-    } else if (arg === '--password') {
-      const v = next();
-      if (!v) return { error: '--password needs a value' };
-      opts.password = v;
-    } else if (arg === '--workspace') {
-      const v = next();
-      if (!v || v.startsWith('--')) return { error: '--workspace needs a value (what it names is the login provider\'s)' };
-      opts.workspace = v;
     } else if (arg === '--out') {
       const v = next();
       if (!v) return { error: '--out needs a directory' };
@@ -115,8 +94,6 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     }
   }
   if (!opts.base) return { error: '--base is required' };
-  // No --account: a site that needs no login (a marketing site), run as given.
-  if (!opts.account && opts.workspace) return { error: '--workspace needs --account' };
   if (!opts.out) return { error: '--out is required' };
   if (opts.routes.length === 0 && !opts.statesFile) return { error: 'give --routes or --states' };
   if (opts.routes.length > 0 && opts.statesFile) return { error: 'give --routes or --states, not both' };
@@ -277,18 +254,14 @@ export function planCaptures(states, { viewports, kinds, outDir, base }) {
 }
 
 /**
- * The Playwright code `playwright-cli run-code` runs: sign in once (`login`,
- * the provider's lines; none without an account), hide the dev chrome
+ * The Playwright code `playwright-cli run-code` runs: hide the dev chrome
  * (`hideCss`), then for each planned capture set the viewport, open the route,
- * run the provider's after-goto check (`afterGoto`), scroll the page through so
- * lazy content renders, return to the top, play the state's steps, and write
- * the captures.
+ * scroll the page through so lazy content renders, return to the top, play the
+ * state's steps, and write the captures.
  */
-export function buildRunCode({ login = '', afterGoto = '', hideCss = '', plan }) {
-  const afterGotoLines = afterGoto ? [`    await (async (requested) => {\n${afterGoto}\n    })(c.url);`] : [];
+export function buildRunCode({ hideCss = '', plan }) {
   return [
     'async page => {',
-    ...(login ? [login] : []),
     ...(hideCss ? [hideDevChromeCode(hideCss)] : []),
     `  const plan = ${JSON.stringify(plan)};`,
     '  const locate = (t) => t.placeholder',
@@ -300,7 +273,6 @@ export function buildRunCode({ login = '', afterGoto = '', hideCss = '', plan })
     '    const reports = [];',
     '    await page.setViewportSize({ width: c.viewport.width, height: c.viewport.height });',
     "    await page.goto(c.url, { waitUntil: 'networkidle' });",
-    ...afterGotoLines,
     // The page's smooth scrolling off: under it every scroll below holds
     // Playwright ~400 ms (`INSTANT_SCROLL_CSS` in mockShotsLib.mjs says more).
     `    await page.addStyleTag({ content: ${JSON.stringify(INSTANT_SCROLL_CSS)} });`,

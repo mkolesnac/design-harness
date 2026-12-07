@@ -22,6 +22,7 @@ import {
   readingFile,
   readingPath,
   resolveQuestion,
+  verdictFoldersOf,
 } from './blindReadLib.mjs';
 
 afterAll(cleanup);
@@ -103,7 +104,13 @@ describe('assembling the question', () => {
     expect(languageLine(cs)).toBe('The website is in Czech; quote its words exactly as they are written, in Czech.');
   });
 
-  test('the gallery lists the verdict folders of the profile, never the anchors', () => {
+  test("the verdict folders are the gallery's subfolders, the usual ones first, else the usual ones", () => {
+    expect(verdictFoldersOf(['too-busy', 'anchors', 'liked', '.git', 'approved'])).toEqual(['approved', 'liked', 'anchors', 'too-busy']);
+    expect(verdictFoldersOf([])).toEqual(DEFAULT_FOLDERS);
+    expect(verdictFoldersOf(null)).toEqual(DEFAULT_FOLDERS);
+  });
+
+  test('the gallery lists the verdict folders it is given, never the anchors', () => {
     expect(galleryFolderLines(DEFAULT_FOLDERS).split('\n')).toEqual([
       "- `approved` and `liked` — pages the site's owner kept;",
       "- `references` — sections of other companies' websites the owner pointed at for their finish;",
@@ -163,7 +170,7 @@ describe('readingPath and readingFile', () => {
   });
 });
 
-describe('the CLI against the fixture profile (no call is sent)', () => {
+describe('the CLI against the fixture project (no call is sent)', () => {
   const run = (args, cwd) => spawnSync(process.execPath, [BIN, 'blind-read', ...args], { cwd, encoding: 'utf8' });
 
   test('--print-question puts the fixture reader and the language line in front of the section body', () => {
@@ -177,7 +184,7 @@ describe('the CLI against the fixture profile (no call is sent)', () => {
   test('a persona question outside a project, or with no paragraph for its kind, is refused', () => {
     const outside = run(['--question', 'piece', '--print-question'], tempDir());
     expect(outside.status).toBe(1);
-    expect(outside.stderr).toMatch(/audience\.readerFile/);
+    expect(outside.stderr).toMatch(/audience\/reader\.md \(surfaces\.<s>\.records\.reader\)/);
     const repo = makeRepo({ fixture: true });
     execFileSync('sh', ['-c', 'printf "# Readers\\n\\n## headline\\n\\nSomeone.\\n" > docs/design/audience/reader.md'], { cwd: repo });
     const r = run(['--question', 'understand', '--print-question'], repo);
@@ -190,5 +197,25 @@ describe('the CLI against the fixture profile (no call is sent)', () => {
     expect(r.status).toBe(0);
     expect(r.stdout).toContain('- `approved` and `liked` — pages');
     expect(r.stdout).not.toContain('{{');
+  });
+
+  test("the gallery question lists the folders the surface's gallery holds", () => {
+    const repo = makeRepo({ fixture: true });
+    execFileSync('sh', ['-c', 'mkdir -p docs/design/site-calibration/too-busy && rm -r docs/design/site-calibration/too-analogue docs/design/site-calibration/liked'], { cwd: repo });
+    const r = run(['--question', 'gallery', '--print-question'], repo);
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain('- `approved` — pages');
+    expect(r.stdout).toContain('`too-quiet`, `too-loud`, `wireframe-like` and `too-busy` — pages the owner turned down');
+    expect(r.stdout).not.toContain('too-analogue');
+    expect(r.stdout).not.toContain('`anchors`');
+  });
+
+  test('--surface picks whose reader paragraph and gallery are read', () => {
+    const repo = makeRepo({ fixture: true });
+    const r = run(['--question', 'section', '--print-question', '--surface', 'app'], repo);
+    expect(r.status).toBe(0);
+    expect(r.stdout).not.toMatch(/^You are a freelance translator who bills agencies per source word\./);
+    const gallery = run(['--question', 'gallery', '--print-question', '--surface', 'app'], repo);
+    expect(gallery.stdout).toContain('- `approved` and `liked` — pages');
   });
 });

@@ -1,15 +1,15 @@
-# What {{product.name}} does — the product facts every page is written from
+# What {{productName}} does — the product facts every page is written from
 
 {{stamp}}
 
 Every claim a page of the site makes rests on a line of this file. It is brought up to
-date by the facts command (`hooks.factsRefresh`, or `/design-harness:site-facts`), line
-by line with the owner's yes; no other session edits it. A line marked „Open — needs the
+date by `/design-harness:site-facts`, which the owner runs, line by line with the
+owner's yes; no other session edits it. A line marked „Open — needs the
 owner" is a slot no page fills with a stand-in.
 
 ## In one paragraph
 
-{{product.oneParagraph}}
+{{productParagraph}}
 
 ## Plans and price
 

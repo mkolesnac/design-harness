@@ -15,7 +15,7 @@
  *   design-harness mock-shots <dir> --base http://localhost:4321 \
  *        --pages / --css ".hero h1{visibility:hidden!important}"
  *
- * Defaults from the profile (`--surface`, else the first surface): the
+ * Defaults from the settings (`--surface`, else the first `site` surface): the
  * viewports are `surfaces.<s>.viewports.default`, and the dev chrome hidden on
  * every page is the CSS of the `surfaces.<s>.framework` preset. Outside a
  * project: 1366x768,390x844 and nothing hidden.
@@ -51,7 +51,7 @@
  *   5. closes the session and the server, and prints every file it wrote as an
  *      absolute path, one per line.
  *
- * Exit codes: 0 all captures written · 1 bad arguments or an invalid profile ·
+ * Exit codes: 0 all captures written · 1 bad arguments or an invalid settings file ·
  * 2 a capture or the browser failed (the playwright-cli output is printed).
  *
  * The pure halves are in `mockShotsLib.mjs`, tested by `mock-shots.test.mjs`.

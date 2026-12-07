@@ -4,14 +4,16 @@
  * shared by every run and every worktree, so a run captures only what is missing or old.
  *
  * Usage:
- *   design-harness craft-bar snapshot <scratchpad>/craft-bar --need home,sections[,crops,type,page:<kind>] [--max-age 30] [--refresh <site,…>]
- *   design-harness craft-bar save <scratchpad>/craft-bar
- *   design-harness craft-bar status [--need …] [--max-age 30]
+ *   design-harness craft-bar snapshot <scratchpad>/craft-bar --need home,sections[,crops,type,page:<kind>] [--max-age 30] [--refresh <site,…>] [--surface NAME]
+ *   design-harness craft-bar save <scratchpad>/craft-bar [--surface NAME]
+ *   design-harness craft-bar status [--need …] [--max-age 30] [--surface NAME]
  *   design-harness craft-bar path
  *
- * The sites are the profile's `craftBar.sites` (the one list of them); the default age is
- * `craftBar.maxAgeDays`, and the crop floor `craftBar.minCrops` crops from
- * `craftBar.minCropSites` sites.
+ * The sites are the surface's `PRODUCT.md` → „The craft bar" (the one list of them, one
+ * URL per bullet with the owner's reason; `config show` prints them as
+ * `surfaces.<s>.craftBar`; `--surface`, else the first `site` surface). The default age
+ * is `defaults.craftBar.maxAgeDays`, and the crop floor `defaults.craftBar.minCrops`
+ * crops from `defaults.craftBar.minCropSites` sites.
  *
  * `snapshot` copies, per site, the newest capture under `--max-age` days into
  * `<dir>/<site>/`, and prints what each site's snapshot holds and which needed parts it
@@ -40,7 +42,7 @@
  * `status` prints the store itself: each site's newest capture, its age and what it holds.
  * `path` prints the store's folder.
  *
- * Exit codes: 0 done · 1 bad arguments, no or an invalid profile, or no sites · 3
+ * Exit codes: 0 done · 1 bad arguments, no or an invalid settings file, or no sites · 3
  * snapshot found something to take.
  *
  * The pure half is `craftBarLib.mjs`, tested by `craft-bar.test.mjs`.
@@ -57,7 +59,7 @@ import {
 } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 
-import { resolveSurface, runMain } from '../../lib/browser/surface.mjs';
+import { resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
 import { projectContext } from '../../lib/projectRoot.mjs';
 import {
@@ -290,7 +292,7 @@ function status(opts, sites, store, today, floorOf) {
 }
 
 async function main() {
-  const argv = process.argv.slice(2);
+  const { surface, rest: argv } = takeSurfaceOption(process.argv.slice(2));
   if (argv[0] === 'path') {
     const opts = parseCraftBarArgs(argv);
     if (opts.error) {
@@ -300,20 +302,25 @@ async function main() {
     console.log(storeRoot(projectContext().stateDir));
     return 0;
   }
-  const found = await resolveSurface({});
+  const found = await resolveSurface({ surface });
   if (!found) {
-    throw new HarnessError('the craft-bar sites are the profile\'s craftBar.sites: run it inside a project with a design-harness.json');
+    throw new HarnessError(
+      'the craft-bar sites are a surface\'s PRODUCT.md → „The craft bar": run it inside a project with a design-harness.json (`design-harness setup` writes it)',
+    );
   }
   const { config } = found;
-  const opts = parseCraftBarArgs(argv, { maxAge: config.craftBar.maxAgeDays });
+  const limits = config.defaults.craftBar;
+  const opts = parseCraftBarArgs(argv, { maxAge: limits.maxAgeDays });
   if (opts.error) {
     console.error(`craft-bar: ${opts.error}`);
     return 1;
   }
   const store = storeRoot(config.stateDir);
-  const sites = [...new Set(config.craftBar.sites)];
+  const sites = [...new Set(found.surface.craftBar)];
   if (sites.length === 0) {
-    console.error(`craft-bar: craftBar.sites is empty in ${config.profilePath}`);
+    console.error(
+      `craft-bar: ${found.surface.records.product} lists no site under „${limits.section}" (one URL per bullet, each with the owner's reason): surfaces.${found.name}.craftBar is empty`,
+    );
     return 1;
   }
   const unknown = opts.refresh.find((s) => !sites.includes(s));
@@ -321,7 +328,7 @@ async function main() {
     console.error(`craft-bar: ${unknown} is not in the craft bar (${sites.join(', ')})`);
     return 1;
   }
-  const floorOf = { minCrops: config.craftBar.minCrops, minSites: config.craftBar.minCropSites };
+  const floorOf = { minCrops: limits.minCrops, minSites: limits.minCropSites };
   const today = localDay(new Date());
   if (opts.command === 'snapshot') return snapshot(opts, sites, store, today, floorOf);
   if (opts.command === 'save') return save(opts, sites, store, today);

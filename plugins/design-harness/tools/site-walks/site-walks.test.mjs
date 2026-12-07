@@ -1,9 +1,10 @@
+import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { describe, expect, test } from 'vitest';
+import { afterAll, describe, expect, test } from 'vitest';
 
-import { PLUGIN_ROOT } from '../../tests/helpers.mjs';
+import { BIN, cleanup, makeRepo, PLUGIN_ROOT } from '../../tests/helpers.mjs';
 import {
   buildWalkCode,
   checkDefinitions,
@@ -19,6 +20,8 @@ import {
   urlNoteLine,
   walkFileName,
 } from './siteWalksLib.mjs';
+
+afterAll(cleanup);
 
 const FIXTURE_WALKS = join(PLUGIN_ROOT, 'tests', 'fixtures', 'site', 'walks.mjs');
 
@@ -429,5 +432,15 @@ describe('reading the result back', () => {
     expect(parseWalkResult('### Error\nError: boom')).toBeNull();
     expect(parseWalkError('### Error\nError: boom')).toBe('Error: boom');
     expect(parseWalkError('### Result\n"{}"')).toBeNull();
+  });
+});
+
+describe('the CLI against the fixture project', () => {
+  test('no setting names a walks module: without --definitions there is nothing to walk', () => {
+    const repo = makeRepo({ fixture: true });
+    const r = spawnSync(process.execPath, [BIN, 'site-walks', '--base', 'http://localhost:1', '--out', join(repo, 'walks')], { cwd: repo, encoding: 'utf8' });
+    expect(r.status).toBe(1);
+    expect(r.stderr).toMatch(/no walks to run: pass --definitions <module>/);
+    expect(r.stderr).toMatch(/captured at rest .* and named unwalked/);
   });
 });

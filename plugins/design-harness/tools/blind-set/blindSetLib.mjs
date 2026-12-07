@@ -7,15 +7,16 @@
  */
 import { basename, dirname, resolve } from 'node:path';
 
+import { DEFAULTS } from '../../lib/defaults.mjs';
 import { pathTokens, SIDE_WORDS } from '../../lib/sideWords.mjs';
 
 export const DEFAULT_ANCHOR_COUNT = 4;
 export const DEFAULT_READINGS = ['r1', 'r2'];
 /**
  * Below this many craft-bar pictures the readings place nothing in the set: the
- * profile's `craftBar.minCrops`, this outside a project.
+ * plugin's `defaults.craftBar.minCrops`.
  */
-export const MIN_CRAFT_PICTURES = 6;
+export const MIN_CRAFT_PICTURES = DEFAULTS.craftBar.minCrops;
 
 const IMAGE_EXT = /\.(png|jpe?g|webp)$/i;
 
@@ -123,7 +124,7 @@ export function shuffle(items, rng) {
 /**
  * Each reading's pictures in an order and under names of its own: ours, every craft-bar
  * picture and its own random draw of anchors, shuffled, named p01…, with the key.
- * `minCraft` is the floor under which the readings place nothing (`craftBar.minCrops`).
+ * `minCraft` is the floor under which the readings place nothing (`defaults.craftBar.minCrops`).
  * @param {{ ours: string[], craft: string[], anchorsPool: string[], anchorCount: number, readings: string[], rng: () => number, minCraft?: number }} input
  */
 export function planBlindSet({ ours, craft, anchorsPool, anchorCount, readings, rng, minCraft = MIN_CRAFT_PICTURES }) {

@@ -2,10 +2,10 @@
 // PostToolUse on Edit | Write | MultiEdit | NotebookEdit: the Write and Edit tools normalise
 // U+00A0 to a plain space, so a non-breaking space typed into a file through them is silently
 // lost (a full-file rewrite of a home page once dropped every one). For a file under a surface's
-// source (`surfaces.<s>.srcGlob` of the profile), compare its non-breaking spaces with the
+// source (`<root>/src/**` of a surface of the settings file), compare its non-breaking spaces with the
 // committed copy and print one line when there are fewer. Warn only — a deliberate removal is
 // fine; the line tells the session how to write one that survives, where the language keeps one
-// (the language preset's nbspRules) and which tool checks every changed file
+// (the surface language's preset, its nbspRules) and which tool checks every changed file
 // (`design-harness nbsp-diff`). Scoping and the line: lib/hooks/nbspScope.mjs.
 //
 // A no-op in a cloud session and in a project without design-harness.json (lib/hooks/gate.mjs).
@@ -16,7 +16,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { loadPreset } from '../lib/config.mjs';
-import { PROFILE_FILE, activeRoot, gitToplevel, isCloudSession, parsePayload } from '../lib/hooks/gate.mjs';
+import { SETTINGS_FILE, activeRoot, gitToplevel, isCloudSession, parsePayload } from '../lib/hooks/gate.mjs';
 import { nbspWarning, relativeTo, surfaceForFile } from '../lib/hooks/nbspScope.mjs';
 import { countNbsp } from '../tools/nbsp-diff/nbspDiffLib.mjs';
 
@@ -29,18 +29,18 @@ async function main() {
   if (!file || !existsSync(file)) return;
   if (!activeRoot(payload)) return;
 
-  // The file's own tree (a worktree's root inside a worktree) holds the profile its srcGlob is relative to.
+  // The file's own tree (a worktree's root inside a worktree) holds the settings its surfaces' roots are relative to.
   const root = gitToplevel(dirname(file));
-  if (!root || !existsSync(join(root, PROFILE_FILE))) return;
+  if (!root || !existsSync(join(root, SETTINGS_FILE))) return;
   const rel = relativeTo(root, file);
   if (!rel) return;
-  let profile;
+  let settings;
   try {
-    profile = JSON.parse(readFileSync(join(root, PROFILE_FILE), 'utf8'));
+    settings = JSON.parse(readFileSync(join(root, SETTINGS_FILE), 'utf8'));
   } catch {
     return;
   }
-  const surface = surfaceForFile(rel, profile);
+  const surface = surfaceForFile(rel, settings);
   if (!surface) return;
 
   const now = countNbsp(readFileSync(file, 'utf8'));
@@ -54,9 +54,10 @@ async function main() {
   if (was <= now) return;
 
   let preset = null;
-  if (typeof profile.language === 'string' && /^[a-z]{2,3}(?:-[A-Za-z0-9]+)?$/.test(profile.language)) {
+  const language = settings.surfaces[surface.name]?.language;
+  if (typeof language === 'string' && /^[a-z]{2,3}$/.test(language)) {
     try {
-      preset = await loadPreset('languages', profile.language);
+      preset = await loadPreset('languages', language);
     } catch {
       // an unknown language: the line goes without its rules
     }

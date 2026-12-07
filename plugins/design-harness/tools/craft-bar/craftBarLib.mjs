@@ -2,8 +2,8 @@
  * The pure half of `craft-bar`: what a capture folder holds, what a run still has to
  * take, and what it saves back. Tested by `craft-bar.test.mjs`.
  *
- * The store keeps what site design runs capture of the craft-bar sites (the profile's
- * `craftBar.sites`, the one list of them), so the next run reuses it instead of
+ * The store keeps what site design runs capture of the craft-bar sites (the surface's
+ * `PRODUCT.md` → „The craft bar", the one list of them), so the next run reuses it instead of
  * capturing every site again. One folder per site per capture day, and a run's snapshot
  * of it in the scratchpad has the same layout per site:
  *
@@ -22,15 +22,14 @@
  */
 
 /**
- * A capture this many days old or older is taken again: the profile's
- * `craftBar.maxAgeDays` (this its default); `--max-age` overrides it.
+ * A capture this many days old or older is taken again: the plugin's
+ * `defaults.craftBar.maxAgeDays`; `--max-age` overrides it.
  */
 export const DEFAULT_MAX_AGE_DAYS = 30;
 
 /**
  * Below this many product crops, or from fewer sites, the craft-bar readings place
- * nothing: the profile's `craftBar.minCrops` and `craftBar.minCropSites` (these their
- * defaults).
+ * nothing: the plugin's `defaults.craftBar.minCrops` and `defaults.craftBar.minCropSites`.
  */
 export const MIN_CRAFT_CROPS = 6;
 export const MIN_CRAFT_CROP_SITES = 3;
@@ -219,7 +218,7 @@ export function filesToSave({ snapshotFiles, copied, inStore, sameInStore }) {
   };
 }
 
-/** Parse the command line; `maxAge` is the default age (`craftBar.maxAgeDays`). */
+/** Parse the command line; `maxAge` is the default age (`defaults.craftBar.maxAgeDays`). */
 export function parseCraftBarArgs(argv, { maxAge = DEFAULT_MAX_AGE_DAYS } = {}) {
   const [command, ...rest] = argv;
   const opts = { command, dir: null, need: [], maxAge, refresh: [] };

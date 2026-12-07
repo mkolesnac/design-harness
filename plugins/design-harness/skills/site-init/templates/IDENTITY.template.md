@@ -3,8 +3,9 @@ look: exploring
 # The site's identity
 
 The look the site is built in. Line 1 is the look's mode: `look: exploring` until the
-owner settles a look at landing (`/design-harness:site-settle`), which writes
-`look: settled <date>` and the owner's words under it.
+owner settles a look by the settle question a site run asks at its end
+(`/design-harness:site-settle`), which writes `look: settled <date>` and the owner's
+words under it.
 
 ## Pages
 

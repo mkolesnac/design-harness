@@ -5,31 +5,34 @@
 The procedure is the engine (`docs/engine/steps.md`), the site docs (`docs/site/*.md`),
 the site skills (`skills/site-*/SKILL.md`) and what `/design-harness:site-init` writes
 (`skills/site-init/templates/`, `skills/site-init/scaffold/`); a consuming project adds
-its records (`PRODUCT.md`, `IDENTITY.md`, `DESIGN.md`) and its `siteRules` file. Text of
+its records (`PRODUCT.md` with its „Design-run instructions", `IDENTITY.md`, `DESIGN.md`
+and the rest of the layout, `docs/settings.md` → „The records"), and `design-harness
+setup` writes its settings file. Text of
 this kind swings between two corners: rules written against a dull set of directions
 produce a loud one, and rules written against a loud set produce a dull one. So:
 
 - **A reaction to one run is recorded as pictures in the project's gallery, never as a
   plugin rule.** A sheet the owner rejects and supplies or names goes into that
-  project's calibration gallery (`calibration.dir`), under the verdict folder of
-  `calibration.verdictFolders` that names the reaction (too quiet, too loud, too
+  project's calibration gallery (the record `calibration`,
+  `surfaces.<s>.records.calibration`), under the verdict folder that names the reaction (too quiet, too loud, too
   analogue, wireframe-like …), with the owner's words in the gallery's `README.md`
   (`docs/site/look.md` → 3 → „B. The language"); what the owner kept to see goes into
   `liked/` (`docs/site/look.md` → 3a → „Recorded when the owner has a candidate built"),
   and a settled look's pictures into `approved/` (`skills/site-settle/SKILL.md` → „What
   „Settle" writes"). A standing rule is written only when the owner asks for one in so
   many words, and then into that project's records — its `PRODUCT.md`, in the owner's
-  words and credited, or its `siteRules` file under the step it binds — never into the
-  plugin. The plugin changes for a gap in the method that holds for any product's site
+  words and credited, or its „Design-run instructions" under the step it binds — never
+  into the plugin. The plugin changes for a gap in the method that holds for any product's site
   (the rule „No project content in the plugin" of the repository's `CLAUDE.md`), never
   for one owner's taste.
 - **A change to what a run draws is tried before it is called done**, so a swing is
-  caught in minutes rather than after a full run. It is tried on the fixture profile's
-  homepage: a scratch git repository holding a copy of `tests/fixtures/profile/`, its
-  `surfaces.web.devServer.start` set to `design-harness static-server <plugin
-  root>/tests/fixtures/site --port {port}` so the fixture site is the site, the product
-  facts' stamp rewritten to the scratch repository's commit (so the facts check lists
-  nothing), and `IDENTITY.md` set to the mode the stage needs (`look: exploring` for stage B; `look:
+  caught in minutes rather than after a full run. It is tried on the fixture project's
+  homepage: a scratch git repository holding a copy of `tests/fixtures/profile/` (a
+  version-2 settings file and its records), its web surface's start command set with
+  `design-harness setup --yes --set 'web.start=design-harness static-server <plugin
+  root>/tests/fixtures/site --port {port}'` so the fixture site is the site, the product
+  facts' stamp rewritten to the scratch repository's commit (so the run reports no
+  stale facts), and `IDENTITY.md` set to the mode the stage needs (`look: exploring` for stage B; `look:
   settled <date>` with the homepage's line `composition: exploring` for a page rework).
   A change made for a consuming project's owner is tried on that project's homepage the
   same way. The owner — whoever the change answers to; the plugin's maintainer for a
@@ -58,7 +61,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   `design-harness:dry-run-walker` agent per set, in parallel (a general-purpose agent
   given `agents/dry-run-walker.md`'s body as its prompt, with the plugin root, does the
   same). Each walker reads in full the skills and docs its set's runs follow and the
-  fixture profile with every record it names (`scenarios.md` lists them per set), walks
+  fixture project's settings file with every record its set's runs read, walks
   each run step by step citing the passage each step follows, and returns pass or fail
   for every criterion common to every set and for its runs' own, with the passage at
   fault and a proposed fix. A failure is fixed in the procedure, and the failing set is
@@ -70,7 +73,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   | `docs/engine/steps.md` (every surface's runs take their steps from it; N4 is the product-UI surface's) | 1, 2, 3, 4 |
   | `skills/site-improve/SKILL.md`, `skills/site-look/SKILL.md`, `docs/site/core.md` | 1, 2, 3, 4 |
   | `docs/site/records.md`, `docs/site/pictures.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` | 1, 2, 3, 4 |
-  | the fixture profile or its records (`tests/fixtures/profile/`) | 1, 2, 3, 4 |
+  | the fixture project's settings file or its records (`tests/fixtures/profile/`) | 1, 2, 3, 4 |
   | `docs/site/page.md` (read by every run that renders directions or compositions, builds on the candidate, or runs the structure pass) | 1, 2, 4 |
   | `docs/site/look.md` | 1, 4 |
   | `docs/site/maintain.md` (S17 and S19 read it on the whole site) | 3, 4 |
@@ -78,14 +81,14 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   | `skills/site-settle/SKILL.md` (every set's common criteria read it: where a run ends on the settle question, and where it must not) | 1, 2, 3, 4 |
   | `skills/site-init/` (the skill, its templates, its scaffold), `skills/site-voice/SKILL.md` | 1 |
   | `skills/site-facts/SKILL.md` | 2 |
-  | `docs/profile.md`, where it changes what a key's null or absence means | the sets whose runs set that key so (each run's state says which) |
+  | `docs/settings.md`, where it changes what a setting, a record's absence or a default means | the sets whose runs have that setting, record or default so (each run's state says which) |
   | `tests/dry-runs/scenarios.md` or `agents/dry-run-walker.md` | the sets whose runs or criteria changed |
 
   A consuming project that changes, outside a run, the lines its records give the
   routing — `IDENTITY.md`'s look and page lines and „Fixed and open", the look in
-  `PRODUCT.md` — or its `siteRules` file walks all four sets against its own profile:
-  the walker is given the project root in place of the fixture's, and reads each
-  scenario's pages as that project's pages of the same kind.
+  `PRODUCT.md`, its „Design-run instructions" — walks all four sets against its own
+  settings and records: the walker is given the project root in place of the
+  fixture's, and reads each scenario's pages as that project's pages of the same kind.
 - **A change replaces text; it does not pile up beside it.** A rule that a new one
   supersedes is deleted in the same edit.
 

@@ -1,11 +1,12 @@
 # Pictures of the app's own screens — composed captures
 
-Read only where the profile sets `pictures.appCapture`: then a picture of the app may
-also be a **composed capture**, a tightly cropped detail of a real screen of the app,
-captured from its demo account. Without `pictures.appCapture` no capture is taken, no
-brief carries one, and the pictures of the app are designed pieces and generated
-pictures alone (`docs/site/core.md` → its opening); a designed piece is then checked
-against the app's code and strings rather than against a capture, and nothing below
+Read only where the project has a `ui` surface (`surfaces.<u>.kind` `ui` in the
+settings): then a picture of the app may also be a **composed capture**, a tightly
+cropped detail of a real screen of the app, captured from that surface signed in as
+the demo account the owner names at that time. Where the project has no `ui` surface no
+capture is taken, no brief carries one, and the pictures of the app are designed pieces
+and generated pictures alone (`docs/site/core.md` → its opening); a designed piece is
+then checked against the product facts rather than against a capture, and nothing below
 applies.
 
 This file adds to `docs/site/core.md` and `docs/site/pictures.md` at the places they
@@ -18,19 +19,24 @@ root.
 
 ## The capture command
 
-`pictures.appCapture.command` is the project's own tool. It signs in as the demo account
-(`pictures.appCapture.demoAccount`), enters each shot's records through the app, and
-saves the screen at 2× to the OS temp directory. The procedure calls it so:
+The captures are taken from the `ui` surface (`<u>` below) with the plugin's own tools,
+never with a command of the project's. The surface is signed in once with its saved
+sign-in — `design-harness login <u>`, as the demo account the owner names when the run
+first needs a capture (never a test account, whose names and data are made up) — and
+every capture of the run is taken in that state, on the surface's server
+(`surfaces.<u>.url`, started as `docs/engine/steps.md` → 1 starts a surface's server):
 
-- `<command> --list` — the shots it holds, each a screen of the app in one state at one
-  window size (its own; a new or changed shot is a repo edit, made in the project);
-- `<command> <shot> --out <dir>` — that shot's still, into `<dir>` (the run's scratchpad);
-- `<command> --record <shot> --out <dir>` — its clip, where the shot has one;
-- `--base <url>` on any of them where the app's server is not the command's default: a
-  product-ui surface's `devServer` in the profile where the project has one, else the
-  server the project's command documents.
+- **A shot** is one screen of the app in one state at one window size, written as one
+  state of a states file in the run's scratchpad (`design-harness app-shots --help`
+  gives its form): its route, the steps that enter its records through the app and
+  bring the screen to its state, and its viewport;
+- `design-harness app-shots --surface <u> --base <its URL> --states <states file>
+  --out <dir>` captures every shot of the file into `<dir>` (the run's scratchpad), the
+  stills at 2× (`--viewports` at the shot's window size);
+- a new or changed shot is a new state in that file, made in the run; nothing of it is
+  committed to the project.
 
-Its output — a still, or a clip with `--record` — is what a designed piece is checked
+Its output — a still — is what a designed piece is checked
 against, and what a composed capture is cut from. Who may be captured, with which
 records, and in what state: `docs/site/pictures.md` → „Captures of the app".
 
@@ -42,14 +48,14 @@ site's served public folder, under 120 KB, and recorded with its shot and its cu
 sources record of the site's captures (`docs/site/pictures.md` → „Records beside, never
 in, the served folder"), which also gives each file's pixel size. An uncropped capture is
 never committed under the served folder. A state the shot lacks is entered through the
-app and captured again; where no shot can hold it without a change to the command, the
+app and captured again; where the demo account cannot reach it through the app, the
 brief says so (below).
 
 ## The brief's screen
 
 The brief's „The screen" line (`docs/site/core.md` → 3 → „Every picture of the app
 starts as a brief") carries, beside the screen and its strings, a capture of it from
-the demo account (`<command> <shot> --out <scratchpad>`, the shots named by `--list`),
+the demo account (`design-harness app-shots --surface <u>` on the shot of that screen),
 and whether its words pass the plain-words rule (`PRODUCT.md`'s pictures' rules), which
 decides whether a capture can be the picture's form: among a picture agent's candidates
 (`docs/site/core.md` → 2b, item 6), or on a first screen (C). Where no shot covers that
@@ -106,14 +112,14 @@ follow the band and stay at the size the app gives them. The piece scale's floor
   wider window of the app, or cut to hold more columns or rows, or its place is
   narrowed.
 - **At the phone width** a desktop capture rarely fits in the band: the picture is then
-  the app's own phone capture of the same screen (a shot of the command at the phone
-  viewport, or a new one), or a crop narrow enough to fit — one column, the rows that
+  the app's own phone capture of the same screen (the shot captured at the phone
+  viewport), or a crop narrow enough to fit — one column, the rows that
   carry the claim.
 
 ## The scale, measured
 
 A capture's scale is the rendered width of the whole capture file — the file's,
-whatever a CSS crop hides — over half its pixel width (the command records at 2×; the
+whatever a CSS crop hides — over half its pixel width (the stills are taken at 2×; the
 captures' sources record gives each file's size): its share of the app's real size.
 
 - **In the picture agent's candidates** (`docs/site/core.md` → 2b, item 6 (3)): each
@@ -135,6 +141,5 @@ A region the owner picked as a composed capture is built as one (`docs/site/core
 in its staging, its provenance comment naming the shot and the cut. The implementer
 reads this file on a build that places a composed capture.
 
-A clip of the app (`--record`) reaches a page only where the site's `PRODUCT.md`'s
-pictures' rules let the app be shown by a recording; otherwise a recording is a
-reference only.
+A recording of the app reaches a page only where the site's `PRODUCT.md`'s pictures'
+rules let the app be shown by a recording; otherwise a recording is a reference only.

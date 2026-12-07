@@ -69,7 +69,7 @@ pick".
   full size: the hero and one representative feature section, each one screen at the
   judging viewport (`design-harness impeccable generate-image --size 1536x864 --quality
   high`, into the scratchpad). All three carry the same copy in the site's language
-  (`language`) — the hero and that section of the argument the owner picked
+  (`surfaces.<s>.language`) — the hero and that section of the argument the owner picked
   (`docs/site/page.md` → 3 → „A. The argument, as text") — so among the three the
   language is the one thing that differs; the candidate's two screens stand beside them
   in today's copy, which the sheet says where the picked argument is another. **With no
@@ -79,7 +79,7 @@ pick".
   keep, so „Keep today's language" is not offered at the language sheet and the run goes
   on to C in the picked direction.
   - **Each prompt carries** what the product is in one paragraph
-    (`product.oneParagraph`), the two screens' copy, the direction's language as 3a
+    (the product facts → „In one paragraph"), the two screens' copy, the direction's language as 3a
     writes it, and the brief of each screen's picture, where it has one
     (`docs/site/page.md` → 3 → „A picture of the app on a language pair and on a first
     screen"). **No prompt describes a liked or built page, its modules or its stagings,
@@ -104,8 +104,8 @@ pick".
   - **Then the pair is built in code**: HTML and CSS in the scratchpad, the direction's
     real faces and colours, any picture of the app made from the same brief in its form
     (`docs/site/core.md` → 3 → „Every picture of the app starts as a brief"), data an
-    account of the app could hold in it (the demo account,
-    `pictures.appCapture.demoAccount`, where that is set), screenshotted at the judging
+    account of the app could hold in it (the demo account the owner named for the
+    captures, where the project has a `ui` surface), screenshotted at the judging
     width and at the owner's width (the first of `surfaces.<s>.viewports.owner`; the
     judging width alone where that list is empty), and set on a sheet of its own — the
     coded pair's sheet, linked in a message and not asked: the language goes on to C
@@ -113,8 +113,8 @@ pick".
     were (`docs/site/core.md` → 3 → „Before the directions or the compositions"), and
     the message that links the coded pair's sheet states the headline's and the body's
     size at the owner's width beside theirs, where the craft bar has any (with
-    `craftBar.sites` empty, alone): a wide capture shrunk onto a sheet hides
-    how large the page is. A generated comp promises a finish; the coded pair proves it,
+    `PRODUCT.md` → „The craft bar" empty, alone): a wide capture shrunk onto a sheet
+    hides how large the page is. A generated comp promises a finish; the coded pair proves it,
     and its pieces' places beside the craft bar's captures (the blind reader,
     `docs/site/core.md` → 3 → „Beside the craft bar") are printed on the coded pair's
     sheet before the language goes on to C. **Where the direction moves**, the motion is built here and
@@ -123,8 +123,8 @@ pick".
     open, named in one line: what moves and what it tells the visitor.
   - A note that the last set was dull, loud or busy goes into the directions' brief, and
     a sheet the owner supplies or names goes into the calibration gallery
-    (`calibration.dir`, under the verdict folder of `calibration.verdictFolders` that
-    names the reaction, with a row in the gallery's `README.md` giving the owner's words)
+    (`surfaces.<s>.records.calibration`, under the verdict folder that names the
+    reaction, with a row in the gallery's `README.md` giving the owner's words)
     before the directions are written — a sheet of the run's that sets the candidate's
     two screens beside the pairs is filed without them, so the candidate stays out of
     the readings as its `liked/` pictures do (`docs/site/core.md` → 3 → „Judged against
@@ -146,9 +146,9 @@ feature section, shares a layout and a lead and differs in face and colour are o
 direction, and the second is rewritten before anything is rendered. No kind of lead is
 asked for or ruled out: the product, a photograph, an illustration, a gradient under the
 type and type alone all work, and a direction may be modelled on one craft-bar site's
-design language (`craftBar.sites`, the owner's reasons in `PRODUCT.md` → Brand
-Commitments: what it leads with, how strong its colour is, its type and its depth — its
-language, not its sections), saying so on its card. Each is as committed as those sites
+design language (`PRODUCT.md` → „The craft bar", with the owner's reason for each:
+what it leads with, how strong its colour is, its type and its depth — its language,
+not its sections), saying so on its card. Each is as committed as those sites
 are — one visual world carried through its two screens, more than an accent on a
 neutral template — and what makes it a language is that its parts are visually
 compatible and read as one polished site. Type and palette follow from each direction's
@@ -202,7 +202,7 @@ fails that test, not a rule.
 - **Recorded when the owner has a candidate built:** the palette with each colour's job
   and its measured ratios, the grounds, the motion and the picture style go into
   `IDENTITY.md` as the current candidate, with the pages that carry it in „Built so
-  far", the line staying `look: exploring`; the pictures' style into `images.stylesDir`
+  far", the line staying `look: exploring`; the pictures' style into the image styles (`surfaces.<s>.records.imageStyles`)
   (step 5; `docs/site/pictures.md` → „Styles"); the first screens and the built page
   into the calibration gallery's `liked/` folder, with a row each in the gallery's
   `README.md` under a heading naming the candidate (its look and the day it was built),

@@ -20,7 +20,7 @@
  * already holds files, and a key inside --out. sharp comes from the plugin's own
  * dependencies.
  *
- * Exit codes: 0 written · 1 bad arguments, an invalid profile or a refused path ·
+ * Exit codes: 0 written · 1 bad arguments, an invalid settings file or a refused path ·
  * 2 a capture could not be read or cut.
  *
  * The pure half is `pageSetLib.mjs`, tested by `page-set.test.mjs`.

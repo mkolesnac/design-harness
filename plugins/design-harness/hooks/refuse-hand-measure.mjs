@@ -41,7 +41,7 @@ if (tool === 'Write') {
 
 if (isExemptPath(filePath)) process.exit(0);
 if (!isHandMeasureScript(text)) process.exit(0);
-// The profile gate last: it costs a git call, and most calls are let through above.
+// The settings gate last: it costs a git call, and most calls are let through above.
 if (!activeRoot(payload)) process.exit(0);
 
 // exitCode rather than process.exit: on macOS a pipe write is asynchronous, and exiting early can cut the reason off.

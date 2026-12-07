@@ -18,7 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const PROFILE_FILE = 'design-harness.json';
+export const SETTINGS_FILE = 'design-harness.json';
 
 /** True in a Claude Code cloud session. */
 export function isCloudSession(env = process.env) {
@@ -67,5 +67,5 @@ export function activeRoot(payload, { env = process.env, cwd = process.cwd(), to
   if (isCloudSession(env)) return null;
   const root = sessionRoot(payload, { env, cwd, toplevel });
   if (!root) return null;
-  return exists(join(root, PROFILE_FILE)) ? root : null;
+  return exists(join(root, SETTINGS_FILE)) ? root : null;
 }

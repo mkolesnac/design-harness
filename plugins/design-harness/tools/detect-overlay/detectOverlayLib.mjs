@@ -3,9 +3,8 @@
  * connection line, file names, the Playwright code `playwright-cli run-code`
  * runs, and reading its result back. Tested by `detect-overlay.test.mjs`.
  *
- * The sign-in lines for `--account` come from the surface's login provider and
- * the dev chrome hidden on every page from its framework preset; the CLI passes
- * both in.
+ * The dev chrome hidden on every page comes from the surface's framework
+ * preset; the CLI passes it in.
  */
 import { createHash } from 'node:crypto';
 
@@ -27,18 +26,12 @@ function splitList(value) {
 }
 
 /**
- * argv → `{ base, pages, viewports, out, session, waitMs, account, password,
- * workspace }`, or `{ error }`. `--account` (with `--password` and
- * `--workspace`, read by the login provider) signs an account in first, for a
- * route of a product-UI surface. `viewports` is the default when `--viewports`
- * is absent.
+ * argv → `{ base, pages, viewports, out, session, waitMs }`, or `{ error }`.
+ * `viewports` is the default when `--viewports` is absent.
  */
 export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   const opts = {
     base: null,
-    account: null,
-    password: null,
-    workspace: null,
     pages: [],
     viewports: [...viewports],
     out: null,
@@ -48,7 +41,7 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     const value = argv[i + 1];
-    if (['--base', '--pages', '--viewports', '--out', '--session', '--wait', '--account', '--password', '--workspace'].includes(arg)) {
+    if (['--base', '--pages', '--viewports', '--out', '--session', '--wait'].includes(arg)) {
       if (value === undefined) return { error: `${arg} needs a value` };
       i += 1;
     }
@@ -58,13 +51,8 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     else if (arg === '--out') opts.out = value;
     else if (arg === '--session') opts.session = value;
     else if (arg === '--wait') opts.waitMs = Number(value);
-    else if (arg === '--account') opts.account = value;
-    else if (arg === '--password') opts.password = value;
-    else if (arg === '--workspace') opts.workspace = value;
     else return { error: `unknown argument ${arg}` };
   }
-  if (opts.account !== null && !opts.account.trim()) return { error: '--account needs the account to sign in' };
-  if (opts.workspace !== null && opts.account === null) return { error: '--workspace needs --account' };
   if (!opts.base) return { error: '--base is required (the running site, e.g. http://localhost:4321)' };
   if (!/^https?:\/\//.test(opts.base)) return { error: `--base must be an http(s) URL, got ${opts.base}` };
   if (opts.pages.length === 0) return { error: '--pages is required (paths on that site, e.g. /,/pricing/)' };
@@ -134,7 +122,7 @@ export function resultKey(page, viewport) {
  * save a full-page screenshot of the overlay and keep the `impeccable` console
  * lines. It returns them as one marked JSON string, read by `parseRunResult`.
  */
-export function buildRunCode({ base, pages, viewports, out, detectUrl, waitMs, login = '', hideCss = '' }) {
+export function buildRunCode({ base, pages, viewports, out, detectUrl, waitMs, hideCss = '' }) {
   const jobs = [];
   for (const v of viewports) {
     const vp = parseViewport(v);
@@ -148,10 +136,9 @@ export function buildRunCode({ base, pages, viewports, out, detectUrl, waitMs, l
       });
     }
   }
-  const signIn = login ? `${login}\n` : '';
   const hide = hideCssLines(hideCss, '    ').join('\n');
   return `async (page) => {
-${signIn}  const jobs = ${JSON.stringify(jobs)};
+  const jobs = ${JSON.stringify(jobs)};
   const results = {};
   const lines = [];
   page.on('console', (m) => { const t = m.text(); if (/impeccable/i.test(t)) lines.push(t); });

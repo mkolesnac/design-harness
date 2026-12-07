@@ -4,8 +4,7 @@
  * reading the walk's file list back out of `playwright-cli run-code`'s output.
  * Tested by `site-walks.test.mjs`.
  *
- * The walks themselves are the project's: a module named by `surfaces.<s>.walks`
- * (or `--definitions`) declares them as data, and this engine walks them like a
+ * The walks are declared as data by the module `--definitions` names, and this engine walks them like a
  * wizard, capturing every screen. The module's default export (or its named
  * exports of the same names):
  *

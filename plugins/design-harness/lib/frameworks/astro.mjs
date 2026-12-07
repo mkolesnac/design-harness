@@ -2,8 +2,8 @@
  * Astro framework preset: what a capture hides, what a static copy of a served
  * page strips, the tag that wraps an interactive island, and the notes the
  * site's code rules take for this framework (`docs/site/records.md` → „The
- * code's rules"; the site's instructions file `/design-harness:site-init`
- * writes copies them).
+ * code's rules"; the site's `CLAUDE.md` that `/design-harness:site-init` writes,
+ * and that `PRODUCT.md` → „Design-run instructions" names, copies them).
  *
  * Every value is plain data (strings, arrays), so `design-harness config show`
  * can print it; a tool builds its RegExp from `pattern` and `flags`.
@@ -30,7 +30,7 @@ export default {
   islandTag: 'astro-island',
   /**
    * How the site's code rules apply in this framework, one short rule each,
-   * for the implementer and the site's instructions file. The palette note
+   * for the implementer and the site's `CLAUDE.md` of mechanics. The palette note
    * assumes the stylesheet `/design-harness:site-init` scaffolds (Tailwind v4).
    */
   notes: [

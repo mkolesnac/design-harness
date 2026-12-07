@@ -39,7 +39,7 @@ export const TOOLS = [
     name: 'app-shots',
     run: 'node',
     path: 'tools/app-shots/app-shots.mjs',
-    summary: 'capture routes state by state, signed in through the surface login provider (--account) or not at all',
+    summary: 'capture routes state by state at the surface\'s judging viewport, the dev chrome hidden',
   },
   {
     name: 'measure',
@@ -99,7 +99,7 @@ export const TOOLS = [
     name: 'site-walks',
     run: 'node',
     path: 'tools/site-walks/site-walks.mjs',
-    summary: "walk the site's interactive parts as the surface's walks module declares, capturing every screen",
+    summary: "walk the site's interactive parts as given walk definitions declare, capturing every screen",
   },
   {
     name: 'pw-walk',
@@ -141,7 +141,7 @@ export const TOOLS = [
     name: 'image',
     run: 'node',
     path: 'tools/image/image.mjs',
-    summary: 'generate pictures through fal.ai in a style of images.stylesDir: styles, generate, adopt, train, animate, finish',
+    summary: "generate pictures through fal.ai in a style of the surface's image-styles record: styles, generate, adopt, train, animate, finish",
   },
   {
     name: 'prepare-web',

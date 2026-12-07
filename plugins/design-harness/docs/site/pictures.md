@@ -5,14 +5,17 @@ behind each kind, and the steps that make one. The implementer reads it on a bui
 makes or places a picture (`docs/site/core.md` → 5 → „The implementer"), and a picture
 agent reads it before it makes a candidate. Paths written `docs/…` are under the plugin
 root; the site's own paths — where its pieces, its served public folder and its sources
-records live — are its instructions file's (`surfaces.<s>.records.instructions`).
+records live — are what the site's `PRODUCT.md` → „Design-run instructions" say, or a
+file they name; where they say nothing, the served public folder is the framework's
+(`public/` in the surface's root, `surfaces.<s>.root`) and the sources records live in
+`sources/<kind>/` beside it.
 
 What a picture of the app may be and claim is the site's `PRODUCT.md` (its pictures'
 rules); how the look stages one, its `IDENTITY.md`; how each kind looks today, its
 `DESIGN.md` (its pictures); which picture a page holds, the page's and its components'
 header comments (`docs/site/records.md` → „Four places, each holding one kind of
 thing"). Pictures of the app's own screens, captured: `docs/site/app-pictures.md`,
-where `pictures.appCapture` is set.
+where the project has a `ui` surface.
 
 ## Where the pieces live
 
@@ -29,8 +32,8 @@ at on a scratch page at every width before it is placed (`docs/site/records.md` 
 
 ## Styles
 
-Every generated picture belongs to a **style**: a file `<style>.json` in
-`images.stylesDir` — the style prompt, its rules, its palette, the default engine and
+Every generated picture belongs to a **style**: a file `<style>.json` in the image
+styles (`surfaces.<s>.records.imageStyles`) — the style prompt, its rules, its palette, the default engine and
 aspect — with its reference images in `<style>/refs/` beside it. `design-harness image
 styles` lists them; `design-harness image generate <style> "<subject>"` makes a picture
 in one. One style serves every generated picture of one kind on the site, so a later
@@ -39,12 +42,12 @@ picture matches the first.
 - **A new kind of picture starts its own style** — a painting, an illustration, a kind
   of photograph, a generated picture of the app's output — when a candidate round earns
   it. A direction may bring a style of its own through a design run.
-- **A scratch style** is a style file outside `images.stylesDir`, given to any command by
+- **A scratch style** is a style file outside the image styles, given to any command by
   its path instead of a name (`design-harness image generate /abs/scratch/<name>.json
   "…"`), its reference images in a folder of the same name beside it
   (`/abs/scratch/<name>/refs/`), the layout the styles folder uses, so `adopt` and
   `train` work on it too. A run keeps it in its scratchpad until the owner picks what it
-  made; committing it is copying the file and the folder into `images.stylesDir`. A run
+  made; committing it is copying the file and the folder into the image styles. A run
   falls back to one when a direction proposes paintings and has no comp to make them
   from (no image generation for comps); without the image tool's key it makes none
   (both: `docs/site/core.md` → „Build paths" → „Without image generation").
@@ -62,7 +65,7 @@ picture matches the first.
   committed under the served folder; then `adopt` the approved picture and `train` the
   style, so later subjects match it. A set made without that drifts: every prompt gets a
   different illustrator.
-- **A style out of use** stays in `images.stylesDir` with its reference images, so it
+- **A style out of use** stays in the image styles with its reference images, so it
   can be read or taken up again; its pictures' records stay in the history of the
   sources record.
 
@@ -78,9 +81,10 @@ ships at a public URL.
 
 ## Captures of the app
 
-Only where `pictures.appCapture` is set (`docs/site/app-pictures.md` → „The capture
-command"). A capture is taken from the demo account alone
-(`pictures.appCapture.demoAccount`), never from a test account: a test account's names
+Only where the project has a `ui` surface (`docs/site/app-pictures.md` → „The capture
+command"). A capture is taken from the demo account alone — the account the owner names
+when the run first needs a capture, signed in with the surface's saved sign-in
+(`design-harness login <u>`) — never from a test account: a test account's names
 and seeded rows must not reach a piece. The screen is filled with real records entered
 through the app's interface rather than data invented in the database, and no state is
 staged suspiciously perfect — five of six done reads as a real morning, six of six as a
@@ -111,7 +115,7 @@ rest stays the still's own pixels. The picture's file is its poster and its
 reduced-motion still. It reaches a page only in the design run's order: the still
 approved first, then the clip, made only on the owner's word, since a clip is paid for
 (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
-picture is built as its still"; `images.clipCap` clips per brief at most).
+picture is built as its still"; `defaults.images.clipCap` clips per brief at most).
 
 No script is needed to place one:
 
@@ -143,7 +147,7 @@ the page, reads as its final frame under reduced motion, and is judged from a fi
 ## Photographs
 
 A generated photograph — a ground, a tile, a panel's picture — is made in the site's
-photograph style (a style of `images.stylesDir`, its approved pictures its reference
+photograph style (a style of the image styles, its approved pictures its reference
 images) and recorded in the sources record of the site's photographs with its prompt,
 engine and cut. A new photograph in the style takes the style's reference images, is
 judged on a screenshot of the page that shows it, and is approved on that screenshot;
@@ -178,8 +182,8 @@ lettering's list and its check, and its words laid over it in HTML stay HTML.
 
 **A stock photograph** goes in only under the same rule — a candidate that earned its
 slot on a rendered screenshot. It is found and fetched under the licence's terms and the
-project's own editorial rules (the site's instructions file names its tooling, where it
-has one); a kept photograph's original, at least 2000 px wide, is downloaded from its
+project's own editorial rules („Design-run instructions" name its tooling, where it has
+one); a kept photograph's original, at least 2000 px wide, is downloaded from its
 photo page. It is committed under the served folder as WebP under 300 KB with a JPEG
 fallback, credited where the licence requires, with its source, author and licence
 recorded in the photographs' sources record beside the generated ones. A testimonial's
@@ -190,6 +194,6 @@ consented photograph is the one place a recognisable customer's face may appear.
 The site's served public folder is served verbatim, a `README` included. A note about an
 asset — its source render, its prompt, its licence, its lettering's check, a capture's
 shot and cut — goes in a sources record (`SOURCES.md`) in a folder per kind of asset
-outside the served folder, where the site's instructions file says those records live,
-never in a file beside the asset. A record per kind: the generated pictures and
+outside the served folder, where the site's „Design-run instructions" say those records
+live (else `sources/<kind>/` in the surface's root), never in a file beside the asset. A record per kind: the generated pictures and
 photographs, the captures, an illustration's own kind.

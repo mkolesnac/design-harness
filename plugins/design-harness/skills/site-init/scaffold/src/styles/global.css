@@ -12,7 +12,7 @@
 @theme {
   --color-*: initial;
 
-  /* The canvas: the page's ground (the profile's surfaces.<s>.canvasHex). Placeholder. */
+  /* The canvas: the page's ground (DESIGN.md's frontmatter colour `canvas` once a look is built). Placeholder. */
   --color-canvas: #ffffff;
   /* Body text on the canvas: 18.9 : 1 against it (design-harness contrast). Placeholder. */
   --color-ink: #111111;

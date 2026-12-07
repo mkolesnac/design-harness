@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * app-shots — capture routes of a product UI (signed in) or of a site (no
- * login), state by state, at the viewports a pass judges at.
+ * app-shots — capture routes of a product UI or of a site, state by state, at
+ * the viewports a pass judges at.
  *
  *   design-harness app-shots --base http://localhost:5173 --out <scratch>/captures \
- *     [--account ACCOUNT [--workspace ID] [--password PW]] [--surface NAME] \
+ *     [--surface NAME] \
  *     [--viewports 1366x768,1920x1080,390x844] [--kinds first,full] [--session NAME] [--keep-open] \
  *     (--routes /invoices,/invoices/<id> | --states <states.json>)
  *
@@ -15,12 +15,8 @@
  * surface's judging viewport (`surfaces.<s>.viewports.judging`; 1366x768
  * outside a project).
  *
- * `--account` signs that account in once, through the surface's login provider
- * (`surfaces.<s>.login`, `lib/browser/login.mjs`), which also reads
- * `--password` and `--workspace` and may check, after each route opens, that
- * the app did not send the account elsewhere. A surface with no provider
- * refuses `--account`. Without `--account` it signs in nowhere — a site that
- * needs no login — and hides the dev chrome of the surface's framework preset.
+ * It signs no one in, and hides the dev chrome of the surface's framework
+ * preset on every page it opens.
  *
  * A states file is a JSON array:
  *
@@ -50,25 +46,23 @@
  * the page's scrollWidth (a horizontal-overflow check at phone width), its
  * docHeight and any measured boxes, then every file written.
  *
- * Exit codes: 0 every capture written; 1 bad usage, an invalid profile or no
- * login provider; 2 the browser failed or a capture is missing (the
+ * Exit codes: 0 every capture written; 1 bad usage or an invalid settings
+ * file; 2 the browser failed or a capture is missing (the
  * playwright-cli output is printed).
  */
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
-import { signInCode } from '../../lib/browser/login.mjs';
 import { pwSync as pw } from '../../lib/browser/playwright.mjs';
 import { judgingViewport, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { buildRunCode, DEFAULT_VIEWPORTS, parseArgs, planCaptures, statesFromRoutes, validateStates } from './appShotsLib.mjs';
 
-const USAGE = `usage: design-harness app-shots --base <url> [--account <account>] --out <dir> [--surface <name>]
-  Without --account it signs in nowhere: a site that needs no login, the framework's dev chrome hidden.
-  [--workspace <id>] [--password <pw>]  (with --account; read by the surface's login provider)
+const USAGE = `usage: design-harness app-shots --base <url> --out <dir> [--surface <name>]
+  The framework's dev chrome is hidden on every page.
   [--viewports 1366x768,…] [--kinds first,full] [--session <name>]
-  [--keep-open]  with --session: leave the session open (signed in, on the last
-                 captured state) for your own playwright-cli calls; you close it
+  [--keep-open]  with --session: leave the session open (on the last captured
+                 state) for your own playwright-cli calls; you close it
   (--routes /a,/b | --states <file.json>)
 states file: [{ "name", "route", "viewports"?, "kinds"?, "steps"? }]; a step is one of
   click {role?,name|text|placeholder,nth?} · hover {…as click} (the pointer stays, so later shots
@@ -110,13 +104,12 @@ async function main() {
     states = statesFromRoutes(opts.routes);
   }
 
-  const { code: login, afterGoto } = await signInCode(found, { ...opts, cwd: process.cwd(), tool: 'app-shots' });
   const { hideCss } = devStripForSurface(found?.surface);
   const outDir = resolve(opts.out);
   mkdirSync(outDir, { recursive: true });
   const plan = planCaptures(states, { viewports: opts.viewports, kinds: opts.kinds, outDir, base: opts.base });
   const codeFile = join(outDir, `_app-shots-${process.pid}.js`);
-  writeFileSync(codeFile, buildRunCode({ login, afterGoto, hideCss, plan }));
+  writeFileSync(codeFile, buildRunCode({ hideCss, plan }));
 
   let failed = false;
   try {

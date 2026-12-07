@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-The product truth every design run on {{product.name}}'s site is judged against. It
+The product truth every design run on {{productName}}'s site is judged against. It
 points to the product facts (`{{paths.factsFile}}`) for what the product does and to
 `DESIGN.md` for the look, and copies the detail of neither.
 
@@ -75,9 +75,10 @@ The persona cards (`{{paths.personasFile}}`) are a lens, not evidence.
 ## Operating Context
 
 - **Built with:** {{stack}} The mechanics — how the site loads, builds, tests and is
-  served — are the instructions file's (`{{paths.instructions}}`).
+  served — are `{{paths.instructions}}`'s, which „Design-run instructions" (below)
+  names.
 - **Parts a visitor works in rather than reads** (a tool, a form): none yet. Once one
-  exists it is declared as a walk (`surfaces.{{surface}}.walks`) and judged as walked.
+  exists it is walked with `design-harness site-walks` and judged as walked.
 
 ## Capabilities and Constraints
 
@@ -93,9 +94,8 @@ The persona cards (`{{paths.personasFile}}`) are a lens, not evidence.
 
 - **Three words the visitor must come away believing:** {{brand.threeWords}}
 - **What the owner has fixed about the look:** {{brand.lookFixed}}
-- **The craft bar — the owner's words.** The sites themselves are the profile's
-  `craftBar.sites` (the one list of them); here, why the owner holds each up:
-{{brand.craftBarQuotes}}
+- **The craft bar:** the sites in „The craft bar", below, each with why the owner holds
+  it up.
 
 ### Perception checks
 
@@ -166,8 +166,8 @@ The rules bind truth, never style.
   paragraphs, and a section needs no picture to be seen. Every kind of picture is open,
   in any style.
 - **The forms** a picture of the product may take: a designed piece, or a generated
-  picture of the product's output{{pictures.captureForm}}. What the owner fixes about
-  showing the product: {{pictures.ownerFixed}}
+  picture of the product's output{{captureForm}}. What the owner fixes about
+  showing the product: {{picturesOwnerFixed}}
 - **The standalone test:** a piece of the product makes sense on its own — cropped from
   the page with the section's heading and lead covered, a stranger can still say in one
   sentence what it shows and why it helps.
@@ -196,3 +196,21 @@ The rules bind truth, never style.
 - **Who reads the site, and on what:** {{access.who}}
 - **The accessibility floor:** the body text at a generous floor, small text at 4.5 : 1
   on its ground, and every surface working at the phone width.
+
+## The craft bar
+
+The sites whose craft this one is held to, one per bullet, each with the owner's reason.
+The one list of them: `design-harness craft-bar` captures these and no others.
+
+{{craftBar}}
+
+## Design-run instructions
+
+Rules every design run on this site follows, beyond the plugin's procedure: a rule that
+binds the whole run as a bullet here, a rule that binds one step under a `###` heading
+naming the step (`### 3 — Diagnose`).
+
+- The site's mechanics — how it is installed, served, built and checked, how the
+  product's mark is drawn, where its pictures and their records live, its scratch pages
+  and its writers — are `{{paths.instructions}}`'s: every run reads it before it builds
+  or mocks anything.

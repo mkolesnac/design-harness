@@ -26,7 +26,7 @@
  * plugin's own dependencies. The maths is `lightestPixelLib.mjs`, tested by
  * `lightest-pixel.test.mjs`.
  *
- * Exit codes: 0 printed · 1 bad arguments or an invalid profile · 2 the picture could not be read.
+ * Exit codes: 0 printed · 1 bad arguments or an invalid settings file · 2 the picture could not be read.
  */
 import { canvasHex, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { loadSharp } from '../../lib/deps.mjs';

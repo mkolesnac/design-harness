@@ -2,21 +2,22 @@
 
 Read at step 0 by every design procedure: the plugin's site skills
 (`/design-harness:site-look`, `/design-harness:site-improve`) for a surface of kind
-`marketing-site`, following `docs/site/`, and a project's own design command for a
-surface of kind `product-ui`, which reads this file through
-`design-harness docs path engine/steps`. This file holds the steps every run takes,
-in order. The procedure that runs the surface adds to them or replaces them under the
-same step numbers and section names; where it is silent, the step here applies as
-written. „The procedure" below means the one running. **A surface's particulars live
-in its procedure and the profile** — which account captures, which inventory is
-written, which reader reads the copy, which stops the owner is asked, which build path
-it takes — so no surface's runs read another's.
+`site`, following `docs/site/`, and the product-UI procedure for a surface of kind
+`ui`. This file holds the steps every run takes, in order. The procedure that runs the
+surface adds to them or replaces them under the same step numbers and section names;
+where it is silent, the step here applies as written. „The procedure" below means the
+one running. **A surface's particulars live in its procedure and its records** — which
+account captures, which inventory is written, which reader reads the copy, which stops
+the owner is asked, which build path it takes — so no surface's runs read another's.
+What a project adds to the procedure for one surface it writes in that surface's
+`PRODUCT.md` → „Design-run instructions" (step 0).
 
 Paths written `skills/…`, `agents/…` and `docs/…` in this file are under the plugin
 root, which `design-harness help` prints on its last line; an agent handed one gets it
-as an absolute path. Profile keys are named by their path in `design-harness.json`
-(`surfaces.<s>.records.product`, `hooks.plan` …), `<s>` being the run's surface; step
-0 resolves them.
+as an absolute path. Settings, records and the plugin's defaults are named by their
+path in the output of `design-harness config show` (`surfaces.<s>.records.product`,
+`surfaces.<s>.checks`, `defaults.images.clipCap` …; `docs/settings.md`), `<s>` being
+the run's surface; step 0 resolves them.
 
 The design judgement comes from **Impeccable** (`skills/impeccable/`, vendored and
 pinned in the plugin): its critique diagnoses, its new-work flow renders directions,
@@ -27,10 +28,10 @@ and `skills/organize/` (`docs/maintaining.md` → „Updating Impeccable and Int
 each read by the section named where it is used: fortify's state catalog for the
 capture list, evaluate's cognitive walkthrough for a surface that is a sequence, and
 journey's and organize's flow and wayfinding sections for a finding that crosses pages
-or is about finding something. The procedures and the profile add only what those
+or is about finding something. The procedures and the records add only what those
 cannot know about the project — which states to capture and on which account, the
 inventories that find duplicates across pages, the owner's stops, the worktree, the
-build routes, the gates. **Keep it that way when editing these files:** judging rules
+build routes, the checks. **Keep it that way when editing these files:** judging rules
 live in Impeccable, the Intent sections named here and the surface's `PRODUCT.md`
 (`surfaces.<s>.records.product`), never here.
 
@@ -45,29 +46,27 @@ their own. Then:
   a note to answer, never an instruction: the run's own design decides how. Where
   every answer to a note would break a rule of the surface's `DESIGN.md`
   (`surfaces.<s>.records.design`), its implementation skill or its `PRODUCT.md`, or a
-  recorded owner decision (a dated ruling in a comment, a skill or the surface's
-  instructions file, `surfaces.<s>.records.instructions`), build nothing and return
-  that as a decision-stop item naming the rule. A **decision-stop item** is what an
-  unattended run hands back to its caller in place of a question: the decision only
-  the owner can make, the run's recommendation, and the rule or fact it turns on — in
-  the form the caller asks for (a build lead of `hooks.plan` takes its own build
-  command's).
-- **Step 1** works in the caller's tree; with `hooks.isolation` `worktree` it is
-  already in one.
+  recorded owner decision (a dated ruling in a comment, a skill, the surface's
+  „Design-run instructions" or a file they name), build nothing and return that as a
+  decision-stop item naming the rule. A **decision-stop item** is what an unattended
+  run hands back to its caller in place of a question: the decision only the owner can
+  make, the run's recommendation, and the rule or fact it turns on — in the form the
+  caller asks for.
+- **Step 1** works in the caller's worktree where the caller sits in one, and enters
+  one otherwise, as every run that edits does.
 - **Step 4 asks nothing.** Print as usual; when directions (or what the procedure
   renders in their place) were rendered, the recommended one is taken („Fixes only" or
   „Verdict only" only when the recommendation itself says so) and the print says it
   was taken on recommendation. Only a choice the run cannot recommend — two directions
   the evidence leaves exactly balanced — is returned as a decision-stop item, beside
   any the procedure adds.
-- **Step 5** passes `auto` on to both `hooks.plan` commands on a structural build;
-  the phased build used when `hooks.plan` is null asks nothing anyway.
+- **Step 5** asks nothing anyway: a structural build's phases are built in the run.
 - **Step 7 reports to the caller**, not the owner: the verdict, what was built, the
-  commits, and the full paths of one or two after-captures of the changed state at
-  `surfaces.<s>.viewports.judging`. „Good as it is" is reported the same way, without
-  the offer to remove the worktree.
-- **Step 8 does not apply**: the run held no correction from the owner. What the
-  caller's landing (`hooks.landing`) runs is the caller's.
+  branch and its commits, and the full paths of one or two after-captures of the
+  changed state at `surfaces.<s>.viewports.judging`. „Good as it is" is reported the
+  same way, without the offer to remove the worktree. A question the procedure asks at
+  the end of a run (the site's settle question) is returned as a decision-stop item.
+- **Step 8 does not apply**: the run held no correction from the owner.
 
 ## How Impeccable is driven here
 
@@ -134,8 +133,8 @@ agent prompt carries this rule verbatim:
   is still running: the end of your turn is your return, and in an unattended session
   (`claude -p`) a command left running is stopped when the session ends.
 
-With `hooks.isolation` `worktree`, every agent prompt also carries these two rules
-verbatim:
+Once the run sits in a worktree (step 1), every agent prompt also carries these two
+rules verbatim:
 
 - **In a worktree, write every shell command plainly — literal arguments, one command
   per call.** A value computed at run time (`$(…)`, a loop variable) or a compound
@@ -143,7 +142,7 @@ verbatim:
 - **In a worktree, create and change files only with Write and Edit — never through
   the shell.**
 
-With `hooks.isolation` `none` the prompts leave them out.
+A reading-only run that never entered one leaves them out.
 
 The agents every run has — the procedure adds its own rows and extends these:
 
@@ -154,8 +153,8 @@ The agents every run has — the procedure adds its own rows and extends these:
 | Capture | 2, 3, 6 | step 1 is done (the surface's own states); again with the inventory's states; again after the build | capture paths, one line each |
 | Design review (Assessment A) | 3, 6 | captures and inventories are back | the critique; in step 6, each criterion and the before/after verdict |
 | Directions | 3 | the diagnosis says „rework" | mock files, captures, one comparison sheet |
-| Plan agent (structural only) | 5 | step 4 is printed (and the direction picked, when one is asked) | the plan's path and summary (with `hooks.plan` null: the phased spec's) |
-| Implementer, or build lead | 5 | step 4 is printed, or on a structural build the plan agent is back | files changed, gate results |
+| Plan agent (structural only) | 5 | step 4 is printed (and the direction picked, when one is asked) | the phased spec's path and summary |
+| Implementer | 5 | step 4 is printed, or on a structural build the plan agent (then the previous phase's implementer) is back | files changed, check results |
 
 **What runs together.** After step 1, the inventory, detector and first capture agents
 start at once, in one message. The capture agent is resumed with the states the
@@ -173,19 +172,30 @@ four per response.
 
 The procedure reads the argument and sets the scope. Then:
 
-- **Resolve the profile once.** From the project root run
+- **The settings file is current.** The plugin writes `design-harness.json` itself.
+  Where it is missing, is version 1, or records a path that is gone (`design-harness
+  config check` fails), run `design-harness setup --dry-run --json`, ask the owner one
+  `AskUserQuestion` per surface it detected (its values, to confirm, or to correct
+  through „Other" as `key=value` pairs), then `design-harness setup --yes` with the
+  corrections as `--set <s>.<key>=<value>`. Under `auto`, `design-harness setup --yes`
+  takes the detection as it is; a value it cannot detect stops the run here, naming the
+  key (`docs/settings.md` → „How setup detects").
+- **Resolve the settings once.** From the project root run
   `design-harness config show --surface <s> --port auto` (`<s>`: the surface the scope
-  names; `--port auto` picks the free port `{port}` stands for in
-  `surfaces.<s>.devServer` and the gates). Every step below names profile keys and
-  takes their values from this output — record paths absolute, `{port}` and `{tree}`
-  filled, presets merged; nothing re-reads `design-harness.json`. Where step 1 then
-  enters a worktree, the same command is run once more inside it, since the record
-  paths, `{tree}` and the dev server's URL are that tree's; its output replaces this
-  one. A profile that does not resolve (the command exits non-zero, naming the key)
-  stops the run here with that message.
-- **The surface's own rules.** When `surfaces.<s>.records.siteRules` is set, read it
-  now: each of its `## <step>` headings (`## 3 — Diagnose` …) is part of that step of
-  this file and is read with it, by whoever reads the step. Null adds nothing.
+  names; `--port auto` picks the free port `{port}` stands for in `surfaces.<s>.start`,
+  `surfaces.<s>.url` and `surfaces.<s>.checks`). Every step below names settings,
+  records and defaults and takes their values from this output — record paths
+  absolute, `{port}` and `{tree}` filled, presets and defaults merged; nothing re-reads
+  `design-harness.json`. Where step 1 then enters a worktree, the same command is run
+  once more inside it, since the record paths, `{tree}` and the dev server's URL are
+  that tree's; its output replaces this one. Settings that do not resolve (the command
+  exits non-zero, naming the key) stop the run here with that message.
+- **The surface's own rules.** Read `PRODUCT.md` → „Design-run instructions"
+  (`surfaces.<s>.records.product`) now and hold it through the run: a bullet outside a
+  step's heading binds the whole run; a rule under a `###` heading naming a step
+  (`### 3 — Diagnose` …) is part of that step of this file and is read with it, by
+  whoever reads the step; a file of the project the section names is read where it says.
+  A section that is absent adds nothing.
 - **The route is the entry point, not the boundary.** Merging this page with another,
   removing one, moving a block to another page, renaming a navigation entry are
   legitimate outputs; step 4 keeps them in their own tier, each built only when the
@@ -212,28 +222,30 @@ The procedure reads the argument and sets the scope. Then:
 
 ## 1 — Worktree and context
 
-- **Isolation, by `hooks.isolation`.** With `worktree`: **enter a worktree now**
-  (`EnterWorktree`, named for the surface, e.g. `improve-homepage`) unless this session
-  already sits in one, and run step 0's `config show` once more inside it. Every
-  capture, every change made to reach a state and its revert, the build and the user's
-  review then happen in one tree (on the account this session alone uses, where the
-  surface signs in). If the run ends on „Verdict only", offer to remove the tree
-  (`ExitWorktree`). With `none`: the run works in the tree it was started in, on the
-  branch checked out there, and has no tree to offer to remove.
-- **The surface's dev server**, from `surfaces.<s>.devServer`. Its URL is the resolved
-  `devServer.url` line of `config show` (what `devServer.urlCommand` prints, where one
-  is set, else `devServer.url` with `{port}` and `{tree}` filled). Where a server for
-  this tree already answers at that URL (a project whose worktree provisioning starts
-  one sets `devServer.urlCommand` to print its URL), use it; otherwise start `devServer.start` in the background (Bash
-  `run_in_background`) from the project root, with `devServer.env` set, and wait until
-  the URL answers. A new worktree holds none of the files git ignores, so the surface's
+- **Isolation.** A run that may edit **enters a worktree now** (`EnterWorktree`, named
+  for the surface and the scope, e.g. `improve-homepage`) unless this session already
+  sits in one, and runs step 0's `config show` once more inside it. Every capture,
+  every change made to reach a state and its revert, the build and the user's review
+  then happen in one tree, on its own branch (on the account this session alone uses,
+  where the surface signs in). If the run ends on „Verdict only", offer to remove the
+  tree (`ExitWorktree`). A reading-only run — one that by its arguments builds nothing
+  — enters none.
+- **The surface's dev server.** Its URL is the resolved `surfaces.<s>.url` line of
+  `config show` (what `surfaces.<s>.urlCommand` prints, where one is set, else
+  `surfaces.<s>.url` with `{port}` and `{tree}` filled). Where a server for this tree
+  already answers at that URL (a project whose worktrees get their own server sets
+  `urlCommand` to print its URL), use it; otherwise start `surfaces.<s>.start` in the
+  background (Bash `run_in_background`) from the project root, and wait until the URL
+  answers. A new worktree holds none of the files git ignores, so the surface's
   installed dependencies are not in it: where they are missing, install them in this
-  tree first, as the surface's instructions file (`surfaces.<s>.records.instructions`)
-  says they are installed. The wait is at most 90 seconds: a server that has not
-  answered by then stops the run here, with the last lines of its output. A URL
-  `config show` printed as null (its `urlCommand` failed; the warning says why) stops
-  the run here with that reason. Every step below that names „the dev server" means
-  this URL.
+  tree first — as „Design-run instructions" say they are installed, else with the
+  package manager `surfaces.<s>.start` runs (`npm ci`, `pnpm install
+  --frozen-lockfile` … in the folder of its lockfile). The wait is at most 90 seconds:
+  a server that has not answered by then stops the run here, with the last lines of its
+  output. A URL `config show` printed as null (its `urlCommand` failed; the warning says
+  why) stops the run here with that reason. A surface whose `start` is null has no
+  server of its own: the run takes the URL it is given. Every step below that names
+  „the dev server" means this URL.
 - Run Impeccable's context command (above) and note its directives.
 
 ## 2 — Capture
@@ -253,30 +265,28 @@ that session. Where a worktree's isolation guard refuses `playwright-cli eval`, 
 `run-code "async page => …"` runs and replaces it. A script too long to quote goes in
 a scratchpad file, written and run (`run-code --filename=<file>`) in one message — the
 two calls run in order. The capture tools are the dispatcher's, each printing its
-usage when run with `--help`; never a hand-written loop or login. **Every
+usage when run with `--help`; never a hand-written loop or sign-in. **Every
 `design-harness` tool whose usage names `--surface` is called with `--surface <s>`**
 — here and wherever a procedure names one, whether or not its command is written out
-with the flag — so its defaults (the viewports, the login provider, the framework's dev strip, the
-walks module, the records it reads) are the run's surface's; without it a tool takes
-the profile's first surface:
+with the flag — so its defaults (the viewports, the framework's dev strip, the records
+it reads) are the run's surface's; without it a tool takes the settings' first `site`
+surface, else the first surface:
 
 - a served mock or a set of the surface's pages: `design-harness mock-shots --surface
   <s>`;
-- on a surface with `surfaces.<s>.login`, its signed-in routes:
-  `design-harness app-shots --surface <s> --account <account>`, signed in through that
-  login provider (a field is filled by its label or placeholder, and a `measure` step prints
-  an element's box in that state; a `shot` step writes a screenshot at that moment of
-  a flow and a `report` step prints the focused field, the open dialogs' text and
-  values, toasts and lit rows then, so one states file covers a flow's several
-  moments; `--session <name> --keep-open` leaves the session open, signed in with the
-  workspace picked, for a flow that has to be probed step by step). A surface with
-  `login` null has no signed-in routes and no account flags: its pages are captured as
-  served pages;
+- a route state by state: `design-harness app-shots --surface <s>` (a field is filled
+  by its label or placeholder, and a `measure` step prints an element's box in that
+  state; a `shot` step writes a screenshot at that moment of a flow and a `report` step
+  prints the focused field, the open dialogs' text and values, toasts and lit rows
+  then, so one states file covers a flow's several moments; `--session <name>
+  --keep-open` leaves the session open for a flow that has to be probed step by step).
+  The signed-in screens of a `ui` surface are captured with its saved sign-in
+  (`design-harness login <s>`, `surfaces.<s>.signIn`); a surface that signs no one in
+  — a marketing site — is captured as served pages;
 - an element's box, gap or computed style, and whether a page scrolls sideways at any
-  width (`--overflow --sweep 320-1920:8`): `design-harness measure --surface <s>` (`--account`/`--workspace`
-  for a signed-in route of a surface with `login`; a folder of mocks passed as its first
-  argument, as to `mock-shots`; `--lines` for where each line of a heading's text
-  sits), never a hand-written `run-code` script;
+  width (`--overflow --sweep 320-1920:8`): `design-harness measure --surface <s>` (a
+  folder of mocks passed as its first argument, as to `mock-shots`; `--lines` for where
+  each line of a heading's text sits), never a hand-written `run-code` script;
 - a region of a capture (one section, the page from the hero down to a given section):
   `design-harness crop` from the box `measure` gives, never a hand-written sharp
   script.
@@ -288,8 +298,9 @@ The rules:
   for anything that does not fill its container. The phone viewport of `default` (a
   phone-wide one; where `default` holds none, say so) for any surface used on a phone.
   The `owner` viewports — the widths the
-  owner reviews on — for a stage that grows with the window. A list the profile leaves
-  empty is skipped, and the capture list says so.
+  owner reviews on — for a stage that grows with the window. An empty list (`owner` is
+  empty by default, `docs/settings.md` → „The plugin's defaults") is skipped, and the
+  capture list says so.
 - **The everyday state first** — what a user sees on most days, with no rare task or
   alert showing. A note about how a surface looks or feels is judged on that state; a
   state seen a few times a year is not what makes it heavy.
@@ -323,7 +334,7 @@ batch. **What step 2b inventories is the procedure's.**
 
 ## 2c — Inventory the embedded surfaces, then scope them
 
-Product-UI surfaces; a marketing-site surface skips them.
+Surfaces of kind `ui`; a `site` surface skips them.
 
 - **Inline disclosures are page content and are always opened.**
 - **Every overlay the page can open is judged.** List every Modal, Drawer, Popover,
@@ -349,7 +360,7 @@ Product-UI surfaces; a marketing-site surface skips them.
 
 ## 2d — Inventory the siblings
 
-Product-UI surfaces. A marketing-site surface runs it only where its procedure says so
+Surfaces of kind `ui`. A `site` surface runs it only where its procedure says so
 (`docs/site/core.md` → „2b — The site inventory": on a run on one page, the siblings are
 the pages built on the same layout).
 
@@ -430,10 +441,10 @@ the captures and the inventories are back.**
   `surfaces.<s>.viewports.default` — its screenshots are of the overlay only, never
   plain captures of states step 2 already holds — run with
   `design-harness detect-overlay --surface <s> --base <dev server URL> --pages <paths>
-  --out <dir>` (its viewports default to `surfaces.<s>.viewports.default`), plus
-  `--account <account> [--workspace <id>]` on a signed-in route of a surface with `surfaces.<s>.login` (no
-  account flags on a surface without one), never a hand-written injection script; it
-  ends with `design-harness impeccable live-server stop --keep-inject` itself.
+  --out <dir>` (its viewports default to `surfaces.<s>.viewports.default`; a signed-in
+  route of a `ui` surface is overlaid with its saved sign-in, as step 2 captures it),
+  never a hand-written injection script; it ends with `design-harness impeccable
+  live-server stop --keep-inject` itself.
 
 When they return (and whatever the procedure runs before the synthesis is done),
 synthesize as the critique reference says (agreements, what only the detector caught,
@@ -477,8 +488,7 @@ reported open — never reported as kept on the run's own reading of a rule.
   and „fixes only" is always one of the options where step 4 asks. **How a rework is
   rendered is the procedure's** (step 3 → „Rework" there).
 - **Structural** — at least one structural proposal is worth offering. Its build goes
-  through step 5's structural route (`hooks.plan`, or the phased build when it is
-  null).
+  through step 5's structural route, built in the run phase by phase.
 
 ## 4 — Print the recommendation; ask only for the direction
 
@@ -497,8 +507,8 @@ waits on:
 - the siblings a frame change is carried to, and every frame element this surface
   will stop sharing with its siblings (a band, a header slot, a column-header look),
   each as a cost the owner reads before choosing;
-- **every new line of copy verbatim**, in the surface's language (`language`)
-  (heading, lead, label, empty state), after the checks the procedure runs on them;
+- **every new line of copy verbatim**, in the surface's language
+  (`surfaces.<s>.language`) (heading, lead, label, empty state), after the checks the procedure runs on them;
 - the assumptions the agents made in place of Impeccable's own questions, one line
   each — an inferred purpose of the surface first, so the owner can correct it before
   choosing a direction.
@@ -515,8 +525,7 @@ is".
 
 - **Nothing is worth changing** → say so: **"good as it is" is a first-class
   verdict** — never manufacture findings, never overcorrect a surface that works.
-  Offer in one line to remove the worktree (with `hooks.isolation` `worktree`), and
-  stop.
+  Offer in one line to remove the worktree (where the run entered one), and stop.
 - **No rework was rendered, or it rendered one direction** → no question; go straight
   to step 5 with the recommendation (a single rendered direction is the recommendation,
   printed with its mock).
@@ -533,9 +542,9 @@ under its step 4.
 
 **What the run decides itself — its recommendation is the answer:**
 
-- **Copy.** The run writes every new line of copy, in `language`; for design runs
-  this replaces any rule of the surface's instructions that copy is never invented
-  without asking — the user changes a line afterwards by asking.
+- **Copy.** The run writes every new line of copy, in `surfaces.<s>.language`; for
+  design runs this replaces any rule of the project's own files that copy is never
+  invented without asking — the user changes a line afterwards by asking.
 - **Structure.** A structural proposal is built when the run recommends it; the
   questions its plan would need are answered by the recommendation and printed as
   assumptions.
@@ -545,16 +554,16 @@ under its step 4.
   report offers its motion in one sentence plus what the visitor learns from it that
   the still does not tell; a clip is paid for, so it is made only when the owner says
   so — a generated picture's with `design-harness image animate --brief`
-  (`images.clipCap` clips per brief at most; a miss at the cap goes back to the
-  owner). **Motion built in code** — a CSS or SVG animation in the page, a dot
+  (`defaults.images.clipCap` clips per brief at most; a miss at the cap goes back to
+  the owner). **Motion built in code** — a CSS or SVG animation in the page, a dot
   travelling a loop — is not a clip: it is part of the design, built in the mock and
   the page, shown to the owner by a link to the mock page and judged from a filmstrip
   (`design-harness mock-shots --surface <s> … --element <selector> --frames 8`); under
   reduced motion it stands as its final frame.
 
-Nothing lands until the owner lands it — through `hooks.landing` where it is set;
-where it is null, the owner merges the run's branch as the project does — so every one
-of these is the user's to undo after seeing the result.
+Nothing lands until the owner merges the run's branch, with the project's own workflow
+(the run never merges, step 7) — so every one of these is the user's to undo after
+seeing the result.
 
 **The direction choice is asked only after the user can see it.** The message before
 the call links every capture and mock as a markdown link whose target is the full
@@ -602,8 +611,8 @@ without seeing any screenshot:
   or a picked candidate is a judgement of that composition, not a ban on its parts,
   which may work in another. It is recorded in this spec and binds this run only; an
   unpicked direction is not a rejection. It is never written into `PRODUCT.md`,
-  `DESIGN.md`, a README, a component's header comment, an instructions file
-  (`CLAUDE.md`) or a skill as a standing rule („never X", „owner rejected Y",
+  `DESIGN.md`, a README, a component's header comment, a project's `CLAUDE.md`, its
+  „Design-run instructions" or a skill as a standing rule („never X", „owner rejected Y",
   „forbidden"). A standing rule is added only when the owner explicitly asks for one,
   in their words, credited to them. A deviation that restyles a control other pages
   also draw is never page-local (one look per control): the spec makes it surface-wide,
@@ -629,8 +638,8 @@ without seeing any screenshot:
 
 **Then route:**
 
-- **Fixes or a rework, nothing structural ticked** → spawn one implementation agent
-  (Agent tool, background, `general-purpose`). When the spec spans more than one frame
+- **Fixes or a rework, nothing structural ticked** (Route A) → spawn one
+  implementation agent (Agent tool, background, `general-purpose`). When the spec spans more than one frame
   (a scope-file run, or a look change carried to the siblings), split it into
   consecutive builders instead, each with this same prompt plus the previous builder's
   notes and `git diff --stat`: the first takes the tokens and the look; never two at
@@ -644,61 +653,55 @@ without seeing any screenshot:
   - read the Impeccable references the spec names and
     `skills/impeccable/reference/craft-floor.md`, and the surface's implementation
     skill in full, as the procedure names it — never the `frontend-design` skill;
-  - with `hooks.isolation` `worktree`, the two worktree rules of „Who does what";
+  - in a worktree, the two worktree rules of „Who does what";
   - captures and measurements go through the dispatcher's tools, each that takes it
     with `--surface <s>` (step 2) (`design-harness mock-shots --surface <s>` with
     `--css` to hide or override elements, `design-harness measure --surface <s>
     --overflow`, `design-harness site-walks --surface <s>` for open menus and other
-    interactive parts — on a surface with `surfaces.<s>.walks`; without one they are
-    captured at rest and named unwalked — `design-harness crop`), never a `run-code`
-    script;
+    interactive parts — a part it does not walk is captured at rest and named
+    unwalked — `design-harness crop`), never a `run-code` script;
   - run `design-harness impeccable detect --json` over the changed markup and fix what
     is real;
   - commit the build on the run's branch (one sentence in the project's style; nothing
-    reaches the integration branch before landing), then run the surface's gates —
-    each command of `surfaces.<s>.build.gates`, in order, once, immediately before
-    reporting, scoped to what the diff touched where a gate takes a scope (a gate may
+    reaches the integration branch: the owner merges), then run the surface's checks —
+    each command of `surfaces.<s>.checks`, in order, once, immediately before
+    reporting, scoped to what the diff touched where a check takes a scope (a check may
     need the committed tree). One test run at a time — never two live, never
     kill-and-restart. Fix every failure — each fix committed on the run's branch and
-    its gate run again, so the gates reported are the committed tree's — unless the
-    agent's context is past ~250k tokens: then it reports the failing gate's output
+    its check run again, so the checks reported are the committed tree's — unless the
+    agent's context is past ~250k tokens: then it reports the failing check's output
     instead, and the orchestrator hands it to a fresh agent with that output and
-    `git diff --stat`. Report files
-    changed, gates with results, and anything it could not build as specified, with
-    why.
-- **Any structural proposal ticked** → one plan for everything, so there is one build:
-  write the design as a brief in Impeccable `shape`'s Phase 3 format
-  (`skills/impeccable/reference/shape.md` → „Phase 3: Write the brief": job and
+    `git diff --stat`. With `surfaces.<s>.checks` empty nothing is checked, and the
+    report says so. Report files changed, checks with results, and anything it could
+    not build as specified, with why.
+  After each builder reports, the orchestrator reads its check results before the next
+  builder starts; a builder that reports a check failing hands that output to the next
+  one (or a fresh agent) before any new slice is built.
+- **Any structural proposal ticked** (Route B) → one plan for everything, so there is
+  one build, made in this run: write the design as a brief in Impeccable `shape`'s
+  Phase 3 format (`skills/impeccable/reference/shape.md` → „Phase 3: Write the brief": job and
   audience, outcome and proof, the selected direction, scope and boundaries, states,
   interaction and layout, constraints) to the scratchpad as
-  `improve-brief-<surface>.md`, with the spec above appended. Then spawn two background
-  agents in turn (Agent tool, `general-purpose`), both in this tree — planning reads a
-  great deal of code, so it never runs in this session, and never in the agent that
-  then coordinates the build, whose every turn would re-read that exploration:
-  - **With `hooks.plan` set** (`[<plan command>, <build command>]`): a **plan agent**
-    that runs the plan command with that file as its design input and returns the
-    plan's path and summary, then a fresh **build lead** that runs the build command on
-    that path. Their prompts say: the plan's questions were answered by step 4's
-    recommendation and the direction picked (pass both verbatim), the plan asks nothing
-    else, a „build it now?" question of the plan command is skipped, a design step of
-    the build command finds the design input filled and skips, and a decision only the
-    owner can make comes back as a decision-stop item, which this session answers by
-    `SendMessage` with its own recommendation — or, for a fact or legal claim only the
-    owner holds, with „leave it out", listing the question in the report. The build
-    lead returns the run's result.
-  - **With `hooks.plan` null:** a **plan agent** that reads the code the brief touches
-    and writes a phased spec beside it in the scratchpad
-    (`improve-phases-<surface>.md`): consecutive phases, each sized as a slice above
-    (about four sections of one page, or four pages of one kind), each naming its
-    files, the brief's and spec's items it builds and its acceptance criteria, the
-    tokens and the look first; it answers every question from step 4's recommendation
-    and the direction picked (both passed verbatim) and returns the phased spec's path
-    and summary. Then the build goes phase by phase, **one implementer per phase**, in
-    turn, never two at once: each is spawned fresh with the prompt of the route above,
-    its phase as the spec, the previous implementer's notes and `git diff --stat`, and
-    commits its phase before the next starts. A decision only the owner can make is
-    left out and listed, as above (under `auto`, returned as a decision-stop item).
-    This session reads the implementers' reports; the last one's is the run's result.
+  `improve-brief-<surface>.md`, with the spec above appended. Then spawn background
+  agents in turn (Agent tool, `general-purpose`), all in this tree — planning reads a
+  great deal of code, so it never runs in this session, and never in an agent that
+  then builds, whose every turn would re-read that exploration:
+  - a **plan agent** that reads the code the brief touches and writes a phased spec
+    beside it in the scratchpad (`improve-phases-<surface>.md`): consecutive phases,
+    each sized as a slice above (about four sections of one page, or four pages of one
+    kind), each naming its files, the brief's and spec's items it builds and its
+    acceptance criteria, the tokens and the look first; it answers every question from
+    step 4's recommendation and the direction picked (both passed verbatim) and returns
+    the phased spec's path and summary;
+  - then the build, phase by phase, **one implementer per phase**, in turn, never two
+    at once — builders share the stylesheet, the layout and the frame: each is spawned
+    fresh with the prompt of Route A, its phase as the spec, the previous implementer's
+    notes and `git diff --stat`; it commits its phase and runs the surface's checks
+    (`surfaces.<s>.checks`) before it reports, and the next phase starts only once
+    they pass (or their failing output is handed on, as in Route A). A decision only
+    the owner can make is left out and listed, as above (under `auto`, returned as a
+    decision-stop item). This session reads the implementers' reports; the last one's
+    is the run's result.
 
 While an agent runs, do nothing that collides with its edits — it shares this tree,
 its ports and its claims.
@@ -750,66 +753,61 @@ When the build reports:
    2's whole state list and every viewport in it — a delta made for one width changes
    the others. **Two fix rounds at most**; a residual miss is reported, not looped on.
 
-For a structural build the build lead ran its build command's own gates (with
-`hooks.plan` set), or each phase's implementer ran the surface's gates (with it null);
-still run 1–4 on the surfaces the build touched.
+For a structural build each phase's implementer ran the surface's checks; still run
+1–4 on the surfaces the build touched.
 
 ## 7 — Report
 
-- **Exactly one link first, labelled as the result** — the dev server's URL (step 1:
-  the resolved `surfaces.<s>.devServer.url` of this tree) serving the state that would
-  go live („The redesigned page: …"). Any other URL below it, each with one line on
-  when to open it.
+- **Exactly one link first, labelled as the result** — the preview: the dev server's
+  URL (step 1: the resolved `surfaces.<s>.url` of this tree) serving the state that
+  would go live („The redesigned page: …"). Any other URL below it, each with one line
+  on when to open it.
 - **The score before → after** on one line („24/40 Acceptable → 33/40 Good"), the
   after taken from the last Assessment A run, then each heuristic whose score moved,
   with both scores. When the two runs scored different heuristic sets (a heuristic
   marked n/a on one side only), print each total over its own maximum and say they are
   not like-for-like.
-- What changed (files), each acceptance criterion, the gate results, residual misses
+- What changed (files), each acceptance criterion, the check results, residual misses
   with a recommendation, every finding open — a before P1 or P2 still standing (step 6
   → 2), and one narrowed, left or out of scope at step 4 with its rule — in one list,
   siblings that now look different and are left for later, the "not judged" list, and
   any decision collected during the build.
-- What the procedure adds to the report.
-- Nothing has landed: the build is committed only on the run's branch; the user looks
-  at the running result, asks for changes here, or says the word and it is landed —
-  by `hooks.landing` where it is set; where it is null, the report names the branch
-  and the owner merges it as the project does.
+- What the procedure adds to the report, and every staleness the run noticed in a
+  record it only reads (the product facts, the voice digest), with the command the
+  owner starts to refresh it.
+- **The branch and the preview link.** A run that built has committed its work on its
+  worktree's branch; the report ends with the branch's name and the preview link above.
+  The run never merges: the user looks at the running result, asks for changes here,
+  and merges the branch with the project's own workflow when it is done. A question the
+  procedure asks at the end of a run (the site's settle question) is asked after the
+  report, never under `auto`.
 
-## 8 — Learnings wait for `/land`
+## 8 — Learnings, when the owner is done
 
-`/land` here is the landing: `hooks.landing` where it is set, else the moment the
-owner says the work is done. The learnings command is `hooks.learnings`.
-
-**With `hooks.learnings` set:** never run it for learnings at the end of a build or a
-fix round — the user tweaks the design after it is built. The landing runs it once:
-the `hooks.landing` command where that is set — a landing command runs
-`hooks.learnings` before it asks the settle question (`docs/profile.md` → „Hook
-commands") — else this run, when the owner says the work is done. If
-the run ends on „Verdict only" after the user rejected or corrected a finding or a
-direction, run it (Skill tool) before ending; it only proposes. If the user abandons
-the work, offer it in one line.
-
-**With `hooks.learnings` null:** the run proposes the learnings itself, at the same
-moments — when the owner says the work is done (before the landing), when the run ends
-on „Verdict only" after a rejection or correction, and in one line when the user
-abandons the work — never at the end of a build or a fix round. Each learning is
-proposed with its destination, and only what the owner approves is written. They are
-asked with `AskUserQuestion`, one question per learning, four to a call: „Write it"
-(its destination in the description) and „Leave it", the run's recommendation first
-and marked „(Recommended)" — asked when the owner says the work is done, before the
-settle question where the procedure asks one, or before the run ends on „Verdict
-only":
+The run files its lessons itself, never at the end of a build or a fix round — the
+user tweaks the design after it is built. It proposes them when the owner says the
+work is done, when the run ends on „Verdict only" after the user rejected or corrected
+a finding or a direction, and in one line when the user abandons the work. Each
+learning is proposed with its destination, and only what the owner approves is
+written, committed on the run's branch. They are asked with `AskUserQuestion`, one
+question per learning, four to a call: „Write it" (its destination in the description)
+and „Leave it", the run's recommendation first and marked „(Recommended)" — before the
+question the procedure asks at the end of a run, where it asks one, or before the run
+ends on „Verdict only":
 
 - an owner's reaction to a picture or a composition (a direction rejected or picked, a
-  change asked for) → nowhere: it stays in the run's spec and binds that run only, never
-  a sentence in a record (step 5 → „The owner's reactions stay in the run"); the
-  pictures a surface's procedure files in its calibration gallery are filed at that
-  procedure's own steps, not here (the marketing site: `docs/site/core.md` → „What the
-  site adds to the shared steps" → 5 → „The owner's reactions");
+  change asked for) → the surface's calibration gallery (`surfaces.<s>.records.calibration`),
+  as pictures under the verdict folder that names the reaction, never a sentence in a
+  record: the reaction stays in the run's spec and binds that run only (step 5 → „The
+  owner's reactions stay in the run"). The pictures are filed at the procedure's own
+  steps where it names them (the marketing site: `docs/site/core.md` → „What the site
+  adds to the shared steps" → 5 → „The owner's reactions");
 - a criterion a judgement should apply → the surface's `PRODUCT.md`, only in the
   owner's words, credited to them;
 - a token (a value of the look) → the surface's `DESIGN.md`;
+- a procedural rule that holds for this project only (how its runs must go, a file of
+  its own a run must read) → the surface's `PRODUCT.md` → „Design-run instructions",
+  under the heading of the step it binds;
 - a gap in this procedure → named in the report as a proposed change to the plugin
   (`design-harness`), never patched into the project;
 - a description of today's composition → nowhere: the build already rewrote what the
@@ -825,8 +823,7 @@ only":
   served page's full URL. A directory is not a link to its files.
 - **The user is asked only which direction to take**, and only when step 4 rendered
   more than one (step 4 → „Then exactly one of three things"), beside the stops the
-  procedure names and the learnings step 8 proposes
-  with `hooks.learnings` null. Everything else is printed with
+  procedure names and the learnings step 8 proposes. Everything else is printed with
   the run's recommendation and built; the user's corrections come afterwards, in the
   conversation. The blocked-finding call (step 4) is asked once where step 3 found
   one. A second `AskUserQuestion` is allowed only when the user's „Other" answer asks

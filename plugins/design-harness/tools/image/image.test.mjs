@@ -50,7 +50,7 @@ import {
 
 afterAll(cleanup)
 
-// The fixture profile's styles folder (images.stylesDir).
+// The fixture project's image styles (its web surface's recordPaths.imageStyles).
 const STYLES_DIR = join(FIXTURE_PROFILE, 'docs', 'design', 'image-styles')
 
 const style = {
@@ -66,7 +66,7 @@ const style = {
   vector: { style: 'vector_illustration/line_art', styleId: null },
 }
 
-describe("the fixture profile's styles", () => {
+describe("the fixture project's styles", () => {
   const files = readdirSync(STYLES_DIR).filter((f) => f.endsWith('.json'))
   test('there is at least one', () => {
     expect(files).toContain('ink-line.json')
@@ -533,11 +533,12 @@ describe('validateAnimateBrief', () => {
 })
 
 describe('clipCapStatus', () => {
-  test("takes the profile's cap", async () => {
+  test("takes the plugin's cap, defaults.images.clipCap", async () => {
     const { config } = await loadConfig({ cwd: makeRepo({ fixture: true }), runUrl: false })
-    expect(config.images.clipCap).toBe(2)
+    expect(config.defaults.images.clipCap).toBe(2)
+    expect(ANIMATE_CLIP_CAP).toBe(config.defaults.images.clipCap)
     expect(clipCapStatus([{ n: 2 }], 1, { cap: 3 })).toEqual({ used: 2, cap: 3, allowed: true })
-    expect(clipCapStatus([{ n: 2 }], 1, { cap: 0 + config.images.clipCap }).allowed).toBe(false)
+    expect(clipCapStatus([{ n: 2 }], 1, { cap: 0 + config.defaults.images.clipCap }).allowed).toBe(false)
   })
 
   test('allows clips up to the cap', () => {
@@ -581,8 +582,8 @@ describe('resolveStyleLocation', () => {
     expect(resolveStyleLocation('/tmp/run/x.json', null).name).toBe('x')
   })
 
-  test('a bare name without a styles folder (no profile) is an error', () => {
-    expect(() => resolveStyleLocation('ink-line', null)).toThrow(/images\.stylesDir/)
+  test('a bare name without a styles folder (no settings file) is an error', () => {
+    expect(() => resolveStyleLocation('ink-line', null)).toThrow(/surfaces\.<s>\.records\.imageStyles/)
   })
 })
 
@@ -610,22 +611,25 @@ describe('falKey', () => {
   })
 })
 
-describe('the CLI against the fixture profile (nothing is sent)', () => {
+describe('the CLI against the fixture project (nothing is sent)', () => {
   const run = (args, cwd, env = {}) => spawnSync(process.execPath, [BIN, 'image', ...args], { cwd, encoding: 'utf8', env: { ...process.env, ...env } })
 
-  test("styles lists the profile's styles folder", () => {
-    const r = run(['styles'], makeRepo({ fixture: true }))
+  test("styles lists the surface's image styles; --surface picks the surface", () => {
+    const repo = makeRepo({ fixture: true })
+    const r = run(['styles'], repo)
     expect(r.status).toBe(0)
     expect(r.stdout).toMatch(/^ink-line {2}\[vector; 0 reference image\(s\); vector style not trained\]/)
+    expect(run(['styles', '--surface', 'app'], repo).stdout).toMatch(/^ink-line /)
+    expect(run(['styles', '--surface', 'nope'], repo).stderr).toMatch(/surfaces\.nope: no such surface/)
   })
 
-  test('without a key, generate stops before any request; without a profile a bare style name is refused', () => {
+  test('without a key, generate stops before any request; without a settings file a bare style name is refused', () => {
     const home = tempDir()
     const r = run(['generate', 'ink-line', 'A pen'], makeRepo({ fixture: true }), { HOME: home, FAL_KEY: '' })
     expect(r.status).toBe(1)
     expect(r.stderr).toMatch(/No fal\.ai key/)
     const outside = run(['generate', 'ink-line', 'A pen'], tempDir(), { HOME: home, FAL_KEY: '' })
     expect(outside.status).toBe(1)
-    expect(outside.stderr).toMatch(/images\.stylesDir/)
+    expect(outside.stderr).toMatch(/surfaces\.<s>\.records\.imageStyles/)
   })
 })

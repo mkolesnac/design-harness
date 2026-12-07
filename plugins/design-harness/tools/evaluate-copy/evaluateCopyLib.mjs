@@ -2,9 +2,9 @@
  * The pure half of `evaluate-copy`: reading its arguments and the copy file,
  * cutting the copy into sentences, the brief (for the site, built round the
  * reader and the voice cut from the surface's PRODUCT.md and the product's
- * paragraph; for an extra mode of `copy.modes`, round the rules section of its
- * `rulesFile` and its `context`), the request per sentence, and the reading and
- * printing of the model's replies. No process spawning and no file reads here;
+ * paragraph, or `--context`; for any other text, round `--context` and the rules
+ * `--rules-file` holds, or its `--rules-section`), the request per sentence, and
+ * the reading and printing of the model's replies. No process spawning and no file reads here;
  * the CLI does both. Tested by `evaluate-copy.test.mjs`.
  *
  * `cliReplyText` and `mapLimit` live in `lib/claudeCli.mjs` (shared with
@@ -27,12 +27,15 @@ const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
 
 /**
  * A run refuses to start when its worst case — every sentence flagged and given every run —
- * would send more requests than this (`copy.maxRequests` in the profile). A larger batch
+ * would send more requests than this (`defaults.copy.maxRequests`). A larger batch
  * passes `--max-requests` deliberately.
  */
 export const DEFAULT_MAX_REQUESTS = 150;
 
-/** The mode a run judges when `--for` is not given: the marketing site's copy. */
+/**
+ * What a run judges: the marketing site's copy (`site`), unless `--rules-file` names
+ * the rules of another kind of text (`rules`).
+ */
 export const DEFAULT_MODE = 'site';
 
 /** Language names the brief uses for codes without a preset; any other value is taken as the language's name as given. */
@@ -57,18 +60,27 @@ export function languageName(code) {
 }
 
 /**
- * Reads `[--lang <code>] [--for <mode>] [--model m] [--runs n] [--effort e] [--max-requests n]
- * [--out file] [--concurrency n] [--print-brief] <copy.txt | ->`. `defaults` come from the profile: the
- * language (`language`), the model (`copy.model`), the cap (`copy.maxRequests`) and the
- * modes a run may pick (the non-null keys of `copy.modes`).
- * Returns `{ lang, mode, model, out, concurrency, runs, effort, maxRequests, file, printBrief }` or `{ error }`.
+ * Reads `[--lang <code>] [--context <text>] [--rules-file <path> [--rules-section <heading>]]
+ * [--model m] [--runs n] [--effort e] [--max-requests n] [--out file] [--concurrency n]
+ * [--print-brief] <copy.txt | ->`. `defaults` come from the settings: the language
+ * (`surfaces.<s>.language`), the model (`defaults.copy.model`) and the cap
+ * (`defaults.copy.maxRequests`).
+ *
+ * `--context` says what the text is; for the site's copy it stands in for the product's
+ * paragraph. `--rules-file` judges another kind of text than the site's (a support reply,
+ * an e-mail, the product's own screens) by the rules that file holds — its
+ * `--rules-section` (a heading, `## Voice`), else the whole file — and then needs
+ * `--context`. Returns `{ lang, mode, model, out, concurrency, runs, effort, maxRequests,
+ * file, printBrief, context, rulesFile, rulesSection }` or `{ error }`; `mode` is `site`
+ * or, with `--rules-file`, `rules`.
  * @param {string[]} argv
- * @param {{ lang?: string|null, model?: string|null, maxRequests?: number, modes?: string[] }} [defaults]
+ * @param {{ lang?: string|null, model?: string|null, maxRequests?: number }} [defaults]
  */
 export function parseCopyArgs(argv, defaults = {}) {
-  const modes = defaults.modes ?? [DEFAULT_MODE];
   let lang = defaults.lang ?? null;
-  let mode = DEFAULT_MODE;
+  let context = null;
+  let rulesFile = null;
+  let rulesSection = null;
   let model = defaults.model ?? null;
   let out = null;
   let concurrency = 4;
@@ -83,14 +95,16 @@ export function parseCopyArgs(argv, defaults = {}) {
       printBrief = true;
       continue;
     }
-    if (['--lang', '--for', '--model', '--out', '--concurrency', '--runs', '--effort', '--max-requests'].includes(arg)) {
+    if (['--lang', '--context', '--rules-file', '--rules-section', '--model', '--out', '--concurrency', '--runs', '--effort', '--max-requests'].includes(arg)) {
       const value = argv[i + 1];
       if (!value || value.startsWith('--')) return { error: `${arg} needs a value` };
       if (arg === '--lang') lang = value;
-      else if (arg === '--for') {
-        if (!modes.includes(value)) return { error: `--for must be one of ${modes.join(', ')} (the modes of copy.modes)` };
-        mode = value;
-      } else if (arg === '--model') model = value;
+      else if (arg === '--context') {
+        if (!value.trim()) return { error: '--context needs a value' };
+        context = value.trim();
+      } else if (arg === '--rules-file') rulesFile = value;
+      else if (arg === '--rules-section') rulesSection = value;
+      else if (arg === '--model') model = value;
       else if (arg === '--out') out = value;
       else if (arg === '--effort') {
         if (!EFFORTS.includes(value)) return { error: `--effort must be one of ${EFFORTS.join(', ')}` };
@@ -113,9 +127,12 @@ export function parseCopyArgs(argv, defaults = {}) {
     file = arg;
   }
   if (!lang) return { error: '--lang is required (for example --lang de): the evaluator judges the copy as that language' };
-  if (!model) return { error: '--model is required outside a profile (copy.model names it)' };
+  if (!model) return { error: '--model is required outside a project (defaults.copy.model names it)' };
+  if (rulesSection && !rulesFile) return { error: '--rules-section needs --rules-file (the file the section is read from)' };
+  if (rulesFile && !context) return { error: '--rules-file needs --context: what the text is, in a sentence (a support reply to a customer who wrote in about an invoice)' };
   if (!file && !printBrief) return { error: 'give the copy file (or - for stdin)' };
-  return { lang, mode, model, out, concurrency, runs, effort, maxRequests, file, printBrief };
+  const mode = rulesFile ? 'rules' : DEFAULT_MODE;
+  return { lang, mode, model, out, concurrency, runs, effort, maxRequests, file, printBrief, context, rulesFile, rulesSection };
 }
 
 /**
@@ -216,11 +233,6 @@ export function sentenceJobs(sections, abbreviations = []) {
   return jobs;
 }
 
-/** A dotted profile key's value (`product.oneParagraph`), or undefined. */
-export function profileValue(config, dotted) {
-  return dotted.split('.').reduce((o, k) => (o && typeof o === 'object' ? o[k] : undefined), config);
-}
-
 /**
  * The language a sentence of the site may carry a construction over from: English, or —
  * when the site is in English — any other.
@@ -233,7 +245,7 @@ export function siteSourceLanguage(language) {
 /**
  * The brief every sentence of the site is judged by: who reads it (the reader section of
  * the surface's PRODUCT.md), the house voice (its voice section), what the product is (the
- * profile key `copy.modes.site.contextFrom` names) and the one test — would a native
+ * product facts → „In one paragraph", or the run's `--context`) and the one test — would a native
  * copywriter in this language have written this sentence. It names no rejected wording
  * and no candidate to beat, so a sentence is never judged by comparison.
  * @param {{ language: string, audience: string, voice: string, context: string }} input
@@ -283,12 +295,13 @@ writer, so answer "yes" only when you can name the construction that gives it aw
 }
 
 /**
- * The languages a text of an extra mode may carry a construction over from: English (when
+ * The languages a text judged by its own rules (`--rules-file`) may carry a construction
+ * over from: English (when
  * the text is not in English), and the product's own language when the text is in another,
  * since its writers work among the product's labels and notes in that language. A text in
  * the product's language, which is English, may carry one over from any other.
  * @param {string} language the text's language name
- * @param {string} productLanguage the product's language name (the profile's `language`)
+ * @param {string} productLanguage the product's language name (the surface's language)
  */
 export function sourceLanguages(language, productLanguage) {
   const sources = [];
@@ -298,13 +311,13 @@ export function sourceLanguages(language, productLanguage) {
 }
 
 /**
- * The brief an extra mode's sentences are judged by (`copy.modes.<mode>`): the same one
- * test as the site's — would a native writer in this language have written it — asked of a
- * native writer of that kind of text, with the mode's `context` saying what the text is,
- * the rules section of its `rulesFile` as the rules its writers follow, the languages its
- * constructions may be carried over from, and the product's on-screen labels (in the
- * product's language) left unjudged.
- * @param {{ language: string, rules: string, context: string, productName: string, productLanguage: string }} input
+ * The brief the sentences of a text judged by its own rules are read by (`--rules-file`):
+ * the same one test as the site's — would a native writer in this language have written
+ * it — asked of a native writer of that kind of text, with `--context` saying what the
+ * text is, the rules (`--rules-section` of the file, else the whole file) as the rules its
+ * writers follow, the languages its constructions may be carried over from, and the
+ * product's on-screen labels (in the product's language) and its name left unjudged.
+ * @param {{ language: string, rules: string, context: string, productName: string|null, productLanguage: string }} input
  */
 export function modeBrief({ language, rules, context, productName, productLanguage }) {
   const sources = sourceLanguages(language, productLanguage);
@@ -322,7 +335,7 @@ ${rules}
 
 The product's screens, buttons and fields named in the text in quotation marks, and menu paths with arrows
 („Settings → New item"), are what the reader sees on screen, which is in ${productLanguage}: they stay as written
-and are not judged. Neither is the product name ${productName}.
+and are not judged.${productName ? ` Neither is the product name ${productName}.` : ''}
 
 You get ONE sentence of the text, and the rest of the text as context. Judge only that sentence, on its own:
 whether a native ${language} writer of this text, writing to this reader, would have written it this way. The

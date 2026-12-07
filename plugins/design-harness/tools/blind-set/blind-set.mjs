@@ -9,9 +9,10 @@
  * Usage:
  *   design-harness blind-set --ours a.png,b.png --craft c.png,d.png,… \
  *     --out <scratchpad>/blind/set-1 --key <scratchpad>/blind-keys/set-1.json \
- *     [--anchors 4] [--anchors-dir <folder>] [--readings r1,r2]
+ *     [--anchors 4] [--anchors-dir <folder>] [--readings r1,r2] [--surface NAME]
  *
- * The anchors are drawn from `<calibration.dir>/anchors/` of the profile unless
+ * The anchors are drawn from the surface's calibration gallery, its `anchors/` folder
+ * (`surfaces.<s>.records.calibration`; `--surface`, else the first `site` surface), unless
  * `--anchors-dir` names another folder; outside a project there are none unless it does.
  * A reading the anchors say cannot be trusted is taken once more in a new order: run it
  * again with reading names of its own (`--readings r3`) and a key file of its own.
@@ -20,11 +21,11 @@
  * own folder name carries a word only some pictures' names hold (a site's name, a
  * composition's), an --out that already holds a reading folder with files in it, and a
  * --key inside --out. It warns, and still makes the set, where the procedure says the
- * readings place nothing: under `craftBar.minCrops` craft-bar pictures (six outside a
- * project), or no anchors filed. Whether each crop shows a whole object stays the agent's
+ * readings place nothing: under `defaults.craftBar.minCrops` craft-bar pictures, or no
+ * anchors filed. Whether each crop shows a whole object stays the agent's
  * check, made before this runs. sharp comes from the plugin's own dependencies.
  *
- * Exit codes: 0 made · 1 bad arguments, an invalid profile, a missing picture or a
+ * Exit codes: 0 made · 1 bad arguments, an invalid settings file, a missing picture or a
  * refused path.
  *
  * The pure half is `blindSetLib.mjs`, tested by `blind-set.test.mjs`.
@@ -33,7 +34,7 @@ import { randomInt } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { resolveSurface, runMain } from '../../lib/browser/surface.mjs';
+import { resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { loadSharp } from '../../lib/deps.mjs';
 import { isImageFile, MIN_CRAFT_PICTURES, outPathLeak, parseBlindSetArgs, planBlindSet } from './blindSetLib.mjs';
 
@@ -42,16 +43,16 @@ async function main() {
     console.error(`blind-set: ${message}`);
     return 1;
   };
-  const opts = parseBlindSetArgs(process.argv.slice(2));
+  const { surface, rest } = takeSurfaceOption(process.argv.slice(2));
+  const opts = parseBlindSetArgs(rest);
   if (opts.error) return fail(opts.error);
 
   const missing = [...opts.ours, ...opts.craft].filter((p) => !existsSync(p));
   if (missing.length > 0) return fail(`no such picture: ${missing.join(', ')}`);
 
-  const found = await resolveSurface({});
-  const config = found?.config ?? null;
-  const anchorsDir = opts.anchorsDir ?? (config ? join(config.calibration.dir, 'anchors') : null);
-  const minCraft = config ? config.craftBar.minCrops : MIN_CRAFT_PICTURES;
+  const found = await resolveSurface({ surface });
+  const anchorsDir = opts.anchorsDir ?? (found ? join(found.surface.records.calibration, 'anchors') : null);
+  const minCraft = MIN_CRAFT_PICTURES;
   const anchorsPool =
     anchorsDir && existsSync(anchorsDir)
       ? readdirSync(anchorsDir).filter(isImageFile).sort().map((f) => join(anchorsDir, f))
@@ -92,7 +93,7 @@ async function main() {
   writeFileSync(opts.key, `${JSON.stringify(key, null, 2)}\n`);
 
   for (const w of warnings) console.log(`warning: ${w}`);
-  if (!anchorsDir) console.log('warning: no profile and no --anchors-dir: no anchors were looked for');
+  if (!anchorsDir) console.log('warning: no settings file and no --anchors-dir: no anchors were looked for');
   for (const { reading, folder, pictures } of key.readings) {
     const counts = ['ours', 'craft', 'anchor'].map((r) => `${pictures.filter((p) => p.role === r).length} ${r}`).join(', ');
     console.log(`${reading}: ${folder} (${pictures.length} pictures: ${counts})`);

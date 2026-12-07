@@ -7,14 +7,17 @@
  * gallery, transcribe, headline, piece, section, understand). Four of them —
  * headline, piece, section, understand — are read by someone the site is for,
  * and are written persona-free: `blind-read` puts the reader paragraph for that
- * question kind (the `## <kind>` section of the profile's `audience.readerFile`)
- * in front of the body, then one line naming the site's language (from the
- * profile's `language` preset). `gallery` lists the verdict folders of
- * `calibration.verdictFolders`; `transcribe` names the diacritics of the
+ * question kind (the `## <kind>` section of the surface's reader paragraphs,
+ * `audience/reader.md`, `surfaces.<s>.records.reader`) in front of the body, then
+ * one line naming the site's language (the surface's language preset). `gallery`
+ * lists the verdict folders the surface's calibration gallery holds (its
+ * subfolders, `verdictFoldersOf`); `transcribe` names the diacritics of the
  * language preset. A question file of the caller's own is used as written,
  * with a persona put in front only when `--reader <kind>` asks for one.
  */
 import { basename, dirname, resolve } from 'node:path';
+
+import { DEFAULTS } from '../../lib/defaults.mjs';
 
 export const DEFAULT_MODEL = 'claude-opus-5-5';
 export const DEFAULT_CONCURRENCY = 6;
@@ -22,7 +25,7 @@ export const DEFAULT_CONCURRENCY = 6;
 /** The shipped questions, by name (`tools/questions/<name>.md`). */
 export const QUESTIONS = ['rank', 'gallery', 'transcribe', 'headline', 'piece', 'section', 'understand'];
 
-/** The question kinds read by someone the site is for: each takes a reader paragraph from `audience.readerFile`. */
+/** The question kinds read by someone the site is for: each takes a reader paragraph from the surface's `audience/reader.md`. */
 export const PERSONA_KINDS = ['headline', 'piece', 'section', 'understand'];
 
 /** The verdict folders a gallery reading leaves out: `anchors` are `blind-set`'s pool, never placed against. */
@@ -129,8 +132,24 @@ const listWords = (names) => {
 };
 
 /**
+ * The verdict folders of a calibration gallery, from the names of its subfolders
+ * (hidden ones skipped): the usual ones (`defaults.calibration.verdictFolders`) in
+ * their order, then any other by name. A gallery with no subfolder yet — or none at
+ * all (`null`) — gives the usual ones, so the question still says what each means.
+ * @param {string[]|null} subfolders
+ */
+export function verdictFoldersOf(subfolders) {
+  const names = (subfolders ?? []).filter((n) => n && !n.startsWith('.'));
+  if (names.length === 0) return [...DEFAULTS.calibration.verdictFolders];
+  const usual = DEFAULTS.calibration.verdictFolders.filter((f) => names.includes(f));
+  const other = names.filter((n) => !usual.includes(n)).sort();
+  return [...usual, ...other];
+}
+
+/**
  * The gallery question's list of verdict folders, one Markdown bullet per kind,
- * from `calibration.verdictFolders`: the kept ones, the references, those turned
+ * from the gallery's verdict folders (`verdictFoldersOf`): the kept ones, the
+ * references, those turned
  * down (`too-…` and `wireframe-like`, with what the less obvious names mean),
  * then any other folder by its own name. `anchors` is left out.
  * @param {string[]} verdictFolders
@@ -165,7 +184,7 @@ export function fillPlaceholders(text, values) {
   });
 }
 
-/** The placeholder values of the shipped questions, from the profile (or its defaults). */
+/** The placeholder values of the shipped questions, from the surface (or the defaults). */
 export function questionValues({ preset, verdictFolders }) {
   return {
     verdictFolders: galleryFolderLines(verdictFolders),
@@ -176,7 +195,7 @@ export function questionValues({ preset, verdictFolders }) {
 
 /**
  * The reader's whole system prompt: for a persona kind, the reader paragraph
- * (the `## <kind>` section of `audience.readerFile`, given as `readerText`) and
+ * (the `## <kind>` section of the surface's `audience/reader.md`, given as `readerText`) and
  * the language line in front of the body; the body alone otherwise. The body's
  * placeholders are filled from `values`.
  * @param {{ body: string, kind: string|null, readerText?: string|null, preset: { code: string, name: string }, values: Record<string, string> }} input

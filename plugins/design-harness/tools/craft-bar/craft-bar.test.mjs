@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { loadConfig } from '../../lib/config.mjs';
+import { craftBarSites } from '../../lib/records.mjs';
 import { BIN, cleanup, makeRepo, tempDir } from '../../tests/helpers.mjs';
 
 import {
@@ -27,10 +28,45 @@ import {
 
 afterAll(cleanup);
 
-describe('the craft-bar sites and limits come from the profile', () => {
-  test('the fixture profile names its sites, age and crop floor', async () => {
+describe('the craft-bar sites come from PRODUCT.md, the limits from the defaults', () => {
+  test("the fixture site's PRODUCT.md names its sites; the age and the crop floor are the plugin's", async () => {
     const { config } = await loadConfig({ cwd: makeRepo({ fixture: true }), runUrl: false });
-    expect(config.craftBar).toEqual({ sites: ['stripe.com', 'linear.app', 'mercury.com'], maxAgeDays: 30, minCrops: 6, minCropSites: 3 });
+    expect(config.surfaces.web.craftBar).toEqual(['stripe.com', 'linear.app', 'mercury.com']);
+    expect(config.defaults.craftBar).toEqual({ section: 'The craft bar', maxAgeDays: 30, minCrops: 6, minCropSites: 3 });
+  });
+
+  test('„The craft bar" is read one URL per bullet, each with its reason; anything else is skipped', () => {
+    const product = [
+      '# Product',
+      '',
+      '## Users',
+      '',
+      '- https://not-the-craft-bar.example/ — a link in another section',
+      '',
+      '## The craft bar — what this site is held to',
+      '',
+      'The sites, one per line with the owner\'s reason.',
+      '',
+      '- https://www.stripe.com/ — every section says one thing.',
+      '* <https://linear.app/method> — the type does the work.',
+      '- [Mercury](https://mercury.com) — money shown plainly.',
+      '- ramp.com — the numbers lead.',
+      '- https://stripe.com — listed twice, kept once.',
+      '- no site on this line — skipped',
+      '  - https://nested.example/a/b/, — a nested bullet counts too',
+      '',
+      '### Not a bullet list',
+      '',
+      'https://outside-a-bullet.example/',
+      '',
+      '## Design-run instructions',
+      '',
+      '- https://after-the-section.example/',
+    ].join('\n');
+    expect(craftBarSites(product)).toEqual(['stripe.com', 'linear.app/method', 'mercury.com', 'ramp.com', 'nested.example/a/b']);
+    expect(craftBarSites('# Product\n\n## The craft bar\n\nNone recorded yet.\n')).toEqual([]);
+    expect(craftBarSites('# Product\n\n## Users\n')).toEqual([]);
+    expect(craftBarSites(null)).toEqual([]);
   });
 });
 
@@ -216,7 +252,7 @@ describe('parseCraftBarArgs', () => {
   });
 });
 
-describe('the CLI against the fixture profile', () => {
+describe('the CLI against the fixture project', () => {
   const run = (args, cwd) => spawnSync(process.execPath, [BIN, 'craft-bar', ...args], { cwd, encoding: 'utf8' });
 
   test('the store is under the main tree\'s .design-harness/; snapshot, a capture and save round-trip', () => {
@@ -248,13 +284,18 @@ describe('the CLI against the fixture profile', () => {
     expect(status.stdout).toMatch(/floor 6 from 3: NOT met/);
   });
 
-  test('a site not in craftBar.sites cannot be refreshed; outside a project there are no sites', () => {
+  test('a site not in the craft bar cannot be refreshed; an empty craft bar and no settings are refused', () => {
     const repo = makeRepo({ fixture: true });
     const r = run(['snapshot', join(tempDir(), 'cb'), '--refresh', 'example.org'], repo);
     expect(r.status).toBe(1);
     expect(r.stderr).toMatch(/example\.org is not in the craft bar \(stripe\.com, linear\.app, mercury\.com\)/);
+    writeFileSync(join(repo, 'site', 'PRODUCT.md'), '# Product\n\n## The craft bar\n\nNone recorded yet.\n');
+    const empty = run(['status'], repo);
+    expect(empty.status).toBe(1);
+    expect(empty.stderr).toMatch(/site\/PRODUCT\.md lists no site under „The craft bar".*surfaces\.web\.craftBar is empty/);
+    expect(run(['status', '--surface', 'app'], repo).stdout).toMatch(/linear\.app/);
     const outside = run(['status'], makeRepo());
     expect(outside.status).toBe(1);
-    expect(outside.stderr).toMatch(/craftBar\.sites/);
+    expect(outside.stderr).toMatch(/PRODUCT\.md → „The craft bar": run it inside a project with a design-harness\.json/);
   });
 });

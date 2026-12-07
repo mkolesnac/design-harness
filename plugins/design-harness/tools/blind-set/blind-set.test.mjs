@@ -100,7 +100,7 @@ describe('planBlindSet', () => {
     expect(warnings.some((w) => /holds all of them/.test(w))).toBe(true);
   });
 
-  test("the craft floor is the profile's minimum when given", () => {
+  test('the craft floor is the one given', () => {
     expect(planBlindSet({ ours, craft, anchorsPool: anchors, anchorCount: 2, readings: ['r1'], rng: seeded(1), minCraft: 3 }).warnings).toEqual([]);
     expect(planBlindSet({ ours, craft, anchorsPool: anchors, anchorCount: 2, readings: ['r1'], rng: seeded(1), minCraft: 4 }).warnings[0]).toMatch(/below 4/);
   });
@@ -129,8 +129,8 @@ describe('shuffle', () => {
   });
 });
 
-describe('the CLI against the fixture profile', () => {
-  test('draws the anchors from <calibration.dir>/anchors and warns under craftBar.minCrops', async () => {
+describe('the CLI against the fixture project', () => {
+  test('draws the anchors from the calibration gallery\'s anchors/ and warns under defaults.craftBar.minCrops', async () => {
     const repo = makeRepo({ fixture: true });
     const sharp = loadSharp();
     const scratch = tempDir();

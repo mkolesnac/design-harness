@@ -4,8 +4,8 @@ Every visual change to the site is screenshot before it lands (`docs/site/record
 „Screenshot every visual change before landing"); a site run's step 6 does it with its
 readers and measures (`docs/site/core.md` → 6). This file says what to read in the
 picture and how to take it. Paths written `docs/…` are under the plugin root; values —
-the viewports, the dev server, the language, the framework — are the profile's, resolved
-with `design-harness config show --surface <s>`.
+the viewports, the dev server, the language, the framework — are the settings' and the
+plugin's defaults, resolved with `design-harness config show --surface <s>`.
 
 ## What to read in the picture
 
@@ -17,9 +17,9 @@ with `design-harness config show --surface <s>`.
   carries one, the identity's fixed core once the look is settled.
 - **Sections and text:** the sections countable on the whole page shrunk to a
   thumbnail, the count matching the page's header comment — checked with the dev
-  server's sample content in place and, where `surfaces.<s>.devServer.env` turns on
-  content the live site may not have yet (sample quotes), once more on a build without
-  it; every ground and every text at its floor, measured (below, „Grounds and text,
+  server's sample content in place and, where a development flag in the start command
+  (`surfaces.<s>.start`) turns on content the live site may not have yet (sample
+  quotes), once more on a build without it; every ground and every text at its floor, measured (below, „Grounds and text,
   measured"); no horizontal scroll at any width from 320 to 1920 (`design-harness
   measure --overflow --sweep 320-1920:8`).
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text;
@@ -35,14 +35,15 @@ with `design-harness config show --surface <s>`.
   picture's sources record lists, each read letter by letter on the render
   (`docs/site/core.md` → „Build paths"); no person presented as a customer, a colleague
   or a real customer's business.
-- **The page's language** (`language`) everywhere: nothing in another language; every
+- **The page's language** (`surfaces.<s>.language`) everywhere: nothing in another language; every
   letter the language preset lists among its diacritics drawn on every label (the face
   carries the preset's `glyphSubset`, `docs/site/records.md` → „The glyph subset gates a
   new typeface"); non-breaking spaces where the preset's `nbspRules` put them
   (`design-harness nbsp-diff` after a full-file rewrite); the language's longest words
   checked at every width.
-- **What the site's `siteRules` adds under step 6** — checks of the project's own (a
-  tool's result inside the first screen, a build check of its own) — read with the rest.
+- **What the site's `PRODUCT.md` → „Design-run instructions" add under step 6** —
+  checks of the project's own (a tool's result inside the first screen, a build check of
+  its own) — read with the rest.
 
 **Read the picture for today's look** — these describe the site as built; a build that
 changes the look rewrites them with it, and a design direction or a redrawn picture is
@@ -83,8 +84,8 @@ text laid over it at the lightest pixel under that text.
   container, at the owner's width (`surfaces.<s>.viewports.owner`) for any stage that
   grows with the window, and at the phone viewport for wrapping. When a head changes,
   measure its title block against its object column at the judging and the wide width.
-- **Judge every page in the state the site is designed for** — the dev server with
-  `surfaces.<s>.devServer.env` set (`docs/site/core.md` → 1), sample content in place
+- **Judge every page in the state the site is designed for** — the dev server as
+  `surfaces.<s>.start` starts it (`docs/site/core.md` → 1), sample content in place
   where the site shows it only under a development flag. A production build without that
   content is a fallback the site's tests and build keep honest; it is not judged as a
   design. It is what production serves until the real content is published, so a change

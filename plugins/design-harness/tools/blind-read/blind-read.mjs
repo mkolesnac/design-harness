@@ -15,7 +15,7 @@
  *
  * Usage:
  *   design-harness blind-read --question section [--model claude-opus-5-5] \
- *     [--effort high] [--concurrency 6] [--out-dir dir] \
+ *     [--effort high] [--concurrency 6] [--out-dir dir] [--surface NAME] \
  *     "hero=hero-1366.png" "pair=pair-left.png,pair-right.png"
  *   design-harness blind-read --question my-question.md [--reader piece] …
  *   design-harness blind-read --question understand --print-question
@@ -23,10 +23,13 @@
  * `--question` names a shipped question (rank, gallery, transcribe, headline, piece,
  * section, understand — the files in `tools/questions/`) or a question file of the
  * caller's. headline, piece, section and understand are written persona-free: the reader
- * paragraph for that kind — the `## <kind>` section of the profile's `audience.readerFile`
- * — goes in front of the body, then a line naming the site's language (the profile's
- * `language` preset). `gallery` lists the folders of `calibration.verdictFolders` (their
- * schema default outside a project); `transcribe` names the language preset's diacritics.
+ * paragraph for that kind — the `## <kind>` section of the surface's `audience/reader.md`
+ * (`surfaces.<s>.records.reader`; `--surface`, else the first `site` surface) — goes in
+ * front of the body, then a line naming the site's language (the surface's language
+ * preset). `gallery` lists the verdict folders the surface's calibration gallery holds
+ * (`surfaces.<s>.records.calibration`'s subfolders; `defaults.calibration.verdictFolders`
+ * where it holds none, and outside a project); `transcribe` names the language preset's
+ * diacritics.
  * A file of the caller's is the reader's whole brief as written; `--reader <kind>` puts
  * that kind's reader paragraph and language line in front of it. `--print-question`
  * prints the assembled question and sends nothing.
@@ -45,14 +48,13 @@
  * The pure half is `blindReadLib.mjs`, tested by `blind-read.test.mjs`.
  */
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { resolveSurface, runMain } from '../../lib/browser/surface.mjs';
+import { resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { cliReplyText, mapLimit } from '../../lib/claudeCli.mjs';
 import { loadPreset, PLUGIN_ROOT } from '../../lib/config.mjs';
-import { DEFAULTS } from '../../lib/defaults.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
 import { markdownSection } from '../../lib/markdown.mjs';
 import {
@@ -64,14 +66,26 @@ import {
   readingFile,
   readingPath,
   resolveQuestion,
+  verdictFoldersOf,
 } from './blindReadLib.mjs';
 
 const QUESTIONS_DIR = join(PLUGIN_ROOT, 'tools', 'questions');
 const CALL_TIMEOUT_MS = 300_000;
 let costUsd = 0;
 
-/** The question as the reader gets it, from the shipped body or the caller's file and the profile. */
-async function readerQuestion(parsed) {
+/** The subfolders of a gallery folder, or null when there is no such folder. */
+function subfolders(dir) {
+  try {
+    return readdirSync(dir, { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name);
+  } catch {
+    return null;
+  }
+}
+
+/** The question as the reader gets it, from the shipped body or the caller's file and the surface's records. */
+async function readerQuestion(parsed, surface) {
   const { path, kind } = resolveQuestion(parsed.question, { questionsDir: QUESTIONS_DIR, reader: parsed.reader });
   let body;
   try {
@@ -81,33 +95,31 @@ async function readerQuestion(parsed) {
   }
   if (!body.trim()) throw new HarnessError(`the question file ${path} is empty`);
 
-  const found = await resolveSurface({});
-  const config = found?.config ?? null;
-  const preset = config ? config.languagePreset : await loadPreset('languages', 'en');
-  const verdictFolders = config
-    ? config.calibration.verdictFolders
-    : DEFAULTS.calibration.verdictFolders;
+  const found = await resolveSurface({ surface });
+  const preset = found ? found.surface.languagePreset : await loadPreset('languages', 'en');
+  const verdictFolders = verdictFoldersOf(found ? subfolders(found.surface.records.calibration) : null);
 
   let readerText = null;
   if (needsPersona(kind)) {
-    if (!config) {
+    if (!found) {
       throw new HarnessError(
-        `the ${kind} question is read by someone the site is for, and their paragraph comes from the profile's audience.readerFile — run it inside a project with a design-harness.json`,
+        `the ${kind} question is read by someone the site is for, and their paragraph comes from the surface's audience/reader.md (surfaces.<s>.records.reader) — run it inside a project with a design-harness.json`,
       );
     }
-    const file = config.audience.readerFile;
+    const file = found.surface.records.reader;
+    const key = `surfaces.${found.name}.records.reader`;
     let reader;
     try {
       reader = readFileSync(file, 'utf8');
     } catch (err) {
-      throw new HarnessError(`audience.readerFile: cannot read ${file} (${err.message})`);
+      throw new HarnessError(`${key}: cannot read ${file} (${err.message})`);
     }
     try {
       readerText = markdownSection(reader, `## ${kind}`);
     } catch {
-      throw new HarnessError(`audience.readerFile (${file}) has no "## ${kind}" section: the reader paragraph the ${kind} question is read by`);
+      throw new HarnessError(`${key} (${file}) has no "## ${kind}" section: the reader paragraph the ${kind} question is read by`);
     }
-    if (!readerText) throw new HarnessError(`audience.readerFile (${file}): the "## ${kind}" section is empty`);
+    if (!readerText) throw new HarnessError(`${key} (${file}): the "## ${kind}" section is empty`);
   }
   try {
     return assembleQuestion({ body, kind, readerText, preset, values: questionValues({ preset, verdictFolders }) });
@@ -167,12 +179,13 @@ function runClaudeOnce({ args, input }) {
 }
 
 async function main() {
-  const parsed = parseBlindReadArgs(process.argv.slice(2));
+  const { surface, rest } = takeSurfaceOption(process.argv.slice(2));
+  const parsed = parseBlindReadArgs(rest);
   if (parsed.error) {
     console.error(`blind-read: ${parsed.error}`);
     return 1;
   }
-  const question = await readerQuestion(parsed);
+  const question = await readerQuestion(parsed, surface);
   if (parsed.printQuestion) {
     console.log(question);
     return 0;

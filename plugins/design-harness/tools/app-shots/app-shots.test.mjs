@@ -12,28 +12,17 @@ import {
   validateStates,
 } from './appShotsLib.mjs';
 
-const REQUIRED = ['--base', 'http://localhost:5205', '--account', 'demo@wordbill.example', '--out', '/tmp/x'];
-const WS = 'studio-2';
-/** Sign-in lines as a login provider returns them, and its after-goto check. */
-const LOGIN = [
-  "  const loginAs = { base: 'http://h', account: 'a@b.c' };",
-  "  await page.goto(loginAs.base + '/login', { waitUntil: 'domcontentloaded' });",
-  "  await page.getByLabel('Email', { exact: true }).fill(loginAs.account);",
-  "  await page.getByRole('button', { name: 'Sign in', exact: true }).click();",
-].join('\n');
-const AFTER_GOTO = "      if (/\\/login(\\/|$)/.test(page.url())) throw new Error('signed out: ' + requested + ' opened ' + page.url());";
+const REQUIRED = ['--base', 'http://localhost:5205', '--out', '/tmp/x'];
 
 describe('parseArgs', () => {
-  test('defaults: 1366 only, both kinds, no password (the provider has its own), its own session', () => {
+  test('defaults: 1366 only, both kinds, its own session', () => {
     const opts = parseArgs([...REQUIRED, '--routes', '/team']);
     expect(opts).toMatchObject({
       base: 'http://localhost:5205',
       viewports: ['1366x768'],
       kinds: ['first', 'full'],
-      password: null,
       session: `app-shots-${process.pid}`,
       routes: ['/team'],
-      workspace: null,
     });
   });
 
@@ -44,7 +33,7 @@ describe('parseArgs', () => {
 
   test('strips a trailing slash from the base and splits lists', () => {
     const opts = parseArgs([
-      '--base', 'http://localhost:5205/', '--account', 'a@b.c', '--out', 'o',
+      '--base', 'http://localhost:5205/', '--out', 'o',
       '--routes', '/team, /team/x', '--viewports', '1366x768,390x844', '--kinds', 'full',
     ]);
     expect(opts.base).toBe('http://localhost:5205');
@@ -61,19 +50,11 @@ describe('parseArgs', () => {
     [[...REQUIRED, '--routes', 'team'], 'a route starts with "/"'],
     [[...REQUIRED, '--routes', '/a', '--viewports', '1366'], 'bad viewport'],
     [[...REQUIRED, '--routes', '/a', '--kinds', 'thumb'], 'bad kind'],
-    [[...REQUIRED, '--routes', '/a', '--workspace'], '--workspace needs a value'],
-    [['--base', 'http://h', '--account', '', '--out', 'o', '--routes', '/a'], '--account needs'],
     [[...REQUIRED, '--routes', '/a', '--frobnicate'], 'unknown argument'],
     [[...REQUIRED, '--routes', '/a', '--keep-open'], '--keep-open needs --session'],
-    [['--base', 'http://localhost:5302', '--out', 'o', '--routes', '/a', '--workspace', WS], '--workspace needs --account'],
+    [[...REQUIRED, '--routes', '/a', '--account', 'demo@wordbill.example'], 'unknown argument: --account'],
   ])('refuses %j', (argv, message) => {
     expect(parseArgs(argv).error).toContain(message);
-  });
-
-  test('runs without --account, for a site that needs no login', () => {
-    const opts = parseArgs(['--base', 'http://localhost:5302', '--out', 'o', '--routes', '/pricing/']);
-    expect(opts.error).toBeUndefined();
-    expect(opts.account).toBeNull();
   });
 
   test('keeps the session open only on request, and only a named one', () => {
@@ -81,10 +62,6 @@ describe('parseArgs', () => {
     const opts = parseArgs([...REQUIRED, '--routes', '/a', '--session', 'meds', '--keep-open']);
     expect(opts).toMatchObject({ keepOpen: true, session: 'meds' });
     expect(parseArgs([...REQUIRED, '--routes', '/a', '--keep-open', '--session', 'meds']).keepOpen).toBe(true);
-  });
-
-  test('takes a workspace as given, for the login provider to read', () => {
-    expect(parseArgs([...REQUIRED, '--routes', '/a', '--workspace', WS]).workspace).toBe(WS);
   });
 });
 
@@ -197,28 +174,17 @@ describe('buildRunCode', () => {
     viewports: ['1366x768'], kinds: ['first'], outDir: '/o', base: 'http://h',
   });
 
-  test("signs in once with the provider's lines, before the plan, and captures it", () => {
-    const code = buildRunCode({ login: LOGIN, plan });
+  test('opens each route of the plan and captures it, signing no one in', () => {
+    const code = buildRunCode({ plan });
     expect(code.startsWith('async page => {')).toBe(true);
-    expect(code.indexOf("name: 'Sign in'")).toBeLessThan(code.indexOf('const plan ='));
+    expect(code).toContain("await page.goto(c.url, { waitUntil: 'networkidle' });");
     expect(code).toContain('"/o/team-1366-first.png"');
+    expect(code).not.toContain('Sign in');
     expect(code).not.toContain('addInitScript');
   });
 
-  test("runs the provider's after-goto check after each route opens, with the requested URL", () => {
-    const code = buildRunCode({ login: LOGIN, afterGoto: AFTER_GOTO, plan });
-    const goto = code.indexOf("await page.goto(c.url, { waitUntil: 'networkidle' });");
-    const check = code.indexOf('signed out: ');
-    expect(check).toBeGreaterThan(goto);
-    expect(check).toBeLessThan(code.indexOf('scroll-behavior'));
-    expect(code).toContain('})(c.url);');
-    // eslint-disable-next-line no-new-func
-    expect(() => new Function(`return (${code});`)).not.toThrow();
-  });
-
-  test("without an account it signs in nowhere and hides the framework's dev chrome", () => {
+  test("hides the framework's dev chrome", () => {
     const code = buildRunCode({ hideCss: 'astro-dev-toolbar{display:none!important}', plan });
-    expect(code).not.toContain("name: 'Sign in'");
     expect(code).toContain('addInitScript');
     expect(code).toContain('"astro-dev-toolbar{display:none!important}"');
     expect(code).toContain('"/o/team-1366-first.png"');
@@ -231,7 +197,7 @@ describe('buildRunCode', () => {
   });
 
   test('a failed step still fails the run, naming the step and what is on screen', () => {
-    const code = buildRunCode({ login: LOGIN, plan });
+    const code = buildRunCode({ plan });
     expect(code).toContain('} catch (err) {');
     expect(code).toContain("'\\nOn screen at step '");
     expect(code).toContain("buttons: pick('button,[role=button]')");
@@ -239,13 +205,13 @@ describe('buildRunCode', () => {
   });
 
   test('the generated code is valid JavaScript', () => {
-    const code = buildRunCode({ login: LOGIN, afterGoto: AFTER_GOTO, hideCss: 'x{}', plan });
+    const code = buildRunCode({ hideCss: 'x{}', plan });
     // eslint-disable-next-line no-new-func
     expect(() => new Function(`return (${code});`)).not.toThrow();
   });
 
   test('fills by placeholder, measures page boxes, and reports the page height', () => {
-    const code = buildRunCode({ login: LOGIN, plan });
+    const code = buildRunCode({ plan });
     expect(code).toContain('page.getByPlaceholder(f.placeholder');
     expect(code).toContain('r.top + window.scrollY');
     expect(code).toContain('docHeight');
@@ -253,7 +219,7 @@ describe('buildRunCode', () => {
   });
 
   test('types key by key and presses keys on the focused element', () => {
-    const code = buildRunCode({ login: LOGIN, plan });
+    const code = buildRunCode({ plan });
     expect(code).toContain('page.keyboard.type(f.value');
     expect(code).toContain('page.keyboard.press(step.press)');
   });
@@ -292,7 +258,7 @@ describe('shot and report steps', () => {
     const plan = planCaptures(state([{ shot: 'after-save' }, { report: 'after-save' }]), {
       viewports: ['1366x768'], kinds: [], outDir: '/o', base: 'http://h',
     });
-    const code = buildRunCode({ login: LOGIN, plan });
+    const code = buildRunCode({ plan });
     expect(code).toContain("c.files['shot:' + step.shot]");
     expect(code).toContain(`{ cap: ${REPORT_TEXT_CAP}, max: ${REPORT_LIST_CAP} }`);
     expect(code).toContain('entry.reports = reports');
@@ -322,7 +288,7 @@ describe('hover and style reads', () => {
       outDir: '/tmp/x',
       base: 'http://h',
     });
-    const code = buildRunCode({ login: LOGIN, plan });
+    const code = buildRunCode({ plan });
     expect(code).toContain('.hover()');
     expect(code).toContain('getComputedStyle');
     expect(new Function(`return (${code});`)).not.toThrow();

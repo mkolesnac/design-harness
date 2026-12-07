@@ -6,30 +6,34 @@
  * CLAUDE.md, no memory of the run or of the writer — never beside alternative wordings,
  * so it is never a pick of the best of a set.
  *
- * What it judges by is read from the profile at run time. `--for <mode>` picks a mode of
- * `copy.modes` (default `site`):
- *   - `site` — the marketing site's copy, judged as a native copywriter would: the reader
- *     is the `copy.modes.site.readerSection` section of `surfaces.<s>.records.product`, the
- *     voice its `voiceSection` section, and what the product is the profile key
- *     `copy.modes.site.contextFrom` names (`product.oneParagraph`);
- *   - any other mode (`copy.modes.<mode>`: `rulesFile`, `rulesSection`, `context`) — a text
- *     of that kind, judged as a native writer of it would, by the `rulesSection` section of
- *     its `rulesFile`, a construction carried over from English — and in a language other
- *     than the product's, from the product's language too — failing, and the product's
- *     quoted on-screen labels left unjudged.
- * The language is the profile's `language` unless `--lang` names another; the model is
- * `copy.model` and the request cap `copy.maxRequests`.
+ * What it judges by is read from the surface's records at run time (`--surface`, else the
+ * first `site` surface):
+ *   - the site's copy (the default) — judged as a native copywriter would: the reader is
+ *     the `defaults.copy.readerSection` section (`## Users`) of the surface's `PRODUCT.md`,
+ *     the voice its `defaults.copy.voiceSection` section (`### Voice`), and what the
+ *     product is the product facts → „In one paragraph" (`surfaces.<s>.records.facts`), or
+ *     `--context` in its place;
+ *   - any other kind of text (`--rules-file <path>`, with `--context <what the text is>`)
+ *     — judged as a native writer of it would, by the rules the file holds (its
+ *     `--rules-section <heading>`, else the whole file): a construction carried over from
+ *     English — and in a language other than the product's, from the product's language
+ *     too — failing, and the product's quoted on-screen labels and its name (the product
+ *     facts' title) left unjudged.
+ * The language is the surface's (`surfaces.<s>.language`) unless `--lang` names another;
+ * the model is `defaults.copy.model` and the request cap `defaults.copy.maxRequests`.
  *
  * Calibration. The evaluator has no calibration of its own for a language: it is
- * uncalibrated for a language until `<copy.examplesDir>/<lang>.md` holds real native
- * headings and leads and a run has compared its verdicts on them (a native line should
- * not fail). A run in a language without that file says so.
+ * uncalibrated for a language until `<surfaces.<s>.records.copyExamples>/<lang>.md` holds
+ * real native headings and leads and a run has compared its verdicts on them (a native
+ * line should not fail). A run in a language without that file says so.
  *
  * Usage:
- *   design-harness evaluate-copy [--lang en] [--for site|<mode>] [--model <id>] [--runs 3] \
+ *   design-harness evaluate-copy [--lang en] [--context "<text>"] [--model <id>] [--runs 3] \
  *     [--effort high] [--max-requests 150] [--out result.json] [--concurrency 4] \
  *     [--surface NAME] copy.txt                                # or - to read stdin
- *   design-harness evaluate-copy [--for <mode>] [--lang …] --print-brief   # the brief, nothing sent
+ *   design-harness evaluate-copy --context "<what the text is>" --rules-file <path> \
+ *     [--rules-section "<heading>"] [--lang …] … copy.txt      # another kind of text
+ *   design-harness evaluate-copy [--rules-file … --context …] [--lang …] --print-brief   # the brief, nothing sent
  *
  * The copy file: `# Label` opens a section; `> …` is its message note (what the visitor
  * should take away — printed beside the back-translations for the caller to compare,
@@ -54,8 +58,8 @@
  * reports they would cost at API list prices (on a subscription they draw on the plan
  * instead). A call takes about ten seconds; a page's copy, a few minutes.
  *
- * Exit codes: 0 every sentence passes · 1 bad arguments, no or an invalid profile, an
- * unreadable file or a missing section · 2 the CLI or a reply failed for some sentence
+ * Exit codes: 0 every sentence passes · 1 bad arguments, no or an invalid settings file,
+ * an unreadable file or a missing section · 2 the CLI or a reply failed for some sentence
  * (the rest are still printed) · 3 at least one sentence fails (an `edit` alone exits 0).
  *
  * The pure half is `evaluateCopyLib.mjs`, tested by `evaluate-copy.test.mjs`.
@@ -63,13 +67,14 @@
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 import { resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { cliReplyText, mapLimit } from '../../lib/claudeCli.mjs';
 import { loadPreset, presetNames } from '../../lib/config.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
 import { markdownSection } from '../../lib/markdown.mjs';
+import { recordValues } from '../../lib/records.mjs';
 import {
   aggregateRuns,
   buildSentenceCall,
@@ -81,7 +86,6 @@ import {
   parseCopyArgs,
   parseCopyFile,
   parseSentenceVerdict,
-  profileValue,
   requestPlan,
   sentenceJobs,
 } from './evaluateCopyLib.mjs';
@@ -118,13 +122,16 @@ function runClaude({ args, input }) {
   });
 }
 
-function readSection(file, heading, key) {
-  let text;
+function readText(file, key) {
   try {
-    text = readFileSync(file, 'utf8');
+    return readFileSync(file, 'utf8');
   } catch (err) {
     throw new HarnessError(`${key}: cannot read ${file} (${err.message})`);
   }
+}
+
+function readSection(file, heading, key) {
+  const text = readText(file, key);
   try {
     return markdownSection(text, heading);
   } catch {
@@ -132,52 +139,55 @@ function readSection(file, heading, key) {
   }
 }
 
-/** The brief of the mode the run judges, from the profile. */
-function briefFor(mode, config, surface, language) {
-  const modeConfig = config.copy.modes[mode];
-  if (mode === 'site') {
-    const product = surface.surface.records.product;
-    const at = `surfaces.${surface.name}.records.product`;
-    const context = profileValue(config, modeConfig.contextFrom);
-    if (typeof context !== 'string' || !context.trim()) {
-      throw new HarnessError(`copy.modes.site.contextFrom: "${modeConfig.contextFrom}" is not a text key of the profile`);
-    }
-    return copyBrief({
+/** The brief the run judges by: the site's, from the surface's records, or the rules file's. */
+function briefFor(parsed, found, language) {
+  const { config, surface, name } = found;
+  const facts = recordValues(surface.records);
+  if (parsed.mode === 'rules') {
+    const file = resolve(parsed.rulesFile);
+    const rules = parsed.rulesSection ? readSection(file, parsed.rulesSection, '--rules-file') : readText(file, '--rules-file').trim();
+    if (!rules) throw new HarnessError(`--rules-file: ${file} holds no rules`);
+    return modeBrief({
       language,
-      audience: readSection(product, modeConfig.readerSection, at),
-      voice: readSection(product, modeConfig.voiceSection, at),
-      context: context.trim(),
+      rules,
+      context: parsed.context,
+      productName: facts.productName,
+      productLanguage: surface.languagePreset.name,
     });
   }
-  return modeBrief({
+  const product = surface.records.product;
+  const at = `surfaces.${name}.records.product`;
+  const context = parsed.context ?? facts.oneParagraph;
+  if (!context) {
+    throw new HarnessError(
+      `surfaces.${name}.records.facts: ${surface.records.facts} has no "${config.defaults.facts.paragraphSection}" section to say what the product is; write it, or pass --context`,
+    );
+  }
+  return copyBrief({
     language,
-    rules: readSection(modeConfig.rulesFile, modeConfig.rulesSection, `copy.modes.${mode}.rulesFile`),
-    context: modeConfig.context,
-    productName: config.product.name,
-    productLanguage: config.languagePreset.name,
+    audience: readSection(product, config.defaults.copy.readerSection, at),
+    voice: readSection(product, config.defaults.copy.voiceSection, at),
+    context,
   });
 }
 
 async function main() {
   const { surface: surfaceName, rest } = takeSurfaceOption(process.argv.slice(2));
-  const surface = await resolveSurface({ surface: surfaceName });
-  if (!surface) {
+  const found = await resolveSurface({ surface: surfaceName });
+  if (!found) {
     throw new HarnessError(
-      'evaluate-copy judges by the profile (the reader, the voice, the product): run it inside a project with a design-harness.json',
+      "evaluate-copy judges by the surface's records (the reader, the voice, the product): run it inside a project with a design-harness.json",
     );
   }
-  const { config } = surface;
-  const modes = Object.entries(config.copy.modes)
-    .filter(([, v]) => v)
-    .map(([k]) => k);
-  const parsed = parseCopyArgs(rest, { lang: config.language, model: config.copy.model, maxRequests: config.copy.maxRequests, modes });
+  const { config, surface } = found;
+  const parsed = parseCopyArgs(rest, { lang: surface.language, model: config.defaults.copy.model, maxRequests: config.defaults.copy.maxRequests });
   if (parsed.error) {
     console.error(`evaluate-copy: ${parsed.error}`);
     return 1;
   }
   const preset = presetNames('languages').includes(parsed.lang) ? await loadPreset('languages', parsed.lang) : null;
   const language = preset ? preset.name : languageName(parsed.lang);
-  const brief = briefFor(parsed.mode, config, surface, language);
+  const brief = briefFor(parsed, found, language);
   if (parsed.printBrief) {
     console.log(brief);
     return 0;
@@ -195,7 +205,7 @@ async function main() {
     console.error('evaluate-copy: the copy file holds no sentence');
     return 1;
   }
-  const examples = join(config.copy.examplesDir, `${parsed.lang}.md`);
+  const examples = join(surface.records.copyExamples, `${parsed.lang}.md`);
   if (!existsSync(examples)) {
     console.error(`evaluate-copy: note — no copy examples for "${parsed.lang}" (${examples}): the evaluator is uncalibrated for this language.`);
   }

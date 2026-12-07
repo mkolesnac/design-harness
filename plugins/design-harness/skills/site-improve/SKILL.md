@@ -1,6 +1,6 @@
 ---
 name: site-improve
-description: "Use to diagnose and improve a product's marketing site (a design-harness surface of kind marketing-site) and carry it to a verified, built result: a page rework in the settled look, fixes, a section, a picture, a page's copy and argument, carrying the current candidate look to another page, or a whole-site run with its structure pass. Routes a run on an exploring look that asks for new design directions to /design-harness:site-look."
+description: "Use to diagnose and improve a product's marketing site (a design-harness surface of kind site) and carry it to a verified, built result: a page rework in the settled look, fixes, a section, a picture, a page's copy and argument, carrying the current candidate look to another page, or a whole-site run with its structure pass. Routes a run on an exploring look that asks for new design directions to /design-harness:site-look."
 argument-hint: "[<surface>[/<page>]] [note…] [auto]"
 ---
 
@@ -26,10 +26,9 @@ by a path into the plugin.
 **Use it for:** any question about how a page of the site looks or reads, a rework, a
 new page, a new picture. **Not for:** a sweep of many pages for conformance to a rule,
 which is not a design run; a token fix or a line of copy the user dictated, which is
-made directly; a surface of another kind (`product-ui`), which the project's own design
-command runs on `docs/engine/steps.md` (read through `design-harness docs path
-engine/steps`) — an argument naming such a surface is answered with one line saying so,
-and the run ends. Those surfaces never read this procedure.
+made directly; a surface of another kind (`ui`), which the product-UI procedure runs on
+`docs/engine/steps.md` — an argument naming such a surface is answered with one line
+saying so, and the run ends. Those surfaces never read this procedure.
 
 **The steps are `docs/engine/steps.md`'s**, the procedure every design run follows.
 This skill routes the run: it reads three inputs (below, „Two modes"), sets the run's
@@ -54,22 +53,23 @@ from them.
 
 `[<surface>[/<page>]] [note…] [auto]`
 
-- **No argument** (or `auto` alone) — the homepage of the profile's one surface of kind
-  `marketing-site` (`<surface>/<indexPage>`), the run saying so in one line; where the
-  profile has several, the run names them in one line and ends. The surfaces are read as
-  for a first word that names no surface (below).
-- **`<surface>/<page>`** — one page: `<surface>` a key of the profile's `surfaces` whose
-  `kind` is `marketing-site`, `<page>` the page's file name under
-  `surfaces.<s>.pagesDir` without its extension, `surfaces.<s>.indexPage` the homepage.
+- **No argument** (or `auto` alone) — the homepage of the settings' one surface of kind
+  `site` (`<surface>/<defaults.indexPage>`), the run saying so in one line; where the
+  settings have several, the run names them in one line and ends. The surfaces are read
+  as for a first word that names no surface (below).
+- **`<surface>/<page>`** — one page: `<surface>` a key of the settings' `surfaces` whose
+  `kind` is `site`, `<page>` the page's file name under `surfaces.<s>.pagesDir` without
+  its extension, `defaults.indexPage` the homepage.
 - **`<surface>` alone** — a whole-site run, with or without a note after it (a note
   there, even one that names a page, keeps the run on the whole site:
   `docs/site/whole-site.md` → „The structure pass"), which also reads
   `docs/site/whole-site.md` in the place „The files a run reads" (below) gives it.
 - **A first word that names no surface** starts the note, and the surface is the
-  profile's one surface of kind `marketing-site`; where the profile has several and the
-  note names none of them, the run names them in one line and ends. The surfaces and
-  their kinds are read, before step 0 resolves the one surface, from
-  `design-harness config show` run without `--surface` (its `surfaces.<s>.kind` lines).
+  settings' one surface of kind `site`; where the settings have several and the note
+  names none of them, the run names them in one line and ends. The surfaces and their
+  kinds are read, after step 0's settings check and before step 0 resolves the one
+  surface, from `design-harness config show` run without `--surface` (its
+  `surfaces.<s>.kind` lines).
 - **The note** — every word after the surface that is not `auto`: the user's
   description of the problem. On a run whose first word names no surface: a note that
   names a page („the pricing page") runs on that page, its file under
@@ -77,27 +77,39 @@ from them.
   small") → find the page from
   `surfaces.<s>.pagesDir` and the site's navigation, and say which you chose; a note
   that judges the look („dull", „loud", „busy") or names no part of any page runs on the
-  homepage (`surfaces.<s>.indexPage`), where a round's directions are drawn, and the run
+  homepage (`defaults.indexPage`), where a round's directions are drawn, and the run
   says so.
 - **`auto`**, as the last word — an unattended run (`docs/engine/steps.md` →
   „Unattended runs (`auto`)"; `docs/site/core.md` → „What the site adds to the shared
   steps" → „Unattended runs (`auto`)").
 
-## Step 0 — the profile and the three inputs
+## Step 0 — the settings and the three inputs
 
-1. **Resolve the profile** from the project root:
-   `design-harness config show --surface <s> --port auto` (`docs/engine/steps.md` → 0 →
-   „Resolve the profile once"). Every step names profile keys and takes their values
-   from this output. A project with no `design-harness.json` has no profile: the run
-   says so in one line, names `/design-harness:site-init`, and ends; a profile that does
-   not resolve stops the run with the message the command prints.
-2. **Read the three inputs**: the look's line (the first line of
+1. **Check the settings** from the project root: `design-harness config check`. Where
+   the settings file, `design-harness.json`, is missing, is version 1, or records a path
+   that is gone, write it before anything else: run `design-harness setup --dry-run
+   --json`, ask the owner with `AskUserQuestion`, one question per surface it found
+   (confirm the detection, or correct it through „Other" as `key=value` pairs:
+   `kind=ui language=cs recordPaths.facts=docs/facts.md`, or `skip` to leave the surface
+   out), then run `design-harness setup --yes` with each correction as `--set
+   <s>.<key>=<value>` and each skipped surface as `--drop <s>`. Under `auto` nothing is
+   asked: `design-harness setup --yes` takes the detection, and a value it cannot detect
+   (a language) stops the run with the key named. A project whose setup finds no
+   `PRODUCT.md` and no site has nothing to design yet: the run says so in one line, names
+   `/design-harness:site-init`, and ends. The settings are never edited by hand
+   (`docs/settings.md`).
+2. **Resolve the settings** from the project root:
+   `design-harness config show --surface <s> --port auto` (`docs/engine/steps.md` → 0).
+   Every step names settings, records and defaults by their dotted path and takes their
+   values from this output; settings that do not resolve stop the run with the message
+   the command prints.
+3. **Read the three inputs**: the look's line (the first line of
    `surfaces.<s>.records.identity`, `IDENTITY.md`), the page's own line (`IDENTITY.md`
    → „Pages"; read only once the look is settled and the note does not hold the owner's
    „new design language"; a whole-site run reads the homepage's,
-   `surfaces.<s>.indexPage`; a page with no row is `composition: exploring`), and the
+   `defaults.indexPage`; a page with no row is `composition: exploring`), and the
    owner's note.
-3. **Route** by „The routing table" (below), its guards first. A run handed to
+4. **Route** by „The routing table" (below), its guards first. A run handed to
    `/design-harness:site-look` is handed over here, before step 1 — nothing has been
    captured and no worktree entered.
 
@@ -125,12 +137,12 @@ line of `IDENTITY.md`. Only the owner's words change it.
   its body as well as its frame and head (`IDENTITY.md` → „Built so far") — the run says
   so and ends.
 - **`look: settled <date>`** — written only when the owner answers „Settle on this look"
-  to the settle question at landing (`skills/site-settle/SKILL.md`, or the project's
-  `hooks.settle` command in its place) after a site design session that built a
-  candidate, or says so in so many words, with the owner's words beside it; the other
-  answer, „Keep exploring — land it as a candidate", lands the work and leaves the line
-  `exploring`. Approving pictures, picking a variant to see, or „land it" never writes
-  it. **What settles is the look, not the page.** From then on the identity's fixed core
+  to the settle question the run asks at its end (`skills/site-settle/SKILL.md`) after a
+  site design session that built a candidate, or says so in so many words, with the
+  owner's words beside it; the other answer, „Keep exploring — keep it as a candidate",
+  keeps the work on the run's branch as the current candidate and leaves the line
+  `exploring`. Approving pictures, picking a variant to see, or merging the branch never
+  writes it. **What settles is the look, not the page.** From then on the identity's fixed core
   (`IDENTITY.md` → „Fixed and open") binds every page, and a run renders no new design
   language. So a run on a page whose own mode is exploring (below, „A page's own mode")
   with no note, or whose note is about the page as a whole — its layout, composition,
@@ -172,10 +184,10 @@ exploring, the page lines are not read: every page follows the look's mode.
 - **Settling a page.** A session that ran a page rework on a page whose line reads
   exploring — one that built the picked composition, or one that ended on „Keep today's
   page" at the compositions stop or the first-screens stop, whose settle question then
-  asks whether to settle today's composition — ends with the page's settle question (`skills/site-settle/SKILL.md`, or
-  the project's `hooks.settle` command in its place), and the owner may also settle a
-  page in so many words. „Keep exploring this page" leaves the line as it is, and
-  landing alone settles nothing. Pages that share one body template (one page file or
+  asks whether to settle today's composition — ends with the page's settle question
+  (`skills/site-settle/SKILL.md`), and the owner may also settle a page in so many
+  words. „Keep exploring this page" leaves the line as it is, and merging the run's
+  branch alone settles nothing. Pages that share one body template (one page file or
   body layout rendering several URLs) share one line and settle together; pages that
   share only the frame's layout keep a line each.
 
@@ -277,14 +289,16 @@ site doc (any of them may replace a sentence of the shared steps, as above).
    stop where the pick changes what the homepage carries, and its homepage's route
    otherwise.
 4. **`docs/site/whole-site.md`**, on a whole-site run.
-5. **The project's `siteRules`**, at each step: where `surfaces.<s>.records.siteRules` is
-   set, its heading for a step (`## 3 — Diagnose` …) is part of that step and is read
-   with it, by whoever reads the step (`docs/engine/steps.md` → 0 → „The surface's own
-   rules"); null adds nothing.
+5. **The surface's „Design-run instructions"** (`PRODUCT.md` →
+   „Design-run instructions", `surfaces.<s>.records.product`), read at step 0 and held
+   through the run: a bullet outside a step heading binds the whole run, a rule under a
+   `###` heading naming a step (`### 3 — Diagnose` …) is part of that step and is read
+   with it, by whoever reads the step, and a file the section names is read where it
+   says (`docs/engine/steps.md` → 0). A `PRODUCT.md` without the section adds nothing.
 
 The docs `docs/site/core.md` hands to its agents — `docs/site/records.md`,
 `docs/site/pictures.md`, `docs/site/verification.md`, and `docs/site/app-pictures.md`
-only where `pictures.appCapture` is set — are read where it names them.
+only where the project has a `ui` surface — are read where it names them.
 
 ## Where a site run stops
 
@@ -297,7 +311,14 @@ A run that ran a page rework on a page whose line reads exploring at the run's e
 settled page made a page rework included, its line written back at step 5
 (`docs/site/page.md` → „Two modes") — and built the picked composition, or ended on
 „Keep today's page" at the compositions stop or the first-screens stop, ends with the
-settle step, timed as `skills/site-settle/SKILL.md` → „Who asks it, and when" says; the
-question is that skill's, or the project's `hooks.settle` command's where that is set.
+settle question, asked by the run itself at its end, as `skills/site-settle/SKILL.md` →
+„Who asks it, and when" says — never under `auto`, where it is a decision-stop item.
 Every other run — fixes, a picture, a section, a build on the current candidate, a page
 kept settled — asks nothing about settling.
+
+Every run that built ends as `docs/engine/steps.md` → 7 says: its work committed on the
+worktree's branch (step 1 entered the worktree), the report naming that branch beside the
+preview link — the dev server's URL, `surfaces.<s>.url`, serving the result — and the
+run never merges: the owner merges the branch with the project's own workflow. The
+learnings are step 8's (`docs/engine/steps.md` → 8), asked when the owner says the work
+is done, before the settle question.

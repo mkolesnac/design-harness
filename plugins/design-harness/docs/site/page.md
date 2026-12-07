@@ -89,9 +89,10 @@ for the look's exploring mode, `skills/site-look/SKILL.md`). This file adds:
   at „The compositions" says what „Keep today's page" then keeps, as the skill's „Two
   modes" → „The owner's structure pick" states it.
 
-The settle question at landing, after a run that built a new candidate or ran a page
-rework on a page whose own mode is exploring at the run's end: `skills/site-settle/SKILL.md` (the
-project's `hooks.settle` command in its place where that is set).
+The settle question at the end of the run, after a run that built a new candidate or
+ran a page rework on a page whose own mode is exploring at the run's end:
+`skills/site-settle/SKILL.md`'s question, asked by the run itself (never under `auto`,
+where it is a decision-stop item).
 
 ## Build paths
 
@@ -139,18 +140,18 @@ stylesheet as built are what its first screens are drawn in and checked against 
 - **Hooks — what moves this audience, before any argument.** On every run that writes
   several arguments (below, „Several arguments on a rework"), a hooks agent starts with
   Assessment A and the argument agent, seeing neither's output, the page or its
-  captures. Prompt: the voice digest (`audience.voiceFile`, as committed in the run's own
-  tree — what the audience said, on calls, in demos or interviews as the digest records
-  them, counted, its export day in its stamp; absent until the voice command has run,
-  `hooks.voiceRefresh` or `/design-harness:site-voice` where that is null), the product
-  facts (`product.factsFile`: what the visitor has today and believes, the benefits with
-  their ranking, what the product never does, and how strongly a page may sell and what
-  it may not promise where the file says), `PRODUCT.md` → Users, and the persona cards
-  of the page's market (`audience.personasFile`; the market is `market`, the one the
+  captures. Prompt: the voice digest (`surfaces.<s>.records.voice`, as committed in the
+  run's own tree — what the audience said, on calls, in demos or interviews as the
+  digest records them, counted, its export day in its stamp; absent until the owner has
+  run `/design-harness:site-voice`), the product facts (`surfaces.<s>.records.facts`:
+  what the visitor has today and believes, the benefits with their ranking, what the
+  product never does, and how strongly a page may sell and what it may not promise where
+  the file says), `PRODUCT.md` → Users, and the persona cards of the page's market
+  (`surfaces.<s>.records.personas`; the cards whose `Market:` line names the market the
   page's language serves). It writes ten to fifteen
   hooks that differ from one another, each numbered and:
-  - the promise, one sentence in the site's language (`language`), as the site's
-    visitor (`PRODUCT.md` → Users) would want to hear it;
+  - the promise, one sentence in the site's language (`surfaces.<s>.language`), as the
+    site's visitor (`PRODUCT.md` → Users) would want to hear it;
   - the benefit it rests on, by its number in the product facts, and nothing they
     forbid;
   - the belief or objection it answers, with its evidence: a theme of the digest with
@@ -158,8 +159,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     and what they believe");
   - the cards it is for.
 
-  Where the digest is missing (`audience.voiceFile` unset or absent), or the export day
-  in its stamp is more than `audience.voiceMaxAgeMonths` months back, the hooks are
+  Where the digest is missing (`surfaces.<s>.records.voice` absent), or the export day
+  in its stamp is more than `defaults.voice.maxAgeMonths` months back, the hooks are
   written with the product facts as their only evidence — a belief they name — the
   persona cards still naming who each is for, and step 4 says so (4, below). The
   orchestrator resumes the argument agent with the hooks (below).
@@ -186,15 +187,15 @@ stylesheet as built are what its first screens are drawn in and checked against 
   from the current page's copy, and is named by its angle in a few words — for example
   „set up in an afternoon", „no more chasing approvals", „every change on the record",
   „live before the quarter ends"; examples, not a list to pick from.
-  - **The one test of an argument is how well it sells the product (`product.name`) to
-    this audience.** The product facts' ranking for the page — the homepage's order, or
-    its area's lead benefit — is one candidate among them; an argument that leads with
-    something else says so in one line.
+  - **The one test of an argument is how well it sells the product (named in the
+    product facts' title) to this audience.** The product facts' ranking for the page —
+    the homepage's order, or its area's lead benefit — is one candidate among them; an
+    argument that leads with something else says so in one line.
   - **Today's argument is the recommendation unless real evidence says another sells
     better.** Real evidence is what real visitors and customers did or said — a count
     from the voice digest — or a figure the owner gives (a free tool's runs, sign-ups);
     how a model reading as a visitor answers a sentence is not evidence. With no voice
-    digest, or one past `audience.voiceMaxAgeMonths`, real evidence is the figures the
+    digest, or one past `defaults.voice.maxAgeMonths`, real evidence is the figures the
     owner gives, or none, and then today's
     argument is the recommendation. The agent ranks its arguments by that evidence and
     says, in one line for the strongest, whether it clears today's argument and on which
@@ -360,9 +361,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   --quality high` into the scratchpad under `skills/impeccable/reference/visualize.md`'s
   comp discipline and the COMPS rules the roll printed for this mode, the three cards'
   comps together. Each prompt carries what the product is in one paragraph
-  (`product.oneParagraph`), the two screens' copy from the picked argument, the card's
-  structure and finish for those sections and, on the hero, its header, each picture of
-  the app described from its brief as a language pair carries it (below, „A picture of
+  (the product facts → „In one paragraph"), the two screens' copy from the picked
+  argument, the card's structure and finish for those sections and, on the hero, its
+  header, each picture of the app described from its brief as a language pair carries it (below, „A picture of
   the app on a language pair and on a first screen"), and the fixed core's values — its
   faces, the canvas, its action colour — with a screenshot of a page other than the one
   under rework (another page's head) as `--ref`, the prompt saying the reference gives
@@ -492,7 +493,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
     slices, one folder per reading in that reading's own order of the two under neutral
     names, the key outside the folders, four readings. The orchestrator runs them through
     `design-harness blind-read --question understand`: each reader, the site's visitor
-    as the understanding reader's paragraph of `audience.readerFile` (its `##
+    as the understanding reader's paragraph of `surfaces.<s>.records.reader` (its `##
     understand`) describes them, says page by page what the product does for them, where
     they got lost and which pictures they could not read, and ranks the pages by how
     quickly and surely they understood it. A reading that fails, or ends on no ranking
@@ -560,7 +561,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   language pair (`docs/site/look.md` → 3 → „B. The language") it is described in its
   prompt from its brief — the screen, its records, the names, numbers and states the
   model is to draw — as Impeccable's comps carry real content
-  (`skills/impeccable/reference/visualize.md`); where `pictures.appCapture` is set, the
+  (`skills/impeccable/reference/visualize.md`); where the project has a `ui` surface, the
   brief's capture may go in as a reference image (`--ref`), the prompt saying it gives
   the screen's content and structure, not the look (`docs/site/app-pictures.md`). The
   pair sets where the app stands, how large, and the ambition of its treatment — its
@@ -579,9 +580,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
 On a run that wrote several arguments, next print the hooks (3 → „Hooks") — each hook's
 promise, its evidence and the objection it answers — with the voice digest's export day
 from its stamp; where there was no digest, or its export day is more than
-`audience.voiceMaxAgeMonths` months back, one line says the hooks rest on the product
-facts alone and names the voice command (`hooks.voiceRefresh`, or
-`/design-harness:site-voice` where that is null). Then each argument the same way as the
+`defaults.voice.maxAgeMonths` months back, one line says the hooks rest on the product
+facts alone and names `/design-harness:site-voice`, which the owner starts; the run does
+not. Then each argument the same way as the
 page's, one block per angle, naming the hook it leads with and the real evidence, where
 there is any, that it sells better than today's argument (3 → „Several arguments on a
 rework"). On a run that will render directions or compositions this report is printed
@@ -620,9 +621,8 @@ list of deviations from them, and the build rewrites both from the built site.
   `docs/site/core.md` → 7 → „What the run files after the build's commit" says (they move to
   `approved/` when the owner settles the page, `skills/site-settle/SKILL.md`), and
   where the built homepage orders the benefits differently from the product facts'
-  ranking, the report names the difference for a run of the facts command
-  (`hooks.factsRefresh`, or `/design-harness:site-facts` where that is null), which asks
-  the owner.
+  ranking, the report names the difference and `/design-harness:site-facts`, which the
+  owner starts (no run starts it) and which asks the owner.
 - **A build on the current candidate is recorded** with the candidate's own pictures:
   its first screens and the built page go into the calibration gallery's `liked/` with
   a row each in its `README.md` under the candidate's heading, as

@@ -75,6 +75,9 @@ The sites whose craft this one is held to, one per line with the owner's reason.
 
 Rules every design run on this site follows, beyond the plugin's procedure.
 
+- The site's mechanics — how it is installed, served, built and checked, where pictures
+  and their records live, scratch pages, redirects, how the product's mark is set — are
+  in `site/CLAUDE.md`; every run reads it at step 0, and the implementer reads it in full.
 - A page that pictures the invoice shows the invoice screen as the app has it, never a
   redrawn one.
 

@@ -1,12 +1,13 @@
 ---
 name: site-facts
-description: "Use to bring a product's facts file (design-harness product.factsFile, what every page of the marketing site is written from) up to date with the product: what changed in the product's code since the file's stamp, filtered to what a visitor would notice, proposed as Now/New text and applied only with the owner's yes. Called by a site run whose facts check finds the product moved, and on request."
+description: "Use to bring a product's facts file (design-harness's product-facts.md record, what every page of the marketing site is written from) up to date with the product: what changed in the product's code since the file's stamp, filtered to what a visitor would notice, proposed as Now/New text and applied only with the owner's yes. Started by the owner, on request or when a site run's report says the facts are stale; no run starts it."
 argument-hint: "[note…] [auto]"
 ---
 
 # /design-harness:site-facts
 
-The product facts (`product.factsFile`) are what every page of the site is written from:
+The product facts (`surfaces.<s>.records.facts`, `product-facts.md`) are what every page
+of the site is written from:
 what the product does, its price, what it never does, its benefits and their ranking,
 the numbers a page may state. Sessions working on the product never edit them — each
 would draw its own line between a feature and a detail, so the file would bloat and
@@ -18,32 +19,39 @@ commits, and writes nothing to the file before the owner's yes.
 
 **Where things are.** This skill belongs to the `design-harness` plugin, whose root is
 `${CLAUDE_PLUGIN_ROOT}`; every `docs/…` path in this file is under that root
-(`design-harness docs path <name>` prints a doc's absolute path). Every key below is its
-value in the calling site run's step-0 `design-harness config show` output (rerun in its
-worktree); run on its own, this skill runs `design-harness config show` itself. Where the
-project's `hooks.factsRefresh` names a command of its own, the site procedure calls that
-command instead of this skill; run by name, this skill says in one line that the project
-has its own and goes on.
+(`design-harness docs path <name>` prints a doc's absolute path). Every value below is
+read from `design-harness config show --surface <s>` (`<s>` the settings' one surface of
+kind `site`), which this skill runs from the project root after checking the settings as
+`skills/site-improve/SKILL.md` → „Step 0 — the settings and the three inputs", item 1,
+says (`design-harness config check`; where the file is missing, version 1 or stale,
+`design-harness setup --dry-run --json`, one `AskUserQuestion` per surface, then
+`design-harness setup --yes --set …`; under `auto`, `design-harness setup --yes`).
+**The code it checks against** is the roots of the project's surfaces of kind `ui`
+(`surfaces.<u>.root` of each — the product's own code); a project with none has the
+product's code elsewhere, and the stamp is the owner's dated word.
 
-**When it runs.** On request; from a site run's step 1, when the facts check finds
-commits on `product.facts.codePaths` since the stamp (`docs/site/core.md` → 1 → „Check
-the product facts are current first"); and from `/design-harness:site-settle` or a run's
-report when a built homepage orders the benefits differently from the facts' ranking —
-the caller names the difference, and it becomes an item of its own (step 4).
+**When it runs.** Only when the owner starts it: on request; when a site run's report
+says the facts are stale — the stamp's commit older than commits touching a `ui`
+surface's root, or, with no `ui` surface, the stamp older than
+`defaults.facts.maxAgeDays` days (`docs/site/core.md` → 1); and when a run's report or
+`/design-harness:site-settle` names a built homepage that orders the benefits
+differently from the facts' ranking — the owner passes the difference as the note, and
+it becomes an item of its own (step 4). No design run starts it: a run reads the facts
+as they stand and reports their staleness.
 
 ## Arguments
 
-`[note…] [auto]` — a note from the caller (a ranking difference, a capability the owner
-says changed) is read as an item to judge in step 2, never as text to apply. `auto` last:
-an unattended caller (below, „Under `auto`").
+`[note…] [auto]` — a note (a ranking difference, a capability the owner says changed) is
+read as an item to judge in step 2, never as text to apply. `auto` last: an unattended
+caller (below, „Under `auto`").
 
 ## Step 1 — What changed
 
-Read the stamp at the top of `product.factsFile` with `product.facts.stampPattern`: its
-`date` group, and its `sha` group where the pattern has one. Then:
+Read the stamp at the top of the facts with `defaults.facts.stampPattern`: its `date`
+group, and its `sha` group where the stamp names a commit. Then:
 
 ```
-git log --no-merges --date=short --format='%h %ad %s' <sha>..HEAD -- <each path of product.facts.codePaths>
+git log --no-merges --date=short --format='%h %ad %s' <sha>..HEAD -- <the root of each ui surface>
 ```
 
 Commit subjects are the input. Open a commit (`git show --stat <sha>`, then the diff)
@@ -51,8 +59,8 @@ only when its subject is too vague to judge. No stamp, or a sha the log cannot r
 means a full re-read: treat every section of the file as unverified and check it against
 the code.
 
-**With `product.facts.codePaths` empty**, the product's code is not in this repository
-and the stamp is the owner's dated word: there is no log to read. Print the file's
+**With no `ui` surface**, the product's code is not in this repository and the stamp is
+the owner's dated word: there is no log to read. Print the file's
 claims section by section — the paragraph, plans and price, what it does, what it never
 does, what the visitor has today and believes, the benefits, the checkable numbers — and
 ask the owner, with one `AskUserQuestion`, whether
@@ -99,18 +107,17 @@ proposal says so.
 
 ## Step 3 — Re-check what the file already says
 
-- **Every quoted label and every cited path** in the file: search the code under
-  `product.facts.codePaths` for each label the file quotes as the product's own, and
+- **Every quoted label and every cited path** in the file: search the code under the `ui`
+  surfaces' roots for each label the file quotes as the product's own, and
   check each path it cites exists. A label assembled from parts is an expected miss —
   confirm it by reading its source. A renamed label gets its new wording; a moved path
   its new home.
-- **The checkable numbers**, recounted: where `product.facts.countsCommand` is set, run
-  it from the project root and hold every number it prints against the file's
-  „Checkable numbers"; a number it does not print is counted by hand from the code, and
-  one that cannot be counted from here is named in the proposal as unverified, never
-  kept silently.
+- **The checkable numbers**, recounted by hand from the code against the file's
+  „Checkable numbers"; a number that cannot be counted from here is named in the
+  proposal as unverified, never kept silently. The skill runs no command of the
+  project's to count them.
 
-With `codePaths` empty there is no code to search: this step checks only that every
+With no `ui` surface there is no code to search: this step checks only that every
 checkable number has the source the file gives it.
 
 ## Step 4 — Propose the edit
@@ -142,7 +149,8 @@ only the new text of a change.
 The file's own rules bind every proposed line:
 
 - **One bullet per capability**, in its section, in the file's register: what the
-  product does, with the product's real label in the site's language (`language`), and
+  product does, with the product's real label in the site's language
+  (`surfaces.<s>.language`), and
   a source path where the file cites them.
 - **A moment only when it makes a benefit concrete.**
 - **No implementation detail** beyond the source path: no step ids, columns or
@@ -166,19 +174,16 @@ The file's own rules bind every proposed line:
 
 Apply what the owner approved. Then:
 
-- **Move the stamp** to today's date, in the form `product.facts.stampPattern` matches:
-  with `codePaths` set, the commit the check covered — `git rev-parse --short HEAD`,
-  read before this edit is committed (with the project's default pattern, `Verified
-  against the code: <date>, at commit <sha>.`); with `codePaths` empty, the owner's dated
-  word (`Verified by the owner: <date>.`). Check the new line matches the pattern and
-  carries the `sha` group where `codePaths` is set.
+- **Move the stamp** to today's date, in the form `defaults.facts.stampPattern` matches:
+  with a `ui` surface, the commit the check covered — `git rev-parse --short HEAD`, read
+  before this edit is committed (`Verified against the code: <date>, at commit
+  <sha>.`); with none, the owner's dated word (`Verified by the owner: <date>.`). Check
+  the new line matches the pattern and carries the `sha` group where there is a `ui`
+  surface.
 - **Re-run step 3's checks**; every checkable number must hold.
-- **Report** what changed in one line per group. Run on its own, the edit is left
-  uncommitted for the owner; run from a site run's step 1, it is left in the run's tree
-  and committed with the run's work — alone on the run's branch where the run builds
-  nothing (`docs/site/core.md` → „What the site adds to the shared steps" →
-  „Constraints"); run from the project's landing command
-  (`hooks.landing`), that command commits it.
+- **Report** what changed in one line per group. The edit is left uncommitted for the
+  owner, who commits it as the project commits any change; a site run started after it
+  reads the facts as committed in its own tree.
 
 If the owner applies nothing, still move the stamp: the commits were judged, and the
 next run should not judge them again. When step 2 kept nothing and step 3 found nothing

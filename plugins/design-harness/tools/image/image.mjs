@@ -3,16 +3,17 @@
 // style, for Claude to look at and judge, and animates an approved one into a
 // quiet loop.
 //
-//   design-harness image styles
+//   design-harness image styles [--surface NAME]
 //   design-harness image generate <style> "<subject>" [--engine vector|raster] [--n 1-4] [--aspect 4:3] [--seed N] [--resolution 1K|2K|4K] [--edit <image.png>] [--out DIR]
 //   design-harness image adopt <style> <image.png>
 //   design-harness image train <style>
 //   design-harness image animate <style> <still.png> "<what moves>" --brief <file.json> [--model seedance|kling] [--duration 5] [--n 1-2] [--no-loop] [--whiten] [--seed N] [--out DIR] [--over-cap]
 //   design-harness image finish <still.png> <NN.raw.mp4> [--whiten] [--no-loop]
 //
-// From the profile: the styles are `<images.stylesDir>/<style>.json` with their
-// reference images in `<style>/refs/` (a style file anywhere is named by its
-// path ending in .json, profile or not); a brief gets `images.clipCap` clips,
+// From the settings (`--surface`, else the first `site` surface): the styles are
+// the surface's image-styles record, `<surfaces.<s>.records.imageStyles>/<style>.json`
+// with their reference images in `<style>/refs/` (a style file anywhere is named by
+// its path ending in .json, settings or not); a brief gets `defaults.images.clipCap` clips,
 // counted in the clip ledger `~/.cache/design-harness/<project-slug>/animate-ledger.json`
 // (outside the repository and the temp folder, so the cap survives a reboot
 // and every worktree). The fal.ai key is FAL_KEY or `~/.config/fal/key`.
@@ -35,7 +36,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { homedir, tmpdir } from 'node:os'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 
-import { resolveSurface } from '../../lib/browser/surface.mjs'
+import { resolveSurface, takeSurfaceOption } from '../../lib/browser/surface.mjs'
 import { loadResvg } from '../../lib/deps.mjs'
 import { ffmpeg, ffmpegFrames, ffmpegProbe, requireFfmpeg } from '../../lib/ffmpeg.mjs'
 import {
@@ -75,16 +76,24 @@ const TIMEOUT_MS = 5 * 60 * 1000
 const VIDEO_TIMEOUT_MS = 15 * 60 * 1000
 const STILL_MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' }
 
-// The profile, when the working directory has one: the styles folder, the clip
-// cap and the user-state folder of the clip ledger.
-const found = await resolveSurface({}).catch((error) => {
+// The settings, when the working directory has them: the styles folder and the
+// user-state folder of the clip ledger.
+let surfaceArg
+let argv
+try {
+  ;({ surface: surfaceArg, rest: argv } = takeSurfaceOption(process.argv.slice(2)))
+} catch (error) {
+  console.error(`image: ${error.message}`)
+  process.exit(1)
+}
+const found = await resolveSurface({ surface: surfaceArg }).catch((error) => {
   console.error(`image: ${error.message}`)
   for (const d of error.details ?? []) console.error(`  ${d}`)
   process.exit(1)
 })
 const config = found?.config ?? null
-const STYLES_DIR = config ? config.images.stylesDir : null
-const CLIP_CAP = config ? config.images.clipCap : ANIMATE_CLIP_CAP
+const STYLES_DIR = found ? found.surface.records.imageStyles : null
+const CLIP_CAP = ANIMATE_CLIP_CAP
 const LEDGER_FILE = config ? join(config.userStateDir, 'animate-ledger.json') : null
 
 function fail(message, code = 1) {
@@ -217,7 +226,7 @@ function renderSvgPreview(svgPath) {
 }
 
 function commandStyles() {
-  if (!STYLES_DIR) fail('No profile: the styles are listed from the profile\'s images.stylesDir. Run inside a project with a design-harness.json.')
+  if (!STYLES_DIR) fail('No settings file: the styles are listed from the surface\'s image-styles record (surfaces.<s>.records.imageStyles). Run inside a project with a design-harness.json.')
   const files = existsSync(STYLES_DIR) ? readdirSync(STYLES_DIR).filter((f) => f.endsWith('.json')) : []
   if (files.length === 0) fail(`No styles yet (${STYLES_DIR}).`, 2)
   for (const file of files.sort()) {
@@ -420,7 +429,7 @@ function finishClip(raw, base, stillPath, options) {
 }
 
 function readLedger() {
-  if (!LEDGER_FILE) fail('No profile: animate counts each brief\'s clips in the project\'s clip ledger. Run inside a project with a design-harness.json.')
+  if (!LEDGER_FILE) fail('No settings file: animate counts each brief\'s clips in the project\'s clip ledger. Run inside a project with a design-harness.json.')
   if (!existsSync(LEDGER_FILE)) return {}
   try {
     return JSON.parse(readFileSync(LEDGER_FILE, 'utf8'))
@@ -580,7 +589,7 @@ function commandFinish(positional, flags) {
   reportClip(finishClip(rawPath, rawPath.replace(/\.raw\.mp4$/, ''), resolve(still), options), options)
 }
 
-const { positional, flags } = parseArgs(process.argv.slice(2))
+const { positional, flags } = parseArgs(argv)
 const [command, ...rest] = positional
 
 try {
