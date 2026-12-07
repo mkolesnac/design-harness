@@ -1,6 +1,6 @@
 {
   "name": "design-harness",
-  "description": "Design runs for a product's marketing site and UI: a profile-driven procedure (design-harness.json), capture and image tools behind the design-harness dispatcher, and the site skills.",
+  "description": "Design runs for a product's marketing site and its product UI: the design-run procedure, the capture, measuring and image tools behind the design-harness dispatcher, and the site and product-UI skills. A project provides its design records; the plugin writes its settings file.",
   "author": {
     "name": "design-harness maintainers"
   },

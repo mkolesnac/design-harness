@@ -202,17 +202,17 @@ describe('loadConfig', () => {
   test('from a worktree, paths resolve in the worktree and project state in the main tree; urlCommand runs with {tree}', async () => {
     const repo = makeRepo({ fixture: true });
     const wt = addWorktree(repo, 'hero-rework');
-    const { config } = await loadConfig({ cwd: join(wt, 'site', 'src') });
+    const { config } = await loadConfig({ cwd: join(wt, 'site', 'src'), port: '47913' });
     expect(config.projectRoot).toBe(wt);
     expect(config.settingsPath).toBe(join(wt, 'design-harness.json'));
     expect(config.mainTree).toBe(repo);
     expect(config.stateDir).toBe(join(repo, '.design-harness'));
     expect(config.tree).toBe('hero-rework');
     expect(config.surfaces.web.records.product).toBe(join(wt, 'site/PRODUCT.md'));
-    // urlCommand runs in place of url, with {tree} substituted; the fixture's command
-    // prints the URL only where a server answers there, and otherwise fails saying so.
+    // urlCommand runs in place of url, with {tree} and {port} substituted; the fixture's
+    // command prints the URL only where a server answers there, and otherwise fails saying so.
     const app = config.surfaces.app;
-    expect(app.urlCommand).toBe('node scripts/dev-url.mjs hero-rework');
+    expect(app.urlCommand).toBe('node scripts/dev-url.mjs hero-rework 47913');
     expect(app.urlFrom).toBe('urlCommand');
     if (app.url === null) expect(app.urlError).toMatch(/no server answers at http:\/\/hero-rework\.app\.localhost:47913/);
     else expect(app.url).toBe('http://hero-rework.app.localhost:47913');
@@ -281,6 +281,18 @@ describe('loadConfig', () => {
     expect(config.surfaces.web.url).toBeNull();
     expect(config.surfaces.web.urlError).toBe('urlCommand exited 3: no server running');
     expect(warnings).toEqual(['surfaces.web.url: urlCommand exited 3: no server running']);
+    // A command that needs {port} is not run when no port was given: the URL is unknown,
+    // with no warning and no error, until a run gives it its port.
+    const needsPort = repoWith((p) => {
+      p.surfaces.web.urlCommand = 'echo "should not run" >&2; exit 3 # {port}';
+    });
+    const noPort = await loadConfig({ cwd: needsPort, surface: 'web' });
+    expect(noPort.config.surfaces.web).toMatchObject({ url: null, urlFrom: 'urlCommand' });
+    expect(noPort.config.surfaces.web.urlError).toBeUndefined();
+    expect(noPort.warnings).toEqual([]);
+    const fixture = await loadConfig({ cwd: makeRepo({ fixture: true }) });
+    expect(fixture.warnings).toEqual([]);
+    expect(fixture.config.surfaces.app.url).toBeNull();
     const notRun = await loadConfig({ cwd: bad, surface: 'web', runUrl: false });
     expect(notRun.config.surfaces.web).toMatchObject({ url: 'http://localhost:{port}', urlFrom: 'urlCommand' });
   });

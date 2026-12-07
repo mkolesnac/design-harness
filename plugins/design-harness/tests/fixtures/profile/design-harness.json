@@ -30,7 +30,7 @@
       },
       "start": "npm --prefix app run dev -- --port {port}",
       "url": "http://localhost:{port}",
-      "urlCommand": "node scripts/dev-url.mjs {tree}",
+      "urlCommand": "node scripts/dev-url.mjs {tree} {port}",
       "language": "en",
       "checks": ["npm --prefix app test"],
       "signIn": "/login"

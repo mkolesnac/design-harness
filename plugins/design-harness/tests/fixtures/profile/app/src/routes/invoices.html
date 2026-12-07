@@ -1,1 +1,27 @@
-<!doctype html><html lang="en"><body><h1>Invoices</h1></body></html>
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Invoices – Wordbill</title></head>
+<body>
+  <!-- The invoice list: one row per invoice. Its states: an invoice is a draft (its
+       word count still counting, or counted and not sent), sent, paid or overdue (sent
+       and past its due date). A row opens the invoice in a drawer. -->
+  <h1>Invoices</h1>
+  <nav aria-label="Status">
+    <a href="?status=draft">Drafts</a> <a href="?status=sent">Sent</a> <a href="?status=paid">Paid</a>
+  </nav>
+  <a href="/invoices/new">New invoice</a>
+  <table>
+    <thead>
+      <tr><th>Invoice</th><th>Client</th><th>Words</th><th>Rate</th><th>Amount</th><th>Dated</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>WB-0142</td><td>Lindqvist Legal</td><td>4,210</td><td>$0.11 per word</td><td>$463.10</td><td>3 Nov 2026</td><td>Paid</td></tr>
+      <tr><td>WB-0143</td><td>Atelier Morel</td><td>1,980</td><td>Minimum fee</td><td>$250.00</td><td>12 Nov 2026</td><td>Sent</td></tr>
+      <tr><td>WB-0139</td><td>Fernhill Books</td><td>6,050</td><td>$0.09 per word</td><td>$544.50</td><td>20 Oct 2026</td><td>Overdue</td></tr>
+      <tr><td>WB-0144</td><td>Northgate Press</td><td>Counting 2 source files …</td><td>$0.10 per word</td><td>—</td><td>Not dated yet</td><td>Draft</td></tr>
+    </tbody>
+  </table>
+  <!-- The empty state, shown when the account has no invoice: -->
+  <p hidden>No invoices yet. A new invoice counts the words of a job's source files and applies the client's rate.</p>
+</body>
+</html>

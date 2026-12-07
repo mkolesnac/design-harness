@@ -59,6 +59,10 @@ stops, each with the doc whose „Where a site run stops" holds it:
 - **At the end of the run, settle or keep exploring** — `skills/site-settle/SKILL.md`,
   whose question the run asks itself at its end.
 
+Beside these, only setup's question at step 0 and the sign-in's
+(`docs/engine/steps.md` → 2 → „Signing in"; `docs/site/app-pictures.md` → „The capture
+command") are asked, each only where the session lacks the answer.
+
 **Every stop is asked with one `AskUserQuestion` call** (a stop of more than four
 questions asks the rest in further calls, each straight after the one before), made
 after the message that prints the arguments or links the sheet (the shared step 4 →
@@ -126,9 +130,11 @@ two combined, a change named, all rejected for a new round.
   nothing and ends as a run on „Verdict only" does: its report prints the before score
   alone with each kept picture, its readers' marks and the queue, it offers to remove
   the worktree (none where it committed something alone on its branch, „What the site
-  adds to the shared steps" → „Constraints", and none on a page rework of a page whose
-  line reads exploring, whose report ends as 4 → „Good as it is" says, on the settle
-  line), and it proposes its learnings where the shared step 8 says.
+  adds to the shared steps" → „Constraints" — its report then ends with the branch's name
+  and that commit, for the owner to merge, `docs/engine/steps.md` → 7 — and none on a
+  page rework of a page whose line reads exploring, whose report ends as 4 → „Good as
+  it is" says, on the settle line), and it proposes its learnings where the shared step
+  8 says.
   Under `auto` nothing is asked: the recommended option is taken — keeping today's
   picture builds nothing for it — and the print says it was taken on recommendation.
 - **A new set of photographs**, when the run brings one (step 5): the new set, and
@@ -286,10 +292,12 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   through the owner's „Keep today's page" at the compositions stop or the first-screens
   stop, with no picture marked to redraw and no changed line the keep builds into
   today's layout (3 → „The copy-fit pass" names them) (the skill's „Two modes").
-  What a run that reaches it left in its tree — a sheet filed in the gallery, the
-  product facts' edit, the copy examples — is committed alone on the run's branch, and
-  no worktree removal is then offered (below, „Constraints"). A page rework that reaches
-  it on a page whose line reads exploring offers none either: its report ends on the line `skills/site-settle/SKILL.md` → „Who asks it, and
+  What a run that reaches it left in its tree — a sheet filed in the gallery, the copy
+  examples — is committed alone on the run's branch, its report ending with the branch's
+  name and that commit (`docs/engine/steps.md` → 7 → „The branch and the preview
+  link"), and no worktree removal is then offered (below, „Constraints"). A page rework
+  that reaches it on a page whose line reads exploring offers none either: its report
+  ends, after the branch, on the line `skills/site-settle/SKILL.md` → „Who asks it, and
   when" names, and the settle question follows when the owner says the work is done.
 - **No rework rendered.** A whole-site run whose structure pass ran has stopped for its
   structure in step 3 already, unless it runs under `auto`; a site run still stops,
@@ -458,8 +466,10 @@ A rework's comp round, and what its comps become without image generation:
   the one captured and judged; never judge the fallback the flag turns off (a page with
   no quotes).
 - **Check the product facts are current first.** Read the stamp at the top of the
-  product facts (`surfaces.<s>.records.facts`) by `defaults.facts.stampPattern`. Where
-  the project has a `ui` surface, run `git log --no-merges --oneline <sha>..HEAD --
+  product facts (`surfaces.<s>.records.facts`) by `defaults.facts.stampPattern`. Whether
+  the project has a `ui` surface, and its root, is read from the other surfaces' kinds
+  and roots step 0 read (`docs/engine/steps.md` → 0 → „Resolve the settings once").
+  Where the project has a `ui` surface, run `git log --no-merges --oneline <sha>..HEAD --
   <the root of each ui surface>` (`<sha>` the stamp's `sha` group); where it has none,
   the stamp is the owner's dated word, and it is behind when its date is more than
   `defaults.facts.maxAgeDays` days old. A stamp the pattern does not find, or one with no
@@ -905,7 +915,9 @@ from the layout component the page imports). A whole-site run's inventory:
     Voice sections), the page's kept lines in rendered order, and the native examples
     for the language (`<surfaces.<s>.records.copyExamples>/<language>.md`: real headings and leads from
     sites written in that language, each one the evaluator passed) — not the app, the
-    pictures or the argument agent's reasoning. It writes the page's changed lines — on
+    pictures or the argument agent's reasoning; the whole-run bullets and step rules it
+    carries (`docs/engine/steps.md` → 0 → „The surface's own rules") are read for what
+    they ask of the writer, and a file of the app they name is not opened by it. It writes the page's changed lines — on
     a rework, an argument's whole page, headline to close — as one piece in one voice, as
     a native copywriter would say the notes to the site's visitor (`PRODUCT.md`'s Users)
     who has not opened the app, the facts telling it what is true and the notes what
@@ -998,8 +1010,9 @@ from the layout component the page imports). A whole-site run's inventory:
   the run draws is skipped, and so is a page sent to the page queue that builds nothing
   in this run but the frame (`docs/site/whole-site.md` → 4 → „The page queue"); every
   other sampled page with a changed line gets the pass; on a whole-site run whose
-  structure pass runs, the homepage's pass waits for the structure stop's answer, since
-  a pick may make the homepage a page rework. A page rework whose owner keeps today's page at the
+  structure pass runs, every sampled page's pass waits for the structure stop's answer,
+  since a pick may make the homepage a page rework and so send the other sampled pages
+  to the page queue (`docs/site/whole-site.md` → 4 → „The page queue"). A page rework whose owner keeps today's page at the
   compositions stop or the first-screens stop, a run that builds on the candidate whose
   owner keeps today's page at the first-screens stop, and an exploring run whose owner keeps
   the candidate's language and today's argument at the language stop, get the pass then,
@@ -1628,7 +1641,9 @@ from the layout component the page imports). A whole-site run's inventory:
   any of them enters the site; under `auto` the set is returned as a decision-stop item,
   since a photograph is public and the pick is the owner's. A photograph that breaks a
   picture rule is replaced from the settled words of its section and the room they need,
-  never re-rendered from itself.
+  never re-rendered from itself. Photographs a picked language pair or first screen
+  carries were picked there and are not asked again; this stop is for a set the run
+  brings to a section whose first screen it does not draw.
 - **One more acceptance criterion:** the page makes the settled argument, its proofs in
   their order.
 - **A frame change siblings share** is also an edit to the shared layout component and
@@ -1722,8 +1737,9 @@ from the layout component the page imports). A whole-site run's inventory:
   built") — is committed on the run's branch before the
   report's last line, so it goes in with the work when the owner merges the branch.
 - **The branch and the preview link.** The report ends with the run's branch, every
-  commit on it, and the dev server's URL serving it; nothing is merged
-  (`docs/engine/steps.md` → 7).
+  commit on it, and the dev server's URL serving it, followed only by the settle line
+  where the run asks the settle question (`skills/site-settle/SKILL.md` → „Who asks it,
+  and when"); nothing is merged (`docs/engine/steps.md` → 7).
 
 The settle question at the end of a run that built a candidate or reworked an exploring
 page: `skills/site-settle/SKILL.md`, asked by the run itself (under `auto`, a

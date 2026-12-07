@@ -31,7 +31,8 @@
  * sign-in, nothing else — is saved to
  * `<main tree>/.design-harness/sign-in/<tree>/<surface>.json` (owner-only; the
  * `sign-in/` folder ignores itself in git). `app-shots`, `measure`,
- * `detect-overlay` and `mock-shots` run with `--surface <surface>` load it.
+ * `detect-overlay`, `site-walks` and `mock-shots` run with `--surface <surface>`
+ * load it.
  * Signing in again replaces it.
  *
  * The credentials are never written anywhere: not to the state, a file, a log
@@ -100,6 +101,9 @@ async function baseFor(found, base) {
   if (base) return base;
   const { config } = await loadConfig({ surface: found.name, runUrl: true });
   const s = config.surfaces[found.name];
+  if (!s.url && s.urlCommand?.includes('{port}')) {
+    throw new HarnessError(`surfaces.${found.name}.urlCommand needs the run's {port}: give --base <the URL the surface's server answers at>`);
+  }
   if (!s.url) throw new HarnessError(`surfaces.${found.name}.url: ${s.urlError ?? 'no URL'}; start the surface's server, or give --base <its URL>`);
   if (s.url.includes('{port}')) {
     throw new HarnessError(`surfaces.${found.name}.url is ${s.url}: give --base <the URL the surface's server answers at> (its {port} is the run's)`);

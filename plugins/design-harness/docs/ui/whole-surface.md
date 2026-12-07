@@ -24,8 +24,9 @@ the incumbent design.
   account's people or settings are managed — plus the navigation (a sidebar, a top bar,
   a switcher) as it appears on any of them. „Design-run instructions" may name the
   sample's screens under step 2; else the run picks them from the surface's router and
-  navigation and prints which it chose (in the fixture's app: the invoice list, a
-  client's page, the new-invoice flow's first step, the rate modal, the settings). Each
+  navigation (in the fixture's app: the invoice list, a client's page, the new-invoice
+  flow's first step, the rate modal, the settings). Either way the run prints the sample,
+  and which kind each screen stands for, before capturing. Each
   is captured at the judging viewport in one state: its zero state where that is not
   trivial (`docs/ui/core.md` → 2 → „Prefer the zero state"), else its everyday state —
   not both.
@@ -53,14 +54,22 @@ the incumbent design.
     finds under it, do the sample's screen titles, breadcrumbs and labels name one thing
     one way, and does every sampled screen say where the user is. A finding here joins
     the surface-wide tier when it changes a rule every screen follows (the navigation's
-    grouping, how a screen names itself), the screen queue otherwise.
+    grouping, how a screen names itself), the screen queue otherwise;
+  - and it names a one thing for each sampled screen, which step 6's screen readers —
+    one per sampled screen, in the state it was captured in — are compared against
+    (`docs/ui/core.md` → 6).
 - **Assessment B** runs the detector over the surface's shared components (the folder
   its screens take their common parts from) and the sampled screens' components, and
   puts the browser overlay on three to five of the sampled screens.
 - **A rework's directions are rendered on three sampled screens, not one** — the home
   screen, the list and one record's detail (a drawer where the surface has them), each
-  at the judging viewport — because a surface-wide change that reads well on the home
-  screen can still flatten a list or crowd a drawer. The directions differ in the
+  at the judging viewport only (this replaces `docs/ui/core.md` → 3 → „Rework"'s
+  capture at the phone viewport, for a whole-surface run) — because a surface-wide change that reads well on the home
+  screen can still flatten a list or crowd a drawer. Where one sampled screen is two of
+  these kinds (the list is where the user lands), it stands for both; where the record's
+  detail the sample holds is a page though the surface also has drawers, the page stands
+  for it. The directions are rendered on the sampled screens that differ, and step 4's
+  print says which stands for which. The directions differ in the
   product's organisation as well as its look — the navigation model, how the screen
   divides into work areas, which data leads, the density — plus type, palette and one
   signature move (Impeccable's Operate mode, `docs/ui/core.md` → 3 → „Rework"). What
@@ -81,3 +90,19 @@ the incumbent design.
   handed to the user as `/design-harness:ui-improve <surface>/<route>` commands, never
   fixed inside this run. „Good as it is" remains available, with the count table
   stated.
+- **A picked direction is built as the surface-wide tier** — its tokens, its rules, the
+  navigation model it changes — its contrast measured in its own palette; its rendered
+  screens go to the head of the screen queue, each entry's command carrying a note that
+  says, in words from the direction's card, what the direction drew on that screen (its
+  composition, which data leads, the density), the scratchpad's mocks not outliving the
+  run, the note also saying that the screen keeps the surface-wide tier this run built —
+  its tokens and the rule `DESIGN.md` now states for them —, which the queued run
+  answers as it answers any note (`docs/engine/steps.md` → 0); the rest of `DESIGN.md` stays
+  the incumbent there, not a limit. No screen's body is built in this run. „Fixes only"
+  builds the surface-wide tier in today's frame.
+
+## 7 — Report
+
+- **The screen queue as it stands after the build** — the picked direction's screens
+  first, each command with its note, then the rest, ranked, each with its line on why;
+  with no direction picked, the queue as step 4 printed it.

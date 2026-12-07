@@ -61,7 +61,10 @@ call that one a pictures-only run.
 
 - **Assessment A — a section marked to recompose** (`docs/site/core.md` → 3 →
   Assessment A). In a settled run that is not a page rework, the run draws that
-  section's first screen at C, beside any the note asks for, and the owner builds or
+  section's first screen at C, beside any the note asks for — save on a whole-site run,
+  where a mark on a page whose own line reads exploring goes into that page's queue
+  entry and draws no first screen (`docs/site/whole-site.md` → 4 → „The page queue") —
+  and the owner builds or
   keeps it at the first-screens stop: a verdict widens a note's scope only through that
   pick. A section holding a picture the note marks to redraw is not drawn for A's mark
   alone: the picture agent takes that picture, and the mark goes to the report's queue.
@@ -91,7 +94,8 @@ call that one a pictures-only run.
   picture names its section only where it asks for the section's layout — how the
   section's pictures stand or what they stand on counts as layout; otherwise the picture
   agent takes the picture) and those Assessment A marked to recompose at the
-  diagnosis, as screens in the site's own stylesheet. No comp round
+  diagnosis (on a whole-site run, on a page whose own line reads settled only), as
+  screens in the site's own stylesheet. No comp round
   precedes them: the site's own stylesheet is what they are drawn in and checked
   against, as on a run that builds on the candidate (`docs/site/page.md` → „Build
   paths"), and a picture of the app a screen carries is drawn from its brief

@@ -32,8 +32,9 @@ problem report about how a screen works, a rework of a screen's information
 architecture, a new screen, the whole surface's design vocabulary. **Not for:** a sweep
 of many screens for conformance to a rule, which is not a design run; a token fix or a
 line of copy the user dictated, which is made directly; a surface of kind `site`, which
-is `/design-harness:site-improve`'s — an argument naming one is answered with one line
-pointing to `/design-harness:site-improve <the same arguments>`, and the run ends.
+is `/design-harness:site-improve`'s — an argument naming one is answered at step 0 with
+one line pointing to `/design-harness:site-improve <the same arguments>`, and the run
+ends (below, „Step 0 — the settings and the surface's records", item 3).
 
 **The steps are `docs/engine/steps.md`'s**, the procedure every design run follows. This
 skill reads the arguments and the surface's records at step 0 and names the files the
@@ -73,7 +74,9 @@ engine's step applies as written.
   wrote: the after captures, the reassessment, the blind readers and the fix list; fixes
   are reported, not made (`docs/engine/steps.md` → „Spec and verify modes"). The scope is
   the spec's: the argument may be the flag and its file alone, and a scope that differs
-  from the spec's ends the run with one line saying so.
+  from the spec's ends the run with one line saying so — the scope compared being
+  `<surface>[/<route>|@<start route>]` alone; an overlay, the note and the rest are the
+  spec's.
 - **`auto`**, as the last word — an unattended run (`docs/engine/steps.md` →
   „Unattended runs (`auto`)"), alone or with either flag.
 
@@ -86,11 +89,12 @@ the run with one line saying they are two runs.
 1. **Check the settings** from the project root: `design-harness config check`. Where
    the settings file, `design-harness.json`, is missing, is version 1, or records a path
    that is gone, write it before anything else: run `design-harness setup --dry-run
-   --json`, ask the owner with `AskUserQuestion`, one question per surface it found
-   (confirm the detection, or correct it through „Other" as `key=value` pairs:
-   `kind=ui signIn=/login checks=[]`, or `skip` to leave the surface out), then run
-   `design-harness setup --yes` with each correction as `--set <s>.<key>=<value>` and
-   each skipped surface as `--drop <s>`. Under `auto` nothing is asked: `design-harness
+   --json` and ask the owner one question per surface it found, four to an
+   `AskUserQuestion` call, as `docs/engine/steps.md` → 0 → „The settings file is
+   current" says: „Confirm (Recommended)", the detected values in its description, then
+   „Leave this surface out", a correction typed under „Other" as `key=value` pairs
+   (`kind=ui signIn=/login checks=[]`); then run `design-harness setup --yes` with each
+   correction as `--set <s>.<key>=<value>` and each surface left out as `--drop <s>`. Under `auto` nothing is asked: `design-harness
    setup --yes` takes the detection, and a value it cannot detect (a language) stops the
    run with the key named. The settings are never edited by hand (`docs/settings.md`).
    A surface whose `PRODUCT.md` is missing has nothing to judge against: `config check`
@@ -100,14 +104,17 @@ the run with one line saying they are two runs.
    Every step names settings, records and defaults by their dotted path and takes their
    values from this output; settings that do not resolve stop the run with the message
    the command prints.
-3. **The surface is of kind `ui`.** A `site` surface is answered as „Not for" above
-   says.
+3. **The surface is of kind `ui`.** A surface of kind `site` (`surfaces.<s>.kind`) is
+   not this skill's: the run prints one line, that `<s>` is a marketing site and the run
+   is `/design-harness:site-improve <the same arguments>`'s, and ends here, before step 1
+   — nothing entered, captured or started.
 4. **Read the surface's records**: `PRODUCT.md` (`surfaces.<s>.records.product`),
    `DESIGN.md` (`surfaces.<s>.records.design`; a surface without one is said to have
    none), and `PRODUCT.md` → „Design-run instructions", held through the run as
    `docs/engine/steps.md` → 0 → „The surface's own rules" says; the files the
    instructions name under step 0 are read now (`docs/ui/core.md` → 0).
-5. **Under `--verify`**, read the spec file and the folder of pictures beside it
+5. **Under `--verify`**, done after item 1 and before item 2 — the spec's head gives the surface
+   and the scope —, read the spec file and the folder of pictures beside it
    (`docs/engine/steps.md` → 5 → „Under `--spec`"); a file this skill did not write — no
    state list, no acceptance criteria — ends the run with one line naming what it lacks.
 
@@ -140,7 +147,8 @@ nowhere else.
 Every run that built ends as `docs/engine/steps.md` → 7 says: its work committed on the
 worktree's branch (step 1 entered the worktree), the report naming that branch beside the
 preview link — the dev server's URL, `surfaces.<s>.url`, serving the result — and the
-run never merges: the owner merges the branch with the project's own workflow. The
+run never merges: the owner merges the branch with the project's own workflow. Under `auto` the report goes to the caller with the branch and its commits and no
+preview link (`docs/engine/steps.md` → „Unattended runs (`auto`)"). The
 learnings are step 8's, proposed when the owner says the work is done. A `--spec` run
 ends on the spec's path and the command that verifies its build; a `--verify` run on its
 fix list (`docs/engine/steps.md` → 7 → „Under `--spec` and `--verify`").

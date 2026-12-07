@@ -345,8 +345,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   their notes, the owner's note where it is about the page as a whole, on a whole-site
   run the picked structure (what the homepage carries, the navigation's items), the
   fixed core (`IDENTITY.md` → „Fixed and open"), the dealt structure with what carries
-  each section's finish, the pictures' briefs, and `PRODUCT.md` → „What binds every
-  design direction" copied whole. The homepage's header comment, `DESIGN.md`'s
+  each section's finish, the pictures' briefs, `PRODUCT.md` → „What binds every
+  design direction" copied whole, and the whole-run bullets of the site's „Design-run
+  instructions" with the rules under the steps the card's builder works in, verbatim
+  (`docs/engine/steps.md` → 0 → „The surface's own rules"). The homepage's header comment, `DESIGN.md`'s
   compositions, `IDENTITY.md`'s „Built so far" and its open layer's examples stay out of
   it, and the
   gallery's pictures of today's look stay out of the card and of the readers' set
@@ -614,8 +616,9 @@ list of deviations from them, and the build rewrites both from the built site.
 
 - **The settle question** after a run that built a new candidate, or a page rework on a
   page whose own mode is exploring at the run's end (a picked composition built, or
-  „Keep today's page"): `skills/site-settle/SKILL.md` → „When it is asked" and „Who asks it, and when"
-  — the report ends with the line that skill names.
+  „Keep today's page"): `skills/site-settle/SKILL.md` → „When it is asked" and „Who
+  asks it, and when" — the report's last line, after the branch and the preview link
+  (`docs/engine/steps.md` → 7), is the line that skill names.
 - **A built composition is recorded.** Its first screens and the built page go into the
   calibration gallery's `liked/` folder with a row in its `README.md`, committed as
   `docs/site/core.md` → 7 → „What the run files after the build's commit" says (they move to

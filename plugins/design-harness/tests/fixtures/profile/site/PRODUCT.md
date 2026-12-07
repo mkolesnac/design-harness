@@ -78,9 +78,32 @@ Rules every design run on this site follows, beyond the plugin's procedure.
 - The site's mechanics — how it is installed, served, built and checked, where pictures
   and their records live, scratch pages, redirects, how the product's mark is set — are
   in `site/CLAUDE.md`; every run reads it at step 0, and the implementer reads it in full.
-- A page that pictures the invoice shows the invoice screen as the app has it, never a
-  redrawn one.
+- A picture of the invoice shows it as the app's invoice screen has it — its fields,
+  labels and states (the `app` surface's `/invoices`, its code
+  `app/src/routes/invoices.html`) — never an invented one.
+
+### 2 — Capture
+
+- Visitors reach the site from the app's sign-in page (`app/src/routes/login.html`) and
+  from the support replies (`docs/support-replies.md`): a whole-site run's site map
+  searches both for links to each page.
 
 ### 3 — Diagnose
 
-Read the invoice screen before judging any page that pictures it.
+Read the invoice screen (the `app` surface's `/invoices`, its code
+`app/src/routes/invoices.html`) before judging any page that pictures it.
+
+### 5 — Build
+
+- A price a page shows is read from `site/src/data/plans.ts`, never typed into the page.
+
+### 6 — Verify
+
+- The estimate is walked again on the built site at the phone width, and its result's
+  invoice preview (`.estimate-result__preview`) must show whole, not cut by the screen's
+  edge.
+
+### 7 — Report
+
+- Name every page whose price or plan line the build touched, for the owner to hold
+  against the product facts' „Plans and price".

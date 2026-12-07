@@ -217,6 +217,10 @@ describe('the CLI, before any browser opens', () => {
     expect(r.stderr).toContain('surfaces.app.url: urlCommand exited 1: no server answers');
     expect(r.stderr).toContain('give --base');
     expect(r.stderr + r.stdout).not.toContain('demo@example.com');
+    setApp({ urlCommand: 'node scripts/dev-url.mjs {tree} {port}' });
+    r = login(['app', '--user', 'demo@example.com', '--password', 'demo']);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("surfaces.app.urlCommand needs the run's {port}: give --base");
     setApp({ urlCommand: null });
     r = login(['app', '--user', 'demo@example.com', '--password', 'demo']);
     expect(r.status).toBe(1);

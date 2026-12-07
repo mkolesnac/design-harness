@@ -212,5 +212,5 @@ naming the step (`### 3 — Diagnose`).
 
 - The site's mechanics — how it is installed, served, built and checked, how the
   product's mark is drawn, where its pictures and their records live, its scratch pages
-  and its writers — are `{{paths.instructions}}`'s: every run reads it before it builds
-  or mocks anything.
+  and its writers — are `{{paths.instructions}}`'s: every run reads it at step 0, and
+  the implementer reads it in full.

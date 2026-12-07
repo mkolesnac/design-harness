@@ -25,8 +25,9 @@ is read at the path `design-harness docs path <name>` prints.
   the token layer; its comments document every value and how it was measured.
 - **This file and the docs it names hold the mechanics** — how the site loads, builds,
   tests and is served, where its pictures and their records live, and which writer holds
-  each code contract. Every file, route, component and class it names exists: a refactor
-  that moves a file fixes the sentence naming it.
+  each code contract. Every file, route, component and class it names exists, and every
+  folder it names exists or is made when its first file is written: a refactor that
+  moves a file fixes the sentence naming it.
 
 Adding a class, a token or a contract means updating the role index (and, where a
 mechanic changed, the writer's header comment, and this file when a writer is added or

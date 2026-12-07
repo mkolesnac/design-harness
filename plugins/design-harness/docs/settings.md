@@ -29,6 +29,10 @@ a run to do beyond the procedure, it writes in its records (`PRODUCT.md` →
   fills it is not checked. `design-harness doctor` reports the file's state on its last
   line: missing, version 1, invalid, stale (a recorded path gone), or ok.
 - **Paths** in the file are relative to the project root, never absolute.
+- **What has no setting.** How a run goes is its arguments' — a scope, a note,
+  `--spec <file>`, `--verify <spec file>`, `auto` (the skills' „Arguments") — and its
+  records', never a setting: a spec file lies wherever its argument puts it, and a rule a
+  project wants every run to follow is a line of its „Design-run instructions".
 - **Adding a key** is done in three places: the schema, this doc and the fixture
   settings file `tests/fixtures/profile/design-harness.json`, which sets every key
   (`tests/config.test.mjs` fails otherwise); `lib/settingsDoc.test.mjs` fails when a key,
@@ -137,10 +141,13 @@ the skills `site-look`, `site-improve` and `site-settle`.
 - **Setup:** the surface's `dev` script, through the project's package manager (the
   first lockfile from the surface's folder up to the project root: pnpm, yarn, bun,
   else npm), with `--port {port}`: `npm --prefix <root> run dev -- --port {port}`.
-- **Read by:** the engine's step 1, started in the background where no server answers
-  at the URL.
+- **Read by:** the engine's step 1 (`docs/engine/steps.md` → 1 → „The surface's dev
+  server"): where no server answers at the surface's URL, the run starts this command
+  in the background with `{port}` and `{tree}` filled, asks for the URL again with that
+  port, and stops the server at the run's end unless its report's preview link points at
+  it.
 - **When `null`:** the surface has no server of its own (records with no framework);
-  a run takes the URL it is given.
+  a run takes the URL it is given, and stops at step 1 where nothing answers there.
 
 ### `surfaces.<s>.url`
 
@@ -156,10 +163,22 @@ the skills `site-look`, `site-improve` and `site-settle`.
 - **Setup:** never detected: kept from the current file (or a version-1 file's
   `devServer.urlCommand`), else set by the owner's answer. For a project whose
   worktrees get their own server address.
+- **Its contract.** Run with `{tree}` and `{port}` filled — the port `config show
+  --port` was given, the one the run starts `start` on where nothing answers — it prints,
+  as its last line, the URL at which the tree's server answers: one already running for
+  the tree, wherever the project's tooling put it, or the one `start` serves on `{port}`,
+  as the project reaches it (a host name of its own, a path). Where no server answers, it
+  exits non-zero with the reason on its error output. The fixture's
+  (`tests/fixtures/profile/scripts/dev-url.mjs`, `node scripts/dev-url.mjs {tree}
+  {port}`) prints `http://<tree>.app.localhost:<port>`, the per-tree host name its app
+  is reached by.
 - **Read by:** `config show`, which runs it and prints the last line it prints as
-  `surfaces.<s>.url` (with `urlFrom: urlCommand`). The command exits non-zero when no
-  server runs; `url` is then `null`, the reason is `urlError`, and the run stops at
-  step 1.
+  `surfaces.<s>.url` (with `urlFrom: urlCommand`). A command that needs `{port}` is run
+  only when a port is given (`config show --port`): without one, `url` is `null`, with
+  no warning and no `urlError`. Where it exits non-zero, `url` is
+  `null` and the reason is `urlError`; the engine's step 1 then starts `start` and runs
+  `config show` again with that port, and stops only where the server still does not
+  answer (`docs/engine/steps.md` → 1 → „The surface's dev server").
 - **When `null`:** `url` with its placeholders filled.
 
 ### `surfaces.<s>.language`
@@ -204,8 +223,9 @@ the skills `site-look`, `site-improve` and `site-settle`.
   that is not this one), or by the owner in a headed browser — and saves the browser
   state for the tree (below, „What `config show` adds" → `stateDir`). Then the
   browser tools run with `--surface <s>` (`app-shots`, `measure`, `detect-overlay`,
-  `mock-shots` against a running server) load that state before their first page,
-  so the product-UI procedure captures signed-in screens; a tool with no saved state
+  `site-walks`, `mock-shots` against a running server) load that state before their first page,
+  so the product-UI procedure, and a site's composed captures of the product
+  (`docs/site/app-pictures.md`), capture signed-in screens; a tool with no saved state
   for its tree stops (exit 3) naming `design-harness login <s>`, and a page that lands
   on this path — the app has expired the state — stops it the same way, its pictures
   removed. `--signed-out` on a tool captures as an anonymous visitor (this page
@@ -304,18 +324,30 @@ what each holds in full is `docs/site/records.md`.
     surface follows, beyond the plugin's procedure: a rule that binds the whole run as a
     bullet, a rule that binds one step under a `###` heading naming the step (`### 3 —
     Diagnose`). It is where a project says which other files of its own a run must read
-    (its product principles, its component library's rules, its support replies' rules).
-    Read by the engine at step 0 and held through the run, each rule applied at the step
-    its heading names. Written by the owner, and by step 8 when a run's lesson is a
+    (its product principles, its component library's rules, its support replies' rules)
+    and, on a `ui` surface, what `docs/ui/core.md` → „The project's own files" leaves to
+    it: the accounts each state is captured as, a judging viewport of its own, a
+    whole-surface run's sample, the implementation skill and the sections each step
+    reads, the source of the domain's facts, the token source. A value it states for a
+    rule replaces the plugin's default for the run („The plugin's defaults"). Read by
+    the engine at step 0 and held through the run, each rule applied at the step its
+    heading names. Written by the owner, and by step 8 when a run's lesson is a
     project-specific procedural rule. **Absent:** nothing is added; where the procedure
     leaves a choice to the project's rules, its default applies.
 - **Written by:** site-init from the owner's interview (open slots as
   `Open — needs the owner`); then the owner, and a run only where the owner asks for a
   standing rule in so many words (`docs/site/records.md` → „Four places").
-- **Read by:** every run of the surface (the visitor, the honesty rules, the trust list,
-  the craft bar, the instructions); Assessment A and the writer (`docs/site/core.md` →
-  3); `design-harness evaluate-copy` („Users" and „Voice", `defaults.copy.readerSection`
-  and `defaults.copy.voiceSection`).
+- **Read by:** every run of the surface (the user or visitor, the honesty rules, the
+  craft bar, the instructions). On a `site` surface: the trust list, Assessment A and the
+  writer (`docs/site/core.md` → 3), `design-harness evaluate-copy` („Users" and „Voice",
+  `defaults.copy.readerSection` and `defaults.copy.voiceSection`). On a `ui` surface
+  (`/design-harness:ui-improve`, `docs/ui/core.md`): step 0 of the skill; Assessment A
+  (Users, Product Principles, Brand Commitments, „What binds every design direction");
+  the copy reader's paragraph, written from Users where the instructions give none
+  (`docs/ui/core.md` → 3 → „The copy reader"); `evaluate-copy`, which judges by Users and
+  Voice, or — where the surface's `PRODUCT.md` has no Voice section — as interface text,
+  with `--context` and the writing rules the instructions name as `--rules-file` and
+  `--rules-section` (`docs/ui/core.md` → 4).
 - **When absent:** `config check` fails; a run stops at step 0 and names it.
 
 ### `DESIGN.md` (`design`)
@@ -326,8 +358,12 @@ what each holds in full is `docs/site/records.md`.
   `defaults.canvasTokens`) is the page's ground, `surfaces.<s>.canvasHex`.
 - **Written by:** the first build of a look, then every build that changes it
   (`docs/site/records.md` → „`DESIGN.md`"); step 8 (a token).
-- **Read by:** the implementer and every fix within the look; the engine's `auto` rule
-  check; `design-harness lightest-pixel` (the canvas).
+- **Read by:** the implementer and every fix within the look; Assessment A, as the
+  incumbent design; the engine's `auto` rule check; `design-harness lightest-pixel` (the
+  canvas). On a `ui` surface it is also the implementer's skill where „Design-run
+  instructions" name no implementation skill (`docs/ui/core.md` → 5), and a surface-wide
+  change rewrites its rule with the token source (`docs/ui/core.md` → 5 → „A surface-wide
+  change").
 - **When absent:** a warning in `config check`; a run on a new surface has no look to
   keep and builds the one the owner picks; the canvas is `defaults.canvasHex`.
 
@@ -357,7 +393,9 @@ what each holds in full is `docs/site/records.md`.
   reports staleness — when the stamp's commit is older than commits touching any `ui`
   surface's root, or, with no `ui` surface, when the stamp is older than
   `defaults.facts.maxAgeDays` — and goes on; Assessment A and the writer; the hooks
-  agent; the substance test; `design-harness evaluate-copy` (the paragraph).
+  agent; the substance test; `design-harness evaluate-copy` (the paragraph). On a `ui`
+  surface: the source of a line that states a fact of the product's domain, where „Design-run
+  instructions" name no other (`docs/ui/core.md` → 4).
 - **When absent:** a warning in `config check`; the run says so at step 4, writes no
   claim it cannot rest on a fact, and names `/design-harness:site-facts`.
 
@@ -368,7 +406,9 @@ what each holds in full is `docs/site/records.md`.
   evidence": no hook cites a card as evidence.
 - **Written by:** site-init; the owner.
 - **Read by:** the hooks agent (`docs/site/page.md` → 3 → „Hooks", the cards of the
-  page's market); `/design-harness:site-voice`'s segments.
+  page's market); `/design-harness:site-voice`'s segments. A `ui` surface's runs read
+  none of the audience records: their readers' paragraph is the instructions' or
+  `PRODUCT.md` → Users'.
 - **When absent:** a warning in `config check`; the hooks name no visitor by card and
   rest on „Users" in `PRODUCT.md`.
 
@@ -408,12 +448,15 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
   for a look's pictures, by the look) and one folder per verdict,
   `defaults.calibration.verdictFolders`.
 - **Written by:** site-init (the folders, the README, the craft bar's crops in
-  `references/`); step 8 and `/design-harness:site-settle` file the pictures the owner
-  supplies, keeps or rejects (an owner's reaction goes to the gallery as pictures).
+  `references/`); on a `site` surface, the run at the steps `docs/site/core.md` → „What
+  the site adds to the shared steps" → 5 → „The owner's reactions" names, and
+  `/design-harness:site-settle` (`liked/` → `approved/`); on a `ui` surface, step 8 (an
+  owner's reaction to a direction, as pictures).
 - **Read by:** the gallery reading (`docs/site/core.md` → 3 → „Judged against the
   calibration gallery, not counted"); the anchors of the craft-bar readings
   (`anchors/`, `design-harness blind-set`); the picture agent's `liked/` and
-  `approved/`; the settle (`liked/` → `approved/`).
+  `approved/`; the settle (`liked/` → `approved/`). On a `ui` surface it is where step 8
+  files the owner's reactions to a direction, as pictures (`docs/engine/steps.md` → 8).
 - **When absent:** a warning in `config check`; with every verdict folder empty or
   absent the gallery reading is skipped and said so; with no anchors the craft-bar
   readings place nothing. A verdict folder is made when its first picture is filed.
@@ -434,7 +477,9 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
   aspect) with its references in `<style>/refs/` (`docs/site/pictures.md` → „Styles").
 - **Written by:** a run that earns a style.
 - **Read by:** `design-harness image` (`styles`, `generate <style>`, `adopt`, `train`,
-  `animate`); the picture briefs.
+  `animate`); the picture briefs; on a `ui` surface, a direction that carries a picture
+  takes an approved picture of the nearest style as its stand-in (`docs/ui/core.md` → 3
+  → „Rework" → „A picture").
 - **When absent or empty:** not checked by `config check`; no style yet — a run starts
   one when a candidate round earns it.
 
@@ -442,8 +487,10 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
 
 Values every project gets, the same for all; `config show` prints them as `defaults`.
 Each was a key of the 1.0.0 profile (named in brackets) or is new in 2.0.0. A project
-that needs a value to differ for one rule says so in `PRODUCT.md` → „Design-run
-instructions", and the run follows it.
+that needs a value to differ says so in `PRODUCT.md` → „Design-run instructions", and
+the value it states replaces the default for the run (`docs/engine/steps.md` → 0 →
+„The surface's own rules"); a viewport so named is passed to every capture tool with
+`--viewports`.
 
 - **`defaults.url`** — `http://localhost:{port}`, the URL setup writes (was
   `surfaces.<s>.devServer.url`).
@@ -549,7 +596,7 @@ instructions", and the run follows it.
 |---|---|
 | `hooks.isolation` | A run that edits enters a git worktree with `EnterWorktree` unless the session is already in one; reading-only runs do not. |
 | `hooks.landing`, `hooks.settle` | `site-settle` runs at the end of a run that built a candidate or reworked an exploring page: the question is asked there (never under `auto`, where it is a decision-stop item). |
-| `hooks.learnings` | Step 8 files the run's lessons itself: an owner's reaction → the gallery as pictures; a judging criterion → `PRODUCT.md` only on the owner's words; a token → `DESIGN.md`; a project-specific procedural rule → `PRODUCT.md` → „Design-run instructions"; a gap in the method → named in the report as a proposed plugin change; a description of today's composition → nowhere. |
+| `hooks.learnings` | Step 8 files the run's lessons itself: an owner's reaction → the gallery as pictures (on a `ui` surface; a site files them at `docs/site/core.md` → 5 → „The owner's reactions"); a judging criterion → `PRODUCT.md` only on the owner's words; a token → `DESIGN.md`; a project-specific procedural rule → `PRODUCT.md` → „Design-run instructions"; a gap in the method → named in the report as a proposed plugin change; a description of today's composition → nowhere. |
 | `hooks.plan` | A structural change is built inside the run: a phased spec in the run's scratch folder, one implementer per phase in order, the surface's `checks` after each. |
 | `hooks.landing` (merging) | A run that built commits its work on its worktree's branch and ends with the branch name and the preview link; it never merges. |
 | `hooks.factsRefresh`, `hooks.voiceRefresh` | A run only reads the facts and the voice digest and reports staleness (above, the records); `site-facts` and `site-voice` stay commands the owner starts. |

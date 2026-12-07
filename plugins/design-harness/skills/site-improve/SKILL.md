@@ -27,9 +27,9 @@ by a path into the plugin.
 new page, a new picture. **Not for:** a sweep of many pages for conformance to a rule,
 which is not a design run; a token fix or a line of copy the user dictated, which is
 made directly; a surface of another kind (`ui`), which is `/design-harness:ui-improve`'s
-— an argument naming such a surface is answered with one line pointing to
-`/design-harness:ui-improve <the same arguments>`, and the run ends. Those surfaces never
-read this procedure.
+— an argument naming such a surface is answered at step 0 with one line pointing to
+`/design-harness:ui-improve <the same arguments>`, and the run ends (below, „Step 0 —
+the settings and the three inputs", item 3). Those surfaces never read this procedure.
 
 **The steps are `docs/engine/steps.md`'s**, the procedure every design run follows.
 This skill routes the run: it reads three inputs (below, „Two modes"), sets the run's
@@ -87,8 +87,10 @@ from them.
   the word after it as its file, wherever it stands, relative to the project root unless
   absolute; the note is the words that are neither. Under `--verify` the scope is the
   spec's: the argument may be the flag and its file alone, and a scope that differs from
-  the spec's ends the run with one line saying so. The two together end the run with one
-  line.
+  the spec's ends the run with one line saying so — the scope compared being
+  `<surface>[/<page>]` alone; the note and the rest are the spec's. Under `--verify` the
+  spec file is read first, at step 0 before item 2, its head giving the surface, the
+  scope and the route (below, item 5). The two together end the run with one line.
 - **`auto`**, as the last word — an unattended run (`docs/engine/steps.md` →
   „Unattended runs (`auto`)"; `docs/site/core.md` → „What the site adds to the shared
   steps" → „Unattended runs (`auto`)"), alone or with either flag.
@@ -98,11 +100,13 @@ from them.
 1. **Check the settings** from the project root: `design-harness config check`. Where
    the settings file, `design-harness.json`, is missing, is version 1, or records a path
    that is gone, write it before anything else: run `design-harness setup --dry-run
-   --json`, ask the owner with `AskUserQuestion`, one question per surface it found
-   (confirm the detection, or correct it through „Other" as `key=value` pairs:
-   `kind=ui language=cs recordPaths.facts=docs/facts.md`, or `skip` to leave the surface
-   out), then run `design-harness setup --yes` with each correction as `--set
-   <s>.<key>=<value>` and each skipped surface as `--drop <s>`. Under `auto` nothing is
+   --json` and ask the owner one question per surface it found, four to an
+   `AskUserQuestion` call, as `docs/engine/steps.md` → 0 → „The settings file is
+   current" says: „Confirm (Recommended)", the detected values in its description, then
+   „Leave this surface out", a correction typed under „Other" as `key=value` pairs
+   (`kind=ui language=cs recordPaths.facts=docs/facts.md`); then run `design-harness
+   setup --yes` with each correction as `--set <s>.<key>=<value>` and each surface left
+   out as `--drop <s>`. Under `auto` nothing is
    asked: `design-harness setup --yes` takes the detection, and a value it cannot detect
    (a language) stops the run with the key named. A project whose setup finds no
    `PRODUCT.md` and no site has nothing to design yet: the run says so in one line, names
@@ -111,19 +115,27 @@ from them.
 2. **Resolve the settings** from the project root:
    `design-harness config show --surface <s> --port auto` (`docs/engine/steps.md` → 0).
    Every step names settings, records and defaults by their dotted path and takes their
-   values from this output; settings that do not resolve stop the run with the message
+   values from this output; the project's other surfaces — whether it has a `ui`
+   surface, and its root — are read as `docs/engine/steps.md` → 0 → „Resolve the
+   settings once" says. Settings that do not resolve stop the run with the message
    the command prints.
-3. **Read the three inputs**: the look's line (the first line of
+3. **The surface is of kind `site`.** A surface of kind `ui` (`surfaces.<s>.kind`) —
+   named by the arguments' first word, or the one a note's problem is found on — is not
+   this skill's: the run prints one line, that `<s>` is a product UI and the run is
+   `/design-harness:ui-improve <the same arguments>`'s, and ends here, before step 1 —
+   nothing entered, captured or started.
+4. **Read the three inputs**: the look's line (the first line of
    `surfaces.<s>.records.identity`, `IDENTITY.md`), the page's own line (`IDENTITY.md`
    → „Pages"; read only once the look is settled and the note does not hold the owner's
    „new design language"; a whole-site run reads the homepage's,
    `defaults.indexPage`; a page with no row is `composition: exploring`), and the
    owner's note.
-4. **Route** by „The routing table" (below), its guards first. A run handed to
+5. **Route** by „The routing table" (below), its guards first. A run handed to
    `/design-harness:site-look` is handed over here, before step 1 — nothing has been
-   captured and no worktree entered. Under `--verify` the route is the spec's: the run
-   reads the spec file and the folder of pictures beside it here, and takes the route
-   its head names, whatever the three inputs say now (below, „Spec and verify modes").
+   captured and no worktree entered. Under `--verify` the route is the spec's: the spec
+   file and the folder of pictures beside it, read first (above, „Arguments"), name it,
+   and the run takes it whatever the three inputs say now (below, „Spec and verify
+   modes").
 
 Then the run follows the files of „The files a run reads", from step 0 of
 `docs/engine/steps.md` on — a run handed over follows none of them here: the receiving
@@ -365,6 +377,7 @@ ends as `docs/engine/steps.md` → 7 → „Under `--spec` and `--verify`" says.
 Every run that built ends as `docs/engine/steps.md` → 7 says: its work committed on the
 worktree's branch (step 1 entered the worktree), the report naming that branch beside the
 preview link — the dev server's URL, `surfaces.<s>.url`, serving the result — and the
-run never merges: the owner merges the branch with the project's own workflow. The
+run never merges: the owner merges the branch with the project's own workflow. Under `auto` the report goes to the caller with the branch and its commits and no
+preview link (`docs/engine/steps.md` → „Unattended runs (`auto`)"). The
 learnings are step 8's (`docs/engine/steps.md` → 8), asked when the owner says the work
 is done, before the settle question.

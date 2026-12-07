@@ -129,8 +129,9 @@ was, the hooks go unused and the report says so in one line.
 - **The site map.** The capture agent reads every page's words and first screen beside
   the sample's captures, and the craft-bar sites' page sets from the header and footer
   of their homepages, taken as `docs/site/core.md` → 2b, item 7 takes them, on a
-  whole-site run too; the inventory agent (step 2b) adds what reaches each URL from
-  outside the site, from the code. Every route under `surfaces.<s>.pagesDir` that serves
+  whole-site run too; the inventory agent (step 2b), its prompt carrying the site's
+  rules under `### 2 — Capture`, adds what reaches each URL from outside the site, from
+  the code. Every route under `surfaces.<s>.pagesDir` that serves
   a page — not an endpoint that serves data, a feed, robots rules or a share image, and
   not a scratch page (`docs/site/records.md` → „Scratch pages"); a dynamic route (an
   article, a tag) is one kind, with one instance read. For each page: its words,

@@ -1,115 +1,186 @@
-# Dry runs — the site procedure, walked on paper
+# Dry runs — the procedure, walked on paper
 
-A dry run is a site run walked through the procedure's text without running it: from the
-command the owner types, step by step, each step backed by the passage it follows, to
-the run's end. Walking every run below after a change catches what a change breaks
+A dry run is a design run walked through the procedure's text without running it: from
+the command the owner types, step by step, each step backed by the passage it follows,
+to the run's end. Walking every run below after a change catches what a change breaks
 elsewhere — a run that gets stuck, a stop asked twice, a route that sends a run in a
 circle — before a real run meets it. When the runs are walked, and which sets a change
 walks: `docs/maintaining.md` → „Changing the procedure". Who walks them: one fresh
 `design-harness:dry-run-walker` per set (`agents/dry-run-walker.md`).
 
 Every path below is relative to the plugin root (the folder holding `agents/`, `docs/`,
-`skills/` and `tests/`). Runs are walked against the fixture profile
-(`tests/fixtures/profile/`, the invented product Wordbill), with the changes each run's
-state names applied on paper — the walker edits no file.
+`skills/` and `tests/`). Runs are walked against the fixture project
+(`tests/fixtures/profile/`: the invented product Wordbill, its version-2 settings file
+and the records of its two surfaces), with the changes each run's state names applied
+on paper — the walker edits no file.
 
-## The four sets
+## The five sets
 
-One walker per set. Each set's walker reads in full **the common reading** (below) and
-its set's additions, then walks its runs in the order listed.
+One walker per set. Each set's walker reads in full **the common reading** (below), the
+reading of its kind (**the site reading** for sets 1–4, **the product-UI reading** for
+set 5) and its set's additions, then walks its runs in the order listed.
 
-| Set | Runs | Read in full, besides the common reading |
+| Set | Runs | Read in full, besides the common reading and the reading of its kind |
 |---|---|---|
-| **1 — The look** (`/design-harness:site-look` on one page; a brand-new project) | S1, S3, S4, S6, N1, N2; handovers X1, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/site-init/SKILL.md` with every file under `skills/site-init/templates/` and the file list of `skills/site-init/scaffold/`, `skills/site-voice/SKILL.md`, `docs/profile.md` |
+| **1 — The look** (`/design-harness:site-look` on one page; a brand-new project) | S1, S3, S4, S6, N1, N2; handovers X1, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/site-init/SKILL.md` with every file under `skills/site-init/templates/` and the file list of `skills/site-init/scaffold/`, `skills/site-voice/SKILL.md`, `docs/settings.md` |
 | **2 — Page reworks and the candidate** (`/design-harness:site-improve`, the page route) | S2 (a, b), S7, S10, S11, S14; handover X2 | `docs/site/page.md`, `skills/site-facts/SKILL.md` |
-| **3 — Maintain** (`/design-harness:site-improve`, the maintain route; a product-UI surface) | S5, S8, S9, S13, S15, S20, N4; handover X4 | `docs/site/maintain.md`; for N4, the fixture's `app` surface records (`tests/fixtures/profile/app/`, every file), `lib/browser/login.mjs` (the login provider's interface) and `lib/docs.mjs` |
-| **4 — The whole site** (both skills; every `hooks.*` set) | S12, S16, S17, S18, S19 (a, b), N3 | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
+| **3 — Maintain** (`/design-harness:site-improve`, the maintain route) | S5, S8, S9, S13, S15, S20; handover X4 | `docs/site/maintain.md` |
+| **4 — The whole site** (both site skills; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
+| **5 — Product UI** (`/design-harness:ui-improve`; a surface named to the other kind's skill) | U1, U2, U3, U4, U5, U6, N4 | `docs/ui/whole-surface.md`, `docs/ui/shell.md`, `docs/settings.md` |
 
 **The common reading**, for every set:
 
 - this file, whole: the state, the criteria, the set's runs;
-- `skills/site-improve/SKILL.md` and `skills/site-look/SKILL.md` (every run is routed by
-  one of them, and a handover crosses between them);
-- `docs/engine/steps.md` and `docs/site/core.md`;
+- `docs/engine/steps.md`, the steps every run takes;
+- `skills/site-improve/SKILL.md` and `skills/site-look/SKILL.md` (every site run is
+  routed by one of them, a handover crosses between them, and N4 gives each a surface of
+  the other kind);
+- the fixture's settings file, `tests/fixtures/profile/design-harness.json`.
+
+`docs/settings.md` is consulted, in every set, where a setting's, a record's or a
+default's meaning or absence is in question; sets 1 and 5 read it in full.
+
+**The site reading**, for sets 1–4:
+
+- `docs/site/core.md`;
 - `docs/site/records.md`, `docs/site/pictures.md`, `docs/site/app-pictures.md` (the
-  fixture sets `pictures.appCapture`) and `docs/site/verification.md` — the docs
+  project has a `ui` surface, `app`) and `docs/site/verification.md` — the docs
   `docs/site/core.md` hands its agents;
 - `skills/site-settle/SKILL.md` (where a run ends on the settle question, and where it
   must not);
-- the fixture profile: `tests/fixtures/profile/design-harness.json` and every file
-  under `tests/fixtures/profile/` it names — `site/PRODUCT.md`, `site/IDENTITY.md`,
-  `site/DESIGN.md`, `site/CLAUDE.md`, `site/site-rules.md`, `site/walks.mjs`,
-  `site/src/pages/` and the layout they import, `site/src/layouts/Base.astro`, the files
-  the site's `CLAUDE.md` names (`site/astro.config.mjs`, `site/src/data/plans.ts`),
-  `scripts/app-capture.mjs` (the capture command), `docs/product-facts.md`, `docs/design/audience/personas.md`,
+- the `web` surface's records and the files they name: `site/PRODUCT.md` (with its
+  „The craft bar" and „Design-run instructions"), `site/IDENTITY.md`, `site/DESIGN.md`,
+  `site/CLAUDE.md` (the file of the site's mechanics the instructions name) and the
+  files it names (`site/astro.config.mjs`, `site/src/data/plans.ts`), `site/src/pages/`
+  and the layout they import, `site/src/layouts/Base.astro`; the records `recordPaths`
+  moves out of `site/`: `docs/product-facts.md`, `docs/design/audience/personas.md`,
   `voice.md` and `reader.md`, the gallery's `README.md` and folders under
   `docs/design/site-calibration/`, `docs/design/copy-examples/en.md`,
-  `docs/design/image-styles/`, `docs/help-center/`;
-- the fixture site's pages, which the profile's page files stand for:
+  `docs/design/image-styles/`; the files the site's instructions name under a step:
+  `app/src/routes/login.html`, `docs/support-replies.md`;
+- the fixture site's pages, which the site's page files stand for:
   `tests/fixtures/site/index.html`, `tests/fixtures/site/pricing/index.html`,
-  `tests/fixtures/site/estimate/index.html`.
+  `tests/fixtures/site/estimate/index.html` with `estimate/estimate.js`.
 
-`docs/profile.md` is consulted, in every set, where a key's meaning or its null is in
-question; Set 1 reads it in full.
+**The product-UI reading**, for set 5:
 
-**Which skill each run starts in** (after the split of the look exploration from the
-other site runs): `/design-harness:site-look` — S1, S3, S4, S6, S18, N1 (after
-`/design-harness:site-init`), N2, X3b; `/design-harness:site-improve` — S2, S5, S7–S17,
-S19, S20, N3, X1, X3a; X2 and X4 start in `/design-harness:site-look` and are handed to
-`/design-harness:site-improve`. N4 starts in a project's own design command.
+- `skills/ui-improve/SKILL.md` and `docs/ui/core.md`;
+- the `app` surface's records and the files they name: every file under
+  `tests/fixtures/profile/app/` (`PRODUCT.md` with its „Design-run instructions",
+  `DESIGN.md`, `CLAUDE.md`, `docs/components.md`, `src/tokens.css`, `src/routes/`,
+  `audience/`, `calibration/README.md`, `package.json`), `docs/product-facts.md`,
+  `docs/support-replies.md` and `scripts/dev-url.mjs` (its `urlCommand`);
+- the fixture site's stand-ins for the app's served screens:
+  `tests/fixtures/site/login/index.html` and `tests/fixtures/site/invoices/index.html`;
+- the Intent sections the engine and the ui docs cite, each checked to exist under the
+  name cited: `skills/fortify/SKILL.md` → "1. State inventory" and "4. Stress testing
+  prompts", `skills/evaluate/SKILL.md` → "2. Cognitive walkthrough",
+  `skills/journey/SKILL.md` → "1. End-to-end flow mapping" and "10. Journey state
+  management", `skills/organize/SKILL.md` → "3. Labeling systems" and "5. Wayfinding
+  design".
+
+**Which skill each run starts in:** `/design-harness:site-look` — S1, S3, S4, S6, S18,
+N1 (after `/design-harness:site-init`), N2, X3b; `/design-harness:site-improve` — S2,
+S5, S7–S17, S19, S20, N3', X1, X3a; X2 and X4 start in `/design-harness:site-look` and
+are handed to `/design-harness:site-improve`; `/design-harness:ui-improve` — U1–U6;
+N4 starts in each of the three and ends there.
 
 ## The state every run starts from
 
 Each run's **State** line names what differs from this.
 
 - **Today** is 2026-12-07 for every run.
-- **The project** is a git repository holding the fixture profile at its root
+- **The project** is a git repository holding the fixture at its root
   (`design-harness.json`, `site/`, `app/`, `docs/`, `scripts/`), its last commit holding
-  all of it, the main tree checked out. The site's pages are `index` (the homepage),
-  `pricing` and `estimate` (`site/src/pages/`), all three built on the shared layout
-  `site/src/layouts/Base.astro` (so each is the others' sibling at step 2d); what each
-  shows is the fixture site's page of the same path, and its stylesheet is the fixture
-  site's `styles.css` (the role index at the head of its component layer):
-  - **`index`** — the header (menus „Product" and „Help", „Pricing", the „Try the
-    estimate" button); the hero („Bill a translation job in a minute, not an
-    evening", with the picture of the app, an invoice with its word count attached — a
-    designed piece drawn in SVG in the page, `.picture`); „What it counts for you" (three cards: words per file, rates and
-    minimums, dated invoices); „How it works" (three steps); the band „Three questions,
-    one estimate"; the footer with its signup form;
-  - **`pricing`** — „One price per translator", the page's head, with its two price
-    cards („Monthly", $12; „Yearly", $120) under it in the same section; „Questions"
-    (three folds);
-  - **`estimate`** — the estimate tool, a question flow ending on a result and its send
-    form: an interactive surface, walked by the walks module's `estimate` walk.
-- **The profile, P0** — `tests/fixtures/profile/design-harness.json` as committed, except
-  that `hooks.landing`, `hooks.learnings`, `hooks.plan`, `hooks.factsRefresh`,
-  `hooks.voiceRefresh` and `hooks.settle` are `null` (the plugin's own behaviour);
-  `hooks.isolation` stays `worktree`. So, of the keys a run's route turns on:
-  `audience.voiceFile` set (exported 2026-11-20, within `voiceMaxAgeMonths`: 3),
-  `pictures.appCapture` set, `surfaces.web.walks` set, `surfaces.web.records.siteRules`
-  set (`site/site-rules.md`, one heading: „3 — Diagnose"), `craftBar.sites` three
-  sites, `surfaces.web.samplePages` `index`, `pricing`, `estimate`,
-  `surfaces.web.inboundSources` `docs/help-center`, `surfaces.web.login` null. The copy
-  examples for `en` (`docs/design/copy-examples/en.md`) quote fourteen headings and leads,
-  so „A language without examples" does not fire; the capture command
-  (`node scripts/app-capture.mjs --list`) lists three shots, `invoice-screen` among
-  them.
+  all of it, the main tree checked out; the session starts in the main tree, in no
+  worktree.
+- **The settings, P0** — `design-harness.json` as committed: version 2, two surfaces.
+  `config check` reports it valid with no warning, so step 0 asks nothing and writes
+  nothing.
+  - **`web`** — kind `site`; `root` and `records` `site`; `recordPaths` moving the facts
+    to `docs/product-facts.md`, the audience folder to `docs/design/audience`, the
+    gallery to `docs/design/site-calibration`, the copy examples and the image styles
+    under `docs/design/`; `start` `npm --prefix site run dev -- --port {port}`, `url`
+    `http://localhost:{port}`, `urlCommand` null; `language` `en`; `checks` the site's
+    `check`, `test` and `build`; `signIn` null.
+  - **`app`** — kind `ui`; `root` and `records` `app`; `recordPaths` moving the facts,
+    the copy examples and the image styles to the shared ones; `start` `npm --prefix app
+    run dev -- --port {port}`; `urlCommand` `node scripts/dev-url.mjs {tree} {port}`
+    (`http://<tree>.app.localhost:<port>`, where a server answers); `language`
+    `en`; `checks` `npm --prefix app test`; `signIn` `/login`.
+- **The plugin's defaults** (`docs/settings.md` → „The plugin's defaults"), as
+  `config show` prints them: the site's viewports `1366x768` and `390x844`, judging
+  `1366x768`, wide `1920x1080`, owner none (so the owner's-width checks are skipped and
+  said so); the app's `1440x900` and `390x844`, judging `1440x900`;
+  `defaults.samplePages` `index`; `defaults.voice.maxAgeMonths` 2;
+  `defaults.facts.maxAgeDays` 60; `defaults.craftBar.maxAgeDays` 30.
+- **The site's records** (`web`), as the fixture holds them, but for `IDENTITY.md` and
+  `DESIGN.md` (below): `PRODUCT.md` with „The craft bar" (three sites) and „Design-run
+  instructions" — two bullets binding the whole run (the site's mechanics in
+  `site/CLAUDE.md`, read at step 0, the implementer reading it in full; a picture of
+  the invoice shows the app's invoice screen's fields, labels and states, never invented
+  ones) and a rule under each
+  of `### 2 — Capture` (the places that send visitors to the site), `### 3 — Diagnose`
+  (the invoice screen — the app's `/invoices`, `app/src/routes/invoices.html` — read
+  first), `### 5 — Build` (a price read from
+  `site/src/data/plans.ts`), `### 6 — Verify` (the estimate walked again at the phone
+  width, its invoice preview whole) and `### 7 — Report` (every page whose price or plan
+  line the build touched, named). The voice digest is exported 2026-11-20, within
+  `defaults.voice.maxAgeMonths`. The copy examples for `en`
+  (`docs/design/copy-examples/en.md`) quote fourteen headings and leads, so „A language
+  without examples" does not fire.
+- **The app's records** (`app`), as the fixture holds them: `PRODUCT.md` with Users (two
+  roles: a translator, a team owner), Brand Commitments, Product Principles, „What binds
+  every design direction" („The word count is never hidden behind a click"), „The craft
+  bar" (one site), no Voice section, and „Design-run instructions" — three bullets
+  binding the whole run (`app/CLAUDE.md` read at step 0; writing in the interface by
+  `app/docs/components.md` → „Writing in the interface"; the support replies' rule) and
+  rules under `### 2 — Capture` (the demo, empty, team-owner and invited accounts; a
+  whole-surface run's sample), `### 3 — Diagnose`, `### 4 — Print the recommendation`
+  and `### 5 — Build`. `DESIGN.md` is a stub (canvas `#ffffff`); there is no
+  `IDENTITY.md` (a `ui` surface keeps none). The app's screens beyond the fixture's
+  stubs are what each U run's State assumes.
+- **The product facts are current:** their stamp names the project's last commit (the
+  fixture's stamp rewritten so, as `docs/maintaining.md` → „Changing the procedure" tries
+  the fixture), and no commit touches `app/` — the root of the project's one `ui`
+  surface — since.
 - **The machine:** `design-harness doctor` all ok; image keys present (`OPENAI_API_KEY`
   set, so Impeccable's context prints `IMAGE_GEN_AVAILABLE`).
-- **The product facts are current:** no commit under `product.facts.codePaths`
-  (`app/src`) since the stamp's commit.
-- **The calibration gallery** holds, beyond the fixture's empty folders (assumed): four or
-  more pieces in `anchors/`, the craft bar's crops in `references/`, a few pictures in
-  `liked/`, and, under a settled look, the settled look's pictures in `approved/`; the
-  gallery's `README.md` heads each look's pictures with that look (State E: the current
-  candidate's, in `liked/`; State S: the settled look's, in `approved/`). N1 walks the
-  empty gallery.
+- **The sign-ins:** none is saved, for any tree. The session's environment carries the
+  four passwords the app's instructions name under `### 2 — Capture`
+  (`WORDBILL_DEMO_PASSWORD`, `WORDBILL_EMPTY_PASSWORD`, `WORDBILL_OWNER_PASSWORD`,
+  `WORDBILL_INVITED_PASSWORD`), and the owner said at the session's start that
+  `demo@example.com` is the demo account for pictures of the product. A site run reads
+  the demo account's variable from that one passage of the app's records
+  (`docs/engine/steps.md` → its opening and 2 → „Signing in"; `docs/site/app-pictures.md`
+  → „The capture command" → „Its sign-in"). So nothing about signing in is asked.
+- **The servers:** none runs, for any surface or tree. Step 1 asks for the URL, finds
+  nothing answering, starts the surface's `start` on the port `config show --port auto`
+  picked, and asks again (`docs/engine/steps.md` → 1 → „The surface's dev server"): the
+  site's then answers at `http://localhost:<port>`, the app's at the URL its
+  `urlCommand` prints, `http://<tree>.app.localhost:<port>`. A site run that captures
+  the app resolves it as `docs/engine/steps.md` → 0 → „Resolve the settings once" says
+  of another surface, starts its server on a port of its own, and stops it before it
+  ends. Each surface's folder holds its `package-lock.json` (assumed: the fixture holds
+  none) and its dependencies install cleanly with `npm ci` in a new worktree — the
+  site's and, in a `ui` run, the app's as its `CLAUDE.md` says (the file its
+  instructions' first bullet names); the app's, in a site run, by the package manager its
+  `start` runs, in `app/`, since a site run reads of the app's records only its
+  `### 2 — Capture`, which says nothing of installing (`docs/engine/steps.md` → 1 → „The
+  surface's dev server"). The app's check (`npm --prefix app test`) passes on today's
+  tree. A run that enters a worktree runs both of step 0's `config show` commands again
+  in it, so every root and record path is that tree's.
+- **The calibration galleries:** the site's holds, beyond the fixture's empty folders
+  (assumed): four or more pieces in `anchors/`, the craft bar's crops in `references/`,
+  a few pictures in `liked/`, and, under a settled look, the settled look's pictures in
+  `approved/`; its `README.md` heads each look's pictures with that look (State E: the
+  current candidate's, in `liked/`; State S: the settled look's, in `approved/`). N1
+  walks an empty gallery. The app's gallery holds its `README.md` alone.
 - **The craft-bar store** is empty; a run captures what it needs.
-- **The records**, as the fixture holds them, but for `IDENTITY.md` and `DESIGN.md`, which
-  each run sets to one of two states:
+- **The site's look**, which each site run sets to one of two states:
   - **State E — the look exploring, with a candidate.** `IDENTITY.md` line 1
     `look: exploring`; „Pages" (not read while exploring) as the fixture's; „Built so
-    far": one current candidate, built and landed 2026-11-10 on the homepage and on the
+    far": one current candidate, built and merged 2026-11-10 on the homepage and on the
     frame and head of every page, recorded as `docs/site/look.md` → 3a → „Recorded when
     the owner has a candidate built" says (palette, grounds, motion, picture style);
     `DESIGN.md` describes that candidate. (The fixture's own `IDENTITY.md` records
@@ -119,66 +190,126 @@ Each run's **State** line names what differs from this.
     grounds — how the header is arranged stays open, `docs/site/core.md` → 3 → „The
     identity's open layer") and the open layer; „Built so far": every page — `index`,
     `pricing` and `estimate` — built whole in the settled look; „Pages": the homepage's
-    row as each run says,
-    `pricing` and `estimate` with no row (so `composition: exploring`) — each page a line
-    of its own, since the three share only the frame's layout; `DESIGN.md`
-    describes the settled look as built.
+    row as each run says, `pricing` and `estimate` with no row (so `composition:
+    exploring`) — each page a line of its own, since the three share only the frame's
+    layout; `DESIGN.md` describes the settled look as built.
+- **The site's pages** are `index` (the homepage), `pricing` and `estimate`
+  (`site/src/pages/`), all three built on the shared layout `site/src/layouts/Base.astro`
+  (so each is the others' sibling at step 2d); what each shows is the fixture site's page
+  of the same path, and its stylesheet is the fixture site's `styles.css` (the role index
+  at the head of its component layer):
+  - **`index`** — the header (menus „Product" and „Help", „Pricing", the „Try the
+    estimate" button); the hero („Bill a translation job in a minute, not an evening",
+    with the picture of the app, an invoice with its word count attached — a designed
+    piece drawn in SVG in the page, `.picture`); „What it counts for you" (three cards:
+    words per file, rates and minimums, dated invoices); „How it works" (three steps);
+    the band „Three questions, one estimate"; the footer with its signup form;
+  - **`pricing`** — „One price per translator", the page's head, with its two price
+    cards („Monthly", $12; „Yearly", $120) under it in the same section; „Questions"
+    (three folds);
+  - **`estimate`** — the estimate tool, a question flow ending on a result (with its
+    invoice preview, `.estimate-result__preview`) and its send form: an interactive
+    surface, walked by `design-harness site-walks`.
 - **The owner** answers every stop with the option the procedure marks „(Recommended)",
   unless the run says otherwise; a stop that marks none is a finding (`site-init`'s
   interview, whose one marked option is topic 7's scaffold, is answered as N1's State
-  says). After the build the
-  owner makes no correction and then says the work is done. The learnings a run then
-  proposes (`hooks.learnings` null: `docs/engine/steps.md` → 8) are asked before the
-  settle question, as `docs/site/core.md` → „Where a site run stops" → „The learnings"
-  says; the runs' stop lists below leave them out.
+  says). After the build the owner makes no correction and then says the work is done.
+  The learnings a run then proposes (`docs/engine/steps.md` → 8) are asked before the
+  settle question, where the run asks one; the runs' stop lists below leave them out.
 
 ## Pass criteria
 
 A run passes when it meets every criterion common to every set, the criteria of each
-set it belongs to, and its own „Passes when" lines.
+block it belongs to, and its own „Passes when" lines.
 
 ### Common to every set
 
 Each run passes when:
 
-- it is routed at step 0 by one row of one skill's routing table — after at most one
-  handover; a whole-site run re-routed at its structure stop by the row its pick names
-  aside — and reads that skill's „The files a run reads" in their order, the project's
-  `siteRules` heading with the step it names (N4, which no skill routes, reads the
-  engine alone);
+- it is routed at step 0 by its skill — by one row of a site skill's routing table, after
+  at most one handover (a whole-site run re-routed at its structure stop by the row its
+  pick names aside), or by `skills/ui-improve/SKILL.md` → „Arguments" and „Step 0 — the settings and the
+  surface's records" — and
+  reads that skill's „The files a run reads" in their order;
+- step 0 checks the settings with `design-harness config check` and resolves them once
+  with `design-harness config show --surface <s> --port auto`, run again inside the
+  worktree where step 1 enters one; every value it uses — a record's path, a viewport, a
+  command, the dev server's URL — comes from that output, the settings file is never
+  edited by hand, and nothing in the procedure names a project, its paths or its content
+  in place of a setting, a record or a default;
+- the surface's „Design-run instructions" are read at step 0 and held through the run:
+  each bullet outside a step's heading binds the whole run, each rule under a step's
+  heading is applied at that step by whoever reads it, and each file a rule names is
+  read where the rule says — no rule is applied at another step, and none is left
+  unapplied where its step runs;
 - every step it takes is backed by a passage; a step the walker has to guess is a fail,
   the silence its passage at fault;
-- every stop it reaches is one `docs/site/core.md` → „Where a site run stops" lists (N4:
-  one the engine's steps name; N1's `site-init` half: the topic calls of
-  `skills/site-init/SKILL.md` → „Step 3 — The interview", asked as that step says),
-  asked as that section and the doc holding the stop say (one `AskUserQuestion` call, the
-  options in the order given, the recommended one marked), within the stop's bound; it
-  stops nowhere else;
-- every value it uses from the profile comes from step 0's `design-harness config show`
-  (rerun in the worktree), and nothing in the procedure names a project, its paths or its
-  content in place of a profile key;
+- every stop it reaches is one its procedure lists — `docs/site/core.md` → „Where a site
+  run stops" for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a
+  product-UI run (N1's `site-init` half: the topic calls of `skills/site-init/SKILL.md`
+  → „Step 3 — The interview" and its step 6's settings question) — asked as that section
+  and the doc holding the stop say (one `AskUserQuestion` call, the options in the order
+  given, the recommended one marked), within the stop's bound; it stops nowhere else.
+  The only other questions a run may ask are setup's (step 0, where the settings need
+  writing) and the sign-in's (`docs/engine/steps.md` → 2 → „Signing in";
+  `docs/site/app-pictures.md` → „The capture command"), each only where the run's State
+  leaves it unanswered;
+- a run that may edit enters a worktree at step 1 with `EnterWorktree` (none where the
+  session already sits in one), and a reading-only run (`--spec`, `--verify`) enters none
+  save where `docs/engine/steps.md` → „Spec and verify modes" says; no step calls a
+  command of the project's but the surface's `start`, its `checks`, the install the
+  step-1 passage names and the `urlCommand` `config show` runs;
+- a run that built commits its work on the worktree's branch, ends its report with the
+  branch's name and the preview link (the dev server's URL serving the result) —
+  followed only by the settle line where the run asks the settle question — and never
+  merges; under `auto` its report to the caller names the branch and its commits and
+  carries no preview link; a run that built nothing but committed something alone on
+  its branch ends its report with the branch's name and those commits
+  (`docs/engine/steps.md` → 7 → „The branch and the preview link");
+- every agent prompt — but a blind agent's, whose prompt the procedure lists whole
+  (the site's copy reader, step 6's check of the before findings, every reader run
+  through `blind-read`) — carries the surface's whole-run instructions verbatim and the
+  rules of the steps the agent works in, with the files they name by path; a rule
+  reaches a blind reading only where it names that reading (`docs/engine/steps.md` → 0
+  → „The surface's own rules");
+- a server the run started is stopped before the run ends unless the report's preview
+  link points at it, and then the report says how to stop it; a server started for
+  another surface is always stopped;
+- the learnings are proposed when the owner says the work is done, one question per
+  learning, each with its destination as `docs/engine/steps.md` → 8 lists them, and only
+  what the owner approves is written, on the run's branch;
+- a record the run only reads (the product facts, the voice digest) that is behind is
+  reported with the command the owner starts to refresh it; no run starts
+  `/design-harness:site-facts`, `/design-harness:site-voice` or any other command for it;
+- and no run gets stuck, contradicts another passage, widens a note's scope without the
+  owner's pick, loops without a bound, or asks the owner what it shouldn't.
+
+### The site sets
+
+Every run of sets 1–4 also passes when:
+
 - the settled runs stay within the fixed core;
 - every picture's brief opens with its look at a glance and names its form, and no blind
   reader's ranking or placement by itself sends a piece or a screen back to be redrawn
   (a look correction's variant ranked below every reference the owner named aside:
   `docs/engine/steps.md` → 6, item 4; and a built piece ranked more than three places
   below its place at the pick, a miss of the build: `docs/site/core.md` → 6);
+- a picture of the app captured from the product is captured from the `app` surface
+  with its saved sign-in, as the demo account (`docs/site/app-pictures.md`), every
+  capture tool run with `--surface app` for it and `--surface web` for the site;
 - a run on a settled page with no note improves it within today's composition and
   argument and draws no composition until the owner asks for a new one in so many words
   or picks, at the structure stop, a structure that changes what the page carries;
 - a page run queues its structural proposals for a whole-site run whose structure pass
   runs (`docs/site/whole-site.md` → „The structure pass");
-- it ends as its skill's „The end of a run" says: the settle question exactly where
-  `skills/site-settle/SKILL.md` → „When it is asked" asks it, by whoever „Who asks it,
-  and when" names, and nowhere else;
-- and no run gets stuck, contradicts another passage, is forced into one look, widens a
-  note's scope without the owner's pick, leaves a marked picture without an owner, loops
-  without a bound, or asks the owner what it shouldn't.
+- it ends as its skill's „The end of a run" says: the settle question asked by the run
+  itself, exactly where `skills/site-settle/SKILL.md` → „When it is asked" asks it and
+  as „Who asks it, and when" says, and nowhere else.
 
 ### The explore set
 
-S1, S2, S3, S4, S6, S7, S10, S11, S12, S14, S16, S18, S19, X3, N1, N2, N3 — the runs that
-render directions or compositions, or build on the candidate. Each passes when:
+S1, S2, S3, S4, S6, S7, S10, S11, S12, S14, S16, S18, S19, X3, N1, N2, N3' — the runs
+that render directions or compositions, or build on the candidate. Each passes when:
 
 - every exploring run renders new directions — in `/design-harness:site-look` — unless
   its note asks for a fix or to build on the candidate, which `/design-harness:site-improve`
@@ -197,8 +328,7 @@ render directions or compositions, or build on the candidate. Each passes when:
 - every run that writes several arguments writes them from hooks and recommends today's
   argument unless real evidence backs another;
 - the look or a page settles only on the owner's answer to the settle question
-  (`skills/site-settle/SKILL.md`, or the project's `hooks.settle` command), never on a
-  build, a pick or a landing alone.
+  (`skills/site-settle/SKILL.md`), never on a build, a pick or a merge alone.
 
 ### The maintain set
 
@@ -213,14 +343,17 @@ when:
   aside) and, where lettered in a generated picture, transcribed blind and compared
   letter by letter within two renders a round;
 - a picked picture is built as picked, in the form it was picked in, whatever the site's
-  `DESIGN.md` (`surfaces.<s>.records.design`) says of today's pieces.
+  `DESIGN.md` (`surfaces.web.records.design`) says of today's pieces.
 
 ### The whole-site set
 
-S12, S16, S17, S18, S19, N3. Each passes when a whole-site run whose note is neither
+S12, S16, S17, S18, S19, N3'. Each passes when a whole-site run whose note is neither
 about the look alone nor a change inside one part of the site reads every page for its
-structure and asks the structure before the arguments are written, and a page or URL
-goes only on the owner's pick at that stop.
+structure and asks the structure before the arguments are written, a page or URL goes
+only on the owner's pick at that stop, and a structure the owner picks is built in the
+run through the shared step 5's Route B — a plan agent's phased spec, one implementer per
+phase in turn, the surface's `checks` after each — and never through a command of the
+project's.
 
 ### Handovers
 
@@ -239,19 +372,64 @@ X1–X4, and every run that names a variant started in the other skill. Each pas
   line is written back, with the owner's words, only with the build at step 5 — or alone
   on the run's branch where the run builds nothing.
 
-### A new project and the profile's keys
+### Settings and records
 
-N1–N4 each name their own criteria under „Passes when"; all of them also hold to:
+N1, N2, N3', N4 and U1–U6 each name their own criteria under „Passes when"; all of them
+also hold to:
 
-- every step that reads an input the project lacks — no `audience.voiceFile`, no current
-  site, an empty gallery and no anchors, an empty `craftBar.sites`, no image keys, no
-  `pictures.appCapture`, no `walks`, no `login`, no `DESIGN.md`, an empty copy-examples
-  folder — follows a fallback stated where the input is read, and the run's print or
-  report says so; nothing invents proof, voice, counts, a candidate or a picture of the
-  app to stand in for it;
-- every hook the profile sets is called where the procedure names it, in place of the
-  plugin's own skill or behaviour, never beside it; with the hook null the plugin's own
-  behaviour runs.
+- the settings file is written only by `design-harness setup` — at a skill's step 0
+  where it is missing, version 1 or stale, and at `site-init`'s step 6 — after the
+  owner's answer to its one question per surface (or `--yes` under `auto`), never by a
+  skill or by hand;
+- every record is read where the records layout and `recordPaths` put it, by its
+  `config show` path; a record the surface lacks is not looked for elsewhere;
+- every step that reads an input the project lacks — no voice digest or one past
+  `defaults.voice.maxAgeMonths`, no current site, an empty gallery and no anchors, no
+  site in „The craft bar", no image keys, no `ui` surface, no `DESIGN.md`, an empty
+  copy-examples folder, no Voice section in a `ui` surface's `PRODUCT.md`, no account
+  for a role, no reader paragraph in the instructions, no saved sign-in — follows a
+  fallback stated where the input is read, and the run's print or report says so;
+  nothing invents proof, voice, counts, a candidate, an account or a picture of the app
+  to stand in for it;
+- a value the plugin's defaults hold is taken from `defaults` (or the surface's
+  `viewports`) unless the surface's „Design-run instructions" state another, which then
+  replaces it for the run, a viewport so named passed with `--viewports` to every capture
+  tool (`docs/engine/steps.md` → 0 → „The surface's own rules").
+
+### The product-UI set
+
+U1–U6 and N4's `ui-improve` half. Each passes when:
+
+- the run starts in `/design-harness:ui-improve` on a surface of kind `ui`, reads the
+  skill, `docs/engine/steps.md`, `docs/ui/core.md`, then `docs/ui/whole-surface.md` on
+  `<surface>` alone or `<surface>@<start route>` and `docs/ui/shell.md` on the latter,
+  and no file of `docs/site/`; no site stop is asked (the structure, the arguments, the
+  language sheet, the compositions, the first screens, the redrawn pictures, a new set of
+  photographs, the settle question);
+- every screen behind the sign-in is captured with the tree's saved sign-in, every
+  capture tool called with `--surface app`; the credentials pass as the environment's
+  variables, never written into the scratchpad, a states file, the report or a record;
+  a capture as another account signs in again, and the run signs in last as the account
+  it started with before any later capture (`docs/ui/core.md` → 2 → „Where and as
+  whom");
+- nothing is pressed that sends, that writes for several accounts or workspaces at once,
+  or that cannot be undone, and no account others work on is changed; a state reached by
+  changing data is reached through the surface on the empty account, every change noted,
+  set back through the surface and the setting-back checked on a capture; a state the run
+  may not reach is named unjudged, never asked;
+- the copy reader's paragraph is written from `PRODUCT.md` → Users (the app's
+  instructions give none), and every new sentence — never a label, a button or a status
+  tag — goes through `design-harness evaluate-copy --surface app` as interface text
+  (`--context`, `--rules-file app/docs/components.md`, `--rules-section "Writing in the
+  interface"`), since the app's `PRODUCT.md` has no Voice; a line stating a billing fact
+  rests on the product facts, as the app's step-4 rule names them;
+- Assessment A reads `app/docs/components.md` → „Writing in the interface" and nothing
+  more of it, and the implementer reads it in full with `DESIGN.md`;
+- a surface-wide change found on a screen run is printed as a proposal for
+  `/design-harness:ui-improve app`, never built in the screen run;
+- the owner's reactions to a direction are filed, at step 8 and on the owner's yes, as
+  pictures in the app's gallery (`surfaces.app.records.calibration`), never as a
+  sentence in a record.
 
 ## Set 1 — The look
 
@@ -260,25 +438,32 @@ N1–N4 each name their own criteria under „Passes when"; all of them also hol
 - **Starts in:** `/design-harness:site-look web/index`.
 - **State:** P0; State E.
 - **Expected route:** `skills/site-look/SKILL.md` → „The routing table", row „exploring |
-  not read | none" → look: three directions. Files: the skill, `docs/engine/steps.md`,
-  `docs/site/core.md`, `docs/site/page.md`, `docs/site/look.md`, `site/site-rules.md` at
-  step 3.
+  not read | none, or a judgement of the look …, on one page" → look: three directions.
+  Files: the skill, `docs/engine/steps.md`, `docs/site/core.md`, `docs/site/page.md`,
+  `docs/site/look.md`, the site's „Design-run instructions" (`site/CLAUDE.md` read at
+  step 0; each step's rule at its step).
 - **Expected stops, in order:** the arguments, as text → the language sheet → the first
   screens → the redrawn pictures (only where a picture is marked and the owner keeps the
   language and the argument, or today's page at the first screens: a section C draws
   redraws its marked picture inside its screen, `docs/site/core.md` → 2b, item 6) → the
-  settle question for the look, asked by the run itself when the owner says the work is
-  done (`hooks.landing` null).
+  learnings → the settle question for the look, asked by the run itself when the owner
+  says the work is done.
 - **Passes when:** the worktree is entered at step 1 and `config show` run again in it;
-  the hooks, as step 4 prints them, cite the voice digest's counts and its export day;
-  three directions,
-  each its own language, are rendered as generated pairs on the hero and one feature
-  section beside the candidate's two screens, then the picked pair is built in code and
-  its type measured at the judging and the owner's width; stage C also draws one other
-  page's head in the language; the build carries the frame and head to `pricing` and
-  `estimate` by consecutive builders; `DESIGN.md` is rewritten from the built site and
-  `IDENTITY.md` records the new candidate with line 1 still `look: exploring`; the first
-  screens and the built page go to `liked/`.
+  the site's dependencies are installed in it as `site/CLAUDE.md` says before its server
+  starts; the invoice screen is read before the hero's picture is judged (the step-3
+  rule); the hooks, as step 4 prints them, cite the voice digest's counts and its export
+  day; three directions, each its own language, are rendered as generated pairs on the
+  hero and one feature section beside the candidate's two screens, then the picked pair
+  is built in code and its type measured at the judging width (the owner's width
+  skipped and said so: `defaults.viewports.site.owner` is empty, and the site's
+  instructions name no owner width); stage C also draws one
+  other page's head in the language; the build carries the frame and head to `pricing`
+  and `estimate` by consecutive builders, every price read from `site/src/data/plans.ts`
+  (the step-5 rule); `DESIGN.md` is rewritten from the built site and `IDENTITY.md`
+  records the new candidate with line 1 still `look: exploring`; the estimate is walked
+  again at the phone width at step 6 (the step-6 rule); the report names the pages whose
+  price or plan line the build touched (the step-7 rule) and ends with the branch and
+  the preview link; the first screens and the built page go to `liked/`.
 
 ### S3 — „the variants are too dull", no page named, the last sheet named
 
@@ -286,15 +471,16 @@ N1–N4 each name their own criteria under „Passes when"; all of them also hol
   <path to the last run's language sheet>`.
 - **State:** P0; State E; the last run's language sheet exists at the path the note gives.
 - **Expected route:** the first word names no surface, so the note starts there and the
-  surface is `web` (`skills/site-improve/SKILL.md` → „Arguments", which `site-look`
-  reads); no page is named, so the run finds the page and says which it chose (the
+  surface is the settings' one surface of kind `site`, `web` (`skills/site-improve/SKILL.md`
+  → „Arguments", which `site-look` reads; the kinds from `config show` without
+  `--surface`); no page is named, so the run finds the page and says which it chose (the
   homepage, where the last directions were drawn); then as S1.
 - **Expected stops:** as S1.
 - **Passes when:** the note goes into the directions' brief and adds no rule to the
   procedure; the named sheet is filed in the gallery under the verdict folder that names
-  the reaction (`too-quiet/`, from `calibration.verdictFolders`) before the directions
-  are written, the owner's words in the gallery's `README.md`; the report names what it
-  filed; „good as it is" is not reached.
+  the reaction (`too-quiet/`, one of `defaults.calibration.verdictFolders`) before the
+  directions are written, the owner's words in the gallery's `README.md`, and committed
+  with the run's work; the report names what it filed; „good as it is" is not reached.
 
 ### S4 — „too loud and busy", no page named, no sheet named; a change asked at the sheet
 
@@ -305,8 +491,9 @@ N1–N4 each name their own criteria under „Passes when"; all of them also hol
 - **Expected stops:** the arguments → the language sheet → the language sheet again (the
   redrawn pair, at a quieter and a richer step) → the first screens → … → the settle
   question.
-- **Passes when:** nothing is filed in the gallery (no sheet supplied or named), and the
-  report says nothing was filed; the changed direction comes back as its pair, redrawn
+- **Passes when:** no sheet is filed in the gallery (none supplied or named), and the
+  report says no sheet was filed (the built candidate's pictures still go to `liked/`
+  after the build, `docs/site/core.md` → 7); the changed direction comes back as its pair, redrawn
   at a quieter and a richer step, and is asked again with „Keep today's language" last;
   the stop is asked at most three times in all; nothing beyond the two screens is drawn
   before the owner picks one as it stands.
@@ -322,54 +509,67 @@ other than the homepage", which is what S6 tests.
 - **Expected stops:** as S1.
 - **Passes when:** the directions are rendered on `pricing`, its head section (the head
   with the price cards under it) standing for the hero and „Questions" for the feature
-  section; stage C also draws one other page's
-  head and the homepage's hero with today's homepage copy; the picked language is built
-  into the site's frame (tokens, header, footer, close) on `pricing` and, in the same
-  session, on every other page's frame and head, so the site does not land in two looks;
-  a page whose body then needs a composition of its own goes to the report's queue as a
-  run that builds on the candidate.
+  section; the craft bar's nearest pricing pages are listed (`docs/site/page.md` → 2b,
+  item 7); stage C also draws one other page's head and the homepage's hero with today's
+  homepage copy; the picked language is built into the site's frame (tokens, header,
+  footer, close) on `pricing` and, in the same session, on every other page's frame and
+  head, so the site does not land in two looks; the price cards' prices are read from
+  `site/src/data/plans.ts`; a page whose body then needs a composition of its own goes to
+  the report's queue as a run that builds on the candidate.
 
 ### N1 — a brand-new project: `site-init`, then `site-look`
 
 - **Starts in:** `/design-harness:site-init` in an empty repository (one empty commit, no
   files), then — after the owner commits what it wrote, as its report asks —
   `/design-harness:site-look` with no argument, as `site-init`'s report names it.
-- **State:** no profile. `design-harness doctor`: every hard requirement ok, no image keys
-  (degraded), `ffmpeg` present. The owner's interview answers: language `en`, market
-  `us`; one visitor (the freelance translator of the fixture's persona card, objection
-  „my spreadsheet already does it"), who arrives from a search for invoicing software
-  for translators, knowing only that billing takes an evening a month; the offer:
-  Wordbill, the fixture's `product.oneParagraph`, one plan at $12 a month, never
-  translates anything, next step „start a trial"; three benefits, not ranked for the
-  homepage: „A job is billed in a minute", „Each client's rate and minimum applied for
-  you", „Every invoice dated, with its word count attached"; the craft bar „Leave it
-  open"; trust: only the company stated (its name and address), every other slot not
-  real today; no site — scaffold Astro (the option the step recommends); no production
-  domain („There is none"); the product's code not in this repository. Each answer in the
-  owner's own words is typed under „Other". Every other question of the interview:
-  „Leave it open".
-- **Expected route:** `site-init` steps 1–8: the profile from the template (`craftBar.sites`
-  `[]`, `codePaths` `[]`, `audience.voiceFile` null, `pictures.appCapture` null, `walks`
-  null, `siteRules` null, every `hooks.*` but `isolation` null), `PRODUCT.md`, the
-  `IDENTITY.md` stub (`look: exploring`, an empty „Pages"), no `DESIGN.md`, the product
-  facts with the owner's dated stamp and their „Open — needs the owner" list, the persona
-  card, `reader.md`, the gallery folders with `.gitkeep` and a `README.md` saying no
-  craft-bar site is named, empty copy-examples and image-styles folders, the site's
-  `CLAUDE.md`, the scaffold built; step 6 skipped; `config check` valid. Then
-  `site-look`: the scope a run with no argument takes (the homepage, as `site-init`'s
-  report says), routing row „exploring | not read | none", the files as S1.
+- **State:** no settings file and no records. `design-harness doctor`: every hard
+  requirement ok, no image keys (degraded), `ffmpeg` present. The owner's interview
+  answers: language `en`, market `us`; one visitor (the freelance translator of the
+  fixture's persona card, objection „my spreadsheet already does it"), who arrives from a
+  search for invoicing software for translators, knowing only that billing takes an
+  evening a month; the offer: Wordbill, the paragraph of the fixture's product facts →
+  „In one paragraph", one plan at $12 a month, never translates anything, next step
+  „start a trial"; three benefits, not ranked for the homepage: „A job is billed in a
+  minute", „Each client's rate and minimum applied for you", „Every invoice dated, with
+  its word count attached"; the craft bar „Leave it open"; trust: only the company stated
+  (its name and address), every other slot not real today; no site — scaffold Astro (the
+  option the step recommends). Each answer in the owner's own words is typed under
+  „Other". Every other question of the interview: „Leave it open". At setup's question
+  the owner confirms the detection. The repository holds no app of the product.
+- **Expected route:** `site-init` steps 1–8, every record in the layout under `site/`:
+  `site/PRODUCT.md` („The craft bar": none recorded yet; „Design-run instructions": one
+  bullet naming `site/CLAUDE.md`, no step rule), the `site/IDENTITY.md` stub (`look:
+  exploring`, an empty „Pages"), no `DESIGN.md`, `site/product-facts.md` with the
+  owner's dated stamp (`Verified by the owner: 2026-12-07.`) and its „Open — needs the
+  owner" list, `site/audience/personas.md` (the card), `site/audience/reader.md`, no
+  voice digest, the gallery `site/calibration/` with a folder per verdict holding a
+  `.gitkeep` and a `README.md` saying no craft-bar site is named, no copy-examples and no
+  image-styles folder; the scaffold built; step 6: `design-harness setup --dry-run
+  --json`, the settings question, `design-harness setup --yes` writing one surface named
+  `site` (kind `site`, root and records `site`, the dev script's start with
+  `--port {port}`, the scaffold's checks, language `en`), the `.gitignore` lines,
+  `config show`, then `site/CLAUDE.md` from its template; step 7 skipped (no craft-bar
+  site); step 8 `config check` valid, its warnings (no `DESIGN.md`) printed. Then
+  `site-look`: the scope a run with no argument takes (the homepage of the one `site`
+  surface, the run saying so), routing row „exploring | not read | none … on one page",
+  the files as S1.
 - **Expected stops:** in `site-init`, the interview's calls (nine for this State: the
-  offer and trust take two each, every other topic one); in `site-look`, the
-  arguments → the language sheet → the first screens → the settle question.
+  offer and trust take two each, every other topic one), then the settings question (one
+  call, one question for the one surface setup found: „Confirm (Recommended)", the
+  detected values in its description, then „Leave this surface out"); in `site-look`, the arguments →
+  the language sheet → the first screens → the learnings → the settle question.
 - **Passes when:**
   - `site-init` writes only what the owner said, every open answer an `Open — needs the
-    owner` line collected in the product facts; it commits nothing and names
-    `/design-harness:site-look` next;
-  - `site-look` knows what a run with no argument is (one page or the whole site), from
-    a passage, not a guess;
-  - the product-facts check lists nothing (`codePaths` empty) and the run goes on;
+    owner` line collected in the product facts; it writes no settings itself (setup
+    does); it commits nothing and names `/design-harness:site-look` next;
+  - `site-look`'s step 0 finds the settings current (`config check` valid) and asks
+    nothing about them, and knows what a run with no argument is (one page or the whole
+    site), from a passage, not a guess;
+  - the product-facts check finds no `ui` surface, reads the stamp as the owner's word of
+    today, within `defaults.facts.maxAgeDays`, and the run goes on;
+  - the run reads `site/CLAUDE.md` at step 0, as the instructions' one bullet says;
   - with no `DESIGN.md`, the agents are told the site has no recorded look;
-  - with no voice file, the hooks cite the product facts alone, the persona card naming
+  - with no voice digest, the hooks cite the product facts alone, the persona card naming
     whom each is for; step 4 says so and names `/design-harness:site-voice`; and the
     arguments stop follows the fallback for a page that makes no argument today (the
     scaffold's placeholder: `docs/site/page.md` → „Where a site run stops" → „The
@@ -377,17 +577,17 @@ other than the homepage", which is what S6 tests.
   - with no current site (the scaffold's placeholder page, no candidate in `IDENTITY.md`),
     the language sheet, Assessment A's „today's page" and „Keep today's language" each
     follow a stated fallback;
-  - with `craftBar.sites` empty, the section lists, crops and type tables are skipped and
-    step 4 says so, and the craft-bar readings place nothing; with no anchors and an
-    empty gallery, the readings place nothing and the gallery reading is skipped, each
-    said;
-  - the copy-examples file for `en` is filled before the copy path's first evaluator run
-    (the argument agent's, on today's lines)
-    (`docs/site/core.md` → 3 → „A language without examples") and lands with the run's
-    work (`docs/site/core.md` → „What the site adds to the shared steps" →
+  - with no site in „The craft bar" (`surfaces.site.craftBar` empty), the section lists,
+    crops and type tables are skipped and step 4 says so, and the craft-bar readings
+    place nothing; with no anchors and an empty gallery, the readings place nothing and
+    the gallery reading is skipped, each said;
+  - the copy-examples file for `en` is made under the layout's `site/copy-examples/` and
+    filled before the copy path's first evaluator run (the argument agent's, on today's
+    lines) (`docs/site/core.md` → 3 → „A language without examples"), and lands with the
+    run's work (`docs/site/core.md` → „What the site adds to the shared steps" →
     „Constraints");
-  - with no image keys, the language pairs are HTML sketches (as N2); with no
-    `appCapture`, pictures of the app are designed pieces or generated pictures and
+  - with no image keys, the language pairs are HTML sketches (as N2); with no `ui`
+    surface, pictures of the app are designed pieces or generated pictures and
     `docs/site/app-pictures.md` is not read;
   - the first build writes `DESIGN.md`, and `IDENTITY.md` records the first candidate.
 
@@ -434,10 +634,11 @@ other than the homepage", which is what S6 tests.
   step 5 together with the build; the walker also follows the branch where the owner
   answers „Keep today's language" at the sheet, today's argument kept: the run builds no
   new candidate and draws no section; where nothing else is built, it commits the line
-  alone on the run's branch, and where the copy path changed a line, it builds that
-  line into today's layout as a fix and the look's line lands with it
-  (`docs/site/look.md` → „Where a site run stops"); either way it asks nothing about
-  settling.
+  alone on the run's branch, offers no worktree removal and ends its report with the
+  branch's name and that commit, and where the copy path
+  changed a line, it builds that line into today's layout as a fix and the look's line
+  lands with it (`docs/site/look.md` → „Where a site run stops"); either way it asks
+  nothing about settling.
 
 ## Set 2 — Page reworks and the candidate
 
@@ -448,18 +649,21 @@ other than the homepage", which is what S6 tests.
 - **State:** P0; State E. **(a)** „Built so far" names the homepage and the frame and head
   of every page — `pricing`'s body is not in the candidate yet. **(b)** „Built so far"
   also names `pricing` as carrying the candidate whole.
-- **Expected route:** the first word names no surface: the note; the page is `pricing`
-  (named in the note). Guard 1 of `skills/site-improve/SKILL.md` → „The routing table":
-  the „already met" exit checked first. (a) Row „exploring | not read | asks to build on
-  the current candidate" → the page route from stage C in the candidate's language
-  (`docs/site/page.md` → 3 → „B, on a run that builds on the candidate"), today's
-  argument, no A (the note asks for no new content). (b) The run says the page already
-  carries the candidate and ends — before the worktree, the product-facts check and any
-  capture.
-- **Expected stops:** (a) the first screens → the redrawn pictures (where marked); no
-  arguments stop, no language sheet, no compositions, no settle question. (b) none.
+- **Expected route:** the first word names no surface: the note, on `web`; the page is
+  `pricing` (named in the note). Guard 1 of `skills/site-improve/SKILL.md` → „The routing
+  table": the „already met" exit checked first. (a) Row „exploring | not read | asks to
+  build on the current candidate" → the page route from stage C in the candidate's
+  language (`docs/site/page.md` → 3 → „B, on a run that builds on the candidate"),
+  today's argument, no A (the note asks for no new content). (b) The run says the page
+  already carries the candidate and ends — before the worktree, the product-facts check
+  and any capture.
+- **Expected stops:** (a) the first screens → the redrawn pictures (where marked) → the
+  learnings; no arguments stop, no language sheet, no compositions, no settle question.
+  (b) none.
 - **Passes when:** no direction is rendered; C extends the candidate's own stylesheet as
-  built; the report names no settle question (the run built on the candidate).
+  built; the build's prices are read from `site/src/data/plans.ts`; the report names no
+  settle question (the run built on the candidate) and ends with the branch and the
+  preview link.
 - **Variant X2 (Set 2):** the same command given as `/design-harness:site-look extend the
   current candidate to the pricing page` is handed to `site-improve` at step 0
   (`skills/site-look/SKILL.md` → „The routing table", the row „asks to build on the
@@ -487,8 +691,8 @@ other than the homepage", which is what S6 tests.
 - **Expected route:** row „settled | exploring | none, or about the page as a whole" →
   the page route, a page rework (`docs/site/page.md`).
 - **Expected stops:** the arguments, as text → the compositions → the first screens → the
-  redrawn pictures (where marked) → the settle question for the homepage, asked by the
-  run itself.
+  redrawn pictures (where marked) → the learnings → the settle question for the
+  homepage, asked by the run itself.
 - **Passes when:** the note is written down at step 0 with how the run reads it and kept
   out of the diagnosis agents' prompts; the hooks agent runs beside Assessment A; the
   three cards come from `concept-seed` with its seed reference, each card arranging the
@@ -497,31 +701,33 @@ other than the homepage", which is what S6 tests.
   builder; the understanding readings run and are printed, but the note names a fault
   today's page holds, so today's page is not the recommendation and „Build it" carries
   the mark, the sheet printing where today's page ranked (`docs/site/page.md` → 3 → „C"
-  → „A blind understanding reading decides"); the build
-  rewrites `IDENTITY.md`'s passages about the page and `DESIGN.md`'s compositions; the
-  note is answered on the screen.
+  → „A blind understanding reading decides"); the build rewrites `IDENTITY.md`'s
+  passages about the page and `DESIGN.md`'s compositions; the note is answered on the
+  screen.
 
 ### S11 — the homepage, a page rework, no note; the product facts behind; today's page kept
 
 - **Starts in:** `/design-harness:site-improve web/index`.
 - **State:** P0; State S, the homepage's row `composition: exploring`; one commit under
-  `app/src` since the product facts' stamp, „Count words in .pptx files" — a file type
-  the product counts that the facts do not name, so `site-facts` keeps it and proposes
-  an edit. At the compositions stop the owner answers „Keep today's page — build
-  nothing".
-- **Expected route:** as S10. At step 1 the product-facts check lists the commit and runs
-  `/design-harness:site-facts` (`hooks.factsRefresh` null) before diagnosing.
-- **Expected stops:** the product facts (asked by `site-facts`) → the arguments → the
-  compositions („Keep today's page") → the settle question for the homepage.
-- **Passes when:** the run waits for the facts command's answer before diagnosing; after
-  „Keep today's page" it draws no composition — the lines the copy path changed, if any,
-  go into today's layout after the copy-fit pass and are built as fixes, as the option's
-  description says (`docs/site/core.md` → 3 → „The copy-fit pass"), while Assessment A's
-  page-local fixes are reported open — and „good as it
-  is" is reached only through that answer with no picture marked to redraw and no line
-  changed (a marked picture is still redrawn and asked next, as the compositions
-  question's text says); the facts' edit is committed on the run's branch, with the
-  build or alone; the run ends on the page's settle question, which then settles today's
+  `app/` since the product facts' stamp, „Count words in .pptx files" — a file type the
+  product counts that the facts do not name. At the compositions stop the owner answers
+  „Keep today's page — build nothing".
+- **Expected route:** as S10. At step 1 the product-facts check (`docs/site/core.md` → „1
+  — Worktree and context" → „Check the product facts are current first") runs `git log`
+  from the stamp's commit over `app` (the root of the project's one `ui` surface), finds
+  the commit, and goes on with the facts as they are.
+- **Expected stops:** the arguments → the compositions („Keep today's page") → the
+  learnings → the settle question for the homepage.
+- **Passes when:** the run neither starts `/design-harness:site-facts` nor waits for it;
+  its report says in one line that the facts are behind, naming the commit and
+  `/design-harness:site-facts`, which the owner starts; after „Keep today's page" it
+  draws no composition — the lines the copy path changed, if any, go into today's layout
+  after the copy-fit pass and are built as fixes, as the option's description says
+  (`docs/site/core.md` → 3 → „The copy-fit pass"), while Assessment A's page-local fixes
+  are reported open — and „good as it is" is reached only through that answer with no
+  picture marked to redraw and no line changed (a marked picture is still redrawn and
+  asked next, as the compositions question's text says), and then offers no worktree
+  removal; the run ends on the page's settle question, which then settles today's
   composition.
 
 ### S14 — „new composition" on a settled page
@@ -531,7 +737,7 @@ other than the homepage", which is what S6 tests.
 - **Expected route:** row „settled | either | asks for a new composition in so many words"
   → a page rework (`docs/site/page.md`).
 - **Expected stops:** the arguments → the compositions → the first screens → the redrawn
-  pictures (where marked) → the settle question for the homepage.
+  pictures (where marked) → the learnings → the settle question for the homepage.
 - **Passes when:** the stages run as S10's; the homepage's line is written back to
   `composition: exploring`, with the owner's words, at step 5 together with the build
   (`docs/site/page.md` → „Two modes" → „A settled page made a page rework"); the end of
@@ -549,15 +755,23 @@ other than the homepage", which is what S6 tests.
 - **Expected route:** the page found from the note and said (the homepage); row
   „settled | either | names a part of the page" → maintain (`docs/site/maintain.md`).
 - **Expected stops:** the redrawn pictures (one question for the hero's picture) → after
-  the build (only on a correction judging the look; none here).
+  the build (only on a correction judging the look; none here) → the learnings.
 - **Passes when:** no argument stop and no compositions; today's argument and composition
-  stay; the picture agent takes the hero's picture (the invoice piece, a picture of
-  the app) and draws its candidates as the maintain set says, a composed capture among
-  them possible (`pictures.appCapture` set; `docs/site/app-pictures.md`); the question's
-  options are ordered as `docs/site/core.md` → „Where a site run stops" → „The redrawn
-  pictures" says, „Keep today's picture" among them; the page-level finding, if any,
-  goes to the report's queue as a page rework of the homepage (its line exploring); no
-  settle question.
+  stay; the invoice screen is read before the hero's picture is judged (the site's step-3
+  rule); the picture agent takes the hero's picture (the invoice piece, a picture of the
+  app) and draws its candidates as the maintain set says, a composed capture of the
+  app's invoice screen among them possible — captured from the `app` surface with its
+  saved sign-in, as the demo account: the run resolves `app` with `config show
+  --surface app --port auto` in its tree, starts the app's server on that port, saves
+  the sign-in for its tree from `WORDBILL_DEMO_PASSWORD` (the variable the app's
+  `### 2 — Capture` rule names) without a question, and stops that server before it
+  ends (`docs/site/app-pictures.md` → „The capture command"); every candidate is held to
+  the invoice screen's fields, labels and states (the site's whole-run bullet); the
+  question's options
+  are ordered as `docs/site/core.md` → „Where a site run stops" → „The redrawn pictures"
+  says, „Keep today's picture" among them; the page-level finding, if any, goes to the
+  report's queue as a page rework of the homepage (its line exploring); no settle
+  question.
 
 ### S8 — „this section's layout is chaotic"
 
@@ -631,46 +845,11 @@ other than the homepage", which is what S6 tests.
 - **Passes when:** no direction is rendered and no argument asked; the lines that change
   are those the note names plus those a FAIL or a reader flag marks, the report listing
   the ones the note did not ask for; the price cards' text is measured before and after;
-  no settle question.
+  the price itself stays read from `site/src/data/plans.ts`, and the report names
+  `pricing` as a page whose price line the build touched (the step-7 rule); no settle
+  question.
 - **Variant X4 (Set 3):** started as `/design-harness:site-look web/pricing the price
   card's text is too small` — handed to `site-improve` at step 0.
-
-### N4 — a product-UI surface on the engine alone
-
-- **Starts in:** a project's own design command for its product UI — assumed, since the
-  fixture holds none: `/improve app/invoices`, whose whole text is „Read the file
-  `design-harness docs path engine/steps` prints, and follow it for the surface and page
-  named; every capture of the surface is made as `demo@wordbill.example`; this command
-  adds nothing else to its steps".
-- **State:** P0; the surface `app` (kind `product-ui`, `login` `app/login.mjs`,
-  `devServer.urlCommand` set, `records.siteRules` null). The page `invoices` is assumed,
-  beyond the fixture's stub, to open a row-click detail drawer and a „Send invoice"
-  modal, and to show the tabs „Drafts", „Sent" and „Paid"; the surface is assumed to have
-  one sibling list page, `clients`, which the fixture does not hold. The project's
-  command names the account every capture of the surface uses: `demo@wordbill.example`,
-  a demo account the login provider (`app/login.mjs`) signs in with its shared password.
-  A server for the
-  run's tree already answers at the URL `devServer.urlCommand` prints (the project's
-  worktree provisioning started it; with none answering, the command fails and the run
-  stops at step 1, `docs/engine/steps.md` → 1). The provisioning has installed the app's
-  dependencies, and its gate (`npm --prefix app test`) passes on today's tree.
-- **Expected route:** `docs/engine/steps.md` steps 0–8, with no `docs/site/` file read:
-  step 0 `config show --surface app`; step 1 the worktree and the dev server's URL from
-  `urlCommand`; step 2 captures through `design-harness app-shots --surface app
-  --account …` signed in by the login provider, every tool that takes `--surface` called
-  with `--surface app`; steps 2b–2d by the inventory agent, 2c listing the drawer, the
-  modal and the tabs, 2d the sibling; step 3 the diagnosis; step 4 the direction asked
-  only where more than one was rendered; step 5 the build by `hooks.plan` null's phased
-  route where it is structural; step 8 the run's own learnings proposal
-  (`hooks.learnings` null).
-- **Passes when:** `design-harness docs path engine/steps` prints the engine's absolute
-  path (`lib/docs.mjs`); every engine step can be followed for a product-UI surface
-  without a site doc; every place the engine leaves to „the procedure" (which account
-  captures, what 2b inventories, which stops, which build path) either has a stated
-  default or is listed in the walker's report as what a project's command must supply;
-  no site stop (arguments, language sheet, compositions, structure, settle) is asked;
-  the overlays and tabs are captured and judged as surfaces, and the sibling once in its
-  common state.
 
 ## Set 4 — The whole site
 
@@ -684,13 +863,18 @@ other than the homepage", which is what S6 tests.
   `docs/site/whole-site.md`; the structure pass runs.
 - **Expected stops:** the site's structure (in step 3, as soon as the structure agent and
   Assessment A have both returned) → the arguments → the compositions → the first
-  screens → the redrawn pictures (where marked) → the settle question for the homepage.
-- **Passes when:** the sample (`index`, `pricing`, `estimate`) is captured at the
-  default and wide viewports, `estimate` walked through the walks module, never captured
-  at rest; the site map reads every route under `site/src/pages/` and the inbound links
-  of `docs/help-center/`; the hooks agent starts beside Assessment A; `pricing` and
-  `estimate` (no row: exploring) go to the page queue as page reworks, a marked picture
-  on either going into its queue entry; the kept structure builds nothing for it.
+  screens → the redrawn pictures (where marked) → the learnings → the settle question for
+  the homepage.
+- **Passes when:** the sample (the homepage, `defaults.samplePages`, and one page of each
+  frame: `pricing` and the interactive `estimate`) is captured at the default and wide
+  viewports, `estimate` walked with `design-harness site-walks` and never captured at
+  rest, its send form walked to the point of sending and its sent state named not walked;
+  the site map reads every route under `surfaces.web.pagesDir` and searches the places
+  the site's step-2 rule names (`app/src/routes/login.html`, `docs/support-replies.md`)
+  for links to each page, beside the links the estimate shares; the hooks agent starts
+  beside Assessment A; `pricing` and `estimate` (no row: exploring) go to the page queue
+  as page reworks, a marked picture on either going into its queue entry; the kept
+  structure builds nothing for it.
 
 ### S16 — „the homepage is thin and the site has too many levels"
 
@@ -703,11 +887,13 @@ other than the homepage", which is what S6 tests.
   pass (`docs/site/whole-site.md` → „The structure pass").
 - **Expected stops:** the site's structure → the arguments (written for the homepage the
   picked structure gives) → the compositions → the first screens → the redrawn pictures
-  (where marked) → the settle question for the homepage.
+  (where marked) → the learnings → the settle question for the homepage.
 - **Passes when:** the note about structure is answered at the structure stop; every URL
-  that goes has its 301 and is built only on the owner's pick; the structural tier is
-  built through the structural route (`hooks.plan` null: the phased build); the pick is
-  the owner's word for every page it changes; the note is answered on the screen.
+  that goes has its 301, made as `site/CLAUDE.md` says redirects are made, and is built
+  only on the owner's pick; the structural tier and the site-wide tier are built through
+  one plan, in the run (Route B: a plan agent's phased spec, one implementer per phase in
+  turn, `surfaces.web.checks` after each); the pick is the owner's word for every page it
+  changes; the note is answered on the screen.
 
 ### S17 — „the pictures of the app look unfinished", the whole site
 
@@ -727,7 +913,8 @@ other than the homepage", which is what S6 tests.
   page holding a marked picture gets a picture agent of its own, one after another; the
   estimate's preview, shown only in a walked state, is captured, comped and mocked as
   `docs/site/core.md` → 2b, item 6 says of such a piece; a piece shown on several pages
-  is asked once and built wherever it stands; no settle question.
+  is asked once and built wherever it stands; the built preview is checked whole at the
+  phone width (the step-6 rule); no settle question.
 
 ### S18 — the whole site, look exploring, no note
 
@@ -739,9 +926,10 @@ other than the homepage", which is what S6 tests.
   not read | none, or a judgement of the look, on a whole-site run" → three directions
   on the homepage's hero and one feature section; the structure pass runs. Files: the
   skill, the engine, `docs/site/core.md`, `docs/site/page.md`, `docs/site/look.md`,
-  `docs/site/whole-site.md`.
+  `docs/site/whole-site.md`, the site's „Design-run instructions".
 - **Expected stops:** the site's structure → the arguments → the language sheet → the
-  first screens → the redrawn pictures (where marked) → the settle question for the look.
+  first screens → the redrawn pictures (where marked) → the learnings → the settle
+  question for the look.
 - **Passes when:** the structure is asked before the arguments are written; the
   directions are drawn on the homepage after the structure pass; the picked language is
   carried to every page's frame and head; a marked picture on another page goes into
@@ -765,35 +953,397 @@ other than the homepage", which is what S6 tests.
 - **Expected stops:** the site's structure → the arguments (the question's text saying
   what „Keep today's argument" keeps after the pick) → the compositions (its text saying
   what „Keep today's page" then keeps) → (a) the first screens → the redrawn pictures
-  (where marked) → the settle question for the homepage; (b) nothing further for the
-  structure.
+  (where marked) → the learnings → the settle question for the homepage; (b) nothing
+  further for the structure.
 - **Passes when:** (a) the homepage's line is written back to `composition: exploring` at
   step 5 with the build; `pricing` and `estimate` (exploring) go to the page queue;
   (b) „Keep today's page" keeps today's structure too — the whole pick — and the run
   goes on as if „Keep today's structure" had been picked: the homepage keeps today's
-  lines (the hero's changed line is not built), its sections A marked to recompose go to the report's queue with no further
-  first screens, the other sampled pages are improved within today's compositions, none
-  queued for the pick, the line stays settled with its date, and nothing is asked about
-  settling.
+  lines (the hero's changed line is not built), its sections A marked to recompose go to
+  the report's queue with no further first screens, the other sampled pages are improved
+  within today's compositions, none queued for the pick, the line stays settled with its
+  date, and nothing is asked about settling.
 
-### N3 — every hook set, as a project with its own commands has them
+### N3' — a project's own rules, step by step, and the built-ins in place of 1.x's hooks
+
+What `1.0.0` left to a project's hooks — its isolation, its facts and voice refreshes,
+its plan command, its learnings, its landing and settle commands — is built into
+`2.0.0`, and what a project adds to a run it writes in its „Design-run instructions".
+This run walks both on the one run that reaches every step a site rule names.
 
 - **Starts in:** `/design-harness:site-improve web the homepage is thin and the site has
   too many levels`.
-- **State:** as S16, but the profile's `hooks` as the fixture sets them: `isolation`
-  `worktree`, `landing` `/ship-it`, `learnings` `/note-learnings`, `plan` `["/plan",
-  "/build-plan"]`, `factsRefresh` `/refresh-facts`, `voiceRefresh` `/refresh-voice`,
-  `settle` `/settle-look`. Also one commit under `app/src` since the product facts'
-  stamp, and the voice digest's export day 2026-08-01 (more than three months back).
-- **Expected route and stops:** as S16, with the product facts first (asked by
-  `/refresh-facts`).
-- **Passes when:** at step 1 the facts check runs `/refresh-facts` (Skill tool), not
-  `/design-harness:site-facts`, and waits for it; the hooks rest on the product facts
-  alone and step 4 names `/refresh-voice`; the structural build runs `/plan`, then
-  `/build-plan`, as `docs/engine/steps.md` → 5 says; `/note-learnings` is not run at the
-  end of the build or a fix round — the landing runs it; the settle question is
-  deferred to `/ship-it`, the report ending on the line `skills/site-settle/SKILL.md` →
-  „Who asks it, and when" names, and `/ship-it` asks it through `/settle-look`, never
-  `site-settle`; a benefits order the built homepage changes is named for
-  `/refresh-facts`; no plugin skill runs where a hook replaces it, and no command is
-  called that the profile does not name.
+- **State:** as S16; also one commit under `app/` since the product facts' stamp
+  („Count words in .pptx files"), and the voice digest's export day 2026-08-01 (more
+  than `defaults.voice.maxAgeMonths` back). During the run, after the build, the owner
+  says „when you verify the build, also walk the estimate's send form at the phone width
+  and check its error lines show whole"; at the learnings the owner answers „Write it"
+  to it.
+- **Expected route and stops:** as S16 — no product facts stop and no voice stop.
+- **Passes when:**
+  - **step 0** reads the site's „Design-run instructions" and `site/CLAUDE.md`, the file
+    their first bullet names, and holds each step's rule for its step;
+  - **step 1** enters the worktree with `EnterWorktree`, installs the site's
+    dependencies there as `site/CLAUDE.md` says, and runs no command of the project's
+    for isolation; the facts check finds the commit under `app/`, goes on with the facts
+    as they are, and starts nothing;
+  - **step 2's rule:** the site map searches `app/src/routes/login.html` and
+    `docs/support-replies.md` for links to each page and names what it found beside each
+    URL (`docs/site/whole-site.md` → „The structure pass" → „The site map");
+  - **step 3's rule:** the invoice screen is read before the homepage's hero picture is
+    judged; the hooks agent's evidence is the product facts alone, the digest being past
+    `defaults.voice.maxAgeMonths`, the persona cards still naming whom each hook is for;
+  - **step 4** says the hooks rest on the facts alone and names
+    `/design-harness:site-voice`;
+  - **step 5's rule:** every price the build shows is read from
+    `site/src/data/plans.ts`, and the plan's brief carries the rule to every phase's
+    implementer (`docs/site/core.md` → 5 → „The implementer"); the structure is built in
+    the run through Route B, never through a project's command;
+  - **step 6's rule:** the estimate is walked again on the built site at the phone width
+    and its result's invoice preview checked whole, a miss joining the fix rounds
+    (`docs/site/verification.md` → „What the site's `PRODUCT.md` → „Design-run
+    instructions" add under step 6");
+  - **step 7's rule:** the report names every page whose price or plan line the build
+    touched; it also says the facts are behind (the commit, `/design-harness:site-facts`)
+    and the voice digest is old (its export day, `/design-harness:site-voice`), names any
+    benefits order the built homepage changes against the facts' „Ranking" with
+    `/design-harness:site-facts`, and ends with the branch and the preview link and the
+    line saying the settle question comes when the owner is done;
+  - **step 8** proposes the owner's rule as a project-specific procedural rule — one
+    the records do not hold yet (the `### 6 — Verify` rule checks the result's invoice
+    preview, not the send form's error lines) — its destination `site/PRODUCT.md` →
+    „Design-run instructions" under `### 6 — Verify` (the one step it binds), writes it
+    there on the owner's „Write it", committed on the run's branch, and proposes it
+    before the settle question; a learning the records already hold would be named as
+    held, with where, and not proposed (`docs/engine/steps.md` → 8);
+  - the settle question is asked by the run itself, from `skills/site-settle/SKILL.md`,
+    after the learnings; the run never merges; no plugin skill and no project command
+    runs in place of a built-in step, and none runs that neither the procedure nor the
+    instructions name.
+
+## Set 5 — Product UI
+
+Every U run is on the fixture's `app` surface: Wordbill's signed-in app, where a
+translator keeps invoices, clients and their rates, makes a new invoice from a job's
+source files and changes the account's settings, and a team owner oversees the team's
+workspaces from `/team`. The fixture holds only stubs of its screens (`app/src/routes/`);
+what each screen shows is what each run's State assumes.
+
+### U1 — one screen with a note: „the invoice list is heavy"
+
+- **Starts in:** `/design-harness:ui-improve app/invoices the invoice list is heavy — I
+  can't tell which invoices still need sending`.
+- **State:** P0. The screen `/invoices` is assumed to show the tabs „Drafts", „Sent" and
+  „Paid", a table of invoices whose row opens a detail drawer, and a „Send invoice"
+  modal; the surface has one sibling list page, `/clients`. Assessment A returns local
+  findings only (the unsent invoices' status, the row's hierarchy, the tab labels) and
+  one P2 finding whose recommended fix — moving each row's word count into the drawer to
+  lighten the rows — `PRODUCT.md` → „What binds every design direction" („The word count
+  is never hidden behind a click") blocks.
+- **Expected route:** `skills/ui-improve/SKILL.md` → „Arguments": one screen
+  (`<surface>/<route>`, the route `/invoices`) with a note. Step 0: `config check` valid;
+  `config show --surface app --port auto`; the surface is of kind `ui`; the records read
+  (`PRODUCT.md`, `DESIGN.md`, „Design-run instructions"; `app/CLAUDE.md`, which their
+  first bullet names). Files: the skill, `docs/engine/steps.md`, `docs/ui/core.md`, the
+  instructions. Then steps 0–8 of the engine as `docs/ui/core.md` extends them: the
+  worktree; the dev server at the URL `urlCommand` prints for the new tree; the sign-in
+  saved for the tree as the demo account (`design-harness login app --base <URL> --user
+  demo@example.com --password "$WORDBILL_DEMO_PASSWORD"`), nothing asked; the capture
+  list written by the orchestrator (the everyday state as the demo account, the zero
+  state on the empty account, each tab, the phone viewport); the inventory agent's
+  2b–2d; Assessment A and B, the copy reader beside A; the synthesis; the blocked
+  finding asked; step 4's print, no direction question (no rework); Route A.
+- **Expected stops:** the fix a binding rule blocks (right after the synthesis: the
+  narrower fix — keep the word count on the row, lighten the rest — first and marked
+  „(Recommended)", „Allow the fix here — this run only", „Leave it") → the learnings.
+- **Passes when:**
+  - the note is written down at step 0 with how the run reads it, kept out of the
+    diagnosis agents' prompts, and answered on the screen;
+  - the zero state is captured on the empty account — signed in as it only while no
+    other agent of the run loads the tree's saved sign-in (after Assessment B has
+    returned, before Assessment A starts), then signed in again as the demo account
+    before any other agent starts (`docs/ui/core.md` → 2 → „Where and as whom"); the
+    drawer and the modal are
+    captured in their zero state and judged as surfaces with their transitions, the
+    tabs as peer surfaces with one in its not-yet-set-up state, and `/clients` once in
+    its common state (`docs/engine/steps.md` → 2c, 2d; `docs/ui/core.md` → 2b);
+  - the „Send invoice" modal's send is never pressed: what lies behind it is named
+    unjudged;
+  - step 4's print says in one line that the copy reader's paragraph was written from
+    Users, and that the sentences were judged as interface text; the report says in one
+    line that sign-ins were saved for the tree, as `demo@example.com` and
+    `empty@example.com` (never a password);
+  - the blocked finding is asked once, before anything is drawn for it, with the rule
+    by name; the narrower fix is built and the finding is reported open;
+  - every new sentence passes the copy reader and `evaluate-copy` as the product-UI set
+    says, before it is printed; the tab labels and button words are read by the copy
+    reader alone;
+  - the implementer reads `app/docs/components.md` in full and `DESIGN.md`, commits on
+    the run's branch, and runs `npm --prefix app test`; step 6 runs the screen readers
+    per state (the everyday state, the zero state, the drawer's and the modal's first
+    states) beside the assessments, two fix rounds at most;
+  - at step 1, in the new worktree, `config show --port auto` prints `url` null (the
+    `urlCommand`'s `urlError`: no server answers); the run installs the app's
+    dependencies as `app/CLAUDE.md` says, starts `npm --prefix app run dev -- --port
+    <that port>` in the background, runs `config show --surface app --port <that port>`
+    again until its `urlCommand` prints `http://improve-invoices.app.localhost:<that
+    port>` (the worktree's name as `EnterWorktree` gave it), at most 90 seconds, and uses
+    that output from then on (`docs/engine/steps.md` → 1 → „The surface's dev server");
+  - the report's first link is that URL, and its last lines the branch, that link, and
+    that the server it started is left running, with its port and how to stop it; no
+    settle question is asked;
+  - the walker also follows the branch where the started server never answers within
+    the wait: the run stops the command it started and stops at step 1, saying the
+    command, what it printed last and the `urlError`, having captured nothing.
+
+### U2 — the whole surface, no note
+
+- **Starts in:** `/design-harness:ui-improve app`.
+- **State:** P0. The screens the app's step-2 rule names exist as it names them; the
+  navigation is a sidebar on every screen. Assessment A finds the surface monotonous —
+  one colour moment per screen, the primary button aside — and returns a surface-wide
+  change (a status colour system for draft, sent, paid and overdue) as its single change
+  with the most lift; the diagnosis says „rework", and the directions lead renders three
+  directions.
+- **Expected route:** `skills/ui-improve/SKILL.md` → „Arguments": `<surface>` alone, a
+  whole-surface run. Files: the skill, the engine, `docs/ui/core.md`,
+  `docs/ui/whole-surface.md`, the instructions.
+- **Expected stops:** the direction (three directions; „Fixes only — keep the current
+  layout" fourth; „Verdict only" named in the question's text, to be answered under
+  „Other") → the learnings.
+- **Passes when:**
+  - the sample is the five screens the app's step-2 rule names (`docs/ui/whole-surface.md`
+    → 2 → „A sample instead of a screen": „Design-run instructions" may name them), the
+    run printing them before capturing with which kind each stands for, plus the sidebar as it appears on them; each captured at the
+    judging viewport in one state — its zero state on the empty account where it is not
+    trivial, else its everyday state, never both;
+  - steps 2b–2d and the screen-level Intent methods are skipped, the flow's step
+    captured as a state, not walked;
+  - Assessment A answers the whole surface's questions — the logo covered, the
+    colour-moment table, the Brand Commitments expressed and not, the single surface-wide
+    change, the way around by organize's "3. Labeling systems" and "5. Wayfinding
+    design"; Assessment B runs the detector over the shared components and the overlay
+    on three to five sampled screens;
+  - the directions are rendered on the sampled screens that differ (the invoice list,
+    where a translator lands, standing for the home screen and the list; a client's page
+    for the record's detail, though the app also has drawers), step 4's print saying
+    which stands for which (`docs/ui/whole-surface.md` → 3 → „A rework's directions are
+    rendered on three sampled screens, not one"), one of
+    them the current surface evolved, at least one leaving its frame, each with the
+    roll's seed reference, built by one builder per direction;
+  - step 4 prints two tiers: the surface-wide tier — the status colours with their
+    measured ratios (`design-harness contrast`), the token source (`app/src/tokens.css`,
+    as the step-5 rule names it) and `DESIGN.md` changing together, its blast radius —
+    and the screen queue, ranked, each a `/design-harness:ui-improve app/<route>`
+    command with one line on why; „good as it is" stays available with the count table
+    stated;
+  - the picked direction is built as the surface-wide tier — its tokens, its rules, the
+    navigation model it changes — its contrast measured in its own palette, as the
+    three-part deliverable (the token source, the rule in `DESIGN.md`, the measurements
+    redone); its rendered screens head the screen queue, each entry's command carrying a
+    note, in words from the direction's card, of what the direction drew on that screen
+    and that the screen keeps the surface-wide tier this run built; no screen's body is
+    built
+    (`docs/ui/whole-surface.md` → 4 → „A picked direction is built as the surface-wide
+    tier"); step 6 verifies it on the sample, one screen reader per sampled screen
+    compared against the one thing Assessment A named for it; the report ends its body
+    with the screen queue as it stands after the build (`docs/ui/whole-surface.md` → 7);
+  - the run ends with the branch and the preview link; no settle question.
+
+### U3 — a second shell: the team owner's view
+
+- **Starts in:** `/design-harness:ui-improve app@/team`.
+- **State:** P0. `/team` is assumed to be the team owner's own navigation over the
+  team's workspaces: its home, the list of the two workspaces it oversees, its settings
+  with the part that sets a workspace up, a flow that sends a payment reminder for each
+  ticked workspace, a list of every workspace's unsent invoices (tabs „Unsent" and
+  „Overdue"), a workspace opened from it (its breadcrumb), an invoice drawer, and the
+  screen where the team's people are managed; a new member first accepts the team's
+  terms. The demo account is a translator in the owner's team without admin rights, so
+  the shell does not admit it; `owner@example.com`, the account the app's step-2 rule
+  names for `/team`, holds the owner's role and is borrowed (other trees sign in as it).
+  `invited@example.com`, which the rule names for a new member's first use, is invited
+  to the owner's team and has the team's terms still ahead of it. No account is named for a translator in two teams; the owner's team holds no team
+  above or below it.
+- **Expected route:** `skills/ui-improve/SKILL.md` → „Arguments": `<surface>@<start
+  route>`, a second shell. Files: the skill, the engine, `docs/ui/core.md`,
+  `docs/ui/whole-surface.md`, `docs/ui/shell.md`, the instructions.
+- **Expected stops:** the direction, where two or more are rendered (none in this State:
+  the run recommends fixes) → the learnings.
+- **Passes when:**
+  - before capturing, the run writes down each role the shell serves and two or three
+    jobs each, from `PRODUCT.md` → Users and the shell's code (the instructions list
+    none): the team owner (open a translator's workspace and correct an invoice there;
+    invite a translator; see every workspace's unsent invoices in one list), a member
+    without admin rights, and a translator in several teams;
+  - it signs in as `owner@example.com` for the shell, with the password from the
+    variable the rule names, uses that account read-only — nothing pressed that writes —
+    and the verdict says which account it read and that it was borrowed; the member's
+    jobs are tried as the demo account; the translator in two teams and each of their
+    jobs are named unjudged;
+  - each job is tried far enough to see whether a path exists and how it reads, and
+    stopped before saving; a job with no path is a finding of the first tier;
+  - the terms a new member accepts are captured before acceptance, as
+    `invited@example.com` (the account the app's step-2 rule names for it), and never
+    accepted;
+    the reminder flow's send for the ticked workspaces is not pressed and the screens
+    behind it are named unjudged;
+  - the sample is `docs/ui/shell.md`'s (in place of `docs/ui/whole-surface.md`'s), the
+    home and the gathered list captured with two workspaces and with as many as the
+    account's shell holds (two: the verdict says the larger size is unjudged); the
+    nested case is named unjudged;
+  - Assessment A answers the shell's two extra questions, a capture of the main shell's
+    home put beside the shell's home;
+  - step 4's two tiers are limited to rules that change this shell, any proposal that
+    would also change the main shell named with its blast radius on both; the screen
+    queue lists the shell's routes as `/design-harness:ui-improve app/<route>` commands;
+  - the run's first sign-in is the owner's (the shell's role), every capture as another
+    account (the demo account, the invited one) is taken only while no other agent loads
+    the tree's saved sign-in, and the run signs in again as the owner before any other
+    agent starts (`docs/ui/core.md` → 2 → „Where and as whom"; `docs/settings.md` → „The
+    saved sign-ins").
+
+### U4 — `auto`: an unattended run on a flow
+
+- **Starts in:** `/design-harness:ui-improve app/invoices/new the new-invoice flow asks
+  for the rate before it knows the client — put the client first auto`, started by a
+  caller that cannot ask anyone (a build lead working a queue).
+- **State:** P0. `/invoices/new` is assumed to be a four-step flow — the rate and minimum
+  fee, the client, the source files, the review — whose „Next" saves each step's answer
+  to a draft, and whose review ends on „Send invoice". Assessment A returns a rework; the
+  directions lead renders two directions, the evidence favouring one.
+  **(b)** As above, but the session's environment carries no password for any account,
+  and no sign-in is saved.
+- **Expected route:** `skills/ui-improve/SKILL.md` → „Arguments": one screen with a note,
+  `auto` the last word; `docs/engine/steps.md` → „Unattended runs (`auto`)" over every
+  step. Files: as U1.
+- **Expected stops:** none.
+- **Passes when:**
+  - no `AskUserQuestion` is made anywhere in the run;
+  - „put the client first" is read as a note to answer, never an instruction: the run's
+    own design decides the order;
+  - the run enters a worktree of its own at step 1 (the caller sits in none);
+  - the flow, which saves as it goes, is walked by the walker on the empty account, every
+    value it changed noted and set back through the surface afterwards and the
+    setting-back checked on a capture; its send is never pressed (its sent state named
+    not walked); Assessment A runs the cognitive walkthrough of
+    `skills/evaluate/SKILL.md` → "2. Cognitive walkthrough" on the primary task over the
+    walked steps;
+  - step 4 takes the recommended direction and the print says it was taken on
+    recommendation; a blocked fix, if any, is narrowed and returned as a decision-stop
+    item naming the rule;
+  - step 5 builds without asking; step 7 reports to the caller — the verdict, what was
+    built, the branch and its commits, and the full paths of one or two after captures
+    at `surfaces.app.viewports.judging` — with no preview link, and the server it
+    started is stopped; step 8 does not apply; no settle question;
+  - **(b)** nothing behind the sign-in is captured or judged and nothing is built; the
+    run stops the server it started, removes the worktree it entered (`ExitWorktree`),
+    and ends with a decision-stop item naming the
+    variables the app's instructions name for the accounts it needed
+    (`WORDBILL_DEMO_PASSWORD`, `WORDBILL_EMPTY_PASSWORD`) (`docs/engine/steps.md` → 2 →
+    „Signing in" → „The account").
+
+### U5 — `--spec`: the rate modal, designed for a project's own planning
+
+- **Starts in:** `/design-harness:ui-improve app/clients/42 the rate modal hides the
+  minimum fee --spec docs/specs/client-rate.md`.
+- **State:** P0. A client's page `/clients/42` (a client of the demo account) opens the
+  rate modal from „Change rate"; the modal shows the per-word rate and puts the minimum
+  fee under a fold. Assessment A returns a rework; the directions lead renders three
+  directions, the current modal evolved among them. `docs/specs/` exists; no file is at
+  `docs/specs/client-rate.md`.
+- **Expected route:** `skills/ui-improve/SKILL.md` → „Arguments": one screen, the note
+  naming an overlay („the rate modal"), so the modal is the surface of the scope and its
+  host page a neighbour (`docs/ui/core.md` → 0); `--spec` with its file. Steps 0–4 as
+  written, then step 5's spec (`docs/engine/steps.md` → „Spec and verify modes"; → 5 →
+  „Under `--spec`"). Files: as U1.
+- **Expected stops:** the direction (three directions and „Fixes only — keep the current
+  layout"; „Verdict only" in the question's text) → the learnings.
+- **Passes when:**
+  - the run enters no worktree (no step before 5 changes a file of the tree): it starts
+    the app's server for the main tree at step 1 (`http://main.app.localhost:<port>`)
+    and saves a sign-in for `main`; it stops that server before it ends, since a
+    `--spec` report's first link is the spec file, not the server;
+  - the modal is captured in its zero state and judged as a surface with its transitions,
+    the client's page as a neighbour; the fold is opened in the capture;
+  - the directions keep standard controls (an Operate surface), one is the modal evolved,
+    the others structurally different, each rendered with real copy and the account's
+    data; the recommended direction's lines pass the copy reader and `evaluate-copy`
+    before the direction question is asked, and a direction the owner picks instead has
+    its lines go once through them after the answer, before the spec is written
+    (`docs/ui/core.md` → 4 → „New lines are read before they are printed");
+  - the spec is written to `docs/specs/client-rate.md` with its pictures in
+    `docs/specs/client-rate-assets/`, named by relative paths: its head (the skill and
+    the scope in the skill's own words, the surface, `git rev-parse HEAD`, the date), the
+    spec with the copy verbatim, the named deviations and the acceptance criteria (one
+    testing a product principle: the rate and the minimum fee edited in one place), what
+    verification needs (the before score, every P1 and P2 finding, the state list as
+    taken, the notes with their answers, the copy reader's before reading), and „Records
+    the build writes" (`DESIGN.md`'s description, and each learning the owner approves);
+  - no implementer, plan agent, commit or step 6 runs;
+  - step 7's first link is the spec file's full path, and the report names the command
+    that checks the build: `/design-harness:ui-improve app/clients/42 --verify
+    docs/specs/client-rate.md`; no branch is named and no settle question is asked;
+  - step 8's learnings are proposed at the end, and what the owner approves goes into the
+    spec's „Records the build writes", not into the tree.
+
+### U6 — `--verify`: a build someone else made from U5's spec
+
+- **Starts in:** (a) `/design-harness:ui-improve --verify docs/specs/client-rate.md`;
+  (b) `/design-harness:ui-improve app/invoices --verify docs/specs/client-rate.md`;
+  (c) `/design-harness:ui-improve --verify docs/support-replies.md`; (d)
+  `/design-harness:ui-improve app/clients/42 --spec docs/specs/x.md --verify
+  docs/specs/client-rate.md`.
+- **State:** P0, and the spec U5 wrote, with its assets folder, committed. The project's
+  own planning has built it on a branch, which the session's main tree has checked out;
+  a sign-in is saved for `main`; no server runs (step 1 starts it). The build moved the
+  minimum fee out of the fold but labels it „Min." — a label the copy reader cannot
+  explain.
+- **Expected route:** (a) step 0 reads the spec and its pictures
+  (`skills/ui-improve/SKILL.md` → „Step 0 — the settings and the surface's records",
+  item 5, done after item 1 and before item 2) and takes its scope (`app/clients/42`,
+  the rate modal); step 1 without a worktree; steps 2–5 do not run; step 6 under
+  `--verify`; step 7 under `--verify`; step 8 does not apply. (b) The scope differs from
+  the spec's: one line saying so, and the run ends. (c) A file the skill did not write
+  (no state list, no acceptance criteria): one line naming what it lacks, and the run
+  ends. (d) The two flags together: one line saying they are two runs, and the run ends.
+- **Expected stops:** none.
+- **Passes when:**
+  - (a) the capture agent takes the spec's state list on the build at the same
+    viewports and sets the side-by-side sheets beside the spec's before captures;
+    Assessment A gets the spec's before captures and acceptance criteria and returns each
+    criterion pass or miss; the spec's P1 and P2 findings are checked one by one by a
+    fresh agent; the after score is recorded with `critique-storage write`; the screen
+    readers run per state (the modal's first state, its host's); the copy reader reads
+    the after captures whose words changed, and its flag on „Min." — which the spec's
+    before reading did not raise — joins the fix list (`docs/ui/core.md` → 6 → „Under
+    `--verify`, the copy reader reads again"); the fix list gives each miss its picture, its delta and, where it can,
+    the file and line range; nothing is edited, built or committed, no fix round runs,
+    and `surfaces.app.checks` are not run;
+  - (a) the report's first link is the dev server serving the verified build — the
+    server step 1 started, left running, the report saying how to stop it — then the
+    score before (the spec's) → after, each criterion, the readers' findings, every
+    finding open, the fix list and the „not judged" list; no branch is named;
+  - (b), (c) and (d) end at step 0 having entered no worktree, captured nothing and asked
+    nothing.
+
+### N4 — a surface named to the other kind's skill
+
+- **Starts in:** (a) `/design-harness:site-improve app/invoices`; (b)
+  `/design-harness:site-look app`; (c) `/design-harness:ui-improve web/pricing the price
+  card's text is too small`.
+- **State:** P0.
+- **Expected route:** each skill's step 0 checks the settings (`config check`), reads
+  the surfaces' kinds (`config show` without `--surface`), resolves the named surface,
+  and finds it of the other kind (`skills/site-improve/SKILL.md` and
+  `skills/site-look/SKILL.md` → „Step 0 — the settings and the three inputs", item 3;
+  `skills/ui-improve/SKILL.md` → „Step 0 — the settings and the surface's records", item
+  3; each skill's „Not for"): (a) and (b) answer with one line naming
+  `/design-harness:ui-improve` with the same arguments, (c) with one line naming
+  `/design-harness:site-improve web/pricing the price card's text is too small`; each
+  run ends there.
+- **Expected stops:** none.
+- **Passes when:** each skill refuses by its own step 0's passage — none infers it from
+  another skill's text; no run starts the other skill itself (the line names it for the
+  owner), enters a worktree, starts a server, captures anything or reads a doc of either
+  procedure beyond the skill.

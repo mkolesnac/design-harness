@@ -44,7 +44,7 @@
       <p class="estimate__progress">Your estimate · ${esc(CLIENTS[state.clients] ?? '')}</p>
       <p class="estimate-result__verdict">About ${hours(m.now)} of invoicing a month now; about ${hours(m.with)} with Wordbill.</p>
       <figure class="estimate-result__preview" aria-label="Your next invoice, as Wordbill would send it">
-        <p class="invoice-preview__title">Invoice 2026-014 · Agency client</p>
+        <p class="invoice-preview__title">Invoice WB-0145 · Agency client</p>
         <p class="invoice-preview__count">3 files · 4,820 source words · word count attached</p>
       </figure>
       <details class="estimate-result__fold"><summary>What you bill for</summary>${list(BILL, state.bill)}</details>

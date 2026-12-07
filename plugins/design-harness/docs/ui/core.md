@@ -108,15 +108,16 @@ directions lead's builders: 3 → „Rework".
   instructions" name, else the one the owner gives when the sign-in is saved. A screen
   that differs by role is captured as each role it serves (the role the scope serves
   alone where it does not differ): signed in as one, captured, then signed in again as
-  the next — `design-harness login <s>` replaces the tree's saved state, so the run
-  signs in last as the account it started with, before any later capture. A screen that renders differently by
-  viewer (a record seen by its owner and by someone it is shared with) is captured as
+  the next. `design-harness login <s>` replaces the tree's one saved state, which every
+  capture tool of the run loads, so a capture as another account is taken only while no
+  other agent of the run loads it — after Assessment B has returned and before
+  Assessment A starts, or after the build — and the run signs in again as the account
+  it started with (the first it signed in as: on a second shell, the shell's role's)
+  before any other agent starts. A screen that renders differently by viewer (a record seen by its owner and by someone it is shared with) is captured as
   each viewer, or named unjudged at step 4 only when no account reaches it.
-- **The viewports.** A judging or phone viewport „Design-run instructions" name
-  replaces `surfaces.<s>.viewports.judging` or the phone viewport of
-  `surfaces.<s>.viewports.default` for the whole run: every capture tool — `app-shots`,
-  `mock-shots`, `site-walks`, `measure`, `detect-overlay` — is passed it with
-  `--viewports`, and „the judging viewport" below means it.
+- **The viewports** are `surfaces.<s>.viewports`, unless „Design-run instructions"
+  name a judging or phone viewport of their own, which then holds for the whole run as
+  `docs/engine/steps.md` → 0 → „The surface's own rules" says.
 - **Prefer the zero state** — what a new account sees, and what an account's data
   hides. The zero state is captured on the empty account „Design-run instructions" name
   for it, else on one the owner names when the sign-in is saved; with neither, it is
@@ -209,7 +210,9 @@ open, and the siblings.
   else written in the second person from `PRODUCT.md` → Users: the surface's user
   meeting these screens for the first time, the least experienced of its users (where
   the screens differ by role, the role the scope serves), who knows their own work but
-  neither the product nor its vocabulary, naming no product — then a line naming the
+  neither the product nor its vocabulary, naming no product (the run says in one line
+  that the paragraph was written from Users, where the instructions give none: in step
+  4's print, or, under `--verify`, in the report) — then a line naming the
   language of the screens (`surfaces.<s>.language`), then the question: per screen, in
   one sentence, what the screen tells them and what they would do first; every phrase
   they had to read twice or cannot explain; every term they take for jargon; answered in English, the screen's words quoted as written. Each flag is a
@@ -282,7 +285,8 @@ open, and the siblings.
     never a constraint on a direction (`docs/engine/steps.md` → 3 → „Assessment A —
     design review": the incumbent's records are its history); only audience truths,
     honesty rules and the standing decisions the owner made as rules bind every
-    direction.
+    direction, and, on a screen run queued by a whole-surface run, the surface-wide tier
+    its note names.
   - **A picture.** Where `PRODUCT.md`'s pictures' rules or „Design-run instructions"
     give the screen a picture (a completion, an introduction, an empty state), at least
     one direction carries one, an approved picture of the nearest style in the image
@@ -318,7 +322,8 @@ open, and the siblings.
   `PRODUCT.md` has no Voice section, it is judged as interface text: `--context "<the
   screen, and who reads it>" --rules-file <the file „Design-run instructions" name for
   writing in the interface, else surfaces.<s>.records.product>` with `--rules-section`
-  where they name a section. A FAIL is reworded, twice at most, or printed with the
+  where they name a section, and the print says in one line that the sentences were
+  judged as interface text, the surface's `PRODUCT.md` having no Voice. A FAIL is reworded, twice at most, or printed with the
   reason it stands; an `edit` naming words is reworded once from those words, or printed
   beside its line with the reason it stands. Where the `claude` CLI cannot run, the
   sentences are printed unread and the print says so. In a rework, the reader and the
@@ -366,8 +371,9 @@ open, and the siblings.
   <scratchpad>/screen-readers "s01=<its after capture>" "s02=…"`, one label per state
   under a neutral name (the key kept in the scratchpad), so each reader sees one
   screenshot and none of the spec, the acceptance criteria, the code, the records or the
-  before captures. The question file opens with the copy reader's paragraph and its
-  language line, then asks what the screen is for, what the reader would do first,
+  before captures. The question file opens with the copy reader's paragraph (written from
+  Users where the instructions give none, as 3 → „The copy reader" says, and said so in
+  the same place) and its language line, then asks what the screen is for, what the reader would do first,
   where their eye landed first, and every element they cannot place. A state fails when
   the reader cannot say what the screen is for; when what they would do first is not
   that screen's one thing (step 3's return names one for the screen, each in-scope
@@ -384,6 +390,10 @@ open, and the siblings.
   after walk stops in (a label it pressed is gone, a step whose button now changes
   nothing) is a miss the builder fixes first. Each fix round that touches the sequence
   walks it again.
+- **Under `--verify`, the copy reader reads again**: its question written as 3 → „The
+  copy reader" writes it, on the after captures of every state whose words changed. A phrase it flags that the spec's
+  before reading did not, or a line that differs from the spec's verbatim copy, joins
+  the fix list (`docs/engine/steps.md` → 6 → „Under `--verify`").
 
 ## 7 — Report
 

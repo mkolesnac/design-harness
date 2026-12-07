@@ -20,20 +20,37 @@ root.
 ## The capture command
 
 The captures are taken from the `ui` surface (`<u>` below) with the plugin's own tools,
-never with a command of the project's, on the surface's server (`surfaces.<u>.url`,
-started as `docs/engine/steps.md` → 1 starts a surface's server), signed in as the
-**demo account** — the account the owner names for pictures of the product, never a
-test account, whose names and data are made up:
+never with a command of the project's, signed in as the **demo account** — the account
+the owner names for pictures of the product, never a test account, whose names and data
+are made up:
 
+- **Its server.** When the run first needs a capture — before it starts the first agent
+  that captures `<u>` (a picture agent writing its briefs, or the agent drawing a first
+  screen), whose prompt then carries `surfaces.<u>.url` — the orchestrator resolves `<u>` as
+  `docs/engine/steps.md` → 0 → „Resolve the settings once" says of another surface —
+  `design-harness config show --surface <u> --port auto` in the run's tree, once the
+  site's server answers, so its port is another — and finds or starts `<u>`'s server as
+  `docs/engine/steps.md` → 1 → „The surface's dev server" says, its dependencies
+  installed first as that passage says of another surface: as `<u>`'s `### 2 — Capture`
+  says, where it says, else with the package manager `surfaces.<u>.start` runs, in the
+  folder of its lockfile. That output is `<u>`'s for the rest of the run
+  (`surfaces.<u>.url` below). Where `<u>`'s server still does not answer after step 1's
+  wait, the run stops the command it started and goes on without captures: every brief
+  says „no capture taken" (below, „The brief's screen") and the report says why. The
+  run stops a server it started for `<u>` before it ends: the report's preview link is
+  the site's.
 - **Which account.** When the run first needs a capture, it asks the owner once which
-  account is the demo account, unless the session already knows it for this tree; the
-  answer holds for the run.
+  account is the demo account, unless the session already knows it (the owner named it
+  in this session); the answer holds for every tree, and its sign-in is saved per tree
+  (below).
 - **Its sign-in** is saved once per tree, as `docs/engine/steps.md` → 2 → „Signing
-  in" says: the credentials from the session (variables of the environment, or what
-  the owner told the session for this tree), else asked of the owner once — or the
+  in" says: the credentials from the session — the variables `<u>`'s `PRODUCT.md` →
+  „Design-run instructions" → `### 2 — Capture` names for that account (the one
+  passage of `<u>`'s records a site run reads), or what the owner told the session for
+  this tree — else asked of the owner once — or the
   owner signs in in the browser — then `design-harness login <u> --base <its URL>
   [--user … --password …]`. They are never written down. Where a sign-in of
-  `<u>` is already saved for this tree, the run asks whether it is the demo account's
+  `<u>` was already saved for this tree before the run, the run asks whether it is the demo account's
   before it captures, and signs in again when it is not.
 - **Every capture** of the run is taken in that state: `app-shots`, `measure` and
   `mock-shots` run with `--surface <u>` load it. A tool that stops with exit 3 (no

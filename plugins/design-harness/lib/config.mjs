@@ -6,7 +6,8 @@
  * `recordPaths`, merges the plugin defaults (lib/defaults.mjs) and the language and
  * framework presets, makes every path absolute and fills the {port} and {tree}
  * placeholders of `start`, `url`, `urlCommand` and `checks`. `urlCommand`, when
- * set, is run in place of `url`. A version-1 file (no `version`) is refused with
+ * set, is run in place of `url` — save one that needs `{port}` when no port was
+ * given: it is not run, and `url` is null. A version-1 file (no `version`) is refused with
  * „run `design-harness setup`".
  *
  * `design-harness config show` prints what loadConfig returns;
@@ -230,7 +231,12 @@ export async function resolveSettings(settings, ctx, { surface, port, runUrl = t
       canvasHex: values.canvasHex ?? DEFAULTS.canvasHex,
       craftBar: values.craftBar,
     };
-    if (s.urlCommand && runUrl) {
+    if (s.urlCommand && runUrl && s.urlCommand.includes('{port}')) {
+      // No port was given, and the command needs one: it is not run, and the URL is
+      // unknown until a run gives it its port (config show --port).
+      s.urlFrom = 'urlCommand';
+      s.url = null;
+    } else if (s.urlCommand && runUrl) {
       s.urlFrom = 'urlCommand';
       const got = runUrlCommand(s.urlCommand, { cwd: root });
       if (got.url) s.url = got.url;

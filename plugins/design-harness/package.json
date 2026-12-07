@@ -3,7 +3,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Design-run engine and marketing-site procedure for Claude Code: the design-harness dispatcher, its tools, the profile loader and the site skills.",
+  "description": "Design-run procedure for a product's marketing site and its product UI, for Claude Code: the design-harness dispatcher, its tools, setup and the settings loader, and the site and product-UI skills.",
   "engines": {
     "node": ">=24"
   },

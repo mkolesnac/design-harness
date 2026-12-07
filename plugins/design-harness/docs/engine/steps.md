@@ -9,9 +9,14 @@ under the same step numbers and section names; where it is silent, the step here
 applies as written. „The procedure" below means the
 one running. **A surface's particulars live in its procedure and its records** — which
 account captures, which inventory is written, which reader reads the copy, which stops
-the owner is asked, which build path it takes — so no surface's runs read another's.
-What a project adds to the procedure for one surface it writes in that surface's
-`PRODUCT.md` → „Design-run instructions" (step 0).
+the owner is asked, which build path it takes — so no surface's runs read another's,
+save one passage: a run that captures another surface's screens (a marketing site's
+pictures of the product) reads, of that surface's records, only its `PRODUCT.md` →
+„Design-run instructions" → `### 2 — Capture`, for the variables that hold the
+credentials of the account it captures as (2 → „Signing in"; the account itself is the
+procedure's: `docs/site/app-pictures.md` → „Which account"). What a project adds to the
+procedure for one surface it writes in that surface's `PRODUCT.md` → „Design-run
+instructions" (step 0).
 
 Paths written `skills/…`, `agents/…` and `docs/…` in this file are under the plugin
 root, which `design-harness help` prints on its last line; an agent handed one gets it
@@ -90,7 +95,10 @@ file wherever it stands in the arguments; the two never run together.
   proposes its learnings at the end of the run, as for a run that ends on „Verdict
   only", and what the owner approves is written into the spec's „Records the build
   writes", not into the tree.
-- **`--verify <spec file>`** runs step 0 — its scope is the spec's — and step 1 without
+- **`--verify <spec file>`** runs step 0 — its scope is the spec's, read first from the
+  spec's head; the scope a skill compares with the spec's is `<surface>[/<route>|@<start
+  route>]` (a site's `<surface>[/<page>]`) alone, the overlay, the note and the rest
+  being the spec's — and step 1 without
   a worktree: the build is checked out in the session's tree, whose dev server serves
   it. Steps 2–5 do not run: the before state, the findings and the acceptance criteria
   are the spec's. Then step 6 on that build (6 → „Under `--verify`"): the after
@@ -162,7 +170,10 @@ a browser or writing files goes to a background agent (Agent tool, `general-purp
 has not seen this conversation) and whose return is short: file paths with one line
 each, or a written table, never a transcript. Agents never call `EnterWorktree`; they
 work in this tree, on its port and (where the surface signs in) its account. Every
-agent prompt carries this rule verbatim:
+agent prompt carries this rule verbatim — a blind agent's too (0 → „The surface's own
+rules"), save a reading run through `design-harness blind-read`, whose reader runs no
+command and whose question file is the procedure's alone: it says nothing about what
+the agent judges:
 
 - **Wait for your own commands before you return.** Run each command in the
   foreground with a timeout long enough for it — several at once as separate calls in
@@ -170,11 +181,12 @@ agent prompt carries this rule verbatim:
   is still running: the end of your turn is your return, and in an unattended session
   (`claude -p`) a command left running is stopped when the session ends.
 
-Once the run sits in a worktree (step 1), every agent prompt also carries these two
-rules verbatim:
+Once the run sits in a worktree (step 1), every agent prompt — a blind agent's too, a
+`blind-read` question aside — also carries these two rules verbatim:
 
 - **In a worktree, write every shell command plainly — literal arguments, one command
-  per call.** A value computed at run time (`$(…)`, a loop variable) or a compound
+  per call.** A value computed at run time (`$(…)`, a loop variable — a variable of the
+  environment named as a credential, 2 → „Signing in", aside) or a compound
   pipeline is what a worktree's isolation guard cannot prove stays inside the tree.
 - **In a worktree, create and change files only with Write and Edit — never through
   the shell.**
@@ -211,10 +223,12 @@ The procedure reads the argument and sets the scope. Then:
 
 - **The settings file is current.** The plugin writes `design-harness.json` itself.
   Where it is missing, is version 1, or records a path that is gone (`design-harness
-  config check` fails), run `design-harness setup --dry-run --json`, ask the owner one
-  `AskUserQuestion` per surface it detected (its values, to confirm, or to correct
-  through „Other" as `key=value` pairs), then `design-harness setup --yes` with the
-  corrections as `--set <s>.<key>=<value>`. Under `auto`, `design-harness setup --yes`
+  config check` fails), run `design-harness setup --dry-run --json` and ask the owner
+  one question per surface it detected, four to an `AskUserQuestion` call: „Confirm
+  (Recommended)" first, the detected values in its description, then „Leave this
+  surface out"; a correction is typed under „Other" as `key=value` pairs (`kind=ui
+  language=cs signIn=/login`). Then run `design-harness setup --yes`, each correction
+  as `--set <s>.<key>=<value>` and each surface left out as `--drop <s>`. Under `auto`, `design-harness setup --yes`
   takes the detection as it is; a value it cannot detect stops the run here, naming the
   key (`docs/settings.md` → „How setup detects").
 - **Resolve the settings once.** From the project root run
@@ -226,13 +240,44 @@ The procedure reads the argument and sets the scope. Then:
   `design-harness.json`. Where step 1 then enters a worktree, the same command is run
   once more inside it, since the record paths, `{tree}` and the dev server's URL are
   that tree's; its output replaces this one. Settings that do not resolve (the command
-  exits non-zero, naming the key) stop the run here with that message.
+  exits non-zero, naming the key) stop the run here with that message. **The project's
+  other surfaces** are read once beside it, from `design-harness config show` run
+  without `--surface` — each surface's `kind` and `root`: whether the project has a
+  `ui` surface, and where — never from this output, whose `{port}` is this surface's
+  (its url lines, and any `urlError` warning, are not this read's: a `urlCommand` that
+  needs `{port}` is not even run there).
+  Where step 1 enters a worktree, that command too is run once more inside it, since
+  the roots it prints are absolute and that tree's.
+  A step that captures another surface `<u>` (a marketing site's pictures of the
+  product) resolves it when it first needs it, with `design-harness config show
+  --surface <u> --port auto` run in the run's tree once this surface's server answers
+  (so its port is another), and finds or starts `<u>`'s server as step 1 → „The
+  surface's dev server" says, for `<u>`; that output is `<u>`'s for the rest of the run.
+  A server the run started for another surface is stopped before the run ends: no
+  preview link points at it.
 - **The surface's own rules.** Read `PRODUCT.md` → „Design-run instructions"
   (`surfaces.<s>.records.product`) now and hold it through the run: a bullet outside a
-  step's heading binds the whole run; a rule under a `###` heading naming a step
+  step's heading binds the whole run (or, where it names the steps it binds, those
+  steps); a rule under a `###` heading naming a step
   (`### 3 — Diagnose` …) is part of that step of this file and is read with it, by
   whoever reads the step; a file of the project the section names is read where it says.
-  A section that is absent adds nothing.
+  A value the section states for something the plugin has a default for — a viewport, a
+  cap, a freshness (`docs/settings.md` → „The plugin's defaults") — replaces that
+  default for the run, in every step and every surface kind, where the run would read
+  `defaults.…` or the surface's `viewports`; a viewport so named is passed with
+  `--viewports` to every capture tool that takes it (`app-shots`, `mock-shots`,
+  `site-walks`, `measure`, `detect-overlay`), and „the judging viewport" or „the phone
+  viewport" then means it. A section that is absent adds nothing, and every default holds.
+  **The rules travel with the work:** an agent has not seen this conversation, so every
+  agent prompt carries the section's whole-run bullets verbatim, and the rules under
+  the headings of the steps the agent works in, with the files they name by path — save
+  a blind agent's: an agent whose prompt the procedure lists whole, as one that „gets
+  only" what it reads (the site's copy reader, `docs/site/core.md` → 3 → „The copy
+  reader"; the agent that checks the before findings, 6, item 2; every reader run
+  through `design-harness blind-read`, the product UI's copy reader and screen readers
+  among them) gets only what its passage gives it, since a rule it has read is what its
+  reading must not have seen. A rule reaches a blind reading only where the rule names
+  that reading.
 - **The route is the entry point, not the boundary.** Merging this page with another,
   removing one, moving a block to another page, renaming a navigation entry are
   legitimate outputs; step 4 keeps them in their own tier, each built only when the
@@ -261,29 +306,40 @@ The procedure reads the argument and sets the scope. Then:
 
 - **Isolation.** A run that may edit **enters a worktree now** (`EnterWorktree`, named
   for the surface and the scope, e.g. `improve-homepage`) unless this session already
-  sits in one, and runs step 0's `config show` once more inside it. Every capture,
+  sits in one, and runs step 0's two `config show` commands once more inside it. Every capture,
   every change made to reach a state and its revert, the build and the user's review
   then happen in one tree, on its own branch (on the account this session alone uses,
   where the surface signs in). If the run ends on „Verdict only", offer to remove the
   tree (`ExitWorktree`). A reading-only run — one that by its arguments builds nothing,
   as a `--spec` or a `--verify` run („Spec and verify modes") — enters none, save where
   that section says a `--spec` run does.
-- **The surface's dev server.** Its URL is the resolved `surfaces.<s>.url` line of
-  `config show` (what `surfaces.<s>.urlCommand` prints, where one is set, else
-  `surfaces.<s>.url` with `{port}` and `{tree}` filled). Where a server for this tree
-  already answers at that URL (a project whose worktrees get their own server sets
-  `urlCommand` to print its URL), use it; otherwise start `surfaces.<s>.start` in the
-  background (Bash `run_in_background`) from the project root, and wait until the URL
-  answers. A new worktree holds none of the files git ignores, so the surface's
-  installed dependencies are not in it: where they are missing, install them in this
-  tree first — as „Design-run instructions" say they are installed, else with the
-  package manager `surfaces.<s>.start` runs (`npm ci`, `pnpm install
-  --frozen-lockfile` … in the folder of its lockfile). The wait is at most 90 seconds:
-  a server that has not answered by then stops the run here, with the last lines of its
-  output. A URL `config show` printed as null (its `urlCommand` failed; the warning says
-  why) stops the run here with that reason. A surface whose `start` is null has no
-  server of its own: the run takes the URL it is given. Every step below that names
-  „the dev server" means this URL.
+- **The surface's dev server.** The run first asks for its URL: the resolved
+  `surfaces.<s>.url` line of step 0's `config show` (run with `--port auto`, so `{port}`
+  is a free port picked for this tree and `{tree}` the tree's name) — what
+  `surfaces.<s>.urlCommand` prints, where one is set, else `surfaces.<s>.url` with its
+  placeholders filled. Where a server answers there, the run uses it. Otherwise it starts
+  the server itself: `surfaces.<s>.start` as that same output fills it (the same
+  `{port}`, this tree's `{tree}`), from the project root, in the background (Bash
+  `run_in_background`), and asks for the URL again every few seconds until a server
+  answers there, for at most 90 seconds: `design-harness config show --surface <s>
+  --port <that port>`, which runs `urlCommand` again (else fills `url` with that port);
+  the output that answers replaces step 0's. A new worktree holds none of the files git ignores, so the surface's
+  installed dependencies are not in it: where they are missing, they are installed in
+  this tree before the server starts — as the surface's „Design-run instructions" say
+  they are installed, where the run reads them (for another surface a run captures, 0 →
+  „Resolve the settings once", whose records it reads only under `### 2 — Capture`, as
+  that passage says, where it says), else with the package manager `surfaces.<s>.start`
+  runs (`npm ci`, `pnpm install --frozen-lockfile` … in the folder of its lockfile). Only where the server
+  still does not answer after the wait does the run stop here: it stops the command it
+  started, and says the command, what it printed last, and what `config show` printed
+  for the URL (its `urlError`, where `urlCommand` failed). A surface whose `start` is null has no server
+  the run can start: where nothing answers at its URL, the run stops here at once,
+  saying so. Every step below that names „the dev server" means the URL that answered.
+  **A server the run started** is the run's to stop: it is stopped before the run ends,
+  unless the report's preview link points at it (a run that built, but under `auto`,
+  whose report to its caller carries no preview link; a `--verify` run) —
+  then it is left running, and the report says so, with its port and how to stop it
+  (stop the process listening on that port, or end the session).
 - Run Impeccable's context command (above) and note its directives.
 
 ## 2 — Capture
@@ -295,7 +351,8 @@ and the procedure's: surface, state, how to reach it, account, viewports. The ag
 captures exactly that list, plus any state it found it could not reach (named, with
 why), and returns one line per file. When the inventory comes back, send the agent
 (`SendMessage`) the second list: the states the inventory adds (the procedure's step
-2b says which). Copy the rules below and the procedure's into its prompt.
+2b says which). Copy the rules below and the procedure's into its prompt, „Signing in"'s
+rule on credentials included.
 
 Captures go to the session scratchpad. Use the `playwright-cli` skill with a **named**
 session, `resize` to `surfaces.<s>.viewports.judging` before judging, and close only
@@ -343,18 +400,27 @@ surface, else the first surface:
 **Signing in.** A `ui` surface whose `surfaces.<s>.signIn` names its sign-in page is
 captured signed in: every tool above run with `--surface <s>` against its server loads
 the surface's saved sign-in for this tree (`docs/settings.md` → „The saved sign-ins")
-before its first page. Before the capture agent is spawned, the orchestrator makes
-sure one is saved, once per tree and surface; where `<stateDir>/sign-in/<tree>/<s>.json`
-exists (`config show` gives `stateDir` and `tree`), nothing is asked:
+before its first page. Before the capture agent, or any agent that captures this
+surface, is spawned, the orchestrator makes sure one is saved, once per tree and surface; where `<stateDir>/sign-in/<tree>/<s>.json`
+exists (`config show` gives `stateDir` and `tree`), nothing is asked — save where the
+procedure asks whose sign-in it is (a site's pictures of the product:
+`docs/site/app-pictures.md` → „Its sign-in"):
 
 - **The account** is the one the procedure names (as whom, below) — for pictures of the
   product on a marketing site, the demo account the owner names
-  (`docs/site/app-pictures.md`). Its credentials come from the session: variables of
-  the environment that name them, or what the owner told the session for this tree.
+  (`docs/site/app-pictures.md`). Its credentials come from the session: the variables
+  of the environment the captured surface's „Design-run instructions" name for that
+  account (under `### 2 — Capture`), or what the owner told the session for this tree.
   Where the session has none, ask the owner once (`AskUserQuestion`: the account's
   e-mail and password, or „I'll sign in myself in the browser"). Under `auto` nobody
-  is asked: with no credentials in the session, nothing behind the sign-in is captured
-  or judged, and a decision-stop item names `design-harness login <s>`. Never write
+  is asked: with no credentials in the session and no sign-in saved for this tree,
+  nothing behind the sign-in is captured or judged and nothing is built; the run stops
+  the server it started, leaves no worktree it entered (`ExitWorktree`, removing it),
+  and ends with a decision-stop item naming the variables the
+  instructions name for every account the run's state list signs in as — else, where
+  the caller sits in a worktree, `design-harness login <s>` run in that worktree before
+  the run is started again from it (a sign-in is saved per tree); where it sits in none,
+  the variables are the only remedy. Never write
   the credentials down — not in the scratchpad, a states file, the report or a record;
   where the session has them as variables, pass the variables, not their values
   (`--user "$<VAR>" --password "$<VAR>"`).
@@ -363,6 +429,12 @@ exists (`config show` gives `stateDir` and `tree`), nothing is asked:
   --base <URL>` run in the background — a headed browser opens on the sign-in page,
   and the state is saved once the owner has signed in. A failed sign-in exits 2 with
   the page's text and its error message: show it to the owner and ask again once.
+  Where no sign-in was saved for this tree before, the run's report (7; under `auto`
+  the report to the caller) says in one line that one was saved, and as which accounts
+  — the one the run started with and each it signed in as after it (each by its
+  e-mail; never a password). The report, not step 4's print: a site run first signs in
+  to the product's surface when it first needs a capture of it, which can come after
+  that print.
 - **A tool that stops with exit 3** has no saved sign-in for this tree, or the app has
   expired it (a page went to the sign-in page): sign in again as above, then run the
   tool again. A screen of the signed-out app — the sign-in page itself — is captured
@@ -913,11 +985,19 @@ for steps 2–5, and the build is someone else's:
   record it only reads (the product facts, the voice digest), with the command the
   owner starts to refresh it.
 - **The branch and the preview link.** A run that built has committed its work on its
-  worktree's branch; the report ends with the branch's name and the preview link above.
-  The run never merges: the user looks at the running result, asks for changes here,
-  and merges the branch with the project's own workflow when it is done. A question the
-  procedure asks at the end of a run (the site's settle question) is asked after the
-  report, never under `auto`.
+  worktree's branch; the report ends with the branch's name and the preview link above
+  — with, where the run started the server the link points at, its port and how to stop
+  it (1 → „The surface's dev server") — followed only by the one line the procedure
+  names for a question it asks at the end of the run, where it asks one (the site's
+  settle line, `skills/site-settle/SKILL.md` → „Who asks it, and when"). A run that
+  built nothing but committed something alone on its branch (a record a step wrote, a
+  record's line) ends its report with the branch's name and those commits, for the
+  owner to merge. Under `auto` the report to the caller names the branch and its
+  commits and carries no preview link („Unattended runs (`auto`)"). The run never
+  merges: the user looks at the running result, asks for changes here, and merges the
+  branch with the project's own workflow when it is done. A question the procedure asks
+  at the end of a run (the site's settle question) is asked after the report, never
+  under `auto`.
 
 **Under `--spec` and `--verify`** („Spec and verify modes") nothing was built in the
 run, so no branch is named and no end-of-run question of the procedure is asked: the
@@ -949,21 +1029,29 @@ ends on „Verdict only":
 
 - an owner's reaction to a picture or a composition (a direction rejected or picked, a
   change asked for) → the surface's calibration gallery (`surfaces.<s>.records.calibration`),
-  as pictures under the verdict folder that names the reaction, never a sentence in a
+  as pictures under the verdict folder that names the reaction (a direction picked →
+  `liked/`; one rejected for a reason → the folder naming it), never a sentence in a
   record: the reaction stays in the run's spec and binds that run only (step 5 → „The
-  owner's reactions stay in the run"). The pictures are filed at the procedure's own
-  steps where it names them (the marketing site: `docs/site/core.md` → „What the site
-  adds to the shared steps" → 5 → „The owner's reactions");
+  owner's reactions stay in the run"). Where the procedure files the owner's reactions
+  at steps of its own, those govern and this step proposes no picture: on a marketing
+  site, `docs/site/core.md` → „What the site adds to the shared steps" → 5 → „The
+  owner's reactions" (nothing else is filed, at the learnings neither). Where it names
+  none (a product UI), this step proposes them;
 - a criterion a judgement should apply → the surface's `PRODUCT.md`, only in the
   owner's words, credited to them;
 - a token (a value of the look) → the surface's `DESIGN.md`;
 - a procedural rule that holds for this project only (how its runs must go, a file of
   its own a run must read) → the surface's `PRODUCT.md` → „Design-run instructions",
-  under the heading of the step it binds;
+  under the heading of the step it binds — a rule binding several steps as a bullet
+  outside the steps' headings naming the steps it binds, and one binding the whole run
+  as a bullet naming none;
 - a gap in this procedure → named in the report as a proposed change to the plugin
   (`design-harness`), never patched into the project;
 - a description of today's composition → nowhere: the build already rewrote what the
   records describe (step 5 → „Named deviations").
+
+A learning the surface's records already hold is named as held, with where, and not
+proposed.
 
 ## Constraints
 
@@ -983,4 +1071,6 @@ ends on „Verdict only":
   one. A second `AskUserQuestion` is allowed only when the user's „Other" answer asks
   for revised directions, or a correction after the build judges the look without
   naming the fix, or a miss's fix would change the look the owner picked (step 6,
-  item 4), or where the procedure allows one.
+  item 4), or where the procedure allows one. Beside these, only setup's question at
+  step 0 and the sign-in's (2 → „Signing in"; `docs/site/app-pictures.md` → „The
+  capture command") are asked, each only where the session lacks the answer.

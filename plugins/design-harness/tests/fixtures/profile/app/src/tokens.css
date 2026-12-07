@@ -1,0 +1,9 @@
+/* The app's tokens: the one source of every colour and space its screens use
+   (app/docs/components.md; DESIGN.md describes them). */
+:root {
+  --color-canvas: #ffffff;
+  --color-ink: #191c18;
+  --color-accent: #1f6f5c;
+  --space-2: 8px;
+  --space-4: 16px;
+}

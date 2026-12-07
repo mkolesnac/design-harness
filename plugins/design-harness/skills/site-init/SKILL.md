@@ -196,7 +196,8 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
     (`surfaces.<s>.craftBar`); „None recorded yet — the owner has named no site." where
     the topic is open.
   - **„Design-run instructions"** — as the template has it: one bullet naming
-    `<folder>/CLAUDE.md` as the file of the site's mechanics every run reads, and no
+    `<folder>/CLAUDE.md` as the file of the site's mechanics every run reads at step 0
+    (the implementer in full), and no
     rule under a step's heading yet. The owner adds rules there; a run adds one only
     where the owner asks for it (`docs/engine/steps.md` → 8).
 - **`<folder>/IDENTITY.md`** from `IDENTITY.template.md`: line 1 `look: exploring`, an
@@ -275,12 +276,15 @@ its `PRODUCT.md`, its kind from its `IDENTITY.md` and its language from its page
    they are). Check the site's entry against this run: kind `site`, root and records
    `<folder>`, the language of topic 1, the start command and the checks; any other
    surface it found (the product's own app, a `ui` surface) is listed too.
-2. **Without `auto`**, ask the owner with one `AskUserQuestion`, one question per
-   surface setup found (four to a call): „Confirm" first, with the detected values in
-   its description, and corrections typed under „Other" as `key=value` pairs (`kind=ui
-   language=cs checks=[] signIn=/login recordPaths.facts=docs/facts.md`), or `skip` to
-   leave a surface out. Where the detection disagrees with this run on the site's kind,
-   records or language, the run's value is the first option, marked „(from this run)".
+2. **Without `auto`**, ask the owner one question per surface setup found, four to an
+   `AskUserQuestion` call (`docs/engine/steps.md` → 0 → „The settings file is
+   current"): „Confirm (Recommended)" first, the detected values in its description,
+   then „Leave this surface out" (`--drop <s>`); a correction is typed under „Other" as
+   `key=value` pairs (`kind=ui language=cs checks=[] signIn=/login
+   recordPaths.facts=docs/facts.md`). Where the detection disagrees with this run on the
+   site's kind, records or language, „Confirm (Recommended)" confirms with this run's
+   values — its description names each, marked „(from this run)", and they go to setup
+   as `--set`.
    **With `auto`** nothing is asked: the detection is taken, the site's language
    corrected to topic 1's where it differs.
 3. Run `design-harness setup --yes`, with each correction as `--set
@@ -299,7 +303,8 @@ its `PRODUCT.md`, its kind from its `IDENTITY.md` and its language from its page
    mechanics that `PRODUCT.md` → „Design-run instructions" names — in the four places'
    convention (`docs/site/records.md` → „Four places, each holding one kind of thing"
    and „What a new site's records hold"): `{{mechanics}}` says how the site is installed
-   (`npm --prefix <folder> install`), served (`surfaces.<s>.start`, its URL
+   (`npm --prefix <folder> ci`, from the project root, once in every new worktree before
+   its server starts), served (`surfaces.<s>.start`, its URL
    `surfaces.<s>.url`) and checked and built (each of `surfaces.<s>.checks`), what the
    build emits and where, and the files of the scaffold (`src/pages/` one file per
    route, `src/layouts/Base.astro` the page frame, `src/styles/global.css` the token and

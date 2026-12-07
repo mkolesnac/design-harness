@@ -58,7 +58,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   A change that only deletes a superseded passage, repairs a reference or moves text
   needs no sheet.
 - **A change passes the dry run.** Before a change to the procedure is called done, the
-  dry runs of `tests/dry-runs/scenarios.md` are walked in its four sets, one fresh
+  dry runs of `tests/dry-runs/scenarios.md` are walked in its five sets, one fresh
   `design-harness:dry-run-walker` agent per set, in parallel (a general-purpose agent
   given `agents/dry-run-walker.md`'s body as its prompt, with the plugin root, does the
   same). Each walker reads in full the skills and docs its set's runs follow and the
@@ -71,16 +71,19 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
 
   | The change touches | Sets walked |
   |---|---|
-  | `docs/engine/steps.md` (every surface's runs take their steps from it; N4 is the product-UI surface's) | 1, 2, 3, 4 |
-  | `skills/site-improve/SKILL.md`, `skills/site-look/SKILL.md`, `docs/site/core.md` | 1, 2, 3, 4 |
-  | `skills/ui-improve/SKILL.md`, `docs/ui/*.md` (N4 is the product-UI surface's run) | 3 |
+  | `docs/engine/steps.md` (every surface's runs take their steps from it) | 1, 2, 3, 4, 5 |
+  | `skills/site-improve/SKILL.md`, `skills/site-look/SKILL.md` (N4 gives each a surface of the other kind) | 1, 2, 3, 4, 5 |
+  | `docs/site/core.md` | 1, 2, 3, 4 |
+  | `skills/ui-improve/SKILL.md`, `docs/ui/*.md` | 5 |
   | `docs/site/records.md`, `docs/site/pictures.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` | 1, 2, 3, 4 |
-  | the fixture project's settings file or its records (`tests/fixtures/profile/`) | 1, 2, 3, 4 |
+  | the fixture project's settings file (`tests/fixtures/profile/design-harness.json`) | 1, 2, 3, 4, 5 |
+  | the fixture's site records (`tests/fixtures/profile/site/`, `docs/`) | 1, 2, 3, 4 |
+  | the fixture's app records (`tests/fixtures/profile/app/`) | 5, and 3 and 4 (S5, S15, S17 capture the app's screens) |
   | `docs/site/page.md` (read by every run that renders directions or compositions, builds on the candidate, or runs the structure pass) | 1, 2, 4 |
   | `docs/site/look.md` | 1, 4 |
   | `docs/site/maintain.md` (S17 and S19 read it on the whole site) | 3, 4 |
   | `docs/site/whole-site.md` | 4 |
-  | `skills/site-settle/SKILL.md` (every set's common criteria read it: where a run ends on the settle question, and where it must not) | 1, 2, 3, 4 |
+  | `skills/site-settle/SKILL.md` (the site sets' criteria read it: where a run ends on the settle question, and where it must not) | 1, 2, 3, 4 |
   | `skills/site-init/` (the skill, its templates, its scaffold), `skills/site-voice/SKILL.md` | 1 |
   | `skills/site-facts/SKILL.md` | 2 |
   | `docs/settings.md`, where it changes what a setting, a record's absence or a default means | the sets whose runs have that setting, record or default so (each run's state says which) |
@@ -88,9 +91,10 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
 
   A consuming project that changes, outside a run, the lines its records give the
   routing — `IDENTITY.md`'s look and page lines and „Fixed and open", the look in
-  `PRODUCT.md`, its „Design-run instructions" — walks all four sets against its own
-  settings and records: the walker is given the project root in place of the
-  fixture's, and reads each scenario's pages as that project's pages of the same kind.
+  `PRODUCT.md`, its „Design-run instructions" — walks the sets of its surfaces' kinds
+  (1–4 for a `site` surface, 5 for a `ui` surface) against its own settings and
+  records: the walker is given the project root in place of the fixture's, and reads
+  each scenario's pages and screens as that project's of the same kind.
 - **A change replaces text; it does not pile up beside it.** A rule that a new one
   supersedes is deleted in the same edit.
 

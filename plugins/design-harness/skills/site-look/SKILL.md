@@ -31,6 +31,14 @@ three inputs, the same site docs — and holds the rows of the routing table tha
 the look. In the site docs, „the skill's „Two modes"" is, for a run of this skill, the
 section below.
 
+**Not for:** a surface of kind `ui` (an app, any surface that is not a marketing
+site), which is `/design-harness:ui-improve`'s — answered at step 0 with one line naming
+`/design-harness:ui-improve <the same arguments>`, and the run ends (below, „Step 0 —
+the settings and the three inputs", item 3); and any run that does not explore the look — fixes, a picture, a section, a
+build on the current candidate, a page rework or any other run on a settled look but
+the owner's „new design language" — which is `/design-harness:site-improve`'s, and is
+handed to it (below, „The routing table").
+
 ## Arguments
 
 `[<surface>[/<page>]] [note…] [auto]` — as `skills/site-improve/SKILL.md` → „Arguments"
@@ -47,19 +55,26 @@ given either says so in one line and ends.
 1. **Check the settings**, and write them where they are missing, version 1 or stale, as
    `skills/site-improve/SKILL.md` → „Step 0 — the settings and the three inputs", item
    1, says: `design-harness config check`; then `design-harness setup --dry-run --json`,
-   one `AskUserQuestion` per surface (confirm, or correct through „Other" as `key=value`
-   pairs), and `design-harness setup --yes --set <s>.<key>=<value> …`; under `auto`,
+   one question per surface („Confirm (Recommended)", then „Leave this surface out", a
+   correction under „Other" as `key=value` pairs), and `design-harness setup --yes --set
+   <s>.<key>=<value> … --drop <s> …`; under `auto`,
    `design-harness setup --yes`. A project with no `PRODUCT.md` and no site has nothing
    to design yet: the run says so in one line, names `/design-harness:site-init`, and
    ends.
 2. **Resolve the settings** from the project root:
    `design-harness config show --surface <s> --port auto` (`docs/engine/steps.md` → 0);
-   settings that do not resolve stop the run with the message the command prints.
-3. **Read the three inputs**: the look's line (the first line of
+   the project's other surfaces are read as that step's „Resolve the settings once"
+   says. Settings that do not resolve stop the run with the message the command prints.
+3. **The surface is of kind `site`.** A surface of kind `ui` (`surfaces.<s>.kind`) —
+   named by the arguments' first word, or the settings' only surface where none is named
+   — is not this skill's: the run prints one line, that `<s>` is a product UI and the run
+   is `/design-harness:ui-improve <the same arguments>`'s, and ends here, before step 1
+   — nothing entered, captured or started.
+4. **Read the three inputs**: the look's line (the first line of
    `surfaces.<s>.records.identity`, `IDENTITY.md`), the page's own line (`IDENTITY.md` →
    „Pages"; read only once the look is settled and the note does not hold the owner's
    „new design language"), and the owner's note.
-4. **Route** by „The routing table" (below). A run handed to
+5. **Route** by „The routing table" (below). A run handed to
    `/design-harness:site-improve` is handed over here, before step 1 — nothing has been
    captured and no worktree entered.
 
@@ -152,7 +167,7 @@ only where the project has a `ui` surface — are read where it names them.
 
 Every stop is asked as `docs/site/core.md` → „Where a site run stops" says, and only at
 the stops it lists, each with the doc that holds it; the run stops nowhere else. Of
-them, a direction run can reach the product facts, the site's structure (a whole-site
+them, a direction run can reach the site's structure (a whole-site
 run whose structure pass runs), a fix a binding rule blocks, the arguments, as text,
 the language sheet (`docs/site/look.md`), the first screens, the redrawn pictures, a
 new set of photographs, the stop after the build, the learnings (`docs/engine/steps.md`
@@ -170,4 +185,5 @@ built no new candidate and asks nothing about settling.
 Every run that built ends as `skills/site-improve/SKILL.md` → „The end of a run" says:
 its work committed on the worktree's branch, the report naming that branch beside the
 preview link, never a merge — the owner merges the branch with the project's own
-workflow.
+workflow. Under `auto` the report goes to the caller with the branch and its commits and no
+preview link (`docs/engine/steps.md` → „Unattended runs (`auto`)").

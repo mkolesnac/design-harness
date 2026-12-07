@@ -19,7 +19,7 @@ values are the calling run's step-0 `design-harness config show` output (rerun i
 worktree). Started on its own by the owner, it first checks the settings as
 `skills/site-improve/SKILL.md` → „Step 0 — the settings and the three inputs", item 1,
 says (`design-harness config check`; where the file is missing, version 1 or stale,
-`design-harness setup --dry-run --json`, one `AskUserQuestion` per surface, then
+`design-harness setup --dry-run --json`, one question per surface, then
 `design-harness setup --yes --set …`), then runs `design-harness config show --surface
 <s>` itself. Every tool is called as `design-harness <tool>`, with `--surface <s>` where
 it takes one (`docs/engine/steps.md` → 2).
@@ -61,7 +61,8 @@ from their reports in the conversation. `auto` last: an unattended caller (below
 - **The run asks it itself, at its end**: when the owner says the work is done
   (`docs/engine/steps.md` → 8), after any corrections to the build and the learnings
   step 8 files then, before the owner merges the run's branch. The run's report (step 7)
-  ends with one line saying the question comes then, so the owner answers after any
+  ends, after the branch and the preview link, with one line saying the question comes
+  then, so the owner answers after any
   corrections to the build. The run reads this skill and asks its question; nothing else
   asks it in the run's place.
 - **The owner may start it**, by name, after a session whose run ended before the owner

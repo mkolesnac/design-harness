@@ -38,8 +38,9 @@ plugin root.
   is drawn, where its pictures and their records live, its scratch pages, and which
   writer holds each code contract: written in the section, or in a file of the project's
   own it names (the site's own `CLAUDE.md`, say). They may name files, routes,
-  components and classes, and every one must exist: a refactor that moves a file fixes
-  the sentence naming it.
+  components and classes, and every one must exist, or be a folder that is made when its
+  first file is written (a new site's served pictures, their sources records, its image
+  styles): a refactor that moves a file fixes the sentence naming it.
 
 **Adding a class, a token or a contract means updating the role index** (and, where a
 mechanic changed, the writer's header comment, and „Design-run instructions" — or the
@@ -358,9 +359,9 @@ mechanics, for the site's own sessions:
 - **The product facts** (`product-facts.md`), the persona cards
   (`audience/personas.md`), the blind readers' paragraphs (`audience/reader.md`), the
   calibration gallery (`calibration/`: its `README.md` and verdict folders with
-  `references/` holding the craft bar's cut-out pictures), an empty `image-styles/`
-  folder, and an empty `copy-examples/` folder (filled before the copy path's first
-  evaluator run in the language: `docs/site/core.md` → 3 → „A language without
-  examples"), each where the records layout puts it; then `design-harness setup`
+  `references/` holding the craft bar's cut-out pictures), each where the records layout
+  puts it. No `copy-examples/` and no `image-styles/` folder: the copy examples are
+  filled before the copy path's first evaluator run in the language (`docs/site/core.md`
+  → 3 → „A language without examples"), and a style is added when a run earns one; then `design-harness setup`
   writes the settings file. Every record, setting and default, with who writes it and
   which step reads it: `docs/settings.md`.

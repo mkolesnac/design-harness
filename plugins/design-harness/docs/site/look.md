@@ -129,8 +129,9 @@ pick".
     two screens beside the pairs is filed without them, so the candidate stays out of
     the readings as its `liked/` pictures do (`docs/site/core.md` → 3 → „Judged against
     the calibration gallery, not counted"); with none, nothing is filed.
-    The report names what it filed, or says in one line that nothing was filed, and the
-    note adds no rule to this procedure.
+    The report names the sheet it filed, or says in one line that no sheet was filed
+    (what the run files after its build: `docs/site/core.md` → 7 → „What the run files
+    after the build's commit"), and the note adds no rule to this procedure.
 
   Then C draws the page's first screens in the picked language and argument
   (`docs/site/page.md` → 3 → „C").
