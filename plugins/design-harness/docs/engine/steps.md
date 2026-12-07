@@ -2,10 +2,11 @@
 
 Read at step 0 by every design procedure: the plugin's site skills
 (`/design-harness:site-look`, `/design-harness:site-improve`) for a surface of kind
-`site`, following `docs/site/`, and the product-UI procedure for a surface of kind
-`ui`. This file holds the steps every run takes, in order. The procedure that runs the
-surface adds to them or replaces them under the same step numbers and section names;
-where it is silent, the step here applies as written. „The procedure" below means the
+`site`, following `docs/site/`, and the product-UI skill (`/design-harness:ui-improve`)
+for a surface of kind `ui`, following `docs/ui/`. This file holds the steps every run
+takes, in order. The procedure that runs the surface adds to them or replaces them
+under the same step numbers and section names; where it is silent, the step here
+applies as written. „The procedure" below means the
 one running. **A surface's particulars live in its procedure and its records** — which
 account captures, which inventory is written, which reader reads the copy, which stops
 the owner is asked, which build path it takes — so no surface's runs read another's.
@@ -67,6 +68,42 @@ their own. Then:
   same way, without the offer to remove the worktree. A question the procedure asks at
   the end of a run (the site's settle question) is returned as a decision-stop item.
 - **Step 8 does not apply**: the run held no correction from the owner.
+
+## Spec and verify modes (`--spec`, `--verify`)
+
+A project whose own planning builds a change runs a design procedure in two halves:
+`--spec <file>` designs the change and writes its spec, and once the project has built
+it, `--verify <spec file>` checks the build. The skills that take them
+(`/design-harness:ui-improve`, `/design-harness:site-improve`) read each flag with its
+file wherever it stands in the arguments; the two never run together.
+
+- **`--spec <file>`** runs steps 0–4 as written — the notes, the captures, the
+  inventories, the diagnosis, the blocked-finding question, the print, the direction
+  question where two or more directions were rendered, and every stop the procedure
+  names before step 5 — then writes step 5's spec to `<file>` (5 → „Under `--spec`")
+  and stops there: no builder, no plan agent, no commit, no step 6. It enters no
+  worktree (1 → „Isolation"), unless a step before 5 changes a file of the tree to reach
+  a state or to capture a line in place (the procedure names such steps); then it enters
+  one as a run that edits does, and what it leaves is the spec, not the tree's changes.
+  A run that ends at step 4 on „good as it is", or on the owner's „Verdict only", writes
+  no spec and says so. Step 7 reports (7 → „Under `--spec` and `--verify`"). Step 8
+  proposes its learnings at the end of the run, as for a run that ends on „Verdict
+  only", and what the owner approves is written into the spec's „Records the build
+  writes", not into the tree.
+- **`--verify <spec file>`** runs step 0 — its scope is the spec's — and step 1 without
+  a worktree: the build is checked out in the session's tree, whose dev server serves
+  it. Steps 2–5 do not run: the before state, the findings and the acceptance criteria
+  are the spec's. Then step 6 on that build (6 → „Under `--verify`"): the after
+  captures of the spec's state list, the reassessment, the before findings checked one
+  by one, the blind readers the procedure names, and in place of the fix rounds a fix
+  list. Nothing is edited or committed: a miss is reported with its delta, never fixed.
+  Step 7 reports; step 8 does not apply.
+- **With `auto`.** `--spec` asks nothing at step 4, as „Unattended runs (`auto`)" says:
+  the recommended direction is taken and the spec says it was taken on recommendation,
+  a blocked fix is narrowed and returned as a decision-stop item, and the report to the
+  caller is the spec's path with the decision-stop items. `--verify` asks nothing in any
+  case; a miss whose fix would change the look the owner picked (6, item 4) is returned
+  as a decision-stop item beside the fix list.
 
 ## How Impeccable is driven here
 
@@ -228,8 +265,9 @@ The procedure reads the argument and sets the scope. Then:
   every change made to reach a state and its revert, the build and the user's review
   then happen in one tree, on its own branch (on the account this session alone uses,
   where the surface signs in). If the run ends on „Verdict only", offer to remove the
-  tree (`ExitWorktree`). A reading-only run — one that by its arguments builds nothing
-  — enters none.
+  tree (`ExitWorktree`). A reading-only run — one that by its arguments builds nothing,
+  as a `--spec` or a `--verify` run („Spec and verify modes") — enters none, save where
+  that section says a `--spec` run does.
 - **The surface's dev server.** Its URL is the resolved `surfaces.<s>.url` line of
   `config show` (what `surfaces.<s>.urlCommand` prints, where one is set, else
   `surfaces.<s>.url` with `{port}` and `{tree}` filled). Where a server for this tree
@@ -584,6 +622,12 @@ is".
 The procedure may name further stops, or replace these options at its own; it says so
 under its step 4.
 
+**Under `--spec`** („Spec and verify modes") this step runs as written: the print, and
+the direction question where two or more directions were rendered (its „Verdict only"
+ends the run with no spec, as „good as it is" does). The two other outcomes go on to
+step 5, which writes the spec and builds nothing. A `--verify` run does not reach this
+step.
+
 **What the run decides itself — its recommendation is the answer:**
 
 - **Copy.** The run writes every new line of copy, in `surfaces.<s>.language`; for
@@ -750,6 +794,34 @@ without seeing any screenshot:
 While an agent runs, do nothing that collides with its edits — it shares this tree,
 its ports and its claims.
 
+**Under `--spec`** („Spec and verify modes") the spec is written to `<file>` in place of
+the scratchpad — replacing a file already there, which the report says — and the run
+routes nowhere: no implementer, no plan agent, no commit. A stop the procedure names at
+this step is still asked (the site's new set of photographs), before the spec is
+written. The build and its verification are other sessions', and the scratchpad does
+not outlive this one, so the file stands alone:
+
+- **Its head:** the skill and the scope as step 0 read them (the skill's own words, so
+  `--verify` can repeat them), the surface, the commit the run designed against
+  (`git rev-parse HEAD`) and the date.
+- **The spec** as „Write the spec" lists it, the copy verbatim, the named deviations
+  and the acceptance criteria; for a structural change, Route B's brief above it (shape's
+  Phase 3 format), for the project's own planning to phase — no plan agent runs.
+- **What verification needs:** the before score with each heuristic's score; every P1
+  and P2 finding of the diagnosis in Assessment A's words, each marked open where step
+  3 narrowed or left it; step 2's state list as the capture agent took it (surface,
+  state, how to reach it, account, viewports), the inventory's states included; the
+  user's notes with how each is answered; and what the procedure's blind readers
+  returned on the before state, where it ran them then.
+- **The pictures:** every capture of the state list, and the chosen direction's mocks
+  and screenshots (or what the procedure names in their place), copied into a folder
+  beside the file named as the file without its extension plus `-assets`, and named in
+  the spec by paths relative to the file.
+- **„Records the build writes":** each record the build must change with the code —
+  `DESIGN.md` and any record the procedure adds, rewritten as „Named deviations" says,
+  a record the procedure would have committed before step 5 — and each learning the
+  owner approved at step 8, with its destination.
+
 ## 6 — Verify (at most two fix rounds)
 
 When the build reports:
@@ -800,6 +872,27 @@ When the build reports:
 For a structural build each phase's implementer ran the surface's checks; still run
 1–4 on the surfaces the build touched.
 
+**Under `--verify`** („Spec and verify modes") the spec file and its pictures stand in
+for steps 2–5, and the build is someone else's:
+
+1. The capture agent takes the spec's state list on the build, at the same viewports,
+   and makes the side-by-side sheets with the spec's before captures. A state the build
+   removed is named so; a state the list can no longer reach is named not captured,
+   with why.
+2. Item 2 as written, Assessment A given the spec's before captures and acceptance
+   criteria; the before findings checked one by one are the spec's P1 and P2 findings,
+   and the before score is the spec's (the stored snapshot too, where `critique-storage`
+   still holds it); the after score is recorded with `design-harness impeccable
+   critique-storage write`. The blind readers the procedure names, and every other
+   check its step 6 adds, run as written, their misses joining the list below.
+3. Item 3 as written.
+4. In place of item 4, the **fix list** — every miss, every failing reader, every
+   before finding still standing that the acceptance criteria covered: the picture that
+   shows it, the concrete delta, and the file and line range where the run can name
+   them. A miss whose fix would change the look the spec's direction picked is listed
+   as a question for the owner. Nothing is built, edited or committed, and no fix round
+   runs; the surface's checks are the build's and are not run here.
+
 ## 7 — Report
 
 - **Exactly one link first, labelled as the result** — the preview: the dev server's
@@ -825,6 +918,21 @@ For a structural build each phase's implementer ran the surface's checks; still 
   and merges the branch with the project's own workflow when it is done. A question the
   procedure asks at the end of a run (the site's settle question) is asked after the
   report, never under `auto`.
+
+**Under `--spec` and `--verify`** („Spec and verify modes") nothing was built in the
+run, so no branch is named and no end-of-run question of the procedure is asked: the
+report names the command the owner runs for it once the build is merged.
+
+- **`--spec`:** the one link first, labelled as the result, is the spec file's full
+  path. Then the before score, the direction picked (or taken on recommendation), the
+  recommended changes and every new line of copy as step 4 printed them, every finding
+  open, the „not judged" list, the questions left for the owner, any staleness, and the
+  command that checks the build once the project has made it:
+  `/design-harness:<the skill> <the scope> --verify <file>`.
+- **`--verify`:** the one link first is the dev server serving the verified build. Then
+  the score before (the spec's) → after as above, each acceptance criterion pass or miss
+  with the picture that shows it, what the blind readers found, every finding open, the
+  fix list (6 → „Under `--verify`"), and the „not judged" list.
 
 ## 8 — Learnings, when the owner is done
 
@@ -862,6 +970,8 @@ ends on „Verdict only":
 - **No code and no repo edits before step 5.** Until then, the only artifacts are
   captures, the critique snapshot and the direction mocks — all in the scratchpad or
   in Impeccable's untracked run-state folder — and the exceptions the procedure names.
+  A `--spec` run's one edit is its spec file and the folder beside it (5 → „Under
+  `--spec`"); a `--verify` run makes none.
 - **Every picture or page handed to the user is a link, one click from open** — a
   markdown link whose target is the full absolute path written in one piece, or a
   served page's full URL. A directory is not a link to its files.

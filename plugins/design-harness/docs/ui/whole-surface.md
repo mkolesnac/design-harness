@@ -1,0 +1,83 @@
+# The product-UI procedure — the whole surface
+
+Read by a product-UI run whose argument names the surface alone (`<surface>`) or a
+second shell of it (`<surface>@<start route>`, which reads `docs/ui/shell.md` after this
+file), after `docs/engine/steps.md` and `docs/ui/core.md`. It holds what a run on the
+whole surface changes in a run on one screen: the sample and its captures, the judgement
+of the sample as one picture, the directions on three screens, the two verdict tiers and
+the screen queue. It replaces the passages it names; the rest of both files applies.
+
+## The whole surface (`<surface>` alone)
+
+Not a crawl. Running the screen procedure on every route would yield dozens of shallow
+verdicts, and on a monotonous product each would prescribe „add colour" in its own
+vocabulary — livelier and less consistent. A whole-surface run sets the vocabulary once;
+the screen runs it queues then spend within it. The judging context is the surface's
+`PRODUCT.md`, with its `DESIGN.md` — named by Impeccable's context and read by path — as
+the incumbent design.
+
+## 2 — Capture
+
+- **A sample instead of a screen** — one screen of each kind the surface has: the home
+  screen (where a signed-in user lands), one list of records, one record's detail (a
+  page, a drawer or a viewer), one step of a flow, one modal, and the screen where the
+  account's people or settings are managed — plus the navigation (a sidebar, a top bar,
+  a switcher) as it appears on any of them. „Design-run instructions" may name the
+  sample's screens under step 2; else the run picks them from the surface's router and
+  navigation and prints which it chose (in the fixture's app: the invoice list, a
+  client's page, the new-invoice flow's first step, the rate modal, the settings). Each
+  is captured at the judging viewport in one state: its zero state where that is not
+  trivial (`docs/ui/core.md` → 2 → „Prefer the zero state"), else its everyday state —
+  not both.
+- **Steps 2b–2d are skipped** — no screen's content is being judged. So are the
+  screen-level Intent methods: each sampled screen is captured in the one state named here,
+  not checked against fortify's state catalogue, and the flow's step is captured as a
+  state, not walked, and gets no cognitive walkthrough — all of these belong to the
+  screen runs in the queue.
+
+## 3 — Diagnose
+
+- **Assessment A judges the sample as one picture**, besides the critique's own
+  deliverables, and answers:
+  - with the logo covered, would the surface's user (`PRODUCT.md` → Users) recognise a
+    screen of this product?
+  - a colour-moment count per sampled screen, as a small table — icon tiles, tinted
+    panels, coloured fields, illustrations, area colours, badges; the primary button
+    does not count, and a moment repeated on every row counts once;
+  - which of the commitments `PRODUCT.md` → Brand Commitments names the surface
+    expresses today, and which it does not;
+  - which single surface-wide change — a token, a surface rule, a colour system, the
+    shape a verdict or a status takes everywhere — gives the most lift per screen;
+  - the way around the surface, by `skills/organize/SKILL.md` → "3. Labeling systems"
+    and "5. Wayfinding design": does each navigation entry and tab name what the user
+    finds under it, do the sample's screen titles, breadcrumbs and labels name one thing
+    one way, and does every sampled screen say where the user is. A finding here joins
+    the surface-wide tier when it changes a rule every screen follows (the navigation's
+    grouping, how a screen names itself), the screen queue otherwise.
+- **Assessment B** runs the detector over the surface's shared components (the folder
+  its screens take their common parts from) and the sampled screens' components, and
+  puts the browser overlay on three to five of the sampled screens.
+- **A rework's directions are rendered on three sampled screens, not one** — the home
+  screen, the list and one record's detail (a drawer where the surface has them), each
+  at the judging viewport — because a surface-wide change that reads well on the home
+  screen can still flatten a list or crowd a drawer. The directions differ in the
+  product's organisation as well as its look — the navigation model, how the screen
+  divides into work areas, which data leads, the density — plus type, palette and one
+  signature move (Impeccable's Operate mode, `docs/ui/core.md` → 3 → „Rework"). What
+  stays is the controls' kind: every control is a standard one this audience already
+  knows (as `DESIGN.md` states the surface's controls), and no direction dresses a
+  screen up as some other object.
+
+## 4 — The recommendation
+
+- **Verdict, two tiers.** A **surface-wide tier** of token and global-rule proposals,
+  each stating the measurements it must redo (a proposed colour states its measured
+  ratios, `design-harness contrast`, never „looks better"), the token source and
+  `DESIGN.md` changing together, and its blast radius; built through step 5
+  (`docs/ui/core.md` → 5 → „A surface-wide change") and verified on the sample. A
+  screen run never builds such a change: it reports it as a proposal for this run
+  (`docs/ui/core.md` → 4). Then a **screen queue**: the screens that still need their
+  own run once the surface-wide change lands, ranked, each with one line on why —
+  handed to the user as `/design-harness:ui-improve <surface>/<route>` commands, never
+  fixed inside this run. „Good as it is" remains available, with the count table
+  stated.

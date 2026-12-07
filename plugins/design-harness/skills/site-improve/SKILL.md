@@ -1,7 +1,7 @@
 ---
 name: site-improve
 description: "Use to diagnose and improve a product's marketing site (a design-harness surface of kind site) and carry it to a verified, built result: a page rework in the settled look, fixes, a section, a picture, a page's copy and argument, carrying the current candidate look to another page, or a whole-site run with its structure pass. Routes a run on an exploring look that asks for new design directions to /design-harness:site-look."
-argument-hint: "[<surface>[/<page>]] [note…] [auto]"
+argument-hint: "[<surface>[/<page>]] [note…] [--spec <file> | --verify <spec file>] [auto]"
 ---
 
 # /design-harness:site-improve
@@ -26,9 +26,10 @@ by a path into the plugin.
 **Use it for:** any question about how a page of the site looks or reads, a rework, a
 new page, a new picture. **Not for:** a sweep of many pages for conformance to a rule,
 which is not a design run; a token fix or a line of copy the user dictated, which is
-made directly; a surface of another kind (`ui`), which the product-UI procedure runs on
-`docs/engine/steps.md` — an argument naming such a surface is answered with one line
-saying so, and the run ends. Those surfaces never read this procedure.
+made directly; a surface of another kind (`ui`), which is `/design-harness:ui-improve`'s
+— an argument naming such a surface is answered with one line pointing to
+`/design-harness:ui-improve <the same arguments>`, and the run ends. Those surfaces never
+read this procedure.
 
 **The steps are `docs/engine/steps.md`'s**, the procedure every design run follows.
 This skill routes the run: it reads three inputs (below, „Two modes"), sets the run's
@@ -51,7 +52,7 @@ from them.
 
 ## Arguments
 
-`[<surface>[/<page>]] [note…] [auto]`
+`[<surface>[/<page>]] [note…] [--spec <file> | --verify <spec file>] [auto]`
 
 - **No argument** (or `auto` alone) — the homepage of the settings' one surface of kind
   `site` (`<surface>/<defaults.indexPage>`), the run saying so in one line; where the
@@ -79,9 +80,18 @@ from them.
   that judges the look („dull", „loud", „busy") or names no part of any page runs on the
   homepage (`defaults.indexPage`), where a round's directions are drawn, and the run
   says so.
+- **`--spec <file>`** — design the change and write its spec to `<file>` for the
+  project's own planning to build, building nothing; **`--verify <spec file>`** — check
+  a build someone else made from such a spec, reporting fixes, not making them (below,
+  „Spec and verify modes"; `docs/engine/steps.md` → „Spec and verify modes"). Each takes
+  the word after it as its file, wherever it stands, relative to the project root unless
+  absolute; the note is the words that are neither. Under `--verify` the scope is the
+  spec's: the argument may be the flag and its file alone, and a scope that differs from
+  the spec's ends the run with one line saying so. The two together end the run with one
+  line.
 - **`auto`**, as the last word — an unattended run (`docs/engine/steps.md` →
   „Unattended runs (`auto`)"; `docs/site/core.md` → „What the site adds to the shared
-  steps" → „Unattended runs (`auto`)").
+  steps" → „Unattended runs (`auto`)"), alone or with either flag.
 
 ## Step 0 — the settings and the three inputs
 
@@ -111,7 +121,9 @@ from them.
    owner's note.
 4. **Route** by „The routing table" (below), its guards first. A run handed to
    `/design-harness:site-look` is handed over here, before step 1 — nothing has been
-   captured and no worktree entered.
+   captured and no worktree entered. Under `--verify` the route is the spec's: the run
+   reads the spec file and the folder of pictures beside it here, and takes the route
+   its head names, whatever the three inputs say now (below, „Spec and verify modes").
 
 Then the run follows the files of „The files a run reads", from step 0 of
 `docs/engine/steps.md` on — a run handed over follows none of them here: the receiving
@@ -231,6 +243,33 @@ What each route adds to this section is in its route doc, under the same heading
   is the one statement of what a keep keeps after a structure pick. What a pick that stands does to the other sampled pages:
   `docs/site/whole-site.md` → 4 → „The page queue".
 
+## Spec and verify modes
+
+`--spec <file>` and `--verify <spec file>` run as `docs/engine/steps.md` → „Spec and
+verify modes" says, on the route the routing table gives (a run it would hand to
+`/design-harness:site-look` ends instead, above). What the site adds:
+
+- **`--spec`** asks every stop of `docs/site/core.md` → „Where a site run stops" that it
+  reaches before step 5 — the site's structure, the arguments, the compositions, the
+  first screens, the redrawn pictures, a fix a binding rule blocks — and a new set of
+  photographs at step 5, before the spec is written. The spec's head also names the
+  route, and its target picture is the picked first screens and the pictures picked at
+  the redrawn-pictures stop, each with its mock file, comp and any generated render
+  copied beside it (`docs/site/core.md` → 5 → „The spec"); a render is prepared by the
+  build, not by this run. The copy-fit pass (`docs/site/core.md` → 3 → „The copy-fit
+  pass") puts lines into the page and takes them out again, so a run that reaches it
+  enters a worktree for it. The records a site run commits before step 5 — the copy
+  examples, a sheet filed in the calibration gallery — and the gallery's records of a
+  built composition (`docs/site/page.md` → 7) go into the spec's „Records the build
+  writes" instead.
+- **`--verify`** runs the site's step 6 (`docs/site/core.md` → 6) as written against
+  the spec's picked screens and pictures — the lettering read again, the craft-bar
+  places beside those at the pick, the sections read whole — every miss joining the
+  fix list. It files nothing in the gallery.
+- **Neither asks the settle question** (`skills/site-settle/SKILL.md`): nothing was
+  built in the run. A spec for a page rework or a candidate names
+  `/design-harness:site-settle`, for the owner to run once the build is merged.
+
 ## The routing table
 
 Read at step 0. A whole-site run is routed by the homepage's line, „the site as a whole"
@@ -269,6 +308,10 @@ composition in so many words takes that row: it is never „about the page as a 
    step 0 and writes the line `look: exploring`, with the owner's words, in the run's
    tree at step 5 (`skills/site-look/SKILL.md` → „The owner's „new design language"").
    This skill writes nothing.
+
+Under `--spec` or `--verify` no run is handed over: where guard 2 or 3 would hand it to
+`/design-harness:site-look`, the run says in one line that exploring the look builds its
+candidate in the run and has no spec mode, and ends.
 
 ## The files a run reads
 
@@ -315,6 +358,9 @@ settle question, asked by the run itself at its end, as `skills/site-settle/SKIL
 „Who asks it, and when" says — never under `auto`, where it is a decision-stop item.
 Every other run — fixes, a picture, a section, a build on the current candidate, a page
 kept settled — asks nothing about settling.
+
+A `--spec` or `--verify` run asks no settle question (above, „Spec and verify modes"): it
+ends as `docs/engine/steps.md` → 7 → „Under `--spec` and `--verify`" says.
 
 Every run that built ends as `docs/engine/steps.md` → 7 says: its work committed on the
 worktree's branch (step 1 entered the worktree), the report naming that branch beside the

@@ -1,0 +1,394 @@
+# The product-UI procedure — the core
+
+Read by every run of `/design-harness:ui-improve` (a surface of kind `ui`: an app, an
+internal tool, any surface that is not a marketing site), after `docs/engine/steps.md` —
+the steps every design run takes — and the skill, whose `SKILL.md` reads the arguments
+at step 0, sets the scope and names the files the run reads, in order. This file holds
+what every product-UI run adds to those steps, under their numbers and section names. A
+whole-surface run also reads `docs/ui/whole-surface.md` after it, and a run on a second
+shell `docs/ui/shell.md` after that; they add to the steps under the same numbers and
+replace a sentence of this file or of the engine only where they say so. Where all of
+them are silent, the engine's step applies as written.
+
+Paths written `docs/…`, `skills/…` and `agents/…` are under the plugin root, which
+`design-harness help` prints on its last line. Settings, records and defaults are named
+by their path in the output of `design-harness config show` (`docs/settings.md`), `<s>`
+being the run's surface; step 0 resolves them once (`docs/engine/steps.md` → 0), and
+every `design-harness` tool that takes `--surface` is called with `--surface <s>`
+(`docs/engine/steps.md` → 2). „The user" is the surface's user as `PRODUCT.md` → Users
+names them (`surfaces.<s>.records.product`); „the judging viewport" is
+`surfaces.<s>.viewports.judging` and „the phone viewport" the phone-wide viewport of
+`surfaces.<s>.viewports.default`. The examples are the plugin fixture's invoicing app
+for freelance translators (`tests/fixtures/profile/`): its invoices, clients and rates,
+a new-invoice flow, its settings.
+
+**The project's own files.** A product keeps much of what a run must know in files of
+its own — its product principles, its component library's rules (the surface's
+**implementation skill**: which component when, the anatomy of a screen, writing in the
+interface), the guides of its feature areas, how its test accounts are made. The run
+reads such a file only where the surface's `PRODUCT.md` → „Design-run instructions" name
+it, at the step whose heading it stands under (`docs/engine/steps.md` → 0). Each passage
+below that says „as „Design-run instructions" say" states the default that holds where
+the section says nothing. A run never starts a command of the project's: what a
+project's own script prepares (an account, a fixture, a usage figure), the project
+prepares before the run, and „Design-run instructions" name the result.
+
+**A generated surface** is one built from what its users entered — a public page an
+account publishes from its own data, a document the product prints from a record. Its
+`PRODUCT.md` says so (Users, Product Purpose): it is judged for the people it is
+published to, its sections gate on the account's data, and its text is the account's,
+not the run's. The surface where that data is entered is its **source surface**.
+
+## Where a product-UI run stops
+
+Only at the engine's stops: a fix a binding rule blocks (`docs/engine/steps.md` → 3 → „A
+P1 or P2 finding whose recommended fix a binding rule blocks"), the direction when two
+or more were rendered (→ 4 → „Then exactly one of three things"), a correction after the
+build that judges the look without naming the fix, or a miss whose fix would change the
+picked look (→ 6, item 4), and the learnings (→ 8). A state the run may not reach — a
+press that would write what cannot be undone, a role no account holds — is named
+unjudged, never asked.
+
+## How Impeccable is driven here
+
+- **The design record** is the surface's `DESIGN.md` (`surfaces.<s>.records.design`),
+  the app's design rules. Beside it the implementation skill holds the product
+  behaviour `DESIGN.md` has no place for, and a change to product behaviour goes to it;
+  „Design-run instructions" name it, and the sections of it each step reads. With none
+  named, the run reads no skill and a change to product behaviour goes to `DESIGN.md`.
+  Two surfaces that share one design language share one `DESIGN.md` (a link in the
+  records folder, or `surfaces.<s>.recordPaths.design`).
+- **Context root:** `surfaces.<s>.root`.
+- **The project's own rules.** The product principles a project states (`PRODUCT.md` →
+  Product Principles, or a file „Design-run instructions" name) bind a design as
+  audience truths. A section of a project's file that describes how a current screen is
+  built is the current design: a proposal may challenge it by naming what it overrides.
+- **Builds are code-led** (`docs/engine/steps.md` → „How Impeccable is driven here" →
+  „The surface's procedure names its build path"): Impeccable builds working screens in
+  code, and the directions are HTML mocks (3 → „Rework").
+
+## Who does what
+
+The procedure's own rows of the agent table (`docs/engine/steps.md` → „Who does what"):
+
+| Agent | Step | Starts when | Returns |
+|---|---|---|---|
+| Copy reader | 3, 4 | beside Assessment A; again in step 4 on the run's new lines | per screen, what it tells the user and what they would do first, and every phrase it flags (3 → „The copy reader") |
+| Screen readers | 6 | the after captures are back | per state, what the screen is for, what the reader would do first, where its eye landed first, every element it could not place (6 → „A blind screen reader per state") |
+
+Both are blind readings with `design-harness blind-read` rather than agents: each reader
+sees only its pictures and the question the orchestrator writes, nothing of the run, the
+records or the code. The design review starts with the copy reader beside it. The
+directions lead's builders: 3 → „Rework".
+
+## 0 — Scope and the user's notes
+
+- **The scope is the skill's** („Arguments"): one screen by its route, the whole
+  surface (`docs/ui/whole-surface.md`), or a second shell (`docs/ui/shell.md`).
+- **An overlay is a valid scope** („the rate modal on /invoices"): then it is the
+  surface — its own one thing, zero state and copy — and its host page is a neighbour
+  (2b).
+- **No screen named, only a problem** („I can't find where to change a client's rate")
+  → find the screen from the surface's router, its navigation and its feature folders,
+  and say which you chose.
+- **The files „Design-run instructions" name under step 0** — a guide to the part of
+  the code the surface lives in, say — are read now, before anything is captured.
+- **A folder of captures the note names** — a walk of a flow made outside the run, say
+  — is read as pasted screenshots are (`docs/engine/steps.md` → 0 → „Pasted
+  screenshots": this session describes what it shows, in the note it belongs to) and
+  handed to the agents by path. Unlike pasted screenshots, it replaces the run's walk of
+  the flow it covers rather than adding to it: that flow's before captures are the
+  folder's, and after the build the walker walks it (6 → „A walked sequence is walked
+  again").
+
+## 2 — Capture
+
+- **Where and as whom.** This tree's dev server, signed in with the surface's saved
+  sign-in (`docs/engine/steps.md` → 2 → „Signing in"), as the account „Design-run
+  instructions" name, else the one the owner gives when the sign-in is saved. A screen
+  that differs by role is captured as each role it serves (the role the scope serves
+  alone where it does not differ): signed in as one, captured, then signed in again as
+  the next — `design-harness login <s>` replaces the tree's saved state, so the run
+  signs in last as the account it started with, before any later capture. A screen that renders differently by
+  viewer (a record seen by its owner and by someone it is shared with) is captured as
+  each viewer, or named unjudged at step 4 only when no account reaches it.
+- **The viewports.** A judging or phone viewport „Design-run instructions" name
+  replaces `surfaces.<s>.viewports.judging` or the phone viewport of
+  `surfaces.<s>.viewports.default` for the whole run: every capture tool — `app-shots`,
+  `mock-shots`, `site-walks`, `measure`, `detect-overlay` — is passed it with
+  `--viewports`, and „the judging viewport" below means it.
+- **Prefer the zero state** — what a new account sees, and what an account's data
+  hides. The zero state is captured on the empty account „Design-run instructions" name
+  for it, else on one the owner names when the sign-in is saved; with neither, it is
+  named not captured, with why.
+- **Reaching a state.** The run changes nothing outside the surface: a state gated on
+  data is reached through the surface itself, as a user would reach it, or is one the
+  project prepared before the run and „Design-run instructions" name (the account that
+  holds it, and what the run should expect to see). Every change the run makes to reach
+  a state is noted, set back afterwards through the surface, and the setting-back
+  checked on a capture. A
+  state that needs records the account lacks (a list long enough to fold its tail, an
+  entry that repeats) is built through the surface on the empty account. A press that
+  may write (a row's own button, a submit) is made on the empty account; where the state
+  needs the run's account's data, the code is read first for whether the press asks
+  before writing and how it is undone. **A surface whose records other people work on**
+  (an internal tool over live data, a workspace shared with a team) is never edited to
+  reach a state: such a state is one the project prepared, as „Design-run instructions"
+  name it, else it is named unjudged. A press that writes for several accounts at once, or that cannot be undone,
+  is not made: the screens behind it are named unjudged.
+- **A flow that saves as it goes** — each step's button saves its answer, so a flow
+  left half done keeps what was given — is written to by the walker, which presses its
+  way forward (`docs/engine/steps.md` → 2 → „A sequence"). It is walked on the empty
+  account; every value it changed is noted and set back through the surface afterwards.
+  Where no account may be changed, it is named not walked. A finished flow's edit view —
+  the flow reopened to change its answers — is captured where the diagnosis needs it,
+  reached with the walker or with `app-shots` steps, never clicked through by hand.
+- **A flow the walker cannot get through is a finding,** not only a part named not
+  walked: where it stops on a step a user would go on from (a primary button that
+  changes nothing), or a step's screen does not show what the flow's own code says it
+  asks, a user meets the same wall. The steps behind it are captured with `app-shots`
+  where no step sends, and named so in step 4.
+- **A generated surface is captured on two accounts' data** — a thin one, with only
+  what a new account enters, and a full one — because every section gates on that data,
+  and a page judged only on rich data is judged for the few accounts that have it. How
+  the thin account's surface is published is „Design-run instructions"'s; without it,
+  the thin case is named not captured.
+- **A problem about finding where a thing goes is captured at every door.** Type the
+  user's own words for the thing (the words of the note) into every search they could
+  start from — the surface's global search and each neighbouring screen's add or pick
+  search — and capture what each offers, a miss included.
+
+## 2b — Inventory the neighbours
+
+The inventory agent's prompt carries this step with the engine's 2c and 2d
+(`docs/engine/steps.md` → „2b — Inventory"); it returns the tables below and three lists
+for the orchestrator: the overlapping neighbours, every overlay and tab the screen can
+open, and the siblings.
+
+- **Where else does this screen's data appear or get edited?** Answered in writing
+  before diagnosis: the data the screen reads — its queries, its stores, the keys it
+  fetches by — is traced to their other readers in the code, and the surface's router
+  and navigation are read for screens whose names overlap. Every neighbour that overlaps
+  is captured: one record, one place, across screens.
+- **Then at field grain:** a table of every editable field the screen offers · the
+  consumers of what it stores (the column, the answer's key) · where it is collected in
+  context. A field, upload or record whose consumers all live elsewhere is a finding:
+  collected there with write-back, it leaves this screen; not collected there, the
+  proposal moves it. A field with no consumer is a finding of the other kind. Add a row
+  for every read-only fact an import, a sync or an outside register can leave wrong,
+  with where a person corrects it — a displayed fact with no editor anywhere is a
+  finding. A consumer is not a licence: would the user fill this field on this visit,
+  with what they have in hand? A project's own rule on where settings are placed and
+  edited is read with this step where „Design-run instructions" name it.
+- **A generated surface skips 2b and the engine's 2c and 2d:** it edits nothing and
+  opens nothing of its own, so it has no fields, neighbours, overlays or siblings to
+  inventory; what its sections hold is the source surface's data, judged at 3 →
+  „Assessment A's reading".
+
+## 3 — Diagnose
+
+- **Assessment A's reading.** Besides the engine's prompt (`docs/engine/steps.md` → 3 →
+  „Assessment A — design review"), the sections of the implementation skill
+  „Design-run instructions" name under step 3 — its method, its rules for writing in the
+  interface — and nothing more of it; a surface that names none reads none. On a
+  generated surface the words are the account's: a section that reads thin with the
+  thin account's data is a finding about what the source surface asks the account for
+  and what it fills in from data the account already gave, never a reason to invent text
+  on the page. Its return also names a one thing for each in-scope overlay and each step
+  of a sequence, which the screen readers are compared against (6); and each structural
+  proposal names the duplicate it removes and what it costs: the users' spatial memory,
+  what they learned to find where it stood. The Intent methods the engine names — the
+  cognitive walkthrough of a sequence, the journey and wayfinding of a task that
+  crosses screens or a problem of finding something — apply as it says.
+- **The copy reader.** Beside Assessment A, one blind reading of the captures of the
+  surface's states (step 2's list, the overlays included), in the list's order:
+  `design-harness blind-read --surface <s> --question <scratchpad>/copy-reader.md
+  --out-dir <scratchpad>/copy-reader "screens=<every capture>"`, the captures copied
+  under neutral names first (`blind-read`'s usage says why). The orchestrator writes the
+  question file: first the reader paragraph — as „Design-run instructions" give it,
+  else written in the second person from `PRODUCT.md` → Users: the surface's user
+  meeting these screens for the first time, the least experienced of its users (where
+  the screens differ by role, the role the scope serves), who knows their own work but
+  neither the product nor its vocabulary, naming no product — then a line naming the
+  language of the screens (`surfaces.<s>.language`), then the question: per screen, in
+  one sentence, what the screen tells them and what they would do first; every phrase
+  they had to read twice or cannot explain; every term they take for jargon; answered in English, the screen's words quoted as written. Each flag is a
+  finding in the synthesis on the same footing as A's, whatever A found, and a flagged
+  string the run keeps gets one line in step 4 on why. It is a reading of its own
+  because A has read the records and the code, and a reviewer who knows what a label
+  means reads past the place this audience stumbles. A generated surface has no copy
+  reader: its words are the account's (4).
+- **Usage figures.** When the answer depends on how the users use the surface — how
+  many records they hold, in how many places, how often an act is done — the run uses
+  the figures the owner gave, in the note or in a record „Design-run instructions"
+  name, and prints them with the diagnosis; a recommendation made without them says so
+  and names the figure that would decide it. A figure names no customer and leaves the
+  project's internal and test accounts out. The directions' data sets use the figures
+  once known. When the act under review shares its stored kind with another screen's
+  writes (a count typed when a record is added and a recount; one kind of entry written
+  from two places), a figure is used only split by origin: a total of both justifies
+  whichever screen the run happens to be judging.
+- **Rework** — how a product UI renders the engine's rework (`docs/engine/steps.md` → 3
+  → „Decide what the change needs"):
+  - **One background agent, the directions lead,** runs new-work
+    (`skills/impeccable/reference/new-work.md`) through its sections 1, 3 and 4 — the
+    direction roll and „Commit the world" included — stopping before „Record the
+    decision", with the diagnosis as its input and the engine's overrides
+    (`docs/engine/steps.md` → „How Impeccable is driven here"). A working screen is an
+    Operate surface (`skills/impeccable/reference/mode-operate.md`), unless `PRODUCT.md`
+    says the surface is read or persuades: the directions may reorganise the screen but
+    keep standard controls.
+  - **The roll is not optional.** The lead runs `design-harness impeccable concept-seed`
+    with the scope and mode new-work names, from `surfaces.<s>.root`, follows what it
+    prints, and returns the seed reference with the directions; a set with no seed
+    reference was written by hand and is redone. It never starts `serve-question`: the
+    hand that page would show is rendered here, and the choice is step 4's question.
+    Each direction's colour strategy, faces and the calibration against the
+    generated-design defaults come from „Commit the world", read before the first mock is
+    written.
+  - **Two or three directions,** each a standalone page in the scratchpad with real copy
+    in the surface's language and real pictures (never grey bars or placeholder text),
+    and every list at the length the capture account produces — a step of per-row
+    choices drawn with as many rows as a real run leaves, never a tidy handful —
+    captured with `design-harness mock-shots --surface <s>` at the judging and the phone
+    viewport.
+  - **One builder per direction.** Once the roll is done and every direction's card
+    (composition, modules and what carries each, palette, faces, how the screen's data
+    is drawn) is written to one file in the scratchpad, the lead spawns one background
+    builder per direction — at once, since each writes only its own folder of the
+    scratchpad — each given the brief, every card (so it knows what its direction must
+    differ from) and its own direction's slot. A builder makes its mock pages and their
+    captures, the brief of each picture its direction carries (above, „A picture"), a
+    blind reading of its own screens with the screen readers' question (6 → „A blind
+    screen reader per state"), and its type table, and returns paths and results. It
+    makes no comp: a product UI is built code-led (`docs/engine/steps.md` → „How
+    Impeccable is driven here" → „The surface's procedure names its build path"), so the
+    mock pages are the direction. The lead then runs what compares the set — the
+    comparison sheet, the ranking. One agent building every direction carries
+    them all in one context and runs out of it long before the last.
+  - **One direction is always the current surface, evolved.** It keeps the frame,
+    palette, type and components, and improves the surface by local changes only —
+    more presence for a colour already in the palette, motion where it informs, a
+    richer picture, detail polish — each named on its card. It is the recommendation
+    when the notes find the surface sound but flat („dull", „needs polish", „OK but")
+    and Assessment A returned no page-level finding; with that finding, local changes
+    leave the one pattern in place, so the recommendation is one of the structurally
+    different directions. It is left out only when the user asks for a new layout in so
+    many words.
+  - **The other directions are structurally different,** including from the current
+    surface: at least one of them leaves its frame (container, regions, organising
+    structure), and a set whose other members all keep that frame and only rearrange
+    its body is redone before it is offered. How the current surface is composed is
+    never a constraint on a direction (`docs/engine/steps.md` → 3 → „Assessment A —
+    design review": the incumbent's records are its history); only audience truths,
+    honesty rules and the standing decisions the owner made as rules bind every
+    direction.
+  - **A picture.** Where `PRODUCT.md`'s pictures' rules or „Design-run instructions"
+    give the screen a picture (a completion, an introduction, an empty state), at least
+    one direction carries one, an approved picture of the nearest style in the image
+    styles (`surfaces.<s>.records.imageStyles`) standing in for it.
+  - **What a direction is set beside.** The current surface in the comparison sheet is
+    step 2's capture, passed to `mock-shots --compare` by its file path — never a fresh
+    screenshot of the screen. What a direction keeps of the current surface is drawn
+    from step 2's captures as it renders today, never copied from an earlier run's
+    mocks, which predate what was built and corrected after them. A direction that adds
+    a surface for records the screen already lists is set beside that list before it is
+    offered: a second drawing of the same groups or columns is a duplicate (one record,
+    one place), and the set always includes taking the entry in the existing list
+    itself.
+  - **The mechanics differ too.** Where the user's notes leave open how the surface
+    works (when work is saved, which action is the main one), the directions differ in
+    that as well as in the container: a mechanic the run prefers is never written into
+    the brief as a requirement of every direction. A direction with a gesture (drag,
+    drop, reorder) renders the moment after it completes — where the moved thing now is
+    and what opened — beside the moment during it; the owner judges the mechanic from
+    that picture.
+
+## 4 — Print the recommendation
+
+- **New lines are read before they are printed.** The copy reader reads the run's new
+  lines first, with the same question file: in a rework, the recommended direction's
+  mock captures; otherwise the before capture of each screen a line goes on, the
+  question listing its new lines beside the words they replace. A line it flags is
+  reworded once, then printed with the reason it stands. Then each new or changed
+  sentence — a lead, an empty state, a message; never a label, a button or a status
+  tag, on which the evaluator's advice is mostly wrong (a short interface label reads to
+  it as a sentence missing its verb) — goes through `design-harness evaluate-copy
+  --surface <s>`, which judges it by `PRODUCT.md` → Users and Voice; where the surface's
+  `PRODUCT.md` has no Voice section, it is judged as interface text: `--context "<the
+  screen, and who reads it>" --rules-file <the file „Design-run instructions" name for
+  writing in the interface, else surfaces.<s>.records.product>` with `--rules-section`
+  where they name a section. A FAIL is reworded, twice at most, or printed with the
+  reason it stands; an `edit` naming words is reworded once from those words, or printed
+  beside its line with the reason it stands. Where the `claude` CLI cannot run, the
+  sentences are printed unread and the print says so. In a rework, the reader and the
+  evaluator run on the recommended direction's lines; the lines of a direction the
+  owner picks instead go through them once after the answer, before the spec is written.
+- **Copy on a generated surface.** The run writes only the surface's own fixed words
+  (section headings, labels); an account's text is the account's, and the run's answer
+  to thin content is a proposal for the source surface — what it asks, what it fills in
+  from data already given — named in the report (7).
+- **A line that states a fact of the product's domain** — why a step exists, what it
+  changes, how often it comes round — is never written from memory: a background
+  agent reads the source „Design-run instructions" name for that area of the product (a
+  domain guide, a reference file), else the product facts
+  (`surfaces.<s>.records.facts`), and returns the fact with the passage it rests on. The
+  line says only that, in the user's everyday words, with the source's own framing of
+  whether it is required or recommended, and a citation only where the surface's rules
+  ask for one on screen. A fact the source does not hold stays out of the line and goes
+  to the report as a question.
+- **A surface-wide change found on a screen run** — a token, a rule every screen
+  follows — is printed as a proposal for a whole-surface run (`docs/ui/whole-surface.md`
+  → 4), never built in a screen run.
+- **Pictures stay still** unless `PRODUCT.md` lets the surface's pictures move
+  (`docs/engine/steps.md` → 4 → „What the run decides itself").
+
+## 5 — Build
+
+- **The implementer reads**, besides what the engine's prompt names
+  (`docs/engine/steps.md` → 5 → „Then route"), the surface's `DESIGN.md` and the
+  implementation skill and files „Design-run instructions" name under step 5, in full;
+  with none named, `DESIGN.md` is its skill.
+- **Its checks** are `surfaces.<s>.checks`, as the engine runs them.
+- **A surface-wide change** (a whole-surface run's) is the engine's three-part
+  deliverable: the token source — the file „Design-run instructions" name, else the one
+  the build finds the surface's tokens in (its theme module, its stylesheet's custom
+  properties) — the rule in `DESIGN.md` (or the implementation skill) that documents the
+  value, and the measurements redone with it (a colour's contrast with `design-harness
+  contrast`).
+
+## 6 — Verify
+
+- **A blind screen reader per state** — the everyday state, the zero state and each
+  in-scope overlay's first state; for a sequence, each step and the completion screen
+  where it was walked — beside step 6's assessments: `design-harness blind-read
+  --surface <s> --question <scratchpad>/screen-reader.md --out-dir
+  <scratchpad>/screen-readers "s01=<its after capture>" "s02=…"`, one label per state
+  under a neutral name (the key kept in the scratchpad), so each reader sees one
+  screenshot and none of the spec, the acceptance criteria, the code, the records or the
+  before captures. The question file opens with the copy reader's paragraph and its
+  language line, then asks what the screen is for, what the reader would do first,
+  where their eye landed first, and every element they cannot place. A state fails when
+  the reader cannot say what the screen is for; when what they would do first is not
+  that screen's one thing (step 3's return names one for the screen, each in-scope
+  overlay and each step of a sequence — the orchestrator compares, and the reader is not
+  told it); or when they leave an element unplaced that is not a row of the user's own
+  data or a standard control. A failing state is a miss whatever the acceptance criteria
+  say, fixed within the two rounds. The readers are blind because Assessment A judges
+  the build holding a spec that describes it, and a reviewer who knows what a screen is
+  meant to show fills in what a user cannot. A generated surface has no screen readers,
+  as it has no copy reader (3).
+- **A walked sequence is walked again** in step 6, item 1: the walker on the same pages,
+  into a new folder, both walks. They are the sequence's after captures and the check
+  that the build left every walk running: a part the before walk got through and the
+  after walk stops in (a label it pressed is gone, a step whose button now changes
+  nothing) is a miss the builder fixes first. Each fix round that touches the sequence
+  walks it again.
+
+## 7 — Report
+
+- **A generated surface's thin content** — the run to make on its source surface:
+  `/design-harness:ui-improve <source surface>/<route>` with a note naming what that
+  screen should ask for or fill in from data the account already gave.
+- **A surface-wide proposal** a screen run found (4): the whole-surface run that would
+  carry it, `/design-harness:ui-improve <surface>`.

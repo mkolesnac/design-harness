@@ -3,7 +3,8 @@
 ## Changing the procedure
 
 The procedure is the engine (`docs/engine/steps.md`), the site docs (`docs/site/*.md`),
-the site skills (`skills/site-*/SKILL.md`) and what `/design-harness:site-init` writes
+the site skills (`skills/site-*/SKILL.md`), the product-UI docs (`docs/ui/*.md`) and
+skill (`skills/ui-improve/SKILL.md`) and what `/design-harness:site-init` writes
 (`skills/site-init/templates/`, `skills/site-init/scaffold/`); a consuming project adds
 its records (`PRODUCT.md` with its „Design-run instructions", `IDENTITY.md`, `DESIGN.md`
 and the rest of the layout, `docs/settings.md` → „The records"), and `design-harness
@@ -72,6 +73,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   |---|---|
   | `docs/engine/steps.md` (every surface's runs take their steps from it; N4 is the product-UI surface's) | 1, 2, 3, 4 |
   | `skills/site-improve/SKILL.md`, `skills/site-look/SKILL.md`, `docs/site/core.md` | 1, 2, 3, 4 |
+  | `skills/ui-improve/SKILL.md`, `docs/ui/*.md` (N4 is the product-UI surface's run) | 3 |
   | `docs/site/records.md`, `docs/site/pictures.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` | 1, 2, 3, 4 |
   | the fixture project's settings file or its records (`tests/fixtures/profile/`) | 1, 2, 3, 4 |
   | `docs/site/page.md` (read by every run that renders directions or compositions, builds on the candidate, or runs the structure pass) | 1, 2, 4 |

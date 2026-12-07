@@ -38,7 +38,9 @@ reads them: no argument the homepage, `<surface>/<page>` one page, `<surface>` a
 whole-site run, with or without a note after it, the words after the surface that are
 not `auto` the user's note (on a run whose first word names no surface, a note that
 judges the look, with no page named, runs on the homepage), `auto` last an unattended
-run.
+run. `--spec` and `--verify` are not this skill's: exploring the look builds its
+candidate in the run (`skills/site-improve/SKILL.md` → „The routing table"), so a run
+given either says so in one line and ends.
 
 ## Step 0 — the settings and the three inputs
 
