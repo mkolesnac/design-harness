@@ -247,9 +247,12 @@ the skills `site-look`, `site-improve` and `site-settle`.
    `node_modules`, build output and `public`): every `package.json` whose dependencies
    name a web framework is a surface's root; the project root is one only when it is
    the only one or has a `dev` script of its own. Every folder holding `PRODUCT.md` or
-   `DESIGN.md` is a records folder: the surface it lies in takes it; one in no surface
-   belongs to the project's single surface where there is one, and is a surface of its
-   own otherwise.
+   `DESIGN.md` is a records folder: the surface it lies in takes it (the one holding
+   `PRODUCT.md` first, then the shallowest); one in no surface belongs to the project's
+   single surface where there is one, and is a surface of its own otherwise. A records
+   folder with a `PRODUCT.md` of its own inside a surface whose records are another
+   folder is a second product served without a framework package of its own (a worker,
+   a generated site), and a surface of its own.
 2. **Per surface** it detects each key as its entry above says, and keeps where each
    value came from.
 3. **A second run** keeps every value of the current file that still holds — the

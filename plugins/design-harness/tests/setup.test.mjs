@@ -157,6 +157,22 @@ describe('detection', () => {
     expect(surfaces[0].from.kind).toMatch(/visitor and a conversion path/);
   });
 
+  test('a second product with records of its own inside a surface\'s root, and no framework package, is a surface of its own', async () => {
+    const repo = write(makeRepo(), {
+      'package.json': { name: 'app', scripts: { dev: 'vite', test: 'vitest run' }, devDependencies: { vite: '^7' } },
+      'PRODUCT.md': '# Product\n\nThe signed-in app for translators: what they see is their invoices and their clients, and what it does is bill.\n',
+      'DESIGN.md': '# Design\n',
+      'index.html': '<!doctype html><html lang="en"><body></body></html>\n',
+      'workers/portal/PRODUCT.md': '# Product\n\nThe page each translator publishes for their clients: what they see is the rates and how to send a text, and what it does is answer them.\n',
+      'workers/portal/DESIGN.md': '# Design\n',
+      'src/components/DESIGN.md': '# Design notes of the components\n',
+    });
+    const { surfaces } = await detectSurfaces(repo);
+    expect(surfaces.map((s) => s.name)).toEqual(['app', 'portal']);
+    expect(surfaces[0].settings).toMatchObject({ root: '.', records: '.' });
+    expect(surfaces[1].settings).toMatchObject({ kind: 'ui', root: 'workers/portal', records: 'workers/portal', start: null, checks: [] });
+  });
+
   test('a sign-in route only in the code (a client router), and by a language preset\'s words', async () => {
     const repo = write(makeRepo(), {
       'app/package.json': { scripts: { dev: 'vite' }, devDependencies: { vite: '^7' } },

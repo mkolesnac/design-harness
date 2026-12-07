@@ -424,12 +424,24 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
   const records = {};
   for (const root of roots) {
     const inside = recordDirs.filter((d) => within(d, root) && !roots.some((other) => other !== root && within(other, root) && within(d, other)));
-    inside.sort((a, b) => Number(!isFile(join(projectRoot, b, 'PRODUCT.md'))) - Number(!isFile(join(projectRoot, a, 'PRODUCT.md'))) || a.split('/').length - b.split('/').length);
+    inside.sort((a, b) => Number(!isFile(join(projectRoot, a, 'PRODUCT.md'))) - Number(!isFile(join(projectRoot, b, 'PRODUCT.md'))) || a.split('/').length - b.split('/').length);
     if (inside.length) records[root] = inside[0];
   }
   for (const dir of recordDirs) {
     if (Object.values(records).includes(dir)) continue;
-    if (roots.some((r) => within(dir, r))) continue;
+    // Records inside a surface's root are that surface's — unless they hold a PRODUCT.md
+    // of their own while that surface's records are another folder: a second product the
+    // repository serves with no framework package of its own (a worker, a generated
+    // site), which is a surface of its own.
+    const owner = roots.filter((r) => within(dir, r)).sort((a, b) => b.split('/').length - a.split('/').length)[0];
+    if (owner !== undefined) {
+      const secondProduct = records[owner] && records[owner] !== dir && isFile(join(projectRoot, dir, 'PRODUCT.md'));
+      if (secondProduct && !roots.includes(dir)) {
+        roots.push(dir);
+        records[dir] = dir;
+      }
+      continue;
+    }
     // Records outside every surface belong to the project's one surface where it has
     // none of its own; otherwise they are a surface of their own.
     const lone = roots.length === 1 && !records[roots[0]] && within(roots[0], dir);
