@@ -340,12 +340,15 @@ what each holds in full is `docs/site/records.md`.
     reads, the source of the domain's facts, the token source. A value it states for a
     rule replaces the plugin's default for the run („The plugin's defaults"). Read by
     the engine at step 0 and held through the run, each rule applied at the step its
-    heading names. Written by the owner, and by step 8 when a run's lesson is a
-    project-specific procedural rule. **Absent:** nothing is added; where the procedure
+    heading names. Written by the owner, and by `/design-harness:design-lessons`
+    (`docs/engine/steps.md` → 8) when a lesson of the session is a project-specific
+    procedural rule the owner approves. **Absent:** nothing is added; where the procedure
     leaves a choice to the project's rules, its default applies.
 - **Written by:** site-init from the owner's interview (open slots as
-  `Open — needs the owner`); then the owner, and a run only where the owner asks for a
-  standing rule in so many words (`docs/site/records.md` → „Four places").
+  `Open — needs the owner`); then the owner, and `/design-harness:design-lessons`
+  only on the owner's „Write it" to a criterion or a procedural rule it proposes, in
+  the owner's words (`docs/engine/steps.md` → 8; `docs/site/records.md` → „Four
+  places").
 - **Read by:** every run of the surface (the user or visitor, the honesty rules, the
   craft bar, the instructions). On a `site` surface: the trust list, Assessment A and the
   writer (`docs/site/core.md` → 3), `design-harness evaluate-copy` („Users" and „Voice",
@@ -366,7 +369,8 @@ what each holds in full is `docs/site/records.md`.
   frontmatter colour `canvas` (else `background`, `surface`, `paper` or `ground`,
   `defaults.canvasTokens`) is the page's ground, `surfaces.<s>.canvasHex`.
 - **Written by:** the first build of a look, then every build that changes it
-  (`docs/site/records.md` → „`DESIGN.md`"); step 8 (a token).
+  (`docs/site/records.md` → „`DESIGN.md`"); `/design-harness:design-lessons`, a token
+  the owner approves (`docs/engine/steps.md` → 8).
 - **Read by:** the implementer and every fix within the look; Assessment A, as the
   incumbent design; the engine's `auto` rule check; `design-harness lightest-pixel` (the
   canvas). On a `ui` surface it is also the implementer's skill where „Design-run
@@ -457,17 +461,20 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
 
 - **Holds:** `README.md` (a line per picture on why it is there, grouped by verdict and,
   for a look's pictures, by the look) and one folder per verdict,
-  `defaults.calibration.verdictFolders`.
+  `defaults.calibration.verdictFolders`, and any folder `/design-harness:design-lessons`
+  names for a reaction none of them names (`docs/engine/steps.md` → 8).
 - **Written by:** site-init (the folders, the README, the craft bar's crops in
   `references/`); on a `site` surface, the run at the steps `docs/site/core.md` → „What
   the site adds to the shared steps" → 5 → „The owner's reactions" names, and
-  `/design-harness:site-settle` (`liked/` → `approved/`); on a `ui` surface, step 8 (an
-  owner's reaction to a direction, as pictures).
+  `/design-harness:site-settle` (`liked/` → `approved/`); on a `ui` surface,
+  `/design-harness:design-lessons` (an owner's reaction the owner approves filing, as
+  pictures and a `README.md` line; `docs/engine/steps.md` → 8).
 - **Read by:** the gallery reading (`docs/site/core.md` → 3 → „Judged against the
   calibration gallery, not counted"); the anchors of the craft-bar readings
   (`anchors/`, `design-harness blind-set`); the picture agent's `liked/` and
-  `approved/`; the settle (`liked/` → `approved/`). On a `ui` surface it is where step 8
-  files the owner's reactions to a direction, as pictures (`docs/engine/steps.md` → 8).
+  `approved/`; the settle (`liked/` → `approved/`). On a `ui` surface it is where
+  `/design-harness:design-lessons` files the owner's reactions, as pictures
+  (`docs/engine/steps.md` → 8).
 - **When absent:** a warning in `config check`; with every verdict folder empty or
   absent the gallery reading is skipped and said so; with no anchors the craft-bar
   readings place nothing. A verdict folder is made when its first picture is filed.
@@ -607,7 +614,7 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
 |---|---|
 | `hooks.isolation` | A run that edits enters a git worktree with `EnterWorktree` unless the session is already in one; reading-only runs do not. |
 | `hooks.landing`, `hooks.settle` | `site-settle` runs at the end of a run that built a candidate or reworked an exploring page: the question is asked there (never under `auto`, where it is a decision-stop item). |
-| `hooks.learnings` | Step 8 files the run's lessons itself: an owner's reaction → the gallery as pictures (on a `ui` surface; a site files them at `docs/site/core.md` → 5 → „The owner's reactions"); a judging criterion → `PRODUCT.md` only on the owner's words; a token → `DESIGN.md`; a project-specific procedural rule → `PRODUCT.md` → „Design-run instructions"; a gap in the method → named in the report as a proposed plugin change; a description of today's composition → nowhere. |
+| `hooks.learnings` | Step 8 files the run's lessons itself, through `/design-harness:design-lessons` — which the owner, or a project's own end-of-session command, also starts to file the lessons of a whole session: an owner's reaction → the gallery as pictures (on a `ui` surface; a site files them at `docs/site/core.md` → 5 → „The owner's reactions"); a judging criterion → `PRODUCT.md` only on the owner's words; a token → `DESIGN.md`; a project-specific procedural rule → `PRODUCT.md` → „Design-run instructions"; a gap in the method → named in the report as a proposed plugin change; a description of today's composition → nowhere. |
 | `hooks.plan` | A structural change is built inside the run: a phased spec in the run's scratch folder, one implementer per phase in order, the surface's `checks` after each. |
 | `hooks.landing` (merging) | A run that built commits its work on its worktree's branch and ends with the branch name and the preview link; it never merges. |
 | `hooks.factsRefresh`, `hooks.voiceRefresh` | A run only reads the facts and the voice digest and reports staleness (above, the records); `site-facts` and `site-voice` stay commands the owner starts. |

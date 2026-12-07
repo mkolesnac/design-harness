@@ -379,5 +379,10 @@ worktree's branch (step 1 entered the worktree), the report naming that branch b
 preview link — the dev server's URL, `surfaces.<s>.url`, serving the result — and the
 run never merges: the owner merges the branch with the project's own workflow. Under `auto` the report goes to the caller with the branch and its commits and no
 preview link (`docs/engine/steps.md` → „Unattended runs (`auto`)"). The
-learnings are step 8's (`docs/engine/steps.md` → 8), asked when the owner says the work
-is done, before the settle question.
+report's last lines are the lessons line and, where the run asks it, the settle line
+(`docs/engine/steps.md` → 7 → „The lessons line"). The learnings are step 8's
+(`docs/engine/steps.md` → 8): the run starts `/design-harness:design-lessons <s>`, which
+files the session's lessons, when the owner says the work is done, before the settle
+question where the run asks it — or, on a run that ends building nothing and asks
+nothing at its end, at once, before it ends and before any offer to remove its
+worktree.

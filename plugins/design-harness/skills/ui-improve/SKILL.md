@@ -11,8 +11,9 @@ is confusing", „the invoice list is heavy", or just a route — and carry it t
 result: diagnose, propose, build (phase by phase where the change is structural), verify
 and report. The user never invokes an Impeccable sub-command and is asked only at the
 engine's stops: whether to allow a fix a binding rule blocks, which design direction to
-take when the run renders more than one, and the learnings once the work is done
-(`docs/ui/core.md` → „Where a product-UI run stops"). Everything else is decided by the
+take when the run renders more than one, and the learnings once the work is done,
+asked by `/design-harness:design-lessons` (`docs/ui/core.md` → „Where a product-UI run
+stops"). Everything else is decided by the
 run's own recommendation, printed as it goes, and changed afterwards if the user
 disagrees (`docs/engine/steps.md` → 4 → „What the run decides itself").
 
@@ -149,6 +150,9 @@ worktree's branch (step 1 entered the worktree), the report naming that branch b
 preview link — the dev server's URL, `surfaces.<s>.url`, serving the result — and the
 run never merges: the owner merges the branch with the project's own workflow. Under `auto` the report goes to the caller with the branch and its commits and no
 preview link (`docs/engine/steps.md` → „Unattended runs (`auto`)"). The
-learnings are step 8's, proposed when the owner says the work is done. A `--spec` run
-ends on the spec's path and the command that verifies its build; a `--verify` run on its
-fix list (`docs/engine/steps.md` → 7 → „Under `--spec` and `--verify`").
+report's last line is the lessons line (`docs/engine/steps.md` → 7 → „The lessons
+line"). The learnings are step 8's: when the owner says the work is done, the run starts
+`/design-harness:design-lessons <s>`, which files the session's lessons
+(`docs/engine/steps.md` → 8). A `--spec` run's report leads with the spec's path and
+names the command that verifies its build; a `--verify` run's carries its fix list
+(`docs/engine/steps.md` → 7 → „Under `--spec` and `--verify`").

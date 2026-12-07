@@ -91,10 +91,12 @@ file wherever it stands in the arguments; the two never run together.
   a state or to capture a line in place (the procedure names such steps); then it enters
   one as a run that edits does, and what it leaves is the spec, not the tree's changes.
   A run that ends at step 4 on „good as it is", or on the owner's „Verdict only", writes
-  no spec and says so. Step 7 reports (7 → „Under `--spec` and `--verify`"). Step 8
-  proposes its learnings at the end of the run, as for a run that ends on „Verdict
-  only", and what the owner approves is written into the spec's „Records the build
-  writes", not into the tree.
+  no spec and says so. Step 7 reports (7 → „Under `--spec` and `--verify`"). Where the
+  run wrote a spec, step 8 starts `/design-harness:design-lessons <s>` after the report,
+  whatever the owner chose — the owner says no „done" to a spec —, and what the owner
+  approves is written into the spec's „Records the build writes", not into the tree; a
+  run that wrote none names its lessons in one line, as a run the user abandons does
+  (8).
 - **`--verify <spec file>`** runs step 0 — its scope is the spec's, read first from the
   spec's head; the scope a skill compares with the spec's is `<surface>[/<route>|@<start
   route>]` (a site's `<surface>[/<page>]`) alone, the overlay, the note and the rest
@@ -339,7 +341,7 @@ The procedure reads the argument and sets the scope. Then:
   every change made to reach a state and its revert, the build and the user's review
   then happen in one tree, on its own branch (on the account this session alone uses,
   where the surface signs in). If the run ends on „Verdict only", offer to remove the
-  tree (`ExitWorktree`). A reading-only run — one that by its arguments builds nothing,
+  tree (`ExitWorktree`), once step 8's skill has reported (8). A reading-only run — one that by its arguments builds nothing,
   as a `--spec` or a `--verify` run („Spec and verify modes") — enters none, save where
   that section says a `--spec` run does.
 - **The surface's dev server.** The run first asks for its URL: the resolved
@@ -478,7 +480,7 @@ procedure asks whose sign-in it is (a site's pictures of the product:
   takes no capture and goes on (`docs/site/app-pictures.md` → „Which account") —
   nothing behind the sign-in is captured or judged and nothing is built; the run stops
   the server it started, leaves no worktree it entered (`ExitWorktree`, removing it),
-  and ends with a decision-stop item naming the variables the
+  and reports a decision-stop item naming the variables the
   instructions name for every account the run's state list signs in as — else, where
   the caller sits in a worktree, `design-harness login <s>` run in that worktree before
   the run is started again from it (a sign-in is saved per tree); where it sits in none,
@@ -741,7 +743,9 @@ is".
 
 - **Nothing is worth changing** → say so: **"good as it is" is a first-class
   verdict** — never manufacture findings, never overcorrect a surface that works.
-  Offer in one line to remove the worktree (where the run entered one), and stop.
+  End the report on the lessons line (7 → „The lessons line") and stop; where the run
+  entered a worktree, it offers in one line to remove it once step 8's skill has
+  reported, where step 8 starts it, and not where that skill committed a lesson (8).
 - **No rework was rendered, or it rendered one direction** → no question; go straight
   to step 5 with the recommendation (a single rendered direction is the recommendation,
   printed with its mock).
@@ -835,8 +839,8 @@ without seeing any screenshot:
   unpicked direction is not a rejection. It is never written into `PRODUCT.md`,
   `DESIGN.md`, a README, a component's header comment, a project's `CLAUDE.md`, its
   „Design-run instructions" or a skill as a standing rule („never X", „owner rejected Y",
-  „forbidden"). A standing rule is added only when the owner explicitly asks for one,
-  in their words, credited to them. A deviation that restyles a control other pages
+  „forbidden"). A standing rule is added only when the owner explicitly asks for one —
+  or answers „Write it" to one step 8 proposes —, in their words, credited to them. A deviation that restyles a control other pages
   also draw is never page-local (one look per control): the spec makes it surface-wide,
   with its blast radius in step 4, or drops it.
 - **What is removed**, and what stays with the answer to "what does this carry that no
@@ -1052,17 +1056,26 @@ for steps 2–5, and the build is someone else's:
   worktree's branch; the report ends with the branch's name and the preview link above
   — with, where the run started the server the link points at, its port, how to stop
   it, the time it stops by itself and the command that starts it again (1 → „The
-  surface's dev server") — followed only by the one line the procedure
-  names for a question it asks at the end of the run, where it asks one (the site's
-  settle line, `skills/site-settle/SKILL.md` → „Who asks it, and when"). A run that
-  built nothing but committed something alone on its branch (a record a step wrote, a
-  record's line) ends its report with the branch's name and those commits, for the
-  owner to merge. Under `auto` the report to the caller names the branch and its
+  surface's dev server") — followed only by the lessons line (below) and the one line
+  the procedure names for a question it asks at the end of the run, where it asks one
+  (the site's settle line, `skills/site-settle/SKILL.md` → „Who asks it, and when"). A
+  run that built nothing but committed something alone on its branch (a record a step
+  wrote, a record's line) ends its report with the branch's name and those commits, for
+  the owner to merge, and the lessons line. Under `auto` the report to the caller names the branch and its
   commits and carries no preview link („Unattended runs (`auto`)"). The run never
   merges: the user looks at the running result, asks for changes here, and merges the
   branch with the project's own workflow when it is done. A question the procedure asks
   at the end of a run (the site's settle question) is asked after the report, never
   under `auto`.
+- **The lessons line.** Every report — a run's that built nothing, and under `auto`,
+  `--spec` and `--verify` too — ends with this line, after everything above (under
+  `auto`, after the decision-stop items) and before only the line the procedure names
+  for a question it asks at the end of the run: „If
+  you go on changing this design in this session, run `/design-harness:design-lessons`
+  before you finish." (8). A run that ends at step 0 with one line (a handover, a
+  surface of the other kind, a note already met, a scope that is not the spec's) prints
+  no lessons line; a run that stops later (at step 1, its server never answering)
+  ends what it says with it.
 
 **Under `--spec` and `--verify`** („Spec and verify modes") nothing was built in the
 run, so no branch is named and no end-of-run question of the procedure is asked: the
@@ -1084,20 +1097,51 @@ report names the command the owner runs for it once the build is merged.
 ## 8 — Learnings, when the owner is done
 
 The run files its lessons itself, never at the end of a build or a fix round — the
-user tweaks the design after it is built. It proposes them when the owner says the
-work is done, when the run ends on „Verdict only" after the user rejected or corrected
-a finding or a direction, and in one line when the user abandons the work. Each
-learning is proposed with its destination, and only what the owner approves is
-written, committed on the run's branch. They are asked with `AskUserQuestion`, one
-question per learning, four to a call: „Write it" (its destination in the description)
-and „Leave it", the run's recommendation first and marked „(Recommended)" — before the
-question the procedure asks at the end of a run, where it asks one, or before the run
-ends on „Verdict only":
+user tweaks the design after it is built. The run starts
+`/design-harness:design-lessons <s>` (the Skill tool, the run's surface as its
+argument):
+
+- when the owner says the work is done, before the question the procedure asks at the
+  end of a run, where it asks one — a run that ends building nothing but still asks
+  that question (the site's settle question after „Keep today's page") included;
+- when the run ends building nothing and asks no question at its end — on „Verdict
+  only", as a run on „Verdict only" ends, or on „good as it is" through the owner's
+  keep at a stop the procedure names — after the user rejected, kept or corrected a
+  finding, a direction or what the procedure renders in its place: at once, before the
+  run ends.
+
+When the user abandons the work, the run names its lessons in one line instead. A
+removal of the worktree a run offers when it ends building nothing (1 → „Isolation";
+4 → „Nothing is worth changing") is offered only once the skill has reported, and none
+where it committed a lesson on the run's branch. The skill walks the
+session — the run, and every change the owner asked for after it — routes each lesson
+as below, asks for each, and writes only what the owner approves, committed on the
+run's branch (under `--spec`, into the spec's „Records the build writes"). The owner,
+or a project's own end-of-session command, starts the same skill when the session goes
+on past the run (7 → „The lessons line").
+
+**How a learning is asked:** with `AskUserQuestion`, one question per learning, four to
+a call: „Write it" (its destination in the description) and „Leave it", the
+recommendation first and marked „(Recommended)". „Write it" is the recommendation for
+every learning proposed; „Leave it" only where a later word of the owner's in the
+session takes the lesson back, the question's text saying so. A criterion or a
+procedural rule is proposed only from what the owner said in the session, and the
+owner's „Write it" to it is the owner asking for that standing rule in so many words
+(5 → „The owner's reactions stay in the run"): it is written in the owner's words from
+the session, credited to them and dated.
+
+**Where each learning goes** — the one statement of the routing, which
+`/design-harness:design-lessons` applies:
 
 - an owner's reaction to a picture or a composition (a direction rejected or picked, a
   change asked for) → the surface's calibration gallery (`surfaces.<s>.records.calibration`),
   as pictures under the verdict folder that names the reaction (a direction picked →
-  `liked/`; one rejected for a reason → the folder naming it), never a sentence in a
+  `liked/`; one rejected for a reason, or a change asked for → the folder naming it: one
+  of `defaults.calibration.verdictFolders` where one names it, else a folder named for
+  the reaction in the owner's words — `too-<word>` in lower case where the owner judged
+  a quality („heavy", „long"), else two or three of the owner's words for the fault, in
+  lower case joined by hyphens (`hides-minimum-fee`) — made when its first picture is
+  filed), never a sentence in a
   record: the reaction stays in the run's spec and binds that run only (step 5 → „The
   owner's reactions stay in the run"). Where the procedure files the owner's reactions
   at steps of its own, those govern and this step proposes no picture: on a marketing
@@ -1106,7 +1150,8 @@ ends on „Verdict only":
   none (a product UI), this step proposes them;
 - a criterion a judgement should apply → the surface's `PRODUCT.md`, only in the
   owner's words, credited to them;
-- a token (a value of the look) → the surface's `DESIGN.md`;
+- a token (a value of the look) → the surface's `DESIGN.md`; a change the owner asked
+  for that names its value (a colour, a size) is this item's, not a reaction's;
 - a procedural rule that holds for this project only (how its runs must go, a file of
   its own a run must read) → the surface's `PRODUCT.md` → „Design-run instructions",
   under the heading of the step it binds — a rule binding several steps as a bullet

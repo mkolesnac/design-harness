@@ -55,7 +55,8 @@ stops, each with the doc whose „Where a site run stops" holds it:
 - **The redrawn pictures** — this file.
 - **A new set of photographs** — this file.
 - **After the build** — this file.
-- **The learnings** — `docs/engine/steps.md` → 8.
+- **The learnings** — `docs/engine/steps.md` → 8, asked by
+  `/design-harness:design-lessons`, which the run starts there.
 - **At the end of the run, settle or keep exploring** — `skills/site-settle/SKILL.md`,
   whose question the run asks itself at its end.
 
@@ -128,13 +129,15 @@ two combined, a change named, all rejected for a new round.
   at first screens, that stop is asked first and this one after it. A kept picture
   builds nothing; where nothing is then left to build, the run builds and verifies
   nothing and ends as a run on „Verdict only" does: its report prints the before score
-  alone with each kept picture, its readers' marks and the queue, it offers to remove
-  the worktree (none where it committed something alone on its branch, „What the site
+  alone with each kept picture, its readers' marks and the queue, it proposes its
+  learnings where the shared step 8 says, and then offers to remove the worktree, once
+  `/design-harness:design-lessons` has reported (none where that skill committed a
+  lesson, none where it committed something alone on its branch, „What the site
   adds to the shared steps" → „Constraints" — its report then ends with the branch's name
-  and that commit, for the owner to merge, `docs/engine/steps.md` → 7 — and none on a
+  and that commit, for the owner to merge, then the lessons line, `docs/engine/steps.md`
+  → 7 → „The branch and the preview link" and „The lessons line" — and none on a
   page rework of a page whose line reads exploring, whose report ends as 4 → „Good as
-  it is" says, on the settle line), and it proposes its learnings where the shared step
-  8 says.
+  it is" says, on the settle line).
   Under `auto` nothing is asked: the recommended option is taken — keeping today's
   picture builds nothing for it — and the print says it was taken on recommendation.
 - **A new set of photographs**, when the run brings one (step 5): the new set, and
@@ -144,7 +147,10 @@ two combined, a change named, all rejected for a new round.
   picture's ground, picture or staging (the shared step 6, item 4): its two or three
   variants as the options.
 - **The learnings**, where the run proposes any, as `docs/engine/steps.md` → 8 asks
-  them: when the owner says the work is done, before the settle question.
+  them, through `/design-harness:design-lessons`, at the time that step names: when the
+  owner says the work is done, before the settle question where the run asks one; or,
+  on a run that ends building nothing and asks nothing at its end, at once, before the
+  worktree's removal is offered („The redrawn pictures", above).
 
 ## What the site adds to the shared steps
 
@@ -296,10 +302,11 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   today's layout (3 → „The copy-fit pass" names them) (the skill's „Two modes").
   What a run that reaches it left in its tree — a sheet filed in the gallery, the copy
   examples — is committed alone on the run's branch, its report ending with the branch's
-  name and that commit (`docs/engine/steps.md` → 7 → „The branch and the preview
-  link"), and no worktree removal is then offered (below, „Constraints"). A page rework
-  that reaches it on a page whose line reads exploring offers none either: its report
-  ends, after the branch, on the line `skills/site-settle/SKILL.md` → „Who asks it, and
+  name and that commit, then the lessons line (`docs/engine/steps.md` → 7 → „The branch
+  and the preview link", „The lessons line"), and no worktree removal is then offered
+  (below, „Constraints"). A page rework that reaches it on a page whose line reads
+  exploring offers none either: its report ends, after the branch and the lessons line,
+  on the line `skills/site-settle/SKILL.md` → „Who asks it, and
   when" names, and the settle question follows when the owner says the work is done.
 - **No rework rendered.** A whole-site run whose structure pass ran has stopped for its
   structure in step 3 already, unless it runs under `auto`; a site run still stops,
@@ -1741,8 +1748,8 @@ from the layout component the page imports). A whole-site run's inventory:
 - **The branch and the preview link.** The report ends with the run's branch, every
   commit on it, and the dev server's URL serving it — with, where the run started that
   server, what `docs/engine/steps.md` → 7 → „The branch and the preview link" adds to
-  it — followed only by the settle line
-  where the run asks the settle question (`skills/site-settle/SKILL.md` → „Who asks it,
+  it — followed only by the lessons line (`docs/engine/steps.md` → 7 → „The lessons
+  line") and the settle line where the run asks the settle question (`skills/site-settle/SKILL.md` → „Who asks it,
   and when"); nothing is merged (`docs/engine/steps.md` → 7).
 
 The settle question at the end of a run that built a candidate or reworked an exploring

@@ -26,7 +26,7 @@ docs path <name>` or `docs list` where a run reads a doc through them.
 The prompt that starts you names:
 
 - **The set** — `1` to `5` (`tests/dry-runs/scenarios.md` → „The five sets"), or a list
-  of run IDs (S1 … S20, X1 … X4, N1, N2, N3', N4, U1 … U6).
+  of run IDs (S1 … S20, X1 … X4, N1, N2, N3', N4, U1 … U6, L1 … L3).
 - **The plugin root** — the folder holding `agents/`, `docs/`, `skills/` and `tests/`.
   Where the prompt names none, it is the folder that holds the `agents/` folder this file
   is in. Every path below is relative to it; read each by its absolute path.

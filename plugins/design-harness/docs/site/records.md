@@ -59,7 +59,9 @@ records the owner's reactions in its own spec, where they bind that run only, an
 pictures in the calibration gallery (`surfaces.<s>.records.calibration`,
 `docs/engine/steps.md` → 5 →
 „The owner's reactions stay in the run"). A new standing rule enters `PRODUCT.md` only
-when the owner explicitly asks for one, in the owner's words.
+when the owner explicitly asks for one — or answers „Write it" to one
+`/design-harness:design-lessons` proposes (`docs/engine/steps.md` → 8) —, in the
+owner's words.
 
 ## `PRODUCT.md`
 
@@ -204,8 +206,9 @@ neither. Its sections:
   that binds one step under a `###` heading naming the step (`### 3 — Diagnose`). The
   engine reads it at step 0 and holds it through the run (`docs/engine/steps.md` → 0);
   it holds the site's mechanics or names the files that do („Four places", above), and
-  the other files of the project a run must read. Written by the owner, and by step 8
-  when a run's lesson is a project-specific procedural rule the owner approves.
+  the other files of the project a run must read. Written by the owner, and by
+  `/design-harness:design-lessons` (`docs/engine/steps.md` → 8) when a lesson of the
+  session is a project-specific procedural rule the owner approves.
 
 ## `IDENTITY.md`
 

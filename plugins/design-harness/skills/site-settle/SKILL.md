@@ -60,9 +60,10 @@ from their reports in the conversation. `auto` last: an unattended caller (below
 
 - **The run asks it itself, at its end**: when the owner says the work is done
   (`docs/engine/steps.md` → 8), after any corrections to the build and the learnings
-  step 8 files then, before the owner merges the run's branch. The run's report (step 7)
-  ends, after the branch and the preview link, with one line saying the question comes
-  then, so the owner answers after any
+  step 8 files then (`/design-harness:design-lessons`), before the owner merges the
+  run's branch. The run's report (step 7) ends, after the branch, the preview link and
+  the lessons line, with one line saying the question comes then, so the owner answers
+  after any
   corrections to the build. The run reads this skill and asks its question; nothing else
   asks it in the run's place.
 - **The owner may start it**, by name, after a session whose run ended before the owner

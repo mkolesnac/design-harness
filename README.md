@@ -139,6 +139,7 @@ The skills, from a Claude Code session in the project:
 | `/design-harness:site-facts` | brings the product facts up to date with the product, on the owner's yes |
 | `/design-harness:site-voice` | counts the customers' voice from an export into the voice digest |
 | `/design-harness:ui-improve` | improves a screen of the product UI, the whole surface's design vocabulary, or a second shell (`app@/team`) |
+| `/design-harness:design-lessons` | files the session's design lessons — the runs' and every change asked for after them — into the records, on the owner's yes |
 
 A run takes a scope (`web/pricing`, `app/invoices`, a surface alone for the whole site
 or surface), a note in the owner's words, and `auto` as its last word for an unattended
@@ -146,7 +147,11 @@ run. `site-improve` and `ui-improve` also take `--spec <file>` — design the ch
 write its spec for a project's own planning to build, building nothing — and
 `--verify <spec file>`, which checks a build made from that spec and reports its fixes
 without making them. A run that builds works in its own git worktree, commits on its
-branch, and ends with the branch's name and a preview link; it never merges.
+branch, and ends with the branch's name and a preview link; it never merges. When the
+owner says the work is done, the run files its lessons through `design-lessons`; an
+owner who goes on changing the design afterwards runs `/design-harness:design-lessons`
+before ending the session (a surface's name limits it to that surface; `auto` lists
+the lessons without writing them), and so may a project's own end-of-session command.
 
 The CLI, `design-harness <command>`:
 

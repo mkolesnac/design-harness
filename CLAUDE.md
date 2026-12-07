@@ -27,6 +27,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   tools/questions/                  blind-reader question bodies (persona-free)
   hooks/                            the hooks that guard Claude's own tool use
   skills/site-*/, skills/ui-improve/    the site skills; the product-UI skill
+  skills/design-lessons/            files a session's design lessons by step 8's routing
   skills/impeccable/, skills/{evaluate,fortify,journey,organize}/   the vendored skills
   agents/                           the vendored Impeccable agents; the dry-run walker
   docs/engine/steps.md              the steps every design run takes

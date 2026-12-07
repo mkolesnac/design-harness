@@ -618,8 +618,8 @@ list of deviations from them, and the build rewrites both from the built site.
 - **The settle question** after a run that built a new candidate, or a page rework on a
   page whose own mode is exploring at the run's end (a picked composition built, or
   „Keep today's page"): `skills/site-settle/SKILL.md` → „When it is asked" and „Who
-  asks it, and when" — the report's last line, after the branch and the preview link
-  (`docs/engine/steps.md` → 7), is the line that skill names.
+  asks it, and when" — the report's last line, after the branch, the preview link and
+  the lessons line (`docs/engine/steps.md` → 7), is the line that skill names.
 - **A built composition is recorded.** Its first screens and the built page go into the
   calibration gallery's `liked/` folder with a row in its `README.md`, committed as
   `docs/site/core.md` → 7 → „What the run files after the build's commit" says (they move to

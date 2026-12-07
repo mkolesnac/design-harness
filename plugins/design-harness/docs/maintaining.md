@@ -21,7 +21,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   `liked/` (`docs/site/look.md` → 3a → „Recorded when the owner has a candidate built"),
   and a settled look's pictures into `approved/` (`skills/site-settle/SKILL.md` → „What
   „Settle" writes"). A standing rule is written only when the owner asks for one in so
-  many words, and then into that project's records — its `PRODUCT.md`, in the owner's
+  many words — or answers „Write it" to one `/design-harness:design-lessons` proposes
+  (`docs/engine/steps.md` → 8) —, and then into that project's records — its `PRODUCT.md`, in the owner's
   words and credited, or its „Design-run instructions" under the step it binds — never
   into the plugin. The plugin changes for a gap in the method that holds for any product's site
   (the rule „No project content in the plugin" of the repository's `CLAUDE.md`), never
@@ -75,6 +76,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   | `skills/site-improve/SKILL.md`, `skills/site-look/SKILL.md` (N4 gives each a surface of the other kind) | 1, 2, 3, 4, 5 |
   | `docs/site/core.md` | 1, 2, 3, 4 |
   | `skills/ui-improve/SKILL.md`, `docs/ui/*.md` | 5 |
+  | `skills/design-lessons/SKILL.md` (every run's step 8 starts it; L1–L3 start in it) | 1, 2, 3, 4, 5 |
   | `docs/site/records.md`, `docs/site/pictures.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` | 1, 2, 3, 4 |
   | the fixture project's settings file (`tests/fixtures/profile/design-harness.json`) | 1, 2, 3, 4, 5 |
   | the fixture's site records (`tests/fixtures/profile/site/`, `docs/`) | 1, 2, 3, 4 |

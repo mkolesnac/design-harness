@@ -45,7 +45,8 @@ Only at the engine's stops: a fix a binding rule blocks (`docs/engine/steps.md` 
 P1 or P2 finding whose recommended fix a binding rule blocks"), the direction when two
 or more were rendered (→ 4 → „Then exactly one of three things"), a correction after the
 build that judges the look without naming the fix, or a miss whose fix would change the
-picked look (→ 6, item 4), and the learnings (→ 8). A state the run may not reach — a
+picked look (→ 6, item 4), and the learnings (→ 8, asked by
+`/design-harness:design-lessons`). A state the run may not reach — a
 press that would write what cannot be undone, a role no account holds — is named
 unjudged, never asked.
 

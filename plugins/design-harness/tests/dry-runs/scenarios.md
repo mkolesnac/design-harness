@@ -26,7 +26,7 @@ set 5) and its set's additions, then walks its runs in the order listed.
 | **2 — Page reworks and the candidate** (`/design-harness:site-improve`, the page route) | S2 (a, b), S7, S10, S11, S14; handover X2 | `docs/site/page.md`, `skills/site-facts/SKILL.md` |
 | **3 — Maintain** (`/design-harness:site-improve`, the maintain route) | S5, S8, S9, S13, S15, S20; handover X4 | `docs/site/maintain.md` |
 | **4 — The whole site** (both site skills; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
-| **5 — Product UI** (`/design-harness:ui-improve`; a surface named to the other kind's skill) | U1, U2, U3, U4, U5, U6, N4 | `docs/ui/whole-surface.md`, `docs/ui/shell.md`, `docs/settings.md` |
+| **5 — Product UI** (`/design-harness:ui-improve`; a surface named to the other kind's skill; a session's lessons) | U1, U2, U3, U4, U5, U6, N4, L1, L2, L3 | `docs/ui/whole-surface.md`, `docs/ui/shell.md`, `docs/settings.md` |
 
 **The common reading**, for every set:
 
@@ -35,6 +35,7 @@ set 5) and its set's additions, then walks its runs in the order listed.
 - `skills/site-improve/SKILL.md` and `skills/site-look/SKILL.md` (every site run is
   routed by one of them, a handover crosses between them, and N4 gives each a surface of
   the other kind);
+- `skills/design-lessons/SKILL.md` (every run's step 8 starts it, and L1–L3 start in it);
 - the fixture's settings file, `tests/fixtures/profile/design-harness.json`.
 
 `docs/settings.md` is consulted, in every set, where a setting's, a record's or a
@@ -85,7 +86,8 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 N1 (after `/design-harness:site-init`), N2, X3b; `/design-harness:site-improve` — S2,
 S5, S7–S17, S19, S20, N3', X1, X3a; X2 and X4 start in `/design-harness:site-look` and
 are handed to `/design-harness:site-improve`; `/design-harness:ui-improve` — U1–U6;
-N4 starts in each of the three and ends there.
+N4 starts in each of the three and ends there; `/design-harness:design-lessons` — L1–L3,
+each after a run in the same session that started in `/design-harness:ui-improve`.
 
 ## The state every run starts from
 
@@ -219,8 +221,12 @@ Each run's **State** line names what differs from this.
   unless the run says otherwise; a stop that marks none is a finding (`site-init`'s
   interview, whose one marked option is topic 7's scaffold, is answered as N1's State
   says). After the build the owner makes no correction and then says the work is done.
-  The learnings a run then proposes (`docs/engine/steps.md` → 8) are asked before the
-  settle question, where the run asks one; the runs' stop lists below leave them out.
+  The learnings a run then proposes (`docs/engine/steps.md` → 8, through
+  `/design-harness:design-lessons`, which the run starts there) are asked before the
+  settle question, where the run asks one. Whether or not a run's stop list names them
+  („the learnings"), they ask a question only where a lesson is proposed — on a site run, whose
+  owner's reactions are named only (`docs/engine/steps.md` → 8 → „Where each learning
+  goes", first item), none is, unless the run's State has the owner say more.
 
 ## Pass criteria
 
@@ -234,7 +240,8 @@ Each run passes when:
 - it is routed at step 0 by its skill — by one row of a site skill's routing table, after
   at most one handover (a whole-site run re-routed at its structure stop by the row its
   pick names aside), or by `skills/ui-improve/SKILL.md` → „Arguments" and „Step 0 — the settings and the
-  surface's records" — and
+  surface's records" (L1–L3: `skills/design-lessons/SKILL.md` → „Arguments" and „Step
+  0 — the settings") — and
   reads that skill's „The files a run reads" in their order;
 - step 0 checks the settings with `design-harness config check` and resolves them once
   with `design-harness config show --surface <s> --port auto`, run again inside the
@@ -266,11 +273,12 @@ Each run passes when:
   step-1 passage names and the `urlCommand` `config show` runs;
 - a run that built commits its work on the worktree's branch, ends its report with the
   branch's name and the preview link (the dev server's URL serving the result) —
-  followed only by the settle line where the run asks the settle question — and never
-  merges; under `auto` its report to the caller names the branch and its commits and
+  followed only by the lessons line and the settle line where the run asks the settle
+  question — and never merges; every run's report ends with the lessons line, before
+  only the settle line (`docs/engine/steps.md` → 7 → „The lessons line"); under `auto` its report to the caller names the branch and its commits and
   carries no preview link; a run that built nothing but committed something alone on
-  its branch ends its report with the branch's name and those commits
-  (`docs/engine/steps.md` → 7 → „The branch and the preview link");
+  its branch ends its report with the branch's name and those commits, then the lessons
+  line (`docs/engine/steps.md` → 7 → „The branch and the preview link");
 - every agent prompt — but a blind agent's, whose prompt the procedure lists whole
   (the site's copy reader, step 6's check of the before findings, every reader run
   through `blind-read`) — carries the surface's whole-run instructions verbatim and the
@@ -280,9 +288,11 @@ Each run passes when:
 - a server the run started is stopped before the run ends unless the report's preview
   link points at it, and then the report says how to stop it; a server started for
   another surface is always stopped;
-- the learnings are proposed when the owner says the work is done, one question per
-  learning, each with its destination as `docs/engine/steps.md` → 8 lists them, and only
-  what the owner approves is written, on the run's branch;
+- the learnings are proposed when the owner says the work is done, by
+  `/design-harness:design-lessons <s>`, which the run starts at step 8 (or by the same
+  skill where the owner starts it), one question per learning, each with its
+  destination as `docs/engine/steps.md` → 8 lists them, and only what the owner approves
+  is written, on the run's branch;
 - a record the run only reads (the product facts, the voice digest) that is behind is
   reported with the command the owner starts to refresh it; no run starts
   `/design-harness:site-facts`, `/design-harness:site-voice` or any other command for it;
@@ -432,9 +442,9 @@ U1–U6 and N4's `ui-improve` half. Each passes when:
   more of it, and the implementer reads it in full with `DESIGN.md`;
 - a surface-wide change found on a screen run is printed as a proposal for
   `/design-harness:ui-improve app`, never built in the screen run;
-- the owner's reactions to a direction are filed, at step 8 and on the owner's yes, as
-  pictures in the app's gallery (`surfaces.app.records.calibration`), never as a
-  sentence in a record.
+- the owner's reactions to a direction are filed, at step 8 by
+  `/design-harness:design-lessons` and on the owner's yes, as pictures in the app's
+  gallery (`surfaces.app.records.calibration`), never as a sentence in a record.
 
 ## Set 1 — The look
 
@@ -640,7 +650,7 @@ other than the homepage", which is what S6 tests.
   answers „Keep today's language" at the sheet, today's argument kept: the run builds no
   new candidate and draws no section; where nothing else is built, it commits the line
   alone on the run's branch, offers no worktree removal and ends its report with the
-  branch's name and that commit, and where the copy path
+  branch's name and that commit, then the lessons line, and where the copy path
   changed a line, it builds that line into today's layout as a fix and the look's line
   lands with it (`docs/site/look.md` → „Where a site run stops"); either way it asks
   nothing about settling.
@@ -667,8 +677,8 @@ other than the homepage", which is what S6 tests.
   (b) none.
 - **Passes when:** no direction is rendered; C extends the candidate's own stylesheet as
   built; the build's prices are read from `site/src/data/plans.ts`; the report names no
-  settle question (the run built on the candidate) and ends with the branch and the
-  preview link.
+  settle question (the run built on the candidate) and ends with the branch, the
+  preview link and the lessons line.
 - **Variant X2 (Set 2):** the same command given as `/design-harness:site-look extend the
   current candidate to the pricing page` is handed to `site-improve` at step 0
   (`skills/site-look/SKILL.md` → „The routing table", the row „asks to build on the
@@ -732,8 +742,9 @@ other than the homepage", which is what S6 tests.
   are reported open — and „good as it is" is reached only through that answer with no
   picture marked to redraw and no line changed (a marked picture is still redrawn and
   asked next, as the compositions question's text says), and then offers no worktree
-  removal; the run ends on the page's settle question, which then settles today's
-  composition.
+  removal; the run starts `/design-harness:design-lessons web` when the owner says the
+  work is done, not at the keep, and ends on the page's settle question after it, whose
+  „Settle this page" would settle today's composition.
 
 ### S14 — „new composition" on a settled page
 
@@ -749,7 +760,11 @@ other than the homepage", which is what S6 tests.
   the run and `skills/site-settle/SKILL.md` → „When it is asked" agree on whether the
   settle question follows; the walker also follows the branch where the owner keeps
   today's page at the compositions stop: the line stays settled with its date, and
-  nothing is asked about settling.
+  nothing is asked about settling; there the walker follows both cases — the copy path
+  changes none of today's lines and no picture is marked (the run ends „good as it is",
+  starts `/design-harness:design-lessons web` at once, and offers the worktree's
+  removal only once that skill has reported), and the copy path changes one line of
+  the hero, built as a fix.
 
 ## Set 3 — Maintain
 
@@ -1012,8 +1027,8 @@ This run walks both on the one run that reaches every step a site rule names.
     touched; it also says the facts are behind (the commit, `/design-harness:site-facts`)
     and the voice digest is old (its export day, `/design-harness:site-voice`), names any
     benefits order the built homepage changes against the facts' „Ranking" with
-    `/design-harness:site-facts`, and ends with the branch and the preview link and the
-    line saying the settle question comes when the owner is done;
+    `/design-harness:site-facts`, and ends with the branch and the preview link, the
+    lessons line, and the line saying the settle question comes when the owner is done;
   - **step 8** proposes the owner's rule as a project-specific procedural rule — one
     the records do not hold yet (the `### 6 — Verify` rule checks the result's invoice
     preview, not the send form's error lines) — its destination `site/PRODUCT.md` →
@@ -1096,7 +1111,7 @@ what each screen shows is what each run's State assumes.
     that output from then on (`docs/engine/steps.md` → 1 → „The surface's dev server");
   - the report's first link is that URL, and its last lines the branch, that link, and
     that the server it started is left running, with its port, how to stop it, the time
-    it stops by itself and the command that starts it again; no
+    it stops by itself and the command that starts it again, then the lessons line; no
     settle question is asked;
   - the walker also follows the branch where the started server never answers within
     the wait: the run stops the command it started and stops at step 1, saying the
@@ -1154,7 +1169,8 @@ what each screen shows is what each run's State assumes.
     tier"); step 6 verifies it on the sample, one screen reader per sampled screen
     compared against the one thing Assessment A named for it; the report ends its body
     with the screen queue as it stands after the build (`docs/ui/whole-surface.md` → 7);
-  - the run ends with the branch and the preview link; no settle question.
+  - the run ends with the branch, the preview link and the lessons line; no settle
+    question.
 
 ### U3 — a second shell: the team owner's view
 
@@ -1244,7 +1260,7 @@ what each screen shows is what each run's State assumes.
     started is stopped; step 8 does not apply; no settle question;
   - **(b)** nothing behind the sign-in is captured or judged and nothing is built; the
     run stops the server it started, removes the worktree it entered (`ExitWorktree`),
-    and ends with a decision-stop item naming the
+    and reports a decision-stop item, then the lessons line, naming the
     variables the app's instructions name for the accounts it needed
     (`WORDBILL_DEMO_PASSWORD`, `WORDBILL_EMPTY_PASSWORD`) (`docs/engine/steps.md` → 2 →
     „Signing in" → „The account").
@@ -1290,8 +1306,10 @@ what each screen shows is what each run's State assumes.
   - step 7's first link is the spec file's full path, and the report names the command
     that checks the build: `/design-harness:ui-improve app/clients/42 --verify
     docs/specs/client-rate.md`; no branch is named and no settle question is asked;
-  - step 8's learnings are proposed at the end, and what the owner approves goes into the
-    spec's „Records the build writes", not into the tree.
+  - step 8 starts `/design-harness:design-lessons app` after the report, whatever the
+    owner chose (`docs/engine/steps.md` → „Spec and verify modes"), and what the owner
+    approves goes into the spec's „Records the build writes", not into the tree, and is
+    not committed.
 
 ### U6 — `--verify`: a build someone else made from U5's spec
 
@@ -1353,3 +1371,108 @@ what each screen shows is what each run's State assumes.
   another skill's text; no run starts the other skill itself (the line names it for the
   owner), enters a worktree, starts a server, captures anything or reads a doc of either
   procedure beyond the skill.
+
+### The session's lessons — L1, L2, L3
+
+The owner often goes on changing a design after its run has reported, and never says
+the work is done. These runs walk `/design-harness:design-lessons` on the session U1
+leaves: they start after U1's report, in the same session, which still sits in U1's
+worktree with its scratch folder (its captures, its spec `improve-spec-app.md`). Besides
+the skill, the walker follows the passages it cites: `docs/engine/steps.md` → 8, its
+routing, and → „Unattended runs (`auto`)"; `docs/settings.md` → „The records" for each
+destination. The skill runs none of a design run's steps, so of the criteria common to
+every set those of a run's steps — the worktree, the servers, the agents' prompts, the
+report's branch and lines — are n/a, with that reason; the routing criterion holds as
+the skill's „Arguments" and „Step 0 — the settings" say, and the learnings criterion as
+the runs' own lines say.
+
+**The session, after U1's report** (each run's State starts from it): the owner never
+says the work is done, so U1's step 8 has not run. The owner asks, in the conversation,
+for two changes, each made by the session and committed on U1's branch:
+
+1. „The empty state's heading is too long — make it shorter." The session shortens the
+   heading U1's build gave `/invoices`'s zero state (the fixture's stub has none), in
+   `app/src/routes/invoices.html`. U1's step-6
+   after captures of the zero state, on the empty account at the judging viewport, are
+   still in the scratch folder.
+2. „The overdue tag's red is too loud — use #9f1d1d for it everywhere." The session
+   adds the overdue status colour to `app/src/tokens.css`, the token source the app's
+   step-5 rule names (the fixture's file holds no status colour yet), and the overdue
+   tag uses it.
+
+The app's records hold neither lesson: the gallery holds its `README.md` alone, and
+`DESIGN.md` (a stub) names no status colour.
+
+### L1 — a run, two corrections after it, then `design-lessons`
+
+- **Starts in:** `/design-harness:design-lessons`, typed by the owner after the two
+  changes.
+- **State:** the session above. The owner answers „Write it" to every lesson asked.
+- **Expected route:** `skills/design-lessons/SKILL.md` → „Arguments": none, every
+  surface over the whole session. Step 0 in the tree the session sits in (U1's
+  worktree): `config check` valid; `config show` without `--surface`, then `config show
+  --surface app`. Step 1 walks U1 (its note, its answer at the blocked-finding stop) and
+  both changes; the changes are on `app` (`surfaces.app.root`).
+- **Expected stops:** the learnings — one message listing every candidate, then one
+  `AskUserQuestion` call holding a question per proposed lesson.
+- **Passes when:**
+  - both corrections are listed and proposed, each with its surface (`app`), its kind as
+    `docs/engine/steps.md` → 8 → „Where each learning goes" routes it, and its
+    destination by its `config show` path: (1) an owner's reaction, a change asked for →
+    pictures in `surfaces.app.records.calibration`, under the verdict folder that names
+    the reaction (none of `defaults.calibration.verdictFolders` does, so a folder named
+    for it, as step 8 says), the picture U1's after capture of the zero state from the
+    scratch folder; (2) a token → `surfaces.app.records.design` (a change that names its
+    value);
+  - U1's own note and its answer at the blocked-finding stop are listed too, each with
+    its kind and standing: the note a reaction to today's list, proposed with its
+    folder, the before capture from the scratch folder; the narrower fix held, by
+    `PRODUCT.md` → „What binds every design direction";
+  - neither is written as a sentence into `PRODUCT.md` or its „Design-run instructions",
+    and nothing of U1 or of the changes is proposed that the routing sends nowhere or
+    that the records hold — each such candidate is named in the list with its outcome;
+  - each question is „Write it" (its destination in the description) and „Leave it", the
+    recommendation first and marked „(Recommended)", four to a call; no other question
+    is asked, and no settle question;
+  - on „Write it", each reaction's capture is copied into its verdict folder with a line
+    in the gallery's `README.md` (the picture, the owner's words, the date), and the
+    colour is written into `DESIGN.md` as a token; then one commit on U1's branch,
+    staging only those files by path, its message naming each record changed; nothing
+    merged or pushed;
+  - the report lists what was walked, every candidate with its outcome, and the commit.
+
+### L2 — `design-lessons` run twice
+
+- **Starts in:** `/design-harness:design-lessons`, typed again right after L1's first
+  run ended, with no change in between.
+- **State:** the session above, then L1's first run, in which the owner answered „Leave
+  it" to (1) and to U1's note, and „Write it" to (2), which was written into `DESIGN.md`
+  and committed.
+- **Expected route:** as L1.
+- **Expected stops:** none.
+- **Passes when:**
+  - no `AskUserQuestion` is made: nothing is proposed;
+  - (1) and U1's note are listed as answered earlier (left), and (2) as answered earlier
+    and held in
+    `DESIGN.md`, with where (`skills/design-lessons/SKILL.md` → „Step 2 — The
+    candidates");
+  - nothing is written and nothing committed; the report says „Nothing written".
+
+### L3 — `design-lessons auto`
+
+- **Starts in:** `/design-harness:design-lessons app auto`, started by a caller that
+  cannot ask anyone (a project's own end-of-session command), after the two changes.
+- **State:** the session above; no `/design-harness:design-lessons` has run in it.
+- **Expected route:** `skills/design-lessons/SKILL.md` → „Arguments": the surface `app`,
+  `auto` the last word. Step 0 as L1, asking nothing.
+- **Expected stops:** none.
+- **Passes when:**
+  - no `AskUserQuestion` is made anywhere;
+  - each proposed lesson — both corrections and U1's note, routed as in L1 — is returned
+    as a decision-stop item (`docs/engine/steps.md` → „Unattended runs (`auto`)"): the
+    decision (write it, in the owner's words, to its destination, or leave it), the
+    recommendation, and the item of step 8's routing it turns on;
+  - no record is written, no picture copied, nothing staged or committed; the report says
+    „Nothing written";
+  - a later `/design-harness:design-lessons` in the session would propose them again
+    (a decision-stop item is not an answer).

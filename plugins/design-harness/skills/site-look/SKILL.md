@@ -171,7 +171,7 @@ them, a direction run can reach the site's structure (a whole-site
 run whose structure pass runs), a fix a binding rule blocks, the arguments, as text,
 the language sheet (`docs/site/look.md`), the first screens, the redrawn pictures, a
 new set of photographs, the stop after the build, the learnings (`docs/engine/steps.md`
-→ 8) and the settle question.
+→ 8, asked by `/design-harness:design-lessons`) and the settle question.
 
 ## The end of a run
 
@@ -186,4 +186,8 @@ Every run that built ends as `skills/site-improve/SKILL.md` → „The end of a 
 its work committed on the worktree's branch, the report naming that branch beside the
 preview link, never a merge — the owner merges the branch with the project's own
 workflow. Under `auto` the report goes to the caller with the branch and its commits and no
-preview link (`docs/engine/steps.md` → „Unattended runs (`auto`)").
+preview link (`docs/engine/steps.md` → „Unattended runs (`auto`)"). The learnings are
+step 8's (`docs/engine/steps.md` → 8): the run starts `/design-harness:design-lessons
+<s>` when the owner says the work is done, before the settle question where the run
+asks it — or, on a run that ends building nothing and asks nothing at its end, at once,
+before it ends and before any offer to remove its worktree.
