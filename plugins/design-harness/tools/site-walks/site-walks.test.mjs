@@ -175,6 +175,11 @@ describe('which screen is this', () => {
     expect(screenKey(text('Continue'), list('Continue'))).toBe('/check/|Checklist 3 of 7 Getting paid Rates Fees');
   });
 
+  test("a button's visible words come off as well as its aria-label", () => {
+    const labelled = screen([ctl(0, 'Rates', { pressed: 'false' }), ctl(1, 'Go on to the result', { cls: 'button', text: 'Show result' })]);
+    expect(screenKey('/check/|Getting paid Rates Show result', labelled)).toBe('/check/|Getting paid Rates');
+  });
+
   test('another page, another heading, another screen', () => {
     const a = screenKey('/check/|Checklist 3 of 7 Getting paid Continue', list('Continue'));
     expect(screenKey('/check/|Checklist 4 of 7 Reminders Continue', list('Continue'))).not.toBe(a);
@@ -401,8 +406,8 @@ describe('buildWalkCode', () => {
 // signup, a header menu — and a press that leaves the page, one that changes
 // nothing.
 
-function fakeSite() {
-  const w = { path: null, state: 0, mark: null, clicks: [], filled: [], shots: [], styles: [], back: 0, ticks: [], saved: null, log: [], cleared: [], cookies: [], pressed: [] };
+function fakeSite({ transient = false } = {}) {
+  const w = { absent: 0, path: null, state: 0, mark: null, clicks: [], filled: [], shots: [], styles: [], back: 0, ticks: [], saved: null, log: [], cleared: [], cookies: [], pressed: [] };
   const choice = (i, label) => ctl(i, label, { cls: 'estimate__choice' });
   const estimate = () => {
     if (w.state === 0) return { heading: 'How many clients?', controls: ['1 to 5', '6 to 20', 'More than 20'].map((l, i) => choice(i, l)), fields: [], closedFolds: 0 };
@@ -467,6 +472,7 @@ function fakeSite() {
           w.listTicked = false;
         }
         w.saved = w.state; // the site saves its place in the browser
+        if (transient && w.state < Q) w.absent = 2; // a question's screen is swapped for the next: the container is out of the page for a moment
         return null;
       },
     },
@@ -555,6 +561,10 @@ function fakeSite() {
   const inPage = async (pg, name, arg) => {
     const p = PAGES[w.path];
     if (name === 'collectPage') return structuredClone(p.snap);
+    if (w.absent > 0 && (name === 'collectScope' || name === 'fingerprintOf')) {
+      w.absent -= 1;
+      return name === 'collectScope' ? { found: false } : null;
+    }
     if (name === 'collectScope') {
       current = arg;
       const scope = p.scope(arg.sel);
@@ -642,8 +652,8 @@ function fakeSite() {
 }
 
 async function walkFake(pages, hideCss = 'dev{display:none}', over = {}) {
-  const fake = fakeSite();
-  const C = { base: 'http://h', outDir: '/w', pages, viewports: [{ width: 1366, height: 768 }], words: WORDS, hideCss, instantCss: 'html{scroll-behavior:auto}', maxScreens: 40, maxDisclosures: MAX_DISCLOSURES, settleMs: 0, changeTries: 3, stableTries: 2, ...over };
+  const fake = fakeSite({ transient: over.transient });
+  const C = { base: 'http://h', outDir: '/w', pages, viewports: [{ width: 1366, height: 768 }], words: WORDS, hideCss, instantCss: 'html{scroll-behavior:auto}', maxScreens: 40, maxDisclosures: MAX_DISCLOSURES, settleMs: 0, changeTries: 3, stableTries: 2, foundTries: 3, ...over };
   const out = JSON.parse(await runSiteWalks(fake.page, C, { ...ENGINE_HELPERS, inPage: fake.inPage }));
   return { out, ...fake };
 }
@@ -750,7 +760,7 @@ describe('the walk engine on a long flow that saves its place in the browser', (
 
   test('every viewport starts from nothing as well', async () => {
     const fake = fakeSite();
-    const C = { base: 'http://h', outDir: '/w', pages: ['/checkup/'], viewports: [{ width: 1366, height: 768 }, { width: 390, height: 844 }], words: WORDS, hideCss: '', instantCss: '', maxScreens: 40, maxDisclosures: MAX_DISCLOSURES, settleMs: 0, changeTries: 3, stableTries: 2 };
+    const C = { base: 'http://h', outDir: '/w', pages: ['/checkup/'], viewports: [{ width: 1366, height: 768 }, { width: 390, height: 844 }], words: WORDS, hideCss: '', instantCss: '', maxScreens: 40, maxDisclosures: MAX_DISCLOSURES, settleMs: 0, changeTries: 3, stableTries: 2, foundTries: 3 };
     await runSiteWalks(fake.page, C, { ...ENGINE_HELPERS, inPage: fake.inPage });
     expect(fake.w.shots.filter((f) => f.endsWith('-01-screen-390.png'))).toEqual(['checkup-flow1-first-01-screen-390.png', 'checkup-flow1-last-01-screen-390.png']);
   });
@@ -767,6 +777,14 @@ describe('the walk engine on a long flow that saves its place in the browser', (
       'walked · /checkup/ · flow 1 „Invoicing check-up" · last options · 19 screens · at 1366',
       'not walked · /checkup/ · flow 1 „Invoicing check-up" · last options · the way forward goes back to a screen already walked („Edit my answers" led back to screen 18) · at 1366',
     ]);
+  });
+
+  test('a container out of the page for a moment while a screen is swapped for the next is not the end of the walk', async () => {
+    const { out, w } = await walkFake(['/checkup/'], '', { transient: true });
+    expect(out.errors).toEqual([]);
+    expect(screenShots(w, 'first')).toHaveLength(19);
+    expect(screenShots(w, 'last')).toHaveLength(19);
+    expect(manifestLines(out.events)[0]).toBe('walked · /checkup/ · flow 1 „Invoicing check-up" · first options · 19 screens · at 1366');
   });
 
   test('reaching the screen limit names the screen it stopped on, and presses nothing past it', async () => {

@@ -235,9 +235,10 @@ export function classifyScreen(controls, words) {
  */
 export function screenKey(identity, screen) {
   const squash = (x) => String(x ?? '').replace(/\s+/g, ' ').trim();
+  // a control's label can be an `aria-label` that is not the words it shows: both are taken off
   const labels = [screen.primary, ...screen.backs, ...screen.sends]
     .filter(Boolean)
-    .map((c) => squash(c.label))
+    .flatMap((c) => [squash(c.label), squash(c.text)])
     .filter((l) => l !== '')
     .sort((a, b) => b.length - a.length);
   let key = squash(identity);
@@ -584,7 +585,7 @@ export function collectPage() {
 
 /**
  * Describes one part's container as it is now (`sel`, else `outer` where the
- * container replaced itself): its heading, its `identity` (the page's address
+ * container replaced itself): its heading, its `identity` (the page's path
  * and the container's text: the same screen whatever is typed or ticked on it,
  * so a walk tells a screen it has shot from a new one), a fingerprint of its content, its
  * visible controls and fields (marked `data-dh-c` afresh) and its closed folds.
@@ -620,6 +621,7 @@ export function collectScope({ sel, outer }) {
     controls.push({
       c: n,
       label: (x.getAttribute('aria-label') || text(x) || x.value || x.getAttribute('title') || '').trim(),
+      text: text(x) || x.value || '',
       tag: x.tagName.toLowerCase(),
       type: (x.getAttribute('type') || '').toLowerCase(),
       role: x.getAttribute('role') || '',
@@ -670,8 +672,8 @@ export function collectScope({ sel, outer }) {
   return {
     found: true,
     heading: heading.length > 60 ? `${heading.slice(0, 57)}…` : heading,
-    // Which screen this is, apart from what was typed or ticked on it: the address and the words on it.
-    identity: `${location.pathname}${location.search}|${text(el)}`,
+    // Which screen this is, apart from what was typed or ticked on it: the page's path (not its query: a site may keep the answers there) and the words on it.
+    identity: `${location.pathname}|${text(el)}`,
     fingerprint: `${text(el)}|${el.querySelectorAll('*').length}|${values}`,
     controls,
     fields,
@@ -884,6 +886,7 @@ export async function runSiteWalks(page, C, H) {
   };
   /** After a press: 'navigated', 'changed', 'gone' (the container left without a navigation) or 'same'. */
   const settle = async (token, where, before) => {
+    let gone = false;
     for (let i = 0; i < C.changeTries; i += 1) {
       await pg.waitForTimeout(150);
       if (!(await markHolds(token))) {
@@ -897,7 +900,12 @@ export async function runSiteWalks(page, C, H) {
         await pg.waitForLoadState('load', { timeout: 10000 }).catch(() => {});
         return 'navigated';
       }
-      if (now === null) return 'gone';
+      // The container missing is looked for again (a screen being swapped); only a container that stays away is 'gone'.
+      if (now === null) {
+        gone = true;
+        continue;
+      }
+      gone = false;
       if (now !== before) {
         await pg.waitForTimeout(C.settleMs);
         // A screen that draws itself in steps is shot once it has stopped changing.
@@ -916,7 +924,7 @@ export async function runSiteWalks(page, C, H) {
         return 'changed';
       }
     }
-    return 'same';
+    return gone ? 'gone' : 'same';
   };
 
   const walkPart = async (path, stem, part, pass, vp) => {
@@ -935,7 +943,38 @@ export async function runSiteWalks(page, C, H) {
       events.push({ ...base, status: 'not walked', reason: again ? 'hidden' : 'gone' });
       return { varied: false };
     }
-    const where = { sel: again.sel, outer: again.outer || null };
+    let where = { sel: again.sel, outer: again.outer || null };
+    /**
+     * The part's container as it is now. A site that swaps a screen for the next may leave neither the
+     * container nor its outer one in the page for a moment, or draw them again as new elements (the marks
+     * this walker put on them gone), or reload: that is not the end of the walk. It is looked for again
+     * `C.foundTries` times, found again by its place among the page's parts after every third, and only
+     * then counts as gone.
+     */
+    const collect = async () => {
+      const read = async () => {
+        try {
+          return await H.inPage(pg, 'collectScope', where);
+        } catch (e) {
+          await pg.waitForLoadState('load', { timeout: 10000 }).catch(() => {});
+          return { found: false };
+        }
+      };
+      let s = await read();
+      for (let k = 0; k < C.foundTries && !s.found; k += 1) {
+        await pg.waitForTimeout(150);
+        if (k % 3 === 2) {
+          try {
+            const moved = H.planParts(await H.inPage(pg, 'collectPage', {})).parts.find((p) => p.key === part.key);
+            if (moved && moved.visible) where = { sel: moved.sel, outer: moved.outer || null };
+          } catch (e) {
+            // the page is loading: the next look tries again
+          }
+        }
+        s = await read();
+      }
+      return s;
+    };
     let varied = false;
     let screens = 0;
     let outcome = { reason: 'max' };
@@ -944,7 +983,7 @@ export async function runSiteWalks(page, C, H) {
     let arrivedOn = null;
     let pressed = '';
     for (let screen = 1; screen <= C.maxScreens; screen += 1) {
-      let s = await H.inPage(pg, 'collectScope', where);
+      let s = await collect(where);
       if (!s.found) {
         outcome = { reason: null };
         break;
@@ -984,7 +1023,7 @@ export async function runSiteWalks(page, C, H) {
         await pg.waitForTimeout(200);
         did.push(`ticked „${toggle.label}"`);
       }
-      s = await H.inPage(pg, 'collectScope', where);
+      s = await collect(where);
       if (!s.found) {
         outcome = { reason: null };
         break;
@@ -996,7 +1035,7 @@ export async function runSiteWalks(page, C, H) {
         await at(adv.choose.c).click({ timeout: 5000 });
         await pg.waitForTimeout(200);
         did.push(`chose „${adv.choose.label}"`);
-        s = await H.inPage(pg, 'collectScope', where);
+        s = await collect(where);
         if (!s.found) {
           outcome = { reason: null };
           break;
@@ -1013,7 +1052,7 @@ export async function runSiteWalks(page, C, H) {
         const f = await H.inPage(pg, 'frameScope', where);
         await shoot(name('open'), info('open'));
         if (f.tall) await shootWhole(name('open'), info('open'), where);
-        s = await H.inPage(pg, 'collectScope', where);
+        s = await collect(where);
         if (!s.found) {
           outcome = { reason: null };
           break;
@@ -1161,6 +1200,7 @@ export function buildWalkCode({ base, outDir, pages, viewports, words, hideCss =
     settleMs: 400,
     changeTries: 20,
     stableTries: 8,
+    foundTries: 14,
   };
   const MAX = `const MAX_DISCLOSURES = ${MAX_DISCLOSURES};`;
   const helperLines = Object.entries(ENGINE_HELPERS).map(([name, fn]) => `  const ${name} = ${fn.toString()};`);

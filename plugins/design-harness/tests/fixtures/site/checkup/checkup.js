@@ -63,7 +63,7 @@
     return `<p class="estimate__progress">Checklist ${n + 1} of ${LISTS.length}</p>
       <h3 class="estimate__question">${esc(title)}</h3>
       <div class="estimate__rows">${options.map((o, k) => `<button type="button" data-i="${k}" aria-pressed="${chosen.includes(k)}">${esc(o)}</button>`).join('')}</div>
-      <div class="estimate__foot"><button type="button" class="estimate__back">← Back</button><button type="button" class="button estimate__next">${primary}</button></div>`;
+      <div class="estimate__foot"><button type="button" class="estimate__back">← Back</button><button type="button" class="button estimate__next" aria-label="Next step">${primary}</button></div>`;
   };
 
   const result = () => {
@@ -80,7 +80,29 @@
     if (s < QUESTIONS.length) root.innerHTML = question(s);
     else if (s < SCREENS - 1) root.innerHTML = list(s - QUESTIONS.length);
     else root.innerHTML = result();
+    // The answers so far, in the address (the way a result page keeps its own link): it changes with every tick.
+    try {
+      history.replaceState(null, '', `?answered=${state.answers.filter((x) => x !== undefined).length}&ticked=${state.ticks.reduce((n, t) => n + t.length, 0)}`);
+    } catch (e) {
+      // no history API
+    }
     save();
+  };
+
+  // Between one question and the next the island (and its section) is out of the page for a quarter of a second — as a
+  // framework swaps a screen for the next — so a walker that reads the page then finds nothing there.
+  const swapRender = () => {
+    // the island and the section round it: a walker that falls back on the outer container finds neither
+    const host = root.closest('section') || root.closest('astro-island');
+    if (!host) return render();
+    const parent = host.parentNode;
+    const after = host.nextSibling;
+    save();
+    host.remove();
+    setTimeout(() => {
+      parent.insertBefore(host, after);
+      render();
+    }, 250);
   };
 
   root.addEventListener('click', (e) => {
@@ -90,6 +112,8 @@
     if (b.classList.contains('estimate__choice')) {
       state.answers[s] = Number(b.dataset.i);
       state.screen += 1;
+      swapRender();
+      return;
     } else if (b.getAttribute('aria-pressed') !== null) {
       const chosen = state.ticks[s - QUESTIONS.length];
       const k = Number(b.dataset.i);
