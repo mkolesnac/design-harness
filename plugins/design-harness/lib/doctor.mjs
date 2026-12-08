@@ -14,6 +14,9 @@
  * missing, version 1, invalid or stale (a recorded path gone) — `design-harness
  * setup` writes it, and a skill's step 0 runs setup when it finds it so.
  *
+ * `projectRoot`, when doctor runs inside a git repository, is where a project-level
+ * install of the playwright-cli skill is looked for, beside the user's.
+ *
  * Every probe goes through `probe` so the checks can be tested without the
  * machine's own tools. No key value is ever printed.
  */
@@ -80,7 +83,7 @@ const firstLine = (s) => (s || '').trim().split('\n')[0];
 
 /**
  * Runs every check; returns [{ name, status, detail, without? }].
- * `nodeVersion`, `env`, `home` and `probe` are injectable for tests.
+ * `nodeVersion`, `env`, `home`, `probe` and `projectRoot` are injectable for tests.
  */
 export async function runDoctor({
   pluginRoot,
@@ -89,6 +92,7 @@ export async function runDoctor({
   nodeVersion = process.versions.node,
   probe = defaultProbe,
   settings = null,
+  projectRoot = null,
 }) {
   const checks = [];
   const add = (name, status, detail, without) => checks.push({ name, status, detail, ...(without ? { without } : {}) });
@@ -114,11 +118,27 @@ export async function runDoctor({
   };
 
   onPath('git', { status: 'missing', without: 'no project root, main tree or worktree state; every command that reads the settings fails', versionArgs: ['--version'] });
-  onPath('playwright-cli', {
+  const playwrightCli = onPath('playwright-cli', {
     status: 'missing',
     without: 'no browser captures or measurements (mock-shots, app-shots, measure, page-mock, page-set, detect-overlay, site-walks, craft-bar, pw-walk)',
     versionArgs: ['--version'],
   });
+  // The skill playwright-cli ships, installed where Claude Code finds skills: the
+  // user's (`install --skills --global`) or the project's (`install --skills`).
+  // docs/engine/steps.md → 2 has every agent that looks at a page use it.
+  if (playwrightCli) {
+    const skillFiles = [home, projectRoot].filter(Boolean).map((dir) => join(dir, '.claude', 'skills', 'playwright-cli', 'SKILL.md'));
+    const found = skillFiles.find((f) => probe.exists(f));
+    if (found) add('playwright-cli skill', 'ok', found);
+    else {
+      add(
+        'playwright-cli skill',
+        'degraded',
+        'not installed for Claude Code: run `playwright-cli install --skills --global`',
+        'agents drive playwright-cli from its `--help` alone, and are likelier to reach for another browser tool',
+      );
+    }
+  }
 
   const claude = probe.which('claude', env);
   if (!claude) {

@@ -154,6 +154,16 @@ files to their agents and override their interactive steps:
   into the agent's return in critique's format, the critique score stays the before →
   after measure, and `PRODUCT.md` and the standing decisions it records outrank any
   Intent heuristic they contradict.
+- **The browser is `playwright-cli`.** Where an Impeccable or Intent reference prefers
+  „the harness's native/browser-canvas screenshot path" to a script, opens „a new tab",
+  inspects „the live page" or loads „the live site" when browser automation is
+  available, or drives a browser in any other step, the browser is `playwright-cli` or
+  the `design-harness` tool that does the job, on the dev server the agent was given,
+  never a deployed site — the third rule every agent prompt carries („Who does what";
+  2 → „The browser"). Critique's „present the browser"
+  and its „[Human]" tab are not used: `design-harness detect-overlay` takes the overlay
+  in its own session, its screenshots are the evidence, linked by path, and no tab is
+  said to be open for the owner.
 - **The pinned copy is the one that runs.** An `UPDATE_AVAILABLE` line in the context
   output is noted in the report and never acted on; updating the pinned copy is its
   own change (`docs/maintaining.md` → „Updating Impeccable and Intent").
@@ -173,7 +183,7 @@ a browser or writing files goes to a background agent (Agent tool, `general-purp
 has not seen this conversation) and whose return is short: file paths with one line
 each, or a written table, never a transcript. Agents never call `EnterWorktree`; they
 work in this tree, on its port and (where the surface signs in) its account. Every
-agent prompt carries these two rules verbatim — a blind agent's too (0 → „The surface's own
+agent prompt carries these three rules verbatim — a blind agent's too (0 → „The surface's own
 rules"), save a reading run through `design-harness blind-read`, whose reader runs no
 command and whose question file is the procedure's alone: it says nothing about what
 the agent judges:
@@ -188,6 +198,22 @@ the agent judges:
   does not answer, return at once, saying so and naming what you could not do; never
   run a surface's `start`, and never start a server in its place (a `design-harness`
   tool that serves what it needs inside its own command is not one).
+- **Look at a page only through a `design-harness` tool or `playwright-cli`.** A
+  capture, a check of what a page shows or a state probed by hand is taken with the
+  `design-harness` tool that does the job, called with `--surface` and the surface whose
+  page it looks at — the run's (also for a page no surface serves: a craft-bar site, a
+  scratchpad mock), or another surface a step captures (2) — (`mock-shots`,
+  `app-shots`, `site-walks`, `measure` and `detect-overlay` drive `playwright-cli` and,
+  against a `ui` surface's server, load its saved sign-in; `page-text` and `page-mock`
+  read the served markup with no browser and no sign-in, so a signed-in screen's words
+  are read from its capture), else with
+  `playwright-cli` itself in a named session of your own — on a signed-in screen, the
+  one `app-shots --session <name> --keep-open` left open — closing only that session
+  (`playwright-cli --help` lists its commands). Reading a status or a served file that
+  is not a page (a redirect, a stylesheet) is not bound by this rule. Never Claude
+  in Chrome or another tool that drives the owner's own browser, whatever a reference
+  you were handed says of „the harness's native/browser-canvas screenshot path", „a new
+  tab", „the live page", „the live site" or „browser automation".
 
 Once the run sits in a worktree (step 1), every agent prompt — a blind agent's too, a
 `blind-read` question aside — also carries these two rules verbatim:
@@ -200,6 +226,10 @@ Once the run sits in a worktree (step 1), every agent prompt — a blind agent's
   the shell.**
 
 A reading-only run that never entered one leaves them out.
+
+An agent that starts agents of its own (a directions agent's builders, a lead's) copies
+these rules — the worktree rules where they apply — and the surface's rules its own
+prompt carries, verbatim, into each of theirs.
 
 The agents every run has — the procedure adds its own rows and extends these:
 
@@ -416,17 +446,40 @@ why), and returns one line per file. When the inventory comes back, send the age
 2b says which). Copy the rules below and the procedure's into its prompt, „Signing in"'s
 rule on credentials included.
 
-Captures go to the session scratchpad. Use the `playwright-cli` skill with a **named**
-session, `resize` to `surfaces.<s>.viewports.judging` before judging, and close only
-that session. Where a worktree's isolation guard refuses `playwright-cli eval`, inline
+**The browser.** Every look at a page goes through the plugin's tools or
+`playwright-cli` (the third rule every agent prompt carries, „Who does what"): through
+the dispatcher's capture tools below, which drive `playwright-cli` in named sessions of
+their own and load a `ui` surface's saved sign-in — `page-text` and `page-mock`, which
+read the served markup with no browser, beside them — and, for a look none of them
+takes (a state probed by hand, a check), through `playwright-cli` itself (its skill
+where it is installed; `playwright-cli --help` lists its commands) in a **named**
+session of the agent's own; on a signed-in screen, the one `app-shots --session <name>
+--keep-open` left open. Never Claude in Chrome (`mcp__claude-in-chrome__*`) or another
+tool that drives the owner's own browser: its screenshot is that window's size with
+the owner's zoom, extensions and sign-ins, not a file at the surface's viewports, and it
+takes over the browser the owner is working in. A design run never uses the owner's
+browser, for a capture, a check or to show the owner a page (4: „Never open a browser
+or a window for the user"); the headed window `design-harness login` opens where the
+owner answers „I'll sign in myself" (below, „Signing in") is the plugin's browser, not
+the owner's, and shows no page of the run. The plugin's `refuse-chrome` hook refuses Claude in
+Chrome's tools in a project with a settings file; any other such tool is ruled out by
+this rule alone. `DESIGN_HARNESS_ALLOW_CHROME=1`, set where the session starts, lets
+them through for the owner's own work outside a run; it changes nothing a run does.
+
+Captures go to the session scratchpad. A `playwright-cli` session of the agent's own is
+`resize`d to the judging viewport of the surface it looks at
+(`surfaces.<s>.viewports.judging`; the run's surface's for a page no surface serves)
+before judging, and only that session is closed. Where a worktree's isolation guard refuses `playwright-cli eval`, inline
 `run-code "async page => …"` runs and replaces it. A script too long to quote goes in
 a scratchpad file, written and run (`run-code --filename=<file>`) in one message — the
 two calls run in order. The capture tools are the dispatcher's, each printing its
 usage when run with `--help`; never a hand-written loop or sign-in. **Every
-`design-harness` tool whose usage names `--surface` is called with `--surface <s>`**
+`design-harness` tool whose usage names `--surface` is called with `--surface <s>`** —
+`--surface <u>` where a step captures another surface `<u>` (0 → „Resolve the settings
+once")
 — here and wherever a procedure names one, whether or not its command is written out
 with the flag — so its defaults (the viewports, the framework's dev strip, the records
-it reads) are the run's surface's; without it a tool takes the settings' first `site`
+it reads) are those of the surface it is called for; without it a tool takes the settings' first `site`
 surface, else the first surface:
 
 - a served mock or a set of the surface's pages: `design-harness mock-shots --surface
@@ -531,7 +584,13 @@ The rules:
   get through is named not walked in the capture list, with its reason, never guessed
   at: a form's sent state (it never sends), a flow whose primary button changes
   nothing, a press that leaves the page, a branch neither the first nor the last option
-  opens. Such a state is reached with `app-shots` steps only where no step sends.
+  opens. Such a state is reached with `app-shots` steps only where no step sends. A
+  step that asks for what neither the walker nor `app-shots` fills — a file to attach —
+  is no wall the flow puts up: `app-shots --session <name> --keep-open` goes up to it,
+  then `playwright-cli` in that session attaches a file the agent writes to the
+  scratchpad (`upload`) and presses the way forward (the third rule of „Who does
+  what"), and the walk goes on from there with `app-shots` steps; the capture list
+  names the step so reached.
 - **A collapsed block is not judged until it is open** — expand it in the capture, or
   name it unjudged.
 - **Read at most four screenshots per response**; a result reading
@@ -543,7 +602,8 @@ The rules:
 Steps 2b–2d are the **inventory agent's** (background, `general-purpose` or
 `Explore`), started together with the first capture batch. Its prompt carries the
 procedure's step 2b, steps 2c and 2d below (as far as the procedure keeps them)
-verbatim and the surface; it reads code only, captures nothing, and returns the
+verbatim and the surface; it reads code and the served pages' words (`design-harness
+page-text`) only, captures nothing, and returns the
 written inventories plus the lists the orchestrator needs: every state they add to
 the capture (overlapping neighbours, overlays and tabs, siblings). The orchestrator
 decides from those lists what is in scope and sends the capture agent the second
@@ -606,8 +666,10 @@ the captures and the inventories are back.**
   capture from steps 2–2d with what each shows, and the inventories in writing. **The
   captures replace the critique reference's own live inspection**: it reads the files
   and never re-captures a state on the list. If a state it needs is missing, it may
-  capture that one state — on this tree's dev server and account, in a named session
-  of its own — and names it in its return, so the gap is visible. It must **not** load
+  capture that one state — on this tree's dev server and account, with the capture
+  tool that takes it or in a named `playwright-cli` session of its own (2 → „The
+  browser"; on a signed-in screen, the one `app-shots --session <name> --keep-open`
+  left open) — and names it in its return, so the gap is visible. It must **not** load
   the surface's design-system skill (the implementation skill the procedure names)
   beyond the sections the procedure names, that skill's reference files, or the
   `frontend-design` skill — the catalogue anchors a judgement to the current UI.
@@ -796,7 +858,8 @@ the call links every capture and mock as a markdown link whose target is the ful
 absolute path, says which option each belongs to, and leads with one side-by-side
 sheet from `design-harness option-sheet --out <scratchpad>/<name>.png --title
 "<question>" --option "<label>" <abs path>::<caption> …`. Never open a browser or a
-window for the user; never hand over an `.html` file to look at.
+window for the user (the sign-in window of 2 → „Signing in" aside); never hand over an
+`.html` file to look at.
 
 ## 5 — Build, routed by the answers
 
@@ -879,7 +942,7 @@ without seeing any screenshot:
   - read the Impeccable references the spec names and
     `skills/impeccable/reference/craft-floor.md`, and the surface's implementation
     skill in full, as the procedure names it — never the `frontend-design` skill;
-  - in a worktree, the two worktree rules of „Who does what";
+  - the three rules of „Who does what" and, in a worktree, its two worktree rules;
   - captures and measurements go through the dispatcher's tools, each that takes it
     with `--surface <s>` (step 2) (`design-harness mock-shots --surface <s>` with
     `--css` to hide or override elements, `design-harness measure --surface <s>

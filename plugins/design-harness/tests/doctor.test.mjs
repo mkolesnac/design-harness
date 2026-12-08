@@ -10,7 +10,7 @@ import { cleanup, makeRepo, PLUGIN_ROOT } from './helpers.mjs';
 const ALL = ['git', 'playwright-cli', 'claude', 'ffmpeg', 'python3', 'jq'];
 
 /** A probe for a machine with `onPath` installed, claude signed in or not, and the plugin's packages loading. */
-function fakeProbe({ onPath = ALL, signedIn = true, packages = true, launcher = true, engine = true, files = {} } = {}) {
+function fakeProbe({ onPath = ALL, signedIn = true, packages = true, launcher = true, engine = true, skillIn = ['/h'], files = {} } = {}) {
   return {
     which: (name) => (onPath.includes(name) ? `/usr/local/bin/${name}` : null),
     run: (cmd, args) => {
@@ -21,7 +21,11 @@ function fakeProbe({ onPath = ALL, signedIn = true, packages = true, launcher = 
       return { status: 0, stdout: `${cmd.split('/').pop()} 1.0\n`, stderr: '' };
     },
     loadFromPlugin: async (_root, pkg) => (packages ? { ok: true, version: '9.9.9' } : { ok: false, error: `${pkg} not installed` }),
-    exists: (p) => (p.endsWith('/scripts/impeccable') ? launcher : p in files),
+    exists: (p) => {
+      if (p.endsWith('/scripts/impeccable')) return launcher;
+      if (p.endsWith('/.claude/skills/playwright-cli/SKILL.md')) return skillIn.some((dir) => p === `${dir}/.claude/skills/playwright-cli/SKILL.md`);
+      return p in files;
+    },
     readFile: (p) => files[p],
   };
 }
@@ -37,15 +41,28 @@ describe('doctor', () => {
   test('a complete machine: every check ok, exit 0', async () => {
     const checks = await runDoctor({ pluginRoot: '/p', env: { OPENAI_API_KEY: 'sk-x', FAL_KEY: 'k' }, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe() });
     expect(checks.map((c) => c.name)).toEqual([
-      'node', 'git', 'playwright-cli', 'claude', 'ffmpeg', 'python3', 'jq', 'sharp', '@resvg/resvg-js', 'impeccable', 'OPENAI_API_KEY', 'fal key',
+      'node', 'git', 'playwright-cli', 'playwright-cli skill', 'claude', 'ffmpeg', 'python3', 'jq', 'sharp', '@resvg/resvg-js', 'impeccable', 'OPENAI_API_KEY', 'fal key',
     ]);
     expect(checks.filter((c) => c.name !== 'jq').every((c) => c.status === 'ok')).toBe(true);
     expect(byName(checks).jq).toMatchObject({ status: 'info' });
     const { lines, exitCode } = formatDoctor(checks);
     expect(exitCode).toBe(0);
-    expect(lines.at(-1)).toBe('doctor: 11 ok, 0 degraded, 0 missing');
+    expect(lines.at(-1)).toBe('doctor: 12 ok, 0 degraded, 0 missing');
     expect(lines.join('\n')).not.toContain('secret@example.com');
     expect(lines.join('\n')).not.toContain('sk-x');
+  });
+
+  test("the playwright-cli skill: found in the user's or the project's skills folder, else degraded with the command that installs it", async () => {
+    const at = async (skillIn, projectRoot = '/proj') => byName(await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe({ skillIn }), projectRoot }))['playwright-cli skill'];
+    expect(await at(['/h'])).toMatchObject({ status: 'ok', detail: '/h/.claude/skills/playwright-cli/SKILL.md' });
+    expect(await at(['/proj'])).toMatchObject({ status: 'ok', detail: '/proj/.claude/skills/playwright-cli/SKILL.md' });
+    const none = await at([]);
+    expect(none.status).toBe('degraded');
+    expect(none.detail).toContain('playwright-cli install --skills --global');
+    expect(none.without).toMatch(/another browser tool/);
+    expect(await at(['/proj'], null)).toMatchObject({ status: 'degraded' });
+    const noCli = byName(await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe({ onPath: ALL.filter((n) => n !== 'playwright-cli') }) }));
+    expect(noCli['playwright-cli skill']).toBeUndefined();
   });
 
   test('no ffmpeg and no image keys: degraded, each line saying what is lost, exit 0', async () => {

@@ -84,8 +84,10 @@ linked from nowhere. How, in this framework: „The framework's notes", below.
 - **Testimonials are real or unpublished.** A testimonial is real, named and consented,
   or it is not published. Sample quotes exist for design work only, behind a flag that
   is true only while the dev server runs, never in a production build.
-- **Screenshot every visual change before it is committed**, with `playwright-cli` in a named
-  session against this tree's dev server; what to read in the picture, at which widths
+- **Screenshot every visual change before it is committed**, with the plugin's capture
+  tools (`design-harness mock-shots`, `site-walks`, `measure`, each with `--surface
+  {{surface}}`), or `playwright-cli` in a named session where none takes the shot,
+  against this tree's dev server; never a tool that drives the owner's own browser; what to read in the picture, at which widths
   and with which tools: `design-harness docs path site/verification`.
 
 The rules in full: `design-harness docs path site/records` → „The code's rules".

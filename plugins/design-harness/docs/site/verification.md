@@ -79,11 +79,16 @@ text laid over it at the lightest pixel under that text.
 
 ## How to take the screenshots
 
-- `playwright-cli resize <the judging viewport>` before judging layout; look at the wide
-  viewports (`surfaces.<s>.viewports.wide`) for any surface that does not fill its
-  container, at the owner's width (`surfaces.<s>.viewports.owner`) for any stage that
-  grows with the window, and at the phone viewport for wrapping. When a head changes,
-  measure its title block against its object column at the judging and the wide width.
+- **Take every screenshot with the dispatcher's capture tools**, called with `--surface
+  <s>` (`docs/engine/steps.md` → 2 → „The browser"): `design-harness mock-shots` at the
+  judging viewport before judging layout, at the wide viewports
+  (`surfaces.<s>.viewports.wide`) for any surface that does not fill its container, at
+  the owner's width (`surfaces.<s>.viewports.owner`) for any stage that grows with the
+  window, and at the phone viewport for wrapping; `design-harness site-walks` for an
+  interactive part. A look none of them takes is made in a named `playwright-cli`
+  session of your own, `resize`d to the judging viewport first. When a head changes,
+  measure its title block against its object column at the judging and the wide width
+  with `design-harness measure --surface <s>`.
 - **Judge every page in the state the site is designed for** — the dev server as
   `surfaces.<s>.start` starts it (`docs/site/core.md` → 1), sample content in place
   where the site shows it only under a development flag. A production build without that
@@ -100,8 +105,8 @@ text laid over it at the lightest pixel under that text.
 - **A framework's dev toolbar** at the foot of a dev-server capture is not the page:
   `design-harness mock-shots`, `design-harness site-walks` and the other capture tools,
   called with `--surface <s>` (`docs/engine/steps.md` → 2), hide it on every capture
-  with the framework preset's `devToolbarCss`; only a hand-written capture still shows
-  it.
+  with the framework preset's `devToolbarCss`; a `playwright-cli` session of your own
+  still shows it, and it is not judged there.
 - **Scroll through a page before a full-page capture** (`docs/site/core.md` → 2): a
   piece that animates into view shows its rewound start until it has been in view, and
   a capture taken before it plays is not a bug.
@@ -109,7 +114,9 @@ text laid over it at the lightest pixel under that text.
   style still shows the old rules while a direct fetch of the stylesheet is current):
   `touch` the component to re-trigger hot reload before judging the screenshot; a new
   browser session alone does not clear it.
-- **Spot-checks by `getComputedStyle`** where a picture cannot settle it: the faces on
+- **Spot-checks of computed style**, where a picture cannot settle it, with `design-harness
+  measure --surface <s> --select <selector> --props <properties>`, never a hand-written
+  `getComputedStyle` script: the faces on
   every read element and every UI element at the roles `DESIGN.md` gives them; the
   weights of the headline, the section headings and the display figures a page's header
   comment names; body at its floor and labels no smaller than theirs; the language's

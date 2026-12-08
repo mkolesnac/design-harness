@@ -337,8 +337,10 @@ mechanics, for the site's own sessions:
   blocks — exist for design work only: kept out of routing, served by a dev-only route
   while the dev server runs, and emitted by no build. Never link them; a new scratch page
   is one more path in that route.
-- **Screenshot every visual change before landing**, with `playwright-cli` in a named
-  session against the tree's dev server (`surfaces.<s>.url`); what to read in the
+- **Screenshot every visual change before landing**, with the dispatcher's capture
+  tools, or `playwright-cli` in a named session where none takes the shot
+  (`docs/engine/steps.md` → 2 → „The browser"), against the tree's dev server
+  (`surfaces.<s>.url`); what to read in the
   picture, at which widths and with which tools: `docs/site/verification.md`.
 
 ## What a new site's records hold

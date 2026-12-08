@@ -86,6 +86,13 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   files keep „The craft bar" and „Design-run instructions" (`tests/config.test.mjs`).
 - **Project state** a tool writes goes under `<main tree>/.design-harness/` (from
   `lib/projectRoot.mjs`), user state under `~/.cache/design-harness/<project-slug>/`.
+- **Pages are looked at with `playwright-cli`.** Checking the fixture site, a tool's
+  output or an app while working on the plugin goes through `playwright-cli` in a named
+  session, or a `design-harness` capture tool — never Claude in Chrome: it drives the
+  maintainer's own browser, and its screenshots are neither at a set viewport nor files.
+  `.claude/settings.json` denies its tools in this repository; in a consuming project the
+  plugin's `refuse-chrome` hook refuses them (`DESIGN_HARNESS_ALLOW_CHROME=1` lets them
+  through for the owner's own work outside a design run).
 - **Dependencies** stay `sharp` and `@resvg/resvg-js` (plus `vitest` for tests). No
   dependency may need an install script: a plugin install runs none. `ffmpeg` and
   `playwright-cli` come from `PATH`; `design-harness doctor` checks them.

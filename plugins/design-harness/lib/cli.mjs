@@ -25,7 +25,7 @@ import { checkSettings, flatten, loadConfig, settingsStatus } from './config.mjs
 import { docPath, listDocs } from './docs.mjs';
 import { formatDoctor, runDoctor } from './doctor.mjs';
 import { HarnessError, UsageError } from './errors.mjs';
-import { projectContext } from './projectRoot.mjs';
+import { projectContext, projectRoot } from './projectRoot.mjs';
 import { excludeRunFolders, runSetup, terminalAsk } from './setup.mjs';
 import { TOOLS } from './tools.mjs';
 
@@ -198,7 +198,13 @@ async function doctorCommand(args, io) {
   if (args.length) throw new UsageError('doctor takes no arguments');
   // Outside a git repository there is no settings line.
   const settings = await settingsStatus({ cwd: io.cwd, pluginRoot: io.pluginRoot });
-  const checks = await runDoctor({ pluginRoot: io.pluginRoot, env: io.env, settings });
+  let root = null;
+  try {
+    root = projectRoot(io.cwd);
+  } catch {
+    // outside a git repository: only the user's skills folder is looked in
+  }
+  const checks = await runDoctor({ pluginRoot: io.pluginRoot, env: io.env, settings, projectRoot: root });
   const { lines, exitCode } = formatDoctor(checks);
   io.out(lines.join('\n'));
   return exitCode;

@@ -33,7 +33,8 @@ claude plugin install design-harness@design-harness
 
 Claude Code installs the plugin's npm dependencies (`sharp`, `@resvg/resvg-js`) from its
 `package-lock.json`. Outside npm the plugin needs, on `PATH`: Node 24 or later, `git`,
-`playwright-cli`, the `claude` CLI signed in, `python3` and `ffmpeg` (video only).
+`playwright-cli` with its skill (`playwright-cli install --skills --global`), the
+`claude` CLI signed in, `python3` and `ffmpeg` (video only).
 Image generation needs `OPENAI_API_KEY` and a fal key (`FAL_KEY` or `~/.config/fal/key`);
 without them comps are HTML sketches and pictures fall back as
 `docs/site/core.md` → „Build paths" → „Without image generation" says. Check a machine with:

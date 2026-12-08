@@ -144,12 +144,15 @@ directions lead's builders: 3 → „Rework".
   account; every value it changed is noted and set back through the surface afterwards.
   Where no account may be changed, it is named not walked. A finished flow's edit view —
   the flow reopened to change its answers — is captured where the diagnosis needs it,
-  reached with the walker or with `app-shots` steps, never clicked through by hand.
+  reached with the walker or with `app-shots` steps, never clicked through by hand (a
+  file to attach aside: `docs/engine/steps.md` → 2 → „A sequence").
 - **A flow the walker cannot get through is a finding,** not only a part named not
   walked: where it stops on a step a user would go on from (a primary button that
   changes nothing), or a step's screen does not show what the flow's own code says it
   asks, a user meets the same wall. The steps behind it are captured with `app-shots`
-  where no step sends, and named so in step 4.
+  where no step sends, and named so in step 4. A stop on a field the walker leaves alone
+  (a file to attach) is not such a wall: the steps behind it are reached as
+  `docs/engine/steps.md` → 2 → „A sequence" says.
 - **A generated surface is captured on two accounts' data** — a thin one, with only
   what a new account enters, and a full one — because every section gates on that data,
   and a page judged only on rich data is judged for the few accounts that have it. How
@@ -261,8 +264,12 @@ open, and the siblings.
     is drawn) is written to one file in the scratchpad, the lead spawns one background
     builder per direction — at once, since each writes only its own folder of the
     scratchpad — each given the brief, every card (so it knows what its direction must
-    differ from) and its own direction's slot. A builder makes its mock pages and their
-    captures, the brief of each picture its direction carries (above, „A picture"), a
+    differ from), its own direction's slot, and, verbatim as the lead's own prompt
+    carries them, the rules of `docs/engine/steps.md` → „Who does what" (in a worktree,
+    its two worktree rules too) and the whole-run bullets of the surface's „Design-run
+    instructions" with the rules under the steps the builder works in
+    (`docs/engine/steps.md` → 0 → „The surface's own rules"). A builder makes its mock pages and their
+    captures, the brief of each picture its direction carries (below, „A picture"), a
     blind reading of its own screens with the screen readers' question (6 → „A blind
     screen reader per state"), and its type table, and returns paths and results. It
     makes no comp: a product UI is built code-led (`docs/engine/steps.md` → „How

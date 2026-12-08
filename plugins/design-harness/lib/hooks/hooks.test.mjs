@@ -25,6 +25,7 @@ function runHook(script, payload, { env = {}, cwd } = {}) {
   const base = { ...process.env };
   delete base.CLAUDE_CODE_REMOTE;
   delete base.CLAUDE_PROJECT_DIR;
+  delete base.DESIGN_HARNESS_ALLOW_CHROME;
   const isShell = script.endsWith('.sh');
   const r = spawnSync(isShell ? 'bash' : process.execPath, [join(HOOKS, script)], {
     input: JSON.stringify(payload),
@@ -82,6 +83,11 @@ describe('the settings gate', () => {
     expect(runHook('allow-playwright.mjs', { ...pw, cwd: profiled }, { env: { CLAUDE_CODE_REMOTE: 'true' } }).stdout).toBe('');
     expect(JSON.parse(runHook('allow-playwright.mjs', { ...pw, cwd: profiled }).stdout).hookSpecificOutput.permissionDecision).toBe('allow');
 
+    const chrome = { hook_event_name: 'PreToolUse', tool_name: 'mcp__claude-in-chrome__navigate', tool_input: { url: 'http://localhost:4321/' } };
+    expect(runHook('refuse-chrome.mjs', { ...chrome, cwd: bare })).toEqual({ code: 0, stdout: '', stderr: '' });
+    expect(runHook('refuse-chrome.mjs', { ...chrome, cwd: profiled }, { env: { CLAUDE_CODE_REMOTE: 'true' } })).toEqual({ code: 0, stdout: '', stderr: '' });
+    expect(runHook('refuse-chrome.mjs', { ...chrome, cwd: profiled }).code).toBe(2);
+
     const image = {
       hook_event_name: 'PostToolUse',
       tool_name: 'Bash',
@@ -107,6 +113,20 @@ describe('refuse-hand-measure', () => {
     const bash = { hook_event_name: 'PreToolUse', cwd: repo, tool_name: 'Bash', tool_input: { command: `playwright-cli run-code "${MEASURING}"` } };
     expect(runHook('refuse-hand-measure.mjs', bash).code).toBe(2);
     expect(runHook('refuse-hand-measure.mjs', { ...bash, tool_input: { command: 'ls' } }).code).toBe(0);
+  });
+});
+
+describe('refuse-chrome', () => {
+  test("refuses Claude in Chrome with playwright-cli and the capture tools; lets other tools and an allowed session through", () => {
+    const repo = makeRepo({ fixture: true });
+    const call = (tool_name) => ({ hook_event_name: 'PreToolUse', cwd: repo, tool_name, tool_input: {} });
+    const refused = runHook('refuse-chrome.mjs', call('mcp__claude-in-chrome__computer'));
+    expect(refused.code).toBe(2);
+    expect(refused.stderr).toContain('playwright-cli -s=<name> open <url>');
+    expect(refused.stderr).toContain('design-harness app-shots');
+    expect(runHook('refuse-chrome.mjs', call('mcp__claude-in-chrome__tabs_context_mcp')).code).toBe(2);
+    expect(runHook('refuse-chrome.mjs', call('Bash'))).toEqual({ code: 0, stdout: '', stderr: '' });
+    expect(runHook('refuse-chrome.mjs', call('mcp__claude-in-chrome__navigate'), { env: { DESIGN_HARNESS_ALLOW_CHROME: '1' } })).toEqual({ code: 0, stdout: '', stderr: '' });
   });
 });
 

@@ -1232,7 +1232,9 @@ what each screen shows is what each run's State assumes.
   caller that cannot ask anyone (a build lead working a queue).
 - **State:** P0. `/invoices/new` is assumed to be a four-step flow — the rate and minimum
   fee, the client, the source files, the review — whose „Next" saves each step's answer
-  to a draft, and whose review ends on „Send invoice". Assessment A returns a rework; the
+  to a draft, and whose review ends on „Send invoice". The empty account holds no client:
+  the run adds one through the surface for the walk, noted and removed afterwards; the
+  source-files step takes a `.txt` file the run writes to the scratchpad. Assessment A returns a rework; the
   directions lead renders two directions, the evidence favouring one.
   **(b)** As above, but the session's environment carries no password for any account,
   and no sign-in is saved.
