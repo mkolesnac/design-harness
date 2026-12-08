@@ -8,10 +8,10 @@
  * placeholders of `start`, `url`, `urlCommand` and `checks`. `urlCommand`, when
  * set, is run in place of `url` — save one that needs `{port}` when no port was
  * given: it is not run, and `url` is null. A version-1 file (no `version`) is refused with
- * „run `design-harness setup`".
+ * „write it again".
  *
- * `design-harness config show` prints what loadConfig returns;
- * `design-harness config check` prints what checkSettings finds;
+ * `design-harness config show` prints what checkSettings finds wrong, else what
+ * loadConfig returns;
  * `design-harness doctor` prints settingsStatus.
  */
 import { spawnSync } from 'node:child_process';
@@ -49,32 +49,32 @@ export async function loadPreset(kind, name, pluginRoot = PLUGIN_ROOT) {
   return structuredClone(mod.default);
 }
 
-const SETUP = 'run `design-harness setup`';
+const SETUP = 'write it again as docs/settings.md → „Writing the settings" says';
 
 /** Reads and parses the settings file; a missing or unparsable file is a HarnessError naming it. */
 export function readSettings(settingsPath, projectRoot = dirname(settingsPath)) {
   if (!existsSync(settingsPath)) {
     throw new HarnessError(
       `no settings file: ${settingsPath} does not exist. The settings file is design-harness.json at the project root (${projectRoot}); ` +
-        `${SETUP} to write it (a skill's step 0 runs it too).`,
+        'write it as docs/settings.md → „Writing the settings" says (`/design-harness:init` and every run\'s step 0 do).',
     );
   }
   const text = readFileSync(settingsPath, 'utf8');
   try {
     return JSON.parse(text);
   } catch (err) {
-    throw new HarnessError(`${settingsPath} is not valid JSON: ${err.message}; ${SETUP} to rewrite it`);
+    throw new HarnessError(`${settingsPath} is not valid JSON: ${err.message}; ${SETUP}`);
   }
 }
 
 /** Null when `raw` is a version-2 file; otherwise the reason it is not one. */
 export function versionProblem(raw) {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return `is not a settings object; ${SETUP} to rewrite it`;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return `is not a settings object; ${SETUP}`;
   if (raw.version === SETTINGS_VERSION) return null;
   if (raw.version === undefined || raw.version === 1) {
-    return `is a version-1 settings file (the hand-written profile of design-harness 1.x); this plugin reads version ${SETTINGS_VERSION}: ${SETUP} to replace it`;
+    return `is a version-1 settings file (the hand-written profile of design-harness 1.x); this plugin reads version ${SETTINGS_VERSION}: ${SETUP} (setup replaces it)`;
   }
-  return `has version ${JSON.stringify(raw.version)}; this plugin reads version ${SETTINGS_VERSION}: ${SETUP} to rewrite it`;
+  return `has version ${JSON.stringify(raw.version)}; this plugin reads version ${SETTINGS_VERSION}: ${SETUP}`;
 }
 
 /** The checks the schema cannot express. `settings` has passed the schema. */
@@ -102,7 +102,7 @@ export function validateSettings(raw, { schema = loadSchema(), pluginRoot = PLUG
 
 function invalid(settingsPath, errors) {
   if (errors.length === 1 && errors[0].path === 'version') return new HarnessError(`${settingsPath} ${errors[0].message}`);
-  return new HarnessError(`${settingsPath} is incomplete or invalid (${errors.length} problem${errors.length === 1 ? '' : 's'}); ${SETUP} to rewrite it:`, {
+  return new HarnessError(`${settingsPath} is incomplete or invalid (${errors.length} problem${errors.length === 1 ? '' : 's'}); ${SETUP}:`, {
     details: errors.map((e) => `${e.path}: ${e.message}`),
   });
 }
@@ -198,7 +198,7 @@ export async function resolveSettings(settings, ctx, { surface, port, runUrl = t
   let names = Object.keys(settings.surfaces);
   if (surface !== undefined) {
     if (!(surface in settings.surfaces)) {
-      throw new HarnessError(`surfaces.${surface}: no such surface in ${ctx.settingsPath} (it has: ${names.join(', ')}); ${SETUP} --surface ${surface} to add it`);
+      throw new HarnessError(`surfaces.${surface}: no such surface in ${ctx.settingsPath} (it has: ${names.join(', ')}); write it again as docs/settings.md → „Writing the settings" says, to add it`);
     }
     names = [surface];
   }
@@ -319,7 +319,7 @@ export function referencedFiles(config) {
 }
 
 /**
- * `config check`: the file against the schema, then every referenced path.
+ * `config show`'s check: the file against the schema, then every referenced path.
  * Returns { settingsPath, errors: [string], warnings: [string], checked: n }.
  * Throws only when there is no file to check (or it is not JSON).
  */
@@ -346,9 +346,10 @@ export async function checkSettings({ cwd = process.cwd(), pluginRoot = PLUGIN_R
 }
 
 /**
- * The settings file's state for `doctor` and a skill's step 0:
- * { state: 'none' | 'old' | 'invalid' | 'stale' | 'ok', path, detail }.
- * `stale` means a path the file records is gone; `old`, a version-1 file.
+ * The settings file's state for `doctor`:
+ * { state: 'none' | 'old' | 'invalid' | 'stale' | 'records' | 'ok', path, detail }.
+ * `stale` means a path the file records is gone; `old`, a version-1 file;
+ * `records`, a current file with a surface that has no PRODUCT.md yet.
  * Null outside a git repository.
  */
 export async function settingsStatus({ cwd = process.cwd(), pluginRoot = PLUGIN_ROOT } = {}) {
@@ -370,11 +371,15 @@ export async function settingsStatus({ cwd = process.cwd(), pluginRoot = PLUGIN_
   if (old) return { state: 'old', path, detail: `${path} ${old.split(':')[0]}` };
   const r = await checkSettings({ cwd, pluginRoot });
   if (r.checked === 0 && r.errors.length) return { state: 'invalid', path, detail: `${path}: ${r.errors[0]}${r.errors.length > 1 ? ` (and ${r.errors.length - 1} more)` : ''}` };
+  const noRecords = r.errors.filter((e) => /^surfaces\.[^.]+\.records → product: /.test(e));
+  if (r.errors.length && noRecords.length === r.errors.length) {
+    return { state: 'records', path, detail: `${path}: no records for ${noRecords.map((e) => e.split('.')[1]).join(', ')} (no PRODUCT.md)` };
+  }
   if (r.errors.length) return { state: 'stale', path, detail: `${path}: ${r.errors[0]}${r.errors.length > 1 ? ` (and ${r.errors.length - 1} more)` : ''}` };
   const list = Object.entries(raw.surfaces)
     .map(([n, s]) => `${n} (${s.kind})`)
     .join(', ');
-  return { state: 'ok', path, detail: `${path}: version 2, ${list}${r.warnings.length ? `; ${r.warnings.length} warning(s) in \`design-harness config check\`` : ''}` };
+  return { state: 'ok', path, detail: `${path}: version 2, ${list}${r.warnings.length ? `; ${r.warnings.length} warning(s) in \`design-harness config show\`` : ''}` };
 }
 
 /** The resolved config as `key.path: value` lines (arrays and empty objects inline as JSON). */

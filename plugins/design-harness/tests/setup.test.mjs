@@ -7,7 +7,7 @@ import { afterAll, describe, expect, test } from 'vitest';
 import { main } from '../lib/cli.mjs';
 import { loadConfig } from '../lib/config.mjs';
 import { HarnessError } from '../lib/errors.mjs';
-import { detectSurfaces, htmlLang, notCarriedOver, parseAnswer, parseSetupArgs, recordsLanguage, runSetup, scriptCommand } from '../lib/setup.mjs';
+import { detectSurfaces, htmlLang, notCarriedOver, parseSetupArgs, recordsLanguage, runSetup, scriptCommand } from '../lib/setup.mjs';
 import cs from '../lib/languages/cs.mjs';
 import en from '../lib/languages/en.mjs';
 import { BIN, cleanup, FIXTURE_PROFILE, makeRepo, PLUGIN_ROOT } from './helpers.mjs';
@@ -25,22 +25,14 @@ function write(root, files) {
 
 const ENGLISH = 'Who the product is for, and what it does for them. The visitor is a translator who bills agencies; it is for them that the site exists, and what they need is a trial.';
 
-/** setup with captured output; `answers` are what the terminal question gets, in order. */
-async function setup(cwd, args, answers) {
+/** setup with captured output. */
+async function setup(cwd, args) {
   const out = [];
-  const asked = [];
-  const queue = answers ? [...answers] : null;
   const io = {
     cwd,
     pluginRoot: PLUGIN_ROOT,
     out: (s) => out.push(s),
     err: (s) => out.push(s),
-    ask: queue
-      ? async (q) => {
-          asked.push(q);
-          return queue.shift() ?? '';
-        }
-      : undefined,
   };
   let code;
   let error = null;
@@ -51,7 +43,7 @@ async function setup(cwd, args, answers) {
     error = err;
     code = err.exitCode;
   }
-  return { code, out: out.join('\n'), asked, error, file: existsSync(join(cwd, 'design-harness.json')) ? JSON.parse(readFileSync(join(cwd, 'design-harness.json'), 'utf8')) : null };
+  return { code, out: out.join('\n'), error, file: existsSync(join(cwd, 'design-harness.json')) ? JSON.parse(readFileSync(join(cwd, 'design-harness.json'), 'utf8')) : null };
 }
 
 const singleSite = () =>
@@ -200,7 +192,7 @@ describe('detection', () => {
     expect(surfaces.map((s) => s.settings)).toEqual(Object.values(expected.surfaces));
   });
 
-  test('pure helpers: the html lang, the records language, the package manager commands, the answers', () => {
+  test('pure helpers: the html lang, the records language, the package manager commands, the arguments', () => {
     expect(htmlLang('<!doctype html><html class="x" lang="en-GB">')).toBe('en');
     expect(htmlLang('<html lang={lang}>')).toBeNull();
     expect(htmlLang("export default { app: { head: { htmlAttrs: { lang: 'de' } } } }")).toBe('de');
@@ -210,15 +202,6 @@ describe('detection', () => {
     expect(scriptCommand('npm', 'site', 'dev', '--port {port}')).toBe('npm --prefix site run dev -- --port {port}');
     expect(scriptCommand('yarn', 'site', 'build')).toBe('yarn --cwd site build');
     expect(scriptCommand('bun', '.', 'check')).toBe('bun run check');
-    expect(parseAnswer('kind=ui language=cs checks=["npm test", "npm run build"] signIn=null recordPaths.facts=docs/f.md')).toEqual([
-      ['kind', 'ui'],
-      ['language', 'cs'],
-      ['checks', ['npm test', 'npm run build']],
-      ['signIn', null],
-      ['recordPaths.facts', 'docs/f.md'],
-    ]);
-    expect(parseAnswer("start='npm run serve -- -p {port}'")).toEqual([['start', 'npm run serve -- -p {port}']]);
-    expect(() => parseAnswer('yes please')).toThrow(/not a correction/);
     expect(parseSetupArgs(['--yes', '--set', 'web.kind=ui', '--drop=app', '--surface', 'web'])).toMatchObject({
       yes: true,
       surface: 'web',
@@ -271,23 +254,36 @@ describe('setup writes the settings file', () => {
     expect(parsed.surfaces.web.from.kind).toMatch(/IDENTITY\.md/);
   });
 
-  test('on a terminal, one question per surface: Enter confirms, key=value corrects, skip leaves it out', async () => {
-    const repo = monorepo();
-    const r = await setup(repo, [], ['kind=ui language=cs', '', 'skip']);
-    expect(r.code).toBe(0);
-    expect(r.asked).toHaveLength(3);
-    expect(r.asked[0]).toMatch(/^Confirm "web"\? Enter = confirm/);
-    expect(r.file.surfaces).toEqual({ web: expect.objectContaining({ kind: 'ui', language: 'cs' }) });
-    expect(r.out).toMatch(/kind {8}ui {3}\(corrected by the owner\)/);
+  test('unsure: only what the detection could not settle — the kind without records, a language nothing states, a sign-in page no route names, a missing dev script', async () => {
+    const settled = JSON.parse((await setup(monorepo(), ['--dry-run', '--json'])).out);
+    expect(settled.surfaces.web.unsure).toEqual([]);
+    expect(settled.surfaces.app.unsure).toEqual([]);
+    expect(settled.surfaces.web.problems).toEqual([]);
+    const bare = write(makeRepo(), {
+      'app/package.json': { scripts: { build: 'vite build' }, devDependencies: { vite: '^7' } },
+      'app/src/main.js': 'export {}\n',
+    });
+    const dry = await setup(bare, ['--dry-run', '--json']);
+    const app = JSON.parse(dry.out).surfaces.app;
+    expect(app.unsure).toEqual(['kind', 'language', 'signIn', 'start']);
+    expect(app.problems[0]).toMatch(/^surfaces\.app\.language: not detected/);
+    const text = await setup(bare, ['--dry-run']);
+    expect(text.out).toMatch(/kind {8}ui .* — unsure: the owner is asked/);
+    expect(text.out).toContain('to correct: surfaces.app.language: not detected');
+    const answered = await setup(bare, ['--yes', '--set', 'app.kind=ui', '--set', 'app.language=en', '--set', 'app.signIn=null', '--set', 'app.start=npm --prefix app run preview -- --port {port}']);
+    expect(answered.code).toBe(0);
+    expect(answered.out).not.toContain('unsure');
+    const again = JSON.parse((await setup(bare, ['--dry-run', '--json'])).out);
+    expect(again.surfaces.app.unsure).toEqual([]);
   });
 
-  test('a correction that does not hold is asked again; an unknown key is named', async () => {
+  test('a correction that does not hold is refused and names the key; an unknown key is a usage error', async () => {
     const repo = singleSite();
-    const r = await setup(repo, [], ['language=xx', 'colour=red', 'language=en', '']);
-    expect(r.code).toBe(0);
-    expect(r.out).toContain('to correct: surfaces.web.language: no language preset "xx" (known: cs, en)');
-    expect(r.out).toContain('"colour" is no key of a surface');
-    expect(r.file.surfaces.web.language).toBe('en');
+    const r = await setup(repo, ['--yes', '--set', 'web.language=xx']);
+    expect(r.code).toBe(1);
+    expect(r.error.details[0]).toBe('surfaces.web.language: no language preset "xx" (known: cs, en)');
+    expect(r.file).toBeNull();
+    await expect(runSetup(['--yes', '--set', 'web.colour=red'], { cwd: repo, out: () => {}, pluginRoot: PLUGIN_ROOT })).rejects.toThrow(/"colour" is no key of a surface/);
   });
 
   test('a language that cannot be detected: --yes refuses and writes nothing; --set supplies it', async () => {
@@ -306,9 +302,10 @@ describe('setup writes the settings file', () => {
     expect(fixed.out).toMatch(/language {4}en {3}\(set on the command line\)/);
   });
 
-  test('without a terminal and without --yes or --dry-run it is a usage error; nothing found is an error', async () => {
+  test('neither or both of --yes and --dry-run is a usage error: setup asks no one; nothing found is an error', async () => {
     const repo = singleSite();
-    await expect(runSetup([], { cwd: repo, out: () => {}, pluginRoot: PLUGIN_ROOT })).rejects.toThrow(/pass --yes .* or --dry-run/);
+    await expect(runSetup([], { cwd: repo, out: () => {}, pluginRoot: PLUGIN_ROOT })).rejects.toThrow(/takes one of --dry-run .* and --yes .*; it asks no one/);
+    await expect(runSetup(['--yes', '--dry-run'], { cwd: repo, out: () => {}, pluginRoot: PLUGIN_ROOT })).rejects.toThrow(/takes one of/);
     const empty = await setup(makeRepo(), ['--yes']);
     expect(empty.code).toBe(1);
     expect(empty.error.message).toMatch(/no surface found .*no package\.json with a web framework .* and no folder holding PRODUCT\.md or DESIGN\.md/);
@@ -361,7 +358,7 @@ describe('setup writes the settings file', () => {
         hooks: { isolation: 'worktree', landing: '/land', plan: ['/plan', '/build'] },
       },
     });
-    await expect(loadConfig({ cwd: repo })).rejects.toThrow(/is a version-1 settings file .*: run `design-harness setup` to replace it/);
+    await expect(loadConfig({ cwd: repo })).rejects.toThrow(/is a version-1 settings file .*: write it again as docs\/settings\.md → „Writing the settings" says \(setup replaces it\)/);
     const before = readFileSync(join(repo, 'design-harness.json'), 'utf8');
     const r = await setup(repo, ['--yes']);
     expect(r.code).toBe(0);
@@ -410,20 +407,20 @@ describe('the dispatcher', () => {
     const r = spawnSync(BIN, ['setup', '--help'], { encoding: 'utf8' });
     expect(r.status).toBe(0);
     expect(r.stdout).toMatch(/^setup — detects the project's surfaces and writes design-harness\.json/);
-    expect(r.stdout).toContain('design-harness setup [--surface <name>] [--yes] [--dry-run] [--json]');
+    expect(r.stdout).toContain('design-harness setup (--dry-run | --yes) [--surface <name>] [--json]');
     const help = spawnSync(BIN, ['help'], { encoding: 'utf8' });
-    expect(help.stdout).toContain('  setup [--surface <name>] [--yes]');
+    expect(help.stdout).toContain('  setup (--dry-run | --yes) [--surface <name>]');
   });
 
-  test('setup without a terminal exits 2; with --yes it writes; a wrong flag exits 2', async () => {
+  test('setup alone exits 2, even on a terminal; with --yes it writes; a wrong flag exits 2', async () => {
     const repo = singleSite();
-    const noTty = spawnSync(BIN, ['setup'], { cwd: repo, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
-    expect(noTty.status).toBe(2);
-    expect(noTty.stderr).toMatch(/design-harness: setup asks the owner on a terminal/);
+    const alone = spawnSync(BIN, ['setup'], { cwd: repo, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
+    expect(alone.status).toBe(2);
+    expect(alone.stderr).toMatch(/design-harness: setup takes one of --dry-run/);
     const out = [];
-    const code = await main(['setup', '--yes'], { pluginRoot: PLUGIN_ROOT, cwd: repo, out: (s) => out.push(s), err: (s) => out.push(s), ask: null });
+    const code = await main(['setup', '--yes'], { pluginRoot: PLUGIN_ROOT, cwd: repo, out: (s) => out.push(s), err: (s) => out.push(s) });
     expect(code).toBe(0);
     expect(JSON.parse(readFileSync(join(repo, 'design-harness.json'), 'utf8')).version).toBe(2);
-    expect(await main(['setup', '--bogus'], { pluginRoot: PLUGIN_ROOT, cwd: repo, out: () => {}, err: () => {}, ask: null })).toBe(2);
+    expect(await main(['setup', '--bogus'], { pluginRoot: PLUGIN_ROOT, cwd: repo, out: () => {}, err: () => {} })).toBe(2);
   });
 });

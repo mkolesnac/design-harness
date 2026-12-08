@@ -61,7 +61,7 @@ describe('resolveSurface', () => {
 
   test('--surface without a settings file is an error naming what is missing', async () => {
     await expect(resolveSurface({ cwd: tempDir(), surface: 'web' })).rejects.toThrow(/not inside a git repository/);
-    await expect(resolveSurface({ cwd: makeRepo(), surface: 'web' })).rejects.toThrow(/no settings file to read it from \(.*design-harness\.json does not exist; run `design-harness setup`\)/);
+    await expect(resolveSurface({ cwd: makeRepo(), surface: 'web' })).rejects.toThrow(/no settings file to read it from \(.*design-harness\.json does not exist; write it as docs\/settings\.md → „Writing the settings" says\)/);
   });
 
   test('the first surface by default, a named one on request, from any folder of the project', async () => {
@@ -81,7 +81,7 @@ describe('resolveSurface', () => {
     const repo = makeRepo();
     writeFileSync(join(repo, 'design-harness.json'), '{"language":"en"}');
     await expect(resolveSurface({ cwd: repo })).rejects.toThrow(HarnessError);
-    await expect(resolveSurface({ cwd: repo })).rejects.toThrow(/run `design-harness setup`/);
+    await expect(resolveSurface({ cwd: repo })).rejects.toThrow(/write it again as docs\/settings\.md/);
     writeFileSync(join(repo, 'design-harness.json'), '{"version":2,"surfaces":{"web":{}}}');
     await expect(resolveSurface({ cwd: repo })).rejects.toThrow(/incomplete or invalid/);
   });

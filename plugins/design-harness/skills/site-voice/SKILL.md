@@ -28,9 +28,8 @@ uncommitted one counts as missing there.
 with `design-harness config show --surface <s>` (`<s>` the settings' one surface of kind
 `site`), from the project root, after checking them as `skills/site-improve/SKILL.md` →
 „Step 0 — the settings and the three inputs", item 1, says (`design-harness config
-check`; where the file is missing, version 1 or stale, `design-harness setup --dry-run
---json`, one `AskUserQuestion` per surface, then `design-harness setup --yes --set …`;
-under `auto`, `design-harness setup --yes`).
+show`; where it says the file is missing, version 1 or out of date, `docs/settings.md` →
+„Writing the settings").
 
 ## Arguments
 

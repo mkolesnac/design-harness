@@ -12,7 +12,7 @@ export const SETTINGS_VERSION = 2;
 
 /**
  * The records layout: each record's place under the surface's records folder,
- * whether it is a file or a folder, and how `config check` treats its absence:
+ * whether it is a file or a folder, and how `config show` treats its absence:
  * `error` (the run cannot judge without it), `warn` (a fallback applies, named in
  * docs/settings.md), `none` (absent is normal until a run fills it). `kinds` limits
  * a record to surfaces of those kinds. `group` names the folder override that

@@ -87,19 +87,15 @@ the run with one line saying they are two runs.
 
 ## Step 0 — the settings and the surface's records
 
-1. **Check the settings** from the project root: `design-harness config check`. Where
-   the settings file, `design-harness.json`, is missing, is version 1, or records a path
-   that is gone, write it before anything else: run `design-harness setup --dry-run
-   --json` and ask the owner one question per surface it found, four to an
-   `AskUserQuestion` call, as `docs/engine/steps.md` → 0 → „The settings file is
-   current" says: „Confirm (Recommended)", the detected values in its description, then
-   „Leave this surface out", a correction typed under „Other" as `key=value` pairs
-   (`kind=ui signIn=/login checks=[]`); then run `design-harness setup --yes` with each
-   correction as `--set <s>.<key>=<value>` and each surface left out as `--drop <s>`. Under `auto` nothing is asked: `design-harness
-   setup --yes` takes the detection, and a value it cannot detect (a language) stops the
-   run with the key named. The settings are never edited by hand (`docs/settings.md`).
-   A surface whose `PRODUCT.md` is missing has nothing to judge against: `config check`
-   names it, and the run stops with that message and `docs/settings.md` → „The records".
+1. **Check the settings** from the project root, as `docs/engine/steps.md` → 0 → „The
+   settings file is current" says: `design-harness config show`. Where it fails saying
+   the settings file, `design-harness.json`, is missing, is version 1 or is out of
+   date, write it as `docs/settings.md` → „Writing the settings" says — only what setup
+   is unsure of is asked; under `auto`, nothing — and run it again. A surface with no
+   `PRODUCT.md` is only a warning here; where it is the run's own, item 2 fails naming
+   it — there is nothing to judge against: the run says so in one line, names
+   `/design-harness:init`, and ends. Another surface's missing records do not stop the
+   run.
 2. **Resolve the settings** from the project root:
    `design-harness config show --surface <s> --port auto` (`docs/engine/steps.md` → 0).
    Every step names settings, records and defaults by their dotted path and takes their
@@ -120,7 +116,8 @@ the run with one line saying they are two runs.
    state list, no acceptance criteria — ends the run with one line naming what it lacks.
 
 Then the run follows the files of „The files a run reads", from step 0 of
-`docs/engine/steps.md` on.
+`docs/engine/steps.md` on (its „The settings file is current" and „Resolve the settings
+once" are items 1 and 2 above, not run twice).
 
 ## The files a run reads
 

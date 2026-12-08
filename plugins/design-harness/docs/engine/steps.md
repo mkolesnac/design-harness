@@ -131,7 +131,7 @@ files to their agents and override their interactive steps:
   way Impeccable's new-work and `document` reference say; a change to product
   behaviour goes where the procedure says. No Impeccable design.json and no direction
   contract is left in the repo. A surface brief Impeccable writes into its own
-  run-state folder stays untracked (`design-harness config check`, which step 0 runs,
+  run-state folder stays untracked (`design-harness config show`, which step 0 runs,
   has git ignore that folder, `.impeccable/`).
 - **Context:** run `design-harness impeccable context --target <path>` once, from the
   surface's project root (`surfaces.<s>.root`), then `cd` back to the project root
@@ -265,17 +265,15 @@ wakes the run again after its work is done, and keeps an unattended session (`cl
 The procedure reads the argument and sets the scope. Then:
 
 - **The settings file is current.** The plugin writes `design-harness.json` itself.
-  Run `design-harness config check` from the project root (it also has git ignore the
-  folders runs write into a tree, `docs/settings.md` → „How setup detects", item 5).
-  Where the file is missing, is version 1, or records a path that is gone (`design-harness
-  config check` fails), run `design-harness setup --dry-run --json` and ask the owner
-  one question per surface it detected, four to an `AskUserQuestion` call: „Confirm
-  (Recommended)" first, the detected values in its description, then „Leave this
-  surface out"; a correction is typed under „Other" as `key=value` pairs (`kind=ui
-  language=cs signIn=/login`). Then run `design-harness setup --yes`, each correction
-  as `--set <s>.<key>=<value>` and each surface left out as `--drop <s>`. Under `auto`, `design-harness setup --yes`
-  takes the detection as it is; a value it cannot detect stops the run here, naming the
-  key (`docs/settings.md` → „How setup detects").
+  Run `design-harness config show` from the project root: it checks the file and every
+  record it points to first, and has git ignore the folders runs write into a tree
+  (`docs/settings.md` → „Checking it"). Where it fails saying the file is missing, is
+  version 1 or is out of date, write it as `docs/settings.md` → „Writing the settings"
+  says — the owner is asked only what the detection is unsure of; under `auto`, nothing
+  — and run it again. A surface with no records (no `PRODUCT.md`) is only a warning
+  here: where it is the run's own, „Resolve the settings once" below fails naming it,
+  and the run says so in one line, names `/design-harness:init`, and ends — there is
+  nothing to judge against. Another surface's missing records never stop the run.
 - **Resolve the settings once.** From the project root run
   `design-harness config show --surface <s> --port auto` (`<s>`: the surface the scope
   names; `--port auto` picks the free port `{port}` stands for in `surfaces.<s>.start`,
@@ -1246,6 +1244,7 @@ proposed.
   one. A second `AskUserQuestion` is allowed only when the user's „Other" answer asks
   for revised directions, or a correction after the build judges the look without
   naming the fix, or a miss's fix would change the look the owner picked (step 6,
-  item 4), or where the procedure allows one. Beside these, only setup's question at
-  step 0 and the sign-in's (2 → „Signing in"; `docs/site/app-pictures.md` → „The
+  item 4), or where the procedure allows one. Beside these, only the settings' questions
+  at step 0 (the values setup is unsure of, `docs/settings.md` → „Writing the
+  settings") and the sign-in's (2 → „Signing in"; `docs/site/app-pictures.md` → „The
   capture command") are asked, each only where the session lacks the answer.

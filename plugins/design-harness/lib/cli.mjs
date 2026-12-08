@@ -2,12 +2,16 @@
  * The dispatcher behind bin/design-harness. `route` decides what an argv asks
  * for; `main` does it and returns the exit code.
  *
- *   design-harness setup [--surface <name>] [--yes] [--dry-run] [--json] [--set …] [--drop …]
+ * Every command is Claude's: the owner starts the plugin's skills, and the skills
+ * call these (docs/settings.md → „The commands the skills call").
+ *
+ *   design-harness setup (--dry-run | --yes) [--surface <name>] [--json] [--set …] [--drop …]
  *   design-harness setup --help         its usage (lib/setup.mjs's header comment)
  *   design-harness config show [--surface <name>] [--json] [--port <n>|auto] [--wait <seconds>]
- *   design-harness config check        (also has git ignore the folders runs write into a tree)
- *   design-harness docs path <name> | docs list
- *   design-harness doctor
+ *                                       (checks the settings first, and has git ignore the
+ *                                       folders runs write into a tree)
+ *   design-harness docs path <name>
+ *   design-harness doctor               (makes the empty key file where there is none)
  *   design-harness <tool> [args]        one row of lib/tools.mjs each
  *   design-harness <tool> --help        the tool's header comment (not impeccable)
  *   design-harness help
@@ -18,15 +22,16 @@
  */
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { constants } from 'node:os';
+import { constants, homedir } from 'node:os';
 import { join } from 'node:path';
 
 import { checkSettings, flatten, loadConfig, settingsStatus } from './config.mjs';
-import { docPath, listDocs } from './docs.mjs';
+import { docPath } from './docs.mjs';
 import { formatDoctor, runDoctor } from './doctor.mjs';
 import { HarnessError, UsageError } from './errors.mjs';
+import { ensureKeysFile, keysFile, withKeys } from './keys.mjs';
 import { projectContext, projectRoot } from './projectRoot.mjs';
-import { excludeRunFolders, runSetup, terminalAsk } from './setup.mjs';
+import { excludeRunFolders, runSetup } from './setup.mjs';
 import { TOOLS } from './tools.mjs';
 
 export const BUILTINS = ['setup', 'config', 'docs', 'doctor', 'help'];
@@ -36,13 +41,11 @@ export function usage(pluginRoot, tools = TOOLS) {
   return [
     'usage: design-harness <command> [args]',
     '',
-    '  setup [--surface <name>] [--yes] [--dry-run] [--json] [--set <s>.<key>=<v>] [--drop <s>]',
-    '                       detect the surfaces, ask the owner, write design-harness.json (setup --help)',
+    '  setup (--dry-run | --yes) [--surface <name>] [--json] [--set <s>.<key>=<v>] [--drop <s>]',
+    '                       detect the surfaces (--dry-run), or write design-harness.json (--yes) (setup --help)',
     '  config show [--surface <name>] [--json] [--port <n>|auto] [--wait <seconds>]',
-    '                       the resolved settings (records, defaults and presets merged, paths absolute)',
-    '  config check         validate design-harness.json and every path it records',
+    '                       check the settings and every record they point to, then print them resolved',
     '  docs path <name>     the absolute path of a plugin doc (engine/steps, site/core, …)',
-    '  docs list            every plugin doc name',
     '  doctor               check the prerequisites and say what is degraded without each',
     '  help                 this text',
     '',
@@ -139,59 +142,77 @@ export async function waitForUrl({ load, surface, seconds, probe = answers, paus
   }
 }
 
+/**
+ * `config show`'s check, before anything is printed: the file against the schema and
+ * every path it records. An out-of-date file throws a HarnessError saying to write the
+ * settings again. A surface with no PRODUCT.md throws only where `--surface` names it
+ * (`/design-harness:init` writes its records); any other is a warning, so a run on
+ * one surface is not stopped by another's missing records. Returns the warnings,
+ * those of `surface` alone where one is named.
+ */
+export async function checkBeforeShow({ cwd, pluginRoot, surface }) {
+  const { settingsPath, errors, warnings } = await checkSettings({ cwd, pluginRoot });
+  const isNoRecords = (e) => /^surfaces\.[^.]+\.records → product: /.test(e);
+  const stale = errors.filter((e) => !isNoRecords(e));
+  if (stale.length) {
+    throw new HarnessError(`${settingsPath} is out of date (${stale.length} problem${stale.length === 1 ? '' : 's'}); write it again as docs/settings.md → „Writing the settings" says:`, { details: errors });
+  }
+  const noRecords = errors.filter(isNoRecords);
+  const named = noRecords.filter((e) => e.split('.')[1] === surface);
+  if (named.length) {
+    throw new HarnessError(`no records for ${surface}: a surface without PRODUCT.md has nothing to judge against; \`/design-harness:init\` writes its records:`, { details: named });
+  }
+  const all = [...noRecords.map((e) => `surfaces.${e.split('.')[1]}: no records for ${e.split('.')[1]} (${e.slice(e.indexOf(': ') + 2)}); \`/design-harness:init\` writes them`), ...warnings];
+  return surface === undefined ? all : all.filter((w) => w.startsWith(`surfaces.${surface}.`) || w.startsWith(`surfaces.${surface}:`));
+}
+
+/**
+ * Whether each image key is set (never its value): the environment the dispatcher
+ * filled from the key file, and fal's own key file for FAL_KEY.
+ */
+export function imageKeys(env, exists = existsSync, read = (p) => readFileSync(p, 'utf8')) {
+  const set = (name) => (env[name] || '').trim() !== '';
+  const falFile = join(env.HOME || homedir(), '.config', 'fal', 'key');
+  let falFromFile = false;
+  try {
+    falFromFile = exists(falFile) && read(falFile).trim() !== '';
+  } catch {
+    // an unreadable key file holds no key
+  }
+  return { OPENAI_API_KEY: set('OPENAI_API_KEY'), FAL_KEY: set('FAL_KEY') || falFromFile };
+}
+
 async function configCommand(args, io) {
   const [sub, ...rest] = args;
-  if (sub === 'show') {
-    const opts = parseShowArgs(rest);
-    const load = () => loadConfig({ cwd: io.cwd, surface: opts.surface, port: opts.port, pluginRoot: io.pluginRoot });
-    const got = opts.wait === undefined ? { ...(await load()), answered: true } : await waitForUrl({ load, surface: opts.surface, seconds: opts.wait });
-    const { config, warnings } = got;
-    for (const w of warnings) io.err(`design-harness: warning: ${w}`);
-    if (opts.json) io.out(JSON.stringify(config, null, 2));
-    else io.out(flatten(config).join('\n'));
-    if (!got.answered) {
-      io.err(`design-harness: nothing answered at surfaces.${opts.surface}.url (${config.surfaces?.[opts.surface]?.url ?? 'no URL'}) within ${opts.wait} s`);
-      return 1;
-    }
-    return 0;
+  if (sub !== 'show') throw new UsageError(`config: unknown subcommand "${sub ?? ''}" (show)`);
+  const opts = parseShowArgs(rest);
+  try {
+    const excluded = excludeRunFolders(projectContext(io.cwd).projectRoot);
+    if (excluded.length) io.err(`design-harness: git now ignores ${excluded.join(', ')} in this clone (added to its .git/info/exclude): design runs write them into the tree.`);
+  } catch {
+    // not a git clone: nothing to have git ignore, and the check below says so
   }
-  if (sub === 'check') {
-    if (rest.length) throw new UsageError(`config check takes no arguments (got ${rest.join(' ')})`);
-    let excluded = [];
-    try {
-      excluded = excludeRunFolders(projectContext(io.cwd).projectRoot);
-    } catch {
-      // not a git clone: nothing to have git ignore
-    }
-    if (excluded.length) io.out(`git now ignores ${excluded.join(', ')} in this clone (added to its .git/info/exclude): design runs write them into the tree.`);
-    const { settingsPath, errors, warnings, checked } = await checkSettings({ cwd: io.cwd, pluginRoot: io.pluginRoot });
-    for (const w of warnings) io.out(`warning: ${w}`);
-    for (const e of errors) io.out(`error: ${e}`);
-    if (errors.length) {
-      io.out(`config check: ${settingsPath}: ${errors.length} error(s), ${warnings.length} warning(s); run \`design-harness setup\` to rewrite it`);
-      return 1;
-    }
-    io.out(`config check: ${settingsPath} is valid; ${checked} referenced path(s) checked, ${warnings.length} warning(s)`);
-    return 0;
+  const checked = await checkBeforeShow({ cwd: io.cwd, pluginRoot: io.pluginRoot, surface: opts.surface });
+  const load = () => loadConfig({ cwd: io.cwd, surface: opts.surface, port: opts.port, pluginRoot: io.pluginRoot });
+  const got = opts.wait === undefined ? { ...(await load()), answered: true } : await waitForUrl({ load, surface: opts.surface, seconds: opts.wait });
+  const { config, warnings } = got;
+  config.imageKeys = imageKeys(io.env);
+  for (const w of [...checked, ...warnings]) io.err(`design-harness: warning: ${w}`);
+  if (opts.json) io.out(JSON.stringify(config, null, 2));
+  else io.out(flatten(config).join('\n'));
+  if (!got.answered) {
+    io.err(`design-harness: nothing answered at surfaces.${opts.surface}.url (${config.surfaces?.[opts.surface]?.url ?? 'no URL'}) within ${opts.wait} s`);
+    return 1;
   }
-  throw new UsageError(`config: unknown subcommand "${sub ?? ''}" (show, check)`);
+  return 0;
 }
 
 function docsCommand(args, io) {
   const [sub, ...rest] = args;
-  if (sub === 'list') {
-    if (rest.length) throw new UsageError('docs list takes no arguments');
-    const names = listDocs(io.pluginRoot);
-    if (names.length) io.out(names.join('\n'));
-    else io.err(`design-harness: no docs yet under ${join(io.pluginRoot, 'docs')}`);
-    return 0;
-  }
-  if (sub === 'path') {
-    if (rest.length !== 1) throw new UsageError('usage: design-harness docs path <name>');
-    io.out(docPath(io.pluginRoot, rest[0]));
-    return 0;
-  }
-  throw new UsageError(`docs: unknown subcommand "${sub ?? ''}" (path, list)`);
+  if (sub !== 'path') throw new UsageError(`docs: unknown subcommand "${sub ?? ''}" (path)`);
+  if (rest.length !== 1) throw new UsageError('usage: design-harness docs path <name>');
+  io.out(docPath(io.pluginRoot, rest[0]));
+  return 0;
 }
 
 async function doctorCommand(args, io) {
@@ -204,7 +225,11 @@ async function doctorCommand(args, io) {
   } catch {
     // outside a git repository: only the user's skills folder is looked in
   }
-  const checks = await runDoctor({ pluginRoot: io.pluginRoot, env: io.env, settings, projectRoot: root });
+  // The key file is made, empty, where there is none: the one file the owner fills.
+  const made = ensureKeysFile(io.env);
+  const keysPath = keysFile(io.env);
+  const checks = await runDoctor({ pluginRoot: io.pluginRoot, env: io.env, settings, projectRoot: root, keysFrom: io.keysFrom ?? {}, keysPath });
+  if (made) io.out(`made the key file ${keysPath} (empty, readable by its owner alone): the image keys go there`);
   const { lines, exitCode } = formatDoctor(checks);
   io.out(lines.join('\n'));
   return exitCode;
@@ -260,6 +285,11 @@ export async function main(argv, io) {
     tools: TOOLS,
     ...io,
   };
+  // The user's key file fills the keys the environment lacks, for every tool started
+  // and for doctor (lib/keys.mjs).
+  const keys = withKeys(ctx.env);
+  ctx.keysFrom = keys.from;
+  ctx.env = keys.env;
   const r = route(argv, ctx.tools);
   try {
     if (r.kind === 'help') {
@@ -274,7 +304,7 @@ export async function main(argv, io) {
       return 0;
     }
     if (r.kind === 'tool') return await runTool(r.tool, r.args, { pluginRoot: ctx.pluginRoot, cwd: ctx.cwd, env: ctx.env, stdio: ctx.stdio });
-    if (r.command === 'setup') return await runSetup(r.args, { ...ctx, ask: 'ask' in ctx ? ctx.ask : terminalAsk() });
+    if (r.command === 'setup') return await runSetup(r.args, ctx);
     if (r.command === 'config') return await configCommand(r.args, ctx);
     if (r.command === 'docs') return docsCommand(r.args, ctx);
     if (r.command === 'doctor') return await doctorCommand(r.args, ctx);

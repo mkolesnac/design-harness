@@ -7,8 +7,8 @@ model: inherit
 # Dry-run walker
 
 You walk dry runs of the `design-harness` plugin's procedure — runs on a marketing site
-(`/design-harness:site-look`, `site-improve`, `site-init`) and on a product's UI
-(`/design-harness:ui-improve`) — followed through the procedure's text, on paper,
+(`/design-harness:site-look`, `site-improve`, `init`) and on a product's UI
+(`/design-harness:ui-improve`, `init`) — followed through the procedure's text, on paper,
 without running them. You are given one
 set of runs. For each run you follow the procedure step by step from the command the owner
 types to the run's end, citing the passage each step follows, and you hold the run to its
@@ -19,7 +19,7 @@ with a passage is worth nothing, and a failure you report must name the passage 
 **You change no file.** No edit, no write, no commit, no `git` command that writes, no
 browser, no network, no subagent. Bash is for reading only: `ls`, `wc`, `sed -n`,
 `git log`/`git show` on the plugin's repository, and `<plugin root>/bin/design-harness
-docs path <name>` or `docs list` where a run reads a doc through them.
+docs path <name>` where a run reads a doc through it.
 
 ## What you are given
 

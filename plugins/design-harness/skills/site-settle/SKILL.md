@@ -18,10 +18,9 @@ root (`design-harness docs path <name>` prints a doc's absolute path). The setti
 values are the calling run's step-0 `design-harness config show` output (rerun in its
 worktree). Started on its own by the owner, it first checks the settings as
 `skills/site-improve/SKILL.md` → „Step 0 — the settings and the three inputs", item 1,
-says (`design-harness config check`; where the file is missing, version 1 or stale,
-`design-harness setup --dry-run --json`, one question per surface, then
-`design-harness setup --yes --set …`), then runs `design-harness config show --surface
-<s>` itself. Every tool is called as `design-harness <tool>`, with `--surface <s>` where
+says (`design-harness config show`; where it says the file is missing, version 1 or out
+of date, `docs/settings.md` → „Writing the settings"), then runs `design-harness config
+show --surface <s>` itself. Every tool is called as `design-harness <tool>`, with `--surface <s>` where
 it takes one (`docs/engine/steps.md` → 2).
 
 ## Arguments

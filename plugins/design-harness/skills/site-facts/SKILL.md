@@ -23,9 +23,8 @@ commits, and writes nothing to the file before the owner's yes.
 read from `design-harness config show --surface <s>` (`<s>` the settings' one surface of
 kind `site`), which this skill runs from the project root after checking the settings as
 `skills/site-improve/SKILL.md` → „Step 0 — the settings and the three inputs", item 1,
-says (`design-harness config check`; where the file is missing, version 1 or stale,
-`design-harness setup --dry-run --json`, one question per surface, then
-`design-harness setup --yes --set …`; under `auto`, `design-harness setup --yes`).
+says (`design-harness config show`; where it says the file is missing, version 1 or out
+of date, `docs/settings.md` → „Writing the settings").
 **The code it checks against** is the roots of the project's surfaces of kind `ui`
 (`surfaces.<u>.root` of each — the product's own code); the project's surfaces, their
 kinds and roots are read from `design-harness config show` run without `--surface`, as

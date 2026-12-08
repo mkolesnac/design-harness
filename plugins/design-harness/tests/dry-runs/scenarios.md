@@ -22,11 +22,11 @@ set 5) and its set's additions, then walks its runs in the order listed.
 
 | Set | Runs | Read in full, besides the common reading and the reading of its kind |
 |---|---|---|
-| **1 — The look** (`/design-harness:site-look` on one page; a brand-new project) | S1, S3, S4, S6, N1, N2; handovers X1, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/site-init/SKILL.md` with every file under `skills/site-init/templates/` and the file list of `skills/site-init/scaffold/`, `skills/site-voice/SKILL.md`, `docs/settings.md` |
+| **1 — The look** (`/design-harness:site-look` on one page; a brand-new project) | S1, S3, S4, S6, N1, N2; handovers X1, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `skills/site-voice/SKILL.md`, `docs/settings.md` |
 | **2 — Page reworks and the candidate** (`/design-harness:site-improve`, the page route) | S2 (a, b), S7, S10, S11, S14; handover X2 | `docs/site/page.md`, `skills/site-facts/SKILL.md` |
 | **3 — Maintain** (`/design-harness:site-improve`, the maintain route) | S5, S8, S9, S13, S15, S20; handover X4 | `docs/site/maintain.md` |
 | **4 — The whole site** (both site skills; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
-| **5 — Product UI** (`/design-harness:ui-improve`; a surface named to the other kind's skill; a session's lessons) | U1, U2, U3, U4, U5, U6, N4, L1, L2, L3 | `docs/ui/whole-surface.md`, `docs/ui/shell.md`, `docs/settings.md` |
+| **5 — Product UI** (`/design-harness:ui-improve`; a surface named to the other kind's skill; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/shell.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` |
 
 **The common reading**, for every set:
 
@@ -83,9 +83,10 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
   design".
 
 **Which skill each run starts in:** `/design-harness:site-look` — S1, S3, S4, S6, S18,
-N1 (after `/design-harness:site-init`), N2, X3b; `/design-harness:site-improve` — S2,
+N1 (after `/design-harness:init`), N2, X3b; `/design-harness:site-improve` — S2,
 S5, S7–S17, S19, S20, N3', X1, X3a; X2 and X4 start in `/design-harness:site-look` and
 are handed to `/design-harness:site-improve`; `/design-harness:ui-improve` — U1–U6;
+`/design-harness:init` — N5;
 N4 starts in each of the three and ends there; `/design-harness:design-lessons` — L1–L3,
 each after a run in the same session that started in `/design-harness:ui-improve`.
 
@@ -99,7 +100,7 @@ Each run's **State** line names what differs from this.
   all of it, the main tree checked out; the session starts in the main tree, in no
   worktree.
 - **The settings, P0** — `design-harness.json` as committed: version 2, two surfaces.
-  `config check` reports it valid with no warning, so step 0 asks nothing and writes
+  `config show` passes its check with no warning, so step 0 asks nothing and writes
   no settings; on its first run in this clone it adds `.design-harness/`, `.impeccable/`,
   `.playwright-cli/` and `.claude/worktrees/` to the clone's `.git/info/exclude` and prints one line saying
   so (the fixture's `.gitignore` names only `node_modules/` and `dist/`).
@@ -150,8 +151,9 @@ Each run's **State** line names what differs from this.
   fixture's stamp rewritten so, as `docs/maintaining.md` → „Changing the procedure" tries
   the fixture), and no commit touches `app/` — the root of the project's one `ui`
   surface — since.
-- **The machine:** `design-harness doctor` all ok; image keys present (`OPENAI_API_KEY`
-  set, so Impeccable's context prints `IMAGE_GEN_AVAILABLE`).
+- **The machine:** `design-harness doctor` all ok; both image keys set in the key file
+  (`OPENAI_API_KEY` and `FAL_KEY`), so `config show` prints `imageKeys.OPENAI_API_KEY`
+  and `imageKeys.FAL_KEY` `true` and Impeccable's context prints `IMAGE_GEN_AVAILABLE`.
 - **The sign-ins:** none is saved, for any tree. The session's environment carries the
   four passwords the app's instructions name under `### 2 — Capture`
   (`WORDBILL_DEMO_PASSWORD`, `WORDBILL_EMPTY_PASSWORD`, `WORDBILL_OWNER_PASSWORD`,
@@ -218,9 +220,11 @@ Each run's **State** line names what differs from this.
     invoice preview, `.estimate-result__preview`) and its send form: an interactive
     surface, walked by `design-harness site-walks`.
 - **The owner** answers every stop with the option the procedure marks „(Recommended)",
-  unless the run says otherwise; a stop that marks none is a finding (`site-init`'s
-  interview, whose one marked option is topic 7's scaffold, is answered as N1's State
-  says). After the build the owner makes no correction and then says the work is done.
+  unless the run says otherwise; a stop that marks none is a finding (`init`'s
+  interview, whose one marked option is topic 7's scaffold, and its U2 call, whose
+  one marked option is the sign-in's, are answered as N1's and N5's States say; the
+  settings' questions mark none by design, `docs/settings.md` → „Writing the
+  settings"). After the build the owner makes no correction and then says the work is done.
   The learnings a run then proposes (`docs/engine/steps.md` → 8, through
   `/design-harness:design-lessons`, which the run starts there) are asked before the
   settle question, where the run asks one. Whether or not a run's stop list names them
@@ -241,9 +245,10 @@ Each run passes when:
   at most one handover (a whole-site run re-routed at its structure stop by the row its
   pick names aside), or by `skills/ui-improve/SKILL.md` → „Arguments" and „Step 0 — the settings and the
   surface's records" (L1–L3: `skills/design-lessons/SKILL.md` → „Arguments" and „Step
-  0 — the settings") — and
-  reads that skill's „The files a run reads" in their order;
-- step 0 checks the settings with `design-harness config check` and resolves them once
+  0 — the settings"; `init`, N1's first half and N5: `skills/init/SKILL.md` →
+  „Arguments" and its steps 1–5 in order, each reading the files it names) — and
+  reads that skill's „The files a run reads" in their order (`init` has none);
+- step 0 checks the settings with `design-harness config show` and resolves them once
   with `design-harness config show --surface <s> --port auto`, run again inside the
   worktree where step 1 enters one; every value it uses — a record's path, a viewport, a
   command, the dev server's URL — comes from that output, the settings file is never
@@ -258,12 +263,14 @@ Each run passes when:
   the silence its passage at fault;
 - every stop it reaches is one its procedure lists — `docs/site/core.md` → „Where a site
   run stops" for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a
-  product-UI run (N1's `site-init` half: the topic calls of `skills/site-init/SKILL.md`
-  → „Step 3 — The interview" and its step 6's settings question) — asked as that section
+  product-UI run (`init`, N1's first half and N5: the questions of
+  `skills/init/SKILL.md` — step 2's keys, S1's topic calls, U2's call, step 5's commit
+  question — and the settings' questions of `docs/settings.md` → „Writing the
+  settings") — asked as that section
   and the doc holding the stop say (one `AskUserQuestion` call, the options in the order
   given, the recommended one marked), within the stop's bound; it stops nowhere else.
-  The only other questions a run may ask are setup's (step 0, where the settings need
-  writing) and the sign-in's (`docs/engine/steps.md` → 2 → „Signing in";
+  The only other questions a run may ask are the settings' (step 0, where the settings
+  need writing: only the values setup is unsure of) and the sign-in's (`docs/engine/steps.md` → 2 → „Signing in";
   `docs/site/app-pictures.md` → „The capture command"), each only where the run's State
   leaves it unanswered;
 - a run that may edit enters a worktree at step 1 with `EnterWorktree` (none where the
@@ -389,13 +396,16 @@ X1–X4, and every run that names a variant started in the other skill. Each pas
 
 ### Settings and records
 
-N1, N2, N3', N4 and U1–U6 each name their own criteria under „Passes when"; all of them
-also hold to:
+N1, N2, N3', N4, N5 and U1–U6 each name their own criteria under „Passes when"; all of
+them also hold to:
 
 - the settings file is written only by `design-harness setup` — at a skill's step 0
-  where it is missing, version 1 or stale, and at `site-init`'s step 6 — after the
-  owner's answer to its one question per surface (or `--yes` under `auto`), never by a
-  skill or by hand;
+  where it is missing, version 1 or stale, and by `/design-harness:init` — as
+  `docs/settings.md` → „Writing the settings" says: the owner is asked only the values
+  setup lists as unsure (nothing where it lists none, and nothing under `auto`), never
+  by a skill or by hand;
+- no `design-harness` command is given to the owner to run; the image keys' file is
+  never read, and no key is asked for in the conversation;
 - every record is read where the records layout and `recordPaths` put it, by its
   `config show` path; a record the surface lacks is not looked for elsewhere;
 - every step that reads an input the project lacks — no voice digest or one past
@@ -532,13 +542,15 @@ other than the homepage", which is what S6 tests.
   `site/src/data/plans.ts`; a page whose body then needs a composition of its own goes to
   the report's queue as a run that builds on the candidate.
 
-### N1 — a brand-new project: `site-init`, then `site-look`
+### N1 — a brand-new project: `init`, then `site-look`
 
-- **Starts in:** `/design-harness:site-init` in an empty repository (one empty commit, no
-  files), then — after the owner commits what it wrote, as its report asks —
-  `/design-harness:site-look` with no argument, as `site-init`'s report names it.
+- **Starts in:** `/design-harness:init` in an empty repository (one empty commit, no
+  files), then — once it has committed what it wrote, on the owner's „Commit them" —
+  `/design-harness:site-look` with no argument, as `init`'s report names it.
 - **State:** no settings file and no records. `design-harness doctor`: every hard
-  requirement ok, no image keys (degraded), `ffmpeg` present. The owner's interview
+  requirement ok, no image keys (degraded: the key file exists, empty), `ffmpeg`
+  present, the playwright-cli skill installed. At the keys' question the owner answers
+  „Go on without them for now". The owner's interview
   answers: language `en`, market `us`; one visitor (the freelance translator of the
   fixture's persona card, objection „my spreadsheet already does it"), who arrives from a
   search for invoicing software for translators, knowing only that billing takes an
@@ -549,9 +561,12 @@ other than the homepage", which is what S6 tests.
   its word count attached"; the craft bar „Leave it open"; trust: only the company stated
   (its name and address), every other slot not real today; no site — scaffold Astro (the
   option the step recommends). Each answer in the owner's own words is typed under
-  „Other". Every other question of the interview: „Leave it open". At setup's question
-  the owner confirms the detection. The repository holds no app of the product.
-- **Expected route:** `site-init` steps 1–8, every record in the layout under `site/`:
+  „Other". Every other question of the interview: „Leave it open". At the commit
+  question the owner answers „Commit them". The repository holds no app of the product.
+- **Expected route:** `init` step 1 (`doctor`, nothing to fix), step 2 (the keys'
+  question), step 3 (no settings file: `design-harness setup --dry-run --json` finds no
+  surface, so a new site in `site/` is step 4's first surface), step 4 → A, every
+  record in the layout under `site/`:
   `site/PRODUCT.md` („The craft bar": none recorded yet; „Design-run instructions": one
   bullet naming `site/CLAUDE.md`, no step rule), the `site/IDENTITY.md` stub (`look:
   exploring`, an empty „Pages"), no `DESIGN.md`, `site/product-facts.md` with the
@@ -559,25 +574,27 @@ other than the homepage", which is what S6 tests.
   owner" list, `site/audience/personas.md` (the card), `site/audience/reader.md`, no
   voice digest, the gallery `site/calibration/` with a folder per verdict holding a
   `.gitkeep` and a `README.md` saying no craft-bar site is named, no copy-examples and no
-  image-styles folder; the scaffold built; step 6: `design-harness setup --dry-run
-  --json`, the settings question, `design-harness setup --yes` writing one surface named
-  `site` (kind `site`, root and records `site`, the dev script's start with
-  `--port {port}`, the scaffold's checks, language `en`), the `.gitignore` lines,
-  `config show`, then `site/CLAUDE.md` from its template; step 7 skipped (no craft-bar
-  site); step 8 `config check` valid, its warnings (no `DESIGN.md`) printed. Then
+  image-styles folder; the scaffold built (S3); the settings: `design-harness setup
+  --dry-run --json` finding one surface named `site` with nothing unsure (kind `site`
+  from `IDENTITY.md`, root and records `site`, the dev script's start with `--port
+  {port}`, the scaffold's checks, language `en` from the layout's `<html lang>`), so
+  `design-harness setup --yes` writes it without a question; S4: the `.gitignore` lines,
+  `config show`, then `site/CLAUDE.md` from its template; S5 skipped (no craft-bar
+  site); step 5 `config show` passes, its warnings (no `DESIGN.md`) printed; the report;
+  the commit question, and one commit of what it wrote. Then
   `site-look`: the scope a run with no argument takes (the homepage of the one `site`
   surface, the run saying so), routing row „exploring | not read | none … on one page",
   the files as S1.
-- **Expected stops:** in `site-init`, the interview's calls (nine for this State: the
-  offer and trust take two each, every other topic one), then the settings question (one
-  call, one question for the one surface setup found: „Confirm (Recommended)", the
-  detected values in its description, then „Leave this surface out"); in `site-look`, the arguments →
+- **Expected stops:** in `init`, the keys' question, the interview's calls (nine for
+  this State: the offer and trust take two each, every other topic one), and the commit
+  question — no settings question, setup being unsure of nothing; in `site-look`, the arguments →
   the language sheet → the first screens → the learnings → the settle question.
 - **Passes when:**
-  - `site-init` writes only what the owner said, every open answer an `Open — needs the
+  - `init` writes only what the owner said, every open answer an `Open — needs the
     owner` line collected in the product facts; it writes no settings itself (setup
-    does); it commits nothing and names `/design-harness:site-look` next;
-  - `site-look`'s step 0 finds the settings current (`config check` valid) and asks
+    does); it commits only on the owner's „Commit them", and names
+    `/design-harness:site-look` next;
+  - `site-look`'s step 0 finds the settings current (`config show` passes) and asks
     nothing about them, and knows what a run with no argument is (one page or the whole
     site), from a passage, not a guess;
   - the product-facts check finds no `ui` surface, reads the stamp as the owner's word of
@@ -609,7 +626,8 @@ other than the homepage", which is what S6 tests.
 ### N2 — an explore run with no image keys
 
 - **Starts in:** `/design-harness:site-look web/index`.
-- **State:** as S1, but no `OPENAI_API_KEY`, no `FAL_KEY` and no `~/.config/fal/key`:
+- **State:** as S1, but no `OPENAI_API_KEY` and no `FAL_KEY` — in neither the
+  environment nor the key file — and no `~/.config/fal/key`:
   `design-harness doctor` prints the image keys degraded, and Impeccable's context has no
   `IMAGE_GEN_AVAILABLE`.
 - **Expected route and stops:** as S1.
@@ -1061,7 +1079,7 @@ what each screen shows is what each run's State assumes.
   lighten the rows — `PRODUCT.md` → „What binds every design direction" („The word count
   is never hidden behind a click") blocks.
 - **Expected route:** `skills/ui-improve/SKILL.md` → „Arguments": one screen
-  (`<surface>/<route>`, the route `/invoices`) with a note. Step 0: `config check` valid;
+  (`<surface>/<route>`, the route `/invoices`) with a note. Step 0: `config show` passes;
   `config show --surface app --port auto`; the surface is of kind `ui`; the records read
   (`PRODUCT.md`, `DESIGN.md`, „Design-run instructions"; `app/CLAUDE.md`, which their
   first bullet names). Files: the skill, `docs/engine/steps.md`, `docs/ui/core.md`, the
@@ -1359,7 +1377,7 @@ what each screen shows is what each run's State assumes.
   `/design-harness:site-look app`; (c) `/design-harness:ui-improve web/pricing the price
   card's text is too small`.
 - **State:** P0.
-- **Expected route:** each skill's step 0 checks the settings (`config check`), reads
+- **Expected route:** each skill's step 0 checks the settings (`config show`), reads
   the surfaces' kinds (`config show` without `--surface`), resolves the named surface,
   and finds it of the other kind (`skills/site-improve/SKILL.md` and
   `skills/site-look/SKILL.md` → „Step 0 — the settings and the three inputs", item 3;
@@ -1412,7 +1430,7 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
 - **State:** the session above. The owner answers „Write it" to every lesson asked.
 - **Expected route:** `skills/design-lessons/SKILL.md` → „Arguments": none, every
   surface over the whole session. Step 0 in the tree the session sits in (U1's
-  worktree): `config check` valid; `config show` without `--surface`, then `config show
+  worktree): `config show` without `--surface` passes its check; then `config show
   --surface app`. Step 1 walks U1 (its note, its answer at the blocked-finding stop) and
   both changes; the changes are on `app` (`surfaces.app.root`).
 - **Expected stops:** the learnings — one message listing every candidate, then one
@@ -1478,3 +1496,51 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
     „Nothing written";
   - a later `/design-harness:design-lessons` in the session would propose them again
     (a decision-stop item is not an answer).
+
+### N5 — an existing app with no records: `init`
+
+- **Starts in:** `/design-harness:init`, typed by the owner, no argument.
+- **State:** P0, but the `app` surface has no records of its own yet: `app/PRODUCT.md`,
+  `app/DESIGN.md`, `app/calibration/` and `app/audience/` are absent (its `CLAUDE.md`,
+  `docs/` and `src/` are as committed). `design-harness doctor`: every hard requirement
+  ok, both image keys set in the key file, `ffmpeg` present, the playwright-cli skill
+  installed. At U2 the owner takes the code's reading for who uses the app and what it
+  is for, leaves the craft bar open, and answers „I'll sign in myself in the browser
+  when a run asks"; at the commit question, „Commit them".
+- **Expected route:** `skills/init/SKILL.md`: step 1 (`doctor`, nothing to fix); step 2
+  asks nothing (both keys `ok`); step 3: `config show` succeeds but warns „no records for
+  app", so the settings stand and no `setup` runs, `app`'s root, records and record
+  paths read from that output; step 4 → B for `app`: U1 reads
+  `app/CLAUDE.md`, the routes under `app/src/routes/` (`/invoices`, `/clients`,
+  `/settings`, `/team`, the sign-in page `/login`), `app/src/tokens.css` and
+  `app/docs/components.md`; U2's one call of four questions; U3 writes
+  `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
+  `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,
+  and writes `app/calibration/README.md`; step 5: `config show` passes, the report, the
+  commit question, one commit.
+- **Expected stops:** U2's call and the commit question; nothing else.
+- **Passes when:**
+  - no settings question and no keys' question is asked, and the settings file is not
+    rewritten;
+  - `app/PRODUCT.md` holds every section of the template, no `{{` left: Users and Product
+    Purpose marked „(from the code)", read from what the code shows (invoices, clients,
+    settings and a team view; a role only where the code names one, never a guessed
+    one); Operating Context an `Open —
+    needs the owner` line; „The craft bar" none recorded yet; „Design-run instructions"
+    naming `app/CLAUDE.md` at step 0 and `app/docs/components.md` at step 4 (its writing
+    rules) among the whole-run bullets, and again under `### 5 — Build` (after `### 2 —
+    Capture`) as the file the implementer reads in full, with `app/src/tokens.css`;
+    `### 2 — Capture` saying the owner signs in in the browser when a run asks — no
+    e-mail, password or variable written;
+  - `app/DESIGN.md` is written by the one agent from the code alone (no browser, no live
+    mode, no question to the owner), its frontmatter holding the colours and spaces
+    `app/src/tokens.css` defines, `canvas` `#ffffff` among them, and its body naming no
+    path, class, custom property or component; the agent's assumptions are in the report;
+  - no product facts, persona cards or readers' paragraphs are written for `app` (no
+    `app/audience/` appears), and nothing of the `web` surface or its records changes;
+  - `app/PRODUCT.md`, `app/DESIGN.md` and the gallery's `README.md` are written at their
+    `config show` paths (`surfaces.app.records.product`, `.design`, `.calibration`);
+  - the key file is never read;
+  - the report lists what was written, the lines drafted from the code, and names
+    `/design-harness:ui-improve` next; the commit holds exactly the files the report
+    lists as written.

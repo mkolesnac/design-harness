@@ -2,7 +2,7 @@
  * Astro framework preset: what a capture hides, what a static copy of a served
  * page strips, the tag that wraps an interactive island, and the notes the
  * site's code rules take for this framework (`docs/site/records.md` → „The
- * code's rules"; the site's `CLAUDE.md` that `/design-harness:site-init` writes,
+ * code's rules"; the site's `CLAUDE.md` that `/design-harness:init` writes,
  * and that `PRODUCT.md` → „Design-run instructions" names, copies them).
  *
  * Every value is plain data (strings, arrays), so `design-harness config show`
@@ -31,7 +31,7 @@ export default {
   /**
    * How the site's code rules apply in this framework, one short rule each,
    * for the implementer and the site's `CLAUDE.md` of mechanics. The palette note
-   * assumes the stylesheet `/design-harness:site-init` scaffolds (Tailwind v4).
+   * assumes the stylesheet `/design-harness:init` scaffolds (Tailwind v4).
    */
   notes: [
     'A locked palette: the stylesheet\'s @theme block clears Tailwind\'s built-in palette (--color-*: initial), so only the declared colour tokens exist; an off-system colour class (bg-blue-500) emits no CSS and shows as a missing background. Colour-free layout utilities stay fine; a new colour is a token in @theme, documented in its comment.',

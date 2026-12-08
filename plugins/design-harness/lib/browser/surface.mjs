@@ -55,7 +55,7 @@ export async function resolveSurface({ cwd = process.cwd(), surface, pluginRoot 
   }
   if (!ctx || !existsSync(ctx.settingsPath)) {
     if (surface !== undefined) {
-      const where = ctx ? `${ctx.settingsPath} does not exist; run \`design-harness setup\`` : `${cwd} is not inside a git repository`;
+      const where = ctx ? `${ctx.settingsPath} does not exist; write it as docs/settings.md → „Writing the settings" says` : `${cwd} is not inside a git repository`;
       throw new HarnessError(`--surface ${surface}: no settings file to read it from (${where})`);
     }
     return null;

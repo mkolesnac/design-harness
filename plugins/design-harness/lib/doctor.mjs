@@ -9,10 +9,14 @@
  *             (its hooks are Node and python3) and which is shown only for scripts
  *             of a project's own
  *
+ * The image keys are read from the environment, then from the user's key file
+ * (lib/keys.mjs), which `doctor` makes, empty, where there is none; a key's value
+ * is never printed, only where it was found.
+ *
  * Inside a project, a last line reports its settings file (design-harness.json):
  * ok when it is version 2 and every path it records is there; degraded when it is
- * missing, version 1, invalid or stale (a recorded path gone) — `design-harness
- * setup` writes it, and a skill's step 0 runs setup when it finds it so.
+ * missing, version 1, invalid or stale (a recorded path gone) — `/design-harness:init`
+ * writes it, and a run's step 0 writes it where it finds it so.
  *
  * `projectRoot`, when doctor runs inside a git repository, is where a project-level
  * install of the playwright-cli skill is looked for, beside the user's.
@@ -26,6 +30,8 @@ import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { delimiter, join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+import { keysFile } from './keys.mjs';
 
 export const MIN_NODE_MAJOR = 24;
 
@@ -93,6 +99,8 @@ export async function runDoctor({
   probe = defaultProbe,
   settings = null,
   projectRoot = null,
+  keysFrom = {},
+  keysPath = keysFile({ HOME: home }),
 }) {
   const checks = [];
   const add = (name, status, detail, without) => checks.push({ name, status, detail, ...(without ? { without } : {}) });
@@ -198,23 +206,28 @@ export async function runDoctor({
     }
   }
 
-  const openai = (env.OPENAI_API_KEY || '').trim() !== '';
-  if (openai) add('OPENAI_API_KEY', 'ok', 'set');
-  else add('OPENAI_API_KEY', 'degraded', 'not set', 'no Impeccable image generation: comps are skipped or drawn as HTML sketches, generated pieces drawn in HTML (docs/site/core.md → „Build paths" → „Without image generation")');
+  // The keys: from the environment, or from the user's key file (lib/keys.mjs),
+  // which the dispatcher has already added to `env`; `keysFrom` says which.
+  const where = (name) => (keysFrom[name] === 'keys file' ? `set in ${keysPath}` : 'set in the environment');
+  const fill = (name) => `not set: paste it after \`${name}=\` in ${keysPath}`;
+  if ((env.OPENAI_API_KEY || '').trim() !== '') add('OPENAI_API_KEY', 'ok', where('OPENAI_API_KEY'));
+  else add('OPENAI_API_KEY', 'degraded', fill('OPENAI_API_KEY'), 'no Impeccable image generation: comps are skipped or drawn as HTML sketches, generated pieces drawn in HTML (docs/site/core.md → „Build paths" → „Without image generation")');
 
+  // fal's own key file (~/.config/fal/key) still counts, after the environment and ours.
   const falFile = join(home, '.config', 'fal', 'key');
   let fal = null;
-  if ((env.FAL_KEY || '').trim() !== '') fal = 'FAL_KEY set';
-  else if (probe.exists(falFile) && probe.readFile(falFile).trim() !== '') fal = `key file ${falFile}`;
-  if (fal) add('fal key', 'ok', fal);
-  else add('fal key', 'degraded', `neither FAL_KEY nor ${falFile}`, 'no `design-harness image` (generate, adopt, train, animate): what it would make falls back as docs/site/core.md → „Build paths" → „Without image generation" says');
+  if ((env.FAL_KEY || '').trim() !== '') fal = where('FAL_KEY');
+  else if (probe.exists(falFile) && probe.readFile(falFile).trim() !== '') fal = `set in fal's key file ${falFile}`;
+  if (fal) add('FAL_KEY', 'ok', fal);
+  else add('FAL_KEY', 'degraded', fill('FAL_KEY'), 'no `design-harness image` (generate, adopt, train, animate): what it would make falls back as docs/site/core.md → „Build paths" → „Without image generation" says');
 
   if (settings) {
-    const fix = 'no surface is known to a run until it is written: run `design-harness setup` (a skill\'s step 0 runs it too)';
+    const fix = 'no surface is known to a run until it is written: `/design-harness:init` writes it (a run\'s step 0 does too)';
     if (settings.state === 'ok') add('settings', 'ok', settings.detail);
     else if (settings.state === 'none') add('settings', 'degraded', `${settings.detail}: the project has no settings file yet`, fix);
     else if (settings.state === 'old') add('settings', 'degraded', `${settings.detail}`, fix);
     else if (settings.state === 'stale') add('settings', 'degraded', `stale — ${settings.detail}`, fix);
+    else if (settings.state === 'records') add('settings', 'degraded', settings.detail, 'a surface without PRODUCT.md has nothing to judge against: `/design-harness:init` writes its records');
     else add('settings', 'degraded', `invalid — ${settings.detail}`, fix);
   }
   return checks;

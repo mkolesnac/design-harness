@@ -60,7 +60,8 @@ stops, each with the doc whose „Where a site run stops" holds it:
 - **At the end of the run, settle or keep exploring** — `skills/site-settle/SKILL.md`,
   whose question the run asks itself at its end.
 
-Beside these, only setup's question at step 0 and the sign-in's
+Beside these, only the settings' questions at step 0 (the values setup is unsure of,
+`docs/settings.md` → „Writing the settings"; none under `auto`) and the sign-in's
 (`docs/engine/steps.md` → 2 → „Signing in"; `docs/site/app-pictures.md` → „The capture
 command") are asked, each only where the session lacks the answer.
 
@@ -445,9 +446,13 @@ code-led as on any surface.
 
 **Without image generation.** Two generators make the site's pictures: Impeccable's
 (`design-harness impeccable generate-image`), which needs `IMAGE_GEN_AVAILABLE` in
-Impeccable's context output (an `OPENAI_API_KEY` in the session's environment), and the
-image tool (`design-harness image`), which needs its own key (`FAL_KEY` or
-`~/.config/fal/key`); `design-harness doctor` says which is set. Without Impeccable's, a
+Impeccable's context output (an `OPENAI_API_KEY`), and the image tool (`design-harness
+image`), which needs its own key (`FAL_KEY`) — each from the environment or the user's
+key file (`docs/settings.md` → „The image keys"). Step 0's `config show` says which is
+set (`imageKeys.OPENAI_API_KEY`, `imageKeys.FAL_KEY`): a run reads it there, before any
+step that would make a picture, and never calls `design-harness image generate`,
+`train` or `animate` where `imageKeys.FAL_KEY` is `false` (`styles` and `adopt`, which
+send nothing to fal, still run). Without Impeccable's, a
 picture agent's comps are skipped (2b, item 6), the language pairs and the roll's comps
 are HTML sketches (`docs/site/page.md` → „Build paths"), a piece whose brief would pick
 the generated form or a generated render is drawn in HTML, and a painting, a photograph

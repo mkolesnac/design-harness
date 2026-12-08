@@ -16,7 +16,9 @@
 // its path ending in .json, settings or not); a brief gets `defaults.images.clipCap` clips,
 // counted in the clip ledger `~/.cache/design-harness/<project-slug>/animate-ledger.json`
 // (outside the repository and the temp folder, so the cap survives a reboot
-// and every worktree). The fal.ai key is FAL_KEY or `~/.config/fal/key`.
+// and every worktree). The fal.ai key is FAL_KEY — from the environment, or from the
+// user's key file `~/.config/design-harness/keys.env`, which the dispatcher reads —
+// else fal's own `~/.config/fal/key`.
 // `animate` and `finish` need ffmpeg on PATH. SVG previews are rendered with
 // resvg from the plugin's own dependencies, macOS Quick Look the fallback.
 //
@@ -38,6 +40,7 @@ import { basename, dirname, extname, join, resolve } from 'node:path'
 
 import { resolveSurface, takeSurfaceOption } from '../../lib/browser/surface.mjs'
 import { loadResvg } from '../../lib/deps.mjs'
+import { keysFile } from '../../lib/keys.mjs'
 import { ffmpeg, ffmpegFrames, ffmpegProbe, requireFfmpeg } from '../../lib/ffmpeg.mjs'
 import {
   ANIMATE_CLIP_CAP,
@@ -105,9 +108,9 @@ function readKey() {
   const key = falKey(process.env, () => (existsSync(KEY_FILE) ? readFileSync(KEY_FILE, 'utf8') : null))
   if (key) return key
   fail(
-    'No fal.ai key. Create one at https://fal.ai/dashboard/keys, then either\n' +
-      `  export FAL_KEY=…   or   save it to ${KEY_FILE}\n` +
-      '(the file is read by every project and worktree; never put the key in a repository).',
+    `No fal.ai key: FAL_KEY is in neither the environment nor ${keysFile()} (nor fal's own ${KEY_FILE}).\n` +
+      `Create one at https://fal.ai/dashboard/keys and paste it after FAL_KEY= in ${keysFile()}\n` +
+      '(the dispatcher reads that file for every project and worktree; never put the key in a repository).',
   )
 }
 

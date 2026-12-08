@@ -91,7 +91,7 @@ describe('loadConfig', () => {
     expect(err).toBeInstanceOf(HarnessError);
     expect(err.message).toContain(join(repo, 'design-harness.json'));
     expect(err.message).toMatch(/does not exist/);
-    expect(err.message).toContain('run `design-harness setup`');
+    expect(err.message).toContain('write it as docs/settings.md → „Writing the settings" says');
   });
 
   test('a file that is not JSON fails naming the file', async () => {
@@ -101,16 +101,16 @@ describe('loadConfig', () => {
     expect(err.message).toContain('is not valid JSON');
   });
 
-  test('a version-1 file is refused with „run `design-harness setup`“', async () => {
+  test('a version-1 file is refused, saying the settings are written again', async () => {
     const repo = makeRepo();
     writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ language: 'en', market: 'us', surfaces: { web: { kind: 'marketing-site', root: 'site' } } }));
     const err = await loadError({ cwd: repo });
     expect(err).toBeInstanceOf(HarnessError);
     expect(err.message).toBe(
-      `${join(repo, 'design-harness.json')} is a version-1 settings file (the hand-written profile of design-harness 1.x); this plugin reads version 2: run \`design-harness setup\` to replace it`,
+      `${join(repo, 'design-harness.json')} is a version-1 settings file (the hand-written profile of design-harness 1.x); this plugin reads version 2: write it again as docs/settings.md → „Writing the settings" says (setup replaces it)`,
     );
     writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ version: 3, surfaces: {} }));
-    expect((await loadError({ cwd: repo })).message).toMatch(/has version 3; .*run `design-harness setup`/);
+    expect((await loadError({ cwd: repo })).message).toMatch(/has version 3; .*write it again as docs\/settings\.md/);
   });
 
   test('an unknown key, a missing key and a wrong type are each named by path', async () => {
@@ -121,7 +121,7 @@ describe('loadConfig', () => {
       p.surfaces.app.recordPaths.gallery = 'x';
     });
     const err = await loadError({ cwd: repo });
-    expect(err.message).toMatch(/incomplete or invalid \(4 problems\); run `design-harness setup`/);
+    expect(err.message).toMatch(/incomplete or invalid \(4 problems\); write it again as docs\/settings\.md/);
     expect(err.details).toEqual(
       expect.arrayContaining([
         expect.stringMatching(/^surfaces\.web\.bogus: unknown key/),
@@ -245,7 +245,7 @@ describe('loadConfig', () => {
     expect(Object.keys(config.surfaces)).toEqual(['web']);
     expect(config.surface).toBe('web');
     const err = await loadError({ cwd: repo, surface: 'blog' });
-    expect(err.message).toMatch(/surfaces\.blog: no such surface .* \(it has: web, app\); run `design-harness setup` --surface blog/);
+    expect(err.message).toMatch(/surfaces\.blog: no such surface .* \(it has: web, app\); write it again as docs\/settings\.md .* to add it/);
   });
 
   test('{port} is substituted in start, url and checks when a port is given, picked with "auto", and kept otherwise', async () => {
@@ -447,7 +447,7 @@ describe('checkSettings', () => {
     const r = await checkSettings({ cwd: repo });
     expect(r.errors).toEqual(['surfaces.web.kind: must be one of "site", "ui", got "marketing-site"']);
     writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ language: 'en' }));
-    expect((await checkSettings({ cwd: repo })).errors).toEqual([expect.stringMatching(/^version: is a version-1 settings file .*run `design-harness setup`/)]);
+    expect((await checkSettings({ cwd: repo })).errors).toEqual([expect.stringMatching(/^version: is a version-1 settings file .*write it again as docs\/settings\.md/)]);
   });
 
   test('a missing settings file throws naming the file', async () => {
@@ -465,7 +465,7 @@ describe('checkSettings', () => {
 });
 
 describe('settingsStatus', () => {
-  test('none, old, invalid, stale and ok', async () => {
+  test('none, old, invalid, stale, records and ok', async () => {
     const repo = makeRepo();
     expect(await settingsStatus({ cwd: repo })).toMatchObject({ state: 'none' });
     writeFileSync(join(repo, 'design-harness.json'), '{"language":"en"}');
@@ -476,8 +476,10 @@ describe('settingsStatus', () => {
     expect(await settingsStatus({ cwd: repo })).toMatchObject({ state: 'invalid' });
     const fx = makeRepo({ fixture: true });
     expect(await settingsStatus({ cwd: fx })).toMatchObject({ state: 'ok', detail: expect.stringMatching(/version 2, web \(site\), app \(ui\)$/) });
+    rmSync(join(fx, 'app/PRODUCT.md'));
+    expect(await settingsStatus({ cwd: fx })).toMatchObject({ state: 'records', detail: expect.stringMatching(/: no records for app \(no PRODUCT\.md\)$/) });
     mkdirSync(join(fx, 'elsewhere'));
     rmSync(join(fx, 'docs/product-facts.md'));
-    expect(await settingsStatus({ cwd: fx })).toMatchObject({ state: 'stale', detail: expect.stringMatching(/recordPaths\.facts: .* does not exist \(and 1 more\)/) });
+    expect(await settingsStatus({ cwd: fx })).toMatchObject({ state: 'stale', detail: expect.stringMatching(/recordPaths\.facts: .* does not exist \(and 2 more\)/) });
   });
 });

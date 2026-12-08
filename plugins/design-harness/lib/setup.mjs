@@ -1,34 +1,33 @@
 /**
  * setup — detects the project's surfaces and writes design-harness.json, the settings file.
  *
- *   design-harness setup [--surface <name>] [--yes] [--dry-run] [--json]
+ *   design-harness setup (--dry-run | --yes) [--surface <name>] [--json]
  *                        [--set <surface>.<key>=<value>]... [--drop <surface>]...
  *
  * Detects every surface of the project at the working directory and, per surface,
  * its kind, root, records folder, recordPaths, start command, URL, language, checks
- * and sign-in page; prints the detection with where each value came from; asks the
- * owner to confirm or correct it, one question per surface; writes the file
- * (version 2) and prints it, and has git ignore the folders runs write into a
- * tree (.design-harness/, .impeccable/, .playwright-cli/, .claude/worktrees/) through the clone's
- * .git/info/exclude where the project does not already. docs/settings.md →
- * „How setup detects" says how each value is found.
+ * and sign-in page, with where each value came from and which values the detection
+ * could not settle (`unsure`: the kind of a surface with no records, a language
+ * nothing states, a product UI's sign-in page no route names, a start command a
+ * package with no dev script lacks). With --yes it writes the file (version 2) and
+ * prints it, and has git ignore the folders runs write into a tree (.design-harness/,
+ * .impeccable/, .playwright-cli/, .claude/worktrees/) through the clone's
+ * .git/info/exclude where the project does not already. docs/settings.md → „How
+ * setup detects" says how each value is found.
  *
- *   --surface <name>   detect and ask about that surface only; the current file's
- *                      other surfaces are kept as they are
- *   --yes              take the detection (with any --set) without asking: for tests,
- *                      `auto` runs and a skill that asked the owner itself
+ * It asks no one: a skill runs --dry-run --json, asks the owner about the unsure
+ * values only, then runs --yes with the answers as --set (docs/settings.md →
+ * „Writing the settings").
+ *
  *   --dry-run          print the detection and the file it would write; write nothing
+ *   --yes              write the detection, with any --set and --drop
+ *   --surface <name>   detect that surface only; the current file's other surfaces
+ *                      are kept as they are
  *   --json             print the detection as JSON instead of text
  *   --set s.key=value  correct one value before asking (repeatable): `web.kind=ui`,
  *                      `web.language=cs`, `web.checks=["npm test"]`, `web.signIn=null`,
  *                      `web.recordPaths.facts=docs/product-facts.md`
  *   --drop <surface>   leave a detected surface out (repeatable)
- *
- * The question, on a terminal: Enter confirms; `key=value` pairs correct (the same
- * keys as --set, without the surface); `skip` leaves the surface out. Without a
- * terminal, pass --yes or --dry-run. A skill asks the owner with AskUserQuestion,
- * from `setup --dry-run --json`, and then runs `setup --yes` with the owner's
- * corrections as --set.
  *
  * A version-1 file (the hand-written profile of design-harness 1.x) is replaced; it
  * is kept as <main tree>/.design-harness/design-harness.v1.json, and what of it the
@@ -40,7 +39,6 @@
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
-import { createInterface } from 'node:readline/promises';
 
 import { checkSettings, loadPreset, loadSchema, PLUGIN_ROOT, presetNames, relPath, surfaceLayout, validateSettings, versionProblem } from './config.mjs';
 import { DEFAULTS, frameworkOf, RECORD_GROUPS, RECORD_PATH_KEYS, RECORDS, SETTINGS_VERSION } from './defaults.mjs';
@@ -510,9 +508,21 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
       checks,
       signIn: signIn.value,
     };
+    // What the detection could not settle, for the owner to answer (docs/settings.md →
+    // „Writing the settings"): everything else is written without a question.
+    let unsure = [];
+    if (!records[root]) unsure.push('kind');
+    if (!language.value) unsure.push('language');
+    if (kind.value === 'ui' && !signIn.value) unsure.push('signIn');
+    if (!start && pkg) unsure.push('start');
     const name = surfaceName(root, kind.value, taken, previousByRoot);
-    if (isV2 && previous.surfaces[name] && normRoot(previous.surfaces[name].root) === root) keepPrevious(settings, from, previous.surfaces[name], projectRoot);
-    out.push({ name, settings, from });
+    if (isV2 && previous.surfaces[name] && normRoot(previous.surfaces[name].root) === root) {
+      // A value the current file holds was the owner's to correct, and stands.
+      const prev = previous.surfaces[name];
+      keepPrevious(settings, from, prev, projectRoot);
+      unsure = unsure.filter((k) => !(k in prev));
+    }
+    out.push({ name, settings, from, unsure });
   }
   // The current file's order first, then sites before other surfaces, then by folder.
   const order = Object.keys(previous?.surfaces ?? {});
@@ -573,20 +583,6 @@ export function applyCorrection(settings, key, value) {
   settings[key] = key === 'checks' && typeof value === 'string' ? (value ? [value] : []) : value;
 }
 
-/** Splits an answer of `key=value` pairs (values may be quoted or JSON with spaces inside brackets). */
-export function parseAnswer(answer) {
-  const pairs = [];
-  const re = /([A-Za-z][A-Za-z.]*)=("(?:[^"\\]|\\.)*"|\[[^\]]*\]|\{[^}]*\}|'[^']*'|\S*)/g;
-  const text = answer.trim();
-  for (const m of text.matchAll(re)) {
-    let raw = m[2];
-    if (raw.startsWith("'") && raw.endsWith("'")) raw = JSON.stringify(raw.slice(1, -1));
-    pairs.push([m[1], parseValue(raw)]);
-  }
-  if (!pairs.length && text) throw new UsageError(`not a correction: "${text}" (write key=value pairs, e.g. kind=ui language=cs)`);
-  return pairs;
-}
-
 /** Parses setup's arguments. */
 export function parseSetupArgs(args) {
   const opts = { yes: false, dryRun: false, json: false, help: false, set: [], drop: [] };
@@ -641,8 +637,8 @@ export function surfaceProblems(name, settings, projectRoot, { schema, pluginRoo
 
 const show = (v) => (v === null || v === undefined ? 'null' : typeof v === 'string' ? v : JSON.stringify(v));
 
-/** The detection of one surface as lines: key, value, where it came from. */
-export function formatSurface(name, settings, from) {
+/** The detection of one surface as lines: key, value, where it came from, and whether it is unsure. */
+export function formatSurface(name, settings, from, unsure = []) {
   const lines = [`Surface "${name}":`];
   for (const k of SURFACE_KEYS) {
     let value = show(settings[k]);
@@ -651,7 +647,7 @@ export function formatSurface(name, settings, from) {
       value = e.length ? e.map(([r, p]) => `${r} → ${p}`).join(', ') : '{}';
     }
     if (k === 'checks') value = settings.checks?.length ? settings.checks.join(' · ') : '[]';
-    lines.push(`  ${k.padEnd(11)} ${value}${from?.[k] ? `   (${from[k]})` : ''}`);
+    lines.push(`  ${k.padEnd(11)} ${value}${from?.[k] ? `   (${from[k]})` : ''}${unsure.includes(k) ? '   — unsure: the owner is asked' : ''}`);
   }
   return lines;
 }
@@ -663,8 +659,7 @@ function backupPath(stateDir) {
 }
 
 /**
- * Runs `design-harness setup`. `io`: { cwd, out, err, ask?, pluginRoot }; `ask`
- * (question → Promise<answer>) is the terminal's, absent without one.
+ * Runs `design-harness setup`. `io`: { cwd, out, err, pluginRoot }.
  */
 export async function runSetup(args, io) {
   const pluginRoot = io.pluginRoot ?? PLUGIN_ROOT;
@@ -673,8 +668,8 @@ export async function runSetup(args, io) {
     io.out(setupUsage());
     return 0;
   }
-  if (!opts.yes && !opts.dryRun && !io.ask) {
-    throw new UsageError('setup asks the owner on a terminal, and this is none: pass --yes to take the detection (with --set corrections), or --dry-run to print it');
+  if (opts.yes === opts.dryRun) {
+    throw new UsageError('setup takes one of --dry-run (print the detection) and --yes (write it); it asks no one: a skill asks the owner (docs/settings.md → „Writing the settings")');
   }
   const ctx = projectContext(io.cwd);
   const schema = loadSchema(pluginRoot);
@@ -695,6 +690,7 @@ export async function runSetup(args, io) {
     if (!s) throw new UsageError(`--set ${c.surface}.${c.key}: no such surface detected (${found.map((x) => x.name).join(', ') || 'none'})`);
     applyCorrection(s.settings, c.key, c.value);
     s.from[c.key.split('.')[0]] = 'set on the command line';
+    s.unsure = s.unsure.filter((k) => k !== c.key);
   }
   if (!found.length && !opts.surface) {
     throw new HarnessError(
@@ -717,39 +713,13 @@ export async function runSetup(args, io) {
 
   const confirmed = [];
   for (const s of found) {
-    if (text) io.out(formatSurface(s.name, s.settings, s.from).join('\n'));
-    let problems = surfaceProblems(s.name, s.settings, ctx.projectRoot, { schema, pluginRoot });
-    if (!opts.yes && !opts.dryRun) {
-      for (;;) {
-        if (problems.length) io.out(problems.map((p) => `  to correct: ${p}`).join('\n'));
-        const answer = (
-          await io.ask(`Confirm "${s.name}"? Enter = confirm · key=value … = correct (e.g. kind=ui language=cs signIn=/login checks=[]) · skip = leave it out: `)
-        ).trim();
-        if (answer.toLowerCase() === 'skip') {
-          s.skipped = true;
-          break;
-        }
-        if (answer === '' && !problems.length) break;
-        if (answer !== '') {
-          try {
-            for (const [k, v] of parseAnswer(answer)) {
-              applyCorrection(s.settings, k, v);
-              s.from[k.split('.')[0]] = 'corrected by the owner';
-            }
-          } catch (err) {
-            if (!(err instanceof HarnessError)) throw err;
-            io.out(`  ${err.message}`);
-            continue;
-          }
-          io.out(formatSurface(s.name, s.settings, s.from).join('\n'));
-        }
-        problems = surfaceProblems(s.name, s.settings, ctx.projectRoot, { schema, pluginRoot });
-      }
-    }
+    if (text) io.out(formatSurface(s.name, s.settings, s.from, s.unsure).join('\n'));
+    const problems = surfaceProblems(s.name, s.settings, ctx.projectRoot, { schema, pluginRoot });
+    s.problems = problems;
+    if (text && problems.length) io.out(problems.map((p) => `  to correct: ${p}`).join('\n'));
     if (text) io.out('');
-    if (s.skipped) continue;
     if (problems.length && !opts.dryRun) {
-      throw new HarnessError(`surface "${s.name}" cannot be written as detected; nothing was written:`, { details: [...problems, opts.yes ? `correct it with --set ${s.name}.<key>=<value>` : ''].filter(Boolean) });
+      throw new HarnessError(`surface "${s.name}" cannot be written as detected; nothing was written:`, { details: [...problems, `correct it with --set ${s.name}.<key>=<value>`] });
     }
     confirmed.push(s);
   }
@@ -778,7 +748,7 @@ export async function runSetup(args, io) {
           projectRoot: ctx.projectRoot,
           settingsPath: ctx.settingsPath,
           previous: previousState,
-          surfaces: Object.fromEntries(found.map((s) => [s.name, { settings: s.settings, from: s.from, ...(s.skipped ? { skipped: true } : {}) }])),
+          surfaces: Object.fromEntries(found.map((s) => [s.name, { settings: s.settings, from: s.from, unsure: s.unsure, problems: s.problems ?? [] }])),
           notCarriedOver: notCarried,
           written: !opts.dryRun,
           excluded,
@@ -849,17 +819,4 @@ export function setupUsage() {
     .map((l) => l.replace(/^\s*\* ?/, ''))
     .join('\n')
     .trim();
-}
-
-/** The terminal's question, or null where stdin is not a terminal. */
-export function terminalAsk(stdin = process.stdin, stdout = process.stdout) {
-  if (!stdin.isTTY) return null;
-  return async (question) => {
-    const rl = createInterface({ input: stdin, output: stdout });
-    try {
-      return await rl.question(question);
-    } finally {
-      rl.close();
-    }
-  };
 }

@@ -46,11 +46,10 @@ From the project root of the tree the session sits in now — a run's worktree, 
 session is in one:
 
 1. **Check the settings** as `skills/ui-improve/SKILL.md` → „Step 0 — the settings and
-   the surface's records", item 1, says: `design-harness config check`; where the
-   settings file is missing, version 1 or records a path that is gone, `design-harness
-   setup --dry-run --json`, one question per surface, then `design-harness setup --yes`
-   with the owner's corrections; under `auto`, `design-harness setup --yes`, asking
-   nothing. A settings file setup writes here is named in the report and committed with
+   the surface's records", item 1, says: `design-harness config show`; where it says
+   the settings file is missing, version 1 or out of date, `docs/settings.md` →
+   „Writing the settings" (only what setup is unsure of is asked; under `auto`,
+   nothing). A settings file setup writes here is named in the report and committed with
    the lessons (Step 4); under `auto` it is the one file the skill may leave, uncommitted.
 2. **The surfaces:** `design-harness config show`, without `--surface` — each surface's
    `kind`, `root` and records. Once Step 2 has found the surfaces the lessons are on,

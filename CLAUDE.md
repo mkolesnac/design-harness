@@ -13,12 +13,13 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   bin/design-harness                the dispatcher, the one executable on the Bash PATH
   lib/cli.mjs                       routing and the built-in commands (setup, config, docs, doctor, help)
   lib/tools.mjs                     the tool table: one row per `design-harness <tool>`
-  lib/setup.mjs                     `setup`: detects the surfaces, asks, writes design-harness.json
+  lib/setup.mjs                     `setup`: detects the surfaces and what it is unsure of, writes design-harness.json
   lib/config.mjs, lib/schemaCheck.mjs   the settings loader and its JSON Schema checker
   lib/defaults.mjs                  the plugin's defaults, the records layout, the kinds of surface
   lib/records.mjs                   where each record of a surface is, and what the loader reads from them
   lib/projectRoot.mjs               project root, main tree, tree name, state folder
-  lib/doctor.mjs, lib/docs.mjs      `doctor`; `docs path` / `docs list`
+  lib/doctor.mjs, lib/docs.mjs      `doctor`; `docs path`
+  lib/keys.mjs                      the user's image-key file, read by the dispatcher, made by doctor
   lib/browser/                      what the browser tools share; signIn.mjs: the saved sign-in a tool loads
   lib/frameworks/<name>.mjs         framework presets (dev-toolbar CSS, dev-only strips, island tag)
   lib/languages/<code>.mjs          language presets (diacritics, non-breaking-space rules, glyph subset, the walker's words)
@@ -26,6 +27,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   tools/<tool>/                     one folder per tool: the CLI, its pure Lib half, its test (login, site-walks …)
   tools/questions/                  blind-reader question bodies (persona-free)
   hooks/                            the hooks that guard Claude's own tool use
+  skills/init/                      sets a project up: the machine, the keys, the settings, every surface's records
   skills/site-*/, skills/ui-improve/    the site skills; the product-UI skill
   skills/design-lessons/            files a session's design lessons by step 8's routing
   skills/impeccable/, skills/{evaluate,fortify,journey,organize}/   the vendored skills
@@ -61,6 +63,11 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
 - **One name to call.** Procedures, hooks and consuming projects call
   `design-harness <command>`, never a path into the plugin. A consuming project reads a
   plugin doc through `design-harness docs path <name>`.
+- **The owner runs skills, Claude runs commands.** The owner's whole setup is
+  `/design-harness:init`; every `design-harness` command is called by a skill, an agent
+  or a hook, never handed to the owner to type. No command prompts on a terminal. A
+  question for the owner is asked by a skill with `AskUserQuestion`, and only where the
+  code, the repository and the records cannot answer it.
 - **Adding a tool** is one row in `lib/tools.mjs` (`name`, `run`: node | sh | exec,
   `path` under the plugin root, `summary`) plus its folder under `tools/`. The CLI's
   header comment states its usage (`design-harness <tool> --help` prints it). The CLI takes

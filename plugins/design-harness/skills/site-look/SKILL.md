@@ -54,13 +54,10 @@ given either says so in one line and ends.
 
 1. **Check the settings**, and write them where they are missing, version 1 or stale, as
    `skills/site-improve/SKILL.md` → „Step 0 — the settings and the three inputs", item
-   1, says: `design-harness config check`; then `design-harness setup --dry-run --json`,
-   one question per surface („Confirm (Recommended)", then „Leave this surface out", a
-   correction under „Other" as `key=value` pairs), and `design-harness setup --yes --set
-   <s>.<key>=<value> … --drop <s> …`; under `auto`,
-   `design-harness setup --yes`. A project with no `PRODUCT.md` and no site has nothing
-   to design yet: the run says so in one line, names `/design-harness:site-init`, and
-   ends.
+   1, says: `design-harness config show`; where it says so, `docs/settings.md` →
+   „Writing the settings". A project with no site, or whose site has no `PRODUCT.md`,
+   has nothing to design yet: the run says so in one line, names
+   `/design-harness:init`, and ends.
 2. **Resolve the settings** from the project root:
    `design-harness config show --surface <s> --port auto` (`docs/engine/steps.md` → 0);
    the project's other surfaces are read as that step's „Resolve the settings once"
@@ -79,7 +76,8 @@ given either says so in one line and ends.
    captured and no worktree entered.
 
 Then the run follows the files of „The files a run reads", from step 0 of
-`docs/engine/steps.md` on — a run handed over follows none of them here: the receiving
+`docs/engine/steps.md` on (its „The settings file is current" and „Resolve the settings
+once" are items 1 and 2 above, not run twice) — a run handed over follows none of them here: the receiving
 skill's run writes the notes down (`docs/engine/steps.md` → 0).
 
 ## Two modes

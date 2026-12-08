@@ -1,12 +1,12 @@
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { createServer } from 'node:http';
 
-import { BUILTINS, main, parseShowArgs, route, toolCommand, toolHeader, waitForUrl } from '../lib/cli.mjs';
+import { BUILTINS, imageKeys, main, parseShowArgs, route, toolCommand, toolHeader, waitForUrl } from '../lib/cli.mjs';
 import { TOOLS } from '../lib/tools.mjs';
 import { BIN, cleanup, makeRepo, PLUGIN_ROOT, tempDir } from './helpers.mjs';
 
@@ -34,7 +34,7 @@ function fakePlugin() {
   writeFileSync(join(root, 'docs', 'site', 'core.md'), '# core\n');
   mkdirSync(join(root, 'tools'));
   const record = (via) =>
-    `require('node:fs').writeFileSync(process.argv[2], JSON.stringify({ via: '${via}', args: process.argv.slice(3), cwd: process.cwd(), root: process.env.DESIGN_HARNESS_PLUGIN_ROOT }));\n` +
+    `require('node:fs').writeFileSync(process.argv[2], JSON.stringify({ via: '${via}', args: process.argv.slice(3), cwd: process.cwd(), root: process.env.DESIGN_HARNESS_PLUGIN_ROOT, keys: [process.env.OPENAI_API_KEY ?? null, process.env.FAL_KEY ?? null] }));\n` +
     'process.exit(Number(process.env.FAKE_EXIT || 0));\n';
   writeFileSync(join(root, 'tools', 'rec.cjs'), record('node'));
   writeFileSync(join(root, 'tools', 'rec-sh.cjs'), record('sh'));
@@ -136,7 +136,7 @@ describe('main', () => {
       const r = await run([name, outFile, 'a b', '--flag'], { pluginRoot: root, tools, cwd });
       expect(r.code).toBe(0);
       const got = JSON.parse(readFileSync(outFile, 'utf8'));
-      expect(got).toEqual({ via: name.slice(4), args: ['a b', '--flag'], cwd, root });
+      expect(got).toMatchObject({ via: name.slice(4), args: ['a b', '--flag'], cwd, root });
     }
     const failing = await run(['rec-node', join(cwd, 'x.json')], { pluginRoot: root, tools, cwd, env: { ...process.env, FAKE_EXIT: '3' } });
     expect(failing.code).toBe(3);
@@ -164,9 +164,9 @@ describe('main', () => {
     expect(r.out).toContain(`plugin root: ${root}`);
   });
 
-  test('docs list and docs path', async () => {
+  test('docs path', async () => {
     const { root } = fakePlugin();
-    expect((await run(['docs', 'list'], { pluginRoot: root })).out).toBe('engine/steps\nsite/core');
+    expect((await run(['docs', 'list'], { pluginRoot: root })).code).toBe(2);
     expect((await run(['docs', 'path', 'engine/steps'], { pluginRoot: root })).out).toBe(join(root, 'docs/engine/steps.md'));
     expect((await run(['docs', 'path', 'site/core.md'], { pluginRoot: root })).out).toBe(join(root, 'docs/site/core.md'));
     const missing = await run(['docs', 'path', 'site/nope'], { pluginRoot: root });
@@ -177,10 +177,21 @@ describe('main', () => {
     expect((await run(['docs', 'open'], { pluginRoot: root })).code).toBe(2);
   });
 
+  test('a tool gets the key file\'s keys where the environment has none; the environment wins', async () => {
+    const { root, tools } = fakePlugin();
+    const home = tempDir('dh-home-');
+    mkdirSync(join(home, '.config', 'design-harness'), { recursive: true });
+    writeFileSync(join(home, '.config', 'design-harness', 'keys.env'), 'OPENAI_API_KEY=from-file\nFAL_KEY=fal-file\n');
+    const outFile = join(tempDir(), 'rec.json');
+    const env = { PATH: process.env.PATH, HOME: home, FAL_KEY: 'fal-env' };
+    expect((await run(['rec-node', outFile], { pluginRoot: root, tools, env })).code).toBe(0);
+    expect(JSON.parse(readFileSync(outFile, 'utf8')).keys).toEqual(['from-file', 'fal-env']);
+  });
+
   test('config subcommands and flags are checked', async () => {
     expect((await run(['config'])).code).toBe(2);
     expect((await run(['config', 'edit'])).code).toBe(2);
-    expect((await run(['config', 'check', 'extra'])).code).toBe(2);
+    expect((await run(['config', 'check'])).code).toBe(2);
     expect((await run(['config', 'show', '--surfaces', 'web'])).code).toBe(2);
     expect((await run(['doctor', '--fix'])).code).toBe(2);
   });
@@ -195,25 +206,45 @@ describe('main', () => {
     expect(text.out.split('\n')).toContain(`surfaces.web.records.product: ${join(repo, 'site/PRODUCT.md')}`);
   });
 
-  test('config check reports and exits 1 on an error', async () => {
+  test('config show checks first: it has git ignore the run folders once, and exits 1 saying what to do on an error', async () => {
     const repo = makeRepo({ fixture: true });
-    const first = await run(['config', 'check'], { cwd: repo });
+    const first = await run(['config', 'show'], { cwd: repo });
     expect(first.code).toBe(0);
-    expect(first.out).toContain('git now ignores .design-harness/, .impeccable/, .playwright-cli/, .claude/worktrees/ in this clone');
-    const again = await run(['config', 'check'], { cwd: repo });
-    expect(again.out).not.toContain('git now ignores');
+    expect(first.err).toContain('git now ignores .design-harness/, .impeccable/, .playwright-cli/, .claude/worktrees/ in this clone');
+    const again = await run(['config', 'show', '--surface', 'web'], { cwd: repo });
+    expect(again.err).not.toContain('git now ignores');
+    expect(again.code).toBe(0);
+    expect(again.out).toMatch(/^imageKeys\.OPENAI_API_KEY: (true|false)$/m);
+    rmSync(join(repo, 'app/PRODUCT.md'));
+    const otherSurface = await run(['config', 'show', '--surface', 'web'], { cwd: repo });
+    expect(otherSurface.code).toBe(0);
+    expect(otherSurface.err).not.toContain('no records');
+    const whole = await run(['config', 'show'], { cwd: repo });
+    expect(whole.code).toBe(0);
+    expect(whole.err).toMatch(/warning: surfaces\.app: no records for app \(.*PRODUCT\.md does not exist\); `\/design-harness:init` writes them/);
+    expect(whole.out).toContain('surfaces.app.kind: ui');
+    const noRecords = await run(['config', 'show', '--surface', 'app'], { cwd: repo });
+    expect(noRecords.code).toBe(1);
+    expect(noRecords.err).toMatch(/^design-harness: no records for app: a surface without PRODUCT\.md has nothing to judge against; `\/design-harness:init` writes its records:/);
+    expect(noRecords.out).toBe('');
+    rmSync(join(repo, 'app'), { recursive: true });
+    const stale = await run(['config', 'show'], { cwd: repo });
+    expect(stale.code).toBe(1);
+    expect(stale.err).toMatch(/is out of date \(\d+ problems?\); write it again as docs\/settings\.md → „Writing the settings" says:/);
+    expect(stale.err).toContain('surfaces.app.root:');
     writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ version: 2, surfaces: { web: { kind: 'site' } } }));
-    const bad = await run(['config', 'check'], { cwd: repo });
+    const bad = await run(['config', 'show'], { cwd: repo });
     expect(bad.code).toBe(1);
-    expect(bad.out).toContain('error: surfaces.web.root: required key missing');
-    expect(bad.out).toMatch(/run `design-harness setup` to rewrite it$/);
+    expect(bad.err).toContain('surfaces.web.root: required key missing');
     writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ language: 'en' }));
-    const old = await run(['config', 'check'], { cwd: repo });
+    const old = await run(['config', 'show'], { cwd: repo });
     expect(old.code).toBe(1);
-    expect(old.out).toMatch(/error: version: is a version-1 settings file .*run `design-harness setup` to replace it/);
-    const show = await run(['config', 'show'], { cwd: repo });
-    expect(show.code).toBe(1);
-    expect(show.err).toMatch(/^design-harness: .*design-harness\.json is a version-1 settings file .*run `design-harness setup` to replace it$/);
+    expect(old.err).toMatch(/version: is a version-1 settings file .*\(setup replaces it\)/);
+  });
+
+  test('imageKeys says whether each key is set, never its value; fal\'s own key file counts', () => {
+    expect(imageKeys({ HOME: '/h', OPENAI_API_KEY: 'sk', FAL_KEY: ' ' }, () => false)).toEqual({ OPENAI_API_KEY: true, FAL_KEY: false });
+    expect(imageKeys({ HOME: '/h' }, (p) => p === '/h/.config/fal/key', () => 'k\n')).toEqual({ OPENAI_API_KEY: false, FAL_KEY: true });
   });
 
   test('parseShowArgs', () => {
@@ -274,12 +305,12 @@ describe('bin/design-harness', () => {
     expect(readFileSync(BIN, 'utf8')).not.toMatch(/process\.env\.CLAUDE_PLUGIN_ROOT/);
   });
 
-  test('config check without a settings file exits 1 naming the missing file and setup', () => {
+  test('config show without a settings file exits 1 naming the missing file and how it is written', () => {
     const repo = makeRepo();
-    const r = runBin(['config', 'check'], { cwd: repo });
+    const r = runBin(['config', 'show'], { cwd: repo });
     expect(r.code).toBe(1);
     expect(r.err).toContain(`no settings file: ${join(repo, 'design-harness.json')} does not exist`);
-    expect(r.err).toContain('run `design-harness setup` to write it');
+    expect(r.err).toContain('write it as docs/settings.md → „Writing the settings" says');
   });
 
   test.runIf(!existsSync(join(PLUGIN_ROOT, 'skills/impeccable/scripts/impeccable')))('impeccable says the skill is not vendored yet (until it is)', () => {

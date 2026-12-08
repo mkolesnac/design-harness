@@ -4,8 +4,8 @@
 
 The procedure is the engine (`docs/engine/steps.md`), the site docs (`docs/site/*.md`),
 the site skills (`skills/site-*/SKILL.md`), the product-UI docs (`docs/ui/*.md`) and
-skill (`skills/ui-improve/SKILL.md`) and what `/design-harness:site-init` writes
-(`skills/site-init/templates/`, `skills/site-init/scaffold/`); a consuming project adds
+skill (`skills/ui-improve/SKILL.md`) and what `/design-harness:init` writes
+(`skills/init/templates/`, `skills/init/scaffold/`); a consuming project adds
 its records (`PRODUCT.md` with its „Design-run instructions", `IDENTITY.md`, `DESIGN.md`
 and the rest of the layout, `docs/settings.md` → „The records"), and `design-harness
 setup` writes its settings file. Text of
@@ -86,7 +86,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   | `docs/site/maintain.md` (S17 and S19 read it on the whole site) | 3, 4 |
   | `docs/site/whole-site.md` | 4 |
   | `skills/site-settle/SKILL.md` (the site sets' criteria read it: where a run ends on the settle question, and where it must not) | 1, 2, 3, 4 |
-  | `skills/site-init/` (the skill, its templates, its scaffold), `skills/site-voice/SKILL.md` | 1 |
+  | `skills/init/` (the skill, its templates, its scaffold), `skills/site-voice/SKILL.md` | 1, and 5 (N5 sets up an app's records) |
   | `skills/site-facts/SKILL.md` | 2 |
   | `docs/settings.md`, where it changes what a setting, a record's absence or a default means | the sets whose runs have that setting, record or default so (each run's state says which) |
   | `tests/dry-runs/scenarios.md` or `agents/dry-run-walker.md` | the sets whose runs or criteria changed |

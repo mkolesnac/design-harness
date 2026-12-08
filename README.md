@@ -32,32 +32,44 @@ claude plugin install design-harness@design-harness
 ```
 
 Claude Code installs the plugin's npm dependencies (`sharp`, `@resvg/resvg-js`) from its
-`package-lock.json`. Outside npm the plugin needs, on `PATH`: Node 24 or later, `git`,
-`playwright-cli` with its skill (`playwright-cli install --skills --global`), the
-`claude` CLI signed in, `python3` and `ffmpeg` (video only).
-Image generation needs `OPENAI_API_KEY` and a fal key (`FAL_KEY` or `~/.config/fal/key`);
-without them comps are HTML sketches and pictures fall back as
-`docs/site/core.md` → „Build paths" → „Without image generation" says. Check a machine with:
+`package-lock.json`. The machine needs Node 24 or later, `git`, `playwright-cli`, the
+`claude` CLI signed in and `python3` on `PATH`; `ffmpeg` only for video.
 
-```sh
-design-harness doctor
+## Set a project up
+
+In a Claude Code session at the project's root, run once:
+
+```
+/design-harness:init
 ```
 
-A new marketing site starts with `/design-harness:site-init`, which writes its records
-and has `design-harness setup` write the settings. In a project that already has its
-records, any skill's first step runs `setup` where the settings file is missing; or run
-it yourself:
+It works in an existing project or an empty one, with a marketing site, a product's app,
+or both in one repository. It:
 
-```sh
-design-harness setup          # detect the surfaces, confirm each, write design-harness.json
-design-harness config check   # validate it and every record it points to
-```
+1. **checks the machine** and fixes what it can (the playwright-cli skill, the plugin's
+   packages, `ffmpeg` through Homebrew), and stops only on what you must do yourself;
+2. **asks for the image keys**, which you paste into one file of your own,
+   `~/.config/design-harness/keys.env`, shared by every project on the machine
+   (`OPENAI_API_KEY` for comps and renders, `FAL_KEY` for paintings, photographs and
+   clips). Claude never reads that file and never asks for a key in the conversation.
+   Without the keys, runs draw those pictures in HTML or CSS;
+3. **finds the surfaces**: each folder with a web framework or design records. It asks
+   only what it cannot tell from the code, for example whether `packages/app/` is the
+   marketing site or the app, or the app's sign-in page when no route names one;
+4. **writes the records** of every surface that has none. A marketing site's come from a
+   short interview, with an Astro site scaffolded where there is none yet. An app's are
+   drafted from its code (who uses it, what it is for, its design system as built), and
+   you confirm them;
+5. **checks it all** and offers to commit what it wrote.
 
-## What a project provides
+After that you use only the skills below. Nothing needs configuring, inspecting or
+validating by hand.
 
-Its **records**, per surface, under the surface's records folder (by default the
-surface's own folder; any record may live elsewhere, and the settings file then names
-its path):
+## What a project holds
+
+Its **records**, per surface, under the surface's records folder: by default the
+surface's own folder. `/design-harness:init` writes them and the runs keep them up to
+date:
 
 ```
 PRODUCT.md              who it is for, what may be claimed, Voice, the trust list,
@@ -74,102 +86,62 @@ copy-examples/<lang>.md native headings and leads, filled by the first run that 
 image-styles/           <style>.json and <style>/refs/
 ```
 
-Two sections of `PRODUCT.md` are the plugin's:
+Two sections of `PRODUCT.md` are yours to extend:
 
-- **„The craft bar"** — the sites the surface's craft is held to, one URL per bullet,
-  each with the owner's reason (`- https://example.com/ — why`).
-- **„Design-run instructions"** — the project's own rules every run of the surface
-  follows: a bullet binds the whole run, a rule under a heading naming a step
-  (`### 3 — Diagnose`) binds that step. It is where a project names the other files of
-  its own a run must read (its product principles, its component library's rules), the
-  accounts a product UI is captured as, and anything else that is the project's alone.
-  A run that learns such a rule offers to write it there.
+- **„The craft bar"**: the sites the surface's craft is held to, one URL per bullet,
+  each with your reason (`- https://example.com/ — why`).
+- **„Design-run instructions"**: the project's own rules that every run of the surface
+  follows. A bullet binds the whole run; a rule under a heading naming a step
+  (`### 3 — Diagnose`) binds that step. It names the project's other files a run must
+  read, the accounts an app is captured as, and anything else that is the project's
+  alone. A run that learns such a rule offers to write it there.
 
-What each record holds, who writes it and what happens without it:
-`plugins/design-harness/docs/settings.md` → „The records".
+The project also holds **`design-harness.json`**, written by the plugin and never by
+hand. It says where each surface lives, how it is started and its language. Every key,
+the records and the plugin's defaults are listed in
+`plugins/design-harness/docs/settings.md`.
 
-## The settings file
+## The skills
 
-`design-harness.json` at the project root says where each surface lives, how to start
-it, and its language — nothing else. It is written by `design-harness setup` (and by any
-skill's first step that finds it missing, version 1, or pointing at a path that is
-gone), which detects every value, shows each surface to the owner to confirm or correct,
-and writes the file. It is never edited by hand: a correction is an answer to setup's
-question, and setup rewrites the file.
-
-```json
-{
-  "version": 2,
-  "surfaces": {
-    "web": {
-      "kind": "site", "root": "site", "records": "site", "recordPaths": {},
-      "start": "npm --prefix site run dev -- --port {port}",
-      "url": "http://localhost:{port}", "urlCommand": null,
-      "language": "en",
-      "checks": ["npm --prefix site run check", "npm --prefix site test", "npm --prefix site run build"],
-      "signIn": null
-    },
-    "app": {
-      "kind": "ui", "root": "app", "records": "app", "recordPaths": {},
-      "start": "npm --prefix app run dev -- --port {port}",
-      "url": "http://localhost:{port}", "urlCommand": null,
-      "language": "en",
-      "checks": ["npm --prefix app test"],
-      "signIn": "/login"
-    }
-  }
-}
-```
-
-A surface of kind `site` is a marketing site; every other surface is `ui`. Viewports,
-caps and every other value are the plugin's defaults. Every key, the defaults and how
-setup detects each value: `plugins/design-harness/docs/settings.md`. A file without
-`"version": 2` — design-harness 1.x's hand-written profile — is refused; `setup`
-replaces it (below, „Upgrading from 1.x").
-
-## The commands
-
-The skills, from a Claude Code session in the project:
+From a Claude Code session in the project:
 
 | Skill | What it does |
 |---|---|
-| `/design-harness:site-init` | starts a new marketing site: the owner's interview, the records, a scaffold where there is no site, the settings |
+| `/design-harness:init` | sets the project up, once (above) |
 | `/design-harness:site-look` | explores the site's design language: the page's arguments, three directions, the picked one built |
 | `/design-harness:site-improve` | improves a page or the whole site: a page rework, fixes, a section, a picture, the structure |
 | `/design-harness:site-settle` | asks whether to settle the look or a page, and writes the answer into the records |
-| `/design-harness:site-facts` | brings the product facts up to date with the product, on the owner's yes |
+| `/design-harness:site-facts` | brings the product facts up to date with the product, on your yes |
 | `/design-harness:site-voice` | counts the customers' voice from an export into the voice digest |
 | `/design-harness:ui-improve` | improves a screen of the product UI, the whole surface's design vocabulary, or a second shell (`app@/team`) |
-| `/design-harness:design-lessons` | files the session's design lessons — the runs' and every change asked for after them — into the records, on the owner's yes |
+| `/design-harness:design-lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
 
-A run takes a scope (`web/pricing`, `app/invoices`, a surface alone for the whole site
-or surface), a note in the owner's words, and `auto` as its last word for an unattended
-run. `site-improve` and `ui-improve` also take `--spec <file>` — design the change and
-write its spec for a project's own planning to build, building nothing — and
-`--verify <spec file>`, which checks a build made from that spec and reports its fixes
-without making them. A run that builds works in its own git worktree, commits on its
-branch, and ends with the branch's name and a preview link; it never merges. When the
-owner says the work is done, the run files its lessons through `design-lessons`; an
-owner who goes on changing the design afterwards runs `/design-harness:design-lessons`
-before ending the session (a surface's name limits it to that surface; `auto` lists
-the lessons without writing them), and so may a project's own end-of-session command.
+A run takes a scope (`web/pricing`, `app/invoices`, or a surface alone for the whole site
+or app), a note in your words, and `auto` as its last word for an unattended run.
+`site-improve` and `ui-improve` also take:
 
-The CLI, `design-harness <command>`:
+- `--spec <file>`: design the change and write its spec for the project's own planning
+  to build, building nothing;
+- `--verify <spec file>`: check a build made from that spec and report its fixes without
+  making them.
 
-- `setup` — detect the surfaces, confirm them, write `design-harness.json`;
-- `config show` / `config check` — the resolved settings; their validation;
-- `doctor` — the machine's prerequisites, and the settings file's state;
-- `docs path <name>` / `docs list` — a plugin doc's absolute path;
-- `login <surface>` — sign in to a `ui` surface once and save the browser state for this
-  tree, which the capture tools then load (credentials are never stored);
-- the tools — capture, measure, walk, read blind, make pictures: `design-harness help`
-  lists them, and `design-harness <tool> --help` prints each one's usage.
+A run that builds works in its own git worktree, commits on its branch, and ends with the
+branch's name and a preview link; it never merges. When you say the work is done, the run
+files its lessons through `design-lessons`. If you go on changing the design afterwards,
+run `/design-harness:design-lessons` before ending the session. A surface's name limits
+it to that surface; `auto` lists the lessons without writing them. A project's own
+end-of-session command may run it too.
+
+Behind the skills is one command, `design-harness`, which only Claude calls. It covers the
+settings, the machine check, and the capture, measuring, blind-reading and image tools:
+`plugins/design-harness/docs/settings.md` → „The commands the skills call".
 
 ## Upgrading from 1.x
 
 2.0.0 has no extension points: no hooks, no project modules, no project commands in
 the configuration, and the settings file is the plugin's to write. After updating, run
-`design-harness setup` in the project. It keeps the old profile as
+`/design-harness:init` in the project (any design run's first step does the same). It
+keeps the old profile as
 `.design-harness/design-harness.v1.json`, carries over what still applies (the
 surfaces, a URL command, the record paths), and prints what it dropped and where each
 value belongs now — the craft bar's sites and `siteRules` into `PRODUCT.md`, every hook

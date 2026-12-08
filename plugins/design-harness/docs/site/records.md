@@ -2,7 +2,7 @@
 
 What a marketing site's records hold, which record holds which kind of thing, and the
 rules every build keeps in the site's code. The implementer reads it on every build
-(`docs/site/core.md` → 5 → „The implementer"); `/design-harness:site-init` writes a new
+(`docs/site/core.md` → 5 → „The implementer"); `/design-harness:init` writes a new
 site's records from it („What a new site's records hold", below). The records follow
 the layout of `docs/settings.md` → „The records", under the surface's records folder
 (any record elsewhere named in `surfaces.<s>.recordPaths`), and `design-harness config
@@ -299,10 +299,10 @@ mechanics, for the site's own sessions:
   styled, how a scratch page stays out of the build — are the framework preset's
   `notes` (`lib/frameworks/<framework>.mjs`, printed by `design-harness config show
   --surface <s>` as `surfaces.<s>.frameworkPreset.notes`); the mechanics
-  `/design-harness:site-init` writes copy them, and the implementer reads them with
+  `/design-harness:init` writes copy them, and the implementer reads them with
   this section. A preset with no notes (`none`) leaves the rules as written here.
 - **A locked palette.** Where the stylesheet's token block clears the CSS framework's
-  built-in palette (the scaffold `/design-harness:site-init` writes does; how, and its
+  built-in palette (the scaffold `/design-harness:init` writes does; how, and its
   symptom: the preset's notes), only the declared tokens exist. A new colour is a
   token, documented in its comment; a new class goes on its role's line in the role
   index.
@@ -345,8 +345,8 @@ mechanics, for the site's own sessions:
 
 ## What a new site's records hold
 
-`/design-harness:site-init` writes, for a site that has none (its templates are
-`skills/site-init/templates/`):
+`/design-harness:init` writes, for a site that has none (its templates are
+`skills/init/templates/`):
 
 - **`PRODUCT.md`** with the sections of „`PRODUCT.md`" above, filled from the owner's
   interview; a slot the interview leaves open is an „Open — needs the owner" line, never
