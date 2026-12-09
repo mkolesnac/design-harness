@@ -78,8 +78,8 @@ date:
 
 ```
 PRODUCT.md              who it is for, what may be claimed, Voice, the trust list,
-                        „What binds every design direction", „The craft bar",
-                        „Design-run instructions"
+                        "What binds every design direction", "The craft bar",
+                        "Design-run instructions"
 DESIGN.md               the look as built (or the app's design rules), Impeccable's format
 IDENTITY.md             marketing sites only: the look's mode, the pages, fixed and open
 product-facts.md        the stamp line, what the product does, may claim, never does
@@ -93,9 +93,9 @@ image-styles/           <style>.json and <style>/refs/
 
 Two sections of `PRODUCT.md` are yours to extend:
 
-- **„The craft bar"**: the sites the surface's craft is held to, one URL per bullet,
+- **"The craft bar"**: the sites the surface's craft is held to, one URL per bullet,
   each with your reason (`- https://example.com/ — why`).
-- **„Design-run instructions"**: the project's own rules that every run of the surface
+- **"Design-run instructions"**: the project's own rules that every run of the surface
   follows. A bullet binds the whole run; a rule under a heading naming a step
   (`### 3 — Diagnose`) binds that step. It names the project's other files a run must
   read, the accounts an app is captured as, and anything else that is the project's
@@ -118,7 +118,7 @@ From a Claude Code session in the project:
 
 `/design-harness:improve` takes a scope (`web/pricing`, `app/invoices`, `app@/team` for
 a role's own navigation, or a surface alone for the whole site or app) and a note in your
-words — or the note alone („the price card's text is too small"), and it finds the page
+words — or the note alone ("the price card's text is too small"), and it finds the page
 or screen. It picks what the run does: on a site whose look is still open, three design
 directions; once you have settled the look, a page rework, fixes, a section, a picture,
 the structure. It also takes `auto` as its last word for an unattended run, and:
@@ -143,7 +143,7 @@ end-of-session command may run it too.
 
 Behind the skills is one command, `design-harness`, which only Claude calls. It covers the
 settings, the machine check, and the capture, measuring, blind-reading and image tools:
-`plugins/design-harness/docs/settings.md` → „The commands the skills call".
+`plugins/design-harness/docs/settings.md` → "The commands the skills call".
 
 ## Upgrading from 1.x
 
@@ -157,8 +157,8 @@ surfaces, a URL command, the record paths), and prints what it dropped and where
 value belongs now — the craft bar's sites and `siteRules` into `PRODUCT.md`, every hook
 replaced by built-in behaviour. Moving those values into the records is the owner's.
 The full table of what each 1.x key and extension point became:
-`plugins/design-harness/docs/settings.md` → „Every 1.0.0 profile key, and what it
-became" and „What 1.0.0's extension points became".
+`plugins/design-harness/docs/settings.md` → "Every 1.0.0 profile key, and what it
+became" and "What 1.0.0's extension points became".
 
 ## Pin a version
 

@@ -87,7 +87,35 @@ A new or changed tool under `plugins/design-harness/tools/` has been run against
 `tests/fixtures/site/` in this session (`CLAUDE.md` → „Tests per tool"); if it has not, run
 it now.
 
-## Step 5 — Commit
+## Step 5 — The docs for people
+
+The docs written for people rather than for runs are listed in
+`plugins/design-harness/tests/reader-docs.test.mjs` (`CLAUDE.md` → „Writing docs for
+people"). Step 2's tests already checked their mechanical rules; this step checks what a
+test cannot.
+
+1. **The guide follows the procedure.** Where the staged diff changes the procedure (the
+   docs under `plugins/design-harness/docs/engine/`, `docs/site/`, `docs/ui/`,
+   `docs/settings.md`, or the skills), read `plugins/design-harness/docs/how-it-works.md`
+   against it. Wherever the guide now says something untrue (a stage, a stop, a route, a
+   record, a command, what the machine needs), change it and stage the change with this
+   commit. Say in the report whether the guide needed a change.
+2. **Diagrams are looked at.** Where a staged reader-facing doc holds a changed Mermaid
+   diagram, render it:
+
+   ```
+   node plugins/design-harness/tests/render-mermaid.mjs <the doc>
+   ```
+
+   Every diagram must render, and each picture it saves (light and dark theme) is looked
+   at against „Writing docs for people". A fix is made, staged and rendered again.
+3. **A new or rewritten reader-facing doc gets a fresh reader.** Where the commit adds
+   such a doc, or rewrites a whole section of one, one fresh `general-purpose` agent reads
+   only that doc, with no access to the repository. It answers the questions a newcomer
+   would ask of it and names every term it met unexplained, everything it had to guess,
+   and every place it got lost. Each finding is fixed in the doc and staged.
+
+## Step 6 — Commit
 
 The message, unless `$ARGUMENTS` gives one, follows this repository's history
 (`git log -5 --format=%B`):
@@ -105,8 +133,9 @@ and line breaks survive.
 Then run `.git/hooks/pre-push` again: it now reads the new message. A hit is fixed with
 `git commit --amend` — the commit is not pushed yet.
 
-## Step 6 — Report
+## Step 7 — Report
 
 A few lines: the commit (hash and subject), what was left out as another session's, the
-tests' result (and any flaky test, by name), whether the leak check ran, and the dry-run
-sets walked or skipped.
+tests' result (and any flaky test, by name), whether the leak check ran, the dry-run
+sets walked or skipped, and step 5's outcome: whether the guide needed a change, the
+diagrams rendered, and the fresh reader's findings.

@@ -36,8 +36,11 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   docs/site/, docs/ui/              the marketing-site procedure; the product-UI procedure
   docs/settings.md                  the settings file, the records layout, the plugin's defaults
   docs/maintaining.md               changing the procedure, the dry runs, updating the vendored skills
+  docs/how-it-works.md              the plain-language guide for a project's owner (CLAUDE.md → "Writing docs for people")
   tests/                            plugin-wide tests; tests/dry-runs/scenarios.md, the dry runs
   tests/dry-runs/ledger.mjs         which sets a change walks (sets.mjs: each set's reading; passed.json: the ledger)
+  tests/reader-docs.test.mjs        the docs for people and their mechanical rules
+  tests/render-mermaid.mjs          renders a doc's Mermaid diagrams in both themes, for a maintainer to look at
   tests/fixtures/profile/           the fixture project: a version-2 settings file and its two surfaces' records
   tests/fixtures/site/              the fixture's served pages
 ```
@@ -104,6 +107,44 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
 - **Dependencies** stay `sharp` and `@resvg/resvg-js` (plus `vitest` for tests). No
   dependency may need an install script: a plugin install runs none. `ffmpeg` and
   `playwright-cli` come from `PATH`; `design-harness doctor` checks them.
+
+## Writing docs for people
+
+Most docs here are written for the runs that follow them. A few are written for people:
+`README.md` and `plugins/design-harness/docs/how-it-works.md`, listed in
+`tests/reader-docs.test.mjs`. A new doc for people is added to that list. Write them for
+someone who has never opened this repository:
+
+- **The overview before the detail.** What it does for the reader, how they use it, then
+  how it works, then reference material at the end.
+- **One name for each thing, everywhere.** A stage, a route or a file keeps the same name
+  in every heading, diagram and table. The procedure's own step numbers stay out, save one
+  closing note that maps them.
+- **Every term explained where it first appears.** Never assume the reader knows the
+  procedure, the records or the file layout.
+- **Plain sentence order.** The subject and verb come first. No aside between two dashes
+  in mid-sentence. A rule comes before its exception, never "everything else" before the
+  list it is the rest of.
+- **Standard English quotes** ("…"). The procedure's docs keep their „…".
+- **Diagrams are Mermaid**, which GitHub draws:
+  - a colour that marks something is a full colour with a darker border and an explicit
+    text colour, so it reads on a light page and a dark one, and a shape marks it too
+    (the guide's pink, rounded boxes);
+  - no label starts with a number and a full stop ("1. …"): Mermaid reads it as a list;
+  - things meant to be compared go in one diagram, a row or a column each, so they share
+    a scale, with no `subgraph` boxes around them;
+  - a diagram is no wider than the page: a page shrinks a left-to-right chain of more
+    than six boxes, text and all, so a longer one is turned on its side (`flowchart TD`);
+  - every diagram is rendered and looked at in both themes before it is committed:
+    `node plugins/design-harness/tests/render-mermaid.mjs <doc>`.
+- **A fresh reader before a new or rewritten doc is committed**: an agent that reads only
+  the doc answers a newcomer's questions, and what it got wrong is fixed (`/commit` step 5).
+- **The guide follows the procedure**: a change that alters what `how-it-works.md` says
+  changes it in the same commit (`docs/maintaining.md`).
+
+`tests/reader-docs.test.mjs` fails on the mechanical rules: low quotes, an aside between
+two dashes, a `subgraph`, a label that starts like a list, a left-to-right chain of more
+than six boxes, a marking colour too pale or too dark or without a text colour. The rest is the writer's, and the fresh reader's.
 
 ## Changing the procedure
 
