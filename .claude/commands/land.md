@@ -37,7 +37,14 @@ If `plugins/design-harness/node_modules` is missing, run `npm ci` in
 ## Step 1 — Commit what is uncommitted
 
 If `git status --porcelain` lists anything, run `/commit` (Skill tool) with `$ARGUMENTS` as
-its message, if given. In a worktree it commits without walking the dry runs.
+its message, if given; the owner never has to run it first. In a worktree it commits without
+walking the dry runs. Where it asks the owner something (work to split, a red test), its
+question is answered before landing goes on.
+
+Then `git status --porcelain` again. If it still lists anything (a file `/commit` left out,
+a commit the owner declined), stop and name the files: a rebase refuses a tree with
+uncommitted changes, and landing without them would leave them behind in a worktree about to
+be removed. Ask whether to commit them; nothing is discarded unless the owner says so.
 
 ## Step 2 — Rebase onto main
 
