@@ -12,8 +12,9 @@ engine's stops: whether to allow a fix a binding rule blocks, which design direc
 take when the run renders more than one, a correction after the build that judges the
 look without naming the fix, a miss whose fix would change the picked look, and the
 learnings once the work is done, asked
-by `/design-harness:lessons` (`docs/ui/core.md` → „Where a product-UI run stops").
-Everything else is decided by the run's own recommendation, printed as it goes, and
+by `/design-harness:lessons` (`docs/ui/core.md` → „Where a product-UI run stops") —
+beside them only the settings' questions at step 0 and the sign-in's, each where the
+session lacks the answer. Everything else is decided by the run's own recommendation, printed as it goes, and
 changed afterwards if the owner disagrees (`docs/engine/steps.md` → 4 → „What the run
 decides itself").
 

@@ -32,8 +32,9 @@ claude plugin install design-harness@design-harness
 ```
 
 Claude Code installs the plugin's npm dependencies (`sharp`, `@resvg/resvg-js`) from its
-`package-lock.json`. The machine needs Node 24 or later, `git`, `playwright-cli`, the
-`claude` CLI signed in and `python3` on `PATH`; `ffmpeg` only for video.
+`package-lock.json`. The machine needs Node 24 or later, `git`, `playwright-cli` and the
+`claude` CLI signed in; `ffmpeg` only for video, and `python3` only for a complete OpenAI
+image log (without it, the log loses reference counts and images made in the background).
 
 ## Set a project up
 
@@ -142,8 +143,9 @@ settings, the machine check, and the capture, measuring, blind-reading and image
 
 ## Upgrading from 1.x
 
-2.0.0 has no extension points: no hooks, no project modules, no project commands in
-the configuration, and the settings file is the plugin's to write. After updating, run
+2.0.0 has no extension points: no project hooks, no project modules, no project
+commands in the configuration (the plugin's own hooks, which guard Claude's tool use,
+stay), and the settings file is the plugin's to write. After updating, run
 `/design-harness:init` in the project (any design run's first step does the same). It
 keeps the old profile as
 `.design-harness/design-harness.v1.json`, carries over what still applies (the

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
  * openai-usage — what the project's OpenAI calls have spent, from the ledger they append
- * to (`<main tree>/.design-harness/openai-usage.jsonl`): evaluator runs as runs, requests
- * and tokens, and every image `impeccable generate-image` made as images by size, quality
- * and reference count — the units OpenAI prices an image by, since Impeccable does not
- * pass the image tokens on. Prices are not applied.
+ * to (`<main tree>/.design-harness/openai-usage.jsonl`): every image `impeccable
+ * generate-image` made, as images by size, quality and reference count — the units OpenAI
+ * prices an image by, since Impeccable does not pass the image tokens on. Prices are not
+ * applied. A ledger begun before the copy evaluator moved to `claude -p` also holds its
+ * runs, shown as runs, requests and tokens; nothing writes such lines any more.
  *
  * Usage:
  *   design-harness openai-usage [--since 2026-12-01] [--ledger <file>]
@@ -36,7 +37,7 @@ function main() {
   }
   const file = opts.ledger ? resolve(opts.ledger) : ledgerFile(projectContext().stateDir);
   if (!existsSync(file)) {
-    console.log(`No ledger yet (${file}): no evaluator run or generated image has been recorded.`);
+    console.log(`No ledger yet (${file}): no generated image has been recorded.`);
     return 0;
   }
   const rows = summarizeLedger(readFileSync(file, 'utf8')).filter((r) => !opts.since || r.day >= opts.since);

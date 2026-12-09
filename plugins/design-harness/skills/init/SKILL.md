@@ -54,7 +54,7 @@ Run `design-harness doctor`, and fix what can be fixed without the owner:
   (`brew install ffmpeg`), else leave it for the report.
 
 Then run `design-harness doctor` once more. What is still `missing` — Node older than 24,
-`git`, `playwright-cli`, `python3`, the `claude` CLI signed out (`claude auth login` is
+`git`, `playwright-cli`, the `claude` CLI signed out (`claude auth login` is
 the owner's) — stops the run: print those lines, each with what the owner does, and
 write nothing. Keep every `degraded` line for the report, with what the line says a run
 loses — the `settings` line aside, which step 3 reads afresh and step 5 checks again. `doctor` also makes the image keys' file, empty, where there is none.
@@ -336,18 +336,10 @@ scaffold before going on, and the failure and its fix go to the report.
 Once the settings name the site's surface (`<s>`) — step 3 for an existing site; for a new
 one, step 4 → A after S3:
 
-1. Add `.design-harness/`, `.playwright-cli/`, `.claude/worktrees/` and `.impeccable/`
-   to the root `.gitignore` (create it where there is none) — setup has git ignore them
-   in this clone only (its `.git/info/exclude`); the `.gitignore` does so for every
-   clone of the new project: the tools' state lives in
-   the first, `playwright-cli` leaves its page snapshots and console logs in the
-   second, a design run's worktrees (`EnterWorktree`) are made in the third, and
-   Impeccable keeps its run state in the fourth, in the site's folder
-   (`docs/engine/steps.md` → „How Impeccable is driven here").
-2. Run `design-harness config show --surface <s>` once (`<s>` the site's surface) to see
+1. Run `design-harness config show --surface <s>` once (`<s>` the site's surface) to see
    that the settings resolve; a failure here is fixed before going on — by setup again,
    never by editing the file.
-3. **`<folder>/CLAUDE.md`** from `site-CLAUDE.template.md` — the file of the site's
+2. **`<folder>/CLAUDE.md`** from `site-CLAUDE.template.md` — the file of the site's
    mechanics that `PRODUCT.md` → „Design-run instructions" names — in the four places'
    convention (`docs/site/records.md` → „Four places, each holding one kind of thing"
    and „What a new site's records hold"): `{{mechanics}}` says how the site is installed
@@ -536,8 +528,20 @@ one click; „Leave it open" last:
 
 ## Step 5 — Check and report
 
-Where step 4 → S5's agent is still running, wait for it and finish S5. Then run
-`design-harness config show` from the project root. An error is fixed — a missing record
+Where step 4 → S5's agent is still running, wait for it and finish S5.
+
+Then add to the root `.gitignore` (create it where there is none) each of
+`.design-harness/`, `.playwright-cli/`, `.claude/worktrees/` and `.impeccable/` it does
+not name yet, whatever the project's surfaces — setup and `design-harness config show`
+have git ignore them in this clone only (its `.git/info/exclude`); the `.gitignore` does
+so for every clone: the tools'
+state lives in the first, `playwright-cli` leaves its page snapshots and console logs in
+the second, a design run's worktrees (`EnterWorktree`) are made in the third, and
+Impeccable keeps its run state in the fourth, in a surface's folder
+(`docs/engine/steps.md` → „How Impeccable is driven here"). A `.gitignore` that names
+all four is left as it is.
+
+Then run `design-harness config show` from the project root. An error is fixed — a missing record
 written, a value or path setup recorded that is gone corrected by writing the settings
 again (`docs/settings.md` → „Writing the settings"), never by editing the file — and the
 check run again until it passes; its warnings (no `DESIGN.md` yet on a new site, empty
@@ -547,9 +551,10 @@ Then the report, in this order:
 
 - **Written:** every file and folder this run created, as a tree from the project root
   (`node_modules`, `dist`, every other path git ignores, and the craft-bar store left
-  out), every existing file it
-  kept unchanged, and one line per surface of the settings: its name, kind, folder and
-  how it is served.
+  out), and every existing file it changed, with what changed (the root `.gitignore`:
+  the lines this step added); then one line per surface of the settings: its name, kind,
+  folder and how it is served.
+- **Kept:** every existing file it kept unchanged.
 - **The machine:** what step 1 fixed, and the `degraded` lines left, each with what a
   run loses; the image keys, set or not (step 2).
 - **The craft bar:** per site, the crops filed in `references/` (or why none), whether
@@ -564,8 +569,7 @@ Then the report, in this order:
 
 Then, **without `auto`**, one question: „Commit what this run wrote? A design run works
 in a worktree started from a commit, which would not hold these files." — „Commit them
-(Recommended)": every file the report lists as written, and `.gitignore` where S4
-changed it, in one commit, `design-harness: set up <the surfaces' names>`, on the branch
+(Recommended)": every file the report lists as written, in one commit, `design-harness: set up <the surfaces' names>`, on the branch
 the session sits on; then „I'll commit them myself". **Under `auto`**, nothing is
 committed: the report says the files must be committed before a run starts.
 

@@ -122,4 +122,7 @@ the incumbent design.
 
 - **The screen queue as it stands after the build** — the picked direction's screens
   first, each command with its note, then the rest, ranked, each with its line on why;
-  with no direction picked, the queue as step 4 printed it.
+  with no direction picked, the queue as step 4 printed it. The queue ends the report's
+  body: every other line the engine's step 7 prints before the branch and the preview
+  link — the one saying a sign-in was saved (`docs/engine/steps.md` → 2 → „Signing in")
+  included — stands before it.

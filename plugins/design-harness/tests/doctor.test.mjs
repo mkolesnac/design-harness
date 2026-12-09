@@ -78,6 +78,15 @@ describe('doctor', () => {
     expect(formatDoctor(checks).exitCode).toBe(0);
   });
 
+  test('no python3: degraded, the image log losing reference counts and background images, exit 0', async () => {
+    const checks = await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe({ onPath: ALL.filter((n) => n !== 'python3') }) });
+    const c = byName(checks);
+    expect(c.python3).toMatchObject({ status: 'degraded', detail: 'not on PATH' });
+    expect(c.python3.without).toMatch(/reference counts/);
+    expect(c.python3.without).toMatch(/background/);
+    expect(formatDoctor(checks).exitCode).toBe(0);
+  });
+
   test('each key says where it was found: the environment, the key file, or fal\'s own key file', async () => {
     const env = { OPENAI_API_KEY: 'sk-x', FAL_KEY: 'k' };
     const c = byName(await runDoctor({ pluginRoot: '/p', env, home: '/h', probe: fakeProbe(), keysFrom: { OPENAI_API_KEY: 'keys file', FAL_KEY: 'environment' }, keysPath: '/k/keys.env' }));

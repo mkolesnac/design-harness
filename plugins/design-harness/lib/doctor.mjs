@@ -6,8 +6,8 @@
  *   degraded  absent; runs still work, with the loss named on the line
  *   missing   absent; the tools or steps named on the line cannot run (exit 1)
  *   info      not a prerequisite: `jq`, which nothing in the plugin needs any more
- *             (its hooks are Node and python3) and which is shown only for scripts
- *             of a project's own
+ *             (its hooks are Node, and python3 for the image-spend hook's parser) and
+ *             which is shown only for scripts of a project's own
  *
  * The image keys are read from the environment, then from the user's key file
  * (lib/keys.mjs), which `doctor` makes, empty, where there is none; a key's value
@@ -171,7 +171,15 @@ export async function runDoctor({
     without: 'no video: `image animate` and `image finish` cannot encode clips and `composite-masked` cannot write one; still pictures are unaffected',
     versionArgs: ['-version'],
   });
-  onPath('python3', { status: 'missing', without: "the plugin's hooks cannot parse shell invocations", versionArgs: ['--version'] });
+  // Only the image-spend hook calls python3, to read which generate-image calls a command
+  // made. Without it a foreground call's images are still logged, without their reference
+  // counts; a background call is not queued (the hook cannot tell it from a command that
+  // only names generate-image), so its images go unlogged.
+  onPath('python3', {
+    status: 'degraded',
+    without: 'the OpenAI image log records images without their reference counts, and misses images made by a command run in the background',
+    versionArgs: ['--version'],
+  });
   // No hook, tool or skill of the plugin calls jq (the hooks read their payloads in
   // Node and python3); the line is information for a project's own scripts.
   const jq = probe.which('jq', env);

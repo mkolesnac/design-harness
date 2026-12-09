@@ -4,7 +4,9 @@
  * traced to the runs that made it. Two kinds of line:
  *
  * - an evaluator run that called the Responses API: the request count and the tokens,
- *   from the `usage` block the API returns;
+ *   from the `usage` block the API returns. Only a ledger begun before the copy evaluator
+ *   moved to `claude -p` holds these: nothing writes them any more, and they are still
+ *   read so such a ledger's totals stay whole;
  * - one generated image (`impeccable generate-image`, Impeccable's OpenAI fallback for
  *   comps, plates and paintings): the model, size and quality it printed on success, and
  *   how many reference images its call sent. Impeccable's binary discards the tokens the

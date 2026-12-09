@@ -566,9 +566,10 @@ other than the homepage", which is what S6 tests.
   --dry-run --json` finding one surface named `site` with nothing unsure (kind `site`
   from `IDENTITY.md`, root and records `site`, the dev script's start with `--port
   {port}`, the scaffold's checks, language `en` from the layout's `<html lang>`), so
-  `design-harness setup --yes` writes it without a question; S4: the `.gitignore` lines,
-  `config show`, then `site/CLAUDE.md` from its template; S5 skipped (no craft-bar
-  site); step 5 `config show` passes, its warnings (no `DESIGN.md`) printed; the report;
+  `design-harness setup --yes` writes it without a question; S4: `config show`, then
+  `site/CLAUDE.md` from its template; S5 skipped (no craft-bar site); step 5: the four
+  `.gitignore` lines (the file created), `config show` passes, its warnings (no
+  `DESIGN.md`) printed; the report;
   the commit question, and one commit of what it wrote. Then
   `improve`: the project's only surface, `site` (`skills/improve/SKILL.md` → „Step 0",
   item 3), routed to `docs/site/run.md` (item 4); the scope a run with no argument takes
@@ -1502,8 +1503,9 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   `app/docs/components.md`; U2's one call of four questions; U3 writes
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
   `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,
-  and writes `app/calibration/README.md`; step 5: `config show` passes, the report, the
-  commit question, one commit.
+  and writes `app/calibration/README.md`; step 5: the four `.gitignore` lines added to
+  the fixture's (which names only `node_modules/` and `dist/`), `config show` passes,
+  the report, the commit question, one commit, the `.gitignore` in it.
 - **Expected stops:** U2's call and the commit question; nothing else.
 - **Passes when:**
   - no settings question and no keys' question is asked, and the settings file is not
