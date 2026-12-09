@@ -4,7 +4,7 @@
  * repository with and without design-harness.json.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
@@ -225,5 +225,31 @@ describe('record-image-generation', () => {
     rmSync(join(repo, '.design-harness'), { recursive: true, force: true });
     // a temp folder that is no repository: nothing, silently
     expect(runHook('record-image-generation.sh', { ...payload, cwd: tempDir() })).toEqual({ code: 0, stdout: '', stderr: '' });
+  });
+
+  test('queues a background call that runs generate-image, not one that only names it; without python3, every one that names it', () => {
+    const repo = makeRepo({ fixture: true });
+    const pending = join(repo, '.design-harness', 'image-gen-pending.json');
+    const queued = () => (existsSync(pending) ? JSON.parse(readFileSync(pending, 'utf8')).map((t) => t.taskId) : []);
+    const background = (taskId, command) => ({
+      hook_event_name: 'PostToolUse',
+      cwd: repo,
+      tool_name: 'Bash',
+      tool_input: { command, run_in_background: true },
+      tool_response: { backgroundTaskId: taskId },
+    });
+    const call = 'design-harness impeccable generate-image --prompt-file p.txt --out plates/hero.png';
+
+    runHook('record-image-generation.mjs', background('call', call));
+    runHook('record-image-generation.mjs', background('grep', 'grep -rn generate-image docs'));
+    expect(queued()).toEqual(['call']);
+
+    // python3 off PATH (git alone on it): the command cannot be read, so one that only
+    // names generate-image is queued too; one that does not name it still is not
+    const bin = tempDir();
+    symlinkSync(spawnSync('which', ['git'], { encoding: 'utf8' }).stdout.trim(), join(bin, 'git'));
+    runHook('record-image-generation.mjs', background('grep-blind', 'grep -rn generate-image docs'), { env: { PATH: bin } });
+    runHook('record-image-generation.mjs', background('none-blind', 'ls docs'), { env: { PATH: bin } });
+    expect(queued()).toEqual(['call', 'grep-blind']);
   });
 });

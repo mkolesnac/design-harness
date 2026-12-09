@@ -33,8 +33,8 @@ claude plugin install design-harness@design-harness
 
 Claude Code installs the plugin's npm dependencies (`sharp`, `@resvg/resvg-js`) from its
 `package-lock.json`. The machine needs Node 24 or later, `git`, `playwright-cli` and the
-`claude` CLI signed in; `ffmpeg` only for video, and `python3` only for a complete OpenAI
-image log (without it, the log loses reference counts and images made in the background).
+`claude` CLI signed in; `ffmpeg` only for video, and `python3` only for the reference
+counts in the OpenAI image log.
 
 ## Set a project up
 

@@ -172,12 +172,11 @@ export async function runDoctor({
     versionArgs: ['-version'],
   });
   // Only the image-spend hook calls python3, to read which generate-image calls a command
-  // made. Without it a foreground call's images are still logged, without their reference
-  // counts; a background call is not queued (the hook cannot tell it from a command that
-  // only names generate-image), so its images go unlogged.
+  // made. Without it every image is still logged (a background command that names
+  // generate-image is queued whether or not it runs it), without its reference count.
   onPath('python3', {
     status: 'degraded',
-    without: 'the OpenAI image log records images without their reference counts, and misses images made by a command run in the background',
+    without: 'the OpenAI image log records each generated image without how many reference images its call sent',
     versionArgs: ['--version'],
   });
   // No hook, tool or skill of the plugin calls jq (the hooks read their payloads in

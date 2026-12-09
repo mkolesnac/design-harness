@@ -18,7 +18,10 @@
  * id is queued in the pending file (<main tree>/.design-harness/image-gen-pending.json)
  * and its output file is read on every later run of this hook — the next Bash call, the
  * end of each turn (Stop) and the end of the session — recording each IMAGE line once,
- * until the file has been quiet for QUIET_MS.
+ * until the file has been quiet for QUIET_MS. A background command is queued only where
+ * it runs generate-image (shell_invocations.py); where that cannot be read — python3 is
+ * not on PATH — every background command that names generate-image is queued, since an
+ * output with no IMAGE line records nothing.
  *
  * The ledger is <main tree>/.design-harness/openai-usage.jsonl (`ledgerFile`), shared by
  * every worktree of the project. Nothing happens in a cloud session or in a project
@@ -60,7 +63,8 @@ function launcherArgs(inv) {
  * The command's generate-image calls: how many there are, each call's resolved `--out`
  * path → its reference count, and under `*` the count every call shares (a loop's
  * `--out "r$i.png"` cannot be matched by path, but its one call says how many
- * references each image sent).
+ * references each image sent). `parsed` is false where the command could not be read
+ * (python3 missing or failing): then `calls` is 0 and says nothing.
  */
 function readCalls(command, cwd) {
   const byOut = new Map();
@@ -75,7 +79,7 @@ function readCalls(command, cwd) {
       }),
     );
   } catch {
-    return { calls, byOut };
+    return { calls, byOut, parsed: false };
   }
   let dir = cwd;
   for (const inv of parsed.invocations ?? []) {
@@ -92,7 +96,7 @@ function readCalls(command, cwd) {
     if (call.out) byOut.set(resolve(dir, call.out), call.refs);
   }
   if (counts.size === 1) byOut.set('*', [...counts][0]);
-  return { calls, byOut };
+  return { calls, byOut, parsed: true };
 }
 
 function record(images, { command, cwd, at, ledger }) {
@@ -186,7 +190,8 @@ function main() {
     const response = payload.tool_response;
     const taskId = response && typeof response === 'object' ? response.backgroundTaskId : null;
     if (taskId) {
-      if (command.includes('generate-image') && readCalls(command, cwd).calls > 0) {
+      const read = command.includes('generate-image') ? readCalls(command, cwd) : null;
+      if (read && (read.calls > 0 || !read.parsed)) {
         writePending(pendingFile, [...readPending(pendingFile), { taskId, command, cwd, at: new Date().toISOString(), recorded: 0 }]);
       }
     } else if (command.includes('generate-image')) {
