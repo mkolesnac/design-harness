@@ -153,5 +153,5 @@ Changing a step, a stop or a fallback of the procedure (`docs/engine/`, `docs/si
 `plugins/design-harness/docs/maintaining.md`.
 
 Sessions that change the plugin at the same time each work in a worktree of their own and
-bring it onto `main` with `/land`; a session hands its proposals to others with `/handoff`
-(`maintaining.md` → „Parallel sessions").
+bring it onto `main` with `/land`; a session's agreed proposals are built, side by side
+where the rules allow, with `/implement` (`maintaining.md` → „Parallel sessions").

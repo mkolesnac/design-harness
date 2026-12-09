@@ -150,13 +150,9 @@ git branch -d <branch>
 `git branch -d` refuses a branch that is not on `main`: that is a stop, never a reason for
 `-D`.
 
-If `/handoff` gave this lane a brief, `~/.cache/design-harness-dev/handoffs/<worktree's
-folder name>.md`, delete it: the lane has landed. A brief whose items were not all built is
-kept, and the report says which are left.
-
 ## Step 7 — Report
 
 A few lines: the commits landed (hashes and subjects), any conflict and how it was
 resolved, the tests' result, whether the leak check ran, the dry-run sets walked (and which
 were brought in by the rebase) with their results, or skipped, whether the worktree was
-removed, and whether a handoff brief was deleted or kept. `main` is not pushed.
+removed. `main` is not pushed.

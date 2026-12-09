@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { cleanup, git, tempDir } from '../helpers.mjs';
-import { conflictSides, expand, pass, PLUGIN_ROOT, readers, reading, reconcile, scenariosFor, status, unstaged } from './ledger.mjs';
+import { conflictSides, expand, lanes, pass, PLUGIN_ROOT, readers, reading, reconcile, scenariosFor, status, unstaged } from './ledger.mjs';
 import { SCENARIOS, SETS } from './sets.mjs';
 
 afterAll(cleanup);
@@ -139,6 +139,74 @@ describe('the sets a file is read by', () => {
       [],
       [],
     ]);
+  });
+});
+
+describe('a session’s items sorted into lanes', () => {
+  const sets = {
+    1: { name: 'one', reads: ['docs/a.md', 'docs/shared.md'] },
+    2: { name: 'two', reads: ['docs/b.md', 'docs/shared.md'] },
+  };
+  const root = () => project({ 'docs/a.md': 'a', 'docs/b.md': 'b', 'docs/shared.md': 's' });
+  const P = 'plugins/design-harness/';
+  const summary = (result) => result.map((l) => [l.name, l.builder, l.items.join(','), l.sets.join(',')]);
+
+  test('items sharing a file share a lane; the others each have one', () => {
+    const result = lanes(root(), [
+      { id: 1, slug: 'first', files: [`${P}docs/a.md`] },
+      { id: 2, slug: 'tool', files: [`${P}tools/x/x.mjs`] },
+      { id: 3, slug: 'third', files: [`${P}docs/a.md`, `${P}docs/b.md`] },
+    ], sets);
+    expect(summary(result)).toEqual([
+      ['tool', 'agent', '2', ''],
+      ['first', 'session', '1,3', '1,2'],
+    ]);
+  });
+
+  test('an item goes after the item it builds on, in its lane, whatever the list’s order', () => {
+    const result = lanes(root(), [
+      { id: 'b', files: [`${P}docs/b.md`], after: ['a'] },
+      { id: 'a', files: [`${P}docs/a.md`] },
+    ], sets);
+    expect(result).toHaveLength(1);
+    expect(result[0].items).toEqual(['a', 'b']);
+    expect(result[0].name).toBe('item-a');
+    expect(result[0].builder).toBe('session');
+  });
+
+  test('the session builds the lane with the most files a set reads; lanes land walking nothing first, then fewest sets', () => {
+    const result = lanes(root(), [
+      { id: 1, slug: 'one-doc', files: [`${P}docs/a.md`] },
+      { id: 2, slug: 'two-docs', files: [`${P}docs/b.md`, `${P}docs/shared.md`] },
+      { id: 3, slug: 'readme', files: ['README.md'] },
+    ], sets);
+    expect(summary(result)).toEqual([
+      ['readme', 'agent', '3', ''],
+      ['one-doc', 'agent', '1', '1'],
+      ['two-docs', 'session', '2', '1,2'],
+    ]);
+    expect(result.map((l) => l.land)).toEqual([1, 2, 3]);
+  });
+
+  test('a single lane is the session’s; lane names stay apart', () => {
+    expect(lanes(root(), [{ id: 1, files: ['README.md'] }], sets)[0].builder).toBe('session');
+    const twins = lanes(root(), [
+      { id: 1, slug: 'Fix It', files: ['a.txt'] },
+      { id: 2, slug: 'fix it', files: ['b.txt'] },
+    ], sets);
+    expect(twins.map((l) => l.name)).toEqual(['fix-it', 'fix-it-2']);
+  });
+
+  test('an item without files, one building on an item not listed, and a circle are errors', () => {
+    expect(() => lanes(root(), [{ id: 1, files: [] }], sets)).toThrow(/names no file/);
+    expect(() => lanes(root(), [{ id: 1, files: ['a'], after: [9] }], sets)).toThrow(/hold 1 back/);
+    expect(() =>
+      lanes(root(), [
+        { id: 1, files: ['a'], after: [2] },
+        { id: 2, files: ['b'], after: [1] },
+      ], sets),
+    ).toThrow(/circle/);
+    expect(() => lanes(root(), [], sets)).toThrow(/no items/);
   });
 });
 

@@ -6,6 +6,7 @@
  *   node tests/dry-runs/ledger.mjs pass <set> <stamp>
  *   node tests/dry-runs/ledger.mjs reconcile
  *   node tests/dry-runs/ledger.mjs reads <file>...
+ *   node tests/dry-runs/ledger.mjs lanes <items.json> [--json]
  *
  * `status` prints, for each set, `passed` where every file it reads
  * (`tests/dry-runs/sets.mjs`) is as it was when the set last passed, or `walk` with the
@@ -25,7 +26,11 @@
  *
  * `reads` names, for each file (absolute, or relative to the repository or the plugin
  * root, existing or not yet), the sets whose reading holds it: the sets a change to it
- * walks. `/handoff` sorts a session's proposals into lanes by it.
+ * walks.
+ *
+ * `lanes` sorts the items `/implement` builds into lanes, by the rules of `lanes()` below:
+ * which items share a lane, which lane the session builds and which agents build, and the
+ * order they land in. `items.json` is a list of `{ id, slug, files, after }`.
  *
  * The ledger is `tests/dry-runs/passed.json`, committed with the change it checked.
  */
@@ -132,6 +137,91 @@ export function readers(root, files, sets = SETS) {
 }
 
 /**
+ * A session's items sorted into lanes, by fixed rules. Each item is
+ * `{ id, slug?, files: [paths], after?: [ids] }` — the files it will change or create
+ * (repository-relative), and the items it builds on.
+ *
+ * - Items that change the same file share a lane; an item goes in the lane of every item
+ *   it builds on, after it. Every other item has a lane of its own.
+ * - One lane: the session builds it. More: the session builds the lane with the most files
+ *   a dry-run set reads (then the most items, then the first), and agents build the rest.
+ * - The lanes land one at a time: those that walk no set first, then by the fewest sets
+ *   walked, then in the items' order.
+ *
+ * Returns the lanes in landing order: `{ name, land, builder, items, files, sets }`, where
+ * `name` (the worktree's) is the first item's slug, `item-<id>` without one.
+ */
+export function lanes(root, items, sets = SETS) {
+  const ids = items.map((item) => String(item.id));
+  if (!ids.length) throw new Error('no items');
+  if (new Set(ids).size !== ids.length) throw new Error('two items share an id');
+  const byId = new Map(items.map((item) => [String(item.id), item]));
+  const parent = new Map(ids.map((id) => [id, id]));
+  const find = (id) => {
+    while (parent.get(id) !== id) id = parent.get(id);
+    return id;
+  };
+  const merge = (a, b) => parent.set(find(a), find(b));
+  const owner = new Map();
+  for (const item of items) {
+    const id = String(item.id);
+    if (!item.files?.length) throw new Error(`item ${id} names no file`);
+    for (const dep of (item.after ?? []).map(String)) {
+      if (!byId.has(dep)) throw new Error(`item ${id} builds on ${dep}, which is not among the items: hold ${id} back until ${dep} is done`);
+      merge(id, dep);
+    }
+    for (const file of item.files) {
+      const key = file.replace(/^\.\//, '');
+      if (owner.has(key)) merge(id, owner.get(key));
+      else owner.set(key, id);
+    }
+  }
+
+  const groups = new Map();
+  for (const id of ids) groups.set(find(id), [...(groups.get(find(id)) ?? []), id]);
+
+  const ordered = [...groups.values()].map((members) => {
+    const done = [];
+    const left = [...members];
+    while (left.length) {
+      const next = left.findIndex((id) => (byId.get(id).after ?? []).map(String).every((dep) => done.includes(dep)));
+      if (next < 0) throw new Error(`items ${left.join(', ')} build on each other in a circle`);
+      done.push(...left.splice(next, 1));
+    }
+    return done;
+  });
+
+  const taken = new Set();
+  const result = ordered.map((members) => {
+    const files = [...new Set(members.flatMap((id) => byId.get(id).files.map((f) => f.replace(/^\.\//, ''))))];
+    const read = readers(root, files, sets);
+    const first = byId.get(members[0]);
+    let name = String(first.slug ?? `item-${first.id}`).toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^-+|-+$/g, '') || `item-${first.id}`;
+    for (let n = 2; taken.has(name); n++) name = `${name.replace(/-\d+$/, '')}-${n}`;
+    taken.add(name);
+    return {
+      name,
+      items: members,
+      files,
+      sets: [...new Set(read.flatMap((r) => r.sets))].sort(),
+      procedureFiles: read.filter((r) => r.sets.length).length,
+      firstIndex: Math.min(...members.map((id) => ids.indexOf(id))),
+    };
+  });
+
+  const session = [...result].sort(
+    (a, b) => b.procedureFiles - a.procedureFiles || b.items.length - a.items.length || a.firstIndex - b.firstIndex,
+  )[0];
+  return result
+    .sort((a, b) => (a.sets.length > 0) - (b.sets.length > 0) || a.sets.length - b.sets.length || a.firstIndex - b.firstIndex)
+    .map(({ procedureFiles, firstIndex, ...lane }, i) => ({
+      ...lane,
+      land: i + 1,
+      builder: lane.name === session.name ? 'session' : 'agent',
+    }));
+}
+
+/**
  * The ledger after two branches' ledgers meet (a rebase or merge stopped on
  * `passed.json`): for each set, the entry whose stamp is the set's reading now; where
  * neither is, the latest walked, which `status` then names to walk, with the files
@@ -198,6 +288,20 @@ function main(argv) {
     console.log(all.length ? `walks: ${all.join(', ')}` : 'walks: none');
     return 0;
   }
+  if (command === 'lanes' && rest.length >= 1) {
+    const file = rest.find((a) => a !== '--json');
+    const result = lanes(PLUGIN_ROOT, JSON.parse(readFileSync(resolve(process.cwd(), file), 'utf8')));
+    if (rest.includes('--json')) {
+      console.log(JSON.stringify(result, null, 2));
+      return 0;
+    }
+    for (const lane of result) {
+      console.log(
+        `land ${lane.land}: ${lane.name} — built by ${lane.builder === 'session' ? 'this session' : 'an agent'} — items ${lane.items.join(', ')} — walks ${lane.sets.length ? `sets ${lane.sets.join(', ')}` : 'nothing'}`,
+      );
+    }
+    return 0;
+  }
   if (command === 'reconcile' && rest.length === 0) {
     const sides = conflictSides(PLUGIN_ROOT);
     if (sides.length < 2) {
@@ -233,7 +337,7 @@ function main(argv) {
     console.log(`set ${set} passed on stamp ${stamp}: recorded in ${relative(process.cwd(), LEDGER)}`);
     return 0;
   }
-  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> | reconcile | reads <file>...');
+  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> | reconcile | reads <file>... | lanes <items.json> [--json]');
   return 2;
 }
 
