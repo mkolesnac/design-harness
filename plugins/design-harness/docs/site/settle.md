@@ -100,7 +100,10 @@ branch, which the owner merges with the project's own workflow; the run never me
 ## What „Settle" writes
 
 In the run's tree, as a commit on the run's branch after the work (or alone on that
-branch where the run built nothing), so the answer is merged with the work:
+branch where the run built nothing), so the answer is merged with the work — written by
+one background agent, the records with Edit and the pictures moved with `git mv`, each
+path written out. Where the report has already ended, the run then says in one line
+the branch and that commit, for the owner to merge:
 
 - **„Settle on this look":** set the first line of `IDENTITY.md` to
   `look: settled <today>` and put the owner's answer under it as the owner's words

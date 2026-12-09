@@ -224,7 +224,7 @@ Each run's **State** line names what differs from this.
     words per file, rates and minimums, dated invoices); „How it works" (three steps);
     the band „Three questions, one estimate"; the footer with its signup form;
   - **`pricing`** — „One price per translator", the page's head, with its two price
-    cards („Monthly", $12; „Yearly", $120) under it in the same section; „Questions"
+    cards („Monthly", $12 a month; „Yearly", $120 a year, as `plans.ts` writes them) under it in the same section; „Questions"
     (three folds);
   - **`estimate`** — the estimate tool, a question flow ending on a result (with its
     invoice preview, `.estimate-result__preview`) and its send form: an interactive

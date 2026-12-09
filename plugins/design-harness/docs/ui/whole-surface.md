@@ -115,7 +115,10 @@ the incumbent design.
   the incumbent there, not a limit. No screen's body is built in this run. It is built
   through step 5's Route A (`docs/engine/steps.md` → 5 → „Then route"); where the
   direction's navigation model removes, merges, renames or moves screens, through Route
-  B, its plan phased tokens first. „Fixes only"
+  B, its plan phased tokens first — a screen's route file removed with `git rm` or
+  moved with `git mv`, each path written out, the brief naming the file and the
+  command, which the plan gives to the phase that does it (`docs/engine/steps.md` →
+  „Who does what"). „Fixes only"
   builds the surface-wide tier in today's frame.
 
 ## 7 — Report

@@ -948,6 +948,7 @@ without seeing any screenshot:
     `skills/impeccable/reference/craft-floor.md`, and the surface's implementation
     skill in full, as the procedure names it — never the `frontend-design` skill;
   - the three rules of „Who does what" and, in a worktree, its two worktree rules;
+  - the dev server's URL (step 1), every capture tool's `--base`;
   - captures and measurements go through the dispatcher's tools, each that takes it
     with `--surface <s>` (step 2) (`design-harness mock-shots --surface <s>` with
     `--css` to hide or override elements, `design-harness measure --surface <s>

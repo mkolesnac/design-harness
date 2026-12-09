@@ -131,7 +131,9 @@ pick".
     `docs/engine/steps.md` → 8 → „Where each learning goes" names one —, with a row in the gallery's `README.md` giving the owner's words)
     before the directions are written — a sheet of the run's that sets the candidate's
     two screens beside the pairs is filed without them (each kept region cut with
-    `design-harness crop <sheet> <out> --rect x,y,w,h`, one file per region), so the candidate stays out of
+    `design-harness crop <sheet> <out> --rect x,y,w,h`, one file per region; any other sheet
+    copied in with `cp`; the verdict folder made first with `mkdir -p` where it is not
+    there; every path written out, `docs/engine/steps.md` → „Who does what"), so the candidate stays out of
     the readings as its `liked/` pictures do (`docs/site/core.md` → 3 → „Judged against
     the calibration gallery, not counted"); with none, nothing is filed.
     The report names the sheet it filed, or says in one line that no sheet was filed

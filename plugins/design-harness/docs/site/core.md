@@ -657,7 +657,7 @@ from the layout component the page imports). A whole-site run's inventory:
    made in its brief's form:** a generated image of the piece standing in its section at
    the judging viewport, made from its brief's look at a glance and its records with
    `design-harness impeccable generate-image --size 1536x864 --quality high --background
-   opaque` under `skills/impeccable/reference/visualize.md`'s comp discipline, a capture
+   opaque --out <scratchpad>/<the comp's name>.png` under `skills/impeccable/reference/visualize.md`'s comp discipline, a capture
    of the section with today's piece hidden (`design-harness mock-shots --css`) as
    `--ref` — where the section runs taller than one screen, a judging-viewport slice of
    it that holds the piece whole, named in the brief — the prompt saying the reference
@@ -1587,7 +1587,8 @@ from the layout component the page imports). A whole-site run's inventory:
   not the app (a generated picture of the app's output, a document or a phone, is a
   picture of the app: its brief is 3's, its render made as „Build paths" says) — is made
   for its first screen and judged there: rendered at the size the page shows it with
-  `design-harness impeccable generate-image`, `--background opaque`, and a prompt naming
+  `design-harness impeccable generate-image`, `--background opaque`, its `--out` in the
+  scratchpad („Build paths"), and a prompt naming
   the subject and the calm stretch the page lays its content on, with no sheet, card,
   screen or word in it. Where the picture first appeared on a generated language pair,
   that region of the pair goes in as `--ref`, the way Impeccable turns a comp region into
