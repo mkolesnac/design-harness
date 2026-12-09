@@ -87,6 +87,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   ```
   node tests/dry-runs/ledger.mjs status          # each set: walk or passed, the files changed, its stamp
   node tests/dry-runs/ledger.mjs pass <set> <stamp>
+  node tests/dry-runs/ledger.mjs reads <file>...   # the sets a change to these files walks
+  node tests/dry-runs/ledger.mjs reconcile         # a conflict on the ledger, after a rebase
   ```
 
   A set's stamp is taken from `status` when its walker starts and given to `pass` when it
@@ -116,6 +118,13 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   would one after the other. Where two branches' ledgers meet in a conflict,
   `ledger.mjs reconcile` keeps for each set the side that passed on its text now, and
   `status` names the rest.
+
+  A session whose proposals other sessions are to build hands them off with
+  `.claude/commands/handoff.md`: one self-contained brief per lane, kept outside the
+  repository, the lanes sorted by the files each item changes and the sets
+  `ledger.mjs reads` names for them. Items that change the same file share a lane; lanes
+  whose sets overlap land one after the other, since a landing that changes a set's text
+  under another's walk sends that walk back to the start.
 - **A change replaces text; it does not pile up beside it.** A rule that a new one
   supersedes is deleted in the same edit.
 - **The owner's guide follows the procedure.** `docs/how-it-works.md` describes the

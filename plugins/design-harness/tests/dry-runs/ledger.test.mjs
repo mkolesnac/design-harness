@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { cleanup, git, tempDir } from '../helpers.mjs';
-import { conflictSides, expand, pass, PLUGIN_ROOT, reading, reconcile, scenariosFor, status, unstaged } from './ledger.mjs';
+import { conflictSides, expand, pass, PLUGIN_ROOT, readers, reading, reconcile, scenariosFor, status, unstaged } from './ledger.mjs';
 import { SCENARIOS, SETS } from './sets.mjs';
 
 afterAll(cleanup);
@@ -107,6 +107,38 @@ describe('a set’s reading', () => {
     writeFileSync(join(root, 'docs/a.md'), 'a, fixed while the walk ran');
     expect(() => pass(root, {}, '1', stamp, '2026-12-09', sets)).toThrow(/walk it again/);
     expect(() => pass(root, {}, '9', stamp, '2026-12-09', sets)).toThrow(/no set 9/);
+  });
+});
+
+describe('the sets a file is read by', () => {
+  const sets = {
+    1: { name: 'one', reads: [SCENARIOS, 'docs/a.md', 'docs/ui/'] },
+    2: { name: 'two', reads: [SCENARIOS, 'docs/b.md'] },
+  };
+  const root = () => project({ [SCENARIOS]: SCENARIO_TEXT, 'docs/a.md': 'a', 'docs/b.md': 'b', 'docs/ui/run.md': 'run' });
+
+  test('a file names the sets whose reading holds it, the scenarios every set', () => {
+    const r = root();
+    expect(readers(r, ['docs/a.md', 'docs/b.md', SCENARIOS], sets).map((f) => f.sets)).toEqual([['1'], ['2'], ['1', '2']]);
+  });
+
+  test('a path is taken absolute, from the repository or from the plugin root', () => {
+    const r = root();
+    expect(readers(r, [join(r, 'docs/a.md'), 'plugins/design-harness/docs/a.md', './docs/a.md'], sets)).toEqual([
+      { file: 'docs/a.md', sets: ['1'] },
+      { file: 'docs/a.md', sets: ['1'] },
+      { file: 'docs/a.md', sets: ['1'] },
+    ]);
+  });
+
+  test('a file not made yet counts in a folder a set reads; one no set reads, or outside the plugin, walks nothing', () => {
+    const r = root();
+    expect(readers(r, ['docs/ui/second.md', 'docs/c.md', 'tools/x/x.mjs', join(r, '..', 'CLAUDE.md')], sets).map((f) => f.sets)).toEqual([
+      ['1'],
+      [],
+      [],
+      [],
+    ]);
   });
 });
 

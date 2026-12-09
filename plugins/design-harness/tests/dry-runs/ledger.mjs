@@ -5,6 +5,7 @@
  *   node tests/dry-runs/ledger.mjs status [--json]
  *   node tests/dry-runs/ledger.mjs pass <set> <stamp>
  *   node tests/dry-runs/ledger.mjs reconcile
+ *   node tests/dry-runs/ledger.mjs reads <file>...
  *
  * `status` prints, for each set, `passed` where every file it reads
  * (`tests/dry-runs/sets.mjs`) is as it was when the set last passed, or `walk` with the
@@ -21,6 +22,10 @@
  * once every other conflict is resolved: for each set it keeps the side whose stamp is
  * the set's reading now, so a set either side walked on this very text stays passed and
  * every other set is named by `status` to walk. It writes the ledger; the caller stages it.
+ *
+ * `reads` names, for each file (absolute, or relative to the repository or the plugin
+ * root, existing or not yet), the sets whose reading holds it: the sets a change to it
+ * walks. `/handoff` sorts a session's proposals into lanes by it.
  *
  * The ledger is `tests/dry-runs/passed.json`, committed with the change it checked.
  */
@@ -96,6 +101,36 @@ export function pass(root, ledger, set, stamp, today, sets = SETS) {
   return { ...ledger, [set]: { walked: today, stamp, files: now.files } };
 }
 
+/** A path as the sets name it: relative to the plugin root, from an absolute, repository-relative or plugin-relative path. */
+export function pluginPath(root, file) {
+  const rel = file.startsWith('/') ? relative(root, file) : file.replace(/^\.\//, '');
+  return rel.replace(/^plugins\/design-harness\//, '');
+}
+
+/**
+ * For each file, the sets whose reading holds it — a file that does not exist yet counts
+ * where it would sit in a folder a set reads. A file outside the plugin, or one no set
+ * reads, has none: changing it walks nothing. Of `scenarios.md`, every set reads the
+ * shared part and each its own runs.
+ */
+export function readers(root, files, sets = SETS) {
+  const read = Object.fromEntries(Object.keys(sets).map((set) => [set, new Set(expand(root, sets[set].reads))]));
+  const folders = Object.fromEntries(
+    Object.keys(sets).map((set) => [
+      set,
+      sets[set].reads
+        .filter((e) => e.endsWith('/') || (existsSync(join(root, e)) && statSync(join(root, e)).isDirectory()))
+        .map((e) => e.replace(/\/?$/, '/')),
+    ]),
+  );
+  return files.map((file) => {
+    const rel = pluginPath(root, file);
+    const inside = !rel.startsWith('..') && !rel.startsWith('/');
+    const by = inside ? Object.keys(sets).filter((set) => read[set].has(rel) || folders[set].some((f) => rel.startsWith(f))) : [];
+    return { file: rel, sets: by };
+  });
+}
+
 /**
  * The ledger after two branches' ledgers meet (a rebase or merge stopped on
  * `passed.json`): for each set, the entry whose stamp is the set's reading now; where
@@ -152,6 +187,17 @@ export function unstaged(root, set, files) {
 
 function main(argv) {
   const [command, ...rest] = argv;
+  if (command === 'reads' && rest.length) {
+    const found = readers(PLUGIN_ROOT, rest.map((f) => (f.startsWith('/') ? f : resolve(process.cwd(), f))));
+    for (const [i, { file, sets }] of found.entries()) {
+      const shown = file.startsWith('..') ? rest[i] : file;
+      const note = file === SCENARIOS && sets.length ? " (the shared part: every set; a set's own runs: that set)" : '';
+      console.log(`${shown}: ${sets.length ? `sets ${sets.join(', ')}${note}` : 'no set — walks nothing'}`);
+    }
+    const all = [...new Set(found.flatMap((f) => f.sets))].sort();
+    console.log(all.length ? `walks: ${all.join(', ')}` : 'walks: none');
+    return 0;
+  }
   if (command === 'reconcile' && rest.length === 0) {
     const sides = conflictSides(PLUGIN_ROOT);
     if (sides.length < 2) {
@@ -187,7 +233,7 @@ function main(argv) {
     console.log(`set ${set} passed on stamp ${stamp}: recorded in ${relative(process.cwd(), LEDGER)}`);
     return 0;
   }
-  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> | reconcile');
+  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> | reconcile | reads <file>...');
   return 2;
 }
 
