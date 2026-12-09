@@ -3,8 +3,8 @@ look: exploring
 # The site's identity
 
 The look the site is built in. Line 1 is the look's mode: `look: exploring` until the
-owner settles a look by the settle question a site run asks at its end
-(`/design-harness:site-settle`), which writes `look: settled <date>` and the owner's
+owner settles a look by the settle question a site run asks at its end (or
+`/design-harness:improve {{surface}} settle`), which writes `look: settled <date>` and the owner's
 words under it.
 
 ## Pages
@@ -18,7 +18,7 @@ with no row is `composition: exploring`.
 ## Fixed and open
 
 - **Fixed:** nothing yet — the owner has not settled a look.
-- **Open:** everything; the first `/design-harness:site-look` run proposes the design
+- **Open:** everything; the first `/design-harness:improve` run proposes the design
   language.
 
 ## Built so far

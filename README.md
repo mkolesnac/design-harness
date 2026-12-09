@@ -108,27 +108,31 @@ From a Claude Code session in the project:
 | Skill | What it does |
 |---|---|
 | `/design-harness:init` | sets the project up, once (above) |
-| `/design-harness:site-look` | explores the site's design language: the page's arguments, three directions, the picked one built |
-| `/design-harness:site-improve` | improves a page or the whole site: a page rework, fixes, a section, a picture, the structure |
-| `/design-harness:site-settle` | asks whether to settle the look or a page, and writes the answer into the records |
-| `/design-harness:site-facts` | brings the product facts up to date with the product, on your yes |
-| `/design-harness:site-voice` | counts the customers' voice from an export into the voice digest |
-| `/design-harness:ui-improve` | improves a screen of the product UI, the whole surface's design vocabulary, or a second shell (`app@/team`) |
-| `/design-harness:design-lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
+| `/design-harness:improve` | every design run, on the site or the product UI: say what is wrong, or name a page, a screen or a surface |
+| `/design-harness:lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
 
-A run takes a scope (`web/pricing`, `app/invoices`, or a surface alone for the whole site
-or app), a note in your words, and `auto` as its last word for an unattended run.
-`site-improve` and `ui-improve` also take:
+`/design-harness:improve` takes a scope (`web/pricing`, `app/invoices`, `app@/team` for
+a role's own navigation, or a surface alone for the whole site or app) and a note in your
+words — or the note alone („the price card's text is too small"), and it finds the page
+or screen. It picks what the run does: on a site whose look is still open, three design
+directions; once you have settled the look, a page rework, fixes, a section, a picture,
+the structure. It also takes `auto` as its last word for an unattended run, and:
 
 - `--spec <file>`: design the change and write its spec for the project's own planning
   to build, building nothing;
 - `--verify <spec file>`: check a build made from that spec and report its fixes without
   making them.
 
+Three notes ask it for work on a site's records rather than a design: `settle` (whether to
+settle the look or a page, asked by a run at its end anyway), `refresh the facts` (the
+product facts brought up to date with the product, on your yes; a run's report says when
+they are stale), and `voice <export…>` (what customers said, counted into the voice
+digest).
+
 A run that builds works in its own git worktree, commits on its branch, and ends with the
 branch's name and a preview link; it never merges. When you say the work is done, the run
-files its lessons through `design-lessons`. If you go on changing the design afterwards,
-run `/design-harness:design-lessons` before ending the session. A surface's name limits
+files its lessons through `lessons`. If you go on changing the design afterwards,
+run `/design-harness:lessons` before ending the session. A surface's name limits
 it to that surface; `auto` lists the lessons without writing them. A project's own
 end-of-session command may run it too.
 

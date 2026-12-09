@@ -2,8 +2,7 @@
 
 Read by a site run whose argument names the surface alone (`<surface>`, no page) — a
 whole-site run — after `docs/engine/steps.md`, `docs/site/core.md` and the route doc or
-docs the skill that routes it names for the run (`skills/site-improve/SKILL.md` and
-`skills/site-look/SKILL.md` → „The files a run reads"). It holds only what a run on the
+docs `docs/site/run.md` → „The files a run reads" names for the run. It holds only what a run on the
 whole site adds to a run on one page: the sample of pages and its captures, the walks of
 the interactive surfaces, the site-scale inventory, the structure pass and its stop, the
 judgement of the sampled pages as one set, the verdict tiers and the page queue. Each
@@ -103,8 +102,8 @@ Joins step 2b of every whole-site run, on both routes.
    judgement of the look) or reworks the homepage as a page rework (with no note, or one
    about the site as a whole, while the homepage's own mode is exploring, or on a
    structure pick that changes what the homepage carries and that the owner does not
-   undo with „Keep today's page": `skills/site-improve/SKILL.md` → „Two modes" → „The
-   mode decides", „The owner's structure pick"), where a marked picture on another page
+   undo with „Keep today's page": `docs/site/run.md` → „Two modes" → „On a whole-site
+   run" → „The mode decides", „The owner's structure pick"), where a marked picture on another page
    goes into that page's queue entry instead (4 → „The page queue"). A whole-site run
    whose note asks for fixes, or names a kind of picture, does neither, so each of its
    pages holding a marked picture keeps a picture agent of its own. The homepage's own
@@ -121,7 +120,7 @@ loud", „too dull") or asks for a change inside one part of the site (a kind of
 one section); that run keeps today's pages and skips it. A note may name a page and
 still call for it („the homepage is thin and the site has too many levels"). Where it
 runs, the hooks agent (`docs/site/page.md` → 3 → „Hooks", a file such a run reads from
-step 0: `skills/site-improve/SKILL.md` → „The files a run reads") starts beside
+step 0: `docs/site/run.md` → „The files a run reads") starts beside
 Assessment A, whatever the homepage's own mode, since a pick may make the homepage a
 page rework; where the homepage is settled and the pick leaves what it carries as it
 was, the hooks go unused and the report says so in one line.
@@ -196,8 +195,8 @@ was, the hooks go unused and the report says so in one line.
   tier (4 → „Verdict, three tiers"); it goes to the argument agent, to the homepage's
   compositions as what the homepage carries, and to the build. A pick changes what the
   homepage carries where its site map's homepage line differs from today's structure's;
-  what such a pick makes of the homepage in this run is `skills/site-improve/SKILL.md` →
-  „Two modes" → „The owner's structure pick". From the pick on, the homepage is argued
+  what such a pick makes of the homepage in this run is `docs/site/run.md` →
+  „Two modes" → „On a whole-site run" → „The owner's structure pick". From the pick on, the homepage is argued
   and drawn in the picked structure, and where a composition draws another page's head
   (`docs/site/page.md` → 3 → „C" → „The picked composition is drawn"), it is the head of
   a page the pick keeps. Everything else the pick does is applied when the structure is
@@ -284,7 +283,7 @@ structural tiers are built at step 5.
 - **The page queue**, after the three tiers: the pages that still need their own run
   once the direction lands — in the structure the build carries, so a page it removes
   leaves the queue and a page it adds or merges into another joins it as a page rework
-  — ranked, handed to the user as `/design-harness:site-improve <surface>/<page>`
+  — ranked, handed to the user as `/design-harness:improve <surface>/<page>`
   commands — while exploring, each carrying a note that builds on the candidate („keep
   the current look and rework this page's body"); once the look is settled, each page
   whose own mode is exploring with no note, so it runs as a page rework in the picked
@@ -292,10 +291,10 @@ structural tiers are built at step 5.
   settled page only with a note naming what the run found there. An interactive surface
   whose walk failed its job heads the queue as a fix run with a note naming the failure,
   followed, where its own mode is exploring, by its no-note page rework. A structure
-  pick that makes a settled homepage a page rework (`skills/site-improve/SKILL.md` →
-  „Two modes" → „The owner's structure pick") makes the run a homepage page rework from
+  pick that makes a settled homepage a page rework (`docs/site/run.md` →
+  „Two modes" → „On a whole-site run" → „The owner's structure pick") makes the run a homepage page rework from
   the pick on, so its other sampled pages go to this queue by their own mode, as
-  `skills/site-improve/SKILL.md` → „Two modes" → „The mode decides" says of such a run,
+  `docs/site/run.md` → „Two modes" → „On a whole-site run" → „The mode decides" says of such a run,
   and are not improved within today's compositions in this run — unless the owner keeps
   today's page at the homepage's compositions or first-screens stop, whose consequence
   for the other sampled pages that same passage („The owner's structure pick") states.

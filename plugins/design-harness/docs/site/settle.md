@@ -1,49 +1,40 @@
----
-name: site-settle
-description: "Use at the end of a marketing-site design session (design-harness), or when the owner asks for it, to ask the owner whether to settle the site's look after a run that built a new candidate look, or a page's composition after a page rework on a page still being explored — and to write what the answer settles in the site's records and calibration gallery. Never asked in an unattended (auto) run."
-argument-hint: "[<surface>] [look | <page>…] [auto]"
----
-
-# /design-harness:site-settle
+# The settle question
 
 The settle question of the marketing-site procedure: whether the look a design session
 built is the site's look from now on, or a page's composition the page's — and what each
 answer writes. It is asked once, after the session's corrections to the build and never
-earlier in a run: by the site run itself at its end, or by the owner starting this skill
+earlier in a run: by the site run itself at its end, or when the owner asks for it
 (below, „Who asks it, and when").
 
-**Where things are.** This skill belongs to the `design-harness` plugin, whose root is
-`${CLAUDE_PLUGIN_ROOT}`; every `docs/…` and `skills/…` path in this file is under that
-root (`design-harness docs path <name>` prints a doc's absolute path). The settings'
-values are the calling run's step-0 `design-harness config show` output (rerun in its
-worktree). Started on its own by the owner, it first checks the settings as
-`skills/site-improve/SKILL.md` → „Step 0 — the settings and the three inputs", item 1,
-says (`design-harness config show`; where it says the file is missing, version 1 or out
-of date, `docs/settings.md` → „Writing the settings"), then runs `design-harness config
-show --surface <s>` itself. Every tool is called as `design-harness <tool>`, with `--surface <s>` where
-it takes one (`docs/engine/steps.md` → 2).
+**Where it is read.** By a site run at its end (below, „Who asks it, and when"), whose
+settings' values are its step-0 `design-harness config show` output (rerun in its
+worktree); and by `/design-harness:improve` when the owner's note asks to settle
+(`skills/improve/SKILL.md` → „Step 0", item 4), which has checked the settings and
+picked the site, and then runs `design-harness config show --surface <s>` itself. Every
+tool is called as `design-harness <tool>`, with `--surface <s>` where it takes one
+(`docs/engine/steps.md` → 2).
 
-## Arguments
+## What the owner's note names
 
-`[<surface>] [look | <page>…] [auto]` — the surface (the settings' one surface of kind
-`site` where none is named), and what the session did: `look` for a session that built a
-new candidate look, a page name (a file name under `surfaces.<s>.pagesDir`,
-`defaults.indexPage` the homepage) for each page the session
-ran a page rework on. With neither, the skill reads what the session's site runs did
-from their reports in the conversation. `auto` last: an unattended caller (below).
+`settle [look | <page>…]` — what the session did: `look` for a session that built a new
+candidate look, a page name (a file name under `surfaces.<s>.pagesDir`,
+`defaults.indexPage` the homepage) for each page the session ran a page rework on. With
+neither, the run reads what the session's site runs did from their reports in the
+conversation. `auto` last: an unattended caller (below).
 
 ## When it is asked
 
 - **The look.** When the session ran a site run that built a new candidate look — a
-  design language the owner picked on its two screens (`/design-harness:site-look`) —
+  design language the owner picked on its two screens (the look route,
+  `docs/site/run.md` → „The routing table") —
   rather than fixes or a build on the current candidate, and the first line of the
   site's `IDENTITY.md` (`surfaces.<s>.records.identity`) reads `look: exploring` as the
   run's tree has it at the run's end — the owner's „new design language" written back
-  at step 5 included (the skills' „Two modes").
+  at step 5 included (`docs/site/run.md` → „The owner's „new design language"").
 - **A page.** When the look was already settled before this session and the session ran
   a page rework on a page whose line in `IDENTITY.md` → „Pages" reads `composition:
   exploring` as the run's tree has it at the run's end — a settled line a page rework
-  wrote back at step 5 included (`skills/site-improve/SKILL.md` → „Two modes" → „A
+  wrote back at step 5 included (`docs/site/run.md` → „Two modes" → „A
   page's own mode") — and it built a whole-page composition the owner picked, or ended
   on „Keep today's page" at the compositions stop or the first-screens stop. A
   whole-site session asks once per
@@ -53,21 +44,22 @@ from their reports in the conversation. `auto` last: an unattended caller (below
   a page whose line reads exploring at the run's end —
   fixes, a picture, a section, a build on the current candidate, a page kept settled —
   that ran on another surface, or — for the look — whose site is already
-  `look: settled`.
+  `look: settled` as the run's tree has it at the run's end.
 
 ## Who asks it, and when
 
 - **The run asks it itself, at its end**: when the owner says the work is done
   (`docs/engine/steps.md` → 8), after any corrections to the build and the learnings
-  step 8 files then (`/design-harness:design-lessons`), before the owner merges the
+  step 8 files then (`/design-harness:lessons`), before the owner merges the
   run's branch. The run's report (step 7) ends, after the branch, the preview link and
   the lessons line, with one line saying the question comes then, so the owner answers
   after any
-  corrections to the build. The run reads this skill and asks its question; nothing else
+  corrections to the build. The run reads this doc and asks its question; nothing else
   asks it in the run's place.
-- **The owner may start it**, by name, after a session whose run ended before the owner
-  said the work was done: it reads what the session's site runs did from their reports
-  (or its arguments) and asks as below, in the tree of the run's branch.
+- **The owner may ask for it** — `/design-harness:improve <s> settle`, or the same words
+  to a session — after a session whose run ended before the owner said the work was
+  done: the run reads what the session's site runs did from their reports (or the note)
+  and asks as below, in the tree of the run's branch.
 - **Never under `auto`.** An unattended run asks nothing and writes nothing here: its
   report to the caller returns the question as a decision-stop item
   (`docs/engine/steps.md` → „Unattended runs (`auto`)") — the question, its two options,
@@ -94,7 +86,7 @@ branch, which the owner merges with the project's own workflow; the run never me
 - **„Settle on this look"** — the work is kept, and from then on its fixed core
   (`IDENTITY.md` → „Fixed and open") binds every page and site runs render no new design
   language; each page's argument and composition keep a mode of their own, every page
-  starting as `composition: exploring` (`skills/site-improve/SKILL.md` → „Two modes" →
+  starting as `composition: exploring` (`docs/site/run.md` → „Two modes" →
   „A page's own mode").
 
 **A page** — the question names the page, or the pages that share its line:
@@ -135,8 +127,8 @@ branch where the run built nothing), so the answer is merged with the work:
 **The product facts' ranking.** Where the settled homepage orders the benefits
 differently from the product facts' ranking (`surfaces.<s>.records.facts` → „Ranking"),
 the answer writes nothing to the facts: the report names the difference in one line and
-`/design-harness:site-facts`, which the owner starts to bring the order there with their
-yes. No run starts it.
+`/design-harness:improve <s> refresh the facts`, which the owner starts to bring the
+order there with their yes. No run starts it.
 
 ## What „Keep exploring" leaves
 

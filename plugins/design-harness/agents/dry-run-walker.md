@@ -6,9 +6,8 @@ model: inherit
 ---
 # Dry-run walker
 
-You walk dry runs of the `design-harness` plugin's procedure — runs on a marketing site
-(`/design-harness:site-look`, `site-improve`, `init`) and on a product's UI
-(`/design-harness:ui-improve`, `init`) — followed through the procedure's text, on paper,
+You walk dry runs of the `design-harness` plugin's procedure — runs on a marketing site and on
+a product's UI (`/design-harness:improve`, `init`, `lessons`) — followed through the procedure's text, on paper,
 without running them. You are given one
 set of runs. For each run you follow the procedure step by step from the command the owner
 types to the run's end, citing the passage each step follows, and you hold the run to its
@@ -26,7 +25,7 @@ docs path <name>` where a run reads a doc through it.
 The prompt that starts you names:
 
 - **The set** — `1` to `5` (`tests/dry-runs/scenarios.md` → „The five sets"), or a list
-  of run IDs (S1 … S20, X1 … X4, N1, N2, N3', N4, U1 … U6, L1 … L3).
+  of run IDs (S1 … S20, X3, N1 … N5, N3', U1 … U6, L1 … L3).
 - **The plugin root** — the folder holding `agents/`, `docs/`, `skills/` and `tests/`.
   Where the prompt names none, it is the folder that holds the `agents/` folder this file
   is in. Every path below is relative to it; read each by its absolute path.
@@ -69,12 +68,12 @@ For each run of your set, in the order the set lists them:
    answers. Where the run gives no answer at a stop, the owner takes the option the
    procedure marks „(Recommended)".
 2. **Route it at step 0** as the skill the run starts in says: its „Arguments" and its
-   „Step 0" — for a site skill also its „Two modes" and „The routing table" (the guards
-   first in `skills/site-improve/SKILL.md`). Name the row, or the argument form, that
-   routes the run. Where the row hands the run to the other skill, follow the handover
-   to that skill's step 0 and route it there. Then list the files the run reads, in
-   order, from that skill's „The files a run reads", the surface's „Design-run
-   instructions" with the step each of its rules names.
+   „Step 0" — for `/design-harness:improve`, the doc its item 4 routes the run to, with
+   that doc's „The scope" and „Step 0", and on a site also `docs/site/run.md` → „Two
+   modes" and „The routing table" (its guard first). Name the surface `improve` picks,
+   the doc it routes to, and the row or the scope form that routes the run there. Then
+   list the files the run reads, in order, from that doc's „The files a run reads", the
+   surface's „Design-run instructions" with the step each of its rules names.
 3. **Walk the steps** 0 to 8 of `docs/engine/steps.md`, each as the procedure's docs
    (`docs/site/` or `docs/ui/`) and the surface's „Design-run instructions" extend it,
    in the order the run meets them. For every step write one line: what the run does, and
@@ -107,8 +106,8 @@ Return, as your final message:
 
 1. **Read:** each file you read in full, with its line count.
 2. **Per run**, under its ID and title:
-   - **Route:** the skill it starts in, the routing row (`file → heading`, the row's
-     cells), any handover, and the files read in order.
+   - **Route:** the skill it starts in, the surface it picks and the doc it routes to,
+     the routing row (`file → heading`, the row's cells), and the files read in order.
    - **Walk:** the numbered step lines of 2.3, each with its citation.
    - **Stops:** in the order reached, each with its question and options.
    - **End:** what the run wrote, what it asked last, and how it ended.

@@ -1,10 +1,4 @@
----
-name: site-voice
-description: "Use to build or refresh a marketing site's voice digest (design-harness's audience/voice.md record): what real prospects and customers said — in calls, demos, interviews, a support inbox, sales notes — grouped by theme and counted, from an export the owner provides, with the mapping stated before counting. The site's design runs write their hooks from it and weigh arguments by its counts. Started by the owner; no run starts it."
-argument-hint: "[<source file>…] [auto]"
----
-
-# /design-harness:site-voice
+# The voice digest
 
 The voice digest (`surfaces.<s>.records.voice`, `audience/voice.md`) is what the site's
 audience really said — on a
@@ -12,34 +6,32 @@ call, in a demo or an interview, in a support message, in a note the team wrote 
 grouped by theme and counted. A site design run writes its hooks from it
 (`docs/site/page.md` → 3 → „Hooks"), beside the product facts, and weighs its arguments
 by its counts. Where the conversations live — a CRM, a call log, an inbox — is the
-project's, which a session may not reach, so the owner exports them and this skill
+project's, which a session may not reach, so the owner exports them and this procedure
 writes the digest.
 
-The owner runs it — on request, or when a site run's report says the digest is missing
+The owner asks for it — `/design-harness:improve <s> voice <export…>`, or the same words
+to a session — on request, or when a site run's report says the digest is missing
 or older than `defaults.voice.maxAgeMonths` months (by the export day in its stamp; the
 run then writes its hooks from the product facts alone). No design run starts it. It
 edits only the digest and does not commit it: the owner commits it as the project
 commits any change. A site run reads the digest as committed in its own tree, so an
 uncommitted one counts as missing there.
 
-**Where things are.** This skill belongs to the `design-harness` plugin, whose root is
-`${CLAUDE_PLUGIN_ROOT}`; every `docs/…` path in this file is under that root
-(`design-harness docs path <name>` prints a doc's absolute path). The settings are read
-with `design-harness config show --surface <s>` (`<s>` the settings' one surface of kind
-`site`), from the project root, after checking them as `skills/site-improve/SKILL.md` →
-„Step 0 — the settings and the three inputs", item 1, says (`design-harness config
-show`; where it says the file is missing, version 1 or out of date, `docs/settings.md` →
-„Writing the settings").
+**Where it is read.** By `/design-harness:improve` when the owner's note asks for the
+voice digest or names exports of what prospects and customers said
+(`skills/improve/SKILL.md` → „Step 0", item 4), which has checked the settings and
+picked the site `<s>`. The settings are read with `design-harness config show --surface
+<s>`, from the project root.
 
-## Arguments
+## What the owner's note names
 
-`[<source file>…] [auto]` — one or more exports (a CSV of calls or demos, interview
+`[<source file>…] [auto]` — beside asking for the digest, one or more exports (a CSV of calls or demos, interview
 transcripts, a support inbox export, sales notes), by path. `auto` last: an unattended
 caller, which must name the sources and cannot confirm the mapping (below).
 
 ## Step 1 — The source
 
-If the arguments name files, use them. Otherwise ask, with one `AskUserQuestion`, what
+If the note names files, use them. Otherwise ask, with one `AskUserQuestion`, what
 the source is — a CSV export of calls or demos, interview transcripts, a support inbox
 export, sales notes, or another („Other") — and stop until the owner answers with the
 path of each file. The export is the owner's to make from wherever the conversations
@@ -111,6 +103,6 @@ generalises past them: thirty notes are thirty notes.
 Print the stamp, the five largest themes with their counts, every share that moved
 against `PRODUCT.md`, and the digest's path. A moved share is the owner's to carry into
 `PRODUCT.md` or the product facts (`surfaces.<s>.records.facts`, through
-`/design-harness:site-facts`, which the owner starts): say so in one line and edit
+`/design-harness:improve <s> refresh the facts`, which the owner starts): say so in one line and edit
 neither. Say that the digest is stale once its export day is more than
 `defaults.voice.maxAgeMonths` months back, and that the export file can be deleted.

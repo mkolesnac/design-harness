@@ -23,7 +23,7 @@
       "additionalProperties": false,
       "required": ["kind", "root", "records", "start", "url", "language", "checks"],
       "properties": {
-        "kind": { "description": "site: a marketing site (site-look, site-improve); ui: any other surface (ui-improve).", "type": "string", "enum": ["site", "ui"] },
+        "kind": { "description": "site: a marketing site (docs/site/run.md); ui: any other surface (docs/ui/run.md). /design-harness:improve routes a run by it.", "type": "string", "enum": ["site", "ui"] },
         "root": { "description": "The surface's own folder.", "$ref": "#/$defs/relPath" },
         "records": { "description": "The folder the surface's records follow the layout under.", "$ref": "#/$defs/relPath" },
         "recordPaths": {

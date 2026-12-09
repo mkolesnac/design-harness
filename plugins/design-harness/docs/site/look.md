@@ -1,8 +1,8 @@
 # The site procedure — the look route
 
-Read by a run of `/design-harness:site-look` after `docs/engine/steps.md`,
-`docs/site/core.md` and `docs/site/page.md`, when its routing table sends it here
-(`skills/site-look/SKILL.md` → „The routing table"): while the look is exploring, a run
+Read by a site run on the look route after `docs/engine/steps.md`, `docs/site/core.md`
+and `docs/site/page.md`, when the routing table sends it here
+(`docs/site/run.md` → „The routing table"): while the look is exploring, a run
 with no note or a note that judges the look („dull", „loud", „busy"), which renders three
 design directions — on a run on one page, on that page; on a whole-site run, on the
 homepage, after the structure pass where it runs (with no note; a note that judges the
@@ -15,8 +15,8 @@ sentence of any of them.
 
 ## Two modes
 
-What the exploring mode lets a run do: the skill's „Two modes"
-(`skills/site-look/SKILL.md`). This file adds:
+What the exploring mode lets a run do: `docs/site/run.md` → „Two modes". This
+file adds:
 
 - **`look: exploring`.** A run on one page renders its directions on that page, its
   head standing for the hero; since the site holds one identity, a picked language is
@@ -56,7 +56,7 @@ builds the lines the copy path changed on today's argument into today's layout
 (`docs/site/core.md` → 3 → „The copy-fit pass") and the pictures picked at the redrawn
 pictures, as fixes, and where neither is left to build it ends the same way. After a
 structure pick that changed what the homepage carries, either keep keeps today's
-structure too: `skills/site-improve/SKILL.md` → „Two modes" → „The owner's structure
+structure too: `docs/site/run.md` → „Two modes" → „The owner's structure
 pick".
 
 ## 3 — Diagnose
@@ -138,7 +138,7 @@ pick".
 
 ## 3a — A design language per direction
 
-While the look is exploring (the skill's „Two modes"), each of a round's three
+While the look is exploring (`docs/site/run.md` → „Two modes"), each of a round's three
 directions (3 → „B. The language") is a complete design language of its own: none is the
 current candidate's language with changes, and none is another direction with one part
 swapped. The directions differ where a design is decided — in composition and in what
@@ -209,5 +209,5 @@ fails that test, not a rule.
   `README.md` under a heading naming the candidate (its look and the day it was built),
   committed as `docs/site/core.md` → 7 → „What the run files after the build's commit"
   says. When the owner settles on it
-  (`skills/site-settle/SKILL.md`, which writes the line and moves the pictures), its
+  (`docs/site/settle.md`, which writes the line and moves the pictures), its
   fixed-core values become the fixed core and its other treatments its examples.

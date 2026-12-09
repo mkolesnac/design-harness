@@ -1,9 +1,9 @@
 # The design-run steps — shared by every surface's procedure
 
-Read at step 0 by every design procedure: the plugin's site skills
-(`/design-harness:site-look`, `/design-harness:site-improve`) for a surface of kind
-`site`, following `docs/site/`, and the product-UI skill (`/design-harness:ui-improve`)
-for a surface of kind `ui`, following `docs/ui/`. This file holds the steps every run
+Read at step 0 by every design procedure, which `/design-harness:improve` picks by the
+surface's kind: the site procedure (`docs/site/run.md`, then `docs/site/`) for a
+surface of kind `site`, and the product-UI procedure (`docs/ui/run.md`, then
+`docs/ui/`) for a surface of kind `ui`. This file holds the steps every run
 takes, in order. The procedure that runs the surface adds to them or replaces them
 under the same step numbers and section names; where it is silent, the step here
 applies as written. „The procedure" below means the
@@ -78,9 +78,10 @@ their own. Then:
 
 A project whose own planning builds a change runs a design procedure in two halves:
 `--spec <file>` designs the change and writes its spec, and once the project has built
-it, `--verify <spec file>` checks the build. The skills that take them
-(`/design-harness:ui-improve`, `/design-harness:site-improve`) read each flag with its
-file wherever it stands in the arguments; the two never run together.
+it, `--verify <spec file>` checks the build. `/design-harness:improve` reads each
+flag with its file wherever it stands in the arguments (`skills/improve/SKILL.md` →
+„Arguments"); the two never run together, and a site run on the look route takes
+neither (`docs/site/run.md` → „Spec and verify modes").
 
 - **`--spec <file>`** runs steps 0–4 as written — the notes, the captures, the
   inventories, the diagnosis, the blocked-finding question, the print, the direction
@@ -92,13 +93,13 @@ file wherever it stands in the arguments; the two never run together.
   one as a run that edits does, and what it leaves is the spec, not the tree's changes.
   A run that ends at step 4 on „good as it is", or on the owner's „Verdict only", writes
   no spec and says so. Step 7 reports (7 → „Under `--spec` and `--verify`"). Where the
-  run wrote a spec, step 8 starts `/design-harness:design-lessons <s>` after the report,
+  run wrote a spec, step 8 starts `/design-harness:lessons <s>` after the report,
   whatever the owner chose — the owner says no „done" to a spec —, and what the owner
   approves is written into the spec's „Records the build writes", not into the tree; a
   run that wrote none names its lessons in one line, as a run the user abandons does
   (8).
 - **`--verify <spec file>`** runs step 0 — its scope is the spec's, read first from the
-  spec's head; the scope a skill compares with the spec's is `<surface>[/<route>|@<start
+  spec's head; the scope a run compares with the spec's is `<surface>[/<route>|@<start
   route>]` (a site's `<surface>[/<page>]`) alone, the overlay, the note and the rest
   being the spec's — and step 1 without
   a worktree: the build is checked out in the session's tree, whose dev server serves
@@ -1000,8 +1001,8 @@ this step is still asked (the site's new set of photographs), before the spec is
 written. The build and its verification are other sessions', and the scratchpad does
 not outlive this one, so the file stands alone:
 
-- **Its head:** the skill and the scope as step 0 read them (the skill's own words, so
-  `--verify` can repeat them), the surface, the commit the run designed against
+- **Its head:** the procedure (site or product UI) and the scope as step 0 read them
+  (the arguments' own words, so `--verify` can repeat them), the surface, the commit the run designed against
   (`git rev-parse HEAD`) and the date.
 - **The spec** as „Write the spec" lists it, the copy verbatim, the named deviations
   and the acceptance criteria; for a structural change, Route B's brief above it (shape's
@@ -1068,6 +1069,17 @@ When the build reports:
    2's whole state list and every viewport in it — a delta made for one width changes
    the others. **Two fix rounds at most**; a residual miss is reported, not looped on.
 
+**An owner's request to check more.** Where the owner, after the build, asks the run to
+check what step 2's state list does not hold — a part walked again, a width, a state —
+it joins the list as one more state from then on: the capture agent takes it on the
+after state with the tool that reaches it, and it is judged as 1–4 judge the rest, a
+miss it shows being a miss of the current round, within the two. A form's error lines
+are reached with `app-shots` steps that leave a required field empty and press its send
+control only where the form's code shows it checks its fields before it sends (a
+`required` field, a script that stops before the request), so no step sends; where the
+code does not show it, the state is named not walked, with why. The request is also a
+step-8 candidate (8 → „Where each learning goes").
+
 For a structural build each phase's implementer ran the surface's checks; still run
 1–4 on the surfaces the build touched.
 
@@ -1119,7 +1131,7 @@ for steps 2–5, and the build is someone else's:
   it, the time it stops by itself and the command that starts it again (1 → „The
   surface's dev server") — followed only by the lessons line (below) and the one line
   the procedure names for a question it asks at the end of the run, where it asks one
-  (the site's settle line, `skills/site-settle/SKILL.md` → „Who asks it, and when"). A
+  (the site's settle line, `docs/site/settle.md` → „Who asks it, and when"). A
   run that built nothing but committed something alone on its branch (a record a step
   wrote, a record's line) ends its report with the branch's name and those commits, for
   the owner to merge, and the lessons line. Under `auto` the report to the caller names the branch and its
@@ -1132,9 +1144,11 @@ for steps 2–5, and the build is someone else's:
   `--spec` and `--verify` too — ends with this line, after everything above (under
   `auto`, after the decision-stop items) and before only the line the procedure names
   for a question it asks at the end of the run: „If
-  you go on changing this design in this session, run `/design-harness:design-lessons`
-  before you finish." (8). A run that ends at step 0 with one line (a handover, a
-  surface of the other kind, a note already met, a scope that is not the spec's) prints
+  you go on changing this design in this session, run `/design-harness:lessons`
+  before you finish." (8). A run that ends at step 0 with one line (no surface
+  picked, a scope of the other kind, a site's record task on a surface that is not a
+  site, a note already met, a `--verify` file no design run wrote or a scope that is
+  not its spec's, `--spec` and `--verify` together) prints
   no lessons line; a run that stops later (at step 1, its server never answering)
   ends what it says with it.
 
@@ -1147,7 +1161,7 @@ report names the command the owner runs for it once the build is merged.
   recommended changes and every new line of copy as step 4 printed them, every finding
   open, the „not judged" list, the questions left for the owner, any staleness, and the
   command that checks the build once the project has made it:
-  `/design-harness:<the skill> <the scope> --verify <file>`.
+  `/design-harness:improve <the scope> --verify <file>`.
 - **`--verify`:** the one link first is the dev server serving the verified build (under
   `auto`, the command that serves it: `surfaces.<s>.start` as step 1 filled it, from the
   project root of the tree holding the build, with that tree's branch and commit). Then
@@ -1159,7 +1173,7 @@ report names the command the owner runs for it once the build is merged.
 
 The run files its lessons itself, never at the end of a build or a fix round — the
 user tweaks the design after it is built. The run starts
-`/design-harness:design-lessons <s>` (the Skill tool, the run's surface as its
+`/design-harness:lessons <s>` (the Skill tool, the run's surface as its
 argument):
 
 - when the owner says the work is done, before the question the procedure asks at the
@@ -1192,7 +1206,7 @@ owner's „Write it" to it is the owner asking for that standing rule in so many
 the session, credited to them and dated.
 
 **Where each learning goes** — the one statement of the routing, which
-`/design-harness:design-lessons` applies:
+`/design-harness:lessons` applies:
 
 - an owner's reaction to a picture or a composition (a direction rejected or picked, a
   change asked for) → the surface's calibration gallery (`surfaces.<s>.records.calibration`),

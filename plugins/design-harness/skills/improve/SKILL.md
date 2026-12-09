@@ -1,0 +1,120 @@
+---
+name: improve
+description: "Use for any design work on a project set up with design-harness — a page of its marketing site or a screen of its product UI (an app, an internal tool) — carried to a verified, built result: a problem report („the homepage doesn't convince\", „the invoice list is heavy\"), a page or a screen, a section, a picture, new design directions for the site's look, a page rework, a whole-site or whole-surface run, a second shell (a role's own navigation); with --spec it writes the change's spec for a project's own planning to build, with --verify it checks such a build. Also when the owner asks to settle the site's look or a page, to bring the product facts up to date, or to count what customers said from an export."
+argument-hint: "[<surface>[/<page or route>|@<start route>]] [note…] [--spec <file> | --verify <spec file>] [auto]"
+---
+
+# /design-harness:improve
+
+Take what the owner says about the product's site or UI — „the homepage doesn't
+convince", „the invoice list is heavy", or just a page or a screen — and carry it to a
+verified result. This skill is the one way into a design run: it reads the arguments,
+checks the settings, picks the surface, and hands the run to the procedure of the
+surface's kind, which routes it from there (below, „Step 0 — the settings, the surface
+and the route"). The run asks the owner only at the stops its procedure lists; the rest
+it settles on its own recommendation (`docs/engine/steps.md` → 4).
+
+**Where things are.** This skill belongs to the `design-harness` plugin, whose root is
+`${CLAUDE_PLUGIN_ROOT}`. Every `docs/…`, `skills/…` and `agents/…` path in this file and
+in the docs it names is under that root: read `docs/site/run.md` as
+`${CLAUDE_PLUGIN_ROOT}/docs/site/run.md`, and hand an agent a doc by the absolute path
+`design-harness docs path <name>` prints (`design-harness docs path site/run`;
+`design-harness help` prints the root on its last line). Every tool is called as
+`design-harness <tool>` — the plugin's `bin/` is on the Bash PATH — with `--surface <s>`
+where it takes one (`docs/engine/steps.md` → 2), and Impeccable's launcher as
+`design-harness impeccable <verb>`, never by a path into the plugin.
+
+**Use it for:** any question about how a page of the site or a screen of the product
+looks, reads or works — how intuitive or easy to use a screen is included —, a rework,
+a new page or screen, a new picture, the site's look, a surface's design vocabulary;
+and three tasks on a site's records the owner asks for (below, item 4). **Not for:** a
+sweep of many pages or screens for conformance to a rule, which is not a design run; a
+token fix or a line of copy the owner dictated, which is made directly; setting a
+project or a surface up, which is `/design-harness:init`'s; filing a session's lessons
+outside a run, which is `/design-harness:lessons`'s.
+
+## Arguments
+
+`[<surface>[/<page or route>|@<start route>]] [note…] [--spec <file> | --verify <spec file>] [auto]`
+
+- **A first word that names a surface** — a key of the settings' `surfaces`, alone or
+  followed by `/<page>` (a site), `/<route>` or `@<start route>` (a product UI) — is the
+  run's surface and scope; the scope after the surface's name is read by the surface's
+  procedure (`docs/site/run.md` → „The scope"; `docs/ui/run.md` → „The scope").
+- **A first word that names no surface** starts the note, and the surface is picked at
+  step 0 (below, item 3).
+- **The note** — every word after the scope that is neither a flag, a flag's file nor
+  `auto`: the owner's words for the problem or the task.
+- **`--spec <file>`** — design the change and write its spec to `<file>` for the
+  project's own planning to build, building nothing; **`--verify <spec file>`** — check
+  a build someone else made from such a spec, reporting fixes, not making them
+  (`docs/engine/steps.md` → „Spec and verify modes"). Each takes the word after it as
+  its file, wherever it stands, relative to the project root unless absolute. Under
+  `--verify` the argument may be the flag and its file alone: the spec's head names the
+  surface and the scope. The two together end the run with one line saying they are two
+  runs.
+- **`auto`**, as the last word — an unattended run (`docs/engine/steps.md` →
+  „Unattended runs (`auto`)"), alone or with either flag.
+
+## Step 0 — the settings, the surface and the route
+
+From the project root:
+
+1. **Check the settings**, as `docs/engine/steps.md` → 0 → „The settings file is
+   current" says: `design-harness config show`. Where it fails saying the settings file,
+   `design-harness.json`, is missing, is version 1 or is out of date, write it as
+   `docs/settings.md` → „Writing the settings" says — only what setup is unsure of is
+   asked; under `auto`, nothing — and run it again. A project with no surface has
+   nothing to design yet: the run says so in one line, names `/design-harness:init`,
+   and ends. A surface with no `PRODUCT.md` is only a warning here; where it is the
+   run's own, the procedure's `config show --surface <s>` fails naming it — there is
+   nothing to judge against: the run says so in one line, names `/design-harness:init`,
+   and ends. Another surface's missing records do not stop the run.
+2. **The surfaces**, from item 1's `design-harness config show` output, run without
+   `--surface` — each surface's `kind` (`surfaces.<s>.kind`: `site`, a marketing site; `ui`, any other surface),
+   `root` and `pagesDir`.
+3. **The surface.** The one the first word names; else the settings' only surface;
+   else the one the note names („the pricing page", „the invoice list") or on which the
+   note's problem is found — among the site's pages and the product UI's routes (each surface's
+   `surfaces.<s>.pagesDir` and its navigation) — the run saying in one line which it
+   chose. A note that names a page or a screen is that surface's, whatever it judges; a
+   note that names none and judges the site's look („dull", „loud", „busy", „the
+   variants"), or asks for one of the site's record tasks (item 4), is the site's where
+   the project has one. Under `--verify` the spec's head
+   names the surface: the spec file is read first, its surface and scope taken; a file
+   whose head names no surface and scope is no spec a design run wrote, and a scope the
+   arguments give that differs from the spec's is not its scope — either ends the run
+   with one line saying so. Where no note picks one surface — no note, or one that fits several or
+   none — the run names the surfaces in one line, each with the command that runs on it
+   (`/design-harness:improve <s>`), and ends.
+4. **The route**, by the surface's kind and the note:
+   - **a surface of kind `site`**:
+     - a note that asks to settle the site's look or a page („settle", „settle the
+       look", „settle the pricing page") → **`docs/site/settle.md`**, the settle
+       question;
+     - a note that asks to bring the product facts up to date („refresh the facts", „the
+       facts are stale") → **`docs/site/facts.md`**;
+     - a note that asks to build or refresh the voice digest, or that names exports of
+       what prospects and customers said → **`docs/site/voice.md`**;
+     - anything else → a site design run, **`docs/site/run.md`**;
+   - **a surface of kind `ui`** → a product-UI design run, **`docs/ui/run.md`**. A note
+     that asks for one of the site's record tasks on a `ui` surface — or in a project
+     with no site — is not a design run: the run says in one line that the task is a
+     site's, naming the command on the project's site where it has one
+     (`/design-harness:improve <site> settle`), and ends.
+
+   Under `--spec` or `--verify`, a record task ends the run with one line: it designs
+   nothing.
+
+Then the run follows the doc item 4 names, from its own step 0 on; its „Check the
+settings" is item 1 above, not run twice. The doc says what the run reads after it, in
+order, where it stops, and how it ends.
+
+## Where a run stops, and how it ends
+
+Only at the stops its procedure lists: `docs/site/core.md` → „Where a site run stops"
+for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a product-UI run,
+and the questions each record task's doc asks. Every design run that built ends with its
+work committed on its worktree's branch, never merged, the report naming the branch and
+the preview link (`docs/engine/steps.md` → 7); its lessons are filed by
+`/design-harness:lessons`, which the run starts at step 8 (`docs/engine/steps.md` → 8).

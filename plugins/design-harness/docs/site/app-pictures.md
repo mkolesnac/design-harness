@@ -26,7 +26,7 @@ are made up:
 
 - **Its server.** When the run first needs a capture — before it starts the first agent
   that captures `<u>` (a picture agent writing its briefs, the directions agent writing
-  a language pair's briefs, or the agent drawing a first screen), whose prompt then carries `surfaces.<u>.url` — the orchestrator resolves `<u>` as
+  a language pair's briefs or a page rework's cards, or the agent drawing a first screen), whose prompt then carries `surfaces.<u>.url` — the orchestrator resolves `<u>` as
   `docs/engine/steps.md` → 0 → „Resolve the settings once" says of another surface —
   `design-harness config show --surface <u> --port auto` in the run's tree, once the
   site's server answers, so its port is another — and finds or starts `<u>`'s server as

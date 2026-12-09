@@ -1,12 +1,11 @@
 # The site procedure — the core
 
 Read by every run of the marketing-site procedure (a surface of kind `site`),
-after `docs/engine/steps.md` — the steps every design run takes — and the skill that
-routes the run (`/design-harness:site-look` or `/design-harness:site-improve`, whose
-`SKILL.md` reads the run's inputs at step 0, sets its route and names the files the run
-reads, in order). This file holds what every site run does, whichever route it takes,
+after `docs/engine/steps.md` — the steps every design run takes — and
+`docs/site/run.md`, which reads the run's inputs at step 0, sets its route and names the
+files the run reads, in order (`/design-harness:improve` routes a run on a site there). This file holds what every site run does, whichever route it takes,
 under the steps' numbers and in their order; the route doc or docs read after it
-(`docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, as the skill says)
+(`docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, as `docs/site/run.md` says)
 and, on a whole-site run, `docs/site/whole-site.md` add to these steps under the same
 numbers and replace no sentence of this file. Where a step goes on differently per
 route, a line here names the route doc's section.
@@ -56,8 +55,8 @@ stops, each with the doc whose „Where a site run stops" holds it:
 - **A new set of photographs** — this file.
 - **After the build** — this file.
 - **The learnings** — `docs/engine/steps.md` → 8, asked by
-  `/design-harness:design-lessons`, which the run starts there.
-- **At the end of the run, settle or keep exploring** — `skills/site-settle/SKILL.md`,
+  `/design-harness:lessons`, which the run starts there.
+- **At the end of the run, settle or keep exploring** — `docs/site/settle.md`,
   whose question the run asks itself at its end.
 
 Beside these, only the settings' questions at step 0 (the values setup is unsure of,
@@ -132,7 +131,7 @@ two combined, a change named, all rejected for a new round.
   nothing and ends as a run on „Verdict only" does: its report prints the before score
   alone with each kept picture, its readers' marks and the queue, it proposes its
   learnings where the shared step 8 says, and then offers to remove the worktree, once
-  `/design-harness:design-lessons` has reported (none where that skill committed a
+  `/design-harness:lessons` has reported (none where that skill committed a
   lesson, none where it committed something alone on its branch, „What the site
   adds to the shared steps" → „Constraints" — its report then ends with the branch's name
   and that commit, for the owner to merge, then the lessons line, `docs/engine/steps.md`
@@ -148,7 +147,7 @@ two combined, a change named, all rejected for a new round.
   picture's ground, picture or staging (the shared step 6, item 4): its two or three
   variants as the options.
 - **The learnings**, where the run proposes any, as `docs/engine/steps.md` → 8 asks
-  them, through `/design-harness:design-lessons`, at the time that step names: when the
+  them, through `/design-harness:lessons`, at the time that step names: when the
   owner says the work is done, before the settle question where the run asks one; or,
   on a run that ends building nothing and asks nothing at its end, at once, before the
   worktree's removal is offered („The redrawn pictures", above).
@@ -271,8 +270,8 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
 - **The copy reader** is the site's own (3 → „The copy reader").
 - **The synthesis** waits for the copy-fit pass where it runs (3 → „The copy-fit
   pass").
-- **Rework.** Whether „fixes only" is an option is decided by the run's mode (the
-  skill's „Two modes"). `docs/site/page.md` → 3 → „A rework" is how the site renders the
+- **Rework.** Whether „fixes only" is an option is decided by the run's mode (
+  `docs/site/run.md` → „Two modes"). `docs/site/page.md` → 3 → „A rework" is how the site renders the
   shared step 3's rework: hooks written from the audience's voice (the voice digest,
   `surfaces.<s>.records.voice`; without one, from the product facts, the persona cards naming whom each is for), then
   three or four
@@ -300,14 +299,14 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   request is already met; once settled, a run that is a page rework reaches it only
   through the owner's „Keep today's page" at the compositions stop or the first-screens
   stop, with no picture marked to redraw and no changed line the keep builds into
-  today's layout (3 → „The copy-fit pass" names them) (the skill's „Two modes").
+  today's layout (3 → „The copy-fit pass" names them) (`docs/site/run.md` → „Two modes").
   What a run that reaches it left in its tree — a sheet filed in the gallery, the copy
   examples — is committed alone on the run's branch, its report ending with the branch's
   name and that commit, then the lessons line (`docs/engine/steps.md` → 7 → „The branch
   and the preview link", „The lessons line"), and no worktree removal is then offered
   (below, „Constraints"). A page rework that reaches it on a page whose line reads
   exploring offers none either: its report ends, after the branch and the lessons line,
-  on the line `skills/site-settle/SKILL.md` → „Who asks it, and
+  on the line `docs/site/settle.md` → „Who asks it, and
   when" names, and the settle question follows when the owner says the work is done.
 - **No rework rendered.** A whole-site run whose structure pass ran has stopped for its
   structure in step 3 already, unless it runs under `auto`; a site run still stops,
@@ -384,7 +383,7 @@ The content to make (7 → „Content to make").
   takes them (step 5), or, where the run builds nothing, they are committed alone on the
   run's branch before the run ends. A run that builds nothing but has committed
   something alone on its branch — these, or the look's line
-  (`skills/site-look/SKILL.md` → „The owner's „new design language"") — offers no
+  (`docs/site/run.md` → „The owner's „new design language"") — offers no
   worktree removal where it would otherwise offer one: the branch holds work for the
   owner to merge.
 - **The user is asked** at the stops of „Where a site run stops" (above), as it says. A
@@ -489,7 +488,7 @@ A rework's comp round, and what its comps become without image generation:
   `defaults.facts.maxAgeDays` days old. A stamp the pattern does not find, or one with no
   commit while there is a `ui` surface, counts as behind. The run only reads the facts:
   when they are behind, it goes on with them as they are, and its report says so in one
-  line, naming the commits or the stamp's age and `/design-harness:site-facts`, which the
+  line, naming the commits or the stamp's age and `/design-harness:improve <s> refresh the facts`, which the
   owner starts. No run starts it.
 
 ## 2 — Capture
@@ -776,7 +775,7 @@ from the layout component the page imports). A whole-site run's inventory:
   site's own links are rewritten in the same build and cost nothing. On a page run, or a
   whole-site run whose structure pass is skipped, A's structural proposals are not built
   in that run: each goes to the report's queue as a whole-site run
-  (`/design-harness:site-improve <surface>`) with a note naming it, where the structure
+  (`/design-harness:improve <surface>`) with a note naming it, where the structure
   pass weighs it with the rest of the site. On the site it judges how the copy sits in
   the design — its length beside a picture, its hierarchy, a section that reads
   text-heavy — and writes no replacement line: the lines are the writer's, so two agents
@@ -798,7 +797,7 @@ from the layout component the page imports). A whole-site run's inventory:
   today's page, builds nothing for it and queues it in the report as a
   run whose note names the header, with A's words; a rework mark where the homepage's
   page line is settled goes into the report as a proposal for a new homepage composition
-  instead (the skill's „Two modes" → „A page's own mode"). So a header verdict widens no
+  instead (`docs/site/run.md` → „Two modes" → „A page's own mode"). So a header verdict widens no
   note's scope. Its prompt carries the section reader's tests word for word (3 → „Every
   section is read blind, whole"); A has read the product facts, so its reading of what a
   section tells is weaker than a blind reader's, which is why the readers still judge
@@ -1018,7 +1017,7 @@ from the layout component the page imports). A whole-site run's inventory:
   and only if the copy path changed or cut a line. It is skipped where the mode and the
   owner's note already set the run to draw first screens — one that renders directions
   while the look is exploring, one that builds on the candidate, or a page rework in the
-  settled look (the skill's „Two modes") — since those screens redraw the layout and
+  settled look (`docs/site/run.md` → „Two modes") — since those screens redraw the layout and
   carry the lines (3 → „C"); in a settled run that is not a page rework, whose note sets
   it to draw some sections (`docs/site/maintain.md` → 3 → „C"), the skip holds for those
   sections only, and the page's other sections with a changed line get the pass. A
@@ -1038,7 +1037,7 @@ from the layout component the page imports). A whole-site run's inventory:
   picked another argument at the arguments stop, „Keep today's page" keeps today's
   argument too, the other's lines having been written for another page — unless the
   keep came after a structure pick that changed what the homepage carries, which keeps
-  today's lines (the skill's „Two modes" → „The owner's structure pick"); the other
+  today's lines (`docs/site/run.md` → „Two modes" → „The owner's structure pick"); the other
   sampled pages such a keep takes back out of the page queue get the pass then too,
   before the build, page by page.
   - **The capture agent**, given the orchestrator's list of the sections whose heading,
@@ -1268,7 +1267,7 @@ from the layout component the page imports). A whole-site run's inventory:
   (`IDENTITY.md`'s palette). The fixed core (`IDENTITY.md` → „Fixed and open") — less
   what `PRODUCT.md` → „What binds every design direction" fixes in every mode — is open
   while the look is exploring and reopened after it settles only by the owner's „new
-  design language" (the skill's „Two modes"). How a candidate the owner has built is
+  design language" (`docs/site/run.md` → „Two modes"). How a candidate the owner has built is
   recorded: `docs/site/look.md` → 3a → „Recorded when the owner has a candidate built".
 - **Impeccable's passages a project overrides.** A project's „Design-run instructions"
   may override
@@ -1757,11 +1756,11 @@ from the layout component the page imports). A whole-site run's inventory:
   commit on it, and the dev server's URL serving it — with, where the run started that
   server, what `docs/engine/steps.md` → 7 → „The branch and the preview link" adds to
   it — followed only by the lessons line (`docs/engine/steps.md` → 7 → „The lessons
-  line") and the settle line where the run asks the settle question (`skills/site-settle/SKILL.md` → „Who asks it,
+  line") and the settle line where the run asks the settle question (`docs/site/settle.md` → „Who asks it,
   and when"); nothing is merged (`docs/engine/steps.md` → 7).
 
 The settle question at the end of a run that built a candidate or reworked an exploring
-page: `skills/site-settle/SKILL.md`, asked by the run itself (under `auto`, a
+page: `docs/site/settle.md`, asked by the run itself (under `auto`, a
 decision-stop item); a built composition's record:
 `docs/site/page.md` → 7.
 

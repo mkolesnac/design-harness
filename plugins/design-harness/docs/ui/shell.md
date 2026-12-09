@@ -92,4 +92,4 @@ changes is below.
 - **Verdict.** The two tiers of `docs/ui/whole-surface.md` → 4, the surface-wide tier
   limited to rules that change this shell; a proposal that would also change the main
   shell is named as such, with its blast radius on both. The screen queue lists the
-  shell's routes, followed up with `/design-harness:ui-improve <surface>/<route>`.
+  shell's routes, followed up with `/design-harness:improve <surface>/<route>`.

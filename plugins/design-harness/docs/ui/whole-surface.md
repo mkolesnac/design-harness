@@ -91,7 +91,7 @@ the incumbent design.
   screen run never builds such a change: it reports it as a proposal for this run
   (`docs/ui/core.md` → 4). Then a **screen queue**: the screens that still need their
   own run once the surface-wide change lands, ranked, each with one line on why —
-  handed to the user as `/design-harness:ui-improve <surface>/<route>` commands, never
+  handed to the user as `/design-harness:improve <surface>/<route>` commands, never
   fixed inside this run. „Good as it is" remains available, with the count table
   stated.
 - **A picked direction is built as the surface-wide tier** — its tokens, its rules, the

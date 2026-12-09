@@ -1,10 +1,10 @@
 ---
-name: design-lessons
+name: lessons
 description: "Use to file the design lessons of a session (design-harness): what the owner picked, rejected or corrected in every design run of the session, and every change they asked for afterwards on a surface's files or records (make the hero quieter, the empty state should say X) — each routed to its record by the design-run steps' step 8 and written only on the owner's yes. Started by a design run's step 8 when the owner says the work is done; by the owner before ending a session in which they went on changing a design; or by a project's own end-of-session command."
 argument-hint: "[<surface>] [auto]"
 ---
 
-# /design-harness:design-lessons
+# /design-harness:lessons
 
 A design run files its lessons at step 8, when the owner says the work is done
 (`docs/engine/steps.md` → 8). The owner often goes on after the run — „make the hero
@@ -45,8 +45,8 @@ with one line naming the settings' surfaces.
 From the project root of the tree the session sits in now — a run's worktree, where the
 session is in one:
 
-1. **Check the settings** as `skills/ui-improve/SKILL.md` → „Step 0 — the settings and
-   the surface's records", item 1, says: `design-harness config show`; where it says
+1. **Check the settings** as `skills/improve/SKILL.md` → „Step 0 — the settings, the
+   surface and the route", item 1, says: `design-harness config show`; where it says
    the settings file is missing, version 1 or out of date, `docs/settings.md` →
    „Writing the settings" (only what setup is unsure of is asked; under `auto`,
    nothing). A settings file setup writes here is named in the report and committed with
@@ -70,8 +70,8 @@ session is in one:
 
 From the session's first message to this one, in order:
 
-- **Every design run of the session** — a `/design-harness:site-look`,
-  `/design-harness:site-improve` or `/design-harness:ui-improve` run: its surface and
+- **Every design run of the session** — a `/design-harness:improve` run, on a site or a
+  product UI: its surface and
   scope, its branch, and everything the owner said or chose in it — the notes, with how
   the run read each; each pick and each rejection at a stop (a direction, an argument, a
   composition, a language sheet, a picture), with any words typed under „Other"; every
@@ -82,12 +82,12 @@ From the session's first message to this one, in order:
   surface (`surfaces.<s>.records.*`). Each with the owner's words and the files it
   changed. A change outside every surface's root and records is no design lesson and is
   not listed.
-- **Every earlier `/design-harness:design-lessons` of the session** — started by a run's
+- **Every earlier `/design-harness:lessons` of the session** — started by a run's
   step 8 or by the owner — with each lesson it listed and its answer.
 
 A change the run made on its own — a fix round, a check's repair, a description a build
 rewrote (`docs/engine/steps.md` → 5 → „Named deviations") — is not the owner's and is no
-lesson, nor is a record an earlier `/design-harness:design-lessons` of the session
+lesson, nor is a record an earlier `/design-harness:lessons` of the session
 wrote (it is listed under that skill's run, above).
 
 **Where the session's start is no longer in the context** (the conversation was
@@ -120,7 +120,8 @@ Then each candidate has one standing:
   and its passage on a procedure that files the owner's reactions at steps of its own),
   with that passage; and a choice that fits no item of step 8's routing (an argument
   picked as text; a recommended option taken at a stop whose options are not pictures
-  or compositions, such as a blocked finding's narrower fix), with that reason. A
+  or compositions, such as a blocked finding's narrower fix where the rule it kept is no record's — a
+  ruling in a comment), with that reason. A
   direction or a picture picked is a reaction (step 8's first item) whether or not it
   was the recommended option;
 - **not filable** — a reaction to a picture that no longer exists. A reaction is filed
@@ -129,7 +130,7 @@ Then each candidate has one standing:
   the page as built where the reaction is to what is built now (a picked direction, as
   built, where the run built it whole; one a whole-surface run built only as its
   surface-wide tier is filed from its mocks). Otherwise it is named in the report as not filable, with what is missing;
-- **answered earlier** — listed at an earlier `/design-harness:design-lessons` of this
+- **answered earlier** — listed at an earlier `/design-harness:lessons` of this
   session (a run's step 8 included) and answered „Write it" or „Leave it" there: never
   proposed again, and counted in the report — one written then is reported as answered
   earlier and held, with where. A decision-stop item returned under `auto` was not

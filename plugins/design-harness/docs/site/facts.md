@@ -1,49 +1,40 @@
----
-name: site-facts
-description: "Use to bring a product's facts file (design-harness's product-facts.md record, what every page of the marketing site is written from) up to date with the product: what changed in the product's code since the file's stamp, filtered to what a visitor would notice, proposed as Now/New text and applied only with the owner's yes. Started by the owner, on request or when a site run's report says the facts are stale; no run starts it."
-argument-hint: "[note…] [auto]"
----
-
-# /design-harness:site-facts
+# The product facts, brought up to date
 
 The product facts (`surfaces.<s>.records.facts`, `product-facts.md`) are what every page
 of the site is written from:
 what the product does, its price, what it never does, its benefits and their ranking,
 the numbers a page may state. Sessions working on the product never edit them — each
 would draw its own line between a feature and a detail, so the file would bloat and
-still go stale. This skill brings it up to date in one batch, against one relevance test,
+still go stale. This procedure brings it up to date in one batch, against one relevance test,
 with the owner's approval.
 
 **Its output is a proposal, then edits to the facts file.** It never edits a page, never
 commits, and writes nothing to the file before the owner's yes.
 
-**Where things are.** This skill belongs to the `design-harness` plugin, whose root is
-`${CLAUDE_PLUGIN_ROOT}`; every `docs/…` path in this file is under that root
-(`design-harness docs path <name>` prints a doc's absolute path). Every value below is
-read from `design-harness config show --surface <s>` (`<s>` the settings' one surface of
-kind `site`), which this skill runs from the project root after checking the settings as
-`skills/site-improve/SKILL.md` → „Step 0 — the settings and the three inputs", item 1,
-says (`design-harness config show`; where it says the file is missing, version 1 or out
-of date, `docs/settings.md` → „Writing the settings").
+**Where it is read.** By `/design-harness:improve` when the owner's note asks to bring
+the product facts up to date (`skills/improve/SKILL.md` → „Step 0", item 4), which has
+checked the settings and picked the site `<s>`. Every value below is read from
+`design-harness config show --surface <s>`, run from the project root.
 **The code it checks against** is the roots of the project's surfaces of kind `ui`
 (`surfaces.<u>.root` of each — the product's own code); the project's surfaces, their
 kinds and roots are read from `design-harness config show` run without `--surface`, as
 `docs/engine/steps.md` → 0 → „Resolve the settings once" says. A project with none has the
 product's code elsewhere, and the stamp is the owner's dated word.
 
-**When it runs.** Only when the owner starts it: on request; when a site run's report
+**When it runs.** Only when the owner asks for it (`/design-harness:improve <s> refresh
+the facts`, or the same words to a session): on request; when a site run's report
 says the facts are stale — the stamp's commit older than commits touching a `ui`
 surface's root, or, with no `ui` surface, the stamp older than
 `defaults.facts.maxAgeDays` days (`docs/site/core.md` → 1); and when a run's report or
-`/design-harness:site-settle` names a built homepage that orders the benefits
+the settle question (`docs/site/settle.md`) names a built homepage that orders the benefits
 differently from the facts' ranking — the owner passes the difference as the note, and
 it becomes an item of its own (step 4). No design run starts it: a run reads the facts
 as they stand and reports their staleness.
 
-## Arguments
+## What the owner's note names
 
-`[note…] [auto]` — a note (a ranking difference, a capability the owner says changed) is
-read as an item to judge in step 2, never as text to apply. `auto` last: an unattended
+Beyond asking for the refresh, a note (a ranking difference, a capability the owner says
+changed) is read as an item to judge in step 2, never as text to apply. `auto` last: an unattended
 caller (below, „Under `auto`").
 
 ## Step 1 — What changed
@@ -115,7 +106,7 @@ proposal says so.
   its new home.
 - **The checkable numbers**, recounted by hand from the code against the file's
   „Checkable numbers"; a number that cannot be counted from here is named in the
-  proposal as unverified, never kept silently. The skill runs no command of the
+  proposal as unverified, never kept silently. The run runs no command of the
   project's to count them.
 
 With no `ui` surface there is no code to search: this step checks only that every

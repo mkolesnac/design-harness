@@ -1,29 +1,27 @@
 # The site procedure — the page route
 
 Read by a site run after `docs/engine/steps.md` and `docs/site/core.md`, when the
-routing table of the skill that routes the run sends it here
-(`skills/site-improve/SKILL.md` → „The routing table"): once the look is settled, a
+routing table (`docs/site/run.md` → „The routing table") sends it here: once the look is settled, a
 **page rework** — a page whose own line reads exploring, with no note or a note about
 the page as a whole, and a page of either line whose note asks for a new composition in
 so many words or whose content the owner's structure pick changes; while the look is
 exploring, a run whose note asks to **build on the current candidate** (to carry it to a
 page, or to rework or improve a page within it), which starts at stage C in the
-candidate's language. A run that explores the look itself (`/design-harness:site-look`)
-reads it too, before `docs/site/look.md`: the arguments, the hooks, stage C, the build
+candidate's language. A run on the look route, which explores the look itself, reads it
+too, before `docs/site/look.md`: the arguments, the hooks, stage C, the build
 and the report of a rework are this file's, and that file adds the language. A
 whole-site run whose structure pass runs (`docs/site/whole-site.md` → „The structure
 pass": every whole-site run whose note is neither about the look alone nor a change
 inside one part of the site) also reads it from step 0, beside the route its homepage's
 line gives, since its structure stop may make the homepage a page rework, and follows it
 for the homepage from the structure stop where the pick changes what the homepage
-carries (`skills/site-improve/SKILL.md` → „The files a run reads"). It adds to the steps
+carries (`docs/site/run.md` → „The files a run reads"). It adds to the steps
 and sections of those two files under the same numbers and names, and replaces no
 sentence of either.
 
 ## Two modes
 
-What each mode lets a run do: the skill's „Two modes" (`skills/site-improve/SKILL.md`;
-for the look's exploring mode, `skills/site-look/SKILL.md`). This file adds:
+What each mode lets a run do: `docs/site/run.md` → „Two modes". This file adds:
 
 - **A frame a picked composition changes** — the header, the close, the footer, the
   heads — is built on every page, settled ones included, since the sheet showed it on
@@ -32,7 +30,7 @@ for the look's exploring mode, `skills/site-look/SKILL.md`). This file adds:
   frame unless its note asks for another (the homepage's compositions each arrange the
   header afresh, 3 → „C"), and reads the craft bar's nearest pages of the same kind (a
   product page, a pricing page, an about page; 2b, item 7).
-- **A settled page made a page rework** (the skill's „Two modes" → „A page's own
+- **A settled page made a page rework** (`docs/site/run.md` → „Two modes" → „A page's own
   mode"). The run writes the line back to `composition: exploring`, with the owner's
   words, at step 5 together with the build of the picked composition, or of the picked
   structure for a page it changes (the spec names the line among the records the
@@ -87,12 +85,12 @@ for the look's exploring mode, `skills/site-look/SKILL.md`). This file adds:
   mark „(Recommended)" where the sheet's recommendation is today's page (3 → „C" → „The
   sheet, and the recommendation"), and „Build it" carries it otherwise. Where a
   structure pick changed what the homepage carries, the question's text at this stop and
-  at „The compositions" says what „Keep today's page" then keeps, as the skill's „Two
+  at „The compositions" says what „Keep today's page" then keeps, as `docs/site/run.md` → „Two
   modes" → „The owner's structure pick" states it.
 
 The settle question at the end of the run, after a run that built a new candidate or
 ran a page rework on a page whose own mode is exploring at the run's end:
-`skills/site-settle/SKILL.md`'s question, asked by the run itself (never under `auto`,
+`docs/site/settle.md`'s question, asked by the run itself (never under `auto`,
 where it is a decision-stop item).
 
 ## Build paths
@@ -134,7 +132,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   drawn composition at C (3 → „C" → „The drawn composition's review").
 - **The page's sections, read as a sequence** — what follows from the page-level
   finding:
-  - **Once the look is settled**, a page rework (the skill's „Two modes") draws every
+  - **Once the look is settled**, a page rework (`docs/site/run.md` → „Two modes") draws every
     section anyway, from a blank start: A's list is printed in step 4 beside the craft
     bar's lists, and on the compositions' sheet beside each composition's own, and stays
     out of the compositions' cards (3 → „C").
@@ -144,7 +142,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   captures. Prompt: the voice digest (`surfaces.<s>.records.voice`, as committed in the
   run's own tree — what the audience said, on calls, in demos or interviews as the
   digest records them, counted, its export day in its stamp; absent until the owner has
-  run `/design-harness:site-voice`), the product facts (`surfaces.<s>.records.facts`:
+  run `/design-harness:improve <s> voice <export…>`), the product facts (`surfaces.<s>.records.facts`:
   what the visitor has today and believes, the benefits with their ranking, what the
   product never does, and how strongly a page may sell and what it may not promise where
   the file says), `PRODUCT.md` → Users, and the persona cards of the page's market
@@ -165,7 +163,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   written with the product facts as their only evidence — a belief they name — the
   persona cards still naming who each is for, and step 4 says so (4, below). The
   orchestrator resumes the argument agent with the hooks (below).
-- **Several arguments on a rework** (the skill's „Two modes"). On a rework that renders
+- **Several arguments on a rework** (`docs/site/run.md` → „Two modes"). On a rework that renders
   directions, on a page rework in the settled look, and on a run that builds on the
   candidate and was asked for new content (3 → „B, on a run that builds on the
   candidate"), the argument agent (`docs/site/core.md` → 3 → „Argument and copy") also
@@ -218,7 +216,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   builds on the candidate whose note asks for that content.
 - **A rework** may restructure the whole page. **The world is the site's one identity**
   (`PRODUCT.md` → Brand Commitments): the palette, type, shape and depth and the
-  treatment of every picture of the app, recorded with its mode (the skill's „Two
+  treatment of every picture of the app, recorded with its mode (`docs/site/run.md` → „Two
   modes") in `IDENTITY.md`. While the look is exploring, each direction brings its own
   design language (`docs/site/look.md` → 3a), judged on the hero and one feature section
   at full size before any page is drawn; once settled, the run works inside the fixed
@@ -512,7 +510,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
     page is then not the recommendation, and the sheet prints where it ranked. After a
     structure pick that changed what the homepage carries, today's page is read beside
     the composition but is not the recommendation either, since keeping it undoes the
-    pick (the skill's „Two modes" → „The owner's structure pick"); where it ranks first
+    pick (`docs/site/run.md` → „Two modes" → „The owner's structure pick"); where it ranks first
     the sheet says so. Where no reading answered, the layout marks and the
     orchestrator's reading of the first screens decide, and the sheet says the readings
     failed.
@@ -584,7 +582,7 @@ On a run that wrote several arguments, next print the hooks (3 → „Hooks") �
 promise, its evidence and the objection it answers — with the voice digest's export day
 from its stamp; where there was no digest, or its export day is more than
 `defaults.voice.maxAgeMonths` months back, one line says the hooks rest on the product
-facts alone and names `/design-harness:site-voice`, which the owner starts; the run does
+facts alone and names `/design-harness:improve <s> voice <export…>`, which the owner starts; the run does
 not. Then each argument the same way as the
 page's, one block per angle, naming the hook it leads with and the real evidence, where
 there is any, that it sells better than today's argument (3 → „Several arguments on a
@@ -601,7 +599,7 @@ the page it replaced („Built so far" and the examples it gives of the open lay
 palette's, the grounds', the compositions', the stagings' and the graphic's), the same
 way. A build on the current candidate adds each page it carried the candidate to — its
 body as well as its frame and head — to `IDENTITY.md` → „Built so far", the line staying
-`look: exploring`; the „already met" exit (`skills/site-improve/SKILL.md` → „Two modes") reads that
+`look: exploring`; the „already met" exit (`docs/site/run.md` → „Two modes") reads that
 line.
 
 **The implementer** (`docs/site/core.md` → 5 → „The implementer"). On a build of a
@@ -617,15 +615,15 @@ list of deviations from them, and the build rewrites both from the built site.
 
 - **The settle question** after a run that built a new candidate, or a page rework on a
   page whose own mode is exploring at the run's end (a picked composition built, or
-  „Keep today's page"): `skills/site-settle/SKILL.md` → „When it is asked" and „Who
+  „Keep today's page"): `docs/site/settle.md` → „When it is asked" and „Who
   asks it, and when" — the report's last line, after the branch, the preview link and
-  the lessons line (`docs/engine/steps.md` → 7), is the line that skill names.
+  the lessons line (`docs/engine/steps.md` → 7), is the line `docs/site/settle.md` → „Who asks it, and when" names.
 - **A built composition is recorded.** Its first screens and the built page go into the
   calibration gallery's `liked/` folder with a row in its `README.md`, committed as
   `docs/site/core.md` → 7 → „What the run files after the build's commit" says (they move to
-  `approved/` when the owner settles the page, `skills/site-settle/SKILL.md`), and
+  `approved/` when the owner settles the page, `docs/site/settle.md`), and
   where the built homepage orders the benefits differently from the product facts'
-  ranking, the report names the difference and `/design-harness:site-facts`, which the
+  ranking, the report names the difference and `/design-harness:improve <s> refresh the facts`, which the
   owner starts (no run starts it) and which asks the owner.
 - **A build on the current candidate is recorded** with the candidate's own pictures:
   its first screens and the built page go into the calibration gallery's `liked/` with

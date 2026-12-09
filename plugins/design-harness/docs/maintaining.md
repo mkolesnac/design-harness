@@ -2,9 +2,10 @@
 
 ## Changing the procedure
 
-The procedure is the engine (`docs/engine/steps.md`), the site docs (`docs/site/*.md`),
-the site skills (`skills/site-*/SKILL.md`), the product-UI docs (`docs/ui/*.md`) and
-skill (`skills/ui-improve/SKILL.md`) and what `/design-harness:init` writes
+The procedure is the skill every run starts in (`skills/improve/SKILL.md`), the engine
+(`docs/engine/steps.md`), the site docs (`docs/site/*.md`), the product-UI docs
+(`docs/ui/*.md`), the lessons skill (`skills/lessons/SKILL.md`) and what
+`/design-harness:init` writes
 (`skills/init/templates/`, `skills/init/scaffold/`); a consuming project adds
 its records (`PRODUCT.md` with its „Design-run instructions", `IDENTITY.md`, `DESIGN.md`
 and the rest of the layout, `docs/settings.md` → „The records"), and `design-harness
@@ -19,9 +20,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   analogue, wireframe-like …), with the owner's words in the gallery's `README.md`
   (`docs/site/look.md` → 3 → „B. The language"); what the owner kept to see goes into
   `liked/` (`docs/site/look.md` → 3a → „Recorded when the owner has a candidate built"),
-  and a settled look's pictures into `approved/` (`skills/site-settle/SKILL.md` → „What
+  and a settled look's pictures into `approved/` (`docs/site/settle.md` → „What
   „Settle" writes"). A standing rule is written only when the owner asks for one in so
-  many words — or answers „Write it" to one `/design-harness:design-lessons` proposes
+  many words — or answers „Write it" to one `/design-harness:lessons` proposes
   (`docs/engine/steps.md` → 8) —, and then into that project's records — its `PRODUCT.md`, in the owner's
   words and credited, or its „Design-run instructions" under the step it binds — never
   into the plugin. The plugin changes for a gap in the method that holds for any product's site
@@ -73,10 +74,11 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   | The change touches | Sets walked |
   |---|---|
   | `docs/engine/steps.md` (every surface's runs take their steps from it) | 1, 2, 3, 4, 5 |
-  | `skills/site-improve/SKILL.md`, `skills/site-look/SKILL.md` (N4 gives each a surface of the other kind) | 1, 2, 3, 4, 5 |
+  | `skills/improve/SKILL.md` (every design run starts in it; N4 has it pick the surface) | 1, 2, 3, 4, 5 |
+  | `docs/site/run.md` (every site run is routed by it) | 1, 2, 3, 4 |
   | `docs/site/core.md` | 1, 2, 3, 4 |
-  | `skills/ui-improve/SKILL.md`, `docs/ui/*.md` | 5 |
-  | `skills/design-lessons/SKILL.md` (every run's step 8 starts it; L1–L3 start in it) | 1, 2, 3, 4, 5 |
+  | `docs/ui/*.md` | 5 |
+  | `skills/lessons/SKILL.md` (every run's step 8 starts it; L1–L3 start in it) | 1, 2, 3, 4, 5 |
   | `docs/site/records.md`, `docs/site/pictures.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` | 1, 2, 3, 4 |
   | the fixture project's settings file (`tests/fixtures/profile/design-harness.json`) | 1, 2, 3, 4, 5 |
   | the fixture's site records (`tests/fixtures/profile/site/`, `docs/`) | 1, 2, 3, 4 |
@@ -85,9 +87,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   | `docs/site/look.md` | 1, 4 |
   | `docs/site/maintain.md` (S17 and S19 read it on the whole site) | 3, 4 |
   | `docs/site/whole-site.md` | 4 |
-  | `skills/site-settle/SKILL.md` (the site sets' criteria read it: where a run ends on the settle question, and where it must not) | 1, 2, 3, 4 |
-  | `skills/init/` (the skill, its templates, its scaffold), `skills/site-voice/SKILL.md` | 1, and 5 (N5 sets up an app's records) |
-  | `skills/site-facts/SKILL.md` | 2 |
+  | `docs/site/settle.md` (the site sets' criteria read it: where a run ends on the settle question, and where it must not) | 1, 2, 3, 4 |
+  | `skills/init/` (the skill, its templates, its scaffold), `docs/site/voice.md` | 1, and 5 (N5 sets up an app's records) |
+  | `docs/site/facts.md` | 2 |
   | `docs/settings.md`, where it changes what a setting, a record's absence or a default means | the sets whose runs have that setting, record or default so (each run's state says which) |
   | `tests/dry-runs/scenarios.md` or `agents/dry-run-walker.md` | the sets whose runs or criteria changed |
 
@@ -202,7 +204,7 @@ section never follows those.
    third-party code or license marker. A new file without a header gets the same check.
 4. Read the diff of `skills/impeccable/reference/` for everything the procedure relies
    on by name, and fix the plugin's docs and skills (`docs/engine/`, `docs/site/`,
-   `skills/site-*/`) where one moved or changed meaning: critique's Assessments A and B
+   `docs/ui/`) where one moved or changed meaning: critique's Assessments A and B
    and `critique-storage`; new-work's directions, "Comp-led: the comp is a measured
    contract" and "Inspect and finish"; `visualize.md`'s comp rules and plates;
    `craft-floor.md`; the DESIGN.md format in `document.md`; and the launcher verbs

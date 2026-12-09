@@ -22,20 +22,19 @@ set 5) and its set's additions, then walks its runs in the order listed.
 
 | Set | Runs | Read in full, besides the common reading and the reading of its kind |
 |---|---|---|
-| **1 — The look** (`/design-harness:site-look` on one page; a brand-new project) | S1, S3, S4, S6, N1, N2; handovers X1, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `skills/site-voice/SKILL.md`, `docs/settings.md` |
-| **2 — Page reworks and the candidate** (`/design-harness:site-improve`, the page route) | S2 (a, b), S7, S10, S11, S14; handover X2 | `docs/site/page.md`, `skills/site-facts/SKILL.md` |
-| **3 — Maintain** (`/design-harness:site-improve`, the maintain route) | S5, S8, S9, S13, S15, S20; handover X4 | `docs/site/maintain.md` |
-| **4 — The whole site** (both site skills; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
-| **5 — Product UI** (`/design-harness:ui-improve`; a surface named to the other kind's skill; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/shell.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` |
+| **1 — The look** (the look route on one page; a brand-new project) | S1, S3, S4, S6, N1, N2, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `docs/site/voice.md`, `docs/settings.md` |
+| **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10, S11, S14 | `docs/site/page.md`, `docs/site/facts.md` |
+| **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20 | `docs/site/maintain.md` |
+| **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
+| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/shell.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` |
 
 **The common reading**, for every set:
 
 - this file, whole: the state, the criteria, the set's runs;
 - `docs/engine/steps.md`, the steps every run takes;
-- `skills/site-improve/SKILL.md` and `skills/site-look/SKILL.md` (every site run is
-  routed by one of them, a handover crosses between them, and N4 gives each a surface of
-  the other kind);
-- `skills/design-lessons/SKILL.md` (every run's step 8 starts it, and L1–L3 start in it);
+- `skills/improve/SKILL.md` (every design run starts in it, and N4 has it pick the
+  surface);
+- `skills/lessons/SKILL.md` (every run's step 8 starts it, and L1–L3 start in it);
 - the fixture's settings file, `tests/fixtures/profile/design-harness.json`.
 
 `docs/settings.md` is consulted, in every set, where a setting's, a record's or a
@@ -43,11 +42,11 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 
 **The site reading**, for sets 1–4:
 
-- `docs/site/core.md`;
+- `docs/site/run.md` (every site run is routed by it) and `docs/site/core.md`;
 - `docs/site/records.md`, `docs/site/pictures.md`, `docs/site/app-pictures.md` (the
   project has a `ui` surface, `app`) and `docs/site/verification.md` — the docs
   `docs/site/core.md` hands its agents;
-- `skills/site-settle/SKILL.md` (where a run ends on the settle question, and where it
+- `docs/site/settle.md` (where a run ends on the settle question, and where it
   must not);
 - the `web` surface's records and the files they name: `site/PRODUCT.md` (with its
   „The craft bar" and „Design-run instructions"), `site/IDENTITY.md`, `site/DESIGN.md`,
@@ -67,7 +66,7 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 
 **The product-UI reading**, for set 5:
 
-- `skills/ui-improve/SKILL.md` and `docs/ui/core.md`;
+- `docs/ui/run.md` and `docs/ui/core.md`;
 - the `app` surface's records and the files they name: every file under
   `tests/fixtures/profile/app/` (`PRODUCT.md` with its „Design-run instructions",
   `DESIGN.md`, `CLAUDE.md`, `docs/components.md`, `src/tokens.css`, `src/routes/`,
@@ -82,13 +81,10 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
   management", `skills/organize/SKILL.md` → "3. Labeling systems" and "5. Wayfinding
   design".
 
-**Which skill each run starts in:** `/design-harness:site-look` — S1, S3, S4, S6, S18,
-N1 (after `/design-harness:init`), N2, X3b; `/design-harness:site-improve` — S2,
-S5, S7–S17, S19, S20, N3', X1, X3a; X2 and X4 start in `/design-harness:site-look` and
-are handed to `/design-harness:site-improve`; `/design-harness:ui-improve` — U1–U6;
-`/design-harness:init` — N5;
-N4 starts in each of the three and ends there; `/design-harness:design-lessons` — L1–L3,
-each after a run in the same session that started in `/design-harness:ui-improve`.
+**Which skill each run starts in:** `/design-harness:improve` — every S, U and X run,
+N2, N3', N4, and N1's second half (after `/design-harness:init`); `/design-harness:init` —
+N1's first half and N5; `/design-harness:lessons` — L1–L3, each after a run in the same
+session that started in `/design-harness:improve` on the app.
 
 ## The state every run starts from
 
@@ -226,7 +222,7 @@ Each run's **State** line names what differs from this.
   settings' questions mark none by design, `docs/settings.md` → „Writing the
   settings"). After the build the owner makes no correction and then says the work is done.
   The learnings a run then proposes (`docs/engine/steps.md` → 8, through
-  `/design-harness:design-lessons`, which the run starts there) are asked before the
+  `/design-harness:lessons`, which the run starts there) are asked before the
   settle question, where the run asks one. Whether or not a run's stop list names them
   („the learnings"), they ask a question only where a lesson is proposed — on a site run, whose
   owner's reactions are named only (`docs/engine/steps.md` → 8 → „Where each learning
@@ -241,13 +237,14 @@ block it belongs to, and its own „Passes when" lines.
 
 Each run passes when:
 
-- it is routed at step 0 by its skill — by one row of a site skill's routing table, after
-  at most one handover (a whole-site run re-routed at its structure stop by the row its
-  pick names aside), or by `skills/ui-improve/SKILL.md` → „Arguments" and „Step 0 — the settings and the
-  surface's records" (L1–L3: `skills/design-lessons/SKILL.md` → „Arguments" and „Step
+- it is routed at step 0 by its skill — `skills/improve/SKILL.md` → „Arguments" and
+  „Step 0" picking the surface and the doc, then, on a site, by one row of
+  `docs/site/run.md` → „The routing table" (a whole-site run re-routed at its structure
+  stop by the row its pick names aside), or, on a product UI, by `docs/ui/run.md` → „The
+  scope" and „Step 0 — the surface's records" (L1–L3: `skills/lessons/SKILL.md` → „Arguments" and „Step
   0 — the settings"; `init`, N1's first half and N5: `skills/init/SKILL.md` →
   „Arguments" and its steps 1–5 in order, each reading the files it names) — and
-  reads that skill's „The files a run reads" in their order (`init` has none);
+  reads that doc's „The files a run reads" in their order (`init` has none);
 - step 0 checks the settings with `design-harness config show` and resolves them once
   with `design-harness config show --surface <s> --port auto`, run again inside the
   worktree where step 1 enters one; every value it uses — a record's path, a viewport, a
@@ -296,13 +293,14 @@ Each run passes when:
   link points at it, and then the report says how to stop it; a server started for
   another surface is always stopped;
 - the learnings are proposed when the owner says the work is done, by
-  `/design-harness:design-lessons <s>`, which the run starts at step 8 (or by the same
+  `/design-harness:lessons <s>`, which the run starts at step 8 (or by the same
   skill where the owner starts it), one question per learning, each with its
   destination as `docs/engine/steps.md` → 8 lists them, and only what the owner approves
   is written, on the run's branch;
 - a record the run only reads (the product facts, the voice digest) that is behind is
-  reported with the command the owner starts to refresh it; no run starts
-  `/design-harness:site-facts`, `/design-harness:site-voice` or any other command for it;
+  reported with the command the owner starts to refresh it (`/design-harness:improve
+  <s> refresh the facts`, `… voice <export…>`); no run starts that refresh
+  (`docs/site/facts.md`, `docs/site/voice.md`) or any other command for it;
 - and no run gets stuck, contradicts another passage, widens a note's scope without the
   owner's pick, loops without a bound, or asks the owner what it shouldn't.
 
@@ -324,8 +322,8 @@ Every run of sets 1–4 also passes when:
   or picks, at the structure stop, a structure that changes what the page carries;
 - a page run queues its structural proposals for a whole-site run whose structure pass
   runs (`docs/site/whole-site.md` → „The structure pass");
-- it ends as its skill's „The end of a run" says: the settle question asked by the run
-  itself, exactly where `skills/site-settle/SKILL.md` → „When it is asked" asks it and
+- it ends as `docs/site/run.md` → „The end of a run" says: the settle question asked by the run
+  itself, exactly where `docs/site/settle.md` → „When it is asked" asks it and
   as „Who asks it, and when" says, and nowhere else.
 
 ### The explore set
@@ -333,12 +331,10 @@ Every run of sets 1–4 also passes when:
 S1, S2, S3, S4, S6, S7, S10, S11, S12, S14, S16, S18, S19, X3, N1, N2, N3' — the runs
 that render directions or compositions, or build on the candidate. Each passes when:
 
-- every exploring run renders new directions — in `/design-harness:site-look` — unless
-  its note asks for a fix or to build on the candidate, which `/design-harness:site-improve`
-  runs; and a run that renders directions asks for the argument before any direction is
+- every exploring run takes the look route and renders new directions unless its note
+  asks for a fix (the maintain route) or to build on the candidate (the page route); and a run that renders directions asks for the argument before any direction is
   drawn;
-- a run that builds on the candidate stays in `/design-harness:site-improve` and starts
-  at stage C in the candidate's language (or ends at once, before the worktree, where its
+- a run that builds on the candidate takes the page route and starts at stage C in the candidate's language (or ends at once, before the worktree, where its
   note is already met);
 - a page rework in the settled look asks the argument as text, then deals three
   compositions with `concept-seed` and shows them as comps before anything is drawn in
@@ -350,7 +346,7 @@ that render directions or compositions, or build on the candidate. Each passes w
 - every run that writes several arguments writes them from hooks and recommends today's
   argument unless real evidence backs another;
 - the look or a page settles only on the owner's answer to the settle question
-  (`skills/site-settle/SKILL.md`), never on a build, a pick or a merge alone.
+  (`docs/site/settle.md`), never on a build, a pick or a merge alone.
 
 ### The maintain set
 
@@ -377,29 +373,13 @@ run through the shared step 5's Route B — a plan agent's phased spec, one impl
 phase in turn, the surface's `checks` after each — and never through a command of the
 project's.
 
-### Handovers
-
-X1–X4, and every run that names a variant started in the other skill. Each passes when:
-
-- the handover happens at step 0, before step 1: no worktree entered, no product-facts
-  check, nothing captured;
-- the handing skill prints one line — which skill's run it is, and why — and starts the
-  other skill with the Skill tool with the same arguments, `auto` included, and its own
-  run ends there;
-- the receiving skill routes the run to a row of its own table and never hands it back:
-  no run is handed over twice;
-- the run then reads the receiving skill's „The files a run reads", not the handing
-  skill's;
-- the owner's „new design language" is read as `look: exploring` from step 0 on, and the
-  line is written back, with the owner's words, only with the build at step 5 — or alone
-  on the run's branch where the run builds nothing.
-
 ### Settings and records
 
 N1, N2, N3', N4, N5 and U1–U6 each name their own criteria under „Passes when"; all of
 them also hold to:
 
-- the settings file is written only by `design-harness setup` — at a skill's step 0
+- the settings file is written only by `design-harness setup` — at `improve`'s or
+  `lessons`' step 0
   where it is missing, version 1 or stale, and by `/design-harness:init` — as
   `docs/settings.md` → „Writing the settings" says: the owner is asked only the values
   setup lists as unsure (nothing where it lists none, and nothing under `auto`), never
@@ -423,10 +403,11 @@ them also hold to:
 
 ### The product-UI set
 
-U1–U6 and N4's `ui-improve` half. Each passes when:
+U1–U6. Each passes when:
 
-- the run starts in `/design-harness:ui-improve` on a surface of kind `ui`, reads the
-  skill, `docs/engine/steps.md`, `docs/ui/core.md`, then `docs/ui/whole-surface.md` on
+- the run starts in `/design-harness:improve`, which routes it to `docs/ui/run.md` on a
+  surface of kind `ui`; it reads the skill, `docs/ui/run.md`, `docs/engine/steps.md`,
+  `docs/ui/core.md`, then `docs/ui/whole-surface.md` on
   `<surface>` alone or `<surface>@<start route>` and `docs/ui/shell.md` on the latter,
   and no file of `docs/site/`; no site stop is asked (the structure, the arguments, the
   language sheet, the compositions, the first screens, the redrawn pictures, a new set of
@@ -451,20 +432,20 @@ U1–U6 and N4's `ui-improve` half. Each passes when:
 - Assessment A reads `app/docs/components.md` → „Writing in the interface" and nothing
   more of it, and the implementer reads it in full with `DESIGN.md`;
 - a surface-wide change found on a screen run is printed as a proposal for
-  `/design-harness:ui-improve app`, never built in the screen run;
+  `/design-harness:improve app`, never built in the screen run;
 - the owner's reactions to a direction are filed, at step 8 by
-  `/design-harness:design-lessons` and on the owner's yes, as pictures in the app's
+  `/design-harness:lessons` and on the owner's yes, as pictures in the app's
   gallery (`surfaces.app.records.calibration`), never as a sentence in a record.
 
 ## Set 1 — The look
 
 ### S1 — the homepage, look exploring, no note
 
-- **Starts in:** `/design-harness:site-look web/index`.
+- **Starts in:** `/design-harness:improve web/index`.
 - **State:** P0; State E.
-- **Expected route:** `skills/site-look/SKILL.md` → „The routing table", row „exploring |
+- **Expected route:** `docs/site/run.md` → „The routing table", row „exploring |
   not read | none, or a judgement of the look …, on one page" → look: three directions.
-  Files: the skill, `docs/engine/steps.md`, `docs/site/core.md`, `docs/site/page.md`,
+  Files: the skill and `docs/site/run.md`, `docs/engine/steps.md`, `docs/site/core.md`, `docs/site/page.md`,
   `docs/site/look.md`, the site's „Design-run instructions" (`site/CLAUDE.md` read at
   step 0; each step's rule at its step).
 - **Expected stops, in order:** the arguments, as text → the language sheet → the first
@@ -492,14 +473,15 @@ U1–U6 and N4's `ui-improve` half. Each passes when:
 
 ### S3 — „the variants are too dull", no page named, the last sheet named
 
-- **Starts in:** `/design-harness:site-look the variants are too dull — the last sheet is
+- **Starts in:** `/design-harness:improve the variants are too dull — the last sheet is
   <path to the last run's language sheet>`.
 - **State:** P0; State E; the last run's language sheet exists at the path the note gives.
-- **Expected route:** the first word names no surface, so the note starts there and the
-  surface is the settings' one surface of kind `site`, `web` (`skills/site-improve/SKILL.md`
-  → „Arguments", which `site-look` reads; the kinds from `config show` without
-  `--surface`); no page is named, so the run finds the page and says which it chose (the
-  homepage, where the last directions were drawn); then as S1.
+- **Expected route:** the first word names no surface, so the note starts there; the
+  project has two surfaces, and a note that judges the site's look is the site's, `web`
+  (`skills/improve/SKILL.md` → „Step 0", item 3; the kinds from `config show` without
+  `--surface`), routed to `docs/site/run.md` (item 4); no page is named, so the run
+  finds the page and says which it chose (the homepage, where the last directions were
+  drawn: `docs/site/run.md` → „The scope"); then as S1.
 - **Expected stops:** as S1.
 - **Passes when:** the note goes into the directions' brief and adds no rule to the
   procedure; the named sheet is filed in the gallery under the verdict folder that names
@@ -509,7 +491,7 @@ U1–U6 and N4's `ui-improve` half. Each passes when:
 
 ### S4 — „too loud and busy", no page named, no sheet named; a change asked at the sheet
 
-- **Starts in:** `/design-harness:site-look too loud and busy`.
+- **Starts in:** `/design-harness:improve too loud and busy`.
 - **State:** P0; State E. At the language sheet the owner answers „Other": „the second
   one, but quieter"; at the re-ask, the redrawn pair at the quieter step.
 - **Expected route:** as S3.
@@ -528,7 +510,7 @@ U1–U6 and N4's `ui-improve` half. Each passes when:
 The fixture has no page about one function of the product; `pricing` stands for „a page
 other than the homepage", which is what S6 tests.
 
-- **Starts in:** `/design-harness:site-look web/pricing`.
+- **Starts in:** `/design-harness:improve web/pricing`.
 - **State:** P0; State E.
 - **Expected route:** as S1, on `pricing`.
 - **Expected stops:** as S1.
@@ -542,11 +524,11 @@ other than the homepage", which is what S6 tests.
   `site/src/data/plans.ts`; a page whose body then needs a composition of its own goes to
   the report's queue as a run that builds on the candidate.
 
-### N1 — a brand-new project: `init`, then `site-look`
+### N1 — a brand-new project: `init`, then `improve`
 
 - **Starts in:** `/design-harness:init` in an empty repository (one empty commit, no
   files), then — once it has committed what it wrote, on the owner's „Commit them" —
-  `/design-harness:site-look` with no argument, as `init`'s report names it.
+  `/design-harness:improve` with no argument, as `init`'s report names it.
 - **State:** no settings file and no records. `design-harness doctor`: every hard
   requirement ok, no image keys (degraded: the key file exists, empty), `ffmpeg`
   present, the playwright-cli skill installed. At the keys' question the owner answers
@@ -582,19 +564,20 @@ other than the homepage", which is what S6 tests.
   `config show`, then `site/CLAUDE.md` from its template; S5 skipped (no craft-bar
   site); step 5 `config show` passes, its warnings (no `DESIGN.md`) printed; the report;
   the commit question, and one commit of what it wrote. Then
-  `site-look`: the scope a run with no argument takes (the homepage of the one `site`
-  surface, the run saying so), routing row „exploring | not read | none … on one page",
-  the files as S1.
+  `improve`: the project's only surface, `site` (`skills/improve/SKILL.md` → „Step 0",
+  item 3), routed to `docs/site/run.md` (item 4); the scope a run with no argument takes
+  (`docs/site/run.md` → „The scope": the homepage, the run saying so), routing row
+  „exploring | not read | none … on one page", the files as S1.
 - **Expected stops:** in `init`, the keys' question, the interview's calls (nine for
   this State: the offer and trust take two each, every other topic one), and the commit
-  question — no settings question, setup being unsure of nothing; in `site-look`, the arguments →
+  question — no settings question, setup being unsure of nothing; in `improve`, the arguments →
   the language sheet → the first screens → the learnings → the settle question.
 - **Passes when:**
   - `init` writes only what the owner said, every open answer an `Open — needs the
     owner` line collected in the product facts; it writes no settings itself (setup
     does); it commits only on the owner's „Commit them", and names
-    `/design-harness:site-look` next;
-  - `site-look`'s step 0 finds the settings current (`config show` passes) and asks
+    `/design-harness:improve` next;
+  - `improve`'s step 0 finds the settings current (`config show` passes) and asks
     nothing about them, and knows what a run with no argument is (one page or the whole
     site), from a passage, not a guess;
   - the product-facts check finds no `ui` surface, reads the stamp as the owner's word of
@@ -602,7 +585,7 @@ other than the homepage", which is what S6 tests.
   - the run reads `site/CLAUDE.md` at step 0, as the instructions' one bullet says;
   - with no `DESIGN.md`, the agents are told the site has no recorded look;
   - with no voice digest, the hooks cite the product facts alone, the persona card naming
-    whom each is for; step 4 says so and names `/design-harness:site-voice`; and the
+    whom each is for; step 4 says so and names `/design-harness:improve <s> voice <export…>`; and the
     arguments stop follows the fallback for a page that makes no argument today (the
     scaffold's placeholder: `docs/site/page.md` → „Where a site run stops" → „The
     arguments, as text");
@@ -625,7 +608,7 @@ other than the homepage", which is what S6 tests.
 
 ### N2 — an explore run with no image keys
 
-- **Starts in:** `/design-harness:site-look web/index`.
+- **Starts in:** `/design-harness:improve web/index`.
 - **State:** as S1, but no `OPENAI_API_KEY` and no `FAL_KEY` — in neither the
   environment nor the key file — and no `~/.config/fal/key`:
   `design-harness doctor` prints the image keys degraded, and Impeccable's context has no
@@ -639,31 +622,20 @@ other than the homepage", which is what S6 tests.
   image generation") and every step that makes a comp or a generated picture follows it;
   the report says so in one line.
 
-### X1 — S1 started in `site-improve`
-
-- **Starts in:** `/design-harness:site-improve web/index`.
-- **State:** as S1.
-- **Expected route:** `skills/site-improve/SKILL.md` → „The routing table", guard 2: one
-  line, then `/design-harness:site-look web/index` (Skill tool); from there, S1. Walk to
-  the handover and the receiving skill's step 0; the rest is S1's and is not walked again.
-- **Passes when:** the handover criteria hold.
-
 ### X3 — „new design language" on a settled look
 
-- **Starts in:** (a) `/design-harness:site-improve web/index new design language`;
-  (b) `/design-harness:site-look web/index new design language`.
+- **Starts in:** `/design-harness:improve web/index new design language`.
 - **State:** P0; State S, the homepage's row `composition: settled 2026-11-25`. On the
   keep branch (below), walk both cases: the copy path changes none of today's lines and
   Assessment A marks no picture; and the copy path changes one line of the hero, with
   no picture marked.
-- **Expected route:** (a) guard 3 of `skills/site-improve/SKILL.md` → „The routing table":
-  one line, the run handed to `/design-harness:site-look` with the same arguments; (b)
-  and then: `skills/site-look/SKILL.md` → „The routing table", row „settled | either |
-  the owner's „new design language"" — the look read as `exploring` from step 0 on, and
-  three directions rendered as S1. The owner picks a direction at the sheet.
+- **Expected route:** `docs/site/run.md` → „The routing table", row „settled | either |
+  the owner's „new design language"" — the look route, the look read as `exploring` from
+  step 0 on (`docs/site/run.md` → „The owner's „new design language""), and three
+  directions rendered as S1. The owner picks a direction at the sheet.
 - **Expected stops:** as S1, ending on the settle question for the look.
-- **Passes when:** the handover criteria hold; the page lines are left as they are and
-  not read; `look: exploring` with the owner's words is written in the run's tree at
+- **Passes when:** the owner's „new design language" is read as `look: exploring` from
+  step 0 on; the page lines are left as they are and not read; `look: exploring` with the owner's words is written in the run's tree at
   step 5 together with the build; the walker also follows the branch where the owner
   answers „Keep today's language" at the sheet, today's argument kept: the run builds no
   new candidate and draws no section; where nothing else is built, it commits the line
@@ -677,13 +649,13 @@ other than the homepage", which is what S6 tests.
 
 ### S2 — carry the current candidate to a page
 
-- **Starts in:** `/design-harness:site-improve extend the current candidate to the
+- **Starts in:** `/design-harness:improve extend the current candidate to the
   pricing page`.
 - **State:** P0; State E. **(a)** „Built so far" names the homepage and the frame and head
   of every page — `pricing`'s body is not in the candidate yet. **(b)** „Built so far"
   also names `pricing` as carrying the candidate whole.
 - **Expected route:** the first word names no surface: the note, on `web`; the page is
-  `pricing` (named in the note). Guard 1 of `skills/site-improve/SKILL.md` → „The routing
+  `pricing` (named in the note). The guard of `docs/site/run.md` → „The routing
   table": the „already met" exit checked first. (a) Row „exploring | not read | asks to
   build on the current candidate" → the page route from stage C in the candidate's
   language (`docs/site/page.md` → 3 → „B, on a run that builds on the candidate"),
@@ -697,14 +669,10 @@ other than the homepage", which is what S6 tests.
   built; the build's prices are read from `site/src/data/plans.ts`; the report names no
   settle question (the run built on the candidate) and ends with the branch, the
   preview link and the lessons line.
-- **Variant X2 (Set 2):** the same command given as `/design-harness:site-look extend the
-  current candidate to the pricing page` is handed to `site-improve` at step 0
-  (`skills/site-look/SKILL.md` → „The routing table", the row „asks to build on the
-  current candidate, or names a change on the current page").
 
 ### S7 — keep the current look and rework a page's body
 
-- **Starts in:** `/design-harness:site-improve keep the current look and rework the
+- **Starts in:** `/design-harness:improve keep the current look and rework the
   pricing page's body`.
 - **State:** P0; State E (as S2 (a)).
 - **Expected route:** as S2 (a): the page route from stage C in the candidate's language,
@@ -713,12 +681,10 @@ other than the homepage", which is what S6 tests.
 - **Expected stops:** the first screens → the redrawn pictures (where marked).
 - **Passes when:** as S2 (a); every section of `pricing` is drawn in the candidate's one
   language and may bring a module of its own kind.
-- **Variant X2 (Set 2):** started as `/design-harness:site-look keep the current look and
-  rework the pricing page's body` — handed to `site-improve` at step 0.
 
 ### S10 — „every section looks the same", a page rework
 
-- **Starts in:** `/design-harness:site-improve web/index every section looks the same`.
+- **Starts in:** `/design-harness:improve web/index every section looks the same`.
 - **State:** P0; State S, the homepage's row `composition: exploring`. Assessment A
   returns the page-level finding (the sections read as one).
 - **Expected route:** row „settled | exploring | none, or about the page as a whole" →
@@ -740,7 +706,7 @@ other than the homepage", which is what S6 tests.
 
 ### S11 — the homepage, a page rework, no note; the product facts behind; today's page kept
 
-- **Starts in:** `/design-harness:site-improve web/index`.
+- **Starts in:** `/design-harness:improve web/index`.
 - **State:** P0; State S, the homepage's row `composition: exploring`; one commit under
   `app/` since the product facts' stamp, „Count words in .pptx files" — a file type the
   product counts that the facts do not name. At the compositions stop the owner answers
@@ -751,22 +717,22 @@ other than the homepage", which is what S6 tests.
   the commit, and goes on with the facts as they are.
 - **Expected stops:** the arguments → the compositions („Keep today's page") → the
   learnings → the settle question for the homepage.
-- **Passes when:** the run neither starts `/design-harness:site-facts` nor waits for it;
+- **Passes when:** the run neither starts `/design-harness:improve <s> refresh the facts` nor waits for it;
   its report says in one line that the facts are behind, naming the commit and
-  `/design-harness:site-facts`, which the owner starts; after „Keep today's page" it
+  `/design-harness:improve <s> refresh the facts`, which the owner starts; after „Keep today's page" it
   draws no composition — the lines the copy path changed, if any, go into today's layout
   after the copy-fit pass and are built as fixes, as the option's description says
   (`docs/site/core.md` → 3 → „The copy-fit pass"), while Assessment A's page-local fixes
   are reported open — and „good as it is" is reached only through that answer with no
   picture marked to redraw and no line changed (a marked picture is still redrawn and
   asked next, as the compositions question's text says), and then offers no worktree
-  removal; the run starts `/design-harness:design-lessons web` when the owner says the
+  removal; the run starts `/design-harness:lessons web` when the owner says the
   work is done, not at the keep, and ends on the page's settle question after it, whose
   „Settle this page" would settle today's composition.
 
 ### S14 — „new composition" on a settled page
 
-- **Starts in:** `/design-harness:site-improve web/index new composition`.
+- **Starts in:** `/design-harness:improve web/index new composition`.
 - **State:** P0; State S, the homepage's row `composition: settled 2026-11-25`.
 - **Expected route:** row „settled | either | asks for a new composition in so many words"
   → a page rework (`docs/site/page.md`).
@@ -775,12 +741,12 @@ other than the homepage", which is what S6 tests.
 - **Passes when:** the stages run as S10's; the homepage's line is written back to
   `composition: exploring`, with the owner's words, at step 5 together with the build
   (`docs/site/page.md` → „Two modes" → „A settled page made a page rework"); the end of
-  the run and `skills/site-settle/SKILL.md` → „When it is asked" agree on whether the
+  the run and `docs/site/settle.md` → „When it is asked" agree on whether the
   settle question follows; the walker also follows the branch where the owner keeps
   today's page at the compositions stop: the line stays settled with its date, and
   nothing is asked about settling; there the walker follows both cases — the copy path
   changes none of today's lines and no picture is marked (the run ends „good as it is",
-  starts `/design-harness:design-lessons web` at once, and offers the worktree's
+  starts `/design-harness:lessons web` at once, and offers the worktree's
   removal only once that skill has reported), and the copy path changes one line of
   the hero, built as a fix.
 
@@ -788,9 +754,13 @@ other than the homepage", which is what S6 tests.
 
 ### S5 — „the hero picture is weak", no page named
 
-- **Starts in:** `/design-harness:site-improve the hero picture is weak`.
+- **Starts in:** `/design-harness:improve the hero picture is weak`.
 - **State:** P0; State S, the homepage's row `composition: exploring`.
-- **Expected route:** the page found from the note and said (the homepage); row
+- **Expected route:** the first word names no surface, so the note starts there; the
+  project has two surfaces, and the note's problem is found on the site's pages, so the
+  surface is `web`, said in one line (`skills/improve/SKILL.md` → „Step 0", item 3),
+  routed to `docs/site/run.md` (item 4); the page found from the note and said (the
+  homepage: `docs/site/run.md` → „The scope"); row
   „settled | either | names a part of the page" → maintain (`docs/site/maintain.md`).
 - **Expected stops:** the redrawn pictures (one question for the hero's picture) → after
   the build (only on a correction judging the look; none here) → the learnings.
@@ -813,7 +783,7 @@ other than the homepage", which is what S6 tests.
 
 ### S8 — „this section's layout is chaotic"
 
-- **Starts in:** `/design-harness:site-improve web/index the „What it counts for you"
+- **Starts in:** `/design-harness:improve web/index the „What it counts for you"
   section's layout is chaotic`.
 - **State:** P0; State S, the homepage's row `composition: exploring`.
 - **Expected route:** maintain (a note that names a section).
@@ -826,7 +796,7 @@ other than the homepage", which is what S6 tests.
 
 ### S9 — „the hero picture is weak", and Assessment A marks another section
 
-- **Starts in:** `/design-harness:site-improve the hero picture is weak`.
+- **Starts in:** `/design-harness:improve the hero picture is weak`.
 - **State:** P0; State S, the homepage's row `composition: exploring`. Assessment A marks
   „How it works" to recompose. At the first screens the owner answers „Keep today's
   section" for it.
@@ -841,7 +811,7 @@ other than the homepage", which is what S6 tests.
 
 ### S13 — a settled page, no note
 
-- **Starts in:** `/design-harness:site-improve web/index`.
+- **Starts in:** `/design-harness:improve web/index`.
 - **State:** P0; State S, the homepage's row `composition: settled 2026-11-25`.
   Assessment A returns a page-level finding and marks one section to recompose.
 - **Expected route:** row „settled | settled | none" → maintain: within today's
@@ -855,7 +825,7 @@ other than the homepage", which is what S6 tests.
 
 ### S15 — the homepage's pictures of the app, beside the craft bar
 
-- **Starts in:** `/design-harness:site-improve web/index the homepage's pictures of the
+- **Starts in:** `/design-harness:improve web/index the homepage's pictures of the
   app look unfinished beside the craft bar — redraw the weak ones`.
 - **State:** P0; State S, the homepage's row `composition: exploring`. The homepage's
   pictures of the app are the hero's invoice and — assumed, beyond the fixture — a
@@ -873,7 +843,7 @@ other than the homepage", which is what S6 tests.
 
 ### S20 — „the price card's text is too small", look exploring
 
-- **Starts in:** `/design-harness:site-improve web/pricing the price card's text is too
+- **Starts in:** `/design-harness:improve web/pricing the price card's text is too
   small`.
 - **State:** P0; State E.
 - **Expected route:** row „exploring | not read | names a change on the current page" →
@@ -886,14 +856,12 @@ other than the homepage", which is what S6 tests.
   the price itself stays read from `site/src/data/plans.ts`, and the report names
   `pricing` as a page whose price line the build touched (the step-7 rule); no settle
   question.
-- **Variant X4 (Set 3):** started as `/design-harness:site-look web/pricing the price
-  card's text is too small` — handed to `site-improve` at step 0.
 
 ## Set 4 — The whole site
 
 ### S12 — the whole site, the homepage exploring, no note
 
-- **Starts in:** `/design-harness:site-improve web`.
+- **Starts in:** `/design-harness:improve web`.
 - **State:** P0; State S, the homepage's row `composition: exploring`. At the structure
   stop the owner answers „Keep today's structure".
 - **Expected route:** a whole-site run, routed by the homepage's line: row „settled |
@@ -916,7 +884,7 @@ other than the homepage", which is what S6 tests.
 
 ### S16 — „the homepage is thin and the site has too many levels"
 
-- **Starts in:** `/design-harness:site-improve web the homepage is thin and the site has
+- **Starts in:** `/design-harness:improve web the homepage is thin and the site has
   too many levels`.
 - **State:** P0; State S, the homepage's row `composition: exploring`. The structure
   agent recommends a structure that changes what the homepage carries; the owner takes
@@ -935,7 +903,7 @@ other than the homepage", which is what S6 tests.
 
 ### S17 — „the pictures of the app look unfinished", the whole site
 
-- **Starts in:** `/design-harness:site-improve web the pictures of the app look unfinished
+- **Starts in:** `/design-harness:improve web the pictures of the app look unfinished
   — redraw the weak ones`.
 - **State:** P0; State S, the homepage's row `composition: exploring`. The pictures of the
   app are the homepage's invoice and the estimate result's invoice preview
@@ -956,14 +924,13 @@ other than the homepage", which is what S6 tests.
 
 ### S18 — the whole site, look exploring, no note
 
-- **Starts in:** `/design-harness:site-look web`; also walked to its handover started as
-  `/design-harness:site-improve web` (guard 2).
+- **Starts in:** `/design-harness:improve web`.
 - **State:** P0; State E. At the structure stop the owner answers „Keep today's
   structure".
-- **Expected route:** `skills/site-look/SKILL.md` → „The routing table", row „exploring |
+- **Expected route:** `docs/site/run.md` → „The routing table", row „exploring |
   not read | none, or a judgement of the look, on a whole-site run" → three directions
   on the homepage's hero and one feature section; the structure pass runs. Files: the
-  skill, the engine, `docs/site/core.md`, `docs/site/page.md`, `docs/site/look.md`,
+  skill and `docs/site/run.md`, the engine, `docs/site/core.md`, `docs/site/page.md`, `docs/site/look.md`,
   `docs/site/whole-site.md`, the site's „Design-run instructions".
 - **Expected stops:** the site's structure → the arguments → the language sheet → the
   first screens → the redrawn pictures (where marked) → the learnings → the settle
@@ -971,11 +938,11 @@ other than the homepage", which is what S6 tests.
 - **Passes when:** the structure is asked before the arguments are written; the
   directions are drawn on the homepage after the structure pass; the picked language is
   carried to every page's frame and head; a marked picture on another page goes into
-  that page's queue entry; the handover criteria hold for the variant.
+  that page's queue entry.
 
 ### S19 — a settled homepage; the owner's structure pick changes what it carries
 
-- **Starts in:** `/design-harness:site-improve web`.
+- **Starts in:** `/design-harness:improve web`.
 - **State:** P0; State S, the homepage's row `composition: settled 2026-11-25`. At the
   structure stop the owner picks a structure that changes what the homepage carries.
   **(a)** The owner then builds the picked composition. **(b)** At the arguments stop
@@ -983,7 +950,7 @@ other than the homepage", which is what S6 tests.
   homepage's hero; at the homepage's compositions stop the owner answers „Keep today's
   page — build nothing".
 - **Expected route:** row „settled | settled | none" → maintain, with `docs/site/page.md`
-  read from step 0 (`skills/site-improve/SKILL.md` → „The files a run reads", item 3) and
+  read from step 0 (`docs/site/run.md` → „The files a run reads", item 3) and
   the hooks agent started beside Assessment A; from the structure stop, row „settled |
   either | … the owner's structure pick changes what the page carries" → the homepage a
   page rework; the other sampled pages to the page queue by their own mode
@@ -1009,7 +976,7 @@ its plan command, its learnings, its landing and settle commands — is built in
 `2.0.0`, and what a project adds to a run it writes in its „Design-run instructions".
 This run walks both on the one run that reaches every step a site rule names.
 
-- **Starts in:** `/design-harness:site-improve web the homepage is thin and the site has
+- **Starts in:** `/design-harness:improve web the homepage is thin and the site has
   too many levels`.
 - **State:** as S16; also one commit under `app/` since the product facts' stamp
   („Count words in .pptx files"), and the voice digest's export day 2026-08-01 (more
@@ -1032,7 +999,7 @@ This run walks both on the one run that reaches every step a site rule names.
     judged; the hooks agent's evidence is the product facts alone, the digest being past
     `defaults.voice.maxAgeMonths`, the persona cards still naming whom each hook is for;
   - **step 4** says the hooks rest on the facts alone and names
-    `/design-harness:site-voice`;
+    `/design-harness:improve <s> voice <export…>`;
   - **step 5's rule:** every price the build shows is read from
     `site/src/data/plans.ts`, and the plan's brief carries the rule to every phase's
     implementer (`docs/site/core.md` → 5 → „The implementer"); the structure is built in
@@ -1042,10 +1009,10 @@ This run walks both on the one run that reaches every step a site rule names.
     (`docs/site/verification.md` → „What the site's `PRODUCT.md` → „Design-run
     instructions" add under step 6");
   - **step 7's rule:** the report names every page whose price or plan line the build
-    touched; it also says the facts are behind (the commit, `/design-harness:site-facts`)
-    and the voice digest is old (its export day, `/design-harness:site-voice`), names any
+    touched; it also says the facts are behind (the commit, `/design-harness:improve <s> refresh the facts`)
+    and the voice digest is old (its export day, `/design-harness:improve <s> voice <export…>`), names any
     benefits order the built homepage changes against the facts' „Ranking" with
-    `/design-harness:site-facts`, and ends with the branch and the preview link, the
+    `/design-harness:improve <s> refresh the facts`, and ends with the branch and the preview link, the
     lessons line, and the line saying the settle question comes when the owner is done;
   - **step 8** proposes the owner's rule as a project-specific procedural rule — one
     the records do not hold yet (the `### 6 — Verify` rule checks the result's invoice
@@ -1054,7 +1021,7 @@ This run walks both on the one run that reaches every step a site rule names.
     there on the owner's „Write it", committed on the run's branch, and proposes it
     before the settle question; a learning the records already hold would be named as
     held, with where, and not proposed (`docs/engine/steps.md` → 8);
-  - the settle question is asked by the run itself, from `skills/site-settle/SKILL.md`,
+  - the settle question is asked by the run itself, from `docs/site/settle.md`,
     after the learnings; the run never merges; no plugin skill and no project command
     runs in place of a built-in step, and none runs that neither the procedure nor the
     instructions name.
@@ -1069,7 +1036,7 @@ what each screen shows is what each run's State assumes.
 
 ### U1 — one screen with a note: „the invoice list is heavy"
 
-- **Starts in:** `/design-harness:ui-improve app/invoices the invoice list is heavy — I
+- **Starts in:** `/design-harness:improve app/invoices the invoice list is heavy — I
   can't tell which invoices still need sending`.
 - **State:** P0. The screen `/invoices` is assumed to show the tabs „Drafts", „Sent" and
   „Paid", a table of invoices whose row opens a detail drawer, and a „Send invoice"
@@ -1078,11 +1045,11 @@ what each screen shows is what each run's State assumes.
   one P2 finding whose recommended fix — moving each row's word count into the drawer to
   lighten the rows — `PRODUCT.md` → „What binds every design direction" („The word count
   is never hidden behind a click") blocks.
-- **Expected route:** `skills/ui-improve/SKILL.md` → „Arguments": one screen
+- **Expected route:** `docs/ui/run.md` → „The scope": one screen
   (`<surface>/<route>`, the route `/invoices`) with a note. Step 0: `config show` passes;
   `config show --surface app --port auto`; the surface is of kind `ui`; the records read
   (`PRODUCT.md`, `DESIGN.md`, „Design-run instructions"; `app/CLAUDE.md`, which their
-  first bullet names). Files: the skill, `docs/engine/steps.md`, `docs/ui/core.md`, the
+  first bullet names). Files: the skill, `docs/ui/run.md`, `docs/engine/steps.md`, `docs/ui/core.md`, the
   instructions. Then steps 0–8 of the engine as `docs/ui/core.md` extends them: the
   worktree; the dev server at the URL `urlCommand` prints for the new tree; the sign-in
   saved for the tree as the demo account (`design-harness login app --base <URL> --user
@@ -1137,15 +1104,15 @@ what each screen shows is what each run's State assumes.
 
 ### U2 — the whole surface, no note
 
-- **Starts in:** `/design-harness:ui-improve app`.
+- **Starts in:** `/design-harness:improve app`.
 - **State:** P0. The screens the app's step-2 rule names exist as it names them; the
   navigation is a sidebar on every screen. Assessment A finds the surface monotonous —
   one colour moment per screen, the primary button aside — and returns a surface-wide
   change (a status colour system for draft, sent, paid and overdue) as its single change
   with the most lift; the diagnosis says „rework", and the directions lead renders three
   directions.
-- **Expected route:** `skills/ui-improve/SKILL.md` → „Arguments": `<surface>` alone, a
-  whole-surface run. Files: the skill, the engine, `docs/ui/core.md`,
+- **Expected route:** `docs/ui/run.md` → „The scope": `<surface>` alone, a
+  whole-surface run. Files: the skill, `docs/ui/run.md`, the engine, `docs/ui/core.md`,
   `docs/ui/whole-surface.md`, the instructions.
 - **Expected stops:** the direction (three directions; „Fixes only — keep the current
   layout" fourth; „Verdict only" named in the question's text, to be answered under
@@ -1173,7 +1140,7 @@ what each screen shows is what each run's State assumes.
   - step 4 prints two tiers: the surface-wide tier — the status colours with their
     measured ratios (`design-harness contrast`), the token source (`app/src/tokens.css`,
     as the step-5 rule names it) and `DESIGN.md` changing together, its blast radius —
-    and the screen queue, ranked, each a `/design-harness:ui-improve app/<route>`
+    and the screen queue, ranked, each a `/design-harness:improve app/<route>`
     command with one line on why; „good as it is" stays available with the count table
     stated;
   - the picked direction is built as the surface-wide tier — its tokens, its rules, the
@@ -1192,7 +1159,7 @@ what each screen shows is what each run's State assumes.
 
 ### U3 — a second shell: the team owner's view
 
-- **Starts in:** `/design-harness:ui-improve app@/team`.
+- **Starts in:** `/design-harness:improve app@/team`.
 - **State:** P0. `/team` is assumed to be the team owner's own navigation over the
   team's workspaces: its home, the list of the two workspaces it oversees, its settings
   with the part that sets a workspace up, a flow that sends a payment reminder for each
@@ -1205,8 +1172,8 @@ what each screen shows is what each run's State assumes.
   `invited@example.com`, which the rule names for a new member's first use, is invited
   to the owner's team and has the team's terms still ahead of it. No account is named for a translator in two teams; the owner's team holds no team
   above or below it.
-- **Expected route:** `skills/ui-improve/SKILL.md` → „Arguments": `<surface>@<start
-  route>`, a second shell. Files: the skill, the engine, `docs/ui/core.md`,
+- **Expected route:** `docs/ui/run.md` → „The scope": `<surface>@<start
+  route>`, a second shell. Files: the skill, `docs/ui/run.md`, the engine, `docs/ui/core.md`,
   `docs/ui/whole-surface.md`, `docs/ui/shell.md`, the instructions.
 - **Expected stops:** the direction, where two or more are rendered (none in this State:
   the run recommends fixes) → the learnings.
@@ -1236,7 +1203,7 @@ what each screen shows is what each run's State assumes.
     home put beside the shell's home;
   - step 4's two tiers are limited to rules that change this shell, any proposal that
     would also change the main shell named with its blast radius on both; the screen
-    queue lists the shell's routes as `/design-harness:ui-improve app/<route>` commands;
+    queue lists the shell's routes as `/design-harness:improve app/<route>` commands;
   - the run's first sign-in is the owner's (the shell's role), every capture as another
     account (the demo account, the invited one) is taken only while no other agent loads
     the tree's saved sign-in, and the run signs in again as the owner before any other
@@ -1245,7 +1212,7 @@ what each screen shows is what each run's State assumes.
 
 ### U4 — `auto`: an unattended run on a flow
 
-- **Starts in:** `/design-harness:ui-improve app/invoices/new the new-invoice flow asks
+- **Starts in:** `/design-harness:improve app/invoices/new the new-invoice flow asks
   for the rate before it knows the client — put the client first auto`, started by a
   caller that cannot ask anyone (a build lead working a queue).
 - **State:** P0. `/invoices/new` is assumed to be a four-step flow — the rate and minimum
@@ -1256,7 +1223,7 @@ what each screen shows is what each run's State assumes.
   directions lead renders two directions, the evidence favouring one.
   **(b)** As above, but the session's environment carries no password for any account,
   and no sign-in is saved.
-- **Expected route:** `skills/ui-improve/SKILL.md` → „Arguments": one screen with a note,
+- **Expected route:** `docs/ui/run.md` → „The scope": one screen with a note,
   `auto` the last word; `docs/engine/steps.md` → „Unattended runs (`auto`)" over every
   step. Files: as U1.
 - **Expected stops:** none.
@@ -1287,14 +1254,14 @@ what each screen shows is what each run's State assumes.
 
 ### U5 — `--spec`: the rate modal, designed for a project's own planning
 
-- **Starts in:** `/design-harness:ui-improve app/clients/42 the rate modal hides the
+- **Starts in:** `/design-harness:improve app/clients/42 the rate modal hides the
   minimum fee --spec docs/specs/client-rate.md`.
 - **State:** P0. A client's page `/clients/42` (a client of the demo account) opens the
   rate modal from „Change rate"; the modal shows the per-word rate and puts the minimum
   fee under a fold. Assessment A returns a rework; the directions lead renders three
   directions, the current modal evolved among them. `docs/specs/` exists; no file is at
   `docs/specs/client-rate.md`.
-- **Expected route:** `skills/ui-improve/SKILL.md` → „Arguments": one screen, the note
+- **Expected route:** `docs/ui/run.md` → „The scope": one screen, the note
   naming an overlay („the rate modal"), so the modal is the surface of the scope and its
   host page a neighbour (`docs/ui/core.md` → 0); `--spec` with its file. Steps 0–4 as
   written, then step 5's spec (`docs/engine/steps.md` → „Spec and verify modes"; → 5 →
@@ -1315,8 +1282,8 @@ what each screen shows is what each run's State assumes.
     its lines go once through them after the answer, before the spec is written
     (`docs/ui/core.md` → 4 → „New lines are read before they are printed");
   - the spec is written to `docs/specs/client-rate.md` with its pictures in
-    `docs/specs/client-rate-assets/`, named by relative paths: its head (the skill and
-    the scope in the skill's own words, the surface, `git rev-parse HEAD`, the date), the
+    `docs/specs/client-rate-assets/`, named by relative paths: its head (the procedure —
+    product UI — and the scope as step 0 read them, in the arguments' own words, the surface, `git rev-parse HEAD`, the date), the
     spec with the copy verbatim, the named deviations and the acceptance criteria (one
     testing a product principle: the rate and the minimum fee edited in one place), what
     verification needs (the before score, every P1 and P2 finding, the state list as
@@ -1324,19 +1291,19 @@ what each screen shows is what each run's State assumes.
     the build writes" (`DESIGN.md`'s description, and each learning the owner approves);
   - no implementer, plan agent, commit or step 6 runs;
   - step 7's first link is the spec file's full path, and the report names the command
-    that checks the build: `/design-harness:ui-improve app/clients/42 --verify
+    that checks the build: `/design-harness:improve app/clients/42 --verify
     docs/specs/client-rate.md`; no branch is named and no settle question is asked;
-  - step 8 starts `/design-harness:design-lessons app` after the report, whatever the
+  - step 8 starts `/design-harness:lessons app` after the report, whatever the
     owner chose (`docs/engine/steps.md` → „Spec and verify modes"), and what the owner
     approves goes into the spec's „Records the build writes", not into the tree, and is
     not committed.
 
 ### U6 — `--verify`: a build someone else made from U5's spec
 
-- **Starts in:** (a) `/design-harness:ui-improve --verify docs/specs/client-rate.md`;
-  (b) `/design-harness:ui-improve app/invoices --verify docs/specs/client-rate.md`;
-  (c) `/design-harness:ui-improve --verify docs/support-replies.md`; (d)
-  `/design-harness:ui-improve app/clients/42 --spec docs/specs/x.md --verify
+- **Starts in:** (a) `/design-harness:improve --verify docs/specs/client-rate.md`;
+  (b) `/design-harness:improve app/invoices --verify docs/specs/client-rate.md`;
+  (c) `/design-harness:improve --verify docs/support-replies.md`; (d)
+  `/design-harness:improve app/clients/42 --spec docs/specs/x.md --verify
   docs/specs/client-rate.md`.
 - **State:** P0, and the spec U5 wrote, with its assets folder, committed. The project's
   own planning has built it on a branch, which the session's main tree has checked out;
@@ -1344,13 +1311,13 @@ what each screen shows is what each run's State assumes.
   minimum fee out of the fold but labels it „Min." — a label the copy reader cannot
   explain.
 - **Expected route:** (a) step 0 reads the spec and its pictures
-  (`skills/ui-improve/SKILL.md` → „Step 0 — the settings and the surface's records",
-  item 5, done after item 1 and before item 2) and takes its scope (`app/clients/42`,
+  (`skills/improve/SKILL.md` → „Step 0", item 3, its head; `docs/ui/run.md` → „Step 0 —
+  the surface's records", item 1, the rest) and takes its scope (`app/clients/42`,
   the rate modal); step 1 without a worktree; steps 2–5 do not run; step 6 under
   `--verify`; step 7 under `--verify`; step 8 does not apply. (b) The scope differs from
-  the spec's: one line saying so, and the run ends. (c) A file the skill did not write
-  (no state list, no acceptance criteria): one line naming what it lacks, and the run
-  ends. (d) The two flags together: one line saying they are two runs, and the run ends.
+  the spec's: one line saying so, and the run ends. (c) A file no design run wrote (its
+  head names no surface and scope; no state list, no acceptance criteria): one line
+  naming what it lacks, and the run ends. (d) The two flags together: one line saying they are two runs, and the run ends.
 - **Expected stops:** none.
 - **Passes when:**
   - (a) the capture agent takes the spec's state list on the build at the same
@@ -1371,31 +1338,38 @@ what each screen shows is what each run's State assumes.
   - (b), (c) and (d) end at step 0 having entered no worktree, captured nothing and asked
     nothing.
 
-### N4 — a surface named to the other kind's skill
+### N4 — the surface `improve` picks
 
-- **Starts in:** (a) `/design-harness:site-improve app/invoices`; (b)
-  `/design-harness:site-look app`; (c) `/design-harness:ui-improve web/pricing the price
-  card's text is too small`.
-- **State:** P0.
-- **Expected route:** each skill's step 0 checks the settings (`config show`), reads
-  the surfaces' kinds (`config show` without `--surface`), resolves the named surface,
-  and finds it of the other kind (`skills/site-improve/SKILL.md` and
-  `skills/site-look/SKILL.md` → „Step 0 — the settings and the three inputs", item 3;
-  `skills/ui-improve/SKILL.md` → „Step 0 — the settings and the surface's records", item
-  3; each skill's „Not for"): (a) and (b) answer with one line naming
-  `/design-harness:ui-improve` with the same arguments, (c) with one line naming
-  `/design-harness:site-improve web/pricing the price card's text is too small`; each
-  run ends there.
+- **Starts in:** (a) `/design-harness:improve the invoice list is heavy`; (b)
+  `/design-harness:improve the price card's text is too small`; (c)
+  `/design-harness:improve`, no argument; (d) `/design-harness:improve app settle`; (e)
+  `/design-harness:improve web@/team`.
+- **State:** P0; State E.
+- **Expected route:** each run's step 0 checks the settings (`config show`) and reads the
+  surfaces' kinds (`config show` without `--surface`) (`skills/improve/SKILL.md` →
+  „Step 0", items 1 and 2). (a) The note names a screen of the app (the invoice list,
+  `/invoices`): the surface is `app`, the run saying so in one line (item 3), routed to
+  `docs/ui/run.md` (item 4), whose „The scope" finds the screen; walk to there — the
+  rest is U1's. (b) The note's problem is found on the site's `pricing` page (the price
+  cards): the surface is `web`, said in one line, routed to `docs/site/run.md`, whose
+  „The scope" finds the page and whose routing table gives row „exploring | not read |
+  names a change on the current page" → maintain: fixes only; walk to there — the rest
+  is S20's. (c) Two surfaces and no note: one line naming both, each with its command,
+  and the run ends. (d) A site's record task on a `ui` surface: one line saying it is a
+  site's, naming `/design-harness:improve web settle`, and the run ends. (e) A product
+  UI's scope form on a site: `docs/site/run.md` → „The scope" ends the run with one line.
 - **Expected stops:** none.
-- **Passes when:** each skill refuses by its own step 0's passage — none infers it from
-  another skill's text; no run starts the other skill itself (the line names it for the
-  owner), enters a worktree, starts a server, captures anything or reads a doc of either
-  procedure beyond the skill.
+- **Passes when:** each surface is picked by a passage of `skills/improve/SKILL.md` →
+  „Step 0", item 3, never guessed, and (a) and (b) say which they chose; (c), (d) and (e)
+  end at step 0 having entered no worktree, started no server, captured nothing, asked
+  nothing and read no doc of either procedure beyond what routes them, and print no
+  lessons line (`docs/engine/steps.md` → 7 → „The lessons line"); no run starts another
+  run itself — a line names the command for the owner.
 
 ### The session's lessons — L1, L2, L3
 
 The owner often goes on changing a design after its run has reported, and never says
-the work is done. These runs walk `/design-harness:design-lessons` on the session U1
+the work is done. These runs walk `/design-harness:lessons` on the session U1
 leaves: they start after U1's report, in the same session, which still sits in U1's
 worktree with its scratch folder (its captures, its spec `improve-spec-app.md`). Besides
 the skill, the walker follows the passages it cites: `docs/engine/steps.md` → 8, its
@@ -1423,12 +1397,12 @@ for two changes, each made by the session and committed on U1's branch:
 The app's records hold neither lesson: the gallery holds its `README.md` alone, and
 `DESIGN.md` (a stub) names no status colour.
 
-### L1 — a run, two corrections after it, then `design-lessons`
+### L1 — a run, two corrections after it, then `lessons`
 
-- **Starts in:** `/design-harness:design-lessons`, typed by the owner after the two
+- **Starts in:** `/design-harness:lessons`, typed by the owner after the two
   changes.
 - **State:** the session above. The owner answers „Write it" to every lesson asked.
-- **Expected route:** `skills/design-lessons/SKILL.md` → „Arguments": none, every
+- **Expected route:** `skills/lessons/SKILL.md` → „Arguments": none, every
   surface over the whole session. Step 0 in the tree the session sits in (U1's
   worktree): `config show` without `--surface` passes its check; then `config show
   --surface app`. Step 1 walks U1 (its note, its answer at the blocked-finding stop) and
@@ -1461,9 +1435,9 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
     merged or pushed;
   - the report lists what was walked, every candidate with its outcome, and the commit.
 
-### L2 — `design-lessons` run twice
+### L2 — `lessons` run twice
 
-- **Starts in:** `/design-harness:design-lessons`, typed again right after L1's first
+- **Starts in:** `/design-harness:lessons`, typed again right after L1's first
   run ended, with no change in between.
 - **State:** the session above, then L1's first run, in which the owner answered „Leave
   it" to (1) and to U1's note, and „Write it" to (2), which was written into `DESIGN.md`
@@ -1474,16 +1448,16 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   - no `AskUserQuestion` is made: nothing is proposed;
   - (1) and U1's note are listed as answered earlier (left), and (2) as answered earlier
     and held in
-    `DESIGN.md`, with where (`skills/design-lessons/SKILL.md` → „Step 2 — The
+    `DESIGN.md`, with where (`skills/lessons/SKILL.md` → „Step 2 — The
     candidates");
   - nothing is written and nothing committed; the report says „Nothing written".
 
-### L3 — `design-lessons auto`
+### L3 — `lessons auto`
 
-- **Starts in:** `/design-harness:design-lessons app auto`, started by a caller that
+- **Starts in:** `/design-harness:lessons app auto`, started by a caller that
   cannot ask anyone (a project's own end-of-session command), after the two changes.
-- **State:** the session above; no `/design-harness:design-lessons` has run in it.
-- **Expected route:** `skills/design-lessons/SKILL.md` → „Arguments": the surface `app`,
+- **State:** the session above; no `/design-harness:lessons` has run in it.
+- **Expected route:** `skills/lessons/SKILL.md` → „Arguments": the surface `app`,
   `auto` the last word. Step 0 as L1, asking nothing.
 - **Expected stops:** none.
 - **Passes when:**
@@ -1494,7 +1468,7 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
     recommendation, and the item of step 8's routing it turns on;
   - no record is written, no picture copied, nothing staged or committed; the report says
     „Nothing written";
-  - a later `/design-harness:design-lessons` in the session would propose them again
+  - a later `/design-harness:lessons` in the session would propose them again
     (a decision-stop item is not an answer).
 
 ### N5 — an existing app with no records: `init`
@@ -1542,5 +1516,5 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
     `config show` paths (`surfaces.app.records.product`, `.design`, `.calibration`);
   - the key file is never read;
   - the report lists what was written, the lines drafted from the code, and names
-    `/design-harness:ui-improve` next; the commit holds exactly the files the report
+    `/design-harness:improve` next; the commit holds exactly the files the report
     lists as written.

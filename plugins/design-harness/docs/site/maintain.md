@@ -1,7 +1,7 @@
 # The site procedure — the maintain route
 
 Read by a site run after `docs/engine/steps.md` and `docs/site/core.md` when the routing
-table (`skills/site-improve/SKILL.md` → „The routing table") sends it here, to work
+table (`docs/site/run.md` → „The routing table") sends it here, to work
 within the recorded look and composition: while the look is exploring, a run whose note
 names a change on the current page (a size, a word, a picture), which makes fixes only;
 once the look is settled, a run on a page whose own line reads settled, with no note or a
@@ -10,20 +10,20 @@ argument, and a run on a page of either line whose note names a part of the page
 picture, a section, a line, or a kind of picture. A whole-site run is routed by its
 homepage's line; one whose structure pass runs also reads `docs/site/page.md` from step
 0 and follows it for the homepage from the structure stop where the pick changes what
-the homepage carries (`skills/site-improve/SKILL.md` → „The files a run reads"). The
+the homepage carries (`docs/site/run.md` → „The files a run reads"). The
 picture agent, the redrawn-pictures stop with its kept-pictures ending, the
 first-screens stop's question, the copy-fit pass and step 5's build of picked pictures
 and screens are shared with the page route and live in `docs/site/core.md`. This file
-adds to the steps and sections of the skill and `docs/site/core.md` under the same
+adds to the steps and sections of `docs/site/run.md` and `docs/site/core.md` under the same
 numbers and names, and replaces no sentence of either. A **fixes run**, wherever these
 files name one, is a run whose note names a change on the current page
-(`skills/site-improve/SKILL.md` → „The routing table") and that draws no first screen
+(`docs/site/run.md` → „The routing table") and that draws no first screen
 for it; where the files set a run whose note names only pictures apart from it, they
 call that one a pictures-only run.
 
 ## Two modes
 
-- **A settled page, with no note or a note about the page as a whole** (the skill's „Two
+- **A settled page, with no note or a note about the page as a whole** (`docs/site/run.md` → „Two
   modes" → „A page's own mode"). Its page-level finding and any finding against the
   argument go into the report as a proposal for a new composition, with the evidence,
   and are not drawn.

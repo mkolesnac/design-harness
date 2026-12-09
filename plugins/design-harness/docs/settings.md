@@ -12,8 +12,8 @@ a run to do beyond the procedure, it writes in its records (`PRODUCT.md` →
 
 - **Writing it.** `design-harness setup` detects the project's surfaces and writes the
   file; the owner is asked only about what it could not settle (below, „Writing the
-  settings"). `/design-harness:init` writes it first, and step 0 of any skill writes it
-  again when the file is missing, is version 1, or records a path that is gone. Nobody
+  settings"). `/design-harness:init` writes it first, and step 0 of `/design-harness:improve` and
+  `/design-harness:lessons` writes it again when the file is missing, is version 1, or records a path that is gone. Nobody
   edits it, reads it or checks it by hand: a correction is an answer to a skill's
   question, and setup rewrites the file.
 - **Reading it.** Every step resolves the settings once, with `design-harness config
@@ -38,7 +38,7 @@ a run to do beyond the procedure, it writes in its records (`PRODUCT.md` →
   (a recorded path gone), a surface with no records, or ok.
 - **Paths** in the file are relative to the project root, never absolute.
 - **What has no setting.** How a run goes is its arguments' — a scope, a note,
-  `--spec <file>`, `--verify <spec file>`, `auto` (the skills' „Arguments") — and its
+  `--spec <file>`, `--verify <spec file>`, `auto` (`skills/improve/SKILL.md` → „Arguments") — and its
   records', never a setting: a spec file lies wherever its argument puts it, and a rule a
   project wants every run to follow is a line of its „Design-run instructions".
 - **Adding a key** is done in four places: the schema, its detection in
@@ -72,8 +72,8 @@ a run to do beyond the procedure, it writes in its records (`PRODUCT.md` →
 
 Each entry gives: **Type** (and **Default** where the key may be left out); **Setup**
 (how `design-harness setup` finds it); **Read by**; **When absent or null**.
-„The engine" is `docs/engine/steps.md`; „the site procedure" is `docs/site/*.md` with
-the skills `site-look`, `site-improve` and `site-settle`.
+„The engine" is `docs/engine/steps.md`; „the site procedure" is `docs/site/*.md`, and
+„the product-UI procedure" `docs/ui/*.md`, each started by `/design-harness:improve`.
 
 ### `version`
 
@@ -89,8 +89,9 @@ the skills `site-look`, `site-improve` and `site-settle`.
 - **Setup:** one entry per surface it detects and the owner keeps. The name is the one
   the current file gives the same folder; else the folder's name; else, for the project
   root, `web` for a site and `app` for anything else.
-- **Read by:** every command that takes `--surface <s>`; a site skill takes the one
-  `site` surface where none is named. Below, `<s>` is a surface's name.
+- **Read by:** every command that takes `--surface <s>`; `/design-harness:improve` takes
+  the only surface where none is named, else the one the note names or is about
+  (`skills/improve/SKILL.md` → „Step 0", item 3). Below, `<s>` is a surface's name.
 
 ### `surfaces.<s>.kind`
 
@@ -99,9 +100,9 @@ the skills `site-look`, `site-improve` and `site-settle`.
   the records folder, or a `PRODUCT.md` that names a visitor and a conversion path (a
   trial, a sign-up, a demo, a purchase, pricing); `ui` otherwise. With no records in
   the surface's folder the kind is a guess, and **unsure** („Writing the settings").
-- **Read by:** the skills' routing: a `site` surface runs the marketing procedure
-  (`site-look`, `site-improve`: the argument, the look, the compositions); a `ui`
-  surface runs the product-UI procedure (`ui-improve`). A site for end users that sells
+- **Read by:** `/design-harness:improve`'s routing: a `site` surface runs the marketing
+  procedure (`docs/site/run.md`: the argument, the look, the compositions); a `ui`
+  surface runs the product-UI procedure (`docs/ui/run.md`). A site for end users that sells
   nothing — a documentation site, a help centre — is `ui`. The kind also
   picks the viewports (`defaults.viewports.site`, `defaults.viewports.ui`) and whether
   `IDENTITY.md` is a record of the surface.
@@ -391,13 +392,13 @@ what each holds in full is `docs/site/records.md`.
     reads, the source of the domain's facts, the token source. A value it states for a
     rule replaces the plugin's default for the run („The plugin's defaults"). Read by
     the engine at step 0 and held through the run, each rule applied at the step its
-    heading names. Written by the owner, and by `/design-harness:design-lessons`
+    heading names. Written by the owner, and by `/design-harness:lessons`
     (`docs/engine/steps.md` → 8) when a lesson of the session is a project-specific
     procedural rule the owner approves. **Absent:** nothing is added; where the procedure
     leaves a choice to the project's rules, its default applies.
 - **Written by:** `/design-harness:init` — on a `site` surface from the owner's
   interview (open slots as `Open — needs the owner`), on a `ui` surface drafted from the
-  app's code and what the owner answers; then the owner, and `/design-harness:design-lessons`
+  app's code and what the owner answers; then the owner, and `/design-harness:lessons`
   only on the owner's „Write it" to a criterion or a procedural rule it proposes, in
   the owner's words (`docs/engine/steps.md` → 8; `docs/site/records.md` → „Four
   places").
@@ -405,7 +406,7 @@ what each holds in full is `docs/site/records.md`.
   craft bar, the instructions). On a `site` surface: the trust list, Assessment A and the
   writer (`docs/site/core.md` → 3), `design-harness evaluate-copy` („Users" and „Voice",
   `defaults.copy.readerSection` and `defaults.copy.voiceSection`). On a `ui` surface
-  (`/design-harness:ui-improve`, `docs/ui/core.md`): step 0 of the skill; Assessment A
+  (`docs/ui/run.md`, `docs/ui/core.md`): step 0 of the run; Assessment A
   (Users, Product Principles, Brand Commitments, „What binds every design direction");
   the copy reader's paragraph, written from Users where the instructions give none
   (`docs/ui/core.md` → 3 → „The copy reader"); `evaluate-copy`, which judges by Users and
@@ -424,7 +425,7 @@ what each holds in full is `docs/site/records.md`.
   `defaults.canvasTokens`) is the page's ground, `surfaces.<s>.canvasHex`.
 - **Written by:** on a `ui` surface whose app is built, `/design-harness:init`, from
   the app as built; on a site, the first build of a look; then every build that changes it
-  (`docs/site/records.md` → „`DESIGN.md`"); `/design-harness:design-lessons`, a token
+  (`docs/site/records.md` → „`DESIGN.md`"); `/design-harness:lessons`, a token
   the owner approves (`docs/engine/steps.md` → 8).
 - **Read by:** the implementer and every fix within the look; Assessment A, as the
   incumbent design; the engine's `auto` rule check; `design-harness lightest-pixel` (the
@@ -441,8 +442,8 @@ what each holds in full is `docs/site/records.md`.
   settled <date>`); „Pages", one row per page with its `composition:` mode; „Fixed and
   open"; „Built so far"; the look by part.
 - **Written by:** `/design-harness:init` (a stub: `look: exploring`); the builds;
-  `/design-harness:site-settle`.
-- **Read by:** step 0 of every site run — the routing (`skills/site-improve/SKILL.md` →
+  the settle question (`docs/site/settle.md`).
+- **Read by:** step 0 of every site run — the routing (`docs/site/run.md` →
   „Two modes"); setup (its presence makes a surface a `site`).
 - **When absent:** a warning in `config show`; a site run reads the look as
   `exploring` with no page settled, and the first build writes the file.
@@ -456,7 +457,7 @@ what each holds in full is `docs/site/records.md`.
   and what they believe", the benefits `B1`…`Bn`, „Ranking" (per page), „Checkable
   numbers", „Open — needs the owner".
 - **Written by:** `/design-harness:init` on a site (minimal, an owner-dated stamp); then only
-  `/design-harness:site-facts`, with the owner's yes. A run never starts it.
+  `/design-harness:improve <s> refresh the facts`, with the owner's yes. A run never starts it.
 - **Read by:** the facts check (`docs/site/core.md` → 1): a run only reads the facts and
   reports staleness — when the stamp's commit is older than commits touching any `ui`
   surface's root, or, with no `ui` surface, when the stamp is older than
@@ -465,7 +466,7 @@ what each holds in full is `docs/site/records.md`.
   surface: the source of a line that states a fact of the product's domain, where „Design-run
   instructions" name no other (`docs/ui/core.md` → 4).
 - **When absent:** a warning in `config show`; the run says so at step 4, writes no
-  claim it cannot rest on a fact, and names `/design-harness:site-facts`.
+  claim it cannot rest on a fact, and names `/design-harness:improve <s> refresh the facts`.
 
 ### The persona cards, `audience/personas.md` (`personas`)
 
@@ -474,7 +475,7 @@ what each holds in full is `docs/site/records.md`.
   evidence": no hook cites a card as evidence.
 - **Written by:** `/design-harness:init`; the owner.
 - **Read by:** the hooks agent (`docs/site/page.md` → 3 → „Hooks", the cards of the
-  page's market); `/design-harness:site-voice`'s segments. A `ui` surface's runs read
+  page's market); `/design-harness:improve <s> voice <export…>`'s segments. A `ui` surface's runs read
   none of the audience records: their readers' paragraph is the instructions' or
   `PRODUCT.md` → Users'.
 - **When absent:** a warning in `config show` on a `site` surface (a `ui` surface does
@@ -486,12 +487,12 @@ what each holds in full is `docs/site/records.md`.
   source), why they said no counted per segment, objections by theme, what decided a
   demo or a purchase, the words they used, what the digest does not say; no names,
   organisations, towns, phone numbers, e-mails or registry numbers.
-- **Written by:** `/design-harness:site-voice` only. A run never starts it.
+- **Written by:** `/design-harness:improve <s> voice <export…>` only. A run never starts it.
 - **Read by:** the hooks agent, as committed in the run's own tree (`docs/site/page.md`
   → 3 → „Hooks"); step 4's print of the hooks.
 - **When absent, or older than `defaults.voice.maxAgeMonths`:** not checked by `config
   show` (it is optional). The hooks cite the product facts only, the persona cards
-  naming whom each is for; the report says so and names `/design-harness:site-voice`;
+  naming whom each is for; the report says so and names `/design-harness:improve <s> voice <export…>`;
   an argument's „real evidence" is owner-stated figures or none.
 
 ### The blind readers' paragraphs, `audience/reader.md` (`reader`)
@@ -516,19 +517,19 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
 
 - **Holds:** `README.md` (a line per picture on why it is there, grouped by verdict and,
   for a look's pictures, by the look) and one folder per verdict,
-  `defaults.calibration.verdictFolders`, and any folder `/design-harness:design-lessons`
+  `defaults.calibration.verdictFolders`, and any folder `/design-harness:lessons`
   names for a reaction none of them names (`docs/engine/steps.md` → 8).
 - **Written by:** `/design-harness:init` (on a `site` surface the folders, the README
   and the craft bar's crops in `references/`; on a `ui` surface the README alone); on a `site` surface, the run at the steps `docs/site/core.md` → „What
   the site adds to the shared steps" → 5 → „The owner's reactions" names, and
-  `/design-harness:site-settle` (`liked/` → `approved/`); on a `ui` surface,
-  `/design-harness:design-lessons` (an owner's reaction the owner approves filing, as
+  the settle question (`docs/site/settle.md`: `liked/` → `approved/`); on a `ui` surface,
+  `/design-harness:lessons` (an owner's reaction the owner approves filing, as
   pictures and a `README.md` line; `docs/engine/steps.md` → 8).
 - **Read by:** the gallery reading (`docs/site/core.md` → 3 → „Judged against the
   calibration gallery, not counted"); the anchors of the craft-bar readings
   (`anchors/`, `design-harness blind-set`); the picture agent's `liked/` and
   `approved/`; the settle (`liked/` → `approved/`). On a `ui` surface it is where
-  `/design-harness:design-lessons` files the owner's reactions, as pictures
+  `/design-harness:lessons` files the owner's reactions, as pictures
   (`docs/engine/steps.md` → 8).
 - **When absent:** a warning in `config show`; with every verdict folder empty or
   absent the gallery reading is skipped and said so; with no anchors the craft-bar
@@ -585,7 +586,7 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
 - **`defaults.facts.stampPattern`** — `Verified (?:against the code|by the owner):
   (?<date>\d{4}-\d{2}-\d{2})(?:, at commit (?<sha>[0-9a-f]+))?`, the facts' stamp line
   (was `product.facts.stampPattern`). Read by the facts check and
-  `/design-harness:site-facts`; a stamp it does not find counts as behind.
+  `/design-harness:improve <s> refresh the facts`; a stamp it does not find counts as behind.
 - **`defaults.facts.paragraphSection`** — `## In one paragraph`, the facts' section the
   product's paragraph is read from (was `product.oneParagraph`, a copy of it).
 - **`defaults.facts.maxAgeDays`** — `60`: with no `ui` surface whose commits date the
@@ -668,11 +669,11 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
 | 1.0.0 extension point | 2.0.0 built-in behaviour |
 |---|---|
 | `hooks.isolation` | A run that edits enters a git worktree with `EnterWorktree` unless the session is already in one; reading-only runs do not. |
-| `hooks.landing`, `hooks.settle` | `site-settle` runs at the end of a run that built a candidate or reworked an exploring page: the question is asked there (never under `auto`, where it is a decision-stop item). |
-| `hooks.learnings` | Step 8 files the run's lessons itself, through `/design-harness:design-lessons` — which the owner, or a project's own end-of-session command, also starts to file the lessons of a whole session: an owner's reaction → the gallery as pictures (on a `ui` surface; a site files them at `docs/site/core.md` → 5 → „The owner's reactions"); a judging criterion → `PRODUCT.md` only on the owner's words; a token → `DESIGN.md`; a project-specific procedural rule → `PRODUCT.md` → „Design-run instructions"; a gap in the method → named in the report as a proposed plugin change; a description of today's composition → nowhere. |
+| `hooks.landing`, `hooks.settle` | The settle question (`docs/site/settle.md`) is asked at the end of a run that built a candidate or reworked an exploring page: the question is asked there (never under `auto`, where it is a decision-stop item). |
+| `hooks.learnings` | Step 8 files the run's lessons itself, through `/design-harness:lessons` — which the owner, or a project's own end-of-session command, also starts to file the lessons of a whole session: an owner's reaction → the gallery as pictures (on a `ui` surface; a site files them at `docs/site/core.md` → 5 → „The owner's reactions"); a judging criterion → `PRODUCT.md` only on the owner's words; a token → `DESIGN.md`; a project-specific procedural rule → `PRODUCT.md` → „Design-run instructions"; a gap in the method → named in the report as a proposed plugin change; a description of today's composition → nowhere. |
 | `hooks.plan` | A structural change is built inside the run: a phased spec in the run's scratch folder, one implementer per phase in order, the surface's `checks` after each. |
 | `hooks.landing` (merging) | A run that built commits its work on its worktree's branch and ends with the branch name and the preview link; it never merges. |
-| `hooks.factsRefresh`, `hooks.voiceRefresh` | A run only reads the facts and the voice digest and reports staleness (above, the records); `site-facts` and `site-voice` stay commands the owner starts. |
+| `hooks.factsRefresh`, `hooks.voiceRefresh` | A run only reads the facts and the voice digest and reports staleness (above, the records); the owner asks for their refresh (`/design-harness:improve <s> refresh the facts`, `… voice <export…>`). |
 | `surfaces.<s>.login` | `design-harness login <surface>`: signs in once and saves the browser state per tree. |
 | `surfaces.<s>.walks` | The built-in walker, `design-harness site-walks`, finds each page's forms, step-by-step flows, header menus and disclosures and walks them, never sending a form; what it could not get through is named not walked. |
 | `pictures.appCapture` | Pictures of the product are captured from a `ui` surface with a saved sign-in (a demo account the owner names at that time). |

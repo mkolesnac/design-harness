@@ -67,7 +67,7 @@ The persona cards (`{{paths.personasFile}}`) are a lens, not evidence.
 ## Positioning
 
 - **What the product is sold as:** {{positioning.soldAs}}
-- **Today's homepage argument:** none yet — the first `/design-harness:site-look` run
+- **Today's homepage argument:** none yet — the first `/design-harness:improve` run
   writes the arguments as text and the owner picks one.
 - **What holds for every argument:** it rests on the benefits of the product facts in
   their ranking, and promises nothing their „What the product never does" rules out.

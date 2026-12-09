@@ -60,7 +60,7 @@ pictures in the calibration gallery (`surfaces.<s>.records.calibration`,
 `docs/engine/steps.md` → 5 →
 „The owner's reactions stay in the run"). A new standing rule enters `PRODUCT.md` only
 when the owner explicitly asks for one — or answers „Write it" to one
-`/design-harness:design-lessons` proposes (`docs/engine/steps.md` → 8) —, in the
+`/design-harness:lessons` proposes (`docs/engine/steps.md` → 8) —, in the
 owner's words.
 
 ## `PRODUCT.md`
@@ -207,7 +207,7 @@ neither. Its sections:
   engine reads it at step 0 and holds it through the run (`docs/engine/steps.md` → 0);
   it holds the site's mechanics or names the files that do („Four places", above), and
   the other files of the project a run must read. Written by the owner, and by
-  `/design-harness:design-lessons` (`docs/engine/steps.md` → 8) when a lesson of the
+  `/design-harness:lessons` (`docs/engine/steps.md` → 8) when a lesson of the
   session is a project-specific procedural rule the owner approves.
 
 ## `IDENTITY.md`
@@ -218,9 +218,9 @@ The look the site is built in, and the mode the procedure reads it in.
 owner's words and the date on the line under it once settled. The modes form one
 machine: a new site starts `exploring`; every look built while exploring is a candidate;
 the owner settles it only when asked at the end of a run that built a candidate
-(`skills/site-settle/SKILL.md`'s question, asked by the run), which writes `look:
+(`docs/site/settle.md`'s question, asked by the run), which writes `look:
 settled <date>`; only the owner's call for a new design language writes `exploring`
-again (the skill's „Two modes"). What each mode lets a run do: the skill's „Two modes".
+again (`docs/site/run.md` → „Two modes"). What each mode lets a run do: `docs/site/run.md` → „Two modes".
 
 **Pages** — once the look is settled, each page has a mode of its own for what stands
 above the fixed core, `composition: exploring` or `composition: settled <date>`, one row

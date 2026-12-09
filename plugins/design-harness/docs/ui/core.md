@@ -1,9 +1,9 @@
 # The product-UI procedure — the core
 
-Read by every run of `/design-harness:ui-improve` (a surface of kind `ui`: an app, an
-internal tool, any surface that is not a marketing site), after `docs/engine/steps.md` —
-the steps every design run takes — and the skill, whose `SKILL.md` reads the arguments
-at step 0, sets the scope and names the files the run reads, in order. This file holds
+Read by every product-UI run — a run of `/design-harness:improve` on a surface of kind
+`ui`: an app, an internal tool, any surface that is not a marketing site — after
+`docs/engine/steps.md` — the steps every design run takes — and `docs/ui/run.md`, which
+reads the scope at step 0 and names the files the run reads, in order. This file holds
 what every product-UI run adds to those steps, under their numbers and section names. A
 whole-surface run also reads `docs/ui/whole-surface.md` after it, and a run on a second
 shell `docs/ui/shell.md` after that; they add to the steps under the same numbers and
@@ -46,7 +46,7 @@ P1 or P2 finding whose recommended fix a binding rule blocks"), the direction wh
 or more were rendered (→ 4 → „Then exactly one of three things"), a correction after the
 build that judges the look without naming the fix, or a miss whose fix would change the
 picked look (→ 6, item 4), and the learnings (→ 8, asked by
-`/design-harness:design-lessons`). A state the run may not reach — a
+`/design-harness:lessons`). A state the run may not reach — a
 press that would write what cannot be undone, a role no account holds — is named
 unjudged, never asked.
 
@@ -84,7 +84,7 @@ directions lead's builders: 3 → „Rework".
 
 ## 0 — Scope and the user's notes
 
-- **The scope is the skill's** („Arguments"): one screen by its route, the whole
+- **The scope is `docs/ui/run.md`'s** („The scope"): one screen by its route, the whole
   surface (`docs/ui/whole-surface.md`), or a second shell (`docs/ui/shell.md`).
 - **An overlay is a valid scope** („the rate modal on /invoices"): then it is the
   surface — its own one thing, zero state and copy — and its host page is a neighbour
@@ -385,8 +385,8 @@ open, and the siblings.
   where their eye landed first, and every element they cannot place. A state fails when
   the reader cannot say what the screen is for; when what they would do first is not
   that screen's one thing (step 3's return names one for the screen, each in-scope
-  overlay and each step of a sequence — the orchestrator compares, and the reader is not
-  told it); or when they leave an element unplaced that is not a row of the user's own
+  overlay and each step of a sequence — under `--verify`, step 6's Assessment A names
+  them; the orchestrator compares, and the reader is not told it); or when they leave an element unplaced that is not a row of the user's own
   data or a standard control. A failing state is a miss whatever the acceptance criteria
   say, fixed within the two rounds. The readers are blind because Assessment A judges
   the build holding a spec that describes it, and a reviewer who knows what a screen is
@@ -406,7 +406,7 @@ open, and the siblings.
 ## 7 — Report
 
 - **A generated surface's thin content** — the run to make on its source surface:
-  `/design-harness:ui-improve <source surface>/<route>` with a note naming what that
+  `/design-harness:improve <source surface>/<route>` with a note naming what that
   screen should ask for or fill in from data the account already gave.
 - **A surface-wide proposal** a screen run found (4): the whole-surface run that would
-  carry it, `/design-harness:ui-improve <surface>`.
+  carry it, `/design-harness:improve <surface>`.

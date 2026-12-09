@@ -295,7 +295,7 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   plus what they do today instead of the product. `understand`: that, plus how they
   arrive and that they are looking at the site to decide whether it is worth trying.
 - **No voice digest**: `audience/voice.md` stays absent until the owner runs
-  `/design-harness:site-voice`.
+  `/design-harness:improve <s> voice <export…>`.
 - **The calibration gallery**, `<folder>/calibration/`: a folder per verdict
   (`defaults.calibration.verdictFolders`: `approved`, `liked`, `references`,
   `too-quiet`, `too-loud`, `too-analogue`, `wireframe-like`, `anchors`), each holding a
@@ -491,7 +491,7 @@ one click; „Leave it open" last:
     the owner's words, else an `Open — needs the owner` line.
   - `{{perceptionChecks}}`, `{{principles}}`, `{{binds}}` — what the brief or the
     project's own guides state as such, quoted with their file, else „None recorded yet:
-    the owner adds them, or a run's lessons propose them (`/design-harness:design-lessons`)."
+    the owner adds them, or a run's lessons propose them (`/design-harness:lessons`)."
   - `{{craftBar}}` — U2's third answer, one bullet per site, `- <address> — <the owner's
     reason> (owner, <today>)`, the address in full; else „None recorded yet — the owner
     has named no app."
@@ -526,7 +526,7 @@ one click; „Leave it open" last:
 - **The calibration gallery**, at `surfaces.<u>.records.calibration`: its `README.md`
   only — „# Calibration gallery", then one line saying the owner's reactions are filed
   here as pictures, one folder per verdict, made when the first picture is filed
-  (`/design-harness:design-lessons`). No verdict folder is made.
+  (`/design-harness:lessons`). No verdict folder is made.
 - **No product facts, persona cards or readers' paragraphs**: they are a site's. A line
   of the app that states a fact of the product's domain rests on the source „Design-run
   instructions" name, else on the code (`docs/ui/core.md` → 4).
@@ -566,9 +566,11 @@ changed it, in one commit, `design-harness: set up <the surfaces' names>`, on th
 the session sits on; then „I'll commit them myself". **Under `auto`**, nothing is
 committed: the report says the files must be committed before a run starts.
 
-**Next:** for a new or unsettled site, `/design-harness:site-look` — it explores the
-site's design language on the homepage (answer the open lines first where they are the
-visitor, the offer or the benefits: the arguments are written from them); for a site with
-a look, `/design-harness:site-improve <s>/<page>`; for a product UI,
-`/design-harness:ui-improve <u>/<route>` on one screen, or `/design-harness:ui-improve
-<u>` for the whole surface.
+**Next:** `/design-harness:improve` — for a new or unsettled site,
+`/design-harness:improve <s>/index` explores the site's design language on the homepage
+(`/design-harness:improve` alone, where the site is the project's only surface; answer
+the open lines first where they are the visitor, the offer or the benefits: the
+arguments are written from them), while `/design-harness:improve <s>` is a whole-site
+run, which first weighs the site's structure; for a site with a look, `/design-harness:improve <s>/<page>`; for a product UI,
+`/design-harness:improve <u>/<route>` on one screen, or `/design-harness:improve <u>`
+for the whole surface.
