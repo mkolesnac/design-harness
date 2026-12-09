@@ -85,8 +85,10 @@ branch changed it or the rebase brought it in. Where the branch's diff (`git dif
 main...HEAD`) changes what `docs/settings.md` says a setting, a record's absence or a default
 means, add the sets of 2–4 whose runs have it so. Nothing to walk: go to step 5.
 
-Name the sets, then walk them as `maintaining.md` → „A change passes the dry run before it is
-committed" says: one fresh walker per set, in parallel, each given this worktree's plugin root
+Name the sets, then walk them in the order `maintaining.md` → „A change passes the dry run
+before it is committed" gives — the rules the change touches checked first by one agent, then
+the first set alone until it passes, then the others in parallel — one
+fresh walker per set, each given this worktree's plugin root
 (`<worktree root>/plugins/design-harness`, never the main tree's) and the branch's diff. The
 walker is the `design-harness:dry-run-walker` agent, which is loaded from the installed plugin;
 where the branch changes `plugins/design-harness/agents/dry-run-walker.md`, it is instead a
@@ -98,7 +100,9 @@ node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp>
 ```
 
 A failure is fixed in the procedure here; then `status` again, and the sets it names are
-walked by fresh walkers until none is left. Skip the walk only when the owner says so.
+walked by fresh walkers until none is left. A note that fails no run is fixed only from the first
+set's first walk; any other is named in the report as a follow-up. Skip the walk
+only when the owner says so.
 
 Then commit what the walk changed, after `/commit`'s steps 2, 3 and 5 (the tests, the leak check, the docs for people):
 

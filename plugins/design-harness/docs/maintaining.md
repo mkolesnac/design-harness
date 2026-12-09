@@ -64,16 +64,39 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   („Parallel sessions" below) — never after each edit. An edit to
   the procedure is reported done without them, its report naming the sets the commit
   will walk. The dry runs of `tests/dry-runs/scenarios.md` are walked in its five sets,
-  one fresh `design-harness:dry-run-walker` agent per set, in parallel (a general-purpose
+  one fresh `design-harness:dry-run-walker` agent per set, in the order below (a general-purpose
   agent given `agents/dry-run-walker.md`'s body as its prompt, with the plugin root, does
   the same). Each walker reads in full the skills and docs its set's runs follow and the
   fixture project's settings file with every record its set's runs read, walks each run
   step by step citing the passage each step follows, and returns pass or fail for every
   criterion common to every set and for its runs' own, with the passage at fault and a
-  proposed fix. A failure is fixed in the procedure, and every set whose reading the fix
-  changed — the failing one, and any other that reads a file the fix touched — is walked
-  again by a fresh walker until every run passes; the change's report names the sets
-  walked and their results.
+  proposed fix. A walk reads a set's twenty or thirty files in full, and a change to a
+  file every set reads sends all five back to the start, so the walk is ordered to find
+  what is wrong as cheaply as it can:
+
+  1. **The rules the change touches are found before anything is walked.** Name each rule
+     of the procedure the change adds to or alters — where a run may stop, what it reads
+     of another surface's records, how a question is asked and which option it marks,
+     what counts as a note, what `auto`, `--spec` and `--verify` do, what the report
+     holds — and search `docs/` and `skills/` for every passage that states it
+     (`grep -rn`); a rule stated in several places is edited in all of them, in the same
+     pass. Then one fresh `general-purpose` agent is given the diff and only the files
+     those searches found, and asked one thing: does any passage now contradict another,
+     or still name what the change removed? What it finds is fixed before the first
+     walker starts. It reads a handful of files where a walk reads a set.
+  2. **One set walks first, alone:** the set whose runs the change is for (the product-UI
+     set for a change to `docs/ui/`), else the one `status` names with the most changed
+     files. Everything its first walk reports is fixed — a failure, and a note that fails
+     no run alike — and it is walked again by a fresh walker until it passes; from its
+     second walk on, a note that fails no run is left for a follow-up, as in step 3.
+  3. **Then every other set `status` names walks, in parallel, on that text.** A failure
+     is fixed in the procedure, and every set whose reading the fix changed — the failing
+     one, and any other that reads a file the fix touched — is walked again by a fresh
+     walker until every run passes. A note that fails no run is not fixed in this change:
+     the report lists it as a follow-up, for a later change to take with others, so one
+     walk carries several.
+
+  The change's report names the sets walked, in their order, and their results.
 
   **Which sets a change walks is computed, not looked up.** A set walks when any file it
   reads differs from the text it last passed on: the same text gives the same walk. What

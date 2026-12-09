@@ -81,20 +81,32 @@ read text the commit does not hold: stage it or leave the change out before walk
 the staged diff changes what `docs/settings.md` says a setting, a record's absence or a
 default means, add the sets of 2–4 whose runs have it so.
 
-Name the sets, then walk them as that section says: one fresh
-`design-harness:dry-run-walker` agent per set, in parallel, each given the plugin root and
-the staged diff. Each set that reports every run passing is recorded with the stamp
-`status` gave before its walk:
+Name the sets, then walk them in that section's order:
+
+1. Find every passage that states a rule the change touches and edit them together, then
+   have one fresh `general-purpose` agent, given the staged diff and only those files,
+   say whether any passage contradicts another or still names what the change removed.
+   Fix and stage what it finds.
+2. Walk the first set alone — the one the change is for, else the one `status` names with
+   the most changed files — with one fresh `design-harness:dry-run-walker` agent, given
+   the plugin root and the staged diff. Fix and stage everything its first walk reports,
+   notes that fail no run included, and walk it again until it passes; from then on a note
+   that fails no run is left for a follow-up.
+3. Walk every other set `status` names, one fresh walker each, in parallel. A failure is
+   fixed and staged, then `status` again — it names the failing set and any passed set
+   whose reading the fix touched — and those are walked by fresh walkers until none is
+   left. A note that fails no run is left for a follow-up and named in the report.
+
+Each set that reports every run passing is recorded with the stamp `status` gave before its
+walk:
 
 ```
 node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp>
 ```
 
-A failure is fixed in the procedure and the fix staged; then `status` again — it names the
-failing set and any passed set whose reading the fix touched — and those are walked by fresh
-walkers until none is left. Stage `plugins/design-harness/tests/dry-runs/passed.json` with
-the commit. Skip the walk only when the owner says so; the ledger then records nothing, and
-the message says which sets were not walked.
+Stage `plugins/design-harness/tests/dry-runs/passed.json` with the commit. Skip the walk
+only when the owner says so; the ledger then records nothing, and the message says which
+sets were not walked.
 
 A new or changed tool under `plugins/design-harness/tools/` has been run against
 `tests/fixtures/site/` in this session (`CLAUDE.md` → „Tests per tool"); if it has not, run
