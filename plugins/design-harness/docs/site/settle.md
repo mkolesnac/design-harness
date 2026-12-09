@@ -108,7 +108,7 @@ branch where the run built nothing), so the answer is merged with the work:
   candidate" passages to say the look is settled, its fixed-core values now the fixed
   core and its other treatments its examples (`docs/site/look.md` → 3a); set every row
   of „Pages" to `composition: exploring`, since a page settled under an earlier look is
-  open again under this one; move this
+  open again under this one; move (`git mv`) this
   look's pictures from the calibration gallery's `liked/` folder
   (`surfaces.<s>.records.calibration`) into its `approved/` folder, and their rows in the
   gallery's `README.md` under „approved/". The mode is stated in one place, the identity
@@ -120,7 +120,7 @@ branch where the run built nothing), so the answer is merged with the work:
   being chosen as a fact of today.
 - **„Settle this page":** set that row's mode in `IDENTITY.md` → „Pages" to
   `composition: settled <today>` and add the owner's answer as the owner's words in the
-  row (plus any note they typed); move the built composition's pictures from the
+  row (plus any note they typed); move (`git mv`) the built composition's pictures from the
   gallery's `liked/` into its `approved/` folder, with their rows in its `README.md`.
   Pages that share one row settle together.
 

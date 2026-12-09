@@ -89,17 +89,27 @@ export function pass(root, ledger, set, stamp, today, sets = SETS) {
   return { ...ledger, [set]: { walked: today, stamp, files: now.files } };
 }
 
-function unstaged(root, files) {
+const git = (root, args) =>
+  execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+
+/**
+ * The files of a set's reading whose working copy differs from the staged one, as the
+ * set reads them: of `scenarios.md`, only the shared part and the set's own runs, so
+ * an unstaged edit to another set's runs is not named. Outside a repository, none.
+ */
+export function unstaged(root, set, files) {
+  let changed;
   try {
-    const out = execFileSync('git', ['diff', '--name-only', '--relative', '--', ...files], {
-      cwd: root,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    });
-    return out.split('\n').filter(Boolean);
+    changed = git(root, ['diff', '--name-only', '--relative', '--', ...files]).split('\n').filter(Boolean);
   } catch {
     return [];
   }
+  return changed.filter((file) => {
+    if (file !== SCENARIOS) return true;
+    const staged = git(root, ['show', `:./${file}`]);
+    const working = readFileSync(join(root, file), 'utf8');
+    return scenariosFor(staged, set) !== scenariosFor(working, set);
+  });
 }
 
 function main(argv) {
@@ -107,7 +117,7 @@ function main(argv) {
   const [command, ...rest] = argv;
   if (command === 'status') {
     const sets = status(PLUGIN_ROOT, ledger);
-    for (const s of sets) s.unstaged = unstaged(PLUGIN_ROOT, Object.keys(s.files));
+    for (const s of sets) s.unstaged = unstaged(PLUGIN_ROOT, s.set, Object.keys(s.files));
     if (rest.includes('--json')) {
       console.log(JSON.stringify(sets.map(({ files, ...s }) => s), null, 2));
       return 0;

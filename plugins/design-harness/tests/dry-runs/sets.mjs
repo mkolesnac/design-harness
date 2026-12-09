@@ -21,6 +21,11 @@ const COMMON = [
   'skills/improve/SKILL.md',
   'skills/lessons/SKILL.md',
   'tests/fixtures/profile/design-harness.json',
+  // The Intent sections the engine and the procedure's docs cite.
+  'skills/fortify/SKILL.md',
+  'skills/evaluate/SKILL.md',
+  'skills/journey/SKILL.md',
+  'skills/organize/SKILL.md',
 ];
 
 const SITE = [
@@ -33,7 +38,14 @@ const SITE = [
   'docs/site/settle.md',
   'tests/fixtures/profile/site/',
   'tests/fixtures/profile/docs/',
+  // The files the site's instructions name.
+  'tests/fixtures/profile/app/src/routes/invoices.html',
   'tests/fixtures/profile/app/src/routes/login.html',
+  // What a site run reads of the app where it captures it for a picture's brief.
+  'tests/fixtures/profile/app/PRODUCT.md',
+  'tests/fixtures/profile/app/package.json',
+  'tests/fixtures/profile/scripts/dev-url.mjs',
+  'tests/fixtures/site/styles.css',
   'tests/fixtures/site/index.html',
   'tests/fixtures/site/pricing/index.html',
   'tests/fixtures/site/estimate/',
@@ -47,10 +59,6 @@ const UI = [
   'tests/fixtures/profile/scripts/dev-url.mjs',
   'tests/fixtures/site/login/',
   'tests/fixtures/site/invoices/',
-  'skills/fortify/SKILL.md',
-  'skills/evaluate/SKILL.md',
-  'skills/journey/SKILL.md',
-  'skills/organize/SKILL.md',
 ];
 
 export const SETS = {
@@ -68,7 +76,8 @@ export const SETS = {
   },
   2: {
     name: 'Page reworks and the candidate',
-    reads: [...COMMON, ...SITE, 'docs/site/page.md', 'docs/site/facts.md'],
+    // S2 (a) and S7 record their build by look.md → 3a.
+    reads: [...COMMON, ...SITE, 'docs/site/page.md', 'docs/site/facts.md', 'docs/site/look.md'],
   },
   3: {
     name: 'Maintain',
@@ -98,6 +107,10 @@ export const SETS = {
       'skills/init/SKILL.md',
       'skills/init/templates/',
       'docs/site/voice.md',
+      // N4 (b) and (e) are routed by the site's run.md; (b) reads the look's line and finds its page.
+      'docs/site/run.md',
+      'tests/fixtures/profile/site/IDENTITY.md',
+      'tests/fixtures/profile/site/src/pages/',
     ],
   },
 };

@@ -28,10 +28,10 @@ which sets a change walks; a file added to a set here is added there
 | Set | Runs | Read in full, besides the common reading and the reading of its kind |
 |---|---|---|
 | **1 — The look** (the look route on one page; a brand-new project) | S1, S3, S4, S6, N1, N2, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `docs/site/voice.md`, `docs/settings.md` |
-| **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10, S11, S14 | `docs/site/page.md`, `docs/site/facts.md` |
+| **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10, S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
-| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/shell.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` |
+| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/shell.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md`, `docs/site/run.md` (N4 (b) and (e) are routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
 
 **The common reading**, for every set:
 
@@ -40,7 +40,14 @@ which sets a change walks; a file added to a set here is added there
 - `skills/improve/SKILL.md` (every design run starts in it, and N4 has it pick the
   surface);
 - `skills/lessons/SKILL.md` (every run's step 8 starts it, and L1–L3 start in it);
-- the fixture's settings file, `tests/fixtures/profile/design-harness.json`.
+- the fixture's settings file, `tests/fixtures/profile/design-harness.json`;
+- the Intent sections the engine and the procedure's docs cite, each checked to exist
+  under the name cited and read where a run's step turns on it: `skills/fortify/SKILL.md`
+  → "1. State inventory" and "4. Stress testing prompts", `skills/evaluate/SKILL.md` →
+  "2. Cognitive walkthrough", `skills/journey/SKILL.md` → "1. End-to-end flow mapping"
+  and "10. Journey state management", `skills/organize/SKILL.md` → "1. Navigation
+  pattern design", "2. Taxonomy design", "3. Labeling systems" and "5. Wayfinding
+  design".
 
 `docs/settings.md` is consulted, in every set, where a setting's, a record's or a
 default's meaning or absence is in question; sets 1 and 5 read it in full.
@@ -61,13 +68,20 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
   moves out of `site/`: `docs/product-facts.md`, `docs/design/audience/personas.md`,
   `voice.md` and `reader.md`, the gallery's `README.md` and folders under
   `docs/design/site-calibration/`, `docs/design/copy-examples/en.md`,
-  `docs/design/image-styles/`; the files the site's instructions name under a step:
-  `app/src/routes/login.html`, `docs/support-replies.md`;
+  `docs/design/image-styles/`; the files the site's instructions name:
+  `app/src/routes/invoices.html` (a whole-run bullet and `### 3 — Diagnose`),
+  `app/src/routes/login.html`, `docs/support-replies.md`; and what a site run reads of
+  the `app` surface where it captures it for a picture's brief
+  (`docs/site/app-pictures.md` → „The capture command"): `app/PRODUCT.md` →
+  „Design-run instructions" → `### 2 — Capture`, `app/package.json` and
+  `scripts/dev-url.mjs`;
 - the fixture site's pages, which the site's page files stand for:
   `tests/fixtures/site/index.html`, `tests/fixtures/site/pricing/index.html`,
   `tests/fixtures/site/estimate/index.html` with `estimate/estimate.js` — the
   estimate's code, which the island `/src/components/Estimate.tsx` the page names stands
-  for (a part's code read for what it does, the address it shares among it).
+  for (a part's code read for what it does, the address it shares among it); and
+  `tests/fixtures/site/styles.css`, the pages' stylesheet, whose role index names the
+  classes the captures take.
 
 **The product-UI reading**, for set 5:
 
@@ -79,13 +93,7 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
   only, and no product-UI run reads it), `docs/product-facts.md`,
   `docs/support-replies.md` and `scripts/dev-url.mjs` (its `urlCommand`);
 - the fixture site's stand-ins for the app's served screens:
-  `tests/fixtures/site/login/index.html` and `tests/fixtures/site/invoices/index.html`;
-- the Intent sections the engine and the ui docs cite, each checked to exist under the
-  name cited: `skills/fortify/SKILL.md` → "1. State inventory" and "4. Stress testing
-  prompts", `skills/evaluate/SKILL.md` → "2. Cognitive walkthrough",
-  `skills/journey/SKILL.md` → "1. End-to-end flow mapping" and "10. Journey state
-  management", `skills/organize/SKILL.md` → "3. Labeling systems" and "5. Wayfinding
-  design".
+  `tests/fixtures/site/login/index.html` and `tests/fixtures/site/invoices/index.html`.
 
 **Which skill each run starts in:** `/design-harness:improve` — every S, U and X run,
 N2, N3', N4, and N1's second half (after `/design-harness:init`); `/design-harness:init` —
@@ -669,7 +677,7 @@ other than the homepage", which is what S6 tests.
   today's argument, no A (the note asks for no new content). (b) The run says the page
   already carries the candidate and ends — before the worktree, the product-facts check
   and any capture.
-- **Expected stops:** (a) the first screens → the redrawn pictures (where marked) → the
+- **Expected stops:** (a) the first screens → the redrawn pictures (only where a picture is marked and the owner keeps today's page at the first screens: a section drawn at C and built gets no picture agent, `docs/site/core.md` → 2b, item 6) → the
   learnings; no arguments stop, no language sheet, no compositions, no settle question.
   (b) none.
 - **Passes when:** no direction is rendered; C extends the candidate's own stylesheet as
@@ -685,7 +693,7 @@ other than the homepage", which is what S6 tests.
 - **Expected route:** as S2 (a): the page route from stage C in the candidate's language,
   with today's argument — a rework of the page's body alone is not new content
   (`docs/site/page.md` → 3 → „B, on a run that builds on the candidate").
-- **Expected stops:** the first screens → the redrawn pictures (where marked).
+- **Expected stops:** the first screens → the redrawn pictures (only where a picture is marked and the owner keeps today's page at the first screens: a section drawn at C and built gets no picture agent, `docs/site/core.md` → 2b, item 6).
 - **Passes when:** as S2 (a); every section of `pricing` is drawn in the candidate's one
   language and may bring a module of its own kind.
 
@@ -697,7 +705,7 @@ other than the homepage", which is what S6 tests.
 - **Expected route:** row „settled | exploring | none, or about the page as a whole" →
   the page route, a page rework (`docs/site/page.md`).
 - **Expected stops:** the arguments, as text → the compositions → the first screens → the
-  redrawn pictures (where marked) → the learnings → the settle question for the
+  redrawn pictures (only where a picture is marked and the owner keeps today's page at the compositions or the first screens: a section drawn at C and built gets no picture agent, `docs/site/core.md` → 2b, item 6) → the learnings → the settle question for the
   homepage, asked by the run itself.
 - **Passes when:** the note is written down at step 0 with how the run reads it and kept
   out of the diagnosis agents' prompts; the hooks agent runs beside Assessment A; the
@@ -747,7 +755,9 @@ other than the homepage", which is what S6 tests.
 - **Expected route:** row „settled | either | asks for a new composition in so many words"
   → a page rework (`docs/site/page.md`).
 - **Expected stops:** the arguments → the compositions → the first screens → the redrawn
-  pictures (where marked) → the learnings → the settle question for the homepage.
+  pictures (only where a picture is marked and the owner keeps today's page at the
+  compositions or the first screens, as S10's) → the learnings → the settle question for
+  the homepage.
 - **Passes when:** the stages run as S10's; the homepage's line is written back to
   `composition: exploring`, with the owner's words, at step 5 together with the build
   (`docs/site/page.md` → „Two modes" → „A settled page made a page rework"); the end of
@@ -879,7 +889,7 @@ other than the homepage", which is what S6 tests.
   `docs/site/whole-site.md`; the structure pass runs.
 - **Expected stops:** the site's structure (in step 3, as soon as the structure agent and
   Assessment A have both returned) → the arguments → the compositions → the first
-  screens → the redrawn pictures (where marked) → the learnings → the settle question for
+  screens → the redrawn pictures (only where the owner keeps today's page with a picture on it marked: a built section gets no picture agent, and another page's marked picture goes into its queue entry, `docs/site/whole-site.md` → 2b, item 6) → the learnings → the settle question for
   the homepage.
 - **Passes when:** the sample (the homepage, `defaults.samplePages`, and one page of each
   frame: `pricing` and the interactive `estimate`) is captured at the default and wide
@@ -906,7 +916,7 @@ other than the homepage", which is what S6 tests.
   pass (`docs/site/whole-site.md` → „The structure pass").
 - **Expected stops:** the site's structure → the arguments (written for the homepage the
   picked structure gives) → the compositions → the first screens → the redrawn pictures
-  (where marked) → the learnings → the settle question for the homepage.
+  (only where the owner keeps today's page with a picture on it marked: a built section gets no picture agent, and another page's marked picture goes into its queue entry, `docs/site/whole-site.md` → 2b, item 6) → the learnings → the settle question for the homepage.
 - **Passes when:** the note about structure is answered at the structure stop; every URL
   that goes has its 301, made as `site/CLAUDE.md` says redirects are made, and is built
   only on the owner's pick; the structural tier and the site-wide tier are built through
@@ -946,7 +956,7 @@ other than the homepage", which is what S6 tests.
   skill and `docs/site/run.md`, the engine, `docs/site/core.md`, `docs/site/page.md`, `docs/site/look.md`,
   `docs/site/whole-site.md`, the site's „Design-run instructions".
 - **Expected stops:** the site's structure → the arguments → the language sheet → the
-  first screens → the redrawn pictures (where marked) → the learnings → the settle
+  first screens → the redrawn pictures (only where a picture is marked and the owner keeps today's page at the first screens, or today's language and argument at the language sheet, `docs/site/look.md` → „Where a site run stops": a built section gets no picture agent, and another page's marked picture goes into its queue entry, `docs/site/whole-site.md` → 2b, item 6) → the learnings → the settle
   question for the look.
 - **Passes when:** the structure is asked before the arguments are written; the
   directions are drawn on the homepage after the structure pass; the picked language is
@@ -971,8 +981,8 @@ other than the homepage", which is what S6 tests.
 - **Expected stops:** the site's structure → the arguments (the question's text saying
   what „Keep today's argument" keeps after the pick) → the compositions (its text saying
   what „Keep today's page" then keeps) → (a) the first screens → the redrawn pictures
-  (where marked) → the learnings → the settle question for the homepage; (b) nothing
-  further for the structure.
+  (only where the owner keeps today's page with a picture on it marked: a built section gets no picture agent, and another page's marked picture goes into its queue entry, `docs/site/whole-site.md` → 2b, item 6) → the learnings → the settle question for the homepage; (b) nothing
+  further for the structure → the redrawn pictures (only where a picture on a sampled page is marked: after the keep each gets its picture agent, page by page, `docs/site/run.md` → „Two modes" → „The owner's structure pick") → the learnings; no settle question.
 - **Passes when:** (a) the homepage's line is written back to `composition: exploring` at
   step 5 with the build; `pricing` and `estimate` (exploring) go to the page queue;
   (b) „Keep today's page" keeps today's structure too — the whole pick — and the run
@@ -1367,7 +1377,7 @@ what each screen shows is what each run's State assumes.
   cards): the surface is `web`, said in one line, routed to `docs/site/run.md`, whose
   „The scope" finds the page and whose routing table gives row „exploring | not read |
   names a change on the current page" → maintain: fixes only; walk to there — the rest
-  is S20's. (c) Two surfaces and no note: one line naming both, each with its command,
+  is the maintain route's, which set 3 walks. (c) Two surfaces and no note: one line naming both, each with its command,
   and the run ends. (d) A site's record task on a `ui` surface: one line saying it is a
   site's, naming `/design-harness:improve web settle`, and the run ends. (e) A product
   UI's scope form on a site: `docs/site/run.md` → „The scope" ends the run with one line.

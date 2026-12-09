@@ -222,9 +222,14 @@ Once the run sits in a worktree (step 1), every agent prompt — a blind agent's
 - **In a worktree, write every shell command plainly — literal arguments, one command
   per call.** A value computed at run time (`$(…)`, a loop variable — a variable of the
   environment named as a credential, 2 → „Signing in", aside) or a compound
-  pipeline is what a worktree's isolation guard cannot prove stays inside the tree.
-- **In a worktree, create and change files only with Write and Edit — never through
-  the shell.**
+  pipeline is what a worktree's isolation guard cannot prove stays inside the tree. The
+  one compound allowed is a command the procedure runs from a folder of the tree other
+  than its root: `cd <that folder, written out> && <the command>`, in one call.
+- **In a worktree, write a file's content with Write and Edit — never by hand through
+  the shell** (`echo >`, `cat <<`, `sed -i`, `tee`, a script of your own that writes).
+  Every command the procedure names runs as named, with its paths written out, and
+  writes, moves or removes what it does. Files outside the tree, such as the
+  scratchpad, are not bound by this rule.
 
 A reading-only run that never entered one leaves them out.
 
@@ -984,8 +989,11 @@ without seeing any screenshot:
     the phased spec's path and summary;
   - then the build, phase by phase, **one implementer per phase**, in turn, never two
     at once — builders share the stylesheet, the layout and the frame: each is spawned
-    fresh with the prompt of Route A, its phase as the spec, the previous implementer's
-    notes and `git diff --stat`; it commits its phase and runs the surface's checks
+    fresh with the prompt of Route A, its phase as the spec — the phased spec's path and
+    the brief's (`improve-brief-<surface>.md`, the spec appended), its phase named, so
+    every item the phase names is read in the brief's own words and a command the brief
+    names for one runs as named — the previous implementer's notes and `git diff
+    --stat`; it commits its phase and runs the surface's checks
     (`surfaces.<s>.checks`) before it reports, and the next phase starts only once
     they pass (or their failing output is handed on, as in Route A). A decision only
     the owner can make is left out and listed, as above (under `auto`, returned as a

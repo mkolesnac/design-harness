@@ -206,10 +206,17 @@ was, the hooks go unused and the report says so in one line.
   (`docs/site/page.md` → 3 → „C" → „The picked composition is drawn"), it is the head of
   a page the pick keeps. Everything else the pick does is applied when the structure is
   built:
-  - a page it removes, or merges into another, gets no queue entry and its changed lines
+  - a page it removes, or merges into another, gets no queue entry, its page file is
+    removed with `git rm` by the phase's implementer, the brief naming the file and the
+    command, its path written out (`docs/engine/steps.md` → „Who does
+    what"), and its changed lines
     leave the build; its readers' marks go to the queue entry of the page its content
     goes to, or, where that is the homepage being reworked or the content goes nowhere,
-    are named in the report;
+    are named in the report. At step 6 the orchestrator's state list names its states
+    removed: its URL is read in their place — a status, not a page (`docs/engine/steps.md`
+    → „Who does what") — and answers with the 301 to the target the picked structure
+    gave it, a URL that does not being a miss; its P1 and P2 findings are checked on the
+    page its content went to, or named gone with the page where the content went nowhere;
   - a page it adds, or another is merged into (the homepage aside, reworked in this
     run), is built in the frame of the nearest page kind, carrying the content of the
     pages it replaces — its new head, lead and navigation label through the copy path
@@ -281,7 +288,9 @@ structural tiers are built at step 5.
   (`docs/site/core.md` → 5). A **structural tier**: the structure the owner picked at
   „The site's structure" — the navigation, pages merged, added or removed, what the
   homepage carries versus a page of its own — with its 301s, the code tied to each page
-  that goes, and `IDENTITY.md`'s page table. With a structure picked, this tier and the
+  that goes (its page file removed with `git rm`, its path written out, the brief naming
+  the file and the command, which the plan gives to the phase that removes it: `docs/engine/steps.md` → „Who
+  does what"), and `IDENTITY.md`'s page table. With a structure picked, this tier and the
   site-wide tier are built through one plan (the shared step 5 → „Any structural
   proposal ticked"), so the homepage drawn for the new structure and its 301s land
   together, and the plan's brief names `docs/site/core.md` → 5 for the implementer's

@@ -160,10 +160,12 @@ nothing is committed.
 Each „Write it" is written where step 8 sends it, in the tree the session sits in now;
 a „Leave it" writes nothing:
 
-- a reaction's pictures are copied (`cp`) from where Step 2 found them (the page as
+- a reaction's pictures are copied from where Step 2 found them (the page as
   built captured anew, with the capture tool the procedure's step 2 uses for the surface, from
   a dev server started as `docs/engine/steps.md` → 1 → „The surface's dev server" says
-  and stopped after) into the verdict folder, with a line in the gallery's `README.md`:
+  and stopped after) into the verdict folder — made first where it is not there
+  (`mkdir -p`), each picture copied with `cp`, every path written out
+  (`docs/engine/steps.md` → „Who does what") — with a line in the gallery's `README.md`:
   the picture, the reaction in the owner's words, the date;
 - every other lesson is written as its item of step 8 says, in the owner's words where
   that item asks for them.

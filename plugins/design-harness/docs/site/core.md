@@ -201,7 +201,10 @@ The shared rows extend so:
   stripped words for its design review, then its whole page and today's and the
   understanding readings' folders (`design-harness page-set`; `docs/site/page.md` → 3 →
   „C" → „The sheet, and the recommendation"). It also returns the craft bar's section
-  lists.
+  lists. On a run that files pictures in the calibration gallery it files them too:
+  the sheet the owner supplies or names, before the directions are written
+  (`docs/site/look.md` → 3 → „B. The language"), and, resumed once more after the
+  build's commit, the run's own (7 → „What the run files after the build's commit").
 - **Design review (Assessment A)** — on a page rework also once on the drawn composition
   at C, after its one round (`docs/site/page.md` → 3 → „C"); it is resumed for the
   copy-fit pass, returning each copy finding as covered, open or new; on the drawn
@@ -400,7 +403,9 @@ The content to make (7 → „Content to make").
 
 A site rework is built **from its picked first screens** (3 → „C. The page's first
 screens"): each screen is the reference for its section and the build is code-led.
-Impeccable's `build-phase` state machine is not used. Its plates step is, for a picture
+Impeccable's `build-phase` state machine is not used, so every `design-harness
+impeccable generate-image` call names its `--out` in the scratchpad (its comp folder,
+`.impeccable/mocks/`, belongs to that state machine). Its plates step is, for a picture
 of the app in the generated form or on a generated render (`PRODUCT.md`'s pictures'
 rules): the comp's region regenerated as a picture with
 `design-harness impeccable generate-image --ref <crop>` (where no comp covers the
@@ -550,7 +555,11 @@ from the layout component the page imports). A whole-site run's inventory:
    "<the classes of the page's pictures, read from the role index at the head of the
    stylesheet's component layer>"`, never a hand-written script — the page's slices, its sections and
    its pictures in one call per page, each a named group (`--slices --element
-   "sections=…" --element "pictures=…"`). **A picture of the app shown only in a walked
+   "sections=…" --element "pictures=…"`). **On a placeholder page** (3 → „Assessment
+   A"), no section and no picture is captured alone — Assessment A returns no section
+   verdict there, and a new site's scaffold, the usual placeholder, names no section or
+   picture class in its role index yet — and the capture list says so in one line; the
+   page's slices are taken all the same. **A picture of the app shown only in a walked
    state** of an interactive part (a tool's result) is not on the page at rest, and no
    capture tool sets a fragment into a state a walk reaches. Today's piece is captured
    in that state with `design-harness app-shots` without an account — a states file
@@ -1768,8 +1777,11 @@ from the layout component the page imports). A whole-site run's inventory:
   page put into the calibration gallery with their `README.md` rows (`docs/site/page.md`
   → 7 → „A built composition is recorded" and „A build on the current candidate is
   recorded"; `docs/site/look.md` → 3a → „Recorded when the owner has a candidate
-  built") — is committed on the run's branch before the
-  report's last line, so it goes in with the work when the owner merges the branch.
+  built"), filed and committed by the capture agent, resumed for it: each picture
+  copied from the scratchpad with `cp`, both paths written out, each row written with
+  Edit (`docs/engine/steps.md` → „Who does what"), the commit staging each of those
+  files by its path — on the run's branch before the report's last line, so it goes in
+  with the work when the owner merges the branch.
 - **The branch and the preview link.** The report ends with the run's branch, every
   commit on it, and the dev server's URL serving it — with, where the run started that
   server, what `docs/engine/steps.md` → 7 → „The branch and the preview link" adds to

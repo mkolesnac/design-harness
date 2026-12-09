@@ -123,7 +123,8 @@ pick".
     <section>/index.html --element <selector> --frames 8`) beside a link the owner can
     open, named in one line: what moves and what it tells the visitor.
   - A note that the last set was dull, loud or busy goes into the directions' brief, and
-    a sheet the owner supplies or names goes into the calibration gallery
+    a sheet the owner supplies or names goes, filed by the capture agent, into the
+    calibration gallery
     (`surfaces.<s>.records.calibration`, under the verdict folder that names the
     reaction — one of `defaults.calibration.verdictFolders` where one names it,
     `too-quiet/` for dull or flat, `too-loud/` for loud or busy, else a folder named as

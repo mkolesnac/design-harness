@@ -292,7 +292,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   The directions agent (the agent table) starts once the owner has picked the argument (a
   combined or changed one once its lines have passed the copy path) and runs
   `design-harness impeccable concept-seed --scope surface --mode persuade` from the
-  site's root (`surfaces.<s>.root`), following what it prints and new-work's surface
+  site's root (`surfaces.<s>.root`; in a worktree, `cd <that root> && …`, as
+  `docs/engine/steps.md` → „Who does what" allows), following what it prints and new-work's surface
   round (`skills/impeccable/reference/new-work.md`) up to the choice, which is the
   owner's at „The compositions" („Where a site run stops") rather than on a
   `serve-question` page. It orders its own grounded candidates for the page by resonance

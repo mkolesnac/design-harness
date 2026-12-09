@@ -101,13 +101,41 @@ export function unresolved(text, chain) {
   return walk(0, -1, lines, 0) ? null : missing;
 }
 
+/**
+ * A quoted name at `at` (its „), read to its matching ": a name may quote another
+ * („What „Keep exploring" leaves"). Returns the name and the index after it, or null.
+ */
+function quoted(text, at) {
+  let depth = 0;
+  for (let i = at; i < text.length; i++) {
+    if (text[i] === '„') depth++;
+    else if (text[i] === '"' && --depth === 0) return { name: text.slice(at + 1, i), end: i + 1 };
+  }
+  return null;
+}
+
 /** Every `` `file.md` → … `` reference in `text`: its file and its chain of names. */
 export function references(text) {
   const flat = text.replace(/\n[ \t]*/g, ' ');
   const found = [];
-  for (const m of flat.matchAll(/`([A-Za-z0-9/._-]+\.md)`((?:\s+→\s+(?:„[^"„]+"|[0-9][0-9a-z]*))+)/g)) {
-    const chain = [...m[2].matchAll(/„([^"„]+)"|([0-9][0-9a-z]*)/g)].map((x) => norm(x[1] ?? x[2]));
-    found.push({ file: m[1], chain, cited: `\`${m[1]}\` ${norm(m[2])}` });
+  for (const m of flat.matchAll(/`([A-Za-z0-9/._-]+\.md)`/g)) {
+    const chain = [];
+    let at = m.index + m[0].length;
+    for (;;) {
+      const arrow = flat.slice(at).match(/^\s+→\s+/);
+      if (!arrow) break;
+      const next = at + arrow[0].length;
+      const number = flat.slice(next).match(/^[0-9][0-9a-z]*/);
+      const name = number ? null : flat[next] === '„' && quoted(flat, next);
+      if (number) {
+        chain.push(number[0]);
+        at = next + number[0].length;
+      } else if (name) {
+        chain.push(norm(name.name));
+        at = name.end;
+      } else break;
+    }
+    if (chain.length) found.push({ file: m[1], chain, cited: norm(flat.slice(m.index, at)) });
   }
   return found;
 }
@@ -157,6 +185,17 @@ describe('resolving a reference', () => {
   test('references are found across line breaks, with every step of their chain', () => {
     const text = 'see (`docs/site/page.md` → 3 → „C\"\n  → „The drawn") and `docs/ui/run.md` → „The scope".';
     expect(references(text).map((r) => r.chain)).toEqual([['3', 'C', 'The drawn'], ['The scope']]);
+  });
+
+  test('a name that quotes another is read whole', () => {
+    const text = '(`docs/site/settle.md` → „What „Keep exploring" leaves"; `docs/site/run.md` → „The owner\'s „new design language"" → 2)';
+    expect(references(text).map((r) => r.chain)).toEqual([
+      ['What „Keep exploring" leaves'],
+      ["The owner's „new design language\"", '2'],
+    ]);
+    const doc = '# Settle\n## What „Keep exploring" leaves\nx\n## What „Settle" writes';
+    expect(unresolved(doc, ['What „Keep exploring" leaves'])).toBe(null);
+    expect(unresolved(doc, ['What „Keep going" leaves'])).toBe('What „Keep going" leaves');
   });
 });
 

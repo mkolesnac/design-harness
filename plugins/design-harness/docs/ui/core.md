@@ -250,7 +250,8 @@ open, and the siblings.
     says the surface is read or persuades: the directions may reorganise the screen but
     keep standard controls.
   - **The roll is not optional.** The lead runs `design-harness impeccable concept-seed`
-    with the scope and mode new-work names, from `surfaces.<s>.root`, follows what it
+    with the scope and mode new-work names, from `surfaces.<s>.root` (in a worktree,
+    `cd <that root> && …`, as `docs/engine/steps.md` → „Who does what" allows), follows what it
     prints, and returns the seed reference with the directions; a set with no seed
     reference was written by hand and is redone. It never starts `serve-question`: the
     hand that page would show is rendered here, and the choice is step 4's question.

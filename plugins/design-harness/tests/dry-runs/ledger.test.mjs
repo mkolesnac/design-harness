@@ -3,8 +3,8 @@ import { join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
-import { cleanup, tempDir } from '../helpers.mjs';
-import { expand, pass, PLUGIN_ROOT, reading, scenariosFor, status } from './ledger.mjs';
+import { cleanup, git, tempDir } from '../helpers.mjs';
+import { expand, pass, PLUGIN_ROOT, reading, scenariosFor, status, unstaged } from './ledger.mjs';
 import { SCENARIOS, SETS } from './sets.mjs';
 
 afterAll(cleanup);
@@ -107,6 +107,31 @@ describe('a set’s reading', () => {
     writeFileSync(join(root, 'docs/a.md'), 'a, fixed while the walk ran');
     expect(() => pass(root, {}, '1', stamp, '2026-12-09', sets)).toThrow(/walk it again/);
     expect(() => pass(root, {}, '9', stamp, '2026-12-09', sets)).toThrow(/no set 9/);
+  });
+});
+
+describe('a set’s files not staged', () => {
+  test('names a file whose working copy differs, and of the scenarios only the set’s own part', () => {
+    const root = project({ [SCENARIOS]: SCENARIO_TEXT, 'docs/a.md': 'a' });
+    git(['init', '-q', '-b', 'main'], root);
+    git(['add', '-A'], root);
+    git(['commit', '-q', '-m', 'start'], root);
+    const files = [SCENARIOS, 'docs/a.md'];
+    expect(unstaged(root, '1', files)).toEqual([]);
+
+    writeFileSync(join(root, SCENARIOS), SCENARIO_TEXT.replace('two', 'two, changed'));
+    expect(unstaged(root, '1', files)).toEqual([]);
+    expect(unstaged(root, '2', files)).toEqual([SCENARIOS]);
+
+    writeFileSync(join(root, 'docs/a.md'), 'a, changed');
+    expect(unstaged(root, '1', files)).toEqual(['docs/a.md']);
+    git(['add', 'docs/a.md'], root);
+    expect(unstaged(root, '1', files)).toEqual([]);
+  });
+
+  test('outside a repository, none', () => {
+    const root = project({ [SCENARIOS]: SCENARIO_TEXT });
+    expect(unstaged(root, '1', [SCENARIOS])).toEqual([]);
   });
 });
 

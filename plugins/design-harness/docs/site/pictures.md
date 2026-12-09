@@ -47,7 +47,9 @@ picture matches the first.
   "…"`), its reference images in a folder of the same name beside it
   (`/abs/scratch/<name>/refs/`), the layout the styles folder uses, so `adopt` and
   `train` work on it too. A run keeps it in its scratchpad until the owner picks what it
-  made; committing it is copying the file and the folder into the image styles. A run
+  made; committing it is copying its file and its folder of reference images into the
+  image styles with `cp`, both paths written out (`docs/engine/steps.md` → „Who does
+  what"). A run
   falls back to one when a direction proposes paintings and has no comp to make them
   from (no image generation for comps); without the image tool's key it makes none
   (both: `docs/site/core.md` → „Build paths" → „Without image generation").
