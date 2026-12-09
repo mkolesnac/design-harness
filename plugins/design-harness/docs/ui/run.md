@@ -13,8 +13,9 @@ take when the run renders more than one, a correction after the build that judge
 look without naming the fix, a miss whose fix would change the picked look, and the
 learnings once the work is done, asked
 by `/design-harness:lessons` (`docs/ui/core.md` → „Where a product-UI run stops") —
-beside them only the settings' questions at step 0 and the sign-in's, each where the
-session lacks the answer. Everything else is decided by the run's own recommendation, printed as it goes, and
+beside them only, on a whole-surface run, which area it covers where the surface's
+records name a second area, and the settings' questions at step 0 and the sign-in's,
+each where the session lacks the answer. Everything else is decided by the run's own recommendation, printed as it goes, and
 changed afterwards if the owner disagrees (`docs/engine/steps.md` → 4 → „What the run
 decides itself").
 
@@ -36,11 +37,15 @@ What follows the surface's name in the arguments (`skills/improve/SKILL.md` →
   parameter's name, which the run fills from the capture account's data.
 - **`<surface>` alone** — a whole-surface run (`docs/ui/whole-surface.md`): a sample of
   the surface's screens judged as one product, the vocabulary set once and the screens
-  queued; with or without a note.
-- **`<surface>@<start route>`** — a second shell of the surface: a role's own navigation
-  over the same records, starting at that route (`app@/team`), judged as its own surface
-  by the whole-surface run (`docs/ui/whole-surface.md`, then `docs/ui/shell.md`).
-- **No surface named** — the note: a note that names a screen („the invoice list") runs
+  queued; with or without a note. Where the surface's records name a second area — a
+  role's own navigation over the same records, in place of the main one
+  (`docs/ui/second-area.md`) — the run covers one area, the main one or a second, as
+  step 0 settles (below, item 4); on a second area it reads `docs/ui/second-area.md`
+  too.
+- **No surface named** — the note: a note that names a second area („the team view")
+  runs on that area, as a whole-surface run on its surface, the words that name it
+  being the scope's (below, item 4); a note that names a screen
+  („the invoice list") runs
   on that screen, its route found from `surfaces.<s>.pagesDir` and the surface's
   navigation; a note that names an overlay („the rate modal on
   /invoices") makes the overlay the screen of the scope; a note that names no screen,
@@ -50,9 +55,9 @@ What follows the surface's name in the arguments (`skills/improve/SKILL.md` →
 
 A note that names an overlay after `<surface>/<route>` makes the overlay the screen of
 the scope there too. Under `--verify` the scope is the spec's
-(`skills/improve/SKILL.md` → „Arguments"), the scope compared being
-`<surface>[/<route>|@<start route>]` alone; an overlay, the note and the rest are the
-spec's. `--spec` runs steps 0–4, the direction question included where more than one
+(`skills/improve/SKILL.md` → „Arguments"), the scope compared being `<surface>[/<route>]`
+alone; on a whole-surface run the area is the spec's head's, as an overlay, the note and
+the rest are the spec's. `--spec` runs steps 0–4, the direction question included where more than one
 direction is rendered, then step 5's spec; `--verify` the after captures, the
 reassessment, the blind readers and the fix list, fixes reported, not made
 (`docs/engine/steps.md` → „Spec and verify modes").
@@ -75,6 +80,25 @@ reassessment, the blind readers and the fix list, fixes reported, not made
    none), and `PRODUCT.md` → „Design-run instructions", held through the run as
    `docs/engine/steps.md` → 0 → „The surface's own rules" says; the files the
    instructions name under step 0 are read now (`docs/ui/core.md` → 0).
+4. **Which area**, on a whole-surface run whose „Design-run instructions" name a second
+   area (`docs/ui/second-area.md` → „A second area"). A note that names one of the
+   surface's areas — by the name the records give it, its start route, or the main
+   area's users — picks it, and the words that name it are the scope's, not a note: only
+   what the note says beyond them is written down as the user's notes
+   (`docs/engine/steps.md` → 0), and with nothing beyond them the run has no note; under
+   `--verify` the spec's head names it; under `auto`, where no note names one, the
+   run takes the main area, and its report names each second area as not covered, with
+   the command that covers it. Otherwise, before anything else is done, one
+   `AskUserQuestion`: „Which part of `<surface>` should this run review?" — the main
+   area first, described by who works in it (`PRODUCT.md` → Users) and its navigation
+   as „The scope" finds it (`surfaces.<s>.pagesDir` and the surface's navigation), then
+   one option per second area, by its name, its start route and who works in it; past
+   four options, the question's text names the rest, each answered under „Other". No
+   option is marked „(Recommended)": which part is reviewed is the owner's choice, not a
+   finding of the run.
+
+   However the area was settled, the run prints it in one line, then goes on; the
+   command for a second area is `/design-harness:improve <surface> <the area's name>`.
 
 Then the run follows the files of „The files a run reads", from step 0 of
 `docs/engine/steps.md` on (its „The settings file is current" and „Resolve the settings
@@ -89,8 +113,8 @@ numbers:
 1. **`skills/improve/SKILL.md` and this doc**, at step 0, and **`docs/engine/steps.md`**,
    the steps they add to.
 2. **`docs/ui/core.md`** — what every product-UI run does.
-3. **`docs/ui/whole-surface.md`**, on a whole-surface run and on a second shell.
-4. **`docs/ui/shell.md`**, on a second shell.
+3. **`docs/ui/whole-surface.md`**, on a whole-surface run, a second area's included.
+4. **`docs/ui/second-area.md`**, on a whole-surface run on a second area.
 5. **The surface's „Design-run instructions"** (`PRODUCT.md` → „Design-run
    instructions"), read at step 0 and held through the run: a bullet outside a step
    heading binds the whole run, a rule under a `###` heading naming a step (`### 3 —

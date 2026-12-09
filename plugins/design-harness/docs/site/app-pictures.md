@@ -54,7 +54,8 @@ are made up:
 - **Its sign-in** is saved once per tree, as `docs/engine/steps.md` → 2 → „Signing
   in" says: the credentials from the session — the variables `<u>`'s `PRODUCT.md` →
   „Design-run instructions" → `### 2 — Capture` names for that account (the one
-  passage of `<u>`'s records a site run reads), or what the owner told the session for
+  passage of `<u>`'s records a site run reads once its surface is picked:
+  `docs/engine/steps.md` → its opening), or what the owner told the session for
   this tree — else asked of the owner once — or the
   owner signs in in the browser — then `design-harness login <u> --base <its URL>
   [--user … --password …]`. They are never written down. Where a sign-in of

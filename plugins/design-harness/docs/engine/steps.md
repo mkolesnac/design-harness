@@ -10,7 +10,12 @@ applies as written. „The procedure" below means the
 one running. **A surface's particulars live in its procedure and its records** — which
 account captures, which inventory is written, which reader reads the copy, which stops
 the owner is asked, which build path it takes — so no surface's runs read another's,
-save one passage: a run that captures another surface's screens (a marketing site's
+save two passages: before a surface is picked, where a note picks it,
+`/design-harness:improve` reads, of each `ui` surface's records, only the bullets of its
+„Design-run instructions" that open with the bold words „A second area:" (`**A second area: <its name>**`), to match the note against them, and
+applies nothing of them
+(`skills/improve/SKILL.md` → „Step 0", item 3); and a run that captures another
+surface's screens (a marketing site's
 pictures of the product) reads, of that surface's records, only its `PRODUCT.md` →
 „Design-run instructions" → `### 2 — Capture`, for the variables that hold the
 credentials of the account it captures as (2 → „Signing in"; the account itself is the
@@ -99,9 +104,9 @@ neither (`docs/site/run.md` → „Spec and verify modes").
   run that wrote none names its lessons in one line, as a run the user abandons does
   (8).
 - **`--verify <spec file>`** runs step 0 — its scope is the spec's, read first from the
-  spec's head; the scope a run compares with the spec's is `<surface>[/<route>|@<start
-  route>]` (a site's `<surface>[/<page>]`) alone, the overlay, the note and the rest
-  being the spec's — and step 1 without
+  spec's head; the scope a run compares with the spec's is `<surface>[/<route>]` (a site's
+  `<surface>[/<page>]`) alone; on a product UI's whole-surface run the area is the spec's
+  head's, as the overlay, the note and the rest are the spec's — and step 1 without
   a worktree: the build is checked out in the session's tree, whose dev server serves
   it. Steps 2–5 do not run: the before state, the findings and the acceptance criteria
   are the spec's. Then step 6 on that build (6 → „Under `--verify`"): the after
@@ -398,7 +403,8 @@ The procedure reads the argument and sets the scope. Then:
   installed dependencies are not in it: where they are missing, they are installed in
   this tree before the server starts — as the surface's „Design-run instructions" say
   they are installed, where the run reads them (for another surface a run captures, 0 →
-  „Resolve the settings once", whose records it reads only under `### 2 — Capture`, as
+  „Resolve the settings once", whose records it reads, once its own surface is picked,
+  only under `### 2 — Capture`, as
   that passage says, where it says), else with the package manager `surfaces.<s>.start`
   runs (`npm ci`, `pnpm install --frozen-lockfile` … in the folder of its lockfile). Only where the server
   still does not answer after the wait does the run stop here: it stops the command it
@@ -1012,7 +1018,8 @@ written. The build and its verification are other sessions', and the scratchpad 
 not outlive this one, so the file stands alone:
 
 - **Its head:** the procedure (site or product UI) and the scope as step 0 read them
-  (the arguments' own words, so `--verify` can repeat them), the surface, the commit the run designed against
+  (the arguments' own words, so `--verify` can repeat them, and the area a product UI's
+  whole-surface run covers, `docs/ui/run.md` → „Step 0 — the surface's records"), the surface, the commit the run designed against
   (`git rev-parse HEAD`) and the date.
 - **The spec** as „Write the spec" lists it, the copy verbatim, the named deviations
   and the acceptance criteria; for a structural change, Route B's brief above it (shape's
@@ -1161,7 +1168,7 @@ for steps 2–5, and the build is someone else's:
   for a question it asks at the end of the run: „If
   you go on changing this design in this session, run `/design-harness:lessons`
   before you finish." (8). A run that ends at step 0 with one line (no surface
-  picked, a scope of the other kind, a site's record task on a surface that is not a
+  picked, a site's record task on a surface that is not a
   site, a note already met, a `--verify` file no design run wrote or a scope that is
   not its spec's, `--spec` and `--verify` together) prints
   no lessons line; a run that stops later (at step 1, its server never answering)

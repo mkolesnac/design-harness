@@ -55,6 +55,8 @@ Rules every design run on the app follows, beyond the plugin's procedure.
   interface".
 - A support reply shown in the app follows `docs/support-replies.md` → „How a reply is
   written"; read it before judging any screen that shows one.
+- **A second area: the team view** (`/team`). A team owner works in it, in place of a
+  translator's sidebar: the team's own navigation over its translators' workspaces.
 
 ### 2 — Capture
 

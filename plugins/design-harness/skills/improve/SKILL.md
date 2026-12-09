@@ -1,7 +1,7 @@
 ---
 name: improve
-description: "Use for any design work on a project set up with design-harness — a page of its marketing site or a screen of its product UI (an app, an internal tool) — carried to a verified, built result: a problem report („the homepage doesn't convince\", „the invoice list is heavy\"), a page or a screen, a section, a picture, new design directions for the site's look, a page rework, a whole-site or whole-surface run, a second shell (a role's own navigation); with --spec it writes the change's spec for a project's own planning to build, with --verify it checks such a build. Also when the owner asks to settle the site's look or a page, to bring the product facts up to date, or to count what customers said from an export."
-argument-hint: "[<surface>[/<page or route>|@<start route>]] [note…] [--spec <file> | --verify <spec file>] [auto]"
+description: "Use for any design work on a project set up with design-harness — a page of its marketing site or a screen of its product UI (an app, an internal tool) — carried to a verified, built result: a problem report („the homepage doesn't convince\", „the invoice list is heavy\"), a page or a screen, a section, a picture, new design directions for the site's look, a page rework, a whole-site or whole-surface run, a second area of an app (a role's own navigation, such as a team owner's or an admin's view); with --spec it writes the change's spec for a project's own planning to build, with --verify it checks such a build. Also when the owner asks to settle the site's look or a page, to bring the product facts up to date, or to count what customers said from an export."
+argument-hint: "[<surface>[/<page or route>]] [note…] [--spec <file> | --verify <spec file>] [auto]"
 ---
 
 # /design-harness:improve
@@ -35,10 +35,10 @@ outside a run, which is `/design-harness:lessons`'s.
 
 ## Arguments
 
-`[<surface>[/<page or route>|@<start route>]] [note…] [--spec <file> | --verify <spec file>] [auto]`
+`[<surface>[/<page or route>]] [note…] [--spec <file> | --verify <spec file>] [auto]`
 
 - **A first word that names a surface** — a key of the settings' `surfaces`, alone or
-  followed by `/<page>` (a site), `/<route>` or `@<start route>` (a product UI) — is the
+  followed by `/<page>` (a site) or `/<route>` (a product UI) — is the
   run's surface and scope; the scope after the surface's name is read by the surface's
   procedure (`docs/site/run.md` → „The scope"; `docs/ui/run.md` → „The scope").
 - **A first word that names no surface** starts the note, and the surface is picked at
@@ -72,13 +72,18 @@ From the project root:
    and ends. Another surface's missing records do not stop the run.
 2. **The surfaces**, from item 1's `design-harness config show` output, run without
    `--surface` — each surface's `kind` (`surfaces.<s>.kind`: `site`, a marketing site; `ui`, any other surface),
-   `root` and `pagesDir`.
+   `root` and `pagesDir`, and, of a `ui` surface, `records.product`, whose second areas
+   item 3 reads.
 3. **The surface.** Under `--verify`, the spec's head names it (below); otherwise the
    one the first word names; else the settings' only surface;
-   else the one the note names („the pricing page", „the invoice list") or on which the
-   note's problem is found — among the site's pages and the product UI's routes (each surface's
-   `surfaces.<s>.pagesDir` and its navigation) — the run saying in one line which it
-   chose. A note that names a page or a screen is that surface's, whatever it judges; a
+   else the one the note names („the pricing page", „the invoice list", „the team view")
+   or on which the note's problem is found — among the site's pages, the product UI's
+   routes (each surface's `surfaces.<s>.pagesDir` and its navigation) and the second
+   areas a product UI's „Design-run instructions" name — read from its bullets
+   that open with the bold words „A second area:" (`**A second area: <its name>**`) (`docs/ui/second-area.md` → „A second area") and nothing
+   else of that surface's records — the
+   run saying in one line which it chose. A note that names a page, a screen or an area
+   is that surface's, whatever it judges; a
    note that names none and judges the site's look („dull", „loud", „busy", „the
    variants"), or asks for one of the site's record tasks (item 4), is the site's where
    the project has one. Under `--verify` the spec file is read first, its surface and

@@ -441,8 +441,10 @@ then confirmed: the owner is asked only what the code cannot say.
 From `<root>` and the project root, read: the README and any `CLAUDE.md` or `AGENTS.md`
 (the app's own, then the project's); the routes (the framework's routes folder — the
 fixture's is `src/routes/` — one entry per screen, and the navigation that links them);
-the sign-in page (`surfaces.<u>.signIn`) and the roles or permissions the code checks;
-the token source and the global stylesheet (custom properties, a Tailwind theme, a
+the sign-in page (`surfaces.<u>.signIn`) and the roles or permissions the code checks,
+and whether one role is given a navigation of its own in place of the main one, under a
+route of its own (a second area, `docs/ui/second-area.md`: a team owner's view, an
+administrator's console); the token source and the global stylesheet (custom properties, a Tailwind theme, a
 tokens file); the component library (its button, input, table, card, dialog and
 navigation); and the project's own design or writing guides where the README or the
 `CLAUDE.md` names one. Take notes, each with the file it came from; never run the app's
@@ -493,8 +495,11 @@ one click; „Leave it open" last:
   - `{{instructions}}` — the whole-run bullets: one per file of the project U1 found
     that a run must read, naming the step that reads it — the app's mechanics (how it is
     installed, served and checked: its `CLAUDE.md` or README) at step 0, its writing
-    guide at step 4 (by its section, where it is a section of a larger file); „None yet."
-    where there is none.
+    guide at step 4 (by its section, where it is a section of a larger file); then one
+    bullet per second area U1 found, „**A second area: <its name>** (`<start route>`).
+    <The role> works in it, in place of <the main navigation>. (from the code)", its
+    name the one its own screens or navigation give it; „None yet." where there is
+    none.
   - `{{stepRules}}` — where U1 found the component library's rules or an implementation
     skill: `### 5 — Build`, then one bullet, „The implementer reads `<file>` in full."
     (with the token source's path where U1 found one); else nothing. A file that serves

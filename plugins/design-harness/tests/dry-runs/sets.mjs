@@ -107,7 +107,7 @@ export const SETS = {
       'skills/init/SKILL.md',
       'skills/init/templates/',
       'docs/site/voice.md',
-      // N4 (b) and (e) are routed by the site's run.md; (b) reads the look's line and finds its page.
+      // N4 (b) is routed by the site's run.md: it reads the look's line and finds its page.
       'docs/site/run.md',
       'tests/fixtures/profile/site/IDENTITY.md',
       'tests/fixtures/profile/site/src/pages/',

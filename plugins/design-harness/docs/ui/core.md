@@ -6,7 +6,7 @@ Read by every product-UI run — a run of `/design-harness:improve` on a surface
 reads the scope at step 0 and names the files the run reads, in order. This file holds
 what every product-UI run adds to those steps, under their numbers and section names. A
 whole-surface run also reads `docs/ui/whole-surface.md` after it, and a run on a second
-shell `docs/ui/shell.md` after that; they add to the steps under the same numbers and
+area `docs/ui/second-area.md` after that; they add to the steps under the same numbers and
 replace a sentence of this file or of the engine only where they say so. Where all of
 them are silent, the engine's step applies as written.
 
@@ -46,7 +46,9 @@ P1 or P2 finding whose recommended fix a binding rule blocks"), the direction wh
 or more were rendered (→ 4 → „Then exactly one of three things"), a correction after the
 build that judges the look without naming the fix, or a miss whose fix would change the
 picked look (→ 6, item 4), and the learnings (→ 8, asked by
-`/design-harness:lessons`). Beside these, only the settings' questions at step 0 (the
+`/design-harness:lessons`). Beside these, only the area a whole-surface run covers, on a
+surface whose „Design-run instructions" name a second area (`docs/ui/run.md` → „Step 0 —
+the surface's records", item 4), the settings' questions at step 0 (the
 values setup is unsure of, `docs/settings.md` → „Writing the settings") and the
 sign-in's (`docs/engine/steps.md` → 2 → „Signing in") are asked, each only where the
 session lacks the answer, and neither under `auto`. A state the run may not reach — a
@@ -88,7 +90,8 @@ directions lead's builders: 3 → „Rework".
 ## 0 — Scope and the user's notes
 
 - **The scope is `docs/ui/run.md`'s** („The scope"): one screen by its route, the whole
-  surface (`docs/ui/whole-surface.md`), or a second shell (`docs/ui/shell.md`).
+  surface (`docs/ui/whole-surface.md`), its main area or a second area
+  (`docs/ui/second-area.md`).
 - **An overlay is a valid scope** („the rate modal on /invoices"): then it is the
   surface — its own one thing, zero state and copy — and its host page is a neighbour
   (2b).
@@ -116,7 +119,7 @@ directions lead's builders: 3 → „Rework".
   capture tool of the run loads, so a capture as another account is taken only while no
   other agent of the run loads it — after Assessment B has returned and before
   Assessment A starts, or after the build — and the run signs in again as the account
-  it started with (the first it signed in as: on a second shell, the shell's role's)
+  it started with (the first it signed in as: on a second area, the area's role's)
   before any other agent starts. A screen that renders differently by viewer (a record seen by its owner and by someone it is shared with) is captured as
   each viewer, or named unjudged at step 4 only when no account reaches it.
 - **The viewports** are `surfaces.<s>.viewports`, unless „Design-run instructions"

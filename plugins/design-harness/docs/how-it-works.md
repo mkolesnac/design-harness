@@ -113,12 +113,20 @@ it chose.
 |---|---|
 | `/design-harness:improve app/invoices` | One screen of the app: the screen at `/invoices` |
 | `/design-harness:improve app` | The whole app: fixes what all screens share (colours, type, navigation) and gives you a ranked list of screens to improve next |
-| `/design-harness:improve app@/team` | The navigation one kind of user sees, starting at `/team` — for example a team owner's or an admin's view |
 | `/design-harness:improve web/pricing` | One page of the site |
 | `/design-harness:improve web` | The whole site, in the same spirit as the whole app |
 | `/design-harness:improve the price card's text is too small` | No name: Claude finds the page and says which one it chose |
 
 **An app run** usually asks you nothing beyond picking an alternative, when there is one.
+
+**An app with a second area.** Some apps give one kind of user a separate area with its
+own menu. Examples are a team owner who oversees several members' workspaces, or an
+admin console. It is the same app and the same sign-in, but that person sees a different
+sidebar and different screens. If your app has such an area, setup notes it, and
+`/design-harness:improve app` first asks which part to review: the main app, or that
+area. You can also name it in words, such as `/design-harness:improve app the team view`.
+Reviewing the area signs in as someone who can use it and also checks that they can do
+what they came for. If your app has one menu for everyone, you never see this question.
 
 **A site run asks you more**, because a marketing page has to persuade. Before drawing
 anything, Claude agrees with you on the page's *message* — what it claims, to whom, in
@@ -273,6 +281,7 @@ answer or ask for something different.
 | Stage | What you are asked | In which runs |
 |---|---|---|
 | 1 · Understand | Settings it can't work out, only if `design-harness.json` is missing or out of date | all |
+| 1 · Understand | Which part of the app to review, the main app or a second area, only in a whole-app run on an app that has one | app |
 | 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run that shows screenshots of your app |
 | 3 · Diagnose | A fix that a rule of yours forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
 | 4 · Propose | Which alternative, only when it drew several, with "keep today's" as an answer too | all |

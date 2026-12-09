@@ -388,7 +388,8 @@ what each holds in full is `docs/site/records.md`.
     (its product principles, its component library's rules, its support replies' rules)
     and, on a `ui` surface, what `docs/ui/core.md` → „The project's own files" leaves to
     it: the accounts each state is captured as, a judging viewport of its own, a
-    whole-surface run's sample, the implementation skill and the sections each step
+    whole-surface run's sample, a second area of the surface
+    (`docs/ui/second-area.md`), the implementation skill and the sections each step
     reads, the source of the domain's facts, the token source. A value it states for a
     rule replaces the plugin's default for the run („The plugin's defaults"). Read by
     the engine at step 0 and held through the run, each rule applied at the step its

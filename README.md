@@ -116,8 +116,9 @@ From a Claude Code session in the project:
 | `/design-harness:improve` | every design run, on the site or the product UI: say what is wrong, or name a page, a screen or a surface |
 | `/design-harness:lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
 
-`/design-harness:improve` takes a scope (`web/pricing`, `app/invoices`, `app@/team` for
-a role's own navigation, or a surface alone for the whole site or app) and a note in your
+`/design-harness:improve` takes a scope (`web/pricing`, `app/invoices`, or a surface
+alone for the whole site or app, which asks which part to review when the app has a
+second area with its own menu) and a note in your
 words — or the note alone ("the price card's text is too small"), and it finds the page
 or screen. It picks what the run does: on a site whose look is still open, three design
 directions; once you have settled the look, a page rework, fixes, a section, a picture,

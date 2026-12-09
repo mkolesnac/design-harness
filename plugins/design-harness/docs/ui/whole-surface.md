@@ -1,8 +1,8 @@
 # The product-UI procedure — the whole surface
 
-Read by a product-UI run whose argument names the surface alone (`<surface>`) or a
-second shell of it (`<surface>@<start route>`, which reads `docs/ui/shell.md` after this
-file), after `docs/engine/steps.md` and `docs/ui/core.md`. It holds what a run on the
+Read by a product-UI run on the whole surface — its argument naming the surface alone
+(`<surface>`), or a note naming a second area —, on its main area or on a second area (`docs/ui/run.md` → „The scope"; a second area reads
+`docs/ui/second-area.md` after this file), after `docs/engine/steps.md` and `docs/ui/core.md`. It holds what a run on the
 whole surface changes in a run on one screen: the sample and its captures, the judgement
 of the sample as one picture, the directions on three screens, the two verdict tiers and
 the screen queue. It replaces the passages it names; the rest of both files applies.

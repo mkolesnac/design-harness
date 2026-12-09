@@ -31,7 +31,7 @@ which sets a change walks; a file added to a set here is added there
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10, S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
-| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/shell.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md`, `docs/site/run.md` (N4 (b) and (e) are routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
+| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
 
 **The common reading**, for every set:
 
@@ -149,9 +149,10 @@ Each run's **State** line names what differs from this.
 - **The app's records** (`app`), as the fixture holds them: `PRODUCT.md` with Users (two
   roles: a translator, a team owner), Brand Commitments, Product Principles, „What binds
   every design direction" („The word count is never hidden behind a click"), „The craft
-  bar" (one site), no Voice section, and „Design-run instructions" — three bullets
+  bar" (one site), no Voice section, and „Design-run instructions" — four bullets
   binding the whole run (`app/CLAUDE.md` read at step 0; writing in the interface by
-  `app/docs/components.md` → „Writing in the interface"; the support replies' rule) and
+  `app/docs/components.md` → „Writing in the interface"; the support replies' rule; „**A
+  second area: the team view** (`/team`)", a team owner's own navigation) and
   rules under `### 2 — Capture` (the demo, empty, team-owner and invited accounts; a
   whole-surface run's sample), `### 3 — Diagnose`, `### 4 — Print the recommendation`
   and `### 5 — Build`. `DESIGN.md` is a stub (canvas `#ffffff`); there is no
@@ -184,7 +185,7 @@ Each run's **State** line names what differs from this.
   none) and its dependencies install cleanly with `npm ci` in a new worktree — the
   site's and, in a `ui` run, the app's as its `CLAUDE.md` says (the file its
   instructions' first bullet names); the app's, in a site run, by the package manager its
-  `start` runs, in `app/`, since a site run reads of the app's records only its
+  `start` runs, in `app/`, since a site run, once its surface is picked, reads of the app's records only its
   `### 2 — Capture`, which says nothing of installing (`docs/engine/steps.md` → 1 → „The
   surface's dev server"). The app's check (`npm --prefix app test`) passes on today's
   tree. A run that enters a worktree runs both of step 0's `config show` commands again
@@ -234,7 +235,8 @@ Each run's **State** line names what differs from this.
   interview, whose one marked option is topic 7's scaffold, and its U2 call, whose
   one marked option is the sign-in's, are answered as N1's and N5's States say; the
   settings' questions mark none by design, `docs/settings.md` → „Writing the
-  settings"). After the build the owner makes no correction and then says the work is done.
+  settings", and so does a product UI's area question, `docs/ui/run.md` → „Step 0 — the
+  surface's records", item 4, answered as U2's and U3's States say). After the build the owner makes no correction and then says the work is done.
   The learnings a run then proposes (`docs/engine/steps.md` → 8, through
   `/design-harness:lessons`, which the run starts there) are asked before the
   settle question, where the run asks one. Whether or not a run's stop list names them
@@ -422,7 +424,7 @@ U1–U6. Each passes when:
 - the run starts in `/design-harness:improve`, which routes it to `docs/ui/run.md` on a
   surface of kind `ui`; it reads the skill, `docs/ui/run.md`, `docs/engine/steps.md`,
   `docs/ui/core.md`, then `docs/ui/whole-surface.md` on
-  `<surface>` alone or `<surface>@<start route>` and `docs/ui/shell.md` on the latter,
+  `<surface>` alone and `docs/ui/second-area.md` on a second area,
   and no file of `docs/site/`; no site stop is asked (the structure, the arguments, the
   language sheet, the compositions, the first screens, the redrawn pictures, a new set of
   photographs, the settle question);
@@ -493,7 +495,8 @@ U1–U6. Each passes when:
 - **Expected route:** the first word names no surface, so the note starts there; the
   project has two surfaces, and a note that judges the site's look is the site's, `web`
   (`skills/improve/SKILL.md` → „Step 0", item 3; the kinds from `config show` without
-  `--surface`), routed to `docs/site/run.md` (item 4); no page is named, so the run
+  `--surface`, and the second areas the `app` surface's „Design-run instructions" name,
+  read from its bullets that open with the bold words „A second area:" alone, none of which the note names), routed to `docs/site/run.md` (item 4); no page is named, so the run
   finds the page and says which it chose (the homepage, where the last directions were
   drawn: `docs/site/run.md` → „The scope"); then as S1.
 - **Expected stops:** as S1.
@@ -1128,19 +1131,28 @@ what each screen shows is what each run's State assumes.
 ### U2 — the whole surface, no note
 
 - **Starts in:** `/design-harness:improve app`.
-- **State:** P0. The screens the app's step-2 rule names exist as it names them; the
-  navigation is a sidebar on every screen. Assessment A finds the surface monotonous —
+- **State:** P0. The owner answers the area question with the main area. The screens
+  the app's step-2 rule names exist as it names them; the navigation is a sidebar on
+  every screen. Assessment A finds the surface monotonous —
   one colour moment per screen, the primary button aside — and returns a surface-wide
   change (a status colour system for draft, sent, paid and overdue) as its single change
   with the most lift; the diagnosis says „rework", and the directions lead renders three
   directions.
 - **Expected route:** `docs/ui/run.md` → „The scope": `<surface>` alone, a
-  whole-surface run. Files: the skill, `docs/ui/run.md`, the engine, `docs/ui/core.md`,
-  `docs/ui/whole-surface.md`, the instructions.
-- **Expected stops:** the direction (three directions; „Fixes only — keep the current
+  whole-surface run; the instructions name a second area (the team view), so step 0
+  asks which area (`docs/ui/run.md` → „Step 0 — the surface's records", item 4) and
+  the main area is taken. Files: the skill, `docs/ui/run.md`, the engine,
+  `docs/ui/core.md`, `docs/ui/whole-surface.md`, the instructions; not
+  `docs/ui/second-area.md`.
+- **Expected stops:** the area (the main area first — a translator's invoices,
+  clients and settings in the sidebar —, then the team view, `/team`, a team owner's)
+  → the direction (three directions; „Fixes only — keep the current
   layout" fourth; „Verdict only" named in the question's text, to be answered under
   „Other") → the learnings.
 - **Passes when:**
+  - the area question is one `AskUserQuestion`, asked at step 0 after the records are
+    read and before the worktree, its options as „Expected stops" gives them; the run
+    prints the area it covers in one line;
   - the sample is the five screens the app's step-2 rule names (`docs/ui/whole-surface.md`
     → 2 → „A sample instead of a screen": „Design-run instructions" may name them), the
     run printing them before capturing with which kind each stands for, plus the sidebar as it appears on them; each captured at the
@@ -1180,33 +1192,38 @@ what each screen shows is what each run's State assumes.
   - the run ends with the branch, the preview link and the lessons line; no settle
     question.
 
-### U3 — a second shell: the team owner's view
+### U3 — a second area: the team owner's view
 
-- **Starts in:** `/design-harness:improve app@/team`.
-- **State:** P0. `/team` is assumed to be the team owner's own navigation over the
+- **Starts in:** `/design-harness:improve app`.
+- **State:** P0. The owner answers the area question with the team view. `/team` is
+  assumed to be the team owner's own navigation over the
   team's workspaces: its home, the list of the two workspaces it oversees, its settings
   with the part that sets a workspace up, a flow that sends a payment reminder for each
   ticked workspace, a list of every workspace's unsent invoices (tabs „Unsent" and
   „Overdue"), a workspace opened from it (its breadcrumb), an invoice drawer, and the
   screen where the team's people are managed; a new member first accepts the team's
   terms. The demo account is a translator in the owner's team without admin rights, so
-  the shell does not admit it; `owner@example.com`, the account the app's step-2 rule
+  the area does not admit it; `owner@example.com`, the account the app's step-2 rule
   names for `/team`, holds the owner's role and is borrowed (other trees sign in as it).
   `invited@example.com`, which the rule names for a new member's first use, is invited
   to the owner's team and has the team's terms still ahead of it. No account is named for a translator in two teams; the owner's team holds no team
   above or below it.
-- **Expected route:** `docs/ui/run.md` → „The scope": `<surface>@<start
-  route>`, a second shell. Files: the skill, `docs/ui/run.md`, the engine, `docs/ui/core.md`,
-  `docs/ui/whole-surface.md`, `docs/ui/shell.md`, the instructions.
-- **Expected stops:** the direction, where two or more are rendered (none in this State:
-  the run recommends fixes) → the learnings.
+- **Expected route:** `docs/ui/run.md` → „The scope": `<surface>` alone, the
+  instructions naming a second area, the team view; step 0 asks which area
+  (`docs/ui/run.md` → „Step 0 — the surface's records", item 4) and the team view is
+  taken. Files: the skill, `docs/ui/run.md`, the engine, `docs/ui/core.md`,
+  `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, the instructions.
+- **Expected stops:** the area (as U2's) → the direction, where two or more are
+  rendered (none in this State: the run recommends fixes) → the learnings.
 - **Passes when:**
-  - before capturing, the run writes down each role the shell serves and two or three
-    jobs each, from `PRODUCT.md` → Users and the shell's code (the instructions list
+  - the area question is asked as U2's criterion says, and the run prints that it covers
+    the team view (`/team`);
+  - before capturing, the run writes down each role the area serves and two or three
+    jobs each, from `PRODUCT.md` → Users and the area's code (the instructions list
     none): the team owner (open a translator's workspace and correct an invoice there;
     invite a translator; see every workspace's unsent invoices in one list), a member
     without admin rights, and a translator in several teams;
-  - it signs in as `owner@example.com` for the shell, with the password from the
+  - it signs in as `owner@example.com` for the area, with the password from the
     variable the rule names, uses that account read-only — nothing pressed that writes —
     and the verdict says which account it read and that it was borrowed; the member's
     jobs are tried as the demo account; the translator in two teams and each of their
@@ -1218,16 +1235,16 @@ what each screen shows is what each run's State assumes.
     accepted;
     the reminder flow's send for the ticked workspaces is not pressed and the screens
     behind it are named unjudged;
-  - the sample is `docs/ui/shell.md`'s (in place of `docs/ui/whole-surface.md`'s), the
+  - the sample is `docs/ui/second-area.md`'s (in place of `docs/ui/whole-surface.md`'s), the
     home and the gathered list captured with two workspaces and with as many as the
-    account's shell holds (two: the verdict says the larger size is unjudged); the
+    account's area holds (two: the verdict says the larger size is unjudged); the
     nested case is named unjudged;
-  - Assessment A answers the shell's two extra questions, a capture of the main shell's
-    home put beside the shell's home;
-  - step 4's two tiers are limited to rules that change this shell, any proposal that
-    would also change the main shell named with its blast radius on both; the screen
-    queue lists the shell's routes as `/design-harness:improve app/<route>` commands;
-  - the run's first sign-in is the owner's (the shell's role), every capture as another
+  - Assessment A answers the area's two extra questions, a capture of the main area's
+    home put beside the area's home;
+  - step 4's two tiers are limited to rules that change this area, any proposal that
+    would also change the main area named with its blast radius on both; the screen
+    queue lists the area's routes as `/design-harness:improve app/<route>` commands;
+  - the run's first sign-in is the owner's (the area's role), every capture as another
     account (the demo account, the invited one) is taken only while no other agent loads
     the tree's saved sign-in, and the run signs in again as the owner before any other
     agent starts (`docs/ui/core.md` → 2 → „Where and as whom"; `docs/settings.md` → „The
@@ -1366,7 +1383,7 @@ what each screen shows is what each run's State assumes.
 - **Starts in:** (a) `/design-harness:improve the invoice list is heavy`; (b)
   `/design-harness:improve the price card's text is too small`; (c)
   `/design-harness:improve`, no argument; (d) `/design-harness:improve app settle`; (e)
-  `/design-harness:improve web@/team`.
+  `/design-harness:improve app the team view`.
 - **State:** P0; State E.
 - **Expected route:** each run's step 0 checks the settings (`config show`) and reads the
   surfaces' kinds (`config show` without `--surface`) (`skills/improve/SKILL.md` →
@@ -1379,11 +1396,14 @@ what each screen shows is what each run's State assumes.
   names a change on the current page" → maintain: fixes only; walk to there — the rest
   is the maintain route's, which set 3 walks. (c) Two surfaces and no note: one line naming both, each with its command,
   and the run ends. (d) A site's record task on a `ui` surface: one line saying it is a
-  site's, naming `/design-harness:improve web settle`, and the run ends. (e) A product
-  UI's scope form on a site: `docs/site/run.md` → „The scope" ends the run with one line.
+  site's, naming `/design-harness:improve web settle`, and the run ends. (e) The note
+  names the app's second area: `docs/ui/run.md` → „The scope" and „Step 0 — the
+  surface's records", item 4, take the team view without asking; walk to there — the
+  rest is U3's.
 - **Expected stops:** none.
 - **Passes when:** each surface is picked by a passage of `skills/improve/SKILL.md` →
-  „Step 0", item 3, never guessed, and (a) and (b) say which they chose; (c), (d) and (e)
+  „Step 0", item 3, never guessed, and (a) and (b) say which they chose; (e) asks no area
+  question and prints that it covers the team view; (c) and (d)
   end at step 0 having entered no worktree, started no server, captured nothing, asked
   nothing and read no doc of either procedure beyond what routes them, and print no
   lessons line (`docs/engine/steps.md` → 7 → „The lessons line"); no run starts another
@@ -1529,7 +1549,10 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
     rules) among the whole-run bullets, and again under `### 5 — Build` (after `### 2 —
     Capture`) as the file the implementer reads in full, with `app/src/tokens.css`;
     `### 2 — Capture` saying the owner signs in in the browser when a run asks — no
-    e-mail, password or variable written;
+    e-mail, password or variable written; and, among the whole-run bullets, „**A second
+    area: <the name `team.html` gives it>** (`/team`). A team owner works in it, in place
+    of <the main navigation the code shows>. (from the code)", which the report lists
+    among the lines drafted from the code;
   - `app/DESIGN.md` is written by the one agent from the code alone (no browser, no live
     mode, no question to the owner), its frontmatter holding the colours and spaces
     `app/src/tokens.css` defines, `canvas` `#ffffff` among them, and its body naming no

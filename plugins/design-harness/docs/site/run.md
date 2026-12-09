@@ -46,8 +46,6 @@ What follows the surface's name in the arguments (`skills/improve/SKILL.md` →
   site's navigation, and say which you chose; a note that judges the look („dull",
   „loud", „busy") or names no part of any page runs on the homepage
   (`defaults.indexPage`), where a round's directions are drawn, and the run says so.
-- **`@<start route>`** is a product UI's form: on a site, the run says so in one line
-  and ends.
 
 Under `--verify` the scope is the spec's (`skills/improve/SKILL.md` → „Arguments"), the
 scope compared being `<surface>[/<page>]` alone; the note and the rest are the spec's.
