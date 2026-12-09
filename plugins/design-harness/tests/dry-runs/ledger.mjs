@@ -4,6 +4,7 @@
  *
  *   node tests/dry-runs/ledger.mjs status [--json]
  *   node tests/dry-runs/ledger.mjs pass <set> <stamp>
+ *   node tests/dry-runs/ledger.mjs reconcile
  *
  * `status` prints, for each set, `passed` where every file it reads
  * (`tests/dry-runs/sets.mjs`) is as it was when the set last passed, or `walk` with the
@@ -16,6 +17,11 @@
  * stamp `status` gave when the walker started: where the set's reading changed since —
  * a fix made while it walked — it refuses (exit 1) and the set is walked again.
  *
+ * `reconcile` settles a conflict on the ledger, where a rebase or merge stopped on it
+ * once every other conflict is resolved: for each set it keeps the side whose stamp is
+ * the set's reading now, so a set either side walked on this very text stays passed and
+ * every other set is named by `status` to walk. It writes the ledger; the caller stages it.
+ *
  * The ledger is `tests/dry-runs/passed.json`, committed with the change it checked.
  */
 import { createHash } from 'node:crypto';
@@ -27,7 +33,8 @@ import { fileURLToPath } from 'node:url';
 import { SCENARIOS, SETS } from './sets.mjs';
 
 export const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const LEDGER = join(PLUGIN_ROOT, 'tests', 'dry-runs', 'passed.json');
+const LEDGER_FILE = 'tests/dry-runs/passed.json';
+const LEDGER = join(PLUGIN_ROOT, LEDGER_FILE);
 const SKIPPED = new Set(['.DS_Store', 'node_modules']);
 
 const hash = (data) => createHash('sha256').update(data).digest('hex');
@@ -89,8 +96,39 @@ export function pass(root, ledger, set, stamp, today, sets = SETS) {
   return { ...ledger, [set]: { walked: today, stamp, files: now.files } };
 }
 
+/**
+ * The ledger after two branches' ledgers meet (a rebase or merge stopped on
+ * `passed.json`): for each set, the entry whose stamp is the set's reading now; where
+ * neither is, the latest walked, which `status` then names to walk, with the files
+ * changed since it.
+ */
+export function reconcile(root, versions, sets = SETS) {
+  const merged = {};
+  for (const set of Object.keys(sets)) {
+    const entries = versions.map((v) => v[set]).filter(Boolean);
+    if (!entries.length) continue;
+    const { stamp } = reading(root, set, sets);
+    const latest = [...entries].sort((a, b) => (a.walked < b.walked ? 1 : a.walked > b.walked ? -1 : 0))[0];
+    merged[set] = entries.find((e) => e.stamp === stamp) ?? latest;
+  }
+  return merged;
+}
+
 const git = (root, args) =>
   execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+
+/** The two sides of a conflict on the ledger, from the index (stages 2 and 3); none where it is not in conflict. */
+export function conflictSides(root, file = LEDGER_FILE) {
+  const sides = [];
+  for (const stage of ['2', '3']) {
+    try {
+      sides.push(JSON.parse(git(root, ['show', `:${stage}:./${file}`])));
+    } catch {
+      // no such stage: the file is not in conflict on this side
+    }
+  }
+  return sides;
+}
 
 /**
  * The files of a set's reading whose working copy differs from the staged one, as the
@@ -113,8 +151,19 @@ export function unstaged(root, set, files) {
 }
 
 function main(argv) {
-  const ledger = existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, 'utf8')) : {};
   const [command, ...rest] = argv;
+  if (command === 'reconcile' && rest.length === 0) {
+    const sides = conflictSides(PLUGIN_ROOT);
+    if (sides.length < 2) {
+      console.log(`${LEDGER_FILE} is not in conflict: nothing to reconcile`);
+      return 0;
+    }
+    const merged = reconcile(PLUGIN_ROOT, sides);
+    writeFileSync(LEDGER, `${JSON.stringify(merged, null, 2)}\n`);
+    console.log(`${LEDGER_FILE} reconciled: stage it, then run status for the sets to walk`);
+    return 0;
+  }
+  const ledger = existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, 'utf8')) : {};
   if (command === 'status') {
     const sets = status(PLUGIN_ROOT, ledger);
     for (const s of sets) s.unstaged = unstaged(PLUGIN_ROOT, s.set, Object.keys(s.files));
@@ -138,7 +187,7 @@ function main(argv) {
     console.log(`set ${set} passed on stamp ${stamp}: recorded in ${relative(process.cwd(), LEDGER)}`);
     return 0;
   }
-  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp>');
+  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> | reconcile');
   return 2;
 }
 

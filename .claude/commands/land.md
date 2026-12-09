@@ -1,0 +1,151 @@
+---
+description: Bring this worktree's branch onto main — rebase, the tests, the dry runs on the combined text, a fast-forward — and remove the worktree
+argument-hint: "[commit message for uncommitted work]"
+---
+
+# Land this worktree
+
+Sessions that work in parallel each work in a git worktree of their own, so one session's
+edits never reach another's dry-run walkers (`plugins/design-harness/docs/maintaining.md` →
+„Parallel sessions"). In a worktree `/commit` commits without walking; the dry runs are
+walked here, once, on the text that reaches `main`: this branch's change on top of everything
+landed before it. This command never pushes.
+
+**This command is terminal**: it ends with the branch on `main` and the worktree removed.
+Do not run it while follow-up work on this branch is still open.
+
+## Step 0 — Where this is
+
+```
+git rev-parse --git-dir --git-common-dir --abbrev-ref HEAD
+```
+
+Where the first two are the same, this session is in the main tree, not a worktree: stop
+and say so — there is nothing to land; `/commit` commits here. Otherwise note the branch, the
+worktree's root (`git rev-parse --show-toplevel`) and the main tree (the first `worktree`
+line of `git worktree list --porcelain`). The leak check is
+`"$(git rev-parse --git-common-dir)/hooks/pre-push"`, the hook the main tree keeps: resolve
+it once and call it by its absolute path.
+
+A session isolated in a worktree runs git as plain, separate commands: a chain, a heredoc
+or a command substitution around a git command is refused. A commit message is written to a
+file in the scratchpad with the Write tool and given to `git commit -F`.
+
+If `plugins/design-harness/node_modules` is missing, run `npm ci` in
+`plugins/design-harness/`.
+
+## Step 1 — Commit what is uncommitted
+
+If `git status --porcelain` lists anything, run `/commit` (Skill tool) with `$ARGUMENTS` as
+its message, if given. In a worktree it commits without walking the dry runs.
+
+## Step 2 — Rebase onto main
+
+```
+git rebase main
+```
+
+`main` is the local branch every worktree shares, so it holds whatever another session
+landed. A conflict is almost always another session's edit to a file this branch also
+changed: read both sides before choosing, never take one side wholesale, and where the
+right merge is not clear, stop and ask. Resolve every other file first; then, if
+`plugins/design-harness/tests/dry-runs/passed.json` is in conflict:
+
+```
+node plugins/design-harness/tests/dry-runs/ledger.mjs reconcile
+```
+
+It keeps, for each set, the side that passed on the set's text as it is now. Stage what was
+resolved and `git rebase --continue`.
+
+## Step 3 — The tests and the leak check
+
+```
+cd plugins/design-harness && npm test
+```
+
+Every test passes, as in `/commit` step 2: a failure is fixed here, on the combined text,
+before anything lands. Then run the leak check (step 0); a hit is fixed and committed here.
+
+## Step 4 — The dry runs, on the combined text
+
+```
+node plugins/design-harness/tests/dry-runs/ledger.mjs status
+```
+
+It names each set whose reading differs from the text it last passed on, whether this
+branch changed it or the rebase brought it in. Where the branch's diff (`git diff
+main...HEAD`) changes what `docs/settings.md` says a setting, a record's absence or a default
+means, add the sets of 2–4 whose runs have it so. Nothing to walk: go to step 5.
+
+Name the sets, then walk them as `maintaining.md` → „A change passes the dry run before it is
+committed" says: one fresh walker per set, in parallel, each given this worktree's plugin root
+(`<worktree root>/plugins/design-harness`, never the main tree's) and the branch's diff. The
+walker is the `design-harness:dry-run-walker` agent, which is loaded from the installed plugin;
+where the branch changes `plugins/design-harness/agents/dry-run-walker.md`, it is instead a
+`general-purpose` agent given that file's body, from this worktree, as its prompt. Each set
+that reports every run passing is recorded with the stamp `status` gave before its walk:
+
+```
+node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp>
+```
+
+A failure is fixed in the procedure here; then `status` again, and the sets it names are
+walked by fresh walkers until none is left. Skip the walk only when the owner says so.
+
+Then commit what the walk changed, after `/commit`'s steps 2, 3 and 5 (the tests, the leak check, the docs for people):
+
+- **No fix, only the ledger:** stage `passed.json` and amend the branch's last commit
+  (`git commit --amend -F <file in the scratchpad>`), its message given a closing paragraph
+  that names the sets walked and their results.
+- **Fixes:** stage them with `passed.json` as one commit whose message says what the walk
+  found and fixed, and the sets walked with their results.
+- **Skipped on the owner's word:** nothing is recorded; the last commit's message says which
+  sets were not walked.
+
+Run the leak check once more: it reads the new message.
+
+## Step 5 — Onto main
+
+If `main` moved while this ran (`git merge-base --is-ancestor main HEAD` fails), go back to
+step 2: the rebase brings the new landing in, and `status` then names only the sets it
+touched.
+
+`main` is checked out in the main tree, and a session isolated in a worktree may not run git
+there. So leave the worktree first, keeping it: `ExitWorktree` with `keep`, which takes the
+session back to the main tree. Then, in the main tree:
+
+```
+git merge --ff-only <branch>
+```
+
+- **Refused because `main` moved** in the moment between the check and the merge: enter the
+  worktree again (`EnterWorktree` with its path) and go back to step 2.
+- **Refused because the main tree holds uncommitted changes to files this branch changed:**
+  stop and name the files. They are another session's work, and are never stashed, reset or
+  overwritten here; the worktree stays for the owner to land once they are committed.
+
+Uncommitted changes in the main tree to other files stay as they were.
+
+Where the session cannot leave the worktree (it was started inside it, with
+`claude --worktree`, and `ExitWorktree` does nothing), stop here and give the owner the
+lines to run from the main tree: the merge above, then step 6's two commands.
+
+## Step 6 — Remove the worktree
+
+From the main tree:
+
+```
+git worktree remove <worktree root>
+git branch -d <branch>
+```
+
+`git branch -d` refuses a branch that is not on `main`: that is a stop, never a reason for
+`-D`.
+
+## Step 7 — Report
+
+A few lines: the commits landed (hashes and subjects), any conflict and how it was
+resolved, the tests' result, whether the leak check ran, the dry-run sets walked (and which
+were brought in by the rebase) with their results, or skipped, and whether the worktree was
+removed. `main` is not pushed.

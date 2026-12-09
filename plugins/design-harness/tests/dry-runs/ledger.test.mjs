@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { cleanup, git, tempDir } from '../helpers.mjs';
-import { expand, pass, PLUGIN_ROOT, reading, scenariosFor, status, unstaged } from './ledger.mjs';
+import { conflictSides, expand, pass, PLUGIN_ROOT, reading, reconcile, scenariosFor, status, unstaged } from './ledger.mjs';
 import { SCENARIOS, SETS } from './sets.mjs';
 
 afterAll(cleanup);
@@ -107,6 +107,67 @@ describe('a set’s reading', () => {
     writeFileSync(join(root, 'docs/a.md'), 'a, fixed while the walk ran');
     expect(() => pass(root, {}, '1', stamp, '2026-12-09', sets)).toThrow(/walk it again/);
     expect(() => pass(root, {}, '9', stamp, '2026-12-09', sets)).toThrow(/no set 9/);
+  });
+});
+
+describe('two branches’ ledgers reconciled', () => {
+  const sets = {
+    1: { name: 'one', reads: ['docs/a.md'] },
+    2: { name: 'two', reads: ['docs/b.md'] },
+    3: { name: 'three', reads: ['docs/c.md'] },
+  };
+  const LEDGER_FILE = 'tests/dry-runs/passed.json';
+  const passAll = (root, ledger, today) => {
+    for (const s of status(root, ledger, sets)) if (s.state === 'walk') ledger = pass(root, ledger, s.set, s.stamp, today, sets);
+    return ledger;
+  };
+
+  test('each set keeps the side that passed on its text now; a set neither did is walked', () => {
+    const root = project({ 'docs/a.md': 'a', 'docs/b.md': 'b', 'docs/c.md': 'c' });
+    const base = passAll(root, {}, '2026-12-01');
+
+    // One branch changed a.md and c.md and walked sets 1 and 3 …
+    writeFileSync(join(root, 'docs/a.md'), 'a, ours');
+    writeFileSync(join(root, 'docs/c.md'), 'c, ours');
+    const ours = passAll(root, base, '2026-12-02');
+    // … the other changed b.md and c.md and walked sets 2 and 3.
+    writeFileSync(join(root, 'docs/a.md'), 'a');
+    writeFileSync(join(root, 'docs/b.md'), 'b, theirs');
+    writeFileSync(join(root, 'docs/c.md'), 'c, theirs');
+    const theirs = passAll(root, base, '2026-12-03');
+
+    // Rebased, the tree holds both changes; c.md merged into a text neither walked.
+    writeFileSync(join(root, 'docs/a.md'), 'a, ours');
+    writeFileSync(join(root, 'docs/c.md'), 'c, ours and theirs');
+    const merged = reconcile(root, [ours, theirs], sets);
+    expect(merged[1]).toEqual(ours[1]);
+    expect(merged[2]).toEqual(theirs[2]);
+    expect(merged[3]).toEqual(theirs[3]); // the latest walked, so `status` names what changed since
+    expect(status(root, merged, sets).map((s) => s.state)).toEqual(['passed', 'passed', 'walk']);
+  });
+
+  test('a set on one side only is kept', () => {
+    const root = project({ 'docs/a.md': 'a', 'docs/b.md': 'b', 'docs/c.md': 'c' });
+    const ours = pass(root, {}, '1', reading(root, '1', sets).stamp, '2026-12-01', sets);
+    expect(reconcile(root, [ours, {}], sets)).toEqual(ours);
+  });
+
+  test('the two sides are read from a conflict in the index; without one, none', () => {
+    const root = project({ 'docs/a.md': 'a', [LEDGER_FILE]: '{}\n' });
+    git(['init', '-q', '-b', 'main'], root);
+    git(['add', '-A'], root);
+    git(['commit', '-q', '-m', 'start'], root);
+    expect(conflictSides(root, LEDGER_FILE)).toEqual([]);
+
+    git(['checkout', '-q', '-b', 'side'], root);
+    writeFileSync(join(root, LEDGER_FILE), '{ "1": { "stamp": "theirs" } }\n');
+    git(['commit', '-q', '-am', 'side walked'], root);
+    git(['checkout', '-q', 'main'], root);
+    writeFileSync(join(root, LEDGER_FILE), '{ "1": { "stamp": "ours" } }\n');
+    git(['commit', '-q', '-am', 'main walked'], root);
+    expect(() => git(['merge', '-q', 'side'], root)).toThrow();
+
+    expect(conflictSides(root, LEDGER_FILE)).toEqual([{ 1: { stamp: 'ours' } }, { 1: { stamp: 'theirs' } }]);
   });
 });
 

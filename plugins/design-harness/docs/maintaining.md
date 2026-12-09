@@ -60,7 +60,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   A change that only deletes a superseded passage, repairs a reference or moves text
   needs no sheet.
 - **A change passes the dry run before it is committed.** The dry runs are walked once,
-  at commit (`.claude/commands/commit.md` → step 4) — never after each edit. An edit to
+  at commit (`.claude/commands/commit.md` → step 4), or in a worktree at landing
+  („Parallel sessions" below) — never after each edit. An edit to
   the procedure is reported done without them, its report naming the sets the commit
   will walk. The dry runs of `tests/dry-runs/scenarios.md` are walked in its five sets,
   one fresh `design-harness:dry-run-walker` agent per set, in parallel (a general-purpose
@@ -101,6 +102,20 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   (1–4 for a `site` surface, 5 for a `ui` surface) against its own settings and
   records: the walker is given the project root in place of the fixture's, and reads
   each scenario's pages and screens as that project's of the same kind.
+- **Parallel sessions.** Sessions that change the plugin at the same time each work in a
+  git worktree of their own, and the main tree only receives what lands. A session started
+  in the main tree enters one with `EnterWorktree` (asked to work in a worktree):
+  `.claude/settings.json` sets `worktree.baseRef` to `head`, so it branches from the local
+  `main`, not from `origin`, and `/land` can leave it again to fast-forward `main`. In
+  the shared tree one session's edits are read by another's walkers, and every edit sends
+  that walk back to the start. In a worktree `/commit` commits without walking, and `.claude/commands/land.md` lands the
+  branch: it rebases onto `main`, runs the tests, walks the sets `ledger.mjs status` names
+  on the combined text (this branch's change and every landing before it), records them,
+  fast-forwards `main` and removes the worktree. A change that touches no set's reading
+  walks nothing; two changes to a file every set reads walk every set once each, as they
+  would one after the other. Where two branches' ledgers meet in a conflict,
+  `ledger.mjs reconcile` keeps for each set the side that passed on its text now, and
+  `status` names the rest.
 - **A change replaces text; it does not pile up beside it.** A rule that a new one
   supersedes is deleted in the same edit.
 - **The owner's guide follows the procedure.** `docs/how-it-works.md` describes the

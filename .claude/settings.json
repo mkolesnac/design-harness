@@ -1,5 +1,10 @@
 {
   "permissions": {
-    "deny": ["mcp__claude-in-chrome"]
+    "deny": [
+      "mcp__claude-in-chrome"
+    ]
+  },
+  "worktree": {
+    "baseRef": "head"
   }
 }

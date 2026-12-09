@@ -151,3 +151,6 @@ than six boxes, a marking colour too pale or too dark or without a text colour. 
 Changing a step, a stop or a fallback of the procedure (`docs/engine/`, `docs/site/`,
 `docs/ui/`, the skills), running the dry runs, and updating a vendored skill follow
 `plugins/design-harness/docs/maintaining.md`.
+
+Sessions that change the plugin at the same time each work in a worktree of their own and
+bring it onto `main` with `/land` (`maintaining.md` → „Parallel sessions").

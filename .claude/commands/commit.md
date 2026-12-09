@@ -7,8 +7,16 @@ argument-hint: "[commit message]"
 
 Commit the work of this session on the branch that is checked out, after the checks
 `CLAUDE.md` and `plugins/design-harness/docs/maintaining.md` ask of every commit. This
-command never pushes: `.git/hooks/pre-push` guards the push. `$ARGUMENTS`, if present, is
+command never pushes: the pre-push hook guards the push. `$ARGUMENTS`, if present, is
 the commit message.
+
+In a git worktree (`git rev-parse --git-dir` differs from `git rev-parse --git-common-dir`)
+this commits on the worktree's branch, and the dry runs of step 4 wait for `/land`, which
+walks them once on the text that reaches `main`. The leak check is the main tree's hook,
+`"$(git rev-parse --git-common-dir)/hooks/pre-push"`, in the main tree and in a worktree
+alike; below it is called `<hook>`. In a worktree, resolve it once and call it by its
+absolute path, and run git as plain, separate commands: an isolated session refuses a chain,
+a heredoc or a command substitution around a git command.
 
 ## Step 1 — What is being committed
 
@@ -39,7 +47,7 @@ committing past it. Never commit past a red test because it "looks unrelated".
 The repository is public. With the files staged, run the maintainer's leak check:
 
 ```
-.git/hooks/pre-push
+"$(git rev-parse --git-common-dir)/hooks/pre-push"
 ```
 
 It runs `tests/no-project-content.test.mjs` with the word list it names, over every tracked
@@ -54,7 +62,12 @@ product (`tests/fixtures/profile/`, Wordbill). Rewrite any in the fixture's term
 
 ## Step 4 — A procedure change has walked its dry runs
 
-This is where the dry runs are walked: never after each edit, only here
+**In a worktree, nothing is walked here.** Run `ledger.mjs status` (below) and name, in the
+report, the sets `/land` will walk; the commit's message says the dry runs are walked at
+landing, and `passed.json` is not changed. Then go on to the paragraph on tools at the end of
+this step.
+
+In the main tree, this is where the dry runs are walked: never after each edit, only here
 (`plugins/design-harness/docs/maintaining.md` → „A change passes the dry run before it is
 committed"). With the files staged, run
 
@@ -130,12 +143,12 @@ The message, unless `$ARGUMENTS` gives one, follows this repository's history
 Pass the message through a file (`git commit -F <file in the scratchpad>`) so its quotes
 and line breaks survive.
 
-Then run `.git/hooks/pre-push` again: it now reads the new message. A hit is fixed with
+Then run `<hook>` again: it now reads the new message. A hit is fixed with
 `git commit --amend` — the commit is not pushed yet.
 
 ## Step 7 — Report
 
 A few lines: the commit (hash and subject), what was left out as another session's, the
 tests' result (and any flaky test, by name), whether the leak check ran, the dry-run
-sets walked or skipped, and step 5's outcome: whether the guide needed a change, the
+sets walked or skipped (in a worktree: the sets `/land` will walk), and step 5's outcome: whether the guide needed a change, the
 diagrams rendered, and the fresh reader's findings.
