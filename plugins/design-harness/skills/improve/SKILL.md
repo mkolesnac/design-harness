@@ -73,18 +73,19 @@ From the project root:
 2. **The surfaces**, from item 1's `design-harness config show` output, run without
    `--surface` — each surface's `kind` (`surfaces.<s>.kind`: `site`, a marketing site; `ui`, any other surface),
    `root` and `pagesDir`.
-3. **The surface.** The one the first word names; else the settings' only surface;
+3. **The surface.** Under `--verify`, the spec's head names it (below); otherwise the
+   one the first word names; else the settings' only surface;
    else the one the note names („the pricing page", „the invoice list") or on which the
    note's problem is found — among the site's pages and the product UI's routes (each surface's
    `surfaces.<s>.pagesDir` and its navigation) — the run saying in one line which it
    chose. A note that names a page or a screen is that surface's, whatever it judges; a
    note that names none and judges the site's look („dull", „loud", „busy", „the
    variants"), or asks for one of the site's record tasks (item 4), is the site's where
-   the project has one. Under `--verify` the spec's head
-   names the surface: the spec file is read first, its surface and scope taken; a file
-   whose head names no surface and scope is no spec a design run wrote, and a scope the
-   arguments give that differs from the spec's is not its scope — either ends the run
-   with one line saying so. Where no note picks one surface — no note, or one that fits several or
+   the project has one. Under `--verify` the spec file is read first, its surface and
+   scope taken from its head; a file whose head names no surface and scope is no spec a
+   design run wrote, and a scope the arguments give that differs from the spec's is not
+   its scope — either ends the run with one line naming what the head lacks or how the
+   scopes differ. Where no note picks one surface — no note, or one that fits several or
    none — the run names the surfaces in one line, each with the command that runs on it
    (`/design-harness:improve <s>`), and ends.
 4. **The route**, by the surface's kind and the note:

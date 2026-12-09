@@ -27,6 +27,11 @@ call that one a pictures-only run.
   modes" → „A page's own mode"). Its page-level finding and any finding against the
   argument go into the report as a proposal for a new composition, with the evidence,
   and are not drawn.
+- **A page of either line whose note names a part of it.** The run builds what the note
+  asks, the sections Assessment A marks to recompose that the owner builds at the first
+  screens (3 → Assessment A), and Assessment A's page-local fixes and the copy path's
+  changed lines elsewhere on the page (a pictures-only run's lines aside, 3 → „What the
+  owner's words change"); the rest of the page keeps its composition.
 
 ## Where a site run stops
 
@@ -43,6 +48,15 @@ call that one a pictures-only run.
   page" answers only the screens the note named. C draws at
   most three such screens, the first in A's order (the run says which); the rest go to
   the report's queue as a run that draws their first screen.
+- **The run's other stops**, among those it reaches — a fix a binding rule blocks, right
+  after the synthesis; the first screens above; the redrawn pictures, after them; a new
+  set of photographs, at step 5; after the build; the learnings — are asked where
+  `docs/site/core.md` → „Where a site run stops" lists them. A run on this route asks no
+  arguments, no language sheet, no compositions and no settle question
+  (`docs/site/run.md` → „The end of a run") — save a whole-site run whose structure pick
+  changes what the homepage carries, which from the structure stop asks the homepage's
+  stops as `docs/site/page.md` → „Where a site run stops" gives them; the site's
+  structure itself is `docs/site/whole-site.md`'s.
 
 ## 2b — The site inventory
 

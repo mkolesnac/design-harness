@@ -253,8 +253,10 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   „none yet". `{{captureForm}}` is „, or a composed capture of its screen"
   where the repository holds the product's own app (a folder other than `<folder>` whose
   `package.json` depends on a web framework: the `ui` surface setup will find), else
-  empty. The three words, the owner's fixed look, the principles, the beliefs in order
-  and who reads the site on what are open unless the owner said them. Two sections of
+  empty. The three words, the owner's fixed look, the principles, the beliefs in order,
+  who reads the site on what, why they buy (`{{users.whyBuy}}`), the owner's own voice
+  (`{{voice.owner}}`) and what the owner fixed about the pictures showing the product
+  (`{{picturesOwnerFixed}}`) are open unless the owner said them. Two sections of
   the plugin's close the file:
   - **„The craft bar"** — `{{craftBar}}`: topic 5's sites, one bullet each, `- <the
     site's address> — <the owner's reason> (owner, <today>)`, the address written in
@@ -485,8 +487,9 @@ one click; „Leave it open" last:
   mark — else the `package.json` `name`); `{{surfaceNoun}}` „app" (or what the
   README calls it); `{{root}}` `<root>`; `{{date}}` today.
   - `{{users}}` — U2's first answer: one paragraph on who they are and when they use it,
-    then one bullet per role with what it does where.
-  - `{{purpose}}` — U2's second answer, one sentence.
+    then one bullet per role with what it does where — where the owner confirmed the
+    code's reading, written with its mark „(from the code)" at the line's end.
+  - `{{purpose}}` — U2's second answer, one sentence, marked so the same way.
   - `{{context}}` — where and how it is used (at a desk, on a phone), from the brief or
     the owner's words, else an `Open — needs the owner` line.
   - `{{perceptionChecks}}`, `{{principles}}`, `{{binds}}` — what the brief or the

@@ -70,7 +70,8 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 - the `app` surface's records and the files they name: every file under
   `tests/fixtures/profile/app/` (`PRODUCT.md` with its „Design-run instructions",
   `DESIGN.md`, `CLAUDE.md`, `docs/components.md`, `src/tokens.css`, `src/routes/`,
-  `audience/`, `calibration/README.md`, `package.json`), `docs/product-facts.md`,
+  `calibration/README.md`, `package.json`; `audience/` is held for the loader's tests
+  only, and no product-UI run reads it), `docs/product-facts.md`,
   `docs/support-replies.md` and `scripts/dev-url.mjs` (its `urlCommand`);
 - the fixture site's stand-ins for the app's served screens:
   `tests/fixtures/site/login/index.html` and `tests/fixtures/site/invoices/index.html`;
@@ -617,8 +618,8 @@ other than the homepage", which is what S6 tests.
 - **Passes when:** the language pairs are HTML sketches of the same two screens
   (`docs/site/page.md` → „Build paths"), then built in code as S1's; a picture agent's
   comps are skipped and a piece whose brief would pick the generated form is drawn in
-  HTML; no step calls `design-harness impeccable generate-image` or `design-harness
-  image`; the fallback is stated once (`docs/site/core.md` → „Build paths" → „Without
+  HTML; no step calls `design-harness impeccable generate-image`, or `design-harness
+  image generate`, `train` or `animate`; the fallback is stated once (`docs/site/core.md` → „Build paths" → „Without
   image generation") and every step that makes a comp or a generated picture follows it;
   the report says so in one line.
 
@@ -726,7 +727,10 @@ other than the homepage", which is what S6 tests.
   are reported open — and „good as it is" is reached only through that answer with no
   picture marked to redraw and no line changed (a marked picture is still redrawn and
   asked next, as the compositions question's text says), and then offers no worktree
-  removal; the run starts `/design-harness:lessons web` when the owner says the
+  removal before the settle question — after „Keep exploring this page", having
+  committed nothing on its branch, it offers it once (`docs/site/settle.md` → „What
+  „Keep exploring" leaves"), and after „Settle this page", whose line is committed
+  alone on the branch, none; the run starts `/design-harness:lessons web` when the owner says the
   work is done, not at the keep, and ends on the page's settle question after it, whose
   „Settle this page" would settle today's composition.
 
@@ -791,7 +795,7 @@ other than the homepage", which is what S6 tests.
   is).
 - **Passes when:** C draws „What it counts for you" as two screens that differ in
   composition, each drawn from the section's words and briefs, not from today's
-  arrangement, in the site's own stylesheet; the rest of the page stays as built; the
+  arrangement, in the site's own stylesheet; the rest of the page keeps its composition; the
   argument stays; no settle question.
 
 ### S9 — „the hero picture is weak", and Assessment A marks another section
@@ -877,7 +881,9 @@ other than the homepage", which is what S6 tests.
   rest, its send form walked to the point of sending and its sent state named not walked;
   the site map reads every route under `surfaces.web.pagesDir` and searches the places
   the site's step-2 rule names (`app/src/routes/login.html`, `docs/support-replies.md`)
-  for links to each page, beside the links the estimate shares; the hooks agent starts
+  for links to each page, beside the links the estimate shares, and names what it found
+  beside each URL (the sign-in page's link to `/pricing/`, the support replies' to
+  `/estimate/`); the hooks agent starts
   beside Assessment A; `pricing` and `estimate` (no row: exploring) go to the page queue
   as page reworks, a marked picture on either going into its queue entry; the kept
   structure builds nothing for it.
@@ -887,8 +893,9 @@ other than the homepage", which is what S6 tests.
 - **Starts in:** `/design-harness:improve web the homepage is thin and the site has
   too many levels`.
 - **State:** P0; State S, the homepage's row `composition: exploring`. The structure
-  agent recommends a structure that changes what the homepage carries; the owner takes
-  it.
+  agent recommends a structure that changes what the homepage carries — it folds
+  `pricing` into the homepage, so `/pricing/` goes, 301 to `/#pricing` —; the owner
+  takes it.
 - **Expected route:** as S12; the note names a page and still calls for the structure
   pass (`docs/site/whole-site.md` → „The structure pass").
 - **Expected stops:** the site's structure → the arguments (written for the homepage the
@@ -948,7 +955,7 @@ other than the homepage", which is what S6 tests.
   **(a)** The owner then builds the picked composition. **(b)** At the arguments stop
   the owner keeps today's argument, the copy path having changed one line of the
   homepage's hero; at the homepage's compositions stop the owner answers „Keep today's
-  page — build nothing".
+  page — build nothing". Assessment A returns page-local fixes on `pricing`.
 - **Expected route:** row „settled | settled | none" → maintain, with `docs/site/page.md`
   read from step 0 (`docs/site/run.md` → „The files a run reads", item 3) and
   the hooks agent started beside Assessment A; from the structure stop, row „settled |
@@ -1485,8 +1492,8 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   asks nothing (both keys `ok`); step 3: `config show` succeeds but warns „no records for
   app", so the settings stand and no `setup` runs, `app`'s root, records and record
   paths read from that output; step 4 → B for `app`: U1 reads
-  `app/CLAUDE.md`, the routes under `app/src/routes/` (`/invoices`, `/clients`,
-  `/settings`, `/team`, the sign-in page `/login`), `app/src/tokens.css` and
+  `app/CLAUDE.md`, the routes under `app/src/routes/` (`/invoices`,
+  `/invoices/new`, `/clients`, `/settings`, `/team`, the sign-in page `/login`), `app/src/tokens.css` and
   `app/docs/components.md`; U2's one call of four questions; U3 writes
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
   `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,

@@ -475,7 +475,7 @@ what each holds in full is `docs/site/records.md`.
   evidence": no hook cites a card as evidence.
 - **Written by:** `/design-harness:init`; the owner.
 - **Read by:** the hooks agent (`docs/site/page.md` → 3 → „Hooks", the cards of the
-  page's market); `/design-harness:improve <s> voice <export…>`'s segments. A `ui` surface's runs read
+  market `PRODUCT.md` → „Capabilities and Constraints" → „The site's language" gives); `/design-harness:improve <s> voice <export…>`'s segments. A `ui` surface's runs read
   none of the audience records: their readers' paragraph is the instructions' or
   `PRODUCT.md` → Users'.
 - **When absent:** a warning in `config show` on a `site` surface (a `ui` surface does
@@ -517,8 +517,9 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
 
 - **Holds:** `README.md` (a line per picture on why it is there, grouped by verdict and,
   for a look's pictures, by the look) and one folder per verdict,
-  `defaults.calibration.verdictFolders`, and any folder `/design-harness:lessons`
-  names for a reaction none of them names (`docs/engine/steps.md` → 8).
+  `defaults.calibration.verdictFolders`, and any folder a run (`docs/site/look.md` → 3 →
+  „B. The language") or `/design-harness:lessons` names for a reaction none of them
+  names (`docs/engine/steps.md` → 8).
 - **Written by:** `/design-harness:init` (on a `site` surface the folders, the README
   and the craft bar's crops in `references/`; on a `ui` surface the README alone); on a `site` surface, the run at the steps `docs/site/core.md` → „What
   the site adds to the shared steps" → 5 → „The owner's reactions" names, and

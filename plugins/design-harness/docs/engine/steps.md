@@ -601,7 +601,7 @@ The rules:
 Steps 2b–2d are the **inventory agent's** (background, `general-purpose` or
 `Explore`), started together with the first capture batch. Its prompt carries the
 procedure's step 2b, steps 2c and 2d below (as far as the procedure keeps them)
-verbatim and the surface; it reads code and the served pages' words (`design-harness
+verbatim, the surface's rules under `### 2 — Capture`, and the surface; it reads code and the served pages' words (`design-harness
 page-text`) only, captures nothing, and returns the
 written inventories plus the lists the orchestrator needs: every state they add to
 the capture (overlapping neighbours, overlays and tabs, siblings). The orchestrator
@@ -736,7 +736,8 @@ call.** Where, inside the note's scope (the surface or section the note names; t
 whole surface when the note is broad), the fix the diagnosis recommends needs
 something a binding rule rules out — a standing rule of the surface's `PRODUCT.md`,
 the fixed core of its `IDENTITY.md` (`surfaces.<s>.records.identity`, where the
-surface keeps one) once its look is settled, a dated owner decision, or a rule
+surface keeps one) once its look is settled (as the procedure's step 0 reads the look),
+a dated owner decision, or a rule
 `DESIGN.md` or the surface's design-system skill states as a rule rather than as a
 description of today's build — the run asks the owner right after the synthesis,
 before anything is drawn for it (a picture, a direction, a first screen), after a
@@ -1077,8 +1078,10 @@ miss it shows being a miss of the current round, within the two. A form's error 
 are reached with `app-shots` steps that leave a required field empty and press its send
 control only where the form's code shows it checks its fields before it sends (a
 `required` field, a script that stops before the request), so no step sends; where the
-code does not show it, the state is named not walked, with why. The request is also a
-step-8 candidate (8 → „Where each learning goes").
+code does not show it, the state is named not walked, with why. Where the run has
+already reported, it answers the request with a short report of its own — the state
+checked, pass or miss with its picture, any fix committed — ending as step 7's report
+ends. The request is also a step-8 candidate (8 → „Where each learning goes").
 
 For a structural build each phase's implementer ran the surface's checks; still run
 1–4 on the surfaces the build touched.
@@ -1109,7 +1112,8 @@ for steps 2–5, and the build is someone else's:
 - **Exactly one link first, labelled as the result** — the preview: the dev server's
   URL (step 1: the resolved `surfaces.<s>.url` of this tree) serving the state that
   would go live („The redesigned page: …"). Any other URL below it, each with one line
-  on when to open it.
+  on when to open it. A run that built nothing has no preview: its report starts with
+  the before score, where it took one.
 - **The score before → after** on one line („24/40 Acceptable → 33/40 Good"), the
   after taken from the last Assessment A run, then each heuristic whose score moved,
   with both scores. When the two runs scored different heuristic sets (a heuristic
@@ -1121,8 +1125,10 @@ for steps 2–5, and the build is someone else's:
   siblings that now look different and are left for later, the "not judged" list, and
   any decision collected during the build.
 - What the procedure adds to the report, and every staleness the run noticed in a
-  record it only reads (the product facts, the voice digest), with the command the
-  owner starts to refresh it.
+  record it only reads (the product facts, the voice digest), with what makes it
+  behind (the facts' commits or the stamp's age; the digest's export day) and the
+  command the owner starts to refresh it — a site's record task, named on the
+  project's site surface whatever the run's surface.
 - Where the run committed the settings file step 0 wrote (1 → „Isolation", item 3),
   what the main tree's copy needs before the merge.
 - **The branch and the preview link.** A run that built has committed its work on its
@@ -1221,7 +1227,8 @@ the session, credited to them and dated.
   owner's reactions stay in the run"). Where the procedure files the owner's reactions
   at steps of its own, those govern and this step proposes no picture: on a marketing
   site, `docs/site/core.md` → „What the site adds to the shared steps" → 5 → „The
-  owner's reactions" (nothing else is filed, at the learnings neither). Where it names
+  owner's reactions" (nothing else is filed as a reaction's picture, at the learnings
+  neither; the items below still apply). Where it names
   none (a product UI), this step proposes them;
 - a criterion a judgement should apply → the surface's `PRODUCT.md`, only in the
   owner's words, credited to them;

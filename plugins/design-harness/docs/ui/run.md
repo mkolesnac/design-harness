@@ -9,7 +9,9 @@ confusing", „the invoice list is heavy", or just a route — and carries it to
 result: diagnose, propose, build (phase by phase where the change is structural), verify
 and report. The owner never invokes an Impeccable sub-command and is asked only at the
 engine's stops: whether to allow a fix a binding rule blocks, which design direction to
-take when the run renders more than one, and the learnings once the work is done, asked
+take when the run renders more than one, a correction after the build that judges the
+look without naming the fix, a miss whose fix would change the picked look, and the
+learnings once the work is done, asked
 by `/design-harness:lessons` (`docs/ui/core.md` → „Where a product-UI run stops").
 Everything else is decided by the run's own recommendation, printed as it goes, and
 changed afterwards if the owner disagrees (`docs/engine/steps.md` → 4 → „What the run

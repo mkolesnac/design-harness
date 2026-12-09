@@ -27,9 +27,18 @@ the incumbent design.
   navigation (in the fixture's app: the invoice list, a client's page, the new-invoice
   flow's first step, the rate modal, the settings). Either way the run prints the sample,
   and which kind each screen stands for, before capturing. Each
-  is captured at the judging viewport in one state: its zero state where that is not
+  is captured at the judging viewport only (this replaces `docs/engine/steps.md` → 2 →
+  „Viewports" for the sample: no phone or wide capture) in one state: its zero state where that is not
   trivial (`docs/ui/core.md` → 2 → „Prefer the zero state"), else its everyday state —
   not both.
+- **The sample with the logo covered.** For Assessment A's first question (3), each
+  sampled route's first screen is captured once more at the judging viewport with the
+  product's mark hidden, in a folder of its own, on the account and in the window its
+  sample capture was taken in (`docs/ui/core.md` → 2 → „Where and as whom"):
+  `design-harness mock-shots <scratchpad>/logo-covered --surface <s> --base <dev server
+  URL> --pages <the sampled routes> --viewports <the judging viewport> --css "<the
+  mark's selector>{visibility:hidden!important}"` (the selector read from the
+  navigation's code). A sampled overlay is not taken again.
 - **Steps 2b–2d are skipped** — no screen's content is being judged. So are the
   screen-level Intent methods: each sampled screen is captured in the one state named here,
   not checked against fortify's state catalogue, and the flow's step is captured as a
@@ -85,8 +94,9 @@ the incumbent design.
 
 - **Verdict, two tiers.** A **surface-wide tier** of token and global-rule proposals,
   each stating the measurements it must redo (a proposed colour states its measured
-  ratios, `design-harness contrast`, never „looks better"), the token source and
-  `DESIGN.md` changing together, and its blast radius; built through step 5
+  ratios, `design-harness contrast`, never „looks better"), the token source (as
+  step 5 will take it, named here only as what that step changes) and `DESIGN.md`
+  changing together, and its blast radius; built through step 5
   (`docs/ui/core.md` → 5 → „A surface-wide change") and verified on the sample. A
   screen run never builds such a change: it reports it as a proposal for this run
   (`docs/ui/core.md` → 4). Then a **screen queue**: the screens that still need their
@@ -102,7 +112,10 @@ the incumbent design.
   run, the note also saying that the screen keeps the surface-wide tier this run built —
   its tokens and the rule `DESIGN.md` now states for them —, which the queued run
   answers as it answers any note (`docs/engine/steps.md` → 0); the rest of `DESIGN.md` stays
-  the incumbent there, not a limit. No screen's body is built in this run. „Fixes only"
+  the incumbent there, not a limit. No screen's body is built in this run. It is built
+  through step 5's Route A (`docs/engine/steps.md` → 5 → „Then route"); where the
+  direction's navigation model removes, merges, renames or moves screens, through Route
+  B, its plan phased tokens first. „Fixes only"
   builds the surface-wide tier in today's frame.
 
 ## 7 — Report

@@ -32,6 +32,10 @@ Built with Astro (the mechanics: `site/CLAUDE.md`). The estimate is a part a vis
 works in rather than reads: its job is to give a translator their month's invoicing time
 in three questions and a result worth sending to themselves, judged as walked.
 
+## Capabilities and Constraints
+
+- **The site's language:** English (`en`), market `us`.
+
 ## Brand Commitments
 
 ### Perception checks

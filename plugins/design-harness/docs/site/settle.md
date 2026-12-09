@@ -136,4 +136,5 @@ Nothing changes beyond what the build already recorded: the line stays as it was
 (`look: exploring`, or the page's `composition: exploring`), the candidate stays
 recorded as `docs/site/look.md` → 3a → „Recorded when the owner has a candidate built"
 says, and its pictures stay in `liked/`. Merging the run's branch alone settles
-nothing.
+nothing. Where the run built and committed nothing on its branch, it then offers in one
+line to remove its worktree (`ExitWorktree`).

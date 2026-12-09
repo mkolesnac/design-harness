@@ -17,9 +17,7 @@ An Astro site. Pages live in `src/pages/`, each built on the shared layout
 ## Pictures and their records
 
 - **`site/public/`** is the served public folder, served verbatim — a `README` included.
-  Pictures the pages show live under `site/public/images/<kind>/` (none yet: today's
-  only picture of the app, the hero's invoice, is a designed piece drawn in SVG in the
-  page).
+  Pictures the pages show live under `site/public/images/<kind>/`.
 - **A picture's record** — its source render, its prompt, its licence, its lettering's
   check, a capture's shot and cut — goes in a sources record, `SOURCES.md`, in
   `site/sources/<kind>/` (`generated/` for the generated pictures and photographs,

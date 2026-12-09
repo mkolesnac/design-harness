@@ -193,7 +193,9 @@ What each route adds to this section is in its route doc, under the same heading
   (`docs/site/core.md` → 3 → „Assessment A"), no further first screens are drawn for
   them, and its page-local fixes are reported open (`docs/site/core.md` → „Where a site
   run stops" → „The first screens"); and the other sampled pages are improved within
-  today's compositions after all, none going to the page queue for the pick. On the look
+  today's compositions after all, none going to the page queue for the pick, their
+  marked pictures getting their picture agents then, page by page after the homepage's
+  (`docs/site/whole-site.md` → 2b, item 6), asked at the redrawn-pictures stop with it. On the look
   route the same holds for „Keep today's page" at its first-screens stop, and for
   today's language and today's argument both kept at the language sheet: nothing of the
   pick is built, and the run ends as `docs/site/look.md` → „Where a site run stops"
@@ -205,9 +207,11 @@ What each route adds to this section is in its route doc, under the same heading
 
 A note that holds those words on a settled look sets the look back to exploring: the
 run reads the look as `exploring` from step 0 on, takes the look route, and writes the
-line back to `look: exploring`, with the owner's words under it, in the run's tree at
-step 5 together with the build (a run that ends building nothing commits that line alone
-on the run's branch before it ends). The page lines stay as they are and are not read
+line back to `look: exploring`, with the owner's words under it in place of the settled
+line and its words, in the run's tree at step 5 together with the build — the spec names
+the line among the records the build's commit takes, and the implementer writes it; a
+run that ends building nothing has one background agent write that line and commit it
+alone on the run's branch before it ends. The page lines stay as they are and are not read
 while the look is exploring. Today's settled look is then the current candidate the
 directions stand beside, and „Keep today's language" keeps it: kept with today's
 argument, no section is drawn, and the line is committed with the changed lines and
@@ -248,8 +252,10 @@ table sends there says so in one line and ends. What the site adds:
 ## The routing table
 
 Read at step 0. A whole-site run is routed by the homepage's line, „the site as a whole"
-standing for „the page as a whole" and „a part of the site" for „a part of the page". The
-last column names the dry runs (`docs/maintaining.md` → „Changing the procedure") that
+standing for „the page as a whole" and „a part of the site" for „a part of the page". A
+note on a whole-site run that judges a page as a whole — the homepage or another — is a
+note about the site as a whole; „a part of the site" is a picture, a section, a line or a
+kind of picture, never a page. The last column names the dry runs (`docs/maintaining.md` → „Changing the procedure") that
 walk each row. A note that asks for a new composition in so many words takes that row:
 it is never „about the page as a whole".
 

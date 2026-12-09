@@ -26,14 +26,18 @@ are made up:
 
 - **Its server.** When the run first needs a capture — before it starts the first agent
   that captures `<u>` (a picture agent writing its briefs, the directions agent writing
-  a language pair's briefs or a page rework's cards, or the agent drawing a first screen), whose prompt then carries `surfaces.<u>.url` — the orchestrator resolves `<u>` as
+  a language pair's briefs or a page rework's cards, or the agent drawing a first screen
+  where the argument gives a proof a picture of the app as its carrier, `docs/site/core.md`
+  → 3 → „Argument and copy"), whose prompt then carries `surfaces.<u>.url` — the orchestrator resolves `<u>` as
   `docs/engine/steps.md` → 0 → „Resolve the settings once" says of another surface —
   `design-harness config show --surface <u> --port auto` in the run's tree, once the
   site's server answers, so its port is another — and finds or starts `<u>`'s server as
   `docs/engine/steps.md` → 1 → „The surface's dev server" says, its dependencies
   installed first as that passage says of another surface: as `<u>`'s `### 2 — Capture`
   says, where it says, else with the package manager `surfaces.<u>.start` runs, in the
-  folder of its lockfile. That output is `<u>`'s for the rest of the run
+  folder of its lockfile. A site rule that has the run read the app's screen at a step
+  starts no server: the screen is read from the code the rule names, unless the rule
+  asks for a capture. That output is `<u>`'s for the rest of the run
   (`surfaces.<u>.url` below). Where `<u>`'s server still does not answer after step 1's
   wait, the run stops the command it started and goes on without captures: every brief
   says „no capture taken" (below, „The brief's screen") and the report says why. The

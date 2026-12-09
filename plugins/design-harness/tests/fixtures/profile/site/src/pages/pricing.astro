@@ -1,4 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
+import { plans } from '../data/plans';
 ---
-<Base title="Pricing"><h1>Pricing</h1></Base>
+<Base title="Pricing"><h1>Pricing</h1><div class="plans">{plans.map((p) => <article class="plan"><h3>{p.name}</h3><p class="plan__price">{p.price}</p><p>{p.includes}</p></article>)}</div></Base>

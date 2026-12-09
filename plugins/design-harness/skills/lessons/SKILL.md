@@ -51,8 +51,8 @@ session is in one:
    „Writing the settings" (only what setup is unsure of is asked; under `auto`,
    nothing). A settings file setup writes here is named in the report and committed with
    the lessons (Step 4); under `auto` it is the one file the skill may leave, uncommitted.
-2. **The surfaces:** `design-harness config show`, without `--surface` — each surface's
-   `kind`, `root` and records. Once Step 2 has found the surfaces the lessons are on,
+2. **The surfaces**, from item 1's `design-harness config show` output, run without
+   `--surface` — each surface's `kind`, `root` and records. Once Step 2 has found the surfaces the lessons are on,
    `design-harness config show --surface <s>` for each (with `--port auto` where Step 4
    captures a page of it); every path below comes from it.
 
@@ -174,7 +174,8 @@ committed; a reaction's pictures are named there by their paths relative to the 
 copied first into its `-assets` folder where they lie only in the scratchpad, which
 does not outlive the session.
 
-Then, where the skill wrote a file in the tree, one commit on the current branch (in a
+Then, where the skill wrote a file in the tree other than a `--spec` run's spec and its
+`-assets` folder, one commit on the current branch (in a
 worktree, that worktree's branch), staging
 only the files the skill wrote, each by its path — never `git add -A` or `git add .`, so
 nothing else the tree holds is committed —, with a message naming each record changed

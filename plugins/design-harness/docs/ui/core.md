@@ -122,7 +122,8 @@ directions lead's builders: 3 → „Rework".
 - **Prefer the zero state** — what a new account sees, and what an account's data
   hides. The zero state is captured on the empty account „Design-run instructions" name
   for it, else on one the owner names when the sign-in is saved; with neither, it is
-  named not captured, with why.
+  named not captured, with why. An overlay's zero state is its state as it opens, on
+  the account whose data opens it.
 - **Reaching a state.** The run changes nothing outside the surface: a state gated on
   data is reached through the surface itself, as a user would reach it, or is one the
   project prepared before the run and „Design-run instructions" name (the account that
@@ -345,7 +346,14 @@ open, and the siblings.
   changes, how often it comes round — is never written from memory: a background
   agent reads the source „Design-run instructions" name for that area of the product (a
   domain guide, a reference file), else the product facts
-  (`surfaces.<s>.records.facts`), and returns the fact with the passage it rests on. The
+  (`surfaces.<s>.records.facts`), and returns the fact with the passage it rests on.
+  Where that source is the product facts, the agent also reads their stamp by
+  `defaults.facts.stampPattern` and runs `git log --no-merges --oneline <sha>..HEAD --
+  <root>` for each `ui` surface's root step 0 read (`<sha>` the stamp's `sha` group); a
+  stamp the pattern does not find, one with commits since, or the owner's word older
+  than `defaults.facts.maxAgeDays`, is behind and goes to the report with what makes it
+  so (`docs/engine/steps.md` → 7). The run only reads the facts
+  and starts no refresh. The
   line says only that, in the user's everyday words, with the source's own framing of
   whether it is required or recommended, and a citation only where the surface's rules
   ask for one on screen. A fact the source does not hold stays out of the line and goes

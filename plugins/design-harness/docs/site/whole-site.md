@@ -60,8 +60,13 @@ Joins step 2 of every whole-site run, on both routes.
   — the first screen, a full scroll and viewport-height slices — with one command:
   `design-harness mock-shots <scratchpad> --surface <s> --base <dev server URL> --pages
   <each sampled page's path but an interactive surface's> --viewports <those viewports>
-  --slices`, and
-  the first screen of any page
+  --slices`; then the first screens again with the logo hidden, for Assessment A's
+  logo-covered question (3), with a second call into a folder of their own:
+  `design-harness mock-shots <scratchpad>/logo-covered --surface <s> --base <dev server
+  URL> --pages <the same paths, an interactive surface's left out: it is never captured at
+  rest> --viewports <the judging viewport> --css "<the logo's
+  selector>{visibility:hidden!important}"` (the selector the stylesheet's role index
+  names for the product's mark); and the first screen of any page
   whose hero or stage grows with the window at the owner's width as well (the first of
   `surfaces.<s>.viewports.owner`; none where that list is empty). The sample serves the
   look and the words; which pages the site has is judged from every page, by the
@@ -209,6 +214,12 @@ was, the hooks go unused and the report says so in one line.
     run), is built in the frame of the nearest page kind, carrying the content of the
     pages it replaces — its new head, lead and navigation label through the copy path
     (`docs/site/core.md` → 3 → „The copy path") — and joins the queue as a page rework;
+  - its new lines — each navigation label it adds or rewords, and the head, lead and
+    label of a page it adds or merges into another — go through the copy path once,
+    together, when the argument agent is resumed with the hooks and the pick
+    (`docs/site/page.md` → 3 → „Several arguments on a rework") — or, where the hooks go
+    unused, when it is resumed with the pick alone, right after the structure stop —, so
+    step 4 prints them;
   - once the look is settled (`docs/site/records.md` → „`IDENTITY.md`" → „Pages"), each
     page line in `IDENTITY.md` → „Pages" is written at step 5 with the build, as
     `docs/site/page.md` → „Two modes" → „A settled page made a page rework" says for a

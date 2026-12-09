@@ -55,7 +55,8 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   written and asked the same way, the stop asked at most three times in all, a third
   „Other" answer written as the owner words it and taken. After a structure pick that
   changed what the homepage carries, „Keep today's argument" keeps today's belief, lead
-  benefit and lines, and the argument agent fits its proofs to what the pick gives the
+  benefit and lines — today's served lines, the copy path's changes on them set aside,
+  since the pick changes what they sit beside —, and the argument agent fits its proofs to what the pick gives the
   homepage, the question's text saying so. **On a page that makes no argument today** —
   a placeholder (`IDENTITY.md` → „Built so far" names nothing built on it, as a new
   site's scaffold), or a page the run adds — „Keep today's argument" is not offered: the
@@ -117,6 +118,12 @@ stylesheet as built are what its first screens are drawn in and checked against 
    `page:pricing` or `page:about` — its slices and sections.md in the site's snapshot
    folder under `pages/<kind>/`), where the site has one — where it has none, a none.md
    there says so.
+8. **Today's page with the logo covered.** In a page rework once the look is settled
+   (and on every whole-site run, `docs/site/whole-site.md` → 2 → „Sample instead of a
+   surface"), the capture list also holds today's first screens with the logo hidden
+   (`design-harness mock-shots --css` on its element), for Assessment A's
+   established-company line (3 → „Assessment A"); the drawn composition's review
+   captures are taken so too.
 
 ## 3 — Diagnose
 
@@ -146,8 +153,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   what the visitor has today and believes, the benefits with their ranking, what the
   product never does, and how strongly a page may sell and what it may not promise where
   the file says), `PRODUCT.md` → Users, and the persona cards of the page's market
-  (`surfaces.<s>.records.personas`; the cards whose `Market:` line names the market the
-  page's language serves). It writes ten to fifteen
+  (`surfaces.<s>.records.personas`; the cards whose `Market:` line names the market
+  `surfaces.<s>.records.product` → „Capabilities and Constraints" → „The site's
+  language" gives; every card where that line names none or the cards name one market). It writes ten to fifteen
   hooks that differ from one another, each numbered and:
   - the promise, one sentence in the site's language (`surfaces.<s>.language`), as the
     site's visitor (`PRODUCT.md` → Users) would want to hear it;

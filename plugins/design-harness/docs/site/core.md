@@ -118,7 +118,8 @@ two combined, a change named, all rejected for a new round.
   page). Its options are the picture's candidates: the one the run recommends first and
   marked „(Recommended)", then the drawn candidates and „Keep today's picture" (the
   candidate „keep the current piece") in the craft-bar readings' order, then „no
-  picture, the words alone" where it is not the recommendation; each option's
+  picture, the words alone" where it is not the recommendation — each of these two only
+  where 2b, item 6 does not rule it out for that picture; each option's
   description carries its readers' marks. Where that makes more than four options, the
   lowest-ranked drawn candidates are named in the question's text, to be asked for
   under „Other", where the owner also names a change; „Keep today's picture" stays an
@@ -135,9 +136,9 @@ two combined, a change named, all rejected for a new round.
   lesson, none where it committed something alone on its branch, „What the site
   adds to the shared steps" → „Constraints" — its report then ends with the branch's name
   and that commit, for the owner to merge, then the lessons line, `docs/engine/steps.md`
-  → 7 → „The branch and the preview link" and „The lessons line" — and none on a
-  page rework of a page whose line reads exploring, whose report ends as 4 → „Good as
-  it is" says, on the settle line).
+  → 7 → „The branch and the preview link" and „The lessons line" — and, on a page
+  rework of a page whose line reads exploring, none before its settle question, its
+  report ending as 4 → „Good as it is" says, on the settle line).
   Under `auto` nothing is asked: the recommended option is taken — keeping today's
   picture builds nothing for it — and the print says it was taken on recommendation.
 - **A new set of photographs**, when the run brings one (step 5): the new set, and
@@ -217,7 +218,9 @@ The shared rows extend so:
   „C. The page's first screens"), and the renders and blind transcriptions of any generated picture of the app
   their screens carry (below, „Build paths"); on a settled page rework, the roll's seed
   reference and three cards with their comps, then the picked composition's other
-  sections comped and the composition drawn by one builder.
+  sections comped and the composition drawn by one builder. On the look route the
+  directions agent is resumed to build the picked pair in code (`docs/site/look.md` → 3
+  → „B. The language").
 
 The site's own agents:
 
@@ -305,9 +308,11 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   name and that commit, then the lessons line (`docs/engine/steps.md` → 7 → „The branch
   and the preview link", „The lessons line"), and no worktree removal is then offered
   (below, „Constraints"). A page rework that reaches it on a page whose line reads
-  exploring offers none either: its report ends, after the branch and the lessons line,
-  on the line `docs/site/settle.md` → „Who asks it, and
-  when" names, and the settle question follows when the owner says the work is done.
+  exploring offers none at its report: its report ends, after the branch and the lessons
+  line, on the line `docs/site/settle.md` → „Who asks it, and when" names, the settle
+  question follows when the owner says the work is done, and only after „Keep exploring
+  this page", with nothing committed on the run's branch, is the worktree's removal
+  offered (`docs/site/settle.md` → „What „Keep exploring" leaves").
 - **No rework rendered.** A whole-site run whose structure pass ran has stopped for its
   structure in step 3 already, unless it runs under `auto`; a site run still stops,
   where it reaches them, for its arguments — only on a run whose route doc asks them
@@ -348,8 +353,8 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   → „B. The language"), and what the owner keeps to see (`docs/site/look.md` → 3a →
   „Recorded when the owner has a candidate built"; `docs/site/page.md` → 7 → „A built
   composition is recorded" and „A build on the current candidate is recorded"). Nothing
-  else is filed, at the learnings neither
-  (`docs/engine/steps.md` → 8).
+  else is filed as a reaction's picture, at the learnings neither; a criterion, a token
+  or a procedural rule is still proposed there (`docs/engine/steps.md` → 8).
 - **Consecutive builders:** the first also takes the hero.
 - **The implementer's skill and checks:** 5 → „The implementer".
 
@@ -592,7 +597,9 @@ from the layout component the page imports). A whole-site run's inventory:
    photographs, a piece as HTML, a generated picture or both, as its brief's form picks),
    which writes every brief and draws every candidate itself: two or three rendered
    candidates in the section layout it would ship in, „keep the current piece" and „no
-   picture, the words alone" always weighed among them, each candidate written first as a
+   picture, the words alone" always weighed among them — save a candidate `PRODUCT.md` →
+   „What binds every design direction" rules out for that picture, which is neither drawn
+   nor offered, the rule named beside the picture's candidates —, each candidate written first as a
    picture brief (3 → „Every picture of the app starts as a brief"), every state checked
    against the app's code (or, where nothing of the app is at hand, as that brief's „The
    screen" says); the candidates differ in their look at a glance — each brief
@@ -713,7 +720,8 @@ from the layout component the page imports). A whole-site run's inventory:
    changes at least one picture (a drawn candidate, or „no picture, the words alone") is
    seen whole with every picture's recommended candidate in place: its picture agent,
    resumed, mocks it with one `design-harness page-mock` call whose one `--replace` swaps
-   the section, by a selector only it matches, for its markup — its own element and
+   the section (`--strip-scripts` added where the section holds a piece shown only in a
+   walked state, as its stand-in was made), by a selector only it matches, for its markup — its own element and
    classes kept, so the selector still finds it — with every recommended candidate in
    place (the tool swaps a selector's first match, and a section's pictures can share a
    class), captures the section alone at the judging viewport with `design-harness
@@ -756,8 +764,8 @@ from the layout component the page imports). A whole-site run's inventory:
 
 - **Assessment A** also gets the product facts (`surfaces.<s>.records.facts`: what the visitor
   has today, the benefits and their ranking, what the product never does, the checkable
-  numbers), and once the look is settled `IDENTITY.md`, whose fixed core binds its
-  proposals. Its improvements are ranked by the outcome `PRODUCT.md` names — for a site,
+  numbers), and once the look is settled — the look as `docs/site/run.md` → „Step 0 —
+  the three inputs" reads it — `IDENTITY.md`, whose fixed core binds its proposals. Its improvements are ranked by the outcome `PRODUCT.md` names — for a site,
   a sceptical visitor taking the next step — and a change that would make the page more
   convincing is a finding even when nothing on it is broken. **A structural proposal** —
   a page merged, removed, added or moved to a new URL, or a navigation item added or
@@ -1175,7 +1183,8 @@ from the layout component the page imports). A whole-site run's inventory:
   language, on two screens): `docs/site/page.md` → 3 → „Three stages" and „A. The
   argument, as text"; `docs/site/look.md` → 3 → „B. The language".
 - **C. The page's first screens.** The page is built as one HTML mock in the scratchpad:
-  one screen at the judging viewport per section in the argument's order, each with its
+  one screen at the judging viewport per section in the argument's order (in a page
+  rework, the dealt composition's: `docs/site/page.md` → 3 → „C"), each with its
   real copy in the page's language (`surfaces.<s>.language`), its facts and its pictures
   — designed pieces, generated pictures and, where the project has a `ui` surface,
   composed captures,
@@ -1708,8 +1717,11 @@ from the layout component the page imports). A whole-site run's inventory:
   report's end. Where the blind call cannot run after the pick, the piece is reported as
   not re-read and nothing is redrawn.
 - **The built page's type and density are measured** as the references' were (3 → the
-  craft bar), at the judging width and the owner's width, and the report prints its
-  table beside theirs — a step that flattened between the first screens and the build is
+  craft bar), at the judging width and the owner's width (the judging width alone where
+  `surfaces.<s>.viewports.owner` is empty, the report saying the owner's width is
+  skipped), and the report prints its
+  table beside theirs (alone where `PRODUCT.md` → „The craft bar" is empty, the report
+  saying so) — a step that flattened between the first screens and the build is
   named, and so is a size that grows between the judging width and the owner's width
   where the references' sizes hold, with its factor.
 - **Every picture of the app on the built page** is put beside the craft bar once more,
@@ -1726,6 +1738,12 @@ from the layout component the page imports). A whole-site run's inventory:
   the owner picked; every other place is information for the owner.
 - **Every composed capture's scale is measured**, where the project has a `ui` surface:
   `docs/site/app-pictures.md` → „The scale, measured".
+- **The built page is checked as a whole page and placed against the gallery** — 3 →
+  „The built page is checked as a whole page, too" (the thumbnail's section count, every
+  picture of the app read blind with `--question piece`, the hero's first screen with
+  `--question headline`) and 3 → „Judged against the calibration gallery, not counted"
+  (its full-page capture at the judging width; the reader's place and reason printed in
+  the report, nothing sent back for them), each a blind reader of this step.
 - **Every section is read whole** on the after page at the judging width, a fresh
   reader per section, as part of the shared step 6 (1–2); which failure is a miss, and
   which is only reported, is 3 → „Every section is read blind, whole" → „On the built

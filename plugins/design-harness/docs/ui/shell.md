@@ -67,7 +67,10 @@ changes is below.
   only screens they name for this shell's start route are. The run prints the sample
   before capturing, as for a whole-surface run, and captures each screen as
   `docs/ui/whole-surface.md` → 2 says: at the judging viewport, in one state — the
-  gathered list's tabs and the two sizes below aside.
+  gathered list's tabs and the two sizes below aside. Where the account „Design-run
+  instructions" name for the zero state does not hold the shell's role, each screen is
+  captured in its everyday state on the role's account, and its zero state is named not
+  captured, with why (the shell's first-use step aside).
 - **Two sizes, not one.** The shell exists for scale, so its home and the gathered list
   are captured with two workspaces and with as many as the account's shell holds, and
   the verdict says which it is about where they differ. Where the product lets one
@@ -85,7 +88,9 @@ changes is below.
   shell, or as a second app bolted on? A capture of the main shell's home screen, taken
   on the role's account where it has one, else as the account „Design-run
   instructions" name for the everyday state, signed in as `docs/ui/core.md` → 2 →
-  „Where and as whom" says, is put beside the shell's home to answer it.
+  „Where and as whom" says, is put beside the shell's home to answer it, both taken
+  with the mark hidden, as `docs/ui/whole-surface.md` → 2 → „The sample with the logo
+  covered" takes them.
 
 ## 4 — The recommendation
 

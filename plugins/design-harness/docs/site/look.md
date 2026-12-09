@@ -112,7 +112,8 @@ pick".
     after it without a stop. Its type is measured at both widths as the references'
     were (`docs/site/core.md` → 3 → „Before the directions or the compositions"), and
     the message that links the coded pair's sheet states the headline's and the body's
-    size at the owner's width beside theirs, where the craft bar has any (with
+    size at the owner's width (at the judging width where `surfaces.<s>.viewports.owner`
+    is empty, the owner's width named skipped) beside theirs, where the craft bar has any (with
     `PRODUCT.md` → „The craft bar" empty, alone): a wide capture shrunk onto a sheet
     hides how large the page is. A generated comp promises a finish; the coded pair proves it,
     and its pieces' places beside the craft bar's captures (the blind reader,
@@ -124,9 +125,12 @@ pick".
   - A note that the last set was dull, loud or busy goes into the directions' brief, and
     a sheet the owner supplies or names goes into the calibration gallery
     (`surfaces.<s>.records.calibration`, under the verdict folder that names the
-    reaction, with a row in the gallery's `README.md` giving the owner's words)
+    reaction — one of `defaults.calibration.verdictFolders` where one names it,
+    `too-quiet/` for dull or flat, `too-loud/` for loud or busy, else a folder named as
+    `docs/engine/steps.md` → 8 → „Where each learning goes" names one —, with a row in the gallery's `README.md` giving the owner's words)
     before the directions are written — a sheet of the run's that sets the candidate's
-    two screens beside the pairs is filed without them, so the candidate stays out of
+    two screens beside the pairs is filed without them (each kept region cut with
+    `design-harness crop <sheet> <out> --rect x,y,w,h`, one file per region), so the candidate stays out of
     the readings as its `liked/` pictures do (`docs/site/core.md` → 3 → „Judged against
     the calibration gallery, not counted"); with none, nothing is filed.
     The report names the sheet it filed, or says in one line that no sheet was filed
@@ -203,7 +207,8 @@ fails that test, not a rule.
 - **Recorded when the owner has a candidate built:** the palette with each colour's job
   and its measured ratios, the grounds, the motion and the picture style go into
   `IDENTITY.md` as the current candidate, with the pages that carry it in „Built so
-  far", the line staying `look: exploring`; the pictures' style into the image styles (`surfaces.<s>.records.imageStyles`)
+  far", the line staying `look: exploring`; the generated pictures' style, where the candidate
+  carries any, into the image styles (`surfaces.<s>.records.imageStyles`)
   (step 5; `docs/site/pictures.md` → „Styles"); the first screens and the built page
   into the calibration gallery's `liked/` folder, with a row each in the gallery's
   `README.md` under a heading naming the candidate (its look and the day it was built),
