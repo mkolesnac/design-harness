@@ -1137,7 +1137,7 @@ what each screen shows is what each run's State assumes.
   one colour moment per screen, the primary button aside — and returns a surface-wide
   change (a status colour system for draft, sent, paid and overdue) as its single change
   with the most lift; the diagnosis says „rework", and the directions lead renders three
-  directions.
+  directions, the recommended one carrying the status colour system in its palette.
 - **Expected route:** `docs/ui/run.md` → „The scope": `<surface>` alone, a
   whole-surface run; the instructions name a second area (the team view), so step 0
   asks which area (`docs/ui/run.md` → „Step 0 — the surface's records", item 4) and
@@ -1153,6 +1153,11 @@ what each screen shows is what each run's State assumes.
   - the area question is one `AskUserQuestion`, asked at step 0 after the records are
     read and before the worktree, its options as „Expected stops" gives them; the run
     prints the area it covers in one line;
+  - the sample and the screen queue hold only the main area's screens, none under
+    `/team`; the status colour system is named as also reaching the team view, which
+    reads the same token source (`app/src/tokens.css`), with its blast radius there; and
+    the report's „not judged" list names the team view, with `/design-harness:improve
+    app the team view` and the status colours built that reach it;
   - the sample is the five screens the app's step-2 rule names (`docs/ui/whole-surface.md`
     → 2 → „A sample instead of a screen": „Design-run instructions" may name them), the
     run printing them before capturing with which kind each stands for, plus the sidebar as it appears on them; each captured at the

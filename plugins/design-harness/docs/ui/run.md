@@ -87,8 +87,8 @@ reassessment, the blind readers and the fix list, fixes reported, not made
    what the note says beyond them is written down as the user's notes
    (`docs/engine/steps.md` → 0), and with nothing beyond them the run has no note; under
    `--verify` the spec's head names it; under `auto`, where no note names one, the
-   run takes the main area, and its report names each second area as not covered, with
-   the command that covers it. Otherwise, before anything else is done, one
+   run takes the main area, its report naming each second area as
+   `docs/ui/whole-surface.md` → 7 → „The second areas, not judged" says. Otherwise, before anything else is done, one
    `AskUserQuestion`: „Which part of `<surface>` should this run review?" — the main
    area first, described by who works in it (`PRODUCT.md` → Users) and its navigation
    as „The scope" finds it (`surfaces.<s>.pagesDir` and the surface's navigation), then

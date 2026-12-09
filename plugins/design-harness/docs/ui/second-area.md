@@ -23,8 +23,9 @@ it in place of the main navigation (`/design-harness:init` drafts it where the c
 gives a role a navigation of its own). In the fixture's app: „**A second area: the team
 view** (`/team`). A team owner works in it, in place of a translator's sidebar: the
 team's own navigation over its translators' workspaces." The
-rest of the surface is its main area. A run on the whole surface asks which area it
-covers (`docs/ui/run.md` → „Step 0 — the surface's records", item 4); a run on one
+rest of the surface is its main area. A run on the whole surface settles which area it
+covers — from the note's words, the spec's head, `auto` or the owner's answer
+(`docs/ui/run.md` → „Step 0 — the surface's records", item 4); a run on one
 screen of a second area is a screen run, as any other.
 
 ## 0 — Scope and the user's notes

@@ -1,7 +1,7 @@
 # The product-UI procedure — the whole surface
 
 Read by a product-UI run on the whole surface — its argument naming the surface alone
-(`<surface>`), or a note naming a second area —, on its main area or on a second area (`docs/ui/run.md` → „The scope"; a second area reads
+(`<surface>`), or a note naming a second area — on its main area or on a second area (`docs/ui/run.md` → „The scope"; a second area reads
 `docs/ui/second-area.md` after this file), after `docs/engine/steps.md` and `docs/ui/core.md`. It holds what a run on the
 whole surface changes in a run on one screen: the sample and its captures, the judgement
 of the sample as one picture, the directions on three screens, the two verdict tiers and
@@ -25,8 +25,13 @@ the incumbent design.
   a switcher) as it appears on any of them. „Design-run instructions" may name the
   sample's screens under step 2; else the run picks them from the surface's router and
   navigation (in the fixture's app: the invoice list, a client's page, the new-invoice
-  flow's first step, the rate modal, the settings). Either way the run prints the sample,
-  and which kind each screen stands for, before capturing. Each
+  flow's first step, the rate modal, the settings). On a surface whose „Design-run
+  instructions" name a second area (`docs/ui/second-area.md`), a run on the main area
+  samples only the main area's screens, none that lies under a second area's start
+  route or that only its own navigation reaches, and its screen queue holds none of
+  them either.
+  However the sample was chosen, the run prints it, and which kind each screen stands
+  for, before capturing. Each
   is captured at the judging viewport only (this replaces `docs/engine/steps.md` → 2 →
   „Viewports" for the sample: no phone or wide capture) in one state: its zero state where that is not
   trivial (`docs/ui/core.md` → 2 → „Prefer the zero state"), else its everyday state —
@@ -103,7 +108,10 @@ the incumbent design.
   own run once the surface-wide change lands, ranked, each with one line on why —
   handed to the user as `/design-harness:improve <surface>/<route>` commands, never
   fixed inside this run. „Good as it is" remains available, with the count table
-  stated.
+  stated. On the main area of a surface whose records name a second area, a
+  surface-wide proposal that also changes a second area (a token both read, a rule both
+  follow) is named as such, with its blast radius on that area, whose screens this run
+  does not capture; `docs/ui/second-area.md` → 4 says the same of a second area's run.
 - **A picked direction is built as the surface-wide tier** — its tokens, its rules, the
   navigation model it changes — its contrast measured in its own palette; its rendered
   screens go to the head of the screen queue, each entry's command carrying a note that
@@ -129,3 +137,7 @@ the incumbent design.
   body: every other line the engine's step 7 prints before the branch and the preview
   link — the one saying a sign-in was saved (`docs/engine/steps.md` → 2 → „Signing in")
   included — stands before it.
+- **The second areas, not judged.** On the main area of a surface whose records name a
+  second area, the report's „not judged" list names each second area, with
+  `/design-harness:improve <surface> <the area's name>`, and with the surface-wide
+  changes this run built that reach it (under `--spec`, the ones its spec names).

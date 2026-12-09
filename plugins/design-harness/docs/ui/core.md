@@ -51,7 +51,8 @@ surface whose „Design-run instructions" name a second area (`docs/ui/run.md` �
 the surface's records", item 4), the settings' questions at step 0 (the
 values setup is unsure of, `docs/settings.md` → „Writing the settings") and the
 sign-in's (`docs/engine/steps.md` → 2 → „Signing in") are asked, each only where the
-session lacks the answer, and neither under `auto`. A state the run may not reach — a
+session lacks the answer, and none under `auto` (there the area is the one the note names, under
+`--verify` the spec's head's, else the main one, `docs/ui/run.md` → „Step 0 — the surface's records", item 4). A state the run may not reach — a
 press that would write what cannot be undone, a role no account holds — is named
 unjudged, never asked.
 
