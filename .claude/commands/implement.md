@@ -1,22 +1,26 @@
 ---
-description: Build what this session proposed and the owner agreed to — the items sorted into lanes by fixed rules, the lanes built side by side (this session one, agents the rest, each in a worktree) and landed one at a time
-argument-hint: "[which items, if not all agreed ones]"
+description: Build a change to the plugin and land it on main — what this session proposed and the owner agreed to, or a change described in the arguments, which it plans first; the items sorted into lanes by fixed rules, approved once at a checkpoint, built side by side (this session one lane, agents the rest, each in a worktree) and landed one at a time
+argument-hint: "[item numbers from this session, or a description of the change]"
 ---
 
-# Implement this session's proposals
+# Implement
 
-This session proposed changes to the plugin, and the owner agreed to some of them. This
-command builds them and lands them on `main`. The owner answers questions, and types
-nothing else.
+This command builds changes to the plugin and lands them on `main`. The owner answers
+questions and approves once, at the checkpoint (step 3), and types nothing else.
+`$ARGUMENTS` says what to build:
+
+- **nothing:** every item this session proposed and the owner agreed to;
+- **item numbers** (`1-3`, `2 4`): those of this session's proposals;
+- **anything else** is a description of a change (`a test that every „file → heading"
+  reference resolves`): step 1 plans it first, as items, from the repository.
 
 What runs side by side is decided by `ledger.mjs lanes`, not by judgement: items that change
 the same file share a lane, an item goes after the item it builds on, every other item gets
 a lane of its own; this session builds the lane that touches most of the procedure, agents
 build the others, each in a worktree of its own; the lanes land one at a time, through
 `/land`, which walks the dry runs once per lane on the text that reaches `main`
-(`plugins/design-harness/docs/maintaining.md` → „Parallel sessions"). `$ARGUMENTS`, if
-present, says which items to build; otherwise every item the owner agreed to in this
-session. This command never pushes.
+(`plugins/design-harness/docs/maintaining.md` → „Parallel sessions"). This command never
+pushes.
 
 ## Step 0 — A clean start
 
@@ -34,16 +38,25 @@ session in the main tree.
 
 ## Step 1 — The items
 
-List the proposals from this conversation, one line each, numbered as the conversation
-numbered them. Leave out, and say so:
+**From this session's proposals** (no arguments, or item numbers): list them one line each,
+numbered as the conversation numbered them. Leave out, and say so:
 
 - what the owner declined, or has not agreed to;
 - what waits on a result nobody has yet (an item to be decided by what another item
   measures or finds): it is reported as waiting, with what it waits on.
 
-Where an item still holds a choice this conversation did not settle (two ways to do it, a
-name, a scope), ask the owner, all such questions at once (`AskUserQuestion`), now: an
-agent cannot ask, and a brief must never leave its reader to guess.
+**From a description:** plan it here, before anything is built. Read `CLAUDE.md`; where
+the change touches the procedure, `plugins/design-harness/docs/maintaining.md`; and every
+file the change reaches, in full, with what points to it (`grep` for its headings and its
+name). Then write the change as items, each one commit, each with what changes, why, what
+you considered and ruled out, and its files. Plan the change whole: what the description
+asks for, with everything the repository's rules make it touch (the tests, the guide, the
+settings key's four places), not a first part of it. A part that cannot be decided before
+another is built or measured is an item held back as waiting.
+
+Either way: where an item still holds a choice nothing settled (two ways to do it, a name,
+a scope), ask the owner, all such questions at once (`AskUserQuestion`), now: an agent
+cannot ask, and a brief must never leave its reader to guess.
 
 ## Step 2 — The lanes
 
@@ -65,11 +78,23 @@ node plugins/design-harness/tests/dry-runs/ledger.mjs lanes <file>
 ```
 
 It prints the lanes in landing order: each lane's items in the order they are built, who
-builds it, and the dry-run sets it walks. Show it to the owner as it is, and go on: the
-lanes are not up for a vote, but a file list the owner corrects is fixed and the command run
-again.
+builds it, and the dry-run sets it walks.
 
-## Step 3 — The agents' lanes
+## Step 3 — The checkpoint
+
+The owner's one approval, before anything is built. Show:
+
+- each item, one line on what will change, numbered as in step 1 (for a planned
+  description, also one line on why);
+- the lanes as `lanes` printed them: landing order, who builds each, the sets it walks;
+- the items held back as waiting, with what each waits on.
+
+Then one question (`AskUserQuestion`): **Build** (recommended) or **Adjust**. On Adjust,
+the owner's note (an item to drop, change or add, a file list to correct) is applied, step 2
+run again, and the checkpoint shown again. The lanes follow from the items and their files:
+they change only when those do. Nothing is built before Build.
+
+## Step 4 — The agents' lanes
 
 For each lane an agent builds, start a background `general-purpose` agent with
 `isolation: "worktree"`, all of them in one message, before this session changes anything.
@@ -111,17 +136,17 @@ The other lanes' items, one line each: leave their files alone.
 Note each agent's name and lane. Every rule the brief relies on is named where it lives,
 not copied.
 
-## Step 4 — This session's lane
+## Step 5 — This session's lane
 
 Enter a worktree named for the lane (`EnterWorktree`), run `npm ci` in
 `plugins/design-harness/`, and build its items in order, one commit per item, each through
 `/commit` (Skill tool), which in a worktree walks no dry runs. An agent's completion notice
-may arrive meanwhile: finish the item in hand, then see to it (step 5).
+may arrive meanwhile: finish the item in hand, then see to it (step 6).
 
-If the session's lane has no items (every lane is an agent's), skip to step 5 and wait for
+If the session's lane has no items (every lane is an agent's), skip to step 6 and wait for
 the agents' notices; never set a timer to wait.
 
-## Step 5 — Landing, one lane at a time
+## Step 6 — Landing, one lane at a time
 
 A lane is landed once it is built: this session's when its last item is committed, an
 agent's when its notice arrives. When several are ready, they land in the order `lanes`
@@ -149,7 +174,7 @@ stops this command: report what has landed and what has not.
 After each landing, while this session's own lane is not finished, enter its worktree again
 (`EnterWorktree` with its path) and go on with it. Go on until every lane has landed.
 
-## Step 6 — Report
+## Step 7 — Report
 
 A short table: each lane, its items, who built it, the sets walked with their results, its
 commits on `main`. Then the items held back as waiting, each with what it waits on and the

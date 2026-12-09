@@ -120,7 +120,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   `ledger.mjs reconcile` keeps for each set the side that passed on its text now, and
   `status` names the rest.
 
-  A session's agreed proposals are built with `.claude/commands/implement.md`. Which of
+  A session's agreed proposals, or a change described to it, are built with
+  `.claude/commands/implement.md`, which plans a described change as items first and
+  builds nothing before the owner approves the items and lanes at its checkpoint. Which of
   them run side by side is fixed by `ledger.mjs lanes`, not judged: items that change the
   same file share a lane, an item goes after the one it builds on, every other item has a
   lane of its own; the session builds the lane with the most files a set reads, agents in
