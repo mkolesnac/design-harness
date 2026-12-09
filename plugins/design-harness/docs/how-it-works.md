@@ -1,0 +1,354 @@
+# How design-harness works
+
+## What it does for you
+
+design-harness is a plugin for Claude Code that redesigns your product's **marketing
+site** and your **app**, one page or screen at a time, the way a careful design studio
+would.
+
+You say what feels wrong — „the invoice list is heavy", „the pricing page doesn't
+convince" — and Claude takes it from there. It photographs the page in every state,
+has it reviewed by two reviewers who work separately, shows you alternatives when
+there is a real choice to make, builds the change on a separate branch of your
+repository, checks the result against what it photographed before, and hands you a
+preview to try. You merge it when you are happy. Along the way it learns your taste,
+so the next run starts closer to what you want.
+
+## How you use it
+
+You only ever type three commands, in Claude Code, in your project:
+
+```mermaid
+flowchart LR
+  init(["/design-harness:init<br>once, to set the project up"]) --> improve(["/design-harness:improve<br>each time you want a page<br>or a screen improved"])
+  improve --> lessons(["/design-harness:lessons<br>when you are done:<br>keep what you taught it"])
+  lessons -. "next request" .-> improve
+  classDef you fill:#fde9eb,stroke:#d93a4a,color:#111
+  class init,improve,lessons you
+```
+
+- **`/design-harness:init`** checks your computer, finds your site and your app, and
+  writes a few text files that describe your product (more on them below). Once per
+  project.
+- **`/design-harness:improve`**, followed by what you want in your own words, is a
+  **design run**: one request carried all the way to a finished, checked change.
+  Examples: `/design-harness:improve the invoice list is heavy`, or name the page:
+  `/design-harness:improve web/pricing`.
+- **`/design-harness:lessons`** turns what you picked, rejected or corrected into notes
+  the next run reads. A run starts it for you when you say the work is done.
+
+Everything else — the screenshots, the measurements, the reviewers — Claude runs behind
+the scenes. Nothing needs configuring by hand.
+
+## What happens in a design run
+
+Every run goes through the same seven stages. Pink is where you come in.
+
+```mermaid
+flowchart TD
+  you1(["You describe the problem"]) --> s1
+  s1["1 · Understand<br>reads your request and your product's notes"] --> s2["2 · Look<br>screenshots every state of the page"]
+  s2 --> s3["3 · Diagnose<br>two separate reviewers find the problems"]
+  s3 --> s4["4 · Propose<br>says what it will change"]
+  s4 --> you2(["You pick an option —<br>only when there is a real choice"])
+  you2 --> s5["5 · Build<br>makes the change on its own branch"]
+  s5 --> s6["6 · Check<br>photographs again, compares before and after"]
+  s6 --> s7["7 · Hand over<br>a report and a preview link"]
+  s7 --> you3(["You try the preview,<br>ask for changes, merge"])
+  you3 --> learn["Learn<br>your corrections become notes,<br>on your yes"]
+  notes[("Your product's notes")] -. "read at the start" .-> s1
+  learn -. "written on your yes" .-> notes
+  classDef you fill:#fde9eb,stroke:#d93a4a,color:#111
+  class you1,you2,you3 you
+```
+
+### An example: „the invoice list is heavy"
+
+What a run on an app screen might look like, stage by stage (an illustration, not a
+transcript):
+
+| Stage | What happens |
+|---|---|
+| **1 · Understand** | Claude says how it reads your note — „too much on each row, hard to scan" — so you can correct it. It reads what your notes say about who uses the app. |
+| **2 · Look** | It signs in to your app (running on your computer) and screenshots the invoice list full, empty, with a filter open, and on a phone-sized screen. It also finds the pop-ups and similar screens the list shares a design with. |
+| **3 · Diagnose** | Reviewer A judges the design from the screenshots; Reviewer B is an automatic checker for common faults. Neither sees the other's work or your note. Their findings add up to a score: 24/40. |
+| **4 · Propose** | It prints what it will change — move four columns into the detail panel, a clearer empty state — with every new line of text word for word. There is one obvious fix, so nothing is asked. |
+| **5 · Build** | It writes the change on a new branch, `improve-invoices`, and runs your project's own tests. |
+| **6 · Check** | It takes the same screenshots again. Fresh reviewers compare before and after: 33/40. One goal was missed, so the builder fixes it (at most two such rounds). |
+| **7 · Hand over** | You get a preview link to try the new list and the branch name. You ask for one more change; it is made and checked the same way. You merge. |
+| **Learn** | You said „the empty state should say *No invoices yet*". It asks „Write it?" and, on yes, saves that in your notes. |
+
+### The stages, and your part in each
+
+| Stage | What Claude does | Your part |
+|---|---|---|
+| **1 · Understand** | Reads your request and your product's notes. Repeats each point of your request back, saying how it reads it. Creates a separate copy of your project on a new branch and starts your site or app on your computer. | Type the request. Correct its reading if it is wrong. |
+| **2 · Look** | Screenshots every state of the page at fixed screen sizes, in its own browser (never yours). Finds related screens, pop-ups and drawers. | Sign in to your app, once, if it can't sign in by itself. |
+| **3 · Diagnose** | Two reviewers work separately and score the page. When the page needs a redesign rather than fixes, it draws 2–3 complete alternative designs. | Nothing, unless a fix would break a rule you wrote down: then you decide. |
+| **4 · Propose** | Prints the score, what it will change and why, every new line of text, and any assumptions it made. | Pick an alternative, only if it drew several. On a site there are more decisions here (see below). |
+| **5 · Build** | Writes a plan with 3–7 measurable goals, then builds it, commits it to its branch and runs your project's tests. | Nothing. |
+| **6 · Check** | Takes the same screenshots again; fresh reviewers compare before and after; every earlier problem is checked one by one. A missed goal goes back to the builder, at most twice. | Nothing. |
+| **7 · Hand over** | Reports the score before and after, each goal met or missed, anything still open, and gives you the preview link and branch name. It never merges. | Try the preview, ask for more changes, merge when you are happy. |
+| **Learn** | Collects what you picked, rejected or corrected and proposes each as a note. | „Write it" or „Leave it", one at a time. |
+
+Behind the scenes, the Claude session you talk to plans and decides, and hands the
+legwork — screenshots, reviewing, drawing, building — to separate helper agents. Each
+helper sees only what it is given, which is what keeps the reviewers independent.
+
+## Site runs and app runs
+
+A project can have a marketing site, an app, or both. Setup gives each a short name —
+usually its folder's name, such as `web` or `app` — which you can put in front of a
+request. Without one, Claude finds the page your request describes and tells you which
+it chose.
+
+| You type | What it does |
+|---|---|
+| `/design-harness:improve app/invoices` | One screen of the app: the screen at `/invoices` |
+| `/design-harness:improve app` | The whole app: fixes what all screens share (colours, type, navigation) and gives you a ranked list of screens to improve next |
+| `/design-harness:improve app@/team` | The navigation one kind of user sees, starting at `/team` — for example a team owner's or an admin's view |
+| `/design-harness:improve web/pricing` | One page of the site |
+| `/design-harness:improve web` | The whole site, in the same spirit as the whole app |
+| `/design-harness:improve the price card's text is too small` | No name: Claude finds the page and says which one it chose |
+
+**An app run** usually asks you nothing beyond picking an alternative, when there is one.
+
+**A site run asks you more**, because a marketing page has to persuade. Before drawing
+anything, Claude agrees with you on the page's *message* — what it claims, to whom, in
+what order. And it lets you choose the site's *look*.
+
+### The site's look: still being chosen, or settled
+
+Your site's overall look — type, colours, how pages are composed — is either still
+being chosen or settled. Only you decide when it is settled: a run asks at its end, and
+merging a branch never settles anything.
+
+- **While the look is still being chosen**, a run on a page offers three complete new
+  directions to choose from (unless your request asks only for a small fix). The look
+  you built most recently is shown beside them for comparison.
+- **Once the look is settled**, runs work within it: they rework a page's layout, or fix
+  a section, a picture or a line. Saying „new design language" in a request reopens the
+  look.
+
+Which kind of site run your request gets:
+
+```mermaid
+flowchart LR
+  req(["Your request on the site"]) --> q{"Is the look<br>settled?"}
+  q -- "still being chosen" --> a1{"What does<br>your request say?"}
+  q -- settled --> b1{"What does<br>your request say?"}
+  a1 -- "nothing, or judges the look:<br>dull, loud, busy" --> A["Three new directions"]
+  a1 -- "names a small change" --> B["Fixes only"]
+  a1 -- "build on the current look" --> C["New screens in today's look"]
+  b1 -- "the page as a whole,<br>or asks for a new layout" --> D["Page rework:<br>3 layouts to choose from"]
+  b1 -- "names one part:<br>a section, a picture, a line" --> E["Fixes and parts"]
+  b1 -- "new design language" --> F["Three new directions:<br>the look reopens"]
+```
+
+A page whose layout you have already settled gets fixes and parts unless you ask for a
+new layout in so many words.
+
+### What the Propose stage asks on a site
+
+The site runs differ in what stage 4, Propose, puts in front of you. Pink is a
+question for you:
+
+**Three new directions**
+
+```mermaid
+flowchart LR
+  d["3 · Diagnose"] --> m(["Agree the page's message"]) --> l(["Pick 1 of 3 looks"]) --> f(["Approve one screen<br>per section"]) --> b["5 · Build"] --> c["6 · Check"] --> h(["7 · Hand over:<br>settle the look,<br>or keep choosing?"])
+  classDef you fill:#fde9eb,stroke:#d93a4a,color:#111
+  class m,l,f,h you
+```
+
+A whole-site run first asks you to pick the site's structure — which pages there are and
+how they link — from 2–3 proposals.
+
+**Page rework**
+
+```mermaid
+flowchart LR
+  d["3 · Diagnose"] --> m(["Agree the page's message"]) --> l(["Pick 1 of 3 layouts"]) --> f(["Approve one screen<br>per section"]) --> b["5 · Build"] --> c["6 · Check"] --> h(["7 · Hand over:<br>settle this page's layout?"])
+  classDef you fill:#fde9eb,stroke:#d93a4a,color:#111
+  class m,l,f,h you
+```
+
+**Fixes and parts**
+
+```mermaid
+flowchart LR
+  d["3 · Diagnose"] --> f(["Approve redrawn sections<br>(up to 3)"]) --> p(["Pick redrawn pictures"]) --> b["5 · Build"] --> c["6 · Check"] --> h["7 · Hand over"]
+  classDef you fill:#fde9eb,stroke:#d93a4a,color:#111
+  class f,p you
+```
+
+**New screens in today's look** skips the choice of look: you approve one screen per
+section, then it builds.
+
+## Setting a project up
+
+`/design-harness:init` works in an existing project or an empty one. It asks only what
+it cannot read from your code, every interview question can be left open, and nothing
+left open is guessed.
+
+```mermaid
+flowchart LR
+  m["Check your computer<br>installs what it can"] --> k(["Image keys<br>optional"])
+  k --> s(["Find your site and app<br>asks only when unsure"])
+  s --> r(["Write your product's notes<br>site: a short interview<br>app: drafted from the code"])
+  r --> c(["Check and commit"])
+  classDef you fill:#fde9eb,stroke:#d93a4a,color:#111
+  class k,s,r,c you
+```
+
+- **Your computer needs** Node 24 or later, git, `playwright-cli` (the browser Claude
+  takes screenshots with) and the `claude` command, signed in. ffmpeg is needed only for
+  video, and python3 only for a detail of the log of image spending. Setup installs
+  what it can.
+- **Image keys** let runs generate pictures: an OpenAI key for design mock-ups, a fal.ai
+  key for paintings, photographs and short clips. You paste them into one file on your
+  computer, `~/.config/design-harness/keys.env`; Claude never reads it and never asks
+  for a key in the chat. Without keys, runs draw pictures in code instead.
+- **For a site**, setup interviews you on seven topics: language and market; who visits
+  and why they say no; the offer and its price; 3–5 benefits in order; 3–5 sites you
+  admire, each with your reason; which proofs of trust are real; and, if there is no
+  site yet, whether to create one.
+- **For an app**, setup drafts the notes from your code and asks you to confirm or
+  correct them.
+- **Before your first run**, commit what setup wrote (it offers to), and on a site
+  answer the questions it marked as open about the visitor, the offer and the benefits:
+  a page's message is built from them.
+
+## What it keeps in your project
+
+The plugin's knowledge of your product lives in a few plain text files that setup
+creates in your repository. You can read and edit them. Runs update some of them as
+part of their work — on the run's branch, so nothing changes until you merge — and your
+own rules change only when you say yes.
+
+| File | What it holds | For |
+|---|---|---|
+| `design-harness.json` | Where your site and app live, how to start them, their language. Written by the plugin, never by hand | both |
+| `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, sites you admire, and your own rules for runs | both |
+| `DESIGN.md` | The look as built: colours, type, components. Rewritten by a run that changes the look, to match what ships | both |
+| `IDENTITY.md` | Whether the site's look is still being chosen or settled, and each page's status | site |
+| `product-facts.md` | What the product does, costs and never does. Runs warn when it is out of date; you refresh it with `/design-harness:improve web refresh the facts` | site |
+| `audience/` | Short portraits of typical visitors; optionally a summary of what customers said | site |
+| `calibration/` | A gallery of pictures you reacted to, in folders such as liked, approved, too-loud. On a site, new pictures are judged against it | both |
+| `copy-examples/` | Real headings written natively in your language, so new text doesn't sound translated | site |
+| `image-styles/` | A saved style for each kind of generated picture | both |
+
+Two parts of `PRODUCT.md` are yours to grow: **„The craft bar"**, the sites you admire
+with your reasons, which new work is measured against; and **„Design-run
+instructions"**, your project's own rules for runs — for example which test account to
+sign in with. A rule there applies to every run; a rule under a heading such as
+„3 — Diagnose" applies to that stage only.
+
+## How it learns your taste
+
+When you say the work is done, the run lists what you picked, rejected or corrected in
+the session — including changes you asked for after the build — and asks about each one:
+„Write it" or „Leave it". Only what you approve is written, in your words and dated.
+
+| What you said | Where it goes | Example |
+|---|---|---|
+| A reaction to a picture | The gallery, as the picture itself, in a folder named after your verdict | „too loud" → `calibration/too-loud/` |
+| A way to judge | `PRODUCT.md`, in your words | „every claim needs a number" |
+| A colour, size or value | `DESIGN.md` | „the background is pure white" |
+| A rule for how runs go | `PRODUCT.md` → „Design-run instructions" | „sign in as the demo account" |
+
+On a site, the run also files the screens you build or point it to by itself. What you
+pick among alternatives never becomes a rule: it applies to that run only.
+
+## Reference
+
+### Every moment you may be asked
+
+Everything else is printed as a recommendation you read in your own time; you correct
+it afterwards in the chat. Each question has up to four answers, plus „Other", where you
+type your own or ask for changes.
+
+| When | What you are asked | Runs |
+|---|---|---|
+| 1 · Understand | Settings it can't work out — only if its settings file is missing or out of date | all |
+| 2 · Look | Your app's sign-in: an email and password, or „I'll sign in myself" in a browser it opens. A password is never written down | app, and site pictures of the app |
+| 3 · Diagnose | A fix that a rule of yours forbids: the narrower fix, „allow it this run only", or leave it (at most three per run) | all |
+| 4 · Propose | Which alternative, only when it drew several, with „keep today's" as an answer too | all |
+| 4 · Propose | The site's structure (whole-site runs), the page's message, the look or layout, one screen per section, redrawn pictures and photographs | site |
+| After the build | A correction you made in vague terms („too cold") gets 2–3 variants to pick from | all |
+| 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
+| Learn | „Write it" or „Leave it", one per lesson | all |
+
+### Other ways to run it
+
+| Command | What it does |
+|---|---|
+| `/design-harness:improve app/invoices auto` | **Unattended.** Asks nothing and takes each recommended option. You get the branch, its commits and a couple of screenshots. Anything only you can decide comes back as a list of decisions. |
+| `/design-harness:improve app/invoices --spec plan.md` | **Design only.** Goes up to stage 4, then writes the plan for your own team to build. Builds nothing. Not available while a site's look is still being chosen. |
+| `/design-harness:improve --verify plan.md` | **Check someone's build** of such a plan: stage 6 only, returning a list of fixes with pictures. Makes no changes. |
+| `/design-harness:improve web settle` | Settle the site's look. `refresh the facts` updates the product facts; `voice` with exported customer messages summarises what customers said. |
+
+### Safety rails
+
+Some rules are part of the procedure; others are enforced by small guards that watch
+Claude's own actions in your project (and do nothing in projects without the plugin).
+
+- **Never merges.** Every run ends on its own branch.
+- **Never uses your browser.** Screenshots come from a separate browser at fixed sizes,
+  without your extensions or sign-ins; a guard blocks your own Chrome.
+- **Never reads your keys or writes down passwords.** A saved sign-in keeps only browser
+  cookies, outside git.
+- **Runs only the commands you set up**: starting your site or app, installing its
+  dependencies, and the tests you listed. Test accounts and sample data are yours to
+  prepare and name in your rules.
+- **Never changes shared live data.** Test data is made only on an empty test account
+  and removed afterwards; nothing that can't be undone is ever pressed.
+- **Measures with proper tools**, not improvised scripts — a guard enforces it.
+- **Keeps your typography**: a guard warns when an edit loses the non-breaking spaces
+  your language needs.
+- **Keeps image spending visible**: every OpenAI image is logged; video clips are made
+  only on your word, at most two per picture.
+
+### Which files each stage reads and writes
+
+For a site run; an app run reads fewer (no `IDENTITY.md`, product facts or audience
+notes). **R** reads, **W** writes, **RW** reads and may write.
+
+| File | 1 · Understand | 2 · Look | 3 · Diagnose | 4 · Propose | 5 · Build | 6 · Check | 7 · Hand over | Learn |
+|---|---|---|---|---|---|---|---|---|
+| `design-harness.json` | RW | | | | | | | |
+| `PRODUCT.md` | R | R | R | R | R | R | | W |
+| `DESIGN.md` | R | | R | | RW | | | W |
+| `IDENTITY.md` | R | | R | | RW | | W | |
+| `product-facts.md` | R | R | R | R | | | | |
+| `audience/` | | | R | R | | R | | |
+| `calibration/` | | | RW | | | | W | W |
+| `copy-examples/` | | | RW | R | | | | |
+| `image-styles/` | | | R | | RW | | | |
+| Your code | | R | | | W | | | |
+
+Your code changes only on the run's own branch. Run state — saved sign-ins, a picture
+cache, the spending log — lives in a `.design-harness/` folder that git ignores.
+
+### The tools behind it
+
+One command, `design-harness`, gives Claude exact, repeatable tools; you never call
+them yourself.
+
+| Job | What the tools do | Tools |
+|---|---|---|
+| Screenshots | Pages and mock-ups at set sizes; app screens state by state while signed in; walks through forms and menus | `mock-shots`, `app-shots`, `site-walks` |
+| Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast | `measure`, `contrast`, `lightest-pixel` |
+| Reading | A page's words in reading order; lost non-breaking spaces | `page-text`, `nbsp-diff` |
+| Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options | `page-mock`, `option-sheet` |
+| Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy` |
+| Pictures | Generated pictures in saved styles, cropping, web-ready files | `image`, `crop`, `prepare-web` |
+| Setup | Saves an app sign-in; checks your computer; writes and shows the settings | `login`, `doctor`, `setup`, `config` |
+| Design judgement | The bundled Impeccable design skill — its critique, playbooks and polish — plus four smaller skills for flows, states and navigation | `impeccable` |
+
+For those working on the plugin: the procedure behind each stage is
+`docs/engine/steps.md`, whose numbered steps map to the stages above — 0 and 1 to
+Understand, 2 to 2d to Look, 3 to Diagnose, 4 to Propose, 5 to Build, 6 to Check, 7 to
+Hand over, 8 to Learn — with `docs/site/` and `docs/ui/` adding what is particular to
+sites and apps.

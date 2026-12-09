@@ -103,6 +103,12 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   each scenario's pages and screens as that project's of the same kind.
 - **A change replaces text; it does not pile up beside it.** A rule that a new one
   supersedes is deleted in the same edit.
+- **The owner's guide follows the procedure.** `docs/how-it-works.md` describes the
+  plugin in plain terms, with diagrams, for a project's owner and anyone new to the
+  plugin. A change that alters what it says — a step, a stop, a route, a record, a
+  command, a requirement of the machine — changes it in the same commit. It names no
+  section of the procedure, so the walkers never read it; its Mermaid diagrams are
+  checked by rendering them before the commit.
 
 ## Updating Impeccable and Intent
 
