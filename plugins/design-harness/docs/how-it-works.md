@@ -6,7 +6,7 @@ design-harness is a plugin for Claude Code that redesigns your product's **marke
 site** and your **app**, one page or screen at a time, the way a careful design studio
 would.
 
-You say what feels wrong — „the invoice list is heavy", „the pricing page doesn't
+You say what feels wrong — "the invoice list is heavy", "the pricing page doesn't
 convince" — and Claude takes it from there. It photographs the page in every state,
 has it reviewed by two reviewers who work separately, shows you alternatives when
 there is a real choice to make, builds the change on a separate branch of your
@@ -23,7 +23,7 @@ flowchart LR
   init(["/design-harness:init<br>once, to set the project up"]) --> improve(["/design-harness:improve<br>each time you want a page<br>or a screen improved"])
   improve --> lessons(["/design-harness:lessons<br>when you are done:<br>keep what you taught it"])
   lessons -. "next request" .-> improve
-  classDef you fill:#fde9eb,stroke:#d93a4a,color:#111
+  classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class init,improve,lessons you
 ```
 
@@ -37,12 +37,12 @@ flowchart LR
 - **`/design-harness:lessons`** turns what you picked, rejected or corrected into notes
   the next run reads. A run starts it for you when you say the work is done.
 
-Everything else — the screenshots, the measurements, the reviewers — Claude runs behind
-the scenes. Nothing needs configuring by hand.
+Claude runs everything else behind the scenes: the screenshots, the measurements and
+the reviewers. Nothing needs configuring by hand.
 
 ## What happens in a design run
 
-Every run goes through the same seven stages. Pink is where you come in.
+Every run goes through the same seven stages. The pink, rounded boxes are where you come in.
 
 ```mermaid
 flowchart TD
@@ -58,25 +58,25 @@ flowchart TD
   you3 --> learn["Learn<br>your corrections become notes,<br>on your yes"]
   notes[("Your product's notes")] -. "read at the start" .-> s1
   learn -. "written on your yes" .-> notes
-  classDef you fill:#fde9eb,stroke:#d93a4a,color:#111
+  classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class you1,you2,you3 you
 ```
 
-### An example: „the invoice list is heavy"
+### An example: "the invoice list is heavy"
 
 What a run on an app screen might look like, stage by stage (an illustration, not a
 transcript):
 
 | Stage | What happens |
 |---|---|
-| **1 · Understand** | Claude says how it reads your note — „too much on each row, hard to scan" — so you can correct it. It reads what your notes say about who uses the app. |
+| **1 · Understand** | Claude says how it reads your note — "too much on each row, hard to scan" — so you can correct it. It reads what your notes say about who uses the app. |
 | **2 · Look** | It signs in to your app (running on your computer) and screenshots the invoice list full, empty, with a filter open, and on a phone-sized screen. It also finds the pop-ups and similar screens the list shares a design with. |
 | **3 · Diagnose** | Reviewer A judges the design from the screenshots; Reviewer B is an automatic checker for common faults. Neither sees the other's work or your note. Their findings add up to a score: 24/40. |
 | **4 · Propose** | It prints what it will change — move four columns into the detail panel, a clearer empty state — with every new line of text word for word. There is one obvious fix, so nothing is asked. |
 | **5 · Build** | It writes the change on a new branch, `improve-invoices`, and runs your project's own tests. |
 | **6 · Check** | It takes the same screenshots again. Fresh reviewers compare before and after: 33/40. One goal was missed, so the builder fixes it (at most two such rounds). |
 | **7 · Hand over** | You get a preview link to try the new list and the branch name. You ask for one more change; it is made and checked the same way. You merge. |
-| **Learn** | You said „the empty state should say *No invoices yet*". It asks „Write it?" and, on yes, saves that in your notes. |
+| **Learn** | You said "the empty state should say *No invoices yet*". It asks "Write it?" and, on yes, saves that in your notes. |
 
 ### The stages, and your part in each
 
@@ -89,10 +89,10 @@ transcript):
 | **5 · Build** | Writes a plan with 3–7 measurable goals, then builds it, commits it to its branch and runs your project's tests. | Nothing. |
 | **6 · Check** | Takes the same screenshots again; fresh reviewers compare before and after; every earlier problem is checked one by one. A missed goal goes back to the builder, at most twice. | Nothing. |
 | **7 · Hand over** | Reports the score before and after, each goal met or missed, anything still open, and gives you the preview link and branch name. It never merges. | Try the preview, ask for more changes, merge when you are happy. |
-| **Learn** | Collects what you picked, rejected or corrected and proposes each as a note. | „Write it" or „Leave it", one at a time. |
+| **Learn** | Collects what you picked, rejected or corrected and proposes each as a note. | "Write it" or "Leave it", one at a time. |
 
-Behind the scenes, the Claude session you talk to plans and decides, and hands the
-legwork — screenshots, reviewing, drawing, building — to separate helper agents. Each
+Behind the scenes, the Claude session you talk to plans and decides. It hands the
+legwork (screenshots, reviewing, drawing and building) to separate helper agents. Each
 helper sees only what it is given, which is what keeps the reviewers independent.
 
 ## Site runs and app runs
@@ -119,15 +119,15 @@ what order. And it lets you choose the site's *look*.
 
 ### The site's look: still being chosen, or settled
 
-Your site's overall look — type, colours, how pages are composed — is either still
-being chosen or settled. Only you decide when it is settled: a run asks at its end, and
+Your site's overall look is its type, its colours and the way its pages are composed.
+It is either still being chosen or settled. Only you decide when it is settled: a run asks at its end, and
 merging a branch never settles anything.
 
 - **While the look is still being chosen**, a run on a page offers three complete new
   directions to choose from (unless your request asks only for a small fix). The look
   you built most recently is shown beside them for comparison.
 - **Once the look is settled**, runs work within it: they rework a page's layout, or fix
-  a section, a picture or a line. Saying „new design language" in a request reopens the
+  a section, a picture or a line. Saying "new design language" in a request reopens the
   look.
 
 Which kind of site run your request gets:
@@ -150,15 +150,15 @@ new layout in so many words.
 
 ### What the Propose stage asks on a site
 
-The site runs differ in what stage 4, Propose, puts in front of you. Pink is a
-question for you:
+The site runs differ in what stage 4, Propose, puts in front of you. The pink,
+rounded boxes are questions for you:
 
 **Three new directions**
 
 ```mermaid
 flowchart LR
   d["3 · Diagnose"] --> m(["Agree the page's message"]) --> l(["Pick 1 of 3 looks"]) --> f(["Approve one screen<br>per section"]) --> b["5 · Build"] --> c["6 · Check"] --> h(["7 · Hand over:<br>settle the look,<br>or keep choosing?"])
-  classDef you fill:#fde9eb,stroke:#d93a4a,color:#111
+  classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class m,l,f,h you
 ```
 
@@ -170,7 +170,7 @@ how they link — from 2–3 proposals.
 ```mermaid
 flowchart LR
   d["3 · Diagnose"] --> m(["Agree the page's message"]) --> l(["Pick 1 of 3 layouts"]) --> f(["Approve one screen<br>per section"]) --> b["5 · Build"] --> c["6 · Check"] --> h(["7 · Hand over:<br>settle this page's layout?"])
-  classDef you fill:#fde9eb,stroke:#d93a4a,color:#111
+  classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class m,l,f,h you
 ```
 
@@ -179,7 +179,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   d["3 · Diagnose"] --> f(["Approve redrawn sections<br>(up to 3)"]) --> p(["Pick redrawn pictures"]) --> b["5 · Build"] --> c["6 · Check"] --> h["7 · Hand over"]
-  classDef you fill:#fde9eb,stroke:#d93a4a,color:#111
+  classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class f,p you
 ```
 
@@ -198,7 +198,7 @@ flowchart LR
   k --> s(["Find your site and app<br>asks only when unsure"])
   s --> r(["Write your product's notes<br>site: a short interview<br>app: drafted from the code"])
   r --> c(["Check and commit"])
-  classDef you fill:#fde9eb,stroke:#d93a4a,color:#111
+  classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class k,s,r,c you
 ```
 
@@ -224,8 +224,8 @@ flowchart LR
 
 The plugin's knowledge of your product lives in a few plain text files that setup
 creates in your repository. You can read and edit them. Runs update some of them as
-part of their work — on the run's branch, so nothing changes until you merge — and your
-own rules change only when you say yes.
+part of their work, on the run's branch, so nothing changes until you merge. Your own
+rules change only when you say yes.
 
 | File | What it holds | For |
 |---|---|---|
@@ -239,46 +239,50 @@ own rules change only when you say yes.
 | `copy-examples/` | Real headings written natively in your language, so new text doesn't sound translated | site |
 | `image-styles/` | A saved style for each kind of generated picture | both |
 
-Two parts of `PRODUCT.md` are yours to grow: **„The craft bar"**, the sites you admire
-with your reasons, which new work is measured against; and **„Design-run
+Two parts of `PRODUCT.md` are yours to grow: **"The craft bar"**, the sites you admire
+with your reasons, which new work is measured against; and **"Design-run
 instructions"**, your project's own rules for runs — for example which test account to
 sign in with. A rule there applies to every run; a rule under a heading such as
-„3 — Diagnose" applies to that stage only.
+"3 — Diagnose" applies to that stage only.
 
 ## How it learns your taste
 
 When you say the work is done, the run lists what you picked, rejected or corrected in
-the session — including changes you asked for after the build — and asks about each one:
-„Write it" or „Leave it". Only what you approve is written, in your words and dated.
+the session, including changes you asked for after the build. It asks about each one:
+"Write it" or "Leave it". Only what you approve is written, in your words and dated.
 
 | What you said | Where it goes | Example |
 |---|---|---|
-| A reaction to a picture | The gallery, as the picture itself, in a folder named after your verdict | „too loud" → `calibration/too-loud/` |
-| A way to judge | `PRODUCT.md`, in your words | „every claim needs a number" |
-| A colour, size or value | `DESIGN.md` | „the background is pure white" |
-| A rule for how runs go | `PRODUCT.md` → „Design-run instructions" | „sign in as the demo account" |
+| A reaction to a picture | The gallery, as the picture itself, in a folder named after your verdict | "too loud" → `calibration/too-loud/` |
+| A way to judge | `PRODUCT.md`, in your words | "every claim needs a number" |
+| A colour, size or value | `DESIGN.md` | "the background is pure white" |
+| A rule for how runs go | `PRODUCT.md` → "Design-run instructions" | "sign in as the demo account" |
 
 On a site, the run also files the screens you build or point it to by itself. What you
 pick among alternatives never becomes a rule: it applies to that run only.
 
 ## Reference
 
-### Every moment you may be asked
+### When a run stops and waits for you
 
-Everything else is printed as a recommendation you read in your own time; you correct
-it afterwards in the chat. Each question has up to four answers, plus „Other", where you
-type your own or ask for changes.
+A run makes most decisions on its own, such as which fixes to make and how to word new
+text. It prints each decision as a recommendation and carries on. You can read it
+whenever you like, and if you disagree, say so in the chat afterwards.
 
-| When | What you are asked | Runs |
+A run stops and waits for your answer only at the moments below. Each time, it offers up
+to four ready-made answers to pick from, plus "Other", where you can type your own
+answer or ask for something different.
+
+| Stage | What you are asked | In which runs |
 |---|---|---|
 | 1 · Understand | Settings it can't work out — only if its settings file is missing or out of date | all |
-| 2 · Look | Your app's sign-in: an email and password, or „I'll sign in myself" in a browser it opens. A password is never written down | app, and site pictures of the app |
-| 3 · Diagnose | A fix that a rule of yours forbids: the narrower fix, „allow it this run only", or leave it (at most three per run) | all |
-| 4 · Propose | Which alternative, only when it drew several, with „keep today's" as an answer too | all |
+| 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run that shows screenshots of your app |
+| 3 · Diagnose | A fix that a rule of yours forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
+| 4 · Propose | Which alternative, only when it drew several, with "keep today's" as an answer too | all |
 | 4 · Propose | The site's structure (whole-site runs), the page's message, the look or layout, one screen per section, redrawn pictures and photographs | site |
-| After the build | A correction you made in vague terms („too cold") gets 2–3 variants to pick from | all |
+| After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
-| Learn | „Write it" or „Leave it", one per lesson | all |
+| Learn | "Write it" or "Leave it", one per lesson | all |
 
 ### Other ways to run it
 
