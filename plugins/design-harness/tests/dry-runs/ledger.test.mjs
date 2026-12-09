@@ -1,0 +1,164 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { afterAll, describe, expect, test } from 'vitest';
+
+import { cleanup, tempDir } from '../helpers.mjs';
+import { expand, pass, PLUGIN_ROOT, reading, scenariosFor, status } from './ledger.mjs';
+import { SCENARIOS, SETS } from './sets.mjs';
+
+afterAll(cleanup);
+
+const SCENARIO_TEXT = [
+  '# Dry runs',
+  'Shared.',
+  '## Pass criteria',
+  'Every run.',
+  '## Set 1 — The look',
+  '### S1',
+  'one',
+  '## Set 2 — Page reworks',
+  '### S2',
+  'two',
+].join('\n');
+
+function project(files) {
+  const root = tempDir('dh-ledger-');
+  for (const [rel, text] of Object.entries(files)) {
+    mkdirSync(join(root, rel, '..'), { recursive: true });
+    writeFileSync(join(root, rel), text);
+  }
+  return root;
+}
+
+describe('a set’s part of the scenarios', () => {
+  test('is the shared part and the set’s own runs, and no other set’s', () => {
+    expect(scenariosFor(SCENARIO_TEXT, '1')).toBe(SCENARIO_TEXT.split('## Set 2')[0]);
+    expect(scenariosFor(SCENARIO_TEXT, '2')).toContain('Every run.');
+    expect(scenariosFor(SCENARIO_TEXT, '2')).toContain('two');
+    expect(scenariosFor(SCENARIO_TEXT, '2')).not.toContain('one');
+  });
+
+  test('a set without its heading is an error', () => {
+    expect(() => scenariosFor(SCENARIO_TEXT, '3')).toThrow(/## Set 3/);
+  });
+});
+
+describe('a set’s reading', () => {
+  const sets = {
+    1: { name: 'one', reads: [SCENARIOS, 'docs/a.md', 'docs/ui/'] },
+    2: { name: 'two', reads: [SCENARIOS, 'docs/b.md'] },
+  };
+  const files = {
+    [SCENARIOS]: SCENARIO_TEXT,
+    'docs/a.md': 'a',
+    'docs/b.md': 'b',
+    'docs/ui/run.md': 'run',
+    'docs/ui/.DS_Store': 'x',
+  };
+
+  test('a folder stands for every file under it, the system’s litter left out', () => {
+    const root = project(files);
+    expect(expand(root, sets[1].reads)).toEqual(['docs/a.md', 'docs/ui/run.md', SCENARIOS]);
+    expect(() => expand(root, ['docs/gone.md'])).toThrow(/docs\/gone\.md/);
+  });
+
+  test('a set never walked is walked; once passed, it is not, until a file it reads changes', () => {
+    const root = project(files);
+    let ledger = {};
+    expect(status(root, ledger, sets).map((s) => s.state)).toEqual(['walk', 'walk']);
+
+    const stamps = Object.fromEntries(status(root, ledger, sets).map((s) => [s.set, s.stamp]));
+    ledger = pass(root, ledger, '1', stamps[1], '2026-12-09', sets);
+    ledger = pass(root, ledger, '2', stamps[2], '2026-12-09', sets);
+    expect(status(root, ledger, sets).map((s) => s.state)).toEqual(['passed', 'passed']);
+
+    writeFileSync(join(root, 'docs/ui/run.md'), 'run, changed');
+    const after = status(root, ledger, sets);
+    expect(after.map((s) => s.state)).toEqual(['walk', 'passed']);
+    expect(after[0].changed).toEqual(['docs/ui/run.md']);
+  });
+
+  test('another set’s runs changing walks only that set; the shared part walks every set', () => {
+    const root = project(files);
+    let ledger = {};
+    for (const s of status(root, ledger, sets)) ledger = pass(root, ledger, s.set, s.stamp, '2026-12-09', sets);
+
+    writeFileSync(join(root, SCENARIOS), SCENARIO_TEXT.replace('two', 'two, changed'));
+    expect(status(root, ledger, sets).map((s) => s.state)).toEqual(['passed', 'walk']);
+
+    writeFileSync(join(root, SCENARIOS), SCENARIO_TEXT.replace('Every run.', 'Every run, changed.'));
+    expect(status(root, ledger, sets).map((s) => s.state)).toEqual(['walk', 'walk']);
+  });
+
+  test('a file added to a folder a set reads walks it again', () => {
+    const root = project(files);
+    let ledger = {};
+    for (const s of status(root, ledger, sets)) ledger = pass(root, ledger, s.set, s.stamp, '2026-12-09', sets);
+    writeFileSync(join(root, 'docs/ui/shell.md'), 'new');
+    const after = status(root, ledger, sets);
+    expect(after[0].state).toBe('walk');
+    expect(after[0].changed).toEqual(['docs/ui/shell.md']);
+  });
+
+  test('a pass on a stamp the reading has moved from is refused', () => {
+    const root = project(files);
+    const { stamp } = reading(root, '1', sets);
+    writeFileSync(join(root, 'docs/a.md'), 'a, fixed while the walk ran');
+    expect(() => pass(root, {}, '1', stamp, '2026-12-09', sets)).toThrow(/walk it again/);
+    expect(() => pass(root, {}, '9', stamp, '2026-12-09', sets)).toThrow(/no set 9/);
+  });
+});
+
+/** The paths „The five sets" names for each set, as paths under the plugin root. */
+function namedReading() {
+  const text = readFileSync(join(PLUGIN_ROOT, SCENARIOS), 'utf8');
+  const section = text.slice(text.indexOf('## The five sets'), text.indexOf('## The state every run starts from'));
+  const fixture = 'tests/fixtures/profile/';
+  const paths = (chunk) =>
+    [...chunk.matchAll(/`([^`\s]+)`/g)]
+      .map((m) => m[1])
+      .filter((p) => p.includes('/') && !p.startsWith('/'))
+      .map((p) => (existsSync(join(PLUGIN_ROOT, p)) ? p : existsSync(join(PLUGIN_ROOT, fixture, p)) ? fixture + p : null))
+      .filter(Boolean);
+  const block = (marker) => {
+    const lines = section.slice(section.indexOf(marker)).split('\n').slice(1);
+    const start = lines.findIndex((l) => l.startsWith('- '));
+    const end = lines.findIndex((l, i) => i > start && l.trim() === '');
+    return lines.slice(start, end).join('\n');
+  };
+  const named = {};
+  const add = (sets, list) => sets.forEach((s) => (named[s] = [...(named[s] ?? []), ...list]));
+  for (const row of section.matchAll(/^\| \*\*(\d) — .*$/gm)) add([row[1]], paths(row[0].split('|').slice(3).join('|')));
+  add(['1', '2', '3', '4', '5'], paths(block('**The common reading**')));
+  add(['1', '2', '3', '4'], paths(block('**The site reading**')));
+  add(['5'], paths(block('**The product-UI reading**')));
+  return named;
+}
+
+describe('the sets’ reading, against „The five sets"', () => {
+  const text = readFileSync(join(PLUGIN_ROOT, SCENARIOS), 'utf8');
+
+  test('the sets are the scenarios’ sets, each with its heading', () => {
+    const headings = [...text.matchAll(/^## Set (\d) /gm)].map((m) => m[1]);
+    expect(Object.keys(SETS)).toEqual(headings);
+  });
+
+  test('every file a set reads exists', () => {
+    for (const set of Object.keys(SETS)) expect(() => expand(PLUGIN_ROOT, SETS[set].reads)).not.toThrow();
+  });
+
+  test('every path „The five sets" names for a set is in that set’s reading', () => {
+    const named = namedReading();
+    expect(Object.keys(named).sort()).toEqual(Object.keys(SETS));
+    const missing = [];
+    for (const [set, paths] of Object.entries(named)) {
+      for (const p of paths) {
+        const held = SETS[set].reads.some((e) => e === p || (e.endsWith('/') && p.startsWith(e)));
+        if (!held) missing.push(`set ${set}: ${p}`);
+      }
+    }
+    expect(named[1].length).toBeGreaterThan(10);
+    expect(missing).toEqual([]);
+  });
+});

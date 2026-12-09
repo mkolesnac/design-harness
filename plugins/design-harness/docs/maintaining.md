@@ -59,39 +59,41 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
 
   A change that only deletes a superseded passage, repairs a reference or moves text
   needs no sheet.
-- **A change passes the dry run.** Before a change to the procedure is called done, the
-  dry runs of `tests/dry-runs/scenarios.md` are walked in its five sets, one fresh
-  `design-harness:dry-run-walker` agent per set, in parallel (a general-purpose agent
-  given `agents/dry-run-walker.md`'s body as its prompt, with the plugin root, does the
-  same). Each walker reads in full the skills and docs its set's runs follow and the
-  fixture project's settings file with every record its set's runs read, walks
-  each run step by step citing the passage each step follows, and returns pass or fail
-  for every criterion common to every set and for its runs' own, with the passage at
-  fault and a proposed fix. A failure is fixed in the procedure, and the failing set is
-  walked again by a fresh walker until every run passes; the change's report names the
-  sets walked and their results. Which sets a change walks:
+- **A change passes the dry run before it is committed.** The dry runs are walked once,
+  at commit (`.claude/commands/commit.md` → step 4) — never after each edit. An edit to
+  the procedure is reported done without them, its report naming the sets the commit
+  will walk. The dry runs of `tests/dry-runs/scenarios.md` are walked in its five sets,
+  one fresh `design-harness:dry-run-walker` agent per set, in parallel (a general-purpose
+  agent given `agents/dry-run-walker.md`'s body as its prompt, with the plugin root, does
+  the same). Each walker reads in full the skills and docs its set's runs follow and the
+  fixture project's settings file with every record its set's runs read, walks each run
+  step by step citing the passage each step follows, and returns pass or fail for every
+  criterion common to every set and for its runs' own, with the passage at fault and a
+  proposed fix. A failure is fixed in the procedure, and every set whose reading the fix
+  changed — the failing one, and any other that reads a file the fix touched — is walked
+  again by a fresh walker until every run passes; the change's report names the sets
+  walked and their results.
 
-  | The change touches | Sets walked |
-  |---|---|
-  | `docs/engine/steps.md` (every surface's runs take their steps from it) | 1, 2, 3, 4, 5 |
-  | `skills/improve/SKILL.md` (every design run starts in it; N4 has it pick the surface) | 1, 2, 3, 4, 5 |
-  | `docs/site/run.md` (every site run is routed by it) | 1, 2, 3, 4 |
-  | `docs/site/core.md` | 1, 2, 3, 4 |
-  | `docs/ui/*.md` | 5 |
-  | `skills/lessons/SKILL.md` (every run's step 8 starts it; L1–L3 start in it) | 1, 2, 3, 4, 5 |
-  | `docs/site/records.md`, `docs/site/pictures.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` | 1, 2, 3, 4 |
-  | the fixture project's settings file (`tests/fixtures/profile/design-harness.json`) | 1, 2, 3, 4, 5 |
-  | the fixture's site records (`tests/fixtures/profile/site/`, `docs/`) | 1, 2, 3, 4 |
-  | the fixture's app records (`tests/fixtures/profile/app/`) | 5, and 3 and 4 (S5, S15, S17 capture the app's screens) |
-  | `docs/site/page.md` (read by every run that renders directions or compositions, builds on the candidate, or runs the structure pass) | 1, 2, 4 |
-  | `docs/site/look.md` | 1, 4 |
-  | `docs/site/maintain.md` (S17 and S19 read it on the whole site) | 3, 4 |
-  | `docs/site/whole-site.md` | 4 |
-  | `docs/site/settle.md` (the site sets' criteria read it: where a run ends on the settle question, and where it must not) | 1, 2, 3, 4 |
-  | `skills/init/` (the skill, its templates, its scaffold), `docs/site/voice.md` | 1, and 5 (N5 sets up an app's records) |
-  | `docs/site/facts.md` | 2 |
-  | `docs/settings.md`, where it changes what a setting, a record's absence or a default means | the sets whose runs have that setting, record or default so (each run's state says which) |
-  | `tests/dry-runs/scenarios.md` or `agents/dry-run-walker.md` | the sets whose runs or criteria changed |
+  **Which sets a change walks is computed, not looked up.** A set walks when any file it
+  reads differs from the text it last passed on: the same text gives the same walk. What
+  each set reads is `tests/dry-runs/sets.mjs` — „The five sets" of `scenarios.md` as
+  paths, of `scenarios.md` itself only the shared part and the set's own runs, so a
+  change to one set's runs walks that set alone; `tests/dry-runs/ledger.test.mjs` fails
+  where „The five sets" names a file its set's list does not hold. The ledger,
+  `tests/dry-runs/passed.json`, holds each set's last passing walk — the hash of every
+  file it read — and is committed with the change it checked:
+
+  ```
+  node tests/dry-runs/ledger.mjs status          # each set: walk or passed, the files changed, its stamp
+  node tests/dry-runs/ledger.mjs pass <set> <stamp>
+  ```
+
+  A set's stamp is taken from `status` when its walker starts and given to `pass` when it
+  reports every run passing; `pass` refuses a stamp the set's reading has moved from
+  since, and the set is walked again. One judgement stays the walker's caller's: sets 2–4
+  consult `docs/settings.md` without reading it whole, so a change to what a setting, a
+  record's absence or a default means also walks those of them whose runs have it so
+  (each run's state says which), though `status` does not name them.
 
   A consuming project that changes, outside a run, the lines its records give the
   routing — `IDENTITY.md`'s look and page lines and „Fixed and open", the look in

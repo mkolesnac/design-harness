@@ -54,12 +54,34 @@ product (`tests/fixtures/profile/`, Wordbill). Rewrite any in the fixture's term
 
 ## Step 4 — A procedure change has walked its dry runs
 
-If the staged diff touches any path in the table under „A change passes the dry run" in
-`plugins/design-harness/docs/maintaining.md`, the sets that table names for it must have been
-walked in this session, after the last edit to those paths, each passing. If they have not,
-stop: name the sets and offer to walk them now as that section says (one fresh
-`design-harness:dry-run-walker` agent per set, in parallel). Commit without them only when
-the owner says so, and then the message says which sets were not walked.
+This is where the dry runs are walked: never after each edit, only here
+(`plugins/design-harness/docs/maintaining.md` → „A change passes the dry run before it is
+committed"). With the files staged, run
+
+```
+node plugins/design-harness/tests/dry-runs/ledger.mjs status
+```
+
+It names each set to walk, the files changed since it last passed, and its stamp; a set
+marked `passed` is not walked. Where it says a set's file is not staged, the walker would
+read text the commit does not hold: stage it or leave the change out before walking. Where
+the staged diff changes what `docs/settings.md` says a setting, a record's absence or a
+default means, add the sets of 2–4 whose runs have it so.
+
+Name the sets, then walk them as that section says: one fresh
+`design-harness:dry-run-walker` agent per set, in parallel, each given the plugin root and
+the staged diff. Each set that reports every run passing is recorded with the stamp
+`status` gave before its walk:
+
+```
+node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp>
+```
+
+A failure is fixed in the procedure and the fix staged; then `status` again — it names the
+failing set and any passed set whose reading the fix touched — and those are walked by fresh
+walkers until none is left. Stage `plugins/design-harness/tests/dry-runs/passed.json` with
+the commit. Skip the walk only when the owner says so; the ledger then records nothing, and
+the message says which sets were not walked.
 
 A new or changed tool under `plugins/design-harness/tools/` has been run against
 `tests/fixtures/site/` in this session (`CLAUDE.md` → „Tests per tool"); if it has not, run

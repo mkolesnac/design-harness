@@ -18,7 +18,12 @@ on paper — the walker edits no file.
 
 One walker per set. Each set's walker reads in full **the common reading** (below), the
 reading of its kind (**the site reading** for sets 1–4, **the product-UI reading** for
-set 5) and its set's additions, then walks its runs in the order listed.
+set 5) and its set's additions, then walks its runs in the order listed. Of this file it
+reads the shared part — all before „Set 1 — The look" — and its own set's section: no
+run refers to a run of another set, so a walker reads no other set's runs. What each set
+reads is also `tests/dry-runs/sets.mjs`, the list the dry runs' ledger hashes to tell
+which sets a change walks; a file added to a set here is added there
+(`tests/dry-runs/ledger.test.mjs` fails otherwise).
 
 | Set | Runs | Read in full, besides the common reading and the reading of its kind |
 |---|---|---|
@@ -30,7 +35,7 @@ set 5) and its set's additions, then walks its runs in the order listed.
 
 **The common reading**, for every set:
 
-- this file, whole: the state, the criteria, the set's runs;
+- this file's shared part (the sets, the state, the criteria) and the set's own runs;
 - `docs/engine/steps.md`, the steps every run takes;
 - `skills/improve/SKILL.md` (every design run starts in it, and N4 has it pick the
   surface);

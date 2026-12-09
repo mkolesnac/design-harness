@@ -1,0 +1,103 @@
+/**
+ * What each set of the dry runs reads: `scenarios.md` → „The five sets", as paths, for
+ * the ledger (`ledger.mjs`) to tell which sets a change walks. A set whose every file is
+ * as it was when the set last passed is not walked again: the same text gives the same
+ * walk.
+ *
+ * Paths are relative to the plugin root; one ending in `/` stands for every file under
+ * it. `scenarios.md` counts only its shared part (all before „## Set 1") and the set's
+ * own runs, as the walker reads it. A list may hold more than the prose names — a folder
+ * where the prose names some of its files, a file a set's runs reach that its prose
+ * leaves to the walker (each said where it is) — never less: `ledger.test.mjs` fails where
+ * „The five sets" names a file its set's list does not hold.
+ */
+
+export const SCENARIOS = 'tests/dry-runs/scenarios.md';
+
+const COMMON = [
+  SCENARIOS,
+  'agents/dry-run-walker.md',
+  'docs/engine/steps.md',
+  'skills/improve/SKILL.md',
+  'skills/lessons/SKILL.md',
+  'tests/fixtures/profile/design-harness.json',
+];
+
+const SITE = [
+  'docs/site/run.md',
+  'docs/site/core.md',
+  'docs/site/records.md',
+  'docs/site/pictures.md',
+  'docs/site/app-pictures.md',
+  'docs/site/verification.md',
+  'docs/site/settle.md',
+  'tests/fixtures/profile/site/',
+  'tests/fixtures/profile/docs/',
+  'tests/fixtures/profile/app/src/routes/login.html',
+  'tests/fixtures/site/index.html',
+  'tests/fixtures/site/pricing/index.html',
+  'tests/fixtures/site/estimate/',
+];
+
+const UI = [
+  'docs/ui/',
+  'tests/fixtures/profile/app/',
+  'tests/fixtures/profile/docs/product-facts.md',
+  'tests/fixtures/profile/docs/support-replies.md',
+  'tests/fixtures/profile/scripts/dev-url.mjs',
+  'tests/fixtures/site/login/',
+  'tests/fixtures/site/invoices/',
+  'skills/fortify/SKILL.md',
+  'skills/evaluate/SKILL.md',
+  'skills/journey/SKILL.md',
+  'skills/organize/SKILL.md',
+];
+
+export const SETS = {
+  1: {
+    name: 'The look',
+    reads: [
+      ...COMMON,
+      ...SITE,
+      'docs/site/page.md',
+      'docs/site/look.md',
+      'docs/site/voice.md',
+      'docs/settings.md',
+      'skills/init/',
+    ],
+  },
+  2: {
+    name: 'Page reworks and the candidate',
+    reads: [...COMMON, ...SITE, 'docs/site/page.md', 'docs/site/facts.md'],
+  },
+  3: {
+    name: 'Maintain',
+    // S5, S9 and S15 capture the app's screens.
+    reads: [...COMMON, ...SITE, 'docs/site/maintain.md', 'tests/fixtures/profile/app/'],
+  },
+  4: {
+    name: 'The whole site',
+    // S17 captures the app's screens.
+    reads: [
+      ...COMMON,
+      ...SITE,
+      'docs/site/page.md',
+      'docs/site/look.md',
+      'docs/site/maintain.md',
+      'docs/site/whole-site.md',
+      'tests/fixtures/profile/app/',
+    ],
+  },
+  5: {
+    name: 'Product UI',
+    // N5 sets an app's records up with init, which may reach the voice digest's doc.
+    reads: [
+      ...COMMON,
+      ...UI,
+      'docs/settings.md',
+      'skills/init/SKILL.md',
+      'skills/init/templates/',
+      'docs/site/voice.md',
+    ],
+  },
+};

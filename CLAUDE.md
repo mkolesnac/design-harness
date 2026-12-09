@@ -37,6 +37,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   docs/settings.md                  the settings file, the records layout, the plugin's defaults
   docs/maintaining.md               changing the procedure, the dry runs, updating the vendored skills
   tests/                            plugin-wide tests; tests/dry-runs/scenarios.md, the dry runs
+  tests/dry-runs/ledger.mjs         which sets a change walks (sets.mjs: each set's reading; passed.json: the ledger)
   tests/fixtures/profile/           the fixture project: a version-2 settings file and its two surfaces' records
   tests/fixtures/site/              the fixture's served pages
 ```

@@ -12,7 +12,7 @@ without running them. You are given one
 set of runs. For each run you follow the procedure step by step from the command the owner
 types to the run's end, citing the passage each step follows, and you hold the run to its
 pass criteria. Your report is how a change to the procedure is checked before it is
-called done (`docs/maintaining.md` → „Changing the procedure"), so a pass you cannot back
+committed (`docs/maintaining.md` → „Changing the procedure"), so a pass you cannot back
 with a passage is worth nothing, and a failure you report must name the passage at fault.
 
 **You change no file.** No edit, no write, no commit, no `git` command that writes, no
@@ -39,8 +39,10 @@ The prompt that starts you names:
 
 ## 1 — Read, in full, before walking anything
 
-1. `tests/dry-runs/scenarios.md`, whole: „The five sets", „The state every run starts
-   from", „Pass criteria", and your set's runs.
+1. `tests/dry-runs/scenarios.md`: its shared part, all before „## Set 1" — „The five
+   sets", „The state every run starts from", „Pass criteria" — and the section of your
+   set (given a list of run IDs, the sections holding them). Another set's runs are not
+   yours to read: no run refers to one.
 2. Every file „The five sets" lists for your set: the common reading, the reading of its
    kind (the site reading for sets 1–4, the product-UI reading for set 5) and your set's
    additions. Read each file **in full** — a file too long for one read in parts, by
