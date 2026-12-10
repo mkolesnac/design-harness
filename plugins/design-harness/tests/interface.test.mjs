@@ -17,6 +17,7 @@ import { describe, expect, test } from 'vitest';
 import { BUILTINS } from '../lib/cli.mjs';
 import { DEFAULTS, SETTINGS_VERSION } from '../lib/defaults.mjs';
 import { listDocs } from '../lib/docs.mjs';
+import { productName } from '../lib/records.mjs';
 import { TOOLS } from '../lib/tools.mjs';
 import { PLUGIN_ROOT } from './helpers.mjs';
 
@@ -140,6 +141,12 @@ describe('docs/settings.md → „What a project may rely on"', () => {
     expect(DEFAULTS.facts.stampPattern).toBeTruthy();
     expect(quoted(records)).toContain('Stage');
     expect(read('skills/init/templates/product-facts.template.md')).toContain('{{stageLine}}');
+    expect(records).toContain('`composition: …`');
+    expect(read('tests/fixtures/profile/site/IDENTITY.md')).toMatch(/\| composition: /);
+    expect(read('docs/site/run.md')).toContain('composition:');
+    expect(records).toContain('`# What <product> does …`');
+    expect(read('skills/init/templates/product-facts.template.md')).toMatch(/^# What \{\{productName\}\} does /);
+    expect(productName(read('tests/fixtures/profile/docs/product-facts.md'))).toBe('Wordbill');
     expect(records).toContain('`Market:`');
     expect(read('tests/fixtures/profile/docs/design/audience/personas.md')).toMatch(/^Market: /m);
     const everyday = read('skills/init/templates/everyday.template.md');

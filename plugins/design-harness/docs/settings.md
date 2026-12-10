@@ -907,9 +907,10 @@ plugin disagree.
     „Design-run instructions" among them;
   - in `PRODUCT.md`, the marker `<!-- impeccable:product-schema 1 -->` and, in
     „Design-run instructions", the bullets that open `**A second area: <name>**`;
-  - in `IDENTITY.md`, the first line `look: …`;
-  - in the product facts, the stamp line (`defaults.facts.stampPattern`) and the
-    „Stage" line;
+  - in `IDENTITY.md`, the first line `look: …` and, in each „Pages" row, its
+    `composition: …`;
+  - in the product facts, the title `# What <product> does …`, the stamp line
+    (`defaults.facts.stampPattern`) and the „Stage" line;
   - in the persona cards, each card's `Market:` line;
   - in a surface's `CLAUDE.md`, the everyday section's two marker lines.
 - **The steps a rule of „Design-run instructions" is filed under**, as its `###`
