@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 
 import { BUILTINS } from '../lib/cli.mjs';
-import { SETTINGS_VERSION } from '../lib/defaults.mjs';
+import { DEFAULTS, SETTINGS_VERSION } from '../lib/defaults.mjs';
 import { listDocs } from '../lib/docs.mjs';
 import { TOOLS } from '../lib/tools.mjs';
 import { PLUGIN_ROOT } from './helpers.mjs';
@@ -42,8 +42,24 @@ export function bulletsByLead(section) {
 }
 
 const ticked = (text) => [...text.matchAll(/`([^`\n]+)`/g)].map((m) => m[1]);
-const quoted = (text) => [...text.matchAll(/„([^"“”]+?)"/g)].map((m) => m[1]);
+/** The „…" names in a text, a name broken across lines joined again. */
+const quoted = (text) => [...text.matchAll(/„([^"“”]+?)"/g)].map((m) => m[1].replace(/\s+/g, ' '));
 const sorted = (xs) => [...new Set(xs)].sort();
+
+/**
+ * The `##` and `###` headings each record's template writes, as projects' records hold
+ * them: a heading renamed here breaks every project whose records were written before.
+ */
+const RECORD_TEMPLATE_HEADINGS = {
+  'PRODUCT.template.md': ['Platform', 'Stack', 'What this file binds, and what it never holds', 'What binds every design direction', 'Users', 'Product Purpose', 'Positioning', 'Operating Context', 'Capabilities and Constraints', 'Brand Commitments', 'Perception checks', 'Trust is content', 'Voice', 'Pictures — what a picture may show and claim', 'Evidence on Hand', 'Product Principles', 'Accessibility & Inclusion', 'The craft bar', 'Design-run instructions'],
+  'ui-PRODUCT.template.md': ['Users', 'Product Purpose', 'Operating Context', 'Brand Commitments', 'Perception checks', 'Product Principles', 'What binds every design direction', 'The craft bar', 'Design-run instructions', '2 — Capture'],
+  'IDENTITY.template.md': ['Pages', 'Fixed and open', 'Built so far'],
+  'product-facts.template.md': ['In one paragraph', 'Plans and price', 'What it does', 'What the product never does — so no page says it does', 'What the visitor has today, and what they believe', 'The benefits', 'Ranking', 'Checkable numbers', 'Open — needs the owner'],
+  'reader.template.md': ['headline', 'piece', 'section', 'understand'],
+};
+
+/** A template's `##` and `###` headings, in order. */
+const templateHeadings = (text) => [...text.matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].trim());
 
 const section = interfaceSection(read('docs/settings.md'));
 const bullets = bulletsByLead(section);
@@ -99,24 +115,33 @@ describe('docs/settings.md → „What a project may rely on"', () => {
     expect(steps).toContain('`-assets`');
   });
 
-  test('every name the plugin reads in a record is still read, and the fixture writes it', () => {
+  test("every heading a record's template writes is the one the section promises", () => {
+    const named = ticked(bullets['The records']).filter((t) => t.endsWith('.template.md'));
+    expect(sorted(named)).toEqual(sorted(Object.keys(RECORD_TEMPLATE_HEADINGS)));
+    for (const [template, headings] of Object.entries(RECORD_TEMPLATE_HEADINGS)) {
+      expect(templateHeadings(read(`skills/init/templates/${template}`)), template).toEqual(headings);
+    }
+  });
+
+  test('every other name the plugin reads in a record is still read, and the fixture writes it', () => {
     const records = bullets['The records'];
     const product = read('tests/fixtures/profile/site/PRODUCT.md');
-    const identity = read('tests/fixtures/profile/site/IDENTITY.md');
     for (const heading of ['The craft bar', 'Design-run instructions']) {
       expect(quoted(records)).toContain(heading);
       expect(product).toMatch(new RegExp(`^## ${heading}$`, 'm'));
     }
-    for (const heading of ['Pages', 'Fixed and open']) {
-      expect(quoted(records)).toContain(heading);
-      expect(identity).toMatch(new RegExp(`^## ${heading}$`, 'm'));
-    }
     expect(records).toContain('`look: …`');
-    expect(identity).toMatch(/^look: /);
+    expect(read('tests/fixtures/profile/site/IDENTITY.md')).toMatch(/^look: /);
     expect(records).toContain('<!-- impeccable:product-schema 1 -->');
     expect(product).toContain('<!-- impeccable:product-schema 1 -->');
     expect(records).toContain('`**A second area: <name>**`');
     expect(read('docs/ui/second-area.md')).toContain('„A second area:"');
+    expect(records).toContain('`defaults.facts.stampPattern`');
+    expect(DEFAULTS.facts.stampPattern).toBeTruthy();
+    expect(quoted(records)).toContain('Stage');
+    expect(read('skills/init/templates/product-facts.template.md')).toContain('{{stageLine}}');
+    expect(records).toContain('`Market:`');
+    expect(read('tests/fixtures/profile/docs/design/audience/personas.md')).toMatch(/^Market: /m);
     const everyday = read('skills/init/templates/everyday.template.md');
     expect(everyday).toContain('<!-- design-harness:everyday begin ');
     expect(everyday).toContain('<!-- design-harness:everyday end ');

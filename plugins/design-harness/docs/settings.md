@@ -843,10 +843,12 @@ surface:
 
 A project's own files — its commands, skills, agents and hooks, and its `CLAUDE.md`
 files outside the everyday section — may name what this section lists, and nothing
-else of the plugin. The list changes only in a release whose tag's first number moves,
-with a section of the README, „Upgrading from <N>.x", that names each old name and its
-new one; a project pins a tag (README → „Pin a version"), so a change reaches it only
-when it moves the pin. Everything else changes in any release: what happens inside a
+else of the plugin. Nothing on the list is renamed, removed or given another meaning
+except in a release whose tag's first number moves, with a section of the README,
+„Upgrading from <N>.x", that names each old name and its new one; a project pins a tag
+(README → „Pin a version"), so such a change reaches it only when it moves the pin. An
+addition — a new skill, argument, command or doc — is made in any release and joins the
+list in the same commit. Everything else changes in any release: what happens inside a
 step, the numbering and headings below a step, the order of a run's work, its agents,
 its questions and its stops. `tests/interface.test.mjs` fails when a list here and the
 plugin disagree.
@@ -871,12 +873,15 @@ plugin disagree.
   `/design-harness:evaluate`, `/design-harness:fortify`, `/design-harness:journey`,
   `/design-harness:organize`.
 - **What a run gives back.** A run that built ends with its work committed on its
-  worktree's branch, never merged, and a report naming the branch and the preview link.
-  Under `--spec` it writes the spec file: its head (the procedure, the scope in the
-  arguments' own words, the surface, the commit and the date), the spec, a folder of
-  pictures beside it named as the file plus `-assets`, and „Records the build writes".
-  Under `--verify` it reports a fix list and changes nothing. Under `auto` it asks
-  nothing, and returns what it could not settle as decision-stop items.
+  worktree's branch, never merged, and a report naming the branch: with the preview
+  link, or under `auto` with the branch's commits and no preview link. Under `--spec` it
+  writes the spec file, which stands alone: its head (the procedure, the scope in the
+  arguments' own words, the surface, the commit and the date), the spec, what
+  verification needs, a folder of pictures beside it named as the file without its
+  extension plus `-assets`, and „Records the build writes"; a run that ends on „good as
+  it is" or „Verdict only" writes none and says so. Under `--verify` it reports a fix
+  list and changes none of the project's files. Under `auto` it asks nothing, and
+  returns what it could not settle as decision-stop items.
 - **The commands**, `design-harness <command>`, each with the options its `--help`
   prints: `setup`, `config`, `docs`, `doctor`, `help`; and the tools `impeccable`,
   `static-server`, `mock-shots`, `login`, `app-shots`, `measure`, `crop`, `page-mock`,
@@ -896,9 +901,16 @@ plugin disagree.
   describes („What `config show` adds").
 - **The records**: each record's name and default path in the layout (above, „The
   records"), and what the plugin reads in them by name —
-  - in `PRODUCT.md`, the marker `<!-- impeccable:product-schema 1 -->`, „The craft bar",
-    „Design-run instructions", and in it the bullets that open `**A second area: <name>**`;
-  - in `IDENTITY.md`, the first line `look: …`, „Pages" and „Fixed and open";
+  - every `##` and `###` heading a record's template writes (`skills/init/templates/`:
+    `PRODUCT.template.md`, `ui-PRODUCT.template.md`, `IDENTITY.template.md`,
+    `product-facts.template.md`, `reader.template.md`), „The craft bar" and
+    „Design-run instructions" among them;
+  - in `PRODUCT.md`, the marker `<!-- impeccable:product-schema 1 -->` and, in
+    „Design-run instructions", the bullets that open `**A second area: <name>**`;
+  - in `IDENTITY.md`, the first line `look: …`;
+  - in the product facts, the stamp line (`defaults.facts.stampPattern`) and the
+    „Stage" line;
+  - in the persona cards, each card's `Market:` line;
   - in a surface's `CLAUDE.md`, the everyday section's two marker lines.
 - **The steps a rule of „Design-run instructions" is filed under**, as its `###`
   heading names them: `0 — Scope`, `1 — Worktree`, `2 — Capture`, `3 — Diagnose`,

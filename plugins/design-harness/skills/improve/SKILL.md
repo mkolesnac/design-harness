@@ -50,8 +50,8 @@ outside a run, which is `/design-harness:lessons`'s.
 - **The note** — every word after the scope that is neither a flag, a flag's file nor
   `auto`: the owner's words for the problem or the task. On a `ui` surface the note may
   name a folder of screenshots of a flow walked outside the run (by a project's own
-  command, say): its captures replace the run's own walk of that flow, before the build,
-  and the run walks the flow again after it (`docs/ui/core.md` → 0).
+  command, say): its captures replace the run's own walk of that flow before the build,
+  and the run's walker walks the flow after it (`docs/ui/core.md` → 0).
 - **`--spec <file>`** — design the change and write its spec to `<file>` for the
   project's own planning to build, building nothing; **`--verify <spec file>`** — check
   a build someone else made from such a spec, reporting fixes, not making them

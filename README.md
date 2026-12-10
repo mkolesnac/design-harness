@@ -181,16 +181,16 @@ pins a tag in its `.claude/settings.json`:
 }
 ```
 
-Your project's own commands, skills and hooks may start the plugin's skills and call its
-commands. Keep them to what `plugins/design-harness/docs/settings.md` → "What a project
-may rely on" lists. That list covers the skills and their arguments, the commands, the
-doc names, the records and the steps a rule in your records can be filed under. Nothing
-on it is renamed or removed within a major version (the first number of the tag), so
-moving to a newer tag with the same first number never breaks such a reference. A new
-major version comes with an "Upgrading from" section here that names each change.
-Anything not on the list, such as a step number inside a procedure doc or what a design
-run does along the way, can change in any release. Don't copy it into your project's
-files.
+Your project's own commands, skills, agents and hooks may start the plugin's skills and
+call its commands. Keep them to what `plugins/design-harness/docs/settings.md` → "What a
+project may rely on" lists. That list covers the skills and their arguments, what a run
+gives back, the commands, the doc names, the settings file, the records and the steps a
+rule in your records can be filed under. Nothing on it is renamed, removed or given
+another meaning within a major version (the first number of the tag), so moving to a
+newer tag with the same first number never breaks such a reference. A new major version
+comes with an "Upgrading from" section here that names each change. Anything not on the
+list, such as a heading or a numbered item inside a procedure doc, or what a design run
+does along the way, can change in any release. Don't copy it into your project's files.
 
 ## Update
 

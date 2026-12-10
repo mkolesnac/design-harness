@@ -2,8 +2,7 @@
 
 Pictures, one folder per verdict (the folders below), each with a line here
 on why it is there. A design run reads them for how much a page carries, never as a
-layout to describe (`docs/site/core.md` → 3 → „Judged against the calibration gallery,
-not counted"). Only a sheet the owner supplies or names, what the owner keeps, and the
+layout to describe. Only a sheet the owner supplies or names, what the owner keeps, and the
 anchors the owner turns down (below, filed at the learnings) are filed; no other draft of
 the run's is.
 

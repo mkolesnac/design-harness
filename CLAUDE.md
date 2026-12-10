@@ -48,9 +48,10 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
 ## Rules
 
 - **What a project may rely on is the plugin's interface.** Consuming projects pin a tag
-  and name only what `docs/settings.md` → „What a project may rely on" lists; a rename
-  or removal there waits for a major release (`docs/maintaining.md` → „Changing the
-  procedure"), and `tests/interface.test.mjs` keeps the list true.
+  and name only what `docs/settings.md` → „What a project may rely on" lists; a rename,
+  removal or change of meaning there waits for a major release (`docs/maintaining.md` →
+  „Changing the procedure"). A new skill, tool or doc joins that list in the same commit:
+  `tests/interface.test.mjs` fails otherwise.
 - **No project content in the plugin.** The repository is public and generic: no tracked
   file, file name or commit message names a project the plugin serves, its domain or its
   paths. `tests/no-project-content.test.mjs` checks every tracked file and every commit
@@ -77,7 +78,8 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   question for the owner is asked by a skill with `AskUserQuestion`, and only where the
   code, the repository and the records cannot answer it.
 - **Adding a tool** is one row in `lib/tools.mjs` (`name`, `run`: node | sh | exec,
-  `path` under the plugin root, `summary`) plus its folder under `tools/`. The CLI's
+  `path` under the plugin root, `summary`) plus its folder under `tools/`, and its name in
+  `docs/settings.md` → „What a project may rely on" → „The commands". The CLI's
   header comment states its usage (`design-harness <tool> --help` prints it). The CLI takes
   its arguments as given, runs in the caller's working directory, and exits non-zero on
   failure; the dispatcher passes the exit code through.
