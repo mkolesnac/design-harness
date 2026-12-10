@@ -1,5 +1,5 @@
 ---
-description: Bring this worktree's branch onto main — rebase, the tests, the dry runs on the combined text, a fast-forward — and remove the worktree
+description: Bring this worktree's branch onto main — rebase, the tests, the trial and the dry runs on the combined text, a fast-forward — and remove the worktree
 argument-hint: "[commit message for uncommitted work]"
 ---
 
@@ -7,8 +7,8 @@ argument-hint: "[commit message for uncommitted work]"
 
 Sessions that work in parallel each work in a git worktree of their own, so one session's
 edits never reach another's dry-run walkers (`plugins/design-harness/docs/maintaining.md` →
-„Parallel sessions"). In a worktree `/commit` commits without walking; the dry runs are
-walked here, once, on the text that reaches `main`: this branch's change on top of everything
+„Parallel sessions"). In a worktree `/commit` commits without trying or walking; the trial
+and the dry runs are run here, once, on the text that reaches `main`: this branch's change on top of everything
 landed before it. This command never pushes.
 
 **This command is terminal**: it ends with the branch on `main` and the worktree removed.
@@ -38,7 +38,7 @@ If `plugins/design-harness/node_modules` is missing, run `npm ci` in
 
 If `git status --porcelain` lists anything, run `/commit` (Skill tool) with `$ARGUMENTS` as
 its message, if given; the owner never has to run it first. In a worktree it commits without
-walking the dry runs. Where it asks the owner something (work to split, a red test), its
+the trial or the dry runs. Where it asks the owner something (work to split, a red test), its
 question is answered before landing goes on.
 
 Then `git status --porcelain` again. If it still lists anything (a file `/commit` left out,
@@ -74,7 +74,16 @@ cd plugins/design-harness && npm test
 Every test passes, as in `/commit` step 2: a failure is fixed here, on the combined text,
 before anything lands. Then run the leak check (step 0); a hit is fixed and committed here.
 
-## Step 4 — The dry runs, on the combined text
+## Step 4 — The trial and the dry runs, on the combined text
+
+First, the trial. Read the branch's diff (`git diff main...HEAD`) as `/commit` step 4 →
+„The trial" says. Where the diff is a change to what a run draws, try it as that step
+says, with `--base main`, from this worktree's plugin root
+(`<worktree root>/plugins/design-harness`), never the main tree's. The owner judges the
+arms blind before anything is walked. A change that fails is reworked here, in a new commit,
+and tried again. Where the diff needs no trial, say why in the report.
+
+Then the dry runs:
 
 ```
 node plugins/design-harness/tests/dry-runs/ledger.mjs status
@@ -83,7 +92,9 @@ node plugins/design-harness/tests/dry-runs/ledger.mjs status
 It names each set whose reading differs from the text it last passed on, whether this
 branch changed it or the rebase brought it in. Where the branch's diff (`git diff
 main...HEAD`) changes what `docs/settings.md` says a setting, a record's absence or a default
-means, add the sets of 2–4 whose runs have it so. Nothing to walk: go to step 5.
+means, add the sets of 2–4 whose runs have it so. If there is nothing to walk and no trial
+ran, go to step 5. If there is nothing to walk but a trial ran, record its verdict as the
+commit below says, then go to step 5.
 
 Name the sets, then walk them in the order `maintaining.md` → „A change passes the dry run
 before it is committed" gives — the rules the change touches checked first by one agent, then
@@ -106,13 +117,15 @@ only when the owner says so.
 
 Then commit what the walk changed, after `/commit`'s steps 2, 3 and 5 (the tests, the leak check, the docs for people):
 
-- **No fix, only the ledger:** stage `passed.json` and amend the branch's last commit
-  (`git commit --amend -F <file in the scratchpad>`), its message given a closing paragraph
-  that names the sets walked and their results.
+- **No fix, only the ledger or the trial's verdict:** stage `passed.json`, if the walk
+  changed it, and amend the branch's last commit
+  (`git commit --amend -F <file in the scratchpad>`). Its message gets a closing paragraph
+  that carries the trial's line (`reveal`), and names the sets walked with their results.
 - **Fixes:** stage them with `passed.json` as one commit whose message says what the walk
-  found and fixed, and the sets walked with their results.
+  found and fixed, carries the trial's line (`reveal`), and names the sets walked with their
+  results. A fix that alters what a run draws goes back to the trial first.
 - **Skipped on the owner's word:** nothing is recorded; the last commit's message says which
-  sets were not walked.
+  sets were not walked, or which trial was not made.
 
 Run the leak check once more: it reads the new message.
 
@@ -157,7 +170,8 @@ git branch -d <branch>
 ## Step 7 — Report
 
 A few lines: the commits landed (hashes and subjects), any conflict and how it was
-resolved, the tests' result, whether the leak check ran, the dry-run sets walked (and which
+resolved, the tests' result, whether the leak check ran, the trial: its line from
+`reveal`, or why none was needed, the dry-run sets walked (and which
 were brought in by the rebase) with their results, or skipped, whether the worktree was
 removed. `main` is not pushed.
 

@@ -1,5 +1,5 @@
 ---
-description: Run the repository's checks — the tests, the leak check, the dry runs a procedure change needs — then commit
+description: Run the repository's checks — the tests, the leak check, the trial and the dry runs a procedure change needs — then commit
 argument-hint: "[commit message]"
 ---
 
@@ -11,8 +11,8 @@ command never pushes: the pre-push hook guards the push. `$ARGUMENTS`, if presen
 the commit message.
 
 In a git worktree (`git rev-parse --git-dir` differs from `git rev-parse --git-common-dir`)
-this commits on the worktree's branch, and the dry runs of step 4 wait for `/land`, which
-walks them once on the text that reaches `main`. The leak check is the main tree's hook,
+this commits on the worktree's branch, and the trial and the dry runs of step 4 wait for
+`/land`, which runs them once on the text that reaches `main`. The leak check is the main tree's hook,
 `"$(git rev-parse --git-common-dir)/hooks/pre-push"`, in the main tree and in a worktree
 alike; below it is called `<hook>`. In a worktree, resolve it once and call it by its
 absolute path, and run git as plain, separate commands: an isolated session refuses a chain,
@@ -60,12 +60,77 @@ subject. Read the staged diff (`git diff --cached`) for them: an example, a fixt
 comment or a test that describes a real project's domain instead of the fixture's invented
 product (`tests/fixtures/profile/`, Wordbill). Rewrite any in the fixture's terms.
 
-## Step 4 — A procedure change has walked its dry runs
+## Step 4 — A procedure change is tried against its base and walks its dry runs
 
-**In a worktree, nothing is walked here.** Run `ledger.mjs status` (below) and name, in the
-report, the sets `/land` will walk; the commit's message says the dry runs are walked at
-landing, and `passed.json` is not changed. Then go on to the paragraph on tools at the end of
-this step.
+**In a worktree, nothing is tried or walked here.** Say, in the report, whether the change
+needs a trial (below, „Which changes need a trial") and of which kind. Run
+`ledger.mjs status` (below) and name the sets `/land` will walk. The commit's message says
+that the trial and the dry runs are done at landing, and `passed.json` is not changed. Then
+go on to the paragraph on tools at the end of this step.
+
+### The trial
+
+A change to what a run draws is run against the text it replaces, on the same input, and
+the owner judges the two blind before the change is committed:
+`plugins/design-harness/docs/maintaining.md` → „A change to what a run draws is tried
+before it is called done" says how. It is tried before the dry runs: a trial the change
+fails changes the text, and a walk made before it would have to be walked again.
+
+**Which changes need a trial.** Read the staged diff against that passage's five kinds:
+`look` (what a direction must be or keep, or how a sheet is judged or filtered), `page`
+(what a page rework's compositions must be or keep, or how the picked one is comped or
+drawn), `picture` (what a picture agent's candidates must be or keep), `sections` (the
+section reader, Assessment A's section or header verdicts) and `ui` (what a product-UI
+run's directions must be or keep, or how the set is compared). Read every hunk against
+them where the diff touches `docs/site/`, `docs/ui/`, `docs/engine/steps.md`,
+`tools/questions/`, or a tool a run draws or reads with (`blind-read`, `blind-set`,
+`image`, `page-mock`, `mock-shots`, `option-sheet`, `evaluate-copy`). A change that only
+deletes a superseded passage, repairs a reference or moves text needs no trial. Name in the
+report which kinds the change is. Where it is none, name the files of that list it touches
+and why none of the five applies.
+
+**For each kind the change is:**
+
+1. State the change's intent: `improves` where it is meant to make the output better,
+   `no-harm` where it closes a gap and must not make the output worse. Then check the
+   machine, `plugins/design-harness/bin/design-harness doctor`. Where it reports a
+   missing tool, or a missing image key for a kind that draws (every kind but
+   `sections`), stop and say what is missing. Ask the owner with `AskUserQuestion`
+   whether to fix it and run the trial, or skip the trial: this is the only place the
+   trial is skipped.
+2. Prepare the arms in the scratchpad, against `HEAD`:
+
+   ```
+   node plugins/design-harness/tests/trial.mjs prepare --kind <kind> --base HEAD --intent <intent> --out <scratchpad>/trial-<kind>
+   ```
+
+   Write the stage's input into the trial's `input.md` (maintaining.md's bullet „One
+   input" says what it holds for each kind), once, before any sample runs.
+3. Start one fresh background `general-purpose` agent per sample, all at once. Each is
+   given only the line `prepare` printed for its sample, the trial's `input.md`, and from
+   maintaining.md the bullet „One fresh background agent per sample" and its kind's entry
+   under „What each kind runs and judges", as its rules. Read none of their output while
+   they run. A sample that fails is run again as that bullet says.
+4. Once every sample has written its sheet, run `trial.mjs blind <folder>`. Show the owner
+   the two labels side by side: for a kind that draws, one sheet per label
+   (`plugins/design-harness/bin/design-harness option-sheet`, one option per sample, its
+   files in their numbered order), opened with `open <png>`; for `sections`, the two
+   labels' verdict files, opened the same way. Then ask with `AskUserQuestion`. The
+   question names the change and the stage tried, never which arm is which, and its
+   options are „X is better", „Y is better", „No difference" and „Both swung". Where the
+   owner names a piece turned down for how finished it looks, file it into
+   `~/.cache/design-harness/trial/anchors/`.
+5. Run `trial.mjs reveal <folder> --pick <X|Y|same|swung>`, then `trial.mjs clean
+   <folder>`. Read each sample's `places.md`, and tell the owner the key, the verdict,
+   and each arm's places beside the craft bar, or that the readings gave none. A change
+   that fails is reworked and tried again in a new folder, or dropped.
+
+The commit's message carries the line `reveal` printed (the kind, the intent, the samples,
+the pick and the verdict) and, beside it, each arm's places or that none were given. If the
+owner chose to skip at item 1, the message says which trial was not made, on the owner's
+word.
+
+### The dry runs
 
 In the main tree, this is where the dry runs are walked: never after each edit, only here
 (`plugins/design-harness/docs/maintaining.md` → „A change passes the dry run before it is
@@ -158,8 +223,8 @@ The message, unless `$ARGUMENTS` gives one, follows this repository's history
 - a subject that is one sentence saying what changed, in the plugin's terms — a tool's
   change may open with the tool's name and a colon;
 - for anything beyond a small fix, a body of short paragraphs: why the change was needed
-  (what went wrong, what a run found), what changed, and the dry-run sets walked with their
-  results;
+  (what went wrong, what a run found), what changed, the trial's line with the
+  owner's blind pick and verdict (step 4), and the dry-run sets walked with their results;
 - no `Co-Authored-By` or other trailer.
 
 Pass the message through a file (`git commit -F <file in the scratchpad>`) so its quotes
@@ -213,8 +278,10 @@ notes pass test 2, so the rounds end.
 ## Step 8 — Report
 
 A few lines: the commit (hash and subject), what was left out as another session's, the
-tests' result (and any flaky test, by name), whether the leak check ran, the dry-run
-sets walked or skipped (in a worktree: the sets `/land` will walk), and step 5's outcome:
+tests' result (and any flaky test, by name), whether the leak check ran, the trial: its
+kind, intent, the owner's blind pick and verdict, or why no trial was needed (in a worktree:
+whether `/land` will run one), the dry-run sets walked or skipped (in a worktree: the
+sets `/land` will walk), and step 5's outcome:
 whether the guide needed a change, the diagrams rendered, and the fresh reader's findings.
 Then the follow-ups as step 7 judged them: the kept ones, offered to do now, and the
 dropped ones, one line each with the reason.

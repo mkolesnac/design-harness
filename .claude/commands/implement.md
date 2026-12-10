@@ -6,7 +6,8 @@ argument-hint: "[item numbers from this session, or a description of the change]
 # Implement
 
 This command builds changes to the plugin and lands them on `main`. The owner answers
-questions and approves once, at the checkpoint (step 3), and types nothing else.
+questions, approves once at the checkpoint (step 3), judges blind the trial of any lane that
+changes what a run draws (`/land` step 4), and types nothing else.
 `$ARGUMENTS` says what to build:
 
 - **nothing:** every item this session proposed and the owner agreed to;
@@ -111,8 +112,8 @@ Read `CLAUDE.md`, and `plugins/design-harness/docs/maintaining.md` where the lan
 the procedure.
 
 Build the items below in order, one commit per item, each following
-`.claude/commands/commit.md` (read it): its steps 1–3 and 6. In a worktree it walks no dry
-runs, and its step 5 is left to the session that lands this lane. Run git as plain,
+`.claude/commands/commit.md` (read it): its steps 1–3 and 6. In a worktree it runs no trial
+and walks no dry runs, and its step 5 is left to the session that lands this lane. Run git as plain,
 separate commands; write each commit message with the Write tool to a file in your
 scratchpad directory and commit with `git commit -F`. Where commit.md or the work says to ask the
 owner, do not guess: stop, and end with the question, the options and your recommendation.
@@ -166,9 +167,9 @@ printed. Never two at a time.
    agent could not.
 
 **Then `/land`** (Skill tool), in the lane's worktree. It rebases onto `main`, which now
-holds the lanes landed before; runs the tests and the leak check; walks the sets `status`
-names on the combined text; fast-forwards `main`; removes the worktree; and leaves this
-session in the main tree. A walk's failure is fixed there, in that lane. A stop in `/land`
+holds the lanes landed before; runs the tests and the leak check; runs the blind trial of a
+change to what a run draws; walks the sets `status` names on the combined text;
+fast-forwards `main`; removes the worktree; and leaves this session in the main tree. A walk's failure is fixed there, in that lane. A stop in `/land`
 stops this command: report what has landed and what has not.
 
 After each landing, while this session's own lane is not finished, enter its worktree again
@@ -176,7 +177,7 @@ After each landing, while this session's own lane is not finished, enter its wor
 
 ## Step 7 — Report
 
-A short table: each lane, its items, who built it, the sets walked with their results, its
+A short table: each lane, its items, who built it, its trial's verdict (or none needed), the sets walked with their results, its
 commits on `main`. Then the items held back as waiting, each with what it waits on and the
 `/implement` that builds it once that is in; anything an agent found that the brief did not
 foresee; and that `main` is not pushed.

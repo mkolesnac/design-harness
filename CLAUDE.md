@@ -41,6 +41,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   tests/dry-runs/ledger.mjs         which sets a change walks (sets.mjs: each set's reading; passed.json: the ledger)
   tests/reader-docs.test.mjs        the docs for people and their mechanical rules
   tests/render-mermaid.mjs          renders a doc's Mermaid diagrams in both themes, for a maintainer to look at
+  tests/trial.mjs                   a change to what a run draws, run against its base on the same input, judged blind (trialLib.mjs, its test)
   tests/fixtures/profile/           the fixture project: a version-2 settings file and its two surfaces' records
   tests/fixtures/site/              the fixture's served pages
 ```

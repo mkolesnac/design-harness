@@ -28,37 +28,91 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   into the plugin. The plugin changes for a gap in the method that holds for any product's site
   (the rule „No project content in the plugin" of the repository's `CLAUDE.md`), never
   for one owner's taste.
-- **A change to what a run draws is tried before it is called done**, so a swing is
-  caught in minutes rather than after a full run. It is tried on the fixture project's
-  homepage: a scratch git repository holding a copy of `tests/fixtures/profile/` (a
-  version-2 settings file and its records), its web surface's start command set with
-  `design-harness setup --yes --set 'web.start=design-harness static-server <plugin
-  root>/tests/fixtures/site --port {port}'` so the fixture site is the site, the product
-  facts' stamp rewritten to the scratch repository's commit (so the run reports no
-  stale facts), and `IDENTITY.md` set to the mode the stage needs (`look: exploring` for stage B; `look:
-  settled <date>` with the homepage's line `composition: exploring` for a page rework).
-  A change made for a consuming project's owner is tried on that project's homepage the
-  same way. The owner — whoever the change answers to; the plugin's maintainer for a
-  change of the plugin's own — sees the sheet before the change is reported finished:
-  - a change that alters what a direction must be or keep, or how a sheet is judged or
-    filtered before the owner sees it, is tried on stage B alone (`docs/site/look.md` →
-    3 → „B. The language"): three pairs beside the candidate's two screens, all in
-    today's argument;
-  - a change to what a settled page rework's compositions must be or keep is tried on
-    that stage alone: the roll's three comps of the homepage in today's argument
-    (`docs/site/page.md` → 3 → „C"); a change to how the picked composition is comped or
-    drawn, on one card the owner picks from such a roll — its comps and its drawn
-    screens on one sheet;
-  - a change to what a picture agent's candidates must be or keep is tried on one
-    picture of the homepage: its candidates with their comps (`docs/site/core.md` → 2b,
-    item 6);
-  - a change to the section reader (`docs/site/core.md` → 3 → „Every section is read
-    blind, whole") or to Assessment A's section or header verdicts, which do not read
-    stage B, is tried instead on the homepage, every section read or judged and its
-    header judged: the owner sees which sections fail and why, and the header's verdict.
+- **A change to what a run draws is tried before it is called done**, against the text
+  it replaces, so a swing, or a change that gains nothing, is caught in minutes rather
+  than after a full run. One sheet of the new text shows only that nothing looks broken:
+  two draws of the image model differ more than most changes do, and a generated
+  picture's finish flatters any text. So the stage is run on both texts, on the same
+  input, and the owner judges the two blind. A change of the plugin's own is tried at
+  commit (`.claude/commands/commit.md` → step 4 → „The trial"), or in a worktree at
+  landing (`.claude/commands/land.md` → step 4), before its dry runs; a fix made after
+  the trial, by the rules agent or a walk, that alters what a run draws sends the change
+  back to the trial. A change made for a consuming project's owner is tried on a clone of
+  that project (`--project`), used as committed: its `IDENTITY.md` is already in the mode
+  the stage needs, or the trial waits until it is. That owner judges it.
+  - **The arms.** `node tests/trial.mjs prepare --kind <kind> --base <commit> --intent
+    <intent> --out <folder>` checks the base out (`HEAD` for a staged change, `main` for
+    a branch) as a detached worktree and makes two samples of each arm, the base and the
+    change. The change's arm is the plugin root's working tree, unstaged edits included.
+    Each sample is a scratch git repository holding a copy of `tests/fixtures/profile/`,
+    set up by its arm's own `bin/design-harness setup`, with the web and the app surface
+    served by its arm's `static-server` over `tests/fixtures/site/`, `IDENTITY.md` in the
+    mode the stage needs (`look: exploring` for stage B; `look: settled <date>` with the
+    homepage's line `composition: exploring` for a page rework), and the product facts'
+    stamp at the scratch commit.
+  - **The intent** is stated before anything runs. A change meant to improve the output
+    (`improves`) passes only when the owner picks its arm. A change that closes a gap
+    and must do no harm (`no-harm`) passes unless the owner picks the base. Both arms
+    swung fails either.
+  - **One input.** What the stage takes from the stages before it is written once into
+    the trial's `input.md` and handed whole to every sample: stage B's argument; stage
+    C's picked language and argument; a picture's brief; for `sections`, the homepage's
+    captures, taken once and named by their paths; for `ui`, the rework's request.
+  - **One fresh background agent per sample**, given only its plugin root, its scratch
+    project, its kind's entry below, and the input. It follows that root's text for the
+    stage, calls every `design-harness` command through that root's `bin/design-harness`,
+    and takes the recommended option wherever the stage would ask the owner (as `auto`
+    does). It writes what the owner is to judge into the sample's `sheet/` folder, its
+    files named so that their sorted order is the order of its kind's entry, and the
+    craft-bar places the stage's readings gave, or that they gave none, into the
+    sample's `places.md`, beside `sheet/`. It returns „done" and nothing about what it
+    made. The session that made the change reads no sample's output before the owner has
+    judged. A sample that fails is run again by a fresh agent; one that fails twice ends
+    the trial, and the owner is told why.
+  - **The owner judges blind.** `trial.mjs blind <folder>` copies the arms' `sheet/`
+    folders under the labels X and Y in a random order and keeps the key in a file. The
+    owner sees both and answers „X is better", „Y is better", „No difference" or „Both
+    swung"; `trial.mjs reveal <folder> --pick <X|Y|same|swung>` records the answer, then
+    prints the key, the verdict and the line the commit message carries. A piece the
+    owner turns down in a trial for how finished it looks is filed into the trial
+    anchors, `~/.cache/design-harness/trial/anchors/`, never into the repository.
+  - **A score beside the pick**, once the trial anchors hold four pieces: `prepare`
+    copies them into each scratch project's gallery `anchors/`, so the stage's own
+    craft-bar readings place each arm's pieces (`docs/site/core.md` → 3 → „Beside the
+    craft bar"), and each sample's `places.md` is read after `reveal`. With fewer, the
+    readings place nothing, and the report says so.
+  - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
+    - `look`, a change that alters what a direction must be or keep, or how a sheet is
+      judged or filtered before the owner sees it: stage B alone (`docs/site/look.md` →
+      3 → „B. The language"), the coded pair of the direction the sample recommends
+      first, its three generated pairs after it. The coded pairs are what the owner
+      judges; the generated pairs stand beside them.
+    - `page`, a change to what a settled page rework's compositions must be or keep:
+      that stage alone, the roll's three comps of the homepage (`docs/site/page.md` → 3
+      → „C"). A change to how the picked composition is comped or drawn is tried on one
+      card from such a roll, its comps and then its drawn screens.
+    - `picture`, a change to what a picture agent's candidates must be or keep: one
+      picture of the homepage, its candidates with their comps (`docs/site/core.md` →
+      2b, item 6).
+    - `sections`, a change to the section reader (`docs/site/core.md` → 3 → „Every
+      section is read blind, whole") or to Assessment A's section or header verdicts:
+      every sample reads the input's captures, and its `sheet/` holds one text file, its
+      verdicts per section and the header's. The owner judges blind which arm's verdicts
+      are right.
+    - `ui`, a change to what a product-UI run's directions must be or keep, or to how
+      the set is compared before the owner sees it (`docs/ui/core.md` → 3 → „Rework"):
+      the fixture's invoice list (`/invoices/`, signed in through `/login/`) alone, as
+      far as the comparison sheet (`mock-shots --compare`), that sheet first and the
+      directions' captures after it. A change to `docs/ui/new-screen.md`'s directions is
+      tried the same way, on one new screen briefed beside the invoice list. A run's
+      built screens are code, which the build's checks and the finish reviewer already
+      judge, so they take no trial.
+  - `trial.mjs clean <folder>` removes the base's worktree once the owner has judged.
 
-  A change that only deletes a superseded passage, repairs a reference or moves text
-  needs no sheet.
+  The commit message carries the line `reveal` prints (the kind, the intent, the
+  samples, the owner's pick and the verdict) and, beside it, each arm's places or that
+  none were given. A change that only deletes a superseded passage, repairs a reference
+  or moves text needs no trial.
 - **A change passes the dry run before it is committed.** The dry runs are walked once,
   at commit (`.claude/commands/commit.md` → step 4), or in a worktree at landing
   („Parallel sessions" below) — never after each edit. An edit to
@@ -148,7 +202,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   `main`, not from `origin`, and `/land` can leave it again to fast-forward `main`. In
   the shared tree one session's edits are read by another's walkers, and every edit sends
   that walk back to the start. In a worktree `/commit` commits without walking, and `.claude/commands/land.md` lands the
-  branch: it rebases onto `main`, runs the tests, walks the sets `ledger.mjs status` names
+  branch: it rebases onto `main`, runs the tests and the trial of a change to what a run
+  draws, walks the sets `ledger.mjs status` names
   on the combined text (this branch's change and every landing before it), records them,
   fast-forwards `main` and removes the worktree. A change that touches no set's reading
   walks nothing; two changes to a file every set reads walk every set once each, as they
