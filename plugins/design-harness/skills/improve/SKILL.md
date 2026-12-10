@@ -1,6 +1,6 @@
 ---
 name: improve
-description: "Use for any design work on a project set up with design-harness — a page of its marketing site or a screen of its product UI (an app, an internal tool) — carried to a verified, built result: a problem report („the homepage doesn't convince\", „the invoice list is heavy\"), a page or a screen, a section, a picture, new design directions for the site's look, a page rework, a whole-site or whole-surface run, a second area of an app (a role's own navigation, such as a team owner's or an admin's view); with --spec it writes the change's spec for a project's own planning to build, with --verify it checks such a build. Also when the owner asks to settle the site's look or a page, to bring the product facts up to date, or to count what customers said from an export."
+description: "Use for any design work on a project set up with design-harness — a page of its marketing site or a screen of its product UI (an app, an internal tool) — carried to a verified, built result: a problem report („the homepage doesn't convince\", „the invoice list is heavy\"), a page or a screen, a new screen of the product designed from a brief, a section, a picture, new design directions for the site's look, a page rework, a whole-site or whole-surface run, a second area of an app (a role's own navigation, such as a team owner's or an admin's view); with --spec it writes the change's spec for a project's own planning to build, with --verify it checks such a build. Also when the owner asks to settle the site's look or a page, to bring the product facts up to date, or to count what customers said from an export."
 argument-hint: "[<surface>[/<page or route>]] [note…] [--spec <file> | --verify <spec file>] [auto]"
 ---
 
@@ -83,7 +83,9 @@ From the project root:
    that open with the bold words „A second area:" (`**A second area: <its name>**`) (`docs/ui/second-area.md` → „A second area") and nothing
    else of that surface's records — the
    run saying in one line which it chose. A note that names a page, a screen or an area
-   is that surface's, whatever it judges; a
+   is that surface's, whatever it judges; a note that names no page, screen or area of
+   any surface and asks for a screen the product UI does not have („a screen where a translator sees what each agency owes") is the `ui`
+   surface's where the project has only one (`docs/ui/new-screen.md`); a
    note that names none and judges the site's look („dull", „loud", „busy", „the
    variants"), or asks for one of the site's record tasks (item 4), is the site's where
    the project has one. Under `--verify` the spec file is read first, its surface and

@@ -112,12 +112,29 @@ it chose.
 | You type | What it does |
 |---|---|
 | `/design-harness:improve app/invoices` | One screen of the app: the screen at `/invoices` |
+| `/design-harness:improve app/earnings what each client owes me this month` | A new screen of the app, designed from what you describe (below) |
 | `/design-harness:improve app` | The whole app: fixes what all screens share (colours, type, navigation) and gives you a ranked list of screens to improve next |
 | `/design-harness:improve web/pricing` | One page of the site |
 | `/design-harness:improve web` | The whole site, in the same spirit as the whole app |
 | `/design-harness:improve the price card's text is too small` | No name: Claude finds the page and says which one it chose |
 
 **An app run** usually asks you nothing beyond picking an alternative, when there is one.
+
+**A new screen of the app.** Name a route the app doesn't have yet and say what the
+screen is for: who uses it, what it shows and what they can do there. That description
+is the screen's brief. You can also leave the route out and ask for "a screen where…";
+Claude then proposes the route. Claude first checks the code for each part of the brief.
+It finds where the data comes from and which screens already show it. If existing
+screens already do the whole job, Claude tells you where instead of building a second
+one. It then draws two or three alternatives in your app's existing colours, type and
+menu. One of them is laid out like the app's nearest similar screen. If a screen already
+shows the main thing you asked for, another alternative adds the job to that screen
+instead of making a new one. You pick one, and Claude
+builds the screen and adds a link to it in the menu. Two things it never does. It never
+invents data the app doesn't store: that part is left out and listed as a question for
+you. And it never changes the look of the whole app: such a change is proposed as a
+whole-app run. A run on a new screen has no "before" score, only a score after the
+build.
 
 **An app with a second area.** Some apps give one kind of user a separate area with its
 own menu. Examples are a team owner who oversees several members' workspaces, or an
@@ -283,7 +300,7 @@ answer or ask for something different.
 | 1 · Understand | Settings it can't work out, only if `design-harness.json` is missing or out of date | all |
 | 1 · Understand | Which part of the app to review, the main app or a second area, only in a whole-app run on an app that has one | app |
 | 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run that shows screenshots of your app |
-| 3 · Diagnose | A fix that a rule of yours forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
+| 3 · Diagnose | A fix that a rule of yours forbids, or a part of a new screen's brief that one forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
 | 4 · Propose | Which alternative, only when it drew several, with "keep today's" as an answer too | all |
 | 4 · Propose | The site's structure (whole-site runs), the page's message, the look or layout, one screen per section, redrawn pictures and photographs | site |
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |

@@ -8,7 +8,8 @@ problem the owner describes about a screen of the product — „the new-invoice
 confusing", „the invoice list is heavy", or just a route — and carries it to a verified
 result: diagnose, propose, build (phase by phase where the change is structural), verify
 and report. The owner never invokes an Impeccable sub-command and is asked only at the
-engine's stops: whether to allow a fix a binding rule blocks, which design direction to
+engine's stops: whether to allow a fix a binding rule blocks (or, on a new screen, an
+item of its brief), which design direction to
 take when the run renders more than one, a correction after the build that judges the
 look without naming the fix, a miss whose fix would change the picked look, and the
 learnings once the work is done, asked
@@ -34,7 +35,10 @@ What follows the surface's name in the arguments (`skills/improve/SKILL.md` →
 - **`<surface>/<route>`** — one screen: `<route>` the screen's path without its leading
   slash (`app/invoices` is `/invoices`); `<surface>/` alone is the surface's home route,
   `/`. A route with a parameter takes a real value (`app/clients/42`), or keeps the
-  parameter's name, which the run fills from the capture account's data.
+  parameter's name, which the run fills from the capture account's data. A route no
+  screen of the surface serves is a new screen (`docs/ui/new-screen.md`): with a note,
+  the note is its brief; with none, the run ends at step 0 with one line naming the
+  command that designs it (`docs/ui/new-screen.md` → 0).
 - **`<surface>` alone** — a whole-surface run (`docs/ui/whole-surface.md`): a sample of
   the surface's screens judged as one product, the vocabulary set once and the screens
   queued; with or without a note. Where the surface's records name a second area — a
@@ -48,7 +52,10 @@ What follows the surface's name in the arguments (`skills/improve/SKILL.md` →
   („the invoice list") runs
   on that screen, its route found from `surfaces.<s>.pagesDir` and the surface's
   navigation; a note that names an overlay („the rate modal on
-  /invoices") makes the overlay the screen of the scope; a note that names no screen,
+  /invoices") makes the overlay the screen of the scope; a note that asks for a screen
+  the surface does not have („a screen where a translator sees what each agency owes")
+  is a new screen, the note its brief and its route the run's proposal
+  (`docs/ui/new-screen.md` → 0); a note that names no screen,
   only a problem, has the run find the screen (`docs/ui/core.md` → 0). With no note
   either (the project's only surface), the scope is the surface's home route, `/`, the
   run saying so in one line.
@@ -56,8 +63,8 @@ What follows the surface's name in the arguments (`skills/improve/SKILL.md` →
 A note that names an overlay after `<surface>/<route>` makes the overlay the screen of
 the scope there too. Under `--verify` the scope is the spec's
 (`skills/improve/SKILL.md` → „Arguments"), the scope compared being `<surface>[/<route>]`
-alone; on a whole-surface run the area is the spec's head's, as an overlay, the note and
-the rest are the spec's. `--spec` runs steps 0–4, the direction question included where more than one
+alone; on a whole-surface run the area is the spec's head's, as an overlay, a new
+screen, the note and the rest are the spec's. `--spec` runs steps 0–4, the direction question included where more than one
 direction is rendered, then step 5's spec; `--verify` the after captures, the
 reassessment, the blind readers and the fix list, fixes reported, not made
 (`docs/engine/steps.md` → „Spec and verify modes").
@@ -115,7 +122,8 @@ numbers:
 2. **`docs/ui/core.md`** — what every product-UI run does.
 3. **`docs/ui/whole-surface.md`**, on a whole-surface run, a second area's included.
 4. **`docs/ui/second-area.md`**, on a whole-surface run on a second area.
-5. **The surface's „Design-run instructions"** (`PRODUCT.md` → „Design-run
+5. **`docs/ui/new-screen.md`**, on a new screen.
+6. **The surface's „Design-run instructions"** (`PRODUCT.md` → „Design-run
    instructions"), read at step 0 and held through the run: a bullet outside a step
    heading binds the whole run, a rule under a `###` heading naming a step (`### 3 —
    Diagnose` …) is part of that step and is read with it, by whoever reads the step, and

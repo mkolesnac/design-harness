@@ -6,7 +6,8 @@ Read by every product-UI run — a run of `/design-harness:improve` on a surface
 reads the scope at step 0 and names the files the run reads, in order. This file holds
 what every product-UI run adds to those steps, under their numbers and section names. A
 whole-surface run also reads `docs/ui/whole-surface.md` after it, and a run on a second
-area `docs/ui/second-area.md` after that; they add to the steps under the same numbers and
+area `docs/ui/second-area.md` after that; a run on a new screen reads
+`docs/ui/new-screen.md` after it. They add to the steps under the same numbers and
 replace a sentence of this file or of the engine only where they say so. Where all of
 them are silent, the engine's step applies as written.
 
@@ -42,7 +43,8 @@ not the run's. The surface where that data is entered is its **source surface**.
 ## Where a product-UI run stops
 
 Only at the engine's stops: a fix a binding rule blocks (`docs/engine/steps.md` → 3 → „A
-P1 or P2 finding whose recommended fix a binding rule blocks"), the direction when two
+P1 or P2 finding whose recommended fix a binding rule blocks"; on a new screen, an item
+of its brief one rules out, `docs/ui/new-screen.md` → 3), the direction when two
 or more were rendered (→ 4 → „Then exactly one of three things"), a correction after the
 build that judges the look without naming the fix, or a miss whose fix would change the
 picked look (→ 6, item 4), and the learnings (→ 8, asked by
@@ -90,8 +92,9 @@ directions lead's builders: 3 → „Rework".
 
 ## 0 — Scope and the user's notes
 
-- **The scope is `docs/ui/run.md`'s** („The scope"): one screen by its route, the whole
-  surface (`docs/ui/whole-surface.md`), its main area or a second area
+- **The scope is `docs/ui/run.md`'s** („The scope"): one screen by its route, a screen
+  the surface does not have yet, designed from a brief (`docs/ui/new-screen.md`), the
+  whole surface (`docs/ui/whole-surface.md`), its main area or a second area
   (`docs/ui/second-area.md`).
 - **An overlay is a valid scope** („the rate modal on /invoices"): then it is the
   surface — its own one thing, zero state and copy — and its host page is a neighbour

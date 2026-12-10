@@ -1169,7 +1169,7 @@ for steps 2–5, and the build is someone else's:
   you go on changing this design in this session, run `/design-harness:lessons`
   before you finish." (8). A run that ends at step 0 with one line (no surface
   picked, a site's record task on a surface that is not a
-  site, a note already met, a `--verify` file no design run wrote or a scope that is
+  site, a note already met, a new screen without its brief, a `--verify` file no design run wrote or a scope that is
   not its spec's, `--spec` and `--verify` together) prints
   no lessons line; a run that stops later (at step 1, its server never answering)
   ends what it says with it.

@@ -118,7 +118,8 @@ From a Claude Code session in the project:
 
 `/design-harness:improve` takes a scope (`web/pricing`, `app/invoices`, or a surface
 alone for the whole site or app, which asks which part to review when the app has a
-second area with its own menu) and a note in your
+second area with its own menu, or a route the app does not have yet, with a note that
+describes the new screen) and a note in your
 words — or the note alone ("the price card's text is too small"), and it finds the page
 or screen. It picks what the run does: on a site whose look is still open, three design
 directions; once you have settled the look, a page rework, fixes, a section, a picture,

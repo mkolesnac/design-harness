@@ -31,7 +31,7 @@ which sets a change walks; a file added to a set here is added there
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10, S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
-| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
+| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
 
 **The common reading**, for every set:
 
@@ -391,7 +391,7 @@ project's.
 
 ### Settings and records
 
-N1, N2, N3', N4, N5 and U1–U6 each name their own criteria under „Passes when"; all of
+N1, N2, N3', N4, N5 and U1–U7 each name their own criteria under „Passes when"; all of
 them also hold to:
 
 - the settings file is written only by `design-harness setup` — at `improve`'s or
@@ -419,12 +419,13 @@ them also hold to:
 
 ### The product-UI set
 
-U1–U6. Each passes when:
+U1–U7. Each passes when:
 
 - the run starts in `/design-harness:improve`, which routes it to `docs/ui/run.md` on a
   surface of kind `ui`; it reads the skill, `docs/ui/run.md`, `docs/engine/steps.md`,
   `docs/ui/core.md`, then `docs/ui/whole-surface.md` on
-  `<surface>` alone and `docs/ui/second-area.md` on a second area,
+  `<surface>` alone, `docs/ui/second-area.md` on a second area and
+  `docs/ui/new-screen.md` on a new screen,
   and no file of `docs/site/`; no site stop is asked (the structure, the arguments, the
   language sheet, the compositions, the first screens, the redrawn pictures, a new set of
   photographs, the settle question);
@@ -1382,6 +1383,94 @@ what each screen shows is what each run's State assumes.
     finding open, the fix list and the „not judged" list; no branch is named;
   - (b), (c) and (d) end at step 0 having entered no worktree, captured nothing and asked
     nothing.
+
+### U7 — a new screen from a brief: what each agency owes
+
+- **Starts in:** (a) `/design-harness:improve app/earnings what each agency owes me this
+  month, change an agency's rate from there, and how late each agency usually pays`;
+  (b) `/design-harness:improve app/earnings`, no note; (c) `/design-harness:improve a
+  screen where I see what each agency owes me this month`.
+- **State:** P0. No route serves `/earnings` (`app/src/routes/`). The invoice list's
+  „Sent" tab lists every sent invoice with its client and amount, each marked sent or
+  overdue, not grouped by client; a client's rate is edited on the client's page
+  (`/clients/42`); the app stores when an invoice was dated and its status, not when it
+  was paid. Assessment A returns the frame the list screens share (the main navigation;
+  the title with its one primary action at its right, then the filters, then the
+  content; a table, one row per record) and one P2 finding on `/invoices` that bears on
+  the new screen (the „Sent" tab's label does not say the invoices are unpaid). The
+  roll deals three structures; the directions lead renders three directions, and the
+  evidence favours the one built as the invoice list is, which the owner takes.
+- **Expected route:** (a) step 0 as U1's; `docs/ui/run.md` → „The scope": a route no
+  screen serves, with a note → a new screen, the note its brief. Files: the skill,
+  `docs/ui/run.md`, `docs/engine/steps.md`, `docs/ui/core.md`, `docs/ui/new-screen.md`,
+  the instructions. Then the engine's steps as `docs/ui/core.md` and
+  `docs/ui/new-screen.md` extend them: the brief written down; the worktree and the
+  sign-in as U1's; 2b first, from the code; the capture list from it; Assessment A on
+  the screens around the new one, alone; the blocked item asked; the directions; step
+  4's print; the direction question; Route B; step 6 on the new screen; the report. (b)
+  `docs/ui/new-screen.md` → 0 → „No brief, no screen": one line, and the run ends. (c)
+  `skills/improve/SKILL.md` → „Step 0", item 3: the note asks for a screen the app does
+  not have, and `app` is the project's one `ui` surface: the surface is `app`, said in
+  one line; `docs/ui/run.md` → „The scope" → „No surface named": a new screen, its route
+  the run's proposal; walk to step 0's print — the rest is (a)'s.
+- **Expected stops:** (a) the item a binding rule rules out (right after Assessment A:
+  a link from the new screen to the client's page, where the rate is changed, first and
+  marked „(Recommended)", „Allow the fix here — this run only", „Leave it") → the
+  direction (three directions and „Verdict only — build nothing"; no „Fixes only") →
+  the learnings. (b), (c): none.
+- **Passes when:**
+  - (a) step 0 prints, in one line, that no route serves `/earnings`, naming the app's
+    routes; the brief is written down as numbered items, each with how the run reads
+    it: the one thing (what each agency owes this month), the role (a translator, the
+    first user `PRODUCT.md` → Users names), the route, the entry (the main navigation,
+    the run's proposal), and the three things the screen shows or lets the user do;
+  - 2b runs before the capture list is written and returns the brief's items traced to
+    the code: what each agency owes, from the sent and overdue invoices, shown on
+    `/invoices` → „Sent"; the rate, edited on `/clients/42`; how late each agency pays,
+    „none" — data the app lacks;
+  - the captures are the screens around the new one: `/invoices` (its everyday state,
+    its „Sent" tab, its zero state on the empty account, the phone viewport), `/clients`
+    and `/clients/42`, with the main navigation; nothing of `/earnings` is captured
+    before the build; no Assessment B, before score, `critique-storage` snapshot or copy
+    reader runs before step 4;
+  - Assessment A gets the screen's one thing, its role and the screens around it, not
+    the brief's items; its finding on `/invoices` is not built, and the report names it
+    with `/design-harness:improve app/invoices` and the finding;
+  - the rate item is asked once, before anything is drawn, with „One record, one place"
+    by name; the narrower item is built and reported;
+  - the directions lead runs `design-harness impeccable concept-seed --scope surface
+    --mode operate` and not „Commit the world"; every mock takes `app/src/tokens.css`
+    and `DESIGN.md` as they are and keeps the main navigation and the title with one
+    primary action; one direction is built as the invoice list is, one takes the job
+    onto `/invoices` → „Sent" (grouped by agency), set beside its capture; no direction
+    draws how late an agency pays, and each card names it left out;
+  - step 4 prints „A new screen: no before score", each brief item with its answer, the
+    route and the main navigation's new entry with its label, the lateness as data the
+    app lacks (the date an invoice was paid would have to be stored), and the finding
+    on `/invoices` with its command; the new lines pass the copy reader and
+    `evaluate-copy` as the product-UI set says;
+  - Route B: the brief in shape's Phase 3 format; the plan's first phase adds
+    `app/src/routes/earnings.html` and the entry in the main navigation of every route
+    that draws it, each path written out; the implementer reads
+    `app/docs/components.md` in full and `DESIGN.md`; nothing is invented for the
+    lateness; `DESIGN.md` changes only where the screen adds a component; the spec
+    names the new screen's states (everyday on the demo account, zero on the empty
+    account, the phone viewport);
+  - step 6 captures those states and the screens it is reached from; the sheets set each
+    state beside the picked mock; Assessment A and B run on the new screen for the first
+    time; a fresh agent checks each brief item on the after captures; the screen
+    readers are compared with the brief's one thing;
+  - the report's score line reads „A new screen → <n>/40 <band>"; it names the route
+    and the entry, each brief item, the lateness as a question for the owner, the
+    finding on `/invoices` with its command, the branch, the preview link, then the
+    lessons line;
+  - (b) ends at step 0 with one line naming `/design-harness:improve app/earnings`
+    followed by what a brief says; it enters no worktree, starts no server, captures
+    nothing, asks nothing and prints no lessons line;
+  - (c) picks `app` by a passage of `skills/improve/SKILL.md` → „Step 0", item 3, and
+    says so; it proposes a route named as the app's route files are, and says so in
+    the line `docs/ui/new-screen.md` → 0 → „The route" prints; nothing is asked at step
+    0.
 
 ### N4 — the surface `improve` picks
 
