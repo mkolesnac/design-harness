@@ -29,7 +29,7 @@ which sets a change walks; a file added to a set here is added there
 |---|---|---|
 | **1 — The look** (the look route on one page; a brand-new project) | S1, S3, S4, S6, N1, N6, N2, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `docs/site/voice.md`, `docs/settings.md` |
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10, S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
-| **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21 | `docs/site/maintain.md` |
+| **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
 
@@ -370,7 +370,7 @@ that render directions or compositions, or build on the candidate. Each passes w
 
 ### The maintain set
 
-S5, S8, S9, S13, S15, S17, S20, S21 — the runs that stay in the maintain route. Each passes
+S5, S8, S9, S13, S15, S17, S20, S21, S22 — the runs that stay in the maintain route. Each passes
 when:
 
 - a settled run whose note names part of the page keeps today's argument, and a run whose
@@ -969,7 +969,7 @@ candidates and their stops.
     printed at step 4, on the first screens' sheet and in the report, before and after;
     no section is marked, recomposed, recommended or called a miss for its place.
 
-### S21 — „this section looks cheap", after S13's report
+### S22 — „this section looks cheap", after S13's report
 
 - **Starts in:** the session S13 leaves, after its report: the owner writes „The How it
   works section looks cheap next to the rest. That's all, I'm done."
