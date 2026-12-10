@@ -5,7 +5,9 @@
 it must look and read: `{{design}}`, the look as built{{designAbsent}}, and `{{product}}`:
 who uses it, „What binds every design direction" and „Design-run
 instructions". Paths here are relative to the project root. A design run follows its own
-procedure and passes over this section; it is for every other piece of work here.
+procedure and passes over this section, and so does every change the owner asks for in
+a design run's session after its report, which `/design-harness:lessons` files as that
+session's lessons; it is for every other piece of work here.
 
 - **Before changing anything a user sees**, read `{{design}}` and `{{product}}` and build
   within them: a colour, a size or a spacing is {{tokens}}, never a new literal value;

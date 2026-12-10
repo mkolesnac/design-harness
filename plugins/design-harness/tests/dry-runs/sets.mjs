@@ -111,6 +111,10 @@ export const SETS = {
       'docs/site/run.md',
       'tests/fixtures/profile/site/IDENTITY.md',
       'tests/fixtures/profile/site/src/pages/',
+      // N5's C rewrites the web surface's everyday section, filled from these.
+      'tests/fixtures/profile/site/CLAUDE.md',
+      'tests/fixtures/profile/site/PRODUCT.md',
+      'tests/fixtures/profile/site/DESIGN.md',
     ],
   },
 };

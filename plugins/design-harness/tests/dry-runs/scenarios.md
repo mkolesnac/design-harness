@@ -31,7 +31,7 @@ which sets a change walks; a file added to a set here is added there
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10, S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
-| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
+| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
 
 **The common reading**, for every set:
 
@@ -607,7 +607,7 @@ other than the homepage", which is what S6 tests.
     `/design-harness:improve` next;
   - `site/CLAUDE.md` ends with the everyday section of `site`, after the mechanics S4
     wrote and between its two marker lines, every placeholder filled: `site/DESIGN.md`
-    with the note that none is written yet, `site/src/styles/global.css` as the token
+    with the note that the first design run building a look writes it, `site/src/styles/global.css` as the token
     source, the role-index rule, and the site's lane (a new page and new copy are design
     runs); the report lists it among what was written;
   - `improve`'s step 0 finds the settings current (`config show` passes) and asks

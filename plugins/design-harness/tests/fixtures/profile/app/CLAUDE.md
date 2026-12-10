@@ -18,7 +18,9 @@ in `docs/components.md`.
 it must look and read: `app/DESIGN.md`, the look as built, and `app/PRODUCT.md`:
 who uses it, „What binds every design direction" and „Design-run
 instructions". Paths here are relative to the project root. A design run follows its own
-procedure and passes over this section; it is for every other piece of work here.
+procedure and passes over this section, and so does every change the owner asks for in
+a design run's session after its report, which `/design-harness:lessons` files as that
+session's lessons; it is for every other piece of work here.
 
 - **Before changing anything a user sees**, read `app/DESIGN.md` and `app/PRODUCT.md` and build
   within them: a colour, a size or a spacing is a token of `app/src/tokens.css`, never a new literal value;

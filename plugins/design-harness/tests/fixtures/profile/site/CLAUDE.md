@@ -54,7 +54,9 @@ scratchpad mock as that same markup, never redrawn or replaced by an image.
 it must look and read: `site/DESIGN.md`, the look as built, and `site/PRODUCT.md`:
 who uses it, „What binds every design direction" and „Design-run
 instructions". Paths here are relative to the project root. A design run follows its own
-procedure and passes over this section; it is for every other piece of work here.
+procedure and passes over this section, and so does every change the owner asks for in
+a design run's session after its report, which `/design-harness:lessons` files as that
+session's lessons; it is for every other piece of work here.
 
 - **Before changing anything a user sees**, read `site/DESIGN.md` and `site/PRODUCT.md` and build
   within them: a colour, a size or a spacing is a value the code already defines as a token, never a new literal value;

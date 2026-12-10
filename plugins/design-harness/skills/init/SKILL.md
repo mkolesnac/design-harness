@@ -494,7 +494,7 @@ the report says the craft-bar readings will place nothing until the owner lists 
 there.
 
 Otherwise one `general-purpose` agent takes the captures, so the screenshots stay out of
-this session; start it in the background and go on with the next surface, or step 5,
+this session; start it in the background and go on with the next surface, or C,
 while it works; step 5 waits for it. Give it,
 written out in its prompt: the project root; the surface's name `<s>`; the snapshot
 folder `<scratchpad>/craft-bar` (this session's scratchpad, absolute); the sites
@@ -678,8 +678,8 @@ records that are not there, and the report names it.
      `{{unit}}` — „page" or „screen"; `{{scopeWord}}` — „page" or „route";
    - `{{design}}` and `{{product}}` — `surfaces.<s>.records.design` and
      `surfaces.<s>.records.product`; `{{designAbsent}}` — where the design record is
-     absent, „ (none yet: the first design run that builds a look writes it; until then,
-     the look the code has)", else nothing;
+     absent, „ (once written: the first design run that builds a look writes it; until
+     then, the look the code has)", else nothing;
    - **the token source** — the file that defines the surface's tokens: an app's from
      U1's notes, a site's the stylesheet its mechanics name as the token layer (a new
      site's `<folder>/src/styles/global.css`); for a surface that had its records, read

@@ -587,7 +587,8 @@ names them.
   the file made where there is none, and the section rewritten between its lines where
   it is there, each time init runs.
 - **Read by:** Claude Code, in every session of the project that works on the surface's
-  files. A design run passes over it: the section says so.
+  files. A design run passes over it, and so do the changes the owner asks for in its
+  session after its report (`docs/engine/steps.md` → 8): the section says so.
 - **When absent:** `config show` warns, naming the file and `/design-harness:init`; a
   section with one of its two lines only is warned of the same way. Nothing else
   changes: a design run goes on, and an ordinary session works without it.
