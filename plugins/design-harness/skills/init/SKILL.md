@@ -708,6 +708,7 @@ records that are not there, and the report names it.
      blank line, and nothing else of the file changes;
    - **a file with both lines** — what lies between them, the two lines included, is
      replaced by the section, so a surface set up by an older plugin takes today's text;
+     where the section already holds that text, the file is unchanged;
    - **a file with one of the two lines only** — it is left as it is, and the report
      names it under „Open — needs the owner" with the line that is missing.
 
@@ -740,10 +741,12 @@ Then the report, in this order:
 - **Written:** every file and folder this run created, as a tree from the project root
   (`node_modules`, `dist`, every other path git ignores, and the craft-bar store left
   out), and every existing file it changed, with what changed (the root `.gitignore`:
-  the lines this step added; a surface's `CLAUDE.md`: its everyday section appended or
-  rewritten, C); then one line per surface of the settings: its name, kind,
+  the lines this step added; a surface's `CLAUDE.md` whose text C changed: its everyday
+  section appended, or rewritten where the text between its lines differed); then one
+  line per surface of the settings: its name, kind,
   folder and how it is served.
-- **Kept:** every existing file it kept unchanged.
+- **Kept:** every existing file it kept unchanged, a `CLAUDE.md` whose everyday section
+  C rewrote with the text it already held among them.
 - **The machine:** what step 1 fixed, and the `degraded` lines left, each with what a
   run loses; the image keys, set or not (step 2).
 - **The craft bar:** per site, the crops filed in `references/` (or why none), whether
