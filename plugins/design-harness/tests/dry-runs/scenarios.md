@@ -1775,7 +1775,7 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   when a run asks"; at the commit question, „Commit them".
 - **Expected route:** `skills/init/SKILL.md`: step 1 (`doctor`, nothing to fix); step 2
   asks nothing (both keys `ok`); step 3: `config show` succeeds but warns „no records for
-  app", so the settings stand and no `setup` runs, `app`'s root, records and record
+  app", and that `app/CLAUDE.md` has no everyday section of `app`, so the settings stand and no `setup` runs, `app`'s root, records and record
   paths read from that output; step 4 → B for `app`: U1 reads
   `app/CLAUDE.md`, the routes under `app/src/routes/` (`/invoices`,
   `/invoices/new`, `/clients`, a client's page `/clients/[id]`, `/settings`, `/team`, the sign-in page `/login`), `app/src/tokens.css` and

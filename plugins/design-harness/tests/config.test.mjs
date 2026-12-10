@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
-import { checkSettings, flatten, loadConfig, loadSchema, presetNames, settingsStatus, substitute, validateSettings } from '../lib/config.mjs';
+import { checkSettings, everydaySection, flatten, loadConfig, loadSchema, presetNames, settingsStatus, substitute, validateSettings } from '../lib/config.mjs';
 import { DEFAULTS, RECORD_PATH_KEYS, RECORDS } from '../lib/defaults.mjs';
 import { HarnessError } from '../lib/errors.mjs';
 import { canvasFromDesign, craftBarSites, oneParagraph, productName, recordFiles } from '../lib/records.mjs';
@@ -393,6 +393,34 @@ describe('no 1.0.0 name is left on the resolved config', () => {
   });
 });
 
+describe('everydaySection', () => {
+  const section = (s) => [`<!-- design-harness:everyday begin ${s}: written by /design-harness:init -->`, '## Design work', `<!-- design-harness:everyday end ${s} -->`].join('\n');
+
+  test('both marker lines of the surface, begin first, are the section', () => {
+    expect(everydaySection(`# The app\n\n${section('app')}\n`, 'app')).toBe('ok');
+  });
+
+  test("no marker line of the surface is no section, another surface's included", () => {
+    expect(everydaySection('# The app\n', 'app')).toBe('missing');
+    expect(everydaySection('', 'app')).toBe('missing');
+    expect(everydaySection(section('web'), 'app')).toBe('missing');
+    expect(everydaySection(section('webapp'), 'web')).toBe('missing');
+  });
+
+  test('one marker line alone, or the two out of order, is a broken section', () => {
+    const [begin, , end] = section('app').split('\n');
+    expect(everydaySection(begin, 'app')).toBe('broken');
+    expect(everydaySection(end, 'app')).toBe('broken');
+    expect(everydaySection(`${end}\n${begin}`, 'app')).toBe('broken');
+  });
+
+  test("two surfaces' sections in one file are each found", () => {
+    const text = `${section('web')}\n\n${section('app')}\n`;
+    expect(everydaySection(text, 'web')).toBe('ok');
+    expect(everydaySection(text, 'app')).toBe('ok');
+  });
+});
+
 describe('checkSettings', () => {
   test('the fixture passes with no warnings', async () => {
     const repo = makeRepo({ fixture: true });
@@ -415,6 +443,19 @@ describe('checkSettings', () => {
       `surfaces.web.records → design: ${join(repo, 'site/DESIGN.md')} does not exist`,
       `surfaces.web.records → identity: ${join(repo, 'site/IDENTITY.md')} does not exist`,
       `surfaces.app.records → calibration: ${join(repo, 'app/calibration')} does not exist`,
+    ]);
+  });
+
+  test('a surface whose CLAUDE.md lacks its everyday section is a warning naming init', async () => {
+    const repo = makeRepo({ fixture: true });
+    rmSync(join(repo, 'app/CLAUDE.md'));
+    const site = readFileSync(join(repo, 'site/CLAUDE.md'), 'utf8');
+    writeFileSync(join(repo, 'site/CLAUDE.md'), site.replace('<!-- design-harness:everyday end web -->\n', ''));
+    const r = await checkSettings({ cwd: repo });
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([
+      `surfaces.web.root → CLAUDE.md: ${join(repo, 'site/CLAUDE.md')} holds the everyday section of web without one of its two marker lines; \`/design-harness:init\` writes it`,
+      `surfaces.app.root → CLAUDE.md: ${join(repo, 'app/CLAUDE.md')} has no everyday section of app; \`/design-harness:init\` writes it`,
     ]);
   });
 

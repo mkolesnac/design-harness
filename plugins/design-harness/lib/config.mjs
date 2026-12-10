@@ -319,6 +319,39 @@ export function referencedFiles(config) {
 }
 
 /**
+ * Whether a CLAUDE.md's text holds the everyday section of `surface` that
+ * `/design-harness:init` writes (skills/init/SKILL.md → „C"): 'ok' with both its
+ * marker lines, begin before end; 'missing' with neither; 'broken' otherwise.
+ */
+export function everydaySection(text, surface) {
+  const lines = text.split('\n');
+  const begin = lines.findIndex((l) => l.startsWith(`<!-- design-harness:everyday begin ${surface}:`));
+  const end = lines.findIndex((l) => l.trim() === `<!-- design-harness:everyday end ${surface} -->`);
+  if (begin === -1 && end === -1) return 'missing';
+  return begin !== -1 && end > begin ? 'ok' : 'broken';
+}
+
+/**
+ * The warning for a surface whose `<root>/CLAUDE.md` lacks its everyday section,
+ * or holds it broken; null where the section is there, or the root is gone (an
+ * error of its own).
+ */
+function everydayWarning(name, root) {
+  if (kindOf(root) !== 'dir') return null;
+  const path = join(root, 'CLAUDE.md');
+  let text = '';
+  try {
+    text = readFileSync(path, 'utf8');
+  } catch {
+    // no CLAUDE.md: no section
+  }
+  const state = everydaySection(text, name);
+  if (state === 'ok') return null;
+  const what = state === 'missing' ? `has no everyday section of ${name}` : `holds the everyday section of ${name} without one of its two marker lines`;
+  return `surfaces.${name}.root → CLAUDE.md: ${path} ${what}; \`/design-harness:init\` writes it`;
+}
+
+/**
  * `config show`'s check: the file against the schema, then every referenced path.
  * Returns { settingsPath, errors: [string], warnings: [string], checked: n }.
  * Throws only when there is no file to check (or it is not JSON).
@@ -341,6 +374,10 @@ export async function checkSettings({ cwd = process.cwd(), pluginRoot = PLUGIN_R
     if (!kind) problem = `${ref.path} does not exist`;
     else if (kind !== ref.want) problem = `${ref.path} is a ${kind === 'dir' ? 'directory' : 'file'}, expected a ${ref.want === 'dir' ? 'directory' : 'file'}`;
     if (problem) (ref.absent === 'error' ? errors : warnings).push(`${ref.key}: ${problem}`);
+  }
+  for (const [name, s] of Object.entries(config.surfaces)) {
+    const w = everydayWarning(name, s.root);
+    if (w) warnings.push(w);
   }
   return { settingsPath: ctx.settingsPath, errors, warnings, checked: refs.length };
 }

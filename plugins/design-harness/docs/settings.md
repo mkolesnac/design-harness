@@ -29,7 +29,9 @@ a run to do beyond the procedure, it writes in its records (`PRODUCT.md` →
   again. A missing `PRODUCT.md` is a warning naming the surface and
   `/design-harness:init`, which writes its records — an error only with `--surface`
   naming that very surface, so a run is never stopped by another surface's missing
-  records. A missing record with a fallback is a warning; warnings go to standard
+  records. A missing record with a fallback is a warning, and so is a surface whose
+  `<root>/CLAUDE.md` lacks its everyday section (below, „The everyday section of a
+  surface's `CLAUDE.md`"); warnings go to standard
   error, the named surface's alone with `--surface`. A record that is normally absent
   until a run fills it is not checked. On an error nothing is printed on standard
   output and the command exits 1. It also has git ignore
@@ -586,6 +588,9 @@ names them.
   it is there, each time init runs.
 - **Read by:** Claude Code, in every session of the project that works on the surface's
   files. A design run passes over it: the section says so.
+- **When absent:** `config show` warns, naming the file and `/design-harness:init`; a
+  section with one of its two lines only is warned of the same way. Nothing else
+  changes: a design run goes on, and an ordinary session works without it.
 
 ## The plugin's defaults
 
