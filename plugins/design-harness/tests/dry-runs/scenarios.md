@@ -244,7 +244,9 @@ Each run's **State** line names what differs from this.
   settle question, where the run asks one. Whether or not a run's stop list names them
   („the learnings"), they ask a question only where a lesson is proposed — on a site run, whose
   owner's reactions are named only (`docs/engine/steps.md` → 8 → „Where each learning
-  goes", first item), none is, unless the run's State has the owner say more.
+  goes", first item) but for the anchors (`docs/site/core.md` → „What the site adds to
+  the shared steps" → 5 → „The owner's reactions"), none is, unless the run's State has
+  the owner say more.
 
 ## Pass criteria
 
@@ -984,8 +986,7 @@ candidates and their stops.
     (`surfaces.web.records.calibration`), its picture the „How it works" section crop
     S13's step 6 took at the judging width, from the scratch folder;
   - it is not proposed as a criterion for `PRODUCT.md`, nor into a verdict folder named
-    for the reaction, and no other picture of S13 is proposed as a reaction's (the
-    screens S13 built are filed by its step 7, not here);
+    for the reaction, and no other picture of S13 is proposed as a reaction's;
   - on „Write it", the crop is copied with `cp` into `anchors/sections/`, made first with
     `mkdir -p`, with a line in the gallery's `README.md` (the picture, the owner's words,
     the date), and one commit on S13's branch stages only those files, each by its path;

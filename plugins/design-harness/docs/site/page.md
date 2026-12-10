@@ -451,11 +451,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   builder answers all of it in one redraw; what a reader still names after it reaches
   the sheet marked with its words. Then the craft-bar readings put its pieces and
   graphics beside the craft bar's and the anchors (`docs/site/core.md` → 3 → „Beside the
-  craft bar"), the section readings put its screens beside the craft bar's sections
-  (`docs/site/core.md` → 3 → „Each section beside the craft bar") and the gallery reader
-  places the page (`docs/site/core.md` → 3 → „Judged against the calibration gallery,
-  not counted"); all are printed on the sheet beside its screens and send nothing
-  back.
+  craft bar") and the gallery reader places the page (`docs/site/core.md` → 3 → „Judged
+  against the calibration gallery, not counted"); both are printed on the sheet beside
+  its screens and send nothing back.
 
   **The drawn composition's review.** The readers above each answer one narrow question,
   and a page can pass all of them and still look unfinished: a section the section
@@ -484,7 +482,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   are staged). Its review is printed on the sheet beside the screens. A P0 issue goes
   back to the builder once and is read again by Assessment A; everything else is the
   owner's to weigh at the first-screens stop, where a screen to redo is named under
-  „Other".
+  „Other". Once the review and its redraw are done, the section readings put the
+  composition's screens beside the craft bar's sections (`docs/site/core.md` → 3 →
+  „Each section beside the craft bar"), printed on the sheet beside its screens and
+  sending nothing back.
 
   **The sheet, and the recommendation.** The sheet sets the drawn composition as its
   whole page shrunk to a thumbnail above its screens (and those other frames), each

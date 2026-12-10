@@ -1266,8 +1266,8 @@ from the layout component the page imports). A whole-site run's inventory:
   app aside (below, „Every picture of the app starts as a brief" → „The screen"), is put beside the craft bar's pictures once its redraws are done (below,
   „Beside the craft bar"), and its place is printed beside it on the sheet. Every screen
   is read by the section reader, after the other readers, so the reading is of the
-  screen the owner sees (below, „Every section is read blind, whole"); then, last before
-  the sheet, each page's screens are put beside the craft bar's sections, and their
+  screen the owner sees (below, „Every section is read blind, whole"); then, before the
+  sheet, each page's screens are put beside the craft bar's sections, and their
   places and the page's line are printed on the sheet (below, „Each section beside the
   craft bar").
   One sheet, labelled by section and composition: the owner names screens to redo, and a
@@ -1666,9 +1666,10 @@ from the layout component the page imports). A whole-site run's inventory:
   which hides it. So every section of a page is also put beside the craft bar's sections
   for how finished it looks, and only for that.
   - **Where it runs.** At the diagnosis, on today's sections (2b, item 6, beside
-    Assessment A; none on a placeholder page); at C, on each page's first screens once
-    the section reader's recomposes are done, last before the sheet; and at step 6, on
-    the built page. Not on a direction's pair, which shows two screens rather than a
+    Assessment A; none on a placeholder page); at C, on each page's first screens as
+    they go on the sheet, once the section reader's recomposes are done (in a page
+    rework, once its drawn composition's review and its redraw are done,
+    `docs/site/page.md` → 3 → „C"); and at step 6, on the built page. Not on a direction's pair, which shows two screens rather than a
     page's sections (`docs/site/look.md` → 3 → „B. The language").
   - **The pictures.** Ours are the section crops the section reader reads at that point
     (above, „Every section is read blind, whole"; at the diagnosis, 2b item 6's), each
@@ -1698,8 +1699,9 @@ from the layout component the page imports). A whole-site run's inventory:
     bar"); at C, beside each screen on the sheet, with the page's line; at step 6, in the
     report, each section beside its place at the diagnosis and, where the run drew it, at
     C, and the page's line before and after, beside the gallery reader's place. What is
-    compared is above or below the median, not the rank: each set holds all of a page's
-    sections, which rank against each other as well.
+    compared is above or below the median, not the rank: each set holds every section
+    of ours at that point (at C, the screens drawn), which rank against each other as
+    well; where C draws only some of a page's sections, its page line counts those.
   - **What it does not do.** A section's place sends nothing back, marks nothing to
     recompose, changes no recommendation at a stop and is no miss at step 6: it is
     information for the owner, as a piece's place is. A redraw comes from a defect a
