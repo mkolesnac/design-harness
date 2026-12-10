@@ -485,7 +485,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   „Other". Once the review and its redraw are done, the section readings put the
   composition's screens beside the craft bar's sections (`docs/site/core.md` → 3 →
   „Each section beside the craft bar"), printed on the sheet beside its screens and
-  sending nothing back.
+  sending nothing back. Their crops are the review's section crops, each whole at the
+  judging width, taken again for a screen a P0 sent back, so the screens ranked are the
+  ones on the sheet (`docs/site/core.md` → 3 → „Each section beside the craft bar" →
+  „The pictures").
 
   **The sheet, and the recommendation.** The sheet sets the drawn composition as its
   whole page shrunk to a thumbnail above its screens (and those other frames), each

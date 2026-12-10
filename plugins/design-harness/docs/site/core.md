@@ -1672,7 +1672,9 @@ from the layout component the page imports). A whole-site run's inventory:
     `docs/site/page.md` → 3 → „C"); and at step 6, on the built page. Not on a direction's pair, which shows two screens rather than a
     page's sections (`docs/site/look.md` → 3 → „B. The language").
   - **The pictures.** Ours are the section crops the section reader reads at that point
-    (above, „Every section is read blind, whole"; at the diagnosis, 2b item 6's), each
+    (above, „Every section is read blind, whole"; at the diagnosis, 2b item 6's; on a
+    page rework's drawn composition, its design review's, taken again for a screen a P0
+    sent back: `docs/site/page.md` → 3 → „C" → „The drawn composition's review"), each
     whole at the judging width. The craft bar's are the sections of each site's homepage,
     cut whole into the run's craft-bar snapshot (2b, item 7; „The craft-bar store"),
     their floor the crops' (`defaults.craftBar.minCrops` from
