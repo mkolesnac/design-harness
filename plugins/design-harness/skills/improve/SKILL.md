@@ -1,6 +1,6 @@
 ---
 name: improve
-description: "Use for any design work on a project set up with design-harness — a page of its marketing site or a screen of its product UI (an app, an internal tool) — carried to a verified, built result: a problem report („the homepage doesn't convince\", „the invoice list is heavy\"), a page or a screen, a new screen of the product designed from a brief, a section, a picture, new design directions for the site's look, a page rework, a whole-site or whole-surface run, a second area of an app (a role's own navigation, such as a team owner's or an admin's view); with --spec it writes the change's spec for a project's own planning to build, with --verify it checks such a build. Also when the owner asks to settle the site's look or a page, to bring the product facts up to date, or to count what customers said from an export."
+description: "Use when the owner of a project set up with design-harness asks how a page of its marketing site or a screen of its product UI should look, read or work, or reports a design problem with one („the homepage doesn't convince\", „the invoice list is heavy\"): a page or a screen to improve, a section, a picture, new design directions for the site's look, a page rework, a whole-site or whole-surface run, a new screen designed from a brief, a second area of an app (a role's own navigation, such as a team owner's or an admin's view); with --spec it writes the change's spec for the project's own planning to build, with --verify it checks such a build. Also to settle the site's look or a page, bring the product facts up to date, or count what customers said from an export. Not for building a feature, a component or an app screen whose design the request does not ask for, nor a token fix or a line of copy the owner dictated: those are built directly, within the surface's records."
 argument-hint: "[<surface>[/<page or route>]] [note…] [--spec <file> | --verify <spec file>] [auto]"
 ---
 
@@ -26,10 +26,14 @@ where it takes one (`docs/engine/steps.md` → 2), and Impeccable's launcher as
 
 **Use it for:** any question about how a page of the site or a screen of the product
 looks, reads or works — how intuitive or easy to use a screen is included —, a rework,
-a new page or screen, a new picture, the site's look, a surface's design vocabulary;
+a new page of the site, a new screen designed from a brief, a new picture, the site's look, a surface's design vocabulary;
 and three tasks on a site's records the owner asks for (below, item 4). **Not for:** a
 sweep of many pages or screens for conformance to a rule, which is not a design run; a
-token fix or a line of copy the owner dictated, which is made directly; setting a
+token fix or a line of copy the owner dictated, which is made directly; building a
+feature, a component or a product UI's screen whose design the request does not ask for,
+which is built directly within the surface's records, as the everyday section of its
+`CLAUDE.md` says (`docs/settings.md` → „The everyday section of a surface's
+`CLAUDE.md`"; on a site, a new page and new copy stay a design run's); setting a
 project or a surface up, which is `/design-harness:init`'s; filing a session's lessons
 outside a run, which is `/design-harness:lessons`'s.
 
