@@ -152,6 +152,28 @@ someone who has never opened this repository:
 two dashes, a `subgraph`, a label that starts like a list, a left-to-right chain of more
 than six boxes, a marking colour too pale or too dark or without a text colour. The rest is the writer's, and the fresh reader's.
 
+## Writing to the owner
+
+The owner knows what a design run does for them, but usually not the source code, the
+procedure's own terms or the file layout. Every message to the owner, whether a plan,
+a question, a report or a summary at the end of a piece of work, is written for that
+reader:
+
+- **What it means for the owner comes first**: what will happen, what they will see, and
+  what they must decide. How it works comes after, and only as far as the decision needs.
+- **Plain words before internal names.** Say what a thing is or does ("the step that
+  picks the site's visual style", "the old and the new version of the plugin's text").
+  Give its name in the procedure, a tool or a file, if at all, in parentheses after the
+  plain words. A term made up for the work, or borrowed from another field, is not used
+  without that explanation.
+- **Paths and commands only where the owner acts on them.** Otherwise the thing is
+  described, not located.
+- **A question to decide** names each option and what follows from it, in everyday
+  words, so it can be answered without opening the repository.
+
+The commit messages and the procedure's docs keep their own terms: they are written for
+the runs and for maintainers reading the history.
+
 ## Changing the procedure
 
 Changing a step, a stop or a fallback of the procedure (`docs/engine/`, `docs/site/`,
