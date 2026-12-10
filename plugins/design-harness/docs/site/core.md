@@ -1345,7 +1345,18 @@ from the layout component the page imports). A whole-site run's inventory:
     records are those the product facts (`surfaces.<s>.records.facts`) describe, named in the visitor's words rather
     than as the app's labels; a label or a state the facts do not name is not drawn. The
     brief then says „checked against the product facts, not the app", and the report
-    lists each such piece for the owner to check against the app.
+    lists each such piece for the owner to check against the app. **While the product
+    facts' „Stage" line says an idea or being built**, there is no app to check against:
+    the facts' capabilities are planned, and the brief draws one of them as the outcome
+    the visitor will get — the finished document, the number, the message received —
+    never as a working screen. Nothing in the piece reads as a screenshot of a product in
+    use: no cursor, no window or app frame, and no live data (a „just now", a progress
+    bar, a count of new items); a first screen that reads as one is redrawn before the
+    owner sees it. Where a picture of the product would claim more than the facts plan,
+    the brief's look at a glance is the visitor's world or the outcome instead — a
+    photograph, an illustration, an abstract shape — and says so. The picture carries no
+    caption about the stage: the page's words say what the product will do. The report
+    lists each such piece for the owner to check against the product once it is built.
   - **The chrome:** none — no sidebar, app header or the app's window frame, whatever
     the picture's form — unless the claim is the product's breadth, and then the list is
     in a visitor's words (`PRODUCT.md`'s pictures' rules). A first screen that draws the

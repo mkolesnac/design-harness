@@ -246,7 +246,10 @@ flowchart LR
   know for sure. Facts, such as the price or what the product does today, are never
   proposed: you type them or leave them open. For an idea, setup skips the price and
   most proofs of trust, a visitor's next step is joining a waitlist, and your site's
-  pages say what the product will do, never that it already does.
+  pages say what the product will do, never that it already does. Pictures of the
+  product show what it will make for the visitor, such as a finished invoice, and never
+  look like a screenshot of an app in use. Where such a picture would promise too much,
+  the run uses a photograph, an illustration or an abstract shape instead.
 - **Sites to match.** You don't need to know any sites already: Claude can find up to six,
   show you their homepages side by side, and you tick the ones that look well made to
   you. You are never asked why you like a site. If you tick none, the list stays empty,

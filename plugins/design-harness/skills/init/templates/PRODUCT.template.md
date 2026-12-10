@@ -177,7 +177,13 @@ The rules bind truth, never style.
   sentence what it shows and why it helps.
 - **True to the product in what it claims, free in how it looks:** every label and state
   is one the product shows today; a designed piece may simplify, restyle and decorate in
-  the page's palette.
+  the page's palette. While the product facts' „Stage" line says an idea or being built,
+  the product shows nothing yet: every label and state is one the facts plan, and a
+  picture of the product shows the outcome the visitor will get — the finished document,
+  the number, the message received — never a working screen, so nothing in it reads as
+  a screenshot of a product in use. Where a picture of the product would claim more
+  than the facts plan, the picture is of the visitor's world or the outcome instead: a
+  photograph, an illustration, an abstract shape.
 - **No insider words:** everything a piece shows is said in words a visitor who has
   never opened the product understands at once; where the product's own label is jargon,
   a designed piece says the same thing in everyday words.

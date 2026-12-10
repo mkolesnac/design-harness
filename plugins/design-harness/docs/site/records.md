@@ -180,7 +180,10 @@ neither. Its sections:
     built page is checked as a whole page, too").
   - **True to the app in what it claims, free in how it looks:** every label and state is
     one the app shows today; a designed piece may simplify, restyle and decorate in the
-    page's palette.
+    page's palette. While the product facts' „Stage" line says an idea or being built,
+    every label and state is one the facts plan, and a picture of the app shows the
+    outcome the visitor will get, never a working screen (`docs/site/core.md` → 3 →
+    „Every picture of the app starts as a brief" → „The screen").
   - **No insider words:** everything a piece shows is said in words a visitor who has
     never opened the app understands at once — no term of the trade's regulation or
     jargon, no name only someone inside the app knows; where the app's own label is one,

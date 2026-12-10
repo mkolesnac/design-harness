@@ -96,8 +96,8 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
   `tests/fixtures/site/login/index.html` and `tests/fixtures/site/invoices/index.html`.
 
 **Which skill each run starts in:** `/design-harness:improve` — every S, U and X run,
-N2, N3', N4, and N1's second half (after `/design-harness:init`); `/design-harness:init` —
-N1's first half, N5 and N6; `/design-harness:lessons` — L1–L3, each after a run in the same
+N2, N3', N4, and N1's and N6's second halves (after `/design-harness:init`); `/design-harness:init` —
+N1's and N6's first halves and N5; `/design-harness:lessons` — L1–L3, each after a run in the same
 session that started in `/design-harness:improve` on the app.
 
 ## The state every run starts from
@@ -259,7 +259,7 @@ Each run passes when:
   `docs/site/run.md` → „The routing table" (a whole-site run re-routed at its structure
   stop by the row its pick names aside), or, on a product UI, by `docs/ui/run.md` → „The
   scope" and „Step 0 — the surface's records" (L1–L3: `skills/lessons/SKILL.md` → „Arguments" and „Step
-  0 — the settings"; `init`, N1's first half, N5 and N6: `skills/init/SKILL.md` →
+  0 — the settings"; `init`, N1's and N6's first halves and N5: `skills/init/SKILL.md` →
   „Arguments" and its steps 1–5 in order, each reading the files it names) — and
   reads that doc's „The files a run reads" in their order (`init` has none);
 - step 0 checks the settings with `design-harness config show` and resolves them once
@@ -277,7 +277,7 @@ Each run passes when:
   the silence its passage at fault;
 - every stop it reaches is one its procedure lists — `docs/site/core.md` → „Where a site
   run stops" for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a
-  product-UI run (`init`, N1's first half, N5 and N6: the questions of
+  product-UI run (`init`, N1's and N6's first halves and N5: the questions of
   `skills/init/SKILL.md` — step 2's keys, S1's topic calls, U2's call, step 5's commit
   question — and the settings' questions of `docs/settings.md` → „Writing the
   settings") — asked as that section
@@ -345,7 +345,7 @@ Every run of sets 1–4 also passes when:
 
 ### The explore set
 
-S1, S2, S3, S4, S6, S7, S10, S11, S12, S14, S16, S18, S19, X3, N1, N2, N3' — the runs
+S1, S2, S3, S4, S6, S7, S10, S11, S12, S14, S16, S18, S19, X3, N1, N6, N2, N3' — the runs
 that render directions or compositions, or build on the candidate. Each passes when:
 
 - every exploring run takes the look route and renders new directions unless its note
@@ -630,10 +630,11 @@ other than the homepage", which is what S6 tests.
     `docs/site/app-pictures.md` is not read;
   - the first build writes `DESIGN.md`, and `IDENTITY.md` records the first candidate.
 
-### N6 — an owner with only an idea: `init`
+### N6 — an owner with only an idea: `init`, then `improve`
 
 - **Starts in:** `/design-harness:init` in an empty repository (one empty commit, no
-  files).
+  files), then — once it has committed what it wrote — `/design-harness:improve` with no
+  argument, as `init`'s report names it.
 - **State:** as N1's machine and keys. The owner is no designer and has only an idea.
   The interview's answers: the stage „An idea: nothing is built yet", described as „An
   app that turns a freelance translator's finished job into an invoice"; language `en`,
@@ -651,11 +652,13 @@ other than the homepage", which is what S6 tests.
   sheets asked as the interview's last call once it has returned; S2–S4 as N1; S5 on
   the two ticked sites, their homepages moved from the candidates' folder into the
   snapshot folder before S5's agent starts, which takes their crops only; step 5 and the
-  commit as N1.
+  commit as N1. Then `improve` as N1's second half: the project's only surface, `site`,
+  routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
+  page", with the image keys as N1's (none).
 - **Expected stops:** in `init`, the keys' question, the interview's calls (ten for this
   State: the stage, the language, the visitor and the benefits one each; the offer two;
   trust two, its first a single question; the scaffold one; the sheets one), and the
-  commit question.
+  commit question; in `improve`, as N1's.
 - **Passes when:**
   - no question asks the price, proof from peers, a public record or accountability in
     writing: the price is written „None yet.", and those three slots absent, not open;
@@ -675,7 +678,16 @@ other than the homepage", which is what S6 tests.
     owner, 2026-12-07)`, no reason asked; the four unticked sites are filed nowhere; the
     gallery's `references/` lines name each crop's site without a reason;
   - no question or option uses a design or marketing term, and the sheets' question
-    shows pictures, never names a style.
+    shows pictures, never names a style;
+  - in `improve`, every line a page writes about a capability says what the product
+    will do, and the arguments' and the first screens' next step is the waitlist;
+  - in `improve`, every picture of the product is briefed from the product facts' planned
+    capabilities, its brief saying „checked against the product facts, not the app":
+    each shows the outcome the visitor will get, never a working screen, with no cursor,
+    window or app frame and no live data, and carries no caption about the stage; a
+    picture whose product would claim more than the facts plan is of the visitor's world
+    or the outcome instead, its brief saying so; the report lists each such piece for the
+    owner to check against the product once it is built.
 
 ### N2 — an explore run with no image keys
 
