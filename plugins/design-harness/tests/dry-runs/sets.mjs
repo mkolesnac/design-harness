@@ -56,6 +56,7 @@ const UI = [
   'tests/fixtures/profile/app/',
   'tests/fixtures/profile/docs/product-facts.md',
   'tests/fixtures/profile/docs/support-replies.md',
+  'tests/fixtures/profile/docs/design/copy-examples/interface/',
   'tests/fixtures/profile/scripts/dev-url.mjs',
   'tests/fixtures/site/login/',
   'tests/fixtures/site/invoices/',

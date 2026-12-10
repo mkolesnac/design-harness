@@ -208,7 +208,8 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
 - **Read by:** the loader, which merges the preset as `surfaces.<s>.languagePreset`
   („Presets"); the copy, written in it (`docs/site/core.md` → 3; `docs/site/page.md` →
   3 → „Hooks"); `design-harness evaluate-copy` (its `--lang` default and the copy
-  examples file `copy-examples/<language>.md`); `design-harness blind-read` (the line
+  examples file `copy-examples/<language>.md`, or `copy-examples/interface/<language>.md`
+  for `--labels`); `design-harness blind-read` (the line
   telling a reader the language); the non-breaking-space hook and `design-harness
   nbsp-diff` (`nbspRules`); a typeface's glyph check (`docs/site/records.md` → „The
   code's rules"); `design-harness site-walks` (the send words it never presses, the
@@ -360,6 +361,8 @@ may live elsewhere, named in `surfaces.<s>.recordPaths`:
 <records>/audience/reader.md      the blind readers' persona paragraphs, by question kind
 <records>/calibration/            the gallery: README.md and the verdict folders
 <records>/copy-examples/<lang>.md native headings and leads, filled by the engine on first need
+<records>/copy-examples/interface/<lang>.md
+                                  native labels and interface sentences, filled likewise
 <records>/image-styles/           <style>.json and <style>/refs/
 ```
 
@@ -548,12 +551,18 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
 ### The copy examples, `copy-examples/<language>.md` (`copyExamples`)
 
 - **Holds:** real headings and leads from sites first written in the language, each
-  with its URL and the date it was read.
-- **Written by:** the engine, before the copy path's first evaluator run in a language
-  (`docs/site/core.md` → 3 → „A language without examples").
-- **Read by:** the writer and `design-harness evaluate-copy`.
-- **When absent, or quoting no heading and lead:** not checked by `config show`; the
-  run fills it first.
+  with its URL and the date it was read; and, in `interface/<language>.md`, real labels
+  and short interface sentences from products first built in the language, read on what
+  any visitor reaches without an account, each with its URL and the date it was read.
+- **Written by:** the engine: `<language>.md` before a site run's copy path first runs
+  the evaluator in a language (`docs/site/core.md` → 3 → „A language without examples"),
+  `interface/<language>.md` beside a product-UI run's Assessment A (`docs/ui/core.md` →
+  3 → „A language without interface examples").
+- **Read by:** `<language>.md`, the site's writer and `design-harness evaluate-copy`;
+  `interface/<language>.md`, whoever writes a `ui` surface's lines (the directions'
+  builders, the orchestrator at step 4) and `evaluate-copy --labels`.
+- **When absent, or quoting no heading and lead (no label):** not checked by `config
+  show`; the run fills it first.
 
 ### The image styles, `image-styles/` (`imageStyles`)
 

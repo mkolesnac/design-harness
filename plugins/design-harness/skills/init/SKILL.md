@@ -657,6 +657,9 @@ one click; „Leave it open" last:
 - **No product facts, persona cards or readers' paragraphs**: they are a site's. A line
   of the app that states a fact of the product's domain rests on the source „Design-run
   instructions" name, else on the code (`docs/ui/core.md` → 4).
+- **No interface examples**: `copy-examples/interface/` stays absent — the first
+  product-UI run in the language fills it beside its Assessment A (`docs/ui/core.md` → 3
+  → „A language without interface examples").
 
 ## C — Every surface's everyday section
 

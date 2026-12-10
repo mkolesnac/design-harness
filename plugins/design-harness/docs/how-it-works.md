@@ -290,7 +290,7 @@ branch, so nothing changes until you merge. Your own rules change only when you 
 | `product-facts.md` | What the product does, costs and never does. Runs warn when it is out of date; you refresh it with `/design-harness:improve web refresh the facts` | site |
 | `audience/` | Short portraits of typical visitors; optionally a summary of what customers said | site |
 | `calibration/` | A gallery of pictures you reacted to, in folders such as liked, approved, too-loud. On a site, new pictures are judged against it | both |
-| `copy-examples/` | Real headings written natively in your language, so new text doesn't sound translated | site |
+| `copy-examples/` | Real headings written natively in your language, and for an app real buttons and labels from apps first built in it, so new text doesn't sound translated. The first run that needs them collects them from public websites | both |
 | `image-styles/` | A saved style for each kind of generated picture | both |
 
 Two parts of `PRODUCT.md` are yours to grow: **"The craft bar"**, the sites you picked

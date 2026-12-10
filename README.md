@@ -88,6 +88,8 @@ audience/voice.md       optional: the counted voice digest
 audience/reader.md      the blind readers' persona paragraphs
 calibration/            the gallery: README.md and one folder per verdict
 copy-examples/<lang>.md native headings and leads, filled by the first run that needs them
+copy-examples/interface/<lang>.md
+                        native labels and interface sentences, filled likewise
 image-styles/           <style>.json and <style>/refs/
 ```
 
@@ -195,8 +197,10 @@ Unpinned installs follow the default branch on `marketplace update`.
 The copy evaluator (`design-harness evaluate-copy`) is uncalibrated for a language until
 the surface's copy examples for it, the record `copy-examples/<lang>.md`, exist (real
 headings and leads from sites first written in that language) and a run has compared the
-evaluator's verdicts with them. Until then, treat its verdicts in that language as a
-second opinion, not a gate.
+evaluator's verdicts with them. For an app's labels, the file it is calibrated by is
+`copy-examples/interface/<lang>.md` (real labels from products first built in that
+language). Until then, treat its verdicts in that language as a second opinion, not a
+gate.
 
 ## Develop
 

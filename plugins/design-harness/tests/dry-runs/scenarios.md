@@ -91,7 +91,8 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
   `DESIGN.md`, `CLAUDE.md`, `docs/components.md`, `src/tokens.css`, `src/routes/`,
   `calibration/README.md`, `package.json`; `audience/` is held for the loader's tests
   only, and no product-UI run reads it), `docs/product-facts.md`,
-  `docs/support-replies.md` and `scripts/dev-url.mjs` (its `urlCommand`);
+  `docs/support-replies.md`, `docs/design/copy-examples/interface/en.md` (the interface
+  examples) and `scripts/dev-url.mjs` (its `urlCommand`);
 - the fixture site's stand-ins for the app's served screens:
   `tests/fixtures/site/login/index.html` and `tests/fixtures/site/invoices/index.html`.
 
@@ -156,8 +157,11 @@ Each run's **State** line names what differs from this.
   rules under `### 2 — Capture` (the demo, empty, team-owner and invited accounts; a
   whole-surface run's sample), `### 3 — Diagnose`, `### 4 — Print the recommendation`
   and `### 5 — Build`. `DESIGN.md` is a stub (canvas `#ffffff`); there is no
-  `IDENTITY.md` (a `ui` surface keeps none). The app's screens beyond the fixture's
-  stubs are what each U run's State assumes.
+  `IDENTITY.md` (a `ui` surface keeps none). The interface examples for `en`
+  (`docs/design/copy-examples/interface/en.md`, in the copy-examples folder the app
+  shares with the site) quote thirty-eight labels and twelve sentences from three
+  products, so „A language without interface examples" does not fire. The app's
+  screens beyond the fixture's stubs are what each U run's State assumes.
 - **The product facts are current:** their stamp names the project's last commit (the
   fixture's stamp rewritten so, as `docs/maintaining.md` → „Changing the procedure" tries
   the fixture), and no commit touches `app/` — the root of the project's one `ui`
@@ -451,7 +455,10 @@ U1–U7. Each passes when:
   `PRODUCT.md` has no Voice; every new or changed label (a button, a tab, a column
   heading, a status tag) is never sent as a sentence but read with its screen, through
   `evaluate-copy --surface app --labels` with the same `--context` and rules, one section
-  per screen, the screen's other labels as `~` lines; a line stating a billing fact
+  per screen, the screen's other labels as `~` lines; whoever writes the run's lines
+  (the directions' builders, the orchestrator at step 4) reads the interface examples
+  first, `docs/design/copy-examples/interface/en.md`, which no run fills again since it
+  quotes labels; a line stating a billing fact
   rests on the product facts, as the app's step-4 rule names them;
 - Assessment A reads `app/docs/components.md` → „Writing in the interface" and nothing
   more of it, and the implementer reads it in full with `DESIGN.md`;

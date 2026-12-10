@@ -84,11 +84,13 @@ The procedure's own rows of the agent table (`docs/engine/steps.md` → „Who d
 |---|---|---|---|
 | Copy reader | 3, 4 | beside Assessment A; again in step 4 on the run's new lines | per screen, what it tells the user and what they would do first, and every phrase it flags (3 → „The copy reader") |
 | Screen readers | 6 | the after captures are back | per state, what the screen is for, what the reader would do first, where its eye landed first, every element it could not place (6 → „A blind screen reader per state") |
+| Interface examples | 3 | beside Assessment A, where the surface's language has no interface examples | the file it filled and the products it quotes (3 → „A language without interface examples") |
 
-Both are blind readings with `design-harness blind-read` rather than agents: each reader
-sees only its pictures and the question the orchestrator writes, nothing of the run, the
-records or the code. The design review starts with the copy reader beside it. The
-directions lead's builders: 3 → „Rework".
+The copy reader and the screen readers are blind readings with `design-harness
+blind-read` rather than agents: each reader sees only its pictures and the question the
+orchestrator writes, nothing of the run, the records or the code. The interface examples
+are filled by a background agent. The design review starts with the copy reader beside
+it. The directions lead's builders: 3 → „Rework".
 
 ## 0 — Scope and the user's notes
 
@@ -236,6 +238,33 @@ open, and the siblings.
   because A has read the records and the code, and a reviewer who knows what a label
   means reads past the place this audience stumbles. A generated surface has no copy
   reader: its words are the account's (4).
+- **A language without interface examples.** Whoever writes the run's lines — the
+  directions' builders (below, „Rework"), the orchestrator for step 4's new lines —
+  first reads `<surfaces.<s>.records.copyExamples>/interface/<language>.md`, `<language>`
+  being `surfaces.<s>.language`: real labels and short interface sentences from products
+  first built in that language, so a line is written in the language's own interface
+  idiom rather than translated from English. Where the file is missing or quotes no
+  label, a background agent fills it, started beside Assessment A. It finds the products
+  by a web search (companies founded where the language is spoken, never a product
+  localised from another language) and reads each in a named `playwright-cli` session of
+  its own (`docs/engine/steps.md` → 2 → „The browser"), on what any visitor reaches
+  without an account: a sign-up or sign-in form, a checkout or a booking form, a search
+  with its filters, a consent dialog, and help pages that quote the product's screens. A
+  form is read, never filled or sent. It quotes as rendered, never from a summarised
+  fetch: thirty or more labels (buttons, field labels, column headings, tabs, menu
+  entries, status tags) and a dozen interface sentences (an empty state, a message, a
+  field's help) from three or more products, each with its URL and the date it was read,
+  and each kept only where `design-harness evaluate-copy --surface <s>` passes it: the
+  labels with `--labels`, one section per page read, the sentences as interface text,
+  both with `--context` naming the product and the page and the writing rules step 4
+  names. The file is one of the exceptions to „No code and no repo edits before step 5"
+  (`docs/engine/steps.md` → „Constraints"): it is written in the run's tree and committed
+  with the run's work; under `--spec`, which enters no worktree for it, it is written to
+  the scratchpad and the spec's „Records the build writes" carries it whole. The report
+  names the file and the products it quotes, in one line. Under `--verify` it is not
+  filled, since that run writes no line. Where fewer than three products could be read,
+  the file holds what was read and the report says so; where it stays empty, the lines
+  are written without it and step 4's print says so in one line.
 - **Usage figures.** When the answer depends on how the users use the surface — how
   many records they hold, in how many places, how often an act is done — the run uses
   the figures the owner gave, in the note or in a record „Design-run instructions"
@@ -276,7 +305,9 @@ open, and the siblings.
     is drawn) is written to one file in the scratchpad, the lead spawns one background
     builder per direction — at once, since each writes only its own folder of the
     scratchpad — each given the brief, every card (so it knows what its direction must
-    differ from), its own direction's slot, and, verbatim as the lead's own prompt
+    differ from), its own direction's slot, the interface examples' path (above, „A
+    language without interface examples"; the lead waits for the file where it is being
+    filled), and, verbatim as the lead's own prompt
     carries them, the rules of `docs/engine/steps.md` → „Who does what" (in a worktree,
     its two worktree rules too) and the whole-run bullets of the surface's „Design-run
     instructions" with the rules under the steps the builder works in

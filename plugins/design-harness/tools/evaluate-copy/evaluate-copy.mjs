@@ -33,7 +33,9 @@
  * Calibration. The evaluator has no calibration of its own for a language: it is
  * uncalibrated for a language until `<surfaces.<s>.records.copyExamples>/<lang>.md` holds
  * real native headings and leads and a run has compared its verdicts on them (a native
- * line should not fail). A run in a language without that file says so.
+ * line should not fail); for a screen's labels (`--labels`), until
+ * `<…copyExamples>/interface/<lang>.md` holds real native labels. A run in a language
+ * without the file it is calibrated by says so.
  *
  * Usage:
  *   design-harness evaluate-copy [--lang en] [--context "<text>"] [--model <id>] [--runs 3] \
@@ -230,9 +232,13 @@ async function main() {
     console.error(`evaluate-copy: the copy file holds no ${labels ? 'label to judge' : 'sentence'}`);
     return 1;
   }
-  const examples = join(surface.records.copyExamples, `${parsed.lang}.md`);
+  const examples = labels
+    ? join(surface.records.copyExamples, 'interface', `${parsed.lang}.md`)
+    : join(surface.records.copyExamples, `${parsed.lang}.md`);
   if (!existsSync(examples)) {
-    console.error(`evaluate-copy: note — no copy examples for "${parsed.lang}" (${examples}): the evaluator is uncalibrated for this language.`);
+    console.error(
+      `evaluate-copy: note — no ${labels ? 'interface examples' : 'copy examples'} for "${parsed.lang}" (${examples}): the evaluator is uncalibrated for this language${labels ? "'s labels" : ''}.`,
+    );
   }
   const count = labels ? sets.length : jobs.length;
   const plan = requestPlan(count, parsed.runs);

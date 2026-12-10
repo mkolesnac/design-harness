@@ -577,6 +577,9 @@ describe('the CLI against the fixture project (no call is sent)', () => {
     const capped = run([...args, '--max-requests', '2', copy], repo);
     expect(capped.status).toBe(1);
     expect(capped.stderr).toMatch(/2 screens × up to 3 runs could send 6 requests, over the cap of 2/);
+    expect(capped.stderr).not.toMatch(/uncalibrated/);
+    rmSync(join(repo, 'docs/design/copy-examples/interface/en.md'));
+    expect(run([...args, '--max-requests', '2', copy], repo).stderr).toMatch(/no interface examples for "en" .*interface\/en\.md.* uncalibrated for this language's labels/);
   });
 
   test('a missing section, a language without copy examples, a cap and no settings file are reported', () => {
