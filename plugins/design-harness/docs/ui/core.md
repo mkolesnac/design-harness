@@ -115,7 +115,7 @@ The procedure's own rows of the agent table (`docs/engine/steps.md` → „Who d
 |---|---|---|---|
 | Copy reader | 3, 4 | beside Assessment A; again in step 4 on the run's new lines | per screen, what it tells the user and what they would do first, and every phrase it flags (3 → „The copy reader") |
 | Screen readers | 6 | the after captures are back | per state, what the screen is for, what the reader would do first, where its eye landed first, every element it could not place (6 → „A blind screen reader per state") |
-| E-mail reader | 2 | a whole-surface run only: with the first capture batch (`docs/ui/whole-surface.md` → 2) | one row per e-mail of the surface or the area („The surface's e-mails") |
+| E-mail reader | 2, 6 | a whole-surface run: with the first capture batch (`docs/ui/whole-surface.md` → 2); any run whose build changed an e-mail: at step 6, item 1 (6 → „An e-mail the build changed is read again") | one row per e-mail of the surface or the area, or per changed e-mail („The surface's e-mails") |
 | Interface examples | 3 | beside Assessment A, where the surface's language has no interface examples; the directions lead starts only after it returns | the file it filled and the products it quotes (3 → „A language without interface examples") |
 
 The copy reader and the screen readers are blind readings with `design-harness
@@ -236,7 +236,12 @@ open, and the siblings.
   surface's e-mails are built („The surface's e-mails"), every e-mail with a link to
   the screen's route. One row per e-mail, returned with the inventories; none is sent,
   since the walker never sends (`docs/engine/steps.md` → 2 → „A sequence"). Where the
-  screen sends none and none opens it, the inventory says so in one line.
+  screen sends none, or none opens it, the inventory says which in one line. An e-mail
+  whose text the repository does not hold is listed here only where a press of the
+  screen or of its in-scope overlays sends it, with where its text lives; one a schedule
+  sends, whose links nothing in the repository shows, is left to the whole-surface run
+  (`docs/ui/whole-surface.md` → 2 → „The e-mails are read whole"), and that one line
+  names it so.
 - **A generated surface skips 2b and the engine's 2c and 2d:** it edits nothing and
   opens nothing of its own, so it has no fields, neighbours, overlays or siblings to
   inventory; what its sections hold is the source surface's data, judged at 3 →
@@ -500,7 +505,8 @@ open, and the siblings.
   each link opens, and the builder never sends it to check it. A change that removes,
   renames or moves a route rewrites, in the same build, every e-mail link to it the rows
   hold. Under `--spec` the rows and the e-mails' new lines go into the spec beside the
-  screens' copy, and „What verification needs" holds the rows as 2b returned them.
+  screens' copy, and „What verification needs" holds the rows as 2b returned them, or,
+  on a whole-surface run, the e-mail reader (`docs/ui/whole-surface.md` → 2).
 - **A surface-wide change** (a whole-surface run's) is the engine's three-part
   deliverable: the token source — the file „Design-run instructions" name, else the one
   the build finds the surface's tokens in (its theme module, its stylesheet's custom
@@ -556,8 +562,9 @@ open, and the siblings.
 - **A surface-wide proposal** a screen run found (4): the whole-surface run that would
   carry it, `/design-harness:improve <surface>`.
 - **The e-mails.** The „not judged" list names the look of every e-mail the run read
-  (how it renders in a mail program, since no run renders one), and every e-mail in
-  scope whose text the repository does not hold, with where its text lives. Where the
+  (how it renders in a mail program, since no run renders one), and every e-mail whose
+  text the repository does not hold that 2b listed (on a whole-surface run, the e-mail
+  reader), with where its text lives. Where the
   e-mails were found by searching („The surface's e-mails" → „Where they are built"),
   the report gives the bullet for „Design-run instructions" that names where they are
   built, for the owner to add.

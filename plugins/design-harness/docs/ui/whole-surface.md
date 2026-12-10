@@ -50,15 +50,18 @@ the incumbent design.
   state, not walked, and gets no cognitive walkthrough — all of these belong to the
   screen runs in the queue. What lies outside the sample — a flow's other steps, a
   screen's other tabs and states — is not judged in this run, not from its source
-  either (`docs/engine/steps.md` → 2: never judge from source): step 7 names it not
+  either (`docs/engine/steps.md` → 2: never judge from source), the e-mails aside
+  (below): step 7 names it not
   judged, for a run of its screen.
 - **The e-mails are read whole.** With no inventory agent to read them, the e-mail
   reader — a background agent started with the first capture batch — reads every e-mail
   of the surface where „The surface's e-mails" (`docs/ui/core.md`) says they are built,
-  and returns one row each. On a surface whose records name a second area, a run on one
-  area reads the e-mails a press on its screens sends, and those a schedule sends whose
-  links open its screens; an e-mail sent from another area's screens, or linking only
-  into it, is left to that area's run. An e-mail whose text the repository does not hold
+  and returns one row each; Assessment A starts once its rows are back too. On a surface
+  whose records name a second area, a run on one area reads the e-mails a press on its
+  screens sends, and those a schedule sends whose links open its screens — on the main
+  area, also those a schedule sends with no link onto the surface; an e-mail sent from
+  another area's screens, or linking only into it, is left to that area's run. An
+  e-mail whose text the repository does not hold
   is listed on every area's run, since nothing shows which area it serves, and named not
   judged (`docs/ui/core.md` → 7).
 
@@ -124,8 +127,9 @@ the incumbent design.
   own run once the surface-wide change lands, ranked, each with one line on why —
   handed to the user as `/design-harness:improve <surface>/<route>` commands, never
   fixed inside this run. An e-mail finding is queued under the screen whose press sends
-  the e-mail, else under the screen its first link onto the surface opens, else under
-  the surface's home route, its command's note naming the e-mail by its file and the
+  the e-mail, else under the screen its first link onto the run's area opens, else under
+  the area's start route (the surface's home route, `/`, on the main area), its
+  command's note naming the e-mail by its file and the
   finding in Assessment A's words; that screen's run reads the e-mail as one that its
   screen sends or that opens it (`docs/ui/core.md` → 2b). A surface-wide change to how
   a thing is named is built in the e-mails' text too, their new lines printed, built

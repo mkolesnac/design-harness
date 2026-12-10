@@ -1273,7 +1273,9 @@ a clone („The settings, P0") is the tool's output, not that line.
     its row (`docs/ui/core.md` → „The surface's e-mails"): sent by that press on
     `/invoices`, received by the invoice's client, its subject and text as the file
     holds them with each `{{…}}` value named as a placeholder, no link onto the surface;
-    and says in one line that no e-mail links to `/invoices`. Assessment A judges the
+    and says in one line that no e-mail built in the repository links to `/invoices`,
+    the payment reminder, which a schedule sends and whose text is in the mail
+    provider's dashboard, being left to `/design-harness:improve app`. Assessment A judges the
     e-mail from its row as the step after the send, for the client as its reader; the
     copy reader and the screen readers do not read it; any new line of it is printed
     under the e-mail's name and goes through `evaluate-copy` with a `--context` naming
