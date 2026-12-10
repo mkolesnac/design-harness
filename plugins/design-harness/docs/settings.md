@@ -494,12 +494,14 @@ what each holds in full is `docs/site/records.md`.
 ### The voice digest, `audience/voice.md` (`voice`)
 
 - **Holds:** the stamp (export day, the days covered, rows per kind of source, the
-  source), why they said no counted per segment, objections by theme, what decided a
+  source, the mapping it was counted with), why they said no counted per segment, the
+  nos before the pitch apart from those after it, objections by theme, what decided a
   demo or a purchase, the words they used, what the digest does not say; no names,
   organisations, towns, phone numbers, e-mails or registry numbers.
 - **Written by:** `/design-harness:improve <s> voice <export…>` only. A run never starts it.
 - **Read by:** the hooks agent, as committed in the run's own tree (`docs/site/page.md`
-  → 3 → „Hooks"); step 4's print of the hooks.
+  → 3 → „Hooks"); step 4's print of the hooks; `/design-harness:improve <s> voice`'s
+  step 2, the mapping in its stamp.
 - **When absent, or older than `defaults.voice.maxAgeMonths`:** not checked by `config
   show` (it is optional). The hooks cite the product facts only, the persona cards
   naming whom each is for; the report says so and names `/design-harness:improve <s> voice <export…>`;
