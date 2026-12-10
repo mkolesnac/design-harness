@@ -284,7 +284,8 @@ flowchart LR
   you. You are never asked why you like a site. If you tick none, the list stays empty,
   and you can add sites to it later.
 - **For an app**, setup drafts the notes from your code and asks you to confirm or
-  correct them.
+  correct them. The notes include where your app's e-mails are built, and which e-mails
+  keep their text outside your code.
 - **Before your first run**, commit what setup wrote (it offers to, on the branch you
   are on), and on a site
   answer the questions it marked as open about the visitor, the offer and the benefits:

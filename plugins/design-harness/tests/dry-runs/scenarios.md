@@ -1826,7 +1826,9 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   paths read from that output; step 4 → B for `app`: U1 reads
   `app/CLAUDE.md`, the routes under `app/src/routes/` (`/invoices`,
   `/invoices/new`, `/clients`, a client's page `/clients/[id]`, `/settings`, `/team`, the sign-in page `/login`), `app/src/tokens.css` and
-  `app/docs/components.md`; U2's one call of four questions; U3 writes
+  `app/docs/components.md`, and where the app's e-mails are built, as `app/CLAUDE.md`
+  says (`app/src/emails/`; the payment reminder's text in the mail provider's
+  dashboard), so searching nothing; U2's one call of four questions; U3 writes
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
   `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,
   and writes `app/calibration/README.md`; C for both surfaces: `web`'s section in
@@ -1850,7 +1852,9 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
     e-mail, password or variable written; and, among the whole-run bullets, „**A second
     area: <the name `team.html` gives it>** (`/team`). A team owner works in it, in place
     of <the main navigation the code shows>. (from the code)", which the report lists
-    among the lines drafted from the code;
+    among the lines drafted from the code; and, before it, „**The e-mails** the app sends
+    are built in `app/src/emails/`. The payment reminder's text is kept in the mail
+    provider's dashboard. (from the code)", listed there too;
   - `app/DESIGN.md` is written by the one agent from the code alone (no browser, no live
     mode, no question to the owner), its frontmatter holding the colours and spaces
     `app/src/tokens.css` defines, `canvas` `#ffffff` among them, and its body naming no

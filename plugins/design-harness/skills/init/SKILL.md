@@ -572,9 +572,14 @@ and whether one role is given a navigation of its own in place of the main one, 
 route of its own (a second area, `docs/ui/second-area.md`: a team owner's view, an
 administrator's console); the token source and the global stylesheet (custom properties, a Tailwind theme, a
 tokens file); the component library (its button, input, table, card, dialog and
-navigation); and the project's own design or writing guides where the README or the
-`CLAUDE.md` names one. Take notes, each with the file it came from; never run the app's
-own commands beyond reading.
+navigation); the project's own design or writing guides where the README or the
+`CLAUDE.md` names one; and where the app's e-mails are built (`docs/ui/core.md` → „The
+surface's e-mails"): what the README or a `CLAUDE.md` says of them, else the folders,
+templates and functions that build a message, found by searching `<root>` and the rest
+of the project for where the code calls the service that sends mail — and each e-mail
+whose text the repository does not hold (kept in a mail provider's dashboard, or in a
+database table a screen edits), with where it is kept. Take notes, each with the file it
+came from; never run the app's own commands beyond reading.
 
 ### U2 — Ask what the code cannot say
 
@@ -622,7 +627,10 @@ one click; „Leave it open" last:
   - `{{instructions}}` — the whole-run bullets: one per file of the project U1 found
     that a run must read, naming the step that reads it — the app's mechanics (how it is
     installed, served and checked: its `CLAUDE.md` or README) at step 0, its writing
-    guide at step 4 (by its section, where it is a section of a larger file); then one
+    guide at step 4 (by its section, where it is a section of a larger file); then, where
+    U1 found the app's e-mails, one bullet, „**The e-mails** the app sends are built in
+    `<each folder or file>`. <Each e-mail whose text the repository does not hold, and
+    where its text is kept.> (from the code)"; then one
     bullet per second area U1 found, „**A second area: <its name>** (`<start route>`).
     <The role> works in it, in place of <the main navigation>. (from the code)", its
     name the one its own screens or navigation give it; „None yet." where there is
