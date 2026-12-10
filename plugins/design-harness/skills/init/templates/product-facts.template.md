@@ -2,10 +2,17 @@
 
 {{stamp}}
 
+{{stageLine}}
+
 Every claim a page of the site makes rests on a line of this file. It is brought up to
 date by `/design-harness:improve {{surface}} refresh the facts`, which the owner runs, line by line with the
 owner's yes; no other session edits it. A line marked „Open — needs the
-owner" is a slot no page fills with a stand-in.
+owner" is a slot no page fills with a stand-in. A line marked „(proposed, picked by the
+owner, <date>)" is a guess the owner chose from the proposals `/design-harness:init`
+made: a page treats it as the owner's word, and a refresh asks whether it still holds.
+The „Stage" line is the one place the file says whether the product is built yet; while
+it says the product is not available to customers, every capability is planned, and a
+page says what the product will do, never that it does.
 
 ## In one paragraph
 

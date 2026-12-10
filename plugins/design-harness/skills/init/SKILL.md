@@ -1,6 +1,6 @@
 ---
 name: init
-description: "Use once to set a project up for design-harness, before its first design run — an existing project or a new one, a marketing site, a product's app, or both in one repository (a monorepo): checks the machine and fixes what it can, has the owner paste the image keys into the user's key file, writes the settings file asking only what detection is unsure of, and writes every surface's records — a site's from a short interview (scaffolding Astro with Tailwind CSS v4 where there is no site yet), an app's drafted from its code and confirmed by the owner. Also when a design run says a surface has no records, or the owner asks to set design-harness up."
+description: "Use once to set a project up for design-harness, before its first design run — an existing project or a new one, a marketing site, a product's app, or both in one repository (a monorepo): checks the machine and fixes what it can, has the owner paste the image keys into the user's key file, writes the settings file asking only what detection is unsure of, and writes every surface's records — a site's from a short interview that works for a product that is still an idea, proposing what the owner may not know for them to pick (scaffolding Astro with Tailwind CSS v4 where there is no site yet), an app's drafted from its code and confirmed by the owner. Also when a design run says a surface has no records, or the owner asks to set design-harness up."
 argument-hint: "[<folder>] [<brief file>] [auto]"
 ---
 
@@ -11,9 +11,10 @@ everything the machine, the repository and the code can answer is answered by th
 the owner is asked only what nobody else knows. It sets up the machine, the image keys,
 the settings file, and the records of every surface that has none — a marketing site's
 from the owner's interview, a product UI's drafted from its code. It writes what the
-owner, the code or the brief said, and nothing else: **a question nobody answers becomes
-an `Open — needs the owner: <what>` line, never an invented answer.** It never rewrites
-a record that exists.
+owner, the code or the brief said, and what the owner picked from its proposals, marked
+as picked, and nothing else: **a question nobody answers becomes an `Open — needs the
+owner: <what>` line, never an invented answer.** It never rewrites a record that
+exists.
 
 The owner never runs a `design-harness` command: this skill runs them
 (`docs/settings.md` → „The commands the skills call").
@@ -105,7 +106,7 @@ them for now".
     records — or the owner or the brief asks for a marketing site the project does not
     have: the project has **no site yet**, and a new site in `<folder>` is the first
     surface of step 4 (→ A), its settings written once its records and scaffold are in
-    place. Nothing is asked here: the interview's topic 7 asks whether to scaffold it.
+    place. Nothing is asked here: the interview's topic 8 asks whether to scaffold it.
 - **Records already there** — a `PRODUCT.md`, an `IDENTITY.md`, a `CLAUDE.md` in a
   surface's records folder, a file at a path step 4 writes, or a record where
   design-harness 1.x put it (`docs/product-facts.md`, `docs/design/audience/`,
@@ -126,7 +127,7 @@ For each, by its kind:
   kind from its `IDENTITY.md` and its language from its pages, so the records and the
   scaffold are in place first; then `docs/settings.md` → „Writing the settings" (with
   `--surface <the folder's name>` where settings of other surfaces exist, so those stay
-  as they are), its language set to topic 1's with `--set` where the detection differs;
+  as they are), its language set to topic 2's with `--set` where the detection differs;
   then S4 and S5.
 - **B — a product UI** (kind `ui`): U1–U3 below.
 
@@ -141,62 +142,103 @@ unless setup found it elsewhere.
 
 ### S1 — The interview
 
-Seven topics, in this order. **Without `auto`**, each topic is asked after a short printed
-line saying what it is for, in `AskUserQuestion` calls of at most four questions each:
-one call where the topic's questions fit, else the next call straight after (the topic
-says which). Every question has two to four options; the tool adds „Other", which takes a
-free answer, to each question by itself, and it is not one of the four. The options:
+Eight topics, in this order. The owner may have only an idea, and is rarely a designer
+or a marketer: what they cannot be expected to know, the run proposes and the owner
+picks, and what only they can know they say or leave open. **Without `auto`**, each
+topic is asked after a short printed line saying what it is for, in `AskUserQuestion`
+calls of at most four questions each: one call where the topic's questions fit, else the
+next call straight after (the topic says which). Every question has two to four options;
+the tool adds „Other", which takes a free answer, to each question by itself, and it is
+not one of the four. The options:
 
-- **Where the brief or the repository already answers a question**, that answer is its
-  first option, marked „(from the brief)" or „(from the repository)", so the owner
-  confirms it with one click (where the answer is one of the question's set options,
-  that option is the one marked, first; in a multi-select, every option it names).
-- **A question whose answer is the owner's own words** — a name, a paragraph, a price, a
-  benefit, a visitor, an objection, a market, a host name, a wording — offers „Type your
-  answer under Other", then „Leave it open". Its answer is the text the owner types
-  under „Other", never an option the run wrote; „Type your answer under Other" picked
-  with no text leaves the question open.
+- **Where the brief, the repository or an earlier answer already answers a question**,
+  that answer is its first option, marked „(from the brief)", „(from the repository)" or
+  „(from your answer)", so the owner confirms it with one click (where the answer is one
+  of the question's set options, that option is the one marked, first; in a
+  multi-select, every option it names).
+- **A bet** — a question about the market the product is sold into: who arrives, what
+  they do today instead, why they say no, how they arrive, the benefits, what the
+  product is sold as — offers up to three proposals, each a plain sentence drawn from
+  the description (topic 1), the brief and the repository and marked „(proposed)", then
+  „Leave it open"; a multi-select where more than one may hold (the visitors, the
+  benefits). A proposal picked is written with the mark „(proposed, picked by the owner,
+  <today>)", in `PRODUCT.md`, the product facts and the persona cards alike: it is the
+  owner's choice of a guess, which a run treats as the owner's word and the voice digest
+  may later overturn. Text typed under „Other" is the owner's own words, written
+  unmarked. A proposal states no fact: no number, price, customer, proof or capability
+  the description and the brief do not name.
+- **A fact** — the product's name, what it does, its plans and price, what it never
+  does, the company, every trust slot's content — is never proposed. Its question offers
+  „Type your answer under Other", then „Leave it open". Its answer is the text the owner
+  types under „Other", never an option the run wrote; „Type your answer under Other"
+  picked with no text leaves the question open. So does every other question whose
+  answer is the owner's own words: a market, a host name, a wording.
 - **A question with set answers** offers the ones its topic names, and nothing else.
 - **Every question offers „Leave it open" as its last option**, which writes the
   `Open — needs the owner` line.
+- **Plain words.** Every question and option is in words a person who has never
+  designed or marketed a site understands: no design or marketing term (palette,
+  typography, hierarchy, layout, persona, positioning, value proposition, conversion,
+  call to action) and no name of a style. A question about how something looks shows
+  pictures, never names.
 
 Ask only what the brief and the repository do not settle beyond doubt. **With `auto`**,
-nothing is asked: each question is answered from the brief alone, quoting or closely
-paraphrasing it, and a question the brief does not answer is open. Neither path fills a
-gap with a plausible guess, a typical value or an example.
+nothing is asked and nothing is proposed: each question is answered from the brief
+alone, quoting or closely paraphrasing it, and a question the brief does not answer is
+open. Neither path fills a gap with a plausible guess, a typical value or an example: a
+proposal is a guess only once the owner picks it, and then it carries its mark.
 
-1. **Language and market.** One call, two questions. The site's language: one option
+1. **Where the product is.** One call, two questions. Its stage, set answers: „An idea:
+   nothing is built yet", „Being built: not available to customers yet", „Launched:
+   customers use it", then „Leave it open" (asked then as for a launched product, the
+   stage open). Then the description, the owner's own words: „Describe the product in a
+   sentence or two, as you would to a friend: what it is and who it is for." — every
+   proposal of the topics after it is drawn from this answer. The stage changes the rest
+   of the interview:
+   - **An idea:** the plans and price are not asked, and written absent („None yet: the
+     product is an idea."); trust asks only the company stated and a human path, the
+     other three slots written absent; the next step's answers are a waitlist's.
+   - **Being built:** the price is asked as the plan the owner has (open where there is
+     none yet); the next step's answers are early access's.
+   - **Launched**, or open: every topic as written.
+2. **Language and market.** One call, two questions. The site's language: one option
    per language preset (the files of `lib/languages/`, without `.test`), at most three
    (with more, „Type your answer under Other" in their place); a language typed under
    „Other" that has no preset cannot be written yet, and the report says a preset is
    needed. The market it sells to, as a lower-case ISO country code: the owner's own
    words.
-2. **The visitor.** One call, four questions, each the owner's own words: who arrives
-   (one or more kinds of visitor, each a persona card); what they do today instead of the
+3. **The visitor.** One call, four questions, each a bet: who arrives (one or more kinds
+   of visitor, each a persona card; a multi-select); what they do today instead of the
    product; why they say no (their objection, in their words where the owner has them);
    and how they arrive (search, a sales call, a colleague's link, an ad) with what each
-   arrival already knows. The four are asked together, so the last three ask for each
-   visitor's answer by name where there is more than one. What moves them, how they read
-   and what they must come to believe are written where the owner volunteers them, else
-   open.
-3. **The offer.** Two calls, every question the owner's own words. The first: the
-   product's name; what it does, in one paragraph; its plans and price; what it never
-   does. The second, straight after: what a convinced visitor does next (start a trial,
-   book a demo, buy) — the outcome a design is ranked by.
-4. **The benefits.** One call, two questions, and topic 5's first question with them.
-   The benefits, the owner's own words: three to five, most important first, each what
-   the customer gets, in a sentence. Then whether that order is the homepage's ranking:
-   „Yes, the homepage leads in this order", then „Leave it open". The order is the
-   homepage's ranking only where the owner says so.
-5. **The craft bar.** Sites whose finish the owner wants theirs to match. No reason is
+   arrival already knows. The four are asked together, so the last three are proposed
+   for the visitor the description points to first, and ask for another visitor's
+   answer by name, typed under „Other", where the owner names more than one. What moves
+   them, how they read and what they must come to believe are written where the owner
+   volunteers them, else open.
+4. **The offer.** Two calls. The first, facts only: the product's name; what it does,
+   in one paragraph (the description offered first, „(from your answer)"); its plans and
+   price (not asked for an idea); what it never does. The second, straight after: what a
+   convinced visitor does next — the outcome a design is ranked by — with set answers by
+   stage (an idea: „Join a waitlist", „Book a call with the founder"; being built: „Ask
+   for early access", „Join a waitlist", „Book a demo"; launched: „Start a trial", „Book
+   a demo", „Buy"), then „Leave it open"; and what the product is sold as, a bet („What
+   should a visitor take it for, in a few words?").
+5. **The benefits.** One call, two questions, and topic 6's first question with them.
+   The benefits, a bet and a multi-select: three proposals, each what the customer gets,
+   in a sentence, most important first; more typed under „Other", up to five in all.
+   Then whether that order is the homepage's ranking: „Yes, the homepage leads in this
+   order", then „Leave it open". The order is the homepage's ranking only where the
+   owner says so.
+6. **The craft bar.** Sites whose finish the owner wants theirs to match. No reason is
    asked: most owners cannot put why a site looks well made into words, and a run reads
    each site's captures for that itself. Two parts:
-   - **Its first question**, asked in topic 4's call: „Do you know sites you'd like yours
+   - **Its first question**, asked in topic 5's call: „Do you know sites you'd like yours
      to be as well made as?" — „Find some for me (Recommended)", „Type their addresses
      under Other", then „Leave it open". Addresses typed are taken as given
      (`https://example.com/`, with a page's own path where the owner names one page). On
      „Find some for me", start the candidates' agent („The craft-bar candidates",
-     below) in the background, and go on with topic 6.
+     below) in the background, and go on with topic 7.
    - **The sheets**, the interview's last call, once the agent has returned: its two
      option sheets linked to the owner (markdown links to their absolute paths), then one
      call, two multi-select questions, „Which of these sites look well made to you? Tick
@@ -208,13 +250,15 @@ gap with a plausible guess, a typical value or an example.
 
    With `auto`, nothing is proposed and no agent starts: the craft bar is the sites the
    brief names, else open.
-6. **Trust.** Which of the five trust slots (`docs/site/records.md` → „`PRODUCT.md`" →
+7. **Trust.** Which of the five trust slots (`docs/site/records.md` → „`PRODUCT.md`" →
    „Trust is content": the company stated, proof from peers, a public record of
    expertise, accountability in writing, a human path) are real today, and, for each
    real one, what it is. Two calls:
    - **The first:** three multi-select questions — the company stated and proof from
      peers; a public record of expertise and accountability in writing; a human path —
-     each offering its slots, then „Not real today", then „Leave it open". A slot the
+     each offering its slots, then „Not real today", then „Leave it open"; for an idea,
+     one question, the company stated and a human path, the other three slots written
+     absent without a question. A slot the
      owner does not tick is absent, unless „Leave it open" is ticked in its question,
      which leaves that question's unticked slots open. An absent slot is written absent,
      not open: it is a finding the first run names.
@@ -222,7 +266,7 @@ gap with a plausible guess, a typical value or an example.
      address, the guarantee's wording, the contact path), one question per real slot,
      each the owner's own words, four to a call (a fifth real slot takes one more call).
      With no slot real, there is no second call.
-7. **Running and building.** One call, asked only where the project has no site yet
+8. **Running and building.** One call, asked only where the project has no site yet
    (step 3): „Scaffold Astro with Tailwind CSS v4 in `<folder>` (Recommended)", „The
    site is elsewhere: type its folder under Other", then „Leave it open". How the site
    is started and checked, and where the product's own app lives (a `ui` surface), are
@@ -233,11 +277,11 @@ Collect the answers as notes before writing anything; every open question is a l
 
 ### The craft-bar candidates
 
-One `general-purpose` agent, started at topic 5 on „Find some for me", finds and
+One `general-purpose` agent, started at topic 6 on „Find some for me", finds and
 captures the sites the owner picks from, so the screenshots stay out of this session.
-Give it, written out in its prompt: the product's name and its paragraph (topic 3, else
-the brief's closest statement), its visitor (topic 2), the site's language and market
-(topic 1); the folder `<scratchpad>/craft-bar-candidates` (this session's scratchpad,
+Give it, written out in its prompt: the product's name, the owner's description (topic
+1) and its paragraph (topic 4, else the brief's closest statement), its visitor (topic 3), the site's language and market
+(topic 2); the folder `<scratchpad>/craft-bar-candidates` (this session's scratchpad,
 absolute); the viewport `defaults.viewports.site.judging` (`docs/settings.md` → „The
 plugin's defaults"); the absolute path of the dispatcher, `<plugin root>/bin/design-harness`
 (`design-harness help`'s last line), to use only if `design-harness` is not found; and
@@ -276,7 +320,7 @@ answer or by an `Open — needs the owner: …` line; when a file is written, gr
 fills (and greps again). Every record goes in the layout of `docs/settings.md` → „The
 records" under the records folder, `<folder>` (step 3), unless step 3 found it already
 elsewhere. `{{productName}}` is the product's name and `{{productParagraph}}` its
-paragraph (topic 3): where either is open, write the brief's closest statement and add
+paragraph (topic 4): where either is open, write the brief's closest statement and add
 an Open line saying it is provisional; where there is no paragraph at all, it holds the
 Open line's own text, and a missing name or language stops the run with that said
 (nothing can be written for a product with no name, or in a language with no preset).
@@ -293,13 +337,19 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
 (`lib/languages/<code>.mjs`), with the market; `{{date}}` today.
 
 - **`<folder>/PRODUCT.md`** from `PRODUCT.template.md`: Impeccable's product schema with
-  the sections `docs/site/records.md` → „`PRODUCT.md`" lists. Users from topic 2 and 3's
-  next step; Product Purpose's site's job from topic 3 (the next step a convinced
+  the sections `docs/site/records.md` → „`PRODUCT.md`" lists. Users from topic 3 and 4's
+  next step; Product Purpose's site's job from topic 4 (the next step a convinced
   visitor takes, then anything else the owner ranks); Positioning from the brief's own
-  statement of what the product is sold as, or, in the interview, from topic 3 (what it
-  is and what a convinced visitor does next), open where neither says it; the trust
-  slots from topic 6; Evidence on Hand lists what proof exists and names every absent
-  kind (testimonials, counts, logos, press) as absent so no run invents it. `{{stack}}`
+  statement of what the product is sold as, or, in the interview, from topic 4's „sold
+  as" question, open where neither says it; the trust slots from topic 7; Evidence on
+  Hand lists what proof exists and names every absent kind (testimonials, counts, logos,
+  press) as absent so no run invents it. Every line that holds a proposal the owner
+  picked carries its mark, „(proposed, picked by the owner, <today>)". `{{stage}}` is
+  topic 1's stage: for an idea or a product being built, „not available to customers
+  yet (<an idea | being built>, <today>; the product facts' „Stage" line). Every
+  capability the product facts name is planned: a page says what the product will do,
+  never that it does, and its next step is <topic 4's next step>."; for a launched
+  product, „launched: customers use it (<today>)."; open, its Open line. `{{stack}}`
   is „Astro with Tailwind CSS v4, scaffolded by `/design-harness:init` on
   <today>." for the scaffold, else the site's own. `{{standingRules}}` and
   `{{refuseItem}}` are the owner's own standing rules, dated and in the owner's words, or
@@ -311,7 +361,7 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   (`{{voice.owner}}`) and what the owner fixed about the pictures showing the product
   (`{{picturesOwnerFixed}}`) are open unless the owner said them. Two sections of
   the plugin's close the file:
-  - **„The craft bar"** — `{{craftBar}}`: topic 5's sites, one bullet each, `- <the
+  - **„The craft bar"** — `{{craftBar}}`: topic 6's sites, one bullet each, `- <the
     site's address> (picked by the owner, <today>)`, the address written in full
     (`https://example.com/`) so `design-harness config show` reads it
     (`surfaces.<s>.craftBar`); a site the brief names, `(from the brief, <today>)`; „None
@@ -329,24 +379,31 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   is the owner's dated word, `Verified by the owner: <today>.` (where the repository
   holds the product's own app, `Verified against the code: <today>, at commit <git
   rev-parse --short HEAD>.`) — it must match `defaults.facts.stampPattern`
-  (`docs/settings.md` → „The plugin's defaults"). The title names the product
+  (`docs/settings.md` → „The plugin's defaults"). Under it, `{{stageLine}}`: for an idea,
+  „Stage: an idea, <today>. Nothing is built yet: every capability below is planned."; for
+  a product being built, „Stage: being built, <today>. Not available to customers yet:
+  every capability below is planned."; for a launched one, „Stage: launched, <today>.";
+  open, „Stage: Open — needs the owner." The title names the product
   (`# What <name> does — …`: the product's name is read from it). One paragraph, plans
-  and price, „What it does" (one bullet per capability topic 3 names, open where it
-  names none), „never does" (one bullet each), „What the visitor has today, and what
-  they believe" (topic 2: what the visitor does today instead and their objection, as
-  the owner said them; open where not), the benefits `B1`…`Bn` in the owner's order
-  (each `- **B<n> — <the benefit in a few words>.** <what the customer gets, one
-  sentence>`), the Ranking (`- index: B1, B2, …` only where the owner ranked them for the
+  and price („None yet: the product is an idea." for an idea), „What it does" (one bullet
+  per capability topic 4's paragraph or topic 1's description names, open where they
+  name none), „never does" (one bullet each), „What the visitor has today, and what
+  they believe" (topic 3: what the visitor does today instead and their objection, as
+  the owner said or picked them; open where not), the benefits `B1`…`Bn` in the owner's
+  order (each `- **B<n> — <the benefit in a few words>.** <what the customer gets, one
+  sentence>`), each picked proposal carrying its mark at the line's end, the Ranking (`- index: B1, B2, …` only where the owner ranked them for the
   homepage, else open), Checkable numbers (`None yet.` where the owner named none), and
   **„Open — needs the owner"**: every Open line of the whole run, one bullet each, so
   this section is the one list of them.
 - **`<folder>/audience/personas.md`** from `personas.template.md`: one card per visitor
-  named in topic 2 — `## <the visitor, in a few words>`, then `Market: <market>.`, then
+  named in topic 3 — `## <the visitor, in a few words>`, then `Market: <market>.`, then
   who they are, what they do today instead, their objection, how they arrive, each as
-  the owner said it (open where not). The file says „a lens, not evidence".
+  the owner said or picked it (open where not), a picked proposal with its mark. The file
+  says „a lens, not evidence".
 - **`<folder>/audience/reader.md`** from `reader.template.md`: the four paragraphs
   `design-harness blind-read` puts before its persona questions, built from the first
-  card only — second person, no product named, nothing the page should make them think.
+  card only, without its marks — second person, no product named, nothing the page
+  should make them think.
   `headline` and `section`: one sentence, who they are and how they work. `piece`: that,
   plus what they do today instead of the product. `understand`: that, plus how they
   arrive and that they are looking at the site to decide whether it is worth trying.
@@ -363,11 +420,11 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
 
 ### S3 — The scaffold
 
-Only when step 3 found no site and topic 7 chose the scaffold. Copy
+Only when step 3 found no site and topic 8 chose the scaffold. Copy
 `skills/init/scaffold/` into `<folder>` (`gitignore` becomes `.gitignore`) and
 replace its `{{…}}`: `{{packageName}}` — the product's name in lower-case kebab-case
-with `-site`; `{{language}}` — topic 1's code; `{{productName}}` and
-`{{productParagraph}}` — the product's name and its paragraph (topic 3) — in
+with `-site`; `{{language}}` — topic 2's code; `{{productName}}` and
+`{{productParagraph}}` — the product's name and its paragraph (topic 4) — in
 `src/pages/index.astro`, escaped for Astro markup (`{`
 and `}` as `&#123;` and `&#125;`, `<` as `&lt;`, `&` as `&amp;`). It holds:
 

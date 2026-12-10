@@ -351,7 +351,13 @@ mechanics, for the site's own sessions:
 
 - **`PRODUCT.md`** with the sections of „`PRODUCT.md`" above, filled from the owner's
   interview; a slot the interview leaves open is an „Open — needs the owner" line, never
-  a stand-in.
+  a stand-in. Where the owner picked one of the interview's proposals about the market —
+  who arrives, what they do today, why they say no, the benefits, what the product is
+  sold as — the line carries the mark „(proposed, picked by the owner, <date>)", here,
+  in the product facts and on the persona cards alike: the owner's word, and a guess. No
+  fact is ever proposed. „Capabilities and Constraints" names the product's stage; while
+  it is an idea or being built, a page says what the product will do, never that it
+  does.
 - **`IDENTITY.md`** as a stub: line 1 `look: exploring`, an empty Pages section, and
   „Fixed and open" with nothing fixed.
 - **`DESIGN.md`**: none until the first build of a look writes it.
@@ -362,7 +368,7 @@ mechanics, for the site's own sessions:
   its scratch pages; the code's rules (above) as they apply to its framework, the
   framework preset's notes copied in; and that every visual change is screenshot before
   it is committed.
-- **The product facts** (`product-facts.md`), the persona cards
+- **The product facts** (`product-facts.md`, a „Stage" line under its stamp), the persona cards
   (`audience/personas.md`), the blind readers' paragraphs (`audience/reader.md`), the
   calibration gallery (`calibration/`: its `README.md` and verdict folders with
   `references/` holding the craft bar's cut-out pictures), each where the records layout

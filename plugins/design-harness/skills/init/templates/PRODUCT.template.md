@@ -53,7 +53,10 @@ Everything else about the look is a direction's to choose.
   {{users.beliefs}}
 - **The outcome a design is ranked by:** {{users.outcome}}
 
-The persona cards (`{{paths.personasFile}}`) are a lens, not evidence.
+The persona cards (`{{paths.personasFile}}`) are a lens, not evidence. A line marked
+„(proposed, picked by the owner, <date>)" is a guess the owner chose from the proposals
+`/design-harness:init` made: a run treats it as the owner's word, and the voice digest,
+once there is one, may overturn it.
 
 ## Product Purpose
 
@@ -83,6 +86,7 @@ The persona cards (`{{paths.personasFile}}`) are a lens, not evidence.
 ## Capabilities and Constraints
 
 - **The site's language:** {{languageLine}}
+- **The product's stage:** {{stage}}
 - **Never claim what the product does not do:** the product facts' „What the product
   never does".
 - **One writer per fact:** a fact that copy depends on has one module that writes it

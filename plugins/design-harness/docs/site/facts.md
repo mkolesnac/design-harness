@@ -53,8 +53,10 @@ the code.
 
 **With no `ui` surface**, the product's code is not in this repository and the stamp is
 the owner's dated word: there is no log to read. Print the file's
-claims section by section — the paragraph, plans and price, what it does, what it never
-does, what the visitor has today and believes, the benefits, the checkable numbers — and
+claims section by section — the „Stage" line, the paragraph, plans and price, what it
+does, what it never does, what the visitor has today and believes, the benefits, the
+checkable numbers, each line marked „(proposed, picked by the owner, …)" with its mark
+— and
 ask the owner, with one `AskUserQuestion`, whether
 they still hold: „All still true" first and marked „(Recommended)", then „Something
 changed" with the change typed under „Other". A change named goes through steps 2 and 4 as an item; „All still true"
@@ -153,7 +155,14 @@ The file's own rules bind every proposed line:
   labels, what a feature does, and the screen a moment happens on stay.
 - **Never a word about build state.** A feature is described as what the product does.
   The file never says unfinished, coming, behind a flag or in testing, so no page can
-  repeat it.
+  repeat it. The one exception is the „Stage" line under the stamp, which
+  `/design-harness:init` writes for the whole product: while it says the product is an
+  idea or being built, every capability is planned and a page says what the product
+  will do. A change of stage (the product launched) is an item of its own, its new line
+  „Stage: launched, <date>."
+- **A picked proposal keeps its mark** („(proposed, picked by the owner, <date>)") until
+  the owner restates the line in their own words or a voice digest confirms it; then
+  the mark goes, as a change item.
 - **Benefits and their ranking are the owner's.** Propose a new benefit or a re-ranking
   — a caller's ranking difference among them — as an item of its own, never folded
   into a section's edit.

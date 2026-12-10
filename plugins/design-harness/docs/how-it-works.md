@@ -205,9 +205,10 @@ proposals.
 
 ## Setting a project up
 
-`/design-harness:init` works in an existing project or an empty one. It asks only what
-it cannot read from your code, every interview question can be left open, and nothing
-left open is guessed.
+`/design-harness:init` works in an existing project or an empty one, and for a product
+that is still only an idea. It asks only what it cannot read from your code. You can
+leave any interview question open, and Claude never fills an open question with a
+guess of its own.
 
 ```mermaid
 flowchart LR
@@ -228,12 +229,28 @@ flowchart LR
   key for paintings, photographs and short clips. You paste them into one file on your
   computer, `~/.config/design-harness/keys.env`; Claude never reads it and never asks
   for a key in the chat. Without keys, runs draw pictures in code instead.
-- **For a site**, setup interviews you on seven topics: language and market; who visits
-  and why they say no; the offer and its price; 3–5 benefits in order; sites whose
-  finish you want yours to match; which proofs of trust are real; and, if there is no
-  site yet, whether to create one. You don't need to know any sites already: Claude can
-  find six, show you their homepages side by side, and you tick the ones that look well
-  made to you. You are never asked why you like a site.
+- **For a site**, setup interviews you on eight topics. It starts with where your
+  product is (an idea, being built, or launched) and a sentence or two describing it.
+  Then it asks the site's language and the country you sell to; who visits and why they
+  say no; the offer, its price and what a convinced visitor does next, such as start a
+  trial or join a waitlist; 3–5 benefits in order; sites as well made as you want yours
+  to be; which proofs of trust are real, such as your company's name and address,
+  customers' quotes, or a way to reach a person; and, if there is no site yet, whether
+  to create a starter site. The questions use plain words, with no design or marketing
+  terms.
+- **You don't need every answer.** Where you may not know yet, such as who your
+  visitors are or what they gain, Claude proposes up to three answers drawn from your
+  description, and you pick the ones that ring true or type your own. Each answer you
+  pick is written down with the note "proposed, picked by the owner" and the date. That
+  note tells you and later runs that this answer is your best guess, not something you
+  know for sure. Facts, such as the price or what the product does today, are never
+  proposed: you type them or leave them open. For an idea, setup skips the price and
+  most proofs of trust, a visitor's next step is joining a waitlist, and your site's
+  pages say what the product will do, never that it already does.
+- **Sites to match.** You don't need to know any sites already: Claude can find six,
+  show you their homepages side by side, and you tick the ones that look well made to
+  you. You are never asked why you like a site. If you tick none, the list stays empty,
+  and you can add sites to it later.
 - **For an app**, setup drafts the notes from your code and asks you to confirm or
   correct them.
 - **Before your first run**, commit what setup wrote (it offers to, on the branch you
@@ -261,8 +278,9 @@ branch, so nothing changes until you merge. Your own rules change only when you 
 | `copy-examples/` | Real headings written natively in your language, so new text doesn't sound translated | site |
 | `image-styles/` | A saved style for each kind of generated picture | both |
 
-Two parts of `PRODUCT.md` are yours to grow: **"The craft bar"**, the sites you admire
-with your reasons, which new work is measured against; and **"Design-run
+Two parts of `PRODUCT.md` are yours to grow: **"The craft bar"**, the sites you picked
+as well made, with a reason wherever you care to add one, which new work is measured
+against; and **"Design-run
 instructions"**, your project's own rules for runs — for example which test account to
 sign in with. A rule there applies to every run; a rule under a heading such as
 "3 — Diagnose" applies to that stage only.

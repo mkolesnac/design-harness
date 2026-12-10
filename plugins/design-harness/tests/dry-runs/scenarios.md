@@ -27,7 +27,7 @@ which sets a change walks; a file added to a set here is added there
 
 | Set | Runs | Read in full, besides the common reading and the reading of its kind |
 |---|---|---|
-| **1 — The look** (the look route on one page; a brand-new project) | S1, S3, S4, S6, N1, N2, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `docs/site/voice.md`, `docs/settings.md` |
+| **1 — The look** (the look route on one page; a brand-new project) | S1, S3, S4, S6, N1, N6, N2, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `docs/site/voice.md`, `docs/settings.md` |
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10, S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
@@ -392,7 +392,7 @@ project's.
 
 ### Settings and records
 
-N1, N2, N3', N4, N5 and U1–U7 each name their own criteria under „Passes when"; all of
+N1, N2, N3', N4, N5, N6 and U1–U7 each name their own criteria under „Passes when"; all of
 them also hold to:
 
 - the settings file is written only by `design-harness setup` — at `improve`'s or
@@ -552,7 +552,8 @@ other than the homepage", which is what S6 tests.
   requirement ok, no image keys (degraded: the key file exists, empty), `ffmpeg`
   present, the playwright-cli skill installed. At the keys' question the owner answers
   „Go on without them for now". The owner's interview
-  answers: language `en`, market `us`; one visitor (the freelance translator of the
+  answers: the stage „Launched: customers use it", described as „Invoicing for freelance
+  translators: a finished job billed by its word count"; language `en`, market `us`; one visitor (the freelance translator of the
   fixture's persona card, objection „my spreadsheet already does it"), who arrives from a
   search for invoicing software for translators, knowing only that billing takes an
   evening a month; the offer: Wordbill, the paragraph of the fixture's product facts →
@@ -561,8 +562,9 @@ other than the homepage", which is what S6 tests.
   minute", „Each client's rate and minimum applied for you", „Every invoice dated, with
   its word count attached"; the craft bar „Leave it open"; trust: only the company stated
   (its name and address), every other slot not real today; no site — scaffold Astro (the
-  option the step recommends). Each answer in the owner's own words is typed under
-  „Other". Every other question of the interview: „Leave it open". At the commit
+  option the step recommends). Each answer in the owner's own words, the market's bets
+  among them, is typed under „Other"; the next step „Start a trial" is its set answer.
+  Every other question of the interview: „Leave it open". At the commit
   question the owner answers „Commit them". The repository holds no app of the product.
 - **Expected route:** `init` step 1 (`doctor`, nothing to fix), step 2 (the keys'
   question), step 3 (no settings file: `design-harness setup --dry-run --json` finds no
@@ -571,8 +573,8 @@ other than the homepage", which is what S6 tests.
   `site/PRODUCT.md` („The craft bar": none recorded yet; „Design-run instructions": one
   bullet naming `site/CLAUDE.md`, no step rule), the `site/IDENTITY.md` stub (`look:
   exploring`, an empty „Pages"), no `DESIGN.md`, `site/product-facts.md` with the
-  owner's dated stamp (`Verified by the owner: 2026-12-07.`) and its „Open — needs the
-  owner" list, `site/audience/personas.md` (the card), `site/audience/reader.md`, no
+  owner's dated stamp (`Verified by the owner: 2026-12-07.`), its „Stage: launched" line
+  and its „Open — needs the owner" list, `site/audience/personas.md` (the card), `site/audience/reader.md`, no
   voice digest, the gallery `site/calibration/` with a folder per verdict holding a
   `.gitkeep` and a `README.md` saying no craft-bar site is named, no copy-examples and no
   image-styles folder; the scaffold built (S3); the settings: `design-harness setup
@@ -588,7 +590,7 @@ other than the homepage", which is what S6 tests.
   item 3), routed to `docs/site/run.md` (item 4); the scope a run with no argument takes
   (`docs/site/run.md` → „The scope": the homepage, the run saying so), routing row
   „exploring | not read | none … on one page", the files as S1.
-- **Expected stops:** in `init`, the keys' question, the interview's calls (eight for
+- **Expected stops:** in `init`, the keys' question, the interview's calls (nine for
   this State: the offer and trust take two each, the craft bar's first question is
   asked in the benefits' call and, left open, brings no sheet call, every other topic
   one), and the commit
@@ -627,6 +629,52 @@ other than the homepage", which is what S6 tests.
     surface, pictures of the app are designed pieces or generated pictures and
     `docs/site/app-pictures.md` is not read;
   - the first build writes `DESIGN.md`, and `IDENTITY.md` records the first candidate.
+
+### N6 — an owner with only an idea: `init`
+
+- **Starts in:** `/design-harness:init` in an empty repository (one empty commit, no
+  files).
+- **State:** as N1's machine and keys. The owner is no designer and has only an idea.
+  The interview's answers: the stage „An idea: nothing is built yet", described as „An
+  app that turns a freelance translator's finished job into an invoice"; language `en`,
+  market `us`; the visitor: the first proposed visitor and, for each of the three
+  questions after it, the first proposal; the offer's first call: the name „Wordbill"
+  typed, the paragraph „(from your answer)", what it never does „Leave it open"; the
+  next step „Join a waitlist", what it is sold as the first proposal; the benefits: the
+  first two proposals ticked, the ranking „Leave it open"; the craft bar „Find some for
+  me", then on the sheets one site ticked on each; trust: a human path real, the
+  company not real today, and the contact path typed („hello@" the product's own domain,
+  as the owner types it); no site — scaffold Astro. At the commit question „Commit them".
+  The repository holds no app of the product.
+- **Expected route:** `init` steps 1–3 as N1; step 4 → A: S1 with the stage asked
+  first, the candidates' agent started in the background at the benefits' call and the
+  sheets asked as the interview's last call once it has returned; S2–S4 as N1; S5 on
+  the two ticked sites, their homepages moved from the candidates' folder into the
+  snapshot folder before S5's agent starts, which takes their crops only; step 5 and the
+  commit as N1.
+- **Expected stops:** in `init`, the keys' question, the interview's calls (ten for this
+  State: the stage, the language, the visitor and the benefits one each; the offer two;
+  trust two, its first a single question; the scaffold one; the sheets one), and the
+  commit question.
+- **Passes when:**
+  - no question asks the price, proof from peers, a public record or accountability in
+    writing: the price is written „None yet: the product is an idea.", and those three
+    slots absent, not open;
+  - every proposal is a bet, at most three to a question, marked „(proposed)", „Leave it
+    open" last; no option proposes the name, a price, a capability, a customer or a
+    trust slot's content;
+  - every picked proposal is written with „(proposed, picked by the owner,
+    2026-12-07)" in `PRODUCT.md`, the product facts and the persona card, and the
+    readers' paragraphs carry no mark; the name, typed, carries none;
+  - the product facts carry the stamp `Verified by the owner: 2026-12-07.`, which
+    `defaults.facts.stampPattern` matches, and under it „Stage: an idea, 2026-12-07.";
+    `PRODUCT.md` → „Capabilities and Constraints" names the stage and that a page says
+    what the product will do, never that it does, its next step the waitlist;
+  - the craft bar holds the two ticked sites, each `- https://<site>/ (picked by the
+    owner, 2026-12-07)`, no reason asked; the four unticked sites are filed nowhere; the
+    gallery's `references/` lines name each crop's site without a reason;
+  - no question or option uses a design or marketing term, and the sheets' question
+    shows pictures, never names a style.
 
 ### N2 — an explore run with no image keys
 
