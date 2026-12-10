@@ -56,9 +56,11 @@ surface-wide change, printed as a proposal for a whole-surface run (`docs/ui/cor
   for a step of a job begun there); then each thing the screen shows or lets the user
   do. A document the note names (a written brief, a ticket) is read now, its items
   written down the same way. Unlike a note, the brief is the scope: the inventory agent
-  and the directions lead get it whole; Assessment A gets of it only the screen's one
-  thing, in the run's reading of it and not the brief's words, its role, the screens it
-  will stand among and 2b's table without its items (3).
+  and the directions lead get it whole, the lead with each blocked item as the owner
+  answered it (3 → „An item a binding rule rules out": the narrower item in its place,
+  or the item left out); Assessment A gets of it only the screen's one
+  thing, in the run's reading of it and not the brief's words, and its role; beside them,
+  the screens it will stand among and 2b's table without its items (3).
 - **A role of a second area.** Where the role works in a second area the surface's
   records name (`docs/ui/second-area.md` → „A second area"), the screen is that area's:
   its route under the area's start route, its entry in the area's navigation, its
@@ -69,12 +71,13 @@ surface-wide change, printed as a proposal for a whole-surface run (`docs/ui/cor
 
 - **The inventory first.** 2b (below) runs before the capture list is written, from the
   code alone, since the screens to capture are the ones it finds. This replaces, for a
-  new screen, the first sentence of `docs/engine/steps.md` → „Who does what" → „What
-  runs together" and its second up to the semicolon, that table's Capture row, 2b's
-  „started together with the first capture batch", and step 2's „When the inventory
-  comes back, send the agent (`SendMessage`) the second list": the inventory agent starts
-  alone, and the capture agent once it has returned, with the state list the
-  orchestrator writes from the inventory's lists.
+  new screen, the first sentence of `docs/engine/steps.md` → „Who does what" → „What runs
+  together" and its second up to the semicolon, the „Starts when" of the agent table's
+  Capture row up to „again after the build", 2b's „started together with the first
+  capture batch" and its „sends the capture agent the second batch", and step 2's „When
+  the inventory comes back, send the agent (`SendMessage`) the second list": the
+  inventory agent starts alone, and the capture agent once it has returned, with the
+  state list the orchestrator writes from the inventory's lists.
 - **The screens around it, in place of the screen** (this replaces the states of the
   scope's screen in `docs/ui/core.md` → 2 and `docs/engine/steps.md` → 2): each screen
   the new one is reached from, in its everyday state, the navigation on it — where the
@@ -86,7 +89,7 @@ surface-wide change, printed as a proposal for a whole-surface run (`docs/ui/cor
   editing the brief's data, in the state that shows it. The accounts are
   `docs/ui/core.md` → 2 → „Where and as whom"'s; with no Assessment B before step 6, a
   capture as another account is taken, in place of „after Assessment B has returned",
-  once the capture agent's other states are back,
+  once the capture agent's states on the run's first account are back,
   and the run signs in again as the account it started with before Assessment A starts.
 - **Steps 2c and 2d are 2b's here:** the screen embeds nothing yet, and its siblings are
   the screens of its kind, captured as „The screens around it" says.
@@ -110,13 +113,14 @@ inventory.
   (`docs/engine/steps.md` → 0). A brief that asks in so many words for a
   screen of its own goes on, the existing screen being one of the directions.
 - **One record, one place.** An item that edits what another screen edits is set beside
-  that screen's edit, with the rule that keeps it there where the surface's records
-  state one (3 → „An item a binding rule rules out").
+  that screen's edit, the orchestrator naming the rule that keeps it there where the
+  surface's records state one (3 → „An item a binding rule rules out").
 
 ## 3 — Diagnose
 
 - **Assessment A judges where the screen will stand**, in place of a critique of the
-  scope's screen: from the captures and 2b's table without its items — the data each
+  scope's screen: from the screen's one thing and its role (0 → „The brief"), the
+  captures and 2b's table without its items — the data each
   needs and the screens that already show or edit it, never the brief's words (0 → „The
   brief") — it returns the frame the screens of its kind share, which the new screen
   keeps; where its entries fit, in the navigation
@@ -124,7 +128,11 @@ inventory.
   on those screens that bear on the new one. It scores nothing, and none of its findings
   is built: each goes to the report with the command that would fix it.
 - **Assessment B, the before score and the copy reader do not run here**: there is no
-  screen to detect, score or read, and nothing is persisted with `critique-storage`.
+  screen to detect, score or read, and nothing is persisted with `critique-storage`
+  (this replaces the Detector row of `docs/engine/steps.md` → „Who does what" and that
+  file's 3 → „Assessment B starts right after step 1", and, for step 3, the copy reader's
+  row and „The design review starts with the copy reader beside it" of
+  `docs/ui/core.md` → „Who does what", and core's 3 → „The copy reader").
   Assessment B and the score run first at step 6; the new screen's lines, its entry's
   label among them, are read at step 4 (`docs/ui/core.md` → 4 → „New lines are read
   before they are printed"), the question file written then as `docs/ui/core.md` → 3 →
@@ -152,8 +160,9 @@ inventory.
     data leads, how it is drawn, the density, the mechanics. The directions the bullets
     below require — one built as the nearest screen of its kind is (the card names
     which), one onto an existing screen where 2b found one — are among the two or three
-    rendered, each in place of a dealt structure, the dealt lead kept; the card says
-    which structure it replaced.
+    rendered, each in place of a dealt structure, the dealt lead kept, its card saying
+    which structure it replaced; where the bullets below require two, three are
+    rendered.
   - **One direction is built as the nearest screen of its kind is**, its anatomy and
     patterns holding the brief's data, in place of „the current surface, evolved",
     which a new screen does not have. It is left out where the surface has no screen of
@@ -169,8 +178,10 @@ inventory.
     a direction is set beside").
   - **Data the surface lacks** is drawn by no direction; each card names it as left
     out.
-  - **What every other direction is set beside** in the comparison sheet is step 2's
-    capture of the nearest screen of its kind, in place of the current surface.
+  - **What every direction but the one onto an existing screen is set beside** in the
+    comparison sheet is step 2's capture of the screen the card of the direction built
+    as the nearest screen names, in place of the current surface, or nothing where the
+    surface has none.
 
 ## 4 — Print the recommendation
 

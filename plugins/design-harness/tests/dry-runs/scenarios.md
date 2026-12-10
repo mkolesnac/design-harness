@@ -1059,7 +1059,9 @@ Every U run is on the fixture's `app` surface: Wordbill's signed-in app, where a
 translator keeps invoices, clients and their rates, makes a new invoice from a job's
 source files and changes the account's settings, and a team owner oversees the team's
 workspaces from `/team`. The fixture holds only stubs of its screens (`app/src/routes/`);
-what each screen shows is what each run's State assumes.
+what each screen shows is what each run's State assumes. A run said to end „with one
+line" ends with one line of its own: the notice `config show` prints on its first run in
+a clone („The settings, P0") is the tool's output, not that line.
 
 ### U1 — one screen with a note: „the invoice list is heavy"
 
@@ -1623,7 +1625,7 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   app", so the settings stand and no `setup` runs, `app`'s root, records and record
   paths read from that output; step 4 → B for `app`: U1 reads
   `app/CLAUDE.md`, the routes under `app/src/routes/` (`/invoices`,
-  `/invoices/new`, `/clients`, `/settings`, `/team`, the sign-in page `/login`), `app/src/tokens.css` and
+  `/invoices/new`, `/clients`, a client's page `/clients/[id]`, `/settings`, `/team`, the sign-in page `/login`), `app/src/tokens.css` and
   `app/docs/components.md`; U2's one call of four questions; U3 writes
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
   `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,

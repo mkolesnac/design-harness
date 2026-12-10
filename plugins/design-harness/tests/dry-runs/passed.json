@@ -296,7 +296,7 @@
   },
   "5": {
     "walked": "2026-12-10",
-    "stamp": "217d642bca53d3c8",
+    "stamp": "81fed0a9144bfce8",
     "files": {
       "agents/dry-run-walker.md": "411225581c520ca1",
       "docs/engine/steps.md": "87cdf6bfc59f56e2",
@@ -304,7 +304,7 @@
       "docs/site/run.md": "f96fe72eeef29e4a",
       "docs/site/voice.md": "f7d2c405a9ed18fb",
       "docs/ui/core.md": "0fcc046b88016884",
-      "docs/ui/new-screen.md": "127d4ba278efc499",
+      "docs/ui/new-screen.md": "56c917a6bcb4260d",
       "docs/ui/run.md": "bb91edfad1db53bb",
       "docs/ui/second-area.md": "d07cbc11504f4dfe",
       "docs/ui/whole-surface.md": "30985e3563498db7",
@@ -323,7 +323,7 @@
       "skills/journey/SKILL.md": "578ead9600c42165",
       "skills/lessons/SKILL.md": "04229491c2759bd2",
       "skills/organize/SKILL.md": "fc3e8b261bed04c8",
-      "tests/dry-runs/scenarios.md": "92a83992a950dea8",
+      "tests/dry-runs/scenarios.md": "6989fb35b920ab22",
       "tests/fixtures/profile/app/CLAUDE.md": "d24d4bd7826cc17f",
       "tests/fixtures/profile/app/DESIGN.md": "8bc9668b05baa534",
       "tests/fixtures/profile/app/PRODUCT.md": "80cdf624f063e05e",
