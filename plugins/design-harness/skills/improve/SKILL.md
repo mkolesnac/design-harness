@@ -1,13 +1,14 @@
 ---
 name: improve
-description: "Use when the owner of a project set up with design-harness asks how a page of its marketing site or a screen of its product UI should look, read or work, or reports a design problem with one („the homepage doesn't convince\", „the invoice list is heavy\"): a page or a screen to improve, a section, a picture, new design directions for the site's look, a page rework, a whole-site or whole-surface run, a new screen designed from a brief, a second area of an app (a role's own navigation); with --spec it writes the change's spec for the project's own planning to build, with --verify it checks such a build. Also to settle the site's look or a page, bring the product facts up to date, or count what customers said from an export. Not for building a feature, a component or an app screen whose design the request does not ask for, nor a token fix or a line of copy the owner dictated: those are built directly, within the surface's records. On a site, a new page and new copy stay a design run's."
+description: "Use when the owner of a project set up with design-harness asks how a page of its marketing site, a screen of its product UI or its README should look, read or work, or reports a design problem with one („the homepage doesn't convince\", „the invoice list is heavy\"): a page or a screen to improve, a section, a picture, new design directions for the site's look, a page rework, a whole-site or whole-surface run, a new screen designed from a brief, a second area of an app (a role's own navigation); with --spec it writes the change's spec for the project's own planning to build, with --verify it checks such a build. Also to settle the site's look or a page, bring the product facts up to date, or count what customers said from an export. Not for building a feature, a component or an app screen whose design the request does not ask for, nor a token fix or a line of copy the owner dictated: those are built directly, within the surface's records. On a site, a new page and new copy stay a design run's."
 argument-hint: "[<surface>[/<page or route>]] [note…] [--spec <file> | --verify <spec file>] [auto]"
 ---
 
 # /design-harness:improve
 
-Take what the owner says about the product's site or UI — „the homepage doesn't
-convince", „the invoice list is heavy", or just a page or a screen — and carry it to a
+Take what the owner says about the product's site or UI, or the repository's README —
+„the homepage doesn't convince", „the invoice list is heavy", „the README is a wall of
+text", or just a page or a screen — and carry it to a
 verified result. This skill is the one way into a design run: it reads the arguments,
 checks the settings, picks the surface, and hands the run to the procedure of the
 surface's kind, which routes it from there (below, „Step 0 — the settings, the surface
@@ -26,8 +27,9 @@ where it takes one (`docs/engine/steps.md` → 2), and Impeccable's launcher as
 
 **Use it for:** any question about how a page of the site or a screen of the product
 looks, reads or works — how intuitive or easy to use a screen is included —, a rework,
-a new page of the site, a new screen designed from a brief, a new picture, the site's look, a surface's design vocabulary;
-and three tasks on a site's records the owner asks for (below, item 4). **Not for:** a
+a new page of the site, a new screen designed from a brief, a new picture, the site's look, a surface's design vocabulary,
+the README rewritten or given pictures; and three tasks on a site's records the owner
+asks for (below, item 4). **Not for:** a
 sweep of many pages or screens for conformance to a rule, which is not a design run; a
 token fix or a line of copy the owner dictated, which is made directly; building a
 feature, a component or a product UI's screen whose design the request does not ask for,
@@ -44,7 +46,8 @@ outside a run, which is `/design-harness:lessons`'s.
 - **A first word that names a surface** — a key of the settings' `surfaces`, alone or
   followed by `/<page>` (a site) or `/<route>` (a product UI) — is the
   run's surface and scope; the scope after the surface's name is read by the surface's
-  procedure (`docs/site/run.md` → „The scope"; `docs/ui/run.md` → „The scope").
+  procedure (`docs/site/run.md` → „The scope"; `docs/ui/run.md` → „The scope";
+  `docs/readme/run.md` → „The scope": a README is one page).
 - **A first word that names no surface** starts the note, and the surface is picked at
   step 0 (below, item 3).
 - **The note** — every word after the scope that is neither a flag, a flag's file nor
@@ -59,7 +62,7 @@ outside a run, which is `/design-harness:lessons`'s.
   its file, wherever it stands, relative to the project root unless absolute. Under
   `--verify` the argument may be the flag and its file alone: the spec's head names the
   surface and the scope. The two together end the run with one line saying they are two
-  runs.
+  runs. A README run takes neither (`docs/readme/run.md` → „The scope").
 - **`auto`**, as the last word — an unattended run (`docs/engine/steps.md` →
   „Unattended runs (`auto`)"), alone or with either flag.
 
@@ -78,7 +81,7 @@ From the project root:
    nothing to judge against: the run says so in one line, names `/design-harness:init`,
    and ends. Another surface's missing records do not stop the run.
 2. **The surfaces**, from item 1's `design-harness config show` output, run without
-   `--surface` — each surface's `kind` (`surfaces.<s>.kind`: `site`, a marketing site; `ui`, any other surface),
+   `--surface` — each surface's `kind` (`surfaces.<s>.kind`: `site`, a marketing site; `ui`, any other web surface; `readme`, the repository's README),
    `root` and `pagesDir`, and, of a `ui` surface, `records.product`, whose second areas
    item 3 reads.
 3. **The surface.** Under `--verify`, the spec's head names it (below); otherwise the
@@ -92,7 +95,9 @@ From the project root:
    run saying in one line which it chose. A note that names a page, a screen or an area
    is that surface's, whatever it judges; a note that names no page, screen or area of
    any surface and asks for a screen the product UI does not have („a screen where a translator sees what each agency owes") is the `ui`
-   surface's where the project has only one (`docs/ui/new-screen.md`); a
+   surface's where the project has only one (`docs/ui/new-screen.md`); a note that
+   names the README, or what only a README holds („the install section", „the badges"),
+   is the `readme` surface's where the project has one; a
    note that names none and judges the site's look („dull", „loud", „busy", „the
    variants"), or asks for one of the site's record tasks (item 4), is the site's where
    the project has one. Under `--verify` the spec file is read first, its surface and
@@ -116,7 +121,9 @@ From the project root:
      that asks for one of the site's record tasks on a `ui` surface — or in a project
      with no site — is not a design run: the run says in one line that the task is a
      site's, naming the command on the project's site where it has one
-     (`/design-harness:improve <site> settle`), and ends.
+     (`/design-harness:improve <site> settle`), and ends;
+   - **a surface of kind `readme`** → a README run, **`docs/readme/run.md`**. A site's
+     record task on it ends the run as on a `ui` surface.
 
    Under `--spec` or `--verify`, a record task ends the run with one line: it designs
    nothing.
@@ -129,7 +136,8 @@ order, where it stops, and how it ends.
 
 Only at the stops its procedure lists: `docs/site/core.md` → „Where a site run stops"
 for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a product-UI run,
-and the questions each record task's doc asks. Every design run that built ends with its
+`docs/readme/core.md` → „Where a README run stops" for a README run, and the questions
+each record task's doc asks. Every design run that built ends with its
 work committed on its worktree's branch, never merged, the report naming the branch and
 the preview link (`docs/engine/steps.md` → 7); its lessons are filed by
 `/design-harness:lessons`, which the run starts at step 8 (`docs/engine/steps.md` → 8).

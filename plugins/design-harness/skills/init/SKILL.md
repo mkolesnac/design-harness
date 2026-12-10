@@ -729,12 +729,13 @@ confirms it with one click:
    read it?" — the reading (for a library or a tool: install it and run the first useful
    command; for an app: run it and see its main screen; for a service: call it once),
    then „Type your answer under Other".
-3. **The pictures' look**, asked only where no `site` surface has a `DESIGN.md`. „How
+3. **The pictures' look**, asked only where no `site` surface's `DESIGN.md` names an
+   accent colour (an `accent`, `primary` or `brand` token in its frontmatter). „How
    should the README's pictures look?" — „Quiet: GitHub's own greys, with one accent
-   colour" (its description naming the accent: the logo's colour where R1 found one,
-   else GitHub's blue) marked „(Recommended)", then „Bold: the project's colour carries
-   the pictures, in large shapes", then „Type under Other: a colour, or a site whose
-   look to match".
+   colour" marked „(Recommended)", then „Bold: the project's colour carries the
+   pictures, in large shapes", each description naming the colour (the logo's where R1
+   found one, else GitHub's blue); then „Type under Other: a colour, or a site whose look
+   to match".
 
 **With `auto`**, nothing is asked: each answer is the brief's, else the reading (still
 marked „(from the code)"), else the recommended option; the look, else the quiet one.
@@ -761,11 +762,12 @@ marked „(from the code)"), else the recommended option; the look, else the qui
     second person, short sentences. Commands in code blocks, each one copyable as it
     stands."
   - `{{pictures}}` — by R1's kind of project, one bullet for the top picture: for an app
-    with screens, a screenshot of its main screen, captured from the app with its demo
-    data, never a mock; for a command-line tool, a terminal session of its first useful
-    command, really run; for a library, a title picture with its name and its one
-    sentence, its code examples kept as text; for a service, a terminal session of its
-    first call. Then, where the project has more than one part or a flow a newcomer must
+    with screens, a screenshot of its main screen, captured from the app, never a mock
+    (with the account it is captured as where the brief or the app's records name a
+    demo account, else none: a run asks); for a command-line tool, a terminal session of
+    its first useful command, as the repository holds it or the owner gives it; for a
+    library, a title picture with its name and its one sentence, its code examples kept
+    as text; for a service, a terminal session of its first call, likewise. Then, where the project has more than one part or a flow a newcomer must
     follow, one bullet: „One diagram: <the parts or the flow, as the code names them>."
   - `{{instructions}}` — the brief's rules for the README, one bullet each, else „None
     yet."
@@ -774,10 +776,9 @@ marked „(from the code)"), else the recommended option; the look, else the qui
   `{{projectName}}` the name; `{{labelFace}}` and `{{codeFace}}` the site's faces where
   there is a site (its body face and its code face, each followed by its generic family,
   `sans-serif` or `monospace`), else „Inter, system-ui, sans-serif" and „JetBrains Mono,
-  ui-monospace, monospace"; `{{accent}}` the site's accent colour where there is a site
-  (its `accent` token, else its `primary` or `brand`), else R2's third answer: the logo's
-  colour or `#0969da` for the quiet look, the project's colour for the bold one, the
-  owner's colour under Other; `{{accentDark}}` its dark twin (the site's `-dark` token
+  ui-monospace, monospace"; `{{accent}}` the site's accent colour where its `DESIGN.md`
+  names one (its `accent` token, else its `primary` or `brand`), else the colour R2's
+  third answer names (the logo's, else `#0969da`; the owner's under Other); `{{accentDark}}` its dark twin (the site's `-dark` token
   where it has one, else the same hue lightened). Each accent reads at 3 : 1 or more on
   its mode's ground (`design-harness contrast 'accent=<accent>' '#ffffff' --pair
   '<accentDark>' '#0d1117'`); a pair that does not is darkened (light) or lightened

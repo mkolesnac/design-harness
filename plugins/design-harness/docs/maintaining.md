@@ -117,7 +117,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   at commit (`.claude/commands/commit.md` → step 4), or in a worktree at landing
   („Parallel sessions" below) — never after each edit. An edit to
   the procedure is reported done without them, its report naming the sets the commit
-  will walk. The dry runs of `tests/dry-runs/scenarios.md` are walked in its five sets,
+  will walk. The dry runs of `tests/dry-runs/scenarios.md` are walked in its sets,
   one fresh walker per set, in the order below: the `design-harness:dry-run-walker` agent,
   or a general-purpose agent given `agents/dry-run-walker.md`'s body as its prompt, with
   the plugin root, which does the same. In this repository it is always the latter, the
@@ -127,7 +127,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   step by step citing the passage each step follows, and returns pass or fail for every
   criterion common to every set and for its runs' own, with the passage at fault and a
   proposed fix. A walk reads a set's twenty or thirty files in full, and a change to a
-  file every set reads sends all five back to the start, so the walk is ordered to find
+  file every set reads sends every set back to the start, so the walk is ordered to find
   what is wrong as cheaply as it can. **Only a failure is fixed in the change, and only a
   failure walks a set again.** A failure names the run, the step and what a run following
   the text would do wrong there: stop, guess, contradict a passage, or do something its
@@ -169,10 +169,10 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
 
   **Which sets a change walks is computed, not looked up.** A set walks when any file it
   reads differs from the text it last passed on: the same text gives the same walk. What
-  each set reads is `tests/dry-runs/sets.mjs` — „The five sets" of `scenarios.md` as
+  each set reads is `tests/dry-runs/sets.mjs` — „The sets" of `scenarios.md` as
   paths, of `scenarios.md` itself only the shared part and the set's own runs, so a
   change to one set's runs walks that set alone; `tests/dry-runs/ledger.test.mjs` fails
-  where „The five sets" names a file its set's list does not hold. The ledger,
+  where „The sets" names a file its set's list does not hold. The ledger,
   `tests/dry-runs/passed.json`, holds each set's last passing walk — the hash of every
   file it read — and is committed with the change it checked:
 
@@ -194,7 +194,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   A consuming project that changes, outside a run, the lines its records give the
   routing — `IDENTITY.md`'s look and page lines and „Fixed and open", the look in
   `PRODUCT.md`, its „Design-run instructions" — walks the sets of its surfaces' kinds
-  (1–4 for a `site` surface, 5 for a `ui` surface) against its own settings and
+  (1–4 for a `site` surface, 5 for a `ui` surface, 6 for a `readme` surface) against its own settings and
   records: the walker is given the project root in place of the fixture's, and reads
   each scenario's pages and screens as that project's of the same kind.
 - **Parallel sessions.** Sessions that change the plugin at the same time each work in a

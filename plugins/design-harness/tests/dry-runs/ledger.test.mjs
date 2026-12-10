@@ -296,10 +296,10 @@ describe('a set’s files not staged', () => {
   });
 });
 
-/** The paths „The five sets" names for each set, as paths under the plugin root. */
+/** The paths „The sets" names for each set, as paths under the plugin root. */
 function namedReading() {
   const text = readFileSync(join(PLUGIN_ROOT, SCENARIOS), 'utf8');
-  const section = text.slice(text.indexOf('## The five sets'), text.indexOf('## The state every run starts from'));
+  const section = text.slice(text.indexOf('## The sets'), text.indexOf('## The state every run starts from'));
   const fixture = 'tests/fixtures/profile/';
   const paths = (chunk) =>
     [...chunk.matchAll(/`([^`\s]+)`/g)]
@@ -316,13 +316,14 @@ function namedReading() {
   const named = {};
   const add = (sets, list) => sets.forEach((s) => (named[s] = [...(named[s] ?? []), ...list]));
   for (const row of section.matchAll(/^\| \*\*(\d) — .*$/gm)) add([row[1]], paths(row[0].split('|').slice(3).join('|')));
-  add(['1', '2', '3', '4', '5'], paths(block('**The common reading**')));
+  add(['1', '2', '3', '4', '5', '6'], paths(block('**The common reading**')));
   add(['1', '2', '3', '4'], paths(block('**The site reading**')));
   add(['5'], paths(block('**The product-UI reading**')));
+  add(['6'], paths(block('**The README reading**')));
   return named;
 }
 
-describe('the sets’ reading, against „The five sets"', () => {
+describe('the sets’ reading, against „The sets"', () => {
   const text = readFileSync(join(PLUGIN_ROOT, SCENARIOS), 'utf8');
 
   test('the sets are the scenarios’ sets, each with its heading', () => {
@@ -334,7 +335,7 @@ describe('the sets’ reading, against „The five sets"', () => {
     for (const set of Object.keys(SETS)) expect(() => expand(PLUGIN_ROOT, SETS[set].reads)).not.toThrow();
   });
 
-  test('every path „The five sets" names for a set is in that set’s reading', () => {
+  test('every path „The sets" names for a set is in that set’s reading', () => {
     const named = namedReading();
     expect(Object.keys(named).sort()).toEqual(Object.keys(SETS));
     const missing = [];

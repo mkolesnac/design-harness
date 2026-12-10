@@ -4,7 +4,8 @@
 
 design-harness is a plugin for Claude Code that redesigns your product's **marketing
 site** and your **app**, one page or screen at a time, the way a careful design studio
-would.
+would. It can also rewrite your repository's **README**, the page GitHub shows on your
+repository, so a newcomer understands it in a glance.
 
 You say what feels wrong, for example "the invoice list is heavy" or "the pricing page
 doesn't convince", and Claude takes it from there. It photographs the page in every state,
@@ -20,16 +21,16 @@ Everything goes through three commands, typed in Claude Code, in your project:
 
 ```mermaid
 flowchart LR
-  init(["/design-harness:init<br>once, to set the project up"]) --> improve(["/design-harness:improve<br>each time you want a page<br>or a screen improved"])
+  init(["/design-harness:init<br>once, to set the project up"]) --> improve(["/design-harness:improve<br>each time you want a page,<br>a screen or the README improved"])
   improve --> lessons(["/design-harness:lessons<br>when you are done:<br>keep what you taught it"])
   lessons -. "next request" .-> improve
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class init,improve,lessons you
 ```
 
-- **`/design-harness:init`** checks your computer, finds your site and your app, and
-  writes a few text files that describe your product (more on them below). Once per
-  project.
+- **`/design-harness:init`** checks your computer, finds your site and your app, offers
+  to cover your README too, and writes a few text files that describe your product (more
+  on them below). Once per project.
 - **`/design-harness:improve`**, followed by what you want in your own words, is a
   **design run**: one request carried all the way to a finished, checked change.
   Examples: `/design-harness:improve the invoice list is heavy`, or name the page:
@@ -49,7 +50,10 @@ requests are design runs. A request about how something should look, read or wor
 through `/design-harness:improve`, and on the site so do a new page and any new text you have not dictated word for word.
 Claude builds everything else directly, and tells you when a change needs a design
 decision your notes don't settle. If you corrected a design along the way, Claude offers
-`/design-harness:lessons` before the session ends, so your corrections are kept.
+`/design-harness:lessons` before the session ends, so your corrections are kept. With
+README runs set up, the `CLAUDE.md` at your repository's root gets a section too: it
+tells Claude who the README is written for, and that a rewrite or a new picture is a
+README run while a changed command or a broken link is fixed directly.
 
 ## What happens in a design run
 
@@ -90,8 +94,8 @@ the run's branch, so they reach your main branch when you merge.
 | **4 · Propose** | Prints the score, what it will change and why, every new line of text, and any assumptions it made. | Pick an alternative, only if it drew several. On a site there are more decisions here (see below). |
 | **5 · Build** | Writes a plan with 3–7 measurable goals, then builds it, commits it to its branch and runs your project's tests. | Nothing. |
 | **6 · Check** | Takes the same screenshots again; fresh reviewers compare before and after; every earlier problem is checked one by one. A missed goal goes back to the builder, at most twice. | Nothing. |
-| **7 · Hand over** | Reports the score before and after, each goal met or missed, anything still open, and gives you the preview link (your site or app, running on your computer from the run's branch) and the branch name. It never merges. | Try the preview, ask for more changes. |
-| **Learn** | Collects what you rejected or corrected and proposes each as a note. A design you picked or reacted to is kept as a picture in your gallery. | "Write it" or "Leave it", one at a time. Then merge the branch. |
+| **7 · Hand over** | Reports the score before and after, each goal met or missed, anything still open, and gives you the preview link (your site or app, or for a README the README as GitHub will show it, running on your computer from the run's branch) and the branch name. It never merges. | Try the preview, ask for more changes. |
+| **Learn** | Collects what you rejected or corrected and proposes each as a note. A design you picked or reacted to is kept as a picture in your gallery (a README keeps none). | "Write it" or "Leave it", one at a time. Then merge the branch. |
 
 ### An example: "the invoice list is heavy"
 
@@ -245,6 +249,53 @@ answers: settle it, or keep choosing. Before any of this, a whole-site run asks 
 pick the site's structure, meaning which pages there are and how they link, from 2–3
 proposals.
 
+## README runs
+
+A **README run** rewrites your repository's README, the file GitHub shows on your
+repository's page, for the person who opens it first. You type
+`/design-harness:improve readme`, or describe the problem in your own words, such as
+`/design-harness:improve the README is a wall of text`.
+
+The run goes through the same stages as any design run, scored by the same reviewers,
+with these differences:
+
+- **It looks at the README as GitHub shows it.** It sends the README's text to GitHub,
+  which turns it into the page your visitors see. The run shows that page on your
+  computer, with its pictures taken from your copy of the repository, so new pictures
+  appear before anything is pushed. It takes screenshots on a laptop and on a phone, in
+  GitHub's light mode and its dark mode. Sending the text to GitHub is what pushing it
+  would do anyway, and it works the same for a private repository. The preview link at
+  the end is this page.
+- **A separate reader gives it the 30-second test.** This reader is a fresh Claude that
+  sees only the screenshots, nothing of your code or the run. From the README's first
+  screen alone, they say what the project is, who it is for, why they would use it and
+  how to start. Then they read the whole README and say whether they could do the first
+  useful thing with only what it says, and where they had to guess. The run's report
+  shows their answers before and after.
+- **It checks every fact against your code.** A command, a path or a script name that
+  the README states and your code no longer has is reported as a problem to fix.
+- **It makes the pictures, drawn in code**, with no image keys. A diagram drawn for your
+  project replaces a default Mermaid chart, whose small boxes are hard to read on
+  GitHub. A real screenshot of your app shows what it does. A picture of a terminal
+  shows a command and its output, copied from output your repository already holds or
+  that you paste: a run never runs your README's commands. Each picture comes in a light
+  and a dark version in the colours of the README's notes, and GitHub shows the one that
+  matches the reader's mode. Its source, the drawing it is made from, is kept beside
+  it, so both versions can be made again together.
+- **It asks you almost nothing.** It asks which of two versions of the README's first
+  screen to build only when it drew two, which happens only when the README's notes
+  don't say what the top picture should be. It asks which test account's screens the
+  README may show only when it needs a screenshot of your app and the README's notes
+  name no account; the README is public, so this is your call. It then signs in as
+  that account, the way an app run does.
+- **What it doesn't take:** `--spec` and `--verify`. `auto` works as for any run.
+
+The README's notes live in `docs/readme/` at your repository's root: its `PRODUCT.md`
+(who reads the README, what they must be able to do after reading, what may be claimed,
+which pictures it shows) and its `DESIGN.md` (the pictures' colours and fonts). The
+pictures live in `docs/readme/pictures/`. A README run works on the README at your
+repository's root.
+
 ## Setting a project up
 
 `/design-harness:init` works in an existing project or an empty one, and for a product
@@ -264,7 +315,8 @@ flowchart LR
 
 - **Your computer needs** Node 24 or later, git, `playwright-cli` (the browser Claude
   takes screenshots with) and the `claude` command-line tool, signed in: the plugin uses
-  it to start separate Claude readers. ffmpeg is needed only for
+  it to start separate Claude readers. README runs also need GitHub's command-line tool,
+  `gh`, signed in. ffmpeg is needed only for
   video, and python3 only for a detail of the log of image spending. Setup installs
   what it can.
 - **Image keys** let runs generate pictures: an OpenAI key for design mock-ups, a fal.ai
@@ -299,6 +351,11 @@ flowchart LR
 - **For an app**, setup drafts the notes from your code and asks you to confirm or
   correct them. The notes include where your app's e-mails are built, and which e-mails
   keep their text outside your code.
+- **For the README**, setup first asks whether runs should cover it at all. If yes, it
+  reads your code and your README and asks at most three questions: who opens the
+  README first, what they must be able to do after reading it, and how its pictures
+  should look. It asks the last one only when your site's notes name no colour to
+  borrow. You can add README runs to a project later by running setup again.
 - **Before your first run**, commit what setup wrote (it offers to, on the branch you
   are on), and on a site
   answer the questions it marked as open about the visitor, the offer and the benefits:
@@ -308,7 +365,7 @@ flowchart LR
 
 The plugin's knowledge of your product lives in a few plain text files that setup
 creates in your repository: `design-harness.json` at its root, and the others in the
-folder of your site or of your app. You can read and edit all of them except
+folder of your site or of your app (the README's in `docs/readme/`). You can read and edit all of them except
 `design-harness.json` and the section setup writes into `CLAUDE.md`. Runs update some of them as part of their work, on the run's
 branch, so nothing changes until you merge. Your own rules change only when you say yes.
 
@@ -324,6 +381,7 @@ branch, so nothing changes until you merge. Your own rules change only when you 
 | `calibration/` | A gallery of pictures you reacted to, in folders such as liked, approved, too-loud. On a site, new pictures are judged against it | both |
 | `copy-examples/` | Real headings written natively in your language, and for an app real buttons and labels from apps first built in it, so new text doesn't sound translated. The first run that needs them collects them from public websites | both |
 | `image-styles/` | A saved style for each kind of generated picture | both |
+| `docs/readme/` | The README's own `PRODUCT.md` (who reads it, what they must be able to do after reading, what may be claimed) and `DESIGN.md` (its pictures' colours and fonts), and its pictures | README |
 
 Two parts of `PRODUCT.md` are yours to grow: **"The craft bar"**, the sites you picked
 as well made, with a reason wherever you care to add one, which new work is measured
@@ -344,12 +402,13 @@ to. It asks about each one:
 | A reaction to a picture | The gallery, as the picture itself, in a folder named after your verdict | "too loud" → `calibration/too-loud/` |
 | On a site, calling a section or a picture of the app cheap or unfinished | The gallery's anchors, as the picture itself (explained below) | "this section looks cheap" → `calibration/anchors/sections/` |
 | A way to judge | `PRODUCT.md`, in your words | "every claim needs a number" |
-| A colour, size or value | `DESIGN.md` | "the background is pure white" |
+| A colour, size or value | `DESIGN.md` (for the README, `docs/readme/DESIGN.md`) | "the background is pure white" |
 | A rule for how runs go | `PRODUCT.md` → "Design-run instructions" | "sign in as the demo account" |
 
 On a site, the screens you had built, and any sheet of pictures you pointed it to, go
 into the gallery without a question. A design you pick among alternatives never becomes
 a written rule: it applies to that run only, and at most its picture joins the gallery.
+The README keeps no gallery, so your reactions to its pictures stay with the run.
 
 **How a site run compares its work with the craft bar.** Separate Claude readers, who
 see only pictures, rank each section and each picture of the app on a page beside
@@ -377,10 +436,11 @@ answer or ask for something different.
 |---|---|---|
 | 1 · Understand | Settings it can't work out, only if `design-harness.json` is missing or out of date | all |
 | 1 · Understand | Which part of the app to review, the main app or a second area, only in a whole-app run on an app that has one | app |
-| 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run that shows screenshots of your app |
+| 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run or a README run that shows screenshots of your app |
 | 3 · Diagnose | A fix that a rule of yours forbids, or a part of a new screen's brief that one forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
 | 4 · Propose | Which alternative, only when it drew several, with "keep today's" as an answer too | all |
 | 4 · Propose | The site's structure (whole-site runs), the page's message, the look or layout, one screen per section, redrawn pictures and photographs | site |
+| 4 · Propose | Which account's screens the README may show, only when it needs a screenshot of your app and your notes name no account | README |
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
 | Learn | "Write it" or "Leave it", one per lesson | all |
@@ -390,7 +450,7 @@ answer or ask for something different.
 | Command | What it does |
 |---|---|
 | `/design-harness:improve app/invoices auto` | **Unattended.** Asks nothing and takes each recommended option. You get the branch, its commits and a couple of screenshots. Anything only you can decide comes back as a list of decisions. |
-| `/design-harness:improve app/invoices --spec plan.md` | **Design only.** Goes up to stage 4, then writes the plan for your own team to build. Builds nothing. Not available while a site's look is still being chosen. |
+| `/design-harness:improve app/invoices --spec plan.md` | **Design only.** Goes up to stage 4, then writes the plan for your own team to build. Builds nothing. Not available while a site's look is still being chosen, nor on the README, which a run always builds itself. |
 | `/design-harness:improve --verify plan.md` | **Check someone's build** of such a plan: stage 6 only, returning a list of fixes with pictures. Makes no changes. |
 | `/design-harness:improve web settle` | Settle the site's look. `refresh the facts` updates the product facts; `voice` with exported customer messages summarises what customers said. |
 
@@ -407,6 +467,8 @@ Claude's own actions in your project (and do nothing in projects without the plu
 - **Runs only the commands you set up**: starting your site or app, installing its
   dependencies, and the tests you listed. Test accounts and sample data are yours to
   prepare and name in your rules.
+- **Sends GitHub only your README's text**, to see it as GitHub shows it, as pushing it
+  would. No other file of your project goes to GitHub.
 - **Never changes shared live data.** Test data is made only on an empty test account
   and removed afterwards; nothing that can't be undone is ever pressed.
 - **Measures with proper tools**, not improvised scripts — a guard enforces it.
@@ -418,7 +480,9 @@ Claude's own actions in your project (and do nothing in projects without the plu
 ### Which files each stage reads and writes
 
 For a site run; an app run reads fewer (no `IDENTITY.md`, product facts or audience
-notes). **R** reads, **W** writes, **RW** reads and may write.
+notes), and a README run reads only its own `PRODUCT.md` and `DESIGN.md`, the README and
+your code, and writes the README and its pictures. **R** reads, **W** writes, **RW**
+reads and may write.
 
 | File | 1 · Understand | 2 · Look | 3 · Diagnose | 4 · Propose | 5 · Build | 6 · Check | 7 · Hand over | Learn |
 |---|---|---|---|---|---|---|---|---|
@@ -443,17 +507,17 @@ them yourself.
 
 | Job | What the tools do | Tools |
 |---|---|---|
-| Screenshots | Pages and mock-ups at set sizes; app screens state by state while signed in; walks through forms and menus | `mock-shots`, `app-shots`, `site-walks` |
+| Screenshots | Pages and mock-ups at set sizes; app screens state by state while signed in; walks through forms and menus; a README as GitHub shows it, in light and dark mode | `mock-shots`, `app-shots`, `site-walks`, `md-preview` |
 | Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast | `measure`, `contrast`, `lightest-pixel` |
-| Reading | A page's words in reading order; lost non-breaking spaces | `page-text`, `nbsp-diff` |
+| Reading | A page's words in reading order; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options | `page-mock`, `option-sheet` |
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy` |
-| Pictures | Generated pictures in saved styles, cropping, web-ready files | `image`, `crop`, `prepare-web` |
+| Pictures | Generated pictures in saved styles, cropping, web-ready files; a README's diagrams and terminal pictures in a light and a dark version | `image`, `crop`, `prepare-web`, `readme-pictures` |
 | Setup | Saves an app sign-in; checks your computer; writes and shows the settings | `login`, `doctor`, `setup`, `config` |
 | Design judgement | The bundled Impeccable design skill — its critique, playbooks and polish — plus four smaller skills for flows, states and navigation | `impeccable` |
 
 For those working on the plugin: the procedure behind each stage is
-`docs/engine/steps.md`, with `docs/site/` and `docs/ui/` adding what is particular to
-sites and apps. Its numbered steps map to the stages above: 0 and 1 to Understand, 2 to
+`docs/engine/steps.md`, with `docs/site/`, `docs/ui/` and `docs/readme/` adding what is
+particular to sites, apps and READMEs. Its numbered steps map to the stages above: 0 and 1 to Understand, 2 to
 2d to Look, 3 to Diagnose, 4 to Propose, 5 to Build, 6 to Check, 7 to Hand over and 8 to
 Learn.

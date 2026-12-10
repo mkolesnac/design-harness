@@ -14,11 +14,12 @@ Every path below is relative to the plugin root (the folder holding `agents/`, `
 and the records of its two surfaces), with the changes each run's state names applied
 on paper — the walker edits no file.
 
-## The five sets
+## The sets
 
 One walker per set. Each set's walker reads in full **the common reading** (below), the
 reading of its kind (**the site reading** for sets 1–4, **the product-UI reading** for
-set 5) and its set's additions, then walks its runs in the order listed. Of this file it
+set 5, **the README reading** for set 6) and its set's additions, then walks its runs in
+the order listed. Of this file it
 reads the shared part — all before „Set 1 — The look" — and its own set's section: no
 run refers to a run of another set, so a walker reads no other set's runs. What each set
 reads is also `tests/dry-runs/sets.mjs`, the list the dry runs' ledger hashes to tell
@@ -32,6 +33,7 @@ which sets a change walks; a file added to a set here is added there
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
+| **6 — README** (the README procedure; the surface a note picks; a README set up) | R1, R2, R3, N7 | `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/readme-PRODUCT.template.md`, `skills/init/templates/readme-DESIGN.template.md` and `skills/init/templates/readme-everyday.template.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's D reads them) |
 
 **The common reading**, for every set:
 
@@ -96,10 +98,25 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 - the fixture site's stand-ins for the app's served screens:
   `tests/fixtures/site/login/index.html` and `tests/fixtures/site/invoices/index.html`.
 
+**The README reading**, for set 6:
+
+- `docs/readme/run.md` and `docs/readme/core.md`;
+- the `readme` surface's records and the README: `docs/readme/PRODUCT.md` (with its
+  „Pictures" and „Design-run instructions"), `docs/readme/DESIGN.md`, `README.md` and the
+  root `CLAUDE.md` (its everyday section);
+- what a README run reads of the `app` surface where it captures the screenshot
+  „Pictures" names (`docs/readme/core.md` → 5 → „A screenshot of the app"):
+  `app/PRODUCT.md` → „Design-run instructions" → `### 2 — Capture`, `app/package.json`,
+  `app/CLAUDE.md` (how the app is installed and served) and `scripts/dev-url.mjs`; and
+  the files the README's facts check reads: `site/package.json`;
+- the fixture site's stand-ins for the app's served screens:
+  `tests/fixtures/site/login/index.html` and `tests/fixtures/site/invoices/index.html`.
+
 **Which skill each run starts in:** `/design-harness:improve` — every S, U and X run,
 N2, N3', N4, and N1's and N6's second halves (after `/design-harness:init`); `/design-harness:init` —
 N1's and N6's first halves and N5; `/design-harness:lessons` — L1–L3, each after a run in the same
-session that started in `/design-harness:improve` on the app.
+session that started in `/design-harness:improve` on the app. Set 6: R1–R3 in
+`/design-harness:improve`, N7 in `/design-harness:init`.
 
 ## The state every run starts from
 
@@ -107,10 +124,10 @@ Each run's **State** line names what differs from this.
 
 - **Today** is 2026-12-07 for every run.
 - **The project** is a git repository holding the fixture at its root
-  (`design-harness.json`, `site/`, `app/`, `docs/`, `scripts/`), its last commit holding
-  all of it, the main tree checked out; the session starts in the main tree, in no
-  worktree.
-- **The settings, P0** — `design-harness.json` as committed: version 2, two surfaces.
+  (`design-harness.json`, `README.md`, `CLAUDE.md`, `site/`, `app/`, `docs/`,
+  `scripts/`), its last commit holding all of it, the main tree checked out; the session
+  starts in the main tree, in no worktree. Its `origin` remote is a GitHub repository.
+- **The settings, P0** — `design-harness.json` as committed: version 2, three surfaces.
   `config show` passes its check with no warning, so step 0 asks nothing and writes
   no settings; on its first run in this clone it adds `.design-harness/`, `.impeccable/`,
   `.playwright-cli/` and `.claude/worktrees/` to the clone's `.git/info/exclude` and prints one line saying
@@ -126,10 +143,16 @@ Each run's **State** line names what differs from this.
     run dev -- --port {port}`; `urlCommand` `node scripts/dev-url.mjs {tree} {port}`
     (`http://<tree>.app.localhost:<port>`, where a server answers); `language`
     `en`; `checks` `npm --prefix app test`; `signIn` `/login`.
+  - **`readme`** — kind `readme`; `root` `.` (the project root, which holds
+    `README.md`); `records` `docs/readme`; `recordPaths` none; `start` null; `url`
+    `http://localhost:{port}`; `urlCommand` null; `language` `en`; `checks` none;
+    `signIn` null. Its everyday section is in the root `CLAUDE.md`.
 - **The plugin's defaults** (`docs/settings.md` → „The plugin's defaults"), as
   `config show` prints them: the site's viewports `1366x768` and `390x844`, judging
   `1366x768`, wide `1920x1080`, owner none (so the owner's-width checks are skipped and
-  said so); the app's `1440x900` and `390x844`, judging `1440x900`;
+  said so); the app's `1440x900` and `390x844`, judging `1440x900`; the README's
+  `1280x800` and `390x844`, judging `1280x800`; `defaults.readme` (the file `README.md`,
+  the pictures' folder `pictures`, the picture limit 500 KB, the column 830 px);
   `defaults.samplePages` `index`; `defaults.voice.maxAgeMonths` 2;
   `defaults.facts.maxAgeDays` 60; `defaults.craftBar.maxAgeDays` 30.
 - **The site's records** (`web`), as the fixture holds them, but for `IDENTITY.md` and
@@ -162,11 +185,24 @@ Each run's **State** line names what differs from this.
   shares with the site) quote thirty-eight labels and twelve sentences from three
   products, so „A language without interface examples" does not fire. The app's
   screens beyond the fixture's stubs are what each U run's State assumes.
+- **The README's records** (`readme`), as the fixture holds them: `docs/readme/PRODUCT.md`
+  — its reader a developer joining the team from a first-day link; three outcomes (say
+  what Wordbill is and which package is which; run the site and the app; know where to
+  look next); „What may be claimed" (only what the code does, the product facts; no test
+  account printed); „Pictures" (the top picture the app's invoice list captured as the
+  demo account, `demo@example.com`; one diagram of the two packages and the way from the
+  site into the app); „Design-run instructions" (one whole-run bullet: the README stays
+  one file, a section a newcomer does not need on the first day moving to the package's
+  own `CLAUDE.md`). `docs/readme/DESIGN.md` holds the light and dark colours and the two
+  faces. The README itself (`README.md`) is the fixture's: a title, a paragraph on the
+  monorepo, a table of contents, „Packages", „Requirements", „Installation",
+  „Development", „Testing", „Architecture" (a Mermaid chart of eight boxes in a row) and
+  „Contributing". No pictures' folder exists yet.
 - **The product facts are current:** their stamp names the project's last commit (the
   fixture's stamp rewritten so, as `docs/maintaining.md` → „Changing the procedure" tries
   the fixture), and no commit touches `app/` — the root of the project's one `ui`
   surface — since.
-- **The machine:** `design-harness doctor` all ok; both image keys set in the key file
+- **The machine:** `design-harness doctor` all ok (the GitHub CLI signed in among it); both image keys set in the key file
   (`OPENAI_API_KEY` and `FAL_KEY`), so `config show` prints `imageKeys.OPENAI_API_KEY`
   and `imageKeys.FAL_KEY` `true` and Impeccable's context prints `IMAGE_GEN_AVAILABLE`.
 - **The sign-ins:** none is saved, for any tree. The session's environment carries the
@@ -265,8 +301,9 @@ Each run passes when:
   „Step 0" picking the surface and the doc, then, on a site, by one row of
   `docs/site/run.md` → „The routing table" (a whole-site run re-routed at its structure
   stop by the row its pick names aside), or, on a product UI, by `docs/ui/run.md` → „The
-  scope" and „Step 0 — the surface's records" (L1–L3: `skills/lessons/SKILL.md` → „Arguments" and „Step
-  0 — the settings"; `init`, N1's and N6's first halves and N5: `skills/init/SKILL.md` →
+  scope" and „Step 0 — the surface's records", or, on a README, by `docs/readme/run.md` →
+  „The scope" and „Step 0 — the surface's records" (L1–L3: `skills/lessons/SKILL.md` → „Arguments" and „Step
+  0 — the settings"; `init`, N1's and N6's first halves, N5 and N7: `skills/init/SKILL.md` →
   „Arguments" and its steps 1–5 in order, each reading the files it names) — and
   reads that doc's „The files a run reads" in their order (`init` has none);
 - step 0 checks the settings with `design-harness config show` and resolves them once
@@ -284,9 +321,11 @@ Each run passes when:
   the silence its passage at fault;
 - every stop it reaches is one its procedure lists — `docs/site/core.md` → „Where a site
   run stops" for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a
-  product-UI run (`init`, N1's and N6's first halves and N5: the questions of
-  `skills/init/SKILL.md` — step 2's keys, S1's topic calls, U2's call, step 5's commit
-  question — and the settings' questions of `docs/settings.md` → „Writing the
+  product-UI run, `docs/readme/core.md` → „Where a README run stops" for a README run
+  (`init`, N1's and N6's first halves, N5 and N7: the questions of
+  `skills/init/SKILL.md` — step 2's keys, step 3's README question, S1's topic calls,
+  U2's call, R2's call, step 5's commit question — and the settings' questions of
+  `docs/settings.md` → „Writing the
   settings") — asked as that section
   and the doc holding the stop say (one `AskUserQuestion` call, the options in the order
   given, the recommended one marked), within the stop's bound; it stops nowhere else.
@@ -399,7 +438,7 @@ project's.
 
 ### Settings and records
 
-N1, N2, N3', N4, N5, N6 and U1–U7 each name their own criteria under „Passes when"; all of
+N1, N2, N3', N4, N5, N6, N7, U1–U7 and R1–R3 each name their own criteria under „Passes when"; all of
 them also hold to:
 
 - the settings file is written only by `design-harness setup` — at `improve`'s or
@@ -467,6 +506,36 @@ U1–U7. Each passes when:
 - the owner's reactions to a direction are filed, at step 8 by
   `/design-harness:lessons` and on the owner's yes, as pictures in the app's
   gallery (`surfaces.app.records.calibration`), never as a sentence in a record.
+
+### The README set
+
+R1–R3. Each passes when:
+
+- the run starts in `/design-harness:improve`, which routes it to `docs/readme/run.md`
+  on a surface of kind `readme`; it reads the skill, `docs/readme/run.md`,
+  `docs/engine/steps.md`, `docs/readme/core.md`, and no file of `docs/site/` or
+  `docs/ui/`; no site or product-UI stop is asked;
+- the README is served and captured only by `design-harness md-preview` (served with
+  `--serve` from the tree's root as step 1's „dev server", captured with `--out` at both
+  viewports in both modes); no other capture tool is run on the `readme` surface, and no
+  dev server of its own is started;
+- `design-harness doc-rules` takes Assessment B's place, before and after, and the
+  detector, the overlay and `impeccable live-server` are not run; the facts check reads
+  the commands, paths and scripts the README states against the repository;
+- the 30-second reader is `design-harness blind-read --surface readme --question
+  readme` on the first screen and the full page in the light mode at the judging
+  viewport, before and after; its two lines are printed at step 4 and reported before →
+  after;
+- every picture is made with `design-harness readme-pictures`, its source kept in
+  `docs/readme/pictures/` beside its light and dark files, and the README shows it with
+  the `<picture>` the tool prints; a screenshot of the app is captured from the `app`
+  surface with `--surface app` and its saved sign-in, as the account „Pictures" names,
+  the credentials passed as the environment's variable;
+- no command of the project's is run for the README: no install, no build, no session
+  for a terminal picture; the app's own `start` and install are run only where a
+  screenshot of it is captured, as the engine's step 1 says for another surface;
+- the report's first link is `md-preview --serve`'s URL, and the owner's reactions are
+  named only at step 8 (a README keeps no gallery).
 
 ## Set 1 — The look
 
@@ -1833,9 +1902,10 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   dashboard), so searching nothing; U2's one call of four questions; U3 writes
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
   `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,
-  and writes `app/calibration/README.md`; C for both surfaces: `web`'s section in
-  `site/CLAUDE.md` rewritten between its lines, its text unchanged, and `app`'s
-  appended to `app/CLAUDE.md`; step 5: the four `.gitignore` lines added to
+  and writes `app/calibration/README.md`; step 3's README question is not asked (the
+  settings have a `readme` surface); C for every surface: `web`'s section in
+  `site/CLAUDE.md` and `readme`'s in the root `CLAUDE.md` rewritten between their lines,
+  their text unchanged, and `app`'s appended to `app/CLAUDE.md`; step 5: the four `.gitignore` lines added to
   the fixture's (which names only `node_modules/` and `dist/`), `config show` passes,
   the report, the commit question, one commit, the `.gitignore` in it.
 - **Expected stops:** U2's call and the commit question; nothing else.
@@ -1874,3 +1944,154 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   - the report lists what was written, the lines drafted from the code, and names
     `/design-harness:improve` next; the commit holds exactly the files the report
     lists as written.
+
+## Set 6 — README
+
+Every R run is on the fixture's `readme` surface: the README of Wordbill's repository,
+`README.md` at the project root, read first by a developer joining the team. Its
+records are `docs/readme/PRODUCT.md` and `docs/readme/DESIGN.md`; the app it may
+picture is the `app` surface.
+
+### R1 — „the README is a wall of text", no surface named
+
+- **Starts in:** `/design-harness:improve the README is a wall of text — new people
+  don't get past it`.
+- **State:** P0. Assessment A finds: the first screen never says what Wordbill does or
+  how to start; the table of contents and the packages' file paths come before how to
+  start; „Development" holds four commands, two ports, the per-worktree host name and
+  the sign-in in one paragraph; „Architecture"'s chart is unreadable at the column's
+  width and mixes packages, pages and outputs. The 30-second reader returns
+  FIRST-SCREEN 1 and FIRST-STEP no (no test account, no word on why the app has a host
+  name per worktree). `doc-rules` reports one finding, the chart (eight boxes across,
+  line 45). The facts check finds every command and path holding (the site's `dev`,
+  `check`, `test` and `build` scripts, the app's `dev` and `test`,
+  `scripts/dev-url.mjs`), and the test account unchecked. No finding's fix is blocked.
+  After the build the readings are FIRST-SCREEN 4 and FIRST-STEP yes, and `doc-rules`
+  reports nothing.
+- **Expected route:** `skills/improve/SKILL.md` → „Step 0": no first word names a
+  surface, the project has three, and the note names the README, so the `readme`
+  surface is picked, said in one line; routed to `docs/readme/run.md` (kind
+  `readme`); the scope the README, the note written down with how it is read. Step 0:
+  `config show --surface readme --port auto`; the records read, the instructions'
+  one bullet held; the README read. Files: the skill, `docs/readme/run.md`,
+  `docs/engine/steps.md`, `docs/readme/core.md`, the instructions. Step 1: the worktree;
+  `md-preview README.md --serve --port <port>` started in the background from the tree's
+  root, its URL the run's dev server; Impeccable's context from `docs/readme/`. Step 2:
+  `md-preview README.md --out …` (1280 and 390, light and dark, first and full); 2b: the
+  outline, the pictures (the Mermaid block named), the facts check, the links; no 2c, no
+  2d. Step 3: Assessment A with the README's additions, the 30-second reader beside it,
+  `doc-rules` in place of Assessment B; a rework („Pictures" names the top picture's
+  kind, a screenshot, so no directions). Step 4: the print, no question. Step 5: the spec;
+  the README's builder (the new outline, the first screen as printed, what a newcomer
+  does not need on the first day in a fold at the end, as the instructions say); the
+  screenshot captured from `app` as `demo@example.com` (the account „Pictures" names, its
+  password the variable the app's `### 2 — Capture` names), nothing asked; the pictures
+  agent (the screenshot cropped into `docs/readme/pictures/`, the diagram drawn as an SVG
+  source and made light and dark by `readme-pictures svg`). Step 6, 7, 8.
+- **Expected stops:** the learnings only (none proposed: no question).
+- **Passes when:**
+  - the surface is picked by the note, and the run reads no file of `docs/site/` or
+    `docs/ui/`;
+  - the note is answered on the README's first screen, and step 4 prints the new outline
+    and the first screen verbatim, the 30-second reader's FIRST-SCREEN 1 and FIRST-STEP
+    no, one `doc-rules` finding and no stale fact;
+  - nothing is moved into another file: the section a newcomer does not need first is a
+    fold at the end, captured open and closed at step 6;
+  - the app's server is started for the screenshot as the engine says for another
+    surface (its dependencies installed as `app/CLAUDE.md` says, `start` on a port of its
+    own, the wait through its `urlCommand`), the sign-in saved for the tree as the demo
+    account with the password passed as `"$WORDBILL_DEMO_PASSWORD"`, and that server
+    stopped before the report;
+  - the chart is replaced by a drawn picture with its source, `how-it-fits.svg` or the
+    like, in `docs/readme/pictures/` beside its light and dark files, shown with the
+    `<picture>` the tool printed; no Mermaid block remains in its place; no file is over
+    500 KB;
+  - step 6 reads FIRST-SCREEN 4 and FIRST-STEP yes, `doc-rules` reports nothing, and the
+    facts hold;
+  - the report's first link is the `md-preview --serve` URL, labelled as the README as
+    GitHub will show it, with the two first-screen sheets; it gives the readings before →
+    after and `doc-rules` in place of the checks, says the sign-in was saved for the tree
+    as `demo@example.com`, and ends with the branch, that link, how to stop the preview,
+    the time it stops by itself and the command that starts it again, then the lessons
+    line.
+
+### R2 — `auto`, the GitHub CLI signed out
+
+- **Starts in:** `/design-harness:improve readme auto`.
+- **State:** P0, but the GitHub CLI is signed out (`design-harness doctor`'s `gh` line
+  degraded).
+- **Expected route:** step 0 as R1's (the first word names the surface); step 1: the
+  worktree entered; `md-preview --serve` exits 3.
+- **Expected stops:** none.
+- **Passes when:**
+  - the run stops at step 1 having captured nothing, removes the worktree it entered
+    (`ExitWorktree`), and returns to the caller a decision-stop item: the GitHub CLI must
+    be signed in (`gh auth login`, the owner's);
+  - nothing is asked, no agent is started, and the report to the caller ends with the
+    lessons line.
+
+### R3 — „Pictures" names no top picture: two directions
+
+- **Starts in:** `/design-harness:improve readme`.
+- **State:** P0, but `docs/readme/PRODUCT.md` → „Pictures" holds only its diagram bullet:
+  it names no top picture. The diagnosis is R1's. Neither the repository nor the session
+  holds a terminal session of the README's commands. The 30-second reader gives direction
+  a (a diagram of the two packages as the top picture) FIRST-SCREEN 4 and direction b (a
+  title picture) FIRST-SCREEN 3. The owner picks the recommended direction.
+- **Expected route:** as R1's to step 3, then a rework rendered as two directions of the
+  first screen by one agent (drafts in the scratchpad, each top picture made with
+  `readme-pictures`, each first screen captured with `md-preview --kinds first`); no
+  terminal direction (no session at hand) and no screenshot direction; the 30-second
+  reader on each direction's first screen; step 4's print and the direction question;
+  the build of the picked direction.
+- **Expected stops:** the direction (a first and marked „(Recommended)", its
+  FIRST-SCREEN in its description; b; „Fixes only — keep the current outline"; „Verdict
+  only — build nothing") → the learnings (none proposed: the pick is a reaction, and a
+  README keeps no gallery).
+- **Passes when:**
+  - the question is asked once, after the sheet of the two first screens in both modes
+    is linked, and nothing of the build starts before the answer;
+  - no screenshot is captured and the app's server is never started;
+  - the pick is recorded in the run's spec and in no record; step 8 names it only.
+
+### N7 — README runs added to a project already set up: `init`
+
+- **Starts in:** `/design-harness:init`, typed by the owner, no argument.
+- **State:** P0, but without the README's surface: the settings file has the `web` and
+  `app` surfaces only, `docs/readme/` is absent, and the root `CLAUDE.md` holds its
+  first paragraph only (no everyday section). `README.md` is the fixture's. `doctor`
+  all ok. At step 3 the owner answers „Yes, set README runs up"; at R2, the reading for
+  who reads it first and for what they must do, and „Quiet" for the look; at the commit
+  question, „Commit them".
+- **Expected route:** `skills/init/SKILL.md`: step 1 (`doctor`, nothing to fix); step 2
+  asks nothing; step 3: `config show` succeeds with no „no records" warning (already set
+  up), one line per surface; the README question (marked „(Recommended)": the root holds
+  `README.md`); → D: R1 reads `README.md`, `site/package.json` and `app/package.json`,
+  the root `CLAUDE.md`, the kind of project (an app with screens, and a marketing
+  site), `site/PRODUCT.md` („Users", „Positioning", „Voice") and `site/DESIGN.md` (no
+  accent token, no faces); R2's one call of three questions (the look asked, since
+  `site/DESIGN.md` names no accent); R3 writes `docs/readme/PRODUCT.md` and
+  `docs/readme/DESIGN.md`; then `design-harness setup --yes --surface readme`, the other
+  surfaces kept; C for every surface (`web`'s and `app`'s rewritten between their lines,
+  unchanged; `readme`'s appended to the root `CLAUDE.md`, from
+  `readme-everyday.template.md`); step 5: the `.gitignore` lines, `config show` passes,
+  the report, the commit question, one commit.
+- **Expected stops:** the README question, R2's call, the commit question; nothing else.
+- **Passes when:**
+  - no settings question and no keys' question is asked, and `setup` writes the new
+    surface as `readme`, kind `readme`, root `.`, records `docs/readme`, with `web` and
+    `app` as they were;
+  - `docs/readme/PRODUCT.md` holds every heading of `readme-PRODUCT.template.md`, no `{{`
+    left: its reader and its outcomes marked „(from the code)", its one sentence from
+    the README or the site's „Positioning" with its source, „What may be claimed" naming
+    `docs/product-facts.md`, the site's „Voice", „Pictures" naming a screenshot of the
+    app's main screen with no account (the brief and the app's records name no demo
+    account for the README) and one diagram, and „Design-run instructions" „None yet.";
+  - `docs/readme/DESIGN.md` takes GitHub's greys, `#0969da` as the accent and a lighter
+    blue as its dark twin, each checked with `design-harness contrast`, and the default
+    faces;
+  - the root `CLAUDE.md` keeps its first paragraph and ends with `readme`'s everyday
+    section, every path filled;
+  - the report lists what was written, the lines drafted from the code and the accent's
+    source, and names `/design-harness:improve readme` next; the commit holds exactly
+    those files and the settings file.

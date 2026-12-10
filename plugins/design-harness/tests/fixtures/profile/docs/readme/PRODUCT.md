@@ -35,11 +35,11 @@ copyable as it stands.
 
 ## Pictures
 
-- The top picture shows the app's invoice list, captured from the app with its demo
-  data, never a mock.
+- The top picture shows the app's invoice list, captured from the app as the demo
+  account, `demo@example.com`, never a mock.
 - One diagram: the two packages and how a visitor moves from the site into the app.
 
 ## Design-run instructions
 
-- The README stays one file: a section a newcomer does not need on the first day moves
-  to the package's own `CLAUDE.md`, and the README links to it.
+- The README stays one file: what a newcomer does not need on the first day goes into a
+  fold (`<details>`) at the end, never into another file.

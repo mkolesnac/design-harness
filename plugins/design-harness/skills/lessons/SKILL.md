@@ -70,8 +70,8 @@ session is in one:
 
 From the session's first message to this one, in order:
 
-- **Every design run of the session** — a `/design-harness:improve` run, on a site or a
-  product UI: its surface and
+- **Every design run of the session** — a `/design-harness:improve` run, on a site, a
+  product UI or a README: its surface and
   scope, its branch, and everything the owner said or chose in it — the notes, with how
   the run read each; each pick and each rejection at a stop (a direction, an argument, a
   composition, a language sheet, a picture), with any words typed under „Other"; every

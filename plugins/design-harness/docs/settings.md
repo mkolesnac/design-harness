@@ -944,7 +944,8 @@ plugin disagree.
   `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `composite-masked`, `composite-edit`, `nbsp-diff`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
-  whole: `engine/steps`, `how-it-works`, `maintaining`, `settings`, `site/app-pictures`,
+  whole: `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,
+  `settings`, `site/app-pictures`,
   `site/core`, `site/facts`, `site/look`, `site/maintain`, `site/page`, `site/pictures`,
   `site/records`, `site/run`, `site/settle`, `site/verification`, `site/voice`,
   `site/whole-site`, `ui/core`, `ui/new-screen`, `ui/run`, `ui/second-area`,

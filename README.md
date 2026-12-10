@@ -1,8 +1,9 @@
 # design-harness
 
-A Claude Code plugin for design runs on a product's marketing site and on its product
-UI — an app, an internal tool, any screen that is not a marketing page. It brings the
-procedure (the steps every run takes, the site's and the product UI's procedures), the
+A Claude Code plugin for design runs on a product's marketing site, on its product UI
+(an app, an internal tool, any screen that is not a marketing page) and on its
+repository's README as GitHub shows it. It brings the procedure (the steps every run
+takes, the site's, the product UI's and the README's procedures), the
 capture, measuring and image tools behind one dispatcher, `design-harness`, and the
 skills that run it. A project provides only its design records; the plugin writes its
 one small settings file, `design-harness.json`, itself. Nothing in a project's
@@ -93,6 +94,11 @@ copy-examples/interface/<lang>.md
 image-styles/           <style>.json and <style>/refs/
 ```
 
+A README's records are two, in `docs/readme/` by default: its `PRODUCT.md` (who reads
+the README, what they must be able to do after reading, what may be claimed, the
+pictures it shows) and its `DESIGN.md` (the pictures' light and dark colours and their
+fonts), with its pictures beside them in `pictures/`.
+
 Two sections of `PRODUCT.md` are yours to extend:
 
 - **"The craft bar"**: the sites the surface's craft is held to, one URL per bullet,
@@ -116,7 +122,7 @@ From a Claude Code session in the project:
 | Skill | What it does |
 |---|---|
 | `/design-harness:init` | sets the project up, once (above) |
-| `/design-harness:improve` | every design run, on the site or the product UI: say what is wrong, or name a page, a screen or a surface |
+| `/design-harness:improve` | every design run, on the site, the product UI or the README: say what is wrong, or name a page, a screen or a surface |
 | `/design-harness:lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
 
 `/design-harness:improve` takes a scope (`web/pricing`, `app/invoices`, or a surface
@@ -126,7 +132,9 @@ describes the new screen) and a note in your
 words — or the note alone ("the price card's text is too small"), and it finds the page
 or screen. It picks what the run does: on a site whose look is still open, three design
 directions; once you have settled the look, a page rework, fixes, a section, a picture,
-the structure. It also takes `auto` as its last word for an unattended run, and:
+the structure; on the README (`readme`), the README rewritten for its first reader, with
+its pictures in GitHub's light and dark mode. It also takes `auto` as its last word for
+an unattended run, and, on a site or a product UI:
 
 - `--spec <file>`: design the change and write its spec for the project's own planning
   to build, building nothing;

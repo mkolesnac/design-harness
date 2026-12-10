@@ -1,5 +1,5 @@
 /**
- * What each set of the dry runs reads: `scenarios.md` → „The five sets", as paths, for
+ * What each set of the dry runs reads: `scenarios.md` → „The sets", as paths, for
  * the ledger (`ledger.mjs`) to tell which sets a change walks. A set whose every file is
  * as it was when the set last passed is not walked again: the same text gives the same
  * walk.
@@ -9,7 +9,7 @@
  * own runs, as the walker reads it. A list may hold more than the prose names — a folder
  * where the prose names some of its files, a file a set's runs reach that its prose
  * leaves to the walker (each said where it is) — never less: `ledger.test.mjs` fails where
- * „The five sets" names a file its set's list does not hold.
+ * „The sets" names a file its set's list does not hold.
  */
 
 export const SCENARIOS = 'tests/dry-runs/scenarios.md';
@@ -58,6 +58,22 @@ const UI = [
   'tests/fixtures/profile/docs/support-replies.md',
   'tests/fixtures/profile/docs/design/copy-examples/interface/',
   'tests/fixtures/profile/scripts/dev-url.mjs',
+  'tests/fixtures/site/login/',
+  'tests/fixtures/site/invoices/',
+];
+
+const README = [
+  'docs/readme/',
+  'tests/fixtures/profile/docs/readme/',
+  'tests/fixtures/profile/README.md',
+  'tests/fixtures/profile/CLAUDE.md',
+  // What a README run reads of the app where it captures the screenshot „Pictures" names.
+  'tests/fixtures/profile/app/PRODUCT.md',
+  'tests/fixtures/profile/app/package.json',
+  'tests/fixtures/profile/app/CLAUDE.md',
+  'tests/fixtures/profile/scripts/dev-url.mjs',
+  // The README's facts check.
+  'tests/fixtures/profile/site/package.json',
   'tests/fixtures/site/login/',
   'tests/fixtures/site/invoices/',
 ];
@@ -112,8 +128,23 @@ export const SETS = {
       'docs/site/run.md',
       'tests/fixtures/profile/site/IDENTITY.md',
       'tests/fixtures/profile/site/src/pages/',
-      // N5's C rewrites the web surface's everyday section, filled from these.
+      // N5's C rewrites the web surface's everyday section, filled from these, and the
+      // README's in the root CLAUDE.md.
       'tests/fixtures/profile/site/CLAUDE.md',
+      'tests/fixtures/profile/site/PRODUCT.md',
+      'tests/fixtures/profile/site/DESIGN.md',
+      'tests/fixtures/profile/CLAUDE.md',
+    ],
+  },
+  6: {
+    name: 'README',
+    // N7 sets the README up with init, reading the site's records for its voice and look.
+    reads: [
+      ...COMMON,
+      ...README,
+      'docs/settings.md',
+      'skills/init/SKILL.md',
+      'skills/init/templates/',
       'tests/fixtures/profile/site/PRODUCT.md',
       'tests/fixtures/profile/site/DESIGN.md',
     ],

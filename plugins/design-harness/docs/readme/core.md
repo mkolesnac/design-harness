@@ -1,0 +1,377 @@
+# The README procedure — the core
+
+Read by every README run — a run of `/design-harness:improve` on a surface of kind
+`readme`: the repository's README as GitHub shows it on the repository's page — after
+`docs/engine/steps.md` — the steps every design run takes — and `docs/readme/run.md`,
+which reads the scope at step 0 and names the files the run reads, in order. This file
+holds what every README run adds to those steps, under their numbers and section names,
+and replaces a sentence of the engine only where it says so. Where it is silent, the
+engine's step applies as written.
+
+Paths written `docs/…`, `skills/…` and `agents/…` are under the plugin root, which
+`design-harness help` prints on its last line. Settings, records and defaults are named
+by their path in the output of `design-harness config show` (`docs/settings.md`), `<s>`
+being the run's surface; step 0 resolves them once (`docs/engine/steps.md` → 0), and
+every `design-harness` tool that takes `--surface` is called with `--surface <s>`.
+„The README" is the file `defaults.readme.file` (its case ignored) in `surfaces.<s>.root`;
+„the reader" is the person `PRODUCT.md` → „Who reads the README" names
+(`surfaces.<s>.records.product`); „the outcomes" are that file's „What they must be able
+to do after reading"; „the pictures' folder" is `<surfaces.<s>.records.folder>/<defaults.readme.pictures>/`.
+„The judging viewport" is `surfaces.<s>.viewports.judging` and „the phone viewport" the
+phone-wide one of `surfaces.<s>.viewports.default`. The examples are the plugin
+fixture's (`tests/fixtures/profile/`): the README of Wordbill's repository, read first by
+a developer joining the team.
+
+**What a README is held to.** GitHub shows a README as Markdown with its own styles: no
+stylesheet, no script and no font of the project's reaches the page. What a README can
+do is its words, their order, GitHub's own elements — headings, lists, tables, code
+blocks, callouts (`> [!NOTE]`), folds (`<details>`), a centred block (`<p
+align="center">`) — and pictures. So the run's judgement is the reader's: whether the
+first screen tells them what this is, who it is for, why they would use it and how to
+start; whether they can do the first useful thing with only what the README says; and
+whether each picture explains what words would not, in both of GitHub's modes. The
+mechanical rules a reader should never trip on are `design-harness doc-rules`'s.
+
+## Where a README run stops
+
+Only at the engine's stops: a fix a binding rule blocks (`docs/engine/steps.md` → 3 → „A
+P1 or P2 finding whose recommended fix a binding rule blocks"), the direction when two or
+more were rendered (→ 4 → „Then exactly one of three things"; below, 3 → „Rework"), a
+correction after the build that judges the look without naming the fix, or a miss whose
+fix would change the picked look (→ 6, item 4), and the learnings (→ 8, asked by
+`/design-harness:lessons`). Beside these, only the account a screenshot of the app is
+captured as (below, 5 → „A screenshot of the app"), the settings' questions at step 0
+(the values setup is unsure of, `docs/settings.md` → „Writing the settings") and the
+sign-in's (`docs/engine/steps.md` → 2 → „Signing in") are asked, each only where the
+session lacks the answer, and none under `auto`.
+
+## How Impeccable is driven here
+
+- **The design record** is the surface's `DESIGN.md` (`surfaces.<s>.records.design`),
+  the look of the README's pictures; the README's words and order are judged against
+  `PRODUCT.md`. A build that changes a picture's look rewrites `DESIGN.md`'s
+  description of it as the engine says (`docs/engine/steps.md` → 5 → „Named
+  deviations").
+- **Context root:** the surface's records folder (`surfaces.<s>.records.folder`), so
+  Impeccable's context resolves the README's `PRODUCT.md` and `DESIGN.md`, never a
+  site's at the project root. This replaces `docs/engine/steps.md` → „How Impeccable is
+  driven here" → „Context"'s „from the surface's project root (`surfaces.<s>.root`)".
+- **Assessment B is not run** (below, 3): a README has no markup of the project's own
+  for the detector, and GitHub's page has no overlay to inject; `design-harness
+  doc-rules` and the facts check take its place.
+- **Builds are written, not coded**: the builder writes the README in Markdown and draws
+  its pictures as SVG sources filled from `DESIGN.md` (below, 5); no comp round, no
+  plates, no `build-phase`.
+
+## Who does what
+
+The procedure's own rows of the agent table (`docs/engine/steps.md` → „Who does what"),
+which replace its rows for the detector and the plan agent:
+
+| Agent | Step | Starts when | Returns |
+|---|---|---|---|
+| The 30-second reader | 3, 6 | the captures are back; again on the after captures | what the first screen told them, whether they could do the first useful thing, where they got lost, and the two lines FIRST-SCREEN and FIRST-STEP (3 → „The 30-second reader") |
+| Pictures | 5 | the README's builder has written the text | each picture's source and its light and dark files, made with `design-harness readme-pictures`, and the `<picture>` it printed (5 → „The pictures") |
+
+The 30-second reader is a blind reading with `design-harness blind-read`: it sees only
+its pictures and the question, nothing of the run, the records or the code. The inventory
+agent returns the README's outline and the facts check (2b); the capture agent takes the
+README with `design-harness md-preview` (2). No plan agent runs: a README run has no
+structural route (3 → „What a README run changes").
+
+## 0 — Scope and the user's notes
+
+- **The scope is `docs/readme/run.md`'s** („The scope"): the README, whole.
+- **The files „Design-run instructions" name under step 0** are read now, before
+  anything is captured.
+
+## 1 — Worktree and context
+
+- **Isolation** as the engine says: every README run that may build enters a worktree.
+- **The README's preview takes the place of the dev server.** A `readme` surface has no
+  server of its own (its `start` is null): the run serves the README itself. It starts
+  `design-harness md-preview <the README's path in the tree> --serve --port <port>`
+  from the tree's project root, in the background (Bash `run_in_background`, its
+  `timeout` set to two hours, `7200000`), `<port>` the free port step 0's `config show
+  --port auto` printed as `port`; the URL it prints on its first line
+  (`http://localhost:<port>/__md-preview/`) is „the dev server" of every step below, and
+  the report's preview link. It renders the README again whenever the file changes, so
+  it serves the build as it is written. Where it exits 3 (GitHub could not render the
+  file: the GitHub CLI missing or signed out, `design-harness doctor`'s `gh` line), the
+  run stops here, saying so and that `gh auth login` is the owner's, having captured
+  nothing; the worktree it entered at this step it offers in one line to remove
+  (`ExitWorktree`), as the engine's stop at step 1 does. Under `auto` it removes the
+  worktree and returns the sign-in as a decision-stop item. This replaces `docs/engine/steps.md` → 1 → „The
+  surface's dev server"'s start, wait and „A surface whose `start` is null" for this
+  surface; its rules on a server the run started — the restart where it no longer
+  answers, the stop before the report unless the preview link points at it, what the
+  report says of it — hold as written, `start` being this command. A README that does
+  not exist yet is previewed once the builder has written it: until then the run has
+  no server, and step 2's before state is the empty page.
+- **Impeccable's context** from the records folder (above, „How Impeccable is driven
+  here").
+
+## 2 — Capture
+
+The state list is fixed, and the orchestrator writes it as such: **the README as GitHub
+shows it** — the first screen and the full page, at the judging viewport and the phone
+viewport, each in GitHub's light mode and its dark mode — taken in one command:
+`design-harness md-preview <the README> --out <scratchpad>/readme-before` (its viewports
+default to `defaults.viewports.readme.default`; a viewport the surface's „Design-run
+instructions" name is passed with `--viewports`). The everyday state is the light mode
+at the judging viewport. Nothing on the page is walked or pressed: a fold
+(`<details>`) is captured open as well as closed, by a second capture of a copy of the
+README in the scratchpad with each fold's `open` attribute set, named as such. This
+replaces the engine's capture tools for this surface (`mock-shots`, `app-shots`,
+`site-walks`, `measure` and `detect-overlay` are not run on it).
+
+**Every picture the README shows** is listed with its file, its size in kilobytes, its
+width and height, and whether it has a dark version — read by the inventory agent (2b),
+never judged from the list: the captures show it in place.
+
+No screen of another surface is captured here: a screenshot of the app is the build's
+(5 → „A screenshot of the app").
+
+## 2b — The README inventory
+
+The inventory agent's (`docs/engine/steps.md` → 2b), reading the README, the files it
+links to and the code, and capturing nothing:
+
+- **The outline**: every heading in order with its level, and under each the count of
+  its words, its code blocks, its lists, its tables, its pictures and its links; the
+  words before the first heading below the title; where the first screen of the
+  judging viewport ends (from the capture's height, the heading or line it cuts).
+- **The pictures**: each with its file, its size, its width and height, whether a
+  `<picture>` gives it a dark version, and whether it is a Mermaid block (named so).
+- **The facts check**: every command, path, file name, script, flag, version, port and
+  URL the README states, checked against the repository — a script against the
+  package's `scripts`, a path against the tree, a flag against the code that reads it, a
+  version against the package's own — each listed as holds, stale (what the repository
+  says instead) or unchecked (what it would take). A stale fact is a finding of its own,
+  P1 where a reader following the README would fail on it.
+- **The links**: each local link and where it lands; each section that a file it links
+  to already covers (a section the README repeats from a file it could link to).
+
+Steps 2c and 2d are not run: a README has no overlays, tabs or siblings.
+
+## 3 — Diagnose
+
+**Assessment A** as the engine says, on the README's captures, with these in its prompt
+beside the engine's:
+
+- the reader and the outcomes, by `PRODUCT.md`'s path: the README is judged as a page
+  read top to bottom by that reader (the engine's „On a page read top to bottom as
+  sections", each section's parts as the README's outline gives them), its outcome the
+  reader's first useful step;
+- the first screen at the judging viewport, judged alone: whether it says what this is,
+  who it is for, why they would use it and how to start, and what of it the reader does
+  not need first (a table of contents of a short README, a wall of badges, a long
+  install before the reader knows what they install);
+- the order: what the reader needs before what they need later — what it is and how to
+  start before reference, options, internals and contributing; one name for each thing
+  throughout; each term explained where it first appears or linked;
+- every command copyable as it stands, in a code block, in the order it is run;
+- each picture: what it explains that the words around it do not, whether it reads at
+  the README column's width and on a phone, whether it reads in both modes, whether a
+  diagram looks drawn for the project or is a default chart (Mermaid's default look on
+  GitHub, its boxes too small at the column's width, is a finding where a drawn picture
+  would read better); and which passage would read better as a picture;
+- the facts check and the `doc-rules` findings (below), as findings already made;
+- the honesty rules: every claim the README makes is one „What may be claimed" allows,
+  or a fact the code shows.
+
+It reads no file of `docs/site/` or `docs/ui/`. This adds to the engine's Assessment A;
+the critique's heuristics apply to the README as the page GitHub shows.
+
+**In place of Assessment B**, the orchestrator runs `design-harness doc-rules <the
+README> --language <surfaces.<s>.language>` (`--max-kb` from `defaults.readme.maxPictureKB`
+unless the instructions state another) and holds each finding as a P2 finding (a
+`missing-file` or an `anchor` finding P1: the reader lands nowhere), and the inventory's
+facts check beside it. The detector, the overlay and `impeccable live-server` are not run.
+
+**The 30-second reader** — beside Assessment A, a blind reading: `design-harness
+blind-read --surface <s> --question readme "readme=<the first screen, light, judging
+viewport>,<the full page, light, judging viewport>"`, which reads as the reader „Who
+reads the README" names. It returns what the first screen told them, the steps they
+would take and where they had to guess, where they got lost, which pictures they
+understood, what was missing and what could go, and two lines: `FIRST-SCREEN: <0–4>` (how
+many of what, who, why and how to start the first screen answered) and `FIRST-STEP:
+<yes|no>` (whether they could do the first useful thing with only what the README says).
+Each place it names where it got lost or had to guess is a finding, P1 where it stops the
+first step; FIRST-SCREEN below 4 and FIRST-STEP no are findings of the page.
+
+**What a README run changes.** The engine's decision (`docs/engine/steps.md` → 3 →
+„Decide what the change needs") reads so here:
+
+- **Fixes** — the README keeps its outline: a stale fact, a sentence, a section's
+  order within it, a picture fixed or added in place, a finding of `doc-rules`.
+- **Rework** — the README's outline changes: a new first screen, sections reordered,
+  merged or cut, a section moved to a file the README links to (a new file in the
+  repository, or one it already links to), new pictures. A rework is built in the run,
+  by the README's builder (5), whatever it moves: a README run has **no structural
+  route** — a section moved into a file of its own is part of the rework's outline, and
+  the file is written by the same builder. The engine's Route B and its plan agent are
+  not run.
+
+**Rework** is rendered as directions only where „Pictures" leaves the top picture's kind
+open (it names none, or names two to choose from): then one agent renders **two
+directions of the README's first screen** — each the top of the new README (its title,
+its one sentence, its top picture, how to start) written in a Markdown draft in
+`<scratchpad>/directions/<a|b>/README.md`, its top picture made as 5 → „The pictures"
+says into `<scratchpad>/directions/<a|b>/pictures/`, and captured with
+`design-harness md-preview <the draft> --out <scratchpad>/directions/<a|b>/shots --kinds
+first` — the two differing in the kind of top picture: a diagram, a title picture, or a
+terminal session where one is at hand (5 → „The pictures"), each a kind „Pictures"
+allows. A screenshot of the app is never a direction: it is made only where „Pictures"
+names it, and then the kind is named. Then the 30-second reader reads each direction's
+first screen alone (`design-harness blind-read --surface <s> --question readme
+"a=<a's first screen, light>" "b=<b's first screen, light>"`, one reading each), and
+the direction whose reading gives the higher FIRST-SCREEN is the recommendation, the
+directions agent's own order breaking a tie. Where „Pictures" names the top picture's
+kind, the rework renders no directions: the new outline is the recommendation
+(`docs/engine/steps.md` → 4: „No rework was rendered, or it rendered one direction").
+
+## 4 — Print the recommendation
+
+The engine's print (`docs/engine/steps.md` → 4), with these:
+
+- **beside the before score**, the 30-second reader's two lines (FIRST-SCREEN, FIRST-STEP)
+  and the count of `doc-rules` findings and of stale facts;
+- **the new outline**, where the run reworks: every heading in order, each with one line
+  on what it holds, and each section moved to another file with that file's path;
+- **the new first screen verbatim** — the title, the one sentence, what the top picture
+  shows, how to start — in place of every new line of copy: the rest of the README's new
+  text is the build's, written within the outline and printed in the report as the diff;
+- **each picture to be made**: its kind, what it shows, where it stands in the outline;
+- where the surface has no `DESIGN.md`, one line: the pictures take GitHub's own greys and
+  its blue as the accent (5 → „The pictures").
+
+Where the rework rendered two directions, the direction question is the engine's: one
+option per direction, the one 3 → „Rework" recommends first and marked
+„(Recommended)", each option's description giving its reading's FIRST-SCREEN, then
+„Fixes only — keep the current outline" where fixes were found too, and „Verdict only —
+build nothing"; the sheet is `design-harness option-sheet` of the two first screens,
+light and dark.
+
+## 5 — Build
+
+**The spec** is the engine's, with the new outline and the first screen verbatim in
+place of the copy, each picture to be made with its kind, and the Impeccable references
+`skills/impeccable/reference/clarify.md` (the words), `distill.md` (what goes) and, last,
+`polish.md`, as the engine says. Its acceptance criteria include at least: the first
+screen answers what, who, why and how to start; every fact the facts check found stale
+holds; `doc-rules` reports nothing; and each picture reads in both modes at the column's
+width.
+
+**The README's builder** — the engine's implementer (Route A), one agent, with the
+engine's prompt save what this replaces: it reads the spec, `PRODUCT.md` and `DESIGN.md`,
+writes the README in Markdown (and each file a section moves to), never the surface's
+`craft-floor.md` or an implementation skill (a README has none), and runs no
+`impeccable detect`. Then:
+
+- **Facts come from the repository**: a command the README tells the reader to run is one
+  the facts check found holds, or one the builder read in the code; a claim is one
+  „What may be claimed" allows.
+- **GitHub's elements only**: headings, lists, tables, code blocks with their language,
+  callouts, folds for what most readers skip, a centred block for the top. No HTML
+  GitHub strips (a `style`, a `class`, a script), and no Mermaid block where a picture is
+  made in its place.
+- **The pictures** are the next agent's (below); the builder leaves a marker line
+  `<!-- picture: <name> -->` where each stands, and the pictures agent replaces it.
+- **The checks**: `surfaces.<s>.checks` is empty on a README; in its place the builder
+  runs `design-harness doc-rules <the README> --language <surfaces.<s>.language>` once
+  the pictures are in (the pictures agent runs it, below), and every finding is fixed.
+  The report gives its result where the engine's gives the checks'.
+
+**The pictures.** One agent, after the builder, makes every picture the spec names, each
+into the pictures' folder, and replaces each marker line with the `<picture>` the tool
+prints:
+
+- **A diagram or a title picture** is drawn by hand as an SVG source,
+  `<the pictures' folder>/<name>.svg`, at the README column's width
+  (`defaults.readme.columnWidth`), every colour and face a placeholder named as a token
+  of `DESIGN.md`'s frontmatter (`{{ground}}`, `{{ink}}`, `{{accent}}`, `{{label}}` …),
+  following `DESIGN.md`'s body („Diagrams"): its labels the words the README uses, at
+  most six boxes in a row, the accent only on what the reader must follow. Then
+  `design-harness readme-pictures svg <the source> --design <surfaces.<s>.records.design>
+  --out <the pictures' folder> --alt "<what it shows, in a sentence>" --readme <the
+  README>`.
+- **A terminal session** shows a session as the repository holds it verbatim — the
+  README's own example output, a test's expected output, a doc's transcript — or as the
+  owner pasted it in the session; a run never starts a command of the project's for it.
+  Where none is at hand, the top picture is another kind „Pictures" allows, and the
+  report names the session that would make it. The session is written to
+  `<the pictures' folder>/<name>.txt`, then `design-harness readme-pictures terminal
+  <that file> --design … --out … --alt … --title <the project's name> --readme <the
+  README>`.
+- **A screenshot of the app** is the capture below („A screenshot of the app"), copied
+  into the pictures' folder as `<name>.png`, cropped to what the README shows of it
+  (`design-harness crop`), shown with an `<img>` and its description, no `<picture>`:
+  the app is shown as it looks.
+- **Where the surface has no `DESIGN.md`**, the agent first writes it, from
+  `skills/init/templates/readme-DESIGN.template.md` as `skills/init/SKILL.md` → „D" → R3
+  fills it for the quiet look, and the report names it among the records the build wrote.
+- Every file stays under `defaults.readme.maxPictureKB` (a PNG over it is made again at
+  a smaller `--width`); then `design-harness doc-rules` as above; then the agent commits
+  the pictures, their sources and the README on the run's branch.
+
+**A screenshot of the app.** Where the spec makes a screenshot of the project's app (the
+top picture „Pictures" names as one), it is captured before the pictures agent starts,
+by the capture agent, from the project's `ui` surface `<u>` (`config show` without
+`--surface` names it; where the project has none, the top picture is a title picture,
+and step 4's print says so): resolved as `docs/engine/steps.md` → 0 → „Resolve the
+settings once" says of another surface, its server found or started as 1 → „The
+surface's dev server" says for `<u>`, and captured with `design-harness app-shots
+--surface <u>` at the README's judging viewport, signed in as 2 → „Signing in" says.
+**The account** is the one „Pictures" names, its credentials the variables `<u>`'s
+„Design-run instructions" name for it under `### 2 — Capture`. Where „Pictures" names
+none, the owner is asked once, right after step 4's print and before the spec is
+written (`AskUserQuestion`: „The README is public: which account's screens may it
+show?" — each account `<u>`'s instructions name under `### 2 — Capture`, its e-mail and
+what it holds, then „No screenshot: draw the top picture instead"; no option is marked
+„(Recommended)", since which data may be public is the owner's to say). Under `auto`
+nothing is asked: with no account named, no screenshot is taken, the top picture is a
+title picture, and the report names the account „Pictures" should name. A screen showing
+what looks like a real person's or a real client's data is never used: the report says
+so and names the account to use instead. The server the run started for `<u>` is
+stopped before the report, as the engine says of another surface's.
+
+## 6 — Verify
+
+The engine's step 6, with these:
+
+1. **The after captures** are `design-harness md-preview <the README> --out
+   <scratchpad>/readme-after`, the same list as the before; the side-by-side sheets are
+   the first screen and the full page, before beside after, in each mode at the judging
+   viewport (`design-harness option-sheet`).
+2. **Assessment A** again as the engine says; **in place of Assessment B**, `doc-rules`
+   again (it must report nothing) and the facts check again on the new README (every
+   fact holds); and **the 30-second reader again**, a fresh reading of the after
+   captures. FIRST-SCREEN below 4, or FIRST-STEP no, is a miss of the build, its delta
+   the reader's words; a reading lower than the before on either line is a miss however
+   the rest reads.
+3. **Each picture** is looked at in both modes on the after captures; one that does not
+   read in a mode is a miss, fixed by its source, both files made again together.
+
+## 7 — Report
+
+The engine's report, with these:
+
+- **the first link** is the preview `md-preview --serve` gives (1), labelled „The README
+  as GitHub will show it", and below it the two sheets (light and dark) of the first
+  screen, before beside after;
+- **beside the score before → after**, the 30-second reader's two lines before → after,
+  and the `doc-rules` findings before → after (none after);
+- **the pictures made**, each with its source, its two files and what it shows; each
+  section moved to another file, with the file;
+- **in place of the checks**, `doc-rules`'s result;
+- where no screenshot was taken for want of an account, or no terminal picture for want
+  of a session, the account or the session that would make it.
+
+## 8 — Learnings
+
+As the engine says, with one difference: a `readme` surface keeps no calibration gallery,
+so an owner's reaction to a picture or a draft stays in the run's spec and is named only
+(`docs/engine/steps.md` → 8 → „Where each learning goes", first item). A criterion goes
+to `PRODUCT.md` in the owner's words, a colour or a face to `DESIGN.md`, a rule for this
+README's runs to „Design-run instructions".

@@ -2,8 +2,9 @@
 
 Read at step 0 by every design procedure, which `/design-harness:improve` picks by the
 surface's kind: the site procedure (`docs/site/run.md`, then `docs/site/`) for a
-surface of kind `site`, and the product-UI procedure (`docs/ui/run.md`, then
-`docs/ui/`) for a surface of kind `ui`. This file holds the steps every run
+surface of kind `site`, the product-UI procedure (`docs/ui/run.md`, then
+`docs/ui/`) for a surface of kind `ui`, and the README procedure (`docs/readme/run.md`,
+then `docs/readme/core.md`) for a surface of kind `readme`. This file holds the steps every run
 takes, in order. The procedure that runs the surface adds to them or replaces them
 under the same step numbers and section names; where it is silent, the step here
 applies as written. „The procedure" below means the
@@ -1247,7 +1248,8 @@ the session, credited to them and dated.
   the owner turned down for how finished it looks — this step proposes, into the
   gallery's folder that passage names (nothing else is filed as a reaction's picture, at
   the learnings neither; the items below still apply). Where it names
-  none (a product UI), this step proposes them;
+  none (a product UI), this step proposes them. A surface that keeps no gallery (a
+  README, `docs/readme/core.md` → 8) files none: its reactions are named only;
 - a criterion a judgement should apply → the surface's `PRODUCT.md`, only in the
   owner's words, credited to them;
 - a token (a value of the look) → the surface's `DESIGN.md`; a change the owner asked
