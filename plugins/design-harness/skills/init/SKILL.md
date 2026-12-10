@@ -240,14 +240,13 @@ proposal is a guess only once the owner picks it, and then it carries its mark.
      (`https://example.com/`, with a page's own path where the owner names one page). On
      „Find some for me", start the candidates' agent („The craft-bar candidates",
      below) in the background, and go on with topic 7.
-   - **The sheets**, the interview's last call, once the agent has returned: its two
-     option sheets linked to the owner (markdown links to their absolute paths), then one
-     call, two multi-select questions, „Which of these sites look well made to you? Tick
-     any." — one per sheet, its three sites' addresses as options, then „None of these".
+   - **The sheets**, the interview's last call, once the agent has returned: its option
+     sheets, one or two, linked to the owner (markdown links to their absolute paths),
+     then one call, one multi-select question per sheet, „Which of these sites look well
+     made to you? Tick any." — its sites' addresses as options, then „None of these".
      The ticked sites, and any address typed under „Other", are the craft bar. A site not
-     ticked is filed nowhere. Where the agent found fewer than three sites for a sheet,
-     that question lists those it found; where it found none, there is no sheet call,
-     and the report says the craft bar is empty.
+     ticked is filed nowhere. Where the agent made no sheet (no site passed), there is
+     no sheet call, and the report says the craft bar is empty.
 
    With `auto`, nothing is proposed and no agent starts: the craft bar is the sites the
    brief names, else open.
@@ -301,17 +300,19 @@ these steps:
    with no `--surface`: there may be no settings yet, and a `ui` surface the settings
    already hold must load no sign-in for another site), with its `home/done.md`. A site that
    cannot be captured is dropped.
-3. Open each site's first two slices (Read), and keep the six that look most finished:
-   a confident first screen, type with a clear scale, pictures finished rather than
-   stock or template, nothing broken, covered or half-loaded. Mix the fields: three
-   from the product's own field or its visitors' world where three pass, the rest from
-   any field.
-4. Make two option sheets, three sites each:
+3. Open each site's first two slices (Read). A site that is broken, covered or
+   half-loaded is dropped. Of the rest, keep the six that look most finished, or all of
+   them where fewer pass: a confident first screen, type with a clear scale, pictures
+   finished rather than stock or template. Mix the fields: three from the product's own
+   field or its visitors' world where three pass, the rest from any field.
+4. Make the option sheets, at most three sites to a sheet, in the order kept: with
+   four to six sites, two sheets, the first holding three and the second the rest; with
+   one to three, one sheet; with none, no sheet. Each sheet:
    `design-harness option-sheet --out <folder>/sheet-<n>.png --title "Which of these
    look well made to you?" --option "<site>" "<its s01 slice>::First screen" "<its s02
    slice>::Scrolled" …`, one `--option` per site, the slices by absolute path.
-5. Report: the two sheets' absolute paths, each with its three sites in order; the sites
-   dropped, each with a line on why. Nothing else goes into the folder.
+5. Report: each sheet's absolute path with its sites in order, or that no site passed;
+   the sites dropped, each with a line on why. Nothing else goes into the folder.
 
 The sites the owner ticks are moved, folder and all, from `<folder>` into
 `<scratchpad>/craft-bar` before S5 starts, where the surface's judging viewport

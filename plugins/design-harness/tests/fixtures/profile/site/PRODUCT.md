@@ -72,8 +72,8 @@ The invoice is the hero.
 The sites whose craft this one is held to, one per line with who picked it and when, and
 the owner's reason where the owner gave one.
 
-- https://stripe.com/ — every section says one thing, and the pictures are of the product.
-- https://linear.app/ — the type does the work; the grounds stay quiet.
+- https://stripe.com/ (picked by the owner, 2026-10-14) — every section says one thing, and the pictures are of the product.
+- https://linear.app/ (picked by the owner, 2026-10-14) — the type does the work; the grounds stay quiet.
 - https://mercury.com/ (picked by the owner, 2026-11-02)
 
 ## Design-run instructions
