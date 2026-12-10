@@ -166,6 +166,17 @@ export async function runDoctor({
     else add('claude', 'missing', `not signed in: run \`claude auth login\` (${claude})`, 'no blind reads or copy evaluation (blind-read, blind-set, evaluate-copy call `claude -p`)');
   }
 
+  // A README run sees its README as GitHub shows it: md-preview renders it through
+  // GitHub's own Markdown renderer, with the user's gh sign-in.
+  const gh = probe.which('gh', env);
+  const noGh = 'no README runs: `md-preview` renders a README through GitHub (`gh api markdown`)';
+  if (!gh) add('gh', 'degraded', 'not on PATH', noGh);
+  else {
+    const r = probe.run(gh, ['auth', 'status'], { env });
+    if (r.status === 0) add('gh', 'ok', `signed in (${gh})`);
+    else add('gh', 'degraded', `not signed in: run \`gh auth login\` (${gh})`, noGh);
+  }
+
   onPath('ffmpeg', {
     status: 'degraded',
     without: 'no video: `image animate` and `image finish` cannot encode clips and `composite-masked` cannot write one; still pictures are unaffected',

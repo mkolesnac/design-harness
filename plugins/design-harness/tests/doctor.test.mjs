@@ -7,7 +7,7 @@ import { main } from '../lib/cli.mjs';
 import { defaultProbe, formatDoctor, runDoctor } from '../lib/doctor.mjs';
 import { cleanup, makeRepo, PLUGIN_ROOT, tempDir } from './helpers.mjs';
 
-const ALL = ['git', 'playwright-cli', 'claude', 'ffmpeg', 'python3', 'jq'];
+const ALL = ['git', 'playwright-cli', 'claude', 'gh', 'ffmpeg', 'python3', 'jq'];
 
 /** A probe for a machine with `onPath` installed, claude signed in or not, and the plugin's packages loading. */
 function fakeProbe({ onPath = ALL, signedIn = true, packages = true, launcher = true, engine = true, skillIn = ['/h'], files = {} } = {}) {
@@ -41,13 +41,13 @@ describe('doctor', () => {
   test('a complete machine: every check ok, exit 0', async () => {
     const checks = await runDoctor({ pluginRoot: '/p', env: { OPENAI_API_KEY: 'sk-x', FAL_KEY: 'k' }, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe() });
     expect(checks.map((c) => c.name)).toEqual([
-      'node', 'git', 'playwright-cli', 'playwright-cli skill', 'claude', 'ffmpeg', 'python3', 'jq', 'sharp', '@resvg/resvg-js', 'impeccable', 'OPENAI_API_KEY', 'FAL_KEY',
+      'node', 'git', 'playwright-cli', 'playwright-cli skill', 'claude', 'gh', 'ffmpeg', 'python3', 'jq', 'sharp', '@resvg/resvg-js', 'impeccable', 'OPENAI_API_KEY', 'FAL_KEY',
     ]);
     expect(checks.filter((c) => c.name !== 'jq').every((c) => c.status === 'ok')).toBe(true);
     expect(byName(checks).jq).toMatchObject({ status: 'info' });
     const { lines, exitCode } = formatDoctor(checks);
     expect(exitCode).toBe(0);
-    expect(lines.at(-1)).toBe('doctor: 12 ok, 0 degraded, 0 missing');
+    expect(lines.at(-1)).toBe('doctor: 13 ok, 0 degraded, 0 missing');
     expect(lines.join('\n')).not.toContain('secret@example.com');
     expect(lines.join('\n')).not.toContain('sk-x');
   });
@@ -75,6 +75,17 @@ describe('doctor', () => {
     expect(c.OPENAI_API_KEY.detail).toBe('not set: paste it after `OPENAI_API_KEY=` in /h/.config/design-harness/keys.env');
     expect(c.FAL_KEY.status).toBe('degraded');
     expect(c.FAL_KEY.detail).toContain('after `FAL_KEY=` in /h/.config/design-harness/keys.env');
+    expect(formatDoctor(checks).exitCode).toBe(0);
+  });
+
+  test('gh: degraded, naming the README runs, when it is not on PATH or not signed in; exit 0', async () => {
+    const absent = byName(await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe({ onPath: ALL.filter((n) => n !== 'gh') }) }));
+    expect(absent.gh).toMatchObject({ status: 'degraded', detail: 'not on PATH' });
+    expect(absent.gh.without).toMatch(/README runs/);
+    const probe = fakeProbe();
+    const signedOut = { ...probe, run: (cmd, args) => (cmd.endsWith('/gh') ? { status: 1, stdout: '', stderr: 'not logged in' } : probe.run(cmd, args)) };
+    const checks = await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', nodeVersion: '24.1.0', probe: signedOut });
+    expect(byName(checks).gh).toMatchObject({ status: 'degraded', detail: 'not signed in: run `gh auth login` (/usr/local/bin/gh)' });
     expect(formatDoctor(checks).exitCode).toBe(0);
   });
 

@@ -34,6 +34,18 @@
       "language": "en",
       "checks": ["npm --prefix app test"],
       "signIn": "/login"
+    },
+    "readme": {
+      "kind": "readme",
+      "root": ".",
+      "records": "docs/readme",
+      "recordPaths": {},
+      "start": null,
+      "url": "http://localhost:{port}",
+      "urlCommand": null,
+      "language": "en",
+      "checks": [],
+      "signIn": null
     }
   }
 }

@@ -22,13 +22,13 @@ export const RECORDS = {
   product: { path: 'PRODUCT.md', want: 'file', absent: 'error' },
   design: { path: 'DESIGN.md', want: 'file', absent: 'warn' },
   identity: { path: 'IDENTITY.md', want: 'file', absent: 'warn', kinds: ['site'] },
-  facts: { path: 'product-facts.md', want: 'file', absent: 'warn' },
+  facts: { path: 'product-facts.md', want: 'file', absent: 'warn', kinds: ['site', 'ui'] },
   personas: { path: 'audience/personas.md', want: 'file', absent: 'warn', group: 'audience', kinds: ['site'] },
-  voice: { path: 'audience/voice.md', want: 'file', absent: 'none', group: 'audience' },
+  voice: { path: 'audience/voice.md', want: 'file', absent: 'none', group: 'audience', kinds: ['site', 'ui'] },
   reader: { path: 'audience/reader.md', want: 'file', absent: 'warn', group: 'audience', kinds: ['site'] },
-  calibration: { path: 'calibration', want: 'dir', absent: 'warn' },
-  copyExamples: { path: 'copy-examples', want: 'dir', absent: 'none' },
-  imageStyles: { path: 'image-styles', want: 'dir', absent: 'none' },
+  calibration: { path: 'calibration', want: 'dir', absent: 'warn', kinds: ['site', 'ui'] },
+  copyExamples: { path: 'copy-examples', want: 'dir', absent: 'none', kinds: ['site', 'ui'] },
+  imageStyles: { path: 'image-styles', want: 'dir', absent: 'none', kinds: ['site', 'ui'] },
 };
 
 /** Folder overrides: a `recordPaths` key that moves several records at once. */
@@ -39,8 +39,8 @@ export const RECORD_GROUPS = {
 /** Every key `recordPaths` takes. */
 export const RECORD_PATH_KEYS = [...Object.keys(RECORDS), ...Object.keys(RECORD_GROUPS)];
 
-/** The kinds of surface. */
-export const KINDS = ['site', 'ui'];
+/** The kinds of surface: a marketing site, any other web surface, a repository's README. */
+export const KINDS = ['site', 'ui', 'readme'];
 
 export const DEFAULTS = {
   /** A surface's URL when the settings file gives none; {port} is the run's free port. */
@@ -49,6 +49,7 @@ export const DEFAULTS = {
   viewports: {
     site: { default: ['1366x768', '390x844'], judging: '1366x768', wide: ['1920x1080'], owner: [] },
     ui: { default: ['1440x900', '390x844'], judging: '1440x900', wide: [], owner: [] },
+    readme: { default: ['1280x800', '390x844'], judging: '1280x800', wide: [], owner: [] },
   },
   /** The page's ground when DESIGN.md's frontmatter names no canvas colour. */
   canvasHex: '#ffffff',
@@ -85,6 +86,18 @@ export const DEFAULTS = {
   images: { clipCap: 2 },
   /** PRODUCT.md's section of project-specific rules every run of the surface follows. */
   instructionsSection: 'Design-run instructions',
+  readme: {
+    /** The file a `readme` surface's run works on, in the surface's root (its case ignored). */
+    file: 'README.md',
+    /** The heading of PRODUCT.md that makes a records folder a README's (matched by its start, at level 2 or 3). */
+    readerSection: 'Who reads the README',
+    /** Where a run puts the pictures it makes, under the surface's records folder. */
+    pictures: 'pictures',
+    /** The largest picture file a README run commits, in kilobytes. */
+    maxPictureKB: 500,
+    /** The width of GitHub's README column on a repository's page at the judging viewport, in CSS pixels. */
+    columnWidth: 830,
+  },
   /** The package.json scripts `setup` takes as a surface's checks, in this order. */
   checkScripts: ['check', 'typecheck', 'lint', 'test', 'build'],
 };

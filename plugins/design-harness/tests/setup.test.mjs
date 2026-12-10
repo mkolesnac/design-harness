@@ -187,9 +187,42 @@ describe('detection', () => {
     const expected = JSON.parse(readFileSync(join(FIXTURE_PROFILE, 'design-harness.json'), 'utf8'));
     // Without the current file, a surface is named by its folder (`site`, not the file's `web`).
     const { surfaces } = await detectSurfaces(repo);
-    expect(surfaces.map((s) => s.name)).toEqual(['site', 'app']);
+    expect(surfaces.map((s) => s.name)).toEqual(['site', 'app', 'readme']);
     expected.surfaces.app.urlCommand = null;
     expect(surfaces.map((s) => s.settings)).toEqual(Object.values(expected.surfaces));
+  });
+
+  test("a README's records are a surface of their own, rooted at the README's folder, never another surface's records", async () => {
+    const readmeProduct = `# The README\n\n## Who reads the README\n\n${ENGLISH}\n`;
+    // A site at the project root whose only records are the README's: the site keeps none.
+    const repo = write(makeRepo(), {
+      'package.json': { name: 'site', scripts: { dev: 'astro dev' }, dependencies: { astro: '^5' } },
+      'README.md': '# site\n',
+      'src/layouts/Base.astro': '<html lang="en"><slot /></html>\n',
+      'docs/readme/PRODUCT.md': readmeProduct,
+      'docs/readme/DESIGN.md': '# Pictures\n',
+      'docs/product-facts.md': '# What it does\n',
+    });
+    const { surfaces } = await detectSurfaces(repo);
+    expect(surfaces.map((s) => [s.name, s.settings.kind, s.settings.root, s.settings.records])).toEqual([
+      ['app', 'ui', '.', '.'],
+      ['readme', 'readme', '.', 'docs/readme'],
+    ]);
+    const readme = surfaces[1];
+    // No server, no checks, no sign-in; the language from the records; only its own kind's records looked for.
+    expect(readme.settings).toMatchObject({ start: null, urlCommand: null, checks: [], signIn: null, language: 'en', recordPaths: {} });
+    expect(readme.unsure).toEqual([]);
+    expect(readme.from.kind).toMatch(/Who reads the README/);
+
+    // A README in a package's folder roots its surface there; a second setup keeps the
+    // name the current file gives a README's records, and the file's order.
+    write(repo, { 'packages/lib/README.md': '# lib\n', 'packages/lib/docs/readme/PRODUCT.md': readmeProduct });
+    const second = await detectSurfaces(repo, { previous: { version: 2, surfaces: { guide: { ...readme.settings } } } });
+    expect(second.surfaces.map((s) => [s.name, s.settings.root, s.settings.records])).toEqual([
+      ['guide', '.', 'docs/readme'],
+      ['app', '.', '.'],
+      ['readme', 'packages/lib', 'packages/lib/docs/readme'],
+    ]);
   });
 
   test('pure helpers: the html lang, the records language, the package manager commands, the arguments', () => {

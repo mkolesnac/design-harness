@@ -68,7 +68,7 @@ describe('the schema and the fixture settings file', () => {
     expect(surfaces.some((s) => s.urlCommand)).toBe(true);
     expect(surfaces.some((s) => s.signIn)).toBe(true);
     expect(surfaces.some((s) => Object.keys(s.recordPaths).length)).toBe(true);
-    expect(new Set(surfaces.map((s) => s.kind))).toEqual(new Set(['site', 'ui']));
+    expect(new Set(surfaces.map((s) => s.kind))).toEqual(new Set(['site', 'ui', 'readme']));
   });
 
   test('the fixture records carry „The craft bar“ and „Design-run instructions“', () => {
@@ -80,7 +80,7 @@ describe('the schema and the fixture settings file', () => {
   });
 
   test('the fixture product is English', () => {
-    expect(Object.values(fixture().surfaces).map((s) => s.language)).toEqual(['en', 'en']);
+    expect(Object.values(fixture().surfaces).map((s) => s.language)).toEqual(['en', 'en', 'en']);
   });
 });
 
@@ -245,7 +245,7 @@ describe('loadConfig', () => {
     expect(Object.keys(config.surfaces)).toEqual(['web']);
     expect(config.surface).toBe('web');
     const err = await loadError({ cwd: repo, surface: 'blog' });
-    expect(err.message).toMatch(/surfaces\.blog: no such surface .* \(it has: web, app\); write it again as docs\/settings\.md .* to add it/);
+    expect(err.message).toMatch(/surfaces\.blog: no such surface .* \(it has: web, app, readme\); write it again as docs\/settings\.md .* to add it/);
   });
 
   test('{port} is substituted in start, url and checks when a port is given, picked with "auto", and kept otherwise', async () => {
@@ -486,7 +486,7 @@ describe('checkSettings', () => {
       p.surfaces.web.kind = 'marketing-site';
     });
     const r = await checkSettings({ cwd: repo });
-    expect(r.errors).toEqual(['surfaces.web.kind: must be one of "site", "ui", got "marketing-site"']);
+    expect(r.errors).toEqual(['surfaces.web.kind: must be one of "site", "ui", "readme", got "marketing-site"']);
     writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ language: 'en' }));
     expect((await checkSettings({ cwd: repo })).errors).toEqual([expect.stringMatching(/^version: is a version-1 settings file .*write it again as docs\/settings\.md/)]);
   });
@@ -516,7 +516,7 @@ describe('settingsStatus', () => {
     writeFileSync(join(repo, 'design-harness.json'), 'nope');
     expect(await settingsStatus({ cwd: repo })).toMatchObject({ state: 'invalid' });
     const fx = makeRepo({ fixture: true });
-    expect(await settingsStatus({ cwd: fx })).toMatchObject({ state: 'ok', detail: expect.stringMatching(/version 2, web \(site\), app \(ui\)$/) });
+    expect(await settingsStatus({ cwd: fx })).toMatchObject({ state: 'ok', detail: expect.stringMatching(/version 2, web \(site\), app \(ui\), readme \(readme\)$/) });
     rmSync(join(fx, 'app/PRODUCT.md'));
     expect(await settingsStatus({ cwd: fx })).toMatchObject({ state: 'records', detail: expect.stringMatching(/: no records for app \(no PRODUCT\.md\)$/) });
     mkdirSync(join(fx, 'elsewhere'));

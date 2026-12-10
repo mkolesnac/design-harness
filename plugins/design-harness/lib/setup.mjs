@@ -9,7 +9,9 @@
  * and sign-in page, with where each value came from and which values the detection
  * could not settle (`unsure`: the kind of a surface with no records, a language
  * nothing states, a product UI's sign-in page no route names, a start command a
- * package with no dev script lacks). With --yes it writes the file (version 2) and
+ * package with no dev script lacks). A records folder whose PRODUCT.md has „Who reads
+ * the README" is the README's surface (kind `readme`), rooted at the folder of the
+ * README file. With --yes it writes the file (version 2) and
  * prints it, and has git ignore the folders runs write into a tree (.design-harness/,
  * .impeccable/, .playwright-cli/, .claude/worktrees/) through the clone's
  * .git/info/exclude where the project does not already. docs/settings.md → „How
@@ -131,6 +133,38 @@ export function detectKind(recordsAbs) {
     return { value: 'ui', from: 'no IDENTITY.md, and PRODUCT.md names no visitor with a conversion path' };
   }
   return { value: 'ui', from: 'no IDENTITY.md and no PRODUCT.md' };
+}
+
+/**
+ * Whether a records folder is a README's: its PRODUCT.md has a heading, at level 2 or
+ * 3, that opens with `defaults.readme.readerSection` („Who reads the README").
+ */
+export function isReadmeRecords(recordsAbs) {
+  const product = recordsAbs ? readText(join(recordsAbs, 'PRODUCT.md')) : null;
+  if (!product) return false;
+  const want = DEFAULTS.readme.readerSection.toLowerCase();
+  return product.split('\n').some((l) => /^#{2,3}\s/.test(l) && l.replace(/^#{2,3}\s+/, '').toLowerCase().startsWith(want));
+}
+
+/** Whether a folder holds the README file (`defaults.readme.file`, its case ignored). */
+export function hasReadme(dirAbs) {
+  try {
+    return readdirSync(dirAbs, { withFileTypes: true }).some((e) => e.isFile() && e.name.toLowerCase() === DEFAULTS.readme.file.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The root of a README's surface: the nearest folder, from its records folder up to the
+ * project root, that holds the README file; the project root where none does.
+ */
+export function readmeRoot(projectRoot, recordsRel) {
+  for (let dir = resolve(projectRoot, recordsRel); !relative(projectRoot, dir).startsWith('..'); dir = dirname(dir)) {
+    if (hasReadme(dir)) return relPath(projectRoot, dir);
+    if (dir === projectRoot || dirname(dir) === dir) break;
+  }
+  return '.';
 }
 
 /** The package manager of a folder: the first lockfile found from it up to the project root. */
@@ -316,16 +350,18 @@ export const ONE_ZERO_PLACES = {
  * first, then where 1.0.0 put it. Three audience records in one folder under their
  * layout names become one `audience` entry.
  */
-export function detectRecordPaths(projectRoot, recordsRel, candidates = {}, candidatesFrom = 'the current file') {
+export function detectRecordPaths(projectRoot, recordsRel, candidates = {}, candidatesFrom = 'the current file', kind = null) {
   const recordsAbs = resolve(projectRoot, recordsRel);
   const out = {};
   const from = {};
+  // A record limited to other kinds is never looked for (a README has no facts or gallery).
+  const forKind = (name) => !kind || !RECORDS[name].kinds || RECORDS[name].kinds.includes(kind);
   const exists = (rel, want) => (want === 'dir' ? isDir(resolve(projectRoot, rel)) : isFile(resolve(projectRoot, rel)));
   const inLayout = (name) => (RECORDS[name].want === 'dir' ? isDir : isFile)(join(recordsAbs, RECORDS[name].path));
 
   // The audience folder: when none of its records is in the layout, and they are found together elsewhere.
   const group = RECORD_GROUPS.audience;
-  if (!group.records.some(inLayout)) {
+  if (group.records.some(forKind) && !group.records.some(inLayout)) {
     const folders = [];
     for (const name of group.records) if (candidates[name]) folders.push(dirname(candidates[name]));
     const sameNames = group.records.every((n) => !candidates[n] || basename(candidates[n]) === basename(RECORDS[n].path));
@@ -337,6 +373,7 @@ export function detectRecordPaths(projectRoot, recordsRel, candidates = {}, cand
     }
   }
   for (const [name, rec] of Object.entries(RECORDS)) {
+    if (!forKind(name)) continue;
     if (rec.group && out[rec.group]) continue;
     if (inLayout(name)) continue;
     const options = [candidates[name], ...(ONE_ZERO_PLACES[name] ?? [])].filter(Boolean);
@@ -414,7 +451,11 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
   const presets = await Promise.all(presetNames('languages', pluginRoot).map((n) => loadPreset('languages', n, pluginRoot)));
   const isV2 = previous && versionProblem(previous) === null;
   const v1 = previous && !isV2 ? previous : null;
-  const { packages, recordDirs } = scanProject(projectRoot);
+  const scanned = scanProject(projectRoot);
+  const { packages } = scanned;
+  // A README's records folder is a surface of its own, never another surface's records.
+  const readmeDirs = scanned.recordDirs.filter((d) => isReadmeRecords(resolve(projectRoot, d)));
+  const recordDirs = scanned.recordDirs.filter((d) => !readmeDirs.includes(d));
 
   // Surfaces: the framework packages; the root only when it alone is one or it has a dev script.
   let roots = packages.map((p) => p.dir);
@@ -451,7 +492,8 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
   }
 
   const previousByRoot = {};
-  for (const [n, s] of Object.entries(previous?.surfaces ?? {})) if (s && normRoot(s.root)) previousByRoot[normRoot(s.root)] = n;
+  // A README shares its root with the project's other surfaces: it is named by its records (detectReadme).
+  for (const [n, s] of Object.entries(previous?.surfaces ?? {})) if (s && s.kind !== 'readme' && normRoot(s.root)) previousByRoot[normRoot(s.root)] = n;
   const taken = new Set();
   const out = [];
   for (const root of roots) {
@@ -516,7 +558,7 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
     if (kind.value === 'ui' && !signIn.value) unsure.push('signIn');
     if (!start && pkg) unsure.push('start');
     const name = surfaceName(root, kind.value, taken, previousByRoot);
-    if (isV2 && previous.surfaces[name] && normRoot(previous.surfaces[name].root) === root) {
+    if (isV2 && previous.surfaces[name] && previous.surfaces[name].kind !== 'readme' && normRoot(previous.surfaces[name].root) === root) {
       // A value the current file holds was the owner's to correct, and stands.
       const prev = previous.surfaces[name];
       keepPrevious(settings, from, prev, projectRoot);
@@ -524,11 +566,65 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
     }
     out.push({ name, settings, from, unsure });
   }
-  // The current file's order first, then sites before other surfaces, then by folder.
+  for (const recordsRel of readmeDirs) out.push(detectReadme(projectRoot, recordsRel, { previous: isV2 ? previous : null, presets, taken }));
+  // The current file's order first, then sites, other web surfaces and READMEs, then by folder.
   const order = Object.keys(previous?.surfaces ?? {});
-  const rank = (x) => (order.includes(x.name) ? order.indexOf(x.name) : order.length + (x.settings.kind === 'site' ? 0 : 1));
+  const rank = (x) => (order.includes(x.name) ? order.indexOf(x.name) : order.length + ['site', 'ui', 'readme'].indexOf(x.settings.kind));
   out.sort((a, b) => rank(a) - rank(b) || a.settings.root.localeCompare(b.settings.root));
   return { surfaces: out };
+}
+
+/**
+ * A README's surface (kind `readme`), from its records folder: its root the folder of
+ * the README file, no server and no checks of its own (a run shows the README as GitHub
+ * does, with `design-harness md-preview`), and its language the records'.
+ */
+function detectReadme(projectRoot, recordsRel, { previous, presets, taken }) {
+  const recordsAbs = resolve(projectRoot, recordsRel);
+  const root = readmeRoot(projectRoot, recordsRel);
+  const from = {
+    kind: `PRODUCT.md has „${DEFAULTS.readme.readerSection}": the repository's README`,
+    root: hasReadme(resolve(projectRoot, root)) ? `the folder of ${DEFAULTS.readme.file} nearest the records` : `no ${DEFAULTS.readme.file} above the records: the project root`,
+    records: `PRODUCT.md in ${recordsRel}/`,
+    start: 'a README has no server of its own',
+    url: 'the plugin default',
+    urlCommand: 'none: a README has no server of its own',
+    checks: 'a README has no checks of its own',
+    signIn: 'a README signs no one in',
+  };
+  const found = recordsLanguage(['PRODUCT.md', 'DESIGN.md'].map((f) => readText(join(recordsAbs, f)) ?? '').join('\n'), presets);
+  from.language = found ? `the records read as ${found.name} (PRODUCT.md, DESIGN.md)` : 'the records’ language is unclear';
+  const paths = detectRecordPaths(projectRoot, recordsRel, {}, 'the current file', 'readme');
+  from.recordPaths = Object.keys(paths.value).length
+    ? Object.entries(paths.from)
+        .map(([k, f]) => `${k} from ${f}`)
+        .join('; ')
+    : 'every record in the layout (or not written yet)';
+  const settings = {
+    kind: 'readme',
+    root,
+    records: recordsRel,
+    recordPaths: paths.value,
+    start: null,
+    url: DEFAULTS.url,
+    urlCommand: null,
+    language: found?.code ?? null,
+    checks: [],
+    signIn: null,
+  };
+  let unsure = found ? [] : ['language'];
+  const prevEntry = Object.entries(previous?.surfaces ?? {}).find(([n, s]) => s?.kind === 'readme' && normRoot(s.records) === recordsRel && !taken.has(n));
+  let name = prevEntry?.[0];
+  if (!name) {
+    name = 'readme';
+    for (let i = 2; taken.has(name); i++) name = `readme-${i}`;
+  }
+  taken.add(name);
+  if (prevEntry) {
+    keepPrevious(settings, from, prevEntry[1], projectRoot);
+    unsure = unsure.filter((k) => !(k in prevEntry[1]));
+  }
+  return { name, settings, from, unsure };
 }
 
 /**

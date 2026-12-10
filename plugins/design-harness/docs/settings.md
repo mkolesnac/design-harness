@@ -90,24 +90,29 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
 - **Type:** object of at least one surface, keyed by a name (`^[a-z][a-z0-9-]*$`).
 - **Setup:** one entry per surface it detects and the owner keeps. The name is the one
   the current file gives the same folder; else the folder's name; else, for the project
-  root, `web` for a site and `app` for anything else.
+  root, `web` for a site and `app` for anything else. A README's surface is named by its
+  records folder instead: the name the current file gives it, else `readme`.
 - **Read by:** every command that takes `--surface <s>`; `/design-harness:improve` takes
   the only surface where none is named, else the one the note names or is about
   (`skills/improve/SKILL.md` → „Step 0", item 3). Below, `<s>` is a surface's name.
 
 ### `surfaces.<s>.kind`
 
-- **Type:** `"site"` or `"ui"`. Required.
-- **Setup:** `site` where the records describe a marketing site — an `IDENTITY.md` in
+- **Type:** `"site"`, `"ui"` or `"readme"`. Required.
+- **Setup:** `readme` where the records are a README's — a `PRODUCT.md` with a heading,
+  at level 2 or 3, that opens with `defaults.readme.readerSection` („Who reads the
+  README"); `site` where the records describe a marketing site — an `IDENTITY.md` in
   the records folder, or a `PRODUCT.md` that names a visitor and a conversion path (a
   trial, a sign-up, a demo, a purchase, pricing); `ui` otherwise. With no records in
   the surface's folder the kind is a guess, and **unsure** („Writing the settings").
 - **Read by:** `/design-harness:improve`'s routing: a `site` surface runs the marketing
   procedure (`docs/site/run.md`: the argument, the look, the compositions); a `ui`
-  surface runs the product-UI procedure (`docs/ui/run.md`). A site for end users that sells
-  nothing — a documentation site, a help centre — is `ui`. The kind also
-  picks the viewports (`defaults.viewports.site`, `defaults.viewports.ui`) and whether
-  `IDENTITY.md` is a record of the surface.
+  surface runs the product-UI procedure (`docs/ui/run.md`); a `readme` surface runs the
+  README procedure (`docs/readme/run.md`: the repository's README as GitHub shows it,
+  its text and its pictures). A site for end users that sells nothing — a
+  documentation site, a help centre — is `ui`. The kind also picks the viewports
+  (`defaults.viewports.site`, `defaults.viewports.ui`, `defaults.viewports.readme`) and
+  which records the surface has (`IDENTITY.md` a site's alone; below, „The records").
 
 ### `surfaces.<s>.root`
 
@@ -115,7 +120,9 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
 - **Setup:** a folder whose `package.json` depends on a web framework (Astro, Next,
   Nuxt, SvelteKit, Remix, Vite); a folder holding `PRODUCT.md` or `DESIGN.md` that
   belongs to no such folder is a surface of its own (records with no framework: no
-  server, no checks).
+  server, no checks). A `readme` surface's root is the folder of the README file
+  (`defaults.readme.file`, its case ignored) nearest its records folder, from that
+  folder up to the project root; the project root where none holds one.
 - **Read by:** the loader, which derives from it the framework and its preset, the
   folder of routes and the source glob („What `config show` adds"); the engine's steps
   1 and 5; `config show`'s check (it must exist).
@@ -162,7 +169,9 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
   answers there), and stops the server before the report unless the report's preview
   link points at it (under `auto`, in every case).
 - **When `null`:** the surface has no server of its own (records with no framework);
-  a run takes the URL it is given, and stops at step 1 where nothing answers there.
+  a run takes the URL it is given, and stops at step 1 where nothing answers there. A
+  `readme` surface's is always `null`: its run serves the README itself, as GitHub shows
+  it (`design-harness md-preview`).
 
 ### `surfaces.<s>.url`
 
@@ -222,7 +231,8 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
   `start`). Required (may be `[]`).
 - **Setup:** the surface's `package.json` scripts named `check`, `typecheck`, `lint`,
   `test` and `build` (`defaults.checkScripts`), in that order, through the package
-  manager.
+  manager; on a `readme` surface, `[]`: its run checks the README with `design-harness
+  doc-rules`, which no setting names.
 - **Read by:** the engine after every build phase (step 5) and before reporting.
 - **When `[]`:** nothing is checked; the report says so.
 
@@ -267,7 +277,11 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
    single surface where there is one, and is a surface of its own otherwise. A records
    folder with a `PRODUCT.md` of its own inside a surface whose records are another
    folder is a second product served without a framework package of its own (a worker,
-   a generated site), and a surface of its own.
+   a generated site), and a surface of its own. A README's records folder (its
+   `PRODUCT.md` has „Who reads the README", `defaults.readme.readerSection`) is set
+   aside first: it is always a `readme` surface of its own, never another surface's
+   records, named by the name the current file gives the same records folder, else
+   `readme`.
 2. **Per surface** it detects each key as its entry above says, keeps where each value
    came from, and lists as `unsure` the values it could not settle: the `kind` of a
    surface with no records, a `language` nothing states, a `ui` surface's `signIn` no
@@ -366,10 +380,25 @@ may live elsewhere, named in `surfaces.<s>.recordPaths`:
 <records>/image-styles/           <style>.json and <style>/refs/
 ```
 
+A `readme` surface has two records, `PRODUCT.md` and `DESIGN.md`, and its pictures'
+folder beside them (`defaults.readme.pictures`), which is no record:
+
+```
+<records>/PRODUCT.md              who reads the README, what they must be able to do after reading,
+                                  what may be claimed, Voice, Pictures, „Design-run instructions"
+<records>/DESIGN.md               the look of the README's pictures: light and dark colours, faces
+<records>/pictures/               each picture's source and its light and dark files, which the README shows
+```
+
+The product facts, the audience records, the calibration gallery, the copy examples and
+the image styles are records of `site` and `ui` surfaces alone: a `readme` surface
+neither checks for them nor detects them elsewhere.
+
 `config show` prints each record's absolute path as `surfaces.<s>.records.<name>`
 (and the folder as `surfaces.<s>.records.folder`). Each entry below gives what the
 record holds, who writes it, which step reads it, and the fallback when it is absent;
-what each holds in full is `docs/site/records.md`.
+what each holds in full is `docs/site/records.md`, and for a `readme` surface
+`docs/readme/run.md` → „The records".
 
 ### `PRODUCT.md` (`product`)
 
@@ -610,7 +639,7 @@ names them.
 ## The plugin's defaults
 
 Values every project gets, the same for all; `config show` prints them as `defaults`.
-Each was a key of the 1.0.0 profile (named in brackets) or is new in 2.0.0. A project
+Each was a key of the 1.0.0 profile (named in brackets) or is new since 2.0.0. A project
 that needs a value to differ says so in `PRODUCT.md` → „Design-run instructions", and
 the value it states replaces the default for the run (`docs/engine/steps.md` → 0 →
 „The surface's own rules"); a viewport so named is passed to every capture tool with
@@ -625,6 +654,9 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   so while `owner` is empty.
 - **`defaults.viewports.ui`** — default `1440x900`, `390x844`; judging `1440x900`; no
   wide or owner viewports.
+- **`defaults.viewports.readme`** — default `1280x800`, `390x844`; judging `1280x800`;
+  no wide or owner viewports (new): a repository's page on a laptop and on a phone.
+  Read by `design-harness md-preview`, each captured in GitHub's light and dark mode.
 - **`defaults.canvasHex`** — `#ffffff`, the page's ground where `DESIGN.md` names no
   canvas colour (was `surfaces.<s>.canvasHex`); **`defaults.canvasTokens`** — the
   frontmatter colours read as the canvas, first found: `canvas`, `background`,
@@ -670,6 +702,20 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   `PRODUCT.md` the engine reads at step 0 (was `surfaces.<s>.records.siteRules`, a file).
 - **`defaults.checkScripts`** — `check`, `typecheck`, `lint`, `test`, `build`: the
   scripts setup takes as `checks`, in this order (was `surfaces.<s>.build.gates`).
+- **`defaults.readme.file`** — `README.md`, the file a `readme` surface's run works
+  on, in the surface's root, its case ignored (new). Read by setup (the surface's root)
+  and the README procedure (`docs/readme/run.md`).
+- **`defaults.readme.readerSection`** — `Who reads the README`, the start of the
+  `PRODUCT.md` heading that makes a records folder a README's (new). Read by setup (the
+  kind) and the README procedure (the reader every judgement is made for).
+- **`defaults.readme.pictures`** — `pictures`, the folder under a `readme` surface's
+  records where its run puts each picture's source and its light and dark files (new).
+- **`defaults.readme.maxPictureKB`** — `500`, the largest picture file a README run
+  commits, in kilobytes (new). Read by `design-harness doc-rules`.
+- **`defaults.readme.columnWidth`** — `830`, the width in CSS pixels of the README's
+  column on a repository's page at the judging viewport (new). Read by `design-harness
+  md-preview`, which lays the README out at that width, and `design-harness
+  readme-pictures`, which draws a picture to fill it.
 
 ### Every 1.0.0 profile key, and what it became
 

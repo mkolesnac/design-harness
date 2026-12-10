@@ -74,7 +74,7 @@ describe('resolveSurface', () => {
     const app = await resolveSurface({ cwd: repo, surface: 'app' });
     expect(app.name).toBe('app');
     expect(app.surface.signIn).toBe('/login');
-    await expect(resolveSurface({ cwd: repo, surface: 'docs' })).rejects.toThrow(/no such surface .* \(it has: web, app\)/);
+    await expect(resolveSurface({ cwd: repo, surface: 'docs' })).rejects.toThrow(/no such surface .* \(it has: web, app, readme\)/);
   });
 
   test('a version-1 or invalid settings file is an error, never a silent default', async () => {
