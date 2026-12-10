@@ -1,13 +1,13 @@
 {
   "1": {
     "walked": "2026-12-10",
-    "stamp": "3df25a641ed099fa",
+    "stamp": "2f49dbb9301bd5b9",
     "files": {
       "agents/dry-run-walker.md": "411225581c520ca1",
       "docs/engine/steps.md": "87cdf6bfc59f56e2",
       "docs/settings.md": "08c3f531cdb20b1c",
       "docs/site/app-pictures.md": "c55aa4aaf0e12b47",
-      "docs/site/core.md": "78168a00391ad2a7",
+      "docs/site/core.md": "b33c848df551b664",
       "docs/site/look.md": "0e968a72bd95c7ad",
       "docs/site/page.md": "e5091cad6a21b007",
       "docs/site/pictures.md": "29f665e7bd6c3b06",
@@ -81,12 +81,12 @@
   },
   "2": {
     "walked": "2026-12-10",
-    "stamp": "216adfa62f786df6",
+    "stamp": "4d062997e7ac8a9f",
     "files": {
       "agents/dry-run-walker.md": "411225581c520ca1",
       "docs/engine/steps.md": "87cdf6bfc59f56e2",
       "docs/site/app-pictures.md": "c55aa4aaf0e12b47",
-      "docs/site/core.md": "78168a00391ad2a7",
+      "docs/site/core.md": "b33c848df551b664",
       "docs/site/facts.md": "241bdd0a4b9ba874",
       "docs/site/look.md": "0e968a72bd95c7ad",
       "docs/site/page.md": "e5091cad6a21b007",
@@ -145,12 +145,12 @@
   },
   "3": {
     "walked": "2026-12-10",
-    "stamp": "b68c9e69dd4f554c",
+    "stamp": "4d3bafa3cd0efd16",
     "files": {
       "agents/dry-run-walker.md": "411225581c520ca1",
       "docs/engine/steps.md": "87cdf6bfc59f56e2",
       "docs/site/app-pictures.md": "c55aa4aaf0e12b47",
-      "docs/site/core.md": "78168a00391ad2a7",
+      "docs/site/core.md": "b33c848df551b664",
       "docs/site/maintain.md": "e3eb596745bf7e66",
       "docs/site/pictures.md": "29f665e7bd6c3b06",
       "docs/site/records.md": "964931dc3cd9d212",
@@ -219,12 +219,12 @@
   },
   "4": {
     "walked": "2026-12-10",
-    "stamp": "c77a12bbd8628777",
+    "stamp": "bfc28fba37f7241f",
     "files": {
       "agents/dry-run-walker.md": "411225581c520ca1",
       "docs/engine/steps.md": "87cdf6bfc59f56e2",
       "docs/site/app-pictures.md": "c55aa4aaf0e12b47",
-      "docs/site/core.md": "78168a00391ad2a7",
+      "docs/site/core.md": "b33c848df551b664",
       "docs/site/look.md": "0e968a72bd95c7ad",
       "docs/site/maintain.md": "e3eb596745bf7e66",
       "docs/site/page.md": "e5091cad6a21b007",

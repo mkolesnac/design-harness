@@ -121,7 +121,8 @@ two combined, a change named, all rejected for a new round.
   the visitor's world built in the page (an illustration or an abstract shape), which
   those readings do not place (3 → „Every picture of the app starts as a brief" → „The
   screen"), after them — a photograph or a painting of the visitor's world is asked at
-  „A new set of photographs" instead, as every photograph is —, then „no
+  „A new set of photographs" instead, as every photograph is, the question's text
+  naming it as asked next —, then „no
   picture, the words alone" where it is not the recommendation — each of these two only
   where 2b, item 6 does not rule it out for that picture; each option's
   description carries its readers' marks. Where that makes more than four options, the
@@ -725,8 +726,12 @@ from the layout component the page imports). A whole-site run's inventory:
    reader marks — or among all, where every one ends marked — the one the craft-bar
    readings rank highest, or, where they could not be trusted, the one it reads as most
    finished, saying so; „no picture, the words alone" and a candidate of the visitor's
-   world (3 → „Every picture of the app starts as a brief" → „The screen"), which take
-   no place in the craft-bar readings, are weighed by the other readers. The marks and the places are
+   world built in the page (3 → „Every picture of the app starts as a brief" → „The
+   screen"), which take no place in the craft-bar readings, are weighed by the other
+   readers. A photograph or a painting of the visitor's world is not among the
+   candidates recommended here: it is asked at „A new set of photographs" (5), after
+   this picture's stop, with the candidate picked here as its „Keep the current", and
+   one the owner picks there takes the picture's place. The marks and the places are
    printed beside the candidates.
 
    (7) Once the candidates of every picture of the app the picture agents redraw have
