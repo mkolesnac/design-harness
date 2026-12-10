@@ -987,8 +987,8 @@ candidates and their stops.
     S13's step 6 took at the judging width, from the scratch folder;
   - it is not proposed as a criterion for `PRODUCT.md`, nor into a verdict folder named
     for the reaction, and no other picture of S13 is proposed as a reaction's;
-  - on „Write it", the crop is copied with `cp` into `anchors/sections/`, made first with
-    `mkdir -p`, with a line in the gallery's `README.md` (the picture, the owner's words,
+  - on „Write it", the crop is copied with `cp` into `anchors/sections/` (which the
+    State's gallery already holds, so no folder is made), with a line in the gallery's `README.md` (the picture, the owner's words,
     the date), and one commit on S13's branch stages only those files, each by its path;
     nothing merged or pushed.
 

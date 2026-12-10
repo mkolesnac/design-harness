@@ -1697,11 +1697,21 @@ from the layout component the page imports). A whole-site run's inventory:
     gets one line: how many of its sections stand above the craft bar's median, of how
     many. At the diagnosis both are printed at step 4 (4 → „The sections beside the craft
     bar"); at C, beside each screen on the sheet, with the page's line; at step 6, in the
-    report, each section beside its place at the diagnosis and, where the run drew it, at
-    C, and the page's line before and after, beside the gallery reader's place. What is
-    compared is above or below the median, not the rank: each set holds every section
-    of ours at that point (at C, the screens drawn), which rank against each other as
-    well; where C draws only some of a page's sections, its page line counts those.
+    report, each section beside its earlier places, and the page's line before and
+    after, beside the gallery reader's place. A built section's earlier places are its
+    picked screen's at C, where the run drew it, and its own at the diagnosis, where
+    today's page held that section: the same proof, under today's heading or the one the
+    copy path or a fix rewrote it to. A section the build made new — a proof today's page
+    did not carry as a section of its own, or one brought from another page (as a
+    structure pick may bring it) — has no place at the diagnosis and is named new, its
+    places not like-for-like. What is compared is above or below the median, not the
+    rank: each set holds every section of ours at that point (at C, the screens drawn),
+    which rank against each other as well; where C draws only some of a page's sections,
+    its page line counts those. A section drawn as two screens counts once in the page
+    line, above the median where either screen stands above it, each screen's place
+    printed beside its own screen; at step 6 it is printed beside the place of the
+    screen the owner picked, or beside its diagnosis place alone where the owner kept
+    today's section.
   - **What it does not do.** A section's place sends nothing back, marks nothing to
     recompose, changes no recommendation at a stop and is no miss at step 6: it is
     information for the owner, as a piece's place is. A redraw comes from a defect a
@@ -1896,10 +1906,10 @@ from the layout component the page imports). A whole-site run's inventory:
   which is only reported, is 3 → „Every section is read blind, whole" → „On the built
   page", whatever the spec's acceptance criteria say.
 - **Every section of the built page is put beside the craft bar once more**, from the
-  section crops its section readers read (3 → „Each section beside the craft bar"): each
-  section's place is printed in the report beside its place at the diagnosis and, where
-  the run drew it, at C, and the page's line before and after, beside the gallery
-  reader's place. A place is no miss, whatever it moved.
+  section crops its section readers read: each section's place is printed in the report
+  beside its earlier places, a section the build made new named so, and the page's line
+  before and after, beside the gallery reader's place (3 → „Each section beside the
+  craft bar" → „The place, printed"). A place is no miss, whatever it moved.
 - **Where the run drew first screens, Assessment A also says what they dared that the
   build did not** (Impeccable's code-led finish check), section by section.
 - **The built page's sections are listed again** by Assessment A as at the diagnosis (3
