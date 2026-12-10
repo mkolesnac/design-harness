@@ -124,7 +124,9 @@ inventory.
   needs and the screens that already show or edit it, never the brief's words (0 → „The
   brief") — it returns the frame the screens of its kind share, which the new screen
   keeps; where its entries fit, in the navigation
-  and on the screens it is reached from, with the labels beside them; and the findings
+  and on the screens it is reached from, with the labels beside them; for each screen
+  that receives an entry, its labels as rendered, one list each, as `docs/ui/core.md` →
+  3 → „Assessment A's reading" returns them for step 4's `--labels` reading; and the findings
   on those screens that bear on the new one. It scores nothing, and none of its findings
   is built: each goes to the report with the command that would fix it.
 - **Assessment B, the before score and the copy reader do not run here**: there is no

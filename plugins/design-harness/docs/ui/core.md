@@ -84,7 +84,7 @@ The procedure's own rows of the agent table (`docs/engine/steps.md` → „Who d
 |---|---|---|---|
 | Copy reader | 3, 4 | beside Assessment A; again in step 4 on the run's new lines | per screen, what it tells the user and what they would do first, and every phrase it flags (3 → „The copy reader") |
 | Screen readers | 6 | the after captures are back | per state, what the screen is for, what the reader would do first, where its eye landed first, every element it could not place (6 → „A blind screen reader per state") |
-| Interface examples | 3 | beside Assessment A, where the surface's language has no interface examples | the file it filled and the products it quotes (3 → „A language without interface examples") |
+| Interface examples | 3 | beside Assessment A, where the surface's language has no interface examples; the directions lead starts only after it returns | the file it filled and the products it quotes (3 → „A language without interface examples") |
 
 The copy reader and the screen readers are blind readings with `design-harness
 blind-read` rather than agents: each reader sees only its pictures and the question the
@@ -213,7 +213,10 @@ open, and the siblings.
   thin account's data is a finding about what the source surface asks the account for
   and what it fills in from data the account already gave, never a reason to invent text
   on the page. Its return also names a one thing for each in-scope overlay and each step
-  of a sequence, which the screen readers are compared against (6); and each structural
+  of a sequence, which the screen readers are compared against (6); per in-scope screen,
+  overlay and tab, its labels as rendered — buttons, field labels, column headings, tabs,
+  menu entries, status tags, its title — one list each, which step 4's `--labels`
+  reading takes as the screen's other labels; and each structural
   proposal names the duplicate it removes and what it costs: the users' spatial memory,
   what they learned to find where it stood. The Intent methods the engine names — the
   cognitive walkthrough of a sequence, the journey and wayfinding of a task that
@@ -259,8 +262,14 @@ open, and the siblings.
   both with `--context` naming the product and the page and the writing rules step 4
   names. The file is one of the exceptions to „No code and no repo edits before step 5"
   (`docs/engine/steps.md` → „Constraints"): it is written in the run's tree and committed
-  with the run's work; under `--spec`, which enters no worktree for it, it is written to
-  the scratchpad and the spec's „Records the build writes" carries it whole. The report
+  with the run's work — the spec names it and the build's commit takes it (step 5), or,
+  where the run builds nothing, it is committed alone on the run's branch before the run
+  ends, and the run then offers no worktree removal where it would otherwise offer one,
+  since the branch holds work for the owner to merge. Under `--spec`, which enters no
+  worktree for it, it is written to the scratchpad, that copy is the one the run's
+  writers read, and the spec's „Records the build writes" carries it whole. Where the
+  agent runs, the directions lead is started only once it has returned, and the
+  orchestrator writes step 4's lines only after it, so every writer has the file. The report
   names the file and the products it quotes, in one line. Under `--verify` it is not
   filled, since that run writes no line. Where fewer than three products could be read,
   the file holds what was read and the report says so; where it stays empty, the lines
@@ -306,15 +315,17 @@ open, and the siblings.
     builder per direction — at once, since each writes only its own folder of the
     scratchpad — each given the brief, every card (so it knows what its direction must
     differ from), its own direction's slot, the interface examples' path (above, „A
-    language without interface examples"; the lead waits for the file where it is being
-    filled), and, verbatim as the lead's own prompt
+    language without interface examples", which says when the lead starts where the
+    file is being filled), and, verbatim as the lead's own prompt
     carries them, the rules of `docs/engine/steps.md` → „Who does what" (in a worktree,
     its two worktree rules too) and the whole-run bullets of the surface's „Design-run
     instructions" with the rules under the steps the builder works in
     (`docs/engine/steps.md` → 0 → „The surface's own rules"). A builder makes its mock pages and their
     captures, the brief of each picture its direction carries (below, „A picture"), a
     blind reading of its own screens with the screen readers' question (6 → „A blind
-    screen reader per state"), and its type table, and returns paths and results. It
+    screen reader per state"), and its type table, and returns paths and results, with
+    each mock page's labels as rendered, one list per page (4 → „New lines are read
+    before they are printed"). It
     makes no comp: a product UI is built code-led (`docs/engine/steps.md` → „How
     Impeccable is driven here" → „The surface's procedure names its build path"), so the
     mock pages are the direction. The lead then runs what compares the set — the
@@ -378,8 +389,11 @@ open, and the siblings.
   a sentence (alone, a label reads to the evaluator as a sentence missing its verb):
   `design-harness evaluate-copy --surface <s> --labels` with that same `--context`,
   `--rules-file` and `--rules-section`, whatever the surface's Voice, one section of the
-  copy file per screen, its new or changed labels as lines and the screen's other labels
-  as `~` lines, which the reader sees and does not judge. A FAIL — most runs read the
+  copy file per screen (an in-scope overlay is a screen of its own), its new or changed
+  labels as lines and the screen's other labels as `~` lines, which the reader sees and
+  does not judge — taken from Assessment A's lists (3 → „Assessment A's reading"), or,
+  in a rework, from the lists the recommended direction's builder returned with its
+  mock pages. A FAIL — most runs read the
   sentence or the label as carried over from another language, or as written by a
   language model, naming the words — is reworded, twice at most, or printed with the
   reason it stands; the patterns are the evaluator's, and whoever writes the lines is
