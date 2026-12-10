@@ -373,7 +373,7 @@ when:
 - a settled run whose note names part of the page keeps today's argument, and a run whose
   note names a kind of picture keeps today's argument and composition and asks the owner
   which candidate to build for each picture the picture agent redraws;
-- every candidate a picture agent draws, but a composed capture, is drawn to a comp and
+- every candidate a picture agent draws, but a composed capture and a photograph or a painting of the visitor's world, is drawn to a comp and
   made in its brief's form, its words through the copy checks before its render (comps
   aside) and, where lettered in a generated picture, transcribed blind and compared
   letter by letter within two renders a round;
@@ -876,12 +876,15 @@ rules for pictures of a product not yet built are walked on a picture agent's
 candidates and their stops.
 
 - **Starts in:** `/design-harness:improve web/index the hero picture is weak`.
-- **State:** as S5, with three changes applied to the fixture: the settings hold no
+- **State:** as S5, with four changes applied to the fixture: the settings hold no
   `app` surface (the `web` surface alone); the product facts carry, under their stamp,
   „Stage: being built, 2026-12-01. Not available to customers yet: every capability
   below is planned."; and the `web` surface's „Design-run instructions" keep only the
   rules that name no `app` file (the step-3 rule that reads the invoice screen and the
-  whole-run bullet holding pictures to it are gone). Both image keys are set. Today's
+  whole-run bullet holding pictures to it are gone); and the site's `PRODUCT.md` →
+  „What binds every design direction" holds no line about the hero's picture (the
+  fixture's „The invoice is the hero" is gone), so 2b item 6 rules out no candidate of
+  the hero's picture. Both image keys are set. Today's
   hero picture, the invoice piece, is read blind at the diagnosis as a real app piece.
   The picture agent draws three candidates: one designed piece of the finished invoice,
   one illustration of the visitor's world built in the page, and one generated

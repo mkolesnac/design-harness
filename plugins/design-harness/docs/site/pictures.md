@@ -51,7 +51,8 @@ picture matches the first.
   image styles with `cp` (`cp -R` for the folder), both paths written out (`docs/engine/steps.md` → „Who does
   what"). A run
   falls back to one when a direction proposes paintings and has no comp to make them
-  from (no image generation for comps); without the image tool's key it makes none
+  from (no image generation for comps), or when a picture agent makes the site's first
+  photograph (`docs/site/core.md` → 3 → „A generated picture on the page"); without the image tool's key it makes none
   (both: `docs/site/core.md` → „Build paths" → „Without image generation").
 - **A style recorded from finished pictures.** A direction's pictures are usually made
   from its comp with Impeccable's own generator (`design-harness impeccable
@@ -66,7 +67,13 @@ picture matches the first.
   for every detail of the subject being plausible; a person approves before anything is
   committed under the served folder; then `adopt` the approved picture and `train` the
   style, so later subjects match it. A set made without that drifts: every prompt gets a
-  different illustrator.
+  different illustrator. A picture agent's photograph in a section whose first screen
+  the run does not draw is made as `docs/site/core.md` → 3 → „A generated picture on the
+  page" says — at most two renders, the site's first photograph in a scratch style
+  included — and is not such a set: the picture the owner picks at „A new set of
+  photographs" is adopted into the style when the build writes it into the image styles
+  (`docs/site/core.md` → 5 → „The spec"), and the style is trained by the run that makes
+  its next subject.
 - **A style out of use** stays in the image styles with its reference images, so it
   can be read or taken up again; its pictures' records stay in the history of the
   sources record.

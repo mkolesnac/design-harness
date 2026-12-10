@@ -123,8 +123,9 @@ two combined, a change named, all rejected for a new round.
   screen"), after them — a photograph or a painting of the visitor's world is asked at
   „A new set of photographs" instead, as every photograph is, the question's text
   naming it as asked next —, then „no
-  picture, the words alone" where it is not the recommendation — each of these two only
-  where 2b, item 6 does not rule it out for that picture; each option's
+  picture, the words alone" where it is not the recommendation — „Keep today's picture"
+  and „no picture, the words alone" each only where 2b, item 6 does not rule it out for
+  that picture; each option's
   description carries its readers' marks. Where that makes more than four options, the
   lowest-ranked drawn candidates are named in the question's text, to be asked for
   under „Other", where the owner also names a change; „Keep today's picture" stays an
@@ -353,7 +354,8 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
 
 - **A stop:** a new set of photographs (5 → „A new set of photographs").
 - **The spec's target picture** is the picked first screens and the pictures picked at
-  the redrawn-pictures stop (5 → „The spec").
+  the redrawn-pictures stop, and a photograph or a painting picked at „A new set of
+  photographs" for a section whose first screen the run does not draw (5 → „The spec").
 - **Named deviations:** a build that replaces the look names none: the picked language
   is its design record (`docs/site/page.md` → 5 → „The implementer").
 - **Records a build rewrites** besides `DESIGN.md`: a component's header comment, and
@@ -662,7 +664,8 @@ from the layout component the page imports). A whole-site run's inventory:
    `design-harness evaluate-copy` on the words of every candidate but a composed
    capture, and makes the candidates — a generated or combined candidate's render
    waiting until its words come back from (2), so a reworded string costs no render.
-   **Every candidate the agent draws, but a composed capture, is drawn to a comp, and
+   **Every candidate the agent draws, but a composed capture and a photograph or a
+   painting of the visitor's world, is drawn to a comp, and
    made in its brief's form:** a generated image of the piece standing in its section at
    the judging viewport, made from its brief's look at a glance and its records with
    `design-harness impeccable generate-image --size 1536x864 --quality high --background
@@ -679,7 +682,9 @@ from the layout component the page imports). A whole-site run's inventory:
    paths" makes a plate, its renders counted per round as „Build paths" says and apart
    from the comps' twelve, its words read as it says; a combined one both, its render
    first and its HTML laid on it. A composed capture takes no comp, since it shows its
-   screen as captured. Without image generation the comps are skipped („Build paths" →
+   screen as captured. A photograph or a painting of the visitor's world (3 → „Every
+   picture of the app starts as a brief" → „The screen") takes none either: it is made
+   and judged as 3 → „A generated picture on the page" says. Without image generation the comps are skipped („Build paths" →
    „Without image generation").
 
    (2) The orchestrator resumes the argument agent on those words — their plain words
@@ -1637,7 +1642,11 @@ from the layout component the page imports). A whole-site run's inventory:
   In a section whose first screen the run does not draw (a fixes run), the picture agent
   makes it after the synthesis with `design-harness image generate`, in the style the
   site's photographs are recorded in (a style of `surfaces.<s>.records.imageStyles`, its approved
-  pictures as references; `docs/site/pictures.md` → „Styles"), at most two renders, and
+  pictures as references; `docs/site/pictures.md` → „Styles") — where the image styles
+  hold no style of the site's photographs, in a scratch style (`docs/site/pictures.md`
+  → „Styles") written from the brief's subject and the page's palette, kept in the
+  scratchpad until the owner picks a photograph it made, and written into the image
+  styles with the build (5 → „The spec") —, at most two renders, and
   puts each into a scratchpad mock of its section — the page's own markup and
   stylesheet, the copy path's lines in place — captured at the judging and the phone
   viewport with `design-harness mock-shots`. Each render is judged there by a blind
@@ -1695,8 +1704,12 @@ from the layout component the page imports). A whole-site run's inventory:
   `aria-label` says its lettered words. Every picture of the app carries its brief (3)
   into the spec, and the piece's provenance comment (`docs/site/pictures.md` →
   „Provenance") starts from it — for a generated picture, on the component that places
-  it, beside its sources record. Every other picture (a painting, an atmosphere) is the
-  one its first screen carries (3 → „A generated picture on the page"), prepared with
+  it, beside its sources record. Every other picture (a painting, an atmosphere, a photograph) is
+  the one its first screen carries, or, in a section whose first screen the run does not
+  draw, the render the owner picked at „A new set of photographs", named with the
+  scratchpad mock of its section it was judged in, which is its section's target (3 →
+  „A generated picture on the page"); where it takes the place of a picture of the app,
+  that piece's markup and its provenance comment go with it. Each is prepared with
   `design-harness prepare-web` into the site's served public folder under 120 KB,
   recorded in its sources record (`docs/site/pictures.md` → „Records beside, never in,
   the served folder"), and its style written into the image styles
