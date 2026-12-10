@@ -42,6 +42,12 @@ export const TOOLS = [
     summary: 'check a Markdown doc for people against the mechanical rules: quotes and dash asides, diagrams, image descriptions, links and jump links, dark versions, heading levels, picture size',
   },
   {
+    name: 'readme-pictures',
+    run: 'node',
+    path: 'tools/readme-pictures/readme-pictures.mjs',
+    summary: "make a README picture in GitHub's light and dark mode from one source in the README's colours (a drawn SVG, or a terminal session), and print its <picture>",
+  },
+  {
     name: 'mock-shots',
     run: 'node',
     path: 'tools/mock-shots/mock-shots.mjs',
