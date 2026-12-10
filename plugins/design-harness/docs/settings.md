@@ -564,6 +564,29 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
 - **When absent or empty:** not checked by `config show`; no style yet — a run starts
   one when a candidate round earns it.
 
+### The everyday section of a surface's `CLAUDE.md`
+
+Not a record: no design run reads it. It is for the project's ordinary sessions — a
+feature, a fix, a component — which read only the `CLAUDE.md` files Claude Code loads
+for the files they work on, and so never the surface's records unless a `CLAUDE.md`
+names them.
+
+- **Holds:** one section of `<root>/CLAUDE.md` (`<root>` the surface's
+  `surfaces.<s>.root`), between the lines `<!-- design-harness:everyday begin <s>: … -->`
+  and `<!-- design-harness:everyday end <s> -->`: the surface's `PRODUCT.md` and
+  `DESIGN.md` to read before changing what a user sees, and to build within; which
+  requests go through `/design-harness:improve` (on a site, a new page and new copy as
+  well) and which are built directly; a token changed in the token source and in
+  `DESIGN.md`'s frontmatter together; pages looked at with `playwright-cli`, never the
+  owner's browser; and `/design-harness:lessons` offered after the owner corrected a
+  design. The rest of the file is the project's own.
+- **Written by:** `/design-harness:init` (`skills/init/SKILL.md` → „C"), from
+  `skills/init/templates/everyday.template.md`: appended to a `CLAUDE.md` without it,
+  the file made where there is none, and the section rewritten between its lines where
+  it is there, each time init runs.
+- **Read by:** Claude Code, in every session of the project that works on the surface's
+  files. A design run passes over it: the section says so.
+
 ## The plugin's defaults
 
 Values every project gets, the same for all; `config show` prints them as `defaults`.

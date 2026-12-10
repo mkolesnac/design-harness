@@ -1,0 +1,25 @@
+<!-- design-harness:everyday begin {{surface}}: written by /design-harness:init, which rewrites what lies between these two lines -->
+## Design work on {{where}} outside a design run
+
+{{whereStart}} is the design-harness surface `{{surface}}`, {{kindNoun}}. Its records say how
+it must look and read: `{{design}}`, the look as built{{designAbsent}}, and `{{product}}`:
+who uses it, its voice, „What binds every design direction" and „Design-run
+instructions". Paths here are relative to the project root. A design run follows its own
+procedure and passes over this section; it is for every other piece of work here.
+
+- **Before changing anything a user sees**, read `{{design}}` and `{{product}}` and build
+  within them: a colour, a size or a spacing is {{tokens}}, never a new literal value;
+  a component is one the code already has.
+- **A request about how something should look, read or work** goes through
+  `/design-harness:improve {{surface}}/<{{scopeWord}}> <the request>`: a design problem
+  („this list is heavy"), a rework, a new {{unit}} designed from a brief. {{lane}}
+- **A change that adds or changes a token** edits {{tokenFile}} and the frontmatter of
+  `{{design}}` in the same change{{classRule}}. A change the rules of `{{design}}` do not
+  cover is named at the end of the reply, with the `/design-harness:improve` command that
+  would design it.
+- **Pages are looked at** with `playwright-cli` in a named session or a `design-harness`
+  capture tool, never the owner's own browser.
+- **When the owner corrected a design in this session** („make it quieter", „the empty
+  state should say X"), offer `/design-harness:lessons {{surface}}` before the session
+  ends, so the correction reaches the records.
+<!-- design-harness:everyday end {{surface}} -->

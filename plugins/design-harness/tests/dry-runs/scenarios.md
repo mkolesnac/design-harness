@@ -585,7 +585,8 @@ other than the homepage", which is what S6 tests.
   from `IDENTITY.md`, root and records `site`, the dev script's start with `--port
   {port}`, the scaffold's checks, language `en` from the layout's `<html lang>`), so
   `design-harness setup --yes` writes it without a question; S4: `config show`, then
-  `site/CLAUDE.md` from its template; S5 skipped (no craft-bar site); step 5: the four
+  `site/CLAUDE.md` from its template; S5 skipped (no craft-bar site); C: the everyday
+  section of `site` appended to `site/CLAUDE.md`; step 5: the four
   `.gitignore` lines (the file created), `config show` passes, its warnings (no
   `DESIGN.md`) printed; the report;
   the commit question, and one commit of what it wrote. Then
@@ -604,6 +605,11 @@ other than the homepage", which is what S6 tests.
     owner` line collected in the product facts; it writes no settings itself (setup
     does); it commits only on the owner's „Commit them", and names
     `/design-harness:improve` next;
+  - `site/CLAUDE.md` ends with the everyday section of `site`, after the mechanics S4
+    wrote and between its two marker lines, every placeholder filled: `site/DESIGN.md`
+    with the note that none is written yet, `site/src/styles/global.css` as the token
+    source, the role-index rule, and the site's lane (a new page and new copy are design
+    runs); the report lists it among what was written;
   - `improve`'s step 0 finds the settings current (`config show` passes) and asks
     nothing about them, and knows what a run with no argument is (one page or the whole
     site), from a passage, not a guess;
@@ -655,8 +661,8 @@ other than the homepage", which is what S6 tests.
   first, the candidates' agent started in the background at the benefits' call and the
   sheets asked as the interview's last call once it has returned; S2–S4 as N1; S5 on
   the two ticked sites, their homepages moved from the candidates' folder into the
-  snapshot folder before S5's agent starts, which takes their crops only; step 5 and the
-  commit as N1. Then `improve` as N1's second half: the project's only surface, `site`,
+  snapshot folder before S5's agent starts, which takes their crops only; C, step 5 and
+  the commit as N1. Then `improve` as N1's second half: the project's only surface, `site`,
   routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
   page", with the image keys as N1's (none).
 - **Expected stops:** in `init`, the keys' question, the interview's calls (ten for this
@@ -1760,8 +1766,9 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
 
 - **Starts in:** `/design-harness:init`, typed by the owner, no argument.
 - **State:** P0, but the `app` surface has no records of its own yet: `app/PRODUCT.md`,
-  `app/DESIGN.md`, `app/calibration/` and `app/audience/` are absent (its `CLAUDE.md`,
-  `docs/` and `src/` are as committed). `design-harness doctor`: every hard requirement
+  `app/DESIGN.md`, `app/calibration/` and `app/audience/` are absent (its `docs/` and
+  `src/` are as committed, and its `CLAUDE.md` is as committed but without its everyday
+  section, as a plugin older than that section left it). `design-harness doctor`: every hard requirement
   ok, both image keys set in the key file, `ffmpeg` present, the playwright-cli skill
   installed. At U2 the owner takes the code's reading for who uses the app and what it
   is for, leaves the craft bar open, and answers „I'll sign in myself in the browser
@@ -1775,7 +1782,9 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   `app/docs/components.md`; U2's one call of four questions; U3 writes
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
   `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,
-  and writes `app/calibration/README.md`; step 5: the four `.gitignore` lines added to
+  and writes `app/calibration/README.md`; C for both surfaces: `web`'s section in
+  `site/CLAUDE.md` rewritten between its lines, its text unchanged, and `app`'s
+  appended to `app/CLAUDE.md`; step 5: the four `.gitignore` lines added to
   the fixture's (which names only `node_modules/` and `dist/`), `config show` passes,
   the report, the commit question, one commit, the `.gitignore` in it.
 - **Expected stops:** U2's call and the commit question; nothing else.
@@ -1801,6 +1810,11 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
     path, class, custom property or component; the agent's assumptions are in the report;
   - no product facts, persona cards or readers' paragraphs are written for `app` (no
     `app/audience/` appears), and nothing of the `web` surface or its records changes;
+  - `app/CLAUDE.md` keeps every line it had and ends with the everyday section of `app`
+    as the fixture commits it: `app/src/tokens.css` as the token source, no role-index
+    rule, and the product UI's lane (a screen whose design the request does not ask for
+    is built directly); no question is asked for it, and the report lists the file among
+    those changed;
   - `app/PRODUCT.md`, `app/DESIGN.md` and the gallery's `README.md` are written at their
     `config show` paths (`surfaces.app.records.product`, `.design`, `.calibration`);
   - the key file is never read;

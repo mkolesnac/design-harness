@@ -40,6 +40,17 @@ flowchart LR
 Claude runs everything else behind the scenes: the screenshots, the measurements and
 the reviewers. Nothing needs configuring by hand.
 
+**Work outside a design run.** Most work on your site or app is not a design run: a new
+feature, a fix, a component. For that work you ask Claude as usual. Setup adds a short
+section to the `CLAUDE.md` file in your site's folder and in your app's folder. Claude
+Code reads that file whenever it works on files there. The section tells Claude to read
+your product's notes first and to stay within the look they describe. It also says which
+requests are design runs. A request about how something should look, read or work goes
+through `/design-harness:improve`, and on the site so do a new page and any new text.
+Claude builds everything else directly, and tells you when a change needs a design
+decision your notes don't settle. If you corrected a design along the way, Claude offers
+`/design-harness:lessons` before the session ends, so your corrections are kept.
+
 ## What happens in a design run
 
 Every run goes through the same seven stages, then a last step, Learn. The pink,
@@ -272,6 +283,7 @@ branch, so nothing changes until you merge. Your own rules change only when you 
 | File | What it holds | For |
 |---|---|---|
 | `design-harness.json` | Where your site and app live, how to start them, their language. Written by the plugin, never by hand: if something in it is wrong, tell Claude and it corrects it through the plugin's setup | both |
+| `CLAUDE.md` | Your own instructions file for Claude Code. Setup adds one section to it, between two marker lines, telling everyday sessions how to keep to your notes (see "Work outside a design run"). The rest of the file stays yours. Setup rewrites that section each time it runs, so edits inside it don't last | both |
 | `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, sites you admire, and your own rules for runs | both |
 | `DESIGN.md` | The look as built: colours, type, components. Rewritten by a run that changes the look, to match what ships | both |
 | `IDENTITY.md` | Whether the site's look is still being chosen or settled, and each page's status | site |

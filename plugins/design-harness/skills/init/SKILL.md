@@ -10,7 +10,9 @@ Make a project ready for its first design run, with as few questions as possible
 everything the machine, the repository and the code can answer is answered by them, and
 the owner is asked only what nobody else knows. It sets up the machine, the image keys,
 the settings file, and the records of every surface that has none — a marketing site's
-from the owner's interview, a product UI's drafted from its code. It writes what the
+from the owner's interview, a product UI's drafted from its code —, and gives every
+surface's `CLAUDE.md` the section that tells the project's ordinary sessions how to work
+on it (below, „C"). It writes what the
 owner, the code or the brief said, and what the owner picked from its proposals, marked
 as picked, and nothing else: **a question nobody answers becomes an `Open — needs the
 owner: <what>` line, never an invented answer.** It never rewrites a record that
@@ -88,7 +90,8 @@ them for now".
   and say the project needs one (`git init` and a first commit are the owner's).
 - **Already set up.** Where `design-harness config show` succeeds with no „no records
   for …" warning, the settings and every surface's records are in place: say so, one
-  line per surface, and go to step 5. A record this skill writes is never written over.
+  line per surface, then give each surface its everyday section (below, „C") and go to
+  step 5. A record this skill writes is never written over.
 - **Settings current, records missing.** Where it succeeds but warns „no records for
   <s>", the settings stand as they are: go to step 4 with the surfaces it names, each
   one's `kind`, `root`, `records` (its records folder, `records.folder`, and every
@@ -112,7 +115,8 @@ them for now".
   design-harness 1.x put it (`docs/product-facts.md`, `docs/design/audience/`,
   `docs/design/site-calibration/`) — are kept as they are and named in the report;
   setup records the path of one outside the layout (`docs/settings.md` →
-  „`surfaces.<s>.recordPaths`"). Only a missing record is written.
+  „`surfaces.<s>.recordPaths`"). Only a missing record is written. A `CLAUDE.md` kept
+  so takes the everyday section C writes, and nothing else of it changes.
 
 ## Step 4 — The records of every surface that has none
 
@@ -130,6 +134,9 @@ For each, by its kind:
   as they are), its language set to topic 2's with `--set` where the detection differs;
   then S4 and S5.
 - **B — a product UI** (kind `ui`): U1–U3 below.
+
+Then every surface of the settings, those that had their records already among them,
+takes C below: its everyday section.
 
 Surfaces are taken one at a time, sites first. Under `auto`, a site with no brief gets no
 records (there is nothing to write them from): the report names it.
@@ -651,6 +658,60 @@ one click; „Leave it open" last:
   of the app that states a fact of the product's domain rests on the source „Design-run
   instructions" name, else on the code (`docs/ui/core.md` → 4).
 
+## C — Every surface's everyday section
+
+A design run reads the surface's records because its procedure says so; an ordinary
+session of the project (a feature, a fix, a component) reads only the `CLAUDE.md` files
+Claude Code loads for the files it works on. So every surface's `<root>/CLAUDE.md`
+(`<root>` its `surfaces.<s>.root`) holds one section saying how such work keeps to the
+records, when a request is a design run's, and how a correction reaches the records
+(`docs/settings.md` → „The everyday section of a surface's `CLAUDE.md`"). Without
+`auto` and with it alike, nothing is asked.
+
+1. **Fill `skills/init/templates/everyday.template.md`**, every path relative to the
+   project root, from `config show --surface <s>`:
+   - `{{surface}}` — `<s>`; `{{where}}` — `` `<root>/` ``, or „this repository" where
+     `<root>` is the project root; `{{whereStart}}` — the same, „This repository" so;
+   - `{{kindNoun}}` — „a marketing site" (kind `site`) or „a product UI" (kind `ui`);
+     `{{unit}}` — „page" or „screen"; `{{scopeWord}}` — „page" or „route";
+   - `{{design}}` and `{{product}}` — `surfaces.<s>.records.design` and
+     `surfaces.<s>.records.product`; `{{designAbsent}}` — where the design record is
+     absent, „ (none yet: the first design run that builds a look writes it; until then,
+     the look the code has)", else nothing;
+   - **the token source** — the file that defines the surface's tokens: an app's from
+     U1's notes, a site's the stylesheet its mechanics name as the token layer (a new
+     site's `<folder>/src/styles/global.css`); for a surface that had its records, read
+     as U1 reads it, from its `CLAUDE.md` and „Design-run instructions", else the code.
+     Found: `{{tokens}}` „a token of `` `<the file>` ``" and `{{tokenFile}}` „`` `<the
+     file>` ``"; none: `{{tokens}}` „a value the code already defines as a token" and
+     `{{tokenFile}}` „the file that defines the code's tokens";
+   - `{{classRule}}` — on a `site` surface, „; a new class goes on its role's line in
+     the role index at the head of the stylesheet's component layer"; on a `ui`
+     surface, nothing;
+   - `{{lane}}` — on a `site` surface: „On this site a new page and any new copy are
+     design runs too: a page's message, its claims and its words follow the procedure.
+     Built here: the site's mechanics, fixes, and copy the owner dictated word for
+     word."; on a `ui` surface: „Everything else is built here: a feature, a component,
+     a screen whose design the request does not ask for, laid out like the app's nearest
+     screen of its kind. Where such a build needs a design decision the records do not
+     settle, say so at the end of the reply, with the `/design-harness:improve` command
+     that would settle it."
+
+   Grep the result for `{{`: none may remain.
+2. **Write it into `<root>/CLAUDE.md`**, between its two marker lines
+   (`<!-- design-harness:everyday begin <s>: …` and `<!-- design-harness:everyday end
+   <s> -->`):
+   - **no file** — the file is made, holding the section alone;
+   - **a file without the begin line** — the section is appended at its end, after one
+     blank line, and nothing else of the file changes;
+   - **a file with both lines** — what lies between them, the two lines included, is
+     replaced by the section, so a surface set up by an older plugin takes today's text;
+   - **a file with one of the two lines only** — it is left as it is, and the report
+     names it under „Open — needs the owner" with the line that is missing.
+
+   Two surfaces with one root each take their own section in the same file, the site's
+   first.
+
 ## Step 5 — Check and report
 
 Where step 4 → S5's agent is still running, wait for it and finish S5.
@@ -677,7 +738,8 @@ Then the report, in this order:
 - **Written:** every file and folder this run created, as a tree from the project root
   (`node_modules`, `dist`, every other path git ignores, and the craft-bar store left
   out), and every existing file it changed, with what changed (the root `.gitignore`:
-  the lines this step added); then one line per surface of the settings: its name, kind,
+  the lines this step added; a surface's `CLAUDE.md`: its everyday section appended or
+  rewritten, C); then one line per surface of the settings: its name, kind,
   folder and how it is served.
 - **Kept:** every existing file it kept unchanged.
 - **The machine:** what step 1 fixed, and the `degraded` lines left, each with what a

@@ -373,6 +373,9 @@ mechanics, for the site's own sessions:
   its scratch pages; the code's rules (above) as they apply to its framework, the
   framework preset's notes copied in; and that every visual change is screenshot before
   it is committed.
+- **The everyday section** of the site's `CLAUDE.md`, for the project's sessions outside
+  a design run: the records they keep to, and that a new page and new copy are design
+  runs (`docs/settings.md` → „The everyday section of a surface's `CLAUDE.md`").
 - **The product facts** (`product-facts.md`, a „Stage" line under its stamp), the persona cards
   (`audience/personas.md`), the blind readers' paragraphs (`audience/reader.md`), the
   calibration gallery (`calibration/`: its `README.md` and verdict folders with
