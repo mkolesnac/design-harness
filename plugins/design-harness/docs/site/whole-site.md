@@ -86,7 +86,12 @@ Joins step 2 of every whole-site run, on both routes.
   Assessment A (`docs/site/core.md` → 2b, item 6) are its walk's screens at the judging
   viewport, each the part in one of its states, never a `mock-shots` capture at rest;
   a picture of the app on it shown only in a walked state is captured as that item
-  says. What the walker could not get through is named not walked, with its reason, as
+  says. Those screens are states of one part, not sections, so they are not put beside
+  the craft bar's sections (`docs/site/core.md` → 3 → „Each section beside the craft
+  bar"), at the diagnosis or at step 6: its page's set holds its other sections and its
+  page's line counts those, and a page whose only section is the walked part gets no
+  set and no page line. The print and the report name the walked part as not placed,
+  and a page with nothing else to place is named so in that same line. What the walker could not get through is named not walked, with its reason, as
   `docs/site/core.md` → 2 says. Each walked surface also gets the shared steps'
   page-level Intent methods: its states are checked against fortify's state catalog (the
   shared step 2), and Assessment A runs evaluate's cognitive walkthrough (the shared step

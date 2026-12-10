@@ -1699,12 +1699,14 @@ from the layout component the page imports). A whole-site run's inventory:
     bar"); at C, beside each screen on the sheet, with the page's line; at step 6, in the
     report, each section beside its earlier places, and the page's line before and
     after, beside the gallery reader's place. A built section's earlier places are its
-    picked screen's at C, where the run drew it, and its own at the diagnosis, where
-    today's page held that section: the same proof, under today's heading or the one the
-    copy path or a fix rewrote it to. A section the build made new — a proof today's page
-    did not carry as a section of its own, or one brought from another page (as a
-    structure pick may bring it) — has no place at the diagnosis and is named new, its
-    places not like-for-like. What is compared is above or below the median, not the
+    picked screen's at C, where the run drew it, and its own at the diagnosis only where
+    it carries exactly the proofs one section of today's page carried, under today's
+    heading or the one the copy path or a fix rewrote it to. Every other built section —
+    new, joined from several of today's, split from one, narrowed, or brought from
+    another page — has no place at the diagnosis and is named so, in those words, its
+    places not like-for-like; a section of today's page that no built section carries
+    exactly is named beside its diagnosis place. The page's line, a count, compares the
+    page whole before and after. What is compared is above or below the median, not the
     rank: each set holds every section of ours at that point (at C, the screens drawn),
     which rank against each other as well; where C draws only some of a page's sections,
     its page line counts those. A section drawn as two screens counts once in the page
