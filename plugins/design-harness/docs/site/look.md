@@ -53,8 +53,10 @@ ends as `docs/site/core.md` → „Where a site run stops" → „The redrawn pi
 run with nothing left to build ends. A run whose owner keeps today's language and
 today's argument at the language sheet (3 → „B. The language") draws no section: it
 builds the lines the copy path changed on today's argument into today's layout
-(`docs/site/core.md` → 3 → „The copy-fit pass") and the pictures picked at the redrawn
-pictures, as fixes, and where neither is left to build it ends the same way. After a
+(`docs/site/core.md` → 3 → „The copy-fit pass"), the pictures picked at the redrawn
+pictures and a photograph or a painting picked at „A new set of photographs" (asked
+before the run decides what is left to build, `docs/site/core.md` → „The redrawn
+pictures"), as fixes, and where none is left to build it ends the same way. After a
 structure pick that changed what the homepage carries, either keep keeps today's
 structure too: `docs/site/run.md` → „Two modes" → „The owner's structure
 pick".

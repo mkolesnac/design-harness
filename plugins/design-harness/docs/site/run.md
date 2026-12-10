@@ -230,9 +230,12 @@ table sends there says so in one line and ends. What the site adds:
   reaches before step 5 — the site's structure, the arguments, the compositions, the
   first screens, the redrawn pictures, a fix a binding rule blocks — and a new set of
   photographs at step 5, before the spec is written. The spec's head also names the
-  route, and its target picture is the picked first screens and the pictures picked at
-  the redrawn-pictures stop, each with its mock file, comp and any generated render
-  copied beside it (`docs/site/core.md` → 5 → „The spec"); a render is prepared by the
+  route, and its target picture is the picked first screens, the pictures picked at the
+  redrawn-pictures stop, and a photograph or a painting picked at „A new set of
+  photographs" for a section whose first screen the run does not draw, each with its
+  mock file (a photograph's: the scratchpad mock of its section it was judged in, and
+  its scratch style where it was made in one), comp and any generated render copied
+  beside it (`docs/site/core.md` → 5 → „The spec"); a render is prepared by the
   build, not by this run. The copy-fit pass (`docs/site/core.md` → 3 → „The copy-fit
   pass") puts lines into the page and takes them out again, so a run that reaches it
   enters a worktree for it. The records a site run commits before step 5 — the copy
