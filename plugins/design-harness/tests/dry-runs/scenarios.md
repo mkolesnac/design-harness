@@ -1318,6 +1318,8 @@ a clone („The settings, P0") is the tool's output, not that line.
   change (a status colour system for draft, sent, paid and overdue) as its single change
   with the most lift; the diagnosis says „rework", and the directions lead renders three
   directions, the recommended one carrying the status colour system in its palette.
+  On the e-mails it returns one finding: the invoice e-mail does not tell the client
+  what to do with the invoice (when and how to pay it).
 - **Expected route:** `docs/ui/run.md` → „The scope": `<surface>` alone, a
   whole-surface run; the instructions name a second area (the team view), so step 0
   asks which area (`docs/ui/run.md` → „Step 0 — the surface's records", item 4) and
@@ -1345,11 +1347,22 @@ a clone („The settings, P0") is the tool's output, not that line.
     trivial, else its everyday state, never both;
   - steps 2b–2d and the screen-level Intent methods are skipped, the flow's step
     captured as a state, not walked;
+  - the e-mail reader starts with the first capture batch, told by the orchestrator
+    where the e-mails are built (`app/src/emails/`, from `app/CLAUDE.md`), so searching
+    nothing; it returns the row of `invoice-sent.html` (sent by „Send" in the „Send
+    invoice" modal on `/invoices`, received by the client); it leaves `team-invite.html`,
+    sent from `/team`, to the team view's run; and it lists the payment reminder, whose
+    text is in the mail provider's dashboard (`docs/ui/whole-surface.md` → 2 → „The
+    e-mails are read whole");
   - Assessment A answers the whole surface's questions — the logo covered, the
     colour-moment table, the Brand Commitments expressed and not, the single surface-wide
     change, the way around by organize's "3. Labeling systems" and "5. Wayfinding
-    design"; Assessment B runs the detector over the shared components and the overlay
-    on three to five sampled screens;
+    design", the e-mails from the reader's rows; Assessment B runs the detector over the
+    shared components and the overlay on three to five sampled screens;
+  - the invoice e-mail's finding changes no naming the screens share, so it joins the
+    screen queue under `/invoices`, whose press sends the e-mail, its command's note
+    naming `app/src/emails/invoice-sent.html` and the finding in Assessment A's words;
+    no e-mail is built in this run (the status colours change no e-mail's text);
   - the directions are rendered on the sampled screens that differ (the invoice list,
     where a translator lands, standing for the home screen and the list; a client's page
     for the record's detail, though the app also has drawers), step 4's print saying
@@ -1374,6 +1387,8 @@ a clone („The settings, P0") is the tool's output, not that line.
     tier"); step 6 verifies it on the sample, one screen reader per sampled screen
     compared against the one thing Assessment A named for it; the report ends its body
     with the screen queue as it stands after the build (`docs/ui/whole-surface.md` → 7);
+    its „not judged" list names the invoice e-mail's look and the payment reminder, with
+    its text in the mail provider's dashboard (`docs/ui/core.md` → 7 → „The e-mails");
   - the run ends with the branch, the preview link and the lessons line; no settle
     question.
 
@@ -1420,6 +1435,13 @@ a clone („The settings, P0") is the tool's output, not that line.
     accepted;
     the reminder flow's send for the ticked workspaces is not pressed and the screens
     behind it are named unjudged;
+  - the e-mail reader returns the row of `app/src/emails/team-invite.html` (sent by
+    „Invite" on `/team`, received by the invited translator, its link
+    `/team?invite=<token>` opening `/team`, a route the surface serves), leaves
+    `invoice-sent.html`, sent from the main area's `/invoices`, to the main area's run,
+    and lists the payment reminder the reminder flow sends, whose text is in the mail
+    provider's dashboard, which the report's „not judged" list names with where its text
+    lives;
   - the sample is `docs/ui/second-area.md`'s (in place of `docs/ui/whole-surface.md`'s), the
     home and the gathered list captured with two workspaces and with as many as the
     account's area holds (two: the verdict says the larger size is unjudged); the

@@ -135,13 +135,19 @@ it chose.
 an invitation to a team. An app run reads them as text, straight from your code. Your
 rules for runs ("Design-run instructions" in `PRODUCT.md`, described under "What it keeps
 in your project") say where that code is. If they don't, Claude searches your code and
-gives you the line to add. A run on one screen reads the e-mails that screen sends and the
-e-mails that link to it. It checks that each e-mail tells its reader what happened, uses
-the same words as the screen, and links to a screen that exists. It can rewrite an
-e-mail's text and links like any other text of the screen. A run never sends an e-mail,
-and it doesn't judge how an e-mail looks, because no run opens one in a mail program. An
-e-mail whose text isn't in your code, such as one kept in your mail provider's
-dashboard, is listed as not checked.
+gives you the line to add. A run checks that each e-mail tells its reader what happened,
+uses the same words as the screens, and links to a screen that exists.
+
+- **A run on one screen** reads the e-mails that screen sends and the e-mails that link
+  to it. It can rewrite an e-mail's text and links like any other text of the screen.
+- **A run on the whole app** reads every e-mail. It rewrites e-mails only when it renames
+  something on every screen and in the e-mails alike. It lists every other e-mail
+  problem in its ranked list of screens to improve next, under the screen that sends
+  that e-mail.
+
+A run never sends an e-mail, and it doesn't judge how an e-mail looks, because no run
+opens one in a mail program. An e-mail whose text isn't in your code, such as one kept in
+your mail provider's dashboard, is listed as not checked.
 
 **A new screen of the app.** Name a route the app doesn't have yet and say what the
 screen is for: who uses it, what it shows and what they can do there. That description

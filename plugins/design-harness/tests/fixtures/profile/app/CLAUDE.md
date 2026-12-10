@@ -11,9 +11,10 @@ in `docs/components.md`.
   <tree> <port>` prints it where the server answers); checked by `npm --prefix app
   test`.
 - **E-mails** the app sends are built in `src/emails/`, one file per e-mail, its header
-  comment naming what sends it and who receives it. The overdue reminder a client gets
-  for an invoice past its due date is not in this repository: its text is kept in the
-  mail provider's dashboard.
+  comment naming what sends it and who receives it. The payment reminder a client gets
+  for an invoice past its due date (sent by a nightly schedule, and by the team view's
+  reminder flow) is not in this repository: its text is kept in the mail provider's
+  dashboard.
 
 <!-- design-harness:everyday begin app: written by /design-harness:init, which rewrites what lies between these two lines -->
 ## Design work on `app/` outside a design run

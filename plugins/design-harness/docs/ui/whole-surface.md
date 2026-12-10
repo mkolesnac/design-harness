@@ -52,6 +52,15 @@ the incumbent design.
   screen's other tabs and states — is not judged in this run, not from its source
   either (`docs/engine/steps.md` → 2: never judge from source): step 7 names it not
   judged, for a run of its screen.
+- **The e-mails are read whole.** With no inventory agent to read them, the e-mail
+  reader — a background agent started with the first capture batch — reads every e-mail
+  of the surface where „The surface's e-mails" (`docs/ui/core.md`) says they are built,
+  and returns one row each. On a surface whose records name a second area, a run on one
+  area reads the e-mails a press on its screens sends, and those a schedule sends whose
+  links open its screens; an e-mail sent from another area's screens, or linking only
+  into it, is left to that area's run. An e-mail whose text the repository does not hold
+  is listed on every area's run, since nothing shows which area it serves, and named not
+  judged (`docs/ui/core.md` → 7).
 
 ## 3 — Diagnose
 
@@ -73,6 +82,13 @@ the incumbent design.
     one way, and does every sampled screen say where the user is. A finding here joins
     the surface-wide tier when it changes a rule every screen follows (the navigation's
     grouping, how a screen names itself), the screen queue otherwise;
+  - the e-mails, from the e-mail reader's rows: does each name the product's things as
+    the sampled screens name them; does each link open a route the surface serves, and,
+    where that route's screen is in the sample, does it carry what the e-mail asks for
+    (a screen outside the sample is named not judged at step 7, for a run of its screen);
+    is each written for its reader (`docs/ui/core.md` → 3 → „The e-mails' rows"). A
+    finding that changes how a thing is named on the screens and in the e-mails alike
+    joins the surface-wide tier; every other e-mail finding joins the screen queue;
   - and it names a one thing for each sampled screen, which step 6's screen readers —
     one per sampled screen, in the state it was captured in — are compared against
     (`docs/ui/core.md` → 6).
@@ -107,8 +123,14 @@ the incumbent design.
   (`docs/ui/core.md` → 4). Then a **screen queue**: the screens that still need their
   own run once the surface-wide change lands, ranked, each with one line on why —
   handed to the user as `/design-harness:improve <surface>/<route>` commands, never
-  fixed inside this run. „Good as it is" remains available, with the count table
-  stated. On the main area of a surface whose records name a second area, a
+  fixed inside this run. An e-mail finding is queued under the screen whose press sends
+  the e-mail, else under the screen its first link onto the surface opens, else under
+  the surface's home route, its command's note naming the e-mail by its file and the
+  finding in Assessment A's words; that screen's run reads the e-mail as one that its
+  screen sends or that opens it (`docs/ui/core.md` → 2b). A surface-wide change to how
+  a thing is named is built in the e-mails' text too, their new lines printed, built
+  and read again as `docs/ui/core.md` → 4, 5 and 6 say. „Good as it is" remains
+  available, with the count table stated. On the main area of a surface whose records name a second area, a
   surface-wide proposal that also changes a second area (a token both read, a rule both
   follow) is named as such, with its blast radius on that area, whose screens this run
   does not capture; `docs/ui/second-area.md` → 4 says the same of a second area's run.
@@ -126,7 +148,8 @@ the incumbent design.
   B, its plan phased tokens first — a screen's route file removed with `git rm` or
   moved with `git mv`, each path written out, the brief naming the file and the
   command, which the plan gives to the phase that does it (`docs/engine/steps.md` →
-  „Who does what"). „Fixes only"
+  „Who does what") — and every e-mail link to a route it removes, renames or moves
+  rewritten in the same build (`docs/ui/core.md` → 5). „Fixes only"
   builds the surface-wide tier in today's frame.
 
 ## 7 — Report

@@ -115,6 +115,7 @@ The procedure's own rows of the agent table (`docs/engine/steps.md` → „Who d
 |---|---|---|---|
 | Copy reader | 3, 4 | beside Assessment A; again in step 4 on the run's new lines | per screen, what it tells the user and what they would do first, and every phrase it flags (3 → „The copy reader") |
 | Screen readers | 6 | the after captures are back | per state, what the screen is for, what the reader would do first, where its eye landed first, every element it could not place (6 → „A blind screen reader per state") |
+| E-mail reader | 2 | a whole-surface run only: with the first capture batch (`docs/ui/whole-surface.md` → 2) | one row per e-mail of the surface or the area („The surface's e-mails") |
 | Interface examples | 3 | beside Assessment A, where the surface's language has no interface examples; the directions lead starts only after it returns | the file it filled and the products it quotes (3 → „A language without interface examples") |
 
 The copy reader and the screen readers are blind readings with `design-harness
