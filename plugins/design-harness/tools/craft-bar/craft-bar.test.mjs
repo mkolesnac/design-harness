@@ -35,7 +35,7 @@ describe('the craft-bar sites come from PRODUCT.md, the limits from the defaults
     expect(config.defaults.craftBar).toEqual({ section: 'The craft bar', maxAgeDays: 30, minCrops: 6, minCropSites: 3 });
   });
 
-  test('„The craft bar" is read one URL per bullet, each with its reason; anything else is skipped', () => {
+  test('„The craft bar" is read one URL per bullet, with or without a reason; anything else is skipped', () => {
     const product = [
       '# Product',
       '',
@@ -51,6 +51,7 @@ describe('the craft-bar sites come from PRODUCT.md, the limits from the defaults
       '* <https://linear.app/method> — the type does the work.',
       '- [Mercury](https://mercury.com) — money shown plainly.',
       '- ramp.com — the numbers lead.',
+      '- https://plain.example/ (picked by the owner, 2026-12-10)',
       '- https://stripe.com — listed twice, kept once.',
       '- no site on this line — skipped',
       '  - https://nested.example/a/b/, — a nested bullet counts too',
@@ -63,7 +64,7 @@ describe('the craft-bar sites come from PRODUCT.md, the limits from the defaults
       '',
       '- https://after-the-section.example/',
     ].join('\n');
-    expect(craftBarSites(product)).toEqual(['stripe.com', 'linear.app/method', 'mercury.com', 'ramp.com', 'nested.example/a/b']);
+    expect(craftBarSites(product)).toEqual(['stripe.com', 'linear.app/method', 'mercury.com', 'ramp.com', 'plain.example', 'nested.example/a/b']);
     expect(craftBarSites('# Product\n\n## The craft bar\n\nNone recorded yet.\n')).toEqual([]);
     expect(craftBarSites('# Product\n\n## Users\n')).toEqual([]);
     expect(craftBarSites(null)).toEqual([]);

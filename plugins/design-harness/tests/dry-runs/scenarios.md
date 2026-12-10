@@ -232,7 +232,8 @@ Each run's **State** line names what differs from this.
     surface, walked by `design-harness site-walks`.
 - **The owner** answers every stop with the option the procedure marks „(Recommended)",
   unless the run says otherwise; a stop that marks none is a finding (`init`'s
-  interview, whose one marked option is topic 7's scaffold, and its U2 call, whose
+  interview, whose marked options are the craft bar's „Find some for me" and the
+  scaffold, and its U2 call, whose
   one marked option is the sign-in's, are answered as N1's and N5's States say; the
   settings' questions mark none by design, `docs/settings.md` → „Writing the
   settings", and so does a product UI's area question, `docs/ui/run.md` → „Step 0 — the
@@ -587,8 +588,10 @@ other than the homepage", which is what S6 tests.
   item 3), routed to `docs/site/run.md` (item 4); the scope a run with no argument takes
   (`docs/site/run.md` → „The scope": the homepage, the run saying so), routing row
   „exploring | not read | none … on one page", the files as S1.
-- **Expected stops:** in `init`, the keys' question, the interview's calls (nine for
-  this State: the offer and trust take two each, every other topic one), and the commit
+- **Expected stops:** in `init`, the keys' question, the interview's calls (eight for
+  this State: the offer and trust take two each, the craft bar's first question is
+  asked in the benefits' call and, left open, brings no sheet call, every other topic
+  one), and the commit
   question — no settings question, setup being unsure of nothing; in `improve`, the arguments →
   the language sheet → the first screens → the learnings → the settle question.
 - **Passes when:**

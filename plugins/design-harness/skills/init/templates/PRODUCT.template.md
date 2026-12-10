@@ -94,8 +94,8 @@ The persona cards (`{{paths.personasFile}}`) are a lens, not evidence.
 
 - **Three words the visitor must come away believing:** {{brand.threeWords}}
 - **What the owner has fixed about the look:** {{brand.lookFixed}}
-- **The craft bar:** the sites in „The craft bar", below, each with why the owner holds
-  it up.
+- **The craft bar:** the sites in „The craft bar", below, the owner picked for their
+  finish.
 
 ### Perception checks
 
@@ -199,7 +199,8 @@ The rules bind truth, never style.
 
 ## The craft bar
 
-The sites whose craft this one is held to, one per bullet, each with the owner's reason.
+The sites whose craft this one is held to, one per bullet, each with who picked it and
+when, and the owner's reason where the owner gave one.
 The one list of them: `design-harness craft-bar` captures these and no others.
 
 {{craftBar}}

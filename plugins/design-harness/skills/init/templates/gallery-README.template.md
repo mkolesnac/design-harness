@@ -18,7 +18,7 @@ filed; the run's own drafts never are.
 ## references/
 
 The craft bar's product pictures and designed graphics, cut out whole from each site's
-homepage by `/design-harness:init` on {{date}}, each with the owner's reason for
-holding the site up (`PRODUCT.md` → „The craft bar").
+homepage by `/design-harness:init` on {{date}}, each with its site, and the owner's
+reason where `PRODUCT.md` → „The craft bar" quotes one.
 
 {{references}}

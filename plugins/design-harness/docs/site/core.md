@@ -1115,7 +1115,7 @@ from the layout component the page imports). A whole-site run's inventory:
   run that renders directions or first screens or builds, since step 6 measures the
   built page beside them; the section lists are taken at 2b, item 7, in every run on a
   page): the reference sites of `PRODUCT.md` → „The craft bar" (the one list of them,
-  each with the owner's reason; `config show` prints them as `surfaces.<s>.craftBar`), read from the run's craft-bar snapshot (below, „The
+  each with the owner's reason where one is given; `config show` prints them as `surfaces.<s>.craftBar`), read from the run's craft-bar snapshot (below, „The
   craft-bar store") or captured top to bottom with `design-harness mock-shots --surface
   <s> --base <site> --pages / --viewports <the judging viewport> --slices` into its snapshot
   folder's `home/` (a site whose capture does not settle is captured in a named

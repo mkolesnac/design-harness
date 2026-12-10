@@ -10,7 +10,7 @@
  *   design-harness craft-bar path
  *
  * The sites are the surface's `PRODUCT.md` → „The craft bar" (the one list of them, one
- * URL per bullet with the owner's reason; `config show` prints them as
+ * URL per bullet; `config show` prints them as
  * `surfaces.<s>.craftBar`; `--surface`, else the first `site` surface). The default age
  * is `defaults.craftBar.maxAgeDays`, and the crop floor `defaults.craftBar.minCrops`
  * crops from `defaults.craftBar.minCropSites` sites.
@@ -319,7 +319,7 @@ async function main() {
   const sites = [...new Set(found.surface.craftBar)];
   if (sites.length === 0) {
     console.error(
-      `craft-bar: ${found.surface.records.product} lists no site under „${limits.section}" (one URL per bullet, each with the owner's reason): surfaces.${found.name}.craftBar is empty`,
+      `craft-bar: ${found.surface.records.product} lists no site under „${limits.section}" (one URL per bullet): surfaces.${found.name}.craftBar is empty`,
     );
     return 1;
   }

@@ -183,15 +183,31 @@ gap with a plausible guess, a typical value or an example.
    product's name; what it does, in one paragraph; its plans and price; what it never
    does. The second, straight after: what a convinced visitor does next (start a trial,
    book a demo, buy) — the outcome a design is ranked by.
-4. **The benefits.** One call, two questions. The benefits, the owner's own words: three
-   to five, most important first, each what the customer gets, in a sentence. Then
-   whether that order is the homepage's ranking: „Yes, the homepage leads in this order",
-   then „Leave it open". The order is the homepage's ranking only where the owner says
-   so.
-5. **The craft bar.** One call, one question, the owner's own words: three to five
-   well-made sites the owner holds up, each with the owner's one-line reason. Each
-   site's address (`https://example.com/`, with a page's own path where the owner holds
-   up one page); a site's reason is quoted as the owner gave it.
+4. **The benefits.** One call, two questions, and topic 5's first question with them.
+   The benefits, the owner's own words: three to five, most important first, each what
+   the customer gets, in a sentence. Then whether that order is the homepage's ranking:
+   „Yes, the homepage leads in this order", then „Leave it open". The order is the
+   homepage's ranking only where the owner says so.
+5. **The craft bar.** Sites whose finish the owner wants theirs to match. No reason is
+   asked: most owners cannot put why a site looks well made into words, and a run reads
+   each site's captures for that itself. Two parts:
+   - **Its first question**, asked in topic 4's call: „Do you know sites you'd like yours
+     to be as well made as?" — „Find some for me (Recommended)", „Type their addresses
+     under Other", then „Leave it open". Addresses typed are taken as given
+     (`https://example.com/`, with a page's own path where the owner names one page). On
+     „Find some for me", start the candidates' agent („The craft-bar candidates",
+     below) in the background, and go on with topic 6.
+   - **The sheets**, the interview's last call, once the agent has returned: its two
+     option sheets linked to the owner (markdown links to their absolute paths), then one
+     call, two multi-select questions, „Which of these sites look well made to you? Tick
+     any." — one per sheet, its three sites' addresses as options, then „None of these".
+     The ticked sites, and any address typed under „Other", are the craft bar. A site not
+     ticked is filed nowhere. Where the agent found fewer than three sites for a sheet,
+     that question lists those it found; where it found none, there is no sheet call,
+     and the report says the craft bar is empty.
+
+   With `auto`, nothing is proposed and no agent starts: the craft bar is the sites the
+   brief names, else open.
 6. **Trust.** Which of the five trust slots (`docs/site/records.md` → „`PRODUCT.md`" →
    „Trust is content": the company stated, proof from peers, a public record of
    expertise, accountability in writing, a human path) are real today, and, for each
@@ -214,6 +230,43 @@ gap with a plausible guess, a typical value or an example.
 
 Collect the answers as notes before writing anything; every open question is a line
 `Open — needs the owner: <what is missing, in a few words>`.
+
+### The craft-bar candidates
+
+One `general-purpose` agent, started at topic 5 on „Find some for me", finds and
+captures the sites the owner picks from, so the screenshots stay out of this session.
+Give it, written out in its prompt: the product's name and its paragraph (topic 3, else
+the brief's closest statement), its visitor (topic 2), the site's language and market
+(topic 1); the folder `<scratchpad>/craft-bar-candidates` (this session's scratchpad,
+absolute); the viewport `defaults.viewports.site.judging` (`docs/settings.md` → „The
+plugin's defaults"); the absolute path of the dispatcher, `<plugin root>/bin/design-harness`
+(`design-harness help`'s last line), to use only if `design-harness` is not found; and
+these steps:
+
+1. Search the web for about ten candidate sites, each a public homepage that needs no
+   sign-in: half in the product's own field or its visitors' world (a product its
+   visitors already use, a rival, a neighbour), half product sites of any field known
+   for being well made. A site is its host, with no `www.` (`example.com`).
+2. Capture each homepage as `/design-harness:init` → S5, step 3 says, into
+   `<folder>/<site>/home` at the viewport above (`--viewports <viewport>`, with no
+   `--surface`: there may be no settings yet), with its `home/done.md`. A site that
+   cannot be captured is dropped.
+3. Open each site's first two slices (Read), and keep the six that look most finished:
+   a confident first screen, type with a clear scale, pictures finished rather than
+   stock or template, nothing broken, covered or half-loaded. Mix the fields: three
+   from the product's own field or its visitors' world where three pass, the rest from
+   any field.
+4. Make two option sheets, three sites each:
+   `design-harness option-sheet --out <folder>/sheet-<n>.png --title "Which of these
+   look well made to you?" --option "<site>" "<its s01 slice>::First screen" "<its s02
+   slice>::Scrolled" …`, one `--option` per site, the slices by absolute path.
+5. Report: the two sheets' absolute paths, each with its three sites in order; the sites
+   dropped, each with a line on why. Nothing else goes into the folder.
+
+The sites the owner ticks are moved, folder and all, from `<folder>` into
+`<scratchpad>/craft-bar` before S5 starts, where the surface's judging viewport
+(`surfaces.<s>.viewports.judging`) is the one they were taken at: S5's snapshot then
+finds their homepages taken. The rest are left in the scratchpad and filed nowhere.
 
 ### S2 — The records
 
@@ -259,10 +312,11 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   (`{{picturesOwnerFixed}}`) are open unless the owner said them. Two sections of
   the plugin's close the file:
   - **„The craft bar"** — `{{craftBar}}`: topic 5's sites, one bullet each, `- <the
-    site's address> — <the owner's reason> (owner, <today>)`, the address written in
-    full (`https://example.com/`) so `design-harness config show` reads it
-    (`surfaces.<s>.craftBar`); „None recorded yet — the owner has named no site." where
-    the topic is open.
+    site's address> (picked by the owner, <today>)`, the address written in full
+    (`https://example.com/`) so `design-harness config show` reads it
+    (`surfaces.<s>.craftBar`); a site the brief names, `(from the brief, <today>)`; „None
+    recorded yet — the owner has named no site." where the topic is open or no site was
+    ticked.
   - **„Design-run instructions"** — as the template has it: one bullet naming
     `<folder>/CLAUDE.md` as the file of the site's mechanics every run reads at step 0
     (the implementer in full), and no
@@ -423,8 +477,8 @@ use only if `design-harness` is not found; and these steps:
 
 A site that cannot be captured (it refuses the browser, times out) is reported and
 skipped; the others go on. When the agent returns, fill `{{references}}` in the
-gallery's `README.md`: one line per file, `` `references/<file>` — `<site>`: „<the
-owner's reason>" `` (the reason as „The craft bar" in `PRODUCT.md` quotes it), and a
+gallery's `README.md`: one line per file, `` `references/<file>` — `<site>` ``, with the
+owner's reason after a colon where „The craft bar" in `PRODUCT.md` quotes one, and a
 line per site that gave no crop, saying why, then grep the `README.md` for `{{` as in
 S2. Delete the `.gitkeep` of `references/` once it holds a picture.
 

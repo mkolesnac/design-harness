@@ -196,7 +196,8 @@ neither. Its sections:
   on what (older laptops in bright rooms, phones), the body text's generous floor, small
   text at 4.5 : 1, and every surface working at the phone width.
 - **The craft bar** — the sites this one's craft is held to, one URL per bullet, each
-  with the owner's reason (`- https://example.com/ — why`): the one list of them
+  with who picked it and when, and the owner's reason where the owner gave one
+  (`- https://example.com/ (picked by the owner, <date>)`): the one list of them
   (`design-harness config show` prints it as `surfaces.<s>.craftBar`), read by
   `design-harness craft-bar`, the run's look at the craft bar (`docs/site/core.md` → 3)
   and the section lists (`docs/site/core.md` → 2b, item 7). Empty, the run looks at no

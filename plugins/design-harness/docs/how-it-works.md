@@ -229,9 +229,11 @@ flowchart LR
   computer, `~/.config/design-harness/keys.env`; Claude never reads it and never asks
   for a key in the chat. Without keys, runs draw pictures in code instead.
 - **For a site**, setup interviews you on seven topics: language and market; who visits
-  and why they say no; the offer and its price; 3–5 benefits in order; 3–5 sites you
-  admire, each with your reason; which proofs of trust are real; and, if there is no
-  site yet, whether to create one.
+  and why they say no; the offer and its price; 3–5 benefits in order; sites whose
+  finish you want yours to match; which proofs of trust are real; and, if there is no
+  site yet, whether to create one. You don't need to know any sites already: Claude can
+  find six, show you their homepages side by side, and you tick the ones that look well
+  made to you. You are never asked why you like a site.
 - **For an app**, setup drafts the notes from your code and asks you to confirm or
   correct them.
 - **Before your first run**, commit what setup wrote (it offers to, on the branch you

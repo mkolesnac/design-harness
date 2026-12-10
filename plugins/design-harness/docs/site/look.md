@@ -154,8 +154,8 @@ feature section, shares a layout and a lead and differs in face and colour are o
 direction, and the second is rewritten before anything is rendered. No kind of lead is
 asked for or ruled out: the product, a photograph, an illustration, a gradient under the
 type and type alone all work, and a direction may be modelled on one craft-bar site's
-design language (`PRODUCT.md` → „The craft bar", with the owner's reason for each:
-what it leads with, how strong its colour is, its type and its depth — its language,
+design language (`PRODUCT.md` → „The craft bar", with the owner's reason where one is
+given; read from its captures: what it leads with, how strong its colour is, its type and its depth — its language,
 not its sections), saying so on its card. Each is as committed as those sites
 are — one visual world carried through its two screens, more than an accent on a
 neutral template — and what makes it a language is that its parts are visually

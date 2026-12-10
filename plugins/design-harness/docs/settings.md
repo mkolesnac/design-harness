@@ -374,7 +374,8 @@ what each holds in full is `docs/site/records.md`.
   Commitments (Perception checks, Trust is content, Voice, Pictures), Evidence on Hand,
   Product Principles, Accessibility & Inclusion — and two sections of the plugin's:
   - **„The craft bar"** — the sites this one's craft is held to, one URL per bullet,
-    each with the owner's reason (`- https://example.com/ — why`). The one list of them:
+    each with who picked it and when, and the owner's reason where the owner gave one
+    (`- https://example.com/ (picked by the owner, <date>)`). The one list of them:
     `config show` prints its sites as `surfaces.<s>.craftBar`, a host with its path
     where it has one. Read by `design-harness craft-bar` (what it snapshots and saves),
     the run's look at the craft bar (`docs/site/core.md` → 3) and the section lists

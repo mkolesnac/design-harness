@@ -94,7 +94,8 @@ image-styles/           <style>.json and <style>/refs/
 Two sections of `PRODUCT.md` are yours to extend:
 
 - **"The craft bar"**: the sites the surface's craft is held to, one URL per bullet,
-  each with your reason (`- https://example.com/ — why`).
+  with your reason where you have one (`- https://example.com/ — why`). Setup can
+  propose sites for you to pick from, and records each pick without a reason.
 - **"Design-run instructions"**: the project's own rules that every run of the surface
   follows. A bullet binds the whole run; a rule under a heading naming a step
   (`### 3 — Diagnose`) binds that step. It names the project's other files a run must
