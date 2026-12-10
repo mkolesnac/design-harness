@@ -133,7 +133,10 @@ two combined, a change named, all rejected for a new round.
   in all, its redrawn pictures included: a third „Other" answer is drawn and built as
   the owner words it, and nothing further is asked about it. Where the run also stops
   at first screens, that stop is asked first and this one after it. A kept picture
-  builds nothing; where nothing is then left to build, the run builds and verifies
+  builds nothing; where a photograph or a painting of the visitor's world is still to
+  be asked at „A new set of photographs" (2b item 6 → (6)), that stop is asked before
+  the run decides what is left to build, and a picture picked there is built as a fix;
+  where nothing is then left to build, the run builds and verifies
   nothing and ends as a run on „Verdict only" does: its report prints the before score
   alone with each kept picture, its readers' marks and the queue, it proposes its
   learnings where the shared step 8 says, and then offers to remove the worktree, once

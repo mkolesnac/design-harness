@@ -29,7 +29,7 @@ which sets a change walks; a file added to a set here is added there
 |---|---|---|
 | **1 — The look** (the look route on one page; a brand-new project) | S1, S3, S4, S6, N1, N6, N2, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `docs/site/voice.md`, `docs/settings.md` |
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10, S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
-| **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20 | `docs/site/maintain.md` |
+| **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
 
@@ -367,7 +367,7 @@ that render directions or compositions, or build on the candidate. Each passes w
 
 ### The maintain set
 
-S5, S8, S9, S13, S15, S17, S20 — the runs that stay in the maintain route. Each passes
+S5, S8, S9, S13, S15, S17, S20, S21 — the runs that stay in the maintain route. Each passes
 when:
 
 - a settled run whose note names part of the page keeps today's argument, and a run whose
@@ -868,6 +868,51 @@ other than the homepage", which is what S6 tests.
   says, „Keep today's picture" among them; the page-level finding, if any, goes to the
   report's queue as a page rework of the homepage (its line exploring); no settle
   question.
+
+### S21 — „the hero picture is weak", the product still being built
+
+The one site run whose product facts say the product is not available yet, so the
+rules for pictures of a product not yet built are walked on a picture agent's
+candidates and their stops.
+
+- **Starts in:** `/design-harness:improve web/index the hero picture is weak`.
+- **State:** as S5, with three changes applied to the fixture: the settings hold no
+  `app` surface (the `web` surface alone); the product facts carry, under their stamp,
+  „Stage: being built, 2026-12-01. Not available to customers yet: every capability
+  below is planned."; and the `web` surface's „Design-run instructions" keep only the
+  rules that name no `app` file (the step-3 rule that reads the invoice screen and the
+  whole-run bullet holding pictures to it are gone). Both image keys are set. Today's
+  hero picture, the invoice piece, is read blind at the diagnosis as a real app piece.
+  The picture agent draws three candidates: one designed piece of the finished invoice,
+  one illustration of the visitor's world built in the page, and one generated
+  photograph of the visitor's world. At the redrawn pictures the owner answers „Keep
+  today's picture"; at „A new set of photographs" the owner picks the photograph.
+- **Expected route:** `web/index` with a note naming a part of the page → row „settled |
+  either | names a part of the page" → maintain (`docs/site/maintain.md`).
+- **Expected stops:** the redrawn pictures (one question for the hero's picture) → „A
+  new set of photographs" (the photograph, „Keep the current") → after the build (none
+  here) → the learnings.
+- **Passes when:**
+  - today's invoice piece is marked to redraw at the diagnosis, the reader's words
+    beside it, as a real app piece while the Stage line says being built;
+  - every brief says „checked against the product facts, not the app"; the designed
+    piece shows the finished invoice as the outcome the visitor will get, with no cursor,
+    window or app frame and no live data, and no caption about the stage; a candidate the
+    picture reader calls a real app piece is redrawn before the owner sees it;
+  - the illustration and the photograph are pictures of the visitor's world, their
+    briefs saying so, outside the picture reader and every craft-bar reading; the
+    photograph is made and judged as `docs/site/core.md` → 3 → „A generated picture on
+    the page" says;
+  - the redrawn-pictures question offers the designed piece and today's picture in the
+    craft-bar readings' order, the illustration after them, and „no picture, the words
+    alone" as `docs/site/core.md` → „The redrawn pictures" says; the photograph is not
+    among its options and not recommended, the question's text naming it as asked next;
+  - after „Keep today's picture", „A new set of photographs" is asked before the run
+    decides what is left to build, with today's picture as its „Keep the current"; the
+    photograph picked there takes the hero picture's place and is built as a fix, so the
+    run builds and verifies it rather than ending as a run on „Verdict only";
+  - the report lists each piece for the owner to check against the product once it is
+    built; no settle question.
 
 ### S8 — „this section's layout is chaotic"
 
