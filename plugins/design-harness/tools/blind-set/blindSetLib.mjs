@@ -11,6 +11,9 @@ import { DEFAULTS } from '../../lib/defaults.mjs';
 import { pathTokens, SIDE_WORDS } from '../../lib/sideWords.mjs';
 
 export const DEFAULT_ANCHOR_COUNT = 4;
+/** The calibration gallery's folder of rejected pieces, and its subfolder of rejected sections. */
+export const ANCHORS_FOLDER = 'anchors';
+export const SECTION_ANCHORS_FOLDER = 'anchors/sections';
 export const DEFAULT_READINGS = ['r1', 'r2'];
 /**
  * Below this many craft-bar pictures the readings place nothing in the set: the
@@ -26,7 +29,8 @@ export function isImageFile(name) {
 
 /**
  * `--ours a,b` and `--craft c,d` (each repeatable), `--anchors-dir`, `--anchors N`,
- * `--out <folder>`, `--key <file>`, `--readings r1,r2`.
+ * `--out <folder>`, `--key <file>`, `--readings r1,r2`, and `--sections` (a set of
+ * sections: its anchors are the gallery's rejected sections, read with `section-rank`).
  * @param {string[]} argv
  */
 export function parseBlindSetArgs(argv) {
@@ -37,9 +41,14 @@ export function parseBlindSetArgs(argv) {
   let out = null;
   let key = null;
   let readings = DEFAULT_READINGS;
+  let sections = false;
   const list = (v) => v.split(',').map((s) => s.trim()).filter(Boolean);
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
+    if (arg === '--sections') {
+      sections = true;
+      continue;
+    }
     if (!['--ours', '--craft', '--anchors-dir', '--anchors', '--out', '--key', '--readings'].includes(arg)) {
       return { error: `unknown argument ${arg}` };
     }
@@ -56,6 +65,7 @@ export function parseBlindSetArgs(argv) {
       if (!Number.isInteger(anchorCount) || anchorCount < 0) return { error: '--anchors must be a whole number ≥ 0' };
     }
   }
+  if (sections && anchorsDir) return { error: '--sections and --anchors-dir both name where the anchors are: give one' };
   if (ours.length === 0) return { error: '--ours <picture>[,<picture>…] is required' };
   if (craft.length === 0) return { error: '--craft <picture>[,<picture>…] is required' };
   if (!out) return { error: '--out <folder> is required: the readings\' folders are made inside it' };
@@ -71,7 +81,25 @@ export function parseBlindSetArgs(argv) {
   if (new Set(all).size !== all.length) return { error: 'a picture is given twice' };
   const notImage = all.filter((p) => !isImageFile(p));
   if (notImage.length > 0) return { error: `not a .png, .jpg or .webp picture: ${notImage.join(', ')}` };
-  return { ours, craft, anchorsDir, anchorCount, out, key, readings };
+  return { ours, craft, anchorsDir, anchorCount, out, key, readings, sections };
+}
+
+/**
+ * The folder the anchors are drawn from: `--anchors-dir` where given, else the
+ * calibration gallery's `anchors/` — its `anchors/sections/` for a set of sections —
+ * or null outside a project.
+ * @param {{ anchorsDir: string | null, sections: boolean }} opts
+ * @param {string | null} calibration the surface's calibration gallery
+ */
+export function anchorsDirFor(opts, calibration) {
+  if (opts.anchorsDir) return opts.anchorsDir;
+  if (!calibration) return null;
+  return `${calibration.replace(/\/$/, '')}/${opts.sections ? SECTION_ANCHORS_FOLDER : ANCHORS_FOLDER}`;
+}
+
+/** The shipped `blind-read` question a set is read with: `rank` for pictures, `section-rank` for sections. */
+export function questionFor(opts) {
+  return opts.sections ? 'section-rank' : 'rank';
 }
 
 /**

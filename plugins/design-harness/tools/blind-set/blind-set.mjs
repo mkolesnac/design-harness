@@ -9,11 +9,14 @@
  * Usage:
  *   design-harness blind-set --ours a.png,b.png --craft c.png,d.png,… \
  *     --out <scratchpad>/blind/set-1 --key <scratchpad>/blind-keys/set-1.json \
- *     [--anchors 4] [--anchors-dir <folder>] [--readings r1,r2] [--surface NAME]
+ *     [--sections] [--anchors 4] [--anchors-dir <folder>] [--readings r1,r2] [--surface NAME]
  *
  * The anchors are drawn from the surface's calibration gallery, its `anchors/` folder
  * (`surfaces.<s>.records.calibration`; `--surface`, else the first `site` surface), unless
  * `--anchors-dir` names another folder; outside a project there are none unless it does.
+ * `--sections` makes a set of sections — ours and the craft bar's section crops — whose
+ * anchors are the gallery's rejected sections, `anchors/sections/`, and whose readings
+ * take `--question section-rank` (a set of pictures takes `--question rank`).
  * A reading the anchors say cannot be trusted is taken once more in a new order: run it
  * again with reading names of its own (`--readings r3`) and a key file of its own.
  *
@@ -36,7 +39,15 @@ import { dirname, join } from 'node:path';
 
 import { resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { loadSharp } from '../../lib/deps.mjs';
-import { isImageFile, MIN_CRAFT_PICTURES, outPathLeak, parseBlindSetArgs, planBlindSet } from './blindSetLib.mjs';
+import {
+  anchorsDirFor,
+  isImageFile,
+  MIN_CRAFT_PICTURES,
+  outPathLeak,
+  parseBlindSetArgs,
+  planBlindSet,
+  questionFor,
+} from './blindSetLib.mjs';
 
 async function main() {
   const fail = (message) => {
@@ -51,7 +62,7 @@ async function main() {
   if (missing.length > 0) return fail(`no such picture: ${missing.join(', ')}`);
 
   const found = await resolveSurface({ surface });
-  const anchorsDir = opts.anchorsDir ?? (found ? join(found.surface.records.calibration, 'anchors') : null);
+  const anchorsDir = anchorsDirFor(opts, found ? found.surface.records.calibration : null);
   const minCraft = MIN_CRAFT_PICTURES;
   const anchorsPool =
     anchorsDir && existsSync(anchorsDir)
@@ -99,7 +110,7 @@ async function main() {
     console.log(`${reading}: ${folder} (${pictures.length} pictures: ${counts})`);
   }
   console.log(`key: ${opts.key}`);
-  console.log('read each with: design-harness blind-read --question rank --concurrency 2 \\');
+  console.log(`read each with: design-harness blind-read --question ${questionFor(opts)} --concurrency 2 \\`);
   console.log(
     key.readings.map(({ reading, folder, pictures }) => `  "${reading}=${pictures.map((p) => join(folder, p.name)).join(',')}"`).join(' \\\n'),
   );

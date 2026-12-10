@@ -15,6 +15,9 @@
  *                      crops/done.md once every one its slices show is cut (none too);
  *                      crops/recut.md once a run has cut them again for the floor;
  *                      a moving graphic's filmstrip under crops/frames/
+ *     section-crops/   the homepage's sections, each cut whole from its heading to its
+ *                      last element (from home/'s full-page capture); section-crops/done.md
+ *                      once every section sections.md lists is cut
  *     type.md          its type and density table, at the judging width and the owner's
  *     pages/<kind>/    its nearest page of a kind (product, pricing, about): the slices
  *                      and sections.md, or none.md where the site has no such page
@@ -30,6 +33,7 @@ export const DEFAULT_MAX_AGE_DAYS = 30;
 /**
  * Below this many product crops, or from fewer sites, the craft-bar readings place
  * nothing: the plugin's `defaults.craftBar.minCrops` and `defaults.craftBar.minCropSites`.
+ * The same floor holds for the section crops, over their own count.
  */
 export const MIN_CRAFT_CROPS = 6;
 export const MIN_CRAFT_CROP_SITES = 3;
@@ -38,7 +42,7 @@ export const MIN_CRAFT_CROP_SITES = 3;
 export const MANIFEST = 'craft-bar.json';
 
 const CAPTURE_RE = /^(\d{4}-\d{2}-\d{2})(?:\.(\d+))?$/;
-const PART_RE = /^(home|sections|crops|type|page:[a-z][a-z0-9-]*)$/;
+const PART_RE = /^(home|sections|crops|section-crops|type|page:[a-z][a-z0-9-]*)$/;
 const IMAGE_RE = /\.(png|webp|jpe?g)$/i;
 
 /** Whole days from one `YYYY-MM-DD` to another, both read as calendar days. */
@@ -96,7 +100,8 @@ export function freshness(day, today, maxAge) {
 
 /**
  * Which parts a capture folder holds, from every file in it (folder-relative, `/`):
- * `{ home: n, homeDone, sections, crops: n, cropsDone, type, pages: { kind: 'taken' | 'none' } }`.
+ * `{ home: n, homeDone, sections, crops: n, cropsDone, sectionCrops: n, sectionCropsDone, type,
+ * pages: { kind: 'taken' | 'none' } }`.
  */
 export function partsOf(files) {
   const pages = {};
@@ -113,6 +118,8 @@ export function partsOf(files) {
     sections: files.includes('sections.md'),
     crops: files.filter((f) => /^crops\/[^/]+$/.test(f) && IMAGE_RE.test(f)).length,
     cropsDone: files.includes('crops/done.md'),
+    sectionCrops: files.filter((f) => /^section-crops\/[^/]+$/.test(f) && IMAGE_RE.test(f)).length,
+    sectionCropsDone: files.includes('section-crops/done.md'),
     type: files.includes('type.md'),
     pages,
   };
@@ -123,6 +130,7 @@ export function hasPart(parts, part) {
   if (part === 'home') return parts.homeDone;
   if (part === 'sections') return parts.sections;
   if (part === 'crops') return parts.cropsDone;
+  if (part === 'section-crops') return parts.sectionCropsDone;
   if (part === 'type') return parts.type;
   if (part.startsWith('page:')) return Boolean(parts.pages[part.slice(5)]);
   return false;
@@ -132,6 +140,7 @@ export function hasPart(parts, part) {
 export function partOfFile(f) {
   if (f.startsWith('home/')) return 'home';
   if (f.startsWith('crops/')) return 'crops';
+  if (f.startsWith('section-crops/')) return 'section-crops';
   if (f === 'sections.md') return 'sections';
   if (f === 'type.md') return 'type';
   const m = f.match(/^pages\/([^/]+)\//);
@@ -159,6 +168,9 @@ export function describeParts(parts) {
   bits.push(parts.home || parts.homeDone ? `home ${parts.home}${parts.homeDone ? '' : ' (not done)'}` : 'no home');
   if (parts.sections) bits.push('sections');
   if (parts.crops || parts.cropsDone) bits.push(`crops ${parts.crops}${parts.cropsDone ? '' : ' (not done)'}`);
+  if (parts.sectionCrops || parts.sectionCropsDone) {
+    bits.push(`section-crops ${parts.sectionCrops}${parts.sectionCropsDone ? '' : ' (not done)'}`);
+  }
   if (parts.type) bits.push('type');
   for (const [kind, state] of Object.entries(parts.pages).sort()) {
     bits.push(state === 'none' ? `page:${kind} (none)` : `page:${kind}`);
@@ -174,14 +186,16 @@ export function missingParts(parts, need) {
 /**
  * The craft bar's product crops against the readings' floor (`minCrops` from
  * `minSites` sites), over every site whose crops are done: `{ crops, sites, met }`.
+ * `sections: true` counts the section crops instead, against the same floor.
  */
-export function cropFloor(partsBySite, { minCrops = MIN_CRAFT_CROPS, minSites = MIN_CRAFT_CROP_SITES } = {}) {
+export function cropFloor(partsBySite, { minCrops = MIN_CRAFT_CROPS, minSites = MIN_CRAFT_CROP_SITES, sections = false } = {}) {
+  const [count, done] = sections ? ['sectionCrops', 'sectionCropsDone'] : ['crops', 'cropsDone'];
   let crops = 0;
   let sites = 0;
   for (const parts of partsBySite) {
-    if (!parts?.cropsDone) continue;
-    crops += parts.crops;
-    if (parts.crops > 0) sites += 1;
+    if (!parts?.[done]) continue;
+    crops += parts[count];
+    if (parts[count] > 0) sites += 1;
   }
   return { crops, sites, met: crops >= minCrops && sites >= minSites };
 }
@@ -232,7 +246,7 @@ export function parseCraftBarArgs(argv, { maxAge = DEFAULT_MAX_AGE_DAYS } = {}) 
       if (!v) return { error: '--need takes a comma-separated list of parts' };
       opts.need = v.split(',').map((s) => s.trim()).filter(Boolean);
       const bad = opts.need.find((p) => !PART_RE.test(p));
-      if (bad) return { error: `unknown part „${bad}" (home, sections, crops, type, page:<kind>)` };
+      if (bad) return { error: `unknown part „${bad}" (home, sections, crops, section-crops, type, page:<kind>)` };
     } else if (a === '--max-age') {
       const n = Number(rest[++i]);
       if (!Number.isInteger(n) || n < 1) return { error: '--max-age takes a whole number of days, 1 or more' };

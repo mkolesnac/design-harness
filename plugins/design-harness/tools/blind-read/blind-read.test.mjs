@@ -79,6 +79,7 @@ describe('the shipped questions', () => {
   test('a name, a name with .md or a path into the folder is shipped; anything else is the caller\'s', () => {
     expect(resolveQuestion('section', { questionsDir: QUESTIONS_DIR })).toEqual({ path: join(QUESTIONS_DIR, 'section.md'), kind: 'section', shipped: true });
     expect(resolveQuestion('rank.md', { questionsDir: QUESTIONS_DIR }).kind).toBe('rank');
+    expect(resolveQuestion('section-rank', { questionsDir: QUESTIONS_DIR })).toEqual({ path: join(QUESTIONS_DIR, 'section-rank.md'), kind: 'section-rank', shipped: true });
     expect(resolveQuestion(join(QUESTIONS_DIR, 'piece.md'), { questionsDir: QUESTIONS_DIR }).shipped).toBe(true);
     expect(resolveQuestion('mine.md', { questionsDir: QUESTIONS_DIR, cwd: '/s' })).toEqual({ path: '/s/mine.md', kind: null, shipped: false });
     expect(resolveQuestion('./section.md', { questionsDir: QUESTIONS_DIR, cwd: '/s' }).shipped).toBe(false);

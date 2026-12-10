@@ -4,9 +4,9 @@
  * own `claude -p` call whose whole system prompt is the reader's question, with the Read
  * tool alone — no CLAUDE.md, no settings, no memory, no other file — so a reader has seen
  * nothing of the brief, the spec or the run. This is how a design run reads a picture of
- * the app or a section alone, ranks a whole set of pictures beside the craft bar's (the
- * set as one label, made by `blind-set`), and places a page or a section against the
- * calibration gallery (the gallery's pictures in place and a folder named candidates as
+ * the app or a section alone, ranks a whole set of pictures or of sections beside the
+ * craft bar's (the set as one label, made by `blind-set`), and places a page or a
+ * section against the calibration gallery (the gallery's pictures in place and a folder named candidates as
  * one label, `--out-dir` in the scratchpad). The reader is given each picture's full
  * path, so the caller keeps folder and file names neutral — no site, no side, no verdict
  * in them, but for the gallery's own folders, whose names are the verdicts a gallery
@@ -20,8 +20,8 @@
  *   design-harness blind-read --question my-question.md [--reader piece] …
  *   design-harness blind-read --question understand --print-question
  *
- * `--question` names a shipped question (rank, gallery, transcribe, headline, piece,
- * section, understand — the files in `tools/questions/`) or a question file of the
+ * `--question` names a shipped question (rank, section-rank, gallery, transcribe,
+ * headline, piece, section, understand — the files in `tools/questions/`) or a question file of the
  * caller's. headline, piece, section and understand are written persona-free: the reader
  * paragraph for that kind — the `## <kind>` section of the surface's `audience/reader.md`
  * (`surfaces.<s>.records.reader`; `--surface`, else the first `site` surface) — goes in

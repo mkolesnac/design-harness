@@ -126,11 +126,20 @@ describe('partsOf', () => {
       sections: true,
       crops: 1,
       cropsDone: true,
+      sectionCrops: 0,
+      sectionCropsDone: false,
       type: true,
       pages: { pricing: 'taken', about: 'none' },
     });
     expect(describeParts(parts)).toBe('home 2 · sections · crops 1 · type · page:about (none) · page:pricing');
     expect(describeParts(partsOf(['crops/a.png', 'home/a.png']))).toBe('home 1 (not done) · crops 1 (not done)');
+  });
+
+  test('counts the section crops apart from the product crops, done once section-crops/done.md is there', () => {
+    const parts = partsOf(['sections.md', 'section-crops/s01.png', 'section-crops/s02.png', 'section-crops/done.md', 'crops/a.png']);
+    expect(parts).toMatchObject({ crops: 1, cropsDone: false, sectionCrops: 2, sectionCropsDone: true });
+    expect(describeParts(parts)).toBe('no home · sections · crops 1 (not done) · section-crops 2');
+    expect(describeParts(partsOf(['section-crops/s01.png']))).toBe('no home · section-crops 1 (not done)');
   });
 });
 
@@ -166,6 +175,14 @@ describe('what a run takes', () => {
     expect(cropFloor([site(4), site(4, false), site(1), null])).toEqual({ crops: 5, sites: 2, met: false });
     expect(cropFloor([site(3), site(3)], { minCrops: 6, minSites: 2 })).toEqual({ crops: 6, sites: 2, met: true });
   });
+
+  test('section crops are taken once done, and meet the same floor over their own count', () => {
+    expect(missingParts(partsOf(['section-crops/a.png']), ['section-crops'])).toEqual(['section-crops']);
+    expect(missingParts(partsOf(['section-crops/done.md']), ['section-crops'])).toEqual([]);
+    const site = (n) => partsOf([...Array.from({ length: n }, (_, i) => `section-crops/s${i}.png`), 'section-crops/done.md', 'crops/done.md']);
+    expect(cropFloor([site(2), site(2), site(2)], { sections: true })).toEqual({ crops: 6, sites: 3, met: true });
+    expect(cropFloor([site(2), site(2), site(2)])).toEqual({ crops: 0, sites: 0, met: false });
+  });
 });
 
 describe('filesToSnapshot', () => {
@@ -180,6 +197,13 @@ describe('filesToSnapshot', () => {
     expect(
       filesToSnapshot({ sourceFiles: ['crops/a.png', 'crops/done.md'], snapshotFiles: [], copied: [] }),
     ).toEqual(['crops/a.png', 'crops/done.md']);
+    expect(
+      filesToSnapshot({
+        sourceFiles: ['crops/a.png', 'crops/done.md', 'section-crops/s01.png', 'section-crops/done.md'],
+        snapshotFiles: ['crops/a.png', 'crops/done.md'],
+        copied: ['crops/a.png', 'crops/done.md'],
+      }),
+    ).toEqual(['section-crops/s01.png', 'section-crops/done.md']);
   });
 });
 
@@ -241,6 +265,7 @@ describe('parseCraftBarArgs', () => {
     ]);
     expect(parseCraftBarArgs(['status', '--refresh', 'stripe.com']).error).toMatch(/unknown option/);
     expect(parseCraftBarArgs(['status'], { maxAge: 14 }).maxAge).toBe(14);
+    expect(parseCraftBarArgs(['status', '--need', 'home,section-crops']).need).toEqual(['home', 'section-crops']);
   });
 
   test('refuses an unknown command, part or option, a bad age and a missing folder', () => {

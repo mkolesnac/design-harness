@@ -4,7 +4,7 @@
  * shared by every run and every worktree, so a run captures only what is missing or old.
  *
  * Usage:
- *   design-harness craft-bar snapshot <scratchpad>/craft-bar --need home,sections[,crops,type,page:<kind>] [--max-age 30] [--refresh <site,…>] [--surface NAME]
+ *   design-harness craft-bar snapshot <scratchpad>/craft-bar --need home,sections[,crops,section-crops,type,page:<kind>] [--max-age 30] [--refresh <site,…>] [--surface NAME]
  *   design-harness craft-bar save <scratchpad>/craft-bar [--surface NAME]
  *   design-harness craft-bar status [--need …] [--max-age 30] [--surface NAME]
  *   design-harness craft-bar path
@@ -27,7 +27,9 @@
  * counted over sites whose `crops/done.md` says every product picture their slices show
  * is cut; while it is not met and no site has crops left to take, each site whose crops
  * came from the store is listed to cut again, once per capture (`crops/recut.md`, carried
- * into the store by `save`). `--refresh` takes the sites named afresh whatever the store
+ * into the store by `save`). With `section-crops` it prints the homepage's section crops
+ * against the same floor, counted over sites whose `section-crops/done.md` says every
+ * section their `sections.md` lists is cut. `--refresh` takes the sites named afresh whatever the store
  * holds (a site the run has reason to think has changed), unless the snapshot already
  * took from the store for them. Exit 3 when something is to take.
  *
@@ -130,12 +132,13 @@ function writeManifest(dir, manifest) {
   writeFileSync(join(dir, MANIFEST), `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
-function printFloor(partsList, floorOf) {
-  const floor = cropFloor(partsList, floorOf);
-  const status = floor.met ? 'met' : 'NOT met — the craft-bar readings place nothing until it is';
-  console.log(
-    `Crops (sites whose crops are done): ${floor.crops} from ${floor.sites} site(s); floor ${floorOf.minCrops} from ${floorOf.minSites}: ${status}`,
-  );
+function printFloor(partsList, floorOf, { sections = false } = {}) {
+  const floor = cropFloor(partsList, { ...floorOf, sections });
+  const status = floor.met
+    ? 'met'
+    : `NOT met — the craft-bar readings of ${sections ? 'sections' : 'pictures'} place nothing until it is`;
+  const what = sections ? 'Section crops (sites whose section crops are done)' : 'Crops (sites whose crops are done)';
+  console.log(`${what}: ${floor.crops} from ${floor.sites} site(s); floor ${floorOf.minCrops} from ${floorOf.minSites}: ${status}`);
 }
 
 function snapshot(opts, sites, store, today, floorOf) {
@@ -146,7 +149,7 @@ function snapshot(opts, sites, store, today, floorOf) {
   for (const site of sites) {
     const entry = manifest.sites[site] ?? { source: null, day: null, copied: [] };
     const snapDir = join(dir, site);
-    for (const sub of ['home', 'crops', 'pages']) mkdirSync(join(snapDir, sub), { recursive: true });
+    for (const sub of ['home', 'crops', 'section-crops', 'pages']) mkdirSync(join(snapDir, sub), { recursive: true });
     const newest = newestOf(store, site);
     let state;
     let age;
@@ -214,6 +217,7 @@ function snapshot(opts, sites, store, today, floorOf) {
     console.log(`${r.site.padEnd(20)} ${r.state.padEnd(8)} ${from.padEnd(18)} ${describeParts(r.parts)}`);
   }
   if (opts.need.includes('crops')) printFloor(rows.map((r) => r.parts), floorOf);
+  if (opts.need.includes('section-crops')) printFloor(rows.map((r) => r.parts), floorOf, { sections: true });
   const todo = rows.filter((r) => r.take.length > 0);
   if (todo.length === 0) {
     console.log('Nothing to take: read every craft-bar part from the snapshot above.');

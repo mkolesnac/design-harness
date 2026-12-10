@@ -7,12 +7,14 @@ import { afterAll, describe, expect, test } from 'vitest';
 import { loadSharp } from '../../lib/deps.mjs';
 import { BIN, cleanup, makeRepo, tempDir } from '../../tests/helpers.mjs';
 import {
+  anchorsDirFor,
   DEFAULT_ANCHOR_COUNT,
   DEFAULT_READINGS,
   distinguishingTokens,
   outPathLeak,
   parseBlindSetArgs,
   planBlindSet,
+  questionFor,
   shuffle,
 } from './blindSetLib.mjs';
 
@@ -120,6 +122,33 @@ describe('planBlindSet', () => {
   });
 });
 
+describe('a set of sections', () => {
+  const base = ['--ours', '/a/x.png', '--craft', '/b/z.png', '--out', '/t/set', '--key', '/t/k.json'];
+
+  test('--sections takes no value and marks the set', () => {
+    expect(parseBlindSetArgs([...base]).sections).toBe(false);
+    const r = parseBlindSetArgs(['--sections', ...base]);
+    expect(r.error).toBeUndefined();
+    expect(r.sections).toBe(true);
+  });
+
+  test('refuses --sections beside --anchors-dir', () => {
+    expect(parseBlindSetArgs([...base, '--sections', '--anchors-dir', '/g/a']).error).toMatch(/give one/);
+  });
+
+  test("draws a set of sections' anchors from the gallery's anchors/sections/, a set of pictures' from anchors/", () => {
+    expect(anchorsDirFor({ anchorsDir: null, sections: false }, '/r/cal')).toBe('/r/cal/anchors');
+    expect(anchorsDirFor({ anchorsDir: null, sections: true }, '/r/cal/')).toBe('/r/cal/anchors/sections');
+    expect(anchorsDirFor({ anchorsDir: '/elsewhere', sections: false }, '/r/cal')).toBe('/elsewhere');
+    expect(anchorsDirFor({ anchorsDir: null, sections: true }, null)).toBeNull();
+  });
+
+  test('names the question each set is read with', () => {
+    expect(questionFor({ sections: false })).toBe('rank');
+    expect(questionFor({ sections: true })).toBe('section-rank');
+  });
+});
+
 describe('shuffle', () => {
   test('keeps every item and leaves the input alone', () => {
     const input = [1, 2, 3, 4, 5];
@@ -153,5 +182,32 @@ describe('the CLI against the fixture project', () => {
     expect(readdirSync(join(out, 'r1')).sort()).toEqual(['p01.png', 'p02.png', 'p03.png']);
     const key = JSON.parse(readFileSync(join(scratch, 'k.json'), 'utf8'));
     expect(key.readings[0].pictures.find((p) => p.role === 'anchor').source).toBe(join(repo, 'docs/design/site-calibration/anchors/round-1.png'));
+    expect(r.stdout).toMatch(/--question rank /);
+  });
+
+  test("with --sections draws only the gallery's rejected sections, and names section-rank", async () => {
+    const repo = makeRepo({ fixture: true });
+    const sharp = loadSharp();
+    const scratch = tempDir();
+    const png = (path, hex) => sharp({ create: { width: 8, height: 6, channels: 3, background: hex } }).png().toFile(path);
+    mkdirSync(join(scratch, 'a'));
+    mkdirSync(join(scratch, 'b'));
+    mkdirSync(join(repo, 'docs/design/site-calibration/anchors/sections'), { recursive: true });
+    await png(join(scratch, 'a', 'one.png'), '#112233');
+    await png(join(scratch, 'b', 'two.png'), '#445566');
+    await png(join(repo, 'docs/design/site-calibration/anchors/piece-1.png'), '#778899');
+    await png(join(repo, 'docs/design/site-calibration/anchors/sections/section-1.png'), '#99aabb');
+    const out = join(scratch, 'blind', 'set-2');
+    const r = spawnSync(
+      process.execPath,
+      [BIN, 'blind-set', '--sections', '--ours', join(scratch, 'a', 'one.png'), '--craft', join(scratch, 'b', 'two.png'), '--out', out, '--key', join(scratch, 'k.json'), '--readings', 'r1'],
+      { cwd: repo, encoding: 'utf8' },
+    );
+    expect(r.stderr).toBe('');
+    expect(r.status).toBe(0);
+    expect(r.stdout).toMatch(/r1: .* \(3 pictures: 1 ours, 1 craft, 1 anchor\)/);
+    expect(r.stdout).toMatch(/--question section-rank /);
+    const key = JSON.parse(readFileSync(join(scratch, 'k.json'), 'utf8'));
+    expect(key.readings[0].pictures.find((p) => p.role === 'anchor').source).toBe(join(repo, 'docs/design/site-calibration/anchors/sections/section-1.png'));
   });
 });
