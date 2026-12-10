@@ -66,10 +66,10 @@ Read the `OPENAI_API_KEY` and `FAL_KEY` lines of step 1's last `doctor` (`docs/s
 → „The image keys"). Both `ok`: nothing is asked. Otherwise, **without `auto`**, one
 `AskUserQuestion` question, „Image generation needs keys of your own. Paste them into
 `<the key file>`, then answer." — its description names the file's path, each key that is
-not set with what it unlocks and where it is made (`OPENAI_API_KEY`: comps and generated
-renders, platform.openai.com → API keys; `FAL_KEY`: paintings, photographs, image styles
-and clips, fal.ai → dashboard → keys), and what runs do without it (they draw those
-pictures in HTML or CSS). Options: „I've pasted them (Recommended)", then „Go on without
+not set with what it unlocks and where it is made (`OPENAI_API_KEY`: draft pictures of a
+page and generated pictures, platform.openai.com → API keys; `FAL_KEY`: paintings,
+photographs, picture styles and short clips, fal.ai → dashboard → keys), and what runs do
+without it (they draw those pictures in code). Options: „I've pasted them (Recommended)", then „Go on without
 them for now".
 
 - **Never read the key file**, print it, or ask for a key's value. Whether a key is set is
@@ -158,15 +158,15 @@ not one of the four. The options:
   multi-select, every option it names).
 - **A bet** — a question about the market the product is sold into: who arrives, what
   they do today instead, why they say no, how they arrive, the benefits, what the
-  product is sold as — offers up to three proposals, each a plain sentence drawn from
-  the description (topic 1), the brief and the repository and marked „(proposed)", then
-  „Leave it open"; a multi-select where more than one may hold (the visitors, the
+  product is sold as — offers up to three proposals (two where its first option is an
+  answer marked as above), each a plain sentence drawn from the description (topic 1),
+  the brief and the repository and marked „(proposed)", then „Leave it open"; a multi-select where more than one may hold (the visitors, the
   benefits). A proposal picked is written with the mark „(proposed, picked by the owner,
   <today>)", in `PRODUCT.md`, the product facts and the persona cards alike: it is the
   owner's choice of a guess, which a run treats as the owner's word and the voice digest
   may later overturn. Text typed under „Other" is the owner's own words, written
-  unmarked. A proposal states no fact: no number, price, customer, proof or capability
-  the description and the brief do not name.
+  unmarked. A proposal states no fact: no number, price, customer or proof, and no
+  capability the description and the brief do not name.
 - **A fact** — the product's name, what it does, its plans and price, what it never
   does, the company, every trust slot's content — is never proposed. Its question offers
   „Type your answer under Other", then „Leave it open". Its answer is the text the owner
@@ -175,7 +175,8 @@ not one of the four. The options:
   answer is the owner's own words: a market, a host name, a wording.
 - **A question with set answers** offers the ones its topic names, and nothing else.
 - **Every question offers „Leave it open" as its last option**, which writes the
-  `Open — needs the owner` line.
+  `Open — needs the owner` line — save the craft bar's sheet questions (topic 6), whose
+  last option is „None of these".
 - **Plain words.** Every question and option is in words a person who has never
   designed or marketed a site understands: no design or marketing term (palette,
   typography, hierarchy, layout, persona, positioning, value proposition, conversion,
@@ -195,8 +196,8 @@ proposal is a guess only once the owner picks it, and then it carries its mark.
    sentence or two, as you would to a friend: what it is and who it is for." — every
    proposal of the topics after it is drawn from this answer. The stage changes the rest
    of the interview:
-   - **An idea:** the plans and price are not asked, and written absent („None yet: the
-     product is an idea."); trust asks only the company stated and a human path, the
+   - **An idea:** the plans and price are not asked, and written absent („None yet.");
+     trust asks only the company stated and a human path, the
      other three slots written absent; the next step's answers are a waitlist's.
    - **Being built:** the price is asked as the plan the owner has (open where there is
      none yet); the next step's answers are early access's.
@@ -267,8 +268,11 @@ proposal is a guess only once the owner picks it, and then it carries its mark.
      each the owner's own words, four to a call (a fifth real slot takes one more call).
      With no slot real, there is no second call.
 8. **Running and building.** One call, asked only where the project has no site yet
-   (step 3): „Scaffold Astro with Tailwind CSS v4 in `<folder>` (Recommended)", „The
-   site is elsewhere: type its folder under Other", then „Leave it open". How the site
+   (step 3): „Make a starter site in `<folder>` (Recommended)" — its description: „A
+   one-page site Claude builds on; your first design run gives it its look" (how it is
+   built, Astro with Tailwind CSS v4, goes into `PRODUCT.md` → Stack and the report's
+   „Written", never into the question) —, „The site is
+   elsewhere: type its folder under Other", then „Leave it open". How the site
    is started and checked, and where the product's own app lives (a `ui` surface), are
    not asked: setup detects them (step 3, „Writing the settings").
 
@@ -291,9 +295,11 @@ these steps:
    sign-in: half in the product's own field or its visitors' world (a product its
    visitors already use, a rival, a neighbour), half product sites of any field known
    for being well made. A site is its host, with no `www.` (`example.com`).
-2. Capture each homepage as `/design-harness:init` → S5, step 3 says, into
-   `<folder>/<site>/home` at the viewport above (`--viewports <viewport>`, with no
-   `--surface`: there may be no settings yet), with its `home/done.md`. A site that
+2. Capture each homepage as S5's agent step 3 (below) says — that step written out in
+   this prompt whole, its `<snapshot folder>` read as `<folder>` and its `--surface <s>`
+   left out — into `<folder>/<site>/home` at the viewport above (`--viewports <viewport> --signed-out`,
+   with no `--surface`: there may be no settings yet, and a `ui` surface the settings
+   already hold must load no sign-in for another site), with its `home/done.md`. A site that
    cannot be captured is dropped.
 3. Open each site's first two slices (Read), and keep the six that look most finished:
    a confident first screen, type with a clear scale, pictures finished rather than
@@ -344,12 +350,11 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   as" question, open where neither says it; the trust slots from topic 7; Evidence on
   Hand lists what proof exists and names every absent kind (testimonials, counts, logos,
   press) as absent so no run invents it. Every line that holds a proposal the owner
-  picked carries its mark, „(proposed, picked by the owner, <today>)". `{{stage}}` is
-  topic 1's stage: for an idea or a product being built, „not available to customers
-  yet (<an idea | being built>, <today>; the product facts' „Stage" line). Every
-  capability the product facts name is planned: a page says what the product will do,
-  never that it does, and its next step is <topic 4's next step>."; for a launched
-  product, „launched: customers use it (<today>)."; open, its Open line. `{{stack}}`
+  picked carries its mark, „(proposed, picked by the owner, <today>)". `{{stage}}` points
+  to the product facts and restates no stage, so it stays true when the stage moves:
+  „the product facts' „Stage" line, the one place it is kept. While that line says the
+  product is an idea or being built, every capability is planned: a page says what the
+  product will do, never that it does." `{{stack}}`
   is „Astro with Tailwind CSS v4, scaffolded by `/design-harness:init` on
   <today>." for the scaffold, else the site's own. `{{standingRules}}` and
   `{{refuseItem}}` are the owner's own standing rules, dated and in the owner's words, or
@@ -385,7 +390,7 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   every capability below is planned."; for a launched one, „Stage: launched, <today>.";
   open, „Stage: Open — needs the owner." The title names the product
   (`# What <name> does — …`: the product's name is read from it). One paragraph, plans
-  and price („None yet: the product is an idea." for an idea), „What it does" (one bullet
+  and price („None yet." for an idea), „What it does" (one bullet
   per capability topic 4's paragraph or topic 1's description names, open where they
   name none), „never does" (one bullet each), „What the visitor has today, and what
   they believe" (topic 3: what the visitor does today instead and their objection, as
@@ -420,7 +425,7 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
 
 ### S3 — The scaffold
 
-Only when step 3 found no site and topic 8 chose the scaffold. Copy
+Only when step 3 found no site and topic 8 chose the starter site. Copy
 `skills/init/scaffold/` into `<folder>` (`gitignore` becomes `.gitignore`) and
 replace its `{{…}}`: `{{packageName}}` — the product's name in lower-case kebab-case
 with `-site`; `{{language}}` — topic 2's code; `{{productName}}` and
@@ -572,8 +577,8 @@ one click; „Leave it open" last:
 2. **What it is for.** „What is `<root>/` for — the one job its main screen does?" — the
    code's reading (the landing route and what it shows), then „Type your answer under
    Other".
-3. **The craft bar.** „Which well-made apps do you hold this one to? One address and one
-   reason each." — „Type your answer under Other".
+3. **The craft bar.** „Which well-made apps do you hold this one to? One address each,
+   with a reason only where you have one." — „Type your answer under Other".
 4. **How runs sign in** — asked only where `surfaces.<u>.signIn` names a sign-in page.
    „When a design run captures `<root>/`, which account does it sign in as?" — „I'll sign
    in myself in the browser when a run asks (Recommended)", then „Type under Other: the
@@ -600,8 +605,9 @@ one click; „Leave it open" last:
   - `{{perceptionChecks}}`, `{{principles}}`, `{{binds}}` — what the brief or the
     project's own guides state as such, quoted with their file, else „None recorded yet:
     the owner adds them, or a run's lessons propose them (`/design-harness:lessons`)."
-  - `{{craftBar}}` — U2's third answer, one bullet per site, `- <address> — <the owner's
-    reason> (owner, <today>)`, the address in full; else „None recorded yet — the owner
+  - `{{craftBar}}` — U2's third answer, one bullet per site, `- <address> (picked by the
+    owner, <today>)`, followed by ` — <the owner's reason>` where the owner gave one, the
+    address in full; else „None recorded yet — the owner
     has named no app."
   - `{{instructions}}` — the whole-run bullets: one per file of the project U1 found
     that a run must read, naming the step that reads it — the app's mechanics (how it is

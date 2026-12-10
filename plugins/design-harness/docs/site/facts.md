@@ -75,7 +75,9 @@ product, or what a page may say?** A change passes when it is one of these:
   contents, what a message says, a deadline the product counts);
 - a renamed label that the file quotes;
 - a changed count among the checkable numbers;
-- a change to the plans or the price.
+- a change to the plans or the price;
+- a change of the product's stage (the „Stage" line under the stamp): it became
+  available to customers, or its build began.
 
 It fails, and is dropped without a line, when it is a refactor, a bug fix, a performance
 or test change, a copy tweak inside the product that the file does not quote, a design

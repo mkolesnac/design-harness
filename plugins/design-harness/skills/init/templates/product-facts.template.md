@@ -36,7 +36,7 @@ One bullet per capability, in the product's own words;
 ## What the visitor has today, and what they believe
 
 What the visitor does today instead of the product, and the beliefs and objections a
-page answers, in the owner's words.
+page answers, in the owner's words or as the owner picked them.
 
 {{facts.visitorToday}}
 

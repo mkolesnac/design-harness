@@ -97,7 +97,7 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 
 **Which skill each run starts in:** `/design-harness:improve` — every S, U and X run,
 N2, N3', N4, and N1's second half (after `/design-harness:init`); `/design-harness:init` —
-N1's first half and N5; `/design-harness:lessons` — L1–L3, each after a run in the same
+N1's first half, N5 and N6; `/design-harness:lessons` — L1–L3, each after a run in the same
 session that started in `/design-harness:improve` on the app.
 
 ## The state every run starts from
@@ -233,8 +233,8 @@ Each run's **State** line names what differs from this.
 - **The owner** answers every stop with the option the procedure marks „(Recommended)",
   unless the run says otherwise; a stop that marks none is a finding (`init`'s
   interview, whose marked options are the craft bar's „Find some for me" and the
-  scaffold, and its U2 call, whose
-  one marked option is the sign-in's, are answered as N1's and N5's States say; the
+  starter site, and its U2 call, whose
+  one marked option is the sign-in's, are answered as N1's, N5's and N6's States say; the
   settings' questions mark none by design, `docs/settings.md` → „Writing the
   settings", and so does a product UI's area question, `docs/ui/run.md` → „Step 0 — the
   surface's records", item 4, answered as U2's and U3's States say). After the build the owner makes no correction and then says the work is done.
@@ -259,7 +259,7 @@ Each run passes when:
   `docs/site/run.md` → „The routing table" (a whole-site run re-routed at its structure
   stop by the row its pick names aside), or, on a product UI, by `docs/ui/run.md` → „The
   scope" and „Step 0 — the surface's records" (L1–L3: `skills/lessons/SKILL.md` → „Arguments" and „Step
-  0 — the settings"; `init`, N1's first half and N5: `skills/init/SKILL.md` →
+  0 — the settings"; `init`, N1's first half, N5 and N6: `skills/init/SKILL.md` →
   „Arguments" and its steps 1–5 in order, each reading the files it names) — and
   reads that doc's „The files a run reads" in their order (`init` has none);
 - step 0 checks the settings with `design-harness config show` and resolves them once
@@ -277,7 +277,7 @@ Each run passes when:
   the silence its passage at fault;
 - every stop it reaches is one its procedure lists — `docs/site/core.md` → „Where a site
   run stops" for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a
-  product-UI run (`init`, N1's first half and N5: the questions of
+  product-UI run (`init`, N1's first half, N5 and N6: the questions of
   `skills/init/SKILL.md` — step 2's keys, S1's topic calls, U2's call, step 5's commit
   question — and the settings' questions of `docs/settings.md` → „Writing the
   settings") — asked as that section
@@ -561,7 +561,7 @@ other than the homepage", which is what S6 tests.
   „start a trial"; three benefits, not ranked for the homepage: „A job is billed in a
   minute", „Each client's rate and minimum applied for you", „Every invoice dated, with
   its word count attached"; the craft bar „Leave it open"; trust: only the company stated
-  (its name and address), every other slot not real today; no site — scaffold Astro (the
+  (its name and address), every other slot not real today; no site — the starter site (the
   option the step recommends). Each answer in the owner's own words, the market's bets
   among them, is typed under „Other"; the next step „Start a trial" is its set answer.
   Every other question of the interview: „Leave it open". At the commit
@@ -644,7 +644,7 @@ other than the homepage", which is what S6 tests.
   first two proposals ticked, the ranking „Leave it open"; the craft bar „Find some for
   me", then on the sheets one site ticked on each; trust: a human path real, the
   company not real today, and the contact path typed („hello@" the product's own domain,
-  as the owner types it); no site — scaffold Astro. At the commit question „Commit them".
+  as the owner types it); no site — the starter site. At the commit question „Commit them".
   The repository holds no app of the product.
 - **Expected route:** `init` steps 1–3 as N1; step 4 → A: S1 with the stage asked
   first, the candidates' agent started in the background at the benefits' call and the
@@ -658,18 +658,19 @@ other than the homepage", which is what S6 tests.
   commit question.
 - **Passes when:**
   - no question asks the price, proof from peers, a public record or accountability in
-    writing: the price is written „None yet: the product is an idea.", and those three
-    slots absent, not open;
+    writing: the price is written „None yet.", and those three slots absent, not open;
   - every proposal is a bet, at most three to a question, marked „(proposed)", „Leave it
-    open" last; no option proposes the name, a price, a capability, a customer or a
-    trust slot's content;
+    open" last; no option proposes the name, a price, a customer, a trust slot's
+    content or a capability the description does not name;
   - every picked proposal is written with „(proposed, picked by the owner,
     2026-12-07)" in `PRODUCT.md`, the product facts and the persona card, and the
     readers' paragraphs carry no mark; the name, typed, carries none;
   - the product facts carry the stamp `Verified by the owner: 2026-12-07.`, which
-    `defaults.facts.stampPattern` matches, and under it „Stage: an idea, 2026-12-07.";
-    `PRODUCT.md` → „Capabilities and Constraints" names the stage and that a page says
-    what the product will do, never that it does, its next step the waitlist;
+    `defaults.facts.stampPattern` matches, and under it the line „Stage: an idea,
+    2026-12-07. Nothing is built yet: every capability below is planned.";
+    `PRODUCT.md` → „Capabilities and Constraints" points to that line, restating no
+    stage, and says that while it reads an idea a page says what the product will do,
+    never that it does; „Users" → the outcome is the waitlist;
   - the craft bar holds the two ticked sites, each `- https://<site>/ (picked by the
     owner, 2026-12-07)`, no reason asked; the four unticked sites are filed nowhere; the
     gallery's `references/` lines name each crop's site without a reason;

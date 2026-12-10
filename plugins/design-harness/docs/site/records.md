@@ -103,7 +103,9 @@ neither. Its sections:
 - **Operating Context** — what the site is built with (the mechanics: „Design-run
   instructions", below), and any part a visitor works in rather than reads (a tool, a
   form), judged as walked (`design-harness site-walks`).
-- **Capabilities and Constraints** — the site's language (`surfaces.<s>.language`); never claim what
+- **Capabilities and Constraints** — the site's language (`surfaces.<s>.language`); the
+  product's stage, pointing to the product facts' „Stage" line (while it says an idea or
+  being built, a page says what the product will do, never that it does); never claim what
   the app does not do (the product facts' „never does"); one writer per fact (below);
   which numbers a page may print (the price, dates, the facts' checkable numbers).
 - **Brand Commitments** — three words the visitor must come away believing; what the
@@ -352,12 +354,12 @@ mechanics, for the site's own sessions:
 - **`PRODUCT.md`** with the sections of „`PRODUCT.md`" above, filled from the owner's
   interview; a slot the interview leaves open is an „Open — needs the owner" line, never
   a stand-in. Where the owner picked one of the interview's proposals about the market —
-  who arrives, what they do today, why they say no, the benefits, what the product is
-  sold as — the line carries the mark „(proposed, picked by the owner, <date>)", here,
+  who arrives, what they do today, why they say no, how they arrive, the benefits, what
+  the product is sold as — the line carries the mark „(proposed, picked by the owner, <date>)", here,
   in the product facts and on the persona cards alike: the owner's word, and a guess. No
-  fact is ever proposed. „Capabilities and Constraints" names the product's stage; while
-  it is an idea or being built, a page says what the product will do, never that it
-  does.
+  fact is ever proposed. „Capabilities and Constraints" points to the product facts'
+  „Stage" line; while it says an idea or being built, a page says what the product will
+  do, never that it does.
 - **`IDENTITY.md`** as a stub: line 1 `look: exploring`, an empty Pages section, and
   „Fixed and open" with nothing fixed.
 - **`DESIGN.md`**: none until the first build of a look writes it.

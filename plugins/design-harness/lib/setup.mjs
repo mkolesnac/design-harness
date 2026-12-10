@@ -357,7 +357,7 @@ export function notCarriedOver(v1, { surfaceRecords = {} } = {}) {
   const first = Object.keys(v1.surfaces ?? {})[0];
   const sites = v1.craftBar?.sites;
   if (Array.isArray(sites) && sites.length) {
-    lines.push(`craftBar.sites (${sites.join(', ')}) → ${productOf(first)} → „The craft bar", one URL per bullet with the owner's reason`);
+    lines.push(`craftBar.sites (${sites.join(', ')}) → ${productOf(first)} → „The craft bar", one URL per bullet, with the owner's reason where they gave one`);
   }
   if (typeof v1.product?.oneParagraph === 'string') {
     lines.push('product.oneParagraph → the product facts → „In one paragraph" (where it differs), and product.name → the facts\' title „# What <name> does"');
