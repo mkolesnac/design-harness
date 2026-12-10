@@ -7,13 +7,16 @@ import { afterAll, describe, expect, test } from 'vitest';
 import { BIN, cleanup, makeRepo, tempDir } from '../../tests/helpers.mjs';
 import {
   DEFAULT_EFFORT,
+  DECIDING_RULE,
   DEFAULT_MAX_REQUESTS,
   DEFAULT_RUNS,
+  REWRITE_RULE,
   VERDICT_SCHEMA,
   aggregateRuns,
   buildSentenceCall,
   copyBrief,
   formatCopyReport,
+  generatedQuestion,
   languageName,
   modeBrief,
   needsMoreRuns,
@@ -162,6 +165,21 @@ describe('the briefs', () => {
     expect(brief).toMatch(/do not judge the\s+sentence by how it compares/);
   });
 
+  test('every brief asks apart whether a language model wrote it, held to naming the pattern', () => {
+    const site = copyBrief({ language: 'Czech', audience: 'A', voice: 'V', context: 'C' });
+    const rules = modeBrief({ language: 'Czech', rules: 'R', context: 'C', productName: null, productLanguage: 'Czech' });
+    for (const brief of [site, rules]) {
+      expect(brief).toContain(generatedQuestion('Czech'));
+      expect(brief).toContain('or its Czech\n  counterpart');
+      expect(brief).toContain('"generated_pattern"');
+      expect(brief).toContain(REWRITE_RULE);
+      expect(brief.endsWith(DECIDING_RULE)).toBe(true);
+    }
+    expect(generatedQuestion('Czech')).toMatch(/Plain, stiff, dull or generic\s+writing is not "yes"/);
+    expect(generatedQuestion('Czech')).toMatch(/A pattern counts only where it does no work/);
+    expect(DECIDING_RULE).toMatch(/answer "yes" to either only when you can name what gives it away/);
+  });
+
   test('English copy is tested for carrying over from another language, not from English', () => {
     expect(siteSourceLanguage('German')).toBe('English');
     expect(siteSourceLanguage('English')).toBe('another language');
@@ -241,6 +259,8 @@ describe('parseSentenceVerdict', () => {
       verdict: 'natural',
       translated: 'no',
       carried_over: '',
+      generated: 'no',
+      generated_pattern: '',
       problems: [],
       rewrite: sentence,
       difference: 'none',
@@ -258,6 +278,11 @@ describe('parseSentenceVerdict', () => {
     expect(v).toMatchObject({ fails: true, edit: false, carried_over: '„what concerns you" — a calque' });
   });
 
+  test('a sentence that reads as written by a language model fails, with the pattern', () => {
+    const v = parseSentenceVerdict(reply({ verdict: 'awkward', generated: 'yes', generated_pattern: '„not just X, but Y" — a contrast nobody asked for', difference: 'material', rewrite: 'It sends the invoice.' }), sentence);
+    expect(v).toMatchObject({ translated: false, generated: true, fails: true, edit: false, generated_pattern: '„not just X, but Y" — a contrast nobody asked for' });
+  });
+
   test('an awkward verdict or a material rewrite of a sentence not carried over is an edit, not a fail', () => {
     expect(parseSentenceVerdict(reply({ verdict: 'awkward', difference: 'minor' }), 'You will no longer have to.')).toMatchObject({ fails: false, edit: true });
     expect(parseSentenceVerdict(reply({ difference: 'material' }), 'You will no longer have to.')).toMatchObject({ fails: false, edit: true });
@@ -271,20 +296,23 @@ describe('parseSentenceVerdict', () => {
   test('tolerates a fence and refuses a reply of the wrong shape', () => {
     expect(parseSentenceVerdict('```json\n' + reply({}) + '\n```', sentence).verdict).toBe('natural');
     expect(() => parseSentenceVerdict('{"verdict":"natural"}', 'x')).toThrow(/translated/);
+    expect(() => parseSentenceVerdict('{"verdict":"natural","translated":"no"}', 'x')).toThrow(/generated/);
     expect(() => parseSentenceVerdict(reply({ verdict: 'fine' }), 'x')).toThrow(/unknown verdict/);
   });
 });
 
 describe('aggregateRuns', () => {
   const job = { section: 'Docs', note: 'n', lineIndex: 1, sentence: 'It gives you to know.' };
-  const run = (fails, rewrite, problems = [], edit = false) => ({
+  const run = (translated, rewrite, problems = [], edit = false, generated = false) => ({
     result: {
-      verdict: fails || edit ? 'awkward' : 'natural',
-      fails,
+      verdict: translated || generated || edit ? 'awkward' : 'natural',
+      fails: translated || generated,
       edit,
-      translated: fails,
-      carried_over: fails ? 'a calque' : '',
-      difference: fails || edit ? 'material' : 'none',
+      translated,
+      carried_over: translated ? 'a calque' : '',
+      generated,
+      generated_pattern: generated ? 'a run of three' : '',
+      difference: translated || generated || edit ? 'material' : 'none',
       rewrite,
       problems,
       back_translation: 'EN',
@@ -298,7 +326,7 @@ describe('aggregateRuns', () => {
       run(true, 'A', [{ words: 'gives you to know', why: 'calque again' }]),
       run(true, 'A'),
     ]);
-    expect(a).toMatchObject({ fails: true, edit: false, failingRuns: 3, runs: 3, back_translation: 'EN', carriedOver: ['a calque'] });
+    expect(a).toMatchObject({ fails: true, edit: false, translatedRuns: 3, generatedRuns: 0, runs: 3, back_translation: 'EN', carriedOver: ['a calque'], generatedPatterns: [] });
     expect(a.rewrites).toEqual([
       { text: 'A', count: 2, back_translation: 'EN A' },
       { text: 'B', count: 1, back_translation: 'EN B' },
@@ -316,6 +344,15 @@ describe('aggregateRuns', () => {
     expect(aggregateRuns(job, [run(false, 'A', [], true), run(false, 'A', [], true), run(true, 'B')])).toMatchObject({ fails: false, edit: true });
   });
 
+  test('a majority finding it written by a language model fails, with the pattern', () => {
+    const a = aggregateRuns(job, [run(false, 'A', [], false, true), run(false, 'A', [], false, true), run(false, job.sentence)]);
+    expect(a).toMatchObject({ fails: true, edit: false, translatedRuns: 0, generatedRuns: 2, generatedPatterns: ['a run of three'] });
+  });
+
+  test("each question needs its own majority: runs split between the two fail nothing", () => {
+    expect(aggregateRuns(job, [run(true, 'A'), run(false, 'B', [], false, true), run(false, job.sentence)]).fails).toBe(false);
+  });
+
   test('a tie of runs that answered is not a majority; an errored run does not count', () => {
     expect(aggregateRuns(job, [run(true, 'A'), run(false, job.sentence), { error: 'x' }]).fails).toBe(false);
     expect(aggregateRuns(job, [{ error: 'boom' }, { error: 'later' }])).toMatchObject({ error: 'boom' });
@@ -330,9 +367,11 @@ test('formatCopyReport prints the note, the verdicts, problems, rewrites and the
       sentence: 'It gives you to know.',
       fails: true,
       edit: false,
-      failingRuns: 3,
+      translatedRuns: 3,
+      generatedRuns: 2,
       runs: 3,
       carriedOver: ['„gives you to know" — a calque'],
+      generatedPatterns: ['„not only … but" — a contrast nobody made'],
       back_translation: 'It gives you to know.',
       problems: [{ words: 'gives you to know', why: 'calque' }],
       rewrites: [{ text: 'It lets you know.', count: 3, back_translation: 'It lets you know.' }],
@@ -344,22 +383,24 @@ test('formatCopyReport prints the note, the verdicts, problems, rewrites and the
       sentence: 'Henceforth you know.',
       fails: false,
       edit: true,
-      failingRuns: 1,
+      translatedRuns: 1,
+      generatedRuns: 0,
       runs: 3,
       carriedOver: [],
       back_translation: 'Henceforth you know.',
       problems: [{ words: 'Henceforth', why: 'stiff' }],
       rewrites: [{ text: 'Now you know.', count: 2, back_translation: 'Now you know.' }],
     },
-    { section: 'Hero', note: null, sentence: 'Hi.', fails: false, edit: false, failingRuns: 0, runs: 3, back_translation: 'Hi.', problems: [], rewrites: [] },
+    { section: 'Hero', note: null, sentence: 'Hi.', fails: false, edit: false, translatedRuns: 0, generatedRuns: 0, runs: 3, back_translation: 'Hi.', problems: [], rewrites: [] },
   ];
   expect(formatCopyReport(results)).toBe(
     [
       '== Docs',
       '   note: They get invoices.',
-      '   FAIL  [3/3 carried over]  It gives you to know.',
+      '   FAIL  [3/3 carried over · 2/3 generated]  It gives you to know.',
       '          EN: It gives you to know.',
       '          ✗ „gives you to know" — a calque',
+      '          ◆ „not only … but" — a contrast nobody made',
       '          ! „gives you to know" — calque',
       '          → It lets you know.  (3×)',
       '            EN: It lets you know.',
@@ -367,15 +408,15 @@ test('formatCopyReport prints the note, the verdicts, problems, rewrites and the
       '          the API answered 500: x',
       '',
       '== Hero',
-      '   edit  [1/3 carried over]  Henceforth you know.',
+      '   edit  [1/3 carried over · 0/3 generated]  Henceforth you know.',
       '          EN: Henceforth you know.',
       '          ! „Henceforth" — stiff',
       '          → Now you know.  (2×)',
       '            EN: Now you know.',
-      '   pass  [0/3 carried over]  Hi.',
+      '   pass  [0/3 carried over · 0/3 generated]  Hi.',
       '          EN: Hi.',
       '',
-      '1 of 4 sentences fail (carried over from another language), 1 an editor would change, 1 could not be judged.',
+      '1 of 4 sentences fail (carried over from another language, or written by a language model), 1 an editor would change, 1 could not be judged.',
     ].join('\n'),
   );
 });

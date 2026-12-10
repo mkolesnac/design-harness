@@ -13,8 +13,8 @@
 
 /**
  * A flagged sentence is judged this many times in all, each in its own request. Whether it
- * reads as carried over from English is steady between runs, the rewrite is not: a sentence
- * fails on a majority of runs, and rewrites that point different ways mark a call the
+ * reads as carried over from English, or as written by a language model, is steady between
+ * runs, the rewrite is not: a sentence fails on a majority of runs, and rewrites that point different ways mark a call the
  * evaluator itself is unsure of. Every sentence gets one run first; only one that run flags
  * (a FAIL or an edit) gets the rest (`needsMoreRuns`) — most sentences pass on the first,
  * and three runs of every sentence would make most of the evaluator's spend.
@@ -243,10 +243,43 @@ export function siteSourceLanguage(language) {
 }
 
 /**
+ * The second question every brief asks, apart from the translation question and held to its
+ * rule — a „yes" names the pattern: would a reader sense that a language model wrote this.
+ * The patterns are the reader's alone. No writer is handed them or told to sound human, which
+ * writes the opposite caricature (quirky, broken up, faux-casual); a writer rewords only a
+ * line this question fails, from the words it names.
+ * @param {string} language the text's language name
+ */
+export function generatedQuestion(language) {
+  return `- "generated": "yes" when a ${language} reader would sense that a language model wrote this, not a person —
+  a pattern such writing leans on that native ${language} writers of this kind of text rarely produce: a
+  contrast against a claim nobody made („not just X, but Y"), a run of three kept for its rhythm rather than for
+  three things the text needs, an aside between dashes where a native writer would use a comma or a new
+  sentence, a stock word of generated copy (seamless, effortless, unlock, elevate, empower, or its ${language}
+  counterpart), a rhetorical question the next words answer, an upbeat exclamation where a person would simply
+  say what happened. A pattern counts only where it does no work: three things the reader needs are a list, and
+  a contrast with what the reader really believes is an argument. "no" otherwise. Plain, stiff, dull or generic
+  writing is not "yes": people write that too, and it belongs in "problems" and "rewrite";
+- "generated_pattern": when "generated" is "yes", the exact words that give it away and the pattern; otherwise
+  an empty string;`;
+}
+
+/** What every brief says of the rewrite: no pattern traded for another. */
+export const REWRITE_RULE = `A rewrite drops a pattern "generated" names without putting another in its place, and is never more
+  colourful, quirky or broken up than a native writer would write it`;
+
+/** The rule every brief closes on: two deciding questions, each answered „yes" only with its evidence. */
+export const DECIDING_RULE = `Judge "translated" and "generated" each on its own: they are the two questions that decide whether the
+text goes back to its writer, so answer "yes" to either only when you can name what gives it away. Reply with
+JSON only.`;
+
+/**
  * The brief every sentence of the site is judged by: who reads it (the reader section of
  * the surface's PRODUCT.md), the house voice (its voice section), what the product is (the
  * product facts → „In one paragraph", or the run's `--context`) and the one test — would a native
- * copywriter in this language have written this sentence. It names no rejected wording
+ * copywriter in this language have written this sentence — asked as two deciding questions:
+ * is it carried over from another language, and does it read as written by a language model
+ * (`generatedQuestion`). It names no rejected wording
  * and no candidate to beat, so a sentence is never judged by comparison.
  * @param {{ language: string, audience: string, voice: string, context: string }} input
  */
@@ -282,16 +315,16 @@ Return:
   polish it. Register, tone, word choice you would merely improve and fit for the reader are not translation;
 - "carried_over": when "translated" is "yes", the exact words that give it away and the pattern of ${source}
   behind them; otherwise an empty string;
+${generatedQuestion(language)}
 - "rewrite": how a native ${language} copywriter would say this same sentence for this reader, in ${language}.
   If the sentence is already how you would write it, return it unchanged. Do not shorten, add claims or
-  polish for its own sake;
+  polish for its own sake. ${REWRITE_RULE};
 - "difference": "none" (unchanged), "minor" (punctuation, or one word swapped for a near-synonym) or
   "material" (a different construction, word order or wording a reader would notice);
 - "back_translation": a close, literal English translation of the ORIGINAL sentence (not of your rewrite),
   keeping its structure, so a reader without ${language} sees what it actually says;
 - "rewrite_back_translation": the same for your rewrite.
-Judge "translated" on its own: it is the one question that decides whether the sentence goes back to its
-writer, so answer "yes" only when you can name the construction that gives it away. Reply with JSON only.`;
+${DECIDING_RULE}`;
 }
 
 /**
@@ -313,7 +346,7 @@ export function sourceLanguages(language, productLanguage) {
 /**
  * The brief the sentences of a text judged by its own rules are read by (`--rules-file`):
  * the same one test as the site's — would a native writer in this language have written
- * it — asked of a native writer of that kind of text, with `--context` saying what the
+ * it, as the same two deciding questions — asked of a native writer of that kind of text, with `--context` saying what the
  * text is, the rules (`--rules-section` of the file, else the whole file) as the rules its
  * writers follow, the languages its constructions may be carried over from, and the
  * product's on-screen labels (in the product's language) and its name left unjudged.
@@ -355,27 +388,29 @@ Return:
   shares with ${sources} is no evidence of carrying over when native ${language} writers use it;
 - "carried_over": when "translated" is "yes", the exact words that give it away and the pattern of the other
   language behind them; otherwise an empty string;
+${generatedQuestion(language)}
 - "rewrite": how a native ${language} writer would say this same sentence to this reader, in
   ${language}. If the sentence is already how you would write it, return it unchanged. Do not shorten, add
-  claims or polish for its own sake;
+  claims or polish for its own sake. ${REWRITE_RULE};
 - "difference": "none" (unchanged), "minor" (punctuation, or one word swapped for a near-synonym) or
   "material" (a different construction, word order or wording a reader would notice);
 - "back_translation": a close, literal English translation of the ORIGINAL sentence (not of your rewrite),
   keeping its structure, so a reader without ${language} sees what it actually says;
 - "rewrite_back_translation": the same for your rewrite.
-Judge "translated" on its own: it is the one question that decides whether the sentence goes back to its
-writer, so answer "yes" only when you can name the construction that gives it away. Reply with JSON only.`;
+${DECIDING_RULE}`;
 }
 
 /** The JSON schema the reply must follow (the CLI's `--json-schema` structured output). */
 export const VERDICT_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['verdict', 'problems', 'translated', 'carried_over', 'rewrite', 'difference', 'back_translation', 'rewrite_back_translation'],
+  required: ['verdict', 'problems', 'translated', 'carried_over', 'generated', 'generated_pattern', 'rewrite', 'difference', 'back_translation', 'rewrite_back_translation'],
   properties: {
     verdict: { type: 'string', enum: ['natural', 'awkward', 'unnatural'] },
     translated: { type: 'string', enum: ['yes', 'no'] },
     carried_over: { type: 'string' },
+    generated: { type: 'string', enum: ['yes', 'no'] },
+    generated_pattern: { type: 'string' },
     problems: {
       type: 'array',
       items: {
@@ -422,7 +457,8 @@ export function buildSentenceCall({ model, brief, job, effort = DEFAULT_EFFORT }
 
 /**
  * Whether a sentence's first run earns it the rest of its runs: it does when that run
- * found it carried over from English or would change it materially (a FAIL or an edit);
+ * found it carried over from English or written by a language model, or would change it
+ * materially (a FAIL or an edit);
  * a run that answered nothing is tried again too. A clean first run is the verdict.
  * @param {{ result?: { fails: boolean, edit: boolean }, error?: string }} firstRun
  */
@@ -452,11 +488,12 @@ function words(s) {
 
 /**
  * One run's verdict from the reply text (a ```json fence tolerated). A run fails the
- * sentence when it reads as carried over from another language (`translated`) — not when
- * an editor would merely polish it: a polish verdict („awkward", a material rewrite) falls
- * on native copy as often as on translated copy, so it cannot tell the two apart, while
- * the translation question can. `edit` marks a sentence a native editor would change
- * materially though it is not translated: advice, never a fail. A rewrite whose words equal
+ * sentence when it reads as carried over from another language (`translated`) or as
+ * written by a language model (`generated`) — not when an editor would merely polish it: a
+ * polish verdict („awkward", a material rewrite) falls on native copy as often as on
+ * translated or generated copy, so it cannot tell them apart, while the two deciding
+ * questions can. `edit` marks a sentence a native editor would change materially though
+ * neither question fails it: advice, never a fail. A rewrite whose words equal
  * the original's is „none" whatever the model said. Throws on a reply of the wrong shape.
  * @param {string} text
  * @param {string} sentence
@@ -467,30 +504,35 @@ export function parseSentenceVerdict(text, sentence) {
     .replace(/^```(?:json)?\s*/i, '')
     .replace(/\s*```$/, '');
   const json = JSON.parse(stripped);
-  for (const key of ['verdict', 'translated', 'rewrite', 'difference', 'back_translation']) {
+  for (const key of ['verdict', 'translated', 'generated', 'rewrite', 'difference', 'back_translation']) {
     if (typeof json[key] !== 'string') throw new Error(`reply has no ${key}`);
   }
   if (!['natural', 'awkward', 'unnatural'].includes(json.verdict)) throw new Error(`unknown verdict „${json.verdict}"`);
   const sameWords = words(json.rewrite).join(' ') === words(sentence).join(' ');
   const difference = sameWords ? 'none' : json.difference;
+  const translated = json.translated === 'yes';
+  const generated = json.generated === 'yes';
   return {
     verdict: json.verdict,
-    translated: json.translated === 'yes',
+    translated,
     carried_over: json.carried_over ?? '',
+    generated,
+    generated_pattern: json.generated_pattern ?? '',
     problems: Array.isArray(json.problems) ? json.problems : [],
     rewrite: json.rewrite,
     difference,
     back_translation: json.back_translation,
     rewrite_back_translation: json.rewrite_back_translation ?? '',
-    fails: json.translated === 'yes',
-    edit: json.translated !== 'yes' && (json.verdict !== 'natural' || difference === 'material'),
+    fails: translated || generated,
+    edit: !translated && !generated && (json.verdict !== 'natural' || difference === 'material'),
   };
 }
 
 /**
  * One sentence's runs folded into its verdict: it fails when more than half of the runs
- * that answered find it carried over, and is marked `edit` when, failing not, more than
- * half would change it materially. `rewrites` holds each distinct rewrite of a changed
+ * that answered find it carried over, or more than half find it written by a language
+ * model — each question's own majority, so runs that split between the two fail nothing —
+ * and is marked `edit` when, failing not, more than half would change it materially. `rewrites` holds each distinct rewrite of a changed
  * run, most frequent first, so rewrites that disagree are visible; the back-translation is
  * the first answered run's. A sentence no run answered carries the first error.
  * @param {{ section: string, note: string|null, lineIndex: number, sentence: string }} job
@@ -501,6 +543,8 @@ export function aggregateRuns(job, runs) {
   const base = { section: job.section, note: job.note, lineIndex: job.lineIndex, sentence: job.sentence };
   if (answered.length === 0) return { ...base, error: runs.find((r) => r.error)?.error ?? 'no run answered' };
   const failing = answered.filter((r) => r.fails);
+  const translated = answered.filter((r) => r.translated);
+  const generated = answered.filter((r) => r.generated);
   const editing = answered.filter((r) => r.edit);
   const counts = new Map();
   for (const r of answered) {
@@ -523,15 +567,17 @@ export function aggregateRuns(job, runs) {
       problems.push(p);
     }
   }
-  const fails = failing.length * 2 > answered.length;
+  const fails = translated.length * 2 > answered.length || generated.length * 2 > answered.length;
   return {
     ...base,
     fails,
     edit: !fails && editing.length * 2 > answered.length,
-    failingRuns: failing.length,
+    translatedRuns: translated.length,
+    generatedRuns: generated.length,
     runs: answered.length,
     verdicts: answered.map((r) => r.verdict),
-    carriedOver: [...new Set(failing.map((r) => r.carried_over).filter(Boolean))],
+    carriedOver: [...new Set(translated.map((r) => r.carried_over).filter(Boolean))],
+    generatedPatterns: [...new Set(generated.map((r) => r.generated_pattern).filter(Boolean))],
     back_translation: answered[0].back_translation,
     problems,
     rewrites,
@@ -540,8 +586,9 @@ export function aggregateRuns(job, runs) {
 
 /**
  * Human-readable lines, section by section: the note, then per sentence FAIL (carried
- * over), edit (an editor would change it) or pass, with how many runs found it carried
- * over; the sentence and its back-translation; for a FAIL what gives it away; for a FAIL
+ * over, or written by a language model), edit (an editor would change it) or pass, with how
+ * many runs found it carried over and how many generated; the sentence and its
+ * back-translation; for a FAIL what gives it away (✗ carried over, ◆ generated); for a FAIL
  * or an edit the words that are off and each distinct rewrite with its back-translation.
  * Ends with the counts.
  * @param {ReturnType<typeof aggregateRuns>[]} results
@@ -568,10 +615,11 @@ export function formatCopyReport(results) {
     if (r.fails) failing++;
     if (r.edit) edits++;
     const status = r.fails ? 'FAIL' : r.edit ? 'edit' : 'pass';
-    lines.push(`   ${status}  [${r.failingRuns}/${r.runs} carried over]  ${r.sentence}`);
+    lines.push(`   ${status}  [${r.translatedRuns}/${r.runs} carried over · ${r.generatedRuns}/${r.runs} generated]  ${r.sentence}`);
     lines.push(`          EN: ${r.back_translation}`);
     if (!r.fails && !r.edit) continue;
     for (const c of r.carriedOver ?? []) lines.push(`          ✗ ${c}`);
+    for (const g of r.generatedPatterns ?? []) lines.push(`          ◆ ${g}`);
     for (const p of r.problems) lines.push(`          ! „${p.words}" — ${p.why}`);
     for (const w of r.rewrites) {
       lines.push(`          → ${w.text}${r.runs > 1 ? `  (${w.count}×)` : ''}`);
@@ -580,7 +628,7 @@ export function formatCopyReport(results) {
   }
   lines.push('');
   lines.push(
-    `${failing} of ${results.length} sentences fail (carried over from another language), ${edits} an editor would change${errors ? `, ${errors} could not be judged` : ''}.`,
+    `${failing} of ${results.length} sentences fail (carried over from another language, or written by a language model), ${edits} an editor would change${errors ? `, ${errors} could not be judged` : ''}.`,
   );
   return lines.join('\n');
 }

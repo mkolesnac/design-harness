@@ -129,7 +129,7 @@ export const TOOLS = [
     name: 'evaluate-copy',
     run: 'node',
     path: 'tools/evaluate-copy/evaluate-copy.mjs',
-    summary: 'a blind native reading of copy, sentence by sentence (carried over from another language? how would a native write it?)',
+    summary: 'a blind native reading of copy, sentence by sentence (carried over from another language? written by a language model? how would a native write it?)',
   },
   {
     name: 'craft-bar',

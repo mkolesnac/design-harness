@@ -42,14 +42,17 @@
  *
  * Each sentence is judged once; a sentence that first run flags (a FAIL or an edit) is
  * judged again until it has `--runs` runs in all (default 3), each its own call, and the
- * majority decides. Each run answers two questions apart. Does it read as carried over
- * from another language — a foreign construction in the language's words? A majority of
- * yes FAILS the sentence. And how would a native writer write it? A sentence most runs
- * would change is marked `edit`, naming the words. Every distinct rewrite is printed with
- * its count: rewrites that converge mark a real defect, rewrites that point opposite ways
- * a call the reader is unsure of. Per sentence: FAIL / edit / pass, a literal English
- * back-translation, and for a FAIL or an edit what gives it away and each rewrite with its
- * back-translation. `--out` also writes the JSON. Needs the `claude` CLI on the PATH,
+ * majority decides. Each run answers three questions apart. Does it read as carried over
+ * from another language — a foreign construction in the language's words? Does it read as
+ * written by a language model — a pattern such writing leans on, named in its words? A
+ * majority of yes to either, each question counted on its own, FAILS the sentence. And how
+ * would a native writer write it? A sentence most runs would change is marked `edit`,
+ * naming the words. The patterns are the reader's: no writer is handed them or told to
+ * sound human, and a line is reworded for them only where a FAIL names one. Every distinct
+ * rewrite is printed with its count: rewrites that converge mark a real defect, rewrites
+ * that point opposite ways a call the reader is unsure of. Per sentence: FAIL / edit /
+ * pass, a literal English back-translation, and for a FAIL or an edit what gives it away
+ * and each rewrite with its back-translation. `--out` also writes the JSON. Needs the `claude` CLI on the PATH,
  * signed in.
  *
  * Spend. Before sending anything the run counts its worst case — every sentence flagged,

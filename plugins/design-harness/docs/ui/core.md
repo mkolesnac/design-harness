@@ -343,8 +343,12 @@ open, and the siblings.
   screen, and who reads it>" --rules-file <the file „Design-run instructions" name for
   writing in the interface, else surfaces.<s>.records.product>` with `--rules-section`
   where they name a section, and the print says in one line that the sentences were
-  judged as interface text, the surface's `PRODUCT.md` having no Voice. A FAIL is reworded, twice at most, or printed with the
-  reason it stands; an `edit` naming words is reworded once from those words, or printed
+  judged as interface text, the surface's `PRODUCT.md` having no Voice. A FAIL — most
+  runs read the sentence as carried over from another language, or as written by a
+  language model, naming the words — is reworded, twice at most, or printed with the
+  reason it stands; the patterns are the evaluator's, and whoever writes the lines is
+  never handed them or asked to sound human, rewording for them only a line a FAIL
+  names; an `edit` naming words is reworded once from those words, or printed
   beside its line with the reason it stands. Where the `claude` CLI cannot run, the
   sentences are printed unread and the print says so. In a rework, the reader and the
   evaluator run on the recommended direction's lines; the lines of a direction the

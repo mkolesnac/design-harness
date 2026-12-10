@@ -1005,7 +1005,9 @@ from the layout component the page imports). A whole-site run's inventory:
     makes there is its own failure.
   - **The copy evaluator — a blind ear.** The writer and the agents that judge it read
     each line beside the page, the notes and the run, and a reader in that position
-    passes a sentence carried over from another language word for word. So the writer
+    passes a sentence carried over from another language word for word, and one whose
+    turns a language model reaches for (a contrast nobody asked for, a run of three for
+    its rhythm, a stock word of generated copy) as readily as it wrote them. So the writer
     runs `design-harness evaluate-copy --surface <s>` (the language is
     `surfaces.<s>.language`; `--lang` names
     another) on the lines that would ship — for each heading the candidate it ranks
@@ -1020,12 +1022,16 @@ from the layout component the page imports). A whole-site run's inventory:
     copy file, with the lines rendered beside it and its note as the section's `>` line,
     so no sentence is judged beside its rivals.
     - **A FAIL** — most runs read the sentence as carried over from another language,
-      and name the words that give it away. Of a heading's three candidates, the
+      or most read it as written by a language model, and name the words that give it
+      away. Of a heading's three candidates, the
       best-ranked one that does not FAIL is the line; when all three fail, or a single
       line fails, the writer writes it again from the evaluator's words in the fix
-      round, and the rewritten line is run through the evaluator once for a FAIL.
-    - **An `edit`** — a native editor would change these words, though nothing in the
-      sentence is carried over — goes to the fix round with the words it names; a line
+      round, and the rewritten line is run through the evaluator once for a FAIL. The
+      patterns are the evaluator's: the writer is never handed them or asked to sound
+      human, which writes the opposite caricature, and rewords for them only a line a
+      FAIL names.
+    - **An `edit`** — a native editor would change these words, though neither question
+      fails the sentence — goes to the fix round with the words it names; a line
       the writer keeps reaches the owner with one line on why it stands. It fails
       nothing. The evaluator is calibrated for a language by its native examples (below,
       „A language without examples"): a native line there should not fail.
