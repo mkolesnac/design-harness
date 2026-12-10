@@ -21,12 +21,14 @@
  *   design-harness blind-read --question understand --print-question
  *
  * `--question` names a shipped question (rank, section-rank, gallery, transcribe,
- * headline, piece, section, understand — the files in `tools/questions/`) or a question file of the
+ * headline, piece, section, understand, readme — the files in `tools/questions/`) or a question file of the
  * caller's. headline, piece, section and understand are written persona-free: the reader
  * paragraph for that kind — the `## <kind>` section of the surface's `audience/reader.md`
  * (`surfaces.<s>.records.reader`; `--surface`, else the first `site` surface) — goes in
  * front of the body, then a line naming the site's language (the surface's language
- * preset). `gallery` lists the verdict folders the surface's calibration gallery holds
+ * preset). readme, the README's 30-second test (the first screen, then the whole
+ * README), is read on a `readme` surface (`--surface <s>`) by the reader its
+ * `PRODUCT.md` → „Who reads the README" names. `gallery` lists the verdict folders the surface's calibration gallery holds
  * (`surfaces.<s>.records.calibration`'s subfolders; `defaults.calibration.verdictFolders`
  * where it holds none, and outside a project); `transcribe` names the language preset's
  * diacritics.
@@ -62,6 +64,7 @@ import {
   buildReadCall,
   needsPersona,
   parseBlindReadArgs,
+  readmeReader,
   questionValues,
   readingFile,
   readingPath,
@@ -100,7 +103,20 @@ async function readerQuestion(parsed, surface) {
   const verdictFolders = verdictFoldersOf(found ? subfolders(found.surface.records.calibration) : null);
 
   let readerText = null;
-  if (needsPersona(kind)) {
+  if (kind === 'readme') {
+    // A README's reader is its PRODUCT.md's „Who reads the README", on a readme surface.
+    if (!found || found.surface.kind !== 'readme') {
+      throw new HarnessError(
+        `the readme question is read by the reader a README is written for, from its PRODUCT.md → „Who reads the README": run it with --surface <s>, a readme surface${found ? ` (${found.name} is a ${found.surface.kind} surface)` : ', inside a project with a design-harness.json'}`,
+      );
+    }
+    const file = found.surface.records.product;
+    try {
+      readerText = readmeReader(readFileSync(file, 'utf8'));
+    } catch (err) {
+      throw new HarnessError(`surfaces.${found.name}.records.product (${file}): ${err.message}: the reader the readme question is read by`);
+    }
+  } else if (needsPersona(kind)) {
     if (!found) {
       throw new HarnessError(
         `the ${kind} question is read by someone the site is for, and their paragraph comes from the surface's audience/reader.md (surfaces.<s>.records.reader) — run it inside a project with a design-harness.json`,

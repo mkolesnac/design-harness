@@ -21,6 +21,7 @@ import {
   questionValues,
   readingFile,
   readingPath,
+  readmeReader,
   resolveQuestion,
   verdictFoldersOf,
 } from './blindReadLib.mjs';
@@ -103,6 +104,16 @@ describe('assembling the question', () => {
 
   test('a language other than English names itself in the quote line', () => {
     expect(languageLine(cs)).toBe('The website is in Czech; quote its words exactly as they are written, in Czech.');
+  });
+
+  test("the readme question's reader: the README's „Who reads the README\", the reader told they are that person; the README named in the language line", () => {
+    const product = '# The README\n\n## Who reads the README\n\nA developer joining the team.\n\n### Where they come from\n\nA link.\n\n## Voice\n\nPlain.\n';
+    const reader = readmeReader(product);
+    expect(reader).toBe('The README you are about to read is written for this reader, and you are that reader:\n\nA developer joining the team.\n\n### Where they come from\n\nA link.');
+    expect(() => readmeReader('# The README\n\n## Voice\n')).toThrow(/no „Who reads the README" section/);
+    expect(() => readmeReader('## Who reads the README\n\n## Voice\n')).toThrow(/is empty/);
+    const q = assembleQuestion({ body: 'Look.', kind: 'readme', readerText: reader, preset: en, values });
+    expect(q).toContain('\n\nThe README is in English; quote its words exactly as they are written.\n\nLook.');
   });
 
   test("the verdict folders are the gallery's subfolders, the usual ones first, else the usual ones", () => {
@@ -209,6 +220,18 @@ describe('the CLI against the fixture project (no call is sent)', () => {
     expect(r.stdout).toContain('`too-quiet`, `too-loud`, `wireframe-like` and `too-busy` — pages the owner turned down');
     expect(r.stdout).not.toContain('too-analogue');
     expect(r.stdout).not.toContain('`anchors`');
+  });
+
+  test("the readme question on the fixture's readme surface: its reader from the README's records; refused on another kind of surface", () => {
+    const repo = makeRepo({ fixture: true });
+    const r = run(['--question', 'readme', '--print-question', '--surface', 'readme'], repo);
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toMatch(/^The README you are about to read is written for this reader, and you are that reader:\n\nA developer joining Wordbill's team/);
+    expect(r.stdout).toContain('The README is in English;');
+    expect(r.stdout).toContain('FIRST-SCREEN:');
+    const site = run(['--question', 'readme', '--print-question', '--surface', 'web'], repo);
+    expect(site.status).toBe(1);
+    expect(site.stderr).toMatch(/a readme surface \(web is a site surface\)/);
   });
 
   test('--surface picks whose reader paragraph and gallery are read', () => {

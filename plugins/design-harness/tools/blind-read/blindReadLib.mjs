@@ -4,12 +4,13 @@
  * Tested by `blind-read.test.mjs`.
  *
  * The question. The plugin ships its questions in `tools/questions/` (rank,
- * section-rank, gallery, transcribe, headline, piece, section, understand). Four of them —
- * headline, piece, section, understand — are read by someone the site is for,
- * and are written persona-free: `blind-read` puts the reader paragraph for that
- * question kind (the `## <kind>` section of the surface's reader paragraphs,
- * `audience/reader.md`, `surfaces.<s>.records.reader`) in front of the body, then
- * one line naming the site's language (the surface's language preset). `gallery`
+ * section-rank, gallery, transcribe, headline, piece, section, understand, readme). Five
+ * of them, headline, piece, section, understand and readme, are read by someone the
+ * surface is for, and are written persona-free: `blind-read` puts the reader paragraph
+ * for that question kind (the `## <kind>` section of the surface's reader paragraphs,
+ * `audience/reader.md`, `surfaces.<s>.records.reader`; for readme, the README's
+ * `PRODUCT.md` → „Who reads the README", `readmeReader`) in front of the body, then one
+ * line naming the language (the surface's language preset). `gallery`
  * lists the verdict folders the surface's calibration gallery holds (its
  * subfolders, `verdictFoldersOf`); `transcribe` names the diacritics of the
  * language preset. A question file of the caller's own is used as written,
@@ -23,10 +24,13 @@ export const DEFAULT_MODEL = 'claude-opus-5-5';
 export const DEFAULT_CONCURRENCY = 6;
 
 /** The shipped questions, by name (`tools/questions/<name>.md`). */
-export const QUESTIONS = ['rank', 'section-rank', 'gallery', 'transcribe', 'headline', 'piece', 'section', 'understand'];
+export const QUESTIONS = ['rank', 'section-rank', 'gallery', 'transcribe', 'headline', 'piece', 'section', 'understand', 'readme'];
 
-/** The question kinds read by someone the site is for: each takes a reader paragraph from the surface's `audience/reader.md`. */
-export const PERSONA_KINDS = ['headline', 'piece', 'section', 'understand'];
+/**
+ * The question kinds read by someone the surface is for: each takes a reader paragraph,
+ * from the surface's `audience/reader.md`, or for `readme` from the README's `PRODUCT.md`.
+ */
+export const PERSONA_KINDS = ['headline', 'piece', 'section', 'understand', 'readme'];
 
 /** The verdict folders a gallery reading leaves out: `anchors` are `blind-set`'s pool, never placed against. */
 const NOT_GALLERY = new Set(['anchors']);
@@ -112,11 +116,36 @@ export function needsPersona(kind) {
   return PERSONA_KINDS.includes(kind);
 }
 
-/** The line that tells a persona reader the site's language. */
-export function languageLine(preset) {
+/** The line that tells a persona reader the language of what they read (`what`: the website, the README). */
+export function languageLine(preset, what = 'The website') {
   const name = preset.name;
-  if (preset.code === 'en') return `The website is in ${name}; quote its words exactly as they are written.`;
-  return `The website is in ${name}; quote its words exactly as they are written, in ${name}.`;
+  if (preset.code === 'en') return `${what} is in ${name}; quote its words exactly as they are written.`;
+  return `${what} is in ${name}; quote its words exactly as they are written, in ${name}.`;
+}
+
+/**
+ * The reader paragraph of the `readme` question: the README's `PRODUCT.md` section whose
+ * heading (level 2 or 3) opens with `defaults.readme.readerSection`, the reader told they
+ * are that person. Throws where the section is missing or empty.
+ * @param {string} productText
+ */
+export function readmeReader(productText) {
+  const lines = String(productText ?? '').split('\n');
+  const want = DEFAULTS.readme.readerSection.toLowerCase();
+  const start = lines.findIndex((l) => /^#{2,3}\s/.test(l) && l.replace(/^#{2,3}\s+/, '').toLowerCase().startsWith(want));
+  if (start < 0) throw new Error(`no „${DEFAULTS.readme.readerSection}" section`);
+  const level = lines[start].match(/^#+/)[0].length;
+  let end = lines.length;
+  for (let i = start + 1; i < lines.length; i++) {
+    const m = lines[i].match(/^(#+)\s/);
+    if (m && m[1].length <= level) {
+      end = i;
+      break;
+    }
+  }
+  const text = lines.slice(start + 1, end).join('\n').trim();
+  if (!text) throw new Error(`the „${DEFAULTS.readme.readerSection}" section is empty`);
+  return `The README you are about to read is written for this reader, and you are that reader:\n\n${text}`;
 }
 
 /** What a gallery reading says each verdict folder holds (folders not named here read by their name). */
@@ -204,7 +233,7 @@ export function assembleQuestion({ body, kind, readerText = null, preset, values
   const filled = fillPlaceholders(body.trim(), values);
   if (!needsPersona(kind)) return filled;
   if (!readerText || !readerText.trim()) throw new Error(`the ${kind} question needs its reader paragraph`);
-  return `${readerText.trim()}\n\n${languageLine(preset)}\n\n${filled}`;
+  return `${readerText.trim()}\n\n${languageLine(preset, kind === 'readme' ? 'The README' : 'The website')}\n\n${filled}`;
 }
 
 /**
