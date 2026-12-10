@@ -117,8 +117,16 @@ pick".
     `PRODUCT.md` → „The craft bar" empty, alone): a wide capture shrunk onto a sheet
     hides how large the page is. A generated comp promises a finish; the coded pair proves it,
     and its pieces' places beside the craft bar's captures (the blind reader,
-    `docs/site/core.md` → 3 → „Beside the craft bar") are printed on the coded pair's
-    sheet before the language goes on to C. **Where the direction moves**, the motion is built here and
+    `docs/site/core.md` → 3 → „Beside the craft bar"; a picture of the visitor's world
+    aside, `docs/site/core.md` → 3 → „The screen") are printed on the coded pair's
+    sheet before the language goes on to C. While the product facts'
+    (`surfaces.<s>.records.facts`) „Stage" line says an idea or being built, each picture
+    of the app in the coded pair, cropped as for its craft-bar readings, is read blind as
+    `docs/site/core.md` → 3 → „The built page is checked as a whole page, too" reads a
+    piece (`design-harness blind-read --question piece`, one call per crop) before the
+    coded pair's sheet is linked; one it calls a real app piece is redrawn once from its
+    brief by the agent that built the pair, and one still so read is marked on the sheet
+    with the reader's words. **Where the direction moves**, the motion is built here and
     captured as a filmstrip (`design-harness mock-shots <dir> --surface <s> --pages
     <section>/index.html --element <selector> --frames 8`) beside a link the owner can
     open, named in one line: what moves and what it tells the visitor.

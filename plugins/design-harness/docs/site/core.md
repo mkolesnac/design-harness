@@ -117,7 +117,9 @@ two combined, a change named, all rejected for a new round.
   shows>?" („… on <its page>" after the section where the run reads more than one
   page). Its options are the picture's candidates: the one the run recommends first and
   marked „(Recommended)", then the drawn candidates and „Keep today's picture" (the
-  candidate „keep the current piece") in the craft-bar readings' order, then „no
+  candidate „keep the current piece") in the craft-bar readings' order, a candidate of
+  the visitor's world, which those readings do not place (3 → „Every picture of the
+  app starts as a brief" → „The screen"), after them, then „no
   picture, the words alone" where it is not the recommendation — each of these two only
   where 2b, item 6 does not rule it out for that picture; each option's
   description carries its readers' marks. Where that makes more than four options, the
@@ -591,8 +593,9 @@ from the layout component the page imports). A whole-site run's inventory:
    reader on each piece alone and the two craft-bar readings, the same readers and
    questions as on the built page (3 → „The built page is checked as a whole page, too"
    and „Beside the craft bar"). A piece a reader fails — it cannot say what the piece
-   shows or why it helps the visitor, it names lettering in it it cannot read, or it
-   calls it a card of text — is marked to redraw in the synthesis with the reader's
+   shows or why it helps the visitor, it names lettering in it it cannot read, it calls
+   it a card of text, or, while the product facts' „Stage" line says an idea or being
+   built, it calls it a real app piece — is marked to redraw in the synthesis with the reader's
    words, whatever Assessment A found. A piece's place beside the craft bar (3 → „Beside
    the craft bar") marks nothing by itself: it goes to the report beside the piece, for
    the owner. What a note that names a kind of picture marks: `docs/site/maintain.md` →
@@ -1216,7 +1219,8 @@ from the layout component the page imports). A whole-site run's inventory:
   to the section reader once more, and the hero's to the headline reader once more, and
   what is still named is marked on the sheet. **The craft bar places, after the
   redraws.** Every picture of the app and every graphic built in the page on the first
-  screens is put beside the craft bar's pictures once its redraws are done (below,
+  screens, a picture of the visitor's world a brief draws in place of a picture of the
+  app aside (below, „Every picture of the app starts as a brief" → „The screen"), is put beside the craft bar's pictures once its redraws are done (below,
   „Beside the craft bar"), and its place is printed beside it on the sheet. Every screen
   is read by the section reader, last before the sheet, after the other readers, so the
   reading is of the screen the owner sees (below, „Every section is read blind, whole").
@@ -1351,10 +1355,18 @@ from the layout component the page imports). A whole-site run's inventory:
     the visitor will get — the finished document, the number, the message received —
     never as a working screen. Nothing in the piece reads as a screenshot of a product in
     use: no cursor, no window or app frame, and no live data (a „just now", a progress
-    bar, a count of new items); a first screen that reads as one is redrawn before the
-    owner sees it. Where a picture of the product would claim more than the facts plan,
-    the brief's look at a glance is the visitor's world or the outcome instead — a
-    photograph, an illustration, an abstract shape — and says so. The picture carries no
+    bar, a count of new items); a piece the picture reader (3 → „The built page is
+    checked as a whole page, too") calls a real app piece reads as one, and is redrawn
+    before the owner sees it — on a coded language pair and a first screen alike — and
+    at step 6 is a miss. Where a picture of the product would claim more than the facts
+    plan, the brief's look at a glance is the visitor's world or the outcome instead — a
+    photograph, an illustration, an abstract shape — and says so. Such a picture is no
+    picture of the app from then on: a photograph or a painting is made and judged as 3
+    → „A generated picture on the page" says (without its generator, as „Build paths" →
+    „Without image generation" says), an illustration or an abstract shape is a graphic
+    built in the page (3 → „Graphics built in the page"), and neither goes to the picture
+    reader or the craft-bar readings; its brief keeps its claim and says it shows the
+    visitor's world, and the report lists it with the pieces below. The picture carries no
     caption about the stage: the page's words say what the product will do. The report
     lists each such piece for the owner to check against the product once it is built.
   - **The chrome:** none — no sidebar, app header or the app's window frame, whatever
@@ -1465,8 +1477,9 @@ from the layout component the page imports). A whole-site run's inventory:
   document or message included), or a card of text (`PRODUCT.md`'s pictures' rules; a
   hero's first screen is read with `--question headline`). A reading that cannot say
   what it shows, that names a thing but not why it helps, that notices first something
-  other than its brief's first look, that names lettering in it it cannot read, or that
-  calls it only a card of text fails the piece, and it is redrawn before the owner sees
+  other than its brief's first look, that names lettering in it it cannot read, that
+  calls it only a card of text, or, while the product facts' „Stage" line says an idea
+  or being built, that calls it a real app piece fails the piece, and it is redrawn before the owner sees
   it — but for a generated picture the owner already picked, which is resized or
   prepared again from its picked render, and one still failing is reported as an open
   finding. This reading judges whether a piece is understood, not how much it holds; how
@@ -1531,7 +1544,9 @@ from the layout component the page imports). A whole-site run's inventory:
     information beside these readings, not a miss. Any other failure is reported and
     goes to the report's queue as a run that draws its first screen.
 - **Beside the craft bar.** Every picture of the app and every graphic built in the page
-  — a number on a field, a set of chips, a timeline, a diagram — is also cropped from
+  — a number on a field, a set of chips, a timeline, a diagram; a picture of the
+  visitor's world a brief draws in place of a picture of the app aside (above, „Every
+  picture of the app starts as a brief" → „The screen") — is also cropped from
   each first screen at C once its redraws are done (above), and from the built page's
   capture at the judging viewport (a moving one as its filmstrip's frames) — whole, with
   the ground it stands on and whatever of it lies past that ground's edge, and clear of
