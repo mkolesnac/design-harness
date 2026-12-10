@@ -451,9 +451,11 @@ stylesheet as built are what its first screens are drawn in and checked against 
   builder answers all of it in one redraw; what a reader still names after it reaches
   the sheet marked with its words. Then the craft-bar readings put its pieces and
   graphics beside the craft bar's and the anchors (`docs/site/core.md` → 3 → „Beside the
-  craft bar") and the gallery reader places the page (`docs/site/core.md` → 3 → „Judged
-  against the calibration gallery, not counted"); both are printed on the sheet beside
-  its screens and send nothing back.
+  craft bar"), the section readings put its screens beside the craft bar's sections
+  (`docs/site/core.md` → 3 → „Each section beside the craft bar") and the gallery reader
+  places the page (`docs/site/core.md` → 3 → „Judged against the calibration gallery,
+  not counted"); all are printed on the sheet beside its screens and send nothing
+  back.
 
   **The drawn composition's review.** The readers above each answer one narrow question,
   and a page can pass all of them and still look unfinished: a section the section
@@ -535,12 +537,14 @@ stylesheet as built are what its first screens are drawn in and checked against 
     under rework count: one on another page's head, drawn as the composition's second
     frame, is printed beside that head and goes with the frame to the build or the
     queue.
-  - **A picture's place beside the craft bar is not a layout mark.** A piece the
-    craft-bar readings place below their median, or another reader still names, is
-    printed beside its screen with the readers' words and leaves the composition open to
-    the recommendation; built as the owner picked it, it is reported as an open finding,
-    not a miss (step 6), and goes to the report's queue as a run whose note names it,
-    where a picture agent redraws it if the owner starts that run.
+  - **A picture's or a section's place beside the craft bar is not a layout mark.** A
+    piece the craft-bar readings place below their median, or another reader still
+    names, is printed beside its screen with the readers' words and leaves the
+    composition open to the recommendation; built as the owner picked it, it is reported
+    as an open finding, not a miss (step 6), and goes to the report's queue as a run
+    whose note names it, where a picture agent redraws it if the owner starts that run.
+    A section's place is printed beside its screen and weighs nothing in the
+    recommendation.
 
   The sheet prints, for each page, its places in the understanding readings with every
   reader's words on where they got lost, its standing layout marks, its pictures' places
@@ -548,8 +552,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   screens, and names what held back the page it does not recommend. The gallery reader
   places a page by how much it carries, what kind of company it reads as and whether it
   reads as a finished site or a wireframe, from the whole page at a glance; how finished
-  each piece looks is the craft-bar readings', and where the two disagree the sheet
-  prints both. The owner builds the page, names screens to redo or keeps today's page
+  each piece and each section looks is the craft-bar readings', and where the two
+  disagree the sheet prints both. The owner builds the page, names screens to redo or keeps today's page
   (`docs/site/core.md` → „Where a site run stops" → „The first screens"); the picked
   composition's screens are the build's targets, and a frame it changes — the header, a
   head, the close, the footer — is built on every page in the same session („Two

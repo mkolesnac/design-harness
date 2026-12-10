@@ -380,8 +380,8 @@ what each holds in full is `docs/site/records.md`.
     where it has one. Read by `design-harness craft-bar` (what it snapshots and saves),
     the run's look at the craft bar (`docs/site/core.md` → 3) and the section lists
     (`docs/site/core.md` → 2b, item 7). **Absent or empty:** the run looks at no craft
-    bar; the section lists, crops and type tables are skipped and step 4 says so, and
-    the craft-bar readings place nothing.
+    bar; the section lists, crops, section crops and type tables are skipped and step 4
+    says so, and the craft-bar readings place nothing.
   - **„Design-run instructions"** — the project's own rules every design run of the
     surface follows, beyond the plugin's procedure: a rule that binds the whole run as a
     bullet, a rule that binds one step under a `###` heading naming the step (`### 3 —
@@ -524,19 +524,23 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
   names (`docs/engine/steps.md` → 8).
 - **Written by:** `/design-harness:init` (on a `site` surface the folders, the README
   and the craft bar's crops in `references/`; on a `ui` surface the README alone); on a `site` surface, the run at the steps `docs/site/core.md` → „What
-  the site adds to the shared steps" → 5 → „The owner's reactions" names, and
+  the site adds to the shared steps" → 5 → „The owner's reactions" names,
+  `/design-harness:lessons` for the anchors that passage names (a piece into `anchors/`,
+  a section into `anchors/sections/`, on the owner's yes), and
   the settle question (`docs/site/settle.md`: `liked/` → `approved/`); on a `ui` surface,
   `/design-harness:lessons` (an owner's reaction the owner approves filing, as
   pictures and a `README.md` line; `docs/engine/steps.md` → 8).
 - **Read by:** the gallery reading (`docs/site/core.md` → 3 → „Judged against the
   calibration gallery, not counted"); the anchors of the craft-bar readings
-  (`anchors/`, `design-harness blind-set`); the picture agent's `liked/` and
+  (`anchors/` for the pieces, `anchors/sections/` for the sections, `design-harness
+  blind-set`); the picture agent's `liked/` and
   `approved/`; the settle (`liked/` → `approved/`). On a `ui` surface it is where
   `/design-harness:lessons` files the owner's reactions, as pictures
   (`docs/engine/steps.md` → 8).
 - **When absent:** a warning in `config show`; with every verdict folder empty or
   absent the gallery reading is skipped and said so; with no anchors the craft-bar
-  readings place nothing. A verdict folder is made when its first picture is filed.
+  readings of pieces place nothing, and with none in `anchors/sections/` the section
+  readings are not run. A verdict folder is made when its first picture is filed.
 
 ### The copy examples, `copy-examples/<language>.md` (`copyExamples`)
 
@@ -600,13 +604,15 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
 - **`defaults.calibration.verdictFolders`** — `approved`, `liked`, `references`,
   `too-quiet`, `too-loud`, `too-analogue`, `wireframe-like`, `anchors` (was
   `calibration.verdictFolders`). Read by the gallery reading and `design-harness
-  blind-read --question gallery` (every folder but `anchors/`).
+  blind-read --question gallery` (every folder but `anchors/`, its `anchors/sections/`
+  included).
 - **`defaults.craftBar.section`** — `The craft bar`, the start of `PRODUCT.md`'s heading
   the sites are read from (was `craftBar.sites`, the list itself).
 - **`defaults.craftBar.maxAgeDays`** — `30`: a capture this old is taken again (was
   `craftBar.maxAgeDays`); **`defaults.craftBar.minCrops`** — `6`, and
   **`defaults.craftBar.minCropSites`** — `3`: the crops' floor, that many crops from at
-  least that many sites, under which the craft-bar readings place nothing (were
+  least that many sites, under which the craft-bar readings place nothing — the
+  section crops' floor too, over their own count (were
   `craftBar.minCrops`, `craftBar.minCropSites`). Read by `design-harness craft-bar` and
   `design-harness blind-set`.
 - **`defaults.copy.model`** — `claude-opus-5-5` (was `copy.model`);

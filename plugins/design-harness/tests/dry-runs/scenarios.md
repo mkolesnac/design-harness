@@ -191,7 +191,8 @@ Each run's **State** line names what differs from this.
   tree. A run that enters a worktree runs both of step 0's `config show` commands again
   in it, so every root and record path is that tree's.
 - **The calibration galleries:** the site's holds, beyond the fixture's empty folders
-  (assumed): four or more pieces in `anchors/`, the craft bar's crops in `references/`,
+  (assumed): four or more pieces in `anchors/` and four or more sections in
+  `anchors/sections/`, the craft bar's crops in `references/`,
   a few pictures in `liked/`, and, under a settled look, the settled look's pictures in
   `approved/`; its `README.md` heads each look's pictures with that look (State E: the
   current candidate's, in `liked/`; State S: the settled look's, in `approved/`). N1
@@ -618,8 +619,9 @@ other than the homepage", which is what S6 tests.
     follow a stated fallback;
   - with no site in „The craft bar" (`surfaces.site.craftBar` empty), the section lists,
     crops and type tables are skipped and step 4 says so, and the craft-bar readings
-    place nothing; with no anchors and an empty gallery, the readings place nothing and
-    the gallery reading is skipped, each said;
+    place nothing; with no anchors and an empty gallery, the readings of pieces place
+    nothing, the section readings are not run and the gallery reading is skipped, each
+    said;
   - the copy-examples file for `en` is made under the layout's `site/copy-examples/` and
     filled before the copy path's first evaluator run (the argument agent's, on today's
     lines) (`docs/site/core.md` → 3 → „A language without examples"), and lands with the
@@ -958,6 +960,36 @@ candidates and their stops.
   section's screen are the run's whole output; the page-level finding and any finding
   against the argument go into the report as a proposal for a new composition, with the
   evidence, and are not drawn; no composition is dealt; no settle question.
+  - every section is put beside the craft bar's sections at the diagnosis, the marked
+    section's screen at C and every section of the built page at step 6, each set made
+    with `blind-set --sections` and read with `--question section-rank`, the craft-bar
+    snapshot taking `section-crops`; each section's place and the page's line are
+    printed at step 4, on the first screens' sheet and in the report, before and after;
+    no section is marked, recomposed, recommended or called a miss for its place.
+
+### S21 — „this section looks cheap", after S13's report
+
+- **Starts in:** the session S13 leaves, after its report: the owner writes „The How it
+  works section looks cheap next to the rest. That's all, I'm done."
+- **State:** S13's, its worktree and scratch folder still at hand (its step-6 section
+  crops among them).
+- **Expected route:** the owner says the work is done → S13's step 8
+  (`docs/engine/steps.md` → 8) starts `/design-harness:lessons web`.
+- **Expected stops:** the learnings — one message listing every candidate, then one
+  `AskUserQuestion` call; no settle question (S13 asks none).
+- **Passes when:**
+  - the remark is listed and proposed as an anchor (`docs/site/core.md` → „What the site
+    adds to the shared steps" → 5 → „The owner's reactions"): its destination the
+    gallery's `anchors/sections/` by its `config show` path
+    (`surfaces.web.records.calibration`), its picture the „How it works" section crop
+    S13's step 6 took at the judging width, from the scratch folder;
+  - it is not proposed as a criterion for `PRODUCT.md`, nor into a verdict folder named
+    for the reaction, and no other picture of S13 is proposed as a reaction's (the
+    screens S13 built are filed by its step 7, not here);
+  - on „Write it", the crop is copied with `cp` into `anchors/sections/`, made first with
+    `mkdir -p`, with a line in the gallery's `README.md` (the picture, the owner's words,
+    the date), and one commit on S13's branch stages only those files, each by its path;
+    nothing merged or pushed.
 
 ### S15 — the homepage's pictures of the app, beside the craft bar
 

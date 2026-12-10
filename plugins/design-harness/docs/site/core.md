@@ -204,13 +204,15 @@ The shared rows extend so:
 
 - **Capture** — again with the sections the copy changed, the craft bar's product
   pictures where the page holds a picture of the app, and the craft bar's homepages for
-  their section lists (2b, item 7), both in the run's craft-bar snapshot, captured only
+  their section lists and, where section anchors are filed, their section crops (2b, item
+  7), all in the run's craft-bar snapshot, captured only
   where the store lacks them or holds them from `defaults.craftBar.maxAgeDays` days ago or more
   (3 → „The craft-bar store"); on a page rework, the drawn composition's captures and
   stripped words for its design review, then its whole page and today's and the
   understanding readings' folders (`design-harness page-set`; `docs/site/page.md` → 3 →
   „C" → „The sheet, and the recommendation"). It also returns the craft bar's section
-  lists. On a run that files pictures in the calibration gallery it files them too:
+  lists, and makes each set of sections the section readings read, at the diagnosis, at
+  C and at step 6 (3 → „Each section beside the craft bar"). On a run that files pictures in the calibration gallery it files them too:
   the sheet the owner supplies or names, before the directions are written
   (`docs/site/look.md` → 3 → „B. The language"), and, resumed once more after the
   build's commit, the run's own (7 → „What the run files after the build's commit").
@@ -365,7 +367,17 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   (`surfaces.<s>.records.calibration`): only a sheet the owner supplies or names (`docs/site/look.md` → 3
   → „B. The language"), and what the owner keeps to see (`docs/site/look.md` → 3a →
   „Recorded when the owner has a candidate built"; `docs/site/page.md` → 7 → „A built
-  composition is recorded" and „A build on the current candidate is recorded"). Nothing
+  composition is recorded" and „A build on the current candidate is recorded"). One more
+  reaction is filed, at the learnings rather than at a step: **the anchors**. A section,
+  a picture of the app or a graphic built in the page that the owner turns down for how
+  finished it looks — calls it cheap, unfinished, amateurish or the like, at a stop or
+  after the build — is proposed by `/design-harness:lessons` (`docs/engine/steps.md` →
+  8) as an anchor of the craft-bar readings (3 → „Beside the craft bar" → „The anchors";
+  „Each section beside the craft bar"): a section as the crop the section readings take,
+  whole at the judging width, into the gallery's `anchors/sections/`; a piece as the crop
+  the craft-bar readings take, into `anchors/`; each with its `README.md` line (the
+  picture, the owner's words, the date). A candidate the owner merely did not pick, and a
+  section turned down for what it says rather than how it looks, is no anchor. Nothing
   else is filed as a reaction's picture, at the learnings neither; a criterion, a token
   or a procedural rule is still proposed there (`docs/engine/steps.md` → 8).
 - **Consecutive builders:** the first also takes the hero.
@@ -376,12 +388,10 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
 - Assessment A's after-run also does what 6 (below) says, and the blind readers the
   shared step 6 runs beside the assessments are the ones 6 (below) names.
 - **Variants answering a look correction**, where the owner named no reference, are
-  ranked beside crops of the craft bar's sections, cut from the homepage slices in the
-  run's craft-bar snapshot (2b, item 7), by one reading with the question of 3 →
-  „Beside the craft bar" run on the variants' crops, without that passage's anchors,
-  which are pieces rather than sections. Ranked beside the craft bar alone, a variant's
-  rank is printed and sends it back for nothing (3 → „Beside the craft bar" → „The
-  place, printed").
+  put beside the craft bar's sections as 3 → „Each section beside the craft bar" puts a
+  page's sections — its section crops, its anchors and its two readings — the variants'
+  section crops standing for ours. A variant's place is printed and sends it back for
+  nothing (3 → „Each section beside the craft bar" → „What it does not do").
 
 ### 7 — Report
 
@@ -609,6 +619,12 @@ from the layout component the page imports). A whole-site run's inventory:
    the owner. What a note that names a kind of picture marks: `docs/site/maintain.md` →
    2b, item 6.
 
+   **Every existing section is put beside the craft bar at the diagnosis, too.** Beside
+   Assessment A, the capture agent makes the page's set of sections from the section
+   crops above and the craft bar's section crops (2b, item 7), and the orchestrator runs
+   its two readings (3 → „Each section beside the craft bar"). Their places mark nothing:
+   they are printed at step 4 and are the before places step 6 prints beside its own.
+
    The section crops go to Assessment A, which returns a composition verdict for each
    section (3 → Assessment A). The inventory lists the pictures of the app; one the
    diagnosis or the owner's note marks to redraw gets, after the synthesis (in an
@@ -780,7 +796,16 @@ from the layout component the page imports). A whole-site run's inventory:
    list, a grid of cards, tabs, a timeline, a comparison, a quote, type alone), its parts
    in order and where its colour comes from (a material, an image, a gradient, a flat
    fill), with how much of the page is the calm canvas and the page's height at the
-   judging width. What a rework of a page other than the homepage adds:
+   judging width. Where the gallery's `anchors/sections/` holds a section (3 → „Each
+   section beside the craft bar"), the agent also cuts every section that list names
+   whole, from its heading to its last element, into the snapshot folder's
+   section-crops/: its box read with `design-harness measure --surface <s> --base <site>
+   --pages / --select <the section's selector, read from the site's markup>` at the
+   judging width, cut with `design-harness crop` from the homepage's full-page capture in
+   home/, opened as „Beside the craft bar" opens a crop (no edge cutting through a
+   heading, a picture or a card; a cut one taken again once, or left out), then
+   section-crops/done.md once every listed section is cut or left out. What a rework of a
+   page other than the homepage adds:
    `docs/site/page.md` → 2b, item 7. Step 4 prints them beside Assessment A's list of our
    page (3 → „The page's sections, read as a sequence"); the directions and the
    compositions read them as a vocabulary of what can carry a section — not an order, a
@@ -1177,8 +1202,8 @@ from the layout component the page imports). A whole-site run's inventory:
   The numbers inform; they never set the page's scale, which is its own. These captures,
   lists, crops and tables serve the directions (`docs/site/look.md` → 3a), the page's
   screens and the build alike. With „The craft bar" absent or empty the run looks at no
-  craft bar: the section lists, the crops and the type tables are skipped and step 4 says so,
-  and the craft-bar readings place nothing, as where the crops stay under the floor
+  craft bar: the section lists, the crops, the section crops and the type tables are
+  skipped and step 4 says so, and the craft-bar readings place nothing, as where the crops stay under the floor
   (below).
 
   **The craft-bar store.** They are kept between runs, since the sites change far more
@@ -1186,7 +1211,8 @@ from the layout component the page imports). A whole-site run's inventory:
   under the main tree's `.design-harness/craft-bar/`, for every worktree. The capture
   agent starts with `design-harness craft-bar snapshot <scratchpad>/craft-bar --need
   <parts>`, the parts this run reads — `home` and `sections` on every run on a page,
-  `crops` where it puts a picture of the app beside the craft bar, `type` where it
+  `crops` where it puts a picture of the app beside the craft bar, `section-crops` where
+  it puts the page's sections beside the craft bar's (2b, item 7), `type` where it
   renders directions or first screens or builds, `page:<kind>` where
   `docs/site/page.md` → 2b, item 7 takes it. That copies each site's capture under
   `defaults.craftBar.maxAgeDays` days old into a folder per site inside it and prints what each still lacks, exiting 3
@@ -1201,7 +1227,8 @@ from the layout component the page imports). A whole-site run's inventory:
   `defaults.craftBar.minCropSites` sites) once no site has crops left to take, `snapshot` lists
   each site whose crops came from the store to cut every product picture its slices
   show again, once per capture; where they stay under it, the readings place nothing in
-  that set, as below. Where the user's notes say a craft-bar site has changed, its first
+  that set, as below. The section crops are printed against the same floor, and where
+  they stay under it the section readings place nothing in that set. Where the user's notes say a craft-bar site has changed, its first
   `snapshot` takes it afresh (`--refresh <site>`). The store keeps captures, lists,
   crops and tables, and no run's reading of them: each run that reads a site's design
   language reads it from the slices as above, and its blind readings copy the crops
@@ -1238,8 +1265,11 @@ from the layout component the page imports). A whole-site run's inventory:
   screens, a picture of the visitor's world a brief draws in place of a picture of the
   app aside (below, „Every picture of the app starts as a brief" → „The screen"), is put beside the craft bar's pictures once its redraws are done (below,
   „Beside the craft bar"), and its place is printed beside it on the sheet. Every screen
-  is read by the section reader, last before the sheet, after the other readers, so the
-  reading is of the screen the owner sees (below, „Every section is read blind, whole").
+  is read by the section reader, after the other readers, so the reading is of the
+  screen the owner sees (below, „Every section is read blind, whole"); then, last before
+  the sheet, each page's screens are put beside the craft bar's sections, and their
+  places and the page's line are printed on the sheet (below, „Each section beside the
+  craft bar").
   One sheet, labelled by section and composition: the owner names screens to redo, and a
   redone screen comes back as two alternatives. The picked screens are the build's
   targets (step 5).
@@ -1628,6 +1658,53 @@ from the layout component the page imports). A whole-site run's inventory:
   owner sees it. A hero led by a photograph, an illustration or an atmosphere claims
   nothing about the product; the reader says, in its own words, whether it suits the
   headline and the site's visitor (`PRODUCT.md`'s Users).
+- **Each section beside the craft bar.** A picture ranked alone says nothing of what lies
+  between the pieces — the section's ground, its spacing and alignment, its type and the
+  steps between its sizes, how much text it holds — and a section carried by type, a
+  number or a quote holds no piece at all; the section reader judges whether a section
+  is understood, not how finished it looks, and the gallery reader sees the page whole,
+  which hides it. So every section of a page is also put beside the craft bar's sections
+  for how finished it looks, and only for that.
+  - **Where it runs.** At the diagnosis, on today's sections (2b, item 6, beside
+    Assessment A; none on a placeholder page); at C, on each page's first screens once
+    the section reader's recomposes are done, last before the sheet; and at step 6, on
+    the built page. Not on a direction's pair, which shows two screens rather than a
+    page's sections (`docs/site/look.md` → 3 → „B. The language").
+  - **The pictures.** Ours are the section crops the section reader reads at that point
+    (above, „Every section is read blind, whole"; at the diagnosis, 2b item 6's), each
+    whole at the judging width. The craft bar's are the sections of each site's homepage,
+    cut whole into the run's craft-bar snapshot (2b, item 7; „The craft-bar store"),
+    their floor the crops' (`defaults.craftBar.minCrops` from
+    `defaults.craftBar.minCropSites` sites): under it, the readings place nothing in that
+    set. The anchors are four sections the owner has turned down for how finished they
+    look, drawn at random from the calibration gallery's `anchors/sections/` (5 → „The
+    owner's reactions"); where fewer are filed, each reading holds all of them. **With
+    none filed, the readings are not run**, and the print, the sheet or the report says
+    so in one line, naming how a section becomes an anchor.
+  - **The readings.** One set per page at each point — every section of ours on that
+    page (at C every screen drawn for it, a section drawn as two screens with both),
+    every craft-bar section crop, and the anchors — made by the agent that cut our crops
+    with `design-harness blind-set --sections`, once it has opened every crop as „Beside
+    the craft bar" opens its own, and read by two readings of `design-harness blind-read
+    --question section-rank`, each in an order and under names of its own. A reading is
+    trusted, taken again, or left out exactly as „Beside the craft bar" → „The anchors"
+    says of its readings, the craft bar's sections standing for its pictures.
+  - **The place, printed.** Each section of ours gets its place averaged over the
+    trusted readings, beside the median of the craft bar's sections: above it or below
+    it, with each reading's own place, the single change each reading named, the readers'
+    reasons for the sections ranked above it and any cheap-or-unfinished names. The page
+    gets one line: how many of its sections stand above the craft bar's median, of how
+    many. At the diagnosis both are printed at step 4 (4 → „The sections beside the craft
+    bar"); at C, beside each screen on the sheet, with the page's line; at step 6, in the
+    report, each section beside its place at the diagnosis and, where the run drew it, at
+    C, and the page's line before and after, beside the gallery reader's place. What is
+    compared is above or below the median, not the rank: each set holds all of a page's
+    sections, which rank against each other as well.
+  - **What it does not do.** A section's place sends nothing back, marks nothing to
+    recompose, changes no recommendation at a stop and is no miss at step 6: it is
+    information for the owner, as a piece's place is. A redraw comes from a defect a
+    reader or a check names, or from the owner, named at a stop; a section the owner
+    then calls cheap or unfinished is what the anchors are filed from.
 - **A generated picture on the page** — a painting, an atmosphere, any picture that is
   not the app (a generated picture of the app's output, a document or a phone, is a
   picture of the app: its brief is 3's, its render made as „Build paths" says) — is made
@@ -1680,6 +1757,11 @@ from the layout component the page imports). A whole-site run's inventory:
   walked through, a number worth stating — is never stood in for either: it goes to the
   report's **content to make**, each item with what it would prove and the section it
   would fill.
+- **The sections beside the craft bar.** After Assessment A's section verdicts, each
+  section's place from the diagnosis's readings (3 → „Each section beside the craft
+  bar") — above or below the craft bar's median, with each reading's own and the single
+  change each named — and the page's line, or the one line that says why no place is
+  given. They are information, printed and never asked.
 - **The sheets** — the language pairs, the compositions and the page's screens — label
   each picture with its direction, its composition or its section; the page's sheet
   lists what carries each section and its parts, beside the same list for each reference
@@ -1811,6 +1893,11 @@ from the layout component the page imports). A whole-site run's inventory:
   reader per section, as part of the shared step 6 (1–2); which failure is a miss, and
   which is only reported, is 3 → „Every section is read blind, whole" → „On the built
   page", whatever the spec's acceptance criteria say.
+- **Every section of the built page is put beside the craft bar once more**, from the
+  section crops its section readers read (3 → „Each section beside the craft bar"): each
+  section's place is printed in the report beside its place at the diagnosis and, where
+  the run drew it, at C, and the page's line before and after, beside the gallery
+  reader's place. A place is no miss, whatever it moved.
 - **Where the run drew first screens, Assessment A also says what they dared that the
   build did not** (Impeccable's code-led finish check), section by section.
 - **The built page's sections are listed again** by Assessment A as at the diagnosis (3

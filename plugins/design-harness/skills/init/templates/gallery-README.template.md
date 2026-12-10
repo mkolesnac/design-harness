@@ -11,9 +11,11 @@ filed; the run's own drafts never are.
 - `references/` — sections of other sites the owner pointed at.
 - `too-quiet/`, `too-loud/`, `too-analogue/`, `wireframe-like/` — pages the owner
   rejected, by the reaction.
-- `anchors/` — pieces the owner rejected, hidden among a run's own in the craft-bar
-  readings so a reading can be trusted. Empty until the owner rejects a piece: until
-  then the readings place nothing.
+- `anchors/` — pieces the owner turned down for how finished they look, hidden among a
+  run's own in the craft-bar readings so a reading can be trusted; `anchors/sections/`
+  holds the sections turned down the same way, for the readings of sections. Each is
+  filed at the learnings, on the owner's yes, when the owner calls a piece or a section
+  cheap or unfinished. Until one is filed, the readings of that kind place nothing.
 
 ## references/
 

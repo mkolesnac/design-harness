@@ -1241,10 +1241,12 @@ the session, credited to them and dated.
   filed), never a sentence in a
   record: the reaction stays in the run's spec and binds that run only (step 5 → „The
   owner's reactions stay in the run"). Where the procedure files the owner's reactions
-  at steps of its own, those govern and this step proposes no picture: on a marketing
-  site, `docs/site/core.md` → „What the site adds to the shared steps" → 5 → „The
-  owner's reactions" (nothing else is filed as a reaction's picture, at the learnings
-  neither; the items below still apply). Where it names
+  at steps of its own, those govern and this step proposes no picture but the ones that
+  passage hands to it: on a marketing site, `docs/site/core.md` → „What the site adds to
+  the shared steps" → 5 → „The owner's reactions", whose anchors — a section or a piece
+  the owner turned down for how finished it looks — this step proposes, into the
+  gallery's folder that passage names (nothing else is filed as a reaction's picture, at
+  the learnings neither; the items below still apply). Where it names
   none (a product UI), this step proposes them;
 - a criterion a judgement should apply → the surface's `PRODUCT.md`, only in the
   owner's words, credited to them;

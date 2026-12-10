@@ -117,8 +117,9 @@ Then each candidate has one standing:
 - **proposed** — its destination a record, the records not holding it yet;
 - **held** — named with where, and not proposed (step 8);
 - **named only** — a destination of step 8 that writes no record (its last two items,
-  and its passage on a procedure that files the owner's reactions at steps of its own),
-  with that passage; and a choice that fits no item of step 8's routing (an argument
+  and its passage on a procedure that files the owner's reactions at steps of its own,
+  but for the anchors that passage hands to this skill, which are proposed), with that
+  passage; and a choice that fits no item of step 8's routing (an argument
   picked as text; a recommended option taken at a stop whose options are not pictures
   or compositions, such as a blocked finding's narrower fix where the rule it kept is no record's — a
   ruling in a comment), with that reason. A
@@ -163,7 +164,9 @@ a „Leave it" writes nothing:
 - a reaction's pictures are copied from where Step 2 found them (the page as
   built captured anew, with the capture tool the procedure's step 2 uses for the surface, from
   a dev server started as `docs/engine/steps.md` → 1 → „The surface's dev server" says
-  and stopped after) into the verdict folder — made first where it is not there
+  and stopped after) into the verdict folder — an anchor's into the folder the site's
+  passage names, `anchors/sections/` for a section and `anchors/` for a piece, cropped
+  as that passage says — made first where it is not there
   (`mkdir -p`), each picture copied with `cp`, every path written out
   (`docs/engine/steps.md` → „Who does what") — with a line in the gallery's `README.md`:
   the picture, the reaction in the owner's words, the date;

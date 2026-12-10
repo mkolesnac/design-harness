@@ -298,6 +298,7 @@ to. It asks about each one:
 | What you said | Where it goes | Example |
 |---|---|---|
 | A reaction to a picture | The gallery, as the picture itself, in a folder named after your verdict | "too loud" → `calibration/too-loud/` |
+| On a site, calling a section or a picture of the app cheap or unfinished | The gallery's anchors, as the picture itself (explained below) | "this section looks cheap" → `calibration/anchors/sections/` |
 | A way to judge | `PRODUCT.md`, in your words | "every claim needs a number" |
 | A colour, size or value | `DESIGN.md` | "the background is pure white" |
 | A rule for how runs go | `PRODUCT.md` → "Design-run instructions" | "sign in as the demo account" |
@@ -305,6 +306,16 @@ to. It asks about each one:
 On a site, the screens you had built, and any sheet of pictures you pointed it to, go
 into the gallery without a question. A design you pick among alternatives never becomes
 a written rule: it applies to that run only, and at most its picture joins the gallery.
+
+**How a site run compares its work with the craft bar.** Separate Claude readers, who
+see only pictures, rank each section and each picture of the app on a page beside
+sections and pictures cut from the craft-bar sites, from the most finished to the least.
+The run tells you whether each of yours stands in the better or the worse half of the
+craft bar's, and what the readers would change. This is information for you: it never
+sends anything back to be redrawn. Hidden among the pictures are a few that you once
+called cheap or unfinished, called **anchors**. If a reader ranks an anchor in the
+better half, the run doesn't trust that reader. Until you have filed some anchors, the
+run gives no such places and says so.
 
 ## Reference
 
