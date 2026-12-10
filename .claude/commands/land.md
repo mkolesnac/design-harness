@@ -100,8 +100,8 @@ node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp>
 ```
 
 A failure is fixed in the procedure here; then `status` again, and the sets it names are
-walked by fresh walkers until none is left. A note that fails no run is fixed only from the first
-set's first walk; any other is named in the report as a follow-up. Skip the walk
+walked by fresh walkers until none is left. Only a failure is fixed here; a note is named in
+the report as a follow-up (`/commit` → step 4). Skip the walk
 only when the owner says so.
 
 Then commit what the walk changed, after `/commit`'s steps 2, 3 and 5 (the tests, the leak check, the docs for people):

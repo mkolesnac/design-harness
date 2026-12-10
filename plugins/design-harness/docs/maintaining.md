@@ -72,7 +72,18 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   criterion common to every set and for its runs' own, with the passage at fault and a
   proposed fix. A walk reads a set's twenty or thirty files in full, and a change to a
   file every set reads sends all five back to the start, so the walk is ordered to find
-  what is wrong as cheaply as it can:
+  what is wrong as cheaply as it can. **Only a failure is fixed in the change, and only a
+  failure walks a set again.** A failure names the run, the step and what a run following
+  the text would do wrong there: stop, guess, contradict a passage, or do something its
+  criteria rule out. Every other finding is a note — wording, a clearer reference, a
+  passage that could say more. A careful reader of the procedure always finds notes, so a
+  change that fixed them and walked again would find a fresh set each time and never
+  settle: a note is never fixed in the change whose walk found it, is listed in the
+  change's report as a follow-up, and is taken later, with others, when the owner asks
+  for it or a real run stumbles on it. The walk of a change that takes follow-ups judges
+  failures only, as every walk does, and the notes it finds wait in turn. A walker's
+  prompt asks for pass or fail per criterion, each failure with the passage at fault and
+  a fix, and nothing more:
 
   1. **The rules the change touches are found before anything is walked.** Name each rule
      of the procedure the change adds to or alters — where a run may stop, what it reads
@@ -82,21 +93,20 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
      (`grep -rn`); a rule stated in several places is edited in all of them, in the same
      pass. Then one fresh `general-purpose` agent is given the diff and only the files
      those searches found, and asked one thing: does any passage now contradict another,
-     or still name what the change removed? What it finds is fixed before the first
-     walker starts. It reads a handful of files where a walk reads a set.
+     or still name what the change removed? The contradictions and stale names it finds
+     are fixed before the first walker starts; anything else it suggests is a note. It
+     reads a handful of files where a walk reads a set.
   2. **One set walks first, alone:** the set whose runs the change is for (the product-UI
      set for a change to `docs/ui/`), else the one `status` names with the most changed
-     files. Everything its first walk reports is fixed — a failure, and a note that fails
-     no run alike — and it is walked again by a fresh walker until it passes; from its
-     second walk on, a note that fails no run is left for a follow-up, as in step 3.
+     files. Each failure is fixed, and it is walked again by a fresh walker until it
+     passes.
   3. **Then every other set `status` names walks, in parallel, on that text.** A failure
      is fixed in the procedure, and every set whose reading the fix changed — the failing
      one, and any other that reads a file the fix touched — is walked again by a fresh
-     walker until every run passes. A note that fails no run is not fixed in this change:
-     the report lists it as a follow-up, for a later change to take with others, so one
-     walk carries several.
+     walker until every run passes.
 
-  The change's report names the sets walked, in their order, and their results.
+  The change's report names the sets walked, in their order, their results, and the
+  notes left as follow-ups.
 
   **Which sets a change walks is computed, not looked up.** A set walks when any file it
   reads differs from the text it last passed on: the same text gives the same walk. What

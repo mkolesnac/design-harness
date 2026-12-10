@@ -81,21 +81,31 @@ read text the commit does not hold: stage it or leave the change out before walk
 the staged diff changes what `docs/settings.md` says a setting, a record's absence or a
 default means, add the sets of 2–4 whose runs have it so.
 
-Name the sets, then walk them in that section's order:
+Name the sets, then walk them in that section's order. **Only a failure is fixed in this
+commit, and only a failure walks a set again.** A failure names the run, the step and
+what a run following the text would do wrong there: stop, guess, contradict a passage,
+or do something the scenario's criteria rule out. Every other finding is a note, however
+good — wording, a clearer reference, a passage that could say more. A note is never
+fixed in the commit whose walk found it, and never sends a set back to be walked: it is
+listed in the report as a follow-up, and taken later, with others, only when the owner
+asks or a real run stumbles on it. A commit that takes such follow-ups is walked like any
+other, and the notes its own walk finds wait in turn.
 
 1. Find every passage that states a rule the change touches and edit them together, then
    have one fresh `general-purpose` agent, given the staged diff and only those files,
    say whether any passage contradicts another or still names what the change removed.
-   Fix and stage what it finds.
+   Fix and stage the contradictions and stale names it finds; what else it suggests is a
+   note.
 2. Walk the first set alone — the one the change is for, else the one `status` names with
    the most changed files — with one fresh `design-harness:dry-run-walker` agent, given
-   the plugin root and the staged diff. Fix and stage everything its first walk reports,
-   notes that fail no run included, and walk it again until it passes; from then on a note
-   that fails no run is left for a follow-up.
-3. Walk every other set `status` names, one fresh walker each, in parallel. A failure is
-   fixed and staged, then `status` again — it names the failing set and any passed set
-   whose reading the fix touched — and those are walked by fresh walkers until none is
-   left. A note that fails no run is left for a follow-up and named in the report.
+   the plugin root and the staged diff. Its prompt asks for pass or fail per criterion,
+   each failure with the passage at fault and a fix, and asks for nothing else: no list of
+   improvements. Fix and stage each failure, and walk the set again with a fresh walker
+   until it passes.
+3. Walk every other set `status` names, one fresh walker each, in parallel, with the same
+   prompt. A failure is fixed and staged, then `status` again — it names the failing set
+   and any passed set whose reading the fix touched — and those are walked by fresh
+   walkers until none is left.
 
 Each set that reports every run passing is recorded with the stamp `status` gave before its
 walk:
@@ -162,5 +172,5 @@ Then run `<hook>` again: it now reads the new message. A hit is fixed with
 
 A few lines: the commit (hash and subject), what was left out as another session's, the
 tests' result (and any flaky test, by name), whether the leak check ran, the dry-run
-sets walked or skipped (in a worktree: the sets `/land` will walk), and step 5's outcome: whether the guide needed a change, the
+sets walked or skipped, the notes left as follow-ups (one line each) (in a worktree: the sets `/land` will walk), and step 5's outcome: whether the guide needed a change, the
 diagrams rendered, and the fresh reader's findings.
