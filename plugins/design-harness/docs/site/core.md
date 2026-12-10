@@ -372,8 +372,9 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   a picture of the app or a graphic built in the page that the owner turns down for how
   finished it looks — calls it cheap, unfinished, amateurish or the like, at a stop or
   after the build — is proposed by `/design-harness:lessons` (`docs/engine/steps.md` →
-  8) as an anchor of the craft-bar readings (3 → „Beside the craft bar" → „The anchors";
-  „Each section beside the craft bar"): a section as the crop the section readings take,
+  8) as an anchor: of the section readings for a section (3 → „Each section beside the
+  craft bar"), of the craft-bar readings for a piece (3 → „Beside the craft bar" → „The
+  anchors"). A section goes as the crop the section readings take,
   whole at the judging width, into the gallery's `anchors/sections/`; a piece as the crop
   the craft-bar readings take, into `anchors/`; each with its `README.md` line (the
   picture, the owner's words, the date). A candidate the owner merely did not pick, and a
@@ -1414,7 +1415,9 @@ from the layout component the page imports). A whole-site run's inventory:
     → „A generated picture on the page" says (without its generator, as „Build paths" →
     „Without image generation" says), an illustration or an abstract shape is a graphic
     built in the page (3 → „Graphics built in the page"), and neither goes to the picture
-    reader or the craft-bar readings; its brief keeps its claim and says it shows the
+    reader or the craft-bar readings, which are for pictures of the app; the section it
+    stands in is still read whole by the section readings, as every section is (3 →
+    „Each section beside the craft bar"); its brief keeps its claim and says it shows the
     visitor's world, and the report lists it with the pieces below. The picture carries no
     caption about the stage: the page's words say what the product will do. The report
     lists each such piece for the owner to check against the product once it is built.
@@ -1745,8 +1748,9 @@ from the layout component the page imports). A whole-site run's inventory:
   viewport with `design-harness mock-shots`. Each render is judged there by a blind
   reader that says whether it suits the section's words and the site's visitor, as a
   hero's photograph is read (3 → „Beside the craft bar"); a photograph gets no words
-  check and no craft-bar reading, which are for pictures of the app. The renders then
-  reach the owner as the photograph question (step 5). Without either generator's key:
+  check and no craft-bar reading, which are for pictures of the app, while its section is
+  read whole by the section readings (3 → „Each section beside the craft bar"). The
+  renders then reach the owner as the photograph question (step 5). Without either generator's key:
   „Build paths" → „Without image generation". A picture of the
   app stays honest about capability (`PRODUCT.md`'s pictures' rules). Nothing of it
   enters the repo before step 5.

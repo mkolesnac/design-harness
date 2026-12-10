@@ -907,7 +907,8 @@ candidates and their stops.
     window or app frame and no live data, and no caption about the stage; a candidate the
     picture reader calls a real app piece is redrawn before the owner sees it;
   - the illustration and the photograph are pictures of the visitor's world, their
-    briefs saying so, outside the picture reader and every craft-bar reading; the
+    briefs saying so, outside the picture reader and every craft-bar reading (the section
+    readings still read the hero whole, as every section); the
     photograph is made and judged as `docs/site/core.md` → 3 → „A generated picture on
     the page" says;
   - the redrawn-pictures question offers the designed piece and today's picture in the

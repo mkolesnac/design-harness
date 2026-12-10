@@ -532,8 +532,8 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
   pictures and a `README.md` line; `docs/engine/steps.md` → 8).
 - **Read by:** the gallery reading (`docs/site/core.md` → 3 → „Judged against the
   calibration gallery, not counted"); the anchors of the craft-bar readings
-  (`anchors/` for the pieces, `anchors/sections/` for the sections, `design-harness
-  blind-set`); the picture agent's `liked/` and
+  (`anchors/`) and of the section readings (`anchors/sections/`), drawn by
+  `design-harness blind-set`; the picture agent's `liked/` and
   `approved/`; the settle (`liked/` → `approved/`). On a `ui` surface it is where
   `/design-harness:lessons` files the owner's reactions, as pictures
   (`docs/engine/steps.md` → 8).
