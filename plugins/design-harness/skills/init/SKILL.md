@@ -242,8 +242,10 @@ proposal is a guess only once the owner picks it, and then it carries its mark.
      below) in the background, and go on with topic 7.
    - **The sheets**, the interview's last call, once the agent has returned: its option
      sheets, one or two, linked to the owner (markdown links to their absolute paths),
-     then one call, one multi-select question per sheet, „Which of these sites look well
-     made to you? Tick any." — its sites' addresses as options, then „None of these".
+     then one call, one multi-select question per sheet, „Which of the sites on sheet <n>
+     look well made to you? Tick any." (the sheet's number as the agent's report numbers
+     it, so no two questions of the call read alike) — its sites' addresses as options,
+     then „None of these".
      The ticked sites, and any address typed under „Other", are the craft bar. A site not
      ticked is filed nowhere. Where the agent made no sheet (no site passed), there is
      no sheet call, and the report says the craft bar is empty.

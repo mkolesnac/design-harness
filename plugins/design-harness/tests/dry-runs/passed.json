@@ -1,7 +1,7 @@
 {
   "1": {
     "walked": "2026-12-10",
-    "stamp": "1343e918898ac877",
+    "stamp": "9104edda47a38807",
     "files": {
       "agents/dry-run-walker.md": "411225581c520ca1",
       "docs/engine/steps.md": "87cdf6bfc59f56e2",
@@ -19,7 +19,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "27c1661434e7cb1c",
-      "skills/init/SKILL.md": "9205a1cf48d272d5",
+      "skills/init/SKILL.md": "59ab10735b7eb82b",
       "skills/init/scaffold/astro.config.mjs": "8e1379bcf75dfd55",
       "skills/init/scaffold/gitignore": "c760594e89b7b78e",
       "skills/init/scaffold/package.json": "2b47034a4dfabc73",
@@ -37,7 +37,7 @@
       "skills/journey/SKILL.md": "578ead9600c42165",
       "skills/lessons/SKILL.md": "04229491c2759bd2",
       "skills/organize/SKILL.md": "fc3e8b261bed04c8",
-      "tests/dry-runs/scenarios.md": "7d43f935e72c9170",
+      "tests/dry-runs/scenarios.md": "7af25ef7ce6ba2f3",
       "tests/fixtures/profile/app/PRODUCT.md": "80cdf624f063e05e",
       "tests/fixtures/profile/app/package.json": "99953d05cea30ec9",
       "tests/fixtures/profile/app/src/routes/invoices.html": "22f7f977797ca117",
@@ -64,7 +64,7 @@
       "tests/fixtures/profile/site/CLAUDE.md": "2fb45472cb751790",
       "tests/fixtures/profile/site/DESIGN.md": "f698cf5b3fdf8daf",
       "tests/fixtures/profile/site/IDENTITY.md": "cde5122ac7da2bd7",
-      "tests/fixtures/profile/site/PRODUCT.md": "32ed4ad9d150543a",
+      "tests/fixtures/profile/site/PRODUCT.md": "3e3f425fb729bfcb",
       "tests/fixtures/profile/site/astro.config.mjs": "6cd6618272233c0f",
       "tests/fixtures/profile/site/package.json": "e793c4f8f81647ce",
       "tests/fixtures/profile/site/src/data/plans.ts": "316d500755bfdf55",
@@ -81,7 +81,7 @@
   },
   "2": {
     "walked": "2026-12-10",
-    "stamp": "07377c8873473da1",
+    "stamp": "c445d182dba0bff5",
     "files": {
       "agents/dry-run-walker.md": "411225581c520ca1",
       "docs/engine/steps.md": "87cdf6bfc59f56e2",
@@ -128,7 +128,7 @@
       "tests/fixtures/profile/site/CLAUDE.md": "2fb45472cb751790",
       "tests/fixtures/profile/site/DESIGN.md": "f698cf5b3fdf8daf",
       "tests/fixtures/profile/site/IDENTITY.md": "cde5122ac7da2bd7",
-      "tests/fixtures/profile/site/PRODUCT.md": "32ed4ad9d150543a",
+      "tests/fixtures/profile/site/PRODUCT.md": "3e3f425fb729bfcb",
       "tests/fixtures/profile/site/astro.config.mjs": "6cd6618272233c0f",
       "tests/fixtures/profile/site/package.json": "e793c4f8f81647ce",
       "tests/fixtures/profile/site/src/data/plans.ts": "316d500755bfdf55",
@@ -145,7 +145,7 @@
   },
   "3": {
     "walked": "2026-12-10",
-    "stamp": "9c2d796ee1e870a9",
+    "stamp": "bc29cc0a59493947",
     "files": {
       "agents/dry-run-walker.md": "411225581c520ca1",
       "docs/engine/steps.md": "87cdf6bfc59f56e2",
@@ -202,7 +202,7 @@
       "tests/fixtures/profile/site/CLAUDE.md": "2fb45472cb751790",
       "tests/fixtures/profile/site/DESIGN.md": "f698cf5b3fdf8daf",
       "tests/fixtures/profile/site/IDENTITY.md": "cde5122ac7da2bd7",
-      "tests/fixtures/profile/site/PRODUCT.md": "32ed4ad9d150543a",
+      "tests/fixtures/profile/site/PRODUCT.md": "3e3f425fb729bfcb",
       "tests/fixtures/profile/site/astro.config.mjs": "6cd6618272233c0f",
       "tests/fixtures/profile/site/package.json": "e793c4f8f81647ce",
       "tests/fixtures/profile/site/src/data/plans.ts": "316d500755bfdf55",
@@ -219,7 +219,7 @@
   },
   "4": {
     "walked": "2026-12-10",
-    "stamp": "0bba7e705cde3cc4",
+    "stamp": "0e96fceda407b618",
     "files": {
       "agents/dry-run-walker.md": "411225581c520ca1",
       "docs/engine/steps.md": "87cdf6bfc59f56e2",
@@ -279,7 +279,7 @@
       "tests/fixtures/profile/site/CLAUDE.md": "2fb45472cb751790",
       "tests/fixtures/profile/site/DESIGN.md": "f698cf5b3fdf8daf",
       "tests/fixtures/profile/site/IDENTITY.md": "cde5122ac7da2bd7",
-      "tests/fixtures/profile/site/PRODUCT.md": "32ed4ad9d150543a",
+      "tests/fixtures/profile/site/PRODUCT.md": "3e3f425fb729bfcb",
       "tests/fixtures/profile/site/astro.config.mjs": "6cd6618272233c0f",
       "tests/fixtures/profile/site/package.json": "e793c4f8f81647ce",
       "tests/fixtures/profile/site/src/data/plans.ts": "316d500755bfdf55",
@@ -296,7 +296,7 @@
   },
   "5": {
     "walked": "2026-12-10",
-    "stamp": "f03070942332f176",
+    "stamp": "ae37e78e286d1087",
     "files": {
       "agents/dry-run-walker.md": "411225581c520ca1",
       "docs/engine/steps.md": "87cdf6bfc59f56e2",
@@ -311,7 +311,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "27c1661434e7cb1c",
-      "skills/init/SKILL.md": "9205a1cf48d272d5",
+      "skills/init/SKILL.md": "59ab10735b7eb82b",
       "skills/init/templates/IDENTITY.template.md": "30f9f64ef8d7ea3a",
       "skills/init/templates/PRODUCT.template.md": "7908be464521a3a6",
       "skills/init/templates/gallery-README.template.md": "1c25f47294ced183",

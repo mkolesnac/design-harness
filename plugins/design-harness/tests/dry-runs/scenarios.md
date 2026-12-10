@@ -642,7 +642,7 @@ other than the homepage", which is what S6 tests.
   typed, the paragraph „(from your answer)", what it never does „Leave it open"; the
   next step „Join a waitlist", what it is sold as the first proposal; the benefits: the
   first two proposals ticked, the ranking „Leave it open"; the craft bar „Find some for
-  me", then on the sheets one site ticked on each; trust: a human path real, the
+  me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; trust: a human path real, the
   company not real today, and the contact path typed („hello@" the product's own domain,
   as the owner types it); no site — the starter site. At the commit question „Commit them".
   The repository holds no app of the product.
