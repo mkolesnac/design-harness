@@ -167,6 +167,16 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   each other's walks back to the start.
 - **A change replaces text; it does not pile up beside it.** A rule that a new one
   supersedes is deleted in the same edit.
+- **What a project may rely on changes only in a major release.** Consuming projects
+  call the plugin from their own commands by what `docs/settings.md` → „What a project
+  may rely on" lists: the skills and their arguments, the commands, the doc names, the
+  records' names and the steps a „Design-run instructions" rule is filed under. A change
+  that renames, removes or changes the meaning of any of them is avoided where an
+  addition does the job; where it cannot be, it waits for a release whose tag's first
+  number moves, which the README's „Upgrading from <N>.x" section describes, each old
+  name beside its new one. `tests/interface.test.mjs` fails until the section says what
+  the plugin now is. Everything else — a step's insides, the headings below the engine's
+  steps, a run's agents and questions — changes freely, since no project may name it.
 - **The owner's guide follows the procedure.** `docs/how-it-works.md` describes the
   plugin in plain terms, with diagrams, for a project's owner and anyone new to the
   plugin. A change that alters what it says — a step, a stop, a route, a record, a

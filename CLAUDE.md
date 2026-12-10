@@ -47,6 +47,10 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
 
 ## Rules
 
+- **What a project may rely on is the plugin's interface.** Consuming projects pin a tag
+  and name only what `docs/settings.md` → „What a project may rely on" lists; a rename
+  or removal there waits for a major release (`docs/maintaining.md` → „Changing the
+  procedure"), and `tests/interface.test.mjs` keeps the list true.
 - **No project content in the plugin.** The repository is public and generic: no tracked
   file, file name or commit message names a project the plugin serves, its domain or its
   paths. `tests/no-project-content.test.mjs` checks every tracked file and every commit

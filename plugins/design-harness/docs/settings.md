@@ -838,3 +838,71 @@ surface:
 - `viewports`, the kind's (`defaults.viewports.<kind>`); `canvasHex`, `DESIGN.md`'s
   canvas colour or `defaults.canvasHex`; `craftBar`, the sites of `PRODUCT.md` → „The
   craft bar".
+
+## What a project may rely on
+
+A project's own files — its commands, skills, agents and hooks, and its `CLAUDE.md`
+files outside the everyday section — may name what this section lists, and nothing
+else of the plugin. The list changes only in a release whose tag's first number moves,
+with a section of the README, „Upgrading from <N>.x", that names each old name and its
+new one; a project pins a tag (README → „Pin a version"), so a change reaches it only
+when it moves the pin. Everything else changes in any release: what happens inside a
+step, the numbering and headings below a step, the order of a run's work, its agents,
+its questions and its stops. `tests/interface.test.mjs` fails when a list here and the
+plugin disagree.
+
+- **What a project's text may do with it.** Start a skill with its arguments, call a
+  command, hand an agent a doc by its name, and write its records. A project's command
+  that starts a run says what it passes and what it gets back, and leaves the run to the
+  skill: it does not restate the run's steps, cite a heading inside a doc, or describe
+  what the run does on its way. A rule the project wants a run to follow is a line of
+  its „Design-run instructions", which the run reads at step 0. The everyday section of
+  a surface's `CLAUDE.md` is the plugin's text, rewritten each time
+  `/design-harness:init` runs, and is exempt.
+- **The skills, with their arguments** as each skill's `argument-hint` gives them:
+  - `/design-harness:init` `[<folder>] [<brief file>] [auto]`
+  - `/design-harness:improve` `[<surface>[/<page or route>]] [note…] [--spec <file> | --verify <spec file>] [auto]`
+    — what each argument means, a folder of captures the note names included:
+    `skills/improve/SKILL.md` → „Arguments"
+  - `/design-harness:lessons` `[<surface>] [auto]`
+
+  The vendored skills, by name only (what they do is their upstream's, „Updating
+  Impeccable and Intent" in `docs/maintaining.md`): `/design-harness:impeccable`,
+  `/design-harness:evaluate`, `/design-harness:fortify`, `/design-harness:journey`,
+  `/design-harness:organize`.
+- **What a run gives back.** A run that built ends with its work committed on its
+  worktree's branch, never merged, and a report naming the branch and the preview link.
+  Under `--spec` it writes the spec file: its head (the procedure, the scope in the
+  arguments' own words, the surface, the commit and the date), the spec, a folder of
+  pictures beside it named as the file plus `-assets`, and „Records the build writes".
+  Under `--verify` it reports a fix list and changes nothing. Under `auto` it asks
+  nothing, and returns what it could not settle as decision-stop items.
+- **The commands**, `design-harness <command>`, each with the options its `--help`
+  prints: `setup`, `config`, `docs`, `doctor`, `help`; and the tools `impeccable`,
+  `static-server`, `mock-shots`, `login`, `app-shots`, `measure`, `crop`, `page-mock`,
+  `page-text`, `page-set`, `option-sheet`, `lightest-pixel`, `contrast`,
+  `detect-overlay`, `site-walks`, `pw-walk`, `blind-read`, `blind-set`,
+  `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
+  `composite-masked`, `composite-edit`, `nbsp-diff`.
+- **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
+  whole: `engine/steps`, `how-it-works`, `maintaining`, `settings`, `site/app-pictures`,
+  `site/core`, `site/facts`, `site/look`, `site/maintain`, `site/page`, `site/pictures`,
+  `site/records`, `site/run`, `site/settle`, `site/verification`, `site/voice`,
+  `site/whole-site`, `ui/core`, `ui/new-screen`, `ui/run`, `ui/second-area`,
+  `ui/whole-surface`. The name is stable; a heading or a step number inside the doc is
+  not.
+- **The settings file**, `design-harness.json`, version 2, written by `setup` alone;
+  a project reads it through `design-harness config show`, whose output this doc
+  describes („What `config show` adds").
+- **The records**: each record's name and default path in the layout (above, „The
+  records"), and what the plugin reads in them by name —
+  - in `PRODUCT.md`, the marker `<!-- impeccable:product-schema 1 -->`, „The craft bar",
+    „Design-run instructions", and in it the bullets that open `**A second area: <name>**`;
+  - in `IDENTITY.md`, the first line `look: …`, „Pages" and „Fixed and open";
+  - in a surface's `CLAUDE.md`, the everyday section's two marker lines.
+- **The steps a rule of „Design-run instructions" is filed under**, as its `###`
+  heading names them: `0 — Scope`, `1 — Worktree`, `2 — Capture`, `3 — Diagnose`,
+  `4 — Print the recommendation`, `5 — Build`, `6 — Verify`, `7 — Report`,
+  `8 — Learnings` — the number binds the rule to the step, and the words after it open
+  the step's heading in `docs/engine/steps.md`. The numbers and these words are stable;
+  the sub-steps (`2b`, `2c` …), their items and their headings are not.
