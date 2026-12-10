@@ -10,21 +10,27 @@ import {
   DECIDING_RULE,
   DEFAULT_MAX_REQUESTS,
   DEFAULT_RUNS,
+  LABELS_SCHEMA,
   REWRITE_RULE,
   VERDICT_SCHEMA,
   aggregateRuns,
+  buildLabelsCall,
   buildSentenceCall,
   copyBrief,
   formatCopyReport,
   generatedQuestion,
+  labelSets,
+  labelsBrief,
   languageName,
   modeBrief,
   needsMoreRuns,
   parseCopyArgs,
   parseCopyFile,
+  parseLabelsVerdict,
   parseSentenceVerdict,
   requestPlan,
   sentenceJobs,
+  setNeedsMoreRuns,
   siteSourceLanguage,
   sourceLanguages,
   splitSentences,
@@ -79,6 +85,12 @@ describe('parseCopyArgs', () => {
     expect(parseCopyArgs(['--context', ' ', 'r.txt'], DEFAULTS).error).toMatch(/--context needs a value/);
   });
 
+  test("--labels reads a screen's labels as a set, by the rules of interface text", () => {
+    expect(parseCopyArgs(['--labels', '--context', 'The invoice list.', '--rules-file', 'c.md', 'l.txt'], DEFAULTS)).toMatchObject({ mode: 'labels', rulesFile: 'c.md', context: 'The invoice list.' });
+    expect(parseCopyArgs(['--labels', 'l.txt'], DEFAULTS).error).toMatch(/--labels needs --rules-file/);
+    expect(parseCopyArgs(['--labels', '--rules-file', 'c.md', 'l.txt'], DEFAULTS).error).toMatch(/--rules-file needs --context/);
+  });
+
   test('no copy mode is picked by name any more: --for is an unknown option', () => {
     expect(parseCopyArgs(['--for', 'text', 'r.txt'], DEFAULTS).error).toMatch(/unknown option --for/);
   });
@@ -109,13 +121,18 @@ describe('the copy file', () => {
   test('reads sections, their notes and their lines; drops empty sections', () => {
     const text = ['# Hero', '> The invoice is ready.', '> Nothing to learn.', 'Headline', '', 'Lead one. Lead two.', '# Empty', '# Docs', 'Heading'].join('\n');
     expect(parseCopyFile(text)).toEqual([
-      { label: 'Hero', note: 'The invoice is ready. Nothing to learn.', lines: ['Headline', 'Lead one. Lead two.'] },
-      { label: 'Docs', note: null, lines: ['Heading'] },
+      { label: 'Hero', note: 'The invoice is ready. Nothing to learn.', lines: ['Headline', 'Lead one. Lead two.'], kept: [] },
+      { label: 'Docs', note: null, lines: ['Heading'], kept: [] },
     ]);
   });
 
+  test('a ~ line is kept as context, never judged; a section of kept lines alone is dropped', () => {
+    const text = ['# Invoices', '~ Invoices', '~ Client', 'Not sent', 'Send invoice', '# Settings', '~ Save'].join('\n');
+    expect(parseCopyFile(text)).toEqual([{ label: 'Invoices', note: null, lines: ['Not sent', 'Send invoice'], kept: ['Invoices', 'Client'] }]);
+  });
+
   test('puts lines before the first section under „(untitled)"', () => {
-    expect(parseCopyFile('Just a line')).toEqual([{ label: '(untitled)', note: null, lines: ['Just a line'] }]);
+    expect(parseCopyFile('Just a line')).toEqual([{ label: '(untitled)', note: null, lines: ['Just a line'], kept: [] }]);
   });
 });
 
@@ -152,6 +169,16 @@ test('sentenceJobs gives every sentence its section, note, line and the section 
     ['Two.', 1],
   ]);
   expect(jobs[2]).toMatchObject({ section: 'Docs', note: 'n', context: 'Heading\nOne. Two.' });
+  expect(sentenceJobs([{ label: 'D', note: null, lines: ['One.'], kept: ['Kept.'] }])[0].context).toBe('One.\nKept.');
+});
+
+test('labelSets gives one set per screen, its labels whole and a job per label', () => {
+  const [set] = labelSets([{ label: 'Invoices', note: 'n', lines: ['Not sent yet. Send it.', 'Send invoice'], kept: ['Client'] }]);
+  expect(set).toMatchObject({ section: 'Invoices', labels: ['Not sent yet. Send it.', 'Send invoice'], kept: ['Client'] });
+  expect(set.jobs).toEqual([
+    { section: 'Invoices', note: 'n', lineIndex: 0, sentence: 'Not sent yet. Send it.' },
+    { section: 'Invoices', note: 'n', lineIndex: 1, sentence: 'Send invoice' },
+  ]);
 });
 
 describe('the briefs', () => {
@@ -163,6 +190,20 @@ describe('the briefs', () => {
     expect(brief).toContain('- Plain words.');
     expect(brief).toContain('carried over from English');
     expect(brief).toMatch(/do not judge the\s+sentence by how it compares/);
+  });
+
+  test("the labels brief reads one screen's labels as labels, a clash as advice, with both deciding questions", () => {
+    const brief = labelsBrief({ language: 'Czech', rules: 'RULES-TEXT', context: 'The invoice list.', productName: 'Wordbill', productLanguage: 'Czech' });
+    expect(brief).toContain('native Czech interface writer');
+    expect(brief).toContain('The screen: The invoice list.');
+    expect(brief).toContain('RULES-TEXT');
+    expect(brief).toContain('carried over from English');
+    expect(brief).toMatch(/Never mark a label down for being short or for having no verb/);
+    expect(brief).toMatch(/name the other label in\s+"problems", and make the rewrite agree with the screen/);
+    expect(brief).toContain(generatedQuestion('Czech'));
+    expect(brief).toContain('The product name Wordbill is not judged.');
+    expect(brief.endsWith(DECIDING_RULE)).toBe(true);
+    expect(labelsBrief({ language: 'Czech', rules: 'R', context: 'C', productName: null, productLanguage: 'Czech' })).not.toContain('product name');
   });
 
   test('every brief asks apart whether a language model wrote it, held to naming the pattern', () => {
@@ -229,6 +270,65 @@ describe('buildSentenceCall', () => {
     expect(DEFAULT_EFFORT).toBeNull();
     expect(buildSentenceCall({ model: 'm', brief: 'B', job: { sentence: 'a', context: 'a' } }).args).not.toContain('--effort');
     expect(after(buildSentenceCall({ model: 'm', brief: 'B', job: { sentence: 'a', context: 'a' }, effort: 'high' }).args, '--effort')).toBe('high');
+  });
+});
+
+describe('buildLabelsCall', () => {
+  const after = (args, flag) => args[args.indexOf(flag) + 1];
+
+  test("sends one screen: the labels schema, the kept labels as context, then its labels numbered", () => {
+    const call = buildLabelsCall({ model: 'm', brief: 'BRIEF', set: { labels: ['Not sent', 'Send invoice'], kept: ['Invoices', 'Client'] } });
+    expect(after(call.args, '--system-prompt')).toBe('BRIEF');
+    expect(after(call.args, '--tools')).toBe('');
+    expect(after(call.args, '--setting-sources')).toBe('');
+    expect(JSON.parse(after(call.args, '--json-schema'))).toEqual(LABELS_SCHEMA);
+    expect(call.input).toBe("The screen's other labels (context — do not judge them):\nInvoices\nClient\n\nThe labels to judge:\n1. Not sent\n2. Send invoice");
+    expect(buildLabelsCall({ model: 'm', brief: 'B', set: { labels: ['A'], kept: [] } }).input).toContain('(none)');
+  });
+
+  test('the schema asks each label for its name beside the sentence verdict', () => {
+    expect(LABELS_SCHEMA.properties.labels.items.required).toEqual(['label', ...VERDICT_SCHEMA.required]);
+  });
+});
+
+describe('parseLabelsVerdict', () => {
+  const entry = (label, over = {}) => ({
+    label,
+    verdict: 'natural',
+    translated: 'no',
+    carried_over: '',
+    generated: 'no',
+    generated_pattern: '',
+    problems: [],
+    rewrite: label,
+    difference: 'none',
+    back_translation: label,
+    rewrite_back_translation: '',
+    ...over,
+  });
+
+  test('reads a verdict per label, in order', () => {
+    const reply = JSON.stringify({ labels: [entry('Not sent'), entry('Invoice sending', { translated: 'yes', carried_over: 'a noun chain', rewrite: 'Send invoice', difference: 'material' })] });
+    const [a, b] = parseLabelsVerdict(reply, ['Not sent', 'Invoice sending']);
+    expect(a).toMatchObject({ fails: false, edit: false });
+    expect(b).toMatchObject({ fails: true, carried_over: 'a noun chain' });
+  });
+
+  test('a clash with another label comes back as an edit, not a fail', () => {
+    const reply = JSON.stringify({ labels: [entry('Customer', { verdict: 'awkward', problems: [{ words: 'Customer', why: 'the screen says Client' }], rewrite: 'Client', difference: 'material' })] });
+    expect(parseLabelsVerdict(reply, ['Customer'])[0]).toMatchObject({ fails: false, edit: true });
+  });
+
+  test('refuses a reply that judges another number of labels, or names one out of order', () => {
+    expect(() => parseLabelsVerdict(JSON.stringify({ labels: [entry('A')] }), ['A', 'B'])).toThrow(/judges 1 labels, not the 2 sent/);
+    expect(() => parseLabelsVerdict(JSON.stringify({ labels: [entry('B'), entry('A')] }), ['A', 'B'])).toThrow(/label 1 is „B", not „A"/);
+    expect(() => parseLabelsVerdict('{}', ['A'])).toThrow(/no labels/);
+  });
+
+  test('a screen gets more runs when any label is flagged or the run answered nothing', () => {
+    expect(setNeedsMoreRuns({ result: [{ fails: false, edit: false }, { fails: false, edit: false }] })).toBe(false);
+    expect(setNeedsMoreRuns({ result: [{ fails: false, edit: false }, { fails: false, edit: true }] })).toBe(true);
+    expect(setNeedsMoreRuns({ error: 'x' })).toBe(true);
   });
 });
 
@@ -419,6 +519,7 @@ test('formatCopyReport prints the note, the verdicts, problems, rewrites and the
       '1 of 4 sentences fail (carried over from another language, or written by a language model), 1 an editor would change, 1 could not be judged.',
     ].join('\n'),
   );
+  expect(formatCopyReport(results.slice(3), 'labels').split('\n').at(-1)).toBe('0 of 1 labels fail (carried over from another language, or written by a language model), 0 an editor would change.');
 });
 
 describe('the CLI against the fixture project (no call is sent)', () => {
@@ -461,6 +562,21 @@ describe('the CLI against the fixture project (no call is sent)', () => {
     expect(missing.status).toBe(1);
     expect(missing.stderr).toMatch(/--rules-file: .*support-replies\.md has no "## Tone" section/);
     expect(run([...args.slice(0, 2), '--rules-file', 'docs/support-replies.md', '--print-brief'], repo).stderr).toMatch(/--rules-file needs --context/);
+  });
+
+  test("--labels reads the app's writing rules into the labels brief, and caps by screens", () => {
+    const repo = makeRepo({ fixture: true });
+    const args = ['--surface', 'app', '--labels', '--context', 'The invoice list, for a freelance translator.', '--rules-file', 'app/docs/components.md', '--rules-section', '## Writing in the interface'];
+    const r = run([...args, '--print-brief'], repo);
+    expect(r.stderr).toBe('');
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain('native English interface writer');
+    expect(r.stdout).toContain('A button says what it does');
+    const copy = join(tempDir(), 'labels.txt');
+    spawnSync('sh', ['-c', `printf '# Invoices\\n~ Client\\nNot sent\\nSend invoice\\n# Clients\\nNew client\\n' > ${copy}`]);
+    const capped = run([...args, '--max-requests', '2', copy], repo);
+    expect(capped.status).toBe(1);
+    expect(capped.stderr).toMatch(/2 screens × up to 3 runs could send 6 requests, over the cap of 2/);
   });
 
   test('a missing section, a language without copy examples, a cap and no settings file are reported', () => {

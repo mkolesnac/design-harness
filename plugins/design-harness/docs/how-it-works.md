@@ -415,7 +415,7 @@ them yourself.
 | Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast | `measure`, `contrast`, `lightest-pixel` |
 | Reading | A page's words in reading order; lost non-breaking spaces | `page-text`, `nbsp-diff` |
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options | `page-mock`, `option-sheet` |
-| Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, which also catches text that reads as written by AI | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy` |
+| Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy` |
 | Pictures | Generated pictures in saved styles, cropping, web-ready files | `image`, `crop`, `prepare-web` |
 | Setup | Saves an app sign-in; checks your computer; writes and shows the settings | `login`, `doctor`, `setup`, `config` |
 | Design judgement | The bundled Impeccable design skill — its critique, playbooks and polish — plus four smaller skills for flows, states and navigation | `impeccable` |

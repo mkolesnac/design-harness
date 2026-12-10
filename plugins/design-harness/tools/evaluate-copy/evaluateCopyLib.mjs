@@ -1,10 +1,11 @@
 /**
  * The pure half of `evaluate-copy`: reading its arguments and the copy file,
- * cutting the copy into sentences, the brief (for the site, built round the
- * reader and the voice cut from the surface's PRODUCT.md and the product's
- * paragraph, or `--context`; for any other text, round `--context` and the rules
- * `--rules-file` holds, or its `--rules-section`), the request per sentence, and
- * the reading and printing of the model's replies. No process spawning and no file reads here;
+ * cutting the copy into sentences, or into a screen's set of labels (`--labels`), the
+ * brief (for the site, built round the reader and the voice cut from the surface's
+ * PRODUCT.md and the product's paragraph, or `--context`; for any other text and for a
+ * screen's labels, round `--context` and the rules `--rules-file` holds, or its
+ * `--rules-section`), the request per sentence or per screen, and the reading and
+ * printing of the model's replies. No process spawning and no file reads here;
  * the CLI does both. Tested by `evaluate-copy.test.mjs`.
  *
  * `cliReplyText` and `mapLimit` live in `lib/claudeCli.mjs` (shared with
@@ -34,7 +35,8 @@ export const DEFAULT_MAX_REQUESTS = 150;
 
 /**
  * What a run judges: the marketing site's copy (`site`), unless `--rules-file` names
- * the rules of another kind of text (`rules`).
+ * the rules of another kind of text (`rules`), or `--labels` reads a screen's labels as
+ * a set by those rules (`labels`).
  */
 export const DEFAULT_MODE = 'site';
 
@@ -61,8 +63,8 @@ export function languageName(code) {
 
 /**
  * Reads `[--lang <code>] [--context <text>] [--rules-file <path> [--rules-section <heading>]]
- * [--model m] [--runs n] [--effort e] [--max-requests n] [--out file] [--concurrency n]
- * [--print-brief] <copy.txt | ->`. `defaults` come from the settings: the language
+ * [--labels] [--model m] [--runs n] [--effort e] [--max-requests n] [--out file]
+ * [--concurrency n] [--print-brief] <copy.txt | ->`. `defaults` come from the settings: the language
  * (`surfaces.<s>.language`), the model (`defaults.copy.model`) and the cap
  * (`defaults.copy.maxRequests`).
  *
@@ -70,9 +72,11 @@ export function languageName(code) {
  * paragraph. `--rules-file` judges another kind of text than the site's (a support reply,
  * an e-mail, the product's own screens) by the rules that file holds — its
  * `--rules-section` (a heading, `## Voice`), else the whole file — and then needs
- * `--context`. Returns `{ lang, mode, model, out, concurrency, runs, effort, maxRequests,
- * file, printBrief, context, rulesFile, rulesSection }` or `{ error }`; `mode` is `site`
- * or, with `--rules-file`, `rules`.
+ * `--context`. `--labels` reads each section of the copy file as one screen's labels, all
+ * judged in one call as interface text, and so needs `--rules-file` and `--context` too.
+ * Returns `{ lang, mode, model, out, concurrency, runs, effort, maxRequests, file,
+ * printBrief, context, rulesFile, rulesSection }` or `{ error }`; `mode` is `site`, with
+ * `--rules-file` `rules`, and with `--labels` `labels`.
  * @param {string[]} argv
  * @param {{ lang?: string|null, model?: string|null, maxRequests?: number }} [defaults]
  */
@@ -89,10 +93,15 @@ export function parseCopyArgs(argv, defaults = {}) {
   let maxRequests = defaults.maxRequests ?? DEFAULT_MAX_REQUESTS;
   let file = null;
   let printBrief = false;
+  let labels = false;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--print-brief') {
       printBrief = true;
+      continue;
+    }
+    if (arg === '--labels') {
+      labels = true;
       continue;
     }
     if (['--lang', '--context', '--rules-file', '--rules-section', '--model', '--out', '--concurrency', '--runs', '--effort', '--max-requests'].includes(arg)) {
@@ -129,25 +138,29 @@ export function parseCopyArgs(argv, defaults = {}) {
   if (!lang) return { error: '--lang is required (for example --lang de): the evaluator judges the copy as that language' };
   if (!model) return { error: '--model is required outside a project (defaults.copy.model names it)' };
   if (rulesSection && !rulesFile) return { error: '--rules-section needs --rules-file (the file the section is read from)' };
+  if (labels && !rulesFile) return { error: "--labels needs --rules-file: a screen's labels are judged as interface text, by the rules its writers follow" };
   if (rulesFile && !context) return { error: '--rules-file needs --context: what the text is, in a sentence (a support reply to a customer who wrote in about an invoice)' };
   if (!file && !printBrief) return { error: 'give the copy file (or - for stdin)' };
-  const mode = rulesFile ? 'rules' : DEFAULT_MODE;
+  const mode = labels ? 'labels' : rulesFile ? 'rules' : DEFAULT_MODE;
   return { lang, mode, model, out, concurrency, runs, effort, maxRequests, file, printBrief, context, rulesFile, rulesSection };
 }
 
 /**
  * The copy file: `# Label` opens a section; `> text` is that section's message note
  * (what the visitor should take away — echoed beside the back-translation, never sent
- * to the model); every other non-empty line is one string of copy (a heading, a lead,
- * a caption). Lines before the first `# ` belong to a section labelled „(untitled)".
+ * to the model); `~ text` is a line of the section that stays as it is, given to the
+ * reader as context and never judged (a screen's unchanged labels beside its new ones);
+ * every other non-empty line is one string of copy (a heading, a lead, a caption, a
+ * label). Lines before the first `# ` belong to a section labelled „(untitled)". A
+ * section with nothing to judge is dropped.
  * @param {string} text
- * @returns {{ label: string, note: string|null, lines: string[] }[]}
+ * @returns {{ label: string, note: string|null, lines: string[], kept: string[] }[]}
  */
 export function parseCopyFile(text) {
   const sections = [];
   let current = null;
   const open = (label) => {
-    current = { label, note: null, lines: [] };
+    current = { label, note: null, lines: [], kept: [] };
     sections.push(current);
   };
   for (const raw of text.split(/\r?\n/)) {
@@ -161,6 +174,11 @@ export function parseCopyFile(text) {
     if (line.startsWith('>')) {
       const note = line.slice(1).trim();
       current.note = current.note ? `${current.note} ${note}` : note;
+      continue;
+    }
+    if (line.startsWith('~')) {
+      const kept = line.slice(1).trim();
+      if (kept) current.kept.push(kept);
       continue;
     }
     current.lines.push(line);
@@ -211,8 +229,9 @@ export function splitSentences(line, abbreviations = []) {
 }
 
 /**
- * Every sentence to judge, each with the rest of its section as context only.
- * @param {{ label: string, note: string|null, lines: string[] }[]} sections
+ * Every sentence to judge, each with the rest of its section, its kept lines included, as
+ * context only.
+ * @param {{ label: string, note: string|null, lines: string[], kept?: string[] }[]} sections
  * @param {string[]} [abbreviations]
  */
 export function sentenceJobs(sections, abbreviations = []) {
@@ -225,12 +244,28 @@ export function sentenceJobs(sections, abbreviations = []) {
           note: section.note,
           lineIndex,
           sentence,
-          context: section.lines.join('\n'),
+          context: [...section.lines, ...(section.kept ?? [])].join('\n'),
         });
       }
     });
   }
   return jobs;
+}
+
+/**
+ * A screen's labels to judge as one set (`--labels`): one per section of the copy file,
+ * each line one label, never cut into sentences, with the section's kept lines as the
+ * rest of the screen. `jobs` holds one per label, in order, for folding its runs.
+ * @param {{ label: string, note: string|null, lines: string[], kept?: string[] }[]} sections
+ */
+export function labelSets(sections) {
+  return sections.map((section) => ({
+    section: section.label,
+    note: section.note,
+    labels: section.lines,
+    kept: section.kept ?? [],
+    jobs: section.lines.map((label, lineIndex) => ({ section: section.label, note: section.note, lineIndex, sentence: label })),
+  }));
 }
 
 /**
@@ -400,6 +435,64 @@ ${generatedQuestion(language)}
 ${DECIDING_RULE}`;
 }
 
+/**
+ * The brief a screen's labels are read by (`--labels`): the same two deciding questions,
+ * asked of a native interface writer who gets one screen's labels together. A label is
+ * short and verbless by convention, which a reader of one sentence takes for a sentence
+ * missing its verb; read as a set, the labels also show a clash — one thing named two
+ * ways, two forms of address, two ways of capitalising — which is advice (`problems` and
+ * the rewrite, so an `edit`), never a FAIL.
+ * @param {{ language: string, rules: string, context: string, productName: string|null, productLanguage: string }} input
+ */
+export function labelsBrief({ language, rules, context, productName, productLanguage }) {
+  const sources = sourceLanguages(language, productLanguage);
+  return `You are a senior native ${language} interface writer. For years you have written the words of software
+screens in ${language} — buttons, field labels, column headings, tabs, menu entries, status tags, screen
+titles — for a company whose staff all speak ${language} natively, and you read with a native speaker's ear: you
+notice at once a label no native writer would produce — a construction carried over from ${sources}, a calque,
+a noun chain, a word order or a capitalisation of another language, a possessive ${language} leaves out, a term
+where ${language} software has its own established word, a form of address that sounds translated.
+
+The screen: ${context}
+
+The rules its writers follow, including who reads it (they may be written in another language — judge the
+${language} labels by native ${language} usage, not by them):
+${rules}
+${productName ? `\nThe product name ${productName} is not judged.\n` : ''}
+You get the labels of ONE screen to judge, numbered, and the screen's other labels as context. Labels are short
+by convention: a noun names a screen, a column or a field, a verb and its object a button, an adjective or a
+participle a status. Never mark a label down for being short or for having no verb. Judge each label on its own:
+whether a native ${language} interface writer would have written it this way on this screen. Read the set
+together only to see what each label refers to, and to notice a label that clashes with another on the screen —
+one thing named two ways, formal and informal address mixed, capitalisation mixed: name the other label in
+"problems", and make the rewrite agree with the screen. Do not judge the context labels. Correct facts are not
+your concern; keep the meaning.
+
+Return "labels": one entry for each label to judge, in the order given, each with:
+- "label": the label exactly as given;
+- "verdict": "natural" (a native interface writer could have written it as it stands), "awkward"
+  (understandable, but a native writer would not put it this way) or "unnatural" (reads as translated, or wrong);
+- "problems": the exact words that are off, each with why, in English (empty when natural);
+- "translated": "yes" when a native ${language} reader would sense the label was carried over from ${sources} or
+  written by someone who is not a native speaker — a construction, word, word order, capitalisation or turn of
+  phrase of another language in ${language} words that native ${language} software does not use; "no" when it
+  reads as written in ${language} from the start, even if you would polish it. A terse or official label is
+  register, which belongs in "problems" and "rewrite", never "translated". A word or construction ${language}
+  shares with ${sources} is no evidence of carrying over when native ${language} software uses it;
+- "carried_over": when "translated" is "yes", the exact words that give it away and the pattern of the other
+  language behind them; otherwise an empty string;
+${generatedQuestion(language)}
+- "rewrite": how a native ${language} interface writer would write this label on this screen, as short as a
+  label is. If the label is already how you would write it, return it unchanged. Do not add claims or polish for
+  its own sake. ${REWRITE_RULE};
+- "difference": "none" (unchanged), "minor" (punctuation, or one word swapped for a near-synonym) or
+  "material" (a different construction, word order or wording a reader would notice);
+- "back_translation": a close, literal English translation of the ORIGINAL label (not of your rewrite),
+  keeping its structure, so a reader without ${language} sees what it actually says;
+- "rewrite_back_translation": the same for your rewrite.
+${DECIDING_RULE}`;
+}
+
 /** The JSON schema the reply must follow (the CLI's `--json-schema` structured output). */
 export const VERDICT_SCHEMA = {
   type: 'object',
@@ -424,6 +517,23 @@ export const VERDICT_SCHEMA = {
     difference: { type: 'string', enum: ['none', 'minor', 'material'] },
     back_translation: { type: 'string' },
     rewrite_back_translation: { type: 'string' },
+  },
+};
+
+/** The schema of a screen's reply (`--labels`): one verdict per label, in order, each naming its label. */
+export const LABELS_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['labels'],
+  properties: {
+    labels: {
+      type: 'array',
+      items: {
+        ...VERDICT_SCHEMA,
+        required: ['label', ...VERDICT_SCHEMA.required],
+        properties: { label: { type: 'string' }, ...VERDICT_SCHEMA.properties },
+      },
+    },
   },
 };
 
@@ -452,6 +562,24 @@ export function buildSentenceCall({ model, brief, job, effort = DEFAULT_EFFORT }
   return {
     args,
     input: `Context (the whole section — do not judge it):\n${job.context}\n\nThe sentence to judge:\n${job.sentence}`,
+  };
+}
+
+/**
+ * One screen's call (`--labels`), as blind as a sentence's: the brief as the whole system
+ * prompt, the reply held to LABELS_SCHEMA, the screen's kept labels marked as context, then
+ * its labels to judge, numbered, on stdin.
+ * @param {{ model: string, brief: string, set: { labels: string[], kept: string[] }, effort?: string|null }} input
+ * @returns {{ args: string[], input: string }}
+ */
+export function buildLabelsCall({ model, brief, set, effort = DEFAULT_EFFORT }) {
+  const { args } = buildSentenceCall({ model, brief, job: { sentence: '', context: '' }, effort });
+  args[args.indexOf('--json-schema') + 1] = JSON.stringify(LABELS_SCHEMA);
+  const context = set.kept.length ? set.kept.join('\n') : '(none)';
+  const labels = set.labels.map((label, i) => `${i + 1}. ${label}`).join('\n');
+  return {
+    args,
+    input: `The screen's other labels (context — do not judge them):\n${context}\n\nThe labels to judge:\n${labels}`,
   };
 }
 
@@ -499,11 +627,21 @@ function words(s) {
  * @param {string} sentence
  */
 export function parseSentenceVerdict(text, sentence) {
-  const stripped = text
-    .trim()
-    .replace(/^```(?:json)?\s*/i, '')
-    .replace(/\s*```$/, '');
-  const json = JSON.parse(stripped);
+  return verdictFrom(replyJson(text), sentence);
+}
+
+/** The reply's JSON, a ```json fence tolerated. */
+function replyJson(text) {
+  return JSON.parse(
+    text
+      .trim()
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/\s*```$/, ''),
+  );
+}
+
+/** One verdict object of a reply, checked and read as `parseSentenceVerdict` says. */
+function verdictFrom(json, sentence) {
   for (const key of ['verdict', 'translated', 'generated', 'rewrite', 'difference', 'back_translation']) {
     if (typeof json[key] !== 'string') throw new Error(`reply has no ${key}`);
   }
@@ -526,6 +664,34 @@ export function parseSentenceVerdict(text, sentence) {
     fails: translated || generated,
     edit: !translated && !generated && (json.verdict !== 'natural' || difference === 'material'),
   };
+}
+
+/**
+ * One screen's run (`--labels`): a verdict per label, read as a sentence's is. Throws when
+ * the reply holds another number of labels than were sent, or names one out of order.
+ * @param {string} text
+ * @param {string[]} labels the labels sent, in order
+ */
+export function parseLabelsVerdict(text, labels) {
+  const json = replyJson(text);
+  if (!Array.isArray(json.labels)) throw new Error('reply has no labels');
+  if (json.labels.length !== labels.length) throw new Error(`reply judges ${json.labels.length} labels, not the ${labels.length} sent`);
+  return json.labels.map((entry, i) => {
+    if (typeof entry.label === 'string' && entry.label.trim() !== labels[i].trim()) {
+      throw new Error(`reply's label ${i + 1} is „${entry.label}", not „${labels[i]}"`);
+    }
+    return verdictFrom(entry, labels[i]);
+  });
+}
+
+/**
+ * Whether a screen's first run earns it the rest of its runs: when any of its labels is
+ * flagged, or the run answered nothing.
+ * @param {{ result?: { fails: boolean, edit: boolean }[], error?: string }} firstRun
+ */
+export function setNeedsMoreRuns(firstRun) {
+  if (!firstRun?.result) return true;
+  return firstRun.result.some((r) => r.fails || r.edit);
 }
 
 /**
@@ -590,10 +756,11 @@ export function aggregateRuns(job, runs) {
  * many runs found it carried over and how many generated; the sentence and its
  * back-translation; for a FAIL what gives it away (✗ carried over, ◆ generated); for a FAIL
  * or an edit the words that are off and each distinct rewrite with its back-translation.
- * Ends with the counts.
+ * Ends with the counts, of sentences or, for `--labels`, of labels.
  * @param {ReturnType<typeof aggregateRuns>[]} results
+ * @param {string} [unit]
  */
-export function formatCopyReport(results) {
+export function formatCopyReport(results, unit = 'sentences') {
   const lines = [];
   let lastSection = null;
   let failing = 0;
@@ -628,7 +795,7 @@ export function formatCopyReport(results) {
   }
   lines.push('');
   lines.push(
-    `${failing} of ${results.length} sentences fail (carried over from another language, or written by a language model), ${edits} an editor would change${errors ? `, ${errors} could not be judged` : ''}.`,
+    `${failing} of ${results.length} ${unit} fail (carried over from another language, or written by a language model), ${edits} an editor would change${errors ? `, ${errors} could not be judged` : ''}.`,
   );
   return lines.join('\n');
 }

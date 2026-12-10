@@ -413,10 +413,11 @@ what each holds in full is `docs/site/records.md`.
   (`docs/ui/run.md`, `docs/ui/core.md`): step 0 of the run; Assessment A
   (Users, Product Principles, Brand Commitments, „What binds every design direction");
   the copy reader's paragraph, written from Users where the instructions give none
-  (`docs/ui/core.md` → 3 → „The copy reader"); `evaluate-copy`, which judges by Users and
-  Voice, or — where the surface's `PRODUCT.md` has no Voice section — as interface text,
-  with `--context` and the writing rules the instructions name as `--rules-file` and
-  `--rules-section` (`docs/ui/core.md` → 4).
+  (`docs/ui/core.md` → 3 → „The copy reader"); `evaluate-copy`, which judges a sentence by
+  Users and Voice, or — where the surface's `PRODUCT.md` has no Voice section — as
+  interface text, with `--context` and the writing rules the instructions name as
+  `--rules-file` and `--rules-section`, and a screen's labels as interface text with those
+  same rules, whatever the Voice (`--labels`; `docs/ui/core.md` → 4).
 - **When absent:** `config show` warns, naming the surface and `/design-harness:init`;
   `config show --surface <s>` on that surface fails, and a run on it stops at step 0
   and says so. A run on another surface goes on.

@@ -335,26 +335,35 @@ open, and the siblings.
   mock captures; otherwise the before capture of each screen a line goes on, the
   question listing its new lines beside the words they replace. A line it flags is
   reworded once, then printed with the reason it stands. Then each new or changed
-  sentence — a lead, an empty state, a message; never a label, a button or a status
-  tag, on which the evaluator's advice is mostly wrong (a short interface label reads to
-  it as a sentence missing its verb) — goes through `design-harness evaluate-copy
-  --surface <s>`, which judges it by `PRODUCT.md` → Users and Voice; where the surface's
-  `PRODUCT.md` has no Voice section, it is judged as interface text: `--context "<the
-  screen, and who reads it>" --rules-file <the file „Design-run instructions" name for
-  writing in the interface, else surfaces.<s>.records.product>` with `--rules-section`
-  where they name a section, and the print says in one line that the sentences were
-  judged as interface text, the surface's `PRODUCT.md` having no Voice. A FAIL — most
-  runs read the sentence as carried over from another language, or as written by a
+  sentence — a lead, an empty state, a message — goes through `design-harness
+  evaluate-copy --surface <s>`, which judges it by `PRODUCT.md` → Users and Voice; where
+  the surface's `PRODUCT.md` has no Voice section, it is judged as interface text:
+  `--context "<the screen, and who reads it>" --rules-file <the file „Design-run
+  instructions" name for writing in the interface, else surfaces.<s>.records.product>`
+  with `--rules-section` where they name a section, and the print says in one line that
+  the sentences were judged as interface text, the surface's `PRODUCT.md` having no
+  Voice. And each new or changed label — a button, a field's label, a column heading, a
+  tab, a menu entry, a status tag, a screen's title — is read with its screen, never as
+  a sentence (alone, a label reads to the evaluator as a sentence missing its verb):
+  `design-harness evaluate-copy --surface <s> --labels` with that same `--context`,
+  `--rules-file` and `--rules-section`, whatever the surface's Voice, one section of the
+  copy file per screen, its new or changed labels as lines and the screen's other labels
+  as `~` lines, which the reader sees and does not judge. A FAIL — most runs read the
+  sentence or the label as carried over from another language, or as written by a
   language model, naming the words — is reworded, twice at most, or printed with the
   reason it stands; the patterns are the evaluator's, and whoever writes the lines is
   never handed them or asked to sound human, rewording for them only a line a FAIL
-  names; an `edit` naming words is reworded once from those words, or printed
-  beside its line with the reason it stands. Where the `claude` CLI cannot run, the
-  sentences are printed unread and the print says so. In a rework, the reader and the
-  evaluator run on the recommended direction's lines; the lines of a direction the
-  owner picks instead go through them once after the answer, before the spec is written.
+  names; an `edit` naming words is reworded once from those words, or printed beside its
+  line with the reason it stands. A label that clashes with another of its screen (one
+  thing named two ways, two forms of address) comes back as an `edit` naming that label,
+  and the rewording makes the screen agree. Where the `claude` CLI cannot run, the
+  sentences and labels are printed unread and the print says so. In a rework, the reader
+  and the evaluator run on the recommended direction's lines; the lines of a direction
+  the owner picks instead go through them once after the answer, before the spec is
+  written.
 - **Copy on a generated surface.** The run writes only the surface's own fixed words
-  (section headings, labels); an account's text is the account's, and the run's answer
+  (section headings, labels), which go through `evaluate-copy --labels` as the labels
+  above do; an account's text is the account's, and the run's answer
   to thin content is a proposal for the source surface — what it asks, what it fills in
   from data already given — named in the report (7).
 - **A line that states a fact of the product's domain** — why a step exists, what it

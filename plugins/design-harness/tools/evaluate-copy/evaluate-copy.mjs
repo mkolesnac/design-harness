@@ -18,7 +18,15 @@
  *     `--rules-section <heading>`, else the whole file): a construction carried over from
  *     English — and in a language other than the product's, from the product's language
  *     too — failing, and the product's quoted on-screen labels and its name (the product
- *     facts' title) left unjudged.
+ *     facts' title) left unjudged;
+ *   - a screen's labels (`--labels`, with `--rules-file` and `--context` as for another
+ *     kind of text) — buttons, field labels, column headings, tabs, menu entries, status
+ *     tags, a screen's title — read as a set: each section of the copy file is one screen,
+ *     each line one label, never cut into sentences, and all of a screen's labels go to
+ *     one call, judged as a native interface writer would. A label read alone reads as a
+ *     sentence missing its verb; read with its screen it is judged as a label, and a clash
+ *     with another label of the screen (one thing named two ways, two forms of address)
+ *     comes back as an `edit` naming it, never a FAIL.
  * The language is the surface's (`surfaces.<s>.language`) unless `--lang` names another;
  * the model is `defaults.copy.model` and the request cap `defaults.copy.maxRequests`.
  *
@@ -33,16 +41,22 @@
  *     [--surface NAME] copy.txt                                # or - to read stdin
  *   design-harness evaluate-copy --context "<what the text is>" --rules-file <path> \
  *     [--rules-section "<heading>"] [--lang …] … copy.txt      # another kind of text
- *   design-harness evaluate-copy [--rules-file … --context …] [--lang …] --print-brief   # the brief, nothing sent
+ *   design-harness evaluate-copy --labels --context "<the screen, and who uses it>" \
+ *     --rules-file <path> [--rules-section "<heading>"] [--lang …] … labels.txt   # a screen's labels
+ *   design-harness evaluate-copy [--labels] [--rules-file … --context …] [--lang …] --print-brief   # the brief, nothing sent
  *
  * The copy file: `# Label` opens a section; `> …` is its message note (what the visitor
  * should take away — printed beside the back-translations for the caller to compare,
- * never sent to the model); every other non-empty line is one string of copy (a heading,
- * a lead), cut into sentences here (the language preset adds its abbreviations).
+ * never sent to the model); `~ …` is a line that stays as it is, given to the reader as
+ * context and never judged (a screen's unchanged labels beside its new ones); every other
+ * non-empty line is one string of copy (a heading, a lead), cut into sentences here (the
+ * language preset adds its abbreviations), or under `--labels` one label.
  *
  * Each sentence is judged once; a sentence that first run flags (a FAIL or an edit) is
  * judged again until it has `--runs` runs in all (default 3), each its own call, and the
- * majority decides. Each run answers three questions apart. Does it read as carried over
+ * majority decides. Under `--labels` the screen is the call: a screen whose first run
+ * flags any label is read again until it has `--runs` runs, and each label's majority
+ * decides it. Each run answers three questions apart. Does it read as carried over
  * from another language — a foreign construction in the language's words? Does it read as
  * written by a language model — a pattern such writing leans on, named in its words? A
  * majority of yes to either, each question counted on its own, FAILS the sentence. And how
@@ -55,8 +69,8 @@
  * and each rewrite with its back-translation. `--out` also writes the JSON. Needs the `claude` CLI on the PATH,
  * signed in.
  *
- * Spend. Before sending anything the run counts its worst case — every sentence flagged,
- * every run sent — and stops with exit 1 when that exceeds the cap, printing the count,
+ * Spend. Before sending anything the run counts its worst case — every sentence (or
+ * screen) flagged, every run sent — and stops with exit 1 when that exceeds the cap, printing the count,
  * so a large batch is a decision. At the end it prints its calls and what the CLI
  * reports they would cost at API list prices (on a subscription they draw on the plan
  * instead). A call takes about ten seconds; a page's copy, a few minutes.
@@ -80,17 +94,22 @@ import { markdownSection } from '../../lib/markdown.mjs';
 import { recordValues } from '../../lib/records.mjs';
 import {
   aggregateRuns,
+  buildLabelsCall,
   buildSentenceCall,
   copyBrief,
   formatCopyReport,
+  labelSets,
+  labelsBrief,
   languageName,
   modeBrief,
   needsMoreRuns,
   parseCopyArgs,
   parseCopyFile,
+  parseLabelsVerdict,
   parseSentenceVerdict,
   requestPlan,
   sentenceJobs,
+  setNeedsMoreRuns,
 } from './evaluateCopyLib.mjs';
 
 const CALL_TIMEOUT_MS = 180_000;
@@ -142,15 +161,15 @@ function readSection(file, heading, key) {
   }
 }
 
-/** The brief the run judges by: the site's, from the surface's records, or the rules file's. */
+/** The brief the run judges by: the site's, from the surface's records, or the rules file's (another text, a screen's labels). */
 function briefFor(parsed, found, language) {
   const { config, surface, name } = found;
   const facts = recordValues(surface.records);
-  if (parsed.mode === 'rules') {
+  if (parsed.mode === 'rules' || parsed.mode === 'labels') {
     const file = resolve(parsed.rulesFile);
     const rules = parsed.rulesSection ? readSection(file, parsed.rulesSection, '--rules-file') : readText(file, '--rules-file').trim();
     if (!rules) throw new HarnessError(`--rules-file: ${file} holds no rules`);
-    return modeBrief({
+    return (parsed.mode === 'labels' ? labelsBrief : modeBrief)({
       language,
       rules,
       context: parsed.context,
@@ -196,26 +215,30 @@ async function main() {
     return 0;
   }
 
+  const labels = parsed.mode === 'labels';
   let jobs;
+  let sets;
   try {
-    const copy = readFileSync(parsed.file === '-' ? 0 : parsed.file, 'utf8');
-    jobs = sentenceJobs(parseCopyFile(copy), preset?.abbreviations ?? []);
+    const sections = parseCopyFile(readFileSync(parsed.file === '-' ? 0 : parsed.file, 'utf8'));
+    if (labels) sets = labelSets(sections);
+    else jobs = sentenceJobs(sections, preset?.abbreviations ?? []);
   } catch (err) {
     console.error(`evaluate-copy: ${err.message}`);
     return 1;
   }
-  if (jobs.length === 0) {
-    console.error('evaluate-copy: the copy file holds no sentence');
+  if ((labels ? sets : jobs).length === 0) {
+    console.error(`evaluate-copy: the copy file holds no ${labels ? 'label to judge' : 'sentence'}`);
     return 1;
   }
   const examples = join(surface.records.copyExamples, `${parsed.lang}.md`);
   if (!existsSync(examples)) {
     console.error(`evaluate-copy: note — no copy examples for "${parsed.lang}" (${examples}): the evaluator is uncalibrated for this language.`);
   }
-  const plan = requestPlan(jobs.length, parsed.runs);
+  const count = labels ? sets.length : jobs.length;
+  const plan = requestPlan(count, parsed.runs);
   if (plan.worstCase > parsed.maxRequests) {
     console.error(
-      `evaluate-copy: ${jobs.length} sentences × up to ${parsed.runs} runs could send ${plan.worstCase} requests, over the cap of ${parsed.maxRequests}.\n` +
+      `evaluate-copy: ${count} ${labels ? 'screens' : 'sentences'} × up to ${parsed.runs} runs could send ${plan.worstCase} requests, over the cap of ${parsed.maxRequests}.\n` +
         'Send only the lines that ship (a runner-up only when the line before it fails), split the file, or pass --max-requests deliberately.',
     );
     return 1;
@@ -231,16 +254,32 @@ async function main() {
     }
   }
 
-  // One run per sentence; a sentence that run flags gets the rest of its runs, and the runs
-  // of one sentence are folded after.
-  const first = await mapLimit(jobs, parsed.concurrency, (job) => judge(job));
-  const more = jobs.flatMap((job, index) =>
-    needsMoreRuns(first[index]) ? Array.from({ length: parsed.runs - 1 }, () => ({ job, index })) : [],
+  async function judgeSet(set) {
+    const reply = await runClaude(buildLabelsCall({ model: parsed.model, brief, set, effort: parsed.effort }));
+    if (reply.error) return { error: reply.error };
+    try {
+      return { result: parseLabelsVerdict(cliReplyText(reply.data), set.labels) };
+    } catch (err) {
+      return { error: `the reply was not the expected JSON (${err.message})` };
+    }
+  }
+
+  // One run per sentence (per screen, under --labels); one that run flags gets the rest of
+  // its runs, and the runs of one sentence (of one label) are folded after.
+  const units = labels ? sets : jobs;
+  const judgeOne = labels ? judgeSet : judge;
+  const flagged = labels ? setNeedsMoreRuns : needsMoreRuns;
+  const first = await mapLimit(units, parsed.concurrency, (unit) => judgeOne(unit));
+  const more = units.flatMap((unit, index) =>
+    flagged(first[index]) ? Array.from({ length: parsed.runs - 1 }, () => ({ unit, index })) : [],
   );
-  const moreAnswers = await mapLimit(more, parsed.concurrency, (call) => judge(call.job));
-  const results = jobs.map((job, index) =>
-    aggregateRuns(job, [first[index], ...moreAnswers.filter((_, i) => more[i].index === index)]),
-  );
+  const moreAnswers = await mapLimit(more, parsed.concurrency, (call) => judgeOne(call.unit));
+  const runsOf = (index) => [first[index], ...moreAnswers.filter((_, i) => more[i].index === index)];
+  const results = labels
+    ? sets.flatMap((set, index) =>
+        set.jobs.map((job, at) => aggregateRuns(job, runsOf(index).map((run) => (run.result ? { result: run.result[at] } : run)))),
+      )
+    : jobs.map((job, index) => aggregateRuns(job, runsOf(index)));
   const effortLabel = parsed.effort ?? 'CLI default';
   if (parsed.out) {
     writeFileSync(
@@ -252,7 +291,7 @@ async function main() {
       ),
     );
   }
-  console.log(formatCopyReport(results));
+  console.log(formatCopyReport(results, labels ? 'labels' : 'sentences'));
   console.log(`\nSpent: ${calls} calls · $${costUsd.toFixed(2)} at API list prices · ${parsed.model}, effort ${effortLabel}`);
 
   if (results.some((r) => r.error)) return 2;

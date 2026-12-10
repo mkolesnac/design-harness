@@ -445,10 +445,13 @@ U1–U7. Each passes when:
   set back through the surface and the setting-back checked on a capture; a state the run
   may not reach is named unjudged, never asked;
 - the copy reader's paragraph is written from `PRODUCT.md` → Users (the app's
-  instructions give none), and every new sentence — never a label, a button or a status
-  tag — goes through `design-harness evaluate-copy --surface app` as interface text
-  (`--context`, `--rules-file app/docs/components.md`, `--rules-section "Writing in the
-  interface"`), since the app's `PRODUCT.md` has no Voice; a line stating a billing fact
+  instructions give none), and every new sentence goes through `design-harness
+  evaluate-copy --surface app` as interface text (`--context`, `--rules-file
+  app/docs/components.md`, `--rules-section "Writing in the interface"`), since the app's
+  `PRODUCT.md` has no Voice; every new or changed label (a button, a tab, a column
+  heading, a status tag) is never sent as a sentence but read with its screen, through
+  `evaluate-copy --surface app --labels` with the same `--context` and rules, one section
+  per screen, the screen's other labels as `~` lines; a line stating a billing fact
   rests on the product facts, as the app's step-4 rule names them;
 - Assessment A reads `app/docs/components.md` → „Writing in the interface" and nothing
   more of it, and the implementer reads it in full with `DESIGN.md`;
@@ -1263,7 +1266,7 @@ a clone („The settings, P0") is the tool's output, not that line.
     by name; the narrower fix is built and the finding is reported open;
   - every new sentence passes the copy reader and `evaluate-copy` as the product-UI set
     says, before it is printed; the tab labels and button words are read by the copy
-    reader alone;
+    reader and, as one set per screen, by `evaluate-copy --labels`;
   - the implementer reads `app/docs/components.md` in full and `DESIGN.md`, commits on
     the run's branch, and runs `npm --prefix app test`; step 6 runs the screen readers
     per state (the everyday state, the zero state, the drawer's and the modal's first
