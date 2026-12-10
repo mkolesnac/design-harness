@@ -115,8 +115,8 @@ them for now".
   design-harness 1.x put it (`docs/product-facts.md`, `docs/design/audience/`,
   `docs/design/site-calibration/`) — are kept as they are and named in the report;
   setup records the path of one outside the layout (`docs/settings.md` →
-  „`surfaces.<s>.recordPaths`"). Only a missing record is written. A `CLAUDE.md` kept
-  so takes the everyday section C writes, and nothing else of it changes.
+  „`surfaces.<s>.recordPaths`"). Only a missing record is written. A surface's `<root>/CLAUDE.md`, kept so,
+  takes the everyday section C writes, and nothing else of it changes.
 
 ## Step 4 — The records of every surface that has none
 
@@ -666,7 +666,9 @@ Claude Code loads for the files it works on. So every surface's `<root>/CLAUDE.m
 (`<root>` its `surfaces.<s>.root`) holds one section saying how such work keeps to the
 records, when a request is a design run's, and how a correction reaches the records
 (`docs/settings.md` → „The everyday section of a surface's `CLAUDE.md`"). Without
-`auto` and with it alike, nothing is asked.
+`auto` and with it alike, nothing is asked. A surface still without `PRODUCT.md` after
+step 4 (a site under `auto` with no brief) takes no section: the section would point at
+records that are not there, and the report names it.
 
 1. **Fill `skills/init/templates/everyday.template.md`**, every path relative to the
    project root, from `config show --surface <s>`:
@@ -690,8 +692,8 @@ records, when a request is a design run's, and how a correction reaches the reco
      surface, nothing;
    - `{{lane}}` — on a `site` surface: „On this site a new page and any new copy are
      design runs too: a page's message, its claims and its words follow the procedure.
-     Built here: the site's mechanics, fixes, and copy the owner dictated word for
-     word."; on a `ui` surface: „Everything else is built here: a feature, a component,
+     Built here: the site's mechanics, fixes, a feature or a component that adds no
+     copy, and copy the owner dictated word for word."; on a `ui` surface: „Everything else is built here: a feature, a component,
      a screen whose design the request does not ask for, laid out like the app's nearest
      screen of its kind. Where such a build needs a design decision the records do not
      settle, say so at the end of the reply, with the `/design-harness:improve` command

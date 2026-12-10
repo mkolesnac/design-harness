@@ -16,7 +16,7 @@ in `docs/components.md`.
 
 `app/` is the design-harness surface `app`, a product UI. Its records say how
 it must look and read: `app/DESIGN.md`, the look as built, and `app/PRODUCT.md`:
-who uses it, its voice, „What binds every design direction" and „Design-run
+who uses it, „What binds every design direction" and „Design-run
 instructions". Paths here are relative to the project root. A design run follows its own
 procedure and passes over this section; it is for every other piece of work here.
 
@@ -26,8 +26,8 @@ procedure and passes over this section; it is for every other piece of work here
 - **A request about how something should look, read or work** goes through
   `/design-harness:improve app/<route> <the request>`: a design problem
   („this list is heavy"), a rework, a new screen designed from a brief. Everything else is built here: a feature, a component, a screen whose design the request does not ask for, laid out like the app's nearest screen of its kind. Where such a build needs a design decision the records do not settle, say so at the end of the reply, with the `/design-harness:improve` command that would settle it.
-- **A change that adds or changes a token** edits `app/src/tokens.css` and the frontmatter of
-  `app/DESIGN.md` in the same change. A change the rules of `app/DESIGN.md` do not
+- **A change that adds or changes a token** edits `app/src/tokens.css` and, where `app/DESIGN.md`
+  exists, its frontmatter, in the same change. A change the rules of `app/DESIGN.md` do not
   cover is named at the end of the reply, with the `/design-harness:improve` command that
   would design it.
 - **Pages are looked at** with `playwright-cli` in a named session or a `design-harness`

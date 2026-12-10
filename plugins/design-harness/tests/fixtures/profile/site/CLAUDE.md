@@ -52,7 +52,7 @@ scratchpad mock as that same markup, never redrawn or replaced by an image.
 
 `site/` is the design-harness surface `web`, a marketing site. Its records say how
 it must look and read: `site/DESIGN.md`, the look as built, and `site/PRODUCT.md`:
-who uses it, its voice, „What binds every design direction" and „Design-run
+who uses it, „What binds every design direction" and „Design-run
 instructions". Paths here are relative to the project root. A design run follows its own
 procedure and passes over this section; it is for every other piece of work here.
 
@@ -61,9 +61,9 @@ procedure and passes over this section; it is for every other piece of work here
   a component is one the code already has.
 - **A request about how something should look, read or work** goes through
   `/design-harness:improve web/<page> <the request>`: a design problem
-  („this list is heavy"), a rework, a new page designed from a brief. On this site a new page and any new copy are design runs too: a page's message, its claims and its words follow the procedure. Built here: the site's mechanics, fixes, and copy the owner dictated word for word.
-- **A change that adds or changes a token** edits the file that defines the code's tokens and the frontmatter of
-  `site/DESIGN.md` in the same change; a new class goes on its role's line in the role index at the head of the stylesheet's component layer. A change the rules of `site/DESIGN.md` do not
+  („this list is heavy"), a rework, a new page designed from a brief. On this site a new page and any new copy are design runs too: a page's message, its claims and its words follow the procedure. Built here: the site's mechanics, fixes, a feature or a component that adds no copy, and copy the owner dictated word for word.
+- **A change that adds or changes a token** edits the file that defines the code's tokens and, where `site/DESIGN.md`
+  exists, its frontmatter, in the same change; a new class goes on its role's line in the role index at the head of the stylesheet's component layer. A change the rules of `site/DESIGN.md` do not
   cover is named at the end of the reply, with the `/design-harness:improve` command that
   would design it.
 - **Pages are looked at** with `playwright-cli` in a named session or a `design-harness`

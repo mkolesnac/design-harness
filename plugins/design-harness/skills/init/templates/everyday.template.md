@@ -3,7 +3,7 @@
 
 {{whereStart}} is the design-harness surface `{{surface}}`, {{kindNoun}}. Its records say how
 it must look and read: `{{design}}`, the look as built{{designAbsent}}, and `{{product}}`:
-who uses it, its voice, „What binds every design direction" and „Design-run
+who uses it, „What binds every design direction" and „Design-run
 instructions". Paths here are relative to the project root. A design run follows its own
 procedure and passes over this section; it is for every other piece of work here.
 
@@ -13,8 +13,8 @@ procedure and passes over this section; it is for every other piece of work here
 - **A request about how something should look, read or work** goes through
   `/design-harness:improve {{surface}}/<{{scopeWord}}> <the request>`: a design problem
   („this list is heavy"), a rework, a new {{unit}} designed from a brief. {{lane}}
-- **A change that adds or changes a token** edits {{tokenFile}} and the frontmatter of
-  `{{design}}` in the same change{{classRule}}. A change the rules of `{{design}}` do not
+- **A change that adds or changes a token** edits {{tokenFile}} and, where `{{design}}`
+  exists, its frontmatter, in the same change{{classRule}}. A change the rules of `{{design}}` do not
   cover is named at the end of the reply, with the `/design-harness:improve` command that
   would design it.
 - **Pages are looked at** with `playwright-cli` in a named session or a `design-harness`

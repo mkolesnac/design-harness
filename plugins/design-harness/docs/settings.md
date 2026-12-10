@@ -568,7 +568,7 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
 
 ### The everyday section of a surface's `CLAUDE.md`
 
-Not a record: no design run reads it. It is for the project's ordinary sessions — a
+Not a record: a design run passes over it. It is for the project's ordinary sessions — a
 feature, a fix, a component — which read only the `CLAUDE.md` files Claude Code loads
 for the files they work on, and so never the surface's records unless a `CLAUDE.md`
 names them.

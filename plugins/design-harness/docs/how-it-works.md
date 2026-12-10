@@ -46,7 +46,7 @@ section to the `CLAUDE.md` file in your site's folder and in your app's folder. 
 Code reads that file whenever it works on files there. The section tells Claude to read
 your product's notes first and to stay within the look they describe. It also says which
 requests are design runs. A request about how something should look, read or work goes
-through `/design-harness:improve`, and on the site so do a new page and any new text.
+through `/design-harness:improve`, and on the site so do a new page and any new text you have not dictated word for word.
 Claude builds everything else directly, and tells you when a change needs a design
 decision your notes don't settle. If you corrected a design along the way, Claude offers
 `/design-harness:lessons` before the session ends, so your corrections are kept.
@@ -277,7 +277,7 @@ flowchart LR
 The plugin's knowledge of your product lives in a few plain text files that setup
 creates in your repository: `design-harness.json` at its root, and the others in the
 folder of your site or of your app. You can read and edit all of them except
-`design-harness.json`. Runs update some of them as part of their work, on the run's
+`design-harness.json` and the section setup writes into `CLAUDE.md`. Runs update some of them as part of their work, on the run's
 branch, so nothing changes until you merge. Your own rules change only when you say yes.
 
 | File | What it holds | For |

@@ -31,7 +31,7 @@ is read at the path `design-harness docs path <name>` prints.
 
 Adding a class, a token or a contract means updating the role index (and, where a
 mechanic changed, the writer's header comment, and this file when a writer is added or
-goes), never `DESIGN.md`. The whole convention: `design-harness docs path site/records`
+goes), never `DESIGN.md`'s body: its frontmatter tokens change with the token layer. The whole convention: `design-harness docs path site/records`
 → „Four places, each holding one kind of thing".
 
 ## Pictures and their records
