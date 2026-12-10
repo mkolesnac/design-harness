@@ -36,6 +36,12 @@ export const TOOLS = [
     summary: "show a Markdown file as GitHub shows it on a repository's page (rendered by GitHub), captured in light and dark mode, or served for the owner",
   },
   {
+    name: 'doc-rules',
+    run: 'node',
+    path: 'tools/doc-rules/doc-rules.mjs',
+    summary: 'check a Markdown doc for people against the mechanical rules: quotes and dash asides, diagrams, image descriptions, links and jump links, dark versions, heading levels, picture size',
+  },
+  {
     name: 'mock-shots',
     run: 'node',
     path: 'tools/mock-shots/mock-shots.mjs',

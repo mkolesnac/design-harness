@@ -149,9 +149,12 @@ someone who has never opened this repository:
 - **The guide follows the procedure**: a change that alters what `how-it-works.md` says
   changes it in the same commit (`docs/maintaining.md`).
 
-`tests/reader-docs.test.mjs` fails on the mechanical rules: low quotes, an aside between
-two dashes, a `subgraph`, a label that starts like a list, a left-to-right chain of more
-than six boxes, a marking colour too pale or too dark or without a text colour. The rest is the writer's, and the fresh reader's.
+`tests/reader-docs.test.mjs` fails on the mechanical rules, which are `design-harness
+doc-rules`'s (a README run checks a project's README with the same tool): low quotes, an
+aside between two dashes, a `subgraph`, a label that starts like a list, a left-to-right
+chain of more than six boxes, a marking colour too pale or too dark or without a text
+colour, an image without a description, a link or a jump link that lands nowhere, a
+skipped heading level. The rest is the writer's, and the fresh reader's.
 
 ## Writing to the owner
 

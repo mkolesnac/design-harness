@@ -21,17 +21,16 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 
+import { mermaidBlocks } from '../tools/doc-rules/docRulesLib.mjs';
+
+export { mermaidBlocks };
+
 const MERMAID = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js';
 /** GitHub's own page grounds: a diagram must read on both. */
 const THEMES = [
   { name: 'light', mermaid: 'default', ground: '#ffffff' },
   { name: 'dark', mermaid: 'dark', ground: '#0d1117' },
 ];
-
-/** The Mermaid blocks of a Markdown text, in order. */
-export function mermaidBlocks(text) {
-  return [...text.matchAll(/^```mermaid\n([\s\S]*?)^```/gm)].map((m) => m[1]);
-}
 
 /** The page that renders `blocks` in one theme and leaves `window.RES` as [{ ok, error }]. */
 export function renderPage(blocks, theme) {
