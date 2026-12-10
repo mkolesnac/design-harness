@@ -46,17 +46,19 @@ surface-wide change, printed as a proposal for a whole-surface run (`docs/ui/cor
 - **No brief, no screen.** A route no screen serves, given with no note, ends the run at
   step 0 with one line: no screen serves it, and the command that designs one —
   `/design-harness:improve <surface>/<route> <what the screen is for, who uses it, what
-  it shows>`.
+  it shows>`. This line takes the place of „The route"'s.
 - **The brief.** The note is written down as the engine's notes are
   (`docs/engine/steps.md` → 0 → „The user's notes"), as numbered items, each with how
   the run reads it: the screen's one thing; the role it serves (the one the brief names,
   else the first user `PRODUCT.md` → Users names); its route; where it is reached from
   (the brief's words, else the run's proposal: the navigation of the area the role works
-  in, or the screen the job starts from); then each thing the screen shows or lets the
-  user do. A document the note names (a written brief, a ticket) is read now, its items
+  in, for a screen of its own the role comes back to; the screen the job starts from,
+  for a step of a job begun there); then each thing the screen shows or lets the user
+  do. A document the note names (a written brief, a ticket) is read now, its items
   written down the same way. Unlike a note, the brief is the scope: the inventory agent
-  and the directions lead get it whole; Assessment A gets only the screen's one thing,
-  its role, the screens it will stand among and 2b's table without its items (3).
+  and the directions lead get it whole; Assessment A gets of it only the screen's one
+  thing, in the run's reading of it and not the brief's words, its role, the screens it
+  will stand among and 2b's table without its items (3).
 - **A role of a second area.** Where the role works in a second area the surface's
   records name (`docs/ui/second-area.md` → „A second area"), the screen is that area's:
   its route under the area's start route, its entry in the area's navigation, its
@@ -66,7 +68,13 @@ surface-wide change, printed as a proposal for a whole-surface run (`docs/ui/cor
 ## 2 — Capture
 
 - **The inventory first.** 2b (below) runs before the capture list is written, from the
-  code alone, since the screens to capture are the ones it finds.
+  code alone, since the screens to capture are the ones it finds. This replaces, for a
+  new screen, the first sentence of `docs/engine/steps.md` → „Who does what" → „What
+  runs together" and its second up to the semicolon, that table's Capture row, 2b's
+  „started together with the first capture batch", and step 2's „When the inventory
+  comes back, send the agent (`SendMessage`) the second list": the inventory agent starts
+  alone, and the capture agent once it has returned, with the state list the
+  orchestrator writes from the inventory's lists.
 - **The screens around it, in place of the screen** (this replaces the states of the
   scope's screen in `docs/ui/core.md` → 2 and `docs/engine/steps.md` → 2): each screen
   the new one is reached from, in its everyday state, the navigation on it — where the
@@ -76,9 +84,12 @@ surface-wide change, printed as a proposal for a whole-surface run (`docs/ui/cor
   list, a record's page beside a new record's page — in their everyday and zero states,
   at the judging and the phone viewport; and each screen 2b found already showing or
   editing the brief's data, in the state that shows it. The accounts are
-  `docs/ui/core.md` → 2 → „Where and as whom"'s.
+  `docs/ui/core.md` → 2 → „Where and as whom"'s; with no Assessment B before step 6, a
+  capture as another account is taken, in place of „after Assessment B has returned",
+  once the capture agent's other states are back,
+  and the run signs in again as the account it started with before Assessment A starts.
 - **Steps 2c and 2d are 2b's here:** the screen embeds nothing yet, and its siblings are
-  the screens of its kind.
+  the screens of its kind, captured as „The screens around it" says.
 
 ## 2b — Inventory the neighbours
 
@@ -93,10 +104,10 @@ inventory.
 - **Where the job is already done.** Where one screen already shows or edits the data
   of the brief's one thing (2b's table: that item's screens), one direction takes the job
   onto that screen (3), whatever the brief's other items ask; where two do, the one that
-  shows more of it. Where screens already do all of it,
-  the run says which, and where on each, and ends at step 4 as on „good as it is"
-  (`docs/engine/steps.md` → 4): saying what already answers a note, and where to see it,
-  is an answer (`docs/engine/steps.md` → 0). A brief that asks in so many words for a
+  shows more of it. Where screens already do all of it, the run says which, and where on
+  each, and ends at step 4 as on „good as it is" (`docs/engine/steps.md` → 4): saying
+  what already answers a note, and where to see it, is an answer
+  (`docs/engine/steps.md` → 0). A brief that asks in so many words for a
   screen of its own goes on, the existing screen being one of the directions.
 - **One record, one place.** An item that edits what another screen edits is set beside
   that screen's edit, with the rule that keeps it there where the surface's records
@@ -107,8 +118,8 @@ inventory.
 - **Assessment A judges where the screen will stand**, in place of a critique of the
   scope's screen: from the captures and 2b's table without its items — the data each
   needs and the screens that already show or edit it, never the brief's words (0 → „The
-  brief") — it returns the frame the screens of
-  its kind share, which the new screen keeps; where its entries fit, in the navigation
+  brief") — it returns the frame the screens of its kind share, which the new screen
+  keeps; where its entries fit, in the navigation
   and on the screens it is reached from, with the labels beside them; and the findings
   on those screens that bear on the new one. It scores nothing, and none of its findings
   is built: each goes to the report with the command that would fix it.
@@ -121,23 +132,28 @@ inventory.
 - **An item a binding rule rules out** is asked as the engine's blocked finding is
   (`docs/engine/steps.md` → 3 → „A P1 or P2 finding whose recommended fix a binding rule
   blocks"), among its three questions, right after Assessment A returns and before
-  anything is drawn, its short print opening „A new screen: no before score" (4): the item, the rule by name, and the narrower item the rule allows.
-  In the fixture's app, a brief that asks to change a client's rate from the new screen
-  meets „One record, one place", and the narrower item is a link to the client's page,
-  where the rate is changed. This replaces, for an item of the brief, the engine's
-  sentence that a finding inside a directions render asks none: a direction cannot
-  answer whether the owner allows it.
+  anything is drawn, its short print opening „A new screen: no before score" (4): the
+  item, the rule by name, and the narrower item the rule allows. In the fixture's app, a
+  brief that asks to change a client's rate from the new screen meets „One record, one
+  place", and the narrower item is a link to the client's page, where the rate is
+  changed. This replaces, for an item of the brief, the engine's sentence that a finding
+  inside a directions render asks none: a direction cannot answer whether the owner
+  allows it.
 - **The change is a rework** (`docs/engine/steps.md` → 3 → „Decide what the change
   needs"), rendered as below and built through the structural route (5).
 - **The directions** are `docs/ui/core.md` → 3 → „Rework"'s, with these changes:
-  - **The roll is the surface scope's.** The lead runs new-work's sections 1 and 3,
-    with `design-harness impeccable concept-seed --scope surface --mode <mode>`, and not
-    „Commit the world": the colours, faces and components are `DESIGN.md`'s and the
-    token source's, as the lead finds it by new-work's section 1 (a file „Design-run
-    instructions" name for the token source binds step 5, not this step), and every mock is drawn from them and anchored on step 2's
-    captures of the screens of its kind. A card names the surface's look once and
-    spends its words on the composition: which data leads, how it is drawn, the
-    density, the mechanics.
+  - **The roll is the surface scope's.** The lead runs new-work's sections 1 and 3, with
+    `design-harness impeccable concept-seed --scope surface --mode <mode>`, and not
+    „Commit the world": the colours, faces and components are `DESIGN.md`'s and the token
+    source's, as the lead finds it by new-work's section 1 (a file „Design-run
+    instructions" name for the token source binds step 5, not this step), and every mock
+    is drawn from them and anchored on step 2's captures of the screens of its kind. A
+    card names the surface's look once and spends its words on the composition: which
+    data leads, how it is drawn, the density, the mechanics. The directions the bullets
+    below require — one built as the nearest screen of its kind is (the card names
+    which), one onto an existing screen where 2b found one — are among the two or three
+    rendered, each in place of a dealt structure, the dealt lead kept; the card says
+    which structure it replaced.
   - **One direction is built as the nearest screen of its kind is**, its anatomy and
     patterns holding the brief's data, in place of „the current surface, evolved",
     which a new screen does not have. It is left out where the surface has no screen of
@@ -148,13 +164,13 @@ inventory.
     that frame bind every direction beside the audience truths, honesty rules and
     standing decisions it names. The directions differ in the body and in the
     mechanics.
-  - **Where 2b found a screen already holding the brief's one thing,** one direction takes the job onto
-    that screen, set beside its capture (`docs/ui/core.md` → 3 → „What a direction is
-    set beside").
+  - **Where 2b found a screen already holding the brief's one thing,** one direction
+    takes the job onto that screen, set beside its capture (`docs/ui/core.md` → 3 → „What
+    a direction is set beside").
   - **Data the surface lacks** is drawn by no direction; each card names it as left
     out.
-  - **What a direction is set beside** in the comparison sheet is step 2's capture of
-    the nearest screen of its kind, in place of the current surface.
+  - **What every other direction is set beside** in the comparison sheet is step 2's
+    capture of the nearest screen of its kind, in place of the current surface.
 
 ## 4 — Print the recommendation
 
@@ -171,15 +187,16 @@ inventory.
 - **Always the structural route** (Route B, `docs/engine/steps.md` → 5 → „Then route").
   The brief in shape's Phase 3 format carries the owner's items, each under its heading.
   The plan's first phase adds the route — its file under `surfaces.<s>.pagesDir`, the
-  path written out — and its entries; the next phases build the body.
+  path written out — and its entries, in every file that draws the navigation or the
+  screen they stand in, each path written out; the next phases build the body.
 - **Where the picked direction takes the job onto an existing screen** (3 → „Where 2b
-  found a screen already holding the brief's one thing"), no route is added: the plan's first phase
-  changes that screen's file, the path written out, and its entries where the job needs
-  one. Where it is the recommendation, step 4 prints that screen in place of the route;
-  where the owner picks it instead, the spec and the report name it in place of the route
-  step 4 printed. Step 6 captures that screen's
-  states from step 2's list, before beside after, and checks the brief's items on it;
-  step 7's score line reads „<the screen's route>, the new job added → <n>/40 <band>".
+  found a screen already holding the brief's one thing"), no route is added: the plan's
+  first phase changes that screen's file, the path written out, and its entries where the
+  job needs one. Where it is the recommendation, step 4 prints that screen in place of
+  the route; where the owner picks it instead, the spec and the report name it in place
+  of the route step 4 printed. Step 6 captures that screen's states from step 2's list,
+  before beside after, and checks the brief's items on it; step 7's score line reads
+  „<the screen's route>, the new job added → <n>/40 <band>".
 - **Data the surface lacks is never faked:** no invented column, sample figure or
   placeholder. The screen is built without it, and whether the product starts storing
   it is a decision only the owner can make, left out and listed (`docs/engine/steps.md`
@@ -196,10 +213,12 @@ inventory.
 ## 6 — Verify
 
 - **Item 1:** the capture agent takes the new screen's states from the spec's list, and
-  the screens it is reached from again; the sheets set each state beside the picked
-  direction's mock of it — a state the mocks do not draw (the zero state, an overlay)
-  beside step 2's capture of the nearest screen of its kind in that state, or alone where
-  the surface has none — and each of those screens before beside after.
+  takes again the states step 2 took of the screens around it (the nearest screens of its
+  kind standing, as there, for every screen that draws the navigation); the sheets set
+  each state beside the picked direction's mock of it — a state the mocks do not draw
+  (the zero state, an overlay) beside step 2's capture of the nearest screen of its kind
+  in that state, or alone where the surface has none — and each of those screens before
+  beside after.
 - **Item 2:** both assessments run for the first time on the new screen, Assessment A
   with the critique's deliverables and the score, and with the nearest screen of its
   kind beside the build in place of the before: is it a screen of this surface, and is
