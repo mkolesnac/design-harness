@@ -178,6 +178,19 @@ what they came for. If your app has one menu for everyone, you never see this qu
 anything, Claude agrees with you on the page's *message* — what it claims, to whom, in
 what order. And it lets you choose the site's *look*.
 
+**What your customers said decides the message.** Claude proposes several new messages
+for a page, but it recommends one over today's only on real evidence: what your
+customers and prospects actually said, counted, or figures you give it, such as sign-ups.
+Without that evidence it recommends keeping today's message. To give it the evidence,
+export your conversations from wherever they live: calls, demos, interviews, support
+messages or sales notes, as a CSV file or as text. Leave out the columns with names,
+e-mails and phone numbers. Then run `/design-harness:improve web voice <the files>`.
+Claude shows you how it will read the export, and after your yes it writes a summary of
+the reasons people gave for saying no and what made others buy, with counts, to
+`audience/voice.md`. Each export replaces the whole summary, so export the whole
+period you want counted, not only what is new. After two months a run's report says the
+summary is too old, and you make it again from a fresh export.
+
 ### The site's look: still being chosen, or settled
 
 Your site's overall look is its type, its colours and the way its pages are composed.
