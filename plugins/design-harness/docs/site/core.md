@@ -118,8 +118,10 @@ two combined, a change named, all rejected for a new round.
   page). Its options are the picture's candidates: the one the run recommends first and
   marked „(Recommended)", then the drawn candidates and „Keep today's picture" (the
   candidate „keep the current piece") in the craft-bar readings' order, a candidate of
-  the visitor's world, which those readings do not place (3 → „Every picture of the
-  app starts as a brief" → „The screen"), after them, then „no
+  the visitor's world built in the page (an illustration or an abstract shape), which
+  those readings do not place (3 → „Every picture of the app starts as a brief" → „The
+  screen"), after them — a photograph or a painting of the visitor's world is asked at
+  „A new set of photographs" instead, as every photograph is —, then „no
   picture, the words alone" where it is not the recommendation — each of these two only
   where 2b, item 6 does not rule it out for that picture; each option's
   description carries its readers' marks. Where that makes more than four options, the
@@ -722,8 +724,9 @@ from the layout component the page imports). A whole-site run's inventory:
    (6) The orchestrator recommends one by these last readings: among the candidates no
    reader marks — or among all, where every one ends marked — the one the craft-bar
    readings rank highest, or, where they could not be trusted, the one it reads as most
-   finished, saying so; „no picture, the words alone" (which takes no place in the
-   craft-bar readings) is weighed by the other readers. The marks and the places are
+   finished, saying so; „no picture, the words alone" and a candidate of the visitor's
+   world (3 → „Every picture of the app starts as a brief" → „The screen"), which take
+   no place in the craft-bar readings, are weighed by the other readers. The marks and the places are
    printed beside the candidates.
 
    (7) Once the candidates of every picture of the app the picture agents redraw have
@@ -1358,7 +1361,10 @@ from the layout component the page imports). A whole-site run's inventory:
     bar, a count of new items); a piece the picture reader (3 → „The built page is
     checked as a whole page, too") calls a real app piece reads as one, and is redrawn
     before the owner sees it — on a coded language pair and a first screen alike — and
-    at step 6 is a miss. Where a picture of the product would claim more than the facts
+    at step 6 is a miss — but for a generated picture the owner already picked, which is
+    handled as 3 → „The built page is checked as a whole page, too" says (prepared again
+    from its picked render, and one still so read reported as an open finding, never
+    redrawn). Where a picture of the product would claim more than the facts
     plan, the brief's look at a glance is the visitor's world or the outcome instead — a
     photograph, an illustration, an abstract shape — and says so. Such a picture is no
     picture of the app from then on: a photograph or a painting is made and judged as 3
