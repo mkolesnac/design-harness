@@ -932,7 +932,7 @@ plugin disagree.
   returns what it could not settle as decision-stop items.
 - **The commands**, `design-harness <command>`, each with the options its `--help`
   prints: `setup`, `config`, `docs`, `doctor`, `help`; and the tools `impeccable`,
-  `static-server`, `mock-shots`, `login`, `app-shots`, `measure`, `crop`, `page-mock`,
+  `static-server`, `md-preview`, `mock-shots`, `login`, `app-shots`, `measure`, `crop`, `page-mock`,
   `page-text`, `page-set`, `option-sheet`, `lightest-pixel`, `contrast`,
   `detect-overlay`, `site-walks`, `pw-walk`, `blind-read`, `blind-set`,
   `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,

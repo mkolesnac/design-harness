@@ -30,6 +30,12 @@ export const TOOLS = [
     summary: 'serve a folder of local pages over HTTP until stopped (prints its URL)',
   },
   {
+    name: 'md-preview',
+    run: 'node',
+    path: 'tools/md-preview/md-preview.mjs',
+    summary: "show a Markdown file as GitHub shows it on a repository's page (rendered by GitHub), captured in light and dark mode, or served for the owner",
+  },
+  {
     name: 'mock-shots',
     run: 'node',
     path: 'tools/mock-shots/mock-shots.mjs',
