@@ -40,6 +40,37 @@ account publishes from its own data, a document the product prints from a record
 published to, its sections gate on the account's data, and its text is the account's,
 not the run's. The surface where that data is entered is its **source surface**.
 
+**The surface's e-mails** are the messages the product sends because of what happens on
+the surface — an invoice sent to a client, an invitation to a team, a reminder. A run
+reads them as text, from the code that builds them: no run renders, sends or receives an
+e-mail, so an e-mail's words and links are judged and its look is named not judged (7).
+This replaces `docs/engine/steps.md` → 2 → „Never judge from source" for an e-mail's
+words and links alone, which are judged from its row (below). No blind reader reads an
+e-mail: each reads pictures (3 → „The copy reader", 6 → „A blind screen reader per
+state").
+
+- **Where they are built** is what the surface's „Design-run instructions", or a file of
+  the project they name, say; the orchestrator, which reads both at step 0, puts it in
+  the prompt of the agent that reads the e-mails, its paths absolute, with where the
+  text of those the repository does not hold is kept. Where neither says, that agent finds them by
+  searching the surface's root and the rest of the project for where the code calls the
+  service that sends mail, and for the templates and the functions that build a
+  message; the report then gives the bullet for „Design-run instructions" that names
+  what it found, for the owner to add (7).
+- **An e-mail's row** — what the agent that reads it returns, one row per e-mail: what
+  sends it and when (a press on a screen, with its route, or a schedule), with the file
+  and the function that send it; who receives it (the surface's user, someone the user
+  works with, a person the product writes to on the user's behalf); its subject and its
+  text as the code holds them, in the order they render, each value the code fills in
+  named as a placeholder (`<client name>`); and each link with the route it opens and
+  whether the surface serves that route (its router, `surfaces.<s>.pagesDir`), a link
+  off the surface (a payment page, the marketing site) named so. The agent reads code
+  only and sends nothing.
+- **Text the repository does not hold** — an e-mail kept in a mail provider's dashboard,
+  or in a database table a screen edits — is listed with where its text lives and named
+  not judged; where the code holds a default for text kept in the database, the default
+  is read, and its row says it is a default.
+
 ## Where a product-UI run stops
 
 Only at the engine's stops: a fix a binding rule blocks (`docs/engine/steps.md` → 3 → „A
@@ -198,6 +229,13 @@ open, and the siblings.
   finding. A consumer is not a licence: would the user fill this field on this visit,
   with what they have in hand? A project's own rule on where settings are placed and
   edited is read with this step where „Design-run instructions" name it.
+- **The e-mails the screen sends, and those that open it.** Each press of the screen
+  and of its in-scope overlays that writes (a send, a save, an invitation) is traced to
+  the code it calls, and every e-mail that code sends is listed; then, where the
+  surface's e-mails are built („The surface's e-mails"), every e-mail with a link to
+  the screen's route. One row per e-mail, returned with the inventories; none is sent,
+  since the walker never sends (`docs/engine/steps.md` → 2 → „A sequence"). Where the
+  screen sends none and none opens it, the inventory says so in one line.
 - **A generated surface skips 2b and the engine's 2c and 2d:** it edits nothing and
   opens nothing of its own, so it has no fields, neighbours, overlays or siblings to
   inventory; what its sections hold is the source surface's data, judged at 3 →
@@ -221,6 +259,15 @@ open, and the siblings.
   what they learned to find where it stood. The Intent methods the engine names — the
   cognitive walkthrough of a sequence, the journey and wayfinding of a task that
   crosses screens or a problem of finding something — apply as it says.
+- **The e-mails' rows** (2b) are in Assessment A's prompt. It judges each e-mail as the
+  step after the press that sends it (on a sequence, in the cognitive walkthrough, the
+  step after its last) and each of its links as a way back onto the surface: does the
+  e-mail tell its reader what happened and what, if anything, they must do, naming each
+  thing as the screen names it (one thing named one way, screen and e-mail alike); does
+  each link open a route the surface serves, on a screen that carries what the e-mail
+  asks for; is it written for its reader — the surface's user as `PRODUCT.md` → Users
+  names them, or, for someone else (a client the user writes to), as that reader. Its
+  findings on an e-mail are grouped under the e-mail, as an overlay's are.
 - **The copy reader.** Beside Assessment A, one blind reading of the captures of the
   surface's states (step 2's list, the overlays included), in the list's order:
   `design-harness blind-read --surface <s> --question <scratchpad>/copy-reader.md
@@ -406,6 +453,13 @@ open, and the siblings.
   and the evaluator run on the recommended direction's lines; the lines of a direction
   the owner picks instead go through them once after the answer, before the spec is
   written.
+- **An e-mail's new lines** — its subject, its text, the words of a link or a button —
+  are printed verbatim under the e-mail's name, beside the press that sends it, a
+  changed link with the route it now opens. Its sentences and its subject go through
+  `evaluate-copy` as the bullet above says, with `--context` naming the e-mail, what
+  sends it and who reads it, judged for that reader; the words of its links and buttons
+  through `--labels`, one section per e-mail, its other link and button words as `~`
+  lines. The copy reader does not read them („The surface's e-mails").
 - **Copy on a generated surface.** The run writes only the surface's own fixed words
   (section headings, labels), which go through `evaluate-copy --labels` as the labels
   above do; an account's text is the account's, and the run's answer
@@ -440,6 +494,12 @@ open, and the siblings.
   implementation skill and files „Design-run instructions" name under step 5, in full;
   with none named, `DESIGN.md` is its skill.
 - **Its checks** are `surfaces.<s>.checks`, as the engine runs them.
+- **An e-mail the spec changes** is edited where its row says the code builds it: the
+  spec names the file, the e-mail's lines verbatim as step 4 printed them and the route
+  each link opens, and the builder never sends it to check it. A change that removes,
+  renames or moves a route rewrites, in the same build, every e-mail link to it the rows
+  hold. Under `--spec` the rows and the e-mails' new lines go into the spec beside the
+  screens' copy, and „What verification needs" holds the rows as 2b returned them.
 - **A surface-wide change** (a whole-surface run's) is the engine's three-part
   deliverable: the token source — the file „Design-run instructions" name, else the one
   the build finds the surface's tokens in (its theme module, its stylesheet's custom
@@ -475,6 +535,13 @@ open, and the siblings.
   after walk stops in (a label it pressed is gone, a step whose button now changes
   nothing) is a miss the builder fixes first. Each fix round that touches the sequence
   walks it again.
+- **An e-mail the build changed is read again** in step 6, item 1, by a fresh agent
+  that returns its row from the committed code. The orchestrator compares each line
+  with step 4's print and each link with a route the surface serves: a line that
+  differs, or a link onto the surface that opens a route the surface does not serve, is
+  a miss, fixed within the two rounds. Under `--verify` the rows are read from the
+  build's code and compared with the spec's lines the same way, a difference joining
+  the fix list.
 - **Under `--verify`, the copy reader reads again**: its question written as 3 → „The
   copy reader" writes it, on the after captures of every state whose words changed. A phrase it flags that the spec's
   before reading did not, or a line that differs from the spec's verbatim copy, joins
@@ -487,3 +554,9 @@ open, and the siblings.
   screen should ask for or fill in from data the account already gave.
 - **A surface-wide proposal** a screen run found (4): the whole-surface run that would
   carry it, `/design-harness:improve <surface>`.
+- **The e-mails.** The „not judged" list names the look of every e-mail the run read
+  (how it renders in a mail program, since no run renders one), and every e-mail in
+  scope whose text the repository does not hold, with where its text lives. Where the
+  e-mails were found by searching („The surface's e-mails" → „Where they are built"),
+  the report gives the bullet for „Design-run instructions" that names where they are
+  built, for the owner to add.

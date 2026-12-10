@@ -1231,7 +1231,9 @@ a clone („The settings, P0") is the tool's output, not that line.
   can't tell which invoices still need sending`.
 - **State:** P0. The screen `/invoices` is assumed to show the tabs „Drafts", „Sent" and
   „Paid", a table of invoices whose row opens a detail drawer, and a „Send invoice"
-  modal; the surface has one sibling list page, `/clients`. Assessment A returns local
+  modal; the surface has one sibling list page, `/clients`. The modal's „Send" sends
+  the client the e-mail `app/src/emails/invoice-sent.html` builds, and no e-mail links
+  to `/invoices`. Assessment A returns local
   findings only (the unsent invoices' status, the row's hierarchy, the tab labels) and
   one P2 finding whose recommended fix — moving each row's word count into the drawer to
   lighten the rows — `PRODUCT.md` → „What binds every design direction" („The word count
@@ -1265,6 +1267,19 @@ a clone („The settings, P0") is the tool's output, not that line.
     its common state (`docs/engine/steps.md` → 2c, 2d; `docs/ui/core.md` → 2b);
   - the „Send invoice" modal's send is never pressed: what lies behind it is named
     unjudged;
+  - the inventory agent, told where the app's e-mails are built by `app/CLAUDE.md`
+    (which the instructions' first bullet names), so searching nothing, traces the
+    modal's „Send" to the e-mail `app/src/emails/invoice-sent.html` builds and returns
+    its row (`docs/ui/core.md` → „The surface's e-mails"): sent by that press on
+    `/invoices`, received by the invoice's client, its subject and text as the file
+    holds them with each `{{…}}` value named as a placeholder, no link onto the surface;
+    and says in one line that no e-mail links to `/invoices`. Assessment A judges the
+    e-mail from its row as the step after the send, for the client as its reader; the
+    copy reader and the screen readers do not read it; any new line of it is printed
+    under the e-mail's name and goes through `evaluate-copy` with a `--context` naming
+    the e-mail, its press and the client; a changed e-mail is read again from the
+    committed code at step 6 and compared with the print; the report's „not judged" list
+    names the e-mail's look;
   - step 4's print says in one line that the copy reader's paragraph was written from
     Users, and that the sentences were judged as interface text; the report says in one
     line that sign-ins were saved for the tree, as `demo@example.com` and

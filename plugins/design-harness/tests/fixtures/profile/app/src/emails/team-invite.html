@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Sent when a team owner invites a translator from the team view (`/team` →
+     „Invite"); received by the invited translator. Values the server fills in are
+     written {{name}}. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>{{ownerName}} invited you to their team on Wordbill</title></head>
+<body>
+  <table role="presentation" width="100%">
+    <tr><td>
+      <p>Hello,</p>
+      <p>{{ownerName}} invited you to join {{teamName}} on Wordbill. A team shares its clients' rates, and the team's owner sees each member's invoices.</p>
+      <p><a href="/team?invite={{token}}">Accept the invitation</a></p>
+      <p>The invitation expires in 14 days. Not expecting it? Ignore this e-mail.</p>
+    </td></tr>
+  </table>
+</body>
+</html>

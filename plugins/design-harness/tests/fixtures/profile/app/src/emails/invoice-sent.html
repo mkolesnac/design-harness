@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Sent when a translator presses „Send" in the „Send invoice" modal (`/invoices`);
+     received by the invoice's client. The invoice goes with it as a PDF. Values the
+     server fills in are written {{name}}. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Invoice {{number}} from {{translatorName}}</title></head>
+<body>
+  <table role="presentation" width="100%">
+    <tr><td>
+      <p>Hello {{clientContact}},</p>
+      <p>{{translatorName}} has sent you invoice {{number}} for {{amount}}, due on {{dueDate}}. The invoice is attached as a PDF.</p>
+      <p>Questions about this invoice? Reply to this e-mail and it reaches {{translatorName}}.</p>
+      <p>Sent with Wordbill on behalf of {{translatorName}}.</p>
+    </td></tr>
+  </table>
+</body>
+</html>

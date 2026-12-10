@@ -396,7 +396,9 @@ what each holds in full is `docs/site/records.md`.
     it: the accounts each state is captured as, a judging viewport of its own, a
     whole-surface run's sample, a second area of the surface
     (`docs/ui/second-area.md`), the implementation skill and the sections each step
-    reads, the source of the domain's facts, the token source. A value it states for a
+    reads, the source of the domain's facts, the token source, where the surface's
+    e-mails are built and where the text of those the repository does not hold is kept
+    (`docs/ui/core.md` → „The surface's e-mails"). A value it states for a
     rule replaces the plugin's default for the run („The plugin's defaults"). Read by
     the engine at step 0 and held through the run, each rule applied at the step its
     heading names. Written by the owner, and by `/design-harness:lessons`
