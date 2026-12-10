@@ -118,9 +118,11 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   („Parallel sessions" below) — never after each edit. An edit to
   the procedure is reported done without them, its report naming the sets the commit
   will walk. The dry runs of `tests/dry-runs/scenarios.md` are walked in its five sets,
-  one fresh `design-harness:dry-run-walker` agent per set, in the order below (a general-purpose
-  agent given `agents/dry-run-walker.md`'s body as its prompt, with the plugin root, does
-  the same). Each walker reads in full the skills and docs its set's runs follow and the
+  one fresh walker per set, in the order below: the `design-harness:dry-run-walker` agent,
+  or a general-purpose agent given `agents/dry-run-walker.md`'s body as its prompt, with
+  the plugin root, which does the same. In this repository it is always the latter, the
+  body read from the tree being checked: the installed plugin is a pinned release, and its
+  walker's instructions lag the tree a change is made in. Each walker reads in full the skills and docs its set's runs follow and the
   fixture project's settings file with every record its set's runs read, walks each run
   step by step citing the passage each step follows, and returns pass or fail for every
   criterion common to every set and for its runs' own, with the passage at fault and a

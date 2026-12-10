@@ -101,9 +101,9 @@ before it is committed" gives — the rules the change touches checked first by 
 the first set alone until it passes, then the others in parallel — one
 fresh walker per set, each given this worktree's plugin root
 (`<worktree root>/plugins/design-harness`, never the main tree's) and the branch's diff. The
-walker is the `design-harness:dry-run-walker` agent, which is loaded from the installed plugin;
-where the branch changes `plugins/design-harness/agents/dry-run-walker.md`, it is instead a
-`general-purpose` agent given that file's body, from this worktree, as its prompt. Each set
+walker is a `general-purpose` agent whose prompt opens with the body of
+`plugins/design-harness/agents/dry-run-walker.md` from this worktree, as `/commit` step 4 →
+„The dry runs" item 2 says, never the installed plugin's agent. Each set
 that reports every run passing is recorded with the stamp `status` gave before its walk:
 
 ```

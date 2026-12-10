@@ -162,8 +162,11 @@ own walk finds are judged in turn.
    Fix and stage the contradictions and stale names it finds; what else it suggests is a
    note.
 2. Walk the first set alone — the one the change is for, else the one `status` names with
-   the most changed files — with one fresh `design-harness:dry-run-walker` agent, given
-   the plugin root and the staged diff. Its prompt asks for pass or fail per criterion,
+   the most changed files — with one fresh walker, given the plugin root and the staged
+   diff. A walker is a `general-purpose` agent whose prompt opens with the body of
+   `plugins/design-harness/agents/dry-run-walker.md` as it is in this tree (all below its
+   front matter), never the installed plugin's `design-harness:dry-run-walker`: the
+   installed copy is the pinned release's, and its instructions lag this tree's. Its prompt asks for pass or fail per criterion,
    each failure with the passage at fault and a fix, and asks for nothing else: no list of
    improvements. Fix and stage each failure, and walk the set again with a fresh walker
    until it passes.
