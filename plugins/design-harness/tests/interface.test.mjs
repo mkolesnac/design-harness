@@ -57,6 +57,7 @@ const RECORD_TEMPLATE_HEADINGS = {
   'IDENTITY.template.md': ['Pages', 'Fixed and open', 'Built so far'],
   'product-facts.template.md': ['In one paragraph', 'Plans and price', 'What it does', 'What the product never does — so no page says it does', 'What the visitor has today, and what they believe', 'The benefits', 'Ranking', 'Checkable numbers', 'Open — needs the owner'],
   'reader.template.md': ['headline', 'piece', 'section', 'understand'],
+  'readme-PRODUCT.template.md': ['Who reads the README', 'What they must be able to do after reading', 'What the project is, in one sentence', 'What may be claimed', 'Voice', 'Pictures', 'Design-run instructions'],
 };
 
 /** A template's `##` and `###` headings, in order. */
@@ -149,8 +150,13 @@ describe('docs/settings.md → „What a project may rely on"', () => {
     expect(productName(read('tests/fixtures/profile/docs/product-facts.md'))).toBe('Wordbill');
     expect(records).toContain('`Market:`');
     expect(read('tests/fixtures/profile/docs/design/audience/personas.md')).toMatch(/^Market: /m);
-    const everyday = read('skills/init/templates/everyday.template.md');
-    expect(everyday).toContain('<!-- design-harness:everyday begin ');
-    expect(everyday).toContain('<!-- design-harness:everyday end ');
+    for (const template of ['everyday.template.md', 'readme-everyday.template.md']) {
+      const everyday = read(`skills/init/templates/${template}`);
+      expect(everyday, template).toContain('<!-- design-harness:everyday begin ');
+      expect(everyday, template).toContain('<!-- design-harness:everyday end ');
+    }
+    // A README's records: setup finds them by „Who reads the README", and the fixture's are written as the template writes them.
+    expect(quoted(records)).toContain(DEFAULTS.readme.readerSection);
+    expect(templateHeadings(read('tests/fixtures/profile/docs/readme/PRODUCT.md'))).toEqual(RECORD_TEMPLATE_HEADINGS['readme-PRODUCT.template.md']);
   });
 });

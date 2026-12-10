@@ -1,0 +1,24 @@
+<!-- design-harness:everyday begin {{surface}}: written by /design-harness:init, which rewrites what lies between these two lines -->
+## The README outside a design run
+
+`{{readme}}` is the design-harness surface `{{surface}}`, the repository's README as GitHub
+shows it. Its records say who reads it and what it must do for them:
+`{{product}}`, and `{{design}}`, the look of its pictures. Paths
+here are relative to the project root. A design run follows its own procedure and passes
+over this section, and so does every change the owner asks for in a design run's session
+after its report, which `/design-harness:lessons` files as that session's lessons; it is
+for every other piece of work here.
+
+- **Before changing the README**, read `{{product}}` and write for the reader
+  it names: what they must be able to do after reading stays within the first screen's
+  reach, and nothing is claimed that the file does not allow.
+- **A rewrite, a new section or a new picture** goes through `/design-harness:improve
+  {{surface}} <the request>`. Built here: a fact that changed (a command, a version, a path),
+  a broken link, a line the owner dictated word for word.
+- **A picture** keeps its light and dark versions together: both are made again from
+  their one source in `{{pictures}}`, never one edited alone.
+- **After any change to the README**, `design-harness doc-rules {{readme}}` reports
+  nothing.
+- **When the owner corrected the README in this session**, offer `/design-harness:lessons
+  {{surface}}` before the session ends, so the correction reaches the records.
+<!-- design-harness:everyday end {{surface}} -->

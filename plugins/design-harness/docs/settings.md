@@ -624,9 +624,15 @@ names them.
   well) and which are built directly; a token changed in the token source and in
   `DESIGN.md`'s frontmatter together; pages looked at with `playwright-cli`, never the
   owner's browser; and `/design-harness:lessons` offered after the owner corrected a
-  design. The rest of the file is the project's own.
+  design. A `readme` surface's section says instead: write for the reader its
+  `PRODUCT.md` names; a rewrite, a new section or a new picture goes through
+  `/design-harness:improve`, a changed fact or a broken link is fixed directly; a
+  picture's light and dark versions are made again together from their source; and
+  `design-harness doc-rules` reports nothing after any change. The rest of the file is
+  the project's own.
 - **Written by:** `/design-harness:init` (`skills/init/SKILL.md` → „C"), from
-  `skills/init/templates/everyday.template.md`: appended to a `CLAUDE.md` without it,
+  `skills/init/templates/everyday.template.md` (a `readme` surface's from
+  `readme-everyday.template.md`): appended to a `CLAUDE.md` without it,
   the file made where there is none, and the section rewritten between its lines where
   it is there, each time init runs.
 - **Read by:** Claude Code, in every session of the project that works on the surface's
@@ -951,8 +957,10 @@ plugin disagree.
   records"), and what the plugin reads in them by name —
   - every `##` and `###` heading a record's template writes (`skills/init/templates/`:
     `PRODUCT.template.md`, `ui-PRODUCT.template.md`, `IDENTITY.template.md`,
-    `product-facts.template.md`, `reader.template.md`), „The craft bar" and
-    „Design-run instructions" among them;
+    `product-facts.template.md`, `reader.template.md`, `readme-PRODUCT.template.md`),
+    „The craft bar", „Design-run instructions" and „Who reads the README" among them;
+  - in a `readme` surface's `DESIGN.md`, the frontmatter's `colors:` and `typography:`
+    tokens by name, each colour's dark-mode twin by its name and `-dark`;
   - in `PRODUCT.md`, the marker `<!-- impeccable:product-schema 1 -->` and, in
     „Design-run instructions", the bullets that open `**A second area: <name>**`;
   - in `IDENTITY.md`, the first line `look: …` and, in each „Pages" row, its
