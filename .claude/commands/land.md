@@ -100,8 +100,8 @@ node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp>
 ```
 
 A failure is fixed in the procedure here; then `status` again, and the sets it names are
-walked by fresh walkers until none is left. Only a failure is fixed here; a note is named in
-the report as a follow-up (`/commit` → step 4). Skip the walk
+walked by fresh walkers until none is left. Only a failure is fixed here; a note is a
+follow-up, judged before the report (step 7). Skip the walk
 only when the owner says so.
 
 Then commit what the walk changed, after `/commit`'s steps 2, 3 and 5 (the tests, the leak check, the docs for people):
@@ -160,3 +160,8 @@ A few lines: the commits landed (hashes and subjects), any conflict and how it w
 resolved, the tests' result, whether the leak check ran, the dry-run sets walked (and which
 were brought in by the rebase) with their results, or skipped, whether the worktree was
 removed. `main` is not pushed.
+
+Then the follow-ups: the walk's notes and anything else this session would propose doing
+next, judged first by `/commit`'s step 7 (one fresh agent, its bar) — the kept ones offered
+to do now, on `main` or in a new worktree, and the dropped ones one line each with the
+reason.

@@ -78,10 +78,13 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   criteria rule out. Every other finding is a note — wording, a clearer reference, a
   passage that could say more. A careful reader of the procedure always finds notes, so a
   change that fixed them and walked again would find a fresh set each time and never
-  settle: a note is never fixed in the change whose walk found it, is listed in the
-  change's report as a follow-up, and is taken later, with others, when the owner asks
-  for it or a real run stumbles on it. The walk of a change that takes follow-ups judges
-  failures only, as every walk does, and the notes it finds wait in turn. A walker's
+  settle: a note is never fixed in the change whose walk found it. It is a follow-up, and
+  a follow-up is done in the session that found it or not at all: before the change's
+  report, one fresh agent judges each against the bar of `.claude/commands/commit.md` →
+  „Step 7 — The follow-ups", and the report offers the kept ones to do now, each a change
+  of its own, and names the dropped ones. A note names nothing a run would get wrong, so
+  few pass, and the rounds end. The walk of a change that takes follow-ups judges
+  failures only, as every walk does, and the notes it finds are judged in turn. A walker's
   prompt asks for pass or fail per criterion, each failure with the passage at fault and
   a fix, and nothing more:
 
@@ -106,7 +109,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
      walker until every run passes.
 
   The change's report names the sets walked, in their order, their results, and the
-  notes left as follow-ups.
+  follow-ups as judged: the kept ones, and the dropped ones with their reasons.
 
   **Which sets a change walks is computed, not looked up.** A set walks when any file it
   reads differs from the text it last passed on: the same text gives the same walk. What

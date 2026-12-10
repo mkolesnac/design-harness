@@ -86,10 +86,10 @@ commit, and only a failure walks a set again.** A failure names the run, the ste
 what a run following the text would do wrong there: stop, guess, contradict a passage,
 or do something the scenario's criteria rule out. Every other finding is a note, however
 good — wording, a clearer reference, a passage that could say more. A note is never
-fixed in the commit whose walk found it, and never sends a set back to be walked: it is
-listed in the report as a follow-up, and taken later, with others, only when the owner
-asks or a real run stumbles on it. A commit that takes such follow-ups is walked like any
-other, and the notes its own walk finds wait in turn.
+fixed in the commit whose walk found it, and never sends a set back to be walked: it is a
+follow-up, judged in step 7, and then done in this session as a commit of its own or
+dropped. A commit that takes such follow-ups is walked like any other, and the notes its
+own walk finds are judged in turn.
 
 1. Find every passage that states a rule the change touches and edit them together, then
    have one fresh `general-purpose` agent, given the staged diff and only those files,
@@ -168,9 +168,53 @@ and line breaks survive.
 Then run `<hook>` again: it now reads the new message. A hit is fixed with
 `git commit --amend` — the commit is not pushed yet.
 
-## Step 7 — Report
+## Step 7 — The follow-ups
+
+A follow-up is anything this session would propose doing next: a note from step 4's walk
+or its rules agent, something noticed while making the change, a gap the change leaves. It
+is done in this session, while the problem is in hand, or not at all: nothing is saved for
+later. The session that proposed a follow-up is a poor judge of it, so when there is any,
+one fresh `general-purpose` agent judges them before the report. It is given the list
+(each item as proposed, with the passage or file it concerns), the commit's diff and this
+step's bar; it reads and searches the repository to answer, and changes no file.
+
+An item is kept only if it passes every test:
+
+1. **Not already there.** Search `docs/`, `skills/`, `agents/`, `lib/`, `tools/`, the
+   tests and `.claude/commands/` for the handles the item implies — a heading, a rule's
+   wording, a tool or test name. A passage, check or tool that already does it is a drop,
+   cited `path:line`. Assume it exists until a search comes up empty.
+2. **Something goes wrong without it.** Name what: a run (a dry-run scenario, or a design
+   run of a kind the procedure serves), the step, and what it would do wrong there — stop,
+   guess, contradict a passage, break a rule; or what a tool, a test or one of these
+   commands lets through. A walk's note names nothing of the kind by definition: it
+   passes only where the agent finds the failure the walk missed.
+3. **Someone would notice.** A project's owner gets a different result — a better design,
+   a question fewer or fairer, one wrong stop less — or the maintainer gets a check that
+   catches what slipped through. A tidier passage is not enough.
+4. **No new question for the owner** that the code, the repository or the records could
+   answer (`CLAUDE.md` → „The owner runs skills, Claude runs commands").
+5. **Any product.** It holds for any product's site or UI, not only for the project that
+   prompted it (`CLAUDE.md` → „No project content in the plugin").
+6. **Worth its words.** What it adds to text every run reads, and the sets
+   `ledger.mjs status` would walk again, cost less than what it fixes.
+
+A strong pass never offsets a fail, and when torn the agent drops. An item may be
+reshaped into a narrower one that passes; a reshape that only names its limit is a drop.
+The agent returns one verdict per item — keep or drop, the test failed, and the evidence:
+a `path:line`, or the handles it searched — and no item of its own. Everything dropped is
+a normal outcome.
+
+Step 8 offers the kept items, to do now, and names each dropped one in a line with its
+reason, for the owner to bring back. A kept item the owner takes is its own commit (or,
+several at once, `/implement`); its follow-ups are judged here in turn. Few of a walk's
+notes pass test 2, so the rounds end.
+
+## Step 8 — Report
 
 A few lines: the commit (hash and subject), what was left out as another session's, the
 tests' result (and any flaky test, by name), whether the leak check ran, the dry-run
-sets walked or skipped, the notes left as follow-ups (one line each) (in a worktree: the sets `/land` will walk), and step 5's outcome: whether the guide needed a change, the
-diagrams rendered, and the fresh reader's findings.
+sets walked or skipped (in a worktree: the sets `/land` will walk), and step 5's outcome:
+whether the guide needed a change, the diagrams rendered, and the fresh reader's findings.
+Then the follow-ups as step 7 judged them: the kept ones, offered to do now, and the
+dropped ones, one line each with the reason.

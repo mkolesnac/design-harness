@@ -155,3 +155,12 @@ Changing a step, a stop or a fallback of the procedure (`docs/engine/`, `docs/si
 Sessions that change the plugin at the same time each work in a worktree of their own and
 bring it onto `main` with `/land`; a session's agreed proposals are built, side by side
 where the rules allow, with `/implement` (`maintaining.md` → „Parallel sessions").
+
+## Follow-ups
+
+A follow-up, anything a session would propose doing next, is done in that session or not
+at all: nothing is saved to a list for later. Before follow-ups are proposed, at the end of
+any piece of work and not only in `/commit`, `/land` and `/implement`, one fresh agent
+judges them against `.claude/commands/commit.md` → „Step 7 — The follow-ups". Only the
+kept ones are offered, to do now; the dropped ones get one line each with the reason, for
+the owner to bring back.
