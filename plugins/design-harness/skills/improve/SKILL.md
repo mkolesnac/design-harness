@@ -12,8 +12,8 @@ text", or just a page or a screen — and carry it to a
 verified result. This skill is the one way into a design run: it reads the arguments,
 checks the settings, picks the surface, and hands the run to the procedure of the
 surface's kind, which routes it from there (below, „Step 0 — the settings, the surface
-and the route"). The run asks the owner which surface only where no word says, and after
-that only at the stops its procedure lists; the rest
+and the route"). The run asks the owner which surface only where the project has several
+surfaces and no word picks one, and after that only at the stops its procedure lists; the rest
 it settles on its own recommendation (`docs/engine/steps.md` → 4).
 
 **Where things are.** This skill belongs to the `design-harness` plugin, whose root is
@@ -105,8 +105,8 @@ From the project root:
    scope taken from its head; a file whose head names no surface and scope is no spec a
    design run wrote, and a scope the arguments give that differs from the spec's is not
    its scope — either ends the run with one line naming what the head lacks or how the
-   scopes differ. Where no note picks one surface — no note, or one that fits several or
-   none — the run asks the owner which surface (below, „The surface question").
+   scopes differ. Where none of these picks the surface — a project of several surfaces, with no
+   note or a note that fits several or none — the run asks the owner which surface (below, „The surface question").
    Under `auto` nobody can answer: the run names the surfaces in one line, each with
    the command that runs on it (`/design-harness:improve <s>`), and ends.
 
@@ -119,8 +119,9 @@ From the project root:
    (`readme`) — and its description says what a run on it does and the folder it works
    in (`surfaces.<s>.root`). No option is marked „(Recommended)": which surface is
    meant is the owner's to say. The surface picked, or one the owner names under
-   „Other", is the run's surface as if the first word had named it, the note kept as
-   the note; an „Other" answer that names no surface is read as the note, in place of any the
+   „Other", is the run's surface: with no note, as if the first word had named it; with
+   a note, as if the note had picked it, the procedure's „The scope" reading the note as
+   it reads one where no surface is named; an „Other" answer that names no surface is read as the note, in place of any the
    arguments gave, and this item
    is applied to it once more, the question not asked a second time: where it still
    picks no surface, the run names the surfaces as under `auto` and ends.
@@ -151,7 +152,7 @@ order, where it stops, and how it ends.
 
 ## Where a run stops, and how it ends
 
-At the surface question of step 0, item 3, where no word picks the surface, and after it
+At the surface question of step 0, item 3, where the project has several surfaces and no word picks one, and after it
 only at the stops its procedure lists: `docs/site/core.md` → „Where a site run stops"
 for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a product-UI run,
 `docs/readme/core.md` → „Where a README run stops" for a README run, and the questions

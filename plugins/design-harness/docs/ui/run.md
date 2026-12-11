@@ -15,7 +15,8 @@ look without naming the fix, a miss whose fix would change the picked look, and 
 learnings once the work is done, asked
 by `/design-harness:lessons` (`docs/ui/core.md` → „Where a product-UI run stops") —
 beside them only, on a whole-surface run, which area it covers where the surface's
-records name a second area, and the settings' questions at step 0 and the sign-in's,
+records name a second area, the surface question at the skill's step 0 where the project
+has several surfaces and no word picks one, and the settings' questions at step 0 and the sign-in's,
 each where the session lacks the answer. Everything else is decided by the run's own recommendation, printed as it goes, and
 changed afterwards if the owner disagrees (`docs/engine/steps.md` → 4 → „What the run
 decides itself").

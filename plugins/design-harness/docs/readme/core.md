@@ -41,7 +41,7 @@ correction after the build that judges the look without naming the fix, or a mis
 fix would change the picked look (→ 6, item 4), and the learnings (→ 8, asked by
 `/design-harness:lessons`). Beside these, only the account a screenshot of the app is
 captured as (below, 5 → „A screenshot of the app"), the settings' questions at step 0
-(the values setup is unsure of, `docs/settings.md` → „Writing the settings") and the
+(the values setup is unsure of, `docs/settings.md` → „Writing the settings"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the
 sign-in's (`docs/engine/steps.md` → 2 → „Signing in") are asked, each only where the
 session lacks the answer, and none under `auto`.
 

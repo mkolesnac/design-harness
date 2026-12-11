@@ -279,7 +279,9 @@ Each run's **State** line names what differs from this.
   look's, are answered as N1's, N5's, N6's and N7's States say; the
   settings' questions mark none by design, `docs/settings.md` → „Writing the
   settings", and so does a product UI's area question, `docs/ui/run.md` → „Step 0 — the
-  surface's records", item 4, answered as U2's and U3's States say). After the build the owner makes no correction and then says the work is done.
+  surface's records", item 4, answered as U2's and U3's States say; and so does the
+  surface question, `skills/improve/SKILL.md` → „Step 0", item 3, answered as N4 (c)
+  says). After the build the owner makes no correction and then says the work is done.
   The learnings a run then proposes (`docs/engine/steps.md` → 8, through
   `/design-harness:lessons`, which the run starts there) are asked before the
   settle question, where the run asks one. Whether or not a run's stop list names them
@@ -331,7 +333,9 @@ Each run passes when:
   and the doc holding the stop say (one `AskUserQuestion` call, the options in the order
   given, the recommended one marked), within the stop's bound; it stops nowhere else.
   The only other questions a run may ask are the settings' (step 0, where the settings
-  need writing: only the values setup is unsure of) and the sign-in's (`docs/engine/steps.md` → 2 → „Signing in";
+  need writing: only the values setup is unsure of), the surface question
+  (`skills/improve/SKILL.md` → „Step 0", item 3, where the project has several surfaces and no word picks one) and
+  the sign-in's (`docs/engine/steps.md` → 2 → „Signing in";
   `docs/site/app-pictures.md` → „The capture command"), each only where the run's State
   leaves it unanswered;
 - a run that may edit enters a worktree at step 1 with `EnterWorktree` (none where the
@@ -1795,7 +1799,8 @@ a clone („The settings, P0") is the tool's output, not that line.
   names the app's second area: `docs/ui/run.md` → „The scope" and „Step 0 — the
   surface's records", item 4, take the team view without asking; walk to there — the
   rest is U3's.
-- **Expected stops:** (c) the surface question, once; no other run stops.
+- **Expected stops:** (c) the surface question, once, then U2's stops (the area
+  question first); no other run stops.
 - **Passes when:** each surface is picked by a passage of `skills/improve/SKILL.md` →
   „Step 0", item 3, never guessed, and (a) and (b) say which they chose; (e) asks no area
   question and prints that it covers the team view; (c) asks the surface question as

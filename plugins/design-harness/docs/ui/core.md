@@ -82,7 +82,7 @@ picked look (→ 6, item 4), and the learnings (→ 8, asked by
 `/design-harness:lessons`). Beside these, only the area a whole-surface run covers, on a
 surface whose „Design-run instructions" name a second area (`docs/ui/run.md` → „Step 0 —
 the surface's records", item 4), the settings' questions at step 0 (the
-values setup is unsure of, `docs/settings.md` → „Writing the settings") and the
+values setup is unsure of, `docs/settings.md` → „Writing the settings"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the
 sign-in's (`docs/engine/steps.md` → 2 → „Signing in") are asked, each only where the
 session lacks the answer, and none under `auto` (there the area is the one the note names, under
 `--verify` the spec's head's, else the main one, `docs/ui/run.md` → „Step 0 — the surface's records", item 4). A state the run may not reach — a

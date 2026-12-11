@@ -451,7 +451,7 @@ answer or ask for something different.
 | Stage | What you are asked | In which runs |
 |---|---|---|
 | 1 · Understand | Settings it can't work out, only if `design-harness.json` is missing or out of date | all |
-| 1 · Understand | What to improve (the site, the app or the README), only when you typed no words, or words that could mean more than one of them | all |
+| 1 · Understand | What to improve (the site, the app or the README), only when more than one is set up and you typed no words, or words that could mean more than one of them | all |
 | 1 · Understand | Which part of the app to review, the main app or a second area, only in a whole-app run on an app that has one | app |
 | 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run or a README run that shows screenshots of your app |
 | 3 · Diagnose | A fix that a rule of yours forbids, or a part of a new screen's brief that one forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
