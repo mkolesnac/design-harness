@@ -747,8 +747,8 @@ other than the homepage", which is what S6 tests.
   The interview's answers: at the source question „No" (the idea is described nowhere
   else); the stage „An idea: nothing is built yet", described as „An
   app that turns a freelance translator's finished job into an invoice"; language `en`,
-  market `us`; the visitor: the first proposed visitor and, for each of the three
-  questions after it, the first proposal; the offer's first call: the name „Wordbill"
+  market `us`; the visitor: the who-arrives question's first option and, for each of
+  the three questions after it, the first proposal; the offer's first call: the name „Wordbill"
   typed, the paragraph „(from your answer)", what it never does „Leave it open"; the
   next step „Join a waitlist", what it is sold as the first proposal; the benefits: the
   first two proposals ticked, the ranking „Leave it open"; the craft bar „Find some for

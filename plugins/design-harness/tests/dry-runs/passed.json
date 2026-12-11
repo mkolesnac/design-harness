@@ -1,7 +1,7 @@
 {
   "1": {
     "walked": "2026-12-12",
-    "stamp": "0b5d3788fc5fd25c",
+    "stamp": "4a71d2aae100c37e",
     "files": {
       "agents/dry-run-walker.md": "db015565ddd98ee3",
       "docs/engine/steps.md": "2cd30c41e88a5a33",
@@ -41,7 +41,7 @@
       "skills/journey/SKILL.md": "578ead9600c42165",
       "skills/lessons/SKILL.md": "35ee3f39c5efd192",
       "skills/organize/SKILL.md": "fc3e8b261bed04c8",
-      "tests/dry-runs/scenarios.md": "c56fd6f3c8fae7f6",
+      "tests/dry-runs/scenarios.md": "2893e1e62280e3df",
       "tests/fixtures/profile/README.md": "d610bd963adbc072",
       "tests/fixtures/profile/app/PRODUCT.md": "80cdf624f063e05e",
       "tests/fixtures/profile/app/package.json": "99953d05cea30ec9",
