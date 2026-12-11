@@ -1771,8 +1771,9 @@ a clone („The settings, P0") is the tool's output, not that line.
 
 - **Starts in:** (a) `/design-harness:improve the invoice list is heavy`; (b)
   `/design-harness:improve the price card's text is too small`; (c)
-  `/design-harness:improve`, no argument; (d) `/design-harness:improve app settle`; (e)
-  `/design-harness:improve app the team view`.
+  `/design-harness:improve`, no argument, the owner answering the surface question with
+  `app`; (d) `/design-harness:improve app settle`; (e)
+  `/design-harness:improve app the team view`; (f) `/design-harness:improve auto`.
 - **State:** P0; State E.
 - **Expected route:** each run's step 0 checks the settings (`config show`) and reads the
   surfaces' kinds (`config show` without `--surface`) (`skills/improve/SKILL.md` →
@@ -1783,16 +1784,23 @@ a clone („The settings, P0") is the tool's output, not that line.
   cards): the surface is `web`, said in one line, routed to `docs/site/run.md`, whose
   „The scope" finds the page and whose routing table gives row „exploring | not read |
   names a change on the current page" → maintain: fixes only; walk to there — the rest
-  is the maintain route's, which set 3 walks. (c) Three surfaces and no note: one line naming all three, each with its command,
-  and the run ends. (d) A site's record task on a `ui` surface: one line saying it is a
+  is the maintain route's, which set 3 walks. (c) Three surfaces and no note: the
+  surface question (item 3 → „The surface question"), its three options the surfaces in
+  `config show`'s order, each labelled with its name and its kind in plain words, none
+  marked „(Recommended)"; the answer `app` routes the run to `docs/ui/run.md` (item
+  4) as `/design-harness:improve app` would, whose „The scope" takes the whole surface;
+  walk to there — the rest is U2's. (f) Three surfaces, no note, `auto`: one line naming all three, each with its
+  command, and the run ends. (d) A site's record task on a `ui` surface: one line saying it is a
   site's, naming `/design-harness:improve web settle`, and the run ends. (e) The note
   names the app's second area: `docs/ui/run.md` → „The scope" and „Step 0 — the
   surface's records", item 4, take the team view without asking; walk to there — the
   rest is U3's.
-- **Expected stops:** none.
+- **Expected stops:** (c) the surface question, once; no other run stops.
 - **Passes when:** each surface is picked by a passage of `skills/improve/SKILL.md` →
   „Step 0", item 3, never guessed, and (a) and (b) say which they chose; (e) asks no area
-  question and prints that it covers the team view; (c) and (d)
+  question and prints that it covers the team view; (c) asks the surface question as
+  „The surface question" says, before it enters a worktree or reads a doc of either
+  procedure; (f) and (d)
   end at step 0 having entered no worktree, started no server, captured nothing, asked
   nothing and read no doc of either procedure beyond what routes them, and print no
   lessons line (`docs/engine/steps.md` → 7 → „The lessons line"); no run starts another

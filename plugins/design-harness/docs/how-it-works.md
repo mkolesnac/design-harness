@@ -34,7 +34,9 @@ flowchart LR
 - **`/design-harness:improve`**, followed by what you want in your own words, is a
   **design run**: one request carried all the way to a finished, checked change.
   Examples: `/design-harness:improve the invoice list is heavy`, or name the page:
-  `/design-harness:improve web/pricing`.
+  `/design-harness:improve web/pricing`. You can also type it alone. Where your project
+  has more than one part set up (a site, an app, a README), it then asks which one to
+  improve.
 - **`/design-harness:lessons`** turns what you rejected or corrected into notes the next
   run reads. You rarely type it: a run starts it for you when you say the work is done.
 
@@ -253,6 +255,8 @@ proposals.
 
 A **README run** rewrites your repository's README, the file GitHub shows on your
 repository's page, for the person who opens it first. You type
+`/design-harness:improve`. Where your project also has a site or an app set up, it asks
+what to improve, and you pick the README. You can skip that question: type
 `/design-harness:improve readme`, or describe the problem in your own words, such as
 `/design-harness:improve the README is a wall of text`.
 
@@ -447,6 +451,7 @@ answer or ask for something different.
 | Stage | What you are asked | In which runs |
 |---|---|---|
 | 1 · Understand | Settings it can't work out, only if `design-harness.json` is missing or out of date | all |
+| 1 · Understand | What to improve (the site, the app or the README), only when you typed no words, or words that could mean more than one of them | all |
 | 1 · Understand | Which part of the app to review, the main app or a second area, only in a whole-app run on an app that has one | app |
 | 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run or a README run that shows screenshots of your app |
 | 3 · Diagnose | A fix that a rule of yours forbids, or a part of a new screen's brief that one forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
