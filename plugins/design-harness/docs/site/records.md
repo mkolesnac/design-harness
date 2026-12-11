@@ -356,10 +356,11 @@ mechanics, for the site's own sessions:
 
 - **`PRODUCT.md`** with the sections of „`PRODUCT.md`" above, filled from the owner's
   interview; a slot the interview leaves open is an „Open — needs the owner" line, never
-  a stand-in. Where the owner picked one of the interview's proposals about the market —
-  who arrives, what they do today, why they say no, how they arrive, the benefits, what
-  the product is sold as — the line carries the mark „(proposed, picked by the owner, <date>)", here,
-  in the product facts and on the persona cards alike: the owner's word, and a guess. No
+  a stand-in. Each answer the owner picked from the interview's proposals about the
+  market — who arrives, what they do today, why they say no, how they arrive, the
+  benefits, what the product is sold as — carries the mark „(proposed, picked by the
+  owner, <date>)", here, in the product facts and on the persona cards alike: the
+  owner's word, and a guess. Several answers to one of them are a bullet each. No
   fact is ever proposed. „Capabilities and Constraints" points to the product facts'
   „Stage" line; while it says an idea or being built, a page says what the product will
   do, never that it does.

@@ -344,10 +344,11 @@ flowchart LR
   at the description question, for you to confirm.
 - **You don't need every answer.** Where you may not know yet, such as who your
   visitors are or what they gain, Claude proposes up to three answers drawn from your
-  description, and you pick the ones that ring true or type your own. Each answer you
-  pick is written down with the note "proposed, picked by the owner" and the date. That
-  note tells you and later runs that this answer is your best guess, not something you
-  know for sure. Facts, such as the price or what the product does today, are never
+  description. You tick every one that rings true, type your own, or answer "I don't
+  know". A best guess is enough. Each answer you pick is written down with the note
+  "proposed, picked by the owner" and the date. That note tells you and later runs that
+  this answer is your best guess, not something you know for sure. An answer of "I don't
+  know" leaves the question open, and runs don't rely on it. Facts, such as the price or what the product does today, are never
   proposed: you type them, confirm what the description you pointed to says, or leave
   them open. For an idea, setup skips the price and most proofs of trust, a visitor's
   next step is joining a waitlist, and your site's

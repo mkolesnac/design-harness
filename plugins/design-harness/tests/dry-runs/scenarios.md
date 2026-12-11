@@ -651,7 +651,7 @@ other than the homepage", which is what S6 tests.
   address), every other slot not real today; no site — the starter site (the option the
   step recommends). Each answer in the owner's own words that the brief does not give,
   the market's bets among them, is typed under „Other"; the next step „Start a trial" is
-  its set answer. Every other question of the interview: „Leave it open". At the README question the
+  its set answer. Every other question of the interview: „Leave it open", or on a bet „I don't know". At the README question the
   owner answers „Not now" (the option the step recommends: the repository holds no
   README). At the commit
   question the owner answers „Commit them". The repository holds no app of the product.
@@ -772,9 +772,11 @@ other than the homepage", which is what S6 tests.
 - **Passes when:**
   - no question asks the price, proof from peers, a public record or accountability in
     writing: the price is written „None yet.", and those three slots absent, not open;
-  - every proposal is a bet, at most three to a question, marked „(proposed)", „Leave it
-    open" last; no option proposes the name, a price, a customer, a trust slot's
-    content or a capability the description does not name;
+  - every proposal is a bet, at most three to a question, marked „(proposed)", „I don't
+    know" last; every bet but what it is sold as is a multi-select ending „Your best
+    guess is fine: tick every one that applies.", and the visitor's last three questions
+    name the visitor the description points to, never „that visitor"; no option proposes the name, a price,
+    a customer, a trust slot's content or a capability the description does not name;
   - every picked proposal is written with „(proposed, picked by the owner,
     2026-12-07)" in `PRODUCT.md`, the product facts and the persona card, and the
     readers' paragraphs carry no mark; the name, typed, carries none;

@@ -511,7 +511,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 
 - **Holds:** one card per visitor: a `## <visitor>` heading, `Market: <market>.` (a
   lower-case country code, or `worldwide`: a card for every market), who
-  they are, what they do today instead, their objection, how they arrive. „A lens, not
+  they are, what they do today instead, their objection, how they arrive, several
+  answers to one of them a bullet each. „A lens, not
   evidence": no hook cites a card as evidence.
 - **Written by:** `/design-harness:init`; the owner.
 - **Read by:** the hooks agent (`docs/site/page.md` → 3 → „Hooks", the cards of the
