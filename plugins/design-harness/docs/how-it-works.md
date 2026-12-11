@@ -326,8 +326,8 @@ flowchart LR
 - **For a site**, setup interviews you on eight topics. It starts with where your
   product is (an idea, being built, or launched) and a sentence or two describing it,
   after first asking where a description is if it finds none (see below).
-  Then it asks the site's language and the country you sell to; who visits and why they
-  say no; the offer, its price and what a convinced visitor does next, such as start a
+  Then it asks the site's language and the country you sell to, or whether you sell
+  worldwide; who visits and why they say no; the offer, its price and what a convinced visitor does next, such as start a
   trial or join a waitlist; 3–5 benefits in order; sites as well made as you want yours
   to be; which proofs of trust are real, such as your company's name and address,
   customers' quotes, or a way to reach a person; and, if there is no site yet, whether

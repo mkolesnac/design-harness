@@ -205,8 +205,9 @@ not one of the four. The options:
   „Type your answer under Other", then „Leave it open". Its answer is the text the owner
   types under „Other", or the answer the brief, the repository or an earlier answer
   gives, offered first as above; never a proposal the run wrote. „Type your answer under Other"
-  picked with no text leaves the question open. So does every other question whose
-  answer is the owner's own words: a market, a host name, a wording.
+  picked with no text leaves the question open, and so does any other question's „Type …
+  under Other" picked with no text (the market's „Type the country under Other", a host
+  name, a wording).
 - **A question with set answers** offers the ones its topic names, and nothing else.
 - **Every question offers „Leave it open" as its last option**, which writes the
   `Open — needs the owner` line — save the craft bar's sheet questions (topic 6), whose
@@ -276,8 +277,10 @@ proposal is a guess only once the owner picks it, and then it carries its mark.
    per language preset (the files of `lib/languages/`, without `.test`), at most three
    (with more, „Type your answer under Other" in their place); a language typed under
    „Other" that has no preset cannot be written yet, and the report says a preset is
-   needed. The market it sells to, as a lower-case ISO country code: the owner's own
-   words.
+   needed. The market it sells to: „Worldwide (no one country)", „Type the country under
+   Other", then „Leave it open" — no country is proposed. A country typed is written as
+   its lower-case ISO country code; „Worldwide" as `worldwide`, the market of a product
+   sold everywhere alike.
 3. **The visitor.** One call, four questions, each a bet: who arrives (one or more kinds
    of visitor, each a persona card; a multi-select); what they do today instead of the
    product; why they say no (their objection, in their words where the owner has them);
@@ -414,7 +417,8 @@ project root: `{{paths.indexPage}}` `<folder>/src/pages/index.astro` for the sca
 site's folder; `{{framework}}` the framework preset's name and `{{frameworkName}}` the
 framework as written (Astro); `{{stackShort}}` the stack in a few words (`{{stack}}`
 without its date); `{{languageLine}}` the language preset's `name` and its code
-(`lib/languages/<code>.mjs`), with the market; `{{date}}` today.
+(`lib/languages/<code>.mjs`), with the market („English (`en`), market `us`."; for
+`worldwide`, „English (`en`), sold worldwide.", which names no market); `{{date}}` today.
 
 - **`<folder>/PRODUCT.md`** from `PRODUCT.template.md`: Impeccable's product schema with
   the sections `docs/site/records.md` → „`PRODUCT.md`" lists. Users from topic 3 and 4's
@@ -475,7 +479,8 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   **„Open — needs the owner"**: every Open line of the whole run, one bullet each, so
   this section is the one list of them.
 - **`<folder>/audience/personas.md`** from `personas.template.md`: one card per visitor
-  named in topic 3 — `## <the visitor, in a few words>`, then `Market: <market>.`, then
+  named in topic 3 — `## <the visitor, in a few words>`, then `Market: <market>.`
+  (`Market: worldwide.` for a product sold worldwide), then
   who they are, what they do today instead, their objection, how they arrive, each as
   the owner said or picked it (open where not), a picked proposal with its mark. The file
   says „a lens, not evidence".

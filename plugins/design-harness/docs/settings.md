@@ -509,7 +509,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 
 ### The persona cards, `audience/personas.md` (`personas`)
 
-- **Holds:** one card per visitor: a `## <visitor>` heading, `Market: <market>.`, who
+- **Holds:** one card per visitor: a `## <visitor>` heading, `Market: <market>.` (a
+  lower-case country code, or `worldwide`: a card for every market), who
   they are, what they do today instead, their objection, how they arrive. „A lens, not
   evidence": no hook cites a card as evidence.
 - **Written by:** `/design-harness:init`; the owner.

@@ -155,7 +155,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   the file says), `PRODUCT.md` → Users, and the persona cards of the page's market
   (`surfaces.<s>.records.personas`; the cards whose `Market:` line names the market
   `surfaces.<s>.records.product` → „Capabilities and Constraints" → „The site's
-  language" gives; every card where that line names none or the cards name one market). It writes ten to fifteen
+  language" gives, or reads `worldwide`; every card where that line names none or the cards name one market). It writes ten to fifteen
   hooks that differ from one another, each numbered and:
   - the promise, one sentence in the site's language (`surfaces.<s>.language`), as the
     site's visitor (`PRODUCT.md` → Users) would want to hear it;
