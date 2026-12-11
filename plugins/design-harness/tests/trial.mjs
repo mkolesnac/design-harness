@@ -5,7 +5,7 @@
  * `/commit` step 4 → „The trial"). A maintainer's script, not a `design-harness` tool: the
  * plugin's runs never try the plugin.
  *
- *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|sections|ui> \
+ *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|sections|ui|readme> \
  *        --base <commit> --intent <improves|no-harm> --out <new folder> [--samples N] [--project <path>]
  *   node plugins/design-harness/tests/trial.mjs blind <folder>
  *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <X|Y|same|swung>
@@ -18,7 +18,8 @@
  * scratch project is a git repository holding a copy of `tests/fixtures/profile/`, set up
  * by its arm's own `bin/design-harness setup --yes` with the web and the app surface served
  * by its arm's `static-server` over `tests/fixtures/site/`, `site/IDENTITY.md` in the mode
- * the kind's stage needs, the trial anchors (`~/.cache/design-harness/trial/anchors/`, the
+ * the kind's stage needs (and for `readme` the README's „Pictures" naming no top picture,
+ * so its rework renders two directions), the trial anchors (`~/.cache/design-harness/trial/anchors/`, the
  * pieces the owner turned down in trials) copied into its gallery's `anchors/`, and the
  * product facts' stamp at the project's commit. With
  * `--project`, it is a clone of that project as committed, and nothing in it is changed.
@@ -42,7 +43,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync,
 import { homedir } from 'node:os';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assignLabels, ARMS, fixtureSets, identityFor, parseArgs, restamp, sampleDir, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, ARMS, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, sampleDir, UsageError, verdict } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
@@ -90,6 +91,10 @@ function prepare(opts) {
         run(join(roots[arm], 'bin', 'design-harness'), ['setup', '--yes', ...fixtureSets(roots[arm])], project);
         const identity = join(project, 'site', 'IDENTITY.md');
         writeFileSync(identity, identityFor(opts.kind, readFileSync(identity, 'utf8'), today()));
+        if (opts.kind === 'readme') {
+          const readme = join(project, 'docs', 'readme', 'PRODUCT.md');
+          writeFileSync(readme, readmeProductForTrial(readFileSync(readme, 'utf8')));
+        }
         git(['add', '-A'], project);
         git(['commit', '-q', '-m', 'The fixture project, set up for a trial'], project);
         const facts = join(project, 'docs', 'product-facts.md');

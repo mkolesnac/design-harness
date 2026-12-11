@@ -4,7 +4,7 @@
  */
 
 /** The kinds of change a trial is for (docs/maintaining.md → „A change to what a run draws"). */
-export const KINDS = ['look', 'page', 'picture', 'sections', 'ui'];
+export const KINDS = ['look', 'page', 'picture', 'sections', 'ui', 'readme'];
 export const INTENTS = ['improves', 'no-harm'];
 export const PICKS = ['X', 'Y', 'same', 'swung'];
 export const ARMS = ['base', 'change'];
@@ -65,6 +65,29 @@ export function identityFor(kind, text, date) {
   let out = text.replace(/^look: .*$/m, look);
   if (kind === 'page') out = out.replace(/^(\| Homepage \| `\/` \| )composition: \w+.*\|$/m, '$1composition: exploring |');
   return out;
+}
+
+/**
+ * The README's `PRODUCT.md` with its „Pictures" naming no top picture, so a rework renders
+ * its two directions of the first screen (`docs/readme/core.md` → 3 → „Rework"): every
+ * bullet of the section that names the top picture is dropped, the others kept.
+ */
+export function readmeProductForTrial(text) {
+  const lines = text.split('\n');
+  const start = lines.findIndex((l) => /^## Pictures\s*$/.test(l));
+  if (start < 0) throw new Error('the README\'s PRODUCT.md holds no „## Pictures" section');
+  let end = lines.findIndex((l, i) => i > start && /^#{1,2} /.test(l));
+  if (end < 0) end = lines.length;
+  const out = [];
+  let dropping = false;
+  for (let i = start + 1; i < end; i++) {
+    const l = lines[i];
+    if (/^- /.test(l)) dropping = /\btop picture\b/i.test(l);
+    else if (!/^\s+\S/.test(l)) dropping = false;
+    if (!dropping) out.push(l);
+  }
+  if (out.join('\n') === lines.slice(start + 1, end).join('\n')) throw new Error('the README\'s „Pictures" names no top picture: there is nothing to open');
+  return [...lines.slice(0, start + 1), ...out, ...lines.slice(end)].join('\n');
 }
 
 /** The `setup --set` arguments that serve the fixture site from `pluginRoot` for the `web` and the `app` surface. */

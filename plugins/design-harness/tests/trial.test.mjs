@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE } from './helpers.mjs';
-import { assignLabels, fixtureSets, identityFor, parseArgs, restamp, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, UsageError, verdict } from './trialLib.mjs';
 
 describe('parseArgs', () => {
   test('prepare takes the kind, the base, the intent and a folder; two samples by default', () => {
@@ -10,6 +10,7 @@ describe('parseArgs', () => {
       command: 'prepare', kind: 'look', base: 'main', intent: 'improves', out: '/tmp/t', samples: 2,
     });
     expect(parseArgs(['prepare', '--kind', 'ui', '--base', 'HEAD', '--intent', 'no-harm', '--out', 'd', '--samples', '3']).samples).toBe(3);
+    expect(parseArgs(['prepare', '--kind', 'readme', '--base', 'main', '--intent', 'improves', '--out', 'd']).kind).toBe('readme');
   });
   test('prepare refuses an unknown kind or intent, a missing base or folder', () => {
     expect(() => parseArgs(['prepare', '--kind', 'hero', '--base', 'main', '--intent', 'improves', '--out', 'd'])).toThrow(UsageError);
@@ -41,6 +42,18 @@ describe('the scratch project', () => {
     const page = identityFor('page', identity.replace('composition: exploring', 'composition: settled 2026-11-01'), '2026-12-11');
     expect(page).toMatch(/^look: settled 2026-12-11$/m);
     expect(page).toContain('| Homepage | `/` | composition: exploring |');
+  });
+  test("a README trial opens the fixture README's top picture, so its rework renders two directions; the diagram and the rest stay", () => {
+    const product = readFileSync(join(FIXTURE_PROFILE, 'docs', 'readme', 'PRODUCT.md'), 'utf8');
+    const out = readmeProductForTrial(product);
+    expect(product).toMatch(/top picture/);
+    expect(out).not.toMatch(/top picture/);
+    expect(out).not.toContain('demo@example.com');
+    expect(out).toMatch(/^## Pictures\n\n- One diagram: the two packages/m);
+    expect(out).toContain('## Design-run instructions');
+    expect(out.split('\n').filter((l) => /^## /.test(l))).toEqual(product.split('\n').filter((l) => /^## /.test(l)));
+    expect(() => readmeProductForTrial(out)).toThrow(/nothing to open/);
+    expect(() => readmeProductForTrial('# The README\n')).toThrow(/no „## Pictures"/);
   });
   test('fixtureSets serves the fixture site from the arm\'s own plugin root for both surfaces', () => {
     const sets = fixtureSets('/r');

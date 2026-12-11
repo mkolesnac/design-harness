@@ -76,18 +76,21 @@ the owner judges the two blind before the change is committed:
 before it is called done" says how. It is tried before the dry runs: a trial the change
 fails changes the text, and a walk made before it would have to be walked again.
 
-**Which changes need a trial.** Read the staged diff against that passage's five kinds:
+**Which changes need a trial.** Read the staged diff against that passage's six kinds:
 `look` (what a direction must be or keep, or how a sheet is judged or filtered), `page`
 (what a page rework's compositions must be or keep, or how the picked one is comped or
 drawn), `picture` (what a picture agent's candidates must be or keep), `sections` (the
-section reader, Assessment A's section or header verdicts) and `ui` (what a product-UI
-run's directions must be or keep, or how the set is compared). Read every hunk against
-them where the diff touches `docs/site/`, `docs/ui/`, `docs/engine/steps.md`,
+section reader, Assessment A's section or header verdicts), `ui` (what a product-UI
+run's directions must be or keep, or how the set is compared) and `readme` (what a
+README rework's directions of the first screen or its pictures must be or keep, or how
+the recommended direction is picked). Read every hunk against them where the diff
+touches `docs/site/`, `docs/ui/`, `docs/readme/`, `docs/engine/steps.md`,
 `tools/questions/`, or a tool a run draws or reads with (`blind-read`, `blind-set`,
-`image`, `page-mock`, `mock-shots`, `option-sheet`, `evaluate-copy`). A change that only
+`image`, `page-mock`, `mock-shots`, `option-sheet`, `evaluate-copy`, `md-preview`,
+`readme-pictures`, `doc-rules`). A change that only
 deletes a superseded passage, repairs a reference or moves text needs no trial. Name in the
 report which kinds the change is. Where it is none, name the files of that list it touches
-and why none of the five applies.
+and why none of the six applies.
 
 **For each kind the change is:**
 

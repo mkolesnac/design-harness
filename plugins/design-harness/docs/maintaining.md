@@ -57,7 +57,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   - **One input.** What the stage takes from the stages before it is written once into
     the trial's `input.md` and handed whole to every sample: stage B's argument; stage
     C's picked language and argument; a picture's brief; for `sections`, the homepage's
-    captures, taken once and named by their paths; for `ui`, the rework's request.
+    captures, taken once and named by their paths; for `ui`, the rework's request; for
+    `readme`, the README rework's new outline and its first screen's words as step 4
+    would print them.
   - **One fresh background agent per sample**, given only its plugin root, its scratch
     project, its kind's entry below, and the input. It follows that root's text for the
     stage, calls every `design-harness` command through that root's `bin/design-harness`,
@@ -107,6 +109,16 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       tried the same way, on one new screen briefed beside the invoice list. A run's
       built screens are code, which the build's checks and the finish reviewer already
       judge, so they take no trial.
+    - `readme`, a change to what a README run draws: the rework's directions of the
+      first screen and how the recommended one is picked (`docs/readme/core.md` → 3 →
+      „Rework"), or what its pictures must be or keep (→ 5 → „The pictures";
+      `design-harness readme-pictures`): the fixture's README, its `PRODUCT.md` →
+      „Pictures" naming no top picture (`prepare` drops that bullet, so the rework
+      renders two directions), as far as the direction question, that question's sheet
+      first (the two first screens at the judging viewport, light and dark) and each
+      direction's top picture, light then dark, after it. The README's built text is
+      checked by `doc-rules`, the facts check and the 30-second reader at the run's step
+      6, so it takes no trial.
   - `trial.mjs clean <folder>` removes the base's worktree once the owner has judged.
 
   The commit message carries the line `reveal` prints (the kind, the intent, the
