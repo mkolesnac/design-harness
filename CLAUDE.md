@@ -7,8 +7,9 @@ marketplace. `README.md` says how it is installed, pinned, updated and developed
 
 ```
 .claude-plugin/marketplace.json     the marketplace; one plugin, source ./plugins/design-harness
+.github/workflows/tag-version.yml   tags every push to main with the next version (.github/next-version.sh picks it)
 plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at install)
-  .claude-plugin/plugin.json        name only — no "version": the commit is the version, consumers pin a tag
+  .claude-plugin/plugin.json        name only — no "version": the commit is the version; a project follows main or pins a tag or a commit
   package.json, package-lock.json   "type": "module"; deps sharp and @resvg/resvg-js; vitest; lockfileVersion 3
   bin/design-harness                the dispatcher, the one executable on the Bash PATH
   lib/cli.mjs                       routing and the built-in commands (setup, config, docs, doctor, help)
@@ -48,10 +49,12 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
 
 ## Rules
 
-- **What a project may rely on is the plugin's interface.** Consuming projects pin a tag
-  and name only what `docs/settings.md` → „What a project may rely on" lists; a rename,
+- **What a project may rely on is the plugin's interface.** Consuming projects name only
+  what `docs/settings.md` → „What a project may rely on" lists; a rename,
   removal or change of meaning there waits for a major release (`docs/maintaining.md` →
-  „Changing the procedure"). A new skill, tool or doc joins that list in the same commit:
+  „Changing the procedure"). Nobody tags by hand: `.github/workflows/tag-version.yml`
+  tags each push to main, moving the first number only when the push adds the README's
+  „## Upgrading from <N>.x" section for the current major. A new skill, tool or doc joins that list in the same commit:
   `tests/interface.test.mjs` fails otherwise.
 - **No project content in the plugin.** The repository is public and generic: no tracked
   file, file name or commit message names a project the plugin serves, its domain or its

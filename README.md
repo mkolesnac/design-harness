@@ -221,21 +221,57 @@ The full table of what each 1.x key and extension point became:
 `plugins/design-harness/docs/settings.md` → "Every 1.0.0 profile key, and what it
 became" and "What 1.0.0's extension points became".
 
+## Choose how your project gets new versions
+
+Every change to the plugin lands on the `main` branch. Each push to `main` gets a version
+tag, such as `3.1.0`, on the newest commit it brings. Nobody makes these tags by hand: a
+GitHub workflow (`.github/workflows/tag-version.yml`) adds one to every push, and no tag
+is ever moved once made. The versions are listed on the repository's GitHub page, under
+"Tags".
+
+The numbers work like this:
+
+- **The middle number** goes up with every push.
+- **The first number** goes up when a push breaks something a project may rely on, which
+  is the list "Pin a version" (below) points to. The person who makes such a change
+  also writes an "Upgrading from 3.x" section in this README, like the "Upgrading from"
+  sections above. That new section is what tells the workflow to raise the first
+  number. The middle number then starts again at 0, as in `4.0.0`.
+- **The last number** is always 0.
+
+A project chooses one of three ways to take the plugin:
+
+- **Follow `main`.** The project gets every change, a breaking one included, the next
+  time Claude Code fetches the plugin ("Update", below). This suits the plugin's
+  maintainer and a project whose own files don't call the plugin. A project follows
+  `main` when its settings name no version.
+- **Pin a version tag.** The project stays on one version until you move it. Pin a tag
+  if your project's own commands, skills, agents or hooks call the plugin, so that a
+  breaking change reaches the project only when you decide.
+- **Pin a commit.** The project stays on one exact commit, named by its full 40-character
+  commit ID. Git lets a tag be moved to another commit, even though this repository
+  never does so, and a commit ID can't be moved at all. Pin a commit when you want to
+  review every change before your project uses it. It needs Claude Code 2.1.324 or
+  later.
+
 ## Pin a version
 
-`plugin.json` carries no `version`: the commit is the version, and a consuming project
-pins a tag in its `.claude/settings.json`:
+`plugin.json` carries no `version` field, so each commit counts as a version of its own.
+A project pins a version in its `.claude/settings.json`, with `ref` set to a tag (as
+here) or to a full commit ID:
 
 ```json
 {
   "extraKnownMarketplaces": {
     "design-harness": {
-      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "3.0.0" }
+      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "3.1.0" }
     }
   },
   "enabledPlugins": { "design-harness@design-harness": true }
 }
 ```
+
+To follow `main` instead, leave the `"ref"` out.
 
 Your project's own commands, skills, agents and hooks may start the plugin's skills and
 call its commands. Keep them to what `plugins/design-harness/docs/settings.md` → "What a
@@ -250,14 +286,22 @@ does along the way, can change in any release. Don't copy it into your project's
 
 ## Update
 
-Move the pinned `ref` to the new tag, then refresh the marketplace and the plugin:
+**A project that follows `main`** can update itself. In a Claude Code session in the
+project, run `/plugin`, open the **Marketplaces** tab, select `design-harness` and turn
+on auto-update. It is off by default for marketplaces outside Anthropic's own. From then
+on, a few minutes into each session, Claude Code fetches the newest version, and the
+next session uses it.
+
+**A pinned project** updates when you move its `ref` to a newer tag or commit. Then
+refresh the marketplace and the plugin, from a shell in the project:
 
 ```sh
 claude plugin marketplace update design-harness
 claude plugin update design-harness@design-harness
 ```
 
-Unpinned installs follow the default branch on `marketplace update`.
+The same two commands update a project that follows `main` without auto-update. A new
+Claude Code session uses the version they fetched.
 
 ## Calibration
 
@@ -284,7 +328,7 @@ claude --plugin-dir ~/repos/design-harness/plugins/design-harness
 ```
 
 `bin/design-harness` is on the session's Bash `PATH` there, as it is for an installed
-copy. Validate the manifests before tagging:
+copy. Validate the manifests before pushing:
 
 ```sh
 claude plugin validate ./plugins/design-harness
