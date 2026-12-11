@@ -656,11 +656,13 @@ other than the homepage", which is what S6 tests.
   step recommends). Each answer in the owner's own words that the brief does not give,
   the market's bets among them, is typed under „Other"; the next step „Start a trial" is
   its set answer. Every other question of the interview: „Leave it open", or on a bet „I don't know". At the README question the
-  owner answers „Not now" (the option the step recommends: the repository holds no
-  README). At the commit
+  owner answers „Not now" (the second option: the step recommends „Yes" even with no
+  README, and this owner wants the site alone). At the commit
   question the owner answers „Commit them". The repository holds no app of the product.
 - **Expected route:** `init` step 1 (`doctor`, nothing to fix), step 2 (the keys'
-  question), step 3 (the README question, „Not now" first and marked; no settings file:
+  question), step 3 (the README question, „Yes, set README runs up" first and marked, its
+  description saying the first README run writes the README from scratch, the owner's
+  „Not now" second; no settings file:
   `design-harness setup --dry-run --json` finds no
   surface, so a new site in `site/` is step 4's first surface), step 4 → A: S1 opens
   with the source question (the empty repository and no brief describe nothing), the
@@ -2101,8 +2103,8 @@ picture is the `app` surface.
   question, „Commit them".
 - **Expected route:** `skills/init/SKILL.md`: step 1 (`doctor`, nothing to fix); step 2
   asks nothing; step 3: `config show` succeeds with no „no records" warning (already set
-  up), one line per surface; the README question (marked „(Recommended)": the root holds
-  `README.md`); → D: R1 reads `README.md`, `site/package.json` and `app/package.json`,
+  up), one line per surface; the README question („Yes, set README runs up" first and marked
+  „(Recommended)", the root holding `README.md`); → D: R1 reads `README.md`, `site/package.json` and `app/package.json`,
   the root `CLAUDE.md`, the kind of project (an app with screens, and a marketing
   site), `site/PRODUCT.md` („Users", „Positioning", „Voice") and `site/DESIGN.md` (no
   accent token, no faces); R2's one call of three questions (the look asked, since

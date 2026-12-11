@@ -106,11 +106,11 @@ them for now".
   `AskUserQuestion` question, „Should design runs also cover this repository's
   README?" — its description says what a README run does (it rewrites the README for the
   reader who opens the repository first, and makes its pictures in GitHub's light and
-  dark mode) and that it can be added later by running this skill again. Options: where
-  the project root holds a README file (`defaults.readme.file`), „Yes, set README runs
-  up" first, marked „(Recommended)", then „Not now"; where it holds none, „Not now"
-  first, marked „(Recommended)" (its description saying README runs are set up by
-  running this skill again once the README exists), then „Yes, set README runs up".
+  dark mode) and that it can be added later by running this skill again. Options: „Yes,
+  set README runs up" first, marked „(Recommended)", then „Not now". Where the project
+  root holds no README file (`defaults.readme.file`), the question's description says
+  so, and the first option's description says the first README run writes the README
+  from scratch („D" below: a project with no README gets its records all the same).
   **Under `auto`**: yes only where the
   brief asks for it. On yes, write the README's records now, as „D" below says (R1–R3),
   before the surfaces are detected; the owner's other answers come after. Where the

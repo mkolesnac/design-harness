@@ -254,7 +254,8 @@ proposals.
 ## README runs
 
 A **README run** rewrites your repository's README, the file GitHub shows on your
-repository's page, for the person who opens it first. You type
+repository's page, for the person who opens it first. Where there is no README yet,
+it writes the first one. You type
 `/design-harness:improve`. Where your project also has a site or an app set up, it asks
 what to improve, and you pick the README. You can skip that question: type
 `/design-harness:improve readme`, or describe the problem in your own words, such as
@@ -367,8 +368,10 @@ flowchart LR
 - **For an app**, setup drafts the notes from your code and asks you to confirm or
   correct them. The notes include where your app's e-mails are built, and which e-mails
   keep their text outside your code.
-- **For the README**, setup first asks whether runs should cover it at all. If yes, it
-  reads your code and your README and asks at most three questions: who opens the
+- **For the README**, setup first asks whether runs should cover it at all, and
+  recommends yes even when there is no README yet: the first README run then writes
+  it from scratch. If yes, it reads your code and your README, if there is one, and
+  asks at most three questions: who opens the
   README first, what they must be able to do after reading it, and how its pictures
   should look. It asks the last one only when your site's notes name no colour to
   borrow. You can add README runs to a project later by running setup again.
