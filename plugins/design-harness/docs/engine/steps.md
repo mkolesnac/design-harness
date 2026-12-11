@@ -20,7 +20,8 @@ surface's screens (a marketing site's
 pictures of the product) reads, of that surface's records, only its `PRODUCT.md` →
 „Design-run instructions" → `### 2 — Capture`, for the variables that hold the
 credentials of the account it captures as (2 → „Signing in"; the account itself is the
-procedure's: `docs/site/app-pictures.md` → „Which account"). What a project adds to the
+procedure's: `docs/site/app-pictures.md` → „Which account", and for a README's
+screenshot of the app `docs/readme/core.md` → 5 → „A screenshot of the app"). What a project adds to the
 procedure for one surface it writes in that surface's `PRODUCT.md` → „Design-run
 instructions" (step 0).
 
@@ -541,7 +542,9 @@ procedure asks whose sign-in it is (a site's pictures of the product:
   e-mail and password, or „I'll sign in myself in the browser"). Under `auto` nobody
   is asked: with no credentials in the session and no sign-in saved for this tree —
   save a site run's capture of another surface for its pictures of the product, which
-  takes no capture and goes on (`docs/site/app-pictures.md` → „Which account") —
+  takes no capture and goes on (`docs/site/app-pictures.md` → „Which account"), and a
+  README run's screenshot of the app, which takes none and draws a title picture in its
+  place (`docs/readme/core.md` → 5 → „A screenshot of the app") —
   nothing behind the sign-in is captured or judged and nothing is built; the run stops
   the server it started, leaves no worktree it entered (`ExitWorktree`, removing it),
   and reports a decision-stop item naming the variables the
@@ -1171,7 +1174,8 @@ for steps 2–5, and the build is someone else's:
   before you finish." (8). A run that ends at step 0 with one line (no surface
   picked, a site's record task on a surface that is not a
   site, a note already met, a new screen without its brief, a `--verify` file no design run wrote or a scope that is
-  not its spec's, `--spec` and `--verify` together) prints
+  not its spec's, `--spec` and `--verify` together, a README run given `--spec` or
+  `--verify`) prints
   no lessons line; a run that stops later (at step 1, its server never answering)
   ends what it says with it.
 

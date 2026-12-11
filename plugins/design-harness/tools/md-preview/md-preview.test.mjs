@@ -26,6 +26,14 @@ describe('md-preview', () => {
     expect(parseArgs(['a.md', '--out', 'x', '--viewports', 'wide']).error).toMatch(/bad viewport/);
     expect(parseArgs(['a.md', '--out']).error).toMatch(/--out needs a value/);
     expect(parseArgs(['--help']).help).toBe(true);
+    expect(parseArgs(['README.md', '--out', 'x', '--open-folds']).openFolds).toBe(true);
+    expect(parseArgs(['README.md', '--serve', '--open-folds']).error).toMatch(/--open-folds is for captures/);
+  });
+
+  test('the page opens every fold at ?folds=open, before it says it is ready', () => {
+    const html = buildPage('<details><summary>More</summary>x</details>');
+    expect(html).toContain("get('folds') === 'open'");
+    expect(html.indexOf("get('folds') === 'open'")).toBeLessThan(html.indexOf("dataset.mdPreview = 'ready'"));
   });
 
   test("the repository of a GitHub remote, https or ssh; none for another host", () => {

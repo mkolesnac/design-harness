@@ -4,7 +4,8 @@
  * capture it in GitHub's light and dark mode.
  *
  *   design-harness md-preview <file.md> --out <dir> [--viewports 1280x800,390x844]
- *                             [--themes light,dark] [--kinds first,full] [--session NAME]
+ *                             [--themes light,dark] [--kinds first,full] [--open-folds]
+ *                             [--session NAME]
  *   design-harness md-preview <file.md> --serve [--port N]
  *
  * The file is rendered by GitHub itself (`gh api markdown`, GitHub-flavoured, in the
@@ -18,7 +19,9 @@
  *
  * --out: captures every viewport (`defaults.viewports.readme` by default) in each
  * theme, the first screen and the full page, as `<dir>/<stem>-<width>-<theme>-<kind>.png`,
- * in a playwright-cli session of its own, and prints each file's path. --serve: prints
+ * in a playwright-cli session of its own, and prints each file's path. --open-folds
+ * captures every fold (`<details>`) open, as `<stem>-open-<width>-<theme>-<kind>.png`
+ * (the served page opens them at `?folds=open`). --serve: prints
  * the preview's URL and serves until stopped, the file rendered again whenever it has
  * changed: the preview link of a README run's report.
  *
@@ -36,7 +39,7 @@ import { contentTypeFor, listen, resolveRequest, servedFile } from '../static-se
 import { buildPage, buildRunCode, githubRepo, parseArgs, planCaptures, renderRequest, routeOf } from './mdPreviewLib.mjs';
 
 const USAGE =
-  'usage: design-harness md-preview <file.md> --out <dir> [--viewports WxH,…] [--themes light,dark] [--kinds first,full] [--session NAME]\n' +
+  'usage: design-harness md-preview <file.md> --out <dir> [--viewports WxH,…] [--themes light,dark] [--kinds first,full] [--open-folds] [--session NAME]\n' +
   '       design-harness md-preview <file.md> --serve [--port N]';
 
 const CSS = readFileSync(new URL('./github-markdown.css', import.meta.url), 'utf8');
@@ -137,7 +140,7 @@ async function main() {
 
   const outDir = resolve(opts.out);
   mkdirSync(outDir, { recursive: true });
-  const stem = basename(file, extname(file)).toLowerCase();
+  const stem = `${basename(file, extname(file)).toLowerCase()}${opts.openFolds ? '-open' : ''}`;
   const captures = planCaptures({ stem, viewports: opts.viewports, themes: opts.themes, kinds: opts.kinds, outDir });
   const session = opts.session ?? `md-preview-${process.pid}`;
   const codeFile = join(outDir, `_md-preview-${process.pid}.js`);
@@ -145,7 +148,7 @@ async function main() {
   try {
     const opened = await pw(session, ['open', 'about:blank']);
     if (opened.status !== 0) throw new Error(`playwright-cli open failed: ${(opened.stderr || opened.stdout).trim()}`);
-    writeFileSync(codeFile, buildRunCode({ url, captures }));
+    writeFileSync(codeFile, buildRunCode({ url: opts.openFolds ? `${url}?folds=open` : url, captures }));
     const run = await pw(session, ['run-code', `--filename=${codeFile}`]);
     if (run.status !== 0 || /### Error/.test(run.stdout || '')) throw new Error(`the capture failed:\n${run.stdout}${run.stderr}`);
     const problems = (run.stdout.match(/### Result\s*\n([\s\S]*?)(?:\n###|$)/)?.[1] ?? '').replace(/^"|"$/g, '').trim();

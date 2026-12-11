@@ -11,7 +11,7 @@ walks: `docs/maintaining.md` → „Changing the procedure". Who walks them: one
 Every path below is relative to the plugin root (the folder holding `agents/`, `docs/`,
 `skills/` and `tests/`). Runs are walked against the fixture project
 (`tests/fixtures/profile/`: the invented product Wordbill, its version-2 settings file
-and the records of its two surfaces), with the changes each run's state names applied
+and the records of its three surfaces), with the changes each run's state names applied
 on paper — the walker edits no file.
 
 ## The sets
@@ -106,8 +106,8 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
   root `CLAUDE.md` (its everyday section);
 - what a README run reads of the `app` surface where it captures the screenshot
   „Pictures" names (`docs/readme/core.md` → 5 → „A screenshot of the app"):
-  `app/PRODUCT.md` → „Design-run instructions" → `### 2 — Capture`, `app/package.json`,
-  `app/CLAUDE.md` (how the app is installed and served) and `scripts/dev-url.mjs`; and
+  `app/PRODUCT.md` → „Design-run instructions" → `### 2 — Capture`, `app/package.json`
+  and `scripts/dev-url.mjs`; and
   the files the README's facts check reads: `site/package.json`;
 - the fixture site's stand-ins for the app's served screens:
   `tests/fixtures/site/login/index.html` and `tests/fixtures/site/invoices/index.html`.
@@ -192,8 +192,8 @@ Each run's **State** line names what differs from this.
   account printed); „Pictures" (the top picture the app's invoice list captured as the
   demo account, `demo@example.com`; one diagram of the two packages and the way from the
   site into the app); „Design-run instructions" (one whole-run bullet: the README stays
-  one file, a section a newcomer does not need on the first day moving to the package's
-  own `CLAUDE.md`). `docs/readme/DESIGN.md` holds the light and dark colours and the two
+  one file, what a newcomer does not need on the first day going into a fold at the
+  end, never into another file). `docs/readme/DESIGN.md` holds the light and dark colours and the two
   faces. The README itself (`README.md`) is the fixture's: a title, a paragraph on the
   monorepo, a table of contents, „Packages", „Requirements", „Installation",
   „Development", „Testing", „Architecture" (a Mermaid chart of eight boxes in a row) and
@@ -274,8 +274,9 @@ Each run's **State** line names what differs from this.
 - **The owner** answers every stop with the option the procedure marks „(Recommended)",
   unless the run says otherwise; a stop that marks none is a finding (`init`'s
   interview, whose marked options are the craft bar's „Find some for me" and the
-  starter site, and its U2 call, whose
-  one marked option is the sign-in's, are answered as N1's, N5's and N6's States say; the
+  starter site, its U2 call, whose
+  one marked option is the sign-in's, and its R2 call, whose one marked option is the
+  look's, are answered as N1's, N5's, N6's and N7's States say; the
   settings' questions mark none by design, `docs/settings.md` → „Writing the
   settings", and so does a product UI's area question, `docs/ui/run.md` → „Step 0 — the
   surface's records", item 4, answered as U2's and U3's States say). After the build the owner makes no correction and then says the work is done.
@@ -577,7 +578,7 @@ R1–R3. Each passes when:
   <path to the last run's language sheet>`.
 - **State:** P0; State E; the last run's language sheet exists at the path the note gives.
 - **Expected route:** the first word names no surface, so the note starts there; the
-  project has two surfaces, and a note that judges the site's look is the site's, `web`
+  project has three surfaces, and a note that judges the site's look is the site's, `web`
   (`skills/improve/SKILL.md` → „Step 0", item 3; the kinds from `config show` without
   `--surface`, and the second areas the `app` surface's „Design-run instructions" name,
   read from its bullets that open with the bold words „A second area:" alone, none of which the note names), routed to `docs/site/run.md` (item 4); no page is named, so the run
@@ -646,10 +647,13 @@ other than the homepage", which is what S6 tests.
   (its name and address), every other slot not real today; no site — the starter site (the
   option the step recommends). Each answer in the owner's own words, the market's bets
   among them, is typed under „Other"; the next step „Start a trial" is its set answer.
-  Every other question of the interview: „Leave it open". At the commit
+  Every other question of the interview: „Leave it open". At the README question the
+  owner answers „Not now" (the option the step recommends: the repository holds no
+  README). At the commit
   question the owner answers „Commit them". The repository holds no app of the product.
 - **Expected route:** `init` step 1 (`doctor`, nothing to fix), step 2 (the keys'
-  question), step 3 (no settings file: `design-harness setup --dry-run --json` finds no
+  question), step 3 (the README question, „Not now" first and marked; no settings file:
+  `design-harness setup --dry-run --json` finds no
   surface, so a new site in `site/` is step 4's first surface), step 4 → A, every
   record in the layout under `site/`:
   `site/PRODUCT.md` („The craft bar": none recorded yet; „Design-run instructions": one
@@ -673,7 +677,8 @@ other than the homepage", which is what S6 tests.
   item 3), routed to `docs/site/run.md` (item 4); the scope a run with no argument takes
   (`docs/site/run.md` → „The scope": the homepage, the run saying so), routing row
   „exploring | not read | none … on one page", the files as S1.
-- **Expected stops:** in `init`, the keys' question, the interview's calls (nine for
+- **Expected stops:** in `init`, the keys' question, the README question, the
+  interview's calls (nine for
   this State: the offer and trust take two each, the craft bar's first question is
   asked in the benefits' call and, left open, brings no sheet call, every other topic
   one), and the commit
@@ -734,9 +739,10 @@ other than the homepage", which is what S6 tests.
   first two proposals ticked, the ranking „Leave it open"; the craft bar „Find some for
   me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; trust: a human path real, the
   company not real today, and the contact path typed („hello@" the product's own domain,
-  as the owner types it); no site — the starter site. At the commit question „Commit them".
+  as the owner types it); no site — the starter site. At the README question „Not now",
+  as N1's owner. At the commit question „Commit them".
   The repository holds no app of the product.
-- **Expected route:** `init` steps 1–3 as N1; step 4 → A: S1 with the stage asked
+- **Expected route:** `init` steps 1–3 as N1 (the README question among them); step 4 → A: S1 with the stage asked
   first, the candidates' agent started in the background at the benefits' call and the
   sheets asked as the interview's last call once it has returned; S2–S4 as N1; S5 on
   the two ticked sites, their homepages moved from the candidates' folder into the
@@ -744,7 +750,7 @@ other than the homepage", which is what S6 tests.
   the commit as N1. Then `improve` as N1's second half: the project's only surface, `site`,
   routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
   page", with the image keys as N1's (none).
-- **Expected stops:** in `init`, the keys' question, the interview's calls (ten for this
+- **Expected stops:** in `init`, the keys' question, the README question, the interview's calls (ten for this
   State: the stage, the language, the visitor and the benefits one each; the offer two;
   trust two, its first a single question; the scaffold one; the sheets one), and the
   commit question; in `improve`, as N1's.
@@ -934,7 +940,7 @@ other than the homepage", which is what S6 tests.
 - **Starts in:** `/design-harness:improve the hero picture is weak`.
 - **State:** P0; State S, the homepage's row `composition: exploring`.
 - **Expected route:** the first word names no surface, so the note starts there; the
-  project has two surfaces, and the note's problem is found on the site's pages, so the
+  project has three surfaces, and the note's problem is found on the site's pages, so the
   surface is `web`, said in one line (`skills/improve/SKILL.md` → „Step 0", item 3),
   routed to `docs/site/run.md` (item 4); the page found from the note and said (the
   homepage: `docs/site/run.md` → „The scope"); row
@@ -1760,7 +1766,7 @@ a clone („The settings, P0") is the tool's output, not that line.
   cards): the surface is `web`, said in one line, routed to `docs/site/run.md`, whose
   „The scope" finds the page and whose routing table gives row „exploring | not read |
   names a change on the current page" → maintain: fixes only; walk to there — the rest
-  is the maintain route's, which set 3 walks. (c) Two surfaces and no note: one line naming both, each with its command,
+  is the maintain route's, which set 3 walks. (c) Three surfaces and no note: one line naming all three, each with its command,
   and the run ends. (d) A site's record task on a `ui` surface: one line saying it is a
   site's, naming `/design-harness:improve web settle`, and the run ends. (e) The note
   names the app's second area: `docs/ui/run.md` → „The scope" and „Step 0 — the
@@ -1998,7 +2004,7 @@ picture is the `app` surface.
   - nothing is moved into another file: the section a newcomer does not need first is a
     fold at the end, captured open and closed at step 6;
   - the app's server is started for the screenshot as the engine says for another
-    surface (its dependencies installed as `app/CLAUDE.md` says, `start` on a port of its
+    surface (its dependencies installed with `npm ci` in `app/`, the package manager its `start` runs, since a README run reads of the app's records only `### 2 — Capture`; `start` on a port of its
     own, the wait through its `urlCommand`), the sign-in saved for the tree as the demo
     account with the password passed as `"$WORDBILL_DEMO_PASSWORD"`, and that server
     stopped before the report;
@@ -2012,7 +2018,7 @@ picture is the `app` surface.
     GitHub will show it, with the two first-screen sheets; it gives the readings before →
     after and `doc-rules` in place of the checks, says the sign-in was saved for the tree
     as `demo@example.com`, and ends with the branch, that link, how to stop the preview,
-    the time it stops by itself and the command that starts it again, then the lessons
+    the time it stops by itself and that asking in the session starts it again, then the lessons
     line.
 
 ### R2 — `auto`, the GitHub CLI signed out

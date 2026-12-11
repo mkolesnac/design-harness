@@ -70,7 +70,6 @@ const README = [
   // What a README run reads of the app where it captures the screenshot „Pictures" names.
   'tests/fixtures/profile/app/PRODUCT.md',
   'tests/fixtures/profile/app/package.json',
-  'tests/fixtures/profile/app/CLAUDE.md',
   'tests/fixtures/profile/scripts/dev-url.mjs',
   // The README's facts check.
   'tests/fixtures/profile/site/package.json',

@@ -29,7 +29,7 @@ const splitList = (v) =>
 
 /**
  * `<file.md> [--out <dir>] [--serve] [--port N] [--viewports WxH,…] [--themes light,dark]
- * [--kinds first,full] [--session NAME]`. Returns the options, or `{ error }`.
+ * [--kinds first,full] [--open-folds] [--session NAME]`. Returns the options, or `{ error }`.
  */
 export function parseArgs(argv) {
   const opts = {
@@ -41,6 +41,7 @@ export function parseArgs(argv) {
     themes: [...THEMES],
     kinds: [...CAPTURE_KINDS],
     session: null,
+    openFolds: false,
     help: false,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -54,6 +55,7 @@ export function parseArgs(argv) {
       if (a === '--help' || a === '-h') opts.help = true;
       else if (a === '--out') opts.out = value();
       else if (a === '--serve') opts.serve = true;
+      else if (a === '--open-folds') opts.openFolds = true;
       else if (a === '--port') {
         opts.port = Number(value());
         if (!Number.isInteger(opts.port) || opts.port < 0 || opts.port > 65535) return { error: '--port takes 0–65535' };
@@ -72,6 +74,7 @@ export function parseArgs(argv) {
   if (!opts.file) return { error: 'name the Markdown file to show' };
   if (!opts.serve && !opts.out) return { error: 'give --out <dir> for the captures, or --serve to keep the preview open' };
   if (opts.serve && opts.out) return { error: '--serve shows the preview until stopped and captures nothing: give --out or --serve, not both' };
+  if (opts.serve && opts.openFolds) return { error: '--open-folds is for captures (--out); the served preview opens a fold at ?folds=open' };
   for (const v of opts.viewports) if (!/^\d{2,5}x\d{2,5}$/.test(v)) return { error: `bad viewport ${v} (WIDTHxHEIGHT)` };
   for (const t of opts.themes) if (!THEMES.includes(t)) return { error: `bad theme ${t} (light or dark)` };
   for (const k of opts.kinds) if (!CAPTURE_KINDS.includes(k)) return { error: `bad kind ${k} (first or full)` };
@@ -120,6 +123,8 @@ main { box-sizing: border-box; max-width: ${columnWidth + 2}px; margin: 24px aut
   .markdown-body { padding: 16px; }
 }`;
   const script = `
+// ?folds=open opens every fold (<details>), for a capture of what a closed one hides.
+if (new URLSearchParams(location.search).get('folds') === 'open') for (const d of document.querySelectorAll('details')) d.open = true;
 const done = () => { document.body.dataset.mdPreview = 'ready'; };
 // GitHub sends a chart as a container its own page fills in (in a repository's context, with
 // a loading spinner), as highlighted source, or as a bare block: each is replaced whole.

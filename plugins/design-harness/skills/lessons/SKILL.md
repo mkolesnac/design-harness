@@ -79,7 +79,8 @@ From the session's first message to this one, in order:
   answers to the learnings step 8 proposed in it.
 - **Every change the owner asked for after a run** — or in a session with no run — on a
   surface's files or records: a file under `surfaces.<s>.root`, or a record of the
-  surface (`surfaces.<s>.records.*`). Each with the owner's words and the files it
+  surface (`surfaces.<s>.records.*`); a `readme` surface's are its README and its
+  records alone. Each with the owner's words and the files it
   changed. A change outside every surface's root and records is no design lesson and is
   not listed.
 - **Every earlier `/design-harness:lessons` of the session** — started by a run's
@@ -103,7 +104,10 @@ Each thing the owner said or chose (Step 1) that a later run could learn from is
 candidate. For each, the skill notes:
 
 - **its surface** — the run's, or the surface whose root or records hold the files the
-  change touched. With a surface argument, a candidate on another surface is dropped and
+  change touched; where several surfaces' roots hold them, the one whose root lies
+  deepest. A `readme` surface's files are its README (`defaults.readme.file` in its
+  root) and its records alone: its root is usually the project's, and holds every other
+  surface's files. With a surface argument, a candidate on another surface is dropped and
   only counted in the report;
 - **its kind and its destination** — the item of `docs/engine/steps.md` → 8 → „Where each
   learning goes" it fits, read in the owner's words, and the destination that item
@@ -118,7 +122,8 @@ Then each candidate has one standing:
 - **held** — named with where, and not proposed (step 8);
 - **named only** — a destination of step 8 that writes no record (its last two items,
   and its passage on a procedure that files the owner's reactions at steps of its own,
-  but for the anchors that passage hands to this skill, which are proposed), with that
+  but for the anchors that passage hands to this skill, which are proposed; and a
+  reaction on a surface that keeps no gallery, a README), with that
   passage; and a choice that fits no item of step 8's routing (an argument
   picked as text; a recommended option taken at a stop whose options are not pictures
   or compositions, such as a blocked finding's narrower fix where the rule it kept is no record's — a

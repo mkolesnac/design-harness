@@ -105,9 +105,12 @@ them for now".
   `AskUserQuestion` question, „Should design runs also cover this repository's
   README?" — its description says what a README run does (it rewrites the README for the
   reader who opens the repository first, and makes its pictures in GitHub's light and
-  dark mode) and that it can be added later by running this skill again. Options: „Yes,
-  set README runs up" (marked „(Recommended)" where the project root holds a README
-  file, `defaults.readme.file`), then „Not now". **Under `auto`**: yes only where the
+  dark mode) and that it can be added later by running this skill again. Options: where
+  the project root holds a README file (`defaults.readme.file`), „Yes, set README runs
+  up" first, marked „(Recommended)", then „Not now"; where it holds none, „Not now"
+  first, marked „(Recommended)" (its description saying README runs are set up by
+  running this skill again once the README exists), then „Yes, set README runs up".
+  **Under `auto`**: yes only where the
   brief asks for it. On yes, write the README's records now, as „D" below says (R1–R3),
   before the surfaces are detected; the owner's other answers come after. Where the
   settings are current (above), the README's surface is then added on its own:
@@ -123,11 +126,12 @@ them for now".
     file (design-harness 1.x) is replaced by setup, which keeps the old one and prints
     what it did not carry over (`docs/settings.md` → „A version-1 file"); print that
     list in the report, each with the record it belongs in.
-  - **It finds none** — an empty repository, or one with no web framework and no
-    records — or the owner or the brief asks for a marketing site the project does not
+  - **It finds no `site` or `ui` surface** — an empty repository, or one with no web
+    framework and no records but a README's, which „The README" above has just set up
+    — or the owner or the brief asks for a marketing site the project does not
     have: the project has **no site yet**, and a new site in `<folder>` is the first
     surface of step 4 (→ A), its settings written once its records and scaffold are in
-    place. Nothing is asked here: the interview's topic 8 asks whether to scaffold it.
+    place (a `readme` surface setup finds is written with them). Nothing is asked here: the interview's topic 8 asks whether to scaffold it.
 - **Records already there** — a `PRODUCT.md`, an `IDENTITY.md`, a `CLAUDE.md` in a
   surface's records folder, a file at a path step 4 writes, or a record where
   design-harness 1.x put it (`docs/product-facts.md`, `docs/design/audience/`,
@@ -708,11 +712,16 @@ From the project root, read: the README and the docs it links to first; the pack
 own description (`package.json`'s `name`, `description` and `bin`, `pyproject.toml`,
 `Cargo.toml`, `go.mod`, or the like); any `CLAUDE.md` or `AGENTS.md`; the license; and
 what kind of project it is — a library, a command-line tool, an app with screens, a
-service —, from its entry points, its `bin`, its routes. Where the settings have a
+service —, from its entry points, its `bin`, its routes. Where the project has a
 `site` surface, read its `PRODUCT.md` („Users", „Positioning", „Voice") and its
-`DESIGN.md` frontmatter (its colours and faces); where the repository holds a logo (an
-SVG or a PNG named so), its main colour. Take notes, each with the file it came from;
-never run the project's own commands.
+`DESIGN.md` frontmatter (its colours and faces); where it has product facts, note their
+path. The surfaces and their record paths are `design-harness config show`'s where the
+settings are current; where step 3 writes them after D (the file missing, version 1 or
+out of date), they are `design-harness setup --dry-run --json`'s detection, run now
+(each surface's kind, root and records folder, the records under it by the layout,
+`docs/settings.md` → „The records", or where its `recordPaths` put them). Where the
+repository holds a logo (an SVG or a PNG named so), note its main colour. Take notes,
+each with the file it came from; never run the project's own commands.
 
 ### R2 — Ask what the project cannot say
 
@@ -751,20 +760,24 @@ marked „(from the code)"), else the recommended option; the look, else the qui
     (a search, a link, the site), what they know already and what they do not.
   - `{{outcomes}}` — a numbered list: first, „Say in a sentence what <name> is"; then R2's
     second answer; then where to look next, where the project has docs beyond the
-    README.
+    README. Where the owner confirmed the project's reading (R2's option marked „(from
+    the code)"), the paragraph or the outcome it gave is written with that mark at its
+    line's end, as U3 writes `{{users}}`; what the owner typed under „Other" is written
+    unmarked.
   - `{{oneSentence}}` — what the project is, from the package's description, the README's
     first lines or the site's „Positioning", with its source.
   - `{{claims}}` — „Only what the code does today", then, where the project has product
-    facts (a `site` or `ui` surface's `surfaces.<s>.records.facts`), „: the product
-    facts, `<their path>`"; anything the brief or the README says must never be printed
+    facts (the path R1 noted), „: the product
+    facts, `<their path from the project root>`"; anything the brief or the README says must never be printed
     (an account, a key).
   - `{{voice}}` — the site's „Voice" where there is a site; else „Plain and direct,
     second person, short sentences. Commands in code blocks, each one copyable as it
     stands."
   - `{{pictures}}` — by R1's kind of project, one bullet for the top picture: for an app
     with screens, a screenshot of its main screen, captured from the app, never a mock
-    (with the account it is captured as where the brief or the app's records name a
-    demo account, else none: a run asks); for a command-line tool, a terminal session of
+    (with the account it is captured as only where the brief names one for the README,
+    else none: which account's screens may be public is the owner's to say, and a run
+    asks); for a command-line tool, a terminal session of
     its first useful command, as the repository holds it or the owner gives it; for a
     library, a title picture with its name and its one sentence, its code examples kept
     as text; for a service, a terminal session of its first call, likewise. Then, where the project has more than one part or a flow a newcomer must
@@ -773,13 +786,14 @@ marked „(from the code)"), else the recommended option; the look, else the qui
     yet."
 - **`DESIGN.md`**, at `docs/readme/DESIGN.md`, from
   `skills/init/templates/readme-DESIGN.template.md`, every `{{…}}` replaced:
-  `{{projectName}}` the name; `{{labelFace}}` and `{{codeFace}}` the site's faces where
-  there is a site (its body face and its code face, each followed by its generic family,
-  `sans-serif` or `monospace`), else „Inter, system-ui, sans-serif" and „JetBrains Mono,
-  ui-monospace, monospace"; `{{accent}}` the site's accent colour where its `DESIGN.md`
+  `{{projectName}}` the name; `{{labelFace}}` and `{{codeFace}}` each the site's face
+  where its `DESIGN.md` frontmatter names one under `typography:` (its body face, its
+  code face, each followed by its generic family, `sans-serif` or `monospace`), else
+  „Inter, system-ui, sans-serif" and „JetBrains Mono, ui-monospace, monospace"; `{{accent}}` the site's accent colour where its `DESIGN.md`
   names one (its `accent` token, else its `primary` or `brand`), else the colour R2's
-  third answer names (the logo's, else `#0969da`; the owner's under Other); `{{accentDark}}` its dark twin (the site's `-dark` token
-  where it has one, else the same hue lightened). Each accent reads at 3 : 1 or more on
+  third answer names (the logo's, else `#0969da`; the owner's under Other); `{{accentDark}}` its dark twin: the site's `-dark` token
+  where it has one; for GitHub's blue (`#0969da`), `#4493f8`, GitHub's own dark-mode
+  blue; else the same hue lightened. Each accent reads at 3 : 1 or more on
   its mode's ground (`design-harness contrast 'accent=<accent>' '#ffffff' --pair
   '<accentDark>' '#0d1117'`); a pair that does not is darkened (light) or lightened
   (dark) until it does. `{{overview}}` one or two sentences: the quiet or the bold look,
@@ -830,8 +844,10 @@ records that are not there, and the report names it.
 
    **A `readme` surface** fills `skills/init/templates/readme-everyday.template.md`
    instead: `{{surface}}` `<s>`; `{{readme}}` the README's path from the project root
-   (`<root>/README.md`, the file's own spelling); `{{product}}` and `{{design}}` as
-   above; `{{pictures}}` its records folder followed by `pictures/`.
+   (`<root>/README.md`, the file's own spelling; `README.md` alone where `<root>` is the
+   project root); `{{product}}` and `{{design}}` as
+   above; `{{pictures}}` `<surfaces.<s>.records.folder>/<defaults.readme.pictures>/`, relative to
+   the project root.
 2. **Write it into `<root>/CLAUDE.md`**, between its two marker lines
    (`<!-- design-harness:everyday begin <s>: …` and `<!-- design-harness:everyday end
    <s> -->`):
