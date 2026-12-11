@@ -150,6 +150,54 @@ Behind the skills is one command, `design-harness`, which only Claude calls. It 
 settings, the machine check, and the capture, measuring, blind-reading and image tools:
 `plugins/design-harness/docs/settings.md` → "The commands the skills call".
 
+## Upgrading from 2.x
+
+In 3.0.0, every design run starts from one skill, `/design-harness:improve`. It finds
+the surface you mean (a surface is your marketing site or your product's app, each named
+in the settings file, for example `web` and `app`) and runs the site's procedure or the
+app's. The other 2.x skills became notes you give it. The settings file is unchanged
+(its version is still 2), and so are the tools behind the skills.
+
+To upgrade:
+
+1. **Move the pin.** In your project's `.claude/settings.json`, change `"ref": "2.0.0"` to
+   `"ref": "3.0.0"` ("Pin a version", below).
+2. **Fetch the new version**, from a shell in your project:
+
+   ```sh
+   claude plugin marketplace update design-harness
+   claude plugin update design-harness@design-harness
+   ```
+
+3. **Run `/design-harness:init` once**, in a Claude Code session at the project's root. It
+   rewrites the short section it keeps in each surface's `CLAUDE.md` (the everyday
+   section, which tells every session how to work on that surface), and asks only what it
+   cannot detect. Commit what it writes.
+4. **Rename what your own files call.** Your project's own commands, skills, agents and
+   hooks may start the plugin's skills or call its commands ("Pin a version"). Replace
+   each old name with its new one. `<site>` and `<app>` stand for your surfaces' names,
+   as `config show` prints them, and every skill keeps its `auto`, `--spec` and
+   `--verify`.
+
+| 2.x | 3.0.0 |
+|---|---|
+| `/design-harness:site-init` | `/design-harness:init`, which also sets up a product's app |
+| `/design-harness:site-look` | `/design-harness:improve <site>`: while the look is still open, it draws new design directions itself; once you have settled it, add the note `new design language` |
+| `/design-harness:site-improve` | `/design-harness:improve <site>[/<page>]` |
+| `/design-harness:ui-improve` | `/design-harness:improve <app>[/<route>]` |
+| `/design-harness:ui-improve <app>@<start route>` | `/design-harness:improve <app>` with a note that names the part of the app with its own menu (a second area, such as a team's view); init records it |
+| `/design-harness:site-settle` | `/design-harness:improve <site> settle` |
+| `/design-harness:site-facts` | `/design-harness:improve <site> refresh the facts` |
+| `/design-harness:site-voice` | `/design-harness:improve <site> voice <export…>` |
+| `design-harness config check` | `design-harness config show`, which checks the settings first |
+| `design-harness docs list` | no command: the doc names are listed in the plugin's `docs/settings.md` → "What a project may rely on" |
+| `design-harness docs path ui/shell` | `design-harness docs path ui/second-area` |
+
+New in 3.0.0: `/design-harness:lessons` files a session's design lessons into your
+project's records, on your yes; and the plugin's `docs/settings.md` → "What a project
+may rely on" lists every name your files may use, which changes only in a release like
+this one.
+
 ## Upgrading from 1.x
 
 2.0.0 has no extension points: no project hooks, no project modules, no project
@@ -174,7 +222,7 @@ pins a tag in its `.claude/settings.json`:
 {
   "extraKnownMarketplaces": {
     "design-harness": {
-      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "2.0.0" }
+      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "3.0.0" }
     }
   },
   "enabledPlugins": { "design-harness@design-harness": true }
