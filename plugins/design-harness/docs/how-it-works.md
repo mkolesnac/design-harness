@@ -336,11 +336,12 @@ flowchart LR
 - **Your product may be described somewhere else.** A site often lives in its own
   repository, apart from the product it sells. When setup finds no description of the
   product, its first question asks where one is. You paste a folder on your computer,
-  a file, or a link to the product's repository, or answer "No". If you type the
-  description itself there instead, setup takes it as your description. Setup reads the
+  a file, or a link to the product's repository, or answer "No". Setup reads the
   README and docs it finds there, never the code. A private repository on GitHub can be
   read only when GitHub's command-line tool is signed in. For the rest of the interview,
-  an answer setup finds there is offered first, so you confirm it with one click.
+  an answer setup finds there is offered first, so you confirm it with one click. If
+  you type the description itself at that first question instead, setup offers it back
+  at the description question, for you to confirm.
 - **You don't need every answer.** Where you may not know yet, such as who your
   visitors are or what they gain, Claude proposes up to three answers drawn from your
   description, and you pick the ones that ring true or type your own. Each answer you

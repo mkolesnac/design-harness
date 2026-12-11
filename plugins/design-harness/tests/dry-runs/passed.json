@@ -1,7 +1,7 @@
 {
   "1": {
     "walked": "2026-12-11",
-    "stamp": "39942f66c8a138ce",
+    "stamp": "79c9b7d6bab30b46",
     "files": {
       "agents/dry-run-walker.md": "db015565ddd98ee3",
       "docs/engine/steps.md": "2cd30c41e88a5a33",
@@ -19,7 +19,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "1e4a89ceca6f0295",
-      "skills/init/SKILL.md": "89f82ee80d2add1d",
+      "skills/init/SKILL.md": "907d0dde65a061cf",
       "skills/init/scaffold/astro.config.mjs": "8e1379bcf75dfd55",
       "skills/init/scaffold/gitignore": "c760594e89b7b78e",
       "skills/init/scaffold/package.json": "2b47034a4dfabc73",
@@ -317,7 +317,7 @@
   },
   "5": {
     "walked": "2026-12-11",
-    "stamp": "c9b5cfb251103b0c",
+    "stamp": "a41eb14ed65472d4",
     "files": {
       "agents/dry-run-walker.md": "db015565ddd98ee3",
       "docs/engine/steps.md": "2cd30c41e88a5a33",
@@ -332,7 +332,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "1e4a89ceca6f0295",
-      "skills/init/SKILL.md": "89f82ee80d2add1d",
+      "skills/init/SKILL.md": "907d0dde65a061cf",
       "skills/init/templates/IDENTITY.template.md": "30f9f64ef8d7ea3a",
       "skills/init/templates/PRODUCT.template.md": "946a76001c9c00f2",
       "skills/init/templates/everyday.template.md": "11d76c64cf41334b",
@@ -386,7 +386,7 @@
   },
   "6": {
     "walked": "2026-12-11",
-    "stamp": "d796faa60e942fcc",
+    "stamp": "a5906cd2306e5a65",
     "files": {
       "agents/dry-run-walker.md": "db015565ddd98ee3",
       "docs/engine/steps.md": "2cd30c41e88a5a33",
@@ -396,7 +396,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "1e4a89ceca6f0295",
-      "skills/init/SKILL.md": "89f82ee80d2add1d",
+      "skills/init/SKILL.md": "907d0dde65a061cf",
       "skills/init/templates/IDENTITY.template.md": "30f9f64ef8d7ea3a",
       "skills/init/templates/PRODUCT.template.md": "946a76001c9c00f2",
       "skills/init/templates/everyday.template.md": "11d76c64cf41334b",
