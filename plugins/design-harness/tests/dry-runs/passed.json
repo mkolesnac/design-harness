@@ -1,7 +1,7 @@
 {
   "1": {
-    "walked": "2026-12-11",
-    "stamp": "96c0126f712cbc5e",
+    "walked": "2026-12-12",
+    "stamp": "000371ce80235456",
     "files": {
       "agents/dry-run-walker.md": "db015565ddd98ee3",
       "docs/engine/steps.md": "2cd30c41e88a5a33",
@@ -15,7 +15,7 @@
       "docs/site/run.md": "b963cf58c0573273",
       "docs/site/settle.md": "51683026664373d8",
       "docs/site/verification.md": "f263d966afc30a10",
-      "docs/site/voice.md": "6cec73786eaa03ca",
+      "docs/site/voice.md": "5a02e9f059e33c95",
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "1e4a89ceca6f0295",
@@ -316,14 +316,14 @@
     }
   },
   "5": {
-    "walked": "2026-12-11",
-    "stamp": "3755f4b7f3ac1c93",
+    "walked": "2026-12-12",
+    "stamp": "395b70ec40d279e5",
     "files": {
       "agents/dry-run-walker.md": "db015565ddd98ee3",
       "docs/engine/steps.md": "2cd30c41e88a5a33",
       "docs/settings.md": "fdee172d6135dcb8",
       "docs/site/run.md": "b963cf58c0573273",
-      "docs/site/voice.md": "6cec73786eaa03ca",
+      "docs/site/voice.md": "5a02e9f059e33c95",
       "docs/ui/core.md": "a8cf340530cc76a7",
       "docs/ui/new-screen.md": "b384caf1dc31e1c5",
       "docs/ui/run.md": "bb91edfad1db53bb",

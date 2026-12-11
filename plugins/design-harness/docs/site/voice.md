@@ -53,9 +53,9 @@ inbox export's fields — never yet its whole content, and write the mapping dow
   message thread);
 - **which field gives each thing counted:** the kind of source (call, demo, note,
   interview, message), the date, the segment (by the persona cards' segments and market
-  where the source records one — `surfaces.<s>.records.personas`), the outcome (bought,
-  said no,
-  open) and the stated reason for a no, and the free text read for themes;
+  where the source records one — `surfaces.<s>.records.personas`; a card whose `Market:`
+  line reads `worldwide` matches every market), the outcome (bought, said no, open) and
+  the stated reason for a no, and the free text read for themes;
 - **what identifies a contact or a deal**, where the source has such a field: each is
   counted once, by its latest outcome, and its earlier reasons for a no are kept for
   „What decided a demo or a purchase" (step 3); where no field identifies one, each row
