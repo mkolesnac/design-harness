@@ -324,7 +324,8 @@ flowchart LR
   computer, `~/.config/design-harness/keys.env`; Claude never reads it and never asks
   for a key in the chat. Without keys, runs draw pictures in code instead.
 - **For a site**, setup interviews you on eight topics. It starts with where your
-  product is (an idea, being built, or launched) and a sentence or two describing it.
+  product is (an idea, being built, or launched) and a sentence or two describing it,
+  after first asking where a description is if it finds none (see below).
   Then it asks the site's language and the country you sell to; who visits and why they
   say no; the offer, its price and what a convinced visitor does next, such as start a
   trial or join a waitlist; 3–5 benefits in order; sites as well made as you want yours

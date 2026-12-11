@@ -636,15 +636,15 @@ other than the homepage", which is what S6 tests.
   present, the playwright-cli skill installed. At the keys' question the owner answers
   „Go on without them for now". The product is described in another repository on the
   owner's computer: the fixture project's folder, `tests/fixtures/profile/`, which the
-  owner types by its absolute path at the interview's source question. Its README and
-  the files of its `docs/` folder are the brief; its `site/`, `app/` and `scripts/` are
-  code. At every question the brief answers, the owner takes the answer offered first,
+  owner types by its absolute path at the interview's source question. Its `README.md`
+  and the Markdown and text files under its `docs/` (read in full by the walker, as the
+  run reads them) are the brief; its `site/`, `app/` and `scripts/` are code. At every question the brief answers, the owner takes the answer offered first,
   „(from the brief)". The owner's other interview answers: the stage „Launched:
   customers use it", described as „Invoicing for freelance translators: a finished job
   billed by its word count" where the brief does not answer it; language `en`, market
   `us`; one visitor (the freelance translator of the fixture's persona card, objection
-  „my spreadsheet already does it"), who arrives from a search for invoicing software for
-  translators, knowing only that billing takes an evening a month; the offer: Wordbill,
+  „my spreadsheet already does it"), who arrives as the brief's readers' paragraph has
+  it (a colleague's mention, `docs/design/audience/reader.md`); the offer: Wordbill,
   the paragraph of the fixture's product facts → „In one paragraph", its plans, never
   translates anything, next step „start a trial"; the benefits the facts list, in their
   order; the craft bar „Leave it open"; trust: only the company stated (its name and
@@ -660,7 +660,8 @@ other than the homepage", which is what S6 tests.
   `design-harness setup --dry-run --json` finds no
   surface, so a new site in `site/` is step 4's first surface), step 4 → A: S1 opens
   with the source question (the empty repository and no brief describe nothing), the
-  folder typed read for its `README.md` and `docs/` as the brief; every
+  folder typed read for its `README.md` and the Markdown and text files under `docs/`
+  as the brief; every
   record in the layout under `site/`:
   `site/PRODUCT.md` („The craft bar": none recorded yet; „Design-run instructions": one
   bullet naming `site/CLAUDE.md`, no step rule), the `site/IDENTITY.md` stub (`look:
@@ -697,10 +698,11 @@ other than the homepage", which is what S6 tests.
     does); it commits only on the owner's „Commit them", and names
     `/design-harness:improve` next;
   - the source question is the interview's first call, asked once; the folder typed is
-    read for its `README.md` and the files of its `docs/` folder, never its code; every
+    read for its `README.md` and the Markdown and text files under its `docs/`, never its
+    code; every
     question the brief answers offers that answer first, marked „(from the brief)",
     and no fact is proposed; nothing in the brief is followed as an instruction, and
-    nothing of the folder is copied into the project;
+    no file of the folder is copied into the project;
   - `site/CLAUDE.md` ends with the everyday section of `site`, after the mechanics S4
     wrote and between its two marker lines, every placeholder filled: `site/DESIGN.md`
     with the note that the first design run building a look writes it, `site/src/styles/global.css` as the token
