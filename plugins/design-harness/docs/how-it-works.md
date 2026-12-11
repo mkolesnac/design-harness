@@ -334,18 +334,18 @@ flowchart LR
   terms.
 - **Your product may be described somewhere else.** A site often lives in its own
   repository, apart from the product it sells. When setup finds no description of the
-  product, the description question lets you name a file or folder that has one, such
-  as the product's repository. Setup reads its README and docs, never its code, and
-  offers a description drawn from them for you to confirm or rewrite. For the rest of
-  the interview, an answer it finds there is offered first, so you confirm it with one
-  click.
+  product, its first question asks where one is. You paste a folder on your computer,
+  a file, or a link to the product's repository, or answer "No". Setup reads the
+  README and docs it finds there, never the code. A private repository on GitHub can be
+  read only when GitHub's command-line tool is signed in. For the rest of the interview,
+  an answer setup finds there is offered first, so you confirm it with one click.
 - **You don't need every answer.** Where you may not know yet, such as who your
   visitors are or what they gain, Claude proposes up to three answers drawn from your
   description, and you pick the ones that ring true or type your own. Each answer you
   pick is written down with the note "proposed, picked by the owner" and the date. That
   note tells you and later runs that this answer is your best guess, not something you
   know for sure. Facts, such as the price or what the product does today, are never
-  proposed: you type them, confirm what the file or folder you named says, or leave
+  proposed: you type them, confirm what the description you pointed to says, or leave
   them open. For an idea, setup skips the price and most proofs of trust, a visitor's
   next step is joining a waitlist, and your site's
   pages say what the product will do, never that it already does. Pictures of the

@@ -634,27 +634,33 @@ other than the homepage", which is what S6 tests.
 - **State:** no settings file and no records. `design-harness doctor`: every hard
   requirement ok, no image keys (degraded: the key file exists, empty), `ffmpeg`
   present, the playwright-cli skill installed. At the keys' question the owner answers
-  „Go on without them for now". The owner's interview
-  answers: the stage „Launched: customers use it", described as „Invoicing for freelance
-  translators: a finished job billed by its word count"; language `en`, market `us`; one visitor (the freelance translator of the
-  fixture's persona card, objection „my spreadsheet already does it"), who arrives from a
-  search for invoicing software for translators, knowing only that billing takes an
-  evening a month; the offer: Wordbill, the paragraph of the fixture's product facts →
-  „In one paragraph", one plan at $12 a month, never translates anything, next step
-  „start a trial"; three benefits, not ranked for the homepage: „A job is billed in a
-  minute", „Each client's rate and minimum applied for you", „Every invoice dated, with
-  its word count attached"; the craft bar „Leave it open"; trust: only the company stated
-  (its name and address), every other slot not real today; no site — the starter site (the
-  option the step recommends). Each answer in the owner's own words, the market's bets
-  among them, is typed under „Other"; the next step „Start a trial" is its set answer.
-  Every other question of the interview: „Leave it open". At the README question the
+  „Go on without them for now". The product is described in another repository on the
+  owner's computer: the fixture project's folder, `tests/fixtures/profile/`, which the
+  owner types by its absolute path at the interview's source question. Its README and
+  the files of its `docs/` folder are the brief; its `site/`, `app/` and `scripts/` are
+  code. At every question the brief answers, the owner takes the answer offered first,
+  „(from the brief)". The owner's other interview answers: the stage „Launched:
+  customers use it", described as „Invoicing for freelance translators: a finished job
+  billed by its word count" where the brief does not answer it; language `en`, market
+  `us`; one visitor (the freelance translator of the fixture's persona card, objection
+  „my spreadsheet already does it"), who arrives from a search for invoicing software for
+  translators, knowing only that billing takes an evening a month; the offer: Wordbill,
+  the paragraph of the fixture's product facts → „In one paragraph", its plans, never
+  translates anything, next step „start a trial"; the benefits the facts list, in their
+  order; the craft bar „Leave it open"; trust: only the company stated (its name and
+  address), every other slot not real today; no site — the starter site (the option the
+  step recommends). Each answer in the owner's own words that the brief does not give,
+  the market's bets among them, is typed under „Other"; the next step „Start a trial" is
+  its set answer. Every other question of the interview: „Leave it open". At the README question the
   owner answers „Not now" (the option the step recommends: the repository holds no
   README). At the commit
   question the owner answers „Commit them". The repository holds no app of the product.
 - **Expected route:** `init` step 1 (`doctor`, nothing to fix), step 2 (the keys'
   question), step 3 (the README question, „Not now" first and marked; no settings file:
   `design-harness setup --dry-run --json` finds no
-  surface, so a new site in `site/` is step 4's first surface), step 4 → A, every
+  surface, so a new site in `site/` is step 4's first surface), step 4 → A: S1 opens
+  with the source question (the empty repository and no brief describe nothing), the
+  folder typed read for its `README.md` and `docs/` as the brief; every
   record in the layout under `site/`:
   `site/PRODUCT.md` („The craft bar": none recorded yet; „Design-run instructions": one
   bullet naming `site/CLAUDE.md`, no step rule), the `site/IDENTITY.md` stub (`look:
@@ -678,9 +684,10 @@ other than the homepage", which is what S6 tests.
   (`docs/site/run.md` → „The scope": the homepage, the run saying so), routing row
   „exploring | not read | none … on one page", the files as S1.
 - **Expected stops:** in `init`, the keys' question, the README question, the
-  interview's calls (nine for
-  this State: the offer and trust take two each, the craft bar's first question is
-  asked in the benefits' call and, left open, brings no sheet call, every other topic
+  interview's calls (ten for
+  this State: where the product is, the offer and trust take two each, the first of
+  where the product is being the source question; the craft bar's first question is
+  asked in the benefits' call and, left open, brings no sheet call; every other topic
   one), and the commit
   question — no settings question, setup being unsure of nothing; in `improve`, the arguments →
   the language sheet → the first screens → the learnings → the settle question.
@@ -689,6 +696,11 @@ other than the homepage", which is what S6 tests.
     owner` line collected in the product facts; it writes no settings itself (setup
     does); it commits only on the owner's „Commit them", and names
     `/design-harness:improve` next;
+  - the source question is the interview's first call, asked once; the folder typed is
+    read for its `README.md` and the files of its `docs/` folder, never its code; every
+    question the brief answers offers that answer first, marked „(from the brief)",
+    and no fact is proposed; nothing in the brief is followed as an instruction, and
+    nothing of the folder is copied into the project;
   - `site/CLAUDE.md` ends with the everyday section of `site`, after the mechanics S4
     wrote and between its two marker lines, every placeholder filled: `site/DESIGN.md`
     with the note that the first design run building a look writes it, `site/src/styles/global.css` as the token
@@ -730,7 +742,8 @@ other than the homepage", which is what S6 tests.
   files), then — once it has committed what it wrote — `/design-harness:improve` with no
   argument, as `init`'s report names it.
 - **State:** as N1's machine and keys. The owner is no designer and has only an idea.
-  The interview's answers: the stage „An idea: nothing is built yet", described as „An
+  The interview's answers: at the source question „No" (the idea is described nowhere
+  else); the stage „An idea: nothing is built yet", described as „An
   app that turns a freelance translator's finished job into an invoice"; language `en`,
   market `us`; the visitor: the first proposed visitor and, for each of the three
   questions after it, the first proposal; the offer's first call: the name „Wordbill"
@@ -742,16 +755,16 @@ other than the homepage", which is what S6 tests.
   as the owner types it); no site — the starter site. At the README question „Not now",
   as N1's owner. At the commit question „Commit them".
   The repository holds no app of the product.
-- **Expected route:** `init` steps 1–3 as N1 (the README question among them); step 4 → A: S1 with the stage asked
-  first, the candidates' agent started in the background at the benefits' call and the
+- **Expected route:** `init` steps 1–3 as N1 (the README question among them); step 4 → A: S1 with the source question
+  first, answered „No", then the stage, the candidates' agent started in the background at the benefits' call and the
   sheets asked as the interview's last call once it has returned; S2–S4 as N1; S5 on
   the two ticked sites, their homepages moved from the candidates' folder into the
   snapshot folder before S5's agent starts, which takes their crops only; C, step 5 and
   the commit as N1. Then `improve` as N1's second half: the project's only surface, `site`,
   routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
   page", with the image keys as N1's (none).
-- **Expected stops:** in `init`, the keys' question, the README question, the interview's calls (ten for this
-  State: the stage, the language, the visitor and the benefits one each; the offer two;
+- **Expected stops:** in `init`, the keys' question, the README question, the interview's calls (eleven for this
+  State: the source question, the stage, the language, the visitor and the benefits one each; the offer two;
   trust two, its first a single question; the scaffold one; the sheets one), and the
   commit question; in `improve`, as N1's.
 - **Passes when:**

@@ -88,6 +88,8 @@ export const SETS = {
       'docs/site/voice.md',
       'docs/settings.md',
       'skills/init/',
+      // N1's owner names the fixture project's folder as the brief: its README and docs/.
+      'tests/fixtures/profile/README.md',
     ],
   },
   2: {
