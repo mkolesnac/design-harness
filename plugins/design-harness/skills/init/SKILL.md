@@ -1113,7 +1113,12 @@ Then the report, in this order:
 Then, **without `auto`**, one question: „Commit what this run wrote? A design run works
 in a worktree started from a commit, which would not hold these files." — „Commit them
 (Recommended)": every file the report lists as written, in one commit, `design-harness: set up <the surfaces' names>`, on the branch
-the session sits on; then „I'll commit them myself". **Under `auto`**, nothing is
+the session sits on; then „I'll commit them myself". A correction the owner sends after
+„Commit them", to a line „Drafted for you" or „Drafted from the code" lists, is written as
+those items say and committed in a commit of its own, `design-harness: correct <the
+records' names>`, on the same branch: a design run's worktree starts from a commit, and
+would not hold it otherwise. After „I'll commit them myself", it is written and left
+with the rest. **Under `auto`**, nothing is
 committed: the report says the files must be committed before a run starts.
 
 **Next:** `/design-harness:improve` — for a new or unsettled site,

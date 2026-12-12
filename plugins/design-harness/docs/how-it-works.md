@@ -391,8 +391,9 @@ flowchart LR
   date. If your brief or your product's docs already say these things, setup uses their
   words instead, without the note. A drafted line never states a number, a price, a
   customer or a feature you didn't name. The end of setup lists every drafted line, so
-  you can correct any of them in your next message. Runs build on them but also try
-  other angles on real pages. When you approve a homepage, the order of benefits it
+  you can correct any of them in your next message. A correction you send after setup
+  has committed its files is committed too, so your first run sees it. Runs build on the
+  drafts but also try other angles on real pages. When you approve a homepage, the order of benefits it
   leads with is written down for later runs.
 - **Sites to match.** You don't need to know any sites already: Claude can find up to six,
   show you their homepages side by side, and you tick the ones that look well made to
