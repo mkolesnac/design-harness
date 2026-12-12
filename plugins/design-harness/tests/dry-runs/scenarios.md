@@ -757,7 +757,7 @@ other than the homepage", which is what S6 tests.
   files), then — once it has committed what it wrote — `/design-harness:improve` with no
   argument, as `init`'s report names it.
 - **State:** as N1's machine and keys. The owner is no designer and has only an idea.
-  The interview's answers: at the source question „No" (the idea is described nowhere
+  The interview's answers: at the source question „Nowhere yet" (the idea is described nowhere
   else); the stage „An idea: nothing is built yet", described as „An
   app that turns a freelance translator's finished job into an invoice"; language `en`,
   market `us`; the visitor: the who-arrives question's first option and, for each of
@@ -2193,7 +2193,7 @@ picture is the `app` surface.
     file.
 - **(b) Setup run again, a site added.** The owner answers „The README and a marketing
   site" at the question of what runs cover. The repository says what the tool does but not who it is for,
-  so the interview opens with the source question; the owner answers „No" there; the
+  so the interview opens with the source question; the owner answers „Nowhere yet" there; the
   stage „Launched: customers use it" (the README shows no stage, so none is drafted);
   the description, typed under „Other", „Bills a translation job from a file's word
   count", though one is drafted from the repository; language `en`, market `us`; the product's name, typed,

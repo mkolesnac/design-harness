@@ -254,7 +254,7 @@ not one of the four. The options:
 - **Every question offers „Leave it open" as its last option**, which writes the
   `Open — needs the owner` line — save a bet, whose last option is „I don't know"
   (above), the craft bar's sheet questions (topic 6), whose last option is „None of
-  these", and topic 1's source question, whose last is „No".
+  these", and topic 1's source question, whose last is „Nowhere yet".
 - **Plain words.** Every question and option is in words a person who has never
   designed or marketed a site understands: no design or marketing term (palette,
   typography, hierarchy, layout, persona, positioning, value proposition, conversion,
@@ -274,10 +274,13 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
 
 1. **Where the product is.** First, where neither a brief nor the repository describes
    the product (what it is and who it is for), one call, one question, the interview's
-   first: the source. „Is your product described somewhere I can read? Paste a folder, a
-   file or a repository link under Other." — „Type your answer under Other", then „No"; „No", or
-   the first option with nothing typed, goes on with no brief, and so does typed text
-   that only declines („no", „nowhere", „not yet"). What else is typed is read as one of
+   first: the source. „Where can I read about your product? Paste its repository (a
+   folder on this computer or a link) or any file about it under Other, and I'll draft
+   the description from it." — „Type your answer under Other" (its description: „A
+   folder, a file or a repository link. I read its README and docs, never its code."),
+   then „Nowhere yet" (its description: „You describe it in a sentence or two next.");
+   „Nowhere yet", or the first option with nothing typed, goes on with no brief, and so
+   does typed text that only declines („no", „nowhere", „not yet"). What else is typed is read as one of
    three things:
    - **a link**: it starts with `https://`, `http://` or `git@`, or is one word whose
      part before the first `/` is a host name (`github.com/<owner>/<repo>`); one with

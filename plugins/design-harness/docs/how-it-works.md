@@ -349,10 +349,11 @@ flowchart LR
   customers' quotes, or a way to reach a person; and, if there is no site yet, whether
   to create a starter site. The questions use plain words, with no design or marketing
   terms.
-- **Your product may be described somewhere else.** A site often lives in its own
+- **Setup can read about your product elsewhere.** A site often lives in its own
   repository, apart from the product it sells. When setup finds no description of the
-  product, its first question asks where one is. You paste a folder on your computer,
-  a file, or a link to the product's repository, or answer "No". Setup reads the
+  product, its first question asks where it can read about the product. You paste a
+  folder on your computer, a file, or a link to the product's repository, or answer
+  "Nowhere yet". Setup reads the
   README and docs it finds there, never the code. A private repository on GitHub can be
   read only when GitHub's command-line tool is signed in. From what it read, setup
   writes a short description of the product, including who it is for, and, where it
