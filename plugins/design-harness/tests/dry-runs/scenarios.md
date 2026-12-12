@@ -33,7 +33,7 @@ which sets a change walks; a file added to a set here is added there
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
-| **6 — README** (the README procedure; the surface a note picks; a README set up) | R1, R2, R3, N7 | `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/readme-PRODUCT.template.md`, `skills/init/templates/readme-DESIGN.template.md` and `skills/init/templates/readme-everyday.template.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's D reads them) |
+| **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/readme-PRODUCT.template.md`, `skills/init/templates/readme-DESIGN.template.md` and `skills/init/templates/readme-everyday.template.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's D reads them) |
 
 **The common reading**, for every set:
 
@@ -443,7 +443,7 @@ project's.
 
 ### Settings and records
 
-N1, N2, N3', N4, N5, N6, N7, U1–U7 and R1–R3 each name their own criteria under „Passes when"; all of
+N1, N2, N3', N4, N5, N6, N7, N8, U1–U7 and R1–R3 each name their own criteria under „Passes when"; all of
 them also hold to:
 
 - the settings file is written only by `design-harness setup` — at `improve`'s or
@@ -2133,3 +2133,49 @@ picture is the `app` surface.
   - the report lists what was written, the lines drafted from the code and the accent's
     source, and names `/design-harness:improve readme` next; the commit holds exactly
     those files and the settings file.
+
+### N8 — a repository with only a README to design: `init`
+
+- **Starts in:** `/design-harness:init`, typed by the owner, no argument.
+- **State:** not the fixture: a repository of its own for Wordbill's command-line tool,
+  which bills a finished job from a file's word count. At its root: `package.json`
+  (`name` `wordbill-cli`, `description` „Bill a translation job by its word count",
+  `bin` `{"wordbill": "bin/wordbill.js"}`, no web framework among its dependencies),
+  `bin/wordbill.js`, `LICENSE` (MIT) and a `README.md` of a title and that one line. No
+  settings file, no records, no `CLAUDE.md`, no logo, no `.gitignore`. `doctor` all ok,
+  the image keys set. At step 3 the owner answers „Yes, set README runs up"; at R2, the
+  reading for who reads it first and for what they must do, and „Quiet" for the look;
+  at the site question, „No, just the README"; at the commit question, „Commit them".
+- **Expected route:** `skills/init/SKILL.md`: step 1 (`doctor`, nothing to fix); step 2
+  asks nothing (the keys are set); step 3: `config show` fails (no settings file); the
+  README question („Yes, set README runs up" first and marked „(Recommended)", the root
+  holding `README.md`); → D: R1 reads `README.md`, `package.json`, the license and the
+  kind of project (a command-line tool, from its `bin`), and `setup --dry-run --json`
+  finds no surface (exit 1), so there is no site to read; R2's one call of three
+  questions (the look asked: no site names an accent); R3 writes
+  `docs/readme/PRODUCT.md` and `docs/readme/DESIGN.md`; then „The surfaces":
+  `setup --dry-run --json` finds the `readme` surface alone, no `site` or `ui` → „The
+  README alone": the site question („No, just the README" first and marked
+  „(Recommended)"); on no, the settings are written by `setup`, nothing unsure; step 4
+  writes no records; C writes `readme`'s everyday section into the root `CLAUDE.md`;
+  step 5: the `.gitignore`'s four lines, `config show` passes, the report, the commit
+  question, one commit.
+- **Expected stops:** the README question, R2's call, the site question, the commit
+  question; nothing else: no topic of the site's interview, no keys' question.
+- **Passes when:**
+  - no site interview is started, and no site's record or scaffold is written: no
+    `site/` folder, no `IDENTITY.md`, no product facts;
+  - the settings file names one surface, `readme`, kind `readme`, root `.`, records
+    `docs/readme`;
+  - `docs/readme/PRODUCT.md` holds every heading of `readme-PRODUCT.template.md`, no `{{`
+    left: its reader and its outcomes marked „(from the code)", its one sentence from the
+    package's description with its source, „What may be claimed" „Only what the code
+    does today" (the project has no product facts), the default voice, „Pictures" naming
+    a terminal session of its first useful command (`wordbill`), and „Design-run
+    instructions" „None yet.";
+  - `docs/readme/DESIGN.md` takes GitHub's greys, `#0969da` as the accent and a lighter
+    blue as its dark twin, each checked with `design-harness contrast`, and the default
+    faces;
+  - the report lists what was written and the lines drafted from the code, and names
+    the README's command next; the commit holds exactly those files and the settings
+    file.

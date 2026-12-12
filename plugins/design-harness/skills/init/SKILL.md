@@ -128,11 +128,25 @@ them for now".
     what it did not carry over (`docs/settings.md` → „A version-1 file"); print that
     list in the report, each with the record it belongs in.
   - **It finds no `site` or `ui` surface** — an empty repository, or one with no web
-    framework and no records but a README's, which „The README" above has just set up
-    — or the owner or the brief asks for a marketing site the project does not
-    have: the project has **no site yet**, and a new site in `<folder>` is the first
-    surface of step 4 (→ A), its settings written once its records and scaffold are in
-    place (a `readme` surface setup finds is written with them). Nothing is asked here: the interview's topic 8 asks whether to scaffold it.
+    framework and no records but a README's — or the owner or the brief asks for a
+    marketing site the project does not have: the project has **no site yet**.
+    - **The README alone.** Where setup finds a `readme` surface (the records „The
+      README" above has just written, or found) and neither a `<folder>` argument nor
+      the brief asks for a site, the README may be all the owner wants. **Without
+      `auto`**, one `AskUserQuestion` question, „Do you also want a marketing site for
+      this project?" — its description says that no website or app was found in the
+      repository, that the README's runs are set up either way, and that a site can be
+      added later by running this skill again. Options: „No, just the README" first,
+      marked „(Recommended)", its description „Setup finishes with the README's runs";
+      then „Yes, plan a marketing site", its description „A short interview about the
+      product, then a starter site if you want one". **Under `auto`**: no. On no, write
+      the settings as „Writing the settings" says (setup finds the `readme` surface by
+      its records, and nothing is unsure), and step 4 writes no records: C gives the
+      README its everyday section. On yes, as below.
+    - **A new site.** Otherwise, and on yes: a new site in `<folder>` is the first
+      surface of step 4 (→ A), its settings written once its records and scaffold are in
+      place (a `readme` surface setup finds is written with them). Whether to scaffold
+      it is asked by the interview's topic 8, not here.
 - **Records already there** — a `PRODUCT.md`, an `IDENTITY.md`, a `CLAUDE.md` in a
   surface's records folder, a file at a path step 4 writes, or a record where
   design-harness 1.x put it (`docs/product-facts.md`, `docs/design/audience/`,
@@ -785,7 +799,9 @@ path. The surfaces and their record paths are `design-harness config show`'s whe
 settings are current; where step 3 writes them after D (the file missing, version 1 or
 out of date), they are `design-harness setup --dry-run --json`'s detection, run now
 (each surface's kind, root and records folder, the records under it by the layout,
-`docs/settings.md` → „The records", or where its `recordPaths` put them). Where the
+`docs/settings.md` → „The records", or where its `recordPaths` put them); where it
+finds none („no surface found", exit 1), the project has no other surface, and R1
+reads the project alone. Where the
 repository holds a logo (an SVG or a PNG named so), note its main colour. Take notes,
 each with the file it came from; never run the project's own commands.
 

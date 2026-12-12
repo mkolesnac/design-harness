@@ -375,6 +375,10 @@ flowchart LR
   README first, what they must be able to do after reading it, and how its pictures
   should look. It asks the last one only when your site's notes name no colour to
   borrow. You can add README runs to a project later by running setup again.
+- **A repository with only a README to design**, such as a library or a command-line
+  tool, has no site or app for setup to find. Setup then asks whether you also want a
+  marketing site, and recommends no. With no, setup sets up README runs alone and skips
+  the site interview. With yes, the site interview follows.
 - **Before your first run**, commit what setup wrote (it offers to, on the branch you
   are on), and on a site
   answer the questions it marked as open about the visitor, the offer and the benefits:
