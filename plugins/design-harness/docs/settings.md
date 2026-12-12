@@ -322,14 +322,18 @@ write it again). From the project root:
    - **`kind`:** „What is `<root>/`?" — the detected kind first, marked
      „(Recommended)", as „The product's app" (`ui`) or „A marketing site" (`site`), then
      the other, then „Not a design surface" (`--drop <s>`).
-   - **`signIn`:** „How does one sign in to `<root>/`?" — „Nobody signs in: every screen
-     is public" (`signIn=null`), then „Type the sign-in page's path under Other".
+   - **`signIn`:** „How does one sign in to `<root>/`? Type the sign-in page's path
+     under Other." — „Nobody signs in: every screen is public" (`signIn=null`), then
+     „I'll type it under Other".
    - **`language`:** „What language is `<root>/` written in?" — one option per language
      preset (`lib/languages/`), at most three.
-   - **`start`:** „How is `<root>/` served while it is worked on?" — „It is not served
-     on its own" (`start=null`), then „Type the command under Other" (with `{port}`
-     where it takes a port).
-   These questions mark no option „(Recommended)" (save the `kind` question's detected
+   - **`start`:** „How is `<root>/` served while it is worked on? Type the command under
+     Other." (with `{port}` where it takes a port) — „It is not served on its own"
+     (`start=null`), then „I'll type it under Other".
+   „I'll type it under Other" is there only because the tool takes no question with one
+   option; picked with nothing typed, the detection stands, as under `auto`. A question
+   whose answer may be typed says so in its own text, and no other option points to
+   „Other". These questions mark no option „(Recommended)" (save the `kind` question's detected
    kind): setup found nothing to recommend, so the options are the answers, in the order
    given. A detected value the owner corrects unasked („the app is in `packages/app`") is a
    correction too.

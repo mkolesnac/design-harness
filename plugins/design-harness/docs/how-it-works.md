@@ -375,8 +375,9 @@ flowchart LR
   "proposed, picked by the owner" and the date. That note tells you and later runs that
   this answer is your best guess, not something you know for sure. An answer of "I don't
   know" leaves the question open, and runs don't rely on it. Facts, such as the price or what the product never does, are never
-  proposed: you type them, confirm what the files you pointed to say, or leave
-  them open. For an idea, setup skips the price and most proofs of trust, a visitor's
+  proposed: you type them, confirm what the files you pointed to say, say there is none
+  yet (no price yet, for example), or leave them open. You type an answer under
+  "Other", which every question offers; the question's own text says what to type. For an idea, setup skips the price and most proofs of trust, a visitor's
   next step is joining a waitlist, and your site's
   pages say what the product will do, never that it already does. Pictures of the
   product show what it will make for the visitor, such as a finished invoice, and never

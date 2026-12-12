@@ -270,13 +270,26 @@ not one of the four. The options:
   the brief's, else open. The report lists
   every draft for the owner to correct (step 5, „Drafted for you").
 - **A fact** — the product's name, its plans and price, what it never
-  does, the company, every trust slot's content — is never proposed. Its question offers
-  „Type your answer under Other", then „Leave it open". Its answer is the text the owner
-  types under „Other", or the answer the brief, the repository or an earlier answer
-  gives, offered first as above; never a proposal the run wrote. „Type your answer under Other"
-  picked with no text leaves the question open, and so does any other question's „Type …
-  under Other" picked with no text (the market's „Type the country under Other", a host
-  name, a wording).
+  does, the company, every trust slot's content — is never proposed. Its answer is the
+  text the owner types under „Other", or the answer the brief, the repository or an
+  earlier answer gives, offered first as above; never a proposal the run wrote. After
+  that answer, its options are its answer for none, where the fact has one, then „Leave
+  it open". An answer for none is the owner's own, and writes the fact absent, not open:
+  - the plans and price: „No price yet" (its description: „Written down as no price
+    yet: no page shows one"), written „None yet.", as for an idea;
+  - what it never does: „Nothing yet" (its description: „Written down as nothing named
+    yet: no page promises a limit"), written „None named by the owner yet.";
+  - a trust slot's content (topic 7): „Not ready yet" (its description: „Written down
+    as missing, as a slot you didn't tick"), the slot written absent.
+
+  The name has none: nothing is written for a product with no name (S2).
+- **Typing goes under Other.** A question whose answer may be typed says so at the
+  end of its own text, „Type it under Other." where its topic gives no other words, and
+  no option points to „Other" — save a question whose one option would be its last
+  („Leave it open", „Nowhere yet"): the name or the description with no answer found,
+  topic 1's source question. The tool takes no question with one option,
+  so such a question offers „I'll type it under Other" before its last; picked with
+  nothing typed, it is answered as its last option.
 - **A question with set answers** offers the ones its topic names, and nothing else.
 - **Every question offers „Leave it open" as its last option**, which writes the
   `Open — needs the owner` line — save a bet, whose last option is „I don't know"
@@ -304,7 +317,7 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    the product (what it is and who it is for), one call, one question, the interview's
    first: the source. „Where can I read about your product? Paste its repository (a
    folder on this computer or a link) or any file about it under Other, and I'll draft
-   the description from it." — „Type your answer under Other" (its description: „A
+   the description from it." — „I'll type it under Other" (its description: „A
    folder, a file or a repository link. I read its README and docs, never its code."),
    then „Nowhere yet" (its description: „You describe it in a sentence or two next.");
    „Nowhere yet", or the first option with nothing typed, goes on with no brief, and so
@@ -343,8 +356,9 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    „Launched: customers use it", then „Leave it open" (asked then as for a launched
    product, the stage open). Then the description, the owner's own words: „Describe the
    product as you would to a friend: what it is, what it does and who it is for. A
-   sentence or two is enough." — the draft first where there is one (below), then „Type
-   your answer under Other", then „Leave it open"; every proposal of the topics after it is drawn from
+   sentence or two is enough. Type it under Other." — the draft first where there is
+   one (below), then „Leave it open" (with no draft, „I'll type it under Other" before
+   it: „Typing goes under Other" above); every proposal of the topics after it is drawn from
    this answer. It is also the product's paragraph (S2), so no later question asks what
    the product does.
 
@@ -389,16 +403,16 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    - **An idea:** the plans and price are not asked, and written absent („None yet.");
      trust asks only the company stated and a human path, the
      other three slots written absent; the next step's answers are a waitlist's.
-   - **Being built:** the price is asked as the plan the owner has (open where there is
-     none yet); the next step's answers are early access's.
+   - **Being built:** the price is asked as the plan the owner has („No price yet" where
+     there is none yet); the next step's answers are early access's.
    - **Launched**, or open: every topic as written.
 2. **Language and market.** One call, two questions, and topic 3's question with them.
    The site's language: one option
-   per language preset (the files of `lib/languages/`, without `.test`), at most three
-   (with more, „Type your answer under Other" in their place); a language typed under
+   per language preset (the files of `lib/languages/`, without `.test`), at most three,
+   with more the question's text naming the rest, to type under „Other"; a language typed under
    „Other" that has no preset cannot be written yet, and the report says a preset is
-   needed. The market it sells to: „Worldwide (no one country)", „Type the country under
-   Other", then „Leave it open" — no country is proposed. A country typed is written as
+   needed. The market it sells to, its text ending „Type a country under Other.":
+   „Worldwide (no one country)", then „Leave it open" — no country is proposed. A country typed is written as
    its lower-case ISO country code; „Worldwide" as `worldwide`, the market of a product
    sold everywhere alike.
 3. **The visitor.** One question, asked in topic 2's call: who arrives, a bet and a
@@ -436,8 +450,8 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    asked: most owners cannot put why a site looks well made into words, and a run reads
    each site's captures for that itself. Two parts:
    - **Its first question**, asked in topic 4's second call: „Do you know sites you'd like yours
-     to be as well made as?" — „Find some for me (Recommended)", „Type their addresses
-     under Other", then „Leave it open". Addresses typed are taken as given
+     to be as well made as? Type their addresses under Other." — „Find some for me
+     (Recommended)", then „Leave it open". Addresses typed are taken as given
      (`https://example.com/`, with a page's own path where the owner names one page). On
      „Find some for me", start the candidates' agent („The craft-bar candidates",
      below) in the background, and go on with topic 7.
@@ -478,11 +492,11 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
      each the owner's own words, four to a call (a fifth real slot takes one more call).
      With no slot real, there is no second call.
 8. **Running and building.** One call, asked only where the project has no site yet
-   (step 3): „Make a starter site in `<folder>` (Recommended)" — its description: „A
+   (step 3), its text ending „If the site is in another folder, type that folder under
+   Other.": „Make a starter site in `<folder>` (Recommended)" — its description: „A
    one-page site Claude builds on; your first design run gives it its look" (how it is
    built, Astro with Tailwind CSS v4, goes into `PRODUCT.md` → Stack and the report's
-   „Written", never into the question) —, „The site is
-   elsewhere: type its folder under Other", then „Leave it open". How the site
+   „Written", never into the question) —, then „Leave it open". How the site
    is started and checked, and where the product's own app lives (a `ui` surface), are
    not asked: setup detects them (step 3, „Writing the settings").
 
@@ -810,20 +824,22 @@ came from; never run the app's own commands beyond reading.
 
 **Without `auto`**, one `AskUserQuestion` call, four questions, each with the code's
 reading first where it has one, marked „(from the code)", so the owner confirms it with
-one click; „Leave it open" last:
+one click; „Leave it open" last. Typing goes under „Other", as S1 → „Typing goes under
+Other" says: each question's text says what to type there, and a question with no
+reading offers „I'll type it under Other" before „Leave it open".
 
-1. **Who uses it.** „Who uses `<root>/`, and in which roles?" — the code's reading (the
-   roles it checks, the screens each reaches), then „Type your answer under Other".
-2. **What it is for.** „What is `<root>/` for — the one job its main screen does?" — the
-   code's reading (the landing route and what it shows), then „Type your answer under
-   Other".
-3. **The craft bar.** „Which well-made apps do you hold this one to? One address each,
-   with a reason only where you have one." — „Type your answer under Other".
+1. **Who uses it.** „Who uses `<root>/`, and in which roles? Type your own under
+   Other." — the code's reading (the roles it checks, the screens each reaches).
+2. **What it is for.** „What is `<root>/` for — the one job its main screen does? Type
+   your own under Other." — the code's reading (the landing route and what it shows).
+3. **The craft bar.** „Which well-made apps do you hold this one to? Type one address
+   each under Other, with a reason only where you have one." — „I'll type it under
+   Other" (the code has no reading).
 4. **How runs sign in** — asked only where `surfaces.<u>.signIn` names a sign-in page.
-   „When a design run captures `<root>/`, which account does it sign in as?" — „I'll sign
-   in myself in the browser when a run asks (Recommended)", then „Type under Other: the
-   account's e-mail and the name of the environment variable holding its password". A
-   password is never written anywhere: only the variable's name.
+   „When a design run captures `<root>/`, which account does it sign in as? To use a
+   test account, type its e-mail and the name of the environment variable holding its
+   password under Other." — „I'll sign in myself in the browser when a run asks
+   (Recommended)". A password is never written anywhere: only the variable's name.
 
 **With `auto`**, nothing is asked: each answer is the brief's, else the code's reading
 (still marked „(from the code)"), else open.
@@ -931,19 +947,20 @@ confirms it with one click:
 1. **Who reads it first.** „Who opens this repository's README first?" — the reading
    (from the README, the package and the site's „Users"), then whichever of „People
    deciding whether to use it", „People who already use it, looking something up" and
-   „Contributors and new team members" it is not; „Type your answer under Other" covers
-   the rest.
+   „Contributors and new team members" it is not; the question's text ends „Or type your
+   own under Other."
 2. **What they must do after reading.** „What must they be able to do once they have
-   read it?" — the reading (for a library or a tool: install it and run the first useful
-   command; for an app: run it and see its main screen; for a service: call it once),
-   then „Type your answer under Other".
+   read it? Type your own under Other." — the reading (for a library or a tool: install
+   it and run the first useful command; for an app: run it and see its main screen; for
+   a service: call it once), then „Only know what it is" (its description: „The README
+   says what <name> is and where to read more, with no steps to follow").
 3. **The pictures' look**, asked only where no `site` surface's `DESIGN.md` names an
    accent colour (an `accent`, `primary` or `brand` token in its frontmatter). „How
    should the README's pictures look?" — „Quiet: GitHub's own greys, with one accent
    colour" marked „(Recommended)", then „Bold: the project's colour carries the
    pictures, in large shapes", each description naming the colour (the logo's where R1
-   found one, else GitHub's blue); then „Type under Other: a colour, or a site whose look
-   to match".
+   found one, else GitHub's blue); the question's text ends „Or type a colour, or a site
+   whose look to match, under Other."
 
 **With `auto`**, nothing is asked: each answer is the brief's, else the reading (still
 marked „(from the code)"), else the recommended option; the look, else the quiet one.
@@ -958,7 +975,7 @@ marked „(from the code)"), else the recommended option; the look, else the qui
   - `{{reader}}` — R2's first answer as a paragraph: who they are, where they come from
     (a search, a link, the site), what they know already and what they do not.
   - `{{outcomes}}` — a numbered list: first, „Say in a sentence what <name> is"; then R2's
-    second answer; then where to look next, where the project has docs beyond the
+    second answer (none for „Only know what it is"); then where to look next, where the project has docs beyond the
     README. Where the owner confirmed the project's reading (R2's option marked „(from
     the code)"), the paragraph or the outcome it gave is written with that mark at its
     line's end, as U3 writes `{{users}}`; what the owner typed under „Other" is written
