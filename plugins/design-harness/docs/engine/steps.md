@@ -1145,7 +1145,7 @@ for steps 2–5, and the build is someone else's:
   siblings that now look different and are left for later, the "not judged" list, and
   any decision collected during the build.
 - What the procedure adds to the report, and every staleness the run noticed in a
-  record it only reads (the product facts, the voice digest), with what makes it
+  record it does not refresh (the product facts, the voice digest), with what makes it
   behind (the facts' commits or the stamp's age; the digest's export day) and the
   command the owner starts to refresh it — a site's record task, named on the
   project's site surface whatever the run's surface.

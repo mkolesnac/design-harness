@@ -495,9 +495,9 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   price", „What it does", „What the product never does", „What the visitor has today,
   and what they believe", the benefits `B1`…`Bn`, „Ranking" (per page), „Checkable
   numbers", „Open — needs the owner".
-- **Written by:** `/design-harness:init` on a site (minimal, an owner-dated stamp); then only
+- **Written by:** `/design-harness:init` on a site (minimal, an owner-dated stamp); then
   `/design-harness:improve <s> refresh the facts`, with the owner's yes. A run never starts it.
-  The one edit a design run makes: settling the homepage writes its „Ranking" line where
+  The one edit a design run makes besides: settling the homepage writes its „Ranking" line where
   none is set (`docs/site/settle.md` → „The product facts' ranking").
 - **Read by:** the facts check (`docs/site/core.md` → 1): a run refreshes nothing and
   reports staleness — when the stamp's commit is older than commits touching any `ui`

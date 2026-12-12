@@ -639,9 +639,10 @@ list of deviations from them, and the build rewrites both from the built site.
   calibration gallery's `liked/` folder with a row in its `README.md`, committed as
   `docs/site/core.md` → 7 → „What the run files after the build's commit" says (they move to
   `approved/` when the owner settles the page, `docs/site/settle.md`), and
-  where the built homepage orders the benefits differently from a ranking the product
-  facts set for it (with none set, the settle question writes it: `docs/site/settle.md`
-  → „The product facts' ranking"), the report names the difference and `/design-harness:improve <s> refresh the facts`, which the
+  where the built homepage's order of the benefits, read as `docs/site/settle.md` →
+  „The product facts' ranking" reads it, differs from a ranking the product facts set
+  for it (with none set, settling the homepage writes it: `docs/site/settle.md` → „The
+  product facts' ranking"), the report names the difference and `/design-harness:improve <s> refresh the facts`, which the
   owner starts (no run starts it) and which asks the owner.
 - **A build on the current candidate is recorded** with the candidate's own pictures:
   its first screens and the built page go into the calibration gallery's `liked/` with

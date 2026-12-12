@@ -541,7 +541,7 @@ reads and may write.
 | `PRODUCT.md` | R | R | R | R | R | R | | W |
 | `DESIGN.md` | R | | R | | RW | | | W |
 | `IDENTITY.md` | R | | R | | RW | | W | |
-| `product-facts.md` | R | R | R | R | | | | |
+| `product-facts.md` | R | R | R | R | | | W | |
 | `audience/` | | | R | R | | R | | |
 | `calibration/` | | | RW | | | | W | W |
 | `copy-examples/` | | | RW | R | | | | |

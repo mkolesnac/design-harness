@@ -168,7 +168,7 @@ The file's own rules bind every proposed line:
   the mark goes, as a change item. **A draft** („(drafted by Claude, <date>)") keeps its
   mark the same way, and its mark goes too where the owner confirms the line as it
   stands.
-- **Benefits and their ranking are the owner's.** Propose a new benefit or a re-ranking
+- **Benefits and their ranking change only with the owner's yes.** Propose a new benefit or a re-ranking
   — a caller's ranking difference among them — as an item of its own, never folded
   into a section's edit.
 - **A removed capability is removed everywhere it is stated:** its bullet, every

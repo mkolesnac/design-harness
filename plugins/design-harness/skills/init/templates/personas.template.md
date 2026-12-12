@@ -2,8 +2,8 @@
 
 One card per visitor the owner named. **A lens, not evidence:** a card says whom a page
 is for and what that visitor already believes, so a hook or an argument can name who it
-is written for. It is the owner's picture of the visitor, not a count of what visitors
-said — that is the voice digest's (`audience/voice.md`, written by
+is written for. It is the owner's picture of the visitor, with Claude's drafts where so
+marked, not a count of what visitors said — that is the voice digest's (`audience/voice.md`, written by
 `/design-harness:improve {{surface}} voice <export…>` when the owner runs it). No hook cites a card as evidence.
 A line marked „(proposed, picked by the owner, <date>)" is a guess the owner chose from
 the proposals `/design-harness:init` made, not something the owner has seen visitors do:

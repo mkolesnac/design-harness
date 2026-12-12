@@ -256,14 +256,16 @@ not one of the four. The options:
   it gives its customers (the benefits, topic 5), judgements of what sells that the
   owner is rarely the one to make — is not asked. Once the interview's answers are in,
   before S2, the run writes each: where the brief states
-  it, as the brief says, unmarked; else drafted from the description (topic 1), the
+  it, as the brief says, unmarked (what the product is sold as is stated where the brief
+  names, in a few words, the kind of product it is — „<name> is invoicing for freelance
+  translators" — and those words are taken); else drafted from the description (topic 1), the
   brief, the repository and the owner's answers (the visitors, the next
   step), each line carrying the mark „(drafted by Claude, <today>)", in `PRODUCT.md`,
   the product facts and the persona cards alike. A draft states no fact, as a proposal
   states none. It is not the owner's word: a run builds on it as on any line of the
   records, and an argument that leads elsewhere needs no reason but selling better; the
-  voice digest may overturn it; the facts' refresh asks whether it still holds
-  (`docs/site/facts.md` → 4); and the mark goes when the owner restates or confirms the
+  voice digest may overturn it; a refresh of the facts with no `ui`
+  surface asks whether it still holds (`docs/site/facts.md` → 1); and the mark goes when the owner restates or confirms the
   line. With no description and no brief to draft from, it is open; under `auto`, it is
   the brief's, else open. The report lists
   every draft for the owner to correct (step 5, „Drafted for you").
@@ -400,9 +402,13 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    its lower-case ISO country code; „Worldwide" as `worldwide`, the market of a product
    sold everywhere alike.
 3. **The visitor.** One question, asked in topic 2's call: who arrives, a bet and a
-   multi-select („Who comes to the site to decide whether to use <the product>?"), one
-   or more kinds of visitor, each a persona card; its first option is the brief's or an
-   earlier answer's, else the visitor the description points to first. For each visitor
+   multi-select („Who comes to the site to decide whether to use your product?": topic 4 has not asked
+   the name yet), one
+   or more kinds of visitor, each a persona card; its first option is the brief's; else
+   the visitor topic 1's description names, marked „(from your answer)" where the owner
+   typed the description or picked a draft that names it, and „(proposed)" where the
+   draft's audience was inferred (topic 1); else, where the description names no one,
+   the visitor it points to first, „(proposed)". For each visitor
    ticked or typed, three drafts (above), not asked: what they do today instead of the
    product; why they say no (their objection, as they would say it); and how they arrive
    (search, a sales call, a colleague's link, an ad) with what each arrival already
@@ -425,7 +431,7 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    lists them, in its order. Which benefits a page leads with, in what order (the product facts' „Ranking"), is
    never asked: it is a judgement of what sells, which the owner makes by settling a
    built homepage (`docs/site/settle.md` → „The product facts' ranking"), and until then
-   a run leads with the benefits' order.
+   the benefits' order stands in for it.
 6. **The craft bar.** Sites whose finish the owner wants theirs to match. No reason is
    asked: most owners cannot put why a site looks well made into words, and a run reads
    each site's captures for that itself. Two parts:
@@ -557,10 +563,10 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   Hand lists what proof exists and names every absent kind (testimonials, counts, logos,
   press) as absent so no run invents it. Every proposal the owner picked carries its
   mark, „(proposed, picked by the owner, <today>)", and every draft its own, „(drafted by
-  Claude, <today>)"; where the owner gave several answers
-  to one bet, each is a bullet of its own under its slot, here, in the product facts and
-  on the persona cards alike, a picked proposal with its mark and the owner's own words
-  without one. `{{stage}}` points
+  Claude, <today>)"; where a slot holds several answers —
+  several visitors picked or typed, or several drafted — each is a bullet of its own
+  under its slot, here, in the product facts and on the persona cards alike, a picked
+  proposal and a draft each with its mark and the owner's own words without one. `{{stage}}` points
   to the product facts and restates no stage, so it stays true when the stage moves:
   „the product facts' „Stage" line, the one place it is kept. While that line says the
   product is an idea or being built, every capability is planned: a page says what the
@@ -606,9 +612,11 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   they believe" (topic 3: what each visitor does today instead and their objection, as
   the brief says them or drafted; open where neither), the benefits `B1`…`Bn` in topic 5's
   order (each `- **B<n> — <the benefit in a few words>.** <what the customer gets, one
-  sentence>`), each drafted one carrying its mark at its end, the Ranking (where the brief ranks the benefits for a page,
-  `- <page>: B<n>, …` as it says; else „None yet: until the owner settles the homepage,
-  a run leads with the benefits' order." — not an Open line, since nobody is asked it), Checkable numbers (`None yet.` where the owner named none), and
+  sentence>`; a benefit the brief gives in one line is written `- **B<n> — <its
+  line>.**`, in the brief's words, with no sentence added), each drafted one carrying its mark at its end, the Ranking (where the brief ranks the benefits for a page,
+  `- <page>: B<n>, …` as it says, the homepage's key written `index`
+  (`defaults.indexPage`) whatever the brief calls it; else „None yet: until the owner
+  settles the homepage, the benefits' order stands in for it." — not an Open line, since nobody is asked it), Checkable numbers (`None yet.` where the owner named none), and
   **„Open — needs the owner"**: every Open line of the whole run, one bullet each, so
   this section is the one list of them.
 - **`<folder>/audience/personas.md`** from `personas.template.md`: one card per visitor

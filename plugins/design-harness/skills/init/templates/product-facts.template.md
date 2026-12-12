@@ -41,7 +41,8 @@ One bullet per capability, in the product's own words;
 ## What the visitor has today, and what they believe
 
 What the visitor does today instead of the product, and the beliefs and objections a
-page answers, in the owner's words or as the owner picked them.
+page answers, in the brief's or the owner's words, or drafted by Claude where a line
+is so marked.
 
 {{facts.visitorToday}}
 
@@ -54,7 +55,7 @@ In order: B1 matters most. The owner's, save a line marked as drafted.
 ### Ranking
 
 Which benefits each page leads with, in order: the owner's, or the order of the
-homepage the owner settled. A page with none leads with the benefits' order.
+homepage the owner settled. For a page with none, the benefits' order stands in.
 
 {{facts.ranking}}
 

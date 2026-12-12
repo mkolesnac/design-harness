@@ -368,7 +368,7 @@ Each run passes when:
   skill where the owner starts it), one question per learning, each with its
   destination as `docs/engine/steps.md` → 8 lists them, and only what the owner approves
   is written, on the run's branch;
-- a record the run only reads (the product facts, the voice digest) that is behind is
+- a record the run does not refresh (the product facts, the voice digest) that is behind is
   reported with the command the owner starts to refresh it (`/design-harness:improve
   <s> refresh the facts`, `… voice <export…>`); no run starts that refresh
   (`docs/site/facts.md`, `docs/site/voice.md`) or any other command for it;
@@ -648,15 +648,14 @@ other than the homepage", which is what S6 tests.
   run reads them) are the brief; its `site/`, `app/` and `scripts/` are code. At every question the brief answers, the owner takes the answer offered first,
   marked with the file it was read in („(from profile's docs/product-facts.md)"); at the
   description, the drafted option („(written from profile's …)"). The owner's other interview answers: the stage „Launched:
-  customers use it", whatever is drafted (the drafted option where it is that one), described as „Invoicing for freelance translators: a finished job
-  billed by its word count" where the brief does not answer it; language `en`, market
-  `us`; one visitor (the freelance translator of the fixture's persona card, objection
-  „my spreadsheet already does it"), who arrives as the brief's readers' paragraph has
-  it (a colleague's mention, `docs/design/audience/reader.md`); the offer: Wordbill,
+  customers use it", whatever is drafted (the drafted option where it is that one); language `en`, market
+  `us`; one visitor (the freelance translator of the fixture's persona card, whose objection,
+  „my spreadsheet already does it", and arrival, a colleague's mention, the brief states:
+  `docs/design/audience/reader.md`); the offer: Wordbill,
   its plans, never translates anything, next step „start a trial"; the craft bar „Leave it open"; trust: only the company stated (its name and
   address), every other slot not real today; no site — the starter site (the option the
-  step recommends). Each answer in the owner's own words that the brief does not give,
-  the market's bets among them, is typed under „Other"; the next step „Start a trial" is
+  step recommends). Each answer in the owner's own words that the brief does not give is
+  typed under „Other"; the next step „Start a trial" is
   its set answer. Every other question of the interview: „Leave it open", or on a bet „I don't know". At the question of what runs
   cover the owner answers „A marketing site" (this owner wants the site alone). At the commit
   question the owner answers „Commit them". The repository holds no app of the product.
@@ -703,7 +702,8 @@ other than the homepage", which is what S6 tests.
   question — no settings question, setup being unsure of nothing; in `improve`, the arguments →
   the language sheet → the first screens → the learnings → the settle question.
 - **Passes when:**
-  - `init` writes only what the owner said, every open answer an `Open — needs the
+  - `init` writes only what the owner or the brief said and its drafts, each marked
+    „(drafted by Claude, 2026-12-07)", every open answer an `Open — needs the
     owner` line collected in the product facts; it writes no settings itself (setup
     does); it commits only on the owner's „Commit them", and names
     `/design-harness:improve` next;
@@ -730,7 +730,9 @@ other than the homepage", which is what S6 tests.
     they arrive: the product facts list the brief's own benefits, in its order and as its
     product facts word them, and the persona card the brief's visitor („my spreadsheet
     already does it"; a colleague's mention), with no „(drafted by Claude, …)" mark, and
-    the report's „Drafted for you" names none of them;
+    the report's „Drafted for you" names none of them; `PRODUCT.md` → „Positioning" holds
+    what Wordbill is sold as in the brief's words („invoicing for freelance translators"),
+    unmarked, and „Drafted for you" lists no line for this State;
   - `site/CLAUDE.md` ends with the everyday section of `site`, after the mechanics S4
     wrote and between its two marker lines, every placeholder filled: `site/DESIGN.md`
     with the note that the first design run building a look writes it, `site/src/styles/global.css` as the token
@@ -811,9 +813,11 @@ other than the homepage", which is what S6 tests.
     believe" the first two, and `PRODUCT.md` → „Positioning" what it is sold as, each
     ending „(drafted by Claude, 2026-12-07)", none stating a number, price or customer,
     and each listed under the report's „Drafted for you";
-  - the picked visitor is written with „(proposed, picked by the owner, 2026-12-07)" in
-    `PRODUCT.md` and the persona card, and the readers' paragraphs carry no mark; the
-    name, typed, carries none;
+  - the who-arrives question's first option is the freelance translator the typed
+    description names, marked „(from your answer)", the others proposals; the picked
+    visitor is written unmarked in `PRODUCT.md` and the persona card, as the owner's word,
+    and no line carries „(proposed, picked by the owner, …)"; the readers' paragraphs
+    carry no mark; the name, typed, carries none;
   - the product facts carry the stamp `Verified by the owner: 2026-12-07.`, which
     `defaults.facts.stampPattern` matches, and under it the line „Stage: an idea,
     2026-12-07. Nothing is built yet: every capability below is planned.";
@@ -826,8 +830,8 @@ other than the homepage", which is what S6 tests.
     „(drafted by Claude, 2026-12-07)"; the report lists them under „Drafted for you",
     in full, saying the owner may correct them in the next message;
   - no question asks which benefits the homepage leads with or in what order: the
-    product facts' „Ranking" reads „None yet: until the owner settles the homepage, a
-    run leads with the benefits' order.", and no Open line names the ranking;
+    product facts' „Ranking" reads „None yet: until the owner settles the homepage, the
+    benefits' order stands in for it.", and no Open line names the ranking;
   - the craft bar holds the two ticked sites, each `- https://<site>/ (picked by the
     owner, 2026-12-07)`, no reason asked; the four unticked sites are filed nowhere; the
     gallery's `references/` lines name each crop's site without a reason;
