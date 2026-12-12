@@ -120,7 +120,8 @@ them for now".
   detected.
 - **The surfaces.** Otherwise — the settings file missing, version 1 or out of date —
   run `design-harness setup --dry-run --json` from the project root.
-  - **It finds surfaces** (a folder with a web framework, or one holding records): write
+  - **It finds a `site` or `ui` surface** (a folder with a web framework, or one
+    holding a site's or an app's records): write
     the settings as `docs/settings.md` → „Writing the settings" says — a surface whose
     values setup is sure of is written without a question; the owner is asked only the
     unsure values, and may leave a folder out („Not a design surface"). A version-1
@@ -131,13 +132,13 @@ them for now".
     framework and no records but a README's — or the owner or the brief asks for a
     marketing site the project does not have: the project has **no site yet**.
     - **The README alone.** Where setup finds a `readme` surface (the records „The
-      README" above has just written, or found) and neither a `<folder>` argument nor
-      the brief asks for a site, the README may be all the owner wants. **Without
+      README" above has just written, or found) and no other, and neither a `<folder>`
+      argument, the owner nor the brief asks for a site, the README may be all the
+      owner wants. **Without
       `auto`**, one `AskUserQuestion` question, „Do you also want a marketing site for
       this project?" — its description says that no website or app was found in the
-      repository, that the README's runs are set up either way, and that a site can be
-      added later by running this skill again. Options: „No, just the README" first,
-      marked „(Recommended)", its description „Setup finishes with the README's runs";
+      repository, and that the README's runs are set up either way. Options: „No, just
+      the README" first, marked „(Recommended)", its description „Setup finishes with the README's runs";
       then „Yes, plan a marketing site", its description „A short interview about the
       product, then a starter site if you want one". **Under `auto`**: no. On no, write
       the settings as „Writing the settings" says (setup finds the `readme` surface by

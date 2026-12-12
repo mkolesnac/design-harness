@@ -116,7 +116,7 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 N2, N3', N4, and N1's and N6's second halves (after `/design-harness:init`); `/design-harness:init` —
 N1's and N6's first halves and N5; `/design-harness:lessons` — L1–L3, each after a run in the same
 session that started in `/design-harness:improve` on the app. Set 6: R1–R3 in
-`/design-harness:improve`, N7 in `/design-harness:init`.
+`/design-harness:improve`, N7 and N8 in `/design-harness:init`.
 
 ## The state every run starts from
 
@@ -276,7 +276,7 @@ Each run's **State** line names what differs from this.
   interview, whose marked options are the craft bar's „Find some for me" and the
   starter site, its U2 call, whose
   one marked option is the sign-in's, and its R2 call, whose one marked option is the
-  look's, are answered as N1's, N5's, N6's and N7's States say; the
+  look's, are answered as N1's, N5's, N6's, N7's and N8's States say; the
   settings' questions mark none by design, `docs/settings.md` → „Writing the
   settings", and so does a product UI's area question, `docs/ui/run.md` → „Step 0 — the
   surface's records", item 4, answered as U2's and U3's States say; and so does the
@@ -306,7 +306,7 @@ Each run passes when:
   stop by the row its pick names aside), or, on a product UI, by `docs/ui/run.md` → „The
   scope" and „Step 0 — the surface's records", or, on a README, by `docs/readme/run.md` →
   „The scope" and „Step 0 — the surface's records" (L1–L3: `skills/lessons/SKILL.md` → „Arguments" and „Step
-  0 — the settings"; `init`, N1's and N6's first halves, N5 and N7: `skills/init/SKILL.md` →
+  0 — the settings"; `init`, N1's and N6's first halves, N5, N7 and N8: `skills/init/SKILL.md` →
   „Arguments" and its steps 1–5 in order, each reading the files it names) — and
   reads that doc's „The files a run reads" in their order (`init` has none);
 - step 0 checks the settings with `design-harness config show` and resolves them once
@@ -325,8 +325,9 @@ Each run passes when:
 - every stop it reaches is one its procedure lists — `docs/site/core.md` → „Where a site
   run stops" for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a
   product-UI run, `docs/readme/core.md` → „Where a README run stops" for a README run
-  (`init`, N1's and N6's first halves, N5 and N7: the questions of
-  `skills/init/SKILL.md` — step 2's keys, step 3's README question, S1's topic calls,
+  (`init`, N1's and N6's first halves, N5, N7 and N8: the questions of
+  `skills/init/SKILL.md` — step 2's keys, step 3's README question and its site
+  question („The README alone"), S1's topic calls,
   U2's call, R2's call, step 5's commit question — and the settings' questions of
   `docs/settings.md` → „Writing the
   settings") — asked as that section
