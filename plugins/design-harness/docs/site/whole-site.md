@@ -104,8 +104,9 @@ Joins step 2b of every whole-site run, on both routes.
 - **The page inventory runs at site scale** (`docs/site/core.md` → 2b). Step 2d is
   skipped as well as 2c, since the sample already holds one page per frame (2 → „Sample
   instead of a surface"), and step 2b's site inventory is answered for the site as a
-  whole: where each item of the trust list lives and whether a visitor reaches it from
-  the navigation; the doors each sampled page ends on, in order of commitment.
+  whole: where each item of the trust list that exists lives, and who runs the site,
+  and whether a visitor reaches each from the navigation; each missing trust item named
+  for the content to make, never given a page or a place of its own; the doors each sampled page ends on, in order of commitment.
 6. **A picture agent per page** (`docs/site/core.md` → 2b, item 6). On a whole-site run,
    each page holding a marked picture gets a picture agent of its own, one after another
    — save on a run that renders directions (the look exploring, with no note or a

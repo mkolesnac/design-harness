@@ -270,7 +270,7 @@ not one of the four. The options:
   the brief's, else open. The report lists
   every draft for the owner to correct (step 5, „Drafted for you").
 - **A fact** — the product's name, its plans and price, what it never
-  does, the company, every trust slot's content — is never proposed. Its answer is the
+  does, who runs the site, every trust slot's content — is never proposed. Its answer is the
   text the owner types under „Other", or the answer the brief, the repository or an
   earlier answer gives, offered first as above; never a proposal the run wrote. After
   that answer, its options are its answer for none, where the fact has one, then „Leave
@@ -279,8 +279,9 @@ not one of the four. The options:
     yet: no page shows one"), written „None yet.", as for an idea;
   - what it never does: „Nothing yet" (its description: „Written down as nothing named
     yet: no page promises a limit"), written „None named by the owner yet.";
-  - a trust slot's content (topic 7): „Not ready yet" (its description: „Written down
-    as missing, as a slot you didn't tick"), the slot written absent.
+  - a trust slot's content or who runs the site (topic 7): „Not ready yet" (its
+    description: „Written down as missing, as a slot you didn't tick"), the slot written
+    absent, who runs the site „Not named on the site.".
 
   The name has none: nothing is written for a product with no name (S2).
 - **Typing goes under Other.** A question whose answer may be typed says so at the
@@ -409,7 +410,7 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    description typed at the source question (above) is offered as typed, not drafted. The stage changes the
    rest of the interview:
    - **An idea:** the plans and price are not asked, and written absent („None yet.");
-     trust asks only the company stated and a human path, the
+     trust asks only who runs the site and a human path, the
      other three slots written absent; the next step's answers are a waitlist's.
    - **Being built:** the price is asked as the plan the owner has („No price yet" where
      there is none yet); the next step's answers are early access's.
@@ -492,22 +493,24 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
 
    With `auto`, nothing is proposed and no agent starts: the craft bar is the sites the
    brief names, else open.
-7. **Trust.** Which of the five trust slots (`docs/site/records.md` → „`PRODUCT.md`" →
-   „Trust is content": the company stated, proof from peers, a public record of
-   expertise, accountability in writing, a human path) are real today, and, for each
-   real one, what it is. Two calls:
-   - **The first:** three multi-select questions — the company stated and proof from
-     peers; a public record of expertise and accountability in writing; a human path —
-     each offering its slots, then „Not real today", then „Leave it open"; for an idea,
-     one question, the company stated and a human path, the other three slots written
-     absent without a question. A slot the
-     owner does not tick is absent, unless „Leave it open" is ticked in its question,
-     which leaves that question's unticked slots open. An absent slot is written absent,
-     not open: it is a finding the first run names.
-   - **The second, straight after:** what each real slot is (the company's legal name and
-     address, the guarantee's wording, the contact path), one question per real slot,
-     each the owner's own words, four to a call (a fifth real slot takes one more call).
-     With no slot real, there is no second call.
+7. **Trust.** Who runs the site (`docs/site/records.md` → „`PRODUCT.md`" →
+   „Capabilities and Constraints": a fact, not proof) and which of the four trust slots
+   („Trust is content": proof from peers, a public record of expertise, accountability
+   in writing, a human path) are real today, and, for each real one, what it is. Two
+   calls:
+   - **The first:** three multi-select questions — who runs the site, named on it, and
+     proof from peers; a public record of expertise and accountability in writing; a
+     human path — each offering its options, then „Not real today", then „Leave it
+     open"; for an idea, one question, who runs the site and a human path, the other
+     three slots written absent without a question. An option the owner does not tick
+     is absent, unless „Leave it open" is ticked in its question, which leaves that
+     question's unticked options open. An absent slot is written absent, not open: the
+     first run names it as an item to collect. Who runs the site, not ticked, is written
+     „Not named on the site.".
+   - **The second, straight after:** what each real one is (the operator's legal name
+     and address, the guarantee's wording, the contact path), one question per real
+     one, each the owner's own words, four to a call (a fifth takes one more call).
+     With none real, there is no second call.
 8. **Running and building.** One call, asked only where the project has no site yet
    (step 3), its text ending „If the site is in another folder, type that folder under
    Other.": „Make a starter site in `<folder>` (Recommended)" — its description: „A
@@ -594,7 +597,7 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   next step; Product Purpose's site's job from topic 4 (the next step a convinced
   visitor takes, then anything else the owner ranks); Positioning from the brief's own
   statement of what the product is sold as, else topic 4's draft, open where neither
-  is; the trust slots from topic 7; Evidence on
+  is; who runs the site (`{{operator}}`) and the trust slots from topic 7; Evidence on
   Hand lists what proof exists and names every absent kind (testimonials, counts, logos,
   press) as absent so no run invents it. Every proposal the owner picked carries its
   mark, „(proposed, picked by the owner, <today>)", and every draft its own, „(drafted by

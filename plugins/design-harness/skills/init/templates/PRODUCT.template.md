@@ -95,6 +95,10 @@ owner's word, and the voice digest may overturn it.
   and one component that sets it; no page types it.
 - **The numbers a page may print:** the price, dates, and the product facts' „Checkable
   numbers"; no other number.
+- **Who runs the site:** {{operator}} A fact the site states once, where a visitor
+  looks for it (the footer, or a page of its own); never a proof, a homepage section or
+  a line of the first screen, and no founding year or „years in business" stands as
+  one.
 
 ## Brand Commitments
 
@@ -124,16 +128,16 @@ What the visitor must be able to see, never how a page achieves it:
 
 ### Trust is content
 
-Five slots, each present or absent; an absence is a finding, not a style note.
+Proof a visitor can check, four slots, each present or absent. A missing slot is an
+item for the owner to collect, named in a run's report; the page is designed with the
+proof that exists and keeps no section, place or sample for what does not.
 
-1. **The company, stated** — {{trust.company}}
-2. **Proof from peers** — {{trust.peers}} Testimonials are real, named and consented,
-   or unpublished; a run that lacks them names collecting them as the open item and
-   never designs the proof away.
-3. **A public record of expertise** — {{trust.record}}
-4. **Accountability in writing** — {{trust.accountability}} The price is stated as a
+1. **Proof from peers** — {{trust.peers}} Testimonials are real, named and consented,
+   or unpublished; no sample quote stands in for one.
+2. **A public record of expertise** — {{trust.record}}
+3. **Accountability in writing** — {{trust.accountability}} The price is stated as a
    plain fact, once, where the visitor decides (the product facts' „Plans and price").
-5. **A human path** — {{trust.humanPath}}
+4. **A human path** — {{trust.humanPath}}
 
 ### Voice
 

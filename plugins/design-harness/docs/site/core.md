@@ -503,12 +503,15 @@ A rework's comp round, and what its comps become without image generation:
 ## 1 — Worktree and context
 
 - **The dev server** is `surfaces.<s>.start` at `surfaces.<s>.url`, found or started as
-  the shared step 1 says. The state the site is designed for — sample content in place
-  where the site shows it only under a development flag (sample quotes in place of
-  testimonials it does not hold yet) — is the one its start command serves, the flag set
-  in that command, or the one the site's „Design-run instructions" name. That state is
-  the one captured and judged; never judge the fallback the flag turns off (a page with
-  no quotes).
+  the shared step 1 says. The state the site is designed for is the one a production
+  build serves: only the proof the company holds (`docs/site/records.md` → „Trust is
+  content"). Where the site shows sample proof only under a development flag (sample
+  quotes in place of testimonials it does not hold), the run starts its server with
+  that flag off, as the site's „Design-run instructions" or the file they name for the
+  mechanics say it is turned off; where they do not say, the samples are captured as
+  served but judged as absent: no section, argument or composition rests on them, and
+  the report names the flag and its samples to remove (`docs/site/records.md` →
+  „Testimonials are real or unpublished").
 - **Check the product facts are current first.** Read the stamp at the top of the
   product facts (`surfaces.<s>.records.facts`) by `defaults.facts.stampPattern`. Whether
   the project has a `ui` surface, and its root, is read from the other surfaces' kinds
@@ -560,9 +563,14 @@ from the layout component the page imports). A whole-site run's inventory:
 2. **Claims and their proof.** Every sentence asserting something about the product or
    the company, beside what on the page or in the repo proves it. A claim without proof
    is a finding; a proof the company holds but the page omits (a real testimonial, a
-   public changelog, the company's registration) is a finding of the other kind.
+   public changelog) is a finding of the other kind.
 3. **The trust list** (`PRODUCT.md`'s „Trust is content" list), item by item, present or
-   absent.
+   absent, and who runs the site (`PRODUCT.md` → „Capabilities and Constraints"), present
+   or missing where the visitor looks for it. A missing trust item goes to the report as
+   an item for the owner to collect, never to the page as a section to fill
+   (`docs/site/records.md` → „Trust is content"); an operator's line used as a proof
+   (a founding year, „years in business", a company section on the homepage) is a
+   finding.
 4. **The conversion path**: every door on the page (sign-up, contact, a free tool), in
    order of commitment, and whether the page ends on one.
 5. **The product, from the product facts** (`surfaces.<s>.records.facts`) — never from the site's own copy, which is
@@ -923,7 +931,9 @@ from the layout component the page imports). A whole-site run's inventory:
   - **The argument.** It starts from the argument the page makes today: the question
     each visitor source arrives with, the one belief the page leaves, the proofs that
     create it in the order the page gives them — each resting on the product facts or on
-    an item of content to make — and the door it ends on. It changes that argument only
+    proof the company holds; a proof that needs material nobody has made yet is no
+    proof of the argument but an item of the content to make (step 4) — and the door it
+    ends on. It changes that argument only
     where a proof is missing, rests on no fact, stands in an order that loses the
     visitor, or shares its carrier with another proof (below, „One proof per thing
     shown"), naming which; a different wording of the same belief is not a change.
@@ -966,7 +976,7 @@ from the layout component the page imports). A whole-site run's inventory:
   rendered order — kept, or changed with the failure it fixes, its runners-up and any
   line still marked by the evaluator or the reader; the cold read's findings with the
   line that fixes each; the content to make (step 4), each item with what it would prove
-  and the section it would fill; and, on a run that will render directions or
+  and where it would go once it exists; and, on a run that will render directions or
   compositions — in a later return, once resumed with the hooks and once their own copy
   path is done — the three or four arguments, ranked by real evidence, each with its
   lines and whether that evidence clears today's argument.
@@ -1809,8 +1819,9 @@ from the layout component the page imports). A whole-site run's inventory:
   question at the end of the report. Material the argument needs and nobody has made yet
   — a customer's own words, a recording of a task in the app, a real document or case
   walked through, a number worth stating — is never stood in for either: it goes to the
-  report's **content to make**, each item with what it would prove and the section it
-  would fill.
+  report's **content to make**, each item with what it would prove and where it would
+  go once it exists; the page ships without it, keeping no section or place for it
+  (`docs/site/records.md` → „Trust is content").
 - **The sections beside the craft bar.** After Assessment A's section verdicts, each
   section's place from the diagnosis's readings (3 → „Each section beside the craft
   bar") — above or below the craft bar's median, with each reading's own and the single
@@ -1962,8 +1973,10 @@ from the layout component the page imports). A whole-site run's inventory:
 
 ## 7 — Report
 
-- **Content to make:** each item, what it would prove, the section it would fill — a
-  list the owner works through, since the page ships without it.
+- **Content to make:** each item, what it would prove, where it would go once it
+  exists — a list the owner works through, since the page ships without it; every trust
+  item the site inventory found missing among them (2b, item 3), and a sample-proof
+  flag to remove (1 → „The dev server").
 - **New stagings and missing shots:** each staging a built picture brought that the
   site did not show before, so the owner can keep it as an example (`IDENTITY.md` →
   „Fixed and open"), and, where the project has a `ui` surface, each shot a brief found

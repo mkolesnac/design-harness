@@ -353,9 +353,11 @@ flowchart LR
   Then it asks the site's language and the country you sell to, or whether you sell
   worldwide; who visits; the offer, its price and what a convinced visitor does next, such as start a
   trial or join a waitlist; sites as well made as you want yours
-  to be; which proofs of trust are real, such as your company's name and address,
-  customers' quotes, or a way to reach a person; and, if there is no site yet, whether
-  to create a starter site. The questions use plain words, with no design or marketing
+  to be; who runs the site, if it names anyone; which proof a visitor can check is real
+  today, such as customers' quotes, a dated track record, a guarantee in writing or a
+  way to reach a person; and, if there is no site yet, whether to create a starter
+  site. Proof you don't have yet is never invented or given an empty place on the page:
+  a design run lists it in its report as something to collect. The questions use plain words, with no design or marketing
   terms.
 - **Setup can read about your product elsewhere.** A site often lives in its own
   repository, apart from the product it sells. When setup finds no description of the

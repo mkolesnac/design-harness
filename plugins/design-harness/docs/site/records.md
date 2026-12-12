@@ -107,7 +107,17 @@ neither. Its sections:
   product's stage, pointing to the product facts' „Stage" line (while it says an idea or
   being built, a page says what the product will do, never that it does); never claim what
   the app does not do (the product facts' „never does"); one writer per fact (below);
-  which numbers a page may print (the price, dates, the facts' checkable numbers).
+  which numbers a page may print (the price, dates, the facts' checkable numbers); and
+  **who runs the site** — the operator's details as the owner gave them (the legal
+  name, registration, address and e-mail a visitor or the market's law needs), with
+  what the owner has decided the site never shows. They are a fact the site states, not
+  proof: written once (below, „One writer per trust fact"), set where a visitor looks
+  for them (the footer, or a page of their own), present or missing in the site
+  inventory (`docs/site/core.md` → 2b, item 3), and never a proof of an argument, a
+  section of their own on the homepage or a line in its first screen. A company's age
+  proves nothing: no founding year or „years in business" is a proof. A `PRODUCT.md`
+  written before this line existed holds them as the first item of „Trust is content",
+  „The company, stated", which is read as this line.
 - **Brand Commitments** — three words the visitor must come away believing; what the
   owner has fixed about the look itself, dated; and the subsections below.
 - **Perception checks** any composition passes — what the visitor must be able to see,
@@ -128,20 +138,24 @@ neither. Its sections:
   - **Not text-heavy:** one idea per module; a subject that needs more words gets its
     own module or its own page.
   - Small text at its accessibility floor on its ground (4.5 : 1).
-- **Trust is content** — five slots, each present or absent; an absence is a finding,
-  not a style note (`docs/site/core.md` → 2b, item 3):
-  1. **The company, stated** — its legal name, registration, address, founding year and
-     e-mail, written once (below, „One writer per trust fact"), with what the owner has
-     decided the site never shows.
-  2. **Proof from peers** — named, consented testimonials, specific (what it was like
-     before, what changed), and never invented on the live site (below, „Testimonials
-     are real or unpublished"). A run that lacks them names collecting them as the open
-     item; it never designs the proof away.
-  3. **A public record of expertise** — things the company has demonstrably done, shown
+- **Trust is content** — proof a visitor can check, four slots, each present or absent
+  (`docs/site/core.md` → 2b, item 3):
+  1. **Proof from peers** — named, consented testimonials, specific (what it was like
+     before, what changed), and never invented (below, „Testimonials are real or
+     unpublished").
+  2. **A public record of expertise** — things the company has demonstrably done, shown
      as a record with dates, never as a claim.
-  4. **Accountability in writing** — the guarantee in the owner's wording and the price
+  3. **Accountability in writing** — the guarantee in the owner's wording and the price
      as a plain fact, each stated once on a page, where the visitor decides.
-  5. **A human path** — a way to reach a person, and what it promises.
+  4. **A human path** — a way to reach a person, and what it promises.
+
+  **A missing slot is an item to collect, not a place to design.** The run's report
+  names it (collect testimonials, publish a dated record, write the guarantee, open a
+  way to reach a person) as an open item for the owner; the page is designed with the
+  proof that exists, and no argument, composition or build keeps a section, a slot or
+  sample content for proof the company does not hold. A slot the page holds but does not
+  show (a real testimonial left off) is a finding. Who runs the site is a fact, not one
+  of these slots („Capabilities and Constraints", above).
 - **Voice** — the interface's copy rules the site adopts, and on top of them its
   discipline: active voice, things named by what the visitor controls; the hero's
   headline names what the visitor gets in a few words of everyday language, in one plain
@@ -326,20 +340,21 @@ mechanics, for the site's own sessions:
   after any full-file rewrite `design-harness nbsp-diff` lists every changed file that
   lost one.
 - **One writer per trust fact.** A fact that copy depends on — every trust fact among
-  them: the company, the guarantee, the price, the quotes, a dated record — has one
+  them: who runs the site, the guarantee, the price, the quotes, a dated record — has one
   module that writes it and one component that sets it, and no page types it. The
   writer's header comment says what reads it, what must change with it and which test
   holds it. A page states the price and the guarantee once.
 - **Testimonials are real or unpublished.** A testimonial is real, named and consented,
   or it is not published: a fabricated review presented as genuine misleads the visitor
   and breaks the law in most markets. Pages read quotes only through their one writer.
-  Sample quotes exist for design work only, shown under a development flag set in the
-  surface's start command (`surfaces.<s>.start`), never in a production build or CI; design and review
-  run with them in place (`docs/site/core.md` → 1).
+  No sample quote stands in for one the company does not hold, not even for design
+  work: a site that shows sample quotes under a development flag is designed and judged
+  without them (`docs/site/core.md` → 1), and the run's report names the flag and its
+  samples to remove.
 - **The served public folder** is served verbatim: `docs/site/pictures.md` → „Records
   beside, never in, the served folder".
 - **Scratch pages** — a page of every piece of the app at its widths, a page of a
-  shared content kind in every placing (the sample quotes, say), a page of the shared
+  shared content kind in every placing (the real quotes, say), a page of the shared
   blocks — exist for design work only: kept out of routing, served by a dev-only route
   while the dev server runs, and emitted by no build. Never link them; a new scratch page
   is one more path in that route.

@@ -393,6 +393,11 @@ Every run of sets 1–4 also passes when:
   or picks, at the structure stop, a structure that changes what the page carries;
 - a page run queues its structural proposals for a whole-site run whose structure pass
   runs (`docs/site/whole-site.md` → „The structure pass");
+- the site inventory reads the fixture's trust list as four slots with proof from peers
+  and a public record absent, and who runs the site (Wordbill Ltd), which no page of the
+  fixture shows, as a fact missing where a visitor looks for it, never a proof; no argument, composition or build keeps a section, a place or
+  a sample quote for a testimonial or a record the fixture lacks, and the report's
+  content to make names each as an item to collect;
 - it ends as `docs/site/run.md` → „The end of a run" says: the settle question asked by the run
   itself, exactly where `docs/site/settle.md` → „When it is asked" asks it and
   as „Who asks it, and when" says, and nowhere else.
@@ -654,8 +659,8 @@ other than the homepage", which is what S6 tests.
   `us`; one visitor (the freelance translator of the fixture's persona card, whose objection,
   „my spreadsheet already does it", and arrival, a colleague's mention, the brief states:
   `docs/design/audience/reader.md`); the offer: Wordbill,
-  its plans, never translates anything, next step „start a trial"; the craft bar „Leave it open"; trust: only the company stated (its name and
-  address), every other slot not real today; no site — the starter site (the option the
+  its plans, never translates anything, next step „start a trial"; the craft bar „Leave it open"; trust: who runs the site named (its name and
+  address), every trust slot not real today; no site — the starter site (the option the
   step recommends). Each answer in the owner's own words that the brief does not give is
   typed under „Other"; the next step „Start a trial" is
   its set answer. Every other question of the interview: „Leave it open", or on a bet „I don't know". At the question of what runs
@@ -784,8 +789,8 @@ other than the homepage", which is what S6 tests.
   market `us`; the visitor: the who-arrives question's first option; the offer's first call: the name „Wordbill"
   typed, what it never does „Leave it open"; the
   next step „Join a waitlist"; the craft bar „Find some for
-  me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; trust: a human path real, the
-  company not real today, and the contact path typed („hello@" the product's own domain,
+  me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; trust: a human path real, who
+  runs the site not ticked, and the contact path typed („hello@" the product's own domain,
   as the owner types it); no site — the starter site. At the question of what runs cover „A marketing site",
   as N1's owner. At the commit question „Commit them".
   The repository holds no app of the product.

@@ -35,6 +35,7 @@ in three questions and a result worth sending to themselves, judged as walked.
 ## Capabilities and Constraints
 
 - **The site's language:** English (`en`), market `us`.
+- **Who runs the site:** Wordbill Ltd, 12 Example Street, Exampletown; written once.
 
 ## Brand Commitments
 
@@ -48,12 +49,11 @@ in three questions and a result worth sending to themselves, judged as walked.
 
 ### Trust is content
 
-1. **The company, stated** — Wordbill Ltd, 12 Example Street, Exampletown; written once.
-2. **Proof from peers** — absent: no testimonial yet.
-3. **A public record of expertise** — absent.
-4. **Accountability in writing** — the price as a plain fact on the pricing page; no
+1. **Proof from peers** — absent: no testimonial yet.
+2. **A public record of expertise** — absent.
+3. **Accountability in writing** — the price as a plain fact on the pricing page; no
    guarantee yet.
-5. **A human path** — help@wordbill.example, answered within a working day.
+4. **A human path** — help@wordbill.example, answered within a working day.
 
 ### Voice
 

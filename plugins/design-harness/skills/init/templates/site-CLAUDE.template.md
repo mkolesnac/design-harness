@@ -50,9 +50,9 @@ goes), never `DESIGN.md`'s body: its frontmatter tokens change with the token la
 
 ## Writers and their contracts
 
-One writer per trust fact: a fact that copy depends on — the company, the guarantee, the
-price, the quotes, a dated record — has one module that writes it and one component that
-sets it, and no page types it. None exists yet; each is listed here as it is added, with
+One writer per trust fact: a fact that copy depends on — who runs the site, the
+guarantee, the price, the quotes, a dated record — has one module that writes it and one
+component that sets it, and no page types it. None exists yet; each is listed here as it is added, with
 what reads it, what must change with it and which test holds it.
 
 ## Scratch pages
@@ -81,8 +81,8 @@ linked from nowhere. How, in this framework: „The framework's notes", below.
   script expression, and after any full-file rewrite `design-harness nbsp-diff` lists
   every changed file that lost one.
 - **Testimonials are real or unpublished.** A testimonial is real, named and consented,
-  or it is not published. Sample quotes exist for design work only, behind a flag that
-  is true only while the dev server runs, never in a production build.
+  or it is not published. No sample quote stands in for one, not even while the site is
+  designed: a page holds the proof the company has, and no place for proof it lacks.
 - **Screenshot every visual change before it is committed**, with the plugin's capture
   tools (`design-harness mock-shots`, `site-walks`, `measure`, each with `--surface
   {{surface}}`), or `playwright-cli` in a named session where none takes the shot,
