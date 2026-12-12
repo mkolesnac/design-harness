@@ -226,6 +226,8 @@ not one of the four. The options:
     that folder's or repository's name and the file's path within it: „(from wordbill's
     README.md)", „(from wordbill's docs/pricing.md)";
   - a file of the project's own repository: „(from this repository's README.md)";
+  - a page of the project's existing site, read at topic 7, by its path: „(from your
+    site's /contact/)";
   - an earlier answer: „(from your answer)".
 
   An answer resting on several files names each, up to three, then „and its docs". No
@@ -410,10 +412,11 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    description typed at the source question (above) is offered as typed, not drafted. The stage changes the
    rest of the interview:
    - **An idea:** the plans and price are not asked, and written absent („None yet.");
-     trust asks only who runs the site and a human path, the
-     other three slots written absent; the next step's answers are a waitlist's.
+     trust asks only who runs the site and a human path, save proof an existing site
+     shows (topic 7); the next step's answers are a waitlist's.
    - **Being built:** the price is asked as the plan the owner has („No price yet" where
-     there is none yet); the next step's answers are early access's.
+     there is none yet); trust asks as for an idea (topic 7); the next step's answers are
+     early access's.
    - **Launched**, or open: every topic as written.
 2. **Language and market.** One call, two questions, and topic 3's question with them.
    The site's language: one option
@@ -496,21 +499,44 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
 7. **Trust.** Who runs the site (`docs/site/records.md` → „`PRODUCT.md`" →
    „Capabilities and Constraints": a fact, not proof) and which of the four trust slots
    („Trust is content": proof from peers, a public record of expertise, accountability
-   in writing, a human path) are real today, and, for each real one, what it is. Two
-   calls:
-   - **The first:** three multi-select questions — who runs the site, named on it, and
-     proof from peers; a public record of expertise and accountability in writing; a
-     human path — each offering its options, then „Not real today", then „Leave it
-     open"; for an idea, one question, who runs the site and a human path, the other
-     three slots written absent without a question. An option the owner does not tick
-     is absent, unless „Leave it open" is ticked in its question, which leaves that
-     question's unticked options open. An absent slot is written absent, not open: the
-     first run names it as an item to collect. Who runs the site, not ticked, is written
-     „Not named on the site.".
+   in writing, a human path) are real today, and, for each real one, what it is. A
+   product that is an idea or being built has no proof yet: proof from peers, a public
+   record and accountability in writing are written absent without a question, unless
+   its existing site shows one of them (below), when the topic is asked as for a
+   launched product. An absent slot is written absent, not open: a run
+   names it as an item to collect, and designs no place for it.
+   - **The existing site is read first**, without `auto`, where step 3 found one (its
+     settings name it; not a new site): its dev server found or started as
+     `docs/engine/steps.md` → 1 → „The surface's dev server" says, from the project root
+     (`config show --surface <s> --port auto`; where its dependencies are missing,
+     nothing is installed and the site is not read), then `design-harness page-text
+     --surface <s> --base <url> --pages /` and once more with every page of the site the
+     homepage's links name; a server this run started is stopped once they are read
+     (its background command stopped). From the pages' words the run notes, each with
+     the page it was read on: the operator's details (a legal name, a registration, an
+     address); quotes with a person's name; dated entries of things done (a changelog,
+     a list of work with dates); a guarantee's wording, and the price; a way to reach a
+     person (an e-mail address, a telephone number, a contact form, a chat). Nothing is
+     inferred beyond what a page says. A site that cannot be read (no server answers in
+     the wait, its dependencies missing) is said in one line with why, and the topic is
+     asked as for a project with no site.
+   - **The first call:** three multi-select questions — who runs the
+     site, named on it, and proof from peers; a public record of expertise and
+     accountability in writing; a human path — each offering its options, then „Not real
+     today", then „Leave it open". For an idea or a product being built whose site
+     shows no proof, one question, who runs the site and a human path. An option the
+     site check found is first in its question and
+     carries its mark („(from your site's /about/)"), its description saying what was
+     found („3 named quotes"), and for proof from peers that ticking it says the people
+     quoted are real and agreed. An option the owner does not tick is absent, unless
+     „Leave it open" is ticked in its question, which leaves that question's unticked
+     options open. Who runs the site, not ticked, is written „Not named on the site.".
    - **The second, straight after:** what each real one is (the operator's legal name
      and address, the guarantee's wording, the contact path), one question per real
-     one, each the owner's own words, four to a call (a fifth takes one more call).
-     With none real, there is no second call.
+     one, each the owner's own words, four to a call (a fifth takes one more call); what
+     the site check read for it is its first option, with its mark. A real proof from
+     peers found on the site needs no second question: its quotes are where the site
+     shows them, named by page. With none to ask, there is no second call.
 8. **Running and building.** One call, asked only where the project has no site yet
    (step 3), its text ending „If the site is in another folder, type that folder under
    Other.": „Make a starter site in `<folder>` (Recommended)" — its description: „A

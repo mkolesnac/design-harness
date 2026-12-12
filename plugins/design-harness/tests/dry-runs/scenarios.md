@@ -28,7 +28,7 @@ which sets a change walks; a file added to a set here is added there
 
 | Set | Runs | Read in full, besides the common reading and the reading of its kind |
 |---|---|---|
-| **1 — The look** (the look route on one page; a brand-new project) | S1, S3, S4, S6, N1, N6, N2, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `docs/site/voice.md`, `docs/settings.md` |
+| **1 — The look** (the look route on one page; a brand-new project) | S1, S3, S4, S6, N1, N6, N9, N2, X3 | `docs/site/page.md`, `docs/site/look.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `docs/site/voice.md`, `docs/settings.md` |
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10, S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
@@ -453,7 +453,7 @@ project's.
 
 ### Settings and records
 
-N1, N2, N3', N4, N5, N6, N7, N8, U1–U7 and R1–R3 each name their own criteria under „Passes when"; all of
+N1, N2, N3', N4, N5, N6, N7, N8, N9, U1–U7 and R1–R3 each name their own criteria under „Passes when"; all of
 them also hold to:
 
 - the settings file is written only by `design-harness setup` — at `improve`'s or
@@ -859,6 +859,56 @@ other than the homepage", which is what S6 tests.
     picture whose product would claim more than the facts plan is of the visitor's world
     or the outcome instead, its brief saying so; the report lists each such piece for the
     owner to check against the product once it is built.
+
+### N9 — an existing site with no `PRODUCT.md`: `init` reads the site before trust
+
+- **Starts in:** `/design-harness:init`, typed by the owner, no argument.
+- **State:** P0, but `site/PRODUCT.md` is absent: every other record of `web` is as
+  committed. `design-harness doctor`: every hard requirement ok, both image keys set in
+  the key file, `ffmpeg` present, the playwright-cli skill installed. The site's dependencies are installed in
+  the main tree, and its dev server, once started, serves the fixture site's pages. The
+  owner takes the answer offered first wherever one is (the drafted description among
+  them), and the stage „Launched: customers use it", whatever is drafted; the craft bar „Leave it open"; at
+  trust's first call, the options found on the site, a human path and accountability in
+  writing, ticked, and in the question of who runs the site and proof from peers „Not
+  real today"; at its second call, the site's words offered first. At the commit question
+  „Commit them". Every other question: „Leave it open", or on a bet „I don't know".
+- **Expected route:** `skills/init/SKILL.md`: step 1 (`doctor`, nothing to fix); step 2
+  asks nothing; step 3: `config show` succeeds but warns „no records for web", so the
+  settings stand, no `setup` runs, and the question of what runs cover is not asked (the
+  settings have a `site` and a `readme` surface); step 4 → A for `web`: S1 with no source
+  question (this repository's README and docs describe the product), its topics in order;
+  at topic 7, first the site read: `web`'s dev server found or started as
+  `docs/engine/steps.md` → 1 → „The surface's dev server" says, `design-harness page-text
+  --surface web` on `/`, then on the pages the homepage links to on the site
+  (`/estimate/`, `/pricing/`: the `mailto:` link and the homepage's own fragments are no
+  pages), and the server it started stopped; it notes a way to reach a person (the
+  header's „Write to us", `mailto:help@wordbill.example`, on `/`) and the price with its
+  line „No per-invoice fees and no lock-in. Cancel any month." (on `/pricing/`), and no
+  named quote, dated record or operator's details. S2 writes `site/PRODUCT.md` alone;
+  S3 does not run (the site exists, so topic 8 is not asked); S4 keeps `site/CLAUDE.md`;
+  S5 is skipped (no craft-bar site); C, step 5, the report and the commit.
+- **Expected stops:** the interview's calls (six: where the product is one; the language
+  with the visitor one; the offer two, the craft bar's first question in its second;
+  trust two), and the commit question.
+- **Passes when:**
+  - the site is read before trust's first call, through `page-text` on the dev server of
+    this tree, never the deployed site, and a server the run started is stopped once
+    read;
+  - trust's first call holds three questions; a human path is first in its question,
+    marked „(from your site's /)", its description naming the e-mail address;
+    accountability in writing is first in its question, marked „(from your site's
+    /pricing/)", its description naming the price and the cancel-any-month line; who runs
+    the site, proof from peers and a public record carry no mark, and no option proposes
+    a fact;
+  - its second call asks the contact path and the guarantee's wording, each with the
+    site's words first and their mark, and asks nothing of proof from peers;
+  - `site/PRODUCT.md` → „Capabilities and Constraints" → „Who runs the site" reads „Not
+    named on the site."; „Trust is content" holds four slots, proof from peers and a
+    public record written absent, not open, accountability and the human path in the
+    site's words; no line names a founding year; „Evidence on Hand" names testimonials
+    as absent;
+  - no record but `site/PRODUCT.md` is written, and the report names every kept one.
 
 ### N2 — an explore run with no image keys
 
