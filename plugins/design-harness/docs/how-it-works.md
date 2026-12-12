@@ -374,8 +374,8 @@ flowchart LR
   know". A best guess is enough. Each answer you pick is written down with the note
   "proposed, picked by the owner" and the date. That note tells you and later runs that
   this answer is your best guess, not something you know for sure. An answer of "I don't
-  know" leaves the question open, and runs don't rely on it. Facts, such as the price or what the product does today, are never
-  proposed: you type them, confirm what the description you pointed to says, or leave
+  know" leaves the question open, and runs don't rely on it. Facts, such as the price or what the product never does, are never
+  proposed: you type them, confirm what the files you pointed to say, or leave
   them open. For an idea, setup skips the price and most proofs of trust, a visitor's
   next step is joining a waitlist, and your site's
   pages say what the product will do, never that it already does. Pictures of the

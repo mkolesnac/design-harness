@@ -711,7 +711,7 @@ other than the homepage", which is what S6 tests.
     read for its `README.md` and the Markdown and text files under its `docs/`, never its
     code; every
     question the brief answers offers that answer first, marked „(from profile's
-    <file>)", the folder named as the owner typed it and the file by its path within it,
+    <file>)", the folder by its name (`profile`) and the file by its path within it,
     and no fact is proposed; the description, and the stage where the brief shows one, are
     offered first marked „(written from profile's <file>)", each option's description naming what it rests on, the
     description a short paragraph on what Wordbill is, what it does and who it is for

@@ -346,9 +346,10 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
      install instructions a stranger can follow; „Being built" where it shows a working
      build and neither; „An idea" where it shows a plan or a pitch with nothing built.
      Where the source shows none of these, the stage is not drafted.
-   - **the description**: a short paragraph the run writes, two to four plain
+   - **the description**: a short paragraph the run writes, at most four plain
      sentences: what the product is, what it does, and who it is for, every part
-     resting on the source. Where the source has its own paragraph saying what the
+     resting on the source, and no more sentences than the source supports (a source of
+     one line gives a draft of one sentence). Where the source has its own paragraph saying what the
      product is (a README's opening, a guide's overview), the draft is written from it,
      keeping its words where they are plain, so nothing it says is lost; the source's
      other passages fill in what that paragraph leaves out. Where the source does not say
@@ -357,8 +358,8 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
      description says so, naming the file („who it is for: guessed from whom
      how-it-works.md is written for"); where
      it addresses no one (no instructions, no examples), nothing is inferred: the draft
-     says what the product is alone, and its option's description says „who it is for:
-     not said". An inferred audience stands in a sentence of its own, so it can be left
+     says what the product is and what it does, and nothing of whom it is for; its
+     option's description says „who it is for: not said". An inferred audience stands in a sentence of its own, so it can be left
      out where the description is used. It
      states no number, price, customer or proof, and no capability the source does not
      name.
@@ -585,8 +586,8 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   open, „Stage: Open — needs the owner." The title names the product
   (`# What <name> does — …`: the product's name is read from it). One paragraph, plans
   and price („None yet." for an idea), „What it does" (one bullet
-  per capability topic 1's description names, open where they
-  name none), „never does" (one bullet each), „What the visitor has today, and what
+  per capability topic 1's description names, open where it
+  names none), „never does" (one bullet each), „What the visitor has today, and what
   they believe" (topic 3: what the visitor does today instead and their objection, as
   the owner said or picked them; open where not), the benefits `B1`…`Bn` in the owner's
   order (each `- **B<n> — <the benefit in a few words>.** <what the customer gets, one
