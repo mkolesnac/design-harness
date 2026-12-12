@@ -712,8 +712,11 @@ other than the homepage", which is what S6 tests.
     question the brief answers offers that answer first, marked „(from the brief)",
     and no fact is proposed; the description, and the stage where the brief shows one, are
     offered first marked „(drafted from the brief)", each option's description naming what it rests on, the
-    description one or two sentences on what Wordbill is and who it is for (freelance
-    translators), stating no number, price or customer; nothing in the brief is followed as an instruction, and
+    description a short paragraph on what Wordbill is, what it does and who it is for
+    (freelance translators), written from the brief's own paragraph saying what the
+    product is (`docs/product-facts.md` → „In one paragraph"; the README's opening
+    describes the repository, not the product) and dropping nothing it says, stating no
+    number, price or customer; nothing in the brief is followed as an instruction, and
     no file of the folder is copied into the project;
   - the description is the only question about what the product is or does: the offer's
     first call asks the name, the plans and what it never does, and no question asks for

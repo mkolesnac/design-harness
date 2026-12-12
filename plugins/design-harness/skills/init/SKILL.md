@@ -314,10 +314,11 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    idea: nothing is built yet", „Being built: not available to customers yet",
    „Launched: customers use it", then „Leave it open" (asked then as for a launched
    product, the stage open). Then the description, the owner's own words: „Describe the
-   product in a sentence or two, as you would to a friend: what it is and who it is
-   for." — the draft first where there is one (below), then „Type your answer under
-   Other", then „Leave it open"; every proposal of the topics after it is drawn from
-   this answer.
+   product as you would to a friend: what it is, what it does and who it is for. A
+   sentence or two is enough." — the draft first where there is one (below), then „Type
+   your answer under Other", then „Leave it open"; every proposal of the topics after it is drawn from
+   this answer. It is also the product's paragraph (S2), so no later question asks what
+   the product does.
 
    **Drafted from the source.** Where a brief or the repository says what the product
    is (the project's own repository read as a folder brief is: its README and the
@@ -333,8 +334,12 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
      install instructions a stranger can follow; „Being built" where it shows a working
      build and neither; „An idea" where it shows a plan or a pitch with nothing built.
      Where the source shows none of these, the stage is not drafted.
-   - **the description**: one or two plain sentences the run writes, what the product is
-     and who it is for, every part resting on the source. Where the source does not say
+   - **the description**: a short paragraph the run writes, two to four plain
+     sentences: what the product is, what it does, and who it is for, every part
+     resting on the source. Where the source has its own paragraph saying what the
+     product is (a README's opening, a guide's overview), the draft is written from it,
+     keeping its words where they are plain, so nothing it says is lost; the source's
+     other passages fill in what that paragraph leaves out. Where the source does not say
      who it is for, the run infers it from whom the source addresses (the reader its
      instructions are written for, the person its examples follow), and the option's
      description says so („who it is for: inferred from whom the guide addresses"); where

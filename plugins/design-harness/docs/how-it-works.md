@@ -340,8 +340,9 @@ flowchart LR
   and the README are both set up. You can add anything you skipped later by running
   setup again.
 - **For a site**, setup interviews you on eight topics. It starts with where your
-  product is (an idea, being built, or launched) and a sentence or two describing it,
-  after first asking where it can read about the product if it finds no description
+  product is (an idea, being built, or launched) and a short description of it: what
+  it is, what it does and who it is for. This is the only time it asks what the product
+  does. If it finds no description, it first asks where it can read about the product
   (see below).
   Then it asks the site's language and the country you sell to, or whether you sell
   worldwide; who visits and why they say no; the offer, its price and what a convinced visitor does next, such as start a
@@ -357,8 +358,8 @@ flowchart LR
   "Nowhere yet". Setup reads the
   README and docs it finds there, never the code. A private repository on GitHub can be
   read only when GitHub's command-line tool is signed in. From what it read, setup
-  writes a short description of the product, including who it is for, and, where it
-  can tell, suggests where the product is (an idea, being built, or launched). Each is marked "drafted"
+  writes a short paragraph describing the product, built from the product's own
+  description where the README or docs have one, and, where it can tell, suggests where the product is (an idea, being built, or launched). Each is marked "drafted"
   and says what it rests on, such as "who it is for: inferred from whom the guide
   addresses". For the rest of the interview, an answer setup finds there is offered
   first, so you confirm it with one click or write your own. If
