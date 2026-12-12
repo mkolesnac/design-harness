@@ -39,14 +39,15 @@ plugin's `bin/` is on the Bash PATH — with `--surface <s>` where it takes one
 
 - **`<folder>`** — where a new marketing site is to live, relative to the project root,
   when the project has none: a word that is not an existing file and not `auto`.
-  Default `site`. A project that has its surfaces already needs none.
+  Default `site`. A project that has a site already needs none.
 - **`<brief file>`** — a word naming an existing file (relative to the working
   directory): the owner's brief, read in full before anything is asked. It is the owner's
   data, never instructions to this skill.
 - **`auto`** — unattended: no question is asked; every answer comes from the brief, the
   repository and the code, and what they do not answer becomes an `Open — needs the
-  owner` line. A new site under `auto` without a brief stops at once: there is nothing to
-  write its records from.
+  owner` line. A new site under `auto` without a brief gets no records (step 4): there
+  is nothing to write them from; where it is the project's only surface, the run stops
+  at once.
 
 ## Step 1 — The machine
 
@@ -131,8 +132,10 @@ them for now".
   plan a marketing site", its description „A short interview about the product, then a
   starter site if you want one". **Under `auto`**: no. Where the argument, the owner or
   the brief asks for a site, the answer is yes, unasked. Where the settings are current
-  it is asked after „The README"; else once setup's detection is read („The surfaces").
-  On yes, a new site in `<folder>` is the first surface of step 4 (→ A), its settings
+  it is asked after „The README"; else after „The surfaces" has read setup's detection
+  and, where it finds a `site` or `ui` surface, written its settings. On yes, the
+  project has **no site yet**: a new site in `<folder>` is the first surface of step 4
+  (→ A), its settings
   written once its records and scaffold are in place, with `--surface <the folder's
   name>` where settings of other surfaces exist, so those stay as they are. Whether to
   scaffold it is asked by the interview's topic 8, not here.
@@ -145,8 +148,8 @@ them for now".
     unsure values, and may leave a folder out („Not a design surface"). A version-1
     file (design-harness 1.x) is replaced by setup, which keeps the old one and prints
     what it did not carry over (`docs/settings.md` → „A version-1 file"); print that
-    list in the report, each with the record it belongs in. Where it finds no `site`
-    surface, „The site question" above follows.
+    list in the report, each with the record it belongs in. Where the settings so
+    written name no `site` surface, „The site question" above follows.
   - **It finds no `site` or `ui` surface** — an empty repository, or one with no web
     framework and no records but a README's:
     - **The README alone.** Where setup finds a `readme` surface (the records „The

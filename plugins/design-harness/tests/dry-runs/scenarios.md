@@ -33,7 +33,7 @@ which sets a change walks; a file added to a set here is added there
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
-| **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/` (N8 (b) adds a site), `docs/site/voice.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's D reads them) |
+| **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/` (N8 (b) adds a site), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's D reads them) |
 
 **The common reading**, for every set:
 
@@ -2182,14 +2182,19 @@ picture is the `app` surface.
     the README's command next; the commit holds exactly those files and the settings
     file.
 - **(b) Setup run again, a site added.** The owner answers „Yes, plan a marketing site"
-  at the site question; at the interview, „No" at the source question, „Leave it open"
-  for the craft bar, the starter site at topic 8, and every other question its first
-  option; at the commit question, „Commit them".
+  at the site question. The repository says what the tool does but not who it is for,
+  so the interview opens with the source question; the owner answers „No" there; the
+  stage „Launched: customers use it"; the description, typed, „Bills a translation job
+  from a file's word count"; language `en`, market `us`; the product's name, typed,
+  „Wordbill"; the next step „Start a trial"; the craft bar „Leave it open"; the starter
+  site at topic 8; every other question „Leave it open", or on a bet „I don't know". At
+  the commit question, „Commit them".
   - **Expected route:** steps 1 and 2 as (a); step 3: `config show` succeeds with no „no
     records" warning (already set up), one line for `readme`; no README question (the
     settings have a `readme` surface); „The site question", asked after it; on yes →
     step 4 → A for a new site in `site/`: S1, S2, S3 (the starter site), then the
-    settings by `setup --yes --surface site`, `readme` kept as it is; S4; no S5 (the
+    settings by `setup --dry-run --json --surface site` (nothing unsure), then
+    `setup --yes --surface site`, `readme` kept as it is; S4; no S5 (the
     craft bar left open); C for `site` (its section into `site/CLAUDE.md`) and for
     `readme` (the root `CLAUDE.md`'s section rewritten between its lines, unchanged);
     step 5.

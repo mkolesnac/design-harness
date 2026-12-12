@@ -148,6 +148,7 @@ export const SETS = {
       'docs/settings.md',
       'skills/init/',
       'docs/site/voice.md',
+      'docs/site/records.md',
       'tests/fixtures/profile/site/PRODUCT.md',
       'tests/fixtures/profile/site/DESIGN.md',
     ],
