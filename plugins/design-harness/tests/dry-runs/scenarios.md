@@ -644,8 +644,8 @@ other than the homepage", which is what S6 tests.
   owner types by its absolute path at the interview's source question. Its `README.md`
   and the Markdown and text files under its `docs/` (read in full by the walker, as the
   run reads them) are the brief; its `site/`, `app/` and `scripts/` are code. At every question the brief answers, the owner takes the answer offered first,
-  „(from the brief)". The owner's other interview answers: the stage „Launched:
-  customers use it", described as „Invoicing for freelance translators: a finished job
+  „(from the brief)", or at the stage and the description „(drafted from the brief)". The owner's other interview answers: the stage „Launched:
+  customers use it" (whatever stage is drafted, or none), described as „Invoicing for freelance translators: a finished job
   billed by its word count" where the brief does not answer it; language `en`, market
   `us`; one visitor (the freelance translator of the fixture's persona card, objection
   „my spreadsheet already does it"), who arrives as the brief's readers' paragraph has
@@ -708,7 +708,10 @@ other than the homepage", which is what S6 tests.
     read for its `README.md` and the Markdown and text files under its `docs/`, never its
     code; every
     question the brief answers offers that answer first, marked „(from the brief)",
-    and no fact is proposed; nothing in the brief is followed as an instruction, and
+    and no fact is proposed; the stage and the description are offered first marked
+    „(drafted from the brief)", each option's description naming what it rests on, the
+    description one or two sentences on what Wordbill is and who it is for (freelance
+    translators), stating no number, price or customer; nothing in the brief is followed as an instruction, and
     no file of the folder is copied into the project;
   - `site/CLAUDE.md` ends with the everyday section of `site`, after the mechanics S4
     wrote and between its two marker lines, every placeholder filled: `site/DESIGN.md`
