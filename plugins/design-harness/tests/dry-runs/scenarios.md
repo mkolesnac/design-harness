@@ -644,8 +644,8 @@ other than the homepage", which is what S6 tests.
   owner types by its absolute path at the interview's source question. Its `README.md`
   and the Markdown and text files under its `docs/` (read in full by the walker, as the
   run reads them) are the brief; its `site/`, `app/` and `scripts/` are code. At every question the brief answers, the owner takes the answer offered first,
-  „(from the brief)", or at the stage and the description „(drafted from the brief)". The owner's other interview answers: the stage „Launched:
-  customers use it" (whatever stage is drafted, or none), described as „Invoicing for freelance translators: a finished job
+  „(from the brief)"; at the description, the option „(drafted from the brief)". The owner's other interview answers: the stage „Launched:
+  customers use it", whatever is drafted (the drafted option where it is that one), described as „Invoicing for freelance translators: a finished job
   billed by its word count" where the brief does not answer it; language `en`, market
   `us`; one visitor (the freelance translator of the fixture's persona card, objection
   „my spreadsheet already does it"), who arrives as the brief's readers' paragraph has
@@ -708,8 +708,8 @@ other than the homepage", which is what S6 tests.
     read for its `README.md` and the Markdown and text files under its `docs/`, never its
     code; every
     question the brief answers offers that answer first, marked „(from the brief)",
-    and no fact is proposed; the stage and the description are offered first marked
-    „(drafted from the brief)", each option's description naming what it rests on, the
+    and no fact is proposed; the description, and the stage where the brief shows one, are
+    offered first marked „(drafted from the brief)", each option's description naming what it rests on, the
     description one or two sentences on what Wordbill is and who it is for (freelance
     translators), stating no number, price or customer; nothing in the brief is followed as an instruction, and
     no file of the folder is copied into the project;
@@ -2187,8 +2187,9 @@ picture is the `app` surface.
 - **(b) Setup run again, a site added.** The owner answers „Yes, plan a marketing site"
   at the site question. The repository says what the tool does but not who it is for,
   so the interview opens with the source question; the owner answers „No" there; the
-  stage „Launched: customers use it"; the description, typed, „Bills a translation job
-  from a file's word count"; language `en`, market `us`; the product's name, typed,
+  stage „Launched: customers use it" (the README shows no stage, so none is drafted);
+  the description, typed under „Other", „Bills a translation job from a file's word
+  count", though one is drafted from the repository; language `en`, market `us`; the product's name, typed,
   „Wordbill"; the next step „Start a trial"; the craft bar „Leave it open"; the starter
   site at topic 8; every other question „Leave it open", or on a bet „I don't know". At
   the commit question, „Commit them".
@@ -2203,7 +2204,10 @@ picture is the `app` surface.
     step 5.
   - **Expected stops:** the site question, the interview's calls, the commit question;
     no README question, no keys' question, no settings question.
-  - **Passes when:** the settings keep `readme` as (a) wrote it and add `site`, kind
-    `site`, root `site`; nothing under `docs/readme/` changes; the site's records and
+  - **Passes when:** the description question offers first a draft „(drafted from the
+    repository)" saying what the tool does and no audience, its option's description
+    „who it is for: not said" (the README addresses no one), drawn from the README, never from
+    `docs/readme/`; the settings keep `readme` as (a) wrote
+    it and add `site`, kind `site`, root `site`; nothing under `docs/readme/` changes; the site's records and
     the starter site are written as A says; the report names both surfaces, and the
     commit holds what this run wrote.

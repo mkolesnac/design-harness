@@ -216,9 +216,12 @@ not one of the four. The options:
   that answer is its first option, marked „(from the brief)", „(from the repository)" or
   „(from your answer)", so the owner confirms it with one click (where the answer is one
   of the question's set options, that option is the one marked, first; in a
-  multi-select, every option it names). Topic 1's stage and description are drafted
-  instead, marked „(drafted from the brief)" or „(drafted from the repository)" (topic
-  1).
+  multi-select, every option it names). Where a brief or the repository says what the
+  product is, topic 1's stage and description are drafted instead, marked „(drafted
+  from the brief)" or „(drafted from the repository)" (topic 1). The drafted
+  description is neither a fact quoted nor a proposal: the fact and bet rules below do
+  not apply to it, save that it states no number, price, customer or proof and no
+  capability the source does not name.
 - **A bet** — a question about the market the product is sold into: who arrives, what
   they do today instead, why they say no, how they arrive, the benefits, what the
   product is sold as — offers up to three proposals (two where its first option is an
@@ -263,9 +266,11 @@ answer offered first (above), so the owner confirms it with one click. **With `a
 nothing is asked and nothing is proposed: each question is answered from the brief
 alone, quoting or closely paraphrasing it, and a question the brief does not answer is
 open. Neither path fills a gap with a plausible guess, a typical value or an example: a
-proposal is a guess only once the owner picks it, and then it carries its mark. Topic
-1's drafted description infers who the product is for only from the source's own words,
-and its option says so.
+proposal is a guess only once the owner picks it, and then it carries its mark. The
+one exception is topic 1's drafted description: where the source does not say who the
+product is for, it infers that from whom the source addresses, and its option says so.
+With `auto`, topic 1 takes the stage and the description only where the brief says them;
+nothing is drafted or inferred, and an unstated stage or audience is open.
 
 1. **Where the product is.** First, where neither a brief nor the repository describes
    the product (what it is and who it is for), one call, one question, the interview's
@@ -307,27 +312,40 @@ and its option says so.
    „Launched: customers use it", then „Leave it open" (asked then as for a launched
    product, the stage open). Then the description, the owner's own words: „Describe the
    product in a sentence or two, as you would to a friend: what it is and who it is
-   for." — every proposal of the topics after it is drawn from this answer.
+   for." — the draft first where there is one (below), then „Type your answer under
+   Other", then „Leave it open"; every proposal of the topics after it is drawn from
+   this answer.
 
-   **Drafted from the source.** Where a brief or the repository describes the product,
-   the run drafts the first option of both questions from it, marked „(drafted from the
+   **Drafted from the source.** Where a brief or the repository says what the product
+   is (the project's own repository read as a folder brief is: its README and the
+   Markdown and text files of its docs folder, every surface's records aside), the run
+   drafts the first option of both questions from it, marked „(drafted from the
    brief)" or „(drafted from the repository)", each option's description naming in a few
    words what the draft rests on:
-   - **the stage**: the set answer the source shows. Its own words decide where it says
-     so; else released versions (version tags, a releases page, a package published)
-     with install instructions a stranger can follow show „Launched", a working build
-     with no release „Being built", and a plan or a pitch with nothing built „An idea".
+   - **the stage**: the set answer the source shows, as its README and docs say it
+     (a clone holds no tags). Its own words decide where it says so; else
+     „Launched" where it shows people using or buying the product today (customers
+     counted or quoted, a sign-up or a trial a stranger can start, a price they pay) or
+     released versions (version tags, a releases page, a package published) with
+     install instructions a stranger can follow; „Being built" where it shows a working
+     build and neither; „An idea" where it shows a plan or a pitch with nothing built.
      Where the source shows none of these, the stage is not drafted.
    - **the description**: one or two plain sentences the run writes, what the product is
      and who it is for, every part resting on the source. Where the source does not say
      who it is for, the run infers it from whom the source addresses (the reader its
      instructions are written for, the person its examples follow), and the option's
-     description says so („who it is for: inferred from whom the guide addresses"). It
+     description says so („who it is for: inferred from whom the guide addresses"); where
+     it addresses no one (no instructions, no examples), nothing is inferred: the draft
+     says what the product is alone, and its option's description says „who it is for:
+     not said". An inferred audience stands in a sentence of its own, so it can be left
+     out where the description is used. It
      states no number, price, customer or proof, and no capability the source does not
      name.
 
-   A drafted answer picked is the owner's word, written unmarked; a description typed at
-   the source question (above) is offered as typed, not drafted. The stage changes the
+   A drafted stage picked is written unmarked, and so is a drafted description, the
+   owner's word once picked; but where its audience was inferred, topic 3's who-arrives
+   option drawn from it is a proposal, marked „(proposed)", not „(from your answer)". A
+   description typed at the source question (above) is offered as typed, not drafted. The stage changes the
    rest of the interview:
    - **An idea:** the plans and price are not asked, and written absent („None yet.");
      trust asks only the company stated and a human path, the
@@ -360,7 +378,10 @@ and its option says so.
    volunteers them, else open.
 4. **The offer.** Two calls. The first, facts only: the product's name; what it does,
    in one paragraph (the brief's paragraph offered first, „(from the brief)", where it
-   has one, else the description, „(from your answer)"); its plans and
+   has one; else the description: as the owner typed it, marked „(from your
+   answer)", or the draft the owner picked, marked „(drafted from the brief)" or
+   „(drafted from the repository)", less its sentence on who it is for where that was
+   inferred (topic 1)); its plans and
    price (not asked for an idea); what it never does. The second, straight after: what a
    convinced visitor does next — the outcome a design is ranked by — with set answers by
    stage (an idea: „Join a waitlist", „Book a call with the founder"; being built: „Ask

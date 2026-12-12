@@ -1,7 +1,7 @@
 {
   "1": {
     "walked": "2026-12-12",
-    "stamp": "be25a9116666deab",
+    "stamp": "c95d782c902ca1a1",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "bf0b0bb9bf3a6bcb",
@@ -19,7 +19,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "48b3d40e4eefcc33",
-      "skills/init/SKILL.md": "1b05236b72ac5e23",
+      "skills/init/SKILL.md": "2e8e4b54dc2a581b",
       "skills/init/scaffold/astro.config.mjs": "8e1379bcf75dfd55",
       "skills/init/scaffold/gitignore": "c760594e89b7b78e",
       "skills/init/scaffold/package.json": "2b47034a4dfabc73",
@@ -41,7 +41,7 @@
       "skills/journey/SKILL.md": "578ead9600c42165",
       "skills/lessons/SKILL.md": "35ee3f39c5efd192",
       "skills/organize/SKILL.md": "fc3e8b261bed04c8",
-      "tests/dry-runs/scenarios.md": "bc8f505fb18f9169",
+      "tests/dry-runs/scenarios.md": "58aac4515a6bfad4",
       "tests/fixtures/profile/README.md": "d610bd963adbc072",
       "tests/fixtures/profile/app/PRODUCT.md": "80cdf624f063e05e",
       "tests/fixtures/profile/app/package.json": "99953d05cea30ec9",
@@ -317,7 +317,7 @@
   },
   "5": {
     "walked": "2026-12-12",
-    "stamp": "c3198db393c3e16a",
+    "stamp": "9b3d848c3914e4ca",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "bf0b0bb9bf3a6bcb",
@@ -332,7 +332,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "48b3d40e4eefcc33",
-      "skills/init/SKILL.md": "1b05236b72ac5e23",
+      "skills/init/SKILL.md": "2e8e4b54dc2a581b",
       "skills/init/templates/IDENTITY.template.md": "30f9f64ef8d7ea3a",
       "skills/init/templates/PRODUCT.template.md": "946a76001c9c00f2",
       "skills/init/templates/everyday.template.md": "11d76c64cf41334b",
@@ -386,7 +386,7 @@
   },
   "6": {
     "walked": "2026-12-12",
-    "stamp": "721558780d4b5af3",
+    "stamp": "e59a132eb7f57926",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "bf0b0bb9bf3a6bcb",
@@ -398,7 +398,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "48b3d40e4eefcc33",
-      "skills/init/SKILL.md": "1b05236b72ac5e23",
+      "skills/init/SKILL.md": "2e8e4b54dc2a581b",
       "skills/init/scaffold/astro.config.mjs": "8e1379bcf75dfd55",
       "skills/init/scaffold/gitignore": "c760594e89b7b78e",
       "skills/init/scaffold/package.json": "2b47034a4dfabc73",
@@ -420,7 +420,7 @@
       "skills/journey/SKILL.md": "578ead9600c42165",
       "skills/lessons/SKILL.md": "35ee3f39c5efd192",
       "skills/organize/SKILL.md": "fc3e8b261bed04c8",
-      "tests/dry-runs/scenarios.md": "439ae23cee0206ff",
+      "tests/dry-runs/scenarios.md": "8b74a82cf8ad3011",
       "tests/fixtures/profile/CLAUDE.md": "7c1fd4481f777fe6",
       "tests/fixtures/profile/README.md": "d610bd963adbc072",
       "tests/fixtures/profile/app/PRODUCT.md": "80cdf624f063e05e",
