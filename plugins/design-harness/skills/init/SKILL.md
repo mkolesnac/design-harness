@@ -213,12 +213,23 @@ the tool adds „Other", which takes a free answer, to each question by itself, 
 not one of the four. The options:
 
 - **Where the brief, the repository or an earlier answer already answers a question**,
-  that answer is its first option, marked „(from the brief)", „(from the repository)" or
-  „(from your answer)", so the owner confirms it with one click (where the answer is one
-  of the question's set options, that option is the one marked, first; in a
-  multi-select, every option it names). Where a brief or the repository says what the
-  product is, topic 1's stage and description are drafted instead, marked „(drafted
-  from the brief)" or „(drafted from the repository)" (topic 1). The drafted
+  that answer is its first option, marked with where it was found, so the owner
+  confirms it with one click (where the answer is one of the question's set options,
+  that option is the one marked, first; in a multi-select, every option it names). Where
+  a brief or the repository says what the product is, topic 1's stage and description
+  are drafted instead, marked „(written from <where>)" (topic 1). **The marks name
+  where in words the owner knows**, the file the answer was read in:
+  - a brief file by its name: „(from brief.md)";
+  - a file of a folder or repository the owner gave at topic 1's source question, by
+    that folder's or repository's name and the file's path within it: „(from wordbill's
+    README.md)", „(from wordbill's docs/pricing.md)";
+  - a file of the project's own repository: „(from this repository's README.md)";
+  - an earlier answer: „(from your answer)".
+
+  An answer resting on several files names each, up to three, then „and its docs". No
+  mark or option description uses a word of this skill's own for the source („the
+  brief", „the source", „the guide", „the repository" alone): the owner gave a file, a
+  folder or a link, and knows it by that. The drafted
   description is neither a fact quoted nor a proposal: the fact and bet rules below do
   not apply to it, save that it states no number, price, customer or proof and no
   capability the source does not name.
@@ -323,9 +334,10 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    **Drafted from the source.** Where a brief or the repository says what the product
    is (the project's own repository read as a folder brief is: its README and the
    Markdown and text files of its docs folder, every surface's records aside), the run
-   drafts the first option of both questions from it, marked „(drafted from the
-   brief)" or „(drafted from the repository)", each option's description naming in a few
-   words what the draft rests on:
+   drafts the first option of both questions from it, marked „(written from <where>)"
+   as the marks above name it („(written from wordbill's README.md and
+   docs/how-it-works.md)"), each option's description naming in a few words what the
+   draft rests on:
    - **the stage**: the set answer the source shows, as its README and docs say it
      (a clone holds no tags). Its own words decide where it says so; else
      „Launched" where it shows people using or buying the product today (customers
@@ -342,7 +354,8 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
      other passages fill in what that paragraph leaves out. Where the source does not say
      who it is for, the run infers it from whom the source addresses (the reader its
      instructions are written for, the person its examples follow), and the option's
-     description says so („who it is for: inferred from whom the guide addresses"); where
+     description says so, naming the file („who it is for: guessed from whom
+     how-it-works.md is written for"); where
      it addresses no one (no instructions, no examples), nothing is inferred: the draft
      says what the product is alone, and its option's description says „who it is for:
      not said". An inferred audience stands in a sentence of its own, so it can be left

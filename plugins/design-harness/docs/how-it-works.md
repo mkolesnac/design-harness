@@ -359,10 +359,13 @@ flowchart LR
   README and docs it finds there, never the code. A private repository on GitHub can be
   read only when GitHub's command-line tool is signed in. From what it read, setup
   writes a short paragraph describing the product, built from the product's own
-  description where the README or docs have one, and, where it can tell, suggests where the product is (an idea, being built, or launched). Each is marked "drafted"
-  and says what it rests on, such as "who it is for: inferred from whom the guide
-  addresses". For the rest of the interview, an answer setup finds there is offered
-  first, so you confirm it with one click or write your own. If
+  description where the README or docs have one. Where it can tell, it also suggests
+  where the product is (an idea, being built, or launched). Each suggestion names the
+  files it was written from, such as "written from wordbill's README.md", and says what
+  it rests on, such as "who it is for: guessed from whom how-it-works.md is written
+  for". For the rest of the interview, an answer setup finds there is offered first,
+  marked with the file it was found in, so you confirm it with one click or write your
+  own. If
   you type the description itself at that first question instead, setup offers it back
   at the description question, for you to confirm.
 - **You don't need every answer.** Where you may not know yet, such as who your

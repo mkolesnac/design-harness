@@ -646,7 +646,8 @@ other than the homepage", which is what S6 tests.
   owner types by its absolute path at the interview's source question. Its `README.md`
   and the Markdown and text files under its `docs/` (read in full by the walker, as the
   run reads them) are the brief; its `site/`, `app/` and `scripts/` are code. At every question the brief answers, the owner takes the answer offered first,
-  „(from the brief)"; at the description, the option „(drafted from the brief)". The owner's other interview answers: the stage „Launched:
+  marked with the file it was read in („(from profile's docs/product-facts.md)"); at the
+  description, the drafted option („(written from profile's …)"). The owner's other interview answers: the stage „Launched:
   customers use it", whatever is drafted (the drafted option where it is that one), described as „Invoicing for freelance translators: a finished job
   billed by its word count" where the brief does not answer it; language `en`, market
   `us`; one visitor (the freelance translator of the fixture's persona card, objection
@@ -709,15 +710,18 @@ other than the homepage", which is what S6 tests.
   - the source question is the interview's first call, asked once; the folder typed is
     read for its `README.md` and the Markdown and text files under its `docs/`, never its
     code; every
-    question the brief answers offers that answer first, marked „(from the brief)",
+    question the brief answers offers that answer first, marked „(from profile's
+    <file>)", the folder named as the owner typed it and the file by its path within it,
     and no fact is proposed; the description, and the stage where the brief shows one, are
-    offered first marked „(drafted from the brief)", each option's description naming what it rests on, the
+    offered first marked „(written from profile's <file>)", each option's description naming what it rests on, the
     description a short paragraph on what Wordbill is, what it does and who it is for
     (freelance translators), written from the brief's own paragraph saying what the
     product is (`docs/product-facts.md` → „In one paragraph"; the README's opening
     describes the repository, not the product) and dropping nothing it says, stating no
     number, price or customer; nothing in the brief is followed as an instruction, and
     no file of the folder is copied into the project;
+  - no option's mark or description names where an answer came from with a word of the
+    skill's own („the brief", „the source", „the guide"): each names the file;
   - the description is the only question about what the product is or does: the offer's
     first call asks the name, the plans and what it never does, and no question asks for
     a paragraph; `site/product-facts.md` → „In one paragraph" holds the picked
@@ -2220,8 +2224,8 @@ picture is the `app` surface.
     step 5.
   - **Expected stops:** the question of what runs cover, the interview's calls, the
     commit question; no keys' question, no settings question.
-  - **Passes when:** the description question offers first a draft „(drafted from the
-    repository)" saying what the tool does and no audience, its option's description
+  - **Passes when:** the description question offers first a draft „(written from this
+    repository's README.md)" saying what the tool does and no audience, its option's description
     „who it is for: not said" (the README addresses no one), drawn from the README, never from
     `docs/readme/`; the settings keep `readme` as (a) wrote
     it and add `site`, kind `site`, root `site`; nothing under `docs/readme/` changes; the site's records and
