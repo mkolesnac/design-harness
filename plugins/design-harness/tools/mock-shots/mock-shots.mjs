@@ -14,6 +14,7 @@
  *        --pages /,/pricing/ --element "figure.picture" [--element-wait 3000]
  *   design-harness mock-shots <dir> --base http://localhost:4321 \
  *        --pages / --css ".hero h1{visibility:hidden!important}"
+ *   design-harness mock-shots <dir> --base https://example.com --pages / --slices --dismiss-consent --signed-out
  *
  * Defaults from the settings (`--surface`, else the first `site` surface): the
  * viewports are `surfaces.<s>.viewports.default`, and the dev chrome hidden on
@@ -50,6 +51,16 @@
  *      loaded page — how a session that cannot watch motion judges it; with
  *      --css RULES (repeatable) or --css-file PATH every page gets that
  *      stylesheet before anything is captured (never the comparison sheet);
+ *      with --dismiss-consent, a cookie or consent dialog (one floating over
+ *      the page, one in a consent tool's iframe or shadow root, or one whose id
+ *      or class names it) is closed once the page has loaded, before any
+ *      stylesheet goes in: its refusal pressed where it has one, else its
+ *      acceptance, else its close button, and whatever still shows hidden, with
+ *      its dimmed backdrop; one that comes up only during the scroll-through is
+ *      hidden. Each page and width where it pressed or hid one is printed to
+ *      stderr as `consent dialog on <url> at <width>: pressed "<label>", hid N
+ *      elements`. For another site's pages (a craft-bar capture), never for the
+ *      project's own: its dialog is part of what a run judges;
  *   4. with --compare NAME:…, writes <dir>/_compare-NAME.html — a 3-column grid of
  *      the named images (a path, or `page@WIDTH-first|full` for a capture of this
  *      run) — and screenshots it to <out>/NAME.png at 1800 px wide;
@@ -74,17 +85,19 @@ import {
   buildCompareHtml,
   buildRunCode,
   compareLabel,
+  consentReportLines,
   DEFAULT_VIEWPORTS,
   elementPrefix,
   isNumberedCapture,
   joinInjectedCss,
   pageStem,
+  parseConsentReport,
   parseArgs,
   planCaptures,
   resolveCompareImages,
 } from './mockShotsLib.mjs';
 
-const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS]] [--css RULES]… [--css-file PATH]… [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME] [--signed-out]`;
+const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS]] [--css RULES]… [--css-file PATH]… [--dismiss-consent] [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME] [--signed-out]`;
 
 /** Rewrites an image path so the static server can serve it: absolute → /abs/…, relative → as is. */
 function sheetSrc(path) {
@@ -161,6 +174,7 @@ async function main() {
       keepFixed: opts.keepFixed,
       css,
       hideCss,
+      dismissConsent: opts.dismissConsent,
       captures,
       shotsDir,
       compare,
@@ -185,6 +199,7 @@ async function main() {
       console.error(run.stdout, run.stderr);
       failed = true;
     }
+    if (opts.dismissConsent) for (const line of consentReportLines(parseConsentReport(run.stdout))) console.error(line);
     for (const c of captures) written.push(join(shotsDir, c.file));
     if (opts.slices) {
       // The slice count depends on each page's height, so the files are listed

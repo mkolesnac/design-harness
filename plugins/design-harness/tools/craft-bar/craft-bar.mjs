@@ -18,7 +18,7 @@
  * `snapshot` copies, per site, the newest capture under `--max-age` days into
  * `<dir>/<site>/`, and prints what each site's snapshot holds and which needed parts it
  * still lacks — a site with no capture that young gets an empty folder, with the last
- * capture's `notes.md` (the consent dialog's `--css`) copied in. The run captures what is
+ * capture's `notes.md` (how its consent dialog was closed) copied in. The run captures what is
  * listed into those folders and reads every craft-bar part from the snapshot only, so
  * what it read at the diagnosis is what it reads later whatever another run saves
  * meanwhile. Calling it again with more parts adds them; it never overwrites a file

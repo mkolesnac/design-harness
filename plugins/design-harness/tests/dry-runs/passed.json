@@ -1,13 +1,13 @@
 {
   "1": {
     "walked": "2026-12-12",
-    "stamp": "c7298b859e24fd49",
+    "stamp": "10cfb357a221d2e6",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "bf0b0bb9bf3a6bcb",
       "docs/settings.md": "3e4b27b115800d14",
       "docs/site/app-pictures.md": "c55aa4aaf0e12b47",
-      "docs/site/core.md": "0183f9eeafa09f42",
+      "docs/site/core.md": "44d611819744d9c4",
       "docs/site/look.md": "1e12b14b4701d27f",
       "docs/site/page.md": "791a803afd4d9717",
       "docs/site/pictures.md": "35b2a5f7561aa509",
@@ -19,7 +19,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "48b3d40e4eefcc33",
-      "skills/init/SKILL.md": "c8ff1585213ceb6f",
+      "skills/init/SKILL.md": "5c9566f91ebca6ba",
       "skills/init/scaffold/astro.config.mjs": "8e1379bcf75dfd55",
       "skills/init/scaffold/gitignore": "c760594e89b7b78e",
       "skills/init/scaffold/package.json": "2b47034a4dfabc73",
@@ -89,12 +89,12 @@
   },
   "2": {
     "walked": "2026-12-12",
-    "stamp": "f820308ede76d7ec",
+    "stamp": "4d76981bc2f271ac",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "bf0b0bb9bf3a6bcb",
       "docs/site/app-pictures.md": "c55aa4aaf0e12b47",
-      "docs/site/core.md": "0183f9eeafa09f42",
+      "docs/site/core.md": "44d611819744d9c4",
       "docs/site/facts.md": "241bdd0a4b9ba874",
       "docs/site/look.md": "1e12b14b4701d27f",
       "docs/site/page.md": "791a803afd4d9717",
@@ -156,12 +156,12 @@
   },
   "3": {
     "walked": "2026-12-12",
-    "stamp": "219017258c4ef1e4",
+    "stamp": "d40bdec9e8464da4",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "bf0b0bb9bf3a6bcb",
       "docs/site/app-pictures.md": "c55aa4aaf0e12b47",
-      "docs/site/core.md": "0183f9eeafa09f42",
+      "docs/site/core.md": "44d611819744d9c4",
       "docs/site/maintain.md": "e3eb596745bf7e66",
       "docs/site/pictures.md": "35b2a5f7561aa509",
       "docs/site/records.md": "e7042f090d11b006",
@@ -235,12 +235,12 @@
   },
   "4": {
     "walked": "2026-12-12",
-    "stamp": "00df5672870510b1",
+    "stamp": "ad57e959dc59af44",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "bf0b0bb9bf3a6bcb",
       "docs/site/app-pictures.md": "c55aa4aaf0e12b47",
-      "docs/site/core.md": "0183f9eeafa09f42",
+      "docs/site/core.md": "44d611819744d9c4",
       "docs/site/look.md": "1e12b14b4701d27f",
       "docs/site/maintain.md": "e3eb596745bf7e66",
       "docs/site/page.md": "791a803afd4d9717",
@@ -317,7 +317,7 @@
   },
   "5": {
     "walked": "2026-12-12",
-    "stamp": "1704a45fa122e169",
+    "stamp": "0353917a10dcee9b",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "bf0b0bb9bf3a6bcb",
@@ -332,7 +332,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "48b3d40e4eefcc33",
-      "skills/init/SKILL.md": "c8ff1585213ceb6f",
+      "skills/init/SKILL.md": "5c9566f91ebca6ba",
       "skills/init/templates/IDENTITY.template.md": "30f9f64ef8d7ea3a",
       "skills/init/templates/PRODUCT.template.md": "946a76001c9c00f2",
       "skills/init/templates/everyday.template.md": "11d76c64cf41334b",
@@ -386,7 +386,7 @@
   },
   "6": {
     "walked": "2026-12-12",
-    "stamp": "ec34ebfabc5fea3f",
+    "stamp": "3eced496bb8b7ffb",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "bf0b0bb9bf3a6bcb",
@@ -398,7 +398,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "48b3d40e4eefcc33",
-      "skills/init/SKILL.md": "c8ff1585213ceb6f",
+      "skills/init/SKILL.md": "5c9566f91ebca6ba",
       "skills/init/scaffold/astro.config.mjs": "8e1379bcf75dfd55",
       "skills/init/scaffold/gitignore": "c760594e89b7b78e",
       "skills/init/scaffold/package.json": "2b47034a4dfabc73",

@@ -406,12 +406,16 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
      (`https://example.com/`, with a page's own path where the owner names one page). On
      „Find some for me", start the candidates' agent („The craft-bar candidates",
      below) in the background, and go on with topic 7.
-   - **The sheets**, the interview's last call, once the agent has returned: its option
-     sheets, one or two, linked to the owner (markdown links to their absolute paths),
-     then one call, one multi-select question per sheet, „Which of the sites on sheet <n>
-     look well made to you? Tick any." (the sheet's number as the agent's report numbers
-     it, so no two questions of the call read alike) — its sites' addresses as options,
-     then „None of these".
+   - **The sheets**, the interview's last call, once the agent has returned. The owner
+     sees nothing of an agent's report, so the message right before the call shows the
+     sheets: one line saying to open them and tick the sites whose finish they like,
+     then the agent's link lines pasted as given, one per sheet, each a markdown link
+     whose target is the sheet's full absolute path in one piece. A sheet named without
+     its link, or a path only in the agent's report, is not shown; the call waits until
+     the message holds every link. Then one call, one multi-select question per sheet,
+     „Which of the sites on sheet <n> look well made to you? Tick any." (the sheet's
+     number as the agent's report numbers it, so no two questions of the call read
+     alike) — its sites' addresses as options, then „None of these".
      The ticked sites, and any address typed under „Other", are the craft bar. A site not
      ticked is filed nowhere. Where the agent made no sheet (no site passed), there is
      no sheet call, and the report says the craft bar is empty.
@@ -479,8 +483,10 @@ these steps:
    `design-harness option-sheet --out <folder>/sheet-<n>.png --title "Which of these
    look well made to you?" --option "<site>" "<its s01 slice>::First screen" "<its s02
    slice>::Scrolled" …`, one `--option` per site, the slices by absolute path.
-5. Report: each sheet's absolute path with its sites in order, or that no site passed;
-   the sites dropped, each with a line on why. Nothing else goes into the folder.
+5. Report: first, each sheet as one markdown link line, ready to paste,
+   `[Sheet <n>: <site>, <site>, <site>](<the sheet's absolute path, in one piece>)`, or
+   that no site passed; then the sites dropped, each with a line on why. Nothing else
+   goes into the folder.
 
 The sites the owner ticks are moved, folder and all, from `<folder>` into
 `<scratchpad>/craft-bar` before S5 starts, where the surface's judging viewport
@@ -681,10 +687,15 @@ use only if `design-harness` is not found; and these steps:
    snapshot folder — no log, probe picture or session folder: `save` copies every file
    in it into the project's store.
 3. For each site whose `home` is to take: `design-harness mock-shots <snapshot
-   folder>/<site> --surface <s> --base https://<site> --pages / --viewports <judging> --slices --out
-   <snapshot folder>/<site>/home`. Open one slice (Read) to see that no cookie or consent
-   dialog covers the page; where one does, take the site again once with `--css
-   "<the dialog's root selector>{display:none!important}"` and write that `--css` and
+   folder>/<site> --surface <s> --base https://<site> --pages / --viewports <judging> --slices
+   --dismiss-consent --out <snapshot folder>/<site>/home`: it closes a cookie or consent
+   dialog before the capture (its refusal pressed, else its acceptance, else its close
+   button, and what is left hidden) and prints a `consent dialog on …` line for each it closed; write those lines
+   into `<site>/notes.md`. Open one slice (Read) to see that no dialog still covers the
+   page; where one does, take the site again once with `--css "<the dialog's root
+   selector>{display:none!important}"` beside `--dismiss-consent`, its selector read in a
+   named `playwright-cli` session run from the site's working folder below (`… eval`
+   listing the fixed elements whose text speaks of cookies), never guessed from a consent tool's usual id, and write that `--css` and
    any slice that stayed covered into `<site>/notes.md`. A site whose capture does not
    settle (`mock-shots` times out loading it: a page whose network never goes quiet) is
    taken once in a named `playwright-cli` session instead, run from a working folder of
@@ -693,8 +704,10 @@ use only if `design-harness` is not found; and these steps:
    `playwright-cli -s=craft-<n> open https://<site>`, `… resize <width> <height>` (the
    judging viewport), `… mousemove` to the page's centre (the wheel scrolls what is
    under the pointer), then, until the page's end, `… screenshot --filename=<absolute home folder>/index-<width>-sNN.png` and
-   `… mousewheel 0 <height>`, a dialog hidden first as above (`… eval`), and `… close`;
-   the notes say it was taken so. Then write `<site>/home/done.md` (one line: the date
+   `… mousewheel 0 <height>`, a dialog closed first in the order above (its refusal,
+   else its acceptance, else its close button pressed with `… click`, else hidden with
+   `… eval`, the selector read from the page), and `… close`; the notes say it was taken
+   so, and how the dialog was closed. Then write `<site>/home/done.md` (one line: the date
    and the viewport).
 4. For each site whose `crops` are to take: open every slice, and cut every picture of a
    product it shows — a screen, a UI card, a designed graphic — whole, with

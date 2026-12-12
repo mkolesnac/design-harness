@@ -1168,11 +1168,13 @@ from the layout component the page imports). A whole-site run's inventory:
   page): the reference sites of `PRODUCT.md` → „The craft bar" (the one list of them,
   each with the owner's reason where one is given; `config show` prints them as `surfaces.<s>.craftBar`), read from the run's craft-bar snapshot (below, „The
   craft-bar store") or captured top to bottom with `design-harness mock-shots --surface
-  <s> --base <site> --pages / --viewports <the judging viewport> --slices` into its snapshot
+  <s> --base <site> --pages / --viewports <the judging viewport> --slices --dismiss-consent` into its snapshot
   folder's `home/` (a site whose capture does not settle is captured in a named
-  `playwright-cli` session instead; a cookie or consent dialog is hidden for the capture
-  with `--css` on its root element, written into the snapshot folder's notes.md with any
-  slice that stayed covered, and the capture agent opens one slice of each site to see
+  `playwright-cli` session instead; a cookie or consent dialog is closed for the capture
+  by `--dismiss-consent`, which presses its refusal, else its acceptance, else its close
+  button, hides what is left, and prints what it did, and one it leaves is hidden with `--css` on its root element,
+  the selector read from the page, never guessed; what closed it goes into the snapshot
+  folder's notes.md with any slice that stayed covered, and the capture agent opens one slice of each site to see
   that none covers the page, taking a covered site again once, then writes home/done.md;
   a site still covered is read from its uncovered slices and its cut-out pictures, and
   step 4 names it), read for their kinds of modules, scale and contrast, and for the
@@ -1188,7 +1190,7 @@ from the layout component the page imports). A whole-site run's inventory:
   only for its pictures: how many sections carry a picture of the product and how many
   stand on type, a number, a quote or space alone. **Their product pictures and designed
   graphics are cut out too** (a graphic that moves is also captured as a filmstrip,
-  `design-harness mock-shots <dir> --surface <s> --base <site> --pages / --element
+  `design-harness mock-shots <dir> --surface <s> --base <site> --pages / --dismiss-consent --element
   <selector> --frames 8`): every picture of a product the slices show, cropped whole with
   `design-harness crop` into the site's snapshot folder's crops (a filmstrip into
   crops/frames), with a crops/done.md once every one the slices show is cut — none, for
@@ -1224,7 +1226,7 @@ from the layout component the page imports). A whole-site run's inventory:
   `docs/site/page.md` → 2b, item 7 takes it. That copies each site's capture under
   `defaults.craftBar.maxAgeDays` days old into a folder per site inside it and prints what each still lacks, exiting 3
   while anything is (a list to take, not a failure); the agent takes only that, into
-  those folders as above (the consent `--css` the printed notes give reused), then runs
+  those folders as above (`--dismiss-consent`, and any consent `--css` the printed notes give, reused), then runs
   `design-harness craft-bar save` on the same folder, which writes what it took back to
   the store. A later step that needs a part the snapshot lacks (a picture agent's crops,
   step 6's `type` on a run that took none) calls `snapshot` again with that part and

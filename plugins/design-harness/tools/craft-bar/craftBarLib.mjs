@@ -21,7 +21,8 @@
  *     type.md          its type and density table, at the judging width and the owner's
  *     pages/<kind>/    its nearest page of a kind (product, pricing, about): the slices
  *                      and sections.md, or none.md where the site has no such page
- *     notes.md         how it was captured: the consent dialog's --css, a covered slice
+ *     notes.md         how it was captured: what --dismiss-consent pressed or hid, any
+ *                      --css a dialog still needed, a covered slice
  */
 
 /**

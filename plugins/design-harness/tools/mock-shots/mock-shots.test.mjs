@@ -2,6 +2,11 @@ import { describe, expect, test } from 'vitest';
 
 import {
   COMPARE_SHEET_WIDTH,
+  CONSENT_PASS_FN,
+  CONSENT_REPORT_MARK,
+  consentButtonRank,
+  consentReportLines,
+  parseConsentReport,
   DEFAULT_ELEMENT_WAIT_MS,
   DEFAULT_FRAME_INTERVAL_MS,
   DEFAULT_VIEWPORTS,
@@ -454,5 +459,84 @@ describe('--css: a stylesheet added to every page before it is captured', () => 
     // The rule sits in the per-page loop only, before the sheet's own load.
     expect(sheet.split(JSON.stringify(HIDE)).length - 1).toBe(1);
     expect(sheet.indexOf(JSON.stringify(HIDE))).toBeLessThan(sheet.indexOf('_compare-x.html'));
+  });
+});
+
+describe("--dismiss-consent: another site's cookie or consent dialog closed before the capture", () => {
+  const run = (extra = {}) =>
+    buildRunCode({
+      baseUrl: 'http://127.0.0.1:1',
+      base: 'https://example.com',
+      css: '.x{color:red}',
+      hideCss: HIDE_DEV_TOOLBAR_CSS,
+      captures: planCaptures(['/'], ['1366x768']),
+      shotsDir: '/s',
+      compare: null,
+      ...extra,
+    });
+
+  test('parseArgs takes the flag; it is off by default', () => {
+    expect(parseArgs(['dir', '--base', 'https://example.com', '--pages', '/', '--dismiss-consent']).dismissConsent).toBe(true);
+    expect(parseArgs(['dir', '--pages', 'a.html']).dismissConsent).toBe(false);
+  });
+
+  test('a refusal outranks an acceptance, which outranks a bare close', () => {
+    for (const t of ['Reject All', 'Decline', 'Deny', 'Only necessary cookies', 'Use necessary cookies only', 'Continue without accepting', 'Reject optional cookies']) {
+      expect(consentButtonRank(t), t).toBe(3);
+    }
+    for (const t of ['Accept All Cookies', 'Allow all', 'I agree', 'Yes, I agree', 'Got it', 'OK']) expect(consentButtonRank(t), t).toBe(2);
+    for (const t of ['Close', '×', 'Dismiss cookie notice']) expect(consentButtonRank(t), t).toBe(1);
+  });
+
+  test('settings, policy links, paywalls and sentences are never pressed', () => {
+    for (const t of ['Cookie Settings', 'Manage preferences', 'Customize', 'Cookie Policy', 'Reject all and subscribe', 'Accept and sign in', 'Sign up', '', 'We use cookies to make this site work and to measure how it is used by everyone']) {
+      expect(consentButtonRank(t), t).toBe(0);
+    }
+  });
+
+  test('the page pass carries its ranking with it, so it runs in the page alone', () => {
+    expect(CONSENT_PASS_FN).toContain('function consentButtonRank(');
+    expect(CONSENT_PASS_FN).toContain('function consentPass(');
+    expect(() => new Function(`return (${CONSENT_PASS_FN});`)).not.toThrow();
+  });
+
+  test('the dialog is pressed after the load and before any stylesheet, and hidden again after the scroll-through', () => {
+    const code = run({ dismissConsent: true });
+    const press = code.indexOf('await dismissConsent(s, true);');
+    expect(press).toBeGreaterThan(code.indexOf('page.goto(s.url'));
+    expect(press).toBeLessThan(code.indexOf(JSON.stringify(HIDE_DEV_TOOLBAR_CSS)));
+    expect(press).toBeLessThan(code.indexOf(JSON.stringify(INSTANT_SCROLL_CSS)));
+    const hides = code.split('await dismissConsent(s, false);').length - 1;
+    expect(hides).toBe(2);
+    expect(code.lastIndexOf('await dismissConsent(s, false);')).toBeLessThan(code.indexOf('page.screenshot'));
+    expect(code.lastIndexOf('await dismissConsent(s, false);')).toBeGreaterThan(code.indexOf('window.scrollTo(0, yy)'));
+    expect(code).toContain(`return ${JSON.stringify(CONSENT_REPORT_MARK)} + JSON.stringify(consentReport);`);
+  });
+
+  test('a filmstrip reloads the page, so the dialog is pressed again there', () => {
+    const code = run({ dismissConsent: true, element: 'figure.win', frames: 3 });
+    expect(code.split('await dismissConsent(s, true);').length - 1).toBe(2);
+  });
+
+  test('without the flag the page script holds none of it', () => {
+    const code = run();
+    expect(code).not.toContain('dismissConsent');
+    expect(code).not.toContain(CONSENT_REPORT_MARK);
+  });
+
+  test('the report is read from run-code output, JSON-encoded or raw, and printed one line per page and width', () => {
+    const report = [
+      { url: 'https://example.com/', width: 1366, pressed: 'Reject All', hidden: 0 },
+      { url: 'https://example.com/', width: 390, pressed: null, hidden: 2 },
+    ];
+    const raw = `${CONSENT_REPORT_MARK}${JSON.stringify(report)}`;
+    expect(parseConsentReport(`### Result\n${JSON.stringify(raw)}\n### Ran Playwright code\n…`)).toEqual(report);
+    expect(parseConsentReport(raw)).toEqual(report);
+    expect(parseConsentReport('### Result\nundefined')).toBeNull();
+    expect(consentReportLines(report)).toEqual([
+      'consent dialog on https://example.com/ at 1366: pressed "Reject All"',
+      'consent dialog on https://example.com/ at 390: hid 2 elements',
+    ]);
+    expect(consentReportLines(null)).toEqual([]);
   });
 });

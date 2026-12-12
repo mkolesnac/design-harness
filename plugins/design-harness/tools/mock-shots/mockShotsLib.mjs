@@ -66,6 +66,7 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     keepFixed: false,
     css: [],
     cssFiles: [],
+    dismissConsent: false,
   };
   const rest = [];
   for (let i = 0; i < argv.length; i += 1) {
@@ -118,6 +119,8 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
       }
       opts.elements.push(group);
       if (!opts.element) opts.element = group.selector;
+    } else if (arg === '--dismiss-consent') {
+      opts.dismissConsent = true;
     } else if (arg === '--keep-fixed') {
       opts.keepFixed = true;
     } else if (arg === '--element-wait') {
@@ -399,6 +402,225 @@ export function injectedCssLines(css, indent) {
 }
 
 /**
+ * How plainly a button's words close a cookie or consent dialog: 3 for a
+ * refusal (reject, decline, necessary only), 2 for an acceptance, 1 for a bare
+ * close, 0 for anything else (settings, a policy link, a choice that pays or
+ * subscribes, a sentence). The
+ * refusal is pressed first: it closes the dialog without consenting to the
+ * tracking a capture does not need. Run inside the page by `consentPass`.
+ */
+export function consentButtonRank(text) {
+  const t = String(text ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+  if (!t || t.length > 48) return 0;
+  if (/settings|preferences|manage|customi[sz]e|options|learn more|more info|policy|details|choices/.test(t)) return 0;
+  // A choice that costs or signs up ("Reject all and subscribe") leads to a paywall, not past the dialog.
+  if (/subscri|\bpay|purchase|\bbuy\b|sign (in|up)|log ?in|register|account/.test(t)) return 0;
+  if (/^(reject|decline|deny|refuse|disagree|disallow|do not accept|don't accept|no,? thanks)\b/.test(t)) return 3;
+  if (/\b(only|just) (the )?(strictly )?(necessary|essential|required)\b|\b(necessary|essential|required) (cookies )?only\b|^continue without\b/.test(t)) return 3;
+  if (/^(accept|allow|agree|i agree|i accept|i understand|understood|ok|okay|got it|consent|yes)\b/.test(t)) return 2;
+  if (/^(close|dismiss|×|✕|✖|x)$/.test(t) || /^(close|dismiss) (the )?(cookie|consent|banner|notice|dialog)/.test(t)) return 1;
+  return 0;
+}
+
+/**
+ * One pass over a page's frame for a cookie or consent dialog, run in the page
+ * (with `consentButtonRank` beside it, `CONSENT_PASS_FN`). A dialog is an element
+ * that floats over the page (`position: fixed`, an open `<dialog>`, `aria-modal`),
+ * or one whose id, class or label names a cookie or consent and that holds a
+ * button that closes it, and whose words speak of cookies, consent or privacy
+ * choices; open shadow roots are searched too, so a consent tool drawn in one is
+ * found. With `click`, the best button of each dialog is pressed (a refusal
+ * before an acceptance before a close). Without, every dialog still showing is
+ * hidden, with a frame (an `<iframe>` a consent tool draws in, floating over
+ * the page) and a dimmed backdrop left over the page once one is hidden. A
+ * frame's own document, a consent tool's iframe, is one dialog where it speaks
+ * of cookies and holds little else. Returns what it pressed and how many
+ * elements it hid.
+ */
+export function consentPass({ click, main }) {
+  const WORDS = /\b(cookies?|consent|gdpr|ccpa|tracking technolog\w*|your privacy|privacy (choices|preferences|settings))\b/i;
+  const NAMED = /cookie|consent|gdpr|\bcmp\b|onetrust|cookiebot|didomi|usercentrics|truste|osano|quantcast|iubenda|termly|cookieyes|sp_message/i;
+  const els = [];
+  const walk = (root) => {
+    for (const el of root.querySelectorAll('*')) {
+      els.push(el);
+      if (el.shadowRoot) walk(el.shadowRoot);
+    }
+  };
+  walk(document);
+  const shown = (el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && Number(cs.opacity) > 0.05;
+  };
+  const words = (el) => String(el.innerText || '').replace(/\s+/g, ' ').trim();
+  const floats = (el) => getComputedStyle(el).position === 'fixed' || (el.tagName === 'DIALOG' && el.open) || el.getAttribute('aria-modal') === 'true';
+  const named = (el) => NAMED.test([el.id, typeof el.className === 'string' ? el.className : '', el.getAttribute('aria-label') || ''].join(' '));
+  const buttonsIn = (root) => {
+    const out = [];
+    const take = (r) => {
+      for (const b of r.querySelectorAll('button, [role="button"], a, input[type="button"], input[type="submit"]')) {
+        if (b.tagName === 'A') {
+          const href = b.getAttribute('href');
+          if (href && !href.startsWith('#') && !href.startsWith('javascript:')) continue;
+        }
+        if (!shown(b)) continue;
+        const label = words(b) || b.value || b.getAttribute('aria-label') || b.title || '';
+        const rank = consentButtonRank(label);
+        if (rank > 0) out.push({ b, label: label.trim(), rank });
+      }
+      for (const el of r.querySelectorAll('*')) if (el.shadowRoot) take(el.shadowRoot);
+    };
+    take(root);
+    if (root.shadowRoot) take(root.shadowRoot);
+    return out;
+  };
+  const dialogs = [];
+  for (const el of els) {
+    if (el === document.body || el === document.documentElement) continue;
+    const isFloat = floats(el);
+    if (!isFloat && !named(el)) continue;
+    if (!shown(el)) continue;
+    const text = words(el);
+    if (!WORDS.test(text) || text.length > (isFloat ? 3000 : 1500)) continue;
+    if (!isFloat && !buttonsIn(el).some((x) => x.rank >= 2)) continue;
+    dialogs.push(el);
+  }
+  const outer = dialogs.filter((d) => !dialogs.some((o) => o !== d && o.contains(d)));
+  if (!main && outer.length === 0 && document.body) {
+    const text = words(document.body);
+    if (WORDS.test(text) && text.length <= 3000) outer.push(document.body);
+  }
+  let pressed = null;
+  let hidden = 0;
+  if (click) {
+    for (const d of outer) {
+      if (d !== document.body && !shown(d)) continue;
+      const best = buttonsIn(d).sort((a, b) => b.rank - a.rank)[0];
+      if (!best) continue;
+      best.b.click();
+      if (!pressed) pressed = best.label;
+    }
+    return { pressed, hidden };
+  }
+  if (!main) return { pressed, hidden };
+  const hide = (el) => {
+    el.style.setProperty('display', 'none', 'important');
+    hidden += 1;
+  };
+  for (const d of outer) if (shown(d)) hide(d);
+  for (const f of els) {
+    if (f.tagName !== 'IFRAME' || !shown(f)) continue;
+    if (!NAMED.test([f.id, f.name, f.title, f.getAttribute('src') || '', typeof f.className === 'string' ? f.className : ''].join(' '))) continue;
+    let top = null;
+    for (let n = f; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).position === 'fixed') top = n;
+    if (top) hide(top);
+  }
+  if (hidden > 0) {
+    for (const el of els) {
+      if (!el.isConnected || getComputedStyle(el).position !== 'fixed' || !shown(el) || words(el)) continue;
+      if (el.querySelector('img, picture, video, canvas, svg, iframe')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < innerWidth * 0.9 || r.height < innerHeight * 0.9) continue;
+      const alpha = /rgba?\(([^)]+)\)/.exec(getComputedStyle(el).backgroundColor);
+      const a = alpha ? Number(alpha[1].split(',')[3] ?? 1) : 0;
+      if (a > 0.05 && a < 0.95) hide(el);
+    }
+  }
+  return { pressed, hidden };
+}
+
+/** `consentPass` with the ranking it calls, as one function the run code holds. */
+export const CONSENT_PASS_FN = `(args) => {\n${consentButtonRank.toString()}\nreturn (${consentPass.toString()})(args);\n}`;
+
+/** Leads the run code's returned report of `--dismiss-consent`. */
+export const CONSENT_REPORT_MARK = 'mock-shots-consent:';
+
+/**
+ * The run code's `dismissConsent(s, click)`: `consentPass` in every frame of
+ * the page, a pause for the dialog to go (or the page to reload) after a
+ * press, and each page's outcome kept for the report.
+ */
+function consentHelperLines() {
+  return [
+    `  const consentPassFn = ${CONSENT_PASS_FN};`,
+    '  const consentReport = [];',
+    '  const dismissConsent = async (s, click) => {',
+    '    let pressed = null;',
+    '    let hidden = 0;',
+    '    for (const frame of page.frames()) {',
+    '      const r = await frame.evaluate(consentPassFn, { click, main: frame === page.mainFrame() }).catch(() => null);',
+    '      if (!r) continue;',
+    '      pressed = pressed || r.pressed;',
+    '      hidden += r.hidden;',
+    '    }',
+    '    if (pressed) {',
+    "      await page.waitForLoadState('load').catch(() => {});",
+    '      await page.waitForTimeout(800);',
+    '    }',
+    '    if (!pressed && !hidden) return;',
+    '    const key = { url: s.url, width: s.viewport.width };',
+    '    let e = consentReport.find((x) => x.url === key.url && x.width === key.width);',
+    '    if (!e) { e = { ...key, pressed: null, hidden: 0 }; consentReport.push(e); }',
+    '    e.pressed = e.pressed || pressed;',
+    '    e.hidden += hidden;',
+    '  };',
+  ];
+}
+
+/**
+ * The calls of `--dismiss-consent` at one point of a page's capture: with
+ * `press`, a pass that presses each dialog's button and then one that hides
+ * what is left; without, the hiding pass alone. Nothing without the option.
+ */
+function consentCallLines(on, indent, press) {
+  if (!on) return [];
+  return [...(press ? [`${indent}await dismissConsent(s, true);`] : []), `${indent}await dismissConsent(s, false);`];
+}
+
+/**
+ * The report of `--dismiss-consent` read from `playwright-cli run-code`'s
+ * output (JSON-encoded under `### Result`, or raw): one entry per page and
+ * width where a dialog was pressed or hidden, or null when the output holds
+ * none.
+ */
+export function parseConsentReport(stdout) {
+  const text = String(stdout ?? '');
+  const candidates = [text];
+  const at = text.indexOf('### Result');
+  if (at !== -1) {
+    const line = text.slice(at + '### Result'.length).trimStart().split('\n')[0];
+    try {
+      const decoded = JSON.parse(line);
+      if (typeof decoded === 'string') candidates.unshift(decoded);
+    } catch {
+      // the raw text below
+    }
+  }
+  for (const c of candidates) {
+    const start = c.indexOf(CONSENT_REPORT_MARK);
+    if (start === -1) continue;
+    const rest = c.slice(start + CONSENT_REPORT_MARK.length);
+    const end = rest.lastIndexOf(']');
+    try {
+      return JSON.parse(rest.slice(0, end + 1));
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+/** One line per page and width the report names, for the caller's notes. */
+export function consentReportLines(report) {
+  return (report || []).map((e) => {
+    const did = [e.pressed ? `pressed "${e.pressed}"` : null, e.hidden ? `hid ${e.hidden} element${e.hidden === 1 ? '' : 's'}` : null].filter(Boolean);
+    return `consent dialog on ${e.url} at ${e.width}: ${did.join(', ')}`;
+  });
+}
+
+/**
  * The Playwright code `playwright-cli run-code` runs: for every capture, set
  * the viewport, load the page, hide the dev chrome (`hideCss`), scroll through it so
  * anything that plays on entry has played, return to the top, and take the
@@ -417,6 +639,7 @@ export function buildRunCode({
   keepFixed = false,
   css = '',
   hideCss = '',
+  dismissConsent = false,
   captures,
   shotsDir,
   compare,
@@ -450,6 +673,7 @@ export function buildRunCode({
     // once every other page is done — otherwise the dev server's 404 page is
     // filed under the page's name.
     '  const missing = [];',
+    ...(dismissConsent ? consentHelperLines() : []),
     '  for (const s of steps) {',
     '    await page.setViewportSize({ width: s.viewport.width, height: s.viewport.height });',
     // Load, then wait for the network to go quiet for at most ten seconds: a page
@@ -458,6 +682,8 @@ export function buildRunCode({
     "    const resp = await page.goto(s.url, { waitUntil: 'load' });",
     "    await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});",
     "    if (resp && resp.status() >= 400) { missing.push(resp.status() + ' ' + s.url); continue; }",
+    // Before any stylesheet goes in: a press may make the site reload the page.
+    ...consentCallLines(dismissConsent, '    ', true),
     ...hideCssLines(hideCss, '    '),
     `    await page.addStyleTag({ content: ${JSON.stringify(INSTANT_SCROLL_CSS)} });`,
     ...injectedCssLines(css, '    '),
@@ -468,6 +694,8 @@ export function buildRunCode({
     '      await page.waitForTimeout(120);',
     '    }',
     ...settleLines(SCROLL_SETTLE_CAP_MS, '    '),
+    // A dialog that only came up during the scroll-through is hidden, not pressed.
+    ...consentCallLines(dismissConsent, '    ', false),
     '    await page.evaluate(() => window.scrollTo(0, 0));',
     '    await page.waitForTimeout(300);',
     '    if (s.files.first) await page.screenshot({ path: s.files.first });',
@@ -488,7 +716,7 @@ export function buildRunCode({
     // held until its entry motion has played, so it is captured at rest.
     '    if (s.elGroups) {',
     '     for (const g of s.elGroups) {',
-    ...elementLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss }),
+    ...elementLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss, dismissConsent }),
     '      await page.evaluate(() => window.scrollTo(0, 0));',
     '     }',
     '    }',
@@ -503,7 +731,9 @@ export function buildRunCode({
       `  await page.screenshot({ path: ${JSON.stringify(compare.pngPath)}, fullPage: true });`,
     );
   }
-  lines.push("  if (missing.length) throw new Error('page not found: ' + missing.join(' · '));", '}');
+  lines.push("  if (missing.length) throw new Error('page not found: ' + missing.join(' · '));");
+  if (dismissConsent) lines.push(`  return ${JSON.stringify(CONSENT_REPORT_MARK)} + JSON.stringify(consentReport);`);
+  lines.push('}');
   return lines.join('\n');
 }
 
@@ -517,7 +747,7 @@ export function buildRunCode({
  * motion for a session that cannot watch it, and then once more at rest after
  * whatever is left of `elementWait`.
  */
-function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, css = '', hideCss = '' }) {
+function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, css = '', hideCss = '', dismissConsent = false }) {
   const out = [];
   const hide = keepFixed ? [] : [`        await el.evaluate(${HIDE_FIXED_OUTSIDE_FN});`];
   const restore = keepFixed ? [] : [`        await page.evaluate(${RESTORE_FIXED_FN});`];
@@ -525,6 +755,7 @@ function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, cs
     out.push(
       "      await page.goto(s.url, { waitUntil: 'load' });",
       "      await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});",
+      ...consentCallLines(dismissConsent, '      ', true),
       ...hideCssLines(hideCss, '      '),
       `      await page.addStyleTag({ content: ${JSON.stringify(INSTANT_SCROLL_CSS)} });`,
       ...injectedCssLines(css, '      '),
