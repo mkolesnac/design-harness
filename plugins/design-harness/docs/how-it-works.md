@@ -346,7 +346,7 @@ flowchart LR
   (see below).
   Then it asks the site's language and the country you sell to, or whether you sell
   worldwide; who visits and why they say no; the offer, its price and what a convinced visitor does next, such as start a
-  trial or join a waitlist; 3–5 benefits in order; sites as well made as you want yours
+  trial or join a waitlist; 3–5 benefits; sites as well made as you want yours
   to be; which proofs of trust are real, such as your company's name and address,
   customers' quotes, or a way to reach a person; and, if there is no site yet, whether
   to create a starter site. The questions use plain words, with no design or marketing

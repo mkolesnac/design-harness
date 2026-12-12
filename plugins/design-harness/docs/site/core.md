@@ -517,7 +517,7 @@ A rework's comp round, and what its comps become without image generation:
   <the root of each ui surface>` (`<sha>` the stamp's `sha` group); where it has none,
   the stamp is the owner's dated word, and it is behind when its date is more than
   `defaults.facts.maxAgeDays` days old. A stamp the pattern does not find, or one with no
-  commit while there is a `ui` surface, counts as behind. The run only reads the facts:
+  commit while there is a `ui` surface, counts as behind. The run refreshes nothing:
   when they are behind, it goes on with them as they are, and its report says so in one
   line, naming the commits or the stamp's age and `/design-harness:improve <s> refresh the facts`, which the
   owner starts. No run starts it.

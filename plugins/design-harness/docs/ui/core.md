@@ -481,8 +481,8 @@ open, and the siblings.
   <root>` for each `ui` surface's root step 0 read (`<sha>` the stamp's `sha` group); a
   stamp the pattern does not find, one with commits since, or the owner's word older
   than `defaults.facts.maxAgeDays`, is behind and goes to the report with what makes it
-  so (`docs/engine/steps.md` → 7). The run only reads the facts
-  and starts no refresh. The
+  so (`docs/engine/steps.md` → 7). The run starts no refresh
+  of the facts. The
   line says only that, in the user's everyday words, with the source's own framing of
   whether it is required or recommended, and a citation only where the surface's rules
   ask for one on screen. A fact the source does not hold stays out of the line and goes

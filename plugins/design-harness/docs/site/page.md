@@ -62,7 +62,7 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   site's scaffold), or a page the run adds — „Keep today's argument" is not offered: the
   options are the arguments, the one the run ranks first marked „(Recommended)" — by
   real evidence where there is any (3 → „Several arguments on a rework"), else by the
-  product facts' ranking for the page, or, where that is open, by the benefits' order —
+  product facts' ranking for the page, or, where it names none for the page, by the benefits' order —
   and the question's text says the page makes no argument today.
 - **The compositions** (3 → „C"), in a page rework in the settled look, before any
   composition is drawn in code. One call, one question, „Which composition?": one option
@@ -639,8 +639,9 @@ list of deviations from them, and the build rewrites both from the built site.
   calibration gallery's `liked/` folder with a row in its `README.md`, committed as
   `docs/site/core.md` → 7 → „What the run files after the build's commit" says (they move to
   `approved/` when the owner settles the page, `docs/site/settle.md`), and
-  where the built homepage orders the benefits differently from the product facts'
-  ranking, the report names the difference and `/design-harness:improve <s> refresh the facts`, which the
+  where the built homepage orders the benefits differently from a ranking the product
+  facts set for it (with none set, the settle question writes it: `docs/site/settle.md`
+  → „The product facts' ranking"), the report names the difference and `/design-harness:improve <s> refresh the facts`, which the
   owner starts (no run starts it) and which asks the owner.
 - **A build on the current candidate is recorded** with the candidate's own pictures:
   its first screens and the built page go into the calibration gallery's `liked/` with

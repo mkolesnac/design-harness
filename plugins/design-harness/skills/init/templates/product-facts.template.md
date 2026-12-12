@@ -6,7 +6,8 @@
 
 Every claim a page of the site makes rests on a line of this file. It is brought up to
 date by `/design-harness:improve {{surface}} refresh the facts`, which the owner runs, line by line with the
-owner's yes; no other session edits it. A line marked „Open — needs the
+owner's yes; no other session edits it, save the „Ranking" of the homepage, which
+settling the homepage writes where none is set. A line marked „Open — needs the
 owner" is a slot no page fills with a stand-in. A line marked „(proposed, picked by the
 owner, <date>)" is a guess the owner chose from the proposals `/design-harness:init`
 made: a page treats it as the owner's word, and a refresh asks whether it still holds.
@@ -48,7 +49,8 @@ The owner's, in the owner's order: B1 matters most.
 
 ### Ranking
 
-Which benefits each page leads with, in order. The owner's.
+Which benefits each page leads with, in order: the owner's, or the order of the
+homepage the owner settled. A page with none leads with the benefits' order.
 
 {{facts.ranking}}
 

@@ -127,11 +127,21 @@ the branch and that commit, for the owner to merge:
   gallery's `liked/` into its `approved/` folder, with their rows in its `README.md`.
   Pages that share one row settle together.
 
-**The product facts' ranking.** Where the settled homepage orders the benefits
-differently from the product facts' ranking (`surfaces.<s>.records.facts` → „Ranking"),
-the answer writes nothing to the facts: the report names the difference in one line and
-`/design-harness:improve <s> refresh the facts`, which the owner starts to bring the
-order there with their yes. No run starts it.
+**The product facts' ranking.** On „Settle this page" for the homepage
+(`defaults.indexPage`), or „Settle on this look" by a run that built the homepage, the
+product facts' „Ranking" (`surfaces.<s>.records.facts`) is read for the homepage's line
+(`- index: …`):
+- **None set** (the section says „None yet", or names other pages only): the same agent
+  writes it, `- index: B<n>, B<n>, … (from the homepage the owner settled, <today>)`,
+  the benefits in the order the settled homepage leads with them (its argument's lead
+  benefit first, then each other benefit where the page's sections first state it, by
+  its number in the facts; a benefit the page never states is left out), any „None yet"
+  sentence removed. This is the one edit a run makes to the facts: the
+  settle answer is the owner's yes to that order, and the stamp does not move.
+- **Set, and the settled homepage orders the benefits differently:** the answer writes
+  nothing to the facts: the report names the difference in one line and
+  `/design-harness:improve <s> refresh the facts`, which the owner starts to bring the
+  order there with their yes. No run starts it.
 
 ## What „Keep exploring" leaves
 

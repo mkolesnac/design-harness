@@ -406,12 +406,13 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    for early access", „Join a waitlist", „Book a demo"; launched: „Start a trial", „Book
    a demo", „Buy"), then „Leave it open"; and what the product is sold as, a bet („What
    should a visitor take it for, in a few words?").
-5. **The benefits.** One call, two questions, and topic 6's first question with them.
+5. **The benefits.** One call, one question, and topic 6's first question with it.
    The benefits, a bet and a multi-select: three proposals, each what the customer gets,
    in a sentence, most important first; more typed under „Other", up to five in all.
-   Then whether that order is the homepage's ranking: „Yes, the homepage leads in this
-   order", then „Leave it open". The order is the homepage's ranking only where the
-   owner says so.
+   Which benefits a page leads with, in what order (the product facts' „Ranking"), is
+   never asked: it is a judgement of what sells, which the owner makes by settling a
+   built homepage (`docs/site/settle.md` → „The product facts' ranking"), and until then
+   a run leads with the benefits' order.
 6. **The craft bar.** Sites whose finish the owner wants theirs to match. No reason is
    asked: most owners cannot put why a site looks well made into words, and a run reads
    each site's captures for that itself. Two parts:
@@ -591,8 +592,9 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   they believe" (topic 3: what the visitor does today instead and their objection, as
   the owner said or picked them; open where not), the benefits `B1`…`Bn` in the owner's
   order (each `- **B<n> — <the benefit in a few words>.** <what the customer gets, one
-  sentence>`), each picked proposal carrying its mark at its end, the Ranking (`- index: B1, B2, …` only where the owner ranked them for the
-  homepage, else open), Checkable numbers (`None yet.` where the owner named none), and
+  sentence>`), each picked proposal carrying its mark at its end, the Ranking (where the brief ranks the benefits for a page,
+  `- <page>: B<n>, …` as it says; else „None yet: until the owner settles the homepage,
+  a run leads with the benefits' order." — not an Open line, since nobody is asked it), Checkable numbers (`None yet.` where the owner named none), and
   **„Open — needs the owner"**: every Open line of the whole run, one bullet each, so
   this section is the one list of them.
 - **`<folder>/audience/personas.md`** from `personas.template.md`: one card per visitor

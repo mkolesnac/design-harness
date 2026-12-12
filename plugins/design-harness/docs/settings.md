@@ -497,7 +497,9 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   numbers", „Open — needs the owner".
 - **Written by:** `/design-harness:init` on a site (minimal, an owner-dated stamp); then only
   `/design-harness:improve <s> refresh the facts`, with the owner's yes. A run never starts it.
-- **Read by:** the facts check (`docs/site/core.md` → 1): a run only reads the facts and
+  The one edit a design run makes: settling the homepage writes its „Ranking" line where
+  none is set (`docs/site/settle.md` → „The product facts' ranking").
+- **Read by:** the facts check (`docs/site/core.md` → 1): a run refreshes nothing and
   reports staleness — when the stamp's commit is older than commits touching any `ui`
   surface's root, or, with no `ui` surface, when the stamp is older than
   `defaults.facts.maxAgeDays` — and goes on; Assessment A and the writer; the hooks
@@ -779,7 +781,7 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
 | `hooks.learnings` | Step 8 files the run's lessons itself, through `/design-harness:lessons` — which the owner, or a project's own end-of-session command, also starts to file the lessons of a whole session: an owner's reaction → the gallery as pictures (on a `ui` surface; a site files them at `docs/site/core.md` → 5 → „The owner's reactions"); a judging criterion → `PRODUCT.md` only on the owner's words; a token → `DESIGN.md`; a project-specific procedural rule → `PRODUCT.md` → „Design-run instructions"; a gap in the method → named in the report as a proposed plugin change; a description of today's composition → nowhere. |
 | `hooks.plan` | A structural change is built inside the run: a phased spec in the run's scratch folder, one implementer per phase in order, the surface's `checks` after each. |
 | `hooks.landing` (merging) | A run that built commits its work on its worktree's branch and ends with the branch name and the preview link; it never merges. |
-| `hooks.factsRefresh`, `hooks.voiceRefresh` | A run only reads the facts and the voice digest and reports staleness (above, the records); the owner asks for their refresh (`/design-harness:improve <s> refresh the facts`, `… voice <export…>`). |
+| `hooks.factsRefresh`, `hooks.voiceRefresh` | A run refreshes neither the facts nor the voice digest, and reports staleness (above, the records); the owner asks for their refresh (`/design-harness:improve <s> refresh the facts`, `… voice <export…>`). |
 | `surfaces.<s>.login` | `design-harness login <surface>`: signs in once and saves the browser state per tree. |
 | `surfaces.<s>.walks` | The built-in walker, `design-harness site-walks`, finds each page's forms, step-by-step flows, header menus and disclosures and walks them, never sending a form; what it could not get through is named not walked. |
 | `pictures.appCapture` | Pictures of the product are captured from a `ui` surface with a saved sign-in (a demo account the owner names at that time). |

@@ -774,7 +774,7 @@ other than the homepage", which is what S6 tests.
   the three questions after it, the first proposal; the offer's first call: the name „Wordbill"
   typed, what it never does „Leave it open"; the
   next step „Join a waitlist", what it is sold as the first proposal; the benefits: the
-  first two proposals ticked, the ranking „Leave it open"; the craft bar „Find some for
+  first two proposals ticked; the craft bar „Find some for
   me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; trust: a human path real, the
   company not real today, and the contact path typed („hello@" the product's own domain,
   as the owner types it); no site — the starter site. At the question of what runs cover „A marketing site",
@@ -811,6 +811,9 @@ other than the homepage", which is what S6 tests.
     `PRODUCT.md` → „Capabilities and Constraints" points to that line, restating no
     stage, and says that while it reads an idea a page says what the product will do,
     never that it does; „Users" → the outcome is the waitlist;
+  - no question asks which benefits the homepage leads with or in what order: the
+    product facts' „Ranking" reads „None yet: until the owner settles the homepage, a
+    run leads with the benefits' order.", and no Open line names the ranking;
   - the craft bar holds the two ticked sites, each `- https://<site>/ (picked by the
     owner, 2026-12-07)`, no reason asked; the four unticked sites are filed nowhere; the
     gallery's `references/` lines name each crop's site without a reason;
