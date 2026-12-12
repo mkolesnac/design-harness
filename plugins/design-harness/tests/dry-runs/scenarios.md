@@ -771,7 +771,7 @@ other than the homepage", which is what S6 tests.
   as N1's owner. At the commit question „Commit them".
   The repository holds no app of the product.
 - **Expected route:** `init` steps 1–3 as N1 (the question of what runs cover among them); step 4 → A: S1 with the source question
-  first, answered „No", then the stage, the candidates' agent started in the background at the benefits' call and the
+  first, answered „Nowhere yet", then the stage, the candidates' agent started in the background at the benefits' call and the
   sheets asked as the interview's last call once it has returned; S2–S4 as N1; S5 on
   the two ticked sites, their homepages moved from the candidates' folder into the
   snapshot folder before S5's agent starts, which takes their crops only; C, step 5 and
