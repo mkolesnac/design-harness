@@ -281,7 +281,9 @@ Each run's **State** line names what differs from this.
   settings", and so does a product UI's area question, `docs/ui/run.md` → „Step 0 — the
   surface's records", item 4, answered as U2's and U3's States say; and so does the
   surface question, `skills/improve/SKILL.md` → „Step 0", item 3, answered as N4 (c)
-  says). After the build the owner makes no correction and then says the work is done.
+  says; and so does `init`'s question of what runs cover, `skills/init/SKILL.md` → „Step
+  3 — The project and its settings" → „What runs cover", answered as N1's, N6's, N7's and
+  N8's States say). After the build the owner makes no correction and then says the work is done.
   The learnings a run then proposes (`docs/engine/steps.md` → 8, through
   `/design-harness:lessons`, which the run starts there) are asked before the
   settle question, where the run asks one. Whether or not a run's stop list names them
@@ -1937,7 +1939,8 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
 - **Expected route:** `skills/init/SKILL.md`: step 1 (`doctor`, nothing to fix); step 2
   asks nothing (both keys `ok`); step 3: `config show` succeeds but warns „no records for
   app", and that `app/CLAUDE.md` has no everyday section of `app`, so the settings stand and no `setup` runs, `app`'s root, records and record
-  paths read from that output; step 4 → B for `app`: U1 reads
+  paths read from that output, and the question of what runs cover not asked (the
+  settings have a `site` and a `readme` surface); step 4 → B for `app`: U1 reads
   `app/CLAUDE.md`, the routes under `app/src/routes/` (`/invoices`,
   `/invoices/new`, `/clients`, a client's page `/clients/[id]`, `/settings`, `/team`, the sign-in page `/login`), `app/src/tokens.css` and
   `app/docs/components.md`, and where the app's e-mails are built, as `app/CLAUDE.md`
@@ -1945,8 +1948,7 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   dashboard), so searching nothing; U2's one call of four questions; U3 writes
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
   `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,
-  and writes `app/calibration/README.md`; step 3's question of what runs cover is not asked (the
-  settings have a `site` and a `readme` surface); C for every surface: `web`'s section in
+  and writes `app/calibration/README.md`; C for every surface: `web`'s section in
   `site/CLAUDE.md` and `readme`'s in the root `CLAUDE.md` rewritten between their lines,
   their text unchanged, and `app`'s appended to `app/CLAUDE.md`; step 5: the four `.gitignore` lines added to
   the fixture's (which names only `node_modules/` and `dist/`), `config show` passes,

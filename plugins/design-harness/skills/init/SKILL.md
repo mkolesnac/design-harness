@@ -112,6 +112,8 @@ them for now".
     setup, which keeps the old one and prints what it did not carry over
     (`docs/settings.md` → „A version-1 file"); print that list in the report, each with
     the record it belongs in. Then „What runs cover" (below) follows, where it applies.
+    Where the owner leaves every surface found out, no settings are written, and it
+    goes on as „It finds none".
   - **It finds none** („no surface found", exit 1) — an empty repository, or one with no
     web framework and no records: no settings are written yet, and „What runs cover"
     (below) follows with nothing set up.
@@ -140,18 +142,21 @@ them for now".
     project root holds no README file (`defaults.readme.file`), „There is no README yet:
     the first README run writes it from scratch" — („D" below: a project with no README
     gets its records all the same); what is set up alone, „Setup finishes with what is
-    set up". An answer under „Other" that picks nothing, where nothing is set up, ends the
+    set up or already asked for". Where the combinations leave one option, it is the
+    answer, unasked. An answer under „Other" that picks nothing, where nothing is set up, ends the
     run: nothing is written, and the report says that running this skill again sets the
     project up.
   - **Under `auto`**: the README only where the brief asks for it; a site where the
     argument or the brief asks for one, or where nothing is set up and the README is not
     asked for either.
-  - **The README picked**: write its records now, as „D" below says (R1–R3); setup finds
+  - **The README picked or asked for**: write its records now, as „D" below says (R1–R3); setup finds
     a README's surface by its records alone, a `PRODUCT.md` with „Who reads the README"
     (`docs/settings.md` → „`surfaces.<s>.kind`"), so they come first. Then its settings:
-    `design-harness setup --yes --surface readme` where settings of other surfaces exist,
-    which keeps them as they are, else `design-harness setup --yes` (nothing is unsure).
-  - **A site picked**: the project has **no site yet**. A new site in `<folder>` is the
+    `design-harness setup --yes --surface readme` where step 3 wrote or kept settings of
+    other surfaces (`config show` succeeds), which keeps them as they are, else
+    `design-harness setup --yes` (nothing is unsure), with the same `--drop <s>` for
+    each folder the owner left out, so a version-1 or out-of-date file is replaced.
+  - **A site picked or asked for**: the project has **no site yet**. A new site in `<folder>` is the
     first surface of step 4 (→ A), after the README's records where both are picked, its
     settings written once its records and scaffold are in place, with `--surface <the
     folder's name>` where settings of other surfaces exist, so those stay as they are.
@@ -850,8 +855,8 @@ service —, from its entry points, its `bin`, its routes. Where the project has
 `site` surface, read its `PRODUCT.md` („Users", „Positioning", „Voice") and its
 `DESIGN.md` frontmatter (its colours and faces); where it has product facts, note their
 path. The surfaces and their record paths are `design-harness config show`'s: step 3
-writes the settings of every surface it finds before D; where there is no settings file
-(step 3 found no surface), the project has no other surface, and R1 reads the project
+writes the settings of every surface it finds before D; where step 3 found no surface
+(no settings written), the project has no other surface, and R1 reads the project
 alone. Where the
 repository holds a logo (an SVG or a PNG named so), note its main colour. Take notes,
 each with the file it came from; never run the project's own commands.
