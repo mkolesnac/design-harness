@@ -326,8 +326,8 @@ Each run passes when:
   run stops" for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a
   product-UI run, `docs/readme/core.md` → „Where a README run stops" for a README run
   (`init`, N1's and N6's first halves, N5, N7 and N8: the questions of
-  `skills/init/SKILL.md` — step 2's keys, step 3's README question and its site
-  question („The site question"), S1's topic calls,
+  `skills/init/SKILL.md` — step 2's keys, step 3's question of what runs cover
+  („What runs cover"), S1's topic calls,
   U2's call, R2's call, step 5's commit question — and the settings' questions of
   `docs/settings.md` → „Writing the
   settings") — asked as that section
@@ -656,16 +656,17 @@ other than the homepage", which is what S6 tests.
   address), every other slot not real today; no site — the starter site (the option the
   step recommends). Each answer in the owner's own words that the brief does not give,
   the market's bets among them, is typed under „Other"; the next step „Start a trial" is
-  its set answer. Every other question of the interview: „Leave it open", or on a bet „I don't know". At the README question the
-  owner answers „Not now" (the second option: the step recommends „Yes" even with no
-  README, and this owner wants the site alone). At the commit
+  its set answer. Every other question of the interview: „Leave it open", or on a bet „I don't know". At the question of what runs
+  cover the owner answers „A marketing site" (this owner wants the site alone). At the commit
   question the owner answers „Commit them". The repository holds no app of the product.
 - **Expected route:** `init` step 1 (`doctor`, nothing to fix), step 2 (the keys'
-  question), step 3 (the README question, „Yes, set README runs up" first and marked, its
-  description saying the first README run writes the README from scratch, the owner's
-  „Not now" second; no settings file:
-  `design-harness setup --dry-run --json` finds no
-  surface, so a new site in `site/` is step 4's first surface), step 4 → A: S1 opens
+  question), step 3 (no settings file:
+  `design-harness setup --dry-run --json` finds no surface, exit 1, so no settings are
+  written yet; then the question of what runs cover, with nothing set up: „A marketing
+  site", „The README", „Both", none marked „(Recommended)", its description saying that
+  an app is set up once its code exists, the README's option saying there is no README
+  yet and the first README run writes it from scratch; on „A marketing site", a new site
+  in `site/` is step 4's first surface), step 4 → A: S1 opens
   with the source question (the empty repository and no brief describe nothing), the
   folder typed read for its `README.md` and the Markdown and text files under `docs/`
   as the brief; every
@@ -691,8 +692,8 @@ other than the homepage", which is what S6 tests.
   item 3), routed to `docs/site/run.md` (item 4); the scope a run with no argument takes
   (`docs/site/run.md` → „The scope": the homepage, the run saying so), routing row
   „exploring | not read | none … on one page", the files as S1.
-- **Expected stops:** in `init`, the keys' question, the README question, the
-  interview's calls (ten for
+- **Expected stops:** in `init`, the keys' question, the question of what runs cover,
+  the interview's calls (ten for
   this State: where the product is, the offer and trust take two each, the first of
   where the product is being the source question; the craft bar's first question is
   asked in the benefits' call and, left open, brings no sheet call; every other topic
@@ -764,10 +765,10 @@ other than the homepage", which is what S6 tests.
   first two proposals ticked, the ranking „Leave it open"; the craft bar „Find some for
   me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; trust: a human path real, the
   company not real today, and the contact path typed („hello@" the product's own domain,
-  as the owner types it); no site — the starter site. At the README question „Not now",
+  as the owner types it); no site — the starter site. At the question of what runs cover „A marketing site",
   as N1's owner. At the commit question „Commit them".
   The repository holds no app of the product.
-- **Expected route:** `init` steps 1–3 as N1 (the README question among them); step 4 → A: S1 with the source question
+- **Expected route:** `init` steps 1–3 as N1 (the question of what runs cover among them); step 4 → A: S1 with the source question
   first, answered „No", then the stage, the candidates' agent started in the background at the benefits' call and the
   sheets asked as the interview's last call once it has returned; S2–S4 as N1; S5 on
   the two ticked sites, their homepages moved from the candidates' folder into the
@@ -775,7 +776,7 @@ other than the homepage", which is what S6 tests.
   the commit as N1. Then `improve` as N1's second half: the project's only surface, `site`,
   routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
   page", with the image keys as N1's (none).
-- **Expected stops:** in `init`, the keys' question, the README question, the interview's calls (eleven for this
+- **Expected stops:** in `init`, the keys' question, the question of what runs cover, the interview's calls (eleven for this
   State: the source question, the stage, the language, the visitor and the benefits one each; the offer two;
   trust two, its first a single question; the scaffold one; the sheets one), and the
   commit question; in `improve`, as N1's.
@@ -1944,8 +1945,8 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   dashboard), so searching nothing; U2's one call of four questions; U3 writes
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
   `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,
-  and writes `app/calibration/README.md`; step 3's README question is not asked (the
-  settings have a `readme` surface); C for every surface: `web`'s section in
+  and writes `app/calibration/README.md`; step 3's question of what runs cover is not asked (the
+  settings have a `site` and a `readme` surface); C for every surface: `web`'s section in
   `site/CLAUDE.md` and `readme`'s in the root `CLAUDE.md` rewritten between their lines,
   their text unchanged, and `app`'s appended to `app/CLAUDE.md`; step 5: the four `.gitignore` lines added to
   the fixture's (which names only `node_modules/` and `dist/`), `config show` passes,
@@ -2102,13 +2103,15 @@ picture is the `app` surface.
 - **State:** P0, but without the README's surface: the settings file has the `web` and
   `app` surfaces only, `docs/readme/` is absent, and the root `CLAUDE.md` holds its
   first paragraph only (no everyday section). `README.md` is the fixture's. `doctor`
-  all ok. At step 3 the owner answers „Yes, set README runs up"; at R2, the reading for
+  all ok. At step 3 the owner answers „The site, the app and the README"; at R2, the reading for
   who reads it first and for what they must do, and „Quiet" for the look; at the commit
   question, „Commit them".
 - **Expected route:** `skills/init/SKILL.md`: step 1 (`doctor`, nothing to fix); step 2
   asks nothing; step 3: `config show` succeeds with no „no records" warning (already set
-  up), one line per surface; the README question („Yes, set README runs up" first and marked
-  „(Recommended)", the root holding `README.md`); → D: R1 reads `README.md`, `site/package.json` and `app/package.json`,
+  up), one line per surface; the question of what runs cover, its description naming the
+  site in `site` and the app in `app`, two options, „Only the site and the app" then
+  „The site, the app and the README", none marked „(Recommended)", the README's
+  description the rewrite's (the root holding `README.md`); → D: R1 reads `README.md`, `site/package.json` and `app/package.json`,
   the root `CLAUDE.md`, the kind of project (an app with screens, and a marketing
   site), `site/PRODUCT.md` („Users", „Positioning", „Voice") and `site/DESIGN.md` (no
   accent token, no faces); R2's one call of three questions (the look asked, since
@@ -2118,7 +2121,8 @@ picture is the `app` surface.
   unchanged; `readme`'s appended to the root `CLAUDE.md`, from
   `readme-everyday.template.md`); step 5: the `.gitignore` lines, `config show` passes,
   the report, the commit question, one commit.
-- **Expected stops:** the README question, R2's call, the commit question; nothing else.
+- **Expected stops:** the question of what runs cover, R2's call, the commit question;
+  nothing else.
 - **Passes when:**
   - no settings question and no keys' question is asked, and `setup` writes the new
     surface as `readme`, kind `readme`, root `.`, records `docs/readme`, with `web` and
@@ -2148,25 +2152,26 @@ picture is the `app` surface.
   `bin` `{"wordbill": "bin/wordbill.js"}`, no web framework among its dependencies),
   `bin/wordbill.js`, `LICENSE` (MIT) and a `README.md` of a title and that one line. No
   settings file, no records, no `CLAUDE.md`, no logo, no `.gitignore`. `doctor` all ok,
-  the image keys set. At step 3 the owner answers „Yes, set README runs up"; at R2, the
-  reading for who reads it first and for what they must do, and „Quiet" for the look;
-  at the site question, „No, just the README"; at the commit question, „Commit them".
+  the image keys set. At step 3 the owner answers „The README"; at R2, the reading for
+  who reads it first and for what they must do, and „Quiet" for the look; at the commit
+  question, „Commit them".
 - **Expected route:** `skills/init/SKILL.md`: step 1 (`doctor`, nothing to fix); step 2
-  asks nothing (the keys are set); step 3: `config show` fails (no settings file); the
-  README question („Yes, set README runs up" first and marked „(Recommended)", the root
-  holding `README.md`); → D: R1 reads `README.md`, `package.json`, the license and the
-  kind of project (a command-line tool, from its `bin`), and `setup --dry-run --json`
-  finds no surface (exit 1), so there is no site to read; R2's one call of three
+  asks nothing (the keys are set); step 3: `config show` fails (no settings file); „The
+  surfaces": `setup --dry-run --json` finds no surface (exit 1), so no settings are
+  written yet; the question of what runs cover, with nothing set up: „A marketing site",
+  „The README", „Both", none marked „(Recommended)", its description saying that an app
+  is set up once its code exists, the README's description the rewrite's (the root
+  holding `README.md`); on „The README" → D: R1 reads `README.md`, `package.json`, the
+  license and the kind of project (a command-line tool, from its `bin`), with no
+  settings file, so no other surface and no site to read; R2's one call of three
   questions (the look asked: no site names an accent); R3 writes
-  `docs/readme/PRODUCT.md` and `docs/readme/DESIGN.md`; then „The surfaces":
-  `setup --dry-run --json` finds the `readme` surface alone, no `site` or `ui` → „The
-  README alone" → „The site question" („No, just the README" first and marked
-  „(Recommended)", then „Yes, plan a marketing site"); on no, the settings are written by `setup`, nothing unsure; step 4
-  writes no records; C writes `readme`'s everyday section into the root `CLAUDE.md`;
+  `docs/readme/PRODUCT.md` and `docs/readme/DESIGN.md`; then `setup --yes` (no other
+  surface's settings), which finds the `readme` surface by its records, nothing unsure;
+  step 4 writes no records; C writes `readme`'s everyday section into the root `CLAUDE.md`;
   step 5: the `.gitignore`'s four lines, `config show` passes, the report, the commit
   question, one commit.
-- **Expected stops:** the README question, R2's call, the site question, the commit
-  question; nothing else: no topic of the site's interview, no keys' question.
+- **Expected stops:** the question of what runs cover, R2's call, the commit question;
+  nothing else: no topic of the site's interview, no keys' question.
 - **Passes when:**
   - no site interview is started, and no site's record or scaffold is written: no
     `site/` folder, no `IDENTITY.md`, no product facts;
@@ -2184,8 +2189,8 @@ picture is the `app` surface.
   - the report lists what was written and the lines drafted from the code, and names
     the README's command next; the commit holds exactly those files and the settings
     file.
-- **(b) Setup run again, a site added.** The owner answers „Yes, plan a marketing site"
-  at the site question. The repository says what the tool does but not who it is for,
+- **(b) Setup run again, a site added.** The owner answers „The README and a marketing
+  site" at the question of what runs cover. The repository says what the tool does but not who it is for,
   so the interview opens with the source question; the owner answers „No" there; the
   stage „Launched: customers use it" (the README shows no stage, so none is drafted);
   the description, typed under „Other", „Bills a translation job from a file's word
@@ -2194,16 +2199,17 @@ picture is the `app` surface.
   site at topic 8; every other question „Leave it open", or on a bet „I don't know". At
   the commit question, „Commit them".
   - **Expected route:** steps 1 and 2 as (a); step 3: `config show` succeeds with no „no
-    records" warning (already set up), one line for `readme`; no README question (the
-    settings have a `readme` surface); „The site question", asked after it; on yes →
+    records" warning (already set up), one line for `readme`; the question of what runs cover,
+    asking only about a site (the settings have a `readme` surface): „Only the README",
+    then „The README and a marketing site", neither marked; on the second →
     step 4 → A for a new site in `site/`: S1, S2, S3 (the starter site), then the
     settings by `setup --dry-run --json --surface site` (nothing unsure), then
     `setup --yes --surface site`, `readme` kept as it is; S4; no S5 (the
     craft bar left open); C for `site` (its section into `site/CLAUDE.md`) and for
     `readme` (the root `CLAUDE.md`'s section rewritten between its lines, unchanged);
     step 5.
-  - **Expected stops:** the site question, the interview's calls, the commit question;
-    no README question, no keys' question, no settings question.
+  - **Expected stops:** the question of what runs cover, the interview's calls, the
+    commit question; no keys' question, no settings question.
   - **Passes when:** the description question offers first a draft „(drafted from the
     repository)" saying what the tool does and no audience, its option's description
     „who it is for: not said" (the README addresses no one), drawn from the README, never from

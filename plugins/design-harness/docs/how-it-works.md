@@ -28,9 +28,10 @@ flowchart LR
   class init,improve,lessons you
 ```
 
-- **`/design-harness:init`** checks your computer, finds your site and your app, offers
-  to cover your README too, and writes a few text files that describe your product (more
-  on them below). Once per project.
+- **`/design-harness:init`** checks your computer, looks at what your project already
+  has, asks what design runs should cover (a marketing site, your app, your README), and
+  writes a few text files that describe your product (more on them below). Once per
+  project.
 - **`/design-harness:improve`**, followed by what you want in your own words, is a
   **design run**: one request carried all the way to a finished, checked change.
   Examples: `/design-harness:improve the invoice list is heavy`, or name the page:
@@ -311,8 +312,8 @@ guess of its own.
 ```mermaid
 flowchart LR
   m["Check your computer<br>installs what it can"] --> k(["Image keys<br>optional"])
-  k --> s(["Find your site and app<br>asks only when unsure"])
-  s --> r(["Write your product's notes<br>site: a short interview<br>app: drafted from the code"])
+  k --> s(["Look at the project<br>ask what runs cover"])
+  s --> r(["Write your product's notes<br>site: a short interview<br>app and README:<br>drafted from the code"])
   r --> c(["Check and commit"])
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class k,s,r,c you
@@ -328,6 +329,16 @@ flowchart LR
   key for paintings, photographs and short clips. You paste them into one file on your
   computer, `~/.config/design-harness/keys.env`; Claude never reads it and never asks
   for a key in the chat. Without keys, runs draw pictures in code instead.
+- **What runs cover.** Setup first looks at your project. It finds a site or an app by
+  its code, and a README already set up by its notes. Then it asks one question: what
+  design runs should cover. It names what it found and offers what can be added: a
+  marketing site, the README, or both. It recommends none of them, because you know what
+  your project is for. A library or a command-line tool may want only its README; a
+  product may want a site and its app. An empty repository is offered a site, the
+  README, or both. An app is set up once its code exists. Setup skips the question when
+  your request or your brief already says what to cover, and asks nothing when a site
+  and the README are both set up. You can add anything you skipped later by running
+  setup again.
 - **For a site**, setup interviews you on eight topics. It starts with where your
   product is (an idea, being built, or launched) and a sentence or two describing it,
   after first asking where a description is if it finds none (see below).
@@ -372,20 +383,11 @@ flowchart LR
 - **For an app**, setup drafts the notes from your code and asks you to confirm or
   correct them. The notes include where your app's e-mails are built, and which e-mails
   keep their text outside your code.
-- **For the README**, setup first asks whether runs should cover it at all, and
-  recommends yes even when there is no README yet: the first README run then writes
-  it from scratch. If yes, it reads your code and your README, if there is one, and
-  asks at most three questions: who opens the
-  README first, what they must be able to do after reading it, and how its pictures
-  should look. It asks the last one only when your site's notes name no colour to
-  borrow. You can add README runs to a project later by running setup again.
-- **A project without a site.** When your project has an app or a README set up but no
-  marketing site, setup asks whether you also want one, and recommends no. A library or
-  a command-line tool with only its README to design is such a project. With no, setup
-  finishes with what is set up and skips the site interview. With yes, the site
-  interview follows, and the site is added next to what is set up. Setup asks again
-  each time you run it while there is no site, so you can add one later. An empty
-  repository gets the site interview without this question.
+- **For the README**, setup reads your code and your README, if there is one, and
+  asks at most three questions: who opens the README first, what they must be able to
+  do after reading it, and how its pictures should look. It asks the last one only when
+  your site's notes name no colour to borrow. A project with no README yet can have
+  README runs too: the first one writes the README from scratch.
 - **Before your first run**, commit what setup wrote (it offers to, on the branch you
   are on), and on a site
   answer the questions it marked as open about the visitor, the offer and the benefits:
