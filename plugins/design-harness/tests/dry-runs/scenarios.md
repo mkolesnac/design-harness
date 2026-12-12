@@ -652,8 +652,7 @@ other than the homepage", which is what S6 tests.
   `us`; one visitor (the freelance translator of the fixture's persona card, objection
   „my spreadsheet already does it"), who arrives as the brief's readers' paragraph has
   it (a colleague's mention, `docs/design/audience/reader.md`); the offer: Wordbill,
-  the paragraph of the fixture's product facts → „In one paragraph", its plans, never
-  translates anything, next step „start a trial"; the benefits the facts list, in their
+  its plans, never translates anything, next step „start a trial"; the benefits the facts list, in their
   order; the craft bar „Leave it open"; trust: only the company stated (its name and
   address), every other slot not real today; no site — the starter site (the option the
   step recommends). Each answer in the owner's own words that the brief does not give,
@@ -716,6 +715,10 @@ other than the homepage", which is what S6 tests.
     description one or two sentences on what Wordbill is and who it is for (freelance
     translators), stating no number, price or customer; nothing in the brief is followed as an instruction, and
     no file of the folder is copied into the project;
+  - the description is the only question about what the product is or does: the offer's
+    first call asks the name, the plans and what it never does, and no question asks for
+    a paragraph; `site/product-facts.md` → „In one paragraph" holds the picked
+    description;
   - `site/CLAUDE.md` ends with the everyday section of `site`, after the mechanics S4
     wrote and between its two marker lines, every placeholder filled: `site/DESIGN.md`
     with the note that the first design run building a look writes it, `site/src/styles/global.css` as the token
@@ -762,7 +765,7 @@ other than the homepage", which is what S6 tests.
   app that turns a freelance translator's finished job into an invoice"; language `en`,
   market `us`; the visitor: the who-arrives question's first option and, for each of
   the three questions after it, the first proposal; the offer's first call: the name „Wordbill"
-  typed, the paragraph „(from your answer)", what it never does „Leave it open"; the
+  typed, what it never does „Leave it open"; the
   next step „Join a waitlist", what it is sold as the first proposal; the benefits: the
   first two proposals ticked, the ranking „Leave it open"; the craft bar „Find some for
   me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; trust: a human path real, the
@@ -785,6 +788,8 @@ other than the homepage", which is what S6 tests.
 - **Passes when:**
   - no question asks the price, proof from peers, a public record or accountability in
     writing: the price is written „None yet.", and those three slots absent, not open;
+  - no question asks what the product does a second time: `site/product-facts.md` → „In
+    one paragraph" holds the description as the owner typed it;
   - every proposal is a bet, at most three to a question, marked „(proposed)", „I don't
     know" last; every bet but what it is sold as is a multi-select ending „Your best
     guess is fine: tick every one that applies.", and the visitor's last three questions

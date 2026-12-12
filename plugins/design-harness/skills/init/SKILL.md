@@ -242,7 +242,7 @@ not one of the four. The options:
   or typed text is passed over: the question is open only where nothing else is given. A
   proposal states no fact: no number, price, customer or proof, and no capability the
   description and the brief do not name.
-- **A fact** — the product's name, what it does, its plans and price, what it never
+- **A fact** — the product's name, its plans and price, what it never
   does, the company, every trust slot's content — is never proposed. Its question offers
   „Type your answer under Other", then „Leave it open". Its answer is the text the owner
   types under „Other", or the answer the brief, the repository or an earlier answer
@@ -379,13 +379,9 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    answer the owner typed for it by name. What moves
    them, how they read and what they must come to believe are written where the owner
    volunteers them, else open.
-4. **The offer.** Two calls. The first, facts only: the product's name; what it does,
-   in one paragraph (the brief's paragraph offered first, „(from the brief)", where it
-   has one; else the description: as the owner typed it, marked „(from your
-   answer)", or the draft the owner picked, marked „(drafted from the brief)" or
-   „(drafted from the repository)", less its sentence on who it is for where that was
-   inferred (topic 1)); its plans and
-   price (not asked for an idea); what it never does. The second, straight after: what a
+4. **The offer.** Two calls. The first, facts only: the product's name; its plans and
+   price (not asked for an idea); what it never does. What the product does is not
+   asked again: topic 1's description says it, and is the product's paragraph (S2). The second, straight after: what a
    convinced visitor does next — the outcome a design is ranked by — with set answers by
    stage (an idea: „Join a waitlist", „Book a call with the founder"; being built: „Ask
    for early access", „Join a waitlist", „Book a demo"; launched: „Start a trial", „Book
@@ -455,7 +451,7 @@ Collect the answers as notes before writing anything; every open question is a l
 One `general-purpose` agent, started at topic 6 on „Find some for me", finds and
 captures the sites the owner picks from, so the screenshots stay out of this session.
 Give it, written out in its prompt: the product's name, the owner's description (topic
-1) and its paragraph (topic 4, else the brief's closest statement), its visitor (topic 3), the site's language and market
+1, else the brief's closest statement), its visitor (topic 3), the site's language and market
 (topic 2); the folder `<scratchpad>/craft-bar-candidates` (this session's scratchpad,
 absolute); the viewport `defaults.viewports.site.judging` (`docs/settings.md` → „The
 plugin's defaults"); the absolute path of the dispatcher, `<plugin root>/bin/design-harness`
@@ -501,8 +497,9 @@ answer or by an `Open — needs the owner: …` line; when a file is written, gr
 fills (and greps again). Every record goes in the layout of `docs/settings.md` → „The
 records" under the records folder, `<folder>` (step 3), unless step 3 found it already
 elsewhere. `{{productName}}` is the product's name and `{{productParagraph}}` its
-paragraph (topic 4): where either is open, write the brief's closest statement and add
-an Open line saying it is provisional; where there is no paragraph at all, it holds the
+paragraph: topic 1's description as the owner typed it, or the draft the owner picked,
+less its sentence on who it is for where that was inferred (topic 1). Where either is
+open, write the brief's closest statement and add an Open line saying it is provisional; where there is no paragraph at all, it holds the
 Open line's own text, and a missing name or language stops the run with that said
 (nothing can be written for a product with no name, or in a language with no preset).
 The mechanical placeholders take their values from this run, never an Open
@@ -570,7 +567,7 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   open, „Stage: Open — needs the owner." The title names the product
   (`# What <name> does — …`: the product's name is read from it). One paragraph, plans
   and price („None yet." for an idea), „What it does" (one bullet
-  per capability topic 4's paragraph or topic 1's description names, open where they
+  per capability topic 1's description names, open where they
   name none), „never does" (one bullet each), „What the visitor has today, and what
   they believe" (topic 3: what the visitor does today instead and their objection, as
   the owner said or picked them; open where not), the benefits `B1`…`Bn` in the owner's
@@ -612,7 +609,7 @@ Only when step 3 found no site and topic 8 chose the starter site. Copy
 `skills/init/scaffold/` into `<folder>` (`gitignore` becomes `.gitignore`) and
 replace its `{{…}}`: `{{packageName}}` — the product's name in lower-case kebab-case
 with `-site`; `{{language}}` — topic 2's code; `{{productName}}` and
-`{{productParagraph}}` — the product's name and its paragraph (topic 4) — in
+`{{productParagraph}}` — the product's name and its paragraph (S2) — in
 `src/pages/index.astro`, escaped for Astro markup (`{`
 and `}` as `&#123;` and `&#125;`, `<` as `&lt;`, `&` as `&amp;`). It holds:
 
