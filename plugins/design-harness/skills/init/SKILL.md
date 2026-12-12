@@ -92,13 +92,15 @@ them for now".
   and say the project needs one (`git init` and a first commit are the owner's).
 - **Already set up.** Where `design-harness config show` succeeds with no „no records
   for …" warning, the settings and every surface's records are in place: say so, one
-  line per surface, then ask about the README where it applies (below, „The README"),
-  then give each surface its everyday section (below, „C") and go to step 5. A record
-  this skill writes is never written over.
+  line per surface, then ask about the README where it applies (below, „The README")
+  and about a site where it applies (below, „The site question"). With a new site, go
+  to step 4 for it; else give each surface its everyday section (below, „C") and go to
+  step 5. A record this skill writes is never written over.
 - **Settings current, records missing.** Where it succeeds but warns „no records for
   <s>", the settings stand as they are: go to step 4 with the surfaces it names, each
   one's `kind`, `root`, `records` (its records folder, `records.folder`, and every
-  record's path) and `signIn` read from that output.
+  record's path) and `signIn` read from that output, and with the new site „The site
+  question" below adds, where it adds one.
 - **The README.** Setup finds a README's surface (kind `readme`) by its records alone, a
   `PRODUCT.md` with „Who reads the README" (`docs/settings.md` → „`surfaces.<s>.kind`"),
   so they are written before setup runs. Where the current settings have no `readme`
@@ -118,6 +120,22 @@ them for now".
   `design-harness setup --yes --surface readme`, which keeps the other surfaces as they
   are. This question is asked in every case of this step, before its surfaces are
   detected.
+- **The site question.** Where the project has a surface but none of kind `site` (the
+  current settings name none, or setup's detection below finds none), and neither a
+  `<folder>` argument, the owner nor the brief asks for a site: **without `auto`**, one
+  `AskUserQuestion` question, „Do you also want a marketing site for this project?" —
+  its description names in plain words what is set up (the app, the README), says that
+  it stays as it is either way, and that a site can be added later by running this
+  skill again. Options: „No, just <what is set up, in those words>" first, marked
+  „(Recommended)", its description „Setup finishes with what is set up"; then „Yes,
+  plan a marketing site", its description „A short interview about the product, then a
+  starter site if you want one". **Under `auto`**: no. Where the argument, the owner or
+  the brief asks for a site, the answer is yes, unasked. Where the settings are current
+  it is asked after „The README"; else once setup's detection is read („The surfaces").
+  On yes, a new site in `<folder>` is the first surface of step 4 (→ A), its settings
+  written once its records and scaffold are in place, with `--surface <the folder's
+  name>` where settings of other surfaces exist, so those stay as they are. Whether to
+  scaffold it is asked by the interview's topic 8, not here.
 - **The surfaces.** Otherwise — the settings file missing, version 1 or out of date —
   run `design-harness setup --dry-run --json` from the project root.
   - **It finds a `site` or `ui` surface** (a folder with a web framework, or one
@@ -127,27 +145,19 @@ them for now".
     unsure values, and may leave a folder out („Not a design surface"). A version-1
     file (design-harness 1.x) is replaced by setup, which keeps the old one and prints
     what it did not carry over (`docs/settings.md` → „A version-1 file"); print that
-    list in the report, each with the record it belongs in.
+    list in the report, each with the record it belongs in. Where it finds no `site`
+    surface, „The site question" above follows.
   - **It finds no `site` or `ui` surface** — an empty repository, or one with no web
-    framework and no records but a README's — or the owner or the brief asks for a
-    marketing site the project does not have: the project has **no site yet**.
+    framework and no records but a README's:
     - **The README alone.** Where setup finds a `readme` surface (the records „The
-      README" above has just written, or found) and no other, and neither a `<folder>`
-      argument, the owner nor the brief asks for a site, the README may be all the
-      owner wants. **Without
-      `auto`**, one `AskUserQuestion` question, „Do you also want a marketing site for
-      this project?" — its description says that no website or app was found in the
-      repository, and that the README's runs are set up either way. Options: „No, just
-      the README" first, marked „(Recommended)", its description „Setup finishes with the README's runs";
-      then „Yes, plan a marketing site", its description „A short interview about the
-      product, then a starter site if you want one". **Under `auto`**: no. On no, write
-      the settings as „Writing the settings" says (setup finds the `readme` surface by
-      its records, and nothing is unsure), and step 4 writes no records: C gives the
-      README its everyday section. On yes, as below.
-    - **A new site.** Otherwise, and on yes: a new site in `<folder>` is the first
-      surface of step 4 (→ A), its settings written once its records and scaffold are in
-      place (a `readme` surface setup finds is written with them). Whether to scaffold
-      it is asked by the interview's topic 8, not here.
+      README" above has just written, or found), „The site question" above follows. On
+      no, write the settings as „Writing the settings" says (setup finds the `readme`
+      surface by its records, and nothing is unsure), and step 4 writes no records: C
+      gives the README its everyday section. On yes, as „The site question" says: the
+      `readme` surface setup finds is written with the site's settings.
+    - **No surface at all.** Where setup finds none, the project has **no site yet**,
+      and a new site in `<folder>` is the first surface of step 4 (→ A), as on a yes to
+      „The site question", nothing asked here.
 - **Records already there** — a `PRODUCT.md`, an `IDENTITY.md`, a `CLAUDE.md` in a
   surface's records folder, a file at a path step 4 writes, or a record where
   design-harness 1.x put it (`docs/product-facts.md`, `docs/design/audience/`,

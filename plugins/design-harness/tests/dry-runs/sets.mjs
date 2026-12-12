@@ -139,13 +139,15 @@ export const SETS = {
   },
   6: {
     name: 'README',
-    // N7 sets the README up with init, reading the site's records for its voice and look.
+    // N7 sets the README up with init, reading the site's records for its voice and look;
+    // N8 (b) adds a site to a README set up alone, through init's site interview and
+    // its starter site, which may reach the voice digest's doc.
     reads: [
       ...COMMON,
       ...README,
       'docs/settings.md',
-      'skills/init/SKILL.md',
-      'skills/init/templates/',
+      'skills/init/',
+      'docs/site/voice.md',
       'tests/fixtures/profile/site/PRODUCT.md',
       'tests/fixtures/profile/site/DESIGN.md',
     ],
