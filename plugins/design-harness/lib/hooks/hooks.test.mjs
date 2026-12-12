@@ -1,7 +1,8 @@
 /**
  * The hooks' settings gate and the nbsp scoping: the pure halves, then each hook
  * script run as Claude Code runs it (a JSON payload on stdin) in a throwaway git
- * repository with and without design-harness.json.
+ * repository with and without design-harness.json — `require-sheet-link` aside,
+ * which acts without it (`gate.mjs`).
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -70,7 +71,7 @@ describe('the settings gate', () => {
     expect(parsePayload('not json')).toBeNull();
   });
 
-  test('every hook is silent in a repository without the settings file and in a cloud session', () => {
+  test('every hook but require-sheet-link is silent in a repository without the settings file, and every hook in a cloud session', () => {
     const bare = makeRepo();
     const profiled = makeRepo({ fixture: true });
     const write = { hook_event_name: 'PreToolUse', tool_name: 'Write', tool_input: { file_path: join(bare, 'm.js'), content: MEASURING } };
@@ -98,6 +99,27 @@ describe('the settings gate', () => {
     expect(existsSync(join(bare, '.design-harness'))).toBe(false);
     expect(runHook('record-image-generation.sh', { ...image, cwd: profiled }, { env: { CLAUDE_CODE_REMOTE: 'true' } }).code).toBe(0);
     expect(existsSync(join(profiled, '.design-harness'))).toBe(false);
+  });
+});
+
+describe('require-sheet-link', () => {
+  test("refuses init's sheet question without its sheet's path, in a project with no settings yet; silent otherwise", () => {
+    const bare = makeRepo();
+    const sheet = join(bare, 'sheet-1.png');
+    writeFileSync(sheet, '');
+    const question = (tail) => ({
+      hook_event_name: 'PreToolUse',
+      cwd: bare,
+      tool_name: 'AskUserQuestion',
+      tool_input: { questions: [{ question: `Which of the sites on sheet 1 look well made to you? Tick any.${tail}`, header: 'Sheet 1', multiSelect: true, options: [] }] },
+    });
+    const refused = runHook('require-sheet-link.mjs', question(''));
+    expect(refused.code).toBe(2);
+    expect(refused.stderr).toContain('sheet 1: the question names no path to sheet-1.png');
+    expect(runHook('require-sheet-link.mjs', question(` The sheet: ${sheet}`))).toEqual({ code: 0, stdout: '', stderr: '' });
+    expect(runHook('require-sheet-link.mjs', question(''), { env: { CLAUDE_CODE_REMOTE: 'true' } })).toEqual({ code: 0, stdout: '', stderr: '' });
+    const other = { ...question(''), tool_input: { questions: [{ question: 'Which direction?', header: 'D', multiSelect: false, options: [] }] } };
+    expect(runHook('require-sheet-link.mjs', other)).toEqual({ code: 0, stdout: '', stderr: '' });
   });
 });
 

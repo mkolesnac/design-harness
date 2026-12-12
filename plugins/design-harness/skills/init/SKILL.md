@@ -445,12 +445,16 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
      sees nothing of an agent's report, so the message right before the call shows the
      sheets: one line saying to open them and tick the sites whose finish they like,
      then the agent's link lines pasted as given, one per sheet, each a markdown link
-     whose target is the sheet's full absolute path in one piece. A sheet named without
+     whose target is the sheet's full absolute path in one piece. That message is the
+     reply's own text: one written in the session's reasoning is not shown. A sheet named without
      its link, or a path only in the agent's report, is not shown; the call waits until
      the message holds every link. Then one call, one multi-select question per sheet,
-     „Which of the sites on sheet <n> look well made to you? Tick any." (the sheet's
-     number as the agent's report numbers it, so no two questions of the call read
-     alike) — its sites' addresses as options, then „None of these".
+     „Which of the sites on sheet <n> look well made to you? Tick any. The sheet: <the
+     sheet's full absolute path, in one piece>" (the sheet's number as the agent's report
+     numbers it, so no two questions of the call read alike) — its sites' addresses as
+     options, then „None of these". The path is in the question because while it is
+     open the owner may see only the question; the plugin's `require-sheet-link` hook
+     refuses a sheet question that does not name its sheet's file.
      The ticked sites, and any address typed under „Other", are the craft bar. A site not
      ticked is filed nowhere. Where the agent made no sheet (no site passed), there is
      no sheet call, and the report says the craft bar is empty.
@@ -519,8 +523,8 @@ these steps:
    look well made to you?" --option "<site>" "<its s01 slice>::First screen" "<its s02
    slice>::Scrolled" …`, one `--option` per site, the slices by absolute path.
 5. Report: first, each sheet as one markdown link line, ready to paste,
-   `[Sheet <n>: <site>, <site>, <site>](<the sheet's absolute path, in one piece>)`, or
-   that no site passed; then the sites dropped, each with a line on why. Nothing else
+   `[Sheet <n>: <site>, <site>, <site>](<the sheet's absolute path, in one piece>)` —
+   these link lines, not a list of bare paths —, or that no site passed; then the sites dropped, each with a line on why. Nothing else
    goes into the folder.
 
 The sites the owner ticks are moved, folder and all, from `<folder>` into

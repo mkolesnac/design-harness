@@ -1,7 +1,7 @@
 {
   "1": {
-    "walked": "2026-12-12",
-    "stamp": "2bb3e34d72c8b1b7",
+    "walked": "2026-12-13",
+    "stamp": "76d0ab30bc6816cf",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "41f9d70d01e3080f",
@@ -19,7 +19,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "48b3d40e4eefcc33",
-      "skills/init/SKILL.md": "02fd8e17711bdc44",
+      "skills/init/SKILL.md": "4c0689c52505a2d8",
       "skills/init/scaffold/astro.config.mjs": "8e1379bcf75dfd55",
       "skills/init/scaffold/gitignore": "c760594e89b7b78e",
       "skills/init/scaffold/package.json": "2b47034a4dfabc73",
@@ -316,8 +316,8 @@
     }
   },
   "5": {
-    "walked": "2026-12-12",
-    "stamp": "b5cd861c67789ad7",
+    "walked": "2026-12-13",
+    "stamp": "57dedac8ffc15bf2",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "41f9d70d01e3080f",
@@ -332,7 +332,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "48b3d40e4eefcc33",
-      "skills/init/SKILL.md": "02fd8e17711bdc44",
+      "skills/init/SKILL.md": "4c0689c52505a2d8",
       "skills/init/templates/IDENTITY.template.md": "30f9f64ef8d7ea3a",
       "skills/init/templates/PRODUCT.template.md": "3e3b025f03b992d2",
       "skills/init/templates/everyday.template.md": "11d76c64cf41334b",
@@ -385,8 +385,8 @@
     }
   },
   "6": {
-    "walked": "2026-12-12",
-    "stamp": "764e0c33e1e713ff",
+    "walked": "2026-12-13",
+    "stamp": "2a1c4450246813b4",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "41f9d70d01e3080f",
@@ -398,7 +398,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "48b3d40e4eefcc33",
-      "skills/init/SKILL.md": "02fd8e17711bdc44",
+      "skills/init/SKILL.md": "4c0689c52505a2d8",
       "skills/init/scaffold/astro.config.mjs": "8e1379bcf75dfd55",
       "skills/init/scaffold/gitignore": "c760594e89b7b78e",
       "skills/init/scaffold/package.json": "2b47034a4dfabc73",

@@ -12,6 +12,10 @@
  *     directory (the payload's `cwd`, else the hook's own), falling back to
  *     `CLAUDE_PROJECT_DIR` outside a git repository.
  *
+ * One hook asks only the first: `require-sheet-link` acts on `/design-harness:init`'s
+ * craft-bar sheet question, which a new project's interview asks before the settings
+ * file is written, so the question's own wording is its gate (`sheetLinkLib.mjs`).
+ *
  * A hook must never block on its own error, so nothing here throws.
  */
 import { execFileSync } from 'node:child_process';
