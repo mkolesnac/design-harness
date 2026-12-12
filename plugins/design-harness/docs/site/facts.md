@@ -55,7 +55,8 @@ the code.
 the owner's dated word: there is no log to read. Print the file's
 claims section by section — the „Stage" line, the paragraph, plans and price, what it
 does, what it never does, what the visitor has today and believes, the benefits, the
-checkable numbers, each line marked „(proposed, picked by the owner, …)" with its mark
+checkable numbers, each line marked „(proposed, picked by the owner, …)" or „(drafted
+by Claude, …)" with its mark
 — and
 ask the owner, with one `AskUserQuestion`, whether
 they still hold: „All still true" first and marked „(Recommended)", then „Something
@@ -164,7 +165,9 @@ The file's own rules bind every proposed line:
   „Stage: launched, <date>."
 - **A picked proposal keeps its mark** („(proposed, picked by the owner, <date>)") until
   the owner restates the line in their own words or a voice digest confirms it; then
-  the mark goes, as a change item.
+  the mark goes, as a change item. **A draft** („(drafted by Claude, <date>)") keeps its
+  mark the same way, and its mark goes too where the owner confirms the line as it
+  stands.
 - **Benefits and their ranking are the owner's.** Propose a new benefit or a re-ranking
   — a caller's ranking difference among them — as an item of its own, never folded
   into a section's edit.

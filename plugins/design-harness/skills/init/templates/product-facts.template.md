@@ -11,6 +11,10 @@ settling the homepage writes where none is set. A line marked „Open — needs 
 owner" is a slot no page fills with a stand-in. A line marked „(proposed, picked by the
 owner, <date>)" is a guess the owner chose from the proposals `/design-harness:init`
 made: a page treats it as the owner's word, and a refresh asks whether it still holds.
+A line marked „(drafted by Claude, <date>)" is a guess `/design-harness:init` wrote
+without asking, where the owner is rarely the one to know: a page builds on it, but it
+is not the owner's word, and a refresh asks whether it still holds; the mark goes when
+the owner restates or confirms it.
 The „Stage" line is the one place the file says whether the product is built yet; while
 it says the product is not available to customers, every capability is planned, and a
 page says what the product will do, never that it does.
@@ -43,7 +47,7 @@ page answers, in the owner's words or as the owner picked them.
 
 ## The benefits
 
-The owner's, in the owner's order: B1 matters most.
+In order: B1 matters most. The owner's, save a line marked as drafted.
 
 {{facts.benefits}}
 

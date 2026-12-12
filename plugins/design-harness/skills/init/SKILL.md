@@ -15,8 +15,9 @@ from the owner's interview, a product UI's drafted from its code, a README's fro
 project and at most three questions —, and gives every
 surface's `CLAUDE.md` the section that tells the project's ordinary sessions how to work
 on it (below, „C"). It writes what the
-owner, the code or the brief said, and what the owner picked from its proposals, marked
-as picked, and nothing else: **a question nobody answers becomes an `Open — needs the
+owner, the code or the brief said, what the owner picked from its proposals, marked as
+picked, and what it drafted where the owner is rarely the one to know, marked as
+drafted, and nothing else: **a question nobody answers becomes an `Open — needs the
 owner: <what>` line, never an invented answer.** It never rewrites a record that
 exists.
 
@@ -205,8 +206,9 @@ unless setup found it elsewhere.
 
 Eight topics, in this order. The owner may have only an idea, and is rarely a designer
 or a marketer: what they cannot be expected to know, the run proposes and the owner
-picks, and what only they can know they say or leave open. **Without `auto`**, each
-topic is asked after a short printed line saying what it is for, in `AskUserQuestion`
+picks, or drafts without asking, and what only they can know they say or leave open.
+**Without `auto`**, each topic that asks something is asked after a short printed line
+saying what it is for, in `AskUserQuestion`
 calls of at most four questions each: one call where the topic's questions fit, else the
 next call straight after (the topic says which). Every question has two to four options;
 the tool adds „Other", which takes a free answer, to each question by itself, and it is
@@ -234,15 +236,15 @@ not one of the four. The options:
   not apply to it, save that it states no number, price, customer or proof and no
   capability the source does not name.
 - **A bet** — a question about the market the product is sold into: who arrives, what
-  they do today instead, why they say no, how they arrive, the benefits, what the
-  product is sold as — offers up to three proposals (two where its first option is an
+  they do today instead, why they say no, how they arrive, what the product is sold
+  as — offers up to three proposals (two where its first option is an
   answer marked as above), each a plain sentence drawn from the description (topic 1),
   the brief and the repository and marked „(proposed)", then „I don't know" (its
   description: „Nothing is guessed: it is written down as unknown, and design runs don't
   rely on it"), which writes the `Open — needs the owner` line as „Leave it open" does
   elsewhere. Every bet but what the product is sold as is a multi-select, since more than
   one answer may hold at once (several kinds of visitor; a visitor who gets by with two
-  things today, doubts two things or arrives two ways; several benefits), and its
+  things today, doubts two things or arrives two ways), and its
   question ends „Your best guess is fine: tick every one that applies." What the product
   is sold as is one name, so a single choice, its question ending „Your best guess is
   fine." Each proposal ticked is written with the mark „(proposed, picked by the owner,
@@ -253,6 +255,20 @@ not one of the four. The options:
   or typed text is passed over: the question is open only where nothing else is given. A
   proposal states no fact: no number, price, customer or proof, and no capability the
   description and the brief do not name.
+- **A draft** — what the product gives its customers (the benefits, topic 5), a
+  judgement of what sells that the owner is rarely the one to make — is not asked. Once
+  the interview's answers are in, before S2, the run writes it: where the brief states
+  it, as the brief says, unmarked; else drafted from the description (topic 1), the
+  brief, the repository and the owner's answers (the visitor, the next
+  step), each line carrying the mark „(drafted by Claude, <today>)", in `PRODUCT.md`,
+  the product facts and the persona cards alike. A draft states no fact, as a proposal
+  states none. It is not the owner's word: a run builds on it as on any line of the
+  records, and an argument that leads elsewhere needs no reason but selling better; the
+  voice digest may overturn it; the facts' refresh asks whether it still holds
+  (`docs/site/facts.md` → 4); and the mark goes when the owner restates or confirms the
+  line. With no description and no brief to draft from, it is open; under `auto`, it is
+  the brief's, else open. The report lists
+  every draft for the owner to correct (step 5, „Drafted for you").
 - **A fact** — the product's name, its plans and price, what it never
   does, the company, every trust slot's content — is never proposed. Its question offers
   „Type your answer under Other", then „Leave it open". Its answer is the text the owner
@@ -274,11 +290,12 @@ not one of the four. The options:
 
 Without `auto`, a question the brief or the repository answers is still asked, that
 answer offered first (above), so the owner confirms it with one click. **With `auto`**,
-nothing is asked and nothing is proposed: each question is answered from the brief
+nothing is asked, proposed or drafted: each question is answered from the brief
 alone, quoting or closely paraphrasing it, and a question the brief does not answer is
-open. Neither path fills a gap with a plausible guess, a typical value or an example: a
-proposal is a guess only once the owner picks it, and then it carries its mark. The
-one exception is topic 1's drafted description: where the source does not say who the
+open. Neither path fills a gap with a plausible guess, a typical value or an example,
+save a draft (above), which carries its mark from the start: a proposal is a guess only
+once the owner picks it, and then it carries its mark. The one other exception is
+topic 1's drafted description: where the source does not say who the
 product is for, it infers that from whom the source addresses, and its option says so.
 With `auto`, topic 1 takes the stage and the description only where the brief says them;
 nothing is drafted or inferred, and an unstated stage or audience is open.
@@ -404,19 +421,20 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    convinced visitor does next — the outcome a design is ranked by — with set answers by
    stage (an idea: „Join a waitlist", „Book a call with the founder"; being built: „Ask
    for early access", „Join a waitlist", „Book a demo"; launched: „Start a trial", „Book
-   a demo", „Buy"), then „Leave it open"; and what the product is sold as, a bet („What
-   should a visitor take it for, in a few words?").
-5. **The benefits.** One call, one question, and topic 6's first question with it.
-   The benefits, a bet and a multi-select: three proposals, each what the customer gets,
-   in a sentence, most important first; more typed under „Other", up to five in all.
-   Which benefits a page leads with, in what order (the product facts' „Ranking"), is
+   a demo", „Buy"), then „Leave it open"; what the product is sold as, a bet („What
+   should a visitor take it for, in a few words?"); and topic 6's first question.
+5. **The benefits.** Not asked: a draft (above), written once the interview's answers
+   are in. Three, each what the customer gets, in a sentence, most important first,
+   each resting on a capability the description (topic 1) names, and
+   said as planned while the stage is an idea or being built; the brief's own, where it
+   lists them, in its order. Which benefits a page leads with, in what order (the product facts' „Ranking"), is
    never asked: it is a judgement of what sells, which the owner makes by settling a
    built homepage (`docs/site/settle.md` → „The product facts' ranking"), and until then
    a run leads with the benefits' order.
 6. **The craft bar.** Sites whose finish the owner wants theirs to match. No reason is
    asked: most owners cannot put why a site looks well made into words, and a run reads
    each site's captures for that itself. Two parts:
-   - **Its first question**, asked in topic 5's call: „Do you know sites you'd like yours
+   - **Its first question**, asked in topic 4's second call: „Do you know sites you'd like yours
      to be as well made as?" — „Find some for me (Recommended)", „Type their addresses
      under Other", then „Leave it open". Addresses typed are taken as given
      (`https://example.com/`, with a page's own path where the owner names one page). On
@@ -543,7 +561,8 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   as" question, open where neither says it; the trust slots from topic 7; Evidence on
   Hand lists what proof exists and names every absent kind (testimonials, counts, logos,
   press) as absent so no run invents it. Every proposal the owner picked carries its
-  mark, „(proposed, picked by the owner, <today>)"; where the owner gave several answers
+  mark, „(proposed, picked by the owner, <today>)", and every draft its own, „(drafted by
+  Claude, <today>)"; where the owner gave several answers
   to one bet, each is a bullet of its own under its slot, here, in the product facts and
   on the persona cards alike, a picked proposal with its mark and the owner's own words
   without one. `{{stage}}` points
@@ -590,9 +609,9 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   per capability topic 1's description names, open where it
   names none), „never does" (one bullet each), „What the visitor has today, and what
   they believe" (topic 3: what the visitor does today instead and their objection, as
-  the owner said or picked them; open where not), the benefits `B1`…`Bn` in the owner's
+  the owner said or picked them; open where not), the benefits `B1`…`Bn` in topic 5's
   order (each `- **B<n> — <the benefit in a few words>.** <what the customer gets, one
-  sentence>`), each picked proposal carrying its mark at its end, the Ranking (where the brief ranks the benefits for a page,
+  sentence>`), each drafted one carrying its mark at its end, the Ranking (where the brief ranks the benefits for a page,
   `- <page>: B<n>, …` as it says; else „None yet: until the owner settles the homepage,
   a run leads with the benefits' order." — not an Open line, since nobody is asked it), Checkable numbers (`None yet.` where the owner named none), and
   **„Open — needs the owner"**: every Open line of the whole run, one bullet each, so
@@ -1075,6 +1094,11 @@ Then the report, in this order:
 - **Open — needs the owner:** every Open line, each with the record it stands in (a
   site's are listed in its product facts' „Open — needs the owner" section). The runs
   treat each as an open slot, never filled with a stand-in.
+- **Drafted for you:** for a site, every line written with the mark „(drafted by
+  Claude, <today>)", grouped by record, each in full, with one sentence saying these
+  are Claude's guesses at what sells, which design runs test on real pages, and that
+  the owner corrects any of them in their next message; a corrected line is written as
+  the owner's words, unmarked.
 - **Drafted from the code:** for each product UI, the lines of its `PRODUCT.md` marked
   „(from the code)" and the agent's assumptions behind its `DESIGN.md`; for a README,
   the lines of its `PRODUCT.md` so marked and the accent its `DESIGN.md` took, with

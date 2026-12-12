@@ -653,8 +653,7 @@ other than the homepage", which is what S6 tests.
   `us`; one visitor (the freelance translator of the fixture's persona card, objection
   „my spreadsheet already does it"), who arrives as the brief's readers' paragraph has
   it (a colleague's mention, `docs/design/audience/reader.md`); the offer: Wordbill,
-  its plans, never translates anything, next step „start a trial"; the benefits the facts list, in their
-  order; the craft bar „Leave it open"; trust: only the company stated (its name and
+  its plans, never translates anything, next step „start a trial"; the craft bar „Leave it open"; trust: only the company stated (its name and
   address), every other slot not real today; no site — the starter site (the option the
   step recommends). Each answer in the owner's own words that the brief does not give,
   the market's bets among them, is typed under „Other"; the next step „Start a trial" is
@@ -695,11 +694,11 @@ other than the homepage", which is what S6 tests.
   (`docs/site/run.md` → „The scope": the homepage, the run saying so), routing row
   „exploring | not read | none … on one page", the files as S1.
 - **Expected stops:** in `init`, the keys' question, the question of what runs cover,
-  the interview's calls (ten for
+  the interview's calls (nine for
   this State: where the product is, the offer and trust take two each, the first of
-  where the product is being the source question; the craft bar's first question is
-  asked in the benefits' call and, left open, brings no sheet call; every other topic
-  one), and the commit
+  where the product is being the source question; the benefits are not asked; the craft
+  bar's first question is asked in the offer's second call and, left open, brings no
+  sheet call; every other topic one), and the commit
   question — no settings question, setup being unsure of nothing; in `improve`, the arguments →
   the language sheet → the first screens → the learnings → the settle question.
 - **Passes when:**
@@ -726,6 +725,9 @@ other than the homepage", which is what S6 tests.
     first call asks the name, the plans and what it never does, and no question asks for
     a paragraph; `site/product-facts.md` → „In one paragraph" holds the picked
     description;
+  - no question asks the benefits: the product facts list the brief's own, in its order
+    and as its product facts word them, with no „(drafted by Claude, …)" mark, and the
+    report's „Drafted for you" names none of them;
   - `site/CLAUDE.md` ends with the everyday section of `site`, after the mechanics S4
     wrote and between its two marker lines, every placeholder filled: `site/DESIGN.md`
     with the note that the first design run building a look writes it, `site/src/styles/global.css` as the token
@@ -773,23 +775,22 @@ other than the homepage", which is what S6 tests.
   market `us`; the visitor: the who-arrives question's first option and, for each of
   the three questions after it, the first proposal; the offer's first call: the name „Wordbill"
   typed, what it never does „Leave it open"; the
-  next step „Join a waitlist", what it is sold as the first proposal; the benefits: the
-  first two proposals ticked; the craft bar „Find some for
+  next step „Join a waitlist", what it is sold as the first proposal; the craft bar „Find some for
   me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; trust: a human path real, the
   company not real today, and the contact path typed („hello@" the product's own domain,
   as the owner types it); no site — the starter site. At the question of what runs cover „A marketing site",
   as N1's owner. At the commit question „Commit them".
   The repository holds no app of the product.
 - **Expected route:** `init` steps 1–3 as N1 (the question of what runs cover among them); step 4 → A: S1 with the source question
-  first, answered „Nowhere yet", then the stage, the candidates' agent started in the background at the benefits' call and the
+  first, answered „Nowhere yet", then the stage, the candidates' agent started in the background at the offer's second call and the
   sheets asked as the interview's last call once it has returned; S2–S4 as N1; S5 on
   the two ticked sites, their homepages moved from the candidates' folder into the
   snapshot folder before S5's agent starts, which takes their crops only; C, step 5 and
   the commit as N1. Then `improve` as N1's second half: the project's only surface, `site`,
   routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
   page", with the image keys as N1's (none).
-- **Expected stops:** in `init`, the keys' question, the question of what runs cover, the interview's calls (eleven for this
-  State: the source question, the stage, the language, the visitor and the benefits one each; the offer two;
+- **Expected stops:** in `init`, the keys' question, the question of what runs cover, the interview's calls (ten for this
+  State: the source question, the stage, the language and the visitor one each; the offer two;
   trust two, its first a single question; the scaffold one; the sheets one), and the
   commit question; in `improve`, as N1's.
 - **Passes when:**
@@ -811,6 +812,11 @@ other than the homepage", which is what S6 tests.
     `PRODUCT.md` → „Capabilities and Constraints" points to that line, restating no
     stage, and says that while it reads an idea a page says what the product will do,
     never that it does; „Users" → the outcome is the waitlist;
+  - no question asks the benefits: the product facts hold three, `B1`…`B3`, each a
+    sentence of what the customer gets that rests on a capability the description
+    names, said as planned, stating no number, price or customer, and each ending
+    „(drafted by Claude, 2026-12-07)"; the report lists them under „Drafted for you",
+    in full, saying the owner may correct them in the next message;
   - no question asks which benefits the homepage leads with or in what order: the
     product facts' „Ranking" reads „None yet: until the owner settles the homepage, a
     run leads with the benefits' order.", and no Open line names the ranking;

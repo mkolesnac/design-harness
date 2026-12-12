@@ -56,7 +56,9 @@ Everything else about the look is a direction's to choose.
 The persona cards (`{{paths.personasFile}}`) are a lens, not evidence. A line marked
 „(proposed, picked by the owner, <date>)" is a guess the owner chose from the proposals
 `/design-harness:init` made: a run treats it as the owner's word, and the voice digest,
-once there is one, may overturn it.
+once there is one, may overturn it. A line marked „(drafted by Claude, <date>)" is a
+guess `/design-harness:init` wrote without asking: a run builds on it, but it is not the
+owner's word, and the voice digest may overturn it.
 
 ## Product Purpose
 
