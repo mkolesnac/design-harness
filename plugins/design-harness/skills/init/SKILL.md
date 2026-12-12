@@ -235,31 +235,29 @@ not one of the four. The options:
   description is neither a fact quoted nor a proposal: the fact and bet rules below do
   not apply to it, save that it states no number, price, customer or proof and no
   capability the source does not name.
-- **A bet** — a question about the market the product is sold into: who arrives, what
-  they do today instead, why they say no, how they arrive, what the product is sold
-  as — offers up to three proposals (two where its first option is an
+- **A bet** — the one question about the market the product is sold into that the
+  owner is asked, who arrives (topic 3) — offers up to three proposals (two where its first option is an
   answer marked as above), each a plain sentence drawn from the description (topic 1),
   the brief and the repository and marked „(proposed)", then „I don't know" (its
   description: „Nothing is guessed: it is written down as unknown, and design runs don't
   rely on it"), which writes the `Open — needs the owner` line as „Leave it open" does
-  elsewhere. Every bet but what the product is sold as is a multi-select, since more than
-  one answer may hold at once (several kinds of visitor; a visitor who gets by with two
-  things today, doubts two things or arrives two ways), and its
-  question ends „Your best guess is fine: tick every one that applies." What the product
-  is sold as is one name, so a single choice, its question ending „Your best guess is
-  fine." Each proposal ticked is written with the mark „(proposed, picked by the owner,
-  <today>)", in `PRODUCT.md`, the product facts and the persona cards alike: it is the
+  elsewhere. It is a multi-select, since a product may have several kinds of visitor,
+  and its question ends „Your best guess is fine: tick every one that applies." Each
+  proposal ticked is written with the mark „(proposed, picked by the owner, <today>)",
+  in `PRODUCT.md` and the persona cards alike: it is the
   owner's choice of a guess, which a run treats as the owner's word and the voice digest
   may later overturn. Text typed under „Other" is the owner's own words, written
   unmarked, beside any proposal ticked with it. „I don't know" ticked beside a proposal
   or typed text is passed over: the question is open only where nothing else is given. A
   proposal states no fact: no number, price, customer or proof, and no capability the
   description and the brief do not name.
-- **A draft** — what the product gives its customers (the benefits, topic 5), a
-  judgement of what sells that the owner is rarely the one to make — is not asked. Once
-  the interview's answers are in, before S2, the run writes it: where the brief states
+- **A draft** — the rest of the market: what each visitor does today instead, why they
+  say no and how they arrive (topic 3), what the product is sold as (topic 4) and what
+  it gives its customers (the benefits, topic 5), judgements of what sells that the
+  owner is rarely the one to make — is not asked. Once the interview's answers are in,
+  before S2, the run writes each: where the brief states
   it, as the brief says, unmarked; else drafted from the description (topic 1), the
-  brief, the repository and the owner's answers (the visitor, the next
+  brief, the repository and the owner's answers (the visitors, the next
   step), each line carrying the mark „(drafted by Claude, <today>)", in `PRODUCT.md`,
   the product facts and the persona cards alike. A draft states no fact, as a proposal
   states none. It is not the owner's word: a run builds on it as on any line of the
@@ -392,7 +390,8 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    - **Being built:** the price is asked as the plan the owner has (open where there is
      none yet); the next step's answers are early access's.
    - **Launched**, or open: every topic as written.
-2. **Language and market.** One call, two questions. The site's language: one option
+2. **Language and market.** One call, two questions, and topic 3's question with them.
+   The site's language: one option
    per language preset (the files of `lib/languages/`, without `.test`), at most three
    (with more, „Type your answer under Other" in their place); a language typed under
    „Other" that has no preset cannot be written yet, and the report says a preset is
@@ -400,29 +399,25 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    Other", then „Leave it open" — no country is proposed. A country typed is written as
    its lower-case ISO country code; „Worldwide" as `worldwide`, the market of a product
    sold everywhere alike.
-3. **The visitor.** One call, four questions, each a bet and a multi-select: who arrives
-   (one or more kinds of visitor, each a persona card); what they do today instead of the
-   product; why they say no (their objection, in their words where the owner has them);
-   and how they arrive (search, a sales call, a colleague's link, an ad) with what each
-   arrival already knows. The four are asked together, so the who-arrives question's
-   first option (the brief's or an earlier answer's, else its first proposal) is the
-   visitor the description points to first, and the last three are proposed for that
-   visitor, each naming it in a few words in its question („What do <freelance
-   translators> do today instead?"), never „that visitor": each question shows on a tab
-   of its own. They ask for another visitor's answer by name, typed under „Other", where
-   the owner names more than one. Where the owner leaves that visitor unticked, the
-   three answers are written on no card: each card's three slots are open, save an
-   answer the owner typed for it by name. What moves
-   them, how they read and what they must come to believe are written where the owner
-   volunteers them, else open.
+3. **The visitor.** One question, asked in topic 2's call: who arrives, a bet and a
+   multi-select („Who comes to the site to decide whether to use <the product>?"), one
+   or more kinds of visitor, each a persona card; its first option is the brief's or an
+   earlier answer's, else the visitor the description points to first. For each visitor
+   ticked or typed, three drafts (above), not asked: what they do today instead of the
+   product; why they say no (their objection, as they would say it); and how they arrive
+   (search, a sales call, a colleague's link, an ad) with what each arrival already
+   knows. A visitor the brief describes takes the brief's words for each, unmarked.
+   What moves them, how they read and what they must come to believe are written where
+   the owner or the brief volunteers them, else open.
 4. **The offer.** Two calls. The first, facts only: the product's name; its plans and
    price (not asked for an idea); what it never does. What the product does is not
    asked again: topic 1's description says it, and is the product's paragraph (S2). The second, straight after: what a
    convinced visitor does next — the outcome a design is ranked by — with set answers by
    stage (an idea: „Join a waitlist", „Book a call with the founder"; being built: „Ask
    for early access", „Join a waitlist", „Book a demo"; launched: „Start a trial", „Book
-   a demo", „Buy"), then „Leave it open"; what the product is sold as, a bet („What
-   should a visitor take it for, in a few words?"); and topic 6's first question.
+   a demo", „Buy"), then „Leave it open"; and topic 6's first question. What the
+   product is sold as, what a visitor should take it for in a few words, is a draft
+   (above), not asked: one name.
 5. **The benefits.** Not asked: a draft (above), written once the interview's answers
    are in. Three, each what the customer gets, in a sentence, most important first,
    each resting on a capability the description (topic 1) names, and
@@ -557,8 +552,8 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   the sections `docs/site/records.md` → „`PRODUCT.md`" lists. Users from topic 3 and 4's
   next step; Product Purpose's site's job from topic 4 (the next step a convinced
   visitor takes, then anything else the owner ranks); Positioning from the brief's own
-  statement of what the product is sold as, or, in the interview, from topic 4's „sold
-  as" question, open where neither says it; the trust slots from topic 7; Evidence on
+  statement of what the product is sold as, else topic 4's draft, open where neither
+  is; the trust slots from topic 7; Evidence on
   Hand lists what proof exists and names every absent kind (testimonials, counts, logos,
   press) as absent so no run invents it. Every proposal the owner picked carries its
   mark, „(proposed, picked by the owner, <today>)", and every draft its own, „(drafted by
@@ -608,8 +603,8 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   and price („None yet." for an idea), „What it does" (one bullet
   per capability topic 1's description names, open where it
   names none), „never does" (one bullet each), „What the visitor has today, and what
-  they believe" (topic 3: what the visitor does today instead and their objection, as
-  the owner said or picked them; open where not), the benefits `B1`…`Bn` in topic 5's
+  they believe" (topic 3: what each visitor does today instead and their objection, as
+  the brief says them or drafted; open where neither), the benefits `B1`…`Bn` in topic 5's
   order (each `- **B<n> — <the benefit in a few words>.** <what the customer gets, one
   sentence>`), each drafted one carrying its mark at its end, the Ranking (where the brief ranks the benefits for a page,
   `- <page>: B<n>, …` as it says; else „None yet: until the owner settles the homepage,
@@ -619,9 +614,10 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
 - **`<folder>/audience/personas.md`** from `personas.template.md`: one card per visitor
   named in topic 3 — `## <the visitor, in a few words>`, then `Market: <market>.`
   (`Market: worldwide.` for a product sold worldwide), then
-  who they are, what they do today instead, their objection, how they arrive, each as
-  the owner said or picked it (open where not), a picked proposal with its mark, several
-  answers one bullet each (`PRODUCT.md` above). The file
+  who they are, as the owner said or picked it; what they do today instead, their
+  objection and how they arrive, each as the brief says it or drafted (open where
+  neither); a picked proposal and a draft each with its mark, several answers one bullet
+  each (`PRODUCT.md` above). The file
   says „a lens, not evidence".
 - **`<folder>/audience/reader.md`** from `reader.template.md`: the four paragraphs
   `design-harness blind-read` puts before its persona questions, built from the first

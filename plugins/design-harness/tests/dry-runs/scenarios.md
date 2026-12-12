@@ -694,11 +694,12 @@ other than the homepage", which is what S6 tests.
   (`docs/site/run.md` → „The scope": the homepage, the run saying so), routing row
   „exploring | not read | none … on one page", the files as S1.
 - **Expected stops:** in `init`, the keys' question, the question of what runs cover,
-  the interview's calls (nine for
+  the interview's calls (eight for
   this State: where the product is, the offer and trust take two each, the first of
-  where the product is being the source question; the benefits are not asked; the craft
-  bar's first question is asked in the offer's second call and, left open, brings no
-  sheet call; every other topic one), and the commit
+  where the product is being the source question; the visitor's question is asked in
+  the language's call; the benefits are not asked; the craft bar's first question is
+  asked in the offer's second call and, left open, brings no sheet call; every other
+  topic one), and the commit
   question — no settings question, setup being unsure of nothing; in `improve`, the arguments →
   the language sheet → the first screens → the learnings → the settle question.
 - **Passes when:**
@@ -725,9 +726,11 @@ other than the homepage", which is what S6 tests.
     first call asks the name, the plans and what it never does, and no question asks for
     a paragraph; `site/product-facts.md` → „In one paragraph" holds the picked
     description;
-  - no question asks the benefits: the product facts list the brief's own, in its order
-    and as its product facts word them, with no „(drafted by Claude, …)" mark, and the
-    report's „Drafted for you" names none of them;
+  - no question asks the benefits or what the visitor does today, why they say no or how
+    they arrive: the product facts list the brief's own benefits, in its order and as its
+    product facts word them, and the persona card the brief's visitor („my spreadsheet
+    already does it"; a colleague's mention), with no „(drafted by Claude, …)" mark, and
+    the report's „Drafted for you" names none of them;
   - `site/CLAUDE.md` ends with the everyday section of `site`, after the mechanics S4
     wrote and between its two marker lines, every placeholder filled: `site/DESIGN.md`
     with the note that the first design run building a look writes it, `site/src/styles/global.css` as the token
@@ -772,10 +775,9 @@ other than the homepage", which is what S6 tests.
   The interview's answers: at the source question „Nowhere yet" (the idea is described nowhere
   else); the stage „An idea: nothing is built yet", described as „An
   app that turns a freelance translator's finished job into an invoice"; language `en`,
-  market `us`; the visitor: the who-arrives question's first option and, for each of
-  the three questions after it, the first proposal; the offer's first call: the name „Wordbill"
+  market `us`; the visitor: the who-arrives question's first option; the offer's first call: the name „Wordbill"
   typed, what it never does „Leave it open"; the
-  next step „Join a waitlist", what it is sold as the first proposal; the craft bar „Find some for
+  next step „Join a waitlist"; the craft bar „Find some for
   me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; trust: a human path real, the
   company not real today, and the contact path typed („hello@" the product's own domain,
   as the owner types it); no site — the starter site. At the question of what runs cover „A marketing site",
@@ -789,8 +791,8 @@ other than the homepage", which is what S6 tests.
   the commit as N1. Then `improve` as N1's second half: the project's only surface, `site`,
   routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
   page", with the image keys as N1's (none).
-- **Expected stops:** in `init`, the keys' question, the question of what runs cover, the interview's calls (ten for this
-  State: the source question, the stage, the language and the visitor one each; the offer two;
+- **Expected stops:** in `init`, the keys' question, the question of what runs cover, the interview's calls (nine for this
+  State: the source question, the stage, and the language with the visitor one each; the offer two;
   trust two, its first a single question; the scaffold one; the sheets one), and the
   commit question; in `improve`, as N1's.
 - **Passes when:**
@@ -798,14 +800,20 @@ other than the homepage", which is what S6 tests.
     writing: the price is written „None yet.", and those three slots absent, not open;
   - no question asks what the product does a second time: `site/product-facts.md` → „In
     one paragraph" holds the description as the owner typed it;
-  - every proposal is a bet, at most three to a question, marked „(proposed)", „I don't
-    know" last; every bet but what it is sold as is a multi-select ending „Your best
-    guess is fine: tick every one that applies.", and the visitor's last three questions
-    name the visitor the description points to, never „that visitor"; no option proposes the name, a price,
-    a customer, a trust slot's content or a capability the description does not name;
-  - every picked proposal is written with „(proposed, picked by the owner,
-    2026-12-07)" in `PRODUCT.md`, the product facts and the persona card, and the
-    readers' paragraphs carry no mark; the name, typed, carries none;
+  - the who-arrives question, asked in the language's call, is the interview's only
+    bet: at most three proposals marked „(proposed)", „I don't know" last, a
+    multi-select ending „Your best guess is fine: tick every one that applies."; no
+    option proposes the name, a price, a customer, a trust slot's content or a
+    capability the description does not name;
+  - no question asks what the visitor does today, why they say no, how they arrive or
+    what the product is sold as: the persona card holds the first three, drafted for
+    the picked visitor, the product facts' „What the visitor has today, and what they
+    believe" the first two, and `PRODUCT.md` → „Positioning" what it is sold as, each
+    ending „(drafted by Claude, 2026-12-07)", none stating a number, price or customer,
+    and each listed under the report's „Drafted for you";
+  - the picked visitor is written with „(proposed, picked by the owner, 2026-12-07)" in
+    `PRODUCT.md` and the persona card, and the readers' paragraphs carry no mark; the
+    name, typed, carries none;
   - the product facts carry the stamp `Verified by the owner: 2026-12-07.`, which
     `defaults.facts.stampPattern` matches, and under it the line „Stage: an idea,
     2026-12-07. Nothing is built yet: every capability below is planned.";
