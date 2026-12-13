@@ -332,7 +332,10 @@ write it again). From the project root:
      Other." (with `{port}` where it takes a port) — „It is not served on its own"
      (`start=null`), then „I'll type it under Other".
    „I'll type it under Other" is there only because the tool takes no question with one
-   option; picked with nothing typed, the detection stands, as under `auto`. A question
+   option. It carries no text (picking an option and typing under „Other" exclude each
+   other), so its description says „Picking this answers „<the first option>": to
+   answer, type under Other instead."; picked, it is answered as the first option
+   (`null`, as the detection of an unsure value stands under `auto`). A question
    whose answer may be typed says so in its own text, and no other option points to
    „Other". These questions mark no option „(Recommended)" (save the `kind` question's detected
    kind): setup found nothing to recommend, so the options are the answers, in the order

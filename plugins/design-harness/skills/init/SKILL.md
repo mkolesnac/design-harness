@@ -290,8 +290,11 @@ not one of the four. The options:
   the name or the description with no answer found, topic 1's source question (each left
   with its last, „Leave it open" or „Nowhere yet"), and B's and D's questions that say
   so. The tool takes no question with one option, so such a question offers „I'll type
-  it under Other" beside that one, before it where it is the last; picked with nothing
-  typed, it is answered as that one option.
+  it under Other" beside that one, before it where it is the last. It points to „Other"
+  and carries no text: picking an option and typing under „Other" exclude each other.
+  So its description says what picking it answers and where to type, „Picking this
+  <leaves it open | answers „<that one option>">: to answer, type under Other instead.";
+  picked, it is answered as that one option.
 - **A question with set answers** offers the ones its topic names, and nothing else.
 - **Every question offers „Leave it open" as its last option**, which writes the
   `Open — needs the owner` line — save a bet, whose last option is „I don't know"
@@ -319,10 +322,11 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    the product (what it is and who it is for), one call, one question, the interview's
    first: the source. „Where can I read about your product? Paste its repository (a
    folder on this computer or a link) or any file about it under Other, and I'll draft
-   the description from it." — „I'll type it under Other" (its description: „A
-   folder, a file or a repository link. I read its README and docs, never its code."),
+   the description from it." — „I'll type it under Other" (its description: „Picking
+   this answers „Nowhere yet": paste a folder, a file or a repository link under Other
+   instead. I read its README and docs, never its code."),
    then „Nowhere yet" (its description: „You describe it in a sentence or two next.");
-   „Nowhere yet", or the first option with nothing typed, goes on with no brief, and so
+   „Nowhere yet", or the first option, goes on with no brief, and so
    does typed text that only declines („no", „nowhere", „not yet"). What else is typed is read as one of
    three things:
    - **a link**: it starts with `https://`, `http://` or `git@`, or is one word whose
@@ -359,8 +363,9 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    product, the stage open). Then the description, the owner's own words: „Describe the
    product as you would to a friend: what it is, what it does and who it is for. A
    sentence or two is enough. Type it under Other." — the draft first where there is
-   one (below), then „Leave it open" (with no draft, „I'll type it under Other" before
-   it: „Typing goes under Other" above); every proposal of the topics after it is drawn from
+   one (below), then „Leave it open" (with no answer found, neither a draft nor a
+   description typed at the source question, „I'll type it under Other" before it:
+   „Typing goes under Other" above); every proposal of the topics after it is drawn from
    this answer. It is also the product's paragraph (S2), so no later question asks what
    the product does.
 
@@ -956,15 +961,16 @@ confirms it with one click:
    read it? Type your own under Other." — the reading (for a library or a tool: install
    it and run the first useful command; for an app: run it and see its main screen; for
    a service: call it once), then „I'll type it under Other": the reading is the one
-   answer the project gives (A → S1 → „Typing goes under Other"); picked with nothing
-   typed, it is answered as the reading.
+   answer the project gives (A → S1 → „Typing goes under Other"; its description:
+   „Picking this answers the reading above: to give another, type under Other
+   instead"); picked, it is answered as the reading.
 3. **The pictures' look**, asked only where no `site` surface's `DESIGN.md` names an
    accent colour (an `accent`, `primary` or `brand` token in its frontmatter). „How
    should the README's pictures look?" — „Quiet: GitHub's own greys, with one accent
    colour" marked „(Recommended)", then „Bold: the project's colour carries the
    pictures, in large shapes", each description naming the colour (the logo's where R1
-   found one, else GitHub's blue); the question's text ends „Or type a colour, or a site
-   whose look to match, under Other."
+   found one, else GitHub's blue); the question's text ends „Or type a colour under
+   Other."
 
 **With `auto`**, nothing is asked: each answer is the brief's, else the reading (still
 marked „(from the code)"), else the recommended option; the look, else the quiet one.
