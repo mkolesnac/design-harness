@@ -326,7 +326,8 @@ write it again). From the project root:
      under Other." — „Nobody signs in: every screen is public" (`signIn=null`), then
      „I'll type it under Other".
    - **`language`:** „What language is `<root>/` written in?" — one option per language
-     preset (`lib/languages/`), at most three.
+     preset (`lib/languages/`), at most three; with more, the question's text names the
+     rest, to type under „Other".
    - **`start`:** „How is `<root>/` served while it is worked on? Type the command under
      Other." (with `{port}` where it takes a port) — „It is not served on its own"
      (`start=null`), then „I'll type it under Other".

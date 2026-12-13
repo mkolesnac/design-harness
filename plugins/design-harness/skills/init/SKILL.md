@@ -284,12 +284,14 @@ not one of the four. The options:
 
   The name has none: nothing is written for a product with no name (S2).
 - **Typing goes under Other.** A question whose answer may be typed says so at the
-  end of its own text, „Type it under Other." where its topic gives no other words, and
-  no option points to „Other" — save a question whose one option would be its last
-  („Leave it open", „Nowhere yet"): the name or the description with no answer found,
-  topic 1's source question. The tool takes no question with one option,
-  so such a question offers „I'll type it under Other" before its last; picked with
-  nothing typed, it is answered as its last option.
+  end of its own text, „Type it under Other." where its topic gives no other words (a
+  bet and the craft bar's sheet questions keep the texts their rules give them), and
+  no option points to „Other" — save a question that would otherwise have one option:
+  the name or the description with no answer found, topic 1's source question (each left
+  with its last, „Leave it open" or „Nowhere yet"), and B's and D's questions that say
+  so. The tool takes no question with one option, so such a question offers „I'll type
+  it under Other" beside that one, before it where it is the last; picked with nothing
+  typed, it is answered as that one option.
 - **A question with set answers** offers the ones its topic names, and nothing else.
 - **Every question offers „Leave it open" as its last option**, which writes the
   `Open — needs the owner` line — save a bet, whose last option is „I don't know"
@@ -624,9 +626,10 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   every capability below is planned."; for a launched one, „Stage: launched, <today>.";
   open, „Stage: Open — needs the owner." The title names the product
   (`# What <name> does — …`: the product's name is read from it). One paragraph, plans
-  and price („None yet." for an idea), „What it does" (one bullet
+  and price („None yet." for an idea or on „No price yet"), „What it does" (one bullet
   per capability topic 1's description names, open where it
-  names none), „never does" (one bullet each), „What the visitor has today, and what
+  names none), „never does" (one bullet each; „None named by the owner yet." on „Nothing
+  yet"), „What the visitor has today, and what
   they believe" (topic 3: what each visitor does today instead and their objection, as
   the brief says them or drafted; open where neither), the benefits `B1`…`Bn` in topic 5's
   order (each `- **B<n> — <the benefit in a few words>.** <what the customer gets, one
@@ -826,7 +829,7 @@ came from; never run the app's own commands beyond reading.
 reading first where it has one, marked „(from the code)", so the owner confirms it with
 one click; „Leave it open" last. Typing goes under „Other", as S1 → „Typing goes under
 Other" says: each question's text says what to type there, and a question with no
-reading offers „I'll type it under Other" before „Leave it open".
+reading and no other option offers „I'll type it under Other" before „Leave it open".
 
 1. **Who uses it.** „Who uses `<root>/`, and in which roles? Type your own under
    Other." — the code's reading (the roles it checks, the screens each reaches).
@@ -952,8 +955,9 @@ confirms it with one click:
 2. **What they must do after reading.** „What must they be able to do once they have
    read it? Type your own under Other." — the reading (for a library or a tool: install
    it and run the first useful command; for an app: run it and see its main screen; for
-   a service: call it once), then „Only know what it is" (its description: „The README
-   says what <name> is and where to read more, with no steps to follow").
+   a service: call it once), then „I'll type it under Other": the reading is the one
+   answer the project gives (A → S1 → „Typing goes under Other"); picked with nothing
+   typed, it is answered as the reading.
 3. **The pictures' look**, asked only where no `site` surface's `DESIGN.md` names an
    accent colour (an `accent`, `primary` or `brand` token in its frontmatter). „How
    should the README's pictures look?" — „Quiet: GitHub's own greys, with one accent
@@ -975,7 +979,7 @@ marked „(from the code)"), else the recommended option; the look, else the qui
   - `{{reader}}` — R2's first answer as a paragraph: who they are, where they come from
     (a search, a link, the site), what they know already and what they do not.
   - `{{outcomes}}` — a numbered list: first, „Say in a sentence what <name> is"; then R2's
-    second answer (none for „Only know what it is"); then where to look next, where the project has docs beyond the
+    second answer; then where to look next, where the project has docs beyond the
     README. Where the owner confirmed the project's reading (R2's option marked „(from
     the code)"), the paragraph or the outcome it gave is written with that mark at its
     line's end, as U3 writes `{{users}}`; what the owner typed under „Other" is written
