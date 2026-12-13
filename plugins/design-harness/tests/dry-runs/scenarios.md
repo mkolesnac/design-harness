@@ -726,9 +726,11 @@ other than the homepage", which is what S6 tests.
     first call asks the name, the plans and what it never does, and no question asks for
     a paragraph; `site/product-facts.md` → „In one paragraph" holds the picked
     description;
-  - no question asks the benefits or what the visitor does today, why they say no or how
-    they arrive: the product facts list the brief's own benefits, in its order and as its
-    product facts word them, and the persona card the brief's visitor („my spreadsheet
+  - no question asks the benefits or what the visitor does today, what frustrates them,
+    why they say no or how they arrive: the product facts list the brief's own benefits,
+    in its order and as its product facts word them, and the brief's frustration („I lose
+    an evening a month to billing …") in „What the visitor has today, and what they
+    believe", and the persona card the brief's visitor („my spreadsheet
     already does it"; a colleague's mention), with no „(drafted by Claude, …)" mark, and
     the report's „Drafted for you" names none of them; `PRODUCT.md` → „Positioning" holds
     what Wordbill is sold as in the brief's words („invoicing for freelance translators"),
@@ -807,10 +809,12 @@ other than the homepage", which is what S6 tests.
     multi-select ending „Your best guess is fine: tick every one that applies."; no
     option proposes the name, a price, a customer, a trust slot's content or a
     capability the description does not name;
-  - no question asks what the visitor does today, why they say no, how they arrive or
-    what the product is sold as: the persona card holds the first three, drafted for
-    the picked visitor, the product facts' „What the visitor has today, and what they
-    believe" the first two, and `PRODUCT.md` → „Positioning" what it is sold as, each
+  - no question asks what the visitor does today, what frustrates them, why they say no,
+    how they arrive or what the product is sold as: the persona card holds what they do
+    today, why they say no and how they arrive, drafted for the picked visitor, the
+    product facts' „What the visitor has today, and what they believe" what they do
+    today, what frustrates them about it — the cost in their own world, as they would say
+    it, judging no other product — and why they say no, and `PRODUCT.md` → „Positioning" what it is sold as, each
     ending „(drafted by Claude, 2026-12-07)", none stating a number, price or customer,
     and each listed under the report's „Drafted for you";
   - the who-arrives question's first option is the freelance translator the typed
@@ -826,7 +830,9 @@ other than the homepage", which is what S6 tests.
     never that it does; „Users" → the outcome is the waitlist;
   - no question asks the benefits: the product facts hold three, `B1`…`B3`, each a
     sentence of what the customer gets that rests on a capability the description
-    names, said as planned, stating no number, price or customer, and each ending
+    names — what they end up with or no longer have to do, never a step the product
+    takes, `B1` answering the drafted frustration —, said as planned, stating no number,
+    price or customer, and each ending
     „(drafted by Claude, 2026-12-07)"; the report lists them under „Drafted for you",
     in full, saying the owner may correct them in the next message;
   - no question asks which benefits the homepage leads with or in what order: the

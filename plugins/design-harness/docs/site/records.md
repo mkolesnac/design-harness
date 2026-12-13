@@ -359,8 +359,8 @@ mechanics, for the site's own sessions:
   a stand-in. Of the market, the interview asks only who arrives: each visitor the
   owner picked from its proposals carries the mark „(proposed, picked by the owner,
   <date>)", here and on the persona cards: the owner's word, and a guess. The rest —
-  what each visitor does today, why they say no, how they arrive, what the product is
-  sold as, the benefits — is not asked: the interview takes it from the brief, else
+  what each visitor does today, what frustrates them about it, why they say no, how
+  they arrive, what the product is sold as, the benefits — is not asked: the interview takes it from the brief, else
   drafts it, each draft marked „(drafted by Claude, <date>)" here, in the product facts
   and on the persona cards alike — a guess that is not the owner's word, which a run
   builds on, a refresh of the facts asks about, and the owner's restating or confirming

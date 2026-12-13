@@ -386,10 +386,12 @@ flowchart LR
   the run uses a photograph, an illustration or an abstract shape instead.
 - **Claude drafts what sells.** Some questions are judgements about selling, not
   things you should have to know: what your visitors do today instead of using your
-  product, why they might say no, how they find you, what they should take the product
-  for, and what customers gain from it. Setup doesn't ask them. Claude writes the
-  answers itself, from your description, your visitors and what the product does, with
-  three benefits among them. It marks each with the note "drafted by Claude" and the
+  product, what frustrates them about it, why they might say no, how they find you,
+  what they should take the product for, and what customers gain from it. Setup doesn't
+  ask them. Claude writes the answers itself, from your description, your visitors and
+  what the product does, with three benefits among them. Each benefit says what the
+  customer ends up with, such as the finished thing or the hours saved, not a step the
+  product takes. The first benefit answers the frustration. It marks each with the note "drafted by Claude" and the
   date. If your brief or your product's docs already say these things, setup uses their
   words instead, without the note. A drafted line never states a number, a price, a
   customer or a feature you didn't name. The end of setup lists every drafted line, so

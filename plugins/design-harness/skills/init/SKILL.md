@@ -251,8 +251,8 @@ not one of the four. The options:
   or typed text is passed over: the question is open only where nothing else is given. A
   proposal states no fact: no number, price, customer or proof, and no capability the
   description and the brief do not name.
-- **A draft** — the rest of the market: what each visitor does today instead, why they
-  say no and how they arrive (topic 3), what the product is sold as (topic 4) and what
+- **A draft** — the rest of the market: what each visitor does today instead, what
+  frustrates them about it, why they say no and how they arrive (topic 3), what the product is sold as (topic 4) and what
   it gives its customers (the benefits, topic 5), judgements of what sells that the
   owner is rarely the one to make — is not asked. Once the interview's answers are in,
   before S2, the run writes each: where the brief states
@@ -431,10 +431,12 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    typed the description or picked a draft that names it, and „(proposed)" where the
    draft's audience was inferred (topic 1); else, where the description names no one,
    the visitor it points to first, „(proposed)". For each visitor
-   ticked or typed, three drafts (above), not asked: what they do today instead of the
-   product; why they say no (their objection, as they would say it); and how they arrive
-   (search, a sales call, a colleague's link, an ad) with what each arrival already
-   knows. A visitor the brief describes takes the brief's words for each, unmarked.
+   ticked or typed, four drafts (above), not asked: what they do today instead of the
+   product; what frustrates them about it, as they would say it to a colleague — the
+   cost of today's way in their own world (the hours, the result they settle for, what
+   goes wrong), never a judgement of another product's quality; why they say no (their
+   objection, as they would say it); and how they arrive (search, a sales call, a
+   colleague's link, an ad) with what each arrival already knows. A visitor the brief describes takes the brief's words for each, unmarked.
    What moves them, how they read and what they must come to believe are written where
    the owner or the brief volunteers them, else open.
 4. **The offer.** Two calls. The first, facts only: the product's name; its plans and
@@ -449,8 +451,13 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
 5. **The benefits.** Not asked: a draft (above), written once the interview's answers
    are in. Three, each what the customer gets, in a sentence, most important first,
    each resting on a capability the description (topic 1) names, and
-   said as planned while the stage is an idea or being built; the brief's own, where it
-   lists them, in its order. Which benefits a page leads with, in what order (the product facts' „Ranking"), is
+   said as planned while the stage is an idea or being built. A benefit names what the
+   customer ends up with, or no longer has to do, in their own world — the finished
+   thing, the hours back, the worry gone —, never a step the product takes (it reviews,
+   it captures, it checks): the capability is how the benefit comes about, and its
+   sentence may name it after the outcome. The first answers the frustration drafted
+   for the first visitor (topic 3). Where the brief lists benefits, they are the brief's
+   own, in its order and words, unmarked. Which benefits a page leads with, in what order (the product facts' „Ranking"), is
    never asked: it is a judgement of what sells, which the owner makes by settling a
    built homepage (`docs/site/settle.md` → „The product facts' ranking"), and until then
    the benefits' order stands in for it.
@@ -636,8 +643,8 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   per capability topic 1's description names, open where it
   names none), „never does" (one bullet each; „None named by the owner yet." on „Nothing
   yet"), „What the visitor has today, and what
-  they believe" (topic 3: what each visitor does today instead and their objection, as
-  the brief says them or drafted; open where neither), the benefits `B1`…`Bn` in topic 5's
+  they believe" (topic 3: what each visitor does today instead, what frustrates them
+  about it and their objection, as the brief says them or drafted; open where neither), the benefits `B1`…`Bn` in topic 5's
   order (each `- **B<n> — <the benefit in a few words>.** <what the customer gets, one
   sentence>`; a benefit the brief gives in one line is written `- **B<n> — <its
   line>.**`, in the brief's words, with no sentence added), each drafted one carrying its mark at its end, the Ranking (where the brief ranks the benefits for a page,

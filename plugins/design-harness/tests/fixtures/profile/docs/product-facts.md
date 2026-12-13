@@ -24,6 +24,7 @@ Wordbill is invoicing for freelance translators: it counts the words of each sou
 ## What the visitor has today, and what they believe
 
 - Today: a spreadsheet of word counts and an invoice typed by hand, an evening a month.
+- Frustrated by: „I lose an evening a month to billing, and when a client queries a count I have nothing to show them."
 - Believes: „my spreadsheet already does it" — billing is a chore no tool shortens.
 
 ## The benefits

@@ -161,9 +161,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
     site's visitor (`PRODUCT.md` → Users) would want to hear it;
   - the benefit it rests on, by its number in the product facts, and nothing they
     forbid;
-  - the belief or objection it answers, with its evidence: a theme of the digest with
-    its count, or a belief the product facts name (their „What the visitor has today,
-    and what they believe");
+  - the frustration, belief or objection it answers, with its evidence: a theme of the
+    digest with its count, or one the product facts name (their „What the visitor has
+    today, and what they believe");
   - the cards it is for.
 
   Where the digest is missing (`surfaces.<s>.records.voice` absent), or the export day
@@ -212,6 +212,13 @@ stylesheet as built are what its first screens are drawn in and checked against 
   - **Honesty binds every argument as it binds the page:** claims only from the product
     facts, a guarantee only in its own words, no invented testimonial, count or number,
     no promise the product facts or `PRODUCT.md` rule out, and no threat.
+  - **The visitor's problem may be named as plainly as the product facts state it.** A
+    frustration the facts give („What the visitor has today, and what they believe") is
+    the visitor's own experience, not a claim about the product, and an argument may
+    open on it in the visitor's words, as sharply as they would say it: the honesty
+    rules bind what the product will do about it, which rests on a benefit. It stays the
+    visitor's experience — never a judgement of another product's quality, and never a
+    number the facts do not hold.
 - **What the owner's words change.** An argument the owner combines or changes at the
   argument stop gets its new lines through the copy path before the language sheet or
   the compositions are drawn; a runner-up swapped in afterwards is read once more beside

@@ -40,9 +40,9 @@ One bullet per capability, in the product's own words;
 
 ## What the visitor has today, and what they believe
 
-What the visitor does today instead of the product, and the beliefs and objections a
-page answers, in the brief's or the owner's words, or drafted by Claude where a line
-is so marked.
+What the visitor does today instead of the product, what frustrates them about it,
+and the beliefs and objections a page answers, in the brief's or the owner's words, or
+drafted by Claude where a line is so marked.
 
 {{facts.visitorToday}}
 
