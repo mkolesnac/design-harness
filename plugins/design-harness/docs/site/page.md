@@ -176,8 +176,12 @@ stylesheet as built are what its first screens are drawn in and checked against 
   candidate and was asked for new content (3 → „B, on a run that builds on the
   candidate"), the argument agent (`docs/site/core.md` → 3 → „Argument and copy") also
   writes three or four arguments that differ from one another and from today's page:
-  each leaves a different belief and leads with a different benefit, chooses and orders
-  its own proofs and their carriers, and has its own notes, from which the writer writes
+  each leaves a different belief and takes a different angle — the problem it starts
+  from (a frustration of the product facts), the outcome it promises (a benefit), or the
+  way of today it replaces —, and chooses and orders its own proofs and their carriers.
+  Two arguments may lead with the same benefit where their angles
+  differ; two whose only difference is which benefit comes first are one argument, and
+  the second is rewritten from another angle. Each has its own notes, from which the writer writes
   its headline (three ranked candidates, `docs/site/core.md` → 3 → „The writer"), hero
   lead and section headings and leads, each through the copy path (`docs/site/core.md`
   → 3 → „The copy path"). They are written from the hooks (above, „Hooks"): the agent's
@@ -268,8 +272,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   **A. The argument, as text.** The argument agent's three or four arguments (above)
   reach the owner as text with the diagnosis (step 4), before any direction or
   composition is drawn: for each, its angle, the hook it leads with, the belief it
-  leaves, its ranked headline candidates, the hero lead, and the section headings and
-  leads in order with each proof's carrier. No argument is rendered. The owner picks
+  leaves, its ranked headline candidates, the hero lead, the section headings and leads
+  in order with each proof's carrier, and the copy reader's last answers on the whole
+  argument — what it would remember, and whether it would take the door and, where not,
+  why (`docs/site/core.md` → 3 → „The copy reader"). No argument is rendered. The owner picks
   one, combines two, or keeps today's page's. What is drawn next waits for this answer:
   the argument sets the headline's length, which proof leads and what the hero's picture
   shows, so a direction or a composition drawn round another argument is judged on
@@ -610,7 +616,8 @@ facts alone and names `/design-harness:improve <s> voice <export…>`, which the
 not. Then each argument the same way as the
 page's, one block per angle, naming the hook it leads with and the real evidence, where
 there is any, that it sells better than today's argument (3 → „Several arguments on a
-rework"). On a run that will render directions or compositions this report is printed
+rework"), and the copy reader's last answers on the whole argument (3 → „A. The
+argument, as text"). On a run that will render directions or compositions this report is printed
 before any is drawn and ends on the argument question; the directions agent starts on
 the answer (for a combined or changed argument, once its lines have passed the copy
 path).

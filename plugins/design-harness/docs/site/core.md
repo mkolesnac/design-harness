@@ -242,9 +242,9 @@ The site's own agents:
 |---|---|---|---|
 | Structure (whole-site run only) | 3 | the site map is back (`docs/site/whole-site.md` → „The structure pass"), beside Assessment A; resumed with a change the owner names at the structure stop | today's structure as a site map, its findings, and two or three structures ranked, each with its URLs that go, their 301s, the code tied to them, its gain and its cost |
 | Hooks | 3 | on a run that writes several arguments, beside Assessment A | ten to fifteen hooks, each with its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
-| Argument and copy | 3 | captures and inventories are back; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts) and of the lines the fix round changed |
+| Argument and copy | 3 | captures and inventories are back; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines the fix round changed |
 | Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes and the product facts, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator") |
-| Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags (3 → „The copy reader") |
+| Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags; on a run that writes several arguments, each argument's whole read too — what it would remember and whether it would take the door — read once more after the fix round (3 → „The copy reader") |
 | Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
 
 **What runs together.** The argument agent starts beside the design review. The copy
@@ -1057,6 +1057,20 @@ from the layout component the page imports). A whole-site run's inventory:
     the owner sees any still standing beside the line. In a fixes run it reads every
     heading and lead of the page, kept and changed alike. On a rework it reads every
     argument's lines before the owner is asked to pick one.
+    - **Each argument read whole, for whether it persuades.** On a run that writes
+      several arguments, the reader, once it has read an argument's sections, reads its
+      lines again in order, headline to close, as that visitor, and answers two
+      questions of the whole: the one thing it would remember, and whether it would take
+      the page's door (`PRODUCT.md` → Users → „The outcome a design is ranked by") — yes
+      or no, and, where no, what holds it back, in a sentence. A no goes to the argument
+      agent before the fix round: it answers the reason once, in that argument's notes
+      (a proof added or moved, a lead it should open on, a claim the facts back more
+      plainly), and the notes it changes go to the writer in the same fix round as every
+      other mark. After that round the reader reads the argument whole once more, for
+      these two questions alone. Its last answers reach the owner beside each argument at
+      the arguments stop, whatever they say (`docs/site/page.md` → 3 → „A. The argument,
+      as text"), and rank nothing: how a model reading as a visitor answers is not
+      evidence (`docs/site/page.md` → 3 → „Several arguments on a rework").
   - **What the owner's words change.** A wording the owner dictates is used as given:
     it goes through the evaluator and the checks for marks in the report only, and no
     check rewrites it. The orchestrator puts a dictated line in place after the argument
