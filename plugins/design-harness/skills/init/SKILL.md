@@ -290,7 +290,8 @@ not one of the four. The options:
   the name or the description with no answer found, topic 1's source question (each left
   with its last, „Leave it open" or „Nowhere yet"), and B's and D's questions that say
   so. The tool takes no question with one option, so such a question offers „I'll type
-  it under Other" beside that one, before it where it is the last. It points to „Other"
+  it under Other" beside that one: before it where it is a closing option („Leave it
+  open", „Nowhere yet"), else after it. It points to „Other"
   and carries no text: picking an option and typing under „Other" exclude each other.
   So its description says what picking it answers and where to type, „Picking this
   <leaves it open | answers „<that one option>">: to answer, type under Other instead.";
@@ -962,15 +963,15 @@ confirms it with one click:
    it and run the first useful command; for an app: run it and see its main screen; for
    a service: call it once), then „I'll type it under Other": the reading is the one
    answer the project gives (A → S1 → „Typing goes under Other"; its description:
-   „Picking this answers the reading above: to give another, type under Other
-   instead"); picked, it is answered as the reading.
+   „Picking this answers „<the reading>": to answer, type under Other instead.");
+   picked, it is answered as the reading.
 3. **The pictures' look**, asked only where no `site` surface's `DESIGN.md` names an
    accent colour (an `accent`, `primary` or `brand` token in its frontmatter). „How
    should the README's pictures look?" — „Quiet: GitHub's own greys, with one accent
    colour" marked „(Recommended)", then „Bold: the project's colour carries the
    pictures, in large shapes", each description naming the colour (the logo's where R1
    found one, else GitHub's blue); the question's text ends „Or type a colour under
-   Other."
+   Other, for the quiet look in that colour."
 
 **With `auto`**, nothing is asked: each answer is the brief's, else the reading (still
 marked „(from the code)"), else the recommended option; the look, else the quiet one.
@@ -1022,7 +1023,8 @@ marked „(from the code)"), else the recommended option; the look, else the qui
   blue; else the same hue lightened. Each accent reads at 3 : 1 or more on
   its mode's ground (`design-harness contrast 'accent=<accent>' '#ffffff' --pair
   '<accentDark>' '#0d1117'`); a pair that does not is darkened (light) or lightened
-  (dark) until it does. `{{overview}}` one or two sentences: the quiet or the bold look,
+  (dark) until it does. `{{overview}}` one or two sentences: the quiet or the bold look (the quiet one for a
+  colour typed under „Other"),
   or the site's, named as such („The site's look, carried into the README: …").
 
 ## C — Every surface's everyday section
