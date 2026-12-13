@@ -9,7 +9,7 @@ skills that run it. A project provides only its design records; the plugin write
 one small settings file, `design-harness.json`, itself. Nothing in a project's
 configuration names a command, a hook or a module of the project's own.
 
-**How it works**, in plain terms and diagrams — the three commands, setup, what a
+**How it works**, in plain terms and diagrams — the four commands, setup, what a
 project keeps, which run a request gets, each step of a run, what it reads and writes,
 when the owner is asked: [`plugins/design-harness/docs/how-it-works.md`](plugins/design-harness/docs/how-it-works.md).
 
@@ -124,6 +124,7 @@ From a Claude Code session in the project:
 | `/design-harness:init` | sets the project up, once (above) |
 | `/design-harness:improve` | every design run, on the site, the product UI or the README: say what is wrong, or name a page, a screen or a surface |
 | `/design-harness:lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
+| `/design-harness:sync` | brings the marketing site back in step with the app: finds what changed in the app's code, then corrects, removes or adds it on the pages and in the product facts, on a branch you merge |
 
 `/design-harness:improve` takes a scope (`web/pricing`, `app/invoices`, or a surface
 alone for the whole site or app, which asks which part to review when the app has a
@@ -143,9 +144,13 @@ an unattended run, and, on a site or a product UI:
 
 Three notes ask it for work on a site's records rather than a design: `settle` (whether to
 settle the look or a page, asked by a run at its end anyway), `refresh the facts` (the
-product facts brought up to date with the product, on your yes; a run's report says when
-they are stale), and `voice <export…>` (what customers said, counted into the voice
+product facts alone brought up to date with the product, line by line on your yes; `sync`
+does it together with the pages), and `voice <export…>` (what customers said, counted into the voice
 digest).
+
+`/design-harness:sync` needs nothing after it. It asks, in one go, only what the code can't
+answer: whether to take down a page or a customer's quote about a feature that is gone, redraw a picture that
+shows the old app, or redesign a page around a new feature. It takes `auto` too.
 
 A run that builds works in its own git worktree, commits on its branch, and ends with the
 branch's name and a preview link; it never merges. When you say the work is done, the run

@@ -4,7 +4,8 @@
 
 The procedure is the skill every run starts in (`skills/improve/SKILL.md`), the engine
 (`docs/engine/steps.md`), the site docs (`docs/site/*.md`), the product-UI docs
-(`docs/ui/*.md`), the lessons skill (`skills/lessons/SKILL.md`) and what
+(`docs/ui/*.md`), the lessons skill (`skills/lessons/SKILL.md`), the sync skill
+(`skills/sync/SKILL.md`) and what
 `/design-harness:init` writes
 (`skills/init/templates/`, `skills/init/scaffold/`); a consuming project adds
 its records (`PRODUCT.md` with its „Design-run instructions", `IDENTITY.md`, `DESIGN.md`
@@ -206,7 +207,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   A consuming project that changes, outside a run, the lines its records give the
   routing — `IDENTITY.md`'s look and page lines and „Fixed and open", the look in
   `PRODUCT.md`, its „Design-run instructions" — walks the sets of its surfaces' kinds
-  (1–4 for a `site` surface, 5 for a `ui` surface, 6 for a `readme` surface) against its own settings and
+  (1–4 and 7 for a `site` surface, 5 for a `ui` surface, 6 for a `readme` surface) against its own settings and
   records: the walker is given the project root in place of the fixture's, and reads
   each scenario's pages and screens as that project's of the same kind.
 - **Parallel sessions.** Sessions that change the plugin at the same time each work in a

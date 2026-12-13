@@ -31,6 +31,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   skills/init/                      sets a project up: the machine, the keys, the settings, every surface's records
   skills/improve/                   the one way into a design run: picks the surface, routes by its kind
   skills/lessons/                   files a session's design lessons by step 8's routing
+  skills/sync/                      brings a marketing site back in step with its app (docs/site/sync.md)
   skills/impeccable/, skills/{evaluate,fortify,journey,organize}/   the vendored skills
   agents/                           the vendored Impeccable agents; the dry-run walker
   docs/engine/steps.md              the steps every design run takes

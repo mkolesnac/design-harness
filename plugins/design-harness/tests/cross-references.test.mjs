@@ -28,6 +28,7 @@ const SCANNED = [
   'skills/improve',
   'skills/init',
   'skills/lessons',
+  'skills/sync',
   'agents/dry-run-walker.md',
   'tests/dry-runs',
 ];

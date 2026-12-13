@@ -191,4 +191,10 @@ export const TOOLS = [
     path: 'tools/nbsp-diff/nbsp-diff.mjs',
     summary: "which changed files of the surface's source (srcGlob) lost non-breaking spaces against a git ref",
   },
+  {
+    name: 'sync-check',
+    run: 'node',
+    path: 'tools/sync-check/sync-check.mjs',
+    summary: 'whether the app changed since each marketing site was last checked against it, and the record a sync leaves',
+  },
 ];

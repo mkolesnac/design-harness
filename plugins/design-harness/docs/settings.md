@@ -504,8 +504,11 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   and what they believe", the benefits `B1`…`Bn`, „Ranking" (per page), „Checkable
   numbers", „Open — needs the owner".
 - **Written by:** `/design-harness:init` on a site (minimal, an owner-dated stamp); then
-  `/design-harness:improve <s> refresh the facts`, with the owner's yes. A run never starts it.
-  The one edit a design run makes besides: settling the homepage writes its „Ranking" line where
+  `/design-harness:sync`, on the branch that brings the pages up to date with them, the merge
+  the owner's yes (`docs/site/sync.md`), which also writes under the stamp the line that says
+  what its site was last checked against (`defaults.facts.sitePattern`); or
+  `/design-harness:improve <s> refresh the facts`, the facts alone, with the owner's yes. No
+  design run starts either. The one edit a design run makes besides: settling the homepage writes its „Ranking" line where
   none is set (`docs/site/settle.md` → „The product facts' ranking").
 - **Read by:** the facts check (`docs/site/core.md` → 1): a run refreshes nothing and
   reports staleness — when the stamp's commit is older than commits touching any `ui`
@@ -687,6 +690,9 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   (?<date>\d{4}-\d{2}-\d{2})(?:, at commit (?<sha>[0-9a-f]+))?`, the facts' stamp line
   (was `product.facts.stampPattern`). Read by the facts check and
   `/design-harness:improve <s> refresh the facts`; a stamp it does not find counts as behind.
+- **`defaults.facts.sitePattern`** — `Site (?<site>\S+) checked against these facts:
+  (?<date>\d{4}-\d{2}-\d{2})(?:, at commit (?<sha>[0-9a-f]+))?`, the line a sync writes under
+  the stamp for its site (new). Read by `design-harness sync-check`.
 - **`defaults.facts.paragraphSection`** — `## In one paragraph`, the facts' section the
   product's paragraph is read from (was `product.oneParagraph`, a copy of it).
 - **`defaults.facts.maxAgeDays`** — `60`: with no `ui` surface whose commits date the
@@ -884,8 +890,8 @@ terminal. The ones every procedure uses:
 Besides every key of the file, resolved: `settingsPath`, `projectRoot`, `mainTree` (the
 parent of the git common dir), `tree` (the worktree's name, `main` in the main tree),
 `stateDir` (`<main tree>/.design-harness/`, the tools' project state — the craft-bar
-store, the spend ledger, the pending image generations, a replaced version-1 file, and
-the saved sign-ins; git ignores it through the clone's `.git/info/exclude`, „How setup detects", item 5), `userStateDir` (`~/.cache/design-harness/<project-slug>/`), `port`
+store, the spend ledger, the pending image generations, a replaced version-1 file, the
+record of each site's last sync, and the saved sign-ins; git ignores it through the clone's `.git/info/exclude`, „How setup detects", item 5), `userStateDir` (`~/.cache/design-harness/<project-slug>/`), `port`
 (with `--port`), `surface` (with `--surface`), `defaults`, and `imageKeys` — whether
 each image key is set, `true` or `false`, never its value („The image keys"). Per
 surface:
@@ -933,6 +939,7 @@ plugin disagree.
     — what each argument means, a folder of captures the note names included:
     `skills/improve/SKILL.md` → „Arguments"
   - `/design-harness:lessons` `[<surface>] [auto]`
+  - `/design-harness:sync` `[<surface>] [auto]`
 
   The vendored skills, by name only (what they do is their upstream's, „Updating
   Impeccable and Intent" in `docs/maintaining.md`): `/design-harness:impeccable`,
@@ -954,12 +961,12 @@ plugin disagree.
   `app-shots`, `measure`, `crop`, `page-mock`, `page-text`, `page-set`, `option-sheet`,
   `lightest-pixel`, `contrast`, `detect-overlay`, `site-walks`, `pw-walk`, `blind-read`,
   `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
-  `composite-masked`, `composite-edit`, `nbsp-diff`.
+  `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
   whole: `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,
   `settings`, `site/app-pictures`,
   `site/core`, `site/facts`, `site/look`, `site/maintain`, `site/page`, `site/pictures`,
-  `site/records`, `site/run`, `site/settle`, `site/verification`, `site/voice`,
+  `site/records`, `site/run`, `site/settle`, `site/sync`, `site/verification`, `site/voice`,
   `site/whole-site`, `ui/core`, `ui/new-screen`, `ui/run`, `ui/second-area`,
   `ui/whole-surface`. The name is stable; a heading or a step number inside the doc is
   not.
@@ -979,7 +986,8 @@ plugin disagree.
   - in `IDENTITY.md`, the first line `look: …` and, in each „Pages" row, its
     `composition: …`;
   - in the product facts, the title `# What <product> does …`, the stamp line
-    (`defaults.facts.stampPattern`) and the „Stage" line;
+    (`defaults.facts.stampPattern`), the „Stage" line and a sync's line for its site
+    (`defaults.facts.sitePattern`);
   - in the persona cards, each card's `Market:` line;
   - in a surface's `CLAUDE.md`, the everyday section's two marker lines.
 - **The steps a rule of „Design-run instructions" is filed under**, as its `###`

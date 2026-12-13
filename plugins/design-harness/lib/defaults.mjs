@@ -61,6 +61,8 @@ export const DEFAULTS = {
   facts: {
     /** The product facts' stamp line; named groups `date` and, where a commit is named, `sha`. */
     stampPattern: 'Verified (?:against the code|by the owner): (?<date>\\d{4}-\\d{2}-\\d{2})(?:, at commit (?<sha>[0-9a-f]+))?',
+    /** The line a sync writes for its site: what the site's pages were last checked against. */
+    sitePattern: 'Site (?<site>\\S+) checked against these facts: (?<date>\\d{4}-\\d{2}-\\d{2})(?:, at commit (?<sha>[0-9a-f]+))?',
     /** The section of the facts the product's one paragraph is read from. */
     paragraphSection: '## In one paragraph',
     /** Where there is no `ui` surface to compare the stamp's commit with, a stamp this old is reported. */

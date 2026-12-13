@@ -17,7 +17,8 @@ so the next run starts closer to what you want.
 
 ## How you use it
 
-Everything goes through three commands, typed in Claude Code, in your project:
+Everything goes through four commands, typed in Claude Code, in your project. These
+three carry each design request:
 
 ```mermaid
 flowchart LR
@@ -40,6 +41,10 @@ flowchart LR
   improve.
 - **`/design-harness:lessons`** turns what you rejected or corrected into notes the next
   run reads. You rarely type it: a run starts it for you when you say the work is done.
+
+The fourth, **`/design-harness:sync`**, is for later, when your app has changed and your
+site may no longer match it. You type it alone, and it finds what changed from your app's
+code (see "Keeping the site in step with your app").
 
 Claude runs everything else behind the scenes: the screenshots, the measurements and
 the reviewers. Nothing needs configuring by hand.
@@ -258,6 +263,66 @@ answers: settle it, or keep choosing. Before any of this, a whole-site run asks 
 pick the site's structure, meaning which pages there are and how they link, from 2–3
 proposals.
 
+## Keeping the site in step with your app
+
+Your app goes on changing after the site is built. A feature is added, works differently
+or goes, and the site still describes the old one. `/design-harness:sync` brings the site
+up to date. You type it with nothing after it: you don't need to know what changed. It
+also updates the **product facts**, the file that says what your product does, costs and
+never does (`product-facts.md`, in your site's folder unless your project keeps it
+elsewhere). Every claim on the site rests on that file.
+
+It looks at everything that changed in your app's code since the last sync or, the first
+time, since the product facts were last checked. This works when the app's code is in the
+same repository as the site. If it is in another one, Claude can't read it: it shows you
+what the product facts say today, and asks you what is no longer true.
+
+```mermaid
+flowchart TD
+  a["Reads what changed<br>in your app's code"] --> c["A separate Claude checks<br>what is really gone or new"]
+  b["Reads every page<br>of your site"] --> c
+  c --> d["Decides what each change<br>means for the site"]
+  d --> e(["You answer at most<br>four questions, often none"])
+  e --> f["Updates the pages<br>and the product facts"]
+  f --> r["Checks every page again<br>and writes a report"]
+  r --> g(["You read the report,<br>try the preview<br>and merge the branch"])
+  classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
+  class e,g you
+```
+
+| What changed in your app | What happens on the site |
+|---|---|
+| A feature is gone, or switched off for everyone | What the site says about it is corrected or taken out |
+| A feature works differently, or has a new name or price | The text that describes it is rewritten |
+| A new feature supports something a page already promises | It gets one line there, where the page has room for it |
+| Any other new feature | It is added to the product facts only, and the site stays as it is |
+| A new feature could change what a page is about | You are asked whether to redesign the page around it |
+| A page is about nothing but a feature that is gone | You are asked whether to take the page down. Recommended: yes, sending its visitors to the nearest page |
+| A customer's quote praises something that is gone | You are asked whether to take the quote off the page. Recommended: yes |
+| A picture shows the app as it no longer is | A wrong word in a picture drawn in the page's code is corrected. Otherwise you are asked whether to have the picture redrawn. Recommended: yes |
+
+The questions come together, before anything is changed, and each marks the answer Claude
+recommends. What doesn't fit into four is listed in the report. If you choose to redesign a
+page or redraw a picture, Claude starts that design run for you afterwards, on the same
+branch, with the request already written. That run then has its own moments where it asks
+you, like any other.
+
+**The report** is what you read before you merge. It lists each change on the site with the
+old words, the new words and what changed in the app; what went into the product facts
+only; and what was left alone, and why.
+
+- **It treats your main branch as what your customers have.** If you merge a feature
+  before you release it, run the sync after the release. A new feature that is switched
+  off, or that no customer can reach yet, is listed in the report and not added to the site.
+- **It leaves the site alone when it isn't sure.** Code that has moved can look like a
+  feature that was removed. So a separate Claude is asked of each change what a customer can
+  do today, without being told what is suspected. Where it can't tell, the site keeps its
+  text and the report says so.
+- **It never rewrites** a customer's quote, an article or another page with a date, or a legal
+  page. If a change made an article or a legal page untrue, the report names it.
+- **It never merges.** You are not asked about each line, so merging the branch is your yes
+  to the new pages and the new product facts together.
+
 ## README runs
 
 A **README run** rewrites your repository's README, the file GitHub shows on your
@@ -443,7 +508,7 @@ branch, so nothing changes until you merge. Your own rules change only when you 
 | `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, sites you admire, and your own rules for runs | both |
 | `DESIGN.md` | The look as built: colours, type, components. Rewritten by a run that changes the look, to match what ships | both |
 | `IDENTITY.md` | Whether the site's look is still being chosen or settled, and each page's status | site |
-| `product-facts.md` | What the product does, costs and never does. Runs warn when it is out of date; you refresh it with `/design-harness:improve web refresh the facts` | site |
+| `product-facts.md` | What the product does, costs and never does. Runs warn when it is out of date; `/design-harness:sync` brings it up to date together with the site | site |
 | `audience/` | Short portraits of typical visitors; optionally a summary of what customers said | site |
 | `calibration/` | A gallery of pictures you reacted to, in folders such as liked, approved, too-loud. On a site, new pictures are judged against it | both |
 | `copy-examples/` | Real headings written natively in your language, and for an app real buttons and labels from apps first built in it, so new text doesn't sound translated. The first run that needs them collects them from public websites | both |
@@ -513,21 +578,28 @@ answer or ask for something different.
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
 | Learn | "Write it" or "Leave it", one per lesson | all |
 
+`/design-harness:sync` is not a design run and has one such moment of its own: the
+questions listed under "Keeping the site in step with your app".
+
 ### Other ways to run it
 
 | Command | What it does |
 |---|---|
 | `/design-harness:improve app/invoices auto` | **Unattended.** Asks nothing and takes each recommended option. You get the branch, its commits and a couple of screenshots. Anything only you can decide comes back as a list of decisions. |
 | `/design-harness:improve app/invoices --spec plan.md` | **Design only.** Goes up to stage 4, then writes the plan for your own team to build. Builds nothing. Not available while a site's look is still being chosen, nor on the README, which a run always builds itself. |
+| `/design-harness:sync auto` | **Unattended**, for the sync: asks nothing, makes the updates it is sure of, and returns its questions as a list of decisions. |
 | `/design-harness:improve --verify plan.md` | **Check someone's build** of such a plan: stage 6 only, returning a list of fixes with pictures. Makes no changes. |
-| `/design-harness:improve web settle` | Settle the site's look. `refresh the facts` updates the product facts; `voice` with exported customer messages summarises what customers said. |
+| `/design-harness:improve web settle` | Settle the site's look. |
+| `/design-harness:improve web refresh the facts` | Updates the product facts alone, line by line with your yes, and leaves the pages as they are. For when the facts need your own words; when the app has changed, use `/design-harness:sync`. |
+| `/design-harness:improve web voice <the files>` | Summarises what customers said, from messages you exported. |
 
 ### Safety rails
 
 Some rules are part of the procedure; others are enforced by small guards that watch
 Claude's own actions in your project (and do nothing in projects without the plugin).
 
-- **Never merges.** Every run ends on its own branch.
+- **Never merges.** Every design run and every sync ends on a branch of its own. A design
+  run that a sync starts shares the sync's branch.
 - **Never uses your browser.** Screenshots come from a separate browser at fixed sizes,
   without your extensions or sign-ins; a guard blocks your own Chrome.
 - **Never reads your keys or writes down passwords.** A saved sign-in keeps only browser
@@ -581,6 +653,7 @@ them yourself.
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options | `page-mock`, `option-sheet` |
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy` |
 | Pictures | Generated pictures in saved styles, cropping, web-ready files; a README's diagrams and terminal pictures in a light and a dark version | `image`, `crop`, `prepare-web`, `readme-pictures` |
+| Keeping up | Whether your app changed since the site was last checked against it | `sync-check` |
 | Setup | Saves an app sign-in; checks your computer; writes and shows the settings | `login`, `doctor`, `setup`, `config` |
 | Design judgement | The bundled Impeccable design skill — its critique, playbooks and polish — plus four smaller skills for flows, states and navigation | `impeccable` |
 

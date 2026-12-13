@@ -5,7 +5,8 @@
 {{stageLine}}
 
 Every claim a page of the site makes rests on a line of this file. It is brought up to
-date by `/design-harness:improve {{surface}} refresh the facts`, which the owner runs, line by line with the
+date by `/design-harness:sync`, with the pages that state it, on a branch the owner merges,
+or alone by `/design-harness:improve {{surface}} refresh the facts`, line by line with the
 owner's yes; no other session edits it, save the „Ranking" of the homepage, which
 settling the homepage writes where none is set. A line marked „Open — needs the
 owner" is a slot no page fills with a stand-in. A line marked „(proposed, picked by the
@@ -29,8 +30,8 @@ page says what the product will do, never that it does.
 
 ## What it does
 
-One bullet per capability, in the product's own words;
-`/design-harness:improve {{surface}} refresh the facts` adds each new one here.
+One bullet per capability, in the product's own words; `/design-harness:sync` adds each
+new one here.
 
 {{facts.capabilities}}
 

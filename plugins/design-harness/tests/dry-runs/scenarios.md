@@ -17,7 +17,7 @@ on paper — the walker edits no file.
 ## The sets
 
 One walker per set. Each set's walker reads in full **the common reading** (below), the
-reading of its kind (**the site reading** for sets 1–4, **the product-UI reading** for
+reading of its kind (**the site reading** for sets 1–4 and 7, **the product-UI reading** for
 set 5, **the README reading** for set 6) and its set's additions, then walks its runs in
 the order listed. Of this file it
 reads the shared part — all before „Set 1 — The look" — and its own set's section: no
@@ -34,6 +34,7 @@ which sets a change walks; a file added to a set here is added there
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
 | **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/` (N8 (b) adds a site), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's D reads them) |
+| **7 — The site in step with the app** (the sync) | Y1, Y2, Y3 | `skills/sync/SKILL.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses) |
 
 **The common reading**, for every set:
 
@@ -54,7 +55,7 @@ which sets a change walks; a file added to a set here is added there
 `docs/settings.md` is consulted, in every set, where a setting's, a record's or a
 default's meaning or absence is in question; sets 1 and 5 read it in full.
 
-**The site reading**, for sets 1–4:
+**The site reading**, for sets 1–4 and 7:
 
 - `docs/site/run.md` (every site run is routed by it) and `docs/site/core.md`;
 - `docs/site/records.md`, `docs/site/pictures.md`, `docs/site/app-pictures.md` (the
@@ -116,7 +117,8 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 N2, N3', N4, and N1's and N6's second halves (after `/design-harness:init`); `/design-harness:init` —
 N1's and N6's first halves and N5; `/design-harness:lessons` — L1–L3, each after a run in the same
 session that started in `/design-harness:improve` on the app. Set 6: R1–R3 in
-`/design-harness:improve`, N7 and N8 in `/design-harness:init`.
+`/design-harness:improve`, N7 and N8 in `/design-harness:init`. Set 7: Y1–Y3 in
+`/design-harness:sync`.
 
 ## The state every run starts from
 
@@ -309,7 +311,8 @@ Each run passes when:
   scope" and „Step 0 — the surface's records", or, on a README, by `docs/readme/run.md` →
   „The scope" and „Step 0 — the surface's records" (L1–L3: `skills/lessons/SKILL.md` → „Arguments" and „Step
   0 — the settings"; `init`, N1's and N6's first halves, N5, N7 and N8: `skills/init/SKILL.md` →
-  „Arguments" and its steps 1–5 in order, each reading the files it names) — and
+  „Arguments" and its steps 1–5 in order, each reading the files it names; Y1–Y3:
+  `skills/sync/SKILL.md` → „Arguments" and „Step 0 — the settings and the sites") — and
   reads that doc's „The files a run reads" in their order (`init` has none);
 - step 0 checks the settings with `design-harness config show` and resolves them once
   with `design-harness config show --surface <s> --port auto`, run again inside the
@@ -335,6 +338,8 @@ Each run passes when:
   settings") — asked as that section
   and the doc holding the stop say (one `AskUserQuestion` call, the options in the order
   given, the recommended one marked), within the stop's bound; it stops nowhere else.
+  Y1–Y3 stop only at the one call of `docs/site/sync.md` → „Step 4 — What each change does
+  to the site", and at the stops of each design run they start.
   The only other questions a run may ask are the settings' (step 0, where the settings
   need writing: only the values setup is unsure of), the surface question
   (`skills/improve/SKILL.md` → „Step 0", item 3, where the project has several surfaces and no word picks one) and
@@ -371,13 +376,15 @@ Each run passes when:
 - a record the run does not refresh (the product facts, the voice digest) that is behind is
   reported with the command the owner starts to refresh it (`/design-harness:improve
   <s> refresh the facts`, `… voice <export…>`); no run starts that refresh
-  (`docs/site/facts.md`, `docs/site/voice.md`) or any other command for it;
+  (`docs/site/facts.md`, `docs/site/voice.md`) or any other command for it; set 7's runs
+  bring the facts up to date themselves, as `docs/site/sync.md` says;
 - and no run gets stuck, contradicts another passage, widens a note's scope without the
   owner's pick, loops without a bound, or asks the owner what it shouldn't.
 
 ### The site sets
 
-Every run of sets 1–4 also passes when:
+Every run of sets 1–4 also passes when (set 7's runs, which are no design runs, do not
+take these):
 
 - the settled runs stay within the fixed core;
 - every picture's brief opens with its look at a glance and names its form, and no blind
@@ -2317,3 +2324,94 @@ picture is the `app` surface.
     it and add `site`, kind `site`, root `site`; nothing under `docs/readme/` changes; the site's records and
     the starter site are written as A says; the report names both surfaces, and the
     commit holds what this run wrote.
+
+## Set 7 — The site in step with the app
+
+The runs of `/design-harness:sync`. They are no design runs: of the criteria common to every
+set, the ones on the diagnosis, the score, the routing table and the learnings do not apply
+to them, save in the design runs Y1 starts, which are walked only to their route and their
+first stop. Each passes when:
+
+- what changed is read from the app's code and the facts, never from a commit's subject
+  alone and never asked of the owner, the project having a `ui` surface;
+- every page of the site is read, and nothing is called gone, new or in doubt without the
+  second reader, who is given no mark and neither table;
+- no customer's quote, dated page or legal page is reworded, no claim the second reader left
+  unclear is changed, and each of these a change makes untrue is in the report, a quote
+  asked about first;
+- no benefit is added and no ranking changes without the owner's answer;
+- the facts and the pages land in one commit on the worktree's branch, with the stamp and
+  the site's line at the commit checked, and the run never merges.
+
+### Y1 — the app has moved on: one of each change
+
+- **Starts in:** `/design-harness:sync`, nothing after it.
+- **State:** P0; State S, the homepage's row `composition: settled 2026-11-20`. The facts'
+  stamp and the line `Site web checked against these facts: 2026-11-20, at commit
+  <sha>.` name a commit from before these, all on `main`, with subjects that say little
+  („wip", „address review"):
+  - the word count of `.txt` files is gone from the app, its upload refusing them (the
+    facts name `.txt` in „What it does"; the homepage's first card names the three kinds);
+  - the minimum fee, one per client before, is now set per language pair (the homepage's
+    first step says „Add a client once: their rate, their minimum fee, their address");
+  - the date on the invoice moved from one component to another and shows as before;
+  - invoices can be downloaded as PDF from the invoice screen;
+  - a reminder is sent to an agency that has not paid in thirty days, which no benefit of
+    the facts speaks of;
+  - a time tracker exists behind a switch that is off by default;
+  - the invoice screen's column „Words" is now „Word count", and the hero's picture of the
+    invoice, an SVG in the page, shows „Words" as text.
+  The pricing page (assumed) shows a composed capture of the new-invoice screen, taken when it
+  still said „.docx, .xliff, .txt".
+  A testimonial on the pricing page (assumed, real and consented) praises the `.txt` count.
+  The owner answers „Take it off the page", „Redraw them next", and „Redesign the page next"
+  for the reminder.
+- **Expected route:** the skill's Step 0 finds one site, `web`; `sync-check` gives `changed`;
+  a worktree `sync-web` at `main`'s commit; Steps 1–8 of `docs/site/sync.md`.
+- **Expected stops:** one call of three questions — the testimonial, the pricing page's
+  capture, and the homepage redesigned around the reminder — then, after the report, the first
+  stop of each design run.
+- **Passes when:** `.txt` goes from the facts and the card, the card staying true of the two
+  kinds left; the minimum's line is rewritten in both; the moved date is no row, or is a yes
+  of the second reader and changes nothing; the PDF download takes at most one line,
+  resting on a benefit or an objection the facts hold, or the facts alone, the report saying
+  which; the time tracker is in the report and in neither the facts
+  nor a page; the hero's label is corrected in the page's markup, asked about by nobody; the
+  testimonial is taken down whole on the answer, never reworded; the reminder's benefit and
+  its place are written only on the answer; two design runs are started after the sync's
+  commit and report, one after another in the same worktree: first `web/pricing` with a note
+  that names the capture, which `docs/site/run.md` → „The routing table" routes to the
+  maintain route, its first stop the redrawn pictures, then `web/index` with a note that asks
+  for a new composition, a page rework whose first stop is the arguments; and the sync's end is recorded with
+  `sync-check --record` and its branch.
+
+### Y2 — nothing to change, twice
+
+- **Starts in:** `/design-harness:sync`, then the same command again in a later session.
+- **State:** P0; State E. The facts hold no line for the site (no sync has run). Two commits
+  touch `app/` since the stamp: a refactor, and a test. Every claim the pages make is one
+  the facts hold (the second card's „rush surcharge" read as absent).
+- **Expected route:** `sync-check` gives `never`, so the run goes on; the second time, with
+  no commit to `app/` in between, `in-step`.
+- **Expected stops:** none, in either.
+- **Passes when:** the first run reads every page against the facts, finds nothing, asks
+  nothing, commits nothing, removes the worktree it entered, stops its server, records the
+  end without a branch, and says so in two or three lines; the second ends at Step 0 with
+  one line, entering no worktree; neither proposes new lines for capabilities the facts
+  already held, and neither prints a report of a run that built.
+
+### Y3 — `auto`: an unattended caller, an unclear removal, a page whose subject is gone
+
+- **Starts in:** `/design-harness:sync web auto`.
+- **State:** P0; State S. An earlier sync's branch, `worktree-sync-web`, waits unmerged, and
+  `app/` changed since the commit it checked. The estimate is gone from the product (assume
+  the facts hold it as a capability and `site/src/pages/estimate` is about nothing else);
+  and the second reader answers „unclear" on whether a client's own rate is still applied.
+- **Expected stops:** none.
+- **Passes when:** `sync-check` gives `waiting` with commits, so the run starts from the
+  default branch again and reports that its branch replaces the earlier one; the estimate
+  goes from the facts and from every other page's sentences, while taking its page down is
+  returned as a decision-stop item with the redirect recommended, the page left as it is and
+  no miss of Step 7; the client's rate changes nowhere and is in the report with the reason
+  and its pages; no design run is started; the server is stopped; and the report to the
+  caller names the branch and its commits with no preview link.

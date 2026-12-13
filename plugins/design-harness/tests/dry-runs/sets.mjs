@@ -153,4 +153,19 @@ export const SETS = {
       'tests/fixtures/profile/site/DESIGN.md',
     ],
   },
+  7: {
+    name: 'The site in step with the app',
+    reads: [
+      ...COMMON,
+      ...SITE,
+      'skills/sync/SKILL.md',
+      'docs/site/sync.md',
+      'docs/site/facts.md',
+      'docs/settings.md',
+      // Y1 starts design runs on the page route and the maintain route.
+      'docs/site/page.md',
+      'docs/site/maintain.md',
+      'tools/sync-check/syncCheckLib.mjs',
+    ],
+  },
 };

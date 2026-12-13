@@ -6,7 +6,10 @@ what the product does, its price, what it never does, its benefits and their ran
 the numbers a page may state. Sessions working on the product never edit them — each
 would draw its own line between a feature and a detail, so the file would bloat and
 still go stale. This procedure brings it up to date in one batch, against one relevance test,
-with the owner's approval.
+with the owner's approval. `/design-harness:sync` (`docs/site/sync.md`) brings the facts up
+to date too, and the site's pages with them, by this file's test and its rules for a line;
+this procedure is for the facts alone, and for what only the owner can say: the „Stage"
+line, a draft to confirm, a benefit or a ranking in their words.
 
 **Its output is a proposal, then edits to the facts file.** It never edits a page, never
 commits, and writes nothing to the file before the owner's yes.
@@ -216,6 +219,8 @@ Apply what the owner approved. Then:
   <sha>.`); with none, the owner's dated word (`Verified by the owner: <date>.`). Check
   the new line matches the pattern and carries the `sha` group where there is a `ui`
   surface.
+- **Leave a sync's line as it is** (`Site <s> checked against these facts: …`, under the
+  stamp): it says what the pages were checked against, and this procedure checks no page.
 - **Re-run step 3's checks**; every checkable number must hold.
 - **Report** what changed in one line per group. The edit is left uncommitted for the
   owner, who commits it as the project commits any change; a site run started after it
