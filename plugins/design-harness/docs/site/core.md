@@ -1042,12 +1042,16 @@ from the layout component the page imports). A whole-site run's inventory:
     the product facts (a line not quite true gets a smaller claim named, and the sentence
     is not bent to fit the fact; a precise but awkward line is what the evaluator is
     there to catch). Its marks go to the fix round with the others; after it, it checks
-    only the lines that round changed, and against the facts alone.
+    only the lines that round changed, against the facts alone — save a line written
+    from a note it changed to answer a no of the copy reader (below, „Each argument
+    read whole, for whether it persuades"), which it reads three ways, as above.
   - **The copy reader — what each section tells a visitor.** A fifth agent, started
     with the evaluator and the argument agent's check on the writer's page (or, when no
     writer ran, when the argument agent has returned), that has seen neither the product
     facts, the argument, the notes, the app nor the pictures. It gets only the words of
-    each section in rendered order — its heading and its lead — and, reading as the
+    each section in rendered order — its heading and its lead —, on a run that writes
+    several arguments also the page's door in `PRODUCT.md` → Users → „The outcome a
+    design is ranked by"'s words, and, reading as the
     site's visitor who has not opened the app (the section reader's paragraph of
     `surfaces.<s>.records.reader`, its `## section`), writes for each section: in one sentence,
     what the visitor gets; every phrase it had to read twice or cannot explain; and
@@ -1065,12 +1069,20 @@ from the layout component the page imports). A whole-site run's inventory:
       or no, and, where no, what holds it back, in a sentence. A no goes to the argument
       agent before the fix round: it answers the reason once, in that argument's notes
       (a proof added or moved, a lead it should open on, a claim the facts back more
-      plainly), and the notes it changes go to the writer in the same fix round as every
-      other mark. After that round the reader reads the argument whole once more, for
-      these two questions alone. Its last answers reach the owner beside each argument at
+      plainly), keeping the argument's angle, the hook it leads with and the belief it
+      leaves (`docs/site/page.md` → 3 → „Several arguments on a rework"), and the notes
+      it changes go to the writer in the same fix round as every other mark. A heading
+      or a lead the writer writes in that round from a changed note goes through the
+      evaluator once for a FAIL, as a rewritten line does („The copy evaluator"), and
+      the argument agent's check after the round reads it three ways („The argument
+      agent's check"). After that round the reader reads the argument whole once more,
+      for these two questions, and reads per section only a section whose heading or
+      lead that round wrote from a changed note. Its last answers reach the owner beside each argument at
       the arguments stop, whatever they say (`docs/site/page.md` → 3 → „A. The argument,
       as text"), and rank nothing: how a model reading as a visitor answers is not
-      evidence (`docs/site/page.md` → 3 → „Several arguments on a rework").
+      evidence (`docs/site/page.md` → 3 → „Several arguments on a rework"). Today's
+      argument is not read whole: its lines go through the copy path as on any run,
+      and „Keep today's argument" reaches the owner without these answers.
   - **What the owner's words change.** A wording the owner dictates is used as given:
     it goes through the evaluator and the checks for marks in the report only, and no
     check rewrites it. The orchestrator puts a dictated line in place after the argument

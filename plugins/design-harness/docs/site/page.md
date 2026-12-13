@@ -62,8 +62,11 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   site's scaffold), or a page the run adds — „Keep today's argument" is not offered: the
   options are the arguments, the one the run ranks first marked „(Recommended)" — by
   real evidence where there is any (3 → „Several arguments on a rework"), else by the
-  product facts' ranking for the page, or, where it names none for the page, by the benefits' order —
-  and the question's text says the page makes no argument today.
+  product facts' ranking for the page, or, where it names none for the page, by the
+  benefits' order, each argument by the benefit its leading hook rests on, and two that
+  lead with the same benefit (3 → „Several arguments on a rework") by the argument
+  agent's own reading of which sells it more plainly to this audience, its reason in one
+  line in the first one's description — and the question's text says the page makes no argument today.
 - **The compositions** (3 → „C"), in a page rework in the settled look, before any
   composition is drawn in code. One call, one question, „Which composition?": one option
   per dealt composition, named by its structure in a few words, the one the run reads as
@@ -168,7 +171,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
 
   Where the digest is missing (`surfaces.<s>.records.voice` absent), or the export day
   in its stamp is more than `defaults.voice.maxAgeMonths` months back, the hooks are
-  written with the product facts as their only evidence — a belief they name — the
+  written with the product facts as their only evidence — a frustration, belief or
+  objection they name — the
   persona cards still naming who each is for, and step 4 says so (4, below). The
   orchestrator resumes the argument agent with the hooks (below).
 - **Several arguments on a rework** (`docs/site/run.md` → „Two modes"). On a rework that renders
@@ -192,7 +196,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   structure the owner picked (`docs/site/whole-site.md` → „Where a site run stops" →
   „The site's structure"): which proofs the homepage carries whole and which have a page
   of their own to send the visitor to. Each argument leads with one hook, named, and
-  answers in its proofs the objection that hook's evidence names. Each also starts from
+  answers in its proofs the frustration, belief or objection that hook answers. Each also starts from
   the audience (`PRODUCT.md` → Users, and what the product facts say the visitor has
   today and believes) and from everything the product facts say the product does, never
   from the current page's copy, and is named by its angle in a few words — for example
@@ -208,8 +212,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
     how a model reading as a visitor answers a sentence is not evidence. With no voice
     digest, or one past `defaults.voice.maxAgeMonths`, real evidence is the figures the
     owner gives, or none, and then today's
-    argument is the recommendation. The agent ranks its arguments by that evidence and
-    says, in one line for the strongest, whether it clears today's argument and on which
+    argument is the recommendation. The agent ranks its arguments by that evidence —
+    two that it backs alike, both leading with the benefit a count backs, by its own
+    reading of which sells that benefit better — and says, in one line for the strongest, whether it clears today's argument and on which
     count; where none does, „Keep today's argument" is the recommendation („Where a site
     run stops" → „The arguments, as text"; on a page that makes no argument today, that
     stop says which is).
@@ -220,9 +225,12 @@ stylesheet as built are what its first screens are drawn in and checked against 
     frustration the facts give („What the visitor has today, and what they believe") is
     the visitor's own experience, not a claim about the product, and an argument may
     open on it in the visitor's words, as sharply as they would say it: the honesty
-    rules bind what the product will do about it, which rests on a benefit. It stays the
-    visitor's experience — never a judgement of another product's quality, and never a
-    number the facts do not hold.
+    rules bind what the product will do about it, which rests on a benefit. It opens a
+    lead — the hero's or a section's — whose next sentence names what the product will
+    do about it, so the lead passes the substance test whole (`PRODUCT.md` → Voice); the
+    headline and every heading still name what the visitor gets. It stays the visitor's
+    experience — never a judgement of another product's quality, and never a number the
+    facts do not hold.
 - **What the owner's words change.** An argument the owner combines or changes at the
   argument stop gets its new lines through the copy path before the language sheet or
   the compositions are drawn; a runner-up swapped in afterwards is read once more beside
@@ -609,7 +617,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
 ## 4 — The recommendation
 
 On a run that wrote several arguments, next print the hooks (3 → „Hooks") — each hook's
-promise, its evidence and the objection it answers — with the voice digest's export day
+promise, its evidence and the frustration, belief or objection it answers — with the voice digest's export day
 from its stamp; where there was no digest, or its export day is more than
 `defaults.voice.maxAgeMonths` months back, one line says the hooks rest on the product
 facts alone and names `/design-harness:improve <s> voice <export…>`, which the owner starts; the run does

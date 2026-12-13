@@ -455,8 +455,10 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    customer ends up with, or no longer has to do, in their own world — the finished
    thing, the hours back, the worry gone —, never a step the product takes (it reviews,
    it captures, it checks): the capability is how the benefit comes about, and its
-   sentence may name it after the outcome. The first answers the frustration drafted
-   for the first visitor (topic 3). Where the brief lists benefits, they are the brief's
+   sentence may name it after the outcome. The first answers the first visitor's
+   frustration (topic 3), as the brief gives it or drafted; where topic 3 leaves the
+   visitor open, no frustration is drafted, and the benefits rest on the description
+   alone, most important first. Where the brief lists benefits, they are the brief's
    own, in its order and words, unmarked. Which benefits a page leads with, in what order (the product facts' „Ranking"), is
    never asked: it is a judgement of what sells, which the owner makes by settling a
    built homepage (`docs/site/settle.md` → „The product facts' ranking"), and until then
