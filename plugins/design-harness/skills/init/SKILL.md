@@ -415,8 +415,8 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    rest of the interview:
    - **An idea:** the plans and price are not asked, and written absent („None yet.");
      trust asks only who runs the site and a human path, or, where its existing site
-     shows proof, as for a launched product (topic 7); the next step's answers are a
-     waitlist's.
+     shows proof from peers, a public record or accountability in writing, as for a
+     launched product (topic 7); the next step's answers are a waitlist's.
    - **Being built:** the price is asked as the plan the owner has („No price yet" where
      there is none yet); trust asks as for an idea (topic 7); the next step's answers are
      early access's.
@@ -505,9 +505,9 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    in writing, a human path) are real today, and, for each real one, what it is. A
    product that is an idea or being built has no proof yet: proof from peers, a public
    record and accountability in writing are written absent without a question, unless
-   its existing site shows one of them (below), when the topic is asked as for a
-   launched product. An absent slot is written absent, not open: a run
-   names it as an item to collect, and designs no place for it.
+   its existing site shows one of those three (below; a human path alone is not one),
+   when the topic is asked as for a launched product. An absent slot is written absent,
+   not open: a run names it as an item to collect, and designs no place for it.
    - **The existing site is read first**, without `auto`, where step 3 found one (its
      settings name it; not a new site). Its settings are resolved with `design-harness
      config show --port auto`, without `--surface`: the surface has no `PRODUCT.md` yet,
@@ -534,8 +534,8 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
      site, named on it, and proof from peers; a public record of expertise and
      accountability in writing; a human path — each offering its options, then „Not real
      today", then „Leave it open". For an idea or a product being built whose site
-     shows no proof, one question, who runs the site and a human path. An option the
-     site check found is first in its question and
+     shows none of those three, or that has no site, one question, who runs the site and
+     a human path. An option the site check found is first in its question and
      carries its mark („(from your site's /about/)"), its description saying what was
      found („3 named quotes"), and for proof from peers that ticking it says the people
      quoted are real and agreed. An option the owner does not tick is absent, unless

@@ -168,7 +168,8 @@ neither. Its sections:
   section whose fact is „Open — needs the owner" is an
   open slot, never filled with a stand-in; and **the substance test** on every heading,
   lead and caption, current and proposed — a line fails if it is
-  1. **vague** — it names no thing the product does;
+  1. **vague** — it names no thing the product does, and nothing in a slot of „Trust is
+     content" the company holds;
   2. **unbacked** — its specifics are neither in the product facts nor in a slot of
      „Trust is content" the company holds, or the facts' „never does" rules it out;
   3. **nothing new** — the visitor learns nothing they did not know;

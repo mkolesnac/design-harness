@@ -62,12 +62,15 @@ ask the owner, with one `AskUserQuestion`, whether
 they still hold: „All still true" first and marked „(Recommended)", then „Something
 changed" with the change typed under „Other". A change named goes through steps 2, 3 and 4
 as an item; „All still true" goes to step 3, and, where that finds nothing, to step 5,
-which writes the owner-dated stamp. „All still true" says nothing changed and confirms
-no guess: every mark stays. A mark goes only where the owner, under „Other", restates
-the line or names it as confirmed, a change item of step 4; the question's text says so.
+which writes the owner-dated stamp. An item the owner's note names (above) is a change
+already named: it goes through steps 2, 3 and 4 whatever the answer. „All still true" says
+nothing else changed and confirms no guess: every mark stays. A mark goes only where the
+owner, under „Other", restates the line or names it as confirmed, a change item of step 4;
+the question's text says so.
 
-If nothing is listed, go to step 3: labels and counts can still have moved under the
-existing claims.
+If nothing is listed and the note names no item, go to step 3: labels and counts can
+still have moved under the existing claims. An item the note names goes through steps 2, 3
+and 4 whatever the log lists.
 
 ## Step 2 — Keep only what a visitor would notice
 
@@ -81,7 +84,8 @@ product, or what a page may say?** A change passes when it is one of these:
 - a changed count among the checkable numbers;
 - a change to the plans or the price;
 - a change of the product's stage (the „Stage" line under the stamp): it became
-  available to customers, or its build began.
+  available to customers, or its build began; or the stage itself, where the file holds
+  no „Stage" line yet.
 
 It fails, and is dropped without a line, when it is a refactor, a bug fix, a performance
 or test change, a copy tweak inside the product that the file does not quote, a design
@@ -180,8 +184,10 @@ The file's own rules bind every proposed line:
   repeat it. The one exception is the „Stage" line under the stamp, which
   `/design-harness:init` writes for the whole product: while it says the product is an
   idea or being built, every capability is planned and a page says what the product
-  will do. A change of stage (the product launched) is an item of its own, its new line
-  „Stage: launched, <date>."
+  will do. A change of stage (the product launched), or a stage the file does not state
+  yet, is an item of its own, its new line „Stage: launched, <date>.", or „Stage: an
+  idea, <date>." or „Stage: being built, <date>.", each of these two followed by „Every
+  capability below is planned."
 - **A picked proposal keeps its mark** („(proposed, picked by the owner, <date>)") until
   the owner restates the line in their own words or a voice digest confirms it; then
   the mark goes, as a change item. **A draft** („(drafted by Claude, <date>)") keeps its
@@ -228,5 +234,6 @@ all" as the recommendation where every item rests on the code or a file it cites
 otherwise the items that do, the others named as the owner's to judge; and the rule that
 the owner approves text they can read. With a `ui` surface and nothing to propose, the
 stamp moves as in step 5 and the caller is told so in one line. With no `ui` surface,
-step 1's question goes back to the caller as a decision-stop item too, step 3 still
-runs, and the stamp, the owner's dated word, does not move.
+step 1's question goes back to the caller as a decision-stop item too, step 3
+still runs, an item the note names is still judged and proposed, and the stamp, the
+owner's dated word, does not move.
