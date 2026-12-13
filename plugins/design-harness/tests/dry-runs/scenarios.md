@@ -862,7 +862,8 @@ other than the homepage", which is what S6 tests.
 
 ### N9 — an existing site with no `PRODUCT.md`: `init` reads the site before trust
 
-- **Starts in:** `/design-harness:init`, typed by the owner, no argument.
+- **Starts in:** `/design-harness:init docs/product-facts.md`, typed by the owner: the
+  product facts' file as the brief.
 - **State:** P0, but `site/PRODUCT.md` is absent: every other record of `web` is as
   committed. `design-harness doctor`: every hard requirement ok, both image keys set in
   the key file, `ffmpeg` present, the playwright-cli skill installed. The site's dependencies are installed in
@@ -877,10 +878,11 @@ other than the homepage", which is what S6 tests.
   asks nothing; step 3: `config show` succeeds but warns „no records for web", so the
   settings stand, no `setup` runs, and the question of what runs cover is not asked (the
   settings have a `site` and a `readme` surface); step 4 → A for `web`: S1 with no source
-  question (this repository's README and docs describe the product), its topics in order;
-  at topic 7, first the site read: `web`'s dev server found or started as
-  `docs/engine/steps.md` → 1 → „The surface's dev server" says, `design-harness page-text
-  --surface web` on `/`, then on the pages the homepage links to on the site
+  question (the brief describes the product), its topics in order; at topic 7, first the
+  site read: the settings resolved with `config show --port auto` (no `--surface`, which
+  refuses `web` until its `PRODUCT.md` exists), `web`'s server started from its `start`
+  line and waited for with `curl`'s retries, `design-harness page-text --surface web` on
+  `/`, then on the pages the homepage links to on the site
   (`/estimate/`, `/pricing/`: the `mailto:` link and the homepage's own fragments are no
   pages), and the server it started stopped; it notes a way to reach a person (the
   header's „Write to us", `mailto:help@wordbill.example`, on `/`) and the price with its

@@ -16,10 +16,8 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   about the look, the item of Impeccable's „Refuse" list no brief earns where the list
   carries one, the identity's fixed core once the look is settled.
 - **Sections and text:** the sections countable on the whole page shrunk to a
-  thumbnail, the count matching the page's header comment — checked with the dev
-  server's sample content in place and, where a development flag in the start command
-  (`surfaces.<s>.start`) turns on content the live site may not have yet (sample
-  quotes), once more on a build without it; every ground and every text at its floor, measured (below, „Grounds and text,
+  thumbnail, the count matching the page's header comment — checked in the state
+  `docs/site/core.md` → 1 → „The dev server" names; every ground and every text at its floor, measured (below, „Grounds and text,
   measured"); no horizontal scroll at any width from 320 to 1920 (`design-harness
   measure --overflow --sweep 320-1920:8`).
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text;
@@ -90,14 +88,8 @@ text laid over it at the lightest pixel under that text.
   measure its title block against its object column at the judging and the wide width
   with `design-harness measure --surface <s>`.
 - **Judge every page in the state the site is designed for** — the dev server as
-  `surfaces.<s>.start` starts it (`docs/site/core.md` → 1), sample content in place
-  where the site shows it only under a development flag. A production build without that
-  content is a fallback the site's tests and build keep honest; it is not judged as a
-  design. It is what production serves until the real content is published, so a change
-  to what stands directly before or after such a section (a gap, a field or an element
-  placed against it) is captured once without the flag and checked for defects: the
-  site built without it, then `design-harness mock-shots` in folder mode on the built
-  folder (`--pages index.html`).
+  `docs/site/core.md` → 1 → „The dev server" says: the proof the company holds, with a
+  flag that shows sample proof off, or its samples judged as absent.
 - **Every piece of the app** is looked at on its scratch page at its widths
   (`docs/site/records.md` → „Scratch pages"), then cropped alone from the page that
   shows it (does it make sense with the section's words covered?) and beside the pieces

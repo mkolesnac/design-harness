@@ -152,9 +152,9 @@ neither. Its sections:
   **A missing slot is an item to collect, not a place to design.** The run's report
   names it (collect testimonials, publish a dated record, write the guarantee, open a
   way to reach a person) as an open item for the owner; the page is designed with the
-  proof that exists, and no argument, composition or build keeps a section, a slot or
-  sample content for proof the company does not hold. A slot the page holds but does not
-  show (a real testimonial left off) is a finding. Who runs the site is a fact, not one
+  proof that exists, and no argument, composition or build keeps a section, a place or
+  sample content for proof the company does not hold. A proof the company holds but the
+  page does not show (a real testimonial left off) is a finding. Who runs the site is a fact, not one
   of these slots („Capabilities and Constraints", above).
 - **Voice** — the interface's copy rules the site adopts, and on top of them its
   discipline: active voice, things named by what the visitor controls; the hero's

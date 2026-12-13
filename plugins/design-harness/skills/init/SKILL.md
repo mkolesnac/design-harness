@@ -214,7 +214,8 @@ next call straight after (the topic says which). Every question has two to four 
 the tool adds „Other", which takes a free answer, to each question by itself, and it is
 not one of the four. The options:
 
-- **Where the brief, the repository or an earlier answer already answers a question**,
+- **Where the brief, the repository, a page of the existing site (topic 7) or an earlier
+  answer already answers a question**,
   that answer is its first option, marked with where it was found, so the owner
   confirms it with one click (where the answer is one of the question's set options,
   that option is the one marked, first; in a multi-select, every option it names). Where
@@ -273,8 +274,9 @@ not one of the four. The options:
   every draft for the owner to correct (step 5, „Drafted for you").
 - **A fact** — the product's name, its plans and price, what it never
   does, who runs the site, every trust slot's content — is never proposed. Its answer is the
-  text the owner types under „Other", or the answer the brief, the repository or an
-  earlier answer gives, offered first as above; never a proposal the run wrote. After
+  text the owner types under „Other", or the answer the brief, the repository, a page of
+  the existing site (topic 7) or an earlier answer gives, offered first as above; never a
+  proposal the run wrote. After
   that answer, its options are its answer for none, where the fact has one, then „Leave
   it open". An answer for none is the owner's own, and writes the fact absent, not open:
   - the plans and price: „No price yet" (its description: „Written down as no price
@@ -412,8 +414,9 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    description typed at the source question (above) is offered as typed, not drafted. The stage changes the
    rest of the interview:
    - **An idea:** the plans and price are not asked, and written absent („None yet.");
-     trust asks only who runs the site and a human path, save proof an existing site
-     shows (topic 7); the next step's answers are a waitlist's.
+     trust asks only who runs the site and a human path, or, where its existing site
+     shows proof, as for a launched product (topic 7); the next step's answers are a
+     waitlist's.
    - **Being built:** the price is asked as the plan the owner has („No price yet" where
      there is none yet); trust asks as for an idea (topic 7); the next step's answers are
      early access's.
@@ -506,19 +509,25 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    launched product. An absent slot is written absent, not open: a run
    names it as an item to collect, and designs no place for it.
    - **The existing site is read first**, without `auto`, where step 3 found one (its
-     settings name it; not a new site): its dev server found or started as
-     `docs/engine/steps.md` → 1 → „The surface's dev server" says, from the project root
-     (`config show --surface <s> --port auto`; where its dependencies are missing,
-     nothing is installed and the site is not read), then `design-harness page-text
-     --surface <s> --base <url> --pages /` and once more with every page of the site the
-     homepage's links name; a server this run started is stopped once they are read
-     (its background command stopped). From the pages' words the run notes, each with
+     settings name it; not a new site). Its settings are resolved with `design-harness
+     config show --port auto`, without `--surface`: the surface has no `PRODUCT.md` yet,
+     which `--surface` refuses (`docs/settings.md` → „`PRODUCT.md` (`product`)" → „When
+     absent"), and the output's `surfaces.<s>.url` and `surfaces.<s>.start` lines are
+     that surface's. Where a server answers at the URL (`curl -s -o /dev/null <url>`
+     exits 0), it is used; otherwise `surfaces.<s>.start`, as that output fills it, is
+     started from the project root in the background (Bash `run_in_background`), and
+     waited for in one command that waits by itself, `curl -s -o /dev/null --retry 45
+     --retry-delay 2 --retry-connrefused <url>` (its Bash `timeout` `150000`); where the
+     site's dependencies are missing, nothing is installed and the site is not read.
+     Then `design-harness page-text --surface <s> --base <url> --pages /`, and once more
+     with every page of the site the homepage's links name; a server this run started
+     is stopped once they are read (its background command stopped). From the pages' words the run notes, each with
      the page it was read on: the operator's details (a legal name, a registration, an
      address); quotes with a person's name; dated entries of things done (a changelog,
      a list of work with dates); a guarantee's wording, and the price; a way to reach a
      person (an e-mail address, a telephone number, a contact form, a chat). Nothing is
-     inferred beyond what a page says. A site that cannot be read (no server answers in
-     the wait, its dependencies missing) is said in one line with why, and the topic is
+     inferred beyond what a page says. A site that cannot be read (its settings not
+     resolving, no server answering in the wait, its dependencies missing) is said in one line with why, and the topic is
      asked as for a project with no site.
    - **The first call:** three multi-select questions — who runs the
      site, named on it, and proof from peers; a public record of expertise and

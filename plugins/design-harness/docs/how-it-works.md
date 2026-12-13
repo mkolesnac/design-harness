@@ -389,8 +389,8 @@ flowchart LR
   yet (no price yet, for example), or leave them open. You type an answer under
   "Other", which every question offers; where a question expects you to type, it says
   so. For an idea, or a product still being built, setup doesn't ask about
-  customers' quotes, a track record or a guarantee: it writes them down as not there
-  yet. For an idea, setup also skips the price, a visitor's
+  customers' quotes, a track record or a guarantee, unless your site already shows them:
+  it writes them down as not there yet. For an idea, setup also skips the price, a visitor's
   next step is joining a waitlist, and your site's
   pages say what the product will do, never that it already does. Pictures of the
   product show what it will make for the visitor, such as a finished invoice, and never
