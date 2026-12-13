@@ -219,7 +219,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
     run stops" → „The arguments, as text"; on a page that makes no argument today, that
     stop says which is).
   - **Honesty binds every argument as it binds the page:** claims only from the product
-    facts, a guarantee only in its own words, no invented testimonial, count or number,
+    facts and the proof `PRODUCT.md` → „Trust is content" holds, a guarantee only in its own words, no invented testimonial, count or number,
     no promise the product facts or `PRODUCT.md` rule out, and no threat.
   - **The visitor's problem may be named as plainly as the product facts state it.** A
     frustration the facts give („What the visitor has today, and what they believe") is

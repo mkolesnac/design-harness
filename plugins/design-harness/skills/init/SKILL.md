@@ -515,7 +515,8 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
      absent"), and the output's `surfaces.<s>.url` and `surfaces.<s>.start` lines are
      that surface's. Where a server answers at the URL (`curl -s -o /dev/null <url>`
      exits 0), it is used; otherwise `surfaces.<s>.start`, as that output fills it, is
-     started from the project root in the background (Bash `run_in_background`), and
+     started from the project root in the background (Bash `run_in_background`, its
+     `timeout` `600000`), and
      waited for in one command that waits by itself, `curl -s -o /dev/null --retry 45
      --retry-delay 2 --retry-connrefused <url>` (its Bash `timeout` `150000`); where the
      site's dependencies are missing, nothing is installed and the site is not read.
@@ -702,8 +703,10 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   records it wrote, and the report lists each with its record (step 5). Where the kept
   facts hold no „Stage" line, or one that differs from topic 1's answer, that answer is
   an Open line of the report too: the line the facts would take („Stage: launched,
-  <today>."), with `/design-harness:improve <s> refresh the facts`, which the owner
-  starts to write it there (`docs/site/facts.md`).
+  <today>."), with `/design-harness:improve <s> refresh the facts — the stage: <topic 1's
+  answer>`, which the owner starts to write it there, the stage passed as its note
+  (`docs/site/facts.md` → „What the owner's note names": a change of the product's
+  stage is an item of its own).
 - **`<folder>/audience/personas.md`** from `personas.template.md`: one card per visitor
   named in topic 3 — `## <the visitor, in a few words>`, then `Market: <market>.`
   (`Market: worldwide.` for a product sold worldwide), then
@@ -915,7 +918,10 @@ reading and no other option offers „I'll type it under Other" before „Leave 
 
 - **`PRODUCT.md`**, at `surfaces.<u>.records.product`, from `skills/init/templates/ui-PRODUCT.template.md`
   (Impeccable's product schema, the sections `docs/ui/core.md` reads), every `{{…}}`
-  replaced; grep it for `{{` — none may remain. `{{productName}}` is the product's name
+  replaced; grep it for `{{` — none may remain. Every path it writes is relative to the
+  project root, whatever root the file U1 read it in uses (`<root>/docs/components.md`
+  for the `docs/components.md` that `<root>/CLAUDE.md` names, `<root>/src/emails/` for its
+  `src/emails/`). `{{productName}}` is the product's name
   (the README's, else the name the app's own screens show — a page title, the header's
   mark — else the `package.json` `name`); `{{surfaceNoun}}` „app" (or what the
   README calls it); `{{root}}` `<root>`; `{{date}}` today.
@@ -938,9 +944,7 @@ reading and no other option offers „I'll type it under Other" before „Leave 
     guide at step 4 (by its section, where it is a section of a larger file); then, where
     U1 found the app's e-mails, one bullet, „**The e-mails** the app sends are built in
     `<each folder or file>`. <Each e-mail whose text the repository does not hold, and
-    where its text is kept.> (from the code)", each path written relative to the project
-    root whatever root the file U1 read it in uses (`<root>/src/emails/` for the
-    `src/emails/` that `<root>/CLAUDE.md` names); then one
+    where its text is kept.> (from the code)"; then one
     bullet per second area U1 found, „**A second area: <its name>** (`<start route>`).
     <The role> works in it, in place of <the main navigation>. (from the code)", its
     name the one its own screens or navigation give it; „None yet." where there is
@@ -966,8 +970,10 @@ reading and no other option offers „I'll type it under Other" before „Leave 
   listed, never asked; the frontmatter holds only tokens the code defines, a `canvas`
   colour among them where the code has a page ground; the body names no code (no path,
   class, custom property or component name); it writes `DESIGN.md` and nothing else and
-  returns the assumptions. Where the app has no look built yet, no `DESIGN.md`: the first
-  run's build writes it.
+  returns the assumptions. C waits for it: a surface's everyday section is filled once
+  its `DESIGN.md` is written, so `{{designAbsent}}` finds it, and step 5's „Drafted from
+  the code" lists the assumptions it returned. Where the app has no look built yet, no
+  `DESIGN.md`: the first run's build writes it.
 - **The calibration gallery**, at `surfaces.<u>.records.calibration`: its `README.md`
   only — „# Calibration gallery", then one line saying the owner's reactions are filed
   here as pictures, one folder per verdict, made when the first picture is filed

@@ -139,7 +139,9 @@ two combined, a change named, all rejected for a new round.
   the run decides what is left to build, and a picture picked there is built as a fix;
   where nothing is then left to build, the run builds and verifies
   nothing and ends as a run on „Verdict only" does: its report prints the before score
-  alone with each kept picture, its readers' marks and the queue, it proposes its
+  (no after score), each kept picture with its readers' marks, the queue, and what 7
+  adds to every report (the content to make, the facts the site does not show, any
+  record behind: `docs/engine/steps.md` → 7), it proposes its
   learnings where the shared step 8 says, and then offers to remove the worktree, once
   `/design-harness:lessons` has reported (none where that skill committed a
   lesson, none where it committed something alone on its branch, „What the site
@@ -243,7 +245,7 @@ The site's own agents:
 | Structure (whole-site run only) | 3 | the site map is back (`docs/site/whole-site.md` → „The structure pass"), beside Assessment A; resumed with a change the owner names at the structure stop | today's structure as a site map, its findings, and two or three structures ranked, each with its URLs that go, their 301s, the code tied to them, its gain and its cost |
 | Hooks | 3 | on a run that writes several arguments, beside Assessment A | ten to fifteen hooks, each with its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
 | Argument and copy | 3 | captures and inventories are back; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines the fix round changed |
-| Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes and the product facts, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator") |
+| Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes, the product facts and the trust slots the notes name, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator") |
 | Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags; on a run that writes several arguments, each argument's whole read too — what it would remember and whether it would take the door — read once more after the fix round (3 → „The copy reader") |
 | Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
 
@@ -566,9 +568,11 @@ from the layout component the page imports). A whole-site run's inventory:
    public changelog) is a finding of the other kind.
 3. **The trust list** (`PRODUCT.md`'s „Trust is content" list), item by item, present or
    absent, and who runs the site (`PRODUCT.md` → „Capabilities and Constraints"), present
-   or missing where the visitor looks for it. A missing trust item goes to the report as
-   an item for the owner to collect, never to the page as a section to fill
-   (`docs/site/records.md` → „Trust is content"); who runs the site, missing where a
+   or missing where the visitor looks for it. Present or absent is read in `PRODUCT.md`,
+   not on the page: a trust item `PRODUCT.md` writes absent (proof the company does not
+   hold) goes to the report as an item for the owner to collect, never to the page as a
+   section to fill (`docs/site/records.md` → „Trust is content"); one `PRODUCT.md` holds
+   that the page does not show is a finding of item 2's other kind; who runs the site, missing where a
    visitor looks for it, goes to the report (7 → „Facts the site does not show"), never
    to a section or the first screen; an operator's line used as a proof
    (a founding year, „years in business", a company section on the homepage) is a
@@ -952,7 +956,8 @@ from the layout component the page imports). A whole-site run's inventory:
   - **A message note per section.** For each section the argument keeps or adds, the
     agent writes what the visitor should take away from its heading and lead: one or two
     plain English sentences naming the claim and the fact behind it in the product
-    facts, and no wording — no phrase in the page's language and no candidate line.
+    facts — or, for a proof the company holds, its slot of `PRODUCT.md` → „Trust is
+    content", by its number — and no wording — no phrase in the page's language and no candidate line.
     Every later step checks a line against its note.
   - **Which lines change.** The headline, the hero's lead and each section's heading
     and lead are kept by default. A line changes only when it fails a named test — the
@@ -992,14 +997,15 @@ from the layout component the page imports). A whole-site run's inventory:
   the argument agent's check and the copy reader together, and every mark they leave
   goes back to the writer in one fix round. A line still marked after that round reaches
   the owner with that check's words, printed with the lines (step 4), and the build uses
-  it — save a line the argument agent still finds untrue to the product facts, which is
+  it — save a line the argument agent still finds untrue to the product facts or to the
+  trust slot it states, which is
   left out, today's line standing where the page has one and, where it has none, the
   line listed as an open question at the report's end (step 4 → „Copy"). When the
   `claude` CLI cannot run, or the evaluator exits 1 or 2, the lines are marked „not
   evaluated", the best-ranked candidate is the line, and the report says so in one line.
   - **The writer — the page's lines, in one voice.** A fourth agent, started when the
     notes are back. It gets the notes, the product facts, `PRODUCT.md` (its Users and
-    Voice sections), the page's kept lines in rendered order, and the native examples
+    Voice sections, and „Trust is content" where a note names one of its slots), the page's kept lines in rendered order, and the native examples
     for the language (`<surfaces.<s>.records.copyExamples>/<language>.md`: real headings and leads from
     sites written in that language, each one the evaluator passed) — not the app, the
     pictures or the argument agent's reasoning; the whole-run bullets and step rules it
@@ -1007,7 +1013,7 @@ from the layout component the page imports). A whole-site run's inventory:
     they ask of the writer, and a file of the app they name is not opened by it. It writes the page's changed lines — on
     a rework, an argument's whole page, headline to close — as one piece in one voice, as
     a native copywriter would say the notes to the site's visitor (`PRODUCT.md`'s Users)
-    who has not opened the app, the facts telling it what is true and the notes what
+    who has not opened the app, the facts and the trust slots the notes name telling it what is true and the notes what
     each section must leave. It writes in the page's language (`surfaces.<s>.language`) from the first
     draft, with no version in another language in between. For the hero headline and
     every changed heading it writes three candidates, each passing Voice, ranks them and
@@ -1051,12 +1057,15 @@ from the layout component the page imports). A whole-site run's inventory:
     and the evaluator's JSON, it reads each line three ways: its literal English
     back-translation beside its section's note (a line that claims what the note does
     not, or leaves the note's claim out), the substance test (`PRODUCT.md` → Voice), and
-    the product facts (a line not quite true gets a smaller claim named, and the sentence
+    the product facts — with, for a line stating proof the company holds, its slot of
+    `PRODUCT.md` → „Trust is content" — (a line not quite true gets a smaller claim named, and the sentence
     is not bent to fit the fact; a precise but awkward line is what the evaluator is
     there to catch). Its marks go to the fix round with the others; after it, it checks
-    only the lines that round changed, against the facts alone — save a line written
-    from a note it changed to answer a no of the copy reader (below, „Each argument
-    read whole, for whether it persuades"), which it reads three ways, as above.
+    only the lines that round changed, against the product facts alone — with, for a
+    line stating proof the company holds, its slot of `PRODUCT.md` → „Trust is content",
+    in that slot's words — save a line written from a note it changed to answer a no of
+    the copy reader (below, „Each argument read whole, for whether it persuades"), which
+    it reads three ways, as above.
   - **The copy reader — what each section tells a visitor.** A fifth agent, started
     with the evaluator and the argument agent's check on the writer's page (or, when no
     writer ran, when the argument agent has returned), that has seen neither the product
@@ -1816,7 +1825,8 @@ from the layout component the page imports). A whole-site run's inventory:
   caused one included — so the owner can name a runner-up afterwards and have it swapped
   without another run. This is printed, never asked.
 - **Copy.** Every line passes the substance test (`PRODUCT.md` → Voice) and rests on a
-  fact in the product facts (`surfaces.<s>.records.facts`); a line that needs one marked there
+  fact in the product facts (`surfaces.<s>.records.facts`), or, where it states proof the
+  company holds, on its slot of `PRODUCT.md` → „Trust is content", in that slot's words; a line that needs one marked there
   „Open — needs the owner" is left out, never filled with a stand-in, and listed as a
   question at the end of the report. Material the argument needs and nobody has made yet
   — a customer's own words, a recording of a task in the app, a real document or case
@@ -1977,7 +1987,7 @@ from the layout component the page imports). A whole-site run's inventory:
 
 - **Content to make:** each item, what it would prove, where it would go once it
   exists — a list the owner works through, since the page ships without it; every trust
-  item the site inventory found missing among them (2b, item 3), and a sample-proof
+  item `PRODUCT.md` writes absent among them (2b, item 3), and a sample-proof
   flag to remove (1 → „The dev server").
 - **Facts the site does not show:** who runs the site, where the site inventory found it
   missing (2b, item 3), as `PRODUCT.md` → „Capabilities and Constraints" gives it, with

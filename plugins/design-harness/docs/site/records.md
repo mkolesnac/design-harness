@@ -164,12 +164,13 @@ neither. Its sections:
   where it is the proof, in one clause, and runs past no more than a few lines; a claim
   stands without a footnote; no sentence threatens; no number but the price, a date or
   one a visitor could check. Then **every line says something**: every section rests on
-  a fact of the product facts, and a section whose fact is „Open — needs the owner" is an
+  a fact of the product facts or on a slot of „Trust is content" the company holds, and a
+  section whose fact is „Open — needs the owner" is an
   open slot, never filled with a stand-in; and **the substance test** on every heading,
   lead and caption, current and proposed — a line fails if it is
   1. **vague** — it names no thing the product does;
-  2. **unbacked** — its specifics are not in the product facts, or the facts' „never
-     does" rules it out;
+  2. **unbacked** — its specifics are neither in the product facts nor in a slot of
+     „Trust is content" the company holds, or the facts' „never does" rules it out;
   3. **nothing new** — the visitor learns nothing they did not know;
   4. **swappable** — it would stand unchanged on a competitor's site;
   5. **a repeat** — it restates the heading above it or the line before it;
