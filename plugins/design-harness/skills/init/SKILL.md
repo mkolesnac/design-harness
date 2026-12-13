@@ -534,9 +534,9 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
      site, named on it, and proof from peers; a public record of expertise and
      accountability in writing; a human path — each offering its options, then „Not real
      today", then „Leave it open". For an idea or a product being built whose site
-     shows none of those three, or that has no site, one question, who runs the site and
-     a human path. An option the site check found is first in its question and
-     carries its mark („(from your site's /about/)"), its description saying what was
+     shows no proof from peers, public record or accountability in writing, or that has
+     no site, one question, who runs the site and a human path. An option the
+     site check found is first in its question and carries its mark („(from your site's /about/)"), its description saying what was
      found („3 named quotes"), and for proof from peers that ticking it says the people
      quoted are real and agreed. An option the owner does not tick is absent, unless
      „Leave it open" is ticked in its question, which leaves that question's unticked

@@ -84,8 +84,9 @@ product, or what a page may say?** A change passes when it is one of these:
 - a changed count among the checkable numbers;
 - a change to the plans or the price;
 - a change of the product's stage (the „Stage" line under the stamp): it became
-  available to customers, or its build began; or the stage itself, where the file holds
-  no „Stage" line yet.
+  available to customers, or its build began; or the stage itself, where the
+  file does not state it yet (no „Stage" line, or an open one) or the owner's note gives
+  another.
 
 It fails, and is dropped without a line, when it is a refactor, a bug fix, a performance
 or test change, a copy tweak inside the product that the file does not quote, a design
@@ -185,9 +186,9 @@ The file's own rules bind every proposed line:
   `/design-harness:init` writes for the whole product: while it says the product is an
   idea or being built, every capability is planned and a page says what the product
   will do. A change of stage (the product launched), or a stage the file does not state
-  yet, is an item of its own, its new line „Stage: launched, <date>.", or „Stage: an
-  idea, <date>." or „Stage: being built, <date>.", each of these two followed by „Every
-  capability below is planned."
+  yet, is an item of its own, its new line „Stage: launched, <date>.", „Stage: being
+  built, <date>. Not available to customers yet: every capability below is planned." or
+  „Stage: an idea, <date>. Nothing is built yet: every capability below is planned."
 - **A picked proposal keeps its mark** („(proposed, picked by the owner, <date>)") until
   the owner restates the line in their own words or a voice digest confirms it; then
   the mark goes, as a change item. **A draft** („(drafted by Claude, <date>)") keeps its
