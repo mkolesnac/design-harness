@@ -618,9 +618,13 @@ The mechanical placeholders take their values from this run, never an Open
 line: `{{surface}}` is the surface's name — the folder's name, as setup names it
 (`docs/settings.md` → „`surfaces`") — and each `{{paths.…}}` a path relative to the
 project root: `{{paths.indexPage}}` `<folder>/src/pages/index.astro` for the scaffold
-(else the site's homepage file), `{{paths.factsFile}}` `<folder>/product-facts.md`,
-`{{paths.personasFile}}` `<folder>/audience/personas.md`, `{{paths.instructions}}`
-`<folder>/CLAUDE.md`, `{{paths.stylesDir}}` `<folder>/image-styles/`; `{{folder}}` the
+(else the site's homepage file), `{{paths.factsFile}}`, `{{paths.personasFile}}` and
+`{{paths.stylesDir}}` the paths of the records `facts`, `personas` and `imageStyles` —
+where the settings name the surface already, its `surfaces.<s>.records.facts`,
+`.personas` and `.imageStyles` from step 3's `config show` (`recordPaths` may put them
+outside the folder); for a new site, `<folder>/product-facts.md`,
+`<folder>/audience/personas.md` and `<folder>/image-styles/` —, `{{paths.instructions}}`
+`<folder>/CLAUDE.md`; `{{folder}}` the
 site's folder; `{{framework}}` the framework preset's name and `{{frameworkName}}` the
 framework as written (Astro); `{{stackShort}}` the stack in a few words (`{{stack}}`
 without its date); `{{languageLine}}` the language preset's `name` and its code

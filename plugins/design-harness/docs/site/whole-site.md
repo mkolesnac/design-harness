@@ -106,7 +106,9 @@ Joins step 2b of every whole-site run, on both routes.
   instead of a surface"), and step 2b's site inventory is answered for the site as a
   whole: where each item of the trust list that exists lives, and who runs the site,
   and whether a visitor reaches each from the navigation; each missing trust item named
-  for the content to make, never given a page or a place of its own; the doors each sampled page ends on, in order of commitment.
+  for the content to make, never given a page or a place of its own, and who runs the
+  site, where it is missing, for the report's facts the site does not show
+  (`docs/site/core.md` → 7); the doors each sampled page ends on, in order of commitment.
 6. **A picture agent per page** (`docs/site/core.md` → 2b, item 6). On a whole-site run,
    each page holding a marked picture gets a picture agent of its own, one after another
    — save on a run that renders directions (the look exploring, with no note or a

@@ -568,7 +568,9 @@ from the layout component the page imports). A whole-site run's inventory:
    absent, and who runs the site (`PRODUCT.md` → „Capabilities and Constraints"), present
    or missing where the visitor looks for it. A missing trust item goes to the report as
    an item for the owner to collect, never to the page as a section to fill
-   (`docs/site/records.md` → „Trust is content"); an operator's line used as a proof
+   (`docs/site/records.md` → „Trust is content"); who runs the site, missing where a
+   visitor looks for it, goes to the report (7 → „Facts the site does not show"), never
+   to a section or the first screen; an operator's line used as a proof
    (a founding year, „years in business", a company section on the homepage) is a
    finding.
 4. **The conversion path**: every door on the page (sign-up, contact, a free tool), in
@@ -1977,6 +1979,11 @@ from the layout component the page imports). A whole-site run's inventory:
   exists — a list the owner works through, since the page ships without it; every trust
   item the site inventory found missing among them (2b, item 3), and a sample-proof
   flag to remove (1 → „The dev server").
+- **Facts the site does not show:** who runs the site, where the site inventory found it
+  missing (2b, item 3), as `PRODUCT.md` → „Capabilities and Constraints" gives it, with
+  where it would stand (the footer, or a page of its own): a line for the owner to have
+  added through its one writer (`docs/site/records.md` → „One writer per trust fact").
+  Where `PRODUCT.md` says it is not named on the site, nothing is listed.
 - **New stagings and missing shots:** each staging a built picture brought that the
   site did not show before, so the owner can keep it as an example (`IDENTITY.md` →
   „Fixed and open"), and, where the project has a `ui` surface, each shot a brief found
