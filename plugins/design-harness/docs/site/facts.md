@@ -60,8 +60,11 @@ by Claude, …)" with its mark
 — and
 ask the owner, with one `AskUserQuestion`, whether
 they still hold: „All still true" first and marked „(Recommended)", then „Something
-changed" with the change typed under „Other". A change named goes through steps 2 and 4 as an item; „All still true"
-goes to step 5, which writes the owner-dated stamp.
+changed" with the change typed under „Other". A change named goes through steps 2, 3 and 4
+as an item; „All still true" goes to step 3, and, where that finds nothing, to step 5,
+which writes the owner-dated stamp. „All still true" says nothing changed and confirms
+no guess: every mark stays. A mark goes only where the owner, under „Other", restates
+the line or names it as confirmed, a change item of step 4; the question's text says so.
 
 If nothing is listed, go to step 3: labels and counts can still have moved under the
 existing claims.
@@ -113,14 +116,30 @@ proposal says so.
   „Checkable numbers"; a number that cannot be counted from here is named in the
   proposal as unverified, never kept silently. The run runs no command of the
   project's to count them.
+- **A visitor with no frustration.** Where „What the visitor has today, and what they
+  believe" says what a visitor does today and nothing of what frustrates them about it,
+  an **add** item (step 4) drafts the line, from that visitor's own lines and the file's
+  paragraph, as `/design-harness:init` drafts it for a new site: the cost of today's way
+  in the visitor's own world (the hours, the result they settle for, what goes wrong),
+  as they would say it to a colleague, never a judgement of another product's quality
+  and no number the file does not hold, ending „(drafted by Claude, <date>)". It goes
+  after what the visitor does today, in the form the section's other lines take. It
+  rests on no code and no file, so step 4's question names it, and it is proposed once
+  in a refresh: step 5's checks do not raise one the owner turned down. The same item
+  brings the file's opening in line: what it says of the mark „(drafted by Claude,
+  <date>)", or, in a file that says nothing of it, a sentence added there, reads that
+  the line is a guess of Claude's, drafted by `/design-harness:init` or by a refresh,
+  which a page builds on and which is not the owner's word. A frustration the file
+  gives, in whatever words, is left as it is; one it lists as open is drafted; and where
+  the section does not say what a visitor does today, nothing is drafted for them.
 
 With no `ui` surface there is no code to search: this step checks only that every
-checkable number has the source the file gives it.
+checkable number has the source the file gives it, and the visitors' frustrations.
 
 ## Step 4 — Propose the edit
 
 One message, in three groups: **add**, **change** and **remove**. Each item gives the
-file's section and the commit or file it rests on, plus:
+file's section and the commit or file it rests on, or that it rests on none, plus:
 
 - **add** — the new text in full, and the bullet or line it goes after;
 - **change** — the current text quoted verbatim from the file („Now:"), then the
@@ -166,15 +185,19 @@ The file's own rules bind every proposed line:
 - **A picked proposal keeps its mark** („(proposed, picked by the owner, <date>)") until
   the owner restates the line in their own words or a voice digest confirms it; then
   the mark goes, as a change item. **A draft** („(drafted by Claude, <date>)") keeps its
-  mark the same way, and its mark goes too where the owner confirms the line as it
-  stands.
+  mark the same way, and its mark goes too where the owner names the line as confirmed
+  as it stands.
 - **Benefits and their ranking change only with the owner's yes.** Propose a new benefit or a re-ranking
   — a caller's ranking difference among them — as an item of its own, never folded
   into a section's edit.
 - **A removed capability is removed everywhere it is stated:** its bullet, every
   benefit and moment that names it, and the checkable numbers.
 - **An open slot stays open** until the owner fills it: a line under „Open — needs the
-  owner" leaves that list only with the owner's text in its place.
+  owner" leaves that list only with the owner's text in its place — save a visitor's
+  frustration (step 3): its approved draft stands in its section, in the place of an
+  Open line there or else after what the visitor does today, and the Open line leaves
+  the list, with nothing in its place but „None." where it was the last. The item quotes
+  the Open line it removes.
 
 ## Step 5 — Apply and stamp
 
@@ -193,7 +216,7 @@ Apply what the owner approved. Then:
 
 If the owner applies nothing, still move the stamp: the commits were judged, and the
 next run should not judge them again. When step 2 kept nothing and step 3 found nothing
-to fix, there is no proposal at all: move the stamp without asking, and say so in one
+to fix or add, there is no proposal at all: move the stamp without asking, and say so in one
 line.
 
 ## Under `auto`
@@ -201,6 +224,9 @@ line.
 An unattended caller cannot approve text. Nothing is applied and the stamp does not
 move: the proposal of step 4 is printed in full as above and returned to the caller as a
 decision-stop item (`docs/engine/steps.md` → „Unattended runs (`auto`)") — the items, „Apply
-all" as the recommendation where every item rests on the code, and the rule that the
-owner approves text they can read. With nothing to propose, the stamp moves as in step 5
-and the caller is told so in one line.
+all" as the recommendation where every item rests on the code or a file it cites, and
+otherwise the items that do, the others named as the owner's to judge; and the rule that
+the owner approves text they can read. With a `ui` surface and nothing to propose, the
+stamp moves as in step 5 and the caller is told so in one line. With no `ui` surface,
+step 1's question goes back to the caller as a decision-stop item too, step 3 still
+runs, and the stamp, the owner's dated word, does not move.

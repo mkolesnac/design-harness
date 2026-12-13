@@ -89,13 +89,13 @@
   },
   "2": {
     "walked": "2026-12-13",
-    "stamp": "00c3d3ac7f7e0c31",
+    "stamp": "f8376a46e3fcdb71",
     "files": {
       "agents/dry-run-walker.md": "d5d6b84b42481673",
       "docs/engine/steps.md": "41f9d70d01e3080f",
       "docs/site/app-pictures.md": "c55aa4aaf0e12b47",
       "docs/site/core.md": "1c63fb69f08332b2",
-      "docs/site/facts.md": "5500aa936d030db7",
+      "docs/site/facts.md": "77afc6e8b33b9ef3",
       "docs/site/look.md": "1e12b14b4701d27f",
       "docs/site/page.md": "97a63907707c79cd",
       "docs/site/pictures.md": "35b2a5f7561aa509",
