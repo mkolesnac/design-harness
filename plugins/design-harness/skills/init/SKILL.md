@@ -539,7 +539,8 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
      found („3 named quotes"), and for proof from peers that ticking it says the people
      quoted are real and agreed. An option the owner does not tick is absent, unless
      „Leave it open" is ticked in its question, which leaves that question's unticked
-     options open. Who runs the site, not ticked, is written „Not named on the site.".
+     options open. Who runs the site, absent, is written „Not named on the site."; left open, it is an
+     `Open — needs the owner` line like any other.
    - **The second, straight after:** what each real one is (the operator's legal name
      and address, the guarantee's wording, the contact path), one question per real
      one, each the owner's own words, four to a call (a fifth takes one more call); what
@@ -696,7 +697,13 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   (`defaults.indexPage`) whatever the brief calls it; else „None yet: until the owner
   settles the homepage, the benefits' order stands in for it." — not an Open line, since nobody is asked it), Checkable numbers (`None yet.` where the owner named none), and
   **„Open — needs the owner"**: every Open line of the whole run, one bullet each, so
-  this section is the one list of them.
+  this section is the one list of them. Where the product facts are kept (step 3,
+  „Records already there"), nothing is added to them: the run's Open lines stand in the
+  records it wrote, and the report lists each with its record (step 5). Where the kept
+  facts hold no „Stage" line, or one that differs from topic 1's answer, that answer is
+  an Open line of the report too: the line the facts would take („Stage: launched,
+  <today>."), with `/design-harness:improve <s> refresh the facts`, which the owner
+  starts to write it there (`docs/site/facts.md`).
 - **`<folder>/audience/personas.md`** from `personas.template.md`: one card per visitor
   named in topic 3 — `## <the visitor, in a few words>`, then `Market: <market>.`
   (`Market: worldwide.` for a product sold worldwide), then
@@ -1180,7 +1187,9 @@ Then the report, in this order:
   the captures came from the store, and the crops against the floor.
 - **The checks:** `config show`'s warnings; a scaffold's build result.
 - **Open — needs the owner:** every Open line, each with the record it stands in (a
-  site's are listed in its product facts' „Open — needs the owner" section). The runs
+  site's are listed in its product facts' „Open — needs the owner" section where this
+  run wrote the facts; where it kept them, each in the record it stands in, the kept
+  facts unchanged). The runs
   treat each as an open slot, never filled with a stand-in.
 - **Drafted for you:** for a site, every line written with the mark „(drafted by
   Claude, <today>)", grouped by record, each in full, with one sentence saying these

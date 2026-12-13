@@ -168,7 +168,8 @@ was, the hooks go unused and the report says so in one line.
   carries the product or sends the visitor elsewhere for it.
 - **The structure agent**, isolated, started with Assessment A, seeing none of the other
   agents' output and none of the user's notes. Prompt: `PRODUCT.md` (Users, Product
-  Purpose with the one-subject rule, Positioning), the product facts
+  Purpose with the one-subject rule, Positioning, „Trust is content" and „Capabilities
+  and Constraints" → „Who runs the site"), the product facts
   (`surfaces.<s>.records.facts`: the benefits and their ranking, what the visitor has today and
   believes), the site map with each URL's outside arrivals, the craft-bar sites' page
   sets, and `skills/organize/SKILL.md` → „1. Navigation pattern design", „2. Taxonomy
@@ -176,8 +177,12 @@ was, the hooks go unused and the report says so in one line.
   structure among those it weighs, not a starting point to adjust. It asks of every
   page: does a visitor arrive at it on their own — from a search, an e-mail, a shared
   link, or a navigation label naming a question they have; does it carry something the
-  visitor needs that only this page carries; does it pass the one-subject rule. A page
-  that only lists other pages earns its place where visitors arrive at it or where it
+  visitor needs that only this page carries; does it pass the one-subject rule. A
+  structure is built from the proof the company holds: a trust slot `PRODUCT.md` marks
+  absent gets no page and no navigation item of its own, and a page whose only content
+  would be proof the company lacks is not proposed (`docs/site/records.md` → „Trust is
+  content"); who runs the site may have a page of its own, set where a visitor looks for
+  it, never as a proof. A page that only lists other pages earns its place where visitors arrive at it or where it
   compares what no single page can. And of the site as a whole: how many pages the
   site's visitor (`PRODUCT.md` → Users) opens before meeting the argument's leading
   proofs; whether the homepage carries them or sends the visitor elsewhere for them;
