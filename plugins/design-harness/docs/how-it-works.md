@@ -186,7 +186,8 @@ uses the same words as the screens, and links to a screen that exists.
   problem in its ranked list of screens to improve next, under the screen that sends
   that e-mail.
 
-A run never sends an e-mail, and it doesn't judge how an e-mail looks, because no run
+A run never sends an e-mail, but for the reader finishing a task on a throwaway test
+account, whose e-mails reach no one. It doesn't judge how an e-mail looks, because no run
 opens one in a mail program. An e-mail whose text isn't in your code, such as one kept in
 your mail provider's dashboard, is listed as not checked.
 
@@ -198,7 +199,8 @@ user has to do, from your usage figures: "you have about forty clients to add, e
 a rate". The run gives each task to a fresh Claude who has never seen your app. This reader
 starts on the first page a signed-in user sees. It gets only a picture of the window and
 the task in everyday words, says what it would press, and gets the next picture. It stops
-when it believes it has found the right place, or when it would ask for help. The run
+when it believes it has found the right place, or the task is done if it is finishing
+it, or when it would ask for help. The run
 does this while it diagnoses, and again after the build.
 
 - **Finishing the task.** Finding the place is not the same as getting the job done. If
@@ -739,7 +741,8 @@ Claude's own actions in your project (and do nothing in projects without the plu
 - **Sends GitHub only your README's text**, to see it as GitHub shows it, as pushing it
   would. No other file of your project goes to GitHub.
 - **Never changes shared live data.** Test data is made only on an empty test account
-  and removed afterwards; nothing that can't be undone is ever pressed.
+  and removed afterwards; nothing that can't be undone is ever pressed, but by the
+  reader finishing a task on a throwaway test account.
 - **Measures with proper tools**, not improvised scripts — a guard enforces it.
 - **Keeps your typography**: a guard warns when an edit loses the non-breaking spaces
   your language needs.
@@ -783,7 +786,7 @@ them yourself.
 | Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast | `measure`, `contrast`, `lightest-pixel` |
 | Reading | A page's words in reading order; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options | `page-mock`, `option-sheet` |
-| Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |
+| Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |
 | Pictures | Generated pictures in saved styles, cropping, web-ready files; a README's diagrams and terminal pictures in a light and a dark version | `image`, `crop`, `prepare-web`, `readme-pictures` |
 | Keeping up | Whether your app changed since the site was last checked against it | `sync-check` |
 | Saving | Saves a run's work as it goes, so you can continue it later | `run` |

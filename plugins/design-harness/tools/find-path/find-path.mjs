@@ -2,7 +2,8 @@
 /**
  * find-path — can someone who has never seen this app find where a thing is done? A blind
  * reader gets a task and the app's window as a picture, says what they would press next,
- * and gets the next picture, until they say „here", give up or run out of steps.
+ * and gets the next picture, until they say „here" (or, with `--finish`, „done"), give up or
+ * run out of steps.
  *
  * Usage:
  *   design-harness find-path --surface app --tasks <tasks.json> --reader <reader.md> \
@@ -34,7 +35,7 @@
  * alone: it sees one picture, the task and its own earlier steps, never the address, the
  * page's code, a record or the run.
  *
- * **Nothing is saved.** After a press, every request but a read is stopped: a GET, a
+ * **Without `--finish`, nothing is saved.** After a press, every request but a read is stopped: a GET, a
  * GraphQL query and what `--reads` names pass (paths, `*` for anything; for an app that
  * reads with POST). A press whose request is stopped ends the walk there, as a press that
  * saves, and names the request: where it only reads, run again with it in `--reads`. What a page sends by itself while it is opened passes, as it does when the page
@@ -96,7 +97,8 @@ const USAGE = `usage: design-harness find-path --tasks <tasks.json> --reader <re
        [--base <url>] [--viewport 1366x768] [--max-steps 12] [--reads '/rpc/get_*'] [--signed-out]
        [--concurrency 3] [--model <id>] [--effort <level>] [--finish]
   A blind reader sees only pictures of the running app, gets a task, and says what it would press next until it
-  finds the place, gives up or runs out of steps. No press saves: every request after one is stopped but reads.
+  finds the place, gives up or runs out of steps. Without --finish no press saves: every request after one is
+  stopped but reads.
   --finish    the reader does the task until it is done (25 steps by default), and its presses save: only on an
               account or workspace whose data does not matter
   tasks file: [{ "name": "t1", "task": "what the user wants, in the user's words", "start": "/route",

@@ -147,7 +147,7 @@ export function validateTasks(json) {
 /** The reader's whole brief: who they are, the language, and how to answer. */
 export function readerQuestion({ reader, language, width, height, finish = false }) {
   const aim = finish
-    ? 'You are doing the thing yourself, start to finish, as you would at work: where the app asks for a detail you would have at hand, give a realistic one. Choose "done" only once the screen shows you that the thing is done the way you wanted it. Choose "give_up" where you would stop and ask someone for help. At every step, say honestly what you cannot answer and what you had to guess or are not sure happened.'
+    ? 'You are doing the thing yourself, start to finish, as you would at work: where the app asks for a detail you would have at hand, give a realistic one (an e-mail address or a website you were not given is one at example.com). Choose "done" only once the screen shows you that the thing is done the way you wanted it. Choose "give_up" where you would stop and ask someone for help. At every step, say honestly what you cannot answer and what you had to guess or are not sure happened.'
     : 'You are looking for the place where the thing gets done; you need not do it. Choose "here" as soon as the screen in front of you is that place: the form, the button or the list where you would do it. Choose "give_up" where you would stop and ask someone for help.';
   return `${reader.trim()}
 

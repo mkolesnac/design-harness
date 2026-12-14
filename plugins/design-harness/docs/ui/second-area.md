@@ -70,7 +70,9 @@ screen of a second area is a screen run, as any other.
   at the area's start route. On a borrowed account, or over workspaces other people work
   on, it is not run, as that passage says: there the jobs tried above stand alone. It
   finishes a job only in a throwaway account of the area's role that „Design-run
-  instructions" name for it (`docs/ui/core.md` → 3 → „Finishing a task").
+  instructions" name for it (`docs/ui/core.md` → 3 → „Finishing a task"); where they name
+  none for it, the report gives the bullet that would, for that role (`docs/ui/core.md` →
+  7).
 - **A press that writes for several workspaces at once** (a setup started for each
   ticked workspace) is not made: the screens behind it are named unjudged
   (`docs/ui/core.md` → 2 → „Reaching a state").

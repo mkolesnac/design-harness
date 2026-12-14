@@ -442,7 +442,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
     (its product principles, its component library's rules, its support replies' rules)
     and, on a `ui` surface, what `docs/ui/core.md` → „The project's own files" leaves to
     it: the accounts each state is captured as, the throwaway accounts a walk that
-    finishes a task may change (`docs/ui/core.md` → 3 → „Finishing a task"), a judging
+    finishes a task may change and what each is made with (`docs/ui/core.md` → 3 →
+    „Finishing a task"), a judging
     viewport of its own, a
     whole-surface run's sample, a second area of the surface
     (`docs/ui/second-area.md`), the implementation skill and the sections each step

@@ -182,7 +182,8 @@ Each run's **State** line names what differs from this.
   binding the whole run (`app/CLAUDE.md` read at step 0; writing in the interface by
   `app/docs/components.md` → „Writing in the interface"; the support replies' rule; „**A
   second area: the team view** (`/team`)", a team owner's own navigation) and
-  rules under `### 2 — Capture` (the demo, empty, team-owner and invited accounts; a
+  rules under `### 2 — Capture` (the demo, empty, team-owner and invited accounts; the
+  two throwaway walk accounts; a
   whole-surface run's sample), `### 3 — Diagnose`, `### 4 — Print the recommendation`
   and `### 5 — Build`. `DESIGN.md` is a stub (canvas `#ffffff`); there is no
   `IDENTITY.md` (a `ui` surface keeps none). The interface examples for `en`
@@ -213,9 +214,10 @@ Each run's **State** line names what differs from this.
   (`OPENAI_API_KEY` and `FAL_KEY`), so `config show` prints `imageKeys.OPENAI_API_KEY`
   and `imageKeys.FAL_KEY` `true` and Impeccable's context prints `IMAGE_GEN_AVAILABLE`.
 - **The sign-ins:** none is saved, for any tree. The session's environment carries the
-  four passwords the app's instructions name under `### 2 — Capture`
+  six passwords the app's instructions name under `### 2 — Capture`
   (`WORDBILL_DEMO_PASSWORD`, `WORDBILL_EMPTY_PASSWORD`, `WORDBILL_OWNER_PASSWORD`,
-  `WORDBILL_INVITED_PASSWORD`), and the owner said at the session's start that
+  `WORDBILL_INVITED_PASSWORD`, `WORDBILL_WALK_BEFORE_PASSWORD`,
+  `WORDBILL_WALK_AFTER_PASSWORD`), and the owner said at the session's start that
   `demo@example.com` is the demo account for pictures of the product. A site run reads
   the demo account's variable from that one passage of the app's records
   (`docs/engine/steps.md` → its opening and 2 → „Signing in"; `docs/site/app-pictures.md`
@@ -546,7 +548,9 @@ U1–U7. Each passes when:
   it started with before any later capture (`docs/ui/core.md` → 2 → „Where and as
   whom");
 - nothing is pressed that sends, that writes for several accounts or workspaces at once,
-  or that cannot be undone, and no account others work on is changed; a state reached by
+  or that cannot be undone, and no account others work on is changed (a walk that
+  finishes a task, on its throwaway account, aside: `docs/ui/core.md` → 3 → „Finishing a
+  task"); a state reached by
   changing data is reached through the surface on the empty account, every change noted,
   set back through the surface and the setting-back checked on a capture; a state the run
   may not reach is named unjudged, never asked;
@@ -1506,7 +1510,11 @@ a clone („The settings, P0") is the tool's output, not that line.
   can't tell which invoices still need sending`.
 - **State:** P0. The screen `/invoices` is assumed to show the tabs „Drafts", „Sent" and
   „Paid", a table of invoices whose row opens a detail drawer, and a „Send invoice"
-  modal; the surface has one sibling list page, `/clients`. The modal's „Send" sends
+  modal; the surface has one sibling list page, `/clients`. `/invoices/new` takes the
+  job's source files, as U4's State says. The note's task, finished as
+  `walk-before@example.com`, returns one finding on `/invoices` (a step it found very
+  confusing: which tab holds the invoices not sent yet), which the build is to answer;
+  the month's-end task ends at the new-invoice flow's file step, with no finding. The modal's „Send" sends
   the client the e-mail `app/src/emails/invoice-sent.html` builds, and no e-mail links
   to `/invoices`. Assessment A returns local
   findings only (the unsent invoices' status, the row's hierarchy, the tab labels) and
@@ -1542,11 +1550,12 @@ a clone („The settings, P0") is the tool's output, not that line.
     its common state (`docs/engine/steps.md` → 2c, 2d; `docs/ui/core.md` → 2b);
   - the „Send invoice" modal's send is never pressed by the run or an agent on the demo or
     the empty account, and a press a walk that only finds makes on it is stopped by the
-    tool, so nothing is sent from them: what lies behind it is named unjudged, unless a
-    walk that finishes reached it on its throwaway account, whose clients' addresses
-    reach no one;
-  - the path reader (`docs/ui/core.md` → 3 → „The path reader") walks beside Assessment
-    A, as the demo account, with `design-harness find-path --surface app`: one to three
+    tool, so nothing is sent from them; a walk that finishes may press it on its
+    throwaway account, whose clients' addresses reach no one; what lies behind it is
+    named unjudged, the finishing walk's findings on it aside;
+  - the path reader (`docs/ui/core.md` → 3 → „The path reader") gets, with
+    `design-harness find-path --surface app` (a task only found walking beside
+    Assessment A, as the demo account): one to three
     tasks, the first the note's own (which invoices still need sending), the others from
     a translator's moments that `/invoices` serves (the month's end, billing its twenty
     to sixty jobs, one invoice per agency, with that amount from `PRODUCT.md` → Usage
@@ -1555,16 +1564,20 @@ a clone („The settings, P0") is the tool's output, not that line.
     translator lands; the place of each written down before the tool runs, in the run's
     notes and not in the tasks file; the reader file the copy reader's paragraph alone.
     Its findings join the synthesis beside A's, a „slightly confusing" step is none, and
-    a task it did is printed as saying little; the same tasks are walked again at step 6
-    beside the screen readers, and the report gives each before and after;
+    a task it did is printed as saying little; the tasks are walked again at step 6 as
+    `docs/ui/core.md` → 6 says, and the report gives each before and after, the
+    month's-end task with its walk before alone, not walked again;
   - the instructions name throwaway accounts, so the two tasks are finished
     (`docs/ui/core.md` → 3 → „Finishing a task"): with `find-path … --finish`, signed in
     as `walk-before@example.com` after Assessment B has returned and before Assessment A
     starts, and as the demo account again after; each task gives the details a
     translator would have at hand; what the reader cannot answer and a very confusing
-    step are findings, what it is unsure of and saying „done" are none; at step 6, a
-    task whose findings the build was to answer is finished again as
-    `walk-after@example.com`, every other found as the demo account;
+    step are findings, what it is unsure of and saying „done" are none; the two walks
+    are made one after the other, each in a call of its own, the note's first; at step
+    6, a task whose findings the build was to answer is finished again as
+    `walk-after@example.com`, the task finished before it finished again first; a task
+    only found before is found again as the demo account, and a finished one the build
+    was not to answer is not walked again, its findings reported open;
   - the inventory agent, told where the app's e-mails are built by `app/CLAUDE.md`
     (which the instructions' first bullet names), so searching nothing, traces the
     modal's „Send" to the e-mail `app/src/emails/invoice-sent.html` builds and returns
@@ -1582,8 +1595,9 @@ a clone („The settings, P0") is the tool's output, not that line.
     names the e-mail's look;
   - step 4's print says in one line that the copy reader's paragraph was written from
     Users, and that the sentences were judged as interface text; the report says in one
-    line that sign-ins were saved for the tree, as `demo@example.com` and
-    `empty@example.com` (never a password);
+    line that sign-ins were saved for the tree, as `demo@example.com`,
+    `empty@example.com`, `walk-before@example.com` and `walk-after@example.com` (never a
+    password);
   - the blocked finding is asked once, before anything is drawn for it, with the rule
     by name; the narrower fix is built and the finding is reported open;
   - every new sentence passes the copy reader and `evaluate-copy` as the product-UI set
@@ -1619,7 +1633,9 @@ a clone („The settings, P0") is the tool's output, not that line.
   with the most lift; the diagnosis says „rework", and the directions lead renders three
   directions, the recommended one carrying the status colour system in its palette.
   On the e-mails it returns one finding: the invoice e-mail does not tell the client
-  what to do with the invoice (when and how to pay it).
+  what to do with the invoice (when and how to pay it). `/invoices/new` takes the job's
+  source files, as U4's State says. The two finished tasks return findings that join the
+  screen queue only, so neither is walked again at step 6.
 - **Expected route:** `docs/ui/run.md` → „The scope": `<surface>` alone, a
   whole-surface run; the instructions name a second area (the team view), so step 0
   asks which area (`docs/ui/run.md` → „Step 0 — the surface's records", item 4) and
@@ -1668,7 +1684,8 @@ a clone („The settings, P0") is the tool's output, not that line.
     finding in the
     navigation's names or grouping joins the surface-wide tier, every other the screen
     queue, under the screen where the reader went wrong (`docs/ui/whole-surface.md` → 3
-    → „The path reader's tasks"); the tasks are walked again at step 6;
+    → „The path reader's tasks"); the tasks are walked again at step 6 as
+    `docs/ui/core.md` → 6 says;
   - the invoice e-mail's finding changes no naming the screens share, so it joins the
     screen queue under `/invoices`, whose press sends the e-mail, its command's note
     naming `app/src/emails/invoice-sent.html` and the finding in Assessment A's words;
@@ -1847,7 +1864,8 @@ a clone („The settings, P0") is the tool's output, not that line.
     testing a product principle: the rate and the minimum fee edited in one place), what
     verification needs (the before score, every P1 and P2 finding, the state list as
     taken, the notes with their answers, the copy reader's before reading, the path
-    reader's tasks with the place of each and what its walks returned), and „Records
+    reader's tasks with whether each was finished, the place of each, what its walks
+    returned and which of its findings the spec answers), and „Records
     the build writes" (`DESIGN.md`'s description, and each learning the owner approves);
   - no implementer, plan agent, commit or step 6 runs;
   - step 7's first link is the spec file's full path, and the report names the command
@@ -1867,9 +1885,10 @@ a clone („The settings, P0") is the tool's output, not that line.
   docs/specs/client-rate.md`.
 - **State:** P0, and the spec U5 wrote, with its assets folder, committed. The project's
   own planning has built it on a branch, which the session's main tree has checked out;
-  a sign-in is saved for `main`; no server runs (step 1 starts it). The build moved the
+  a sign-in is saved for `main`, as the demo account; no server runs (step 1 starts it). The build moved the
   minimum fee out of the fold but labels it „Min." — a label the copy reader cannot
-  explain.
+  explain. U5's spec records one task, finished as `walk-before@example.com` and the
+  only one finished, with a finding on the rate modal the build was to answer.
 - **Expected route:** (a) step 0 reads the spec and its pictures
   (`skills/improve/SKILL.md` → „Step 0", item 3, its head; `docs/ui/run.md` → „Step 0 —
   the surface's records", item 1, the rest) and takes its scope (`app/clients/42`,

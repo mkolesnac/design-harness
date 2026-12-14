@@ -77,8 +77,10 @@ Rules every design run on the app follows, beyond the plugin's procedure.
 - Walks that finish a task run on two throwaway accounts the project makes fresh before
   each run and removes after: `walk-before@example.com` before the build and
   `walk-after@example.com` after it (their passwords `WORDBILL_WALK_BEFORE_PASSWORD` and
-  `WORDBILL_WALK_AFTER_PASSWORD`). Their clients have `example.com` addresses only, so
-  what a walk sends reaches no one.
+  `WORDBILL_WALK_AFTER_PASSWORD`). Each is made with the same records: two clients,
+  Harbour Legal ($0.12 a word, a $45 minimum fee) and Quill & Co ($0.09 a word, a $30
+  minimum fee), and for each a draft invoice and a sent one dated this month. Their clients have `example.com`
+  addresses only, so what a walk sends reaches no one.
 - The team view (`/team`) is captured as `owner@example.com` (its password
   `WORDBILL_OWNER_PASSWORD`), the owner of a team of two translators' workspaces, the
   demo account's among them. Other trees sign in as it too: it is used read-only.

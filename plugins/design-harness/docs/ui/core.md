@@ -42,8 +42,9 @@ not the run's. The surface where that data is entered is its **source surface**.
 
 **The surface's e-mails** are the messages the product sends because of what happens on
 the surface — an invoice sent to a client, an invitation to a team, a reminder. A run
-reads them as text, from the code that builds them: no run renders, sends or receives an
-e-mail, so an e-mail's words and links are judged and its look is named not judged (7).
+reads them as text, from the code that builds them: no run renders or receives an
+e-mail, and none sends one but a walk that finishes a task on its throwaway account,
+whose sends reach no one (3 → „Finishing a task"), so an e-mail's words and links are judged and its look is named not judged (7).
 This replaces `docs/engine/steps.md` → 2 → „Never judge from source" for an e-mail's
 words and links alone, which are judged from its row (below). No blind reader reads an
 e-mail: each reads pictures (3 → „The copy reader", 6 → „A blind screen reader per
@@ -123,7 +124,10 @@ The copy reader and the screen readers are blind readings with `design-harness
 blind-read` rather than agents: each reader sees only its pictures and the question the
 orchestrator writes, nothing of the run, the records or the code. The path reader is a
 blind reading too, with `design-harness find-path`, which shows it one picture at a time
-and makes the presses it names; the orchestrator runs it in the background. The interface examples
+and makes the presses it names; the orchestrator runs it in the background (Bash
+`run_in_background`, its `timeout` set to two hours, `7200000`: a background command is
+stopped when its timeout runs out, and a walk stopped halfway leaves its account half
+changed) and reads the walk once its completion notice comes. The interface examples
 are filled by a background agent. The design review starts with the copy reader beside
 it. The directions lead's builders: 3 → „Rework".
 
@@ -185,7 +189,8 @@ it. The directions lead's builders: 3 → „Rework".
   (an internal tool over live data, a workspace shared with a team) is never edited to
   reach a state: such a state is one the project prepared, as „Design-run instructions"
   name it, else it is named unjudged. A press that writes for several accounts at once, or that cannot be undone,
-  is not made: the screens behind it are named unjudged.
+  is not made (a walk that finishes a task on its throwaway account aside, 3 →
+  „Finishing a task"): the screens behind it are named unjudged.
 - **A flow that saves as it goes** — each step's button saves its answer, so a flow
   left half done keeps what was given — is written to by the walker, which presses its
   way forward (`docs/engine/steps.md` → 2 → „A sequence"). It is walked on the empty
@@ -328,16 +333,29 @@ open, and the siblings.
     reaches no one: one for the walk before the build, one for the walk after — the
     reader finishes up to two tasks (the note's first, then in the order of the moments)
     in the „before" one, with `find-path … --finish`: it does the task start to finish,
-    and its presses save. A third task, and every task where none is named, is only
+    and its presses save. Each task it finishes is walked in a call of its own, one after
+    the other, the note's first, since each saves into the account the next one walks
+    (one call of several tasks opens every task's first page before any walk starts, and
+    walks them at once); the order is noted with the tasks. A third task, and every task where none is named, is only
     found. A walk that finishes is signed in as that account and reaches the workspace
     as the instructions say: a switch made in the app is each task's `prepare` in the
     tasks file. Where it is another account than the everyday state's, the walk is made
     while no other agent of the run loads the saved sign-in (2 → „Where and as whom"),
-    before Assessment A starts, and the run then signs in again as before. A task it
-    finishes gives the details the user would have at hand (what is printed on a box, a
-    client's name), so that the reader never has to guess them. Where a task could be
-    finished and the instructions name no such accounts, the report gives the bullet
-    that would name them (7).
+    before Assessment A starts, and the run then signs in again as before. Each account
+    holds what the instructions say it is made with, the same records in both, so a task
+    finished again after the build meets what it met before. A task it finishes gives the
+    details the user would have at hand (what is printed on a box, a client's name), each
+    a record the instructions say the account holds or a new one the task enters, so that
+    the reader never has to guess them, every e-mail address, phone number or web
+    address it gives being at `example.com`, so that a record a walk adds reaches no one
+    either; a task that needs records they do not name is
+    only found, as the everyday state's account. Where its moment
+    brings many items it asks for two of them, the amount kept as what the user has in
+    mind („you have about ten agencies to add; add these two now: …"). Where the session
+    holds no credentials for the accounts and none may be asked (`auto`), its tasks are
+    only found and the report names the variables. Where a task could be finished and
+    the instructions name no such accounts (on a second area, none of the area's role),
+    the report gives the bullet that would name them (7).
   - **The place is written down first**, in the run's notes and never in the tasks file:
     where each task is done and the ways there, from the inventories and the captures;
     for a task that enters several things, every way the surface offers to enter them,
@@ -351,10 +369,11 @@ open, and the siblings.
   - **Nothing a walk that only finds presses is saved:** the tool stops every request after a press that is
     not a read, so a press on a button that sends or saves changes nothing, and what lies
     behind it stays unjudged (2 → „Reaching a state"). Two ways of
-    saving it cannot stop: over a WebSocket, and by opening an address. So it is not run
-    where the code shows the surface saves over a WebSocket, on a borrowed account, or on
-    a surface whose records other people work on (2 → „Reaching a state"), whichever
-    account is signed in; the report's „not judged" list then says so.
+    saving it cannot stop: over a WebSocket, and by opening an address. So a walk that
+    only finds is not run where the code shows the surface saves over a WebSocket, and no
+    walk is run on a borrowed account or on a surface whose records other people work on
+    (2 → „Reaching a state"), whichever account is signed in; the report's „not judged"
+    list then says so.
   - **A request that only reads.** An app may read with a request the tool takes for a
     save; the walk then ends on a press that shows something, naming the request. Where
     the code shows it only reads, that task is run once more with its path in `--reads`.
@@ -362,8 +381,13 @@ open, and the siblings.
     report gives the bullet that names the ones the run found, for the owner to add (7).
   - **What is a finding:** what the tool prints as one (a step the reader found very
     confusing, giving up, running out of steps, leaving the app, and in a walk that
-    finishes, what the reader could not answer); a wrong turn, a page
-    that is on no way to the place; a place it took for the right one that is not; and,
+    finishes, what the reader could not answer, but a detail the task should have
+    given); a wrong turn, a page
+    that is on no way to the place; a place it took for the right one that is not; in a
+    walk that finishes, a „done" where the thing is not done: the orchestrator opens that
+    walk's last picture, as one a finding points at, and where it does not show the thing
+    done (the record not in its list, the invoice still a draft), the „done" is a finding
+    with that picture; and,
     on a task that enters several things, a place that enters them one at a time where
     the surface has a way to enter several that the reader did not find.
     Each joins the synthesis on the same footing as A's, with the task and its picture. Its fix
@@ -372,7 +396,11 @@ open, and the siblings.
     the surface-wide one of 4.
   - **What is none:** a step it found slightly confusing, which is nearly every step; what
     a finishing reader says it is unsure of; a „cannot answer" about a detail the task
-    should have given; and getting there or saying „done". Such a reader finds its way more easily than a person does, so a task
+    should have given; the end of a walk that finishes at a step asking for a file to
+    attach, which the reader cannot give — as for the walker, no wall (2 → „A flow the
+    walker cannot get through is a finding"), step 4 printing the task as finished up to
+    that step; and getting there, or saying „done" where its last picture shows the thing
+    done. Such a reader finds its way more easily than a person does, so a task
     it did is named with the number of its steps and the words that this says little,
     never as a strength, and never as the answer to a note that says the user could not.
   - A generated surface has none, as it has no copy reader; nor has a run whose scope is
@@ -627,13 +655,22 @@ open, and the siblings.
 - **The path reader walks again** beside step 6's assessments, where it walked before the
   build: the same tasks, start and reader, into a folder of its own, one walk per task. A
   task finished before the build whose findings the build was to answer is finished
-  again, in the „after" throwaway account (3 → „Finishing a task"), as the walk before
-  was made; every other task is only found. A
+  again, in the „after" throwaway account (3 → „Finishing a task"), the tasks finished
+  before it finished again first, each in a call of its own and in the order they were
+  finished before, so each meets what it met before — once the after captures are back
+  and before step 6's assessments start where it is another account, the run then
+  signing in again as before. A task only found before is found again, as before; a task
+  finished before and not finished again is not walked again — its words name records
+  of the throwaway account, which the everyday state's account lacks — and its findings,
+  the build not being to answer them, are reported open as its walk before the build
+  left them. A
   finding the build was to answer that is still there is a miss, and so is one on a
   screen the build changed that the before walk did not have; any other is reported open.
-  A fix round walks again only the tasks it was to mend. Under `--spec` the tasks, the
-  place of each and what the before walk returned stand in the spec's „What verification
-  needs"; under `--verify` they are read from there, a miss joining the fix list, and a
+  A fix round walks again only the tasks it was to mend, a finished one only found, in
+  the „after" account, which holds the records its words name (signed in as it as
+  above). Under `--spec` the tasks, whether each was finished or only found and in which
+  order, the place of each, what the before walk returned and which of its findings the
+  spec's changes answer stand in the spec's „What verification needs"; under `--verify` they are read from there, a miss joining the fix list, and a
   spec that holds none has none walked, which the report says in one line.
 - **A walked sequence is walked again** in step 6, item 1: the walker on the same pages,
   into a new folder, both walks. They are the sequence's after captures and the check
@@ -658,7 +695,9 @@ open, and the siblings.
 - **A generated surface's thin content** — the run to make on its source surface:
   `/design-harness:improve <source surface>/<route>` with a note naming what that
   screen should ask for or fill in from data the account already gave.
-- **The path reader:** each task before and after, as step 4 prints it, and, where the run
+- **The path reader:** each task before and after, as step 4 prints it — a task step 6
+  does not walk again (6 → „The path reader walks again") with its walk before alone,
+  „not walked again: the build was not to answer it", and its findings open —, and, where the run
   found requests that only read (3 → „The path reader"), the bullet for „Design-run
   instructions" → „2 — Capture" that names their paths; where a task could have been
   finished and none was (3 → „Finishing a task"), the bullet for the same heading that
