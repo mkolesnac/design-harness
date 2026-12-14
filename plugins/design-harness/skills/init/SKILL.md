@@ -58,8 +58,8 @@ unfinished run": the interview is the owner's time, and one cut short is gone on
 asked again. „Start fresh" here says: „Asks again from the beginning; your earlier answers are listed for you to confirm. Files
 setup already wrote stay." Then start saving as its „Saving as
 the run goes" says (`--command init`; after „Start fresh" with `--replace <the old run's
-id>`, which prints its answers: each is an answer found, marked „(your earlier answer)": one to a question of the interview (S1), of U2 or of R2 goes into the found list of that
-step's call, where the step runs again, as S1 → „What was found is listed, not asked" says;
+id>`, which prints its answers: each is an answer found, marked „(your earlier answer)": one to a question of the interview (S1), of U2 or of R2 goes into that
+step's found list, where the step runs again, as S1 → „What was found is listed, not asked" says;
 one to U2 or R2 of a surface whose records are already there (step 3, „Records already
 there") is not listed, since nothing is written from it; one to step 3's question of what runs cover is that question's first
 option, so marked, since the steps after it turn on it; the keys are asked as step 2 says,
@@ -960,7 +960,7 @@ came from; never run the app's own commands beyond reading.
 **Without `auto`**, one `AskUserQuestion` call of at most four questions, and a second
 straight after for any left over. A question the code has a reading for
 (items 1 and 2) is not asked: its reading, marked „(from the code)", goes into a found
-list, numbered, printed before the call and confirmed by one question of the call, as S1
+list, numbered, printed before its last call and confirmed by one question of it, as S1
 → „What was found is listed, not asked" says. The other questions offer „Leave it open"
 last. Typing goes under „Other", as S1 → „Typing goes under
 Other" says: each question's text says what to type there, and a question with no

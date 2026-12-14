@@ -225,9 +225,10 @@ each item.
   see the counts.
 - **Before and after.** The run counts again after the build, so you see whether the
   extra work went down.
-- **What it writes.** It removes the two items afterwards and never sends anything. It
-  doesn't count where the items can't be removed, where your notes name no empty test
-  account, or on records that other people work on.
+- **What it writes.** It removes the two items afterwards and never sends anything:
+  where saving an item would also send it, it stops just before that click. It doesn't
+  count where the items can't be removed, where an item needs a file attached, where
+  your notes name no empty test account, or on records that other people work on.
 
 **A new screen of the app.** Name a route the app doesn't have yet and say what the
 screen is for: who uses it, what it shows and what they can do there. That description

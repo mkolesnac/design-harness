@@ -29,9 +29,9 @@ How much a user enters and how often: the numbers a design run weighs a screen's
 by. A figure names no customer and leaves test accounts out.
 
 - A translator starting out adds the agencies they work for: six to twelve clients,
-  each with its rate per word (owner, 2026-12-14).
+  each with its rate per word (owner, 2026-12-01).
 - At the end of the month a translator bills twenty to sixty jobs, one invoice per
-  agency (owner, 2026-12-14).
+  agency (owner, 2026-12-01).
 
 ## Brand Commitments
 

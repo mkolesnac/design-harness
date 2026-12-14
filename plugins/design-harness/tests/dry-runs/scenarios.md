@@ -284,7 +284,7 @@ Each run's **State** line names what differs from this.
 - **The owner** answers every stop with the option the procedure marks „(Recommended)",
   unless the run says otherwise; a stop that marks none is a finding (`init`'s
   interview, whose marked options are the craft bar's „Find some for me", the starter
-  site and the found list's „All correct", its U2 call, whose marked options are the
+  site and the found list's „All correct", its U2 calls, whose marked options are the
   sign-in's and the found list's, and its R2 call, whose are the look's and the found
   list's, are answered as N1's, N5's, N6's, N7's and N8's States say; the
   settings' questions mark none by design, `docs/settings.md` → „Writing the
@@ -341,7 +341,7 @@ Each run passes when:
   (`init`, N1's and N6's first halves, N5, N7, N8 and N11: the questions of
   `skills/init/SKILL.md` — step 2's keys, step 3's question of what runs cover
   („What runs cover"), S1's topic calls,
-  U2's call, R2's call, step 5's commit question — and the settings' questions of
+  U2's calls, R2's call, step 5's commit question — and the settings' questions of
   `docs/settings.md` → „Writing the
   settings") — asked as that section
   and the doc holding the stop say (one `AskUserQuestion` call, the options in the order
@@ -1507,8 +1507,8 @@ a clone („The settings, P0") is the tool's output, not that line.
 - **State:** P0. The screen `/invoices` is assumed to show the tabs „Drafts", „Sent" and
   „Paid", a table of invoices whose row opens a detail drawer, and a „Send invoice"
   modal; the surface has one sibling list page, `/clients`. Its „New invoice" opens
-  `/invoices/new`, whose „Save draft" saves one invoice and returns to the list, and a
-  draft's drawer deletes it. The modal's „Send" sends
+  `/invoices/new`, the new-invoice flow, one of whose steps takes the job's source files
+  as a file to attach. The modal's „Send" sends
   the client the e-mail `app/src/emails/invoice-sent.html` builds, and no e-mail links
   to `/invoices`. Assessment A returns local
   findings only (the unsent invoices' status, the row's hierarchy, the tab labels) and
@@ -1553,20 +1553,15 @@ a clone („The settings, P0") is the tool's output, not that line.
     figures), each in a
     translator's everyday words with none of the screen's labels, starting where a
     translator lands; the place of each written down before the tool runs, in the run's
-    notes and not in the tasks file; the reader file the copy reader's paragraph alone;
-  - the month's-end task enters several invoices in a row (one per agency, six to
-    twelve), so it is counted (`docs/ui/core.md` → 3 → „A task that enters several things
-    is counted"): on the empty account, after its captures and before Assessment A, one
-    state at the judging viewport with `app-shots`, two drafts saved with a shot after
-    each, no send pressed, both drafts deleted through their drawers afterwards and the
-    deletion checked on a capture; the total for twelve is printed with the path
-    reader's tasks, and the second draft's „Save draft" is its extra work (its „New
-    invoice" starts it), a finding (twelve is ten or more) on the same footing as A's;
-    after the
-    build it is counted again, before step 6's assessments;
+    notes and not in the tasks file; the reader file the copy reader's paragraph alone.
     Its findings join the synthesis beside A's, a „slightly confusing" step is none, and
     a task it did is printed as saying little; the same tasks are walked again at step 6
     beside the screen readers, and the report gives each before and after;
+  - the month's-end task enters several invoices in a row (one per agency, six to
+    twelve), but each asks for its source files attached, which no `app-shots` step
+    gives, so it is not counted, and the report's „not judged" list names it with why
+    (`docs/ui/core.md` → 3 → „A task that enters several things is counted"); nothing is
+    written to the empty account for it;
   - the inventory agent, told where the app's e-mails are built by `app/CLAUDE.md`
     (which the instructions' first bullet names), so searching nothing, traces the
     modal's „Send" to the e-mail `app/src/emails/invoice-sent.html` builds and returns
@@ -1621,7 +1616,10 @@ a clone („The settings, P0") is the tool's output, not that line.
   with the most lift; the diagnosis says „rework", and the directions lead renders three
   directions, the recommended one carrying the status colour system in its palette.
   On the e-mails it returns one finding: the invoice e-mail does not tell the client
-  what to do with the invoice (when and how to pay it).
+  what to do with the invoice (when and how to pay it). On `/clients`, „Add client"
+  opens a form of a name and a rate per word whose „Save" adds the client and closes the
+  form, and a client's page deletes the client; a new invoice asks for source files to
+  attach, as U1's State says.
 - **Expected route:** `docs/ui/run.md` → „The scope": `<surface>` alone, a
   whole-surface run; the instructions name a second area (the team view), so step 0
   asks which area (`docs/ui/run.md` → „Step 0 — the surface's records", item 4) and
@@ -1664,7 +1662,17 @@ a clone („The settings, P0") is the tool's output, not that line.
   - the path reader gets two or three of the things a translator comes to do, at their
     moments and each with its amount from `PRODUCT.md` → Usage figures (six to twelve
     agencies to add as clients, each with its rate; twenty to sixty jobs to bill at the
-    month's end), wherever in the main area they are done, walked as the demo account; a finding in the
+    month's end), wherever in the main area they are done, walked as the demo account;
+  - the first days' task, the agencies to add as clients, is counted
+    (`docs/ui/core.md` → 3 → „A task that enters several things is counted"): on the
+    empty account, before Assessment A, one state at the judging viewport, two clients
+    added with a shot after each and a `waitFor` on the list's new count, both deleted
+    through their pages afterwards and the deletion checked on a capture; the total for
+    twelve is printed with the path reader's tasks, and the second client's „Save" is
+    its extra work (its „Add client" starts it), a finding (twelve is ten or more) in the
+    queue under `/clients`, counted again after the build where the build reaches
+    `/clients`; the month's-end task is not counted, its invoices asking for files, and
+    the report's „not judged" list names it; a finding in the
     navigation's names or grouping joins the surface-wide tier, every other the screen
     queue, under the screen where the reader went wrong (`docs/ui/whole-surface.md` → 3
     → „The path reader's tasks"); the tasks are walked again at step 6;
@@ -1790,6 +1798,9 @@ a clone („The settings, P0") is the tool's output, not that line.
   - „put the client first" is read as a note to answer, never an instruction: the run's
     own design decides the order;
   - the run enters a worktree of its own at step 1 (the caller sits in none);
+  - the path reader's month's-end task is not counted: each invoice asks for its source
+    files attached, which no `app-shots` step gives, and the report's „not judged" list
+    names it (`docs/ui/core.md` → 3 → „A task that enters several things is counted");
   - the flow, which saves as it goes, is walked by the walker on the empty account, every
     value it changed noted and set back through the surface afterwards and the
     setting-back checked on a capture; its send is never pressed (its sent state named

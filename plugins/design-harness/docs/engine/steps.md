@@ -509,7 +509,8 @@ surface, else the first surface:
 - a served mock or a set of the surface's pages: `design-harness mock-shots --surface
   <s>`;
 - a route state by state: `design-harness app-shots --surface <s>` (a field is filled
-  by its label or placeholder, and a `measure` step prints an element's box in that
+  by its label, its placeholder, or its role and name, `nth` picking among fields that
+  share one; its output counts the presses and the fields typed; a `measure` step prints an element's box in that
   state; a `shot` step writes a screenshot at that moment of a flow and a `report` step
   prints the focused field, the open dialogs' text and values, toasts and lit rows
   then, so one states file covers a flow's several moments; `--session <name>

@@ -307,12 +307,13 @@ open, and the siblings.
   everyday state is captured on (with `--viewport <the judging viewport>` where „Design-run
   instructions" name one of their own).
   - **The tasks, one to three.** A note that tells of something the user could not find
-    or did not know how to do is the first, as the note tells it. The rest come from the
-    moments the user comes to the scope's screen, one task for each moment it serves,
+    or did not know how to do is the first, as the note tells it. The rest, up to three
+    tasks in all, come from the moments the user comes to the scope's screen, one task
+    for each moment it serves,
     from `PRODUCT.md` → Users, Product Purpose and Usage figures: their first days with
     the product (what they bring and enter to start), the routine they repeat, and a
-    rarer event the product exists for (a warning it gives, a deadline it keeps). Each
-    task the run writes carries the amount its moment brings, from the usage figures
+    rarer event the product exists for (a warning it gives, a deadline it keeps), taken in
+    that order where fewer fit. Each task the run writes carries the amount its moment brings, from the usage figures
     (below, „Usage figures"), in the user's words („about forty clients to add, each with
     a rate"); where the run lacks the figure, the task is written without one and the
     figure goes to the report (7). Each is written as what the user wants, in their
@@ -364,7 +365,7 @@ open, and the siblings.
   the records a user adds one after another, as its moment brings them — is done twice
   through the surface, on the empty account „Design-run instructions" name for the zero
   state, after its captures and before Assessment A starts (2 → „Where and as whom" says
-  when another account may be signed in); Assessment A gets the counts.
+  when another account may be signed in).
   - **The steps** are a states file for `design-harness app-shots --surface <s> --states
     <file> --out <scratchpad>/count-before --session <name>`, one state per task at the
     judging viewport alone (its steps run once per viewport, and each run writes): from
@@ -399,10 +400,13 @@ open, and the siblings.
   - **What it may write.** The two items are written on the empty account only and
     removed through the surface afterwards, the removal checked on a capture (2 →
     „Reaching a state"). A press that sends anything to a person (an e-mail, an
-    invitation) is never made: a task whose save sends is not counted. Where „Design-run
-    instructions" name no empty account, where the items cannot be removed through the
-    surface, or on a surface whose records other people work on, the task is not counted,
-    and the report's „not judged" list names it with why.
+    invitation) is never made: where the screen saves each item before that press (a
+    draft, a flow that saves as it goes), each item is entered up to it and the counts
+    name the press not made; where the only save sends, the task is not counted. Nor is
+    it where „Design-run instructions" name no empty account, where the items cannot be
+    removed through the surface, where an item asks for a file to attach (no `app-shots`
+    step gives one), or on a surface whose records other people work on; the report's
+    „not judged" list names it with why.
 - **A language without interface examples.** Whoever writes the run's lines — the
   directions' builders (below, „Rework"), the orchestrator for step 4's new lines —
   first reads `<surfaces.<s>.records.copyExamples>/interface/<language>.md`, `<language>`
