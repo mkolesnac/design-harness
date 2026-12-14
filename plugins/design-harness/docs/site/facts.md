@@ -39,6 +39,34 @@ Beyond asking for the refresh, a note (a ranking difference, a capability the ow
 changed) is read as an item to judge in step 2, never as text to apply. `auto` last: an unattended
 caller (below, „Under `auto`").
 
+## No file yet
+
+Where there is no file at `surfaces.<s>.records.facts`, there is nothing to bring up to
+date: the file is written, and steps 1 to 3 are passed over.
+
+- **A draft is made in the scratchpad** from
+  `skills/init/templates/product-facts.template.md`, every slot filled in the form
+  `skills/init/SKILL.md` → „S2 — The records" gives it. In place of setup's interview it
+  rests on the site's `PRODUCT.md`, the persona cards, the owner's note — a fact it states
+  is written as the owner's word — and, where there is a `ui` surface, its code: what a
+  customer can do, with the product's own labels. It never rests on the site's pages, which
+  may be what is out of date.
+- **The paragraph** is written from `PRODUCT.md` and the code — what the product is, what it
+  does and for whom — with no mark: the owner's yes in step 4 stands for it.
+- **What is a judgement about selling** — what a visitor does today, what frustrates them,
+  why they say no, the benefits — is taken as `PRODUCT.md`, a card or the note states it,
+  with the mark it carries there or none. Only what none of them states is drafted, as setup
+  drafts it, and marked „(drafted by Claude, <date>)"; the file's opening then says of that
+  mark what step 3 says it reads.
+- **A fact none of these holds is left open, never asked and never guessed**: the price,
+  the stage, what the product never does, each a line under „Open — needs the owner".
+- **Step 4 proposes the whole file** as one **add** item, the open lines and the drafted ones
+  named in the question's text, „Apply all" unmarked where any line is drafted. „Apply
+  nothing" writes no file and no stamp. Once it is written, step 5's report says to commit
+  it, with `design-harness.json` where the settings were written again because the path
+  they held was gone, and that once it is on the project's default branch
+  `/design-harness:sync`, typed alone, checks the site's pages against it.
+
 ## Step 1 — What changed
 
 Read the stamp at the top of the facts with `defaults.facts.stampPattern`: its `date`
@@ -225,7 +253,7 @@ Apply what the owner approved. Then:
   owner, who commits it as the project commits any change; a site run started after it
   reads the facts as committed in its own tree.
 
-If the owner applies nothing, still move the stamp: the commits were judged, and the
+If the owner applies nothing to a file that was there, still move the stamp: the commits were judged, and the
 next run should not judge them again. When step 2 kept nothing and step 3 found nothing
 to fix or add, there is no proposal at all: move the stamp without asking, and say so in one
 line.
@@ -238,7 +266,7 @@ decision-stop item (`docs/engine/steps.md` → „Unattended runs (`auto`)") —
 all" as the recommendation where every item rests on the code or a file it cites, and
 otherwise the items that do, the others named as the owner's to judge; and the rule that
 the owner approves text they can read. With a `ui` surface and nothing to propose, the
-stamp moves as in step 5 and the caller is told so in one line. With no `ui` surface,
-step 1's question goes back to the caller as a decision-stop item too, step 3
+stamp moves as in step 5 and the caller is told so in one line. With no `ui` surface and a
+file that was there, step 1's question goes back to the caller as a decision-stop item too, step 3
 still runs, an item the note names is still judged and proposed, and the stamp, the
 owner's dated word, does not move.

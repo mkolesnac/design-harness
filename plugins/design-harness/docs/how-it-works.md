@@ -608,7 +608,7 @@ questions listed under "Keeping the site in step with your app".
 | `/design-harness:sync auto` | **Unattended**, for the sync: asks nothing, makes the updates it is sure of, and returns its questions as a list of decisions. |
 | `/design-harness:improve --verify plan.md` | **Check someone's build** of such a plan: stage 6 only, returning a list of fixes with pictures. Makes no changes. |
 | `/design-harness:improve web settle` | Settle the site's look. |
-| `/design-harness:improve web refresh the facts` | Updates the product facts alone, line by line with your yes, and leaves the pages as they are. For when the facts need your own words; when the app has changed, use `/design-harness:sync`. |
+| `/design-harness:improve web refresh the facts` | Updates the product facts alone, line by line with your yes, and leaves the pages as they are. If your site has no such file yet, it writes one and shows you all of it first. For when the facts need your own words; when the app has changed, use `/design-harness:sync`. |
 | `/design-harness:improve web voice <the files>` | Summarises what customers said, from messages you exported. |
 
 ### Safety rails

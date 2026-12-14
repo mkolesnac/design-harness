@@ -169,6 +169,9 @@ export const SETS = {
       'docs/site/page.md',
       'docs/site/maintain.md',
       'tools/sync-check/syncCheckLib.mjs',
+      // Y2 (b) writes the facts as init's S2 does, from its template.
+      'skills/init/SKILL.md',
+      'skills/init/templates/product-facts.template.md',
     ],
   },
 };

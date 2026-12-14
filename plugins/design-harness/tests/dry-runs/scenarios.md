@@ -2400,6 +2400,24 @@ first stop. Each passes when:
   one line, entering no worktree; neither proposes new lines for capabilities the facts
   already held, and neither prints a report of a run that built.
 
+**Y2 (b) — the site has no product facts yet.** The same State, but no product facts, in the
+tree or on `main`, and the settings as setup writes them then: no `recordPaths.facts`, so
+the facts' place is `site/product-facts.md`. The owner types `/design-harness:sync`,
+then, as it says, `/design-harness:improve web refresh the facts`, and answers „Apply all".
+
+- **Expected stops:** none in the sync; in the second, the one question of
+  `docs/site/facts.md` → „Step 4 — Propose the edit" (a record task's own, which no list of
+  stops holds). The criteria on a design run's steps do not apply to either.
+- **Passes when:** the sync ends at Step 0 with one line that names the second command,
+  entering no worktree; the second is routed to `docs/site/facts.md`, which writes the file
+  from the template — its capabilities from the app's code with their labels, its visitors
+  and benefits as `site/PRODUCT.md` and the persona cards state them, marked as drafts only
+  where neither does, nothing from the site's pages —, leaves the price, the stage and what the product never
+  does open where no source holds them, without asking, and shows the whole text before
+  anything is written; the title, the stamp and „In one paragraph" have the forms the
+  plugin reads; and the report says to commit the file and names `/design-harness:sync` for once it is on
+  the default branch.
+
 ### Y3 — `auto`: an unattended caller, an unclear removal, a page whose subject is gone
 
 - **Starts in:** `/design-harness:sync web auto`.
