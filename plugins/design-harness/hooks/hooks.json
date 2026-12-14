@@ -1,5 +1,5 @@
 {
-  "description": "design-harness hooks. Each one does nothing in a cloud session (CLAUDE_CODE_REMOTE=true) or in a project without design-harness.json at its root, save require-sheet-link, which acts on its one question wherever it is asked: init asks it before the settings are written.",
+  "description": "design-harness hooks. Each one does nothing in a cloud session (CLAUDE_CODE_REMOTE=true) or in a project without design-harness.json at its root, save two that act before init has written the settings: require-sheet-link, on its one question wherever it is asked, and keep-run, in a session that is on a saved run.",
   "hooks": {
     "PreToolUse": [
       {
@@ -63,6 +63,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-run.mjs\"",
+            "timeout": 60
+          }
+        ]
       }
     ],
     "Stop": [
@@ -83,6 +93,26 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/record-image-generation.sh\"",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-run.mjs\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-run.mjs\"",
+            "timeout": 60
           }
         ]
       }
