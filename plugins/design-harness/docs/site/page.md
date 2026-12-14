@@ -84,9 +84,12 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   „Other" answer is comped and drawn as the owner words it (3 → „C"). The picked
   composition is then drawn and asked at the first screens (below).
 - **The first screens** (the question: `docs/site/core.md` → „Where a site run stops" →
-  „The first screens"). In a page rework, „Keep today's page" comes first and carries the
-  mark „(Recommended)" where the sheet's recommendation is today's page (3 → „C" → „The
-  sheet, and the recommendation"), and „Build it" carries it otherwise. Where a
+  „The first screens"). In a page rework it is asked only where the sheet's
+  recommendation is today's page (3 → „C" → „The sheet, and the recommendation"): „Keep
+  today's page" then comes first and carries the mark „(Recommended)", and „Build it"
+  follows. Where the sheet recommends the composition, the owner picked it at the
+  compositions stop and its screens passed the sheet's readings: it is built without a
+  question, as that passage says. Where a
   structure pick changed what the homepage carries, the question's text at this stop and
   at „The compositions" says what „Keep today's page" then keeps, as `docs/site/run.md` → „Two
   modes" → „The owner's structure pick" states it.
@@ -740,9 +743,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   the craft bar, it looks as finished as those sites, naming exactly what makes it less
   so (the ground, the object, the type, the spacing, the amount of text, how the pieces
   are staged). Its review is printed on the sheet beside the screens. A P0 issue goes
-  back to the builder once and is read again by Assessment A; everything else is the
-  owner's to weigh at the first-screens stop, where a screen to redo is named under
-  „Other". Once the review and its redraw are done, the section readings put the
+  back to the builder once and is read again by Assessment A; everything else is printed on
+  the sheet for the owner, who names a screen to redo under „Other" where the
+  first-screens stop is asked, and in the conversation where it is not (`docs/site/core.md`
+  → „Where a site run stops" → „The first screens"). Once the review and its redraw are done, the section readings put the
   composition's screens beside the craft bar's sections (`docs/site/core.md` → 3 →
   „Each section beside the craft bar"), printed on the sheet beside its screens and
   sending nothing back. Their crops are the review's section crops, each whole at the
@@ -817,7 +821,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   places a page by how much it carries, what kind of company it reads as and whether it
   reads as a finished site or a wireframe, from the whole page at a glance; how finished
   each piece and each section looks is the craft-bar readings', and where the two
-  disagree the sheet prints both. The owner builds the page, names screens to redo or keeps today's page
+  disagree the sheet prints both. The page is built on the recommendation, or as the owner answers where the stop is asked
   (`docs/site/core.md` → „Where a site run stops" → „The first screens"); the picked
   composition's screens are the build's targets, and a frame it changes — the header, a
   head, the close, the footer — is built on every page in the same session („Two

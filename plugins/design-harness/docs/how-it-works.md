@@ -334,19 +334,25 @@ you; those between Diagnose and Build all belong to stage 4, Propose.
 
 ```mermaid
 flowchart TD
-  L1["Three new directions"] ~~~ d1["3 · Diagnose"] --> d2(["Agree the<br>page's message"]) --> d3(["Pick 1 of<br>3 looks"]) --> d4(["Approve one<br>screen per section"]) --> d5["5 · Build<br>6 · Check"] --> d6(["7 · Hand over:<br>settle the look?"])
-  L2["Page rework"] ~~~ r1["3 · Diagnose"] --> r2(["Agree the<br>page's message"]) --> r3(["Pick 1 of<br>3 layouts"]) --> r4(["Approve one<br>screen per section"]) --> r5["5 · Build<br>6 · Check"] --> r6(["7 · Hand over:<br>settle the layout?"])
-  L3["Fixes and parts"] ~~~ f1["3 · Diagnose"] --> f2(["Approve redrawn<br>sections, up to 3"]) --> f3(["Pick redrawn<br>pictures"]) --> f5["5 · Build<br>6 · Check"] --> f6["7 · Hand over"]
-  L4["New screens in<br>today's look"] ~~~ t1["3 · Diagnose"] --> t4(["Approve one<br>screen per section"]) --> t5["5 · Build<br>6 · Check"] --> t6["7 · Hand over"]
+  L1["Three new directions"] ~~~ d1["3 · Diagnose"] --> d2(["Agree the<br>page's message"]) --> d3(["Pick 1 of<br>3 looks"]) --> d4["Draws each section<br>and checks it"] --> d5["5 · Build<br>6 · Check"] --> d6(["7 · Hand over:<br>settle the look?"])
+  L2["Page rework"] ~~~ r1["3 · Diagnose"] --> r2(["Agree the<br>page's message"]) --> r3(["Pick 1 of<br>3 layouts"]) --> r4["Draws each section<br>and checks it"] --> r5["5 · Build<br>6 · Check"] --> r6(["7 · Hand over:<br>settle the layout?"])
+  L3["Fixes and parts"] ~~~ f1["3 · Diagnose"] --> f2(["Pick 1 of 2 versions<br>of a section, if drawn"]) --> f3(["Pick redrawn<br>pictures"]) --> f5["5 · Build<br>6 · Check"] --> f6["7 · Hand over"]
+  L4["New screens in<br>today's look"] ~~~ t1["3 · Diagnose"] --> t4["Draws each section<br>and checks it"] --> t5["5 · Build<br>6 · Check"] --> t6["7 · Hand over"]
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   classDef label fill:none,stroke:none,font-weight:bold
-  class d2,d3,d4,d6,r2,r3,r4,r6,f2,f3,t4 you
+  class d2,d3,d6,r2,r3,r6,f2,f3 you
   class L1,L2,L3,L4 label
 ```
 
-"Approve one screen per section" means Claude draws a mock-up of each section of the
-page, and you approve them before anything is built. "Settle the look?" offers two
-answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
+"Draws each section and checks it" means Claude draws a mock-up of each section, then
+builds the page from them without asking you. You judge the finished page, and anything
+you want changed is changed after the build. Claude asks first only in a page rework
+whose checks favour your current page, since building would then mean replacing a page
+that read better. "Pick 1 of 2 versions of a section" comes up when you ask for a new
+layout of a section: Claude draws two and you choose. When Claude itself spots a section
+that needs a new layout, it draws one and builds it if its checks pass, without asking.
+
+"Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
 pick the site's structure, meaning which pages there are and how they link, from 2–3
 proposals.
 
@@ -679,7 +685,7 @@ answer or ask for something different.
 | 3 · Diagnose | Where to read about your product, only before a page's message, when it isn't in this repository and you haven't said | site |
 | 3 · Diagnose | A fix that a rule of yours forbids, or a part of a new screen's brief that one forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
 | 4 · Propose | Which alternative, only when it drew several, with "keep today's" as an answer too | all |
-| 4 · Propose | The site's structure (whole-site runs), the page's message, the look or layout, one screen per section, redrawn pictures and photographs | site |
+| 4 · Propose | The site's structure (whole-site runs), the page's message, the look or layout, which of two versions of a section, redrawn pictures and photographs | site |
 | 4 · Propose | Which account's screens the README may show, only when it needs a screenshot of your app and your notes name no account | README |
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |

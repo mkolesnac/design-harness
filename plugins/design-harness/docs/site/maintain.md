@@ -38,15 +38,13 @@ call that one a pictures-only run.
 - **The first screens** (the question: `docs/site/core.md` → „Where a site run stops" →
   „The first screens"). In a settled run that is not a page rework, a screen drawn only
   because Assessment A marked that section to recompose at the diagnosis (3 →
-  Assessment A) is asked on its own in the same call: „Build this screen" first and
-  marked „(Recommended)", then „Keep today's section" — save where the screen's section
-  reader still fails it on the sheet (`docs/site/core.md` → 3 → „Every section is read
-  blind, whole"): „Keep today's section" then comes first and carries the mark — with
-  A's verdict and the readers' marks in the question's text; a kept section builds
-  nothing. When these are the only screens the run draws, the call holds only these
-  questions; where it also holds „Build the page from these screens?", „Keep today's
-  page" answers only the screens the note named. C draws at
-  most three such screens, the first in A's order (the run says which); the rest go to
+  Assessment A) is not asked: it is a single proposal of the run's own. It is built where
+  its section reader passes it on the sheet (`docs/site/core.md` → 3 → „Every section is
+  read blind, whole"), and today's section is kept where the reader still fails it, the
+  print and the report saying which, with A's verdict and the readers' marks; a kept
+  section builds nothing and goes to the report's queue. Where the call holds „Build the
+  page from these screens?", „Keep today's page" answers only the screens the note named.
+  C draws at most three such screens, the first in A's order (the run says which); the rest go to
   the report's queue as a run that draws their first screen.
 - **The run's other stops**, among those it reaches — a fix a binding rule blocks, right
   after the synthesis; the first screens above; the redrawn pictures, after them; a new
@@ -78,9 +76,9 @@ call that one a pictures-only run.
   section's first screen at C, beside any the note asks for — save on a whole-site run,
   where a mark on a page whose own line reads exploring goes into that page's queue
   entry and draws no first screen (`docs/site/whole-site.md` → 4 → „The page queue") —
-  and the owner builds or
-  keeps it at the first-screens stop: a verdict widens a note's scope only through that
-  pick. A section holding a picture the note marks to redraw is not drawn for A's mark
+  and it is built or kept
+  at the first-screens stop as „Where a site run stops" above says: a verdict widens a
+  note's scope only where that section's reader passes the screen drawn for it. A section holding a picture the note marks to redraw is not drawn for A's mark
   alone: the picture agent takes that picture, and the mark goes to the report's queue.
 - **The page's sections, read as a sequence** — what follows from the page-level finding
   (`docs/site/core.md` → 3 → „The page's sections, read as a sequence"):

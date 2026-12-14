@@ -77,11 +77,20 @@ after the message that prints the arguments or links the sheet (the shared step 
 turn on a written request for an answer. „Other" takes what the options cannot hold:
 two combined, a change named, all rejected for a new round.
 
-- **The first screens** (3 → C). One call, one question, „Build the page from these
-  screens?": „Build it" first and marked „(Recommended)", then „Keep today's page —
-  build nothing" (in a page rework the order and the mark are `docs/site/page.md`'s,
-  below); the owner names the screens to redo under „Other", as the question's text
-  says. In a page rework, and in a run that builds on the candidate, „Keep today's page"
+- **The first screens** (3 → C). **Asked only where the owner has a choice to make or
+  the run advises against building:** a section drawn as two screens (below), or a
+  page rework whose sheet recommends today's page (`docs/site/page.md` → „Where a site
+  run stops" → „The first screens"). Anywhere else the stop is not asked: the run takes
+  its recommended answers, as under `auto` (a screen Assessment A's recompose marks
+  drew: `docs/site/maintain.md` → „Where a site run stops" → „The first screens"), and the
+  message that prints them links the sheet and says the page is being built from these
+  screens and that a change is asked for in the conversation. A word of the owner's that
+  comes before the build has started is taken as the answer it would have been at the
+  stop (a screen to redo, today's page kept); after it, as a correction after the build
+  (below, „After the build"; the shared step 6, item 4). Where it is asked: one call, one
+  question, „Build the page from these screens?": „Build it" and „Keep today's page —
+  build nothing", in the order and with the mark `docs/site/page.md` gives; the owner names
+  the screens to redo under „Other", as the question's text says. In a page rework, and in a run that builds on the candidate, „Keep today's page"
   builds no screen and none of Assessment A's page-local fixes on that page, which are
   reported open, and puts into today's layout only the lines 3 → „The copy-fit pass"
   names for a keep — none after a structure pick that changed what the homepage carries
@@ -99,9 +108,8 @@ two combined, a change named, all rejected for a new round.
   „Which screen for <its section>?": the screen the run recommends first and marked
   „(Recommended)" — the one its readers mark least, the gallery reader's place nearer
   „right" breaking a tie, the run saying why — then the other screen, then „Keep
-  today's section"; where such sections are the only screens the run draws, the call
-  holds only their questions and no „Build the page from these screens?", and a kept
-  section builds nothing. The stop is asked at most three times in all, its redone
+  today's section"; the call holds „Build the page from these screens?" only where it is
+  asked (above), and a kept section builds nothing. The stop is asked at most three times in all, its redone
   screens included: a third „Other" answer is drawn and built as the owner words it,
   and nothing further is asked about it. A page rework's recommendation at this stop,
   and its question after a structure pick: `docs/site/page.md` → „Where a site run
