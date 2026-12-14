@@ -596,9 +596,9 @@ flowchart LR
   and you can add sites to it later.
 - **For an app**, setup drafts the notes from your code and lists them for you to
   confirm or correct in one answer. The notes include where your app's e-mails are built, and which e-mails
-  keep their text outside your code. Setup also asks for your usage figures: how much a
-  new user brings to enter when they start, and how often the main job is done. The code
-  can't tell, and a run needs them to judge how much work a screen asks for.
+  keep their text outside your code. Setup doesn't ask for usage figures (how much a new
+  user brings to enter, how often the main job is done): when a run needs one, its report
+  gives you the line to add.
 - **For the README**, setup reads your code and your README, if there is one, and
   lists what it reads there about who opens the README first and what they must be able
   to do after reading it, for you to confirm or correct in one answer. It asks how the

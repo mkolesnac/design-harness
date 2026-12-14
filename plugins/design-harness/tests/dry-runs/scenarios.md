@@ -284,7 +284,7 @@ Each run's **State** line names what differs from this.
 - **The owner** answers every stop with the option the procedure marks „(Recommended)",
   unless the run says otherwise; a stop that marks none is a finding (`init`'s
   interview, whose marked options are the craft bar's „Find some for me", the starter
-  site and the found list's „All correct", its U2 calls, whose marked options are the
+  site and the found list's „All correct", its U2 call, whose marked options are the
   sign-in's and the found list's, and its R2 call, whose are the look's and the found
   list's, are answered as N1's, N5's, N6's, N7's and N8's States say; the
   settings' questions mark none by design, `docs/settings.md` → „Writing the
@@ -341,7 +341,7 @@ Each run passes when:
   (`init`, N1's and N6's first halves, N5, N7, N8 and N11: the questions of
   `skills/init/SKILL.md` — step 2's keys, step 3's question of what runs cover
   („What runs cover"), S1's topic calls,
-  U2's calls, R2's call, step 5's commit question — and the settings' questions of
+  U2's call, R2's call, step 5's commit question — and the settings' questions of
   `docs/settings.md` → „Writing the
   settings") — asked as that section
   and the doc holding the stop say (one `AskUserQuestion` call, the options in the order
@@ -2174,9 +2174,8 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   section, as a plugin older than that section left it). `design-harness doctor`: every hard requirement
   ok, both image keys set in the key file, `ffmpeg` present, the playwright-cli skill
   installed. At U2 the owner takes the code's reading for who uses the app and what it
-  is for, leaves the craft bar open, answers „I'll sign in myself in the browser
-  when a run asks", and leaves the usage figures open; at the commit question, „Commit
-  them".
+  is for, leaves the craft bar open, and answers „I'll sign in myself in the browser
+  when a run asks"; at the commit question, „Commit them".
 - **Expected route:** `skills/init/SKILL.md`: step 1 (`doctor`, nothing to fix); step 2
   asks nothing (both keys `ok`); step 3: `config show` succeeds but warns „no records for
   app", and that `app/CLAUDE.md` has no everyday section of `app`, so the settings stand and no `setup` runs, `app`'s root, records and record
@@ -2186,7 +2185,7 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   `/invoices/new`, `/clients`, a client's page `/clients/[id]`, `/settings`, `/team`, the sign-in page `/login`), `app/src/tokens.css` and
   `app/docs/components.md`, and where the app's e-mails are built, as `app/CLAUDE.md`
   says (`app/src/emails/`; the payment reminder's text in the mail provider's
-  dashboard), so searching nothing; U2's one call: the craft bar, the sign-in, the usage figures, and the found list of who uses it and what it is for, from the code; U3 writes
+  dashboard), so searching nothing; U2's one call: the craft bar, the sign-in, and the found list of who uses it and what it is for, from the code; U3 writes
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
   `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,
   and writes `app/calibration/README.md`; C for every surface: `web`'s section in
@@ -2202,8 +2201,8 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
     Purpose marked „(from the code)", read from what the code shows (invoices, clients,
     settings and a team view; a role only where the code names one, never a guessed
     one); Operating Context an `Open —
-    needs the owner` line; Usage figures, after it, the template's lines and the open
-    line U3 names for it; „The craft bar" none recorded yet; „Design-run instructions"
+    needs the owner` line; Usage figures, after it, the template's lines and U3's
+    „None recorded yet" line, no question asked for it; „The craft bar" none recorded yet; „Design-run instructions"
     naming `app/CLAUDE.md` at step 0 and `app/docs/components.md` at step 4 (its writing
     rules) among the whole-run bullets, and again under `### 5 — Build` (after `### 2 —
     Capture`) as the file the implementer reads in full, with `app/src/tokens.css`;
