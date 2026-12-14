@@ -700,7 +700,9 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   link as given; a folder that is a git repository with a remote, by that remote's web
   address; any other folder or file by its path, from the project root where it is in this
   repository —, so later runs read the product's own words
-  there; where the owner answered „Nowhere yet", „Read from: nowhere else."; left out where
+  there; where the owner answered „Nowhere yet", or typed a description in place of a source,
+  „Read from: nowhere else."; where no source typed could be read, the question asked twice,
+  „Read from: <the last source, as the owner gave it>.", which a later run tries again; left out where
   the repository holds the product's own app, whose code and docs a run reads. The title names the product
   (`# What <name> does — …`: the product's name is read from it). One paragraph, plans
   and price („None yet." on „No price yet", or for a waitlist with no price), „What it does" (read from the whole source and not from the description alone: eight to
