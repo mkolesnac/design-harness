@@ -69,6 +69,10 @@ screen of a second area is a screen run, as any other.
 - **The path reader** (`docs/ui/core.md` → 3) takes its tasks from these jobs, and starts
   at the area's start route. On a borrowed account, or over workspaces other people work
   on, it is not run, as that passage says: there the jobs tried above stand alone.
+- **A job that enters several things** is counted (`docs/ui/core.md` → 3 → „A task that
+  enters several things is counted") only on an empty account of the area's role that
+  „Design-run instructions" name as one a run may write to; else it is named not
+  counted, since the jobs above are tried without saving.
 - **A press that writes for several workspaces at once** (a setup started for each
   ticked workspace) is not made: the screens behind it are named unjudged
   (`docs/ui/core.md` → 2 → „Reaching a state").

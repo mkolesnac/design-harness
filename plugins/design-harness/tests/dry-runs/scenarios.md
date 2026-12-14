@@ -1506,7 +1506,9 @@ a clone („The settings, P0") is the tool's output, not that line.
   can't tell which invoices still need sending`.
 - **State:** P0. The screen `/invoices` is assumed to show the tabs „Drafts", „Sent" and
   „Paid", a table of invoices whose row opens a detail drawer, and a „Send invoice"
-  modal; the surface has one sibling list page, `/clients`. The modal's „Send" sends
+  modal; the surface has one sibling list page, `/clients`. Its „New invoice" opens
+  `/invoices/new`, whose „Save draft" saves one invoice and returns to the list, and a
+  draft's drawer deletes it. The modal's „Send" sends
   the client the e-mail `app/src/emails/invoice-sent.html` builds, and no e-mail links
   to `/invoices`. Assessment A returns local
   findings only (the unsent invoices' status, the row's hierarchy, the tab labels) and
@@ -1551,7 +1553,17 @@ a clone („The settings, P0") is the tool's output, not that line.
     figures), each in a
     translator's everyday words with none of the screen's labels, starting where a
     translator lands; the place of each written down before the tool runs, in the run's
-    notes and not in the tasks file; the reader file the copy reader's paragraph alone.
+    notes and not in the tasks file; the reader file the copy reader's paragraph alone;
+  - the month's-end task enters several invoices in a row (one per agency, six to
+    twelve), so it is counted (`docs/ui/core.md` → 3 → „A task that enters several things
+    is counted"): on the empty account, after its captures and before Assessment A, one
+    state at the judging viewport with `app-shots`, two drafts saved with a shot after
+    each, no send pressed, both drafts deleted through their drawers afterwards and the
+    deletion checked on a capture; the total for twelve is printed with the path
+    reader's tasks, and the second draft's „Save draft" is its extra work (its „New
+    invoice" starts it), a finding (twelve is ten or more) on the same footing as A's;
+    after the
+    build it is counted again, before step 6's assessments;
     Its findings join the synthesis beside A's, a „slightly confusing" step is none, and
     a task it did is printed as saying little; the same tasks are walked again at step 6
     beside the screen readers, and the report gives each before and after;

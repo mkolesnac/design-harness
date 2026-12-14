@@ -5,6 +5,7 @@ import {
   REPORT_TEXT_CAP,
   buildRunCode,
   captureName,
+  countActions,
   parseArgs,
   planCaptures,
   redirectWarnings,
@@ -316,5 +317,56 @@ describe('hover and style reads', () => {
     expect(code).toContain('.hover()');
     expect(code).toContain('getComputedStyle');
     expect(new Function(`return (${code});`)).not.toThrow();
+  });
+});
+
+describe('what a state asks of a person', () => {
+  const addTwice = [
+    { click: { role: 'button', name: 'Add a client' } },
+    { fill: { label: 'Name', value: 'Lingua Partners' } },
+    { fill: { label: 'Rate per word', value: '0.08' } },
+    { click: { role: 'button', name: 'Save' } },
+    { waitFor: 'Lingua Partners' },
+    { shot: 'first-saved' },
+    { click: { role: 'button', name: 'Add a client' } },
+    { type: { label: 'Name', value: 'Northword' } },
+    { press: 'Enter' },
+    { fill: { label: 'Rate per word', value: '0.07' } },
+    { click: { role: 'button', name: 'Save' } },
+    { waitFor: 'Northword' },
+  ];
+
+  test('counts presses and typed fields up to each shot and then to the end', () => {
+    expect(countActions(addTwice)).toEqual([
+      { until: 'first-saved', presses: 2, typed: 2 },
+      { until: 'end', presses: 3, typed: 2 },
+    ]);
+  });
+
+  test('hovers, waits, scrolls, measures and reports are no action', () => {
+    expect(countActions([
+      { hover: { name: 'Help' } }, { wait: 100 }, { waitFor: 'x' }, { scroll: 'bottom' },
+      { measure: { name: 'Save' } }, { report: 'r' }, { shot: 'a' },
+    ])).toBeNull();
+    expect(countActions([])).toBeNull();
+  });
+
+  test('a state with no shot is one segment, to the end', () => {
+    expect(countActions([{ click: { name: 'Open' } }, { fill: { label: 'Note', value: 'x' } }]))
+      .toEqual([{ until: 'end', presses: 1, typed: 1 }]);
+  });
+
+  test('the plan carries the counts only where the steps act, and the run code prints them', () => {
+    const plan = planCaptures(
+      [{ name: 'clients', route: '/clients', viewports: ['1366x768'], kinds: [], steps: addTwice },
+        { name: 'list', route: '/invoices', steps: [{ wait: 1 }] }],
+      { viewports: ['1366x768'], kinds: ['first'], outDir: '/o', base: 'http://h' },
+    );
+    expect(plan[0].actions).toEqual(countActions(addTwice));
+    expect(plan[1]).not.toHaveProperty('actions');
+    const code = buildRunCode({ plan });
+    expect(code).toContain('if (c.actions) entry.actions = c.actions;');
+    // eslint-disable-next-line no-new-func
+    expect(() => new Function(`return (${code});`)).not.toThrow();
   });
 });

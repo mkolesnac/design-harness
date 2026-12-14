@@ -358,6 +358,47 @@ open, and the siblings.
     never as a strength, and never as the answer to a note that says the user could not.
   - A generated surface has none, as it has no copy reader; nor has a run whose scope is
     a screen of the signed-out app.
+- **A task that enters several things is counted.** The path reader finds where a thing
+  is done, never what doing it many times asks. So each path reader's task (above, „The
+  tasks", written whether or not the reader walks) that enters several things in a row —
+  the records a user adds one after another, as its moment brings them — is done twice
+  through the surface, on the empty account „Design-run instructions" name for the zero
+  state, after its captures and before Assessment A starts (2 → „Where and as whom" says
+  when another account may be signed in); Assessment A gets the counts.
+  - **The steps** are a states file for `design-harness app-shots --surface <s> --states
+    <file> --out <scratchpad>/count-before --session <name>`, one state per task at the
+    judging viewport alone (its steps run once per viewport, and each run writes): from
+    where the task's place opens, the first item entered — and saved, where the screen
+    saves each item — up to `{ "shot": "first-item" }`; the second the same way up to `{
+    "shot": "second-item" }`; then whatever finishes them (a save of the whole form),
+    ending on a `waitFor` of what shows both saved. The two items are two a user would
+    enter one after the other: different where such items differ (a name, a date), the
+    same where they would be the same (the place they are kept, the client they are for).
+    The way is the shortest the screen offers a user who knows it: no press the save does
+    not need, a default left where it is right for the item, every field filled that the
+    product needs for the item to do its job (a field a warning or a reminder reads), and
+    the way to enter several at once where the place written down for the task holds one.
+  - **The count** is the state's `actions` in `app-shots`' output: what the first item
+    asks (until `first-item`), what each further item asks (until `second-item`), and
+    what finishes them (until the end), each in presses and typed fields. For the task's
+    figure N — a range read by its upper end — the total is the first, plus N − 1 times
+    the further, plus the finish. With no figure, the three counts stand alone and the
+    figure goes to the report (7).
+  - **Extra work** is every step of the further item that gives none of that item's own
+    values, one press to start it aside: opening again what closed after the first,
+    choosing again a value the first already had, a save or a confirmation per item. The
+    orchestrator reads it off the steps between the two shots and names each step.
+  - **What is a finding:** extra work on a task whose figure is ten or more items in a
+    row, ranked by the extra work times the figure; it joins the synthesis on the same
+    footing as A's, with its counts and its two shots. Below ten, or with no figure, the
+    counts are printed and are no finding.
+  - **What it may write.** The two items are written on the empty account only and
+    removed through the surface afterwards, the removal checked on a capture (2 →
+    „Reaching a state"). A press that sends anything to a person (an e-mail, an
+    invitation) is never made: a task whose save sends is not counted. Where „Design-run
+    instructions" name no empty account, where the items cannot be removed through the
+    surface, or on a surface whose records other people work on, the task is not counted,
+    and the report's „not judged" list names it with why.
 - **A language without interface examples.** Whoever writes the run's lines — the
   directions' builders (below, „Rework"), the orchestrator for step 4's new lines —
   first reads `<surfaces.<s>.records.copyExamples>/interface/<language>.md`, `<language>`
@@ -526,7 +567,9 @@ open, and the siblings.
   the owner picks instead go through them once after the answer, before the spec is
   written.
 - **The path reader's tasks** are printed with the diagnosis, one line each: the task, how
-  it ended, and its findings (3 → „The path reader").
+  it ended, and its findings (3 → „The path reader"); under a counted task, its counts,
+  the total for its figure and each step of extra work (3 → „A task that enters several
+  things is counted").
 - **An e-mail's new lines** — its subject, its text, the words of a link or a button —
   are printed verbatim under the e-mail's name, beside the press that sends it, a
   changed link with the route it now opens. Its sentences and its subject go through
@@ -612,6 +655,15 @@ open, and the siblings.
   place of each and what the before walk returned stand in the spec's „What verification
   needs"; under `--verify` they are read from there, a miss joining the fix list, and a
   spec that holds none has none walked, which the report says in one line.
+- **A counted task is counted again** after the build and before step 6's assessments
+  start, on the same empty account (2 → „Where and as whom": after the build), with the
+  same two
+  items' values, its steps written anew for the built screens, into a folder of its own,
+  and the two items removed again. Where the build was to answer its extra work, extra
+  work that is not lower is a miss; extra work higher than before, on any counted task,
+  is a miss; any other change is reported. Under `--spec` the states files, the two
+  items and the counts stand in the spec's „What verification needs"; under `--verify`
+  the after count is made from them, a miss joining the fix list.
 - **A walked sequence is walked again** in step 6, item 1: the walker on the same pages,
   into a new folder, both walks. They are the sequence's after captures and the check
   that the build left every walk running: a part the before walk got through and the
@@ -635,7 +687,8 @@ open, and the siblings.
 - **A generated surface's thin content** — the run to make on its source surface:
   `/design-harness:improve <source surface>/<route>` with a note naming what that
   screen should ask for or fill in from data the account already gave.
-- **The path reader:** each task before and after, as step 4 prints it, and, where the run
+- **The path reader:** each task before and after, as step 4 prints it, a counted task
+  with its counts, and, where the run
   found requests that only read (3 → „The path reader"), the bullet for „Design-run
   instructions" → „2 — Capture" that names their paths.
 - **A surface-wide proposal** a screen run found (4): the whole-surface run that would
