@@ -35,12 +35,16 @@ run, is passed over, as a design run passes over it.
 ## Step 0 — Is there anything to do, and where
 
 Run `design-harness sync-check --surface <s> --json` and read the site's row. Its `branch`
-is the project's default branch and `commit` that branch's commit: **what is on it is what
+is the project's default branch, by the remote's copy (`origin/…`) where the clone's own is
+only behind it, and `commit` that branch's commit: **what is on it is what
 customers have**; work on another branch is not looked at. Its `from` is what the pages on
 that branch were last checked against, and where Step 1 starts reading. By its `status`:
 
 - **`in-step`** — say in one line that nothing in the app changed since `last.date`, and
   end: no worktree, no question.
+- **`behind`** — the same, and say that the copy of the project this session sits in (its
+  worktree, where it sits in one) lacks the product facts last brought up to date on
+  `branch`, which has to be brought into it before a design run.
 - **`no-facts`** — say in one line that the site has no product facts on the default branch to
   check against, name `/design-harness:improve <s> refresh the facts`, and end.
 - **`waiting`** — an earlier sync's branch is not merged. With `commits` 0, say in one line
@@ -49,7 +53,7 @@ that branch were last checked against, and where Step 1 starts reading. By its `
   it finds what that one found, and the report says that its branch replaces that one.
 - **`never`, `changed`, `facts`, `aged`** — go on.
 
-Where the owner typed something after the command, `in-step` and `waiting` go on too: what
+Where the owner typed something after the command, `in-step`, `behind` and `waiting` go on too: what
 they noticed is looked for, whether git shows a change or not.
 
 With `planned` true (the product is not open yet, `docs/site/records.md` → „`PRODUCT.md`"
@@ -64,7 +68,13 @@ line up to date.
 `sync-<s>` (`sync-<s>-2`, and so on, where a worktree or a branch of an earlier sync has the
 name), with `commit` in place of the commit the session sits on. A session that sat in a
 worktree before the sync began works there as it is, unless that is the earlier sync's, and
-its `git rev-parse --short HEAD` then stands for `commit`: the report says so. **The commit
+its `git rev-parse --short HEAD` then stands for `commit`: the report says so. Where that
+tree lacks a commit of `branch` to the facts (`git log --oneline HEAD..<branch> --
+<the facts' path>` lists one), the sync ends here in one line instead: `branch` has to be
+brought into this worktree first, since `from` is what newer pages than its own were
+checked against, and the changes would read backwards. The site's
+„Design-run instructions" and every other record are read in the worktree, once it is
+entered: the session's own tree may be older than `commit`. **The commit
 checked**, below, is the one the first site's worktree started at, and every further site
 keeps it.
 
@@ -333,8 +343,10 @@ reported open.
 worktree's branch>`, without `--branch` where nothing changed.
 
 **Nothing to change.** Where the sync entered the worktree itself and committed nothing
-for any site, it stops its server and removes the worktree (`ExitWorktree`), then says in
-two or three lines that the site is in step, which changes it looked at, anything left
+for any site, it stops its server and removes the worktree (`ExitWorktree`; where the tool refuses
+over commits while `git status --porcelain` prints nothing and `git rev-parse --short HEAD`
+is still the commit checked, again with `discard_changes`, asking nobody: those commits are
+the default branch's own, none the sync's), then says in two or three lines that the site is in step, which changes it looked at, anything left
 unclear and, while `planned` is true, each capability the code lacks, asking whether it is
 still coming.
 

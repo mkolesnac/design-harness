@@ -40,12 +40,21 @@ export function readFacts(text, site) {
   return { stamp: pick(stamp), checked: pick(line), planned: /^\W*Stage:\s*(early access|waitlist|being built|an idea)\b/m.test(text) };
 }
 
-/** The branch the released product is on: the remote's default by its local name, else main, else master, else HEAD. */
+/**
+ * The branch the released product is on: the remote's default, else main, else master, else
+ * HEAD. Of the clone's own copy and the remote's as last fetched, its own, unless that one is
+ * only behind: a project that merges on its git host may not have pulled for months. A copy
+ * with commits of its own stays, since a merge not pushed yet counts. Nothing is fetched.
+ */
 export function defaultBranch(git) {
-  const remote = git(['symbolic-ref', '--short', 'refs/remotes/origin/HEAD'])?.trim();
+  const named = git(['symbolic-ref', '--short', 'refs/remotes/origin/HEAD'])?.trim().replace(/^origin\//, '');
   const exists = (ref) => git(['rev-parse', '--verify', '--quiet', `${ref}^{commit}`]) !== null;
-  const named = remote?.replace(/^origin\//, '');
-  for (const b of [named, remote, 'main', 'master']) if (b && exists(b)) return b;
+  const holds = (ref, other) => git(['merge-base', '--is-ancestor', other, ref]) !== null;
+  for (const b of [named, 'main', 'master'].filter(Boolean)) {
+    const [local, remote] = [`refs/heads/${b}`, `refs/remotes/origin/${b}`];
+    if (exists(remote) && (!exists(local) || (holds(remote, local) && !holds(local, remote)))) return `origin/${b}`;
+    if (exists(local)) return b;
+  }
   return 'HEAD';
 }
 
@@ -86,6 +95,8 @@ function recordOf(state, site) {
  *   changed   the app's code changed since the last check, or the commit checked is gone
  *   facts     the product facts were brought up to date after the site was last checked
  *   aged      no app code in this repository, and the last check is past its age
+ *   behind    nothing changed since the last check, but the tree this runs in lacks the
+ *             product facts the default branch holds: a run there would read older ones
  *   in-step   nothing changed since the last check
  *
  * `commits` counts the commits to the app since `last` (null where git cannot say). Of a
@@ -121,6 +132,7 @@ export function checkSites({ surfaces, state, git, today }) {
         const n = git(['rev-list', '--count', '--no-merges', `${last.sha}..${branch}`, '--', ...spec]);
         commits = n === null ? null : Number(n.trim());
       }
+      const lacksFacts = () => Number(git(['rev-list', '--count', `HEAD..${branch}`, '--', factsPath]) ?? 0) > 0 && git(['show', `HEAD:${factsPath}`]) !== text;
       const ageDays = last ? daysBetween(last.date, today) : null;
       const newerFacts = synced && stamp && (stamp.date > synced.date || (stamp.date === synced.date && stamp.sha && synced.sha && stamp.sha !== synced.sha));
 
@@ -130,6 +142,7 @@ export function checkSites({ surfaces, state, git, today }) {
       else if (spec && commits !== 0) status = 'changed';
       else if (newerFacts) status = 'facts';
       else if (!spec && ageDays > DEFAULTS.facts.maxAgeDays) status = 'aged';
+      else if (lacksFacts()) status = 'behind';
       return { ...base, status, app: spec !== null, appRoots: spec, last: last && { date: last.date, sha: last.sha }, from: from && { date: from.date, sha: from.sha }, commits, ageDays, planned, waiting };
     });
 }
@@ -152,6 +165,7 @@ export function formatSite(r) {
     changed: `${commitsText(r.commits)}${since}`,
     facts: `the product facts changed after the site was last checked${since}`,
     aged: `no app code in this repository; last checked ${r.ageDays} days ago`,
+    behind: `nothing changed${since}, but the tree here lacks the product facts of ${r.branch}: bring ${r.branch} into it`,
     'in-step': `nothing changed${since}`,
   };
   return `${r.site}: ${r.status} — ${says[r.status]} [${r.branch} at ${r.commit}]${r.planned ? ' (the product is not open yet)' : ''}`;

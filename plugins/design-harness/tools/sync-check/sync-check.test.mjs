@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { BIN, addWorktree, cleanup, git, makeRepo } from '../../tests/helpers.mjs';
-import { appPathspec, daysBetween, factsPathOf, formatSite, parseArgs, readFacts, withRecord } from './syncCheckLib.mjs';
+import { appPathspec, daysBetween, defaultBranch, factsPathOf, formatSite, parseArgs, readFacts, withRecord } from './syncCheckLib.mjs';
 import { gitIn, readSites, today } from './syncState.mjs';
 import { projectContext } from '../../lib/projectRoot.mjs';
 
@@ -134,6 +134,69 @@ describe("a site's status", () => {
     git(['rm', '-q', FACTS], repo);
     git(['commit', '-q', '-m', 'gone'], repo);
     expect(site(repo).status).toBe('no-facts');
+  });
+});
+
+describe('the default branch', () => {
+  /** A project whose remote copy of `main` is the clone's own, as after a pull. */
+  function cloned(opts) {
+    const { repo } = project(opts);
+    const fetched = () => git(['update-ref', 'refs/remotes/origin/main', 'HEAD'], repo);
+    fetched();
+    git(['symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main'], repo);
+    return { repo, fetched, branch: () => defaultBranch(gitIn(repo)) };
+  }
+
+  test("the remote's copy where the clone's own is only behind it", () => {
+    const { repo, fetched, branch } = cloned({ checked: '2026-12-01' });
+    expect(branch()).toBe('main');
+    change(repo, 'app/package.json');
+    fetched();
+    expect(branch()).toBe('main');
+    git(['reset', '-q', '--hard', 'HEAD~1'], repo);
+    expect(branch()).toBe('origin/main');
+    expect(site(repo)).toMatchObject({ status: 'changed', commits: 1, branch: 'origin/main', commit: git(['rev-parse', '--short', 'origin/main'], repo) });
+    git(['symbolic-ref', '--delete', 'refs/remotes/origin/HEAD'], repo);
+    expect(branch()).toBe('origin/main');
+  });
+
+  test("behind, not in step, where the tree lacks the facts a sync brought up to date there", () => {
+    const { repo, fetched } = cloned({ checked: '2026-12-01' });
+    change(repo, 'app/package.json');
+    const sha = git(['rev-parse', '--short', 'HEAD'], repo);
+    const path = join(repo, FACTS);
+    writeFileSync(path, readFileSync(path, 'utf8').replace(/Site web .*/, `Site web checked against these facts: 2026-12-05, at commit ${sha}.`).replace(/Verified .*\.\*\*/, `Verified against the code: 2026-12-05, at commit ${sha}.**`));
+    commit(repo, 'the sync, merged on the host');
+    fetched();
+    expect(site(repo).status).toBe('in-step');
+    git(['reset', '-q', '--hard', 'HEAD~2'], repo);
+    expect(site(repo)).toMatchObject({ status: 'behind', branch: 'origin/main' });
+    expect(run(repo).stdout).toContain('bring origin/main into it');
+    git(['merge', '-q', '--ff-only', 'origin/main'], repo);
+    expect(site(repo)).toMatchObject({ status: 'in-step', branch: 'main' });
+    git(['switch', '-q', '-c', 'feature'], repo);
+    change(repo, FACTS, 'the facts edited on a branch that lacks nothing');
+    expect(site(repo).status).toBe('in-step');
+  });
+
+  test('its own where it holds commits the remote lacks', () => {
+    const { repo, fetched, branch } = cloned();
+    change(repo, 'app/package.json', 'merged here, not pushed');
+    expect(branch()).toBe('main');
+    fetched();
+    git(['reset', '-q', '--hard', 'HEAD~1'], repo);
+    change(repo, 'site/PRODUCT.md', 'diverged');
+    expect(branch()).toBe('main');
+  });
+
+  test("the remote's where the clone has no copy, and HEAD where there is neither", () => {
+    const { repo, branch } = cloned();
+    git(['switch', '-q', '-c', 'feature'], repo);
+    git(['branch', '-q', '-D', 'main'], repo);
+    expect(branch()).toBe('origin/main');
+    git(['symbolic-ref', '--delete', 'refs/remotes/origin/HEAD'], repo);
+    git(['update-ref', '-d', 'refs/remotes/origin/main'], repo);
+    expect(branch()).toBe('HEAD');
   });
 });
 

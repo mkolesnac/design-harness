@@ -453,7 +453,7 @@
   },
   "7": {
     "walked": "2026-12-14",
-    "stamp": "0fb12d4cc5df17f8",
+    "stamp": "02913c3e07165445",
     "files": {
       "agents/dry-run-walker.md": "2ab372f66f284f10",
       "docs/engine/steps.md": "e619fe016d5bf5cc",
@@ -467,7 +467,7 @@
       "docs/site/records.md": "40bab3893254d6e8",
       "docs/site/run.md": "000c7cadf6abf311",
       "docs/site/settle.md": "a7eb706bf543f194",
-      "docs/site/sync.md": "a1f660579f1bcd86",
+      "docs/site/sync.md": "6e88d8c8d0ff4fbe",
       "docs/site/verification.md": "cd61045757da79f9",
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
@@ -477,7 +477,7 @@
       "skills/journey/SKILL.md": "578ead9600c42165",
       "skills/lessons/SKILL.md": "35ee3f39c5efd192",
       "skills/organize/SKILL.md": "fc3e8b261bed04c8",
-      "skills/sync/SKILL.md": "7c6beab263962616",
+      "skills/sync/SKILL.md": "9278745e11a575f7",
       "tests/dry-runs/scenarios.md": "2a161162d64d0655",
       "tests/fixtures/profile/README.md": "d610bd963adbc072",
       "tests/fixtures/profile/app/PRODUCT.md": "80cdf624f063e05e",
@@ -527,7 +527,7 @@
       "tests/fixtures/site/index.html": "769ca8e6553b43c2",
       "tests/fixtures/site/pricing/index.html": "91feaaec95cfde75",
       "tests/fixtures/site/styles.css": "9c2b03bc6917eea6",
-      "tools/sync-check/syncCheckLib.mjs": "aaf1bcc1d10f1c8b"
+      "tools/sync-check/syncCheckLib.mjs": "d544d24c5d9cb3ec"
     }
   }
 }

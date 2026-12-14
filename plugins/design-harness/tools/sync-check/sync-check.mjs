@@ -11,7 +11,7 @@
  *       update and waits to be merged (no --branch: it found nothing to change)
  *
  * The statuses are `checkSites`'s in `syncCheckLib.mjs`: no-facts, waiting, never,
- * changed, facts, aged, in-step. The product facts are read from the default branch, not
+ * changed, facts, aged, behind, in-step. The product facts are read from the default branch, not
  * the working tree. The record is <main tree>/.design-harness/sync.json.
  *
  * Exit 0 printed or recorded · 1 bad arguments or an invalid settings file · 2 no settings
