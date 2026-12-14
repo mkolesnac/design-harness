@@ -204,8 +204,12 @@ Claude drafts it first and shows you the drafts above the messages. You can corr
 when you pick a message. The drafts are saved with the build, marked as Claude's guess. A separate reader reads each message the way a visitor
 would. It says what it would remember and whether it would take the page's next step,
 such as asking for access. If the answer is no, Claude reworks that message once. You
-see the reader's final answer beside each message, but it never decides which one is
-recommended, because a reader's guess is not what real visitors do. To give it the evidence,
+see the reader's final answer beside each message. Then three more readers each see all
+the new messages side by side, in a different order each. They say which ones they would
+keep reading, and which makes them want the product most. Their choice decides the order
+you see the messages in. If your page has no message yet, it also decides which one is
+recommended. It never outweighs the message your page already has, because a reader's
+guess is not what real visitors do. To give Claude real evidence,
 export your conversations from wherever they live: calls, demos, interviews, support
 messages or sales notes, as a CSV file or as text. Leave out the columns with names,
 e-mails and phone numbers. Then run `/design-harness:improve web voice <the files>`.

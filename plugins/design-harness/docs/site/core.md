@@ -250,6 +250,7 @@ The site's own agents:
 | Argument and copy | 3 | captures and inventories are back; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines the fix round changed |
 | Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes, the product facts and the trust slots the notes name, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator") |
 | Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags; on a run that writes several arguments, each argument's whole read too — what it would remember and whether it would take the door — read once more after the fix round (3 → „The copy reader") |
+| Comparison readers (three) | 3 | on a run that writes several arguments, once every argument's lines are final, all three together | each: which first screens it would read on from, every argument ranked by how much it makes the visitor want the product, what decided and what doubt is left (`docs/site/page.md` → 3 → „The arguments, compared") |
 | Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
 
 **What runs together.** The argument agent starts beside the design review. The copy
@@ -297,7 +298,8 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   shared step 3's rework: hooks written from the audience's voice (the voice digest,
   `surfaces.<s>.records.voice`; without one, from the product facts, the persona cards naming whom each is for), then
   three or four
-  arguments built from them, given to the owner as text and picked first, today's
+  arguments built from them, compared side by side by three blind readers, given to the
+  owner as text and picked first, today's
   argument the recommendation unless real evidence backs another; then, while the look
   is exploring, three design directions, each a complete language (type, palette,
   grounds, composition, how the product is shown, components, motion), rendered in the
@@ -994,7 +996,9 @@ from the layout component the page imports). A whole-site run's inventory:
   line that fixes each; the content to make (step 4), each item with what it would prove
   and where it would go once it exists; and, on a run that will render directions or
   compositions — in a later return, once resumed with the hooks and once their own copy
-  path is done — the three or four arguments, ranked by real evidence, each with its
+  path is done — the three or four arguments, ranked by real evidence where there is any
+  (what it does not rank, the comparison readers order: `docs/site/page.md` → 3 → „The
+  arguments, compared"), each with its
   lines and whether that evidence clears today's argument.
 - **The copy path — from notes to lines.** It runs in every site run: a run whose
   argument agent changes no line starts no writer, and its evaluator pass on today's

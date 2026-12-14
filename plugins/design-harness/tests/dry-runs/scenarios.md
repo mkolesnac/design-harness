@@ -433,7 +433,11 @@ that render directions or compositions, or build on the candidate. Each passes w
   them, the run drafts it before the hooks, prints the draft before the arguments and
   writes it into the facts only with its build, and it drafts none where the facts give
   one; each takes its own angle, no two differing
-  only in which benefit comes first; none states a number, a customer, a capability or a
+  only in which benefit comes first; three fresh readers compare them side by side, each in
+  another order and given nothing but the words and the visitor's paragraph, and where no
+  real evidence ranks the arguments their places order them, so on a page that makes no
+  argument today the first of that order is the recommendation, while it never clears
+  today's argument; none states a number, a customer, a capability or a
   guarantee the product facts and „Trust is content" do not hold; and each reaches the owner with the copy reader's
   answers on the whole argument, which rank nothing;
 - the look or a page settles only on the owner's answer to the settle question

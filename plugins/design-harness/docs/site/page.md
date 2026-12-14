@@ -44,7 +44,8 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   directions (`docs/site/look.md`), a run that builds on the candidate and was asked for
   new content (3 → „B, on a run that builds on the candidate"), and a page rework in the
   settled look. One call, one question, „Which argument?": „Keep today's argument" first
-  and marked „(Recommended)", then the arguments by their angle, the strongest first —
+  and marked „(Recommended)", then the arguments by their angle, in their order (3 → „The
+  arguments, compared") —
   save where the argument agent names real evidence that an argument sells better than
   today's (3 → „Several arguments on a rework"): that one then comes first and carries
   the mark, the evidence in its description, and „Keep today's argument" follows it. The
@@ -60,13 +61,11 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   homepage, the question's text saying so. **On a page that makes no argument today** —
   a placeholder (`IDENTITY.md` → „Built so far" names nothing built on it, as a new
   site's scaffold), or a page the run adds — „Keep today's argument" is not offered: the
-  options are the arguments, the one the run ranks first marked „(Recommended)" — by
-  real evidence where there is any (3 → „Several arguments on a rework"), else by the
-  product facts' ranking for the page, or, where it names none for the page, by the
-  benefits' order, each argument by the benefit its leading hook rests on, and two that
-  lead with the same benefit (3 → „Several arguments on a rework") by the argument
-  agent's own reading of which sells it more plainly to this audience, its reason in one
-  line in the first one's description — and the question's text says the page makes no argument today.
+  options are the arguments in their order (3 → „The arguments, compared"), the first
+  marked „(Recommended)", its description saying why in one line: the real evidence that
+  backs it, or how many of the three comparison readers put it first and the words one of
+  them gave. The question's text says the page makes no argument today and, where every
+  reader would have closed every argument, says that too.
 - **The compositions** (3 → „C"), in a page rework in the settled look, before any
   composition is drawn in code. One call, one question, „Which composition?": one option
   per dealt composition, named by its structure in a few words, the one the run reads as
@@ -235,9 +234,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
     how a model reading as a visitor answers a sentence is not evidence. With no voice
     digest, or one past `defaults.voice.maxAgeMonths`, real evidence is the figures the
     owner gives, or none, and then today's
-    argument is the recommendation. The agent ranks its arguments by that evidence —
-    two that it backs alike, both leading with the benefit a count backs, by its own
-    reading of which sells that benefit better — and says, in one line for the strongest, whether it clears today's argument and on which
+    argument is the recommendation. The agent ranks its arguments by that evidence,
+    leaving two that it backs alike, or that it does not back, unranked between them
+    („The arguments, compared", below, orders those), and says, in one line for the strongest, whether it clears today's argument and on which
     count; where none does, „Keep today's argument" is the recommendation („Where a site
     run stops" → „The arguments, as text"; on a page that makes no argument today, that
     stop says which is).
@@ -264,6 +263,30 @@ stylesheet as built are what its first screens are drawn in and checked against 
     („doubles your sign-ups"), a judgement of a named product's quality, or a threat. The
     hero's lead names what the product is and what it does about the pain, so a visitor who
     reads the first screen alone knows both.
+- **The arguments, compared — which one makes this visitor read on.** An argument read
+  alone gets a polite yes; a visitor has other pages open. Once every argument's lines are
+  final (the copy path's fix round and the checks after it done), three fresh agents start
+  together, each a **comparison reader** that has seen nothing of the run. Each gets one
+  file and the site's visitor's paragraph (`surfaces.<s>.records.reader`, its
+  `## understand`). The file holds the arguments' words alone, as a visitor would read them,
+  under neutral labels: first every argument's first screen (headline, lead, button), then
+  every argument whole; no angle, no hook, no ranking, no name. The order differs per
+  reader: the first reads them as written, the second in reverse, the third starting from
+  the middle. Each reader, as that visitor with all of them open in tabs and a minute to
+  spare, answers:
+  - from the first screens alone: for each, would I read on or close it, and what made me,
+    in a sentence;
+  - from the whole pages: all of them ranked by how much each makes me want the product,
+    none tied, with what decided the first place and what the first still leaves me
+    doubting.
+
+  **The order of the arguments** is real evidence's where there is any („Several arguments on
+  a rework", above); those it does not separate stand by the sum of their places with the three readers, a
+  tie by the first places, then by how many would read on, then by the argument agent's
+  own reading. The product facts' ranking and the benefits' order decide nothing here. The order
+  is a model's reading and no real evidence: it orders the new arguments and never clears
+  today's. Nothing is rewritten for it: the readers' doubts are printed with the arguments
+  (4, below).
 - **What the owner's words change.** An argument the owner combines or changes at the
   argument stop gets its new lines through the copy path before the language sheet or
   the compositions are drawn; a runner-up swapped in afterwards is read once more beside
@@ -316,7 +339,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   leaves, its ranked headline candidates, the hero lead, the section headings and leads
   in order with each proof's carrier, and the copy reader's last answers on the whole
   argument — what it would remember, and whether it would take the door and, where not,
-  why (`docs/site/core.md` → 3 → „The copy reader"). No argument is rendered. The owner picks
+  why (`docs/site/core.md` → 3 → „The copy reader") —, and what the comparison readers said
+  of it: how many would read on, its places, and the first one's doubt („The arguments,
+  compared", above). No argument is rendered. The owner picks
   one, combines two, or keeps today's page's. What is drawn next waits for this answer:
   the argument sets the headline's length, which proof leads and what the hero's picture
   shows, so a direction or a composition drawn round another argument is judged on
@@ -664,8 +689,9 @@ facts alone and names `/design-harness:improve <s> voice <export…>`, which the
 not. Then each argument the same way as the
 page's, one block per angle, naming the hook it leads with and the real evidence, where
 there is any, that it sells better than today's argument (3 → „Several arguments on a
-rework"), and the copy reader's last answers on the whole argument (3 → „A. The
-argument, as text"). On a run that will render directions or compositions this report is printed
+rework"), the copy reader's last answers on the whole argument and what the comparison
+readers said of it (3 → „A. The argument, as text"), the blocks in the arguments' order (3 →
+„The arguments, compared"). On a run that will render directions or compositions this report is printed
 before any is drawn and ends on the argument question; the directions agent starts on
 the answer (for a combined or changed argument, once its lines have passed the copy
 path).
