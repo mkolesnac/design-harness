@@ -15,11 +15,13 @@
  *       the unfinished runs, the last saved first (--all: the reported ones too)
  *   design-harness run resume <id> --scratch <the session's scratchpad> [--take-over]
  *       puts the run's folder into this session's scratchpad, its worktree back to what
- *       the last finished step left, and prints what the run holds
+ *       the last finished step left, stops a server still running from that worktree, and
+ *       prints what the run holds
  *   design-harness run finish [<id>]
  *       the run is over: its record goes, its branch stays
  *   design-harness run discard <id>
- *       throws the run away, with the worktree and the branch it made
+ *       throws the run away, with the worktree and the branch it made and any server still
+ *       running from it
  *
  * The record is <main tree>/.design-harness/runs/<id>/ (`runStore.mjs`). The session is
  * read from the environment Claude Code gives a command. The owner's answers are saved by
@@ -44,7 +46,7 @@ const CHANGED_SHOWN = 40;
 
 const answerLines = (answers) => answers.flatMap((a) => [`- ${a.question}`, `  → ${a.answer}${a.note ? ` (${a.note})` : ''}`]);
 
-function printResumed({ run, aside, commits, treeNote, changed, answers, earlier }) {
+function printResumed({ run, aside, commits, treeNote, stopped, changed, answers, earlier }) {
   const lines = [
     `run: ${run.id}`,
     `command: ${run.command}${run.auto ? ' auto' : ''}`,
@@ -58,6 +60,7 @@ function printResumed({ run, aside, commits, treeNote, changed, answers, earlier
     `worktree: ${run.tree ? `${run.tree.path} (branch ${run.tree.branch}${run.tree.own ? '' : ', not the run\'s own'})` : 'none'}`,
   ];
   if (treeNote) lines.push(`worktree note: ${treeNote}`);
+  for (const s of stopped) lines.push(`stopped the server the earlier session left running: ${s.at}`);
   if (commits.length) lines.push('commits made after the last finished step:', ...commits.map((c) => `- ${c}`));
   if (aside) lines.push(`edits of the interrupted step, put aside: ${aside}`);
   lines.push(`files changed in the project since the run started: ${changed.length}`);

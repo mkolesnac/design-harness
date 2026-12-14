@@ -122,6 +122,74 @@ const alive = ({ pid, pidStart }) => {
   return start !== null && (!pidStart || start === pidStart);
 };
 
+const parentOf = (pid) => {
+  try {
+    return Number(execFileSync('ps', ['-o', 'ppid=', '-p', String(pid)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000 })) || null;
+  } catch {
+    return null;
+  }
+};
+
+const isRunning = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** `lsof`'s field output as one record per process: `[{ pid, names }]`. Without `lsof`, none. */
+function lsof(args) {
+  let out;
+  try {
+    out = execFileSync('lsof', ['-nP', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 10000 });
+  } catch (err) {
+    // It exits 1 where one of several processes asked for is gone, with the others printed.
+    out = typeof err.stdout === 'string' ? err.stdout : '';
+  }
+  const rows = [];
+  for (const line of out.split('\n')) {
+    if (line[0] === 'p') rows.push({ pid: Number(line.slice(1)), names: [] });
+    else if (line[0] === 'n') rows.at(-1)?.names.push(line.slice(1));
+  }
+  return rows;
+}
+
+/**
+ * Stops every server still running from `folder`, a worktree the run made, and returns
+ * `[{ pid, at }]`. A session that ended leaves its dev server behind where the server
+ * detached itself (Astro's does under an agent), and such a server refuses to be started
+ * twice in one folder, so the session that goes on could not start its own. A server is a
+ * process that listens on a port; it is the run's where its working folder is in the
+ * worktree. This command and the processes it runs under are never stopped.
+ */
+export function stopServers(folder) {
+  const listening = lsof(['-a', '-iTCP', '-sTCP:LISTEN', '-Fpn']);
+  if (!listening.length) return [];
+  const mine = new Set();
+  for (let pid = process.pid; pid && pid > 1 && !mine.has(pid); pid = parentOf(pid)) mine.add(pid);
+  const folders = lsof(['-a', '-d', 'cwd', '-Fpn', '-p', listening.map((r) => r.pid).join(',')]);
+  const found = folders
+    .filter((r) => !mine.has(r.pid) && r.names.some((n) => `${n}${sep}`.startsWith(`${folder}${sep}`)))
+    .map((r) => ({ pid: r.pid, at: listening.find((l) => l.pid === r.pid).names.join(', ') }));
+  const signal = (name) => {
+    for (const { pid } of found) {
+      try {
+        process.kill(pid, name);
+      } catch {
+        // it has ended already
+      }
+    }
+  };
+  signal('SIGTERM');
+  for (let waited = 0; waited < 3000 && found.some((r) => isRunning(r.pid)); waited += 100) {
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
+  }
+  if (found.some((r) => isRunning(r.pid))) signal('SIGKILL');
+  return found;
+}
+
 // ---- the store ----------------------------------------------------------------
 
 export const runDir = (stateDir, id) => join(stateDir, RUNS, id);
@@ -371,7 +439,7 @@ export function resumeRun(ctx, { id, scratch, takeOver }, me, now = new Date()) 
     copyFolder(files, folder, (text) => movePaths(text, run.folders, folder));
   }
 
-  const out = { run, aside: null, commits: [], treeNote: null, changed: changedSince(ctx, run) };
+  const out = { run, aside: null, commits: [], treeNote: null, stopped: [], changed: changedSince(ctx, run) };
   if (run.tree) {
     const branch = run.tree.branch && branchHead(ctx.mainTree, run.tree.branch);
     if (!existsSync(run.tree.path) && branch) {
@@ -386,6 +454,7 @@ export function resumeRun(ctx, { id, scratch, takeOver }, me, now = new Date()) 
       if (lost >= 0) run.steps = run.steps.slice(0, lost);
       run.tree = null;
     } else if (run.tree.own) {
+      out.stopped = stopServers(run.tree.path);
       Object.assign(out, restoreTree(run));
     }
   }
@@ -425,6 +494,7 @@ export function discardRun(ctx, id, me) {
       throw new HarnessError(`this session sits in the run's own worktree (${path}): leave it first (ExitWorktree, keep)`);
     }
     if (existsSync(path)) {
+      removed.push(...stopServers(path).map((s) => `the server at ${s.at}`));
       git(['worktree', 'remove', '--force', '--force', path], ctx.mainTree);
       removed.push(path);
     }

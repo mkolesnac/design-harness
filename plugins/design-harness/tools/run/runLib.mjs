@@ -106,9 +106,19 @@ export function mayHoldSecret({ question = '', header = '', options = [] }, answ
 }
 
 /**
+ * Whether `answer` is nothing but labels the question offered: one, or several joined as
+ * a multi-select's are („A, B"; a label may hold a comma itself).
+ */
+export function isPick(answer, labels) {
+  return labels.some((l) => answer === l || (answer.startsWith(`${l}, `) && isPick(answer.slice(l.length + 2), labels)));
+}
+
+/**
  * The questions and answers of one `AskUserQuestion` call, as they are saved: the
  * question whole, its options' labels, and the owner's answer in their words, one that
- * may hold a secret withheld. `response` is the hook's `tool_response`.
+ * may hold a secret withheld. A pick of the options offered holds nothing the owner
+ * typed, so it is saved whatever was asked („Which design for the sign-in page?").
+ * `response` is the hook's `tool_response`.
  */
 export function answersOf(input, response) {
   const answers = response && typeof response === 'object' ? response.answers : null;
@@ -120,12 +130,13 @@ export function answersOf(input, response) {
       const raw = answers[q.question];
       const answer = Array.isArray(raw) ? raw.join(', ') : String(raw);
       const note = typeof notes[q.question]?.notes === 'string' ? notes[q.question].notes : '';
-      const secret = mayHoldSecret(q, `${answer}\n${note}`);
+      const options = (q.options ?? []).map((o) => o?.label).filter(Boolean);
+      const secret = isPick(answer, options) ? SECRET_VALUE.test(answer) : mayHoldSecret(q, answer);
       return {
         question: q.question,
-        options: (q.options ?? []).map((o) => o?.label).filter(Boolean),
+        options,
         answer: secret ? WITHHELD : answer,
-        ...(note && !secret ? { note } : {}),
+        ...(note && !mayHoldSecret(q, note) ? { note } : {}),
       };
     });
 }
