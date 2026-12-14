@@ -307,15 +307,24 @@ open, and the siblings.
   everyday state is captured on (with `--viewport <the judging viewport>` where „Design-run
   instructions" name one of their own).
   - **The tasks, one to three.** A note that tells of something the user could not find
-    or did not know how to do is the first, as the note tells it. The rest are what the
-    user comes to the scope's screen to do, from `PRODUCT.md` → Users and Product
-    Purpose. Each is written as what the user wants, in their everyday words, with the
+    or did not know how to do is the first, as the note tells it. The rest come from the
+    moments the user comes to the scope's screen, one task for each moment it serves,
+    from `PRODUCT.md` → Users, Product Purpose and Usage figures: their first days with
+    the product (what they bring and enter to start), the routine they repeat, and a
+    rarer event the product exists for (a warning it gives, a deadline it keeps). Each
+    task the run writes carries the amount its moment brings, from the usage figures
+    (below, „Usage figures"), in the user's words („about forty clients to add, each with
+    a rate"); where the run lacks the figure, the task is written without one and the
+    figure goes to the report (7). Each is written as what the user wants, in their
+    everyday words, with the
     app's own names for it left out: a menu's word in the task gives the way away. Each
     starts where a signed-in user lands (`start` in the tasks file). A task the account
     holds no data for, or whose place is reached only after something is saved, is not
     used.
   - **The place is written down first**, in the run's notes and never in the tasks file:
-    where each task is done and the ways there, from the inventories and the captures.
+    where each task is done and the ways there, from the inventories and the captures;
+    for a task that enters several things, every way the surface offers to enter them,
+    one at a time or several at once (a form of lines, an import).
   - **The reader** is told as little as a reader of `blind-read`
     (`docs/engine/steps.md` → „Who does what"; → 0 → „The surface's own rules"): neither the
     rules every agent prompt carries nor the surface's go into its two files. Its file is
@@ -336,7 +345,9 @@ open, and the siblings.
     report gives the bullet that names the ones the run found, for the owner to add (7).
   - **What is a finding:** what the tool prints as one (a step the reader found very
     confusing, giving up, running out of steps, leaving the app); a wrong turn, a page
-    that is on no way to the place; and a place it took for the right one that is not.
+    that is on no way to the place; a place it took for the right one that is not; and,
+    on a task that enters several things, a place that enters them one at a time where
+    the surface has a way to enter several that the reader did not find.
     Each joins the synthesis on the same footing as A's, with the task and its picture. Its fix
     belongs where the reader went wrong: on the scope's screen it is a change like any
     other; in the navigation, a search or another screen it is a structural proposal, or

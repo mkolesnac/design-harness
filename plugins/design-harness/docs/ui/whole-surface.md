@@ -96,8 +96,9 @@ the incumbent design.
     one per sampled screen, in the state it was captured in — are compared against
     (`docs/ui/core.md` → 6).
 - **The path reader's tasks** (`docs/ui/core.md` → 3 → „The path reader") are the main
-  things the area's users come to do, two or three of them, wherever in the surface they
-  are done, each place found in the router and the navigation the sample was picked from.
+  things the area's users come to do at the moments that passage names, two or three of
+  them, each with its amount, wherever in the surface they are done, each place found in
+  the router and the navigation the sample was picked from.
   A finding that changes a rule every screen follows (the navigation's grouping, how its
   entries are named, what its search finds) joins the surface-wide tier; every other
   joins the screen queue, under the screen where the reader went wrong.

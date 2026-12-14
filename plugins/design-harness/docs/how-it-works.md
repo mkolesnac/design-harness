@@ -192,7 +192,10 @@ your mail provider's dashboard, is listed as not checked.
 
 **Can people find it?** A screen can be well designed and still never be reached. So an
 app run also takes one to three things your users come to do, from your request or from
-your notes, and gives each to a fresh Claude who has never seen your app. This reader
+your notes: what they enter in their first days with the app, what they repeat, and a
+rarer moment the app exists for, such as a warning it gives. Each task says how much the
+user has to do, from your usage figures: "you have about forty clients to add, each with
+a rate". The run gives each task to a fresh Claude who has never seen your app. This reader
 starts on the first page a signed-in user sees. It gets only a picture of the window and
 the task in everyday words, says what it would press, and gets the next picture. It stops
 when it believes it has found the right place, or when it would ask for help. The run
@@ -202,8 +205,9 @@ does this while it diagnoses, and again after the build.
   the browser. It can't do that for an app that saves in an unusual way: over a
   permanently open connection (a WebSocket), or just by opening an address. So it doesn't
   run on an account or records that belong to other people.
-- **Getting lost is worth a look.** You hear about wrong turns, giving up, and steps the
-  reader found very confusing.
+- **Getting lost is worth a look.** You hear about wrong turns, giving up, steps the
+  reader found very confusing, and a way to enter many things at once that the reader
+  missed.
 - **Finding the way proves little.** This reader is better at it than most people. If a
   customer tells you they couldn't find something, believe the customer: put it in your
   request, and it becomes the first thing the reader looks for.

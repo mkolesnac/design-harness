@@ -244,7 +244,8 @@ inventory.
   impeccable critique-storage write`.
 - **The path reader** (`docs/ui/core.md` → 3) walks here for the first time, since before
   the build there was nothing to find: one task, the brief's one thing in the user's
-  everyday words, starting where a signed-in user lands. A finding on the way to the
+  everyday words, with the amount the usage figures give it (`docs/ui/core.md` → 3 →
+  „Usage figures"), starting where a signed-in user lands. A finding on the way to the
   screen is a miss: its entry is the run's.
 - **The screen readers** compare what the screen is for with the brief's one thing
   (`docs/ui/core.md` → 6 → „A blind screen reader per state").

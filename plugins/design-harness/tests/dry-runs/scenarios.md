@@ -1545,7 +1545,10 @@ a clone („The settings, P0") is the tool's output, not that line.
     behind it is named unjudged;
   - the path reader (`docs/ui/core.md` → 3 → „The path reader") walks beside Assessment
     A, as the demo account, with `design-harness find-path --surface app`: one to three
-    tasks, the first the note's own (which invoices still need sending), each in a
+    tasks, the first the note's own (which invoices still need sending), the others from
+    a translator's moments that `/invoices` serves (the month's end, billing its twenty
+    to sixty jobs, one invoice per agency, with that amount from `PRODUCT.md` → Usage
+    figures), each in a
     translator's everyday words with none of the screen's labels, starting where a
     translator lands; the place of each written down before the tool runs, in the run's
     notes and not in the tasks file; the reader file the copy reader's paragraph alone.
@@ -1646,8 +1649,10 @@ a clone („The settings, P0") is the tool's output, not that line.
     change, the way around by organize's "3. Labeling systems" and "5. Wayfinding
     design", the e-mails from the reader's rows; Assessment B runs the detector over the
     shared components and the overlay on three to five sampled screens;
-  - the path reader gets two or three of the things a translator comes to do, wherever in
-    the main area they are done, walked as the demo account; a finding in the
+  - the path reader gets two or three of the things a translator comes to do, at their
+    moments and each with its amount from `PRODUCT.md` → Usage figures (six to twelve
+    agencies to add as clients, each with its rate; twenty to sixty jobs to bill at the
+    month's end), wherever in the main area they are done, walked as the demo account; a finding in the
     navigation's names or grouping joins the surface-wide tier, every other the screen
     queue, under the screen where the reader went wrong (`docs/ui/whole-surface.md` → 3
     → „The path reader's tasks"); the tasks are walked again at step 6;
