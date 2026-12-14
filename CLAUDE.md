@@ -27,7 +27,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   schema/design-harness.schema.json the settings file's schema (version 2)
   tools/<tool>/                     one folder per tool: the CLI, its pure Lib half, its test (login, site-walks …)
   tools/questions/                  blind-reader question bodies (persona-free)
-  hooks/                            the hooks that guard Claude's own tool use
+  hooks/                            the hooks that guard Claude's own tool use, and the one that names a due sync
   skills/init/                      sets a project up: the machine, the keys, the settings, every surface's records
   skills/improve/                   the one way into a design run: picks the surface, routes by its kind
   skills/lessons/                   files a session's design lessons by step 8's routing

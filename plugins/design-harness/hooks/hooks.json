@@ -1,6 +1,18 @@
 {
   "description": "design-harness hooks. Each one does nothing in a cloud session (CLAUDE_CODE_REMOTE=true) or in a project without design-harness.json at its root, save require-sheet-link, which acts on its one question wherever it is asked: init asks it before the settings are written.",
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/remind-sync.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Write|Bash",

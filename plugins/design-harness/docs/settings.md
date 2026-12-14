@@ -693,6 +693,12 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
 - **`defaults.facts.sitePattern`** — `Site (?<site>\S+) checked against these facts:
   (?<date>\d{4}-\d{2}-\d{2})(?:, at commit (?<sha>[0-9a-f]+))?`, the line a sync writes under
   the stamp for its site (new). Read by `design-harness sync-check`.
+- **`defaults.sync.remindAfterDays`** — 7 (new): the age of a site's last check from which
+  a new session in the project's main tree is told, at most once a day, that the app changed
+  since, or that a sync's branch waits to be merged, for it to pass on to the owner in one
+  sentence naming `/design-harness:sync`. Read by the `remind-sync` hook, which takes what
+  changed from `design-harness sync-check`; in a project with no `ui` surface it waits for
+  `defaults.facts.maxAgeDays`.
 - **`defaults.facts.paragraphSection`** — `## In one paragraph`, the facts' section the
   product's paragraph is read from (was `product.oneParagraph`, a copy of it).
 - **`defaults.facts.maxAgeDays`** — `60`: with no `ui` surface whose commits date the
@@ -891,8 +897,9 @@ Besides every key of the file, resolved: `settingsPath`, `projectRoot`, `mainTre
 parent of the git common dir), `tree` (the worktree's name, `main` in the main tree),
 `stateDir` (`<main tree>/.design-harness/`, the tools' project state — the craft-bar
 store, the spend ledger, the pending image generations, a replaced version-1 file, the
-record of each site's last sync, and the saved sign-ins; git ignores it through the clone's `.git/info/exclude`, „How setup detects", item 5), `userStateDir` (`~/.cache/design-harness/<project-slug>/`), `port`
-(with `--port`), `surface` (with `--surface`), `defaults`, and `imageKeys` — whether
+record of each site's last sync, the day of the last reminder of one, and the saved
+sign-ins; git ignores it through the clone's `.git/info/exclude`, „How setup detects",
+item 5), `userStateDir` (`~/.cache/design-harness/<project-slug>/`), `port` (with `--port`), `surface` (with `--surface`), `defaults`, and `imageKeys` — whether
 each image key is set, `true` or `false`, never its value („The image keys"). Per
 surface:
 

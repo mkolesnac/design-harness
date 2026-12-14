@@ -68,6 +68,8 @@ export const DEFAULTS = {
     /** Where there is no `ui` surface to compare the stamp's commit with, a stamp this old is reported. */
     maxAgeDays: 60,
   },
+  /** The days since a site was last checked against the app before a new session says that the app changed. */
+  sync: { remindAfterDays: 7 },
   voice: { maxAgeMonths: 2 },
   calibration: {
     verdictFolders: ['approved', 'liked', 'references', 'too-quiet', 'too-loud', 'too-analogue', 'wireframe-like', 'anchors'],
