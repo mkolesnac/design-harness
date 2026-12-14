@@ -1,0 +1,172 @@
+# The saved run — what outlives a session, and how a run goes on
+
+Read at step 0 by every `/design-harness:improve`, `/design-harness:init` and
+`/design-harness:sync`. A run is long, and the session it runs in can end anywhere: a
+limit reached, a window closed, an owner who answers tomorrow. `design-harness run`
+(`--help` prints its commands) keeps what the run has, so the same command typed again
+goes on with it instead of starting over.
+
+What is kept (`docs/settings.md` → „The saved runs"): the request, the steps finished, the
+owner's answers, the run's folder and its worktree. What is not: the conversation, the
+agents, the servers, and any answer that may hold a password or a key.
+
+**The runs that are saved:** every design run, under `--spec` and `auto` too, every setup
+and every sync. A `--verify` run and a site's record task (`skills/improve/SKILL.md` →
+„Step 0", item 4) are short and are not: they skip this doc.
+
+## An unfinished run
+
+Before the run starts anything, `design-harness run list --command <improve | init |
+sync>` prints the unfinished runs of its kind: the request, the steps finished, the
+owner's answers, and whether each is free, held by this session or still open in another
+window. With none, the run goes on and says nothing of it.
+
+**Which of them the command is about:**
+
+- **`/design-harness:improve` with no argument** — every one listed.
+- **`/design-harness:improve` with arguments** — those whose request is the same, word for
+  word, or whose scope is what the arguments name (the same page, screen, new screen,
+  whole surface or README), both with `--spec` or both without. The others are left as
+  they are, and the run says in one line which they are and that they stay saved. Where
+  the owner asks in so many words to go on with a run that has already reported, `run
+  list --all` names it.
+- **`/design-harness:init` and `/design-harness:sync`** — every one listed.
+
+**The unfinished-run question.** Where the command is about one, one `AskUserQuestion`
+call, one question, asked before any other of the run's. It is written for an owner who
+may have forgotten the run: „You have unfinished work: <what, in plain words>, from <when>.
+<What is done, and what the owner picked>. <What is left>. Go on with it?" — no step
+numbers, no file names. Its options:
+
+- „Continue (Recommended)" — its description names the step the run goes on at, in plain
+  words;
+- „Start fresh" — its description says what goes: „Throws away its drawings" and, where the
+  run has a branch of its own, „and its unfinished branch <branch>", then „and starts this
+  from the beginning. Your product's notes stay.";
+- with no argument to `/design-harness:improve`, „Something else" — „This work stays
+  saved, and you start on another request."
+
+Where the command is about several, the options are the three saved last, „Continue: <what,
+in plain words>" each, the first marked „(Recommended)", then „Something else", and the
+question's text names any left out; one to throw away is named under „Other".
+
+**A run still open in another window** is never gone on with beside it: two sessions
+editing one worktree undo each other's work. The question then says so in its text, with
+when it was last saved, and its options are „Leave it to that window (Recommended)", which
+ends this run with one line, and „Go on here instead", whose description says the other
+window must not go on with it.
+
+**A run this session holds** whose work is in the conversation is not asked about and not
+resumed: the session goes on with it. Where the conversation no longer holds it (it was
+cleared or summarised), it is asked about and resumed as any other.
+
+**Under `auto`** nothing is asked. A free run started under `auto` by the same arguments,
+word for word, whose worktree is the one this session sits in, or that has none, or where
+this session sits in none, is continued. Any other is left as it is, and the report names
+it in one line.
+
+**What each answer does:**
+
+- „Continue", „Go on here instead" (with `--take-over`) → „Going on with a run", below.
+- „Start fresh" → `design-harness run discard <id>`, then the run starts from the
+  beginning, its arguments the ones given, or with none the saved run's request. A setup
+  starts with `--replace <id>` in place of `discard` (`skills/init/SKILL.md` → „Step 3 —
+  The project and its settings").
+- „Something else" → the run goes on as if none were unfinished.
+
+## Saving as the run goes
+
+**Where a run starts saving:** a design run at step 1, before it enters a worktree, so one
+that ends at step 0 leaves nothing; a setup and a sync where their skill says. The owner's
+arguments are written to a file in the session's scratchpad, then:
+
+```
+design-harness run start --command <improve|init|sync> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>] [--scope <the scope, as the owner would name it>] [--auto]
+```
+
+**The run's folder** is the one it prints. From then on „the scratchpad", `<scratchpad>`
+and „the run's scratch folder" in every doc mean that folder, and every agent's prompt
+gives its full path as the one to write in: what is written beside it is not saved. Its name says nothing of the page, so a blind
+reader may be given a path in it.
+
+**The notes, `run.md`** in that folder, are what a session that has seen nothing of this
+one goes on from, so they are written for that reader, as the run goes:
+
+- first `## The request`: the owner's words verbatim, each note with how the run reads it,
+  and what each pasted screenshot shows, since the picture itself is not kept;
+- then one section per finished step, headed with the step's name as it is saved: what it
+  found and what it decided, with the reason; what each agent returned, or the file that
+  holds it; each file made and what it is, the key of a blind set included; every value a
+  later step takes from this one;
+- in the section of the step they came in, the words the owner typed outside a question, a
+  correction or a wish, verbatim. Their answers to questions are saved by the plugin's
+  hook and are not copied here.
+
+No password, key or other credential is ever written there.
+
+**After each finished step** its section is written, then:
+
+```
+design-harness run save --step "<the step's number and heading: 2 — Capture>"
+```
+
+It refuses a step `run.md` has no section for. A step with parts is saved part by part,
+each named after the step („3 — Diagnose: the arguments", „5 — Build: phase 2"), wherever
+a later session could begin after it: the diagnosis, each stop once answered, each set of
+drawings finished, each slice or phase of a build, each fix round, each page or site of a
+run over several. The save after step 1 entered a worktree is the first made in it, and
+carries `--entered-tree` where the run made that worktree itself: only such a worktree is
+ever put back or removed. Where `save` says the run is held by another session, the owner
+went on with it there: the run stops at once, with one line saying so.
+
+## Going on with a run
+
+1. `design-harness run resume <id> --scratch <the session's scratchpad>`, from the main
+   tree. It puts the run's folder into this session's scratchpad and its own worktree back
+   to what the last finished step left, and prints the request, the finished steps, the
+   owner's answers, the worktree and what changed in the project meanwhile. Edits the
+   interrupted step had made are put aside under the ref it prints, which the run tells
+   the owner in one line: they may be the owner's own.
+2. Enter the worktree it names (`EnterWorktree` with its `path`), unless the session sits in
+   it. Where it says the worktree and its branch are gone, the run enters a new one at
+   step 1 and repeats the steps it no longer lists as finished.
+3. **What the project changed meanwhile.** Where the files it prints touch the surface's
+   root or a record of the surface, and the worktree is the run's own, the run brings them
+   in: `git merge --no-edit <the commit the main tree sits on>`. A conflict is given up
+   (`git merge --abort`): the run goes on from the commit it started on, and the report
+   says the branch will conflict. After a merge, only what the changed files reach is done
+   again: the captures of the screens they draw, and each finding and line of copy that
+   rests on them, checked against the new captures. What the owner picked stands; where a
+   change leaves a pick nothing to stand on (its section is gone), the report says so.
+4. Read what the run reads: its skill, its procedure's files in their order, the
+   settings resolved once more in the worktree (`docs/engine/steps.md` → 0 → „Resolve the
+   settings once"), then `run.md` whole.
+5. Start again what did not outlive the session, when a step first needs it: the dev server
+   (`docs/engine/steps.md` → 1 → „The surface's dev server"), and the sign-in where the
+   saved one has expired.
+6. Go on at the first step not finished, from its beginning. Files a step not finished left
+   in the folder are written over, never judged or built from. Commits it had made on the
+   branch, which `resume` lists, stand: a build's next agent is told of them and builds
+   what they lack.
+
+**No finished step is repeated, and nothing the owner answered is asked again**, but an
+answer printed as not saved that a step still needs. An agent of the earlier session cannot be resumed: where a
+step says to resume one, a fresh agent gets its prompt, with what `run.md` says it
+returned.
+
+The run then says in one line what it goes on with, and saves as before.
+
+## The end of a run
+
+- **A run that built** is saved at step 7 as „7 — Report", and from then on is not offered
+  as unfinished. When the owner says the work is done, once step 8's skill has reported
+  and any question the procedure asks at the end is answered, `design-harness run finish`
+  removes its record; the branch stays.
+- **A run that ends building nothing**, and one under `auto` or `--spec` once it has
+  reported, runs `design-harness run finish` as its last act.
+- **A run that stops for something the owner must put right first** (a server that does not
+  start, a sign-in that fails) is left saved: the same command goes on from there.
+- **A worktree to remove.** `ExitWorktree` removes only a worktree entered by name in this
+  session. So wherever a step removes the run's worktree, a run that was resumed leaves it
+  (`ExitWorktree` with `keep`), then `design-harness run discard <id>` removes it with its
+  branch and its record.

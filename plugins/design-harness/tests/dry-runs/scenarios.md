@@ -32,14 +32,15 @@ which sets a change walks; a file added to a set here is added there
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10, S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
-| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
+| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
 | **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/` (N8 (b) adds a site), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's D reads them) |
 | **7 — The site in step with the app** (the sync) | Y1, Y2, Y3 | `skills/sync/SKILL.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses) |
 
 **The common reading**, for every set:
 
 - this file's shared part (the sets, the state, the criteria) and the set's own runs;
-- `docs/engine/steps.md`, the steps every run takes;
+- `docs/engine/steps.md`, the steps every run takes, and `docs/engine/saved-run.md`, what
+  a run saves as it goes and how an unfinished one is gone on with;
 - `skills/improve/SKILL.md` (every design run starts in it, and N4 has it pick the
   surface);
 - `skills/lessons/SKILL.md` (every run's step 8 starts it, and L1–L3 start in it);
@@ -116,7 +117,7 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
   `tests/fixtures/site/login/index.html` and `tests/fixtures/site/invoices/index.html`.
 
 **Which skill each run starts in:** `/design-harness:improve` — every S, U and X run,
-N2, N3', N4, and N1's and N6's second halves (after `/design-harness:init`); `/design-harness:init` —
+N2, N3', N4, N10, and N1's and N6's second halves (after `/design-harness:init`); `/design-harness:init` —
 N1's and N6's first halves and N5; `/design-harness:lessons` — L1–L3, each after a run in the same
 session that started in `/design-harness:improve` on the app. Set 6: R1–R3 in
 `/design-harness:improve`, N7 and N8 in `/design-harness:init`. Set 7: Y1–Y3 in
@@ -202,6 +203,8 @@ Each run's **State** line names what differs from this.
   monorepo, a table of contents, „Packages", „Requirements", „Installation",
   „Development", „Testing", „Architecture" (a Mermaid chart of eight boxes in a row) and
   „Contributing". No pictures' folder exists yet.
+- **No run is saved:** `design-harness run list` prints „no unfinished run" for every
+  command, so nothing is asked about one (N10 aside).
 - **The product facts are current:** their stamp names the project's last commit (the
   fixture's stamp rewritten so, as `docs/maintaining.md` → „Changing the procedure" tries
   the fixture), and no commit touches `app/` — the root of the project's one `ui`
@@ -343,7 +346,9 @@ Each run passes when:
   Y1–Y3 stop only at the one call of `docs/site/sync.md` → „Step 4 — What each change does
   to the site", and at the stops of each design run they start.
   The only other questions a run may ask are the settings' (step 0, where the settings
-  need writing: only the values setup is unsure of), the surface question
+  need writing: only the values setup is unsure of), the question whether to go on with an
+  unfinished run (`docs/engine/saved-run.md` → „An unfinished run", only where one is
+  saved), the surface question
   (`skills/improve/SKILL.md` → „Step 0", item 3, where the project has several surfaces and no word picks one) and
   the sign-in's (`docs/engine/steps.md` → 2 → „Signing in";
   `docs/site/app-pictures.md` → „The capture command"), each only where the run's State
@@ -353,6 +358,11 @@ Each run passes when:
   save where `docs/engine/steps.md` → „Spec and verify modes" says; no step calls a
   command of the project's but the surface's `start`, its `checks`, the install the
   step-1 passage names and the `urlCommand` `config show` runs;
+- it is saved as it goes, as `docs/engine/saved-run.md` → „Saving as the run goes" says
+  (every design run but a `--verify` one; not a site's record task): started at step 1
+  before the worktree, each finished step written into `run.md` and then saved, the first
+  save in a worktree the run made with `--entered-tree`; and its record ends as „The end
+  of a run" says;
 - a run that built commits its work on the worktree's branch, ends its report with the
   branch's name and the preview link (the dev server's URL serving the result) —
   followed only by the lessons line and the settle line where the run asks the settle
@@ -1960,6 +1970,49 @@ a clone („The settings, P0") is the tool's output, not that line.
   nothing and read no doc of either procedure beyond what routes them, and print no
   lessons line (`docs/engine/steps.md` → 7 → „The lessons line"); no run starts another
   run itself — a line names the command for the owner.
+
+### N10 — a run cut short, and the command typed again
+
+- **Starts in:** (a) `/design-harness:improve`, the owner answering „Continue"; (b)
+  `/design-harness:improve app/invoices`, the owner answering „Start fresh"; (c)
+  `/design-harness:improve web/pricing`; (d) `/design-harness:improve app/invoices`, the
+  saved run still open in another window; (e) `/design-harness:improve app/invoices the
+  invoice list is heavy auto`.
+- **State:** P0; State E; a new session in the main tree. One unfinished run is saved:
+  `/design-harness:improve the invoice list is heavy`, yesterday, on `app/invoices`, in a
+  worktree it made (`improve-invoices`). Finished: „1 — Worktree and context", „2 —
+  Capture", „3 — Diagnose", „4 — Print the recommendation", the owner having picked the
+  second of two directions and typed „but keep the totals on top". It was cut short in
+  step 5, its builder having edited two files and committed nothing. (a) Since then `main`
+  gained one commit changing `app/src/routes/invoices.html`, which merges cleanly. (d) Its
+  session's process still runs.
+- **Expected route:** each run's step 0 checks the settings and reads the surfaces
+  (`skills/improve/SKILL.md` → „Step 0", items 1 and 2), then lists the unfinished runs
+  (`docs/engine/saved-run.md` → „An unfinished run"). (a) With no argument the command is
+  about the one listed: the unfinished-run question, three options, „Continue" first. It
+  is resumed („Going on with a run"): the folder in the new scratchpad, the worktree
+  entered by its path, the builder's two edits put aside and the owner told where; the
+  commit on `main` merged in, the captures of the invoice list taken again and the
+  findings on it checked against them, the direction picked kept with the owner's words;
+  the docs read, the settings resolved in the worktree, `run.md` read, the dev server
+  started; then step 5 from its beginning, on a spec written for what the new captures
+  show. Walk from there to the end. (b) The arguments name the saved run's screen: the
+  question, two options; „Start fresh" discards the run with its worktree and branch, and
+  a new run starts as U1's does; walk to step 1's worktree. (c) Another scope: no
+  question, one line naming the saved run; walk to the routing. (d) The question with its
+  two options for a run open elsewhere; on the first, the run ends with one line. (e)
+  Nothing is asked: the saved run was not started under `auto`, so it is left, the new run
+  goes its own way and its report names it in one line.
+- **Expected stops:** (a) the unfinished-run question, then none to the report, but the
+  learnings where one is proposed („but keep the totals on top" may be); (b) and (d) the
+  unfinished-run question; (c) and (e) none before the walk's end.
+- **Passes when:** the unfinished-run question is asked before any other and its text and
+  options hold no step number and no file name but the branch „Start fresh" deletes; (a)
+  asks no surface question and nothing the owner answered before, repeats no finished step
+  but what the merged commit reaches, resumes no agent of the earlier session, and ends as
+  any run that built, its record closed once the owner says the work is done; (b) leaves
+  nothing of the old run; (c) and (e) leave the saved run whole; (d) edits nothing and
+  starts no server; no password is written anywhere.
 
 ### The session's lessons — L1, L2, L3
 

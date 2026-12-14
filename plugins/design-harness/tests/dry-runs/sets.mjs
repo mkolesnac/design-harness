@@ -18,6 +18,7 @@ const COMMON = [
   SCENARIOS,
   'agents/dry-run-walker.md',
   'docs/engine/steps.md',
+  'docs/engine/saved-run.md',
   'skills/improve/SKILL.md',
   'skills/lessons/SKILL.md',
   'tests/fixtures/profile/design-harness.json',

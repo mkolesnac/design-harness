@@ -92,7 +92,11 @@ lesson, nor is a record an earlier `/design-harness:lessons` of the session
 wrote (it is listed under that skill's run, above).
 
 **Where the session's start is no longer in the context** (the conversation was
-summarised), the skill also reads what the session's runs left: each run's spec in the
+summarised), or a run of the session was resumed from an earlier one
+(`docs/engine/saved-run.md`), the skill also reads what the session's runs left: the notes
+of each saved run, `run.md` in its folder, which hold the owner's words, and the owner's
+answers, which `design-harness run resume` printed with them, those to an earlier session's
+lessons included; each run's spec in the
 scratchpad (`improve-spec-<surface>.md`, which records the owner's reactions,
 `docs/engine/steps.md` → 5 → „The owner's reactions stay in the run"), a `--spec` run's
 spec file, and the commits on the current branch (`git log`), and the report says it

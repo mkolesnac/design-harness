@@ -860,8 +860,8 @@ and cookies belong to the host, not the port.
 ## The saved runs
 
 `design-harness run` keeps each design run, setup and sync that is not over yet in
-`<main tree>/.design-harness/runs/<id>/`, so a later session can go on with it: the
-request in the owner's words, the finished steps, the owner's answers, the run's
+`<main tree>/.design-harness/runs/<id>/`, so a later session can go on with it
+(`docs/engine/saved-run.md`): the request in the owner's words, the finished steps, the owner's answers, the run's
 worktree and branch, and a copy of the run's folder in the session's scratchpad. The
 plugin's `keep-run` hook adds each answer the owner gives, and saves the folder after it,
 after each agent's return and at the session's end. **An answer that may hold a password
@@ -989,7 +989,7 @@ plugin disagree.
   `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
-  whole: `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,
+  whole: `engine/saved-run`, `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,
   `settings`, `site/app-pictures`,
   `site/core`, `site/facts`, `site/look`, `site/maintain`, `site/page`, `site/pictures`,
   `site/records`, `site/run`, `site/settle`, `site/sync`, `site/verification`, `site/voice`,

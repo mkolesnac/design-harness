@@ -360,6 +360,9 @@ The procedure reads the argument and sets the scope. Then:
 
 ## 1 — Worktree and context
 
+- **The saved run starts here**, before the worktree: `docs/engine/saved-run.md` → „Saving
+  as the run goes" starts it and says what the run saves after this step and every later
+  one. A run that goes on with an unfinished one has it already. A `--verify` run has none.
 - **Isolation.** A run that may edit **enters a worktree now** (`EnterWorktree`, named
   for the surface and the scope, e.g. `improve-homepage`) unless this session already
   sits in one, in this order:
@@ -384,7 +387,9 @@ The procedure reads the argument and sets the scope. Then:
   where the surface signs in). If the run ends on „Verdict only", offer to remove the
   tree (`ExitWorktree`), once step 8's skill has reported (8) — never a tree a sync started
   the run in, here or at any other end that offers it: its branch holds the sync's commit
-  (`docs/site/sync.md`). A reading-only run — one that by its arguments builds nothing,
+  (`docs/site/sync.md`); a run that was resumed removes its tree as
+  `docs/engine/saved-run.md` → „The end of a run" says, here and wherever these docs say
+  `ExitWorktree`. A reading-only run — one that by its arguments builds nothing,
   as a `--spec` or a `--verify` run („Spec and verify modes") — enters none, save where
   that section says a `--spec` run does.
 - **The surface's dev server.** The run first asks for its URL: the resolved
@@ -1221,8 +1226,8 @@ removal of the worktree a run offers when it ends building nothing (1 → „Iso
 where it committed a lesson on the run's branch. The skill walks the
 session — the run, and every change the owner asked for after it — routes each lesson
 as below, asks for each, and writes only what the owner approves, committed on the
-run's branch (under `--spec`, into the spec's „Records the build writes"). The owner,
-or a project's own end-of-session command, starts the same skill when the session goes
+run's branch (under `--spec`, into the spec's „Records the build writes"). Then the saved
+run is closed (`docs/engine/saved-run.md` → „The end of a run"). The owner, or a project's own end-of-session command, starts the same skill when the session goes
 on past the run (7 → „The lessons line").
 
 **How a learning is asked:** with `AskUserQuestion`, one question per learning, four to
@@ -1294,5 +1299,5 @@ proposed.
   naming the fix, or a miss's fix would change the look the owner picked (step 6,
   item 4), or where the procedure allows one. Beside these, only the settings' questions
   at step 0 (the values setup is unsure of, `docs/settings.md` → „Writing the
-  settings"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the sign-in's (2 → „Signing in"; `docs/site/app-pictures.md` → „The
+  settings"), the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An unfinished run"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the sign-in's (2 → „Signing in"; `docs/site/app-pictures.md` → „The
   capture command") are asked, each only where the session lacks the answer.

@@ -63,7 +63,7 @@ stops, each with the doc whose „Where a site run stops" holds it:
   whose question the run asks itself at its end.
 
 Beside these, only the settings' questions at step 0 (the values setup is unsure of,
-`docs/settings.md` → „Writing the settings"; none under `auto`), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the sign-in's
+`docs/settings.md` → „Writing the settings"; none under `auto`), the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An unfinished run"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the sign-in's
 (`docs/engine/steps.md` → 2 → „Signing in"; `docs/site/app-pictures.md` → „The capture
 command") are asked, each only where the session lacks the answer; and, on a run that writes
 several arguments for a product whose own words are in no file the run can find, where to read

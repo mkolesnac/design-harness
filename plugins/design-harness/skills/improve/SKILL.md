@@ -85,7 +85,11 @@ From the project root:
 2. **The surfaces**, from item 1's `design-harness config show` output, run without
    `--surface` — each surface's `kind` (`surfaces.<s>.kind`: `site`, a marketing site; `ui`, any other web surface; `readme`, the repository's README),
    `root` and `pagesDir`, and, of a `ui` surface, `records.product`, whose second areas
-   item 3 reads.
+   item 3 reads. Then, but under `--verify`, **the unfinished runs**: read
+   `docs/engine/saved-run.md`, which every run follows from here to its end, and take its
+   „An unfinished run" — where an earlier run this command is about was cut short, the
+   owner is asked whether to go on with it, and a run that goes on with one skips items 3
+   and 4, its surface and its route being the saved run's.
 3. **The surface.** Under `--verify`, the spec's head names it (below); otherwise the
    one the first word names; else the settings' only surface;
    else the one the note names („the pricing page", „the invoice list", „the team view")
@@ -153,7 +157,8 @@ order, where it stops, and how it ends.
 
 ## Where a run stops, and how it ends
 
-At the surface question of step 0, item 3, where the project has several surfaces and no word picks one, and after it
+At the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An
+unfinished run"), where there is one the command is about, at the surface question of step 0, item 3, where the project has several surfaces and no word picks one, and after it
 only at the stops its procedure lists: `docs/site/core.md` → „Where a site run stops"
 for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a product-UI run,
 `docs/readme/core.md` → „Where a README run stops" for a README run, and the questions
