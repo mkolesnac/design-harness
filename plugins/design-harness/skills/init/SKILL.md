@@ -907,16 +907,24 @@ use only if `design-harness` is not found; and these steps:
    product it shows — a screen, a UI card, a designed graphic — whole, with
    `design-harness crop <slice> <snapshot folder>/<site>/crops/<nn>.png --rect x,y,w,h`
    (`x,y,w,h` in the slice's own pixels), none cut through its middle and no page text
-   around it. Then write `<site>/crops/done.md` (how many, or „none: the slices show no
-   product picture").
+   around it. A graphic cut that its slice shows caught in motion (half drawn, partly
+   lit, between two states) is also filmed, as `docs/site/core.md` → 3 → „Before the
+   directions or the compositions" asks of a graphic that moves: its selector read in a
+   named `playwright-cli` session run from `<scratchpad>/craft-bar-work/<site>` (as in
+   3), then `design-harness mock-shots <scratchpad>/craft-bar-work/<site> --surface <s>
+   --base https://<site> --pages / --viewports <judging> --dismiss-consent --element
+   <its selector> --frames 8 --out <scratchpad>/craft-bar-work/<site>/frames`, and only
+   its frames, the files ending `-f01.png` … `-f08.png`, copied into `<snapshot
+   folder>/<site>/crops/frames/`. Then write `<site>/crops/done.md` (how many cut and
+   how many filmed, or „none: the slices show no product picture").
 5. `design-harness craft-bar snapshot <snapshot folder> --need home,crops --surface <s>`
    once more: it
    prints the crops against the floor (`minCrops` from `minCropSites` sites) and, where
    it lists sites to cut again, cut them again as in 4. Then `design-harness craft-bar
    save <snapshot folder> --surface <s>`, which writes the captures to the project's store under
    `.design-harness/craft-bar/`.
-6. Copy every crop to `references/` as `<site>-<nn>.png` (the site's dots as dashes),
-   never into any other gallery folder.
+6. Copy every crop, `crops/<nn>.png` (never its frames), to `references/` as
+   `<site>-<nn>.png` (the site's dots as dashes), never into any other gallery folder.
 7. Report: the `command -v` line; per site the slices taken (or from the store), the
    crops cut, whether a dialog covered it; the crops against the floor; and every file
    written to `references/`, by absolute path.
