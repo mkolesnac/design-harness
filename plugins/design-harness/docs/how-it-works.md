@@ -744,7 +744,7 @@ them yourself.
 | Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast | `measure`, `contrast`, `lightest-pixel` |
 | Reading | A page's words in reading order; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options | `page-mock`, `option-sheet` |
-| Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy` |
+| Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |
 | Pictures | Generated pictures in saved styles, cropping, web-ready files; a README's diagrams and terminal pictures in a light and a dark version | `image`, `crop`, `prepare-web`, `readme-pictures` |
 | Keeping up | Whether your app changed since the site was last checked against it | `sync-check` |
 | Saving | Saves a run's work as it goes, so you can continue it later | `run` |

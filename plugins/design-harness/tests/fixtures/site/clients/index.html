@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clients – Wordbill</title>
+  <!--
+    The app's clients, for `design-harness find-path`: an agency's rate is changed in a
+    panel that opens from its row. The page sends two requests no static server answers:
+    POST /api/seen, by itself, when it opens, and POST /api/rates when a rate is saved.
+    `window.saved` counts the saves that reached the network.
+  -->
+  <script>
+    (() => {
+      const m = /(?:^|; )wordbill_session=(\d+)/.exec(document.cookie);
+      if (!m || Number(m[1]) < Date.now()) location.replace('/login/?next=' + encodeURIComponent(location.pathname));
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .clients { display: grid; gap: 10px; max-width: 640px; }
+    .clients button { display: flex; justify-content: space-between; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font: inherit; color: var(--ink); cursor: pointer; text-align: left; }
+    .panel { max-width: 640px; margin-top: 28px; }
+    .panel form { display: grid; gap: 8px; max-width: 320px; margin-top: 16px; }
+    .panel input { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/invoices/">Word<span>bill</span></a>
+      <nav class="nav" aria-label="App"><a href="/invoices/">Invoices</a><a href="/clients/">Clients</a></nav>
+    </div>
+  </header>
+  <main class="section">
+    <div class="wrap">
+      <h1>Clients</h1>
+      <p class="lead">The agencies you bill, and what each pays per word.</p>
+      <div class="clients">
+        <button type="button" data-client="Lindqvist Legal" data-rate="0.11"><span>Lindqvist Legal</span><span>$0.11 per word</span></button>
+        <button type="button" data-client="Atelier Morel" data-rate="0.10"><span>Atelier Morel</span><span>$0.10 per word</span></button>
+        <button type="button" data-client="Northgate Press" data-rate="0.12"><span>Northgate Press</span><span>$0.12 per word</span></button>
+      </div>
+      <section class="card panel" id="panel" hidden>
+        <h3 id="panel-name"></h3>
+        <form id="rate-form">
+          <label for="rate">Rate per word, in dollars</label>
+          <input id="rate" name="rate" inputmode="decimal">
+          <button class="button" type="submit">Save the rate</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script>
+    window.saved = 0;
+    const post = (path) => fetch(path, { method: 'POST', body: '{}' });
+    post('/api/seen').catch(() => {});
+    for (const row of document.querySelectorAll('.clients button')) {
+      row.addEventListener('click', () => {
+        document.getElementById('panel').hidden = false;
+        document.getElementById('panel-name').textContent = row.dataset.client;
+        document.getElementById('rate').value = row.dataset.rate;
+      });
+    }
+    document.getElementById('rate-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      post('/api/rates').then(() => { window.saved += 1; }).catch(() => {});
+    });
+  </script>
+</body>
+</html>

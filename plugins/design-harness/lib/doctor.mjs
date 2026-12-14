@@ -128,7 +128,7 @@ export async function runDoctor({
   onPath('git', { status: 'missing', without: 'no project root, main tree or worktree state; every command that reads the settings fails', versionArgs: ['--version'] });
   const playwrightCli = onPath('playwright-cli', {
     status: 'missing',
-    without: 'no browser captures or measurements (mock-shots, app-shots, measure, page-mock, page-set, detect-overlay, site-walks, craft-bar, pw-walk)',
+    without: 'no browser captures or measurements (mock-shots, app-shots, measure, page-mock, page-set, detect-overlay, site-walks, find-path, craft-bar, pw-walk)',
     versionArgs: ['--version'],
   });
   // The skill playwright-cli ships, installed where Claude Code finds skills: the
@@ -150,7 +150,7 @@ export async function runDoctor({
 
   const claude = probe.which('claude', env);
   if (!claude) {
-    add('claude', 'missing', 'not on PATH', 'no blind reads or copy evaluation (blind-read, blind-set, evaluate-copy call `claude -p`)');
+    add('claude', 'missing', 'not on PATH', 'no blind reads or copy evaluation (blind-read, blind-set, find-path, evaluate-copy call `claude -p`)');
   } else {
     const r = probe.run(claude, ['auth', 'status', '--json'], { env });
     let loggedIn = false;
@@ -163,7 +163,7 @@ export async function runDoctor({
       // not JSON: treated as signed out below
     }
     if (loggedIn) add('claude', 'ok', `signed in${method} (${claude})`);
-    else add('claude', 'missing', `not signed in: run \`claude auth login\` (${claude})`, 'no blind reads or copy evaluation (blind-read, blind-set, evaluate-copy call `claude -p`)');
+    else add('claude', 'missing', `not signed in: run \`claude auth login\` (${claude})`, 'no blind reads or copy evaluation (blind-read, blind-set, find-path, evaluate-copy call `claude -p`)');
   }
 
   // A README run sees its README as GitHub shows it: md-preview renders it through

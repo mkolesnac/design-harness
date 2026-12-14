@@ -218,8 +218,8 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
   („Presets"); the copy, written in it (`docs/site/core.md` → 3; `docs/site/page.md` →
   3 → „Hooks"); `design-harness evaluate-copy` (its `--lang` default and the copy
   examples file `copy-examples/<language>.md`, or `copy-examples/interface/<language>.md`
-  for `--labels`); `design-harness blind-read` (the line
-  telling a reader the language); the non-breaking-space hook and `design-harness
+  for `--labels`); `design-harness blind-read` and
+  `design-harness find-path` (the line telling a reader the language); the non-breaking-space hook and `design-harness
   nbsp-diff` (`nbspRules`); a typeface's glyph check (`docs/site/records.md` → „The
   code's rules"); `design-harness site-walks` (the send words it never presses, the
   values it fills a form with). A code with no preset fails `config show`'s check,
@@ -251,7 +251,7 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
   that is not this one), or by the owner in a headed browser — and saves the browser
   state for the tree (below, „What `config show` adds" → `stateDir`). Then the
   browser tools run with `--surface <s>` (`app-shots`, `measure`, `detect-overlay`,
-  `site-walks`, `mock-shots` against a running server) load that state before their first page,
+  `site-walks`, `find-path`, `mock-shots` against a running server) load that state before their first page,
   so the product-UI procedure, and a site's composed captures of the product
   (`docs/site/app-pictures.md`), capture signed-in screens; a tool with no saved state
   for its tree stops (exit 3) naming `design-harness login <s>`, and a page that lands
@@ -986,7 +986,7 @@ plugin disagree.
   `static-server`, `md-preview`, `doc-rules`, `readme-pictures`, `mock-shots`, `login`,
   `app-shots`, `measure`, `crop`, `page-mock`, `page-text`, `page-set`, `option-sheet`,
   `lightest-pixel`, `contrast`, `detect-overlay`, `site-walks`, `pw-walk`, `blind-read`,
-  `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
+  `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
   whole: `engine/saved-run`, `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,

@@ -138,6 +138,12 @@ export const TOOLS = [
     summary: 'blind readings of pictures by `claude -p` readers that see only the question (shipped or your own) and the pictures',
   },
   {
+    name: 'find-path',
+    run: 'node',
+    path: 'tools/find-path/find-path.mjs',
+    summary: 'whether someone who has never seen the app finds where a thing is done: a blind reader names each press from a picture, and no press saves',
+  },
+  {
     name: 'blind-set',
     run: 'node',
     path: 'tools/blind-set/blind-set.mjs',

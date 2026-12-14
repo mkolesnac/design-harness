@@ -11,8 +11,8 @@
  *   The folder `sign-in/` carries its own `.gitignore` (`*`), so the session
  *   cookies stay out of git even where the project does not ignore
  *   `.design-harness/`.
- * - A browser tool (`app-shots`, `measure`, `detect-overlay`, `mock-shots`) run
- *   for a `ui` surface loads the state into its own session (`playwright-cli
+ * - A browser tool (`app-shots`, `measure`, `detect-overlay`, `mock-shots`,
+ *   `find-path`) run for a `ui` surface loads the state into its own session (`playwright-cli
  *   state-load`) before it opens a page; where the surface's `signIn` is set
  *   and no state is saved, it stops naming `design-harness login <surface>`. `--signed-out` captures as an
  *   anonymous visitor instead (the sign-in page itself, a public page).

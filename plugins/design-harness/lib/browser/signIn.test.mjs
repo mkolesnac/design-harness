@@ -329,11 +329,14 @@ describe('reading the result and stopping', () => {
 describe('the browser tools, run for a ui surface with no saved sign-in', () => {
   const repo = makeRepo({ fixture: true });
   mkdirSync(join(repo, 'out'));
+  writeFileSync(join(repo, 'tasks.json'), '[{ "name": "t1", "task": "Find last month\'s invoice." }]');
+  writeFileSync(join(repo, 'reader.md'), 'You are a translator who has just started using this app.');
   test.each([
     ['app-shots', ['--base', 'http://localhost:9', '--out', 'out', '--routes', '/invoices']],
     ['measure', ['--base', 'http://localhost:9', '--pages', '/invoices', '--overflow']],
     ['detect-overlay', ['--base', 'http://localhost:9', '--pages', '/invoices', '--out', 'out']],
     ['mock-shots', ['out', '--base', 'http://localhost:9', '--pages', '/invoices']],
+    ['find-path', ['--base', 'http://localhost:9', '--tasks', 'tasks.json', '--reader', 'reader.md', '--out', 'out']],
   ])('%s stops with exit 3 before opening a browser, naming design-harness login app', (tool, args) => {
     const r = spawnSync(BIN, [tool, '--surface', 'app', ...args], { cwd: repo, encoding: 'utf8' });
     expect(r.status, r.stderr).toBe(SIGN_IN_EXIT);
