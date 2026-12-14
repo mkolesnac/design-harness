@@ -146,6 +146,18 @@ stylesheet as built are what its first screens are drawn in and checked against 
     section anyway, from a blank start: A's list is printed in step 4 beside the craft
     bar's lists, and on the compositions' sheet beside each composition's own, and stays
     out of the compositions' cards (3 → „C").
+- **A visitor with no frustration in the facts is given one first.** On every run that
+  writes several arguments (below, „Several arguments on a rework"), before the hooks agent
+  starts, the orchestrator reads the product facts' „What the visitor has today, and what
+  they believe". For each visitor it gives a line of today's way and none of what
+  frustrates them about it, the orchestrator drafts that line as `docs/site/facts.md` →
+  „Step 3 — Re-check what the file already says" → „A visitor with no frustration" drafts
+  it; where the facts give no line of today's way either, from `PRODUCT.md` → Users and that
+  visitor's persona card; and where these say nothing of it, none. The drafts go into
+  `<scratchpad>/frustrations.md`, one per visitor, each marked „(drafted by Claude,
+  <date>)". The hooks agent, the argument agent and the writer are given them beside the
+  facts and read them as lines of the facts. Nothing stops for them: step 4 prints them
+  before the arguments, and the build writes them into the facts (5, below).
 - **Hooks — what moves this audience, before any argument.** On every run that writes
   several arguments (below, „Several arguments on a rework"), a hooks agent starts with
   Assessment A and the argument agent, seeing neither's output, the page or its
@@ -637,6 +649,13 @@ stylesheet as built are what its first screens are drawn in and checked against 
 
 ## 4 — The recommendation
 
+On a run that drafted a visitor's frustration (3 → „A visitor with no frustration in the
+facts is given one first"), first print each draft in full, saying that the product facts
+gave none, that the arguments below start from these guesses, and that the owner may
+correct one beside their pick, under „Other"; a correction replaces the draft, and the
+picked argument's lines that rest on it are written again as a changed argument's are (3 →
+„What the owner's words change").
+
 On a run that wrote several arguments, next print the hooks (3 → „Hooks") — each hook's
 pain, its promise, its evidence and the frustration, belief or objection it answers — with the voice digest's export day
 from its stamp; where there was no digest, or its export day is more than
@@ -652,6 +671,14 @@ the answer (for a combined or changed argument, once its lines have passed the c
 path).
 
 ## 5 — Build
+
+**The frustrations a run drafted** (3 → „A visitor with no frustration in the facts is
+given one first") go into the product facts in the build's commit, as the owner left them:
+each in „What the visitor has today, and what they believe", after what that visitor does
+today, in the form the section's other lines take, with its mark, or without one where the
+owner worded it. An Open line for it leaves the facts' „Open" list. The stamp stays, since nothing else was checked, and the
+report names the lines: the merge is the owner's yes to them. A run that builds nothing
+writes none.
 
 A rework that replaces the look rewrites `DESIGN.md` from the built site; a built
 composition rewrites its compositions, and every passage of `IDENTITY.md` that describes

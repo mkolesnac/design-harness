@@ -8,12 +8,13 @@ Every claim a page of the site makes rests on a line of this file. It is brought
 date by `/design-harness:sync`, with the pages that state it, on a branch the owner merges,
 or alone by `/design-harness:improve {{surface}} refresh the facts`, line by line with the
 owner's yes; no other session edits it, save the „Ranking" of the homepage, which
-settling the homepage writes where none is set. A line marked „Open — needs the
+settling the homepage writes where none is set, and what frustrates a visitor, which a
+design run drafts where this file does not say. A line marked „Open — needs the
 owner" is a slot no page fills with a stand-in. A line marked „(proposed, picked by the
 owner, <date>)" is a guess the owner chose from the proposals `/design-harness:init`
 made: a page treats it as the owner's word, and a refresh asks whether it still holds.
-A line marked „(drafted by Claude, <date>)" is a guess `/design-harness:init` wrote
-without asking, where the owner is rarely the one to know: a page builds on it, but it
+A line marked „(drafted by Claude, <date>)" is a guess `/design-harness:init`, or a later
+run, wrote without asking, where the owner is rarely the one to know: a page builds on it, but it
 is not the owner's word, and a refresh asks whether it still holds; the mark goes when
 the owner restates or confirms it.
 The „Stage" line says what a visitor can do today: start using the product, ask for

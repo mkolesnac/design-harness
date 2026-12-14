@@ -84,7 +84,7 @@ app's roots, the site's product facts and `docs/site/facts.md`, and returns a ta
   <the facts' path>`, since a refresh may have brought in what no page says yet.
 - **Every label, path and number the facts hold is checked**, as `docs/site/facts.md` →
   „Step 3 — Re-check what the file already says" says; its item on a visitor's
-  frustration is the refresh's alone, and no draft is written here.
+  frustration is passed over, and no draft is written here.
 - **Only what a visitor would notice is kept**, by the test of `docs/site/facts.md` →
   „Step 2 — Keep only what a visitor would notice", with the why of a new capability read
   from its plan as that step says; a renamed label passes where the facts, a page or a

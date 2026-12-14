@@ -429,7 +429,10 @@ that render directions or compositions, or build on the candidate. Each passes w
 - every run that writes several arguments writes them from hooks and recommends today's
   argument unless real evidence backs another; each starts from a pain of the visitor's,
   its headline naming that pain or the result of its end and never a step of using the
-  product; each takes its own angle, no two differing
+  product; where the facts say what a visitor does today and nothing of what frustrates
+  them, the run drafts it before the hooks, prints the draft before the arguments and
+  writes it into the facts only with its build, and it drafts none where the facts give
+  one; each takes its own angle, no two differing
   only in which benefit comes first; none states a number, a customer, a capability or a
   guarantee the product facts and „Trust is content" do not hold; and each reaches the owner with the copy reader's
   answers on the whole argument, which rank nothing;

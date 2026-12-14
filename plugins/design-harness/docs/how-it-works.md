@@ -199,7 +199,9 @@ from something that bothers your visitors today, and its headline names that pro
 what life looks like without it, never how the product is used. Claude writes the problem
 and the result boldly, the way a visitor would complain to a friend. Anything a visitor
 could check, such as a feature, a number, a customer or a guarantee, is stated only as
-your product facts have it. A separate reader reads each message the way a visitor
+your product facts have it. If your product facts don't say what frustrates your visitors,
+Claude drafts it first and shows you the drafts above the messages. You can correct one
+when you pick a message. The drafts are saved with the build, marked as Claude's guess. A separate reader reads each message the way a visitor
 would. It says what it would remember and whether it would take the page's next step,
 such as asking for access. If the answer is no, Claude reworks that message once. You
 see the reader's final answer beside each message, but it never decides which one is

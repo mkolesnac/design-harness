@@ -31,7 +31,9 @@ run's report or
 the settle question (`docs/site/settle.md`) names a built homepage that orders the benefits
 differently from the facts' ranking — the owner passes the difference as the note, and
 it becomes an item of its own (step 4). No design run starts it: a run reads the facts
-as they stand and reports their staleness.
+as they stand and reports their staleness. The one line a run adds to them by itself is a
+visitor's missing frustration, drafted before its arguments are written (`docs/site/page.md`
+→ 3 → „A visitor with no frustration in the facts is given one first").
 
 ## What the owner's note names
 

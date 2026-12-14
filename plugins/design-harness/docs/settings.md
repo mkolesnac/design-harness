@@ -510,8 +510,10 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   the owner's yes (`docs/site/sync.md`), which also writes under the stamp the line that says
   what its site was last checked against (`defaults.facts.sitePattern`); or
   `/design-harness:improve <s> refresh the facts`, the facts alone, with the owner's yes. No
-  design run starts either. The one edit a design run makes besides: settling the homepage
-  writes its „Ranking" line where none is set (`docs/site/settle.md` → „The product facts' ranking").
+  design run starts either. A design run makes two edits besides: settling the homepage
+  writes its „Ranking" line where none is set (`docs/site/settle.md` → „The product facts' ranking"),
+  and a run that writes several arguments adds, with its build, what frustrates a visitor
+  where the facts did not say, marked as drafted (`docs/site/page.md` → 5).
 - **Read by:** the facts check (`docs/site/core.md` → 1): a run refreshes nothing and
   reports staleness, naming `/design-harness:sync` — when the stamp's commit is older than commits touching any `ui`
   surface's root, or, with no `ui` surface, when the stamp is older than

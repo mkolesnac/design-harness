@@ -366,6 +366,8 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
 - **Named deviations:** a build that replaces the look names none: the picked language
   is its design record (`docs/site/page.md` → 5 → „The implementer").
 - **Records a build rewrites** besides `DESIGN.md`: a component's header comment, and
+  the product facts, for a visitor's frustration the run drafted and nothing else
+  (`docs/site/page.md` → 5), and
   every record the site's „Design-run instructions" name as describing what is built (a
   pictures README, its own screenshot checks), as descriptions of what now ships.
 - **The owner's reactions** are also recorded as pictures in the calibration gallery
