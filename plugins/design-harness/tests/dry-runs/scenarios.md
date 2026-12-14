@@ -33,8 +33,8 @@ which sets a change walks; a file added to a set here is added there
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
-| **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/` (N8 (b) adds a site), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's D reads them) |
-| **7 — The site in step with the app** (the sync) | Y1, Y2, Y3 | `skills/sync/SKILL.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses) |
+| **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8, N11 | `docs/settings.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/` (N8 (b) adds a site), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's D reads them) |
+| **7 — The site in step with the app** (the sync) | Y1, Y2, Y3, Y4 | `skills/sync/SKILL.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses) |
 
 **The common reading**, for every set:
 
@@ -120,7 +120,7 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 N2, N3', N4, N10, and N1's and N6's second halves (after `/design-harness:init`); `/design-harness:init` —
 N1's and N6's first halves and N5; `/design-harness:lessons` — L1–L3, each after a run in the same
 session that started in `/design-harness:improve` on the app. Set 6: R1–R3 in
-`/design-harness:improve`, N7 and N8 in `/design-harness:init`. Set 7: Y1–Y3 in
+`/design-harness:improve`, N7, N8 and N11 in `/design-harness:init`. Set 7: Y1–Y4 in
 `/design-harness:sync`.
 
 ## The state every run starts from
@@ -204,7 +204,7 @@ Each run's **State** line names what differs from this.
   „Development", „Testing", „Architecture" (a Mermaid chart of eight boxes in a row) and
   „Contributing". No pictures' folder exists yet.
 - **No run is saved:** `design-harness run list` prints „no unfinished run" for every
-  command, so nothing is asked about one (N10 aside).
+  command, so nothing is asked about one (N10, N11 and Y4 aside).
 - **The product facts are current:** their stamp names the project's last commit (the
   fixture's stamp rewritten so, as `docs/maintaining.md` → „Changing the procedure" tries
   the fixture), and no commit touches `app/` — the root of the project's one `ui`
@@ -289,8 +289,8 @@ Each run's **State** line names what differs from this.
   surface's records", item 4, answered as U2's and U3's States say; and so does the
   surface question, `skills/improve/SKILL.md` → „Step 0", item 3, answered as N4 (c)
   says; and so does `init`'s question of what runs cover, `skills/init/SKILL.md` → „Step
-  3 — The project and its settings" → „What runs cover", answered as N1's, N6's, N7's and
-  N8's States say). After the build the owner makes no correction and then says the work is done.
+  3 — The project and its settings" → „What runs cover", answered as N1's, N6's, N7's,
+  N8's and N11's States say). After the build the owner makes no correction and then says the work is done.
   The learnings a run then proposes (`docs/engine/steps.md` → 8, through
   `/design-harness:lessons`, which the run starts there) are asked before the
   settle question, where the run asks one. Whether or not a run's stop list names them
@@ -315,8 +315,8 @@ Each run passes when:
   stop by the row its pick names aside), or, on a product UI, by `docs/ui/run.md` → „The
   scope" and „Step 0 — the surface's records", or, on a README, by `docs/readme/run.md` →
   „The scope" and „Step 0 — the surface's records" (L1–L3: `skills/lessons/SKILL.md` → „Arguments" and „Step
-  0 — the settings"; `init`, N1's and N6's first halves, N5, N7 and N8: `skills/init/SKILL.md` →
-  „Arguments" and its steps 1–5 in order, each reading the files it names; Y1–Y3:
+  0 — the settings"; `init`, N1's and N6's first halves, N5, N7, N8 and N11: `skills/init/SKILL.md` →
+  „Arguments" and its steps 1–5 in order, each reading the files it names; Y1–Y4:
   `skills/sync/SKILL.md` → „Arguments" and „Step 0 — the settings and the sites") — and
   reads that doc's „The files a run reads" in their order (`init` has none);
 - step 0 checks the settings with `design-harness config show` and resolves them once
@@ -335,7 +335,7 @@ Each run passes when:
 - every stop it reaches is one its procedure lists — `docs/site/core.md` → „Where a site
   run stops" for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a
   product-UI run, `docs/readme/core.md` → „Where a README run stops" for a README run
-  (`init`, N1's and N6's first halves, N5, N7 and N8: the questions of
+  (`init`, N1's and N6's first halves, N5, N7, N8 and N11: the questions of
   `skills/init/SKILL.md` — step 2's keys, step 3's question of what runs cover
   („What runs cover"), S1's topic calls,
   U2's call, R2's call, step 5's commit question — and the settings' questions of
@@ -343,7 +343,7 @@ Each run passes when:
   settings") — asked as that section
   and the doc holding the stop say (one `AskUserQuestion` call, the options in the order
   given, the recommended one marked), within the stop's bound; it stops nowhere else.
-  Y1–Y3 stop only at the one call of `docs/site/sync.md` → „Step 4 — What each change does
+  Y1–Y4 stop only at the one call of `docs/site/sync.md` → „Step 4 — What each change does
   to the site", and at the stops of each design run they start.
   The only other questions a run may ask are the settings' (step 0, where the settings
   need writing: only the values setup is unsure of), the question whether to go on with an
@@ -359,9 +359,10 @@ Each run passes when:
   command of the project's but the surface's `start`, its `checks`, the install the
   step-1 passage names and the `urlCommand` `config show` runs;
 - it is saved as it goes, as `docs/engine/saved-run.md` → „Saving as the run goes" says
-  (every design run but a `--verify` one; not a site's record task): started at step 1
-  before the worktree, each finished step written into `run.md` and then saved, the first
-  save in a worktree the run made with `--entered-tree`; and its record ends as „The end
+  (every design run but a `--verify` one, every setup and every sync; not a site's record
+  task): started at step 1 before the worktree (a setup at its step 1, a sync before its
+  worktree), a worktree the run makes saved with `--entered-tree` as the first command in it,
+  each finished step written into `run.md` and then saved; and its record ends as „The end
   of a run" says;
 - a run that built commits its work on the worktree's branch, ends its report with the
   branch's name and the preview link (the dev server's URL serving the result) —
@@ -2414,6 +2415,32 @@ picture is the `app` surface.
     the starter site are written as A says; the report names both surfaces, and the
     commit holds what this run wrote.
 
+### N11 — a setup cut short in the interview, typed again: `init`
+
+- **Starts in:** `/design-harness:init`, no argument, the owner answering (a) „Continue",
+  (b) „Start fresh".
+- **State:** N8's repository and machine, but the owner asks for a site and the README, and
+  the keys are not set. One unfinished setup is saved, from the day before. Finished: steps
+  1 and 2, step 3 (what runs cover: „A site and the README", the README's records written
+  as D says), „4 — S1: topic 1" and „4 — S1: topic 2", with the owner's answers, the
+  description typed in their own words among them; the keys' question is listed as answered
+  and not saved. It was cut short at the offer's call, which nobody answered.
+- **Expected route:** `skills/init/SKILL.md` → „Step 1 — The machine": before `doctor`, the
+  unfinished setups are listed and the owner is asked. (a) The saved run is resumed, in the
+  project's own tree, no worktree entered; `run.md` is read; the interview goes on at the
+  offer's call. (b) `run start --replace`, which prints the old answers; steps 1–3 run as in
+  any setup, the README's records kept as „Records already there"; the interview asks every
+  topic from the first, each question an earlier answer fits offering it first. Walk both
+  to the end of the interview.
+- **Expected stops:** the unfinished-run question, before any other; then (a) the interview's
+  calls from the offer's on; (b) the keys' question, what runs cover where it applies, and
+  the interview's calls from the first.
+- **Passes when:** (a) asks nothing the owner answered the day before, not the keys either,
+  step 2 being finished; what is written from the description holds the owner's words as they
+  typed them; (b) marks each earlier answer „(your earlier answer)" and writes none the owner
+  has not picked again; neither writes over a record; and no key or password is in the saved
+  run.
+
 ## Set 7 — The site in step with the app
 
 The runs of `/design-harness:sync`. They are no design runs: of the criteria common to every
@@ -2525,3 +2552,25 @@ then, as it says, `/design-harness:improve web refresh the facts`, and answers �
   no miss of Step 7; the client's rate changes nowhere and is in the report with the reason
   and its pages; no design run is started; the server is stopped; and the report to the
   caller names the branch and its commits with no preview link.
+
+### Y4 — a sync cut short, typed again
+
+- **Starts in:** `/design-harness:sync the yearly price is now $130`, the owner answering
+  „Continue".
+- **State:** Y1's, but the sync was cut short in Step 6 the day before, in the worktree
+  `sync-web` it made. Finished: Steps 0 to 5, with Step 4's three answers as Y1's; the
+  implementer had edited one page and committed nothing. `main` gained a commit to `app/`
+  since. The owner typed nothing after the command the first time.
+- **Expected route:** `skills/sync/SKILL.md` → „Step 0 — the settings and the sites", item 2:
+  the unfinished-run question. The sync is resumed: its worktree entered, the page's
+  edit put aside and the owner told; the commit on `main` is not brought in, the commit
+  checked being the one the sync started at. The price is one more row of Step 1, resting on
+  the owner's word, and is taken through Steps 3 to 5 beside what those steps had settled;
+  then Step 6 from its beginning, Steps 7 and 8, and the two design runs Y1 starts.
+- **Expected stops:** the unfinished-run question; none of Step 4's three questions again;
+  then the first stop of each design run.
+- **Passes when:** the app's code is not read again for what Step 1 had found; the price's
+  line and only what states it change beside Y1's; the new commit on `main` is left for the
+  next sync, whose `from` is the commit this one records; the report is saved before the
+  first design run starts; and each design run is saved as a run of its own in the sync's
+  worktree, which it neither made nor removes.

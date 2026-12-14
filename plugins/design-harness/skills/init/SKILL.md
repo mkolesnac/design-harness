@@ -52,6 +52,18 @@ plugin's `bin/` is on the Bash PATH — with `--surface <s>` where it takes one
 
 ## Step 1 — The machine
 
+**First, an unfinished setup.** In a git repository (elsewhere step 3 stops the run), read
+`docs/engine/saved-run.md`, which a setup follows from here to its end, and take its „An
+unfinished run": the interview is the owner's time, and one cut short is gone on with, never
+asked again. „Start fresh" here says: „Asks again from the beginning, with each earlier
+answer offered first. Files setup already wrote stay." Then start saving as its „Saving as
+the run goes" says (`--command init`; after „Start fresh" with `--replace <the old run's
+id>`, which prints its answers: each is the first option of its question, marked „(your
+earlier answer)"). Each step below is saved once finished, the interview topic by topic, the
+records file by file where they are several („4 — S1: topic 3"). A setup works in the
+project's own tree and enters no worktree. One that goes on keeps each record the step cut
+short had written, and writes the missing ones.
+
 Run `design-harness doctor`, and fix what can be fixed without the owner:
 
 - the `playwright-cli skill` line degraded: run `playwright-cli install --skills
@@ -1246,6 +1258,9 @@ records' names>`, on the same branch: a design run's worktree starts from a comm
 would not hold it otherwise. After „I'll commit them myself", it is written and left
 with the rest. **Under `auto`**, nothing is
 committed: the report says the files must be committed before a run starts.
+
+Once that question is answered, or at once under `auto`, the saved run is closed
+(`docs/engine/saved-run.md` → „The end of a run": `design-harness run finish`).
 
 **Next:** `/design-harness:improve` — for a new or unsettled site,
 `/design-harness:improve <s>/index` explores the site's design language on the homepage

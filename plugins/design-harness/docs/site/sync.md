@@ -64,6 +64,10 @@ code is written as the file writes the others. The report then says that once a 
 can start using the product, `/design-harness:improve <s> refresh the facts` brings the „Stage"
 line up to date.
 
+**Start saving** as `docs/engine/saved-run.md` → „Saving as the run goes" says, before the
+worktree (`--command sync`, the scope the sites), and save after every step from here on, each named
+with its site where there are several („3 — web: …").
+
 **Enter a worktree** as `docs/engine/steps.md` → 1 → „Isolation" says, named
 `sync-<s>` (`sync-<s>-2`, and so on, where a worktree or a branch of an earlier sync has the
 name), with `commit` in place of the commit the session sits on. A session that sat in a
@@ -341,6 +345,10 @@ reported open.
 **Record the end of the sync**, whatever it found:
 `design-harness sync-check --record --surface <s> --sha <the commit checked> --branch <the
 worktree's branch>`, without `--branch` where nothing changed.
+
+**Close the saved run**, as `docs/engine/saved-run.md` → „The end of a run" says: at once
+where nothing was changed, or under `auto`; otherwise once the owner says the work is done
+and each design run below has ended, the report saved before the first of them starts.
 
 **Nothing to change.** Where the sync entered the worktree itself and committed nothing
 for any site, it stops its server and removes the worktree (`ExitWorktree`; where the tool refuses

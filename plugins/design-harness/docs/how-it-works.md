@@ -80,6 +80,9 @@ If you ask for something else instead, that starts as usual and the unfinished r
 saved. If the run is still open in another window, Claude tells you so instead of working on
 it twice. A password or a key is never saved, so you may have to sign in to your app again.
 
+Setup and `/design-harness:sync` are saved and continued the same way. If you start setup
+fresh, it offers each of your earlier answers first, so you can confirm it with one click.
+
 ## What happens in a design run
 
 Every run goes through the same seven stages, then a last step, Learn. The pink,

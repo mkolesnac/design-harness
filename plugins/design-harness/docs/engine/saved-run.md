@@ -60,6 +60,10 @@ window must not go on with it.
 resumed: the session goes on with it. Where the conversation no longer holds it (it was
 cleared or summarised), it is asked about and resumed as any other.
 
+**A design run a sync starts** (`docs/site/sync.md` → „Step 8 — Record, report, and what
+comes next") asks nothing either: an unfinished run of the same request in the sync's
+worktree is continued.
+
 **Under `auto`** nothing is asked. A free run started under `auto` by the same arguments,
 word for word, whose worktree is the one this session sits in, or that has none, or where
 this session sits in none, is continued. Any other is left as it is, and the report names
@@ -70,8 +74,8 @@ it in one line.
 - „Continue", „Go on here instead" (with `--take-over`) → „Going on with a run", below.
 - „Start fresh" → `design-harness run discard <id>`, then the run starts from the
   beginning, its arguments the ones given, or with none the saved run's request. A setup
-  starts with `--replace <id>` in place of `discard` (`skills/init/SKILL.md` → „Step 3 —
-  The project and its settings").
+  starts with `--replace <id>` in place of `discard` (`skills/init/SKILL.md` → „Step 1 —
+  The machine").
 - „Something else" → the run goes on as if none were unfinished.
 
 ## Saving as the run goes
@@ -88,6 +92,11 @@ design-harness run start --command <improve|init|sync> --scratch <the session's 
 and „the run's scratch folder" in every doc mean that folder, and every agent's prompt
 gives its full path as the one to write in: what is written beside it is not saved. Its name says nothing of the page, so a blind
 reader may be given a path in it.
+
+**A worktree the run makes is saved at once**, as the first command in it, before the step
+it belongs to is finished: `design-harness run save --entered-tree`. A session that ended
+before it would leave a worktree nobody goes back to. A worktree the session already sat in
+is saved without the flag: only one the run made is ever put back or removed.
 
 **The notes, `run.md`** in that folder, are what a session that has seen nothing of this
 one goes on from, so they are written for that reader, as the run goes:
@@ -114,9 +123,7 @@ It refuses a step `run.md` has no section for. A step with parts is saved part b
 each named after the step („3 — Diagnose: the arguments", „5 — Build: phase 2"), wherever
 a later session could begin after it: the diagnosis, each stop once answered, each set of
 drawings finished, each slice or phase of a build, each fix round, each page or site of a
-run over several. The save after step 1 entered a worktree is the first made in it, and
-carries `--entered-tree` where the run made that worktree itself: only such a worktree is
-ever put back or removed. Where `save` says the run is held by another session, the owner
+run over several. Where `save` says the run is held by another session, the owner
 went on with it there: the run stops at once, with one line saying so.
 
 ## Going on with a run
@@ -131,8 +138,9 @@ went on with it there: the run stops at once, with one line saying so.
    it. Where it says the worktree and its branch are gone, the run enters a new one at
    step 1 and repeats the steps it no longer lists as finished.
 3. **What the project changed meanwhile.** Where the files it prints touch the surface's
-   root or a record of the surface, and the worktree is the run's own, the run brings them
-   in: `git merge --no-edit <the commit the main tree sits on>`. A conflict is given up
+   root or a record of the surface, and the worktree is a design run's own, the run brings
+   them in (a sync brings in nothing, since what it checks is the commit it started at, and
+   a setup has no worktree): `git merge --no-edit <the commit the main tree sits on>`. A conflict is given up
    (`git merge --abort`): the run goes on from the commit it started on, and the report
    says the branch will conflict. After a merge, only what the changed files reach is done
    again: the captures of the screens they draw, and each finding and line of copy that

@@ -188,6 +188,19 @@ describe('a run saved by one session and resumed by another', () => {
     expect(readFileSync(join(folderOf(last), 'mocks', 'a.html'), 'utf8')).toBe(`<img src="${folderOf(last)}/shot.png">`);
   });
 
+  test('the same scratchpad, emptied meanwhile, is filled again', () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const { id, folder } = start(one, repo);
+    note(folder, '2 — Capture');
+    expect(one.run(repo, 'save', '--step', '2 — Capture').code).toBe(0);
+    rmSync(folder, { recursive: true });
+    const r = session('two').run(repo, 'resume', id, '--scratch', one.scratch);
+    expect(r.err).toBe('');
+    expect(folderOf(r.out)).toBe(folder);
+    expect(readFileSync(join(folder, 'run.md'), 'utf8')).toContain('## 2 — Capture');
+  });
+
   test('a step is not recorded until the notes say what it found', () => {
     const repo = makeRepo();
     const one = session('one');
@@ -256,6 +269,20 @@ describe("the run's own worktree", () => {
     expect(git(['diff', '--cached', '--name-only'], tree)).toBe('');
   });
 
+  test('a session that ended before its first finished step leaves a worktree the next one finds', () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const { id } = start(one, repo);
+    const tree = addWorktree(repo, 'early');
+    expect(one.run(tree, 'save', '--entered-tree').code).toBe(0);
+    const two = session('two');
+    const { out } = two.run(repo, 'resume', id, '--scratch', two.scratch);
+    expect(out).toContain('finished steps: none');
+    expect(out).toContain(`worktree: ${tree} (branch wt-early)`);
+    expect(two.run(repo, 'discard', id).code).toBe(0);
+    expect(existsSync(tree)).toBe(false);
+  });
+
   test('is left alone where nothing was edited since', () => {
     const { repo, id, tree } = interrupted();
     const two = session('two');
@@ -281,6 +308,26 @@ describe("the run's own worktree", () => {
     const two = session('two');
     expect(two.run(repo, 'resume', id, '--scratch', two.scratch).out).toContain('made again from the branch');
     expect(readFileSync(join(tree, 'page.html'), 'utf8')).toBe('phase 1\n');
+  });
+
+  test('its branch gone, only the steps it was built in are to be done again', () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const { id, folder } = start(one, repo);
+    // Its worktree starts at another commit than the session's, as a sync's does.
+    const tree = addWorktree(repo, 'built');
+    git(['commit', '-q', '--allow-empty', '-m', 'where it starts'], tree);
+    note(folder, '1 — Worktree', '4 — Print', '5 — Build');
+    expect(one.run(tree, 'save', '--step', '1 — Worktree', '--entered-tree').code).toBe(0);
+    expect(one.run(tree, 'save', '--step', '4 — Print').code).toBe(0);
+    git(['commit', '-q', '--allow-empty', '-m', 'built'], tree);
+    expect(one.run(tree, 'save', '--step', '5 — Build').code).toBe(0);
+    git(['worktree', 'remove', '--force', tree], repo);
+    git(['branch', '-D', 'wt-built'], repo);
+    const two = session('two');
+    const { out } = two.run(repo, 'resume', id, '--scratch', two.scratch);
+    expect(out).toContain('are gone');
+    expect(out).toContain('finished steps: 1 — Worktree; 4 — Print\n');
   });
 
   test("a worktree the run did not make is never put back or removed", () => {
@@ -321,11 +368,12 @@ describe('the end of a run', () => {
     const one = session('one');
     const { id, folder } = start(one, repo);
     const tree = addWorktree(repo, 'done');
+    note(folder, '1 — Worktree', '7 — Report');
+    expect(one.run(tree, 'save', '--step', '1 — Worktree', '--entered-tree').code).toBe(0);
     writeFileSync(join(tree, 'page.html'), 'new\n');
     git(['add', '-A'], tree);
     git(['commit', '-q', '-m', 'built'], tree);
-    note(folder, '7 — Report');
-    expect(one.run(tree, 'save', '--step', '7 — Report', '--entered-tree').code).toBe(0);
+    expect(one.run(tree, 'save', '--step', '7 — Report').code).toBe(0);
     const two = session('two');
     expect(two.run(repo, 'list').out).toContain('no unfinished run');
     expect(two.run(repo, 'list', '--all').out).toContain(id);

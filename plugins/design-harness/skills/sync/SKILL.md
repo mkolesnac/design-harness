@@ -10,7 +10,8 @@ Bring the marketing site back in step with the app. The owner types this command
 once the app has moved on: what changed, what of it matters to a visitor and where the
 site says it are found by the run, in the code and on the pages. It asks only what
 neither can answer, in one call (an app whose code is in another repository takes one more,
-for what changed), and it leaves a branch for the owner to merge.
+for what changed, and a sync that was cut short one first, whether to go on with it), and it
+leaves a branch for the owner to merge.
 
 **Where things are.** This skill belongs to the `design-harness` plugin, whose root is
 `${CLAUDE_PLUGIN_ROOT}`; every `docs/…` and `skills/…` path in this file and in the docs
@@ -39,13 +40,18 @@ From the project root:
 
 1. **Check the settings** as `skills/improve/SKILL.md` → „Step 0 — the settings, the
    surface and the route", item 1, says.
-2. **The sites** are the surfaces of kind `site` in that output. A first word that names
+2. **An unfinished sync.** Read `docs/engine/saved-run.md`, which a sync follows from here to
+   its end, and take its „An unfinished run": where an earlier sync was cut short, the owner
+   is asked whether to go on with it, before anything else. One that goes on takes what the
+   owner typed now as rows more of Step 1, each taken through the steps already finished
+   on its own, what those steps had settled standing as it is.
+3. **The sites** are the surfaces of kind `site` in that output. A first word that names
    another kind of surface, or a project with no site, ends the run with one line: there
    is no site to bring up to date, and `/design-harness:init` sets one up.
 
 ## The files a run reads
 
-1. **This skill**, at step 0.
+1. **This skill** and **`docs/engine/saved-run.md`**, at step 0.
 2. **`docs/site/sync.md`** — the procedure, followed from its Step 0 to its end for each
    site.
 3. **`docs/engine/steps.md`** → „Who does what", 0, 1, 5 and 7, and **`docs/site/facts.md`**,

@@ -314,6 +314,8 @@ export function saveRun(ctx, { id, step, enteredTree }, me) {
       branch: tryGit(['symbolic-ref', '--short', '-q', 'HEAD'], ctx.projectRoot),
       own: Boolean(enteredTree) || (same && run.tree.own),
       head: step || !same ? git(['rev-parse', 'HEAD'], ctx.projectRoot) : run.tree.head,
+      // Where the run's commits begin: a sync's worktree starts at another commit than its session's.
+      start: same ? run.tree.start : git(['rev-parse', 'HEAD'], ctx.projectRoot),
     };
     if (step && run.tree.own) keepTree(ctx.projectRoot, stepRef(run.id), `design-harness: run ${run.id} after ${step}`);
   }
@@ -328,7 +330,7 @@ function isOver(ctx, run, now) {
   if (now - savedAt(ctx.stateDir, run) > REPORTED_MAX_DAYS * 86400000) return true;
   if (!run.tree?.branch) return false;
   const head = branchHead(ctx.mainTree, run.tree.branch);
-  return head === null || (head !== run.base && tryGit(['merge-base', '--is-ancestor', head, 'HEAD'], ctx.mainTree) !== null);
+  return head === null || (head !== run.tree.start && tryGit(['merge-base', '--is-ancestor', head, 'HEAD'], ctx.mainTree) !== null);
 }
 
 export function listRuns(ctx, { command, all }, me, now = Date.now()) {
@@ -363,7 +365,8 @@ export function resumeRun(ctx, { id, scratch, takeOver }, me, now = new Date()) 
   const folder = join(resolve(scratch), id);
   // The old session's folder, where it is still there, may hold more than its last save.
   if (existsSync(run.folder)) copyFolder(run.folder, files);
-  if (resolve(run.folder) !== folder) {
+  // The same path with nothing in it is a scratchpad that was emptied: it is filled again too.
+  if (resolve(run.folder) !== folder || !existsSync(folder)) {
     mkdirSync(folder, { recursive: true });
     copyFolder(files, folder, (text) => movePaths(text, run.folders, folder));
   }
@@ -379,7 +382,7 @@ export function resumeRun(ctx, { id, scratch, takeOver }, me, now = new Date()) 
     if (!existsSync(run.tree.path)) {
       out.treeNote = `the branch ${run.tree.branch} and its worktree are gone`;
       // What was committed or edited there is lost with it; what the steps before wrote to the folder is not.
-      const lost = run.steps.findIndex((s) => s.head && s.head !== run.base);
+      const lost = run.steps.findIndex((s) => s.head && s.head !== run.tree.start);
       if (lost >= 0) run.steps = run.steps.slice(0, lost);
       run.tree = null;
     } else if (run.tree.own) {

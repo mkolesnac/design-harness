@@ -379,7 +379,9 @@ The procedure reads the argument and sets the scope. Then:
      report (7) then says what the main tree's copy needs before the merge: a file step 0
      created is deleted (git refuses to overwrite an untracked file); a tracked file step
      0 rewrote is restored (`git checkout -- design-harness.json`).
-  4. It runs step 0's two `config show` commands once more inside it.
+  4. It saves the new worktree (`design-harness run save --entered-tree`,
+     `docs/engine/saved-run.md` → „Saving as the run goes"), then runs step 0's two `config
+     show` commands once more inside it.
 
   Every capture,
   every change made to reach a state and its revert, the build and the user's review
