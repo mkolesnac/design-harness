@@ -1,7 +1,7 @@
 {
   "1": {
     "walked": "2026-12-14",
-    "stamp": "1ec921ff2477a306",
+    "stamp": "76bec963a5319305",
     "files": {
       "agents/dry-run-walker.md": "1f47bdc47c955a47",
       "docs/engine/saved-run.md": "d0b4d8000bf63e53",
@@ -9,7 +9,7 @@
       "docs/settings.md": "7697637248d947ce",
       "docs/site/app-pictures.md": "3e91289d906403b3",
       "docs/site/core.md": "0100c5450ba07404",
-      "docs/site/look.md": "c552444d4df7911a",
+      "docs/site/look.md": "e9077e0b8dad5dc9",
       "docs/site/page.md": "983f99b398435aa0",
       "docs/site/pictures.md": "35b2a5f7561aa509",
       "docs/site/records.md": "40bab3893254d6e8",
@@ -95,7 +95,7 @@
   },
   "2": {
     "walked": "2026-12-14",
-    "stamp": "b6eeb6085ab7095a",
+    "stamp": "a5c7a1f92c87ba2e",
     "files": {
       "agents/dry-run-walker.md": "1f47bdc47c955a47",
       "docs/engine/saved-run.md": "d0b4d8000bf63e53",
@@ -103,7 +103,7 @@
       "docs/site/app-pictures.md": "3e91289d906403b3",
       "docs/site/core.md": "0100c5450ba07404",
       "docs/site/facts.md": "0c3347fc3d61ba9f",
-      "docs/site/look.md": "c552444d4df7911a",
+      "docs/site/look.md": "e9077e0b8dad5dc9",
       "docs/site/page.md": "983f99b398435aa0",
       "docs/site/pictures.md": "35b2a5f7561aa509",
       "docs/site/records.md": "40bab3893254d6e8",
@@ -250,14 +250,14 @@
   },
   "4": {
     "walked": "2026-12-14",
-    "stamp": "7aece850684eb4d6",
+    "stamp": "40bd7d4ccde9fe04",
     "files": {
       "agents/dry-run-walker.md": "1f47bdc47c955a47",
       "docs/engine/saved-run.md": "d0b4d8000bf63e53",
       "docs/engine/steps.md": "86d9cc8f365b1ead",
       "docs/site/app-pictures.md": "3e91289d906403b3",
       "docs/site/core.md": "0100c5450ba07404",
-      "docs/site/look.md": "c552444d4df7911a",
+      "docs/site/look.md": "e9077e0b8dad5dc9",
       "docs/site/maintain.md": "7526c84255c303a2",
       "docs/site/page.md": "983f99b398435aa0",
       "docs/site/pictures.md": "35b2a5f7561aa509",

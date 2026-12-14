@@ -210,9 +210,12 @@ is judged only by how well its page sells to the audience (`PRODUCT.md` → User
 gradient, a large visualization or purposeful motion is modern design, and an art piece
 fails that test, not a rule.
 
-- **Where the reference sites' colour and motion come from** is read from the craft
-  bar's lists — a material, an image, a gradient or a flat fill; what moves and why — as
-  a source of directions.
+- **Where the reference sites' colour comes from** is read from the craft bar's lists —
+  a material, an image, a gradient or a flat fill — and **what moves on them, and why**,
+  from the filmstrips the capture took of their moving graphics, where it took any
+  (crops/frames, `docs/site/core.md` → 3 → „Before the directions or the
+  compositions"); each is a source of directions, and a direction's own motion (its
+  card's „where it moves") needs neither.
 - **The run names the direction it reads as strongest**, with the reason, on the
   language sheet.
 - **Measured before it is built:** every text-on-ground pair of the picked direction with
