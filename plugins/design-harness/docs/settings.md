@@ -567,12 +567,15 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 - **Written by:** `/design-harness:init`, from the first persona card; the owner.
 - **Read by:** `design-harness blind-read`, which puts the paragraph of its question's
   kind in front of a persona question; the copy path's section reader
-  (`docs/site/core.md` → 3); the arguments' comparison readers (`docs/site/page.md` → 3).
+  (`docs/site/core.md` → 3); that reader's whole read of each argument (there, „The copy
+  reader") and the arguments' comparison readers (`docs/site/page.md` → 3), both the
+  `## understand` paragraph.
 - **When absent:** a warning in `config show` on a `site` surface (a `ui` surface's
   readers take their paragraph from its instructions or `PRODUCT.md` → Users); a
   persona question stops naming the file, and the run reads without blind readers and
-  says so; the arguments' comparison readers alone take a paragraph written from
-  `PRODUCT.md` → Users (`docs/site/page.md` → 3).
+  says so; the whole read of each argument and the arguments' comparison readers alone
+  take a paragraph written from `PRODUCT.md` → Users (`docs/site/core.md` → 3,
+  `docs/site/page.md` → 3).
 
 ### The audience folder, `audience/` (`audience`)
 

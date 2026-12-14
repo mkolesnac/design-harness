@@ -225,9 +225,11 @@ product facts or your product's docs.
 - An **editor** gets the words of each message mixed in with the words of two of the sites
   you picked, not knowing which are yours. It marks every line an established company would be embarrassed to publish,
   because it is chatty, pushy, sentimental or vague. Claude rewrites those lines once.
-- A **visitor** reads each message alone. It says what it would remember and whether it
-  would take the page's next step, such as asking for access. After a "no", Claude reworks
-  that message once. You see the final answer beside the message.
+- A **visitor** reads each message alone, knowing how it manages today. It says what it
+  would remember, and whether it would take the page's next step, such as asking for
+  access, or carry on as it does now. A "yes" must quote the line that convinced it, and
+  one that quotes nothing counts as a "no". After a "no", Claude reworks that message
+  once. You see the final answer beside the message.
 - **Three more visitors** each compare all the new messages side by side. Their choice
   decides the order you see them in.
 

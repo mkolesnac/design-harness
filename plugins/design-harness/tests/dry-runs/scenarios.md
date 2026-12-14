@@ -451,7 +451,9 @@ that render directions or compositions, or build on the candidate. Each passes w
   argument today the first of that order is the recommendation, while it never clears
   today's argument; none states a number, a customer, a capability or a
   guarantee the product facts and „Trust is content" do not hold; and each reaches the owner with the copy reader's
-  answers on the whole argument, which rank nothing;
+  answers on the whole argument — given as the visitor who has today's way to fall back
+  on, a yes quoting the line that moved it, a yes without one counted as a no —, which
+  rank nothing;
 - the look or a page settles only on the owner's answer to the settle question
   (`docs/site/settle.md`), never on a build, a pick or a merge alone.
 

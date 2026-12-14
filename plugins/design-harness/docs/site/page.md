@@ -513,8 +513,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   composition is drawn: for each, its angle, the hook it leads with, the belief it
   leaves, its ranked headline candidates, the hero lead, the section headings and leads
   in order with each proof's carrier, and the copy reader's last answers on the whole
-  argument — what it would remember, and whether it would take the door and, where not,
-  why (`docs/site/core.md` → 3 → „The copy reader") —, and what the comparison readers said
+  argument — what it would remember, and whether it would take the door or carry on with
+  what it does today, with the line that moved it or what holds it back
+  (`docs/site/core.md` → 3 → „The copy reader") —, and what the comparison readers said
   of it: how many would read on, its places, and the first one's doubt („The arguments,
   compared", above); and each line the last register reading still names, with its word. No argument is rendered. The owner picks
   one, combines two, or keeps today's page's. What is drawn next waits for this answer:
