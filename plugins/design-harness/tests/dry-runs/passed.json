@@ -1,7 +1,7 @@
 {
   "1": {
     "walked": "2026-12-14",
-    "stamp": "95720ca577f42c7d",
+    "stamp": "3d5314c2ac9f9485",
     "files": {
       "agents/dry-run-walker.md": "2ab372f66f284f10",
       "docs/engine/steps.md": "e619fe016d5bf5cc",
@@ -19,7 +19,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "cba04ef0e02c1a73",
-      "skills/init/SKILL.md": "9f612d302beb7b9c",
+      "skills/init/SKILL.md": "8bedcefe28ba48a4",
       "skills/init/scaffold/astro.config.mjs": "8e1379bcf75dfd55",
       "skills/init/scaffold/gitignore": "c760594e89b7b78e",
       "skills/init/scaffold/package.json": "2b47034a4dfabc73",
@@ -330,7 +330,7 @@
   },
   "5": {
     "walked": "2026-12-14",
-    "stamp": "95441decb03f43dc",
+    "stamp": "2853995a4dca34f1",
     "files": {
       "agents/dry-run-walker.md": "2ab372f66f284f10",
       "docs/engine/steps.md": "e619fe016d5bf5cc",
@@ -345,7 +345,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "cba04ef0e02c1a73",
-      "skills/init/SKILL.md": "9f612d302beb7b9c",
+      "skills/init/SKILL.md": "8bedcefe28ba48a4",
       "skills/init/templates/IDENTITY.template.md": "30f9f64ef8d7ea3a",
       "skills/init/templates/PRODUCT.template.md": "31fbea6572df1155",
       "skills/init/templates/everyday.template.md": "c9db713a410635d0",
@@ -399,7 +399,7 @@
   },
   "6": {
     "walked": "2026-12-14",
-    "stamp": "0a36437879a7f782",
+    "stamp": "468e1ea19f3433ea",
     "files": {
       "agents/dry-run-walker.md": "2ab372f66f284f10",
       "docs/engine/steps.md": "e619fe016d5bf5cc",
@@ -411,7 +411,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "cba04ef0e02c1a73",
-      "skills/init/SKILL.md": "9f612d302beb7b9c",
+      "skills/init/SKILL.md": "8bedcefe28ba48a4",
       "skills/init/scaffold/astro.config.mjs": "8e1379bcf75dfd55",
       "skills/init/scaffold/gitignore": "c760594e89b7b78e",
       "skills/init/scaffold/package.json": "2b47034a4dfabc73",
@@ -453,7 +453,7 @@
   },
   "7": {
     "walked": "2026-12-14",
-    "stamp": "e7446999f61fb177",
+    "stamp": "ae909d50630ddb84",
     "files": {
       "agents/dry-run-walker.md": "2ab372f66f284f10",
       "docs/engine/steps.md": "e619fe016d5bf5cc",
@@ -472,7 +472,7 @@
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
       "skills/improve/SKILL.md": "cba04ef0e02c1a73",
-      "skills/init/SKILL.md": "9f612d302beb7b9c",
+      "skills/init/SKILL.md": "8bedcefe28ba48a4",
       "skills/init/templates/product-facts.template.md": "24a801130f0850bb",
       "skills/journey/SKILL.md": "578ead9600c42165",
       "skills/lessons/SKILL.md": "35ee3f39c5efd192",

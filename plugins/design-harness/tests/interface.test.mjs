@@ -142,6 +142,8 @@ describe('docs/settings.md → „What a project may rely on"', () => {
     expect(DEFAULTS.facts.stampPattern).toBeTruthy();
     expect(quoted(records)).toContain('Stage');
     expect(read('skills/init/templates/product-facts.template.md')).toContain('{{stageLine}}');
+    expect(quoted(records)).toContain('Read from');
+    expect(read('skills/init/templates/product-facts.template.md')).toContain('{{sourceLine}}');
     expect(records).toContain('`composition: …`');
     expect(read('tests/fixtures/profile/site/IDENTITY.md')).toMatch(/\| composition: /);
     expect(read('docs/site/run.md')).toContain('composition:');
