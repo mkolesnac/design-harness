@@ -1284,12 +1284,23 @@ from the layout component the page imports). A whole-site run's inventory:
   (`docs/site/page.md` → 3 → „C"). Each site is read for what carries its sections, not
   only for its pictures: how many sections carry a picture of the product and how many
   stand on type, a number, a quote or space alone. **Their product pictures and designed
-  graphics are cut out too** (a graphic that moves is also captured as a filmstrip,
-  `design-harness mock-shots <dir> --surface <s> --base <site> --pages / --dismiss-consent --element
-  <selector> --frames 8`): every picture of a product the slices show, cropped whole with
-  `design-harness crop` into the site's snapshot folder's crops (a filmstrip into
-  crops/frames), with a crops/done.md once every one the slices show is cut — none, for
-  a site that shows none — at least `defaults.craftBar.minCrops` across the sites. They are what
+  graphics are cut out too**: every picture of a product the slices show, cropped whole
+  with `design-harness crop` into the site's snapshot folder's crops as
+  `crops/<nn>.png`. A graphic cut that its slice shows caught in motion (half drawn,
+  partly lit, between two states) is also filmed: its selector, one that matches it
+  alone, read in a named `playwright-cli` session of the capture agent's own, run from
+  the tree's root as its others are (`docs/engine/steps.md` → 2 → „The browser"); then,
+  from the tree's root, `design-harness mock-shots <scratchpad>/craft-bar-work/<site>
+  --surface <s> --base https://<site> --pages / --viewports <the judging viewport>
+  --dismiss-consent --element crop<nn>=<its selector> --frames 8 --out
+  <scratchpad>/craft-bar-work/<site>/frames` (`<site>` the name of the site's folder in
+  the snapshot, `<nn>` its crop's number), and only its frames, the files ending
+  `-f01.png` … `-f08.png`, copied into the snapshot folder's `<site>/crops/frames/`,
+  made first with `mkdir -p`. One that plays once as it enters the view shows
+  finished in its slice, since the capture scrolls through first, and is not filmed.
+  A crops/done.md is written once every one the slices show is cut, saying how many
+  were cut and how many filmed — none, for a site that shows none — at least
+  `defaults.craftBar.minCrops` across the sites. They are what
   every picture of the app in the run is put beside („Beside the craft bar" below), for
   how finished it looks; a composition (`docs/site/page.md` → 3 → „C") may take one
   site's way of staging its product, carried into the fixed core. **Their type and
@@ -1330,7 +1341,8 @@ from the layout component the page imports). A whole-site run's inventory:
   Where the crops are under the floor (`defaults.craftBar.minCrops` crops from
   `defaults.craftBar.minCropSites` sites) once no site has crops left to take, `snapshot` lists
   each site whose crops came from the store to cut every product picture its slices
-  show again, once per capture; where they stay under it, the readings place nothing in
+  show again, once per capture, its crops/frames emptied first and each graphic caught
+  in motion filmed again as above; where they stay under it, the readings place nothing in
   that set, as below. The section crops are printed against the same floor, and where
   they stay under it the section readings place nothing in that set. Where the user's notes say a craft-bar site has changed, its first
   `snapshot` takes it afresh (`--refresh <site>`). The store keeps captures, lists,

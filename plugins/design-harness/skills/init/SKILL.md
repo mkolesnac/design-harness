@@ -908,15 +908,20 @@ use only if `design-harness` is not found; and these steps:
    `design-harness crop <slice> <snapshot folder>/<site>/crops/<nn>.png --rect x,y,w,h`
    (`x,y,w,h` in the slice's own pixels), none cut through its middle and no page text
    around it. A graphic cut that its slice shows caught in motion (half drawn, partly
-   lit, between two states) is also filmed, as `docs/site/core.md` → 3 → „Before the
-   directions or the compositions" asks of a graphic that moves: its selector read in a
-   named `playwright-cli` session run from `<scratchpad>/craft-bar-work/<site>` (as in
-   3), then `design-harness mock-shots <scratchpad>/craft-bar-work/<site> --surface <s>
-   --base https://<site> --pages / --viewports <judging> --dismiss-consent --element
-   <its selector> --frames 8 --out <scratchpad>/craft-bar-work/<site>/frames`, and only
-   its frames, the files ending `-f01.png` … `-f08.png`, copied into `<snapshot
-   folder>/<site>/crops/frames/`. Then write `<site>/crops/done.md` (how many cut and
-   how many filmed, or „none: the slices show no product picture").
+   lit, between two states) is also filmed, as a design run films one
+   (`docs/site/core.md` → 3 → „Before the directions or the compositions"); one that
+   plays once as it enters the view shows finished in its slice, since the capture
+   scrolls through first, and is not filmed. Its selector,
+   one that matches it alone, is read in a named `playwright-cli` session run from
+   `<scratchpad>/craft-bar-work/<site>` (as in 3); then, from the project root,
+   `design-harness mock-shots <scratchpad>/craft-bar-work/<site> --surface <s> --base
+   https://<site> --pages / --viewports <judging> --dismiss-consent --element
+   crop<nn>=<its selector> --frames 8 --out <scratchpad>/craft-bar-work/<site>/frames`
+   (`<nn>` its crop's number), and only its frames, the files ending `-f01.png` …
+   `-f08.png`, are copied into `<snapshot folder>/<site>/crops/frames/`, made first
+   with `mkdir -p`. Then write
+   `<site>/crops/done.md` (how many cut and how many filmed, or „none: the slices show
+   no product picture").
 5. `design-harness craft-bar snapshot <snapshot folder> --need home,crops --surface <s>`
    once more: it
    prints the crops against the floor (`minCrops` from `minCropSites` sites) and, where
