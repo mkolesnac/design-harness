@@ -15,15 +15,23 @@
  *   counter) is stopped in silence; any other ends the walk, as a press that saves —
  *   unless the press led to another page, which is then opened by the tool itself, so the
  *   requests it needs to draw pass.
+ *
+ * A walk that finishes its task (`--finish`) has no guard: its presses save, and the
+ * caller runs it only where saving does no harm.
  */
 import { dirname } from 'node:path';
 
 export const DEFAULT_MODEL = 'claude-opus-5-5';
 export const DEFAULT_MAX_STEPS = 12;
+/** A walk that finishes its task takes more steps than one that finds where it is done. */
+export const DEFAULT_FINISH_STEPS = 25;
 export const MAX_STEPS_CAP = 30;
 export const DEFAULT_CONCURRENCY = 3;
 export const DEFAULT_VIEWPORT = '1366x768';
 export const ACTIONS = ['click', 'type', 'scroll_down', 'scroll_up', 'back', 'here', 'give_up'];
+/** A finishing walk ends on „done" where a finding one ends on „here". */
+export const FINISH_ACTIONS = ['click', 'type', 'scroll_down', 'scroll_up', 'back', 'done', 'give_up'];
+export const actionsFor = (finish) => (finish ? FINISH_ACTIONS : ACTIONS);
 export const CONFUSING = ['not at all', 'slightly', 'very'];
 
 /** Reads the command line. Returns the options, or `{ error }`. */
@@ -39,7 +47,9 @@ export function parseArgs(argv, { viewport = DEFAULT_VIEWPORT } = {}) {
     concurrency: DEFAULT_CONCURRENCY,
     model: DEFAULT_MODEL,
     effort: null,
+    finish: false,
   };
+  let stepsGiven = false;
   const takes = {
     '--base': 'base',
     '--tasks': 'tasksFile',
@@ -53,15 +63,23 @@ export function parseArgs(argv, { viewport = DEFAULT_VIEWPORT } = {}) {
     '--effort': 'effort',
   };
   for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === '--finish') {
+      opts.finish = true;
+      continue;
+    }
     const key = takes[argv[i]];
     if (!key) return { error: `unknown argument: ${argv[i]}` };
     const value = argv[i + 1];
     if (value === undefined || value.startsWith('--')) return { error: `${argv[i]} needs a value` };
     i += 1;
     if (key === 'reads') opts.reads.push(...value.split(',').map((p) => p.trim()).filter(Boolean));
-    else if (key === 'maxSteps' || key === 'concurrency') opts[key] = Number(value);
+    else if (key === 'maxSteps' || key === 'concurrency') {
+      opts[key] = Number(value);
+      if (key === 'maxSteps') stepsGiven = true;
+    }
     else opts[key] = value;
   }
+  if (opts.finish && !stepsGiven) opts.maxSteps = DEFAULT_FINISH_STEPS;
   if (!opts.base) return { error: '--base is required (the running app, e.g. http://localhost:5173)' };
   if (!/^https?:\/\//.test(opts.base)) return { error: `--base needs the app URL, got ${opts.base}` };
   opts.base = opts.base.replace(/\/+$/, '');
@@ -76,6 +94,30 @@ export function parseArgs(argv, { viewport = DEFAULT_VIEWPORT } = {}) {
   return opts;
 }
 
+const PREPARE_KEYS = ['click', 'fill', 'press', 'waitFor', 'wait'];
+
+/**
+ * A task's `prepare`: the steps made on its first page before the reader sees anything — a
+ * switch to the workspace the walk may change, say. Each is one of `{ click: { role?, name?,
+ * text?, nth? } }`, `{ fill: { label | placeholder | role + name, nth?, value } }`,
+ * `{ press: 'Enter' }`, `{ waitFor: 'words' }`, `{ wait: ms }`. Returns what is wrong, or null.
+ */
+export function checkPrepare(steps) {
+  if (!Array.isArray(steps)) return '"prepare" is a list of steps';
+  for (const [j, step] of steps.entries()) {
+    const keys = step && typeof step === 'object' ? Object.keys(step) : [];
+    const at = `prepare step ${j + 1}`;
+    if (keys.length !== 1 || !PREPARE_KEYS.includes(keys[0])) return `${at}: one of ${PREPARE_KEYS.join(', ')}`;
+    const [key] = keys;
+    const v = step[key];
+    if (key === 'click' && !(v && (v.name || v.text))) return `${at}: click needs "name" (with optional "role") or "text"`;
+    if (key === 'fill' && !(v && (v.label || v.placeholder || (v.role && v.name)) && typeof v.value === 'string')) return `${at}: fill needs "label", "placeholder" or "role" with "name", and a string "value"`;
+    if ((key === 'press' || key === 'waitFor') && !(typeof v === 'string' && v)) return `${at}: ${key} needs a string`;
+    if (key === 'wait' && !(Number.isInteger(v) && v >= 0 && v <= 30_000)) return `${at}: wait is milliseconds, 0–30000`;
+  }
+  return null;
+}
+
 /** Checks the tasks file's content. Returns `{ tasks }` or `{ error }`. */
 export function validateTasks(json) {
   if (!Array.isArray(json) || json.length === 0) return { error: 'the tasks file is a JSON array of { "name", "task", "start"? }' };
@@ -84,7 +126,7 @@ export function validateTasks(json) {
   for (const [i, t] of json.entries()) {
     const at = `task ${i + 1}`;
     if (!t || typeof t !== 'object') return { error: `${at}: not an object` };
-    const unknown = Object.keys(t).find((k) => !['name', 'task', 'start'].includes(k));
+    const unknown = Object.keys(t).find((k) => !['name', 'task', 'start', 'prepare'].includes(k));
     if (unknown) return { error: `${at}: unknown key "${unknown}"` };
     if (typeof t.name !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(t.name)) {
       return { error: `${at}: "name" is a neutral folder name (t1, t2): lower case, digits, hyphens — the reader sees it in its picture's path` };
@@ -94,41 +136,49 @@ export function validateTasks(json) {
     if (typeof t.task !== 'string' || !t.task.trim()) return { error: `${at}: "task" holds what the user wants done, in their words` };
     const start = t.start ?? '/';
     if (typeof start !== 'string' || !start.startsWith('/')) return { error: `${at}: "start" is a route starting with "/"` };
-    tasks.push({ name: t.name, task: t.task.trim(), start });
+    const prepare = t.prepare ?? [];
+    const badStep = checkPrepare(prepare);
+    if (badStep) return { error: `${at}: ${badStep}` };
+    tasks.push({ name: t.name, task: t.task.trim(), start, prepare });
   }
   return { tasks };
 }
 
 /** The reader's whole brief: who they are, the language, and how to answer. */
-export function readerQuestion({ reader, language, width, height }) {
+export function readerQuestion({ reader, language, width, height, finish = false }) {
+  const aim = finish
+    ? 'You are doing the thing yourself, start to finish, as you would at work: where the app asks for a detail you would have at hand, give a realistic one. Choose "done" only once the screen shows you that the thing is done the way you wanted it. Choose "give_up" where you would stop and ask someone for help. At every step, say honestly what you cannot answer and what you had to guess or are not sure happened.'
+    : 'You are looking for the place where the thing gets done; you need not do it. Choose "here" as soon as the screen in front of you is that place: the form, the button or the list where you would do it. Choose "give_up" where you would stop and ask someone for help.';
   return `${reader.trim()}
 
 You are at your computer with the app open and one thing to get done. You see one picture: the app's window as it is right now. The window may hold more than fits, and you can scroll. You know nothing about this app beyond the pictures you have seen and what you did so far, which is listed for you.
 
-Say what you, this person, would really do next. Go only by what is on the screen, never by how such apps are usually built. You are looking for the place where the thing gets done; you need not do it. Choose "here" as soon as the screen in front of you is that place: the form, the button or the list where you would do it. Choose "give_up" where you would stop and ask someone for help.
+Say what you, this person, would really do next. Go only by what is on the screen, never by how such apps are usually built. ${aim}
 
 The screens are in ${language}. Answer in English and quote the screen's words as written. Coordinates are pixels in the picture, ${width} wide and ${height} high, at the middle of the thing you press.`;
 }
 
-/** The shape of one answer. */
-export const ANSWER_SCHEMA = {
-  type: 'object',
-  additionalProperties: false,
-  required: ['screen', 'thinking', 'confusing', 'confusing_why', 'cannot_answer', 'action', 'target', 'x', 'y', 'text', 'expect'],
-  properties: {
+/** The shape of one answer; a finishing walk's also says what the reader is unsure of. */
+export function answerSchema(finish = false) {
+  const properties = {
     screen: { type: 'string', description: 'what this screen is, one sentence' },
     thinking: { type: 'string', description: 'what you consider and why, at most two sentences' },
     confusing: { type: 'string', enum: CONFUSING, description: 'how confusing this screen is for getting your thing done' },
     confusing_why: { type: 'string', description: 'what on the screen could keep you from it; empty when nothing' },
     cannot_answer: { type: 'string', description: 'anything the screen asks that you do not know how to answer; empty when nothing' },
-    action: { type: 'string', enum: ACTIONS },
-    target: { type: 'string', description: 'the exact words on the thing you press or type into; for a scroll, where; for "here", what on this screen does it' },
+    ...(finish ? { unsure: { type: 'string', description: 'anything you had to guess, or are not sure happened or worked; empty when nothing' } } : {}),
+    action: { type: 'string', enum: actionsFor(finish) },
+    target: { type: 'string', description: finish ? 'the exact words on the thing you press or type into; for a scroll, where; for "done", what on this screen shows it is done' : 'the exact words on the thing you press or type into; for a scroll, where; for "here", what on this screen does it' },
     x: { type: 'number' },
     y: { type: 'number' },
     text: { type: 'string', description: 'what you type; else empty' },
     expect: { type: 'string', description: 'what you expect to see next' },
-  },
-};
+  };
+  return { type: 'object', additionalProperties: false, required: Object.keys(properties), properties };
+}
+
+/** The shape of one answer of a walk that finds where a thing is done. */
+export const ANSWER_SCHEMA = answerSchema(false);
 
 /** One step's prompt: the task, what was done so far, the picture. */
 export function stepPrompt({ task, steps, picture }) {
@@ -141,7 +191,7 @@ export function stepPrompt({ task, steps, picture }) {
 }
 
 /** The `claude -p` call of one step: the question as the whole system prompt, the Read tool alone. */
-export function buildReaderCall({ model, effort, question, prompt, picture }) {
+export function buildReaderCall({ model, effort, question, prompt, picture, finish = false }) {
   const args = [
     '-p',
     '--model', model,
@@ -152,16 +202,16 @@ export function buildReaderCall({ model, effort, question, prompt, picture }) {
     '--setting-sources', '',
     '--no-session-persistence',
     '--output-format', 'json',
-    '--json-schema', JSON.stringify(ANSWER_SCHEMA),
+    '--json-schema', JSON.stringify(answerSchema(finish)),
   ];
   if (effort) args.push('--effort', effort);
   return { args, input: prompt };
 }
 
 /** The answer checked: every action and rating known, a press with a point. Throws otherwise. */
-export function checkAnswer(a) {
+export function checkAnswer(a, finish = false) {
   if (!a || typeof a !== 'object') throw new Error('the reader gave no answer');
-  if (!ACTIONS.includes(a.action)) throw new Error(`the reader's action is unknown: ${a.action}`);
+  if (!actionsFor(finish).includes(a.action)) throw new Error(`the reader's action is unknown: ${a.action}`);
   if (!CONFUSING.includes(a.confusing)) throw new Error(`the reader's rating is unknown: ${a.confusing}`);
   if (['click', 'type'].includes(a.action) && !(Number.isFinite(a.x) && Number.isFinite(a.y))) throw new Error('the reader named no point to press');
   return a;
@@ -248,7 +298,7 @@ const SETTLE = `const settle = async () => { await page.waitForLoadState('networ
  * Opens the app's first page with the guard on. The guard's state stays on the session's
  * `page` object, where each later step finds it.
  */
-export function openCode({ url, width, height, hideCss = '', readSources = [] }) {
+export function openCode({ url, width, height, hideCss = '', readSources = [], guard = true, prepare = [] }) {
   return `async (page) => {
   const describeRequest = ${describeRequest.toString()};
   const g = { opening: true, own: {}, stopped: [], sockets: {}, tab: null, dialogs: [], hideCss: ${JSON.stringify(hideCss)} };
@@ -261,7 +311,7 @@ export function openCode({ url, width, height, hideCss = '', readSources = [] })
   // The dev server's own reload socket (Vite's, Next's) is not the app's.
   page.on('websocket', (ws) => { const url = ws.url(); if (/[?&]token=|\\/_next\\/webpack-hmr/.test(url) && url.startsWith(${JSON.stringify(url.replace(/^http/, 'ws').split('/').slice(0, 3).join('/'))})) return; ws.on('framesent', () => { if (!g.opening) g.sockets[url.split('?')[0]] = true; }); });
   page.context().on('page', async (p) => { if (p === page) return; await p.waitForLoadState('commit').catch(() => {}); g.tab = p.url(); await p.close().catch(() => {}); });
-  await page.context().route('**/*', async (route) => {
+  if (${JSON.stringify(guard)}) await page.context().route('**/*', async (route) => {
     const r = route.request();
     const d = describeRequest({ method: r.method(), url: r.url(), body: r.postData(), action: r.headers()['next-action'] || null }, ${JSON.stringify(readSources)});
     if (d.read) return route.fallback();
@@ -272,6 +322,20 @@ export function openCode({ url, width, height, hideCss = '', readSources = [] })
   await page.goto(${JSON.stringify(url)});
   await settle();
   if (g.hideCss) await page.addStyleTag({ content: g.hideCss }).catch(() => {});
+  // The task's prepare steps belong to the opening: what they send passes, and the reader
+  // never sees them.
+  const prepare = ${JSON.stringify(prepare)};
+  const locate = (t) => t.role ? page.getByRole(t.role, { name: t.name, exact: true }) : page.getByText(t.text ?? t.name, { exact: true });
+  const field = (f) => (f.placeholder ? page.getByPlaceholder(f.placeholder, { exact: true }) : f.role ? page.getByRole(f.role, { name: f.name, exact: true }) : page.getByLabel(f.label, { exact: true })).nth(f.nth ?? 0);
+  for (const step of prepare) {
+    if (step.click) await locate(step.click).nth(step.click.nth ?? 0).click();
+    else if (step.fill) await field(step.fill).fill(step.fill.value);
+    else if (step.press) await page.keyboard.press(step.press);
+    else if (step.waitFor) await page.getByText(step.waitFor).first().waitFor({ timeout: 15000 });
+    else if (step.wait !== undefined) await page.waitForTimeout(step.wait);
+    await settle();
+  }
+  if (prepare.length && g.hideCss) await page.addStyleTag({ content: g.hideCss }).catch(() => {});
   g.opening = false;
   return JSON.stringify({ url: page.url() });
 }`;
@@ -355,6 +419,7 @@ export function trail(steps) {
 
 const ENDS = {
   here: (w) => `said „here" at ${w.steps.at(-1).route}: "${w.steps.at(-1).answer.target}"`,
+  done: (w) => `said „done" at ${w.steps.at(-1).route}: "${w.steps.at(-1).answer.target}"`,
   saves: (w) => `pressed "${w.steps.at(-1).answer.target}" at ${w.steps.at(-1).route}, which saves (stopped: ${w.detail})`,
   give_up: (w) => `gave up at ${w.steps.at(-1).route}`,
   limit: (w) => `still looking after ${w.steps.length} steps, at ${w.steps.at(-1).route}`,
@@ -372,9 +437,13 @@ export const endWords = (walk) => ENDS[walk.end](walk);
  * the caller knows where the task is done.
  */
 export function findings(walk) {
-  const out = walk.steps
-    .filter((s) => s.answer.confusing === 'very')
-    .map((s) => ({ step: s.n, route: s.route, picture: s.picture, what: `very confusing: ${s.answer.confusing_why}` }));
+  const out = [];
+  for (const s of walk.steps) {
+    if (s.answer.confusing === 'very') out.push({ step: s.n, route: s.route, picture: s.picture, what: `very confusing: ${s.answer.confusing_why}` });
+    // A finishing walk meets every question the task's place asks, so what it cannot
+    // answer is a finding; a finding walk stops before most of them.
+    if (walk.finish && s.answer.cannot_answer) out.push({ step: s.n, route: s.route, picture: s.picture, what: `cannot answer: ${s.answer.cannot_answer}` });
+  }
   const last = walk.steps.at(-1);
   if (['give_up', 'limit', 'left', 'signed-out'].includes(walk.end) && last) {
     out.push({ step: last.n, route: last.route, picture: last.picture, what: endWords(walk) });
@@ -387,6 +456,7 @@ export function reportLines(walk) {
   const lines = [`${walk.name} · ${endWords(walk)}`, `  routes: ${trail(walk.steps).join(' > ') || '(none)'}`];
   for (const f of findings(walk)) lines.push(`  finding · step ${f.step} · ${f.route} · ${f.what} · ${f.picture}`);
   if (walk.end === 'here' || walk.end === 'saves') lines.push('  it got there: a reader like this finds its way more easily than a person does, so this says little by itself; compare the place with where the task is done');
+  if (walk.end === 'done') lines.push('  it said done: a reader like this gets through more easily than a person does, so this says little by itself; check what the app saved');
   return lines;
 }
 
@@ -412,6 +482,7 @@ export function walkFile(walk) {
       `- **Confusing:** ${a.confusing}${a.confusing_why ? `: ${a.confusing_why}` : ''}`,
     ];
     if (a.cannot_answer) parts.push(`- **Could not answer:** ${a.cannot_answer}`);
+    if (a.unsure) parts.push(`- **Unsure:** ${a.unsure}`);
     if (s.note) parts.push(`- **What happened:** ${s.note}`);
     return parts.join('\n');
   });

@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import {
   actCode,
+  answerSchema,
   ANSWER_SCHEMA,
   buildReaderCall,
   checkAnswer,
@@ -69,8 +70,8 @@ describe('parseArgs', () => {
 describe('validateTasks', () => {
   test('starts at the home route unless told', () => {
     expect(validateTasks([{ name: 't1', task: ' Bill a job. ' }, { name: 't2', task: 'x', start: '/clients' }]).tasks).toEqual([
-      { name: 't1', task: 'Bill a job.', start: '/' },
-      { name: 't2', task: 'x', start: '/clients' },
+      { name: 't1', task: 'Bill a job.', start: '/', prepare: [] },
+      { name: 't2', task: 'x', start: '/clients', prepare: [] },
     ]);
   });
 
@@ -247,5 +248,69 @@ describe('the report', () => {
   test('a route is the path under the base', () => {
     expect(routeOf('http://h:1/a?b', 'http://h:1')).toBe('/a?b');
     expect(routeOf('http://h:1', 'http://h:1')).toBe('/');
+  });
+});
+
+describe('a walk that finishes its task', () => {
+  test('--finish takes 25 steps unless told otherwise', () => {
+    expect(parseArgs([...REQUIRED, '--finish'])).toMatchObject({ finish: true, maxSteps: 25 });
+    expect(parseArgs([...REQUIRED, '--finish', '--max-steps', '10'])).toMatchObject({ finish: true, maxSteps: 10 });
+    expect(parseArgs(REQUIRED)).toMatchObject({ finish: false, maxSteps: 12 });
+  });
+
+  test('the reader is asked to finish the task and say what it is unsure of', () => {
+    const q = readerQuestion({ reader: 'You are a translator.', language: 'English', width: 1366, height: 768, finish: true });
+    expect(q).toContain('Choose "done" only once the screen shows you that the thing is done');
+    expect(q).toContain('give a realistic one');
+    expect(q).not.toContain('you need not do it');
+    const schema = answerSchema(true);
+    expect(schema.properties.action.enum).toContain('done');
+    expect(schema.properties.action.enum).not.toContain('here');
+    expect(schema.required).toContain('unsure');
+    expect(ANSWER_SCHEMA.required).not.toContain('unsure');
+    const { args } = buildReaderCall({ model: 'm', question: 'Q', prompt: 'P', picture: '/o/t1/01.png', finish: true });
+    expect(JSON.parse(args[args.indexOf('--json-schema') + 1])).toEqual(schema);
+  });
+
+  test('its answers end on „done", never „here"', () => {
+    expect(checkAnswer(answer({ action: 'done', unsure: '', x: undefined }), true).action).toBe('done');
+    expect(() => checkAnswer(answer({ action: 'here', x: undefined }), true)).toThrow('unknown: here');
+    expect(() => checkAnswer(answer({ action: 'done', x: undefined }))).toThrow('unknown: done');
+  });
+
+  test('its page opens with no guard, and the prepare steps run before the first picture', () => {
+    const code = openCode({ url: 'http://h/', width: 1, height: 2, guard: false, prepare: [{ click: { text: 'Fresh "workspace"' } }, { waitFor: 'Overview' }] });
+    expect(code).toContain('if (false) await page.context().route');
+    expect(code).toContain('Fresh \\"workspace\\"');
+    expect(typeof new Function(`return (${code})`)()).toBe('function');
+    expect(openCode({ url: 'http://h/', width: 1, height: 2 })).toContain('if (true) await page.context().route');
+  });
+
+  test('what it cannot answer is a finding, what it is unsure of is not', () => {
+    const steps = [step(1, '/a', { cannot_answer: 'the pack size', unsure: 'whether it saved' }), step(2, '/a', { action: 'done', x: undefined })];
+    const done = walk(steps, { end: 'done', finish: true });
+    expect(findings(done).map((f) => f.what)).toEqual(['cannot answer: the pack size']);
+    expect(findings(walk(steps)).map((f) => f.what)).toEqual([]);
+    expect(reportLines(done)[0]).toContain('said „done" at /a');
+    expect(reportLines(done).join('\n')).toContain('check what the app saved');
+    expect(walkFile(done)).toContain('- **Unsure:** whether it saved');
+  });
+});
+
+describe('a task\'s prepare steps', () => {
+  const task = (prepare) => [{ name: 't1', task: 'Add a client.', prepare }];
+  test('are kept when each is a known step', () => {
+    const steps = [{ click: { role: 'button', name: 'Workspace' } }, { fill: { placeholder: 'Search', value: 'Fresh' } }, { press: 'Enter' }, { waitFor: 'Overview' }, { wait: 300 }];
+    expect(validateTasks(task(steps)).tasks[0].prepare).toEqual(steps);
+    expect(validateTasks([{ name: 't1', task: 'Add a client.' }]).tasks[0].prepare).toEqual([]);
+  });
+  test.each([
+    ['not a list', { click: { text: 'x' } }, 'a list of steps'],
+    ['an unknown step', [{ hover: { text: 'x' } }], 'one of click'],
+    ['a click with no target', [{ click: {} }], 'click needs'],
+    ['a fill with no value', [{ fill: { label: 'Name' } }], 'fill needs'],
+    ['a wait too long', [{ wait: 60_000 }], 'wait is milliseconds'],
+  ])('refuse %s', (_, prepare, words) => {
+    expect(validateTasks(task(prepare)).error).toContain(words);
   });
 });

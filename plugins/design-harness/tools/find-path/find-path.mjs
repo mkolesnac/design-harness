@@ -16,6 +16,17 @@
  * The task is what the user wants, in the user's words, never in the app's: a word of the
  * app's own menu in it gives the way away. The name is neutral, since the reader sees it in
  * its picture's path (so is `--out`). `start` (default `/`) is where the walk opens.
+ * `prepare` (optional) is a list of steps made on that page before the reader sees
+ * anything — a switch to the workspace the walk is meant for: `{ "click": { "role"?,
+ * "name" | "text", "nth"? } }`, `{ "fill": { "label" | "placeholder" | "role" + "name",
+ * "nth"?, "value" } }`, `{ "press": "Enter" }`, `{ "waitFor": "words" }`, `{ "wait": ms }`.
+ *
+ * `--finish` makes it a walk that finishes the task: the reader does the thing, start to
+ * finish, giving realistic details where the app asks for one, until it says „done", gives
+ * up or runs out of steps (25 by default). Nothing is stopped: its presses save, so it is
+ * run only on an account or a workspace whose data does not matter. Each step also says
+ * what the reader had to guess or is unsure happened, written in the walk and not counted;
+ * what it cannot answer is counted as a finding.
  *
  * `--reader` is the paragraph that says who the reader is, in the second person, and
  * nothing else; how to answer and the surface's language are added here. The reader is a
@@ -37,9 +48,10 @@
  * playwright-cli session, closed at the end.
  *
  * Output: per walk, how it ended, the routes it passed, and its findings: each step the
- * reader called very confusing, giving up, running out of steps, leaving the app. A walk
- * that got there is named so, and says little by itself: a reader like this finds its way
- * more easily than a person does. Whether a route was a wrong turn, and whether the place
+ * reader called very confusing, giving up, running out of steps, leaving the app, and in a
+ * finishing walk each thing it could not answer. A walk that got there, or said „done", is
+ * named so, and says little by itself: a reader like this finds its way more easily than a
+ * person does. Whether a route was a wrong turn, and whether the place
  * is the right one, the caller tells. `<out>/<name>.md` holds the walk whole, its pictures
  * beside it in `<out>/<name>/`. The last line is the cost at API list prices.
  *
@@ -82,10 +94,13 @@ import {
 
 const USAGE = `usage: design-harness find-path --tasks <tasks.json> --reader <reader.md> --out <dir> [--surface <name>]
        [--base <url>] [--viewport 1366x768] [--max-steps 12] [--reads '/rpc/get_*'] [--signed-out]
-       [--concurrency 3] [--model <id>] [--effort <level>]
+       [--concurrency 3] [--model <id>] [--effort <level>] [--finish]
   A blind reader sees only pictures of the running app, gets a task, and says what it would press next until it
   finds the place, gives up or runs out of steps. No press saves: every request after one is stopped but reads.
-  tasks file: [{ "name": "t1", "task": "what the user wants, in the user's words", "start": "/route" }]
+  --finish    the reader does the task until it is done (25 steps by default), and its presses save: only on an
+              account or workspace whose data does not matter
+  tasks file: [{ "name": "t1", "task": "what the user wants, in the user's words", "start": "/route",
+                 "prepare": [{ "click": { "text": "…" } }] }]  (prepare: steps made before the reader sees anything)
   --reader    a paragraph, in the second person, saying who the reader is (the language and how to answer are added)
   --reads     paths of requests that only read although they are not a GET (* stands for anything)
   --base and --viewport default to the surface's URL and judging viewport; a ui surface loads its saved sign-in.`;
@@ -94,7 +109,7 @@ const CALL_TIMEOUT_MS = 240_000;
 let costUsd = 0;
 
 /** One reader call, started outside the repository so no CLAUDE.md is read in. */
-function runClaude({ args, input }) {
+function runClaude({ args, input, finish }) {
   return new Promise((done, fail) => {
     let out = '';
     let err = '';
@@ -121,7 +136,7 @@ function runClaude({ args, input }) {
         return;
       }
       try {
-        done(checkAnswer(JSON.parse(cliReplyText(data))));
+        done(checkAnswer(JSON.parse(cliReplyText(data)), finish));
       } catch (e) {
         fail(e);
       }
@@ -153,7 +168,7 @@ async function browser(session, code, file) {
 
 /** One task, from its first page to its end. */
 async function walkTask({ task, session, opts, question, outDir, signInPath }) {
-  const walk = { name: task.name, task: task.task, steps: [], end: 'limit', detail: '', sockets: [] };
+  const walk = { name: task.name, task: task.task, steps: [], end: 'limit', detail: '', sockets: [], finish: opts.finish };
   const dir = join(outDir, task.name);
   const codeFile = join(outDir, `_find-path-${process.pid}-${task.name}.js`);
   let lastPicture = null;
@@ -166,10 +181,10 @@ async function walkTask({ task, session, opts, question, outDir, signInPath }) {
       if (before) before.note = pressNote({ result: before.result, samePicture: Boolean(lastPicture?.equals(bytes)), action: before.answer.action });
       lastPicture = bytes;
       const prompt = stepPrompt({ task: task.task, steps: walk.steps, picture });
-      const answer = await ask(buildReaderCall({ model: opts.model, effort: opts.effort, question, prompt, picture }));
+      const answer = await ask({ ...buildReaderCall({ model: opts.model, effort: opts.effort, question, prompt, picture, finish: opts.finish }), finish: opts.finish });
       const step = { n, route: routeOf(url, opts.base), picture, answer, result: {}, note: null };
       walk.steps.push(step);
-      if (answer.action === 'here' || answer.action === 'give_up') {
+      if (answer.action === 'here' || answer.action === 'done' || answer.action === 'give_up') {
         walk.end = answer.action;
         break;
       }
@@ -240,7 +255,7 @@ async function main() {
 
   const [width, height] = opts.viewport.split('x').map(Number);
   const preset = found ? found.surface.languagePreset : await loadPreset('languages', 'en');
-  const question = readerQuestion({ reader: reader.text, language: preset.name, width, height });
+  const question = readerQuestion({ reader: reader.text, language: preset.name, width, height, finish: opts.finish });
   const { hideCss } = devStripForSurface(found?.surface);
   // Before anything opens: a ui surface with no saved sign-in stops here.
   const signInPath = savedSignIn(found, { signedOut })?.signInPath ?? null;
@@ -257,7 +272,7 @@ async function main() {
       const signIn = savedSignIn(found, { base: opts.base, signedOut });
       await loadSignIn(pwAsync, sessions[i], signIn);
       const url = `${opts.base}${task.start}`;
-      const first = await browser(sessions[i], openCode({ url, width, height, hideCss, readSources: opts.reads.map(readsSource) }), join(outDir, `_find-path-${process.pid}.js`));
+      const first = await browser(sessions[i], openCode({ url, width, height, hideCss, readSources: opts.reads.map(readsSource), guard: !opts.finish, prepare: task.prepare }), join(outDir, `_find-path-${process.pid}.js`));
       if (signInPath && isSignInUrl(first.url, signInPath) && !isSignInUrl(url, signInPath)) throw expiredSignInError(signIn, [first.url]);
     }
     const walks = await mapLimit(tasks, opts.concurrency, async (task, i) => {
@@ -270,7 +285,7 @@ async function main() {
       console.log(`  ${join(outDir, `${walk.name}.md`)}`);
       if (walk.end === 'failed') failed = true;
     }
-    const warning = socketWarning(walks);
+    const warning = opts.finish ? null : socketWarning(walks);
     if (warning) console.log(warning);
   } finally {
     await Promise.all(sessions.map((s) => pwAsync(s, ['close'])));
