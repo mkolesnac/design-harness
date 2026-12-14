@@ -2168,8 +2168,9 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   section, as a plugin older than that section left it). `design-harness doctor`: every hard requirement
   ok, both image keys set in the key file, `ffmpeg` present, the playwright-cli skill
   installed. At U2 the owner takes the code's reading for who uses the app and what it
-  is for, leaves the craft bar open, and answers „I'll sign in myself in the browser
-  when a run asks"; at the commit question, „Commit them".
+  is for, leaves the craft bar open, answers „I'll sign in myself in the browser
+  when a run asks", and leaves the usage figures open; at the commit question, „Commit
+  them".
 - **Expected route:** `skills/init/SKILL.md`: step 1 (`doctor`, nothing to fix); step 2
   asks nothing (both keys `ok`); step 3: `config show` succeeds but warns „no records for
   app", and that `app/CLAUDE.md` has no everyday section of `app`, so the settings stand and no `setup` runs, `app`'s root, records and record
@@ -2179,7 +2180,7 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   `/invoices/new`, `/clients`, a client's page `/clients/[id]`, `/settings`, `/team`, the sign-in page `/login`), `app/src/tokens.css` and
   `app/docs/components.md`, and where the app's e-mails are built, as `app/CLAUDE.md`
   says (`app/src/emails/`; the payment reminder's text in the mail provider's
-  dashboard), so searching nothing; U2's one call: the craft bar, the sign-in, and the found list of who uses it and what it is for, from the code; U3 writes
+  dashboard), so searching nothing; U2's one call: the craft bar, the sign-in, the usage figures, and the found list of who uses it and what it is for, from the code; U3 writes
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
   `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,
   and writes `app/calibration/README.md`; C for every surface: `web`'s section in
@@ -2195,7 +2196,8 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
     Purpose marked „(from the code)", read from what the code shows (invoices, clients,
     settings and a team view; a role only where the code names one, never a guessed
     one); Operating Context an `Open —
-    needs the owner` line; „The craft bar" none recorded yet; „Design-run instructions"
+    needs the owner` line; Usage figures, after it, the template's lines and the open
+    line U3 names for it; „The craft bar" none recorded yet; „Design-run instructions"
     naming `app/CLAUDE.md` at step 0 and `app/docs/components.md` at step 4 (its writing
     rules) among the whole-run bullets, and again under `### 5 — Build` (after `### 2 —
     Capture`) as the file the implementer reads in full, with `app/src/tokens.css`;

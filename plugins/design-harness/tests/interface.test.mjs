@@ -53,7 +53,7 @@ const sorted = (xs) => [...new Set(xs)].sort();
  */
 const RECORD_TEMPLATE_HEADINGS = {
   'PRODUCT.template.md': ['Platform', 'Stack', 'What this file binds, and what it never holds', 'What binds every design direction', 'Users', 'Product Purpose', 'Positioning', 'Operating Context', 'Capabilities and Constraints', 'Brand Commitments', 'Perception checks', 'Trust is content', 'Voice', 'Pictures — what a picture may show and claim', 'Evidence on Hand', 'Product Principles', 'Accessibility & Inclusion', 'The craft bar', 'Design-run instructions'],
-  'ui-PRODUCT.template.md': ['Users', 'Product Purpose', 'Operating Context', 'Brand Commitments', 'Perception checks', 'Product Principles', 'What binds every design direction', 'The craft bar', 'Design-run instructions', '2 — Capture'],
+  'ui-PRODUCT.template.md': ['Users', 'Product Purpose', 'Operating Context', 'Usage figures', 'Brand Commitments', 'Perception checks', 'Product Principles', 'What binds every design direction', 'The craft bar', 'Design-run instructions', '2 — Capture'],
   'IDENTITY.template.md': ['Pages', 'Fixed and open', 'Built so far'],
   'product-facts.template.md': ['In one paragraph', 'Plans and price', 'What it does', 'What the product never does — so no page says it does', 'What the visitor has today, and what they believe', 'The benefits', 'Ranking', 'Checkable numbers', 'Open — needs the owner'],
   'reader.template.md': ['headline', 'piece', 'section', 'understand'],

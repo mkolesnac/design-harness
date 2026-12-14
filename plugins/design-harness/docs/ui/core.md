@@ -382,9 +382,11 @@ open, and the siblings.
   are written without it and step 4's print says so in one line.
 - **Usage figures.** When the answer depends on how the users use the surface — how
   many records they hold, in how many places, how often an act is done — the run uses
-  the figures the owner gave, in the note or in a record „Design-run instructions"
-  name, and prints them with the diagnosis; a recommendation made without them says so
-  and names the figure that would decide it. A figure names no customer and leaves the
+  the figures the owner gave: in the note, in `PRODUCT.md` → Usage figures or elsewhere
+  in the records (Users, a principle), or in a record „Design-run instructions" name;
+  and prints them with the diagnosis. A recommendation made without them says so and
+  names the figure that would decide it, and the report gives it as a line for that
+  section (7). A figure names no customer and leaves the
   project's internal and test accounts out. The directions' data sets use the figures
   once known. When the act under review shares its stored kind with another screen's
   writes (a count typed when a record is added and a recount; one kind of entry written
@@ -627,6 +629,9 @@ open, and the siblings.
   instructions" → „2 — Capture" that names their paths.
 - **A surface-wide proposal** a screen run found (4): the whole-surface run that would
   carry it, `/design-harness:improve <surface>`.
+- **A figure the run lacked** (3 → „Usage figures"): the bullet for `PRODUCT.md` → Usage
+  figures that would hold it, its number left for the owner to fill in, with the
+  section's heading where the file has none.
 - **The e-mails.** The „not judged" list names the look of every e-mail the run read
   (how it renders in a mail program, since no run renders one), and every e-mail whose
   text the repository does not hold that 2b listed (on a whole-surface run, the e-mail

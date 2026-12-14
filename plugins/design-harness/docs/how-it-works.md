@@ -592,7 +592,9 @@ flowchart LR
   and you can add sites to it later.
 - **For an app**, setup drafts the notes from your code and lists them for you to
   confirm or correct in one answer. The notes include where your app's e-mails are built, and which e-mails
-  keep their text outside your code.
+  keep their text outside your code. Setup also asks for your usage figures: how much a
+  new user brings to enter when they start, and how often the main job is done. The code
+  can't tell, and a run needs them to judge how much work a screen asks for.
 - **For the README**, setup reads your code and your README, if there is one, and
   lists what it reads there about who opens the README first and what they must be able
   to do after reading it, for you to confirm or correct in one answer. It asks how the
@@ -615,7 +617,7 @@ branch, so nothing changes until you merge. Your own rules change only when you 
 |---|---|---|
 | `design-harness.json` | Where your site and app live, how to start them, their language. Written by the plugin, never by hand: if something in it is wrong, tell Claude and it corrects it through the plugin's setup | both |
 | `CLAUDE.md` | Your own instructions file for Claude Code. Setup adds one section to it, between two marker lines, telling everyday sessions how to keep to your notes (see "Work outside a design run"). The rest of the file stays yours. Setup rewrites that section each time it runs, so edits inside it don't last | both |
-| `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, sites you admire, and your own rules for runs | both |
+| `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, sites you admire, for an app how much its users enter and how often, and your own rules for runs | both |
 | `DESIGN.md` | The look as built: colours, type, components. Rewritten by a run that changes the look, to match what ships | both |
 | `IDENTITY.md` | Whether the site's look is still being chosen or settled, and each page's status | site |
 | `product-facts.md` | What the product does, costs and never does, its benefits, what your visitors do today and what bothers them about it. Runs warn when it is out of date; `/design-harness:sync` brings it up to date together with the site | site |
@@ -625,9 +627,10 @@ branch, so nothing changes until you merge. Your own rules change only when you 
 | `image-styles/` | A saved style for each kind of generated picture | both |
 | `docs/readme/` | The README's own `PRODUCT.md` (who reads it, what they must be able to do after reading, what may be claimed) and `DESIGN.md` (its pictures' colours and fonts), and its pictures | README |
 
-Two parts of `PRODUCT.md` are yours to grow: **"The craft bar"**, the sites you picked
+Three parts of `PRODUCT.md` are yours to grow: **"The craft bar"**, the sites you picked
 as well made, with a reason wherever you care to add one, which new work is measured
-against; and **"Design-run
+against; for an app, **"Usage figures"**, how much a new user brings to enter and how
+often the main job is done, which runs weigh a screen's work by; and **"Design-run
 instructions"**, your project's own rules for runs — for example which test account to
 sign in with. A rule there applies to every run; a rule under a heading such as
 "3 — Diagnose" applies to that stage only.

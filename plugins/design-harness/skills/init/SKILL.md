@@ -957,7 +957,8 @@ came from; never run the app's own commands beyond reading.
 
 ### U2 — Ask what the code cannot say
 
-**Without `auto`**, one `AskUserQuestion` call. A question the code has a reading for
+**Without `auto`**, one `AskUserQuestion` call of at most four questions, and a second
+straight after for any left over. A question the code has a reading for
 (items 1 and 2) is not asked: its reading, marked „(from the code)", goes into a found
 list, numbered, printed before the call and confirmed by one question of the call, as S1
 → „What was found is listed, not asked" says. The other questions offer „Leave it open"
@@ -977,6 +978,11 @@ reading and no other option offers „I'll type it under Other" before „Leave 
    test account, type its e-mail and the name of the environment variable holding its
    password under Other." — „I'll sign in myself in the browser when a run asks
    (Recommended)". A password is never written anywhere: only the variable's name.
+5. **How much and how often.** „When someone starts using `<root>/`, how much do they
+   bring to enter — how many <the records its main screens list, as U1 read them>? And
+   how often is its main job done, and how many each time? Type the numbers under
+   Other." — „I'll type it under Other" (the code has no reading: its seed and test data
+   are not its users').
 
 **With `auto`**, nothing is asked: each answer is the brief's, else the code's reading
 (still marked „(from the code)"), else open.
@@ -998,6 +1004,11 @@ reading and no other option offers „I'll type it under Other" before „Leave 
   - `{{purpose}}` — U2's second answer, one sentence, marked so the same way.
   - `{{context}}` — where and how it is used (at a desk, on a phone), from the brief or
     the owner's words, else an `Open — needs the owner` line.
+  - `{{usage}}` — U2's fifth answer, one bullet per figure in the owner's words, each
+    ending „(owner, <today>)": what a user brings when they start, how often the main
+    job is done and how many each time; else „Open — needs the owner: how much a user
+    brings to enter when they start, and how often the main job is done, how many each
+    time."
   - `{{perceptionChecks}}`, `{{principles}}`, `{{binds}}` — what the brief or the
     project's own guides state as such, quoted with their file, else „None recorded yet:
     the owner adds them, or a run's lessons propose them (`/design-harness:lessons`)."

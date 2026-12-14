@@ -4,7 +4,7 @@
 
 The product truth every design run on {{productName}}'s {{surfaceNoun}} (`{{root}}/`) is
 judged against. `DESIGN.md` beside it holds the look and the design rules as built; this
-file holds who uses it, what it is for and what binds every design. Drafted by
+file holds who uses it, what it is for, how much they enter and what binds every design. Drafted by
 `/design-harness:init` on {{date}} from the code and the owner's answers; a line marked
 „(from the code)" is the code's reading, for the owner to correct.
 
@@ -19,6 +19,13 @@ file holds who uses it, what it is for and what binds every design. Drafted by
 ## Operating Context
 
 {{context}}
+
+## Usage figures
+
+How much a user enters and how often: the numbers a design run weighs a screen's work
+by. A figure names no customer and leaves test accounts out.
+
+{{usage}}
 
 ## Brand Commitments
 

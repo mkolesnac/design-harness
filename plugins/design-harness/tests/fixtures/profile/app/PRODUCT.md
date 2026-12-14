@@ -23,6 +23,16 @@ The invoice screen bills a job in a minute: the word count, the rate, the date.
 Used at a desk, at the end of the month, in one sitting; on a phone only to see whether
 an invoice was paid.
 
+## Usage figures
+
+How much a user enters and how often: the numbers a design run weighs a screen's work
+by. A figure names no customer and leaves test accounts out.
+
+- A translator starting out adds the agencies they work for: six to twelve clients,
+  each with its rate per word (owner, 2026-12-14).
+- At the end of the month a translator bills twenty to sixty jobs, one invoice per
+  agency (owner, 2026-12-14).
+
 ## Brand Commitments
 
 ### Perception checks
