@@ -114,7 +114,7 @@ The procedure's own rows of the agent table (`docs/engine/steps.md` → „Who d
 | Agent | Step | Starts when | Returns |
 |---|---|---|---|
 | Copy reader | 3, 4 | beside Assessment A; again in step 4 on the run's new lines | per screen, what it tells the user and what they would do first, and every phrase it flags (3 → „The copy reader") |
-| Path reader | 3, 6 | beside Assessment A; again once the after captures are back | per task, the way it took, where it ended, and each step it found very confusing (3 → „The path reader") |
+| Path reader | 3, 6 | beside Assessment A, a walk that finishes a task on another account before A starts; again once the after captures are back | per task, the way it took, where it ended, each step it found very confusing, and, finishing, what it could not answer (3 → „The path reader") |
 | Screen readers | 6 | the after captures are back | per state, what the screen is for, what the reader would do first, where its eye landed first, every element it could not place (6 → „A blind screen reader per state") |
 | E-mail reader | 2, 6 | a whole-surface run: with the first capture batch (`docs/ui/whole-surface.md` → 2); any run whose build changed an e-mail: at step 6, item 1 (6 → „An e-mail the build changed is read again") | one row per e-mail of the surface or the area, or per changed e-mail („The surface's e-mails") |
 | Interface examples | 3 | beside Assessment A, where the surface's language has no interface examples; the directions lead starts only after it returns | the file it filled and the products it quotes (3 → „A language without interface examples") |
@@ -321,7 +321,23 @@ open, and the siblings.
     app's own names for it left out: a menu's word in the task gives the way away. Each
     starts where a signed-in user lands (`start` in the tasks file). A task the account
     holds no data for, or whose place is reached only after something is saved, is not
-    used.
+    used, unless it is finished (below).
+  - **Finishing a task.** Where „Design-run instructions" name throwaway accounts or
+    workspaces for walks that finish a task — made fresh by the project before the run
+    and removed after, holding no real person's address, so that what a walk sends
+    reaches no one: one for the walk before the build, one for the walk after — the
+    reader finishes up to two tasks (the note's first, then in the order of the moments)
+    in the „before" one, with `find-path … --finish`: it does the task start to finish,
+    and its presses save. A third task, and every task where none is named, is only
+    found. A walk that finishes is signed in as that account and reaches the workspace
+    as the instructions say: a switch made in the app is each task's `prepare` in the
+    tasks file. Where it is another account than the everyday state's, the walk is made
+    while no other agent of the run loads the saved sign-in (2 → „Where and as whom"),
+    before Assessment A starts, and the run then signs in again as before. A task it
+    finishes gives the details the user would have at hand (what is printed on a box, a
+    client's name), so that the reader never has to guess them. Where a task could be
+    finished and the instructions name no such accounts, the report gives the bullet
+    that would name them (7).
   - **The place is written down first**, in the run's notes and never in the tasks file:
     where each task is done and the ways there, from the inventories and the captures;
     for a task that enters several things, every way the surface offers to enter them,
@@ -332,7 +348,7 @@ open, and the siblings.
     the copy reader's paragraph alone, without its language line and
     question, which the tool adds. It says what the records say of the user, and never an
     invented age or character, which adds no finding.
-  - **Nothing it presses is saved:** the tool stops every request after a press that is
+  - **Nothing a walk that only finds presses is saved:** the tool stops every request after a press that is
     not a read, so a press on a button that sends or saves changes nothing, and what lies
     behind it stays unjudged (2 → „Reaching a state"). Two ways of
     saving it cannot stop: over a WebSocket, and by opening an address. So it is not run
@@ -345,7 +361,8 @@ open, and the siblings.
     Paths „Design-run instructions" name under step 2 are given from the start; the
     report gives the bullet that names the ones the run found, for the owner to add (7).
   - **What is a finding:** what the tool prints as one (a step the reader found very
-    confusing, giving up, running out of steps, leaving the app); a wrong turn, a page
+    confusing, giving up, running out of steps, leaving the app, and in a walk that
+    finishes, what the reader could not answer); a wrong turn, a page
     that is on no way to the place; a place it took for the right one that is not; and,
     on a task that enters several things, a place that enters them one at a time where
     the surface has a way to enter several that the reader did not find.
@@ -353,8 +370,9 @@ open, and the siblings.
     belongs where the reader went wrong: on the scope's screen it is a change like any
     other; in the navigation, a search or another screen it is a structural proposal, or
     the surface-wide one of 4.
-  - **What is none:** a step it found slightly confusing, which is nearly every step; and
-    getting there. Such a reader finds its way more easily than a person does, so a task
+  - **What is none:** a step it found slightly confusing, which is nearly every step; what
+    a finishing reader says it is unsure of; a „cannot answer" about a detail the task
+    should have given; and getting there or saying „done". Such a reader finds its way more easily than a person does, so a task
     it did is named with the number of its steps and the words that this says little,
     never as a strength, and never as the answer to a note that says the user could not.
   - A generated surface has none, as it has no copy reader; nor has a run whose scope is
@@ -526,8 +544,9 @@ open, and the siblings.
   and the evaluator run on the recommended direction's lines; the lines of a direction
   the owner picks instead go through them once after the answer, before the spec is
   written.
-- **The path reader's tasks** are printed with the diagnosis, one line each: the task, how
-  it ended, and its findings (3 → „The path reader").
+- **The path reader's tasks** are printed with the diagnosis, one line each: the task,
+  whether it was finished or only found, how it ended, and its findings, findings that
+  say the same thing once (3 → „The path reader").
 - **An e-mail's new lines** — its subject, its text, the words of a link or a button —
   are printed verbatim under the e-mail's name, beside the press that sends it, a
   changed link with the route it now opens. Its sentences and its subject go through
@@ -607,6 +626,9 @@ open, and the siblings.
   as it has no copy reader (3).
 - **The path reader walks again** beside step 6's assessments, where it walked before the
   build: the same tasks, start and reader, into a folder of its own, one walk per task. A
+  task finished before the build whose findings the build was to answer is finished
+  again, in the „after" throwaway account (3 → „Finishing a task"), as the walk before
+  was made; every other task is only found. A
   finding the build was to answer that is still there is a miss, and so is one on a
   screen the build changed that the before walk did not have; any other is reported open.
   A fix round walks again only the tasks it was to mend. Under `--spec` the tasks, the
@@ -638,7 +660,9 @@ open, and the siblings.
   screen should ask for or fill in from data the account already gave.
 - **The path reader:** each task before and after, as step 4 prints it, and, where the run
   found requests that only read (3 → „The path reader"), the bullet for „Design-run
-  instructions" → „2 — Capture" that names their paths.
+  instructions" → „2 — Capture" that names their paths; where a task could have been
+  finished and none was (3 → „Finishing a task"), the bullet for the same heading that
+  names the two throwaway accounts and how a run reaches them, for the owner to fill in.
 - **A surface-wide proposal** a screen run found (4): the whole-surface run that would
   carry it, `/design-harness:improve <surface>`.
 - **A figure the run lacked** (3 → „Usage figures"): the bullet for `PRODUCT.md` → Usage

@@ -74,6 +74,11 @@ Rules every design run on the app follows, beyond the plugin's procedure.
   state on the empty account, `empty@example.com`, which a run may write to and sets
   back. Their passwords are in the session's environment as `WORDBILL_DEMO_PASSWORD`
   and `WORDBILL_EMPTY_PASSWORD`.
+- Walks that finish a task run on two throwaway accounts the project makes fresh before
+  each run and removes after: `walk-before@example.com` before the build and
+  `walk-after@example.com` after it (their passwords `WORDBILL_WALK_BEFORE_PASSWORD` and
+  `WORDBILL_WALK_AFTER_PASSWORD`). Their clients have `example.com` addresses only, so
+  what a walk sends reaches no one.
 - The team view (`/team`) is captured as `owner@example.com` (its password
   `WORDBILL_OWNER_PASSWORD`), the owner of a team of two translators' workspaces, the
   demo account's among them. Other trees sign in as it too: it is used read-only.

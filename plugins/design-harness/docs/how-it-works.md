@@ -201,13 +201,21 @@ the task in everyday words, says what it would press, and gets the next picture.
 when it believes it has found the right place, or when it would ask for help. The run
 does this while it diagnoses, and again after the build.
 
-- **Nothing is saved.** The plugin stops every attempt to save or send before it leaves
-  the browser. It can't do that for an app that saves in an unusual way: over a
-  permanently open connection (a WebSocket), or just by opening an address. So it doesn't
-  run on an account or records that belong to other people.
+- **Finishing the task.** Finding the place is not the same as getting the job done. If
+  your notes name two throwaway test accounts, one for before the build and one for
+  after, the reader also does up to two of the tasks start to finish, saving as it goes.
+  It tells you where it got stuck and which questions it couldn't answer, things a
+  reader that only finds the place never meets. The accounts must be made fresh for each
+  run and hold no real person's address, so nothing it sends reaches anyone. A finished
+  task costs about $17 in model use; finding the place costs about $2. Without such
+  accounts, the reader only finds the place, and the report tells you what to add.
+- **Nothing is saved when it only finds the place.** The plugin stops every attempt to
+  save or send before it leaves the browser. It can't do that for an app that saves in an
+  unusual way: over a permanently open connection (a WebSocket), or just by opening an
+  address. So it doesn't run on an account or records that belong to other people.
 - **Getting lost is worth a look.** You hear about wrong turns, giving up, steps the
-  reader found very confusing, and a way to enter many things at once that the reader
-  missed.
+  reader found very confusing, questions it couldn't answer while finishing a task, and a
+  way to enter many things at once that the reader missed.
 - **Finding the way proves little.** This reader is better at it than most people. If a
   customer tells you they couldn't find something, believe the customer: put it in your
   request, and it becomes the first thing the reader looks for.

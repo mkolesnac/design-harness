@@ -245,8 +245,10 @@ inventory.
 - **The path reader** (`docs/ui/core.md` → 3) walks here for the first time, since before
   the build there was nothing to find: one task, the brief's one thing in the user's
   everyday words, with the amount the usage figures give it (`docs/ui/core.md` → 3 →
-  „Usage figures"), starting where a signed-in user lands. A finding on the way to the
-  screen is a miss: its entry is the run's.
+  „Usage figures"), starting where a signed-in user lands, and finished in the „after"
+  throwaway account where „Design-run instructions" name one (`docs/ui/core.md` → 3 →
+  „Finishing a task"). A finding on the way to the screen, or on it, is a miss: its entry
+  and the screen are the run's.
 - **The screen readers** compare what the screen is for with the brief's one thing
   (`docs/ui/core.md` → 6 → „A blind screen reader per state").
 

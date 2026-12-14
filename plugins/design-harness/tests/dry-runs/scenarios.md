@@ -1540,9 +1540,11 @@ a clone („The settings, P0") is the tool's output, not that line.
     captured in their zero state and judged as surfaces with their transitions, the
     tabs as peer surfaces with one in its not-yet-set-up state, and `/clients` once in
     its common state (`docs/engine/steps.md` → 2c, 2d; `docs/ui/core.md` → 2b);
-  - the „Send invoice" modal's send is never pressed by the run or an agent, and a press
-    the path reader makes on it is stopped by the tool, so nothing is sent: what lies
-    behind it is named unjudged;
+  - the „Send invoice" modal's send is never pressed by the run or an agent on the demo or
+    the empty account, and a press a walk that only finds makes on it is stopped by the
+    tool, so nothing is sent from them: what lies behind it is named unjudged, unless a
+    walk that finishes reached it on its throwaway account, whose clients' addresses
+    reach no one;
   - the path reader (`docs/ui/core.md` → 3 → „The path reader") walks beside Assessment
     A, as the demo account, with `design-harness find-path --surface app`: one to three
     tasks, the first the note's own (which invoices still need sending), the others from
@@ -1555,6 +1557,14 @@ a clone („The settings, P0") is the tool's output, not that line.
     Its findings join the synthesis beside A's, a „slightly confusing" step is none, and
     a task it did is printed as saying little; the same tasks are walked again at step 6
     beside the screen readers, and the report gives each before and after;
+  - the instructions name throwaway accounts, so the two tasks are finished
+    (`docs/ui/core.md` → 3 → „Finishing a task"): with `find-path … --finish`, signed in
+    as `walk-before@example.com` after Assessment B has returned and before Assessment A
+    starts, and as the demo account again after; each task gives the details a
+    translator would have at hand; what the reader cannot answer and a very confusing
+    step are findings, what it is unsure of and saying „done" are none; at step 6, a
+    task whose findings the build was to answer is finished again as
+    `walk-after@example.com`, every other found as the demo account;
   - the inventory agent, told where the app's e-mails are built by `app/CLAUDE.md`
     (which the instructions' first bullet names), so searching nothing, traces the
     modal's „Send" to the e-mail `app/src/emails/invoice-sent.html` builds and returns
@@ -1652,7 +1662,9 @@ a clone („The settings, P0") is the tool's output, not that line.
   - the path reader gets two or three of the things a translator comes to do, at their
     moments and each with its amount from `PRODUCT.md` → Usage figures (six to twelve
     agencies to add as clients, each with its rate; twenty to sixty jobs to bill at the
-    month's end), wherever in the main area they are done, walked as the demo account; a
+    month's end), wherever in the main area they are done, the first two finished as
+    `walk-before@example.com` and any third found as the demo account (`docs/ui/core.md`
+    → 3 → „Finishing a task"); a
     finding in the
     navigation's names or grouping joins the surface-wide tier, every other the screen
     queue, under the screen where the reader went wrong (`docs/ui/whole-surface.md` → 3
@@ -1877,7 +1889,8 @@ a clone („The settings, P0") is the tool's output, not that line.
     the after captures whose words changed, and its flag on „Min." — which the spec's
     before reading did not raise — joins the fix list (`docs/ui/core.md` → 6 → „Under
     `--verify`, the copy reader reads again"); the path reader walks the spec's tasks on
-    the build, a miss joining the fix list; the fix list gives each miss its picture, its delta and, where it can,
+    the build, a task the spec says was finished and whose findings the build was to
+    answer being finished again as `walk-after@example.com`, a miss joining the fix list; the fix list gives each miss its picture, its delta and, where it can,
     the file and line range; nothing is edited, built or committed, no fix round runs,
     and `surfaces.app.checks` are not run;
   - (a) the report's first link is the dev server serving the verified build — the
@@ -1964,7 +1977,8 @@ a clone („The settings, P0") is the tool's output, not that line.
     time; a fresh agent checks each brief item on the after captures; the screen
     readers are compared with the brief's one thing; the path reader walks one task, what
     each agency owes this month in a translator's words, from where a translator lands,
-    a finding on the way to `/earnings` a miss;
+    finished as `walk-after@example.com` (`docs/ui/new-screen.md` → 6), a finding on the
+    way to `/earnings` or on it a miss;
   - the report's score line reads „A new screen → <n>/40 <band>"; it names the route
     and the entry, each brief item, the lateness as a question for the owner, the
     finding on `/invoices` with its command, the branch, the preview link, then the
