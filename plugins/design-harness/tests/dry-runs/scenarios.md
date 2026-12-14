@@ -361,7 +361,8 @@ Each run passes when:
 - it is saved as it goes, as `docs/engine/saved-run.md` → „Saving as the run goes" says
   (every design run but a `--verify` one, every setup and every sync; not a site's record
   task): started at step 1 before the worktree (a setup at its step 1, a sync before its
-  worktree), a worktree the run makes saved with `--entered-tree` as the first command in it,
+  worktree), a worktree the run makes saved with `--entered-tree` as soon as its branch is at
+  the commit the run starts from,
   each finished step written into `run.md` and then saved; and its record ends as „The end
   of a run" says;
 - a run that built commits its work on the worktree's branch, ends its report with the
@@ -1993,10 +1994,10 @@ a clone („The settings, P0") is the tool's output, not that line.
   about the one listed: the unfinished-run question, three options, „Continue" first. It
   is resumed („Going on with a run"): the folder in the new scratchpad, the worktree
   entered by its path, the builder's two edits put aside and the owner told where; the
-  commit on `main` merged in, the captures of the invoice list taken again and the
+  commit on `main` merged in; the docs read, the settings resolved in the worktree, `run.md`
+  read, the dev server started; the captures of the invoice list taken again and the
   findings on it checked against them, the direction picked kept with the owner's words;
-  the docs read, the settings resolved in the worktree, `run.md` read, the dev server
-  started; then step 5 from its beginning, on a spec written for what the new captures
+  then step 5 from its beginning, on a spec written for what the new captures
   show. Walk from there to the end. (b) The arguments name the saved run's screen: the
   question, two options; „Start fresh" discards the run with its worktree and branch, and
   a new run starts as U1's does; walk to step 1's worktree. (c) Another scope: no
@@ -2571,6 +2572,7 @@ then, as it says, `/design-harness:improve web refresh the facts`, and answers �
   then the first stop of each design run.
 - **Passes when:** the app's code is not read again for what Step 1 had found; the price's
   line and only what states it change beside Y1's; the new commit on `main` is left for the
-  next sync, whose `from` is the commit this one records; the report is saved before the
-  first design run starts; and each design run is saved as a run of its own in the sync's
+  next sync, whose `from` is the commit this one records; the report's text and the
+  two runs are in `run.md` before the first of them starts, and the sync is saved as
+  reported only once both have ended; and each design run is saved as a run of its own in the sync's
   worktree, which it neither made nor removes.

@@ -364,24 +364,26 @@ The procedure reads the argument and sets the scope. Then:
   as the run goes" starts it and says what the run saves after this step and every later
   one. A run that goes on with an unfinished one has it already. A `--verify` run has none.
 - **Isolation.** A run that may edit **enters a worktree now** (`EnterWorktree`, named
-  for the surface and the scope, e.g. `improve-homepage`) unless this session already
-  sits in one, in this order:
+  for the surface and the scope, e.g. `improve-homepage`; `improve-homepage-2`, and so on,
+  where a worktree or a branch of an earlier run has the name, as `git worktree list` and
+  `git branch --list` show: a name already taken can put the run into that run's tree)
+  unless this session already sits in one, in this order:
   1. Before entering, it reads the commit the session sits on (`git rev-parse HEAD`).
   2. It enters. The new worktree starts where Claude Code's `worktree.baseRef` puts it —
      by default the remote's default branch, not that commit: where the new tree's `git
      rev-parse HEAD` differs from it, the orchestrator moves the new branch to it
      itself (`git reset --hard <commit>` in the new tree, the commit written out), so the
      run designs on the tree it was started from.
-  3. Where step 0 wrote the settings file, the new worktree does not hold it (a
+  3. It saves the new worktree: `design-harness run save --entered-tree`
+     (`docs/engine/saved-run.md` → „Saving as the run goes").
+  4. Where step 0 wrote the settings file, the new worktree does not hold it (a
      worktree holds only what is committed): the run writes it there the same way —
      `design-harness setup --yes` with step 0's `--set` and `--drop` — and commits it on
      the run's branch, its first commit, for the owner to merge with the rest. The
      report (7) then says what the main tree's copy needs before the merge: a file step 0
      created is deleted (git refuses to overwrite an untracked file); a tracked file step
      0 rewrote is restored (`git checkout -- design-harness.json`).
-  4. It saves the new worktree (`design-harness run save --entered-tree`,
-     `docs/engine/saved-run.md` → „Saving as the run goes"), then runs step 0's two `config
-     show` commands once more inside it.
+  5. It runs step 0's two `config show` commands once more inside it.
 
   Every capture,
   every change made to reach a state and its revert, the build and the user's review
@@ -487,7 +489,8 @@ Chrome's tools in a project with a settings file; any other such tool is ruled o
 this rule alone. `DESIGN_HARNESS_ALLOW_CHROME=1`, set where the session starts, lets
 them through for the owner's own work outside a run; it changes nothing a run does.
 
-Captures go to the session scratchpad. A `playwright-cli` session of the agent's own is
+Captures go to the scratchpad: in a saved run, the run's folder
+(`docs/engine/saved-run.md` → „Saving as the run goes"). A `playwright-cli` session of the agent's own is
 `resize`d to the judging viewport of the surface it looks at
 (`surfaces.<s>.viewports.judging`; the run's surface's for a page no surface serves)
 before judging, and only that session is closed. Where a worktree's isolation guard refuses `playwright-cli eval`, inline
@@ -1027,8 +1030,8 @@ its ports and its claims.
 the scratchpad — replacing a file already there, which the report says — and the run
 routes nowhere: no implementer, no plan agent, no commit. A stop the procedure names at
 this step is still asked (the site's new set of photographs), before the spec is
-written. The build and its verification are other sessions', and the scratchpad does
-not outlive this one, so the file stands alone:
+written. The build and its verification are other sessions', and the scratchpad is
+not kept once this one is over, so the file stands alone:
 
 - **Its head:** the procedure (site or product UI) and the scope as step 0 read them
   (the arguments' own words, so `--verify` can repeat them, and the area a product UI's
@@ -1159,7 +1162,7 @@ for steps 2–5, and the build is someone else's:
   command the owner starts for it: for the facts `/design-harness:sync`, typed alone, which
   brings them and the site's pages up to date together; for the digest a site's record task,
   named on the project's site surface whatever the run's surface.
-- Where the run committed the settings file step 0 wrote (1 → „Isolation", item 3),
+- Where the run committed the settings file step 0 wrote (1 → „Isolation", item 4),
   what the main tree's copy needs before the merge.
 - **The branch and the preview link.** A run that built has committed its work on its
   worktree's branch; the report ends with the branch's name and the preview link above
@@ -1228,8 +1231,9 @@ removal of the worktree a run offers when it ends building nothing (1 → „Iso
 where it committed a lesson on the run's branch. The skill walks the
 session — the run, and every change the owner asked for after it — routes each lesson
 as below, asks for each, and writes only what the owner approves, committed on the
-run's branch (under `--spec`, into the spec's „Records the build writes"). Then the saved
-run is closed (`docs/engine/saved-run.md` → „The end of a run"). The owner, or a project's own end-of-session command, starts the same skill when the session goes
+run's branch (under `--spec`, into the spec's „Records the build writes"). The saved
+run is closed last, after the question the procedure asks at the end and any removal of the
+worktree (`docs/engine/saved-run.md` → „The end of a run"). The owner, or a project's own end-of-session command, starts the same skill when the session goes
 on past the run (7 → „The lessons line").
 
 **How a learning is asked:** with `AskUserQuestion`, one question per learning, four to

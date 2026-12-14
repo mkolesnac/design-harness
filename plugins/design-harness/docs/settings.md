@@ -865,10 +865,10 @@ and cookies belong to the host, not the port.
 worktree and branch, and a copy of the run's folder in the session's scratchpad. The
 plugin's `keep-run` hook adds each answer the owner gives, and saves the folder after it,
 after each agent's return and at the session's end. **An answer that may hold a password
-or a key is never saved**, only that it was given: a resumed run asks for it again. The
-record goes when the run is over or the owner throws it away. A run that has reported and
-that nobody came back to goes after 14 days, or once its branch is merged; its branch is
-never touched.
+or a key is never saved**, only that it was given: a resumed run asks for it again where a
+step still needs it. The record goes when the run is over or the owner throws it away. A
+run that has reported and that nobody came back to goes after 14 days, or once its branch
+is merged; its branch is never touched.
 
 ## The image keys
 

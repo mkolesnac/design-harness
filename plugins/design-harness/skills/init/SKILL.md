@@ -59,7 +59,9 @@ asked again. „Start fresh" here says: „Asks again from the beginning, with e
 answer offered first. Files setup already wrote stay." Then start saving as its „Saving as
 the run goes" says (`--command init`; after „Start fresh" with `--replace <the old run's
 id>`, which prints its answers: each is the first option of its question, marked „(your
-earlier answer)"). Each step below is saved once finished, the interview topic by topic, the
+earlier answer)"). A surface whose records the old setup had begun and not finished is then
+taken at step 4 as one that has none: its questions are asked, the files there are kept and
+the missing ones written. Each step below is saved once finished, the interview topic by topic, the
 records file by file where they are several („4 — S1: topic 3"). A setup works in the
 project's own tree and enters no worktree. One that goes on keeps each record the step cut
 short had written, and writes the missing ones.
@@ -368,8 +370,8 @@ audience, is open.
    - **a folder** (often the product's own repository) is read for its README and the
      Markdown and text files of its docs folder and of the folders under it, never its
      code, its data or its pictures;
-   - **a link** is cloned into `<scratchpad>/brief-source` (this session's scratchpad,
-     absolute) with `GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never git -c credential.helper=
+   - **a link** is cloned into `<scratchpad>/brief-source` (the run's folder, absolute)
+     with `GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never git -c credential.helper=
      clone --depth 1 <link> <scratchpad>/brief-source`, so a private repository fails
      instead of prompting or reaching a stored credential; where that fails, the link is
      GitHub's and `gh auth status` succeeds, `GIT_TERMINAL_PROMPT=0 gh repo clone
@@ -587,7 +589,7 @@ One `general-purpose` agent, started at topic 6 on „Find some for me", finds a
 captures the sites the owner picks from, so the screenshots stay out of this session.
 Give it, written out in its prompt: the product's name, the owner's description (topic
 1, else the brief's closest statement), its visitor (topic 3), the site's language and market
-(topic 2); the folder `<scratchpad>/craft-bar-candidates` (this session's scratchpad,
+(topic 2); the folder `<scratchpad>/craft-bar-candidates` (the run's folder,
 absolute); the viewport `defaults.viewports.site.judging` (`docs/settings.md` → „The
 plugin's defaults"); the absolute path of the dispatcher, `<plugin root>/bin/design-harness`
 (`design-harness help`'s last line), to use only if `design-harness` is not found; and
@@ -837,7 +839,7 @@ Otherwise one `general-purpose` agent takes the captures, so the screenshots sta
 this session; start it in the background and go on with the next surface, or C,
 while it works; step 5 waits for it. Give it,
 written out in its prompt: the project root; the surface's name `<s>`; the snapshot
-folder `<scratchpad>/craft-bar` (this session's scratchpad, absolute); the sites
+folder `<scratchpad>/craft-bar` (the run's folder, absolute); the sites
 (`surfaces.<s>.craftBar`); the judging viewport (`surfaces.<s>.viewports.judging`);
 `defaults.craftBar.minCrops` and `defaults.craftBar.minCropSites`; the absolute path of
 `references/` under `surfaces.<s>.records.calibration`; the absolute path of the
@@ -1259,7 +1261,7 @@ would not hold it otherwise. After „I'll commit them myself", it is written an
 with the rest. **Under `auto`**, nothing is
 committed: the report says the files must be committed before a run starts.
 
-Once that question is answered, or at once under `auto`, the saved run is closed
+Once that question is answered, or right before the report under `auto`, the saved run is closed
 (`docs/engine/saved-run.md` → „The end of a run": `design-harness run finish`).
 
 **Next:** `/design-harness:improve` — for a new or unsettled site,

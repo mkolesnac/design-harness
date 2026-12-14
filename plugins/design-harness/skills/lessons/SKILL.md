@@ -136,7 +136,8 @@ Then each candidate has one standing:
   was the recommended option;
 - **not filable** — a reaction to a picture that no longer exists. A reaction is filed
   as pictures only where the picture it was about is still at hand: a capture in the
-  run's scratch folder (the session's scratchpad, a `--spec` run's assets folder), or
+  run's scratch folder (`docs/engine/saved-run.md` → „Saving as the run goes"; a `--spec`
+  run's assets folder), or
   the page as built where the reaction is to what is built now (a picked direction, as
   built, where the run built it whole; one a whole-surface run built only as its
   surface-wide tier is filed from its mocks). Otherwise it is named in the report as not filable, with what is missing;
@@ -186,7 +187,7 @@ A lesson of a `--spec` run is written into that run's spec, under „Records the
 writes" (`docs/engine/steps.md` → 5 → „Under `--spec`"), not into the tree, and is not
 committed; a reaction's pictures are named there by their paths relative to the spec,
 copied first into its `-assets` folder where they lie only in the scratchpad, which
-does not outlive the session.
+is not kept once the run is over.
 
 Then, where the skill wrote a file in the tree other than a `--spec` run's spec and its
 `-assets` folder, one commit on the current branch (in a

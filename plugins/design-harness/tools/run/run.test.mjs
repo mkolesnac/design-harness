@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { BIN, addWorktree, cleanup, git, makeRepo, tempDir } from '../../tests/helpers.mjs';
-import { WITHHELD, ago, answersOf, holderOf, mayHoldSecret, movePaths, newId, notesHoldStep, parseArgs, withStep } from './runLib.mjs';
+import { WITHHELD, ago, answersOf, holderOf, isReported, mayHoldSecret, movePaths, newId, notesHoldStep, parseArgs, withStep } from './runLib.mjs';
 import { copyFolder, processStart } from './runStore.mjs';
 
 const children = [];
@@ -115,6 +115,12 @@ describe('the pure rest', () => {
 
   test('a step is recorded once, where it was last finished', () => {
     expect(withStep([{ name: '2' }, { name: '3' }], { name: '2', at: 'x' })).toEqual([{ name: '3' }, { name: '2', at: 'x' }]);
+  });
+
+  test('only the report ends a run, whatever its number', () => {
+    const at = (...names) => isReported({ steps: names.map((name) => ({ name })) });
+    expect([at('7 — Report'), at('7 — web: Check', '8 — Report')]).toEqual([true, true]);
+    expect([at('7 — web: Check'), at('6 — Verify'), at('8 — Record')]).toEqual([false, false, false]);
   });
 
   test("the notes hold a step only under its own heading", () => {
@@ -339,6 +345,7 @@ describe("the run's own worktree", () => {
     expect(one.run(tree, 'save', '--step', '1 — Worktree').code).toBe(0);
     writeFileSync(join(tree, 'mine.txt'), 'mine\n');
     const two = session('two');
+    expect(two.run(repo, 'list').out).toContain("branch: wt-theirs (not the run's own)");
     expect(two.run(repo, 'resume', id, '--scratch', two.scratch).out).toContain("not the run's own");
     expect(existsSync(join(tree, 'mine.txt'))).toBe(true);
     expect(two.run(repo, 'discard', id).code).toBe(0);

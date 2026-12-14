@@ -346,10 +346,6 @@ reported open.
 `design-harness sync-check --record --surface <s> --sha <the commit checked> --branch <the
 worktree's branch>`, without `--branch` where nothing changed.
 
-**Close the saved run**, as `docs/engine/saved-run.md` → „The end of a run" says: at once
-where nothing was changed, or under `auto`; otherwise once the owner says the work is done
-and each design run below has ended, the report saved before the first of them starts.
-
 **Nothing to change.** Where the sync entered the worktree itself and committed nothing
 for any site, it stops its server and removes the worktree (`ExitWorktree`; where the tool refuses
 over commits while `git status --porcelain` prints nothing and `git rev-parse --short HEAD`
@@ -398,6 +394,13 @@ is redesigned has its pictures named in that run's note. `<page>` is the page's 
   `<s>/<page> build on the current look and rework this page so that it carries
   <capability>: <its line in the facts>`; the look settled: `<s>/<page> new composition:
   the page carries <capability>: <its line in the facts>`.
+
+**A sync cut short among them** still has them to start: before the first, the step is saved
+as „8 — Record", its section of `run.md` holding the report's text and the runs to start,
+and each that has ended is saved in turn („8 — Design run: <page>"). Only then, or at once
+where there is none, is it saved as „8 — Report", once for all the sites, and its record
+closed as `docs/engine/saved-run.md` → „The end of a run" says: where nothing was changed,
+once the worktree is removed.
 
 From there the design run follows its own procedure, with its own stops and report. One that
 ends building nothing never offers to remove the worktree: its branch holds the sync's

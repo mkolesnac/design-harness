@@ -9,8 +9,11 @@ export const COMMANDS = ['improve', 'init', 'sync'];
 /** The file of the run's folder that tells a later session what each step found. */
 export const NOTES_FILE = 'run.md';
 
-/** The step whose save marks a run as reported: nothing of it is left to do but the owner's changes. */
-export const REPORT_STEP = /^7\b/;
+/**
+ * The step whose save marks a run as reported, by its name (a design run's „7 — Report", a
+ * sync's „8 — Report"): nothing of it is left to do but the owner's changes.
+ */
+export const REPORT_STEP = /— Report$/;
 
 /** A reported run's record is dropped after this many days, its branch untouched. */
 export const REPORTED_MAX_DAYS = 14;
@@ -170,6 +173,6 @@ export function formatRun(run, { holder, saved, now, answers }) {
     `  finished: ${run.steps.length ? run.steps.map((s) => s.name).join('; ') : 'nothing yet'}`,
     ...(last && isReported(run) ? ['  reported: only the owner\'s changes and the merge are left'] : []),
     ...answers.filter((a) => a.answer !== WITHHELD).map((a) => `  answered: ${a.question.split('\n')[0]} → ${a.answer.split('\n')[0]}`),
-    ...(run.tree ? [`  branch: ${run.tree.branch}`] : []),
+    ...(run.tree ? [`  branch: ${run.tree.branch}${run.tree.own ? '' : ' (not the run\'s own)'}`] : []),
   ].join('\n');
 }

@@ -85,7 +85,7 @@ From the project root:
 2. **The surfaces**, from item 1's `design-harness config show` output, run without
    `--surface` — each surface's `kind` (`surfaces.<s>.kind`: `site`, a marketing site; `ui`, any other web surface; `readme`, the repository's README),
    `root` and `pagesDir`, and, of a `ui` surface, `records.product`, whose second areas
-   item 3 reads. Then, but under `--verify`, **the unfinished runs**: read
+   item 3 reads. Then, but under `--verify` and for a site's record task (item 4), **the unfinished runs**: read
    `docs/engine/saved-run.md`, which every run follows from here to its end, and take its
    „An unfinished run" — where an earlier run this command is about was cut short, the
    owner is asked whether to go on with it, and a run that goes on with one skips items 3

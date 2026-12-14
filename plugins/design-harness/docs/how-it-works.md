@@ -65,23 +65,32 @@ tells Claude who the README is written for, and that a rewrite or a new picture 
 README run while a changed command or a broken link is fixed directly.
 
 **If a run is cut short.** A design run is long, and you don't have to sit through it.
-Claude saves its work as it goes: your request, each finished stage, your answers in your
-own words, and the screenshots and drawings. So you can close Claude Code at any moment, or
-leave a question unanswered for a week. Type the same command again, and Claude says what
+Claude saves its work on your computer as it goes: your request, each finished part, your
+answers in your own words, and its screenshots and mock-ups. So nothing finished is lost
+when you close Claude Code, your laptop shuts down, or you answer a question days later.
+
+To go on, type `/design-harness:improve` alone, or the same request again. Claude says what
 is done, what you picked and what is left, and asks what to do:
 
-- **Continue** goes on from there. Only the part that was interrupted is done again, and
-  you are not asked again what you already answered. If your project changed in the
-  meantime, Claude looks again only at what the change touches.
-- **Start fresh** throws away the run's drawings and its unfinished branch, and begins
-  again. Your product's notes stay.
+- **Continue** goes on from there, on the same branch of your project. Only the part that
+  was interrupted is done again. What you picked stands, and you are not asked about it
+  again. If your project changed in the meantime, Claude takes new screenshots of what the
+  change touches.
+- **Start fresh** begins the same request again. It deletes the unfinished run with its
+  mock-ups and its branch, including anything already built on that branch. Your product's
+  notes stay.
+- **Something else**, offered when you typed no request, keeps the unfinished run for later
+  and asks what to work on instead.
 
-If you ask for something else instead, that starts as usual and the unfinished run stays
-saved. If the run is still open in another window, Claude tells you so instead of working on
-it twice. A password or a key is never saved, so you may have to sign in to your app again.
+A request about another page starts as usual, and the unfinished run stays saved. You can
+have several. If the run is still open in another Claude window, Claude says so, and you
+choose whether to go on there or here. A window that crashed or was closed doesn't count as
+open. Your app's password is never saved, so if your sign-in has expired meanwhile, you
+sign in again.
 
-Setup and `/design-harness:sync` are saved and continued the same way. If you start setup
-fresh, it offers each of your earlier answers first, so you can confirm it with one click.
+`/design-harness:init` and `/design-harness:sync` are saved too, and ask the same question
+when you type them again. **Start fresh** on a setup asks its questions from the beginning,
+with each of your earlier answers offered first, and keeps the files it already wrote.
 
 ## What happens in a design run
 
@@ -645,7 +654,7 @@ answer or ask for something different.
 | Stage | What you are asked | In which runs |
 |---|---|---|
 | 1 · Understand | Settings it can't work out, only if `design-harness.json` is missing or out of date | all |
-| 1 · Understand | Whether to continue an unfinished run or start fresh, only when the request is about one that was cut short | all |
+| 1 · Understand | Whether to continue an unfinished run or start fresh, only when you typed no request or one about the same page, screen or README | all |
 | 1 · Understand | What to improve (the site, the app or the README), only when more than one is set up and you typed no words, or words that could mean more than one of them | all |
 | 1 · Understand | Which part of the app to review, the main app or a second area, only in a whole-app run on an app that has one | app |
 | 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run or a README run that shows screenshots of your app |
@@ -658,14 +667,15 @@ answer or ask for something different.
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
 | Learn | "Write it" or "Leave it", one per lesson | all |
 
-`/design-harness:sync` is not a design run and has one such moment of its own: the
-questions listed under "Keeping the site in step with your app".
+`/design-harness:sync` is not a design run. It has one such moment of its own, the questions
+listed under "Keeping the site in step with your app", and it asks first about a sync that
+was cut short.
 
 ### Other ways to run it
 
 | Command | What it does |
 |---|---|
-| `/design-harness:improve app/invoices auto` | **Unattended.** Asks nothing and takes each recommended option. You get the branch, its commits and a couple of screenshots. Anything only you can decide comes back as a list of decisions. |
+| `/design-harness:improve app/invoices auto` | **Unattended.** Asks nothing and takes each recommended option. You get the branch, its commits and a couple of screenshots. Anything only you can decide comes back as a list of decisions. If it is cut short, the same command continues it, also without asking. |
 | `/design-harness:improve app/invoices --spec plan.md` | **Design only.** Goes up to stage 4, then writes the plan for your own team to build. Builds nothing. Not available while a site's look is still being chosen, nor on the README, which a run always builds itself. |
 | `/design-harness:sync auto` | **Unattended**, for the sync: asks nothing, makes the updates it is sure of, and returns its questions as a list of decisions. |
 | `/design-harness:improve --verify plan.md` | **Check someone's build** of such a plan: stage 6 only, returning a list of fixes with pictures. Makes no changes. |
@@ -719,8 +729,9 @@ reads and may write.
 
 Your code changes only on the run's own branch. Run state lives in a `.design-harness/`
 folder that git ignores: saved sign-ins, unfinished runs, a picture cache and the spending
-log. An unfinished run can take a few hundred megabytes there, until it is finished or you
-start fresh.
+log. The folder is in your project and only on your computer. An unfinished run can take a few
+hundred megabytes there. It goes when you say the work is done or choose Start fresh, and a
+run that gave you its report goes once its branch is merged, or after two weeks.
 
 ### The tools behind it
 
@@ -736,7 +747,7 @@ them yourself.
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy` |
 | Pictures | Generated pictures in saved styles, cropping, web-ready files; a README's diagrams and terminal pictures in a light and a dark version | `image`, `crop`, `prepare-web`, `readme-pictures` |
 | Keeping up | Whether your app changed since the site was last checked against it | `sync-check` |
-| Saving | Keeps a run's work after each stage, so it can be continued later | `run` |
+| Saving | Saves a run's work as it goes, so you can continue it later | `run` |
 | Setup | Saves an app sign-in; checks your computer; writes and shows the settings | `login`, `doctor`, `setup`, `config` |
 | Design judgement | The bundled Impeccable design skill — its critique, playbooks and polish — plus four smaller skills for flows, states and navigation | `impeccable` |
 
