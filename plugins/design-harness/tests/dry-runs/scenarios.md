@@ -433,12 +433,14 @@ that render directions or compositions, or build on the candidate. Each passes w
   copy examples' where the craft bar is empty), each argument's page is read blind among
   two of its groups and its named lines rewritten once, and what the next reading names
   reaches the owner beside the line; each headline, read alone, says which problem the
-  product solves or what the visitor gets; where the facts say what a visitor does today and nothing of what frustrates
-  them, the run drafts it before the hooks, prints the draft before the arguments and
+  product solves or what the visitor gets; where the facts say what a visitor does today and nothing of what is wrong with
+  the result it leaves them with, the run drafts that before the hooks, prints the draft before the arguments and
   writes it into the facts only with its build, and it drafts none where the facts give
   one; before the hooks a fresh agent reads the product's own README and docs (with the `app`
   surface, this repository's; else what „Read from" names, asked for once where the line is
-  missing) and returns selling points with their passages and limits, no section of an argument
+  missing), only what is written for the product's customers, and returns selling points with
+  their passages; no line of an argument carries a condition, an exception or what the product
+  may leave undone; no section of an argument
   but its problem and its close is without one and no two share one, and the points the facts
   lack are printed before the arguments and written into the facts only with the build; each takes its own angle, no two differing
   only in which benefit comes first; three fresh readers compare them side by side, each in

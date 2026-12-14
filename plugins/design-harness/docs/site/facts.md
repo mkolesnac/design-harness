@@ -167,8 +167,11 @@ proposal says so.
 - **A visitor with no frustration.** Where „What the visitor has today, and what they
   believe" says what a visitor does today and nothing of what frustrates them about it,
   an **add** item (step 4) drafts the line, from that visitor's own lines and the file's
-  paragraph, as `/design-harness:init` drafts it for a new site: the cost of today's way
-  in the visitor's own world (the hours, the result they settle for, what goes wrong),
+  paragraph, as `/design-harness:init` drafts it for a new site: **what is wrong with the
+  result today's way leaves them with, as the people it is for see it, and what that costs
+  them** (the client queries the invoice and pays late), before the effort it takes (the
+  hours, the rounds). What the visitor does, however tiresome, is today's way and no
+  frustration: a file that says they go round after round and settle has none yet. It is said
   as they would say it to a colleague, never a judgement of another product's quality
   and no number the file does not hold, ending „(drafted by Claude, <date>)". It goes
   after what the visitor does today, in the form the section's other lines take. It

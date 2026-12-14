@@ -147,8 +147,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
     out of the compositions' cards (3 → „C").
 - **A visitor with no frustration in the facts is given one first.** On every run that
   starts a hooks agent (below, „Hooks"), before that agent starts, the orchestrator reads the product facts' „What the visitor has today, and what
-  they believe". For each visitor it gives a line of today's way and none of what
-  frustrates them about it, the orchestrator drafts that line as `docs/site/facts.md` →
+  they believe". For each visitor it gives a line of today's way and none of what is wrong
+  with the result that way leaves them with (the rounds, the settling and the hours are
+  today's way), the orchestrator drafts that line as `docs/site/facts.md` →
   „Step 3 — Re-check what the file already says" → „A visitor with no frustration" drafts
   it; where the facts give no line of today's way either, from `PRODUCT.md` → Users and that
   visitor's persona card; and where these say nothing of it, none. The drafts go into
@@ -160,10 +161,14 @@ stylesheet as built are what its first screens are drawn in and checked against 
   argument written from a few bare capabilities retells them, whatever its angle. So on every
   run that starts a hooks agent, once the site inventory is back and before that agent and
   the argument agent start, a fresh **material agent** reads the product's own words in full:
-  - **Where they are:** with a `ui` surface, the repository's README, its docs, and the app's
-    README and screens (its routes and their strings); with none, what the product facts'
+  - **Where they are:** the words written for whoever uses the product: its README, its guide
+    and its help pages, never what is written for those who build it (specifications, internal
+    procedures, changelogs, comments in the code), whose exceptions and steps end up on the
+    page. With a `ui` surface they are this repository's, with the app's screens beside them
+    (its routes and their strings); with none, what the product facts'
     „Read from" line names — a folder, a file or a link, read as
-    `skills/init/SKILL.md` → S1 → topic 1 reads one, never its code. Where the facts hold no
+    `skills/init/SKILL.md` → S1 → topic 1 reads one, never its code, and of it only those
+    words. Where the facts hold no
     such line and there is no `ui` surface, the run asks once, before the agent starts, in one
     question: „Where can I read about <product>? Paste its repository (a folder on this
     computer or a link) or any file about it under Other, so the page can say more than your
@@ -176,10 +181,13 @@ stylesheet as built are what its first screens are drawn in and checked against 
     sentence about the result, in the present tense: what the customer has, sees or chooses,
     with the one concrete detail that makes it believable (how many, compared with what, what
     is on the screen), not how the product gets there; *the passage* it rests on, by file and
-    line; *its limits*, kept apart from the sentence — where a limit would make the sentence
-    untrue, the sentence is made smaller, never hedged —; and *the frustration, belief or
-    objection it answers*. Every objection of the facts is searched for in the source before
+    line; and *the frustration, belief or objection it answers*. A point is true by the one
+    test of „True, and not hedged" (below), and carries no list of its exceptions. Every objection of the facts is searched for in the source before
     it is called unanswered. What the source says is planned or gone is no point.
+  - **What it looks for first**, since a guide often says it in passing: what the result is
+    held to or measured against; what it looks or reads like beside what today's way leaves;
+    what the customer chooses between; how they can tell it is better; what it keeps out of
+    the result. Each that the source holds, however briefly, is a point.
   - **Their order** is how much the visitor wants the result, not how clever the mechanism
     is: would they want it if nobody told them how it is done? First what makes the outcome
     itself better than today's way gives; then what they get to decide; then what saves
@@ -187,8 +195,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     an undo). A mechanism whose result is already a point is no second point.
 
   The list goes into `<scratchpad>/material.md`; the hooks agent, the argument agent, the
-  writer and the facts checks are given it beside the facts and read its points, with their
-  limits, as lines of the facts. Step 4 prints the points the facts lack, and the build
+  writer and the facts checks are given it beside the facts and read its points as lines of
+  the facts. Step 4 prints the points the facts lack, and the build
   writes them there (5, below).
 - **Hooks — what moves this audience, before any argument.** On every run that writes
   several arguments (below, „Several arguments on a rework"), a hooks agent starts with
@@ -234,7 +242,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   Its headline names that pain or the result of its end, and its page goes from the pain to
   what the product does about it to the proof. Each leaves a different belief and takes a
   different angle — another pain, another visitor's pain, or another result set against the
-  same one —, and chooses and orders its own proofs and their carriers.
+  same one —, and chooses and orders its own proofs and their carriers. The first argument
+  for the first visitor starts from the frustration about the result: a visitor wants a
+  better result before a better way to it, and a page that improves their process makes them
+  understand the product and not want it.
   Two arguments may lead with the same benefit where their angles
   differ; two whose only difference is which benefit comes first, or which part of the
   product they show, are one argument, and
@@ -302,10 +313,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
     - **Every section after it carries one selling point of the material** (above, „The
       material"), and no other section carries it, in the material's order as far as the
       argument allows. Its heading is the result in two to eight words, never the mechanism;
-      its lead is one to three short sentences of what the visitor picks, sees and gets,
-      with no step-by-step and no word about how the product is organised inside. A point
-      whose limits cannot be kept in a plain sentence is left out, never hedged („when there
-      is a real choice to make"). What the material marks „expected" shares one section near
+      its lead is one or two short sentences, thirty words at most, of what the visitor
+      picks, sees and gets,
+      with no step-by-step and no word about how the product is organised inside. What the
+      material marks „expected" shares one section near
       the end.
     - **The close** says where to start, in one line, and holds the button.
     - **Direct, and professional.** The page speaks to the visitor („you", „stop", „get"),
@@ -319,9 +330,17 @@ stylesheet as built are what its first screens are drawn in and checked against 
       the product (it reviews, it checks) is read for its result. A result is never left
       out because nothing proves it yet: the missing proof (a real before and after, a
       customer's words) is an item of the content to make (step 4).
+    - **True, and not hedged.** A line is true where an ordinary customer who reads it and
+      then uses the product for what it is for gets what it says. A case it does not cover, a
+      setting it needs, a step that can fail or be repeated is no part of the page, as it is
+      none of the pages on the register sheet: the docs say it. So no line carries a
+      qualifier („when there is a real choice to make"), reports what the product may leave
+      undone („any that still fail are listed"), or explains who does the checking. Where
+      an ordinary customer would feel misled, the line makes another claim that is true and as
+      strong, or goes; it is never mended with a condition.
     - **What a visitor could check** — a capability, a number, a price, a customer, a
-      testimonial, a guarantee, a date, when they can start — is stated only as the product
-      facts, the material and „Trust is content" hold it; a number the product's own docs
+      testimonial, a guarantee, a date, when they can start — rests on the product
+      facts, the material or „Trust is content"; a number the product's own docs
       state is one a visitor could check.
 
     None of it holds any other number, a result promised as measured or certain

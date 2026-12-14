@@ -448,9 +448,10 @@ audience, is open.
    draft's audience was inferred (topic 1); else, where the description names no one,
    the visitor it points to first, „(proposed)". For each visitor
    ticked or typed, four drafts (above), not asked: what they do today instead of the
-   product; what frustrates them about it, as they would say it to a colleague — the
-   cost of today's way in their own world (the hours, the result they settle for, what
-   goes wrong), never a judgement of another product's quality; why they say no (their
+   product; what frustrates them about it, as they would say it to a colleague — what is
+   wrong with the result today's way leaves them with, as the people it is for see it, and
+   what that costs them, before the effort it takes (the hours, the rounds) —, never a
+   judgement of another product's quality; why they say no (their
    objection, as they would say it); and how they arrive (search, a sales call, a
    colleague's link, an ad) with what each arrival already knows. A visitor the brief describes takes the brief's words for each, unmarked.
    What moves them, how they read and what they must come to believe are written where

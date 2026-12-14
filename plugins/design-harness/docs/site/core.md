@@ -248,7 +248,7 @@ The site's own agents:
 | Agent | Step | Starts when | Returns |
 |---|---|---|---|
 | Structure (whole-site run only) | 3 | the site map is back (`docs/site/whole-site.md` → „The structure pass"), beside Assessment A; resumed with a change the owner names at the structure stop | today's structure as a site map, its findings, and two or three structures ranked, each with its URLs that go, their 301s, the code tied to them, its gain and its cost |
-| Material | 3 | on a run that starts a hooks agent, once the site inventory is back | eight to twelve selling points, each with the passage it rests on, its limits and the objection it answers, in the order of how much a visitor wants the result (`docs/site/page.md` → 3 → „The material") |
+| Material | 3 | on a run that starts a hooks agent, once the site inventory is back | eight to twelve selling points, each with the passage it rests on and the objection it answers, in the order of how much a visitor wants the result (`docs/site/page.md` → 3 → „The material") |
 | Hooks | 3 | on a run that writes several arguments, beside Assessment A | ten to fifteen hooks, each with the pain it opens on, its promise, its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
 | Argument and copy | 3 | captures and inventories are back; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines the fix round changed |
 | Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes, the product facts and the trust slots the notes name, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator") |
@@ -974,7 +974,9 @@ from the layout component the page imports). A whole-site run's inventory:
     plain English sentences naming the claim and the fact behind it in the product
     facts — or, for a proof the company holds, its slot of `PRODUCT.md` → „Trust is
     content", by its number; for a section that opens on the visitor's pain, the pain and
-    the line of the facts it rests on, too — and no wording — no phrase in the page's language and no candidate line.
+    the line of the facts it rests on, too; of several arguments, the claim and its source
+    alone, with no list of what the line must not say (`docs/site/page.md` → 3 → „True, and
+    not hedged" is the one test) — and no wording — no phrase in the page's language and no candidate line.
     Every later step checks a line against its note.
   - **Which lines change.** The headline, the hero's lead and each section's heading
     and lead are kept by default. A line changes only when it fails a named test — the
@@ -1082,10 +1084,10 @@ from the layout component the page imports). A whole-site run's inventory:
     not, or leaves the note's claim out), the substance test (`PRODUCT.md` → Voice), and
     the product facts — with, for a line stating proof the company holds, its slot of
     `PRODUCT.md` → „Trust is content" — (a line not quite true gets a smaller claim named, and the sentence
-    is not bent to fit the fact; of an argument's lines that holds for what a visitor could
-    check, and a pain or a result said more confidently than the facts is marked only where it
-    rests on none of their lines, `docs/site/page.md` → 3 → „A pain picks the promise, and
-    the page says it plainly"; a precise but awkward line is what the evaluator is
+    is not bent to fit the fact; of several arguments a line is marked only where an
+    ordinary customer would feel misled by it, or where it rests on no line of the facts or
+    the material, and the mark names another true claim as strong, never a condition to add:
+    `docs/site/page.md` → 3 → „True, and not hedged"; a precise but awkward line is what the evaluator is
     there to catch). Its marks go to the fix round with the others; after it, it checks
     only the lines that round changed, against the product facts alone — with, for a
     line stating proof the company holds, its slot of `PRODUCT.md` → „Trust is content",

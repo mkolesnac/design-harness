@@ -150,7 +150,8 @@ of two to eight words: a thing the visitor gets or, where the section is about t
 the problem; a lead says what the visitor gets in one or two short sentences, the how only
 where it is the proof; the page speaks to the visitor directly and may name the problem
 bluntly, and leaves out their evenings, moods and embarrassment, pleading, jokes and chat;
-whatever a visitor could check is said exactly as the product facts have it; a claim stands
+a line is true where an ordinary customer gets what it says, and carries no condition, no
+exception and no word on what the product may leave undone; a claim stands
 without a footnote; no sentence threatens (a problem the visitor has today is no threat, a harm that
 awaits them without the product is one); no number but the price, a date or one a visitor could
 check. {{voice.owner}}
