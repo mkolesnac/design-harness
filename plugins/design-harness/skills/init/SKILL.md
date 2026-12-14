@@ -219,7 +219,7 @@ not one of the four. The options:
   that answer is its first option, marked with where it was found, so the owner
   confirms it with one click (where the answer is one of the question's set options,
   that option is the one marked, first; in a multi-select, every option it names). Where
-  a brief or the repository says what the product is, topic 1's stage and description
+  a brief or the repository says what the product is, topic 1's two answers
   are drafted instead, marked „(written from <where>)" (topic 1). **The marks name
   where in words the owner knows**, the file the answer was read in:
   - a brief file by its name: „(from brief.md)";
@@ -280,7 +280,7 @@ not one of the four. The options:
   that answer, its options are its answer for none, where the fact has one, then „Leave
   it open". An answer for none is the owner's own, and writes the fact absent, not open:
   - the plans and price: „No price yet" (its description: „Written down as no price
-    yet: no page shows one"), written „None yet.", as for an idea;
+    yet: no page shows one"), written „None yet.";
   - what it never does: „Nothing yet" (its description: „Written down as nothing named
     yet: no page promises a limit"), written „None named by the owner yet.";
   - a trust slot's content or who runs the site (topic 7): „Not ready yet" (its
@@ -305,7 +305,10 @@ not one of the four. The options:
 - **Every question offers „Leave it open" as its last option**, which writes the
   `Open — needs the owner` line — save a bet, whose last option is „I don't know"
   (above), the craft bar's sheet questions (topic 6), whose last option is „None of
-  these", and topic 1's source question, whose last is „Nowhere yet".
+  these", topic 1's source question, whose last is „Nowhere yet", and topic 1's question
+  of what a visitor can do today, whose four set answers are all the tool holds: there,
+  text typed under „Other" that only declines („I don't know", „not decided") leaves it
+  open.
 - **Plain words.** Every question and option is in words a person who has never
   designed or marketed a site understands: no design or marketing term (palette,
   typography, hierarchy, layout, persona, positioning, value proposition, conversion,
@@ -321,8 +324,9 @@ save a draft (above), which carries its mark from the start: a proposal is a gue
 once the owner picks it, and then it carries its mark. The one other exception is
 topic 1's drafted description: where the source does not say who the
 product is for, it infers that from whom the source addresses, and its option says so.
-With `auto`, topic 1 takes the stage and the description only where the brief says them;
-nothing is drafted or inferred, and an unstated stage or audience is open.
+With `auto`, topic 1 takes what a visitor can do today and the description only where
+the brief says them; nothing is drafted or inferred, and an unstated one, or an unstated
+audience, is open.
 
 1. **Where the product is.** First, where neither a brief nor the repository describes
    the product (what it is and who it is for), one call, one question, the interview's
@@ -363,10 +367,15 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    What names nothing readable (a path that is not there, a link neither command
    clones) is said once, in one line naming why (a private repository needs the GitHub
    command-line tool signed in), and the question asked once more; a second such answer
-   goes on with no brief. Then one call, two questions. Its stage, set answers: „An
-   idea: nothing is built yet", „Being built: not available to customers yet",
-   „Launched: customers use it", then „Leave it open" (asked then as for a launched
-   product, the stage open). Then the description, the owner's own words: „Describe the
+   goes on with no brief. Then one call, two questions. First, what the site's button
+   asks for: „What can a convinced visitor do today? Type anything else under Other.",
+   set answers: „Start using it" (its description: „Install it, sign up or buy it: the
+   button says which. To name it, type it under Other, for example „Start a free
+   trial"."), „Ask for early access", „Join a waitlist", „Book a demo". The answer is the
+   outcome a design is ranked by, so no later question asks what a visitor does next, and
+   it gives the product facts their „Stage" line (S2). It never decides how a page speaks
+   of the product (`docs/site/records.md` → „`PRODUCT.md`" → „Capabilities and
+   Constraints"), and no question asks how far along the product is. Then the description, the owner's own words: „Describe the
    product as you would to a friend: what it is, what it does and who it is for. A
    sentence or two is enough. Type it under Other." — the draft first where there is
    one (below), then „Leave it open" (with no answer found, neither a draft nor a
@@ -382,14 +391,13 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    as the marks above name it („(written from wordbill's README.md and
    docs/how-it-works.md)"), each option's description naming in a few words what the
    draft rests on:
-   - **the stage**: the set answer the source shows, as its README and docs say it
-     (a clone holds no tags). Its own words decide where it says so; else
-     „Launched" where it shows people using or buying the product today (customers
-     counted or quoted, a sign-up or a trial a stranger can start, a price they pay) or
-     released versions (version tags, a releases page, a package published) with
-     install instructions a stranger can follow; „Being built" where it shows a working
-     build and neither; „An idea" where it shows a plan or a pitch with nothing built.
-     Where the source shows none of these, the stage is not drafted.
+   - **what a visitor can do today**: what the source's README and docs say a stranger
+     can do now. Where they give a way to start — install instructions a stranger can
+     follow, a sign-up, a trial, a price to pay —, it is „Start using it" under the
+     source's own name for it („Install it", „Start a trial", „Buy it"); where they name
+     early access, a waitlist or a demo instead, that answer. The drafted answer comes
+     first and the other set answers follow. Where the source shows none of these,
+     nothing is drafted and the set answers stand in their order.
    - **the description**: a short paragraph the run writes, at most four plain
      sentences: what the product is, what it does, and who it is for, every part
      resting on the source, and no more sentences than the source supports (a source of
@@ -408,19 +416,20 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
      states no number, price, customer or proof, and no capability the source does not
      name.
 
-   A drafted stage picked is written unmarked, and so is a drafted description, the
+   A drafted answer picked is written unmarked, a drafted description too: the
    owner's word once picked; but where its audience was inferred, topic 3's who-arrives
    option drawn from it is a proposal, marked „(proposed)", not „(from your answer)". A
-   description typed at the source question (above) is offered as typed, not drafted. The stage changes the
-   rest of the interview:
-   - **An idea:** the plans and price are not asked, and written absent („None yet.");
-     trust asks only who runs the site and a human path, or, where its existing site
-     shows proof from peers, a public record or accountability in writing, as for a
-     launched product (topic 7); the next step's answers are a waitlist's.
-   - **Being built:** the price is asked as the plan the owner has („No price yet" where
-     there is none yet); trust asks as for an idea (topic 7); the next step's answers are
-     early access's.
-   - **Launched**, or open: every topic as written.
+   description typed at the source question (above) is offered as typed, not drafted. What a visitor can do today changes two
+   topics of the interview:
+   - **Join a waitlist:** the plans and price are asked only where the brief or the
+     repository gives them, and otherwise written absent („None yet."); trust as for early
+     access.
+   - **Ask for early access:** trust asks only who runs the site and a human path, or,
+     where its existing site shows proof from peers, a public record or accountability in
+     writing, every slot (topic 7).
+   - **Any other answer**, or none: every topic as written. Something typed that is
+     neither of those two but says nobody can use the product yet („Follow the launch",
+     „Book a call with the founder before we build it") counts as a waitlist.
 2. **Language and market.** One call, two questions, and topic 3's question with them.
    The site's language: one option
    per language preset (the files of `lib/languages/`, without `.test`), at most three,
@@ -446,19 +455,17 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    colleague's link, an ad) with what each arrival already knows. A visitor the brief describes takes the brief's words for each, unmarked.
    What moves them, how they read and what they must come to believe are written where
    the owner or the brief volunteers them, else open.
-4. **The offer.** Two calls. The first, facts only: the product's name; its plans and
-   price (not asked for an idea); what it never does. What the product does is not
-   asked again: topic 1's description says it, and is the product's paragraph (S2). The second, straight after: what a
-   convinced visitor does next — the outcome a design is ranked by — with set answers by
-   stage (an idea: „Join a waitlist", „Book a call with the founder"; being built: „Ask
-   for early access", „Join a waitlist", „Book a demo"; launched: „Start a trial", „Book
-   a demo", „Buy"), then „Leave it open"; and topic 6's first question. What the
+4. **The offer.** One call, facts only: the product's name; its plans and
+   price (for a waitlist, as topic 1 says); what it never does; and topic 6's first
+   question with them. What the product does and what a convinced visitor does next are not
+   asked again: topic 1's answers say both, and its description is the product's
+   paragraph (S2). What the
    product is sold as, what a visitor should take it for in a few words, is a draft
    (above), not asked: one name.
 5. **The benefits.** Not asked: a draft (above), written once the interview's answers
    are in. Three, each what the customer gets, in a sentence, most important first,
    each resting on a capability the description (topic 1) names, and
-   said as planned while the stage is an idea or being built. A benefit names what the
+   said in the present tense, whatever a visitor can do today. A benefit names what the
    customer ends up with, or no longer has to do, in their own world — the finished
    thing, the hours back, the worry gone —, never a step the product takes (it reviews,
    it captures, it checks): the capability is how the benefit comes about, and its
@@ -473,7 +480,7 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
 6. **The craft bar.** Sites whose finish the owner wants theirs to match. No reason is
    asked: most owners cannot put why a site looks well made into words, and a run reads
    each site's captures for that itself. Two parts:
-   - **Its first question**, asked in topic 4's second call: „Do you know sites you'd like yours
+   - **Its first question**, asked in topic 4's call: „Do you know sites you'd like yours
      to be as well made as? Type their addresses under Other." — „Find some for me
      (Recommended)", then „Leave it open". Addresses typed are taken as given
      (`https://example.com/`, with a page's own path where the owner names one page). On
@@ -503,10 +510,11 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    „Capabilities and Constraints": a fact, not proof) and which of the four trust slots
    („Trust is content": proof from peers, a public record of expertise, accountability
    in writing, a human path) are real today, and, for each real one, what it is. A
-   product that is an idea or being built has no proof yet: proof from peers, a public
+   product a visitor can only ask early access to, or join a waitlist for (topic 1), has
+   no proof yet: proof from peers, a public
    record and accountability in writing are written absent without a question, unless
    its existing site shows one of those three (below; a human path alone is not one),
-   when the topic is asked as for a launched product. An absent slot is written absent,
+   when every slot is asked. An absent slot is written absent,
    not open: a run names it as an item to collect, and designs no place for it.
    - **The existing site is read first**, without `auto`, where step 3 found one (its
      settings name it; not a new site). Its settings are resolved with `design-harness
@@ -533,7 +541,7 @@ nothing is drafted or inferred, and an unstated stage or audience is open.
    - **The first call:** three multi-select questions — who runs the
      site, named on it, and proof from peers; a public record of expertise and
      accountability in writing; a human path — each offering its options, then „Not real
-     today", then „Leave it open". For an idea or a product being built whose site
+     today", then „Leave it open". For early access or a waitlist where the site
      shows no proof from peers, public record or accountability in writing, or that has
      no site, one question, who runs the site and a human path. An option the
      site check found is first in its question and carries its mark („(from your site's /about/)"), its description saying what was
@@ -634,9 +642,9 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
 `worldwide`, „English (`en`), sold worldwide.", which names no market); `{{date}}` today.
 
 - **`<folder>/PRODUCT.md`** from `PRODUCT.template.md`: Impeccable's product schema with
-  the sections `docs/site/records.md` → „`PRODUCT.md`" lists. Users from topic 3 and 4's
-  next step; Product Purpose's site's job from topic 4 (the next step a convinced
-  visitor takes, then anything else the owner ranks); Positioning from the brief's own
+  the sections `docs/site/records.md` → „`PRODUCT.md`" lists. Users from topic 3, and its
+  outcome from topic 1's first answer („a convinced visitor asks for early access");
+  Product Purpose's site's job from that answer too (then anything else the owner ranks); Positioning from the brief's own
   statement of what the product is sold as, else topic 4's draft, open where neither
   is; who runs the site (`{{operator}}`) and the trust slots from topic 7; Evidence on
   Hand lists what proof exists and names every absent kind (testimonials, counts, logos,
@@ -647,9 +655,11 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   under its slot, here, in the product facts and on the persona cards alike, a picked
   proposal and a draft each with its mark and the owner's own words without one. `{{stage}}` points
   to the product facts and restates no stage, so it stays true when the stage moves:
-  „the product facts' „Stage" line, the one place it is kept. While that line says the
-  product is an idea or being built, every capability is planned: a page says what the
-  product will do, never that it does." `{{stack}}`
+  „the product facts' „Stage" line, the one place it is kept. It says what a visitor can do
+  today, and so what the page's button asks for. A page speaks of the product in the
+  present tense whatever that line says, never mentions that the product is still being
+  built, and never says a visitor can start today where they can only ask for access or
+  join a waitlist." `{{stack}}`
   is „Astro with Tailwind CSS v4, scaffolded by `/design-harness:init` on
   <today>." for the scaffold, else the site's own. `{{standingRules}}` and
   `{{refuseItem}}` are the owner's own standing rules, dated and in the owner's words, or
@@ -679,13 +689,14 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   is the owner's dated word, `Verified by the owner: <today>.` (where the repository
   holds the product's own app, `Verified against the code: <today>, at commit <git
   rev-parse --short HEAD>.`) — it must match `defaults.facts.stampPattern`
-  (`docs/settings.md` → „The plugin's defaults"). Under it, `{{stageLine}}`: for an idea,
-  „Stage: an idea, <today>. Nothing is built yet: every capability below is planned."; for
-  a product being built, „Stage: being built, <today>. Not available to customers yet:
-  every capability below is planned."; for a launched one, „Stage: launched, <today>.";
+  (`docs/settings.md` → „The plugin's defaults"). Under it, `{{stageLine}}`, from topic 1's
+  first answer: for „Ask for early access", „Stage: early access, <today>. A visitor asks
+  for access and cannot start alone yet."; for „Join a waitlist", and what topic 1 counts
+  as one, „Stage: waitlist, <today>. A visitor leaves their address and cannot start alone
+  yet."; for any other answer, „Stage: launched, <today>.";
   open, „Stage: Open — needs the owner." The title names the product
   (`# What <name> does — …`: the product's name is read from it). One paragraph, plans
-  and price („None yet." for an idea or on „No price yet"), „What it does" (one bullet
+  and price („None yet." on „No price yet", or for a waitlist with no price), „What it does" (one bullet
   per capability topic 1's description names, open where it
   names none), „never does" (one bullet each; „None named by the owner yet." on „Nothing
   yet"), „What the visitor has today, and what

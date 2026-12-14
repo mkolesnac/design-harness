@@ -52,10 +52,12 @@ that branch were last checked against, and where Step 1 starts reading. By its `
 Where the owner typed something after the command, `in-step` and `waiting` go on too: what
 they noticed is looked for, whether git shows a change or not.
 
-With `planned` true (the facts' „Stage" line says an idea or being built) every
-capability is a plan: one the code lacks is planned, never removed, and one found in the
-code is written as the file writes the others. The report then says that once the
-product is available, `/design-harness:improve <s> refresh the facts` brings the „Stage"
+With `planned` true (the product is not open yet, `docs/site/records.md` → „`PRODUCT.md`"
+→ „A product not open yet") the facts may name a capability before its code is written:
+one the code lacks stays in the facts and on the pages, and the report lists it for the
+owner to say whether it is still coming; one found in the
+code is written as the file writes the others. The report then says that once a visitor
+can start using the product, `/design-harness:improve <s> refresh the facts` brings the „Stage"
 line up to date.
 
 **Enter a worktree** as `docs/engine/steps.md` → 1 → „Isolation" says, named

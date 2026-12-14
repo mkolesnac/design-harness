@@ -52,6 +52,8 @@ describe('what the product facts say', () => {
     expect(readFacts(text, 'web')).toEqual({ stamp: { date: '2026-12-01', sha: '0a1b2c3d4' }, checked: { date: '2026-11-20', sha: '1111111' }, planned: false });
     expect(readFacts(text, 'docs').checked).toEqual({ date: '2026-11-25', sha: null });
     expect(readFacts(text, 'shop').checked).toBeNull();
+    expect(readFacts('Stage: early access, 2026-12-14. A visitor asks for access and cannot start alone yet.', 'web').planned).toBe(true);
+    expect(readFacts('Stage: waitlist, 2026-12-14. A visitor leaves their address and cannot start alone yet.', 'web').planned).toBe(true);
     expect(readFacts('Stage: being built, 2026-10-01. Not available to customers yet.', 'web').planned).toBe(true);
     expect(readFacts('**Stage: an idea, 2026-10-01.**', 'web').planned).toBe(true);
   });

@@ -31,13 +31,14 @@ export function daysBetween(from, to) {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY);
 }
 
-/** The facts' stamp, the line of one site, and whether the product is not yet available. */
+/** The facts' stamp, the line of one site, and whether the product is not open to visitors yet. */
 export function readFacts(text, site) {
   const stamp = new RegExp(DEFAULTS.facts.stampPattern).exec(text)?.groups;
   let line = null;
   for (const m of text.matchAll(new RegExp(DEFAULTS.facts.sitePattern, 'g'))) if (m.groups.site === site) line = m.groups;
   const pick = (g) => (g ? { date: g.date, sha: g.sha ?? null } : null);
-  return { stamp: pick(stamp), checked: pick(line), planned: /^\W*Stage:\s*(being built|an idea)\b/m.test(text) };
+  // „being built" and „an idea" are the lines `init` wrote before it asked what a visitor can do today.
+  return { stamp: pick(stamp), checked: pick(line), planned: /^\W*Stage:\s*(early access|waitlist|being built|an idea)\b/m.test(text) };
 }
 
 /** The branch the released product is on: the remote's default by its local name, else main, else master, else HEAD. */

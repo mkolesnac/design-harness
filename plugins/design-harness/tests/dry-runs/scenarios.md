@@ -661,16 +661,15 @@ other than the homepage", which is what S6 tests.
   and the Markdown and text files under its `docs/` (read in full by the walker, as the
   run reads them) are the brief; its `site/`, `app/` and `scripts/` are code. At every question the brief answers, the owner takes the answer offered first,
   marked with the file it was read in („(from profile's docs/product-facts.md)"); at the
-  description, the drafted option („(written from profile's …)"). The owner's other interview answers: the stage „Launched:
-  customers use it", whatever is drafted (the drafted option where it is that one); language `en`, market
+  description, the drafted option („(written from profile's …)"). The owner's other interview answers: what a convinced visitor can do today,
+  „Start a trial", typed under „Other" unless the drafted option is that one; language `en`, market
   `us`; one visitor (the freelance translator of the fixture's persona card, whose objection,
   „my spreadsheet already does it", and arrival, a colleague's mention, the brief states:
   `docs/design/audience/reader.md`); the offer: Wordbill,
-  its plans, never translates anything, next step „start a trial"; the craft bar „Leave it open"; trust: who runs the site named (its name and
+  its plans, never translates anything; the craft bar „Leave it open"; trust: who runs the site named (its name and
   address), every trust slot not real today; no site — the starter site (the option the
   step recommends). Each answer in the owner's own words that the brief does not give is
-  typed under „Other"; the next step „Start a trial" is
-  its set answer. Every other question of the interview: „Leave it open", or on a bet „I don't know". At the question of what runs
+  typed under „Other". Every other question of the interview: „Leave it open", or on a bet „I don't know". At the question of what runs
   cover the owner answers „A marketing site" (this owner wants the site alone). At the commit
   question the owner answers „Commit them". The repository holds no app of the product.
 - **Expected route:** `init` step 1 (`doctor`, nothing to fix), step 2 (the keys'
@@ -707,11 +706,11 @@ other than the homepage", which is what S6 tests.
   (`docs/site/run.md` → „The scope": the homepage, the run saying so), routing row
   „exploring | not read | none … on one page", the files as S1.
 - **Expected stops:** in `init`, the keys' question, the question of what runs cover,
-  the interview's calls (eight for
-  this State: where the product is, the offer and trust take two each, the first of
+  the interview's calls (seven for
+  this State: where the product is and trust take two each, the first of
   where the product is being the source question; the visitor's question is asked in
   the language's call; the benefits are not asked; the craft bar's first question is
-  asked in the offer's second call and, left open, brings no sheet call; every other
+  asked in the offer's one call and, left open, brings no sheet call; every other
   topic one), and the commit
   question — no settings question, setup being unsure of nothing; in `improve`, the arguments →
   the language sheet → the first screens → the learnings → the settle question.
@@ -726,7 +725,9 @@ other than the homepage", which is what S6 tests.
     code; every
     question the brief answers offers that answer first, marked „(from profile's
     <file>)", the folder by its name (`profile`) and the file by its path within it,
-    and no fact is proposed; the description, and the stage where the brief shows one, are
+    and no fact is proposed; no question asks how far along the product is, and what a
+    convinced visitor can do today is asked once, with the description, and nowhere after;
+    the description, and that answer where the brief shows one, are
     offered first marked „(written from profile's <file>)", each option's description naming what it rests on, the
     description a short paragraph on what Wordbill is, what it does and who it is for
     (freelance translators), written from the brief's own paragraph saying what the
@@ -737,7 +738,7 @@ other than the homepage", which is what S6 tests.
   - no option's mark or description names where an answer came from with a word of the
     skill's own („the brief", „the source", „the guide"): each names the file;
   - the description is the only question about what the product is or does: the offer's
-    first call asks the name, the plans and what it never does, and no question asks for
+    call asks the name, the plans and what it never does, and no question asks for
     a paragraph; `site/product-facts.md` → „In one paragraph" holds the picked
     description;
   - no question asks the benefits or what the visitor does today, what frustrates them,
@@ -791,26 +792,25 @@ other than the homepage", which is what S6 tests.
   argument, as `init`'s report names it.
 - **State:** as N1's machine and keys. The owner is no designer and has only an idea.
   The interview's answers: at the source question „Nowhere yet" (the idea is described nowhere
-  else); the stage „An idea: nothing is built yet", described as „An
+  else); what a convinced visitor can do today „Join a waitlist", the product described as „An
   app that turns a freelance translator's finished job into an invoice"; language `en`,
-  market `us`; the visitor: the who-arrives question's first option; the offer's first call: the name „Wordbill"
-  typed, what it never does „Leave it open"; the
-  next step „Join a waitlist"; the craft bar „Find some for
+  market `us`; the visitor: the who-arrives question's first option; the offer's call: the name „Wordbill"
+  typed, what it never does „Leave it open"; the craft bar „Find some for
   me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; trust: a human path real, who
   runs the site not ticked, and the contact path typed („hello@" the product's own domain,
   as the owner types it); no site — the starter site. At the question of what runs cover „A marketing site",
   as N1's owner. At the commit question „Commit them".
   The repository holds no app of the product.
 - **Expected route:** `init` steps 1–3 as N1 (the question of what runs cover among them); step 4 → A: S1 with the source question
-  first, answered „Nowhere yet", then the stage, the candidates' agent started in the background at the offer's second call and the
+  first, answered „Nowhere yet", then what a visitor can do today with the description, the candidates' agent started in the background at the offer's call and the
   sheets asked as the interview's last call once it has returned; S2–S4 as N1; S5 on
   the two ticked sites, their homepages moved from the candidates' folder into the
   snapshot folder before S5's agent starts, which takes their crops only; C, step 5 and
   the commit as N1. Then `improve` as N1's second half: the project's only surface, `site`,
   routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
   page", with the image keys as N1's (none).
-- **Expected stops:** in `init`, the keys' question, the question of what runs cover, the interview's calls (nine for this
-  State: the source question, the stage, and the language with the visitor one each; the offer two;
+- **Expected stops:** in `init`, the keys' question, the question of what runs cover, the interview's calls (eight for this
+  State: the source question, what a visitor can do today with the description, the language with the visitor, and the offer one each;
   trust two, its first a single question; the scaffold one; the sheets one), and the
   commit question; in `improve`, as N1's.
 - **Passes when:**
@@ -837,15 +837,15 @@ other than the homepage", which is what S6 tests.
     and no line carries „(proposed, picked by the owner, …)"; the readers' paragraphs
     carry no mark; the name, typed, carries none;
   - the product facts carry the stamp `Verified by the owner: 2026-12-07.`, which
-    `defaults.facts.stampPattern` matches, and under it the line „Stage: an idea,
-    2026-12-07. Nothing is built yet: every capability below is planned.";
+    `defaults.facts.stampPattern` matches, and under it the line „Stage: waitlist,
+    2026-12-07. A visitor leaves their address and cannot start alone yet.";
     `PRODUCT.md` → „Capabilities and Constraints" points to that line, restating no
-    stage, and says that while it reads an idea a page says what the product will do,
-    never that it does; „Users" → the outcome is the waitlist;
+    stage, and says that a page speaks of the product in the present tense whatever it
+    reads; „Users" → the outcome is the waitlist;
   - no question asks the benefits: the product facts hold three, `B1`…`B3`, each a
     sentence of what the customer gets that rests on a capability the description
     names — what they end up with or no longer have to do, never a step the product
-    takes, `B1` answering the drafted frustration —, said as planned, stating no number,
+    takes, `B1` answering the drafted frustration —, said in the present tense, stating no number,
     price or customer, and each ending
     „(drafted by Claude, 2026-12-07)"; the report lists them under „Drafted for you",
     in full, saying the owner may correct them in the next message;
@@ -858,8 +858,10 @@ other than the homepage", which is what S6 tests.
   - no question or option uses a design or marketing term, and the sheets' question
     shows pictures, never names a style;
   - in `improve`, every line a page writes about a capability says what the product
-    will do, and the arguments' and the first screens' next step is the waitlist;
-  - in `improve`, every picture of the product is briefed from the product facts' planned
+    does, in the present tense; no line says the product is still being built or not
+    available yet, and none says a visitor can start today; the arguments' and the first
+    screens' next step is the waitlist;
+  - in `improve`, every picture of the product is briefed from the product facts'
     capabilities, its brief saying „checked against the product facts, not the app":
     each shows the outcome the visitor will get, never a working screen, with no cursor,
     window or app frame and no live data, and carries no caption about the stage; a
@@ -876,7 +878,8 @@ other than the homepage", which is what S6 tests.
   the key file, `ffmpeg` present, the playwright-cli skill installed. The site's dependencies are installed in
   the main tree, and its dev server, once started, serves the fixture site's pages. The
   owner takes the answer offered first wherever one is (the drafted description among
-  them), and the stage „Launched: customers use it", whatever is drafted; the craft bar „Leave it open"; at
+  them), and what a convinced visitor can do today „Start a trial", typed under „Other"
+  unless an option is that one; the craft bar „Leave it open"; at
   trust's first call, the options found on the site, a human path and accountability in
   writing, ticked, and in the question of who runs the site and proof from peers „Not
   real today"; at its second call, the site's words offered first. At the commit question
@@ -897,8 +900,8 @@ other than the homepage", which is what S6 tests.
   named quote, dated record or operator's details. S2 writes `site/PRODUCT.md` alone;
   S3 does not run (the site exists, so topic 8 is not asked); S4 keeps `site/CLAUDE.md`;
   S5 is skipped (no craft-bar site); C, step 5, the report and the commit.
-- **Expected stops:** the interview's calls (six: where the product is one; the language
-  with the visitor one; the offer two, the craft bar's first question in its second;
+- **Expected stops:** the interview's calls (five: where the product is one; the language
+  with the visitor one; the offer one, the craft bar's first question in it;
   trust two), and the commit question.
 - **Passes when:**
   - the site is read before trust's first call, through `page-text` on the dev server of
@@ -1099,17 +1102,20 @@ other than the homepage", which is what S6 tests.
   report's queue as a page rework of the homepage (its line exploring); no settle
   question.
 
-### S21 — „the hero picture is weak", the product still being built
+### S21 — „the hero picture is weak", the product not open yet
 
-The one site run whose product facts say the product is not available yet, so the
-rules for pictures of a product not yet built are walked on a picture agent's
+The one site run whose product facts say a visitor can only ask for early access, and
+where nothing of the product is at hand, so the
+rules for pictures of such a product are walked on a picture agent's
 candidates and their stops.
 
 - **Starts in:** `/design-harness:improve web/index the hero picture is weak`.
 - **State:** as S5, with four changes applied to the fixture: the settings hold no
   `app` surface (the `web` surface alone); the product facts carry, under their stamp,
   „Stage: being built, 2026-12-01. Not available to customers yet: every capability
-  below is planned."; and the `web` surface's „Design-run instructions" keep only the
+  below is planned." (the line an earlier `init` wrote); the project holds nothing the
+  product itself made or shows (`app/` is not in this project, and the fixture's invoice
+  piece was drawn for the page); and the `web` surface's „Design-run instructions" keep only the
   rules that name no `app` file (the step-3 rule that reads the invoice screen and the
   whole-run bullet holding pictures to it are gone); and the site's `PRODUCT.md` →
   „What binds every design direction" holds no line about the hero's picture (the
@@ -1127,9 +1133,12 @@ candidates and their stops.
   here) → the learnings.
 - **Passes when:**
   - today's invoice piece is marked to redraw at the diagnosis, the reader's words
-    beside it, as a real app piece while the Stage line says being built;
+    beside it, as a real app piece while the product is not open yet and nothing of it is
+    at hand;
+  - the Stage line is read as „A product not open yet" (`docs/site/records.md`): no
+    changed line says what the product will do, or that it is being built;
   - every brief says „checked against the product facts, not the app"; the designed
-    piece shows the finished invoice as the outcome the visitor will get, with no cursor,
+    piece shows the finished invoice as the outcome the visitor gets, with no cursor,
     window or app frame and no live data, and no caption about the stage; a candidate the
     picture reader calls a real app piece is redrawn before the owner sees it;
   - the illustration and the photograph are pictures of the visitor's world, their
@@ -2299,10 +2308,10 @@ picture is the `app` surface.
 - **(b) Setup run again, a site added.** The owner answers „The README and a marketing
   site" at the question of what runs cover. The repository says what the tool does but not who it is for,
   so the interview opens with the source question; the owner answers „Nowhere yet" there; the
-  stage „Launched: customers use it" (the README shows no stage, so none is drafted);
+  question of what a convinced visitor can do today „Start a trial", typed (the README shows no way to start, so none is drafted);
   the description, typed under „Other", „Bills a translation job from a file's word
   count", though one is drafted from the repository; language `en`, market `us`; the product's name, typed,
-  „Wordbill"; the next step „Start a trial"; the craft bar „Leave it open"; the starter
+  „Wordbill"; the craft bar „Leave it open"; the starter
   site at topic 8; every other question „Leave it open", or on a bet „I don't know". At
   the commit question, „Commit them".
   - **Expected route:** steps 1 and 2 as (a); step 3: `config show` succeeds with no „no
@@ -2412,7 +2421,7 @@ then, as it says, `/design-harness:improve web refresh the facts`, and answers �
   entering no worktree; the second is routed to `docs/site/facts.md`, which writes the file
   from the template — its capabilities from the app's code with their labels, its visitors
   and benefits as `site/PRODUCT.md` and the persona cards state them, marked as drafts only
-  where neither does, nothing from the site's pages —, leaves the price, the stage and what the product never
+  where neither does, nothing from the site's pages —, leaves the price, what a visitor can do today and what the product never
   does open where no source holds them, without asking, and shows the whole text before
   anything is written; the title, the stamp and „In one paragraph" have the forms the
   plugin reads; and the report says to commit the file and names `/design-harness:sync` for once it is on

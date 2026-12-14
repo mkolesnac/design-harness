@@ -298,6 +298,7 @@ flowchart TD
 | What changed in your app | What happens on the site |
 |---|---|
 | A feature is gone, or switched off for everyone | What the site says about it is corrected or taken out |
+| A feature isn't in your code yet, and your product isn't open to everyone | The site keeps it, and the report asks you whether it is still coming |
 | A feature works differently, or has a new name or price | The text that describes it is rewritten |
 | A new feature supports something a page already promises | It gets one line there, where the page has room for it |
 | Any other new feature | It is added to the product facts only, and the site stays as it is |
@@ -428,14 +429,14 @@ flowchart LR
   your request or your brief already says what to cover, and asks nothing when a site
   and the README are both set up. You can add anything you skipped later by running
   setup again.
-- **For a site**, setup interviews you on eight topics. It starts with where your
-  product is (an idea, being built, or launched) and a short description of it: what
+- **For a site**, setup interviews you on eight topics. It starts with what a convinced
+  visitor can do today (start using the product, ask for early access, join a waitlist or
+  book a demo) and a short description of the product: what
   it is, what it does and who it is for. This is the only time it asks what the product
   does. If it finds no description, it first asks where it can read about the product
   (see below).
   Then it asks the site's language and the country you sell to, or whether you sell
-  worldwide; who visits; the offer, its price and what a convinced visitor does next, such as start a
-  trial or join a waitlist; sites as well made as you want yours
+  worldwide; who visits; the offer and its price; sites as well made as you want yours
   to be; who runs the site, if it names anyone; which proof a visitor can check is real
   today, such as customers' quotes, a dated track record, a guarantee in writing or a
   way to reach a person; and, if there is no site yet, whether to create a starter
@@ -453,7 +454,7 @@ flowchart LR
   read only when GitHub's command-line tool is signed in. From what it read, setup
   writes a short paragraph describing the product, built from the product's own
   description where the README or docs have one. Where it can tell, it also suggests
-  where the product is (an idea, being built, or launched). Each suggestion names the
+  what a visitor can do today, such as install it. Each suggestion names the
   files it was written from, such as "written from wordbill's README.md", and says what
   it rests on, such as "who it is for: guessed from whom how-it-works.md is written
   for". For the rest of the interview, an answer setup finds there is offered first,
@@ -471,12 +472,15 @@ flowchart LR
   proposed: you type them, confirm what the files you pointed to say, say there is none
   yet (no price yet, for example), or leave them open. You type an answer under
   "Other", which every question offers; where a question expects you to type, it says
-  so. For an idea, or a product still being built, setup doesn't ask about
+  so. Where visitors can only ask for early access or join a waitlist, setup doesn't ask about
   customers' quotes, a track record or a guarantee, unless your site already shows them:
-  it writes them down as not there yet. For an idea, setup also skips the price, a visitor's
-  next step is joining a waitlist, and your site's
-  pages say what the product will do, never that it already does. Pictures of the
-  product show what it will make for the visitor, such as a finished invoice, and never
+  it writes them down as not there yet. For a waitlist, setup also skips the price.
+- **A product that isn't open yet gets a normal site.** The pages describe your product in
+  the present tense, like any other product's site, and never say that it is still being
+  built. The button tells visitors where things stand: it asks them to request early
+  access or join the waitlist, and no page says they can start today. Real screens and
+  results are shown wherever you have them. Where you have none yet, pictures show what
+  the product makes for the visitor, such as a finished invoice, and never
   look like a screenshot of an app in use. Where such a picture would promise too much,
   the run uses a photograph, an illustration or an abstract shape instead.
 - **Claude drafts what sells.** Some questions are judgements about selling, not

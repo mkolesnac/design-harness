@@ -59,7 +59,8 @@ date: the file is written, and steps 1 to 3 are passed over.
   drafts it, and marked „(drafted by Claude, <date>)"; the file's opening then says of that
   mark what step 3 says it reads.
 - **A fact none of these holds is left open, never asked and never guessed**: the price,
-  the stage, what the product never does, each a line under „Open — needs the owner".
+  what a visitor can do today (the „Stage" line), what the product never does, each a line
+  under „Open — needs the owner".
 - **Step 4 proposes the whole file** as one **add** item, the open lines and the drafted ones
   named in the question's text, „Apply all" unmarked where any line is drafted. „Apply
   nothing" writes no file and no stamp. Once it is written, step 5's report says to commit
@@ -113,8 +114,9 @@ product, or what a page may say?** A change passes when it is one of these:
 - a renamed label that the file quotes;
 - a changed count among the checkable numbers;
 - a change to the plans or the price;
-- a change of the product's stage (the „Stage" line under the stamp): it became
-  available to customers, or its build began; or the stage itself, where the
+- a change of what a visitor can do today (the „Stage" line under the stamp): they can
+  start using the product, where they could only ask for access or join a waitlist; or that
+  line itself, where the
   file does not state it yet (no „Stage" line, or an open one) or the owner's note gives
   another.
 
@@ -210,15 +212,15 @@ The file's own rules bind every proposed line:
   appears for or what stays hidden until when, how a screen is laid out (tabs, drawers,
   a pager, the order of its sections), and how one screen leads to another. Real
   labels, what a feature does, and the screen a moment happens on stay.
-- **Never a word about build state.** A feature is described as what the product does.
+- **Never a word about build state.** A feature is described as what the product does, in
+  the present tense, whatever the „Stage" line says.
   The file never says unfinished, coming, behind a flag or in testing, so no page can
-  repeat it. The one exception is the „Stage" line under the stamp, which
-  `/design-harness:init` writes for the whole product: while it says the product is an
-  idea or being built, every capability is planned and a page says what the product
-  will do. A change of stage (the product launched), or a stage the file does not state
-  yet, is an item of its own, its new line „Stage: launched, <date>.", „Stage: being
-  built, <date>. Not available to customers yet: every capability below is planned." or
-  „Stage: an idea, <date>. Nothing is built yet: every capability below is planned."
+  repeat it. The „Stage" line under the stamp says what a visitor can do today, for the
+  whole product (`docs/site/records.md` → „`PRODUCT.md`" → „A product not open yet"). A
+  change of it, or one the file does not state
+  yet, is an item of its own, its new line „Stage: launched, <date>.", „Stage: early
+  access, <date>. A visitor asks for access and cannot start alone yet." or
+  „Stage: waitlist, <date>. A visitor leaves their address and cannot start alone yet."
 - **A picked proposal keeps its mark** („(proposed, picked by the owner, <date>)") until
   the owner restates the line in their own words or a voice digest confirms it; then
   the mark goes, as a change item. **A draft** („(drafted by Claude, <date>)") keeps its

@@ -121,8 +121,8 @@ pick".
     and its pieces' places beside the craft bar's captures (the blind reader,
     `docs/site/core.md` → 3 → „Beside the craft bar"; a picture of the visitor's world
     aside, `docs/site/core.md` → 3 → „The screen") are printed on the coded pair's
-    sheet before the language goes on to C. While the product facts'
-    (`surfaces.<s>.records.facts`) „Stage" line says an idea or being built, each picture
+    sheet before the language goes on to C. While the product is not open yet and nothing
+    of it is at hand (`docs/site/core.md` → 3 → „The screen"), each picture
     of the app in the coded pair, cropped as for its craft-bar readings, is read blind as
     `docs/site/core.md` → 3 → „The built page is checked as a whole page, too" reads a
     piece (`design-harness blind-read --question piece`, one call per crop) before the

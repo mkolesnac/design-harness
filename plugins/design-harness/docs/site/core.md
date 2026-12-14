@@ -25,7 +25,10 @@ every `design-harness` tool that takes `--surface` is called with `--surface <s>
 (`surfaces.<s>.records.facts`). The site's own rules for a run are `PRODUCT.md` →
 „Design-run instructions", read at step 0 and held through the run: a rule under a
 heading naming a step (`### 3 — Diagnose`) is read with that step, by whoever reads the
-step, and a file the section names is read where the section says.
+step, and a file the section names is read where the section says. Where `PRODUCT.md` or
+the product facts carry a rule of `/design-harness:init`'s that has since been replaced,
+it is read as `docs/site/records.md` → „A `PRODUCT.md` or product facts written earlier"
+says, and the prompt of every agent given the file says so.
 
 „The app" is the product the site sells (the product facts' title names it), and „a
 picture of the app" any picture of it on the site: a designed piece built in the page, a
@@ -630,8 +633,8 @@ from the layout component the page imports). A whole-site run's inventory:
    questions as on the built page (3 → „The built page is checked as a whole page, too"
    and „Beside the craft bar"). A piece a reader fails — it cannot say what the piece
    shows or why it helps the visitor, it names lettering in it it cannot read, it calls
-   it a card of text, or, while the product facts' „Stage" line says an idea or being
-   built, it calls it a real app piece — is marked to redraw in the synthesis with the reader's
+   it a card of text, or, while the product is not open yet and nothing of it is at hand
+   (3 → „The screen"), it calls it a real app piece — is marked to redraw in the synthesis with the reader's
    words, whatever Assessment A found. A piece's place beside the craft bar (3 → „Beside
    the craft bar") marks nothing by itself: it goes to the report beside the piece, for
    the owner. What a note that names a kind of picture marks: `docs/site/maintain.md` →
@@ -1454,11 +1457,15 @@ from the layout component the page imports). A whole-site run's inventory:
     records are those the product facts (`surfaces.<s>.records.facts`) describe, named in the visitor's words rather
     than as the app's labels; a label or a state the facts do not name is not drawn. The
     brief then says „checked against the product facts, not the app", and the report
-    lists each such piece for the owner to check against the app. **While the product
-    facts' „Stage" line says an idea or being built**, there is no app to check against:
-    the facts' capabilities are planned, and the brief draws one of them as the outcome
-    the visitor will get — the finished document, the number, the message received —
-    never as a working screen. Nothing in the piece reads as a screenshot of a product in
+    lists each such piece for the owner to check against the app. **While the product is
+    not open yet** (`docs/site/records.md` → „`PRODUCT.md`" → „A product not open yet")
+    **and nothing of it is at hand** — no `ui` surface, and nothing the product itself
+    made or shows (a screen, a document, a page it built) in the project's files or given
+    by the owner —, there is no app to check against:
+    the brief draws one of the facts' capabilities as the outcome
+    the visitor gets — the finished document, the number, the message received —
+    never as a working screen. Where there is one, it is the screen a brief is drawn from
+    and checked against, as for any product, and this rule does not hold. Nothing in the piece reads as a screenshot of a product in
     use: no cursor, no window or app frame, and no live data (a „just now", a progress
     bar, a count of new items); a piece the picture reader (3 → „The built page is
     checked as a whole page, too") calls a real app piece reads as one, and is redrawn
@@ -1467,7 +1474,7 @@ from the layout component the page imports). A whole-site run's inventory:
     handled as 3 → „The built page is checked as a whole page, too" says (prepared again
     from its picked render, and one still so read reported as an open finding, never
     redrawn). Where a picture of the product would claim more than the facts
-    plan, the brief's look at a glance is the visitor's world or the outcome instead — a
+    say, the brief's look at a glance is the visitor's world or the outcome instead — a
     photograph, an illustration, an abstract shape — and says so. Such a picture is no
     picture of the app from then on: a photograph or a painting is made and judged as 3
     → „A generated picture on the page" says (without its generator, as „Build paths" →
@@ -1477,7 +1484,7 @@ from the layout component the page imports). A whole-site run's inventory:
     stands in is still read whole by the section readings, as every section is (3 →
     „Each section beside the craft bar"); its brief keeps its claim and says it shows the
     visitor's world, and the report lists it with the pieces below. The picture carries no
-    caption about the stage: the page's words say what the product will do. The report
+    caption about the stage. The report
     lists each such piece for the owner to check against the product once it is built.
   - **The chrome:** none — no sidebar, app header or the app's window frame, whatever
     the picture's form — unless the claim is the product's breadth, and then the list is
@@ -1588,8 +1595,8 @@ from the layout component the page imports). A whole-site run's inventory:
   hero's first screen is read with `--question headline`). A reading that cannot say
   what it shows, that names a thing but not why it helps, that notices first something
   other than its brief's first look, that names lettering in it it cannot read, that
-  calls it only a card of text, or, while the product facts' „Stage" line says an idea
-  or being built, that calls it a real app piece fails the piece, and it is redrawn before the owner sees
+  calls it only a card of text, or, while the product is not open yet and nothing of it is
+  at hand („The screen", above), that calls it a real app piece fails the piece, and it is redrawn before the owner sees
   it — but for a generated picture the owner already picked, which is resized or
   prepared again from its picked render, and one still failing is reported as an open
   finding. This reading judges whether a piece is understood, not how much it holds; how

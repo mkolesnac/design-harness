@@ -16,9 +16,10 @@ A line marked „(drafted by Claude, <date>)" is a guess `/design-harness:init` 
 without asking, where the owner is rarely the one to know: a page builds on it, but it
 is not the owner's word, and a refresh asks whether it still holds; the mark goes when
 the owner restates or confirms it.
-The „Stage" line is the one place the file says whether the product is built yet; while
-it says the product is not available to customers, every capability is planned, and a
-page says what the product will do, never that it does.
+The „Stage" line says what a visitor can do today: start using the product, ask for
+early access or join a waitlist. It is the one place the file says so. It decides what a
+page's button asks for, never how a page speaks: every page describes the product in the
+present tense.
 
 ## In one paragraph
 

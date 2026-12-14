@@ -498,7 +498,9 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 ### The product facts, `product-facts.md` (`facts`)
 
 - **Holds:** the title `# What <product> does — …` (the product's name is read from
-  it), the stamp line (matched by `defaults.facts.stampPattern`), „In one paragraph"
+  it), the stamp line (matched by `defaults.facts.stampPattern`), the „Stage" line (what a
+  visitor can do today: `Stage: launched`, `Stage: early access` or `Stage: waitlist`,
+  then its date; `being built` and `an idea`, written earlier, read as early access), „In one paragraph"
   (the product's paragraph for prompts, `defaults.facts.paragraphSection`), „Plans and
   price", „What it does", „What the product never does", „What the visitor has today,
   and what they believe", the benefits `B1`…`Bn`, „Ranking" (per page), „Checkable

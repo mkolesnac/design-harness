@@ -104,8 +104,8 @@ neither. Its sections:
   instructions", below), and any part a visitor works in rather than reads (a tool, a
   form), judged as walked (`design-harness site-walks`).
 - **Capabilities and Constraints** — the site's language (`surfaces.<s>.language`); the
-  product's stage, pointing to the product facts' „Stage" line (while it says an idea or
-  being built, a page says what the product will do, never that it does); never claim what
+  product's stage, pointing to the product facts' „Stage" line (below, „A product not
+  open yet"); never claim what
   the app does not do (the product facts' „never does"); one writer per fact (below);
   which numbers a page may print (the price, dates, the facts' checkable numbers); and
   **who runs the site** — the operator's details as the owner gave them (the legal
@@ -118,6 +118,22 @@ neither. Its sections:
   proves nothing: no founding year or „years in business" is a proof. A `PRODUCT.md`
   written before this line existed holds them as the first item of „Trust is content",
   „The company, stated", which is read as this line.
+
+  **A product not open yet** is one whose „Stage" line says early access or a waitlist —
+  a visitor can ask to use it and cannot start alone —, or, in a file written earlier,
+  being built or an idea. Its site reads as any product's site does:
+  - **The present tense, everywhere.** A page says what the product does, never what it
+    will do, and has no line saying that it is still being built, not finished or not
+    available yet. A benefit or a capability the facts word as planned („you will …") is
+    said in the present.
+  - **The button tells the visitor where things stand.** It asks for what the „Stage" line
+    allows (early access, the waitlist), and no line beside it or elsewhere says that a
+    visitor can start, install, sign up or buy today.
+  - **What stays true:** the page claims only what the facts name as a capability, and
+    never a customer, a testimonial or a number the product does not have.
+  - **Its pictures** show a real screen or result of the product wherever there is one
+    (`docs/site/core.md` → 3 → „Every picture of the app starts as a brief" → „The
+    screen").
 - **Brand Commitments** — three words the visitor must come away believing; what the
   owner has fixed about the look itself, dated; and the subsections below.
 - **Perception checks** any composition passes — what the visitor must be able to see,
@@ -196,9 +212,10 @@ neither. Its sections:
     built page is checked as a whole page, too").
   - **True to the app in what it claims, free in how it looks:** every label and state is
     one the app shows today; a designed piece may simplify, restyle and decorate in the
-    page's palette. While the product facts' „Stage" line says an idea or being built,
-    every label and state is one the facts plan, and a picture of the app shows the
-    outcome the visitor will get, never a working screen (`docs/site/core.md` → 3 →
+    page's palette. While the product is not open yet („Capabilities and Constraints",
+    above) and nothing of it is at hand,
+    every label and state is one the facts name, and a picture of the app shows the
+    outcome the visitor gets, never a working screen (`docs/site/core.md` → 3 →
     „Every picture of the app starts as a brief" → „The screen").
   - **No insider words:** everything a piece shows is said in words a visitor who has
     never opened the app understands at once — no term of the trade's regulation or
@@ -231,6 +248,17 @@ neither. Its sections:
   the other files of the project a run must read. Written by the owner, and by
   `/design-harness:lessons` (`docs/engine/steps.md` → 8) when a lesson of the
   session is a project-specific procedural rule the owner approves.
+
+**A `PRODUCT.md` or product facts written earlier.** `/design-harness:init` once wrote rules
+into these files that this one has replaced. A run reads them as this file states them now,
+changes nothing in the project's file for it, and says so in the prompt of every agent it
+hands the file to:
+
+- „every capability is planned", „a page says what the product will do, never that it
+  does", and a picture's „while the product facts' „Stage" line says an idea or being
+  built" — as „A product not open yet" (above, „Capabilities and Constraints").
+
+A rule the owner wrote in their own words, or dated as theirs, stands as written.
 
 ## `IDENTITY.md`
 
@@ -383,8 +411,8 @@ mechanics, for the site's own sessions:
   builds on, a refresh of the facts asks about, and the owner's restating or confirming
   unmarks. Several answers to one of them are a bullet each. No
   fact is ever proposed. „Capabilities and Constraints" points to the product facts'
-  „Stage" line; while it says an idea or being built, a page says what the product will
-  do, never that it does.
+  „Stage" line, which says what a visitor can do today and so what the page's button asks
+  for; a page speaks of the product in the present tense whatever it says.
 - **`IDENTITY.md`** as a stub: line 1 `look: exploring`, an empty Pages section, and
   „Fixed and open" with nothing fixed.
 - **`DESIGN.md`**: none until the first build of a look writes it.
