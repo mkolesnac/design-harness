@@ -179,7 +179,11 @@ own walk finds are judged in turn.
    installed copy is the pinned release's, and its instructions lag this tree's. Its prompt asks for pass or fail per criterion,
    each failure with the passage at fault and a fix, and asks for nothing else: no list of
    improvements. Fix and stage each failure, and walk the set again with a fresh walker
-   until it passes.
+   until it passes. A walker that stops on a server error or the usage limit is resumed
+   (`SendMessage`: „continue your walk from where you stopped, by the same instructions"),
+   not started afresh: its context is written to the cache once, where a fresh walker
+   would read it all again; a fresh one only if it stopped within its first few turns or
+   stops again.
 3. Walk every other set `status` names, one fresh walker each, in parallel, with the same
    prompt. A failure is fixed and staged, then `status` again — it names the failing set
    and any passed set whose reading the fix touched — and those are walked by fresh
