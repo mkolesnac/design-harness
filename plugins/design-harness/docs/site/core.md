@@ -1114,7 +1114,8 @@ from the layout component the page imports). A whole-site run's inventory:
       several arguments, the reader, once its answers on every argument's sections are in,
       is resumed with two things its first prompt leaves out: the site's visitor's
       paragraph (`surfaces.<s>.records.reader`, its `## understand`; with no such record,
-      one written from `PRODUCT.md` → Users, naming no product), since a visitor who has
+      one written from `PRODUCT.md` → Users and, for what they do today, the product facts'
+      „What the visitor has today, and what they believe", naming no product), since a visitor who has
       no way of doing the job today has nothing to weigh the page against and says yes to
       any clear one; and the page's door, in the words of `PRODUCT.md` → Users → „The
       outcome a design is ranked by". As that visitor it reads each argument's

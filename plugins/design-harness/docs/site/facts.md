@@ -142,7 +142,9 @@ product, or what a page may say?** A change passes when it is one of these:
   start using the product, where they could only ask for access or join a waitlist; or that
   line itself, where the
   file does not state it yet (no „Stage" line, or an open one) or the owner's note gives
-  another.
+  another;
+- a frustration of a visitor's that the owner's note gives, as a voice digest's report
+  names it (`docs/site/voice.md` → „Step 4 — Report").
 
 It fails, and is dropped without a line, when it is a refactor, a bug fix, a performance
 or test change, a copy tweak inside the product that the file does not quote, a design
@@ -204,7 +206,10 @@ proposal says so.
   the line is a guess of Claude's, drafted by `/design-harness:init` or a later run,
   which a page builds on and which is not the owner's word. A frustration the file
   gives, in whatever words, is left as it is; one it lists as open is drafted; and where
-  the section does not say what a visitor does today, nothing is drafted for them.
+  the section does not say what a visitor does today, nothing is drafted for them. A
+  frustration the owner's note gives is no draft: it is an **add** item in the note's
+  words, with no mark, beside any the file gives and in place of a draft of Claude's it
+  corrects, and nothing is drafted for that visitor.
 
 With no `ui` surface there is no code to search: this step checks only that every
 checkable number has the source the file gives it, and the visitors' frustrations.

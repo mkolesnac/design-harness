@@ -245,6 +245,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
     today, and what they believe");
   - the cards it is for.
 
+  A frustration, belief or objection of the digest that a hook cites goes to the argument
+  agent, the writer and the facts checks beside the facts, its theme and its count, and is
+  read as a line of the facts about the visitor, never as one about the product.
+
   Where the digest is missing (`surfaces.<s>.records.voice` absent), or the export day
   in its stamp is more than `defaults.voice.maxAgeMonths` months back, the hooks are
   written with the product facts as their only evidence — a frustration, belief or
@@ -442,8 +446,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   final (the copy path's fix round and the checks after it, the register's among them, done), three fresh agents start
   together, each a **comparison reader** that has seen nothing of the run. Each gets one
   file and the site's visitor's paragraph (`surfaces.<s>.records.reader`, its
-  `## understand`; with no such record, one written from `PRODUCT.md` → Users, naming no
-  product). The file holds the arguments' words alone, as a visitor would read them,
+  `## understand`; with no such record, one written from `PRODUCT.md` → Users and, for what
+  they do today, the product facts' „What the visitor has today, and what they believe",
+  naming no product). The file holds the arguments' words alone, as a visitor would read them,
   under neutral labels: first every argument's first screen (headline, lead, button), then
   every argument whole; no angle, no hook, no ranking, no name. The order differs per
   reader: the first reads them as written, the second in reverse, the third starting from

@@ -14,7 +14,7 @@ sales calls (a CSV export of the call log). Invented: the fixture's digest.
 ## What frustrates them about today's way, by theme
 
 - **A count they cannot prove** — 5 calls. „The agency questioned the words and I had nothing to send."
-- **Retyping the counts** — 3 calls. „I copy every number over by hand."
+- **Retyping the counts** — 3 calls. „I copy every number over by hand, and there's always one wrong."
 
 ## Objections by theme
 

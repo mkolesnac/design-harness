@@ -111,7 +111,8 @@ The digest's layout:
   own terms, in the language they were said, each with its count, the segments it comes
   from and up to three short examples. What they do today, said without a complaint („we
   use a spreadsheet"), is no frustration, and a doubt about this product is an objection;
-  a text that says both counts in each part. A complaint about a tool they use is written
+  a text that says both counts in each part, save a reason given before the pitch, which
+  counts here alone. A complaint about a tool they use is written
   as what it leaves them with, never as a judgement of the tool. Where nobody said
   anything of the kind, the part says so.
 - **Objections by theme.** Every free text but the reasons given before the pitch, read
