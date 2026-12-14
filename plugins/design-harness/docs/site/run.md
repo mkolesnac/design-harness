@@ -227,8 +227,8 @@ exploring the look builds its candidate in the run and has no spec mode, so a ru
 table sends there says so in one line and ends. What the site adds:
 
 - **`--spec`** asks every stop of `docs/site/core.md` → „Where a site run stops" that it
-  reaches before step 5 — the site's structure, the arguments, the compositions, the
-  first screens, the redrawn pictures, a fix a binding rule blocks — and a new set of
+  reaches before step 5 — the site's structure, the arguments, the compositions, the first screens where `docs/site/core.md` asks them, the redrawn
+  pictures, a fix a binding rule blocks — and a new set of
   photographs at step 5, before the spec is written. The spec's head also names the
   route, and its target picture is the picked first screens, the pictures picked at the
   redrawn-pictures stop, and a photograph or a painting picked at „A new set of

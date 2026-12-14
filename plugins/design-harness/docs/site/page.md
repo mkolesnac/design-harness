@@ -82,7 +82,7 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   comps"); a changed or combined card comes back as its comps, a new hand as three
   cards, and is asked the same way. The stop is asked at most three times: a third
   „Other" answer is comped and drawn as the owner words it (3 → „C"). The picked
-  composition is then drawn and asked at the first screens (below).
+  composition is then drawn, and built or asked as „The first screens" (below) says.
 - **The first screens** (the question: `docs/site/core.md` → „Where a site run stops" →
   „The first screens"). In a page rework it is asked only where the sheet's
   recommendation is today's page (3 → „C" → „The sheet, and the recommendation"): „Keep
@@ -104,8 +104,7 @@ where it is a decision-stop item).
 A site rework's comp round is — the language pairs while the look is exploring
 (`docs/site/look.md` → 3 → „B. The language"), the roll's comps of a page rework once the
 look is settled, then, after the owner's pick, the picked composition's section comps (3
-→ „C") — and the comps are the target the drawn first screens are checked against before
-the owner picks them, as Impeccable's comp contract checks a build. Without image
+→ „C") — and the comps are the target the drawn first screens are checked against before they are built, as Impeccable's comp contract checks a build. Without image
 generation (`docs/site/core.md` → „Build paths" → „Without image generation"), the
 language pairs and the roll's comps are HTML sketches of the same screens, the picked
 composition's section comps are skipped and the builder draws from the card. A run that

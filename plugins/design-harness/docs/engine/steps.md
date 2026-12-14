@@ -1230,7 +1230,7 @@ removal of the worktree a run offers when it ends building nothing (1 → „Iso
 4 → „Nothing is worth changing") is offered only once the skill has reported, and none
 where it committed a lesson on the run's branch. The skill walks the
 session — the run, and every change the owner asked for after it — routes each lesson
-as below, asks for each, and writes only what the owner approves, committed on the
+as below, asks for them in one question, and writes only what the owner approves, committed on the
 run's branch (under `--spec`, into the spec's „Records the build writes"). The saved
 run is closed last, after the question the procedure asks at the end and any removal of the
 worktree (`docs/engine/saved-run.md` → „The end of a run"). The owner, or a project's own end-of-session command, starts the same skill when the session goes
@@ -1240,9 +1240,10 @@ on past the run (7 → „The lessons line").
 lists every learning proposed, numbered, each with the lesson in the owner's words and
 its destination; one the owner took back by a later word in the session is marked so
 („you took this back") and is left unless named. Then one `AskUserQuestion` call, one
-question: „Write these lessons? To leave some, or to word one differently, type their
-numbers under Other." — „Write them all (Recommended)", its description naming how many
-and where, then „Leave them all". Under „Other" the owner names the numbers to leave,
+question: „Write these lessons? To leave some, or to word one differently, type their numbers under
+Other.", with „; one marked „you took this back" is written only if you type its number"
+where any is so marked, and the numbered list repeated in the question's text, since
+while it is open the owner may see only the question — „Write them all (Recommended)", its description naming how many it writes and where, then „Leave them all". Under „Other" the owner names the numbers to leave,
 or a number with other words, which are then that lesson's words; every number not named
 is written (one taken back, only where named). A lesson written so is the owner's „Write
 it" to it, and one left their „Leave it": the passages that name those two answers mean

@@ -108,7 +108,7 @@ flowchart TD
   s5 --> s6["6 · Check<br>photographs again, compares before and after"]
   s6 --> s7["7 · Hand over<br>a report and a preview link"]
   s7 --> you3(["You try the preview<br>and ask for changes"])
-  you3 --> learn(["Learn<br>you say yes or no to each<br>correction becoming a note"])
+  you3 --> learn(["Learn<br>you keep them all,<br>or name those to leave"])
   learn --> you4(["You merge the branch"])
   notes[("Your product's notes")] -. "read at the start" .-> s1
   learn -. "written on your yes" .-> notes
@@ -346,9 +346,8 @@ flowchart TD
 
 "Draws each section and checks it" means Claude draws a mock-up of each section, then
 builds the page from them without asking you. You judge the finished page, and anything
-you want changed is changed after the build. Claude asks first only in a page rework
-whose checks favour your current page, since building would then mean replacing a page
-that read better. "Pick 1 of 2 versions of a section" comes up when you ask for a new
+you want changed is changed after the build. Claude asks first only in a page rework where it recommends your current page, since
+building would then mean replacing a page that read better. "Pick 1 of 2 versions of a section" comes up when you ask for a new
 layout of a section: Claude draws two and you choose. When Claude itself spots a section
 that needs a new layout, it draws one and builds it if its checks pass, without asking.
 
@@ -550,8 +549,7 @@ flowchart LR
   everything it found in one numbered list at the end of the interview, each answer
   marked with the file it was found in, and you answer once: all correct, or the numbers
   to correct, with the right answer. If
-  you type the description itself at that first question instead, setup offers it back
-  at the description question, for you to confirm.
+  you type the description itself at that first question instead, setup takes it as your description and doesn't ask for it again.
 - **You don't need every answer.** Where you may not know yet, such as who your
   visitors are, Claude proposes up to three answers drawn from your
   description. You tick every one that rings true, type your own, or answer "I don't
@@ -687,7 +685,7 @@ answer or ask for something different.
 | 3 · Diagnose | Where to read about your product, only before a page's message, when it isn't in this repository and you haven't said | site |
 | 3 · Diagnose | A fix that a rule of yours forbids, or a part of a new screen's brief that one forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
 | 4 · Propose | Which alternative, only when it drew several, with "keep today's" as an answer too | all |
-| 4 · Propose | The site's structure (whole-site runs), the page's message, the look or layout, which of two versions of a section, redrawn pictures and photographs | site |
+| 4 · Propose | The site's structure (whole-site runs), the page's message, the look or layout, whether to build a new layout when Claude recommends your current page, which of two versions of a section, redrawn pictures and photographs | site |
 | 4 · Propose | Which account's screens the README may show, only when it needs a screenshot of your app and your notes name no account | README |
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |

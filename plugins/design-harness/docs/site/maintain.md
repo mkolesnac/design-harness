@@ -28,8 +28,8 @@ call that one a pictures-only run.
   argument go into the report as a proposal for a new composition, with the evidence,
   and are not drawn.
 - **A page of either line whose note names a part of it.** The run builds what the note
-  asks, the sections Assessment A marks to recompose that the owner builds at the first
-  screens (3 → Assessment A), and Assessment A's page-local fixes and the copy path's
+  asks, the sections Assessment A marks to recompose that the run builds at the first screens
+  where their section reader passes them (3 → Assessment A), and Assessment A's page-local fixes and the copy path's
   changed lines elsewhere on the page (a pictures-only run's lines aside, 3 → „What the
   owner's words change"); the rest of the page keeps its composition.
 
@@ -42,9 +42,7 @@ call that one a pictures-only run.
   its section reader passes it on the sheet (`docs/site/core.md` → 3 → „Every section is
   read blind, whole"), and today's section is kept where the reader still fails it, the
   print and the report saying which, with A's verdict and the readers' marks; a kept
-  section builds nothing and goes to the report's queue. Where the call holds „Build the
-  page from these screens?", „Keep today's page" answers only the screens the note named.
-  C draws at most three such screens, the first in A's order (the run says which); the rest go to
+  section builds nothing and goes to the report's queue. C draws at most three such screens, the first in A's order (the run says which); the rest go to
   the report's queue as a run that draws their first screen.
 - **The run's other stops**, among those it reaches — a fix a binding rule blocks, right
   after the synthesis; the first screens above; the redrawn pictures, after them; a new
@@ -116,7 +114,7 @@ call that one a pictures-only run.
   included — that section gets two screens that differ in composition, each drawn from
   the section's words and briefs rather than from today's arrangement; at most three
   sections take two screens, the first in the note's order, or the page's where the note
-  names none; the rest are drawn once. The owner builds or keeps each at the
-  first-screens stop (`docs/site/core.md` → „Where a site run stops" → „The first
-  screens"), today's section always among the answers, and the rest of the page keeps
-  its composition.
+  names none; the rest are drawn once. Each is built or kept as `docs/site/core.md` → „Where a site run stops" → „The first
+  screens" says: a section drawn as two screens is asked, today's section among the
+  answers; one drawn once is built on recommendation; and the rest of the page keeps its
+  composition.

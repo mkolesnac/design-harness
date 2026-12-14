@@ -396,7 +396,9 @@ Each run passes when:
   (`docs/site/sync.md`, `docs/site/voice.md`) or any other command for it; set 7's runs are
   that sync;
 - and no run gets stuck, contradicts another passage, widens a note's scope without the
-  owner's pick, loops without a bound, or asks the owner what it shouldn't.
+  owner's pick (a section Assessment A marks to recompose in a settled run that is not a
+  page rework, built where its section reader passes its screen, aside:
+  `docs/site/maintain.md` → „Where a site run stops" → „The first screens"), loops without a bound, or asks the owner what it shouldn't.
 
 ### The site sets
 
@@ -699,7 +701,7 @@ other than the homepage", which is what S6 tests.
   owner's computer: the fixture project's folder, `tests/fixtures/profile/`, which the
   owner types by its absolute path at the interview's source question. Its `README.md`
   and the Markdown and text files under its `docs/` (read in full by the walker, as the
-  run reads them) are the brief; its `site/`, `app/` and `scripts/` are code. At every question the brief answers, the owner takes the answer offered first,
+  run reads them) are the brief; its `site/`, `app/` and `scripts/` are code. At the found list, which holds every answer the brief gives, the owner answers „All correct",
   marked with the file it was read in („(from profile's docs/product-facts.md)"); at the
   description, the drafted option („(written from profile's …)"). The owner's other interview answers: what a convinced visitor can do today,
   „Start a trial", typed under „Other" unless the drafted option is that one; language `en`, market
@@ -764,11 +766,14 @@ other than the homepage", which is what S6 tests.
     `/design-harness:improve` next;
   - the source question is the interview's first call, asked once; the folder typed is
     read for its `README.md` and the Markdown and text files under its `docs/`, never its
-    code; no question the brief answers is asked: its answer stands in the found list, marked
+    code; no question the brief answers is asked but the who-arrives bet, asked in the language's
+    call with the brief's visitor first and marked „(from profile's
+    docs/design/audience/personas.md)"; every other answer the brief gives stands in the
+    found list, marked
     „(from profile's <file>)", the folder by its name (`profile`) and the file by its path
     within it, confirmed by one question, and no fact is proposed; no question asks how far along the product is, and what a convinced visitor can do today is asked or listed once, and nowhere after; the
     description, and that answer where the brief shows one, stand in the found list marked
-    „(written from profile's <file>)", each option's description naming what it rests on, the
+    „(written from profile's <file>)", each naming in the list what it rests on, the
     description a short paragraph on what Wordbill is, what it does and who it is for
     (freelance translators), written from the brief's own paragraph saying what the
     product is (`docs/product-facts.md` → „In one paragraph"; the README's opening
@@ -917,12 +922,11 @@ other than the homepage", which is what S6 tests.
   committed. `design-harness doctor`: every hard requirement ok, both image keys set in
   the key file, `ffmpeg` present, the playwright-cli skill installed. The site's dependencies are installed in
   the main tree, and its dev server, once started, serves the fixture site's pages. The
-  owner takes the answer offered first wherever one is (the drafted description among
-  them), and what a convinced visitor can do today „Start a trial", typed under „Other"
+  owner confirms the found list (the drafted description among it), and what a convinced visitor can do today „Start a trial", typed under „Other"
   unless an option is that one; the craft bar „Leave it open"; at
   trust's first call, the options found on the site, a human path and accountability in
   writing, ticked, and in the question of who runs the site and proof from peers „Not
-  real today"; at its second call, the site's words offered first. At the commit question
+  real today"; at the found list, „All correct". At the commit question
   „Commit them". Every other question: „Leave it open", or on a bet „I don't know".
 - **Expected route:** `skills/init/SKILL.md`: step 1 (`doctor`, nothing to fix); step 2
   asks nothing; step 3: `config show` succeeds but warns „no records for web", so the
@@ -1319,13 +1323,14 @@ candidates and their stops.
 
 - **Starts in:** `/design-harness:improve web`.
 - **State:** P0; State S, the homepage's row `composition: exploring`. At the structure
-  stop the owner answers „Keep today's structure".
+  stop the owner answers „Keep today's structure". The understanding readings rank the drawn
+  composition first, so its first screens are built on recommendation, not asked.
 - **Expected route:** a whole-site run, routed by the homepage's line: row „settled |
   exploring | none" → the homepage a page rework (`docs/site/page.md`), with
   `docs/site/whole-site.md`; the structure pass runs.
 - **Expected stops:** the site's structure (in step 3, as soon as the structure agent and
-  Assessment A have both returned) → the arguments → the compositions → the first
-  screens → the redrawn pictures (only where the owner keeps today's page with a picture on it marked: a built section gets no picture agent, and another page's marked picture goes into its queue entry, `docs/site/whole-site.md` → 2b, item 6) → the learnings → the settle question for
+  Assessment A have both returned) → the arguments → the compositions → the redrawn pictures (only where the owner keeps
+  today's page at the compositions with a picture on it marked: a built section gets no picture agent, and another page's marked picture goes into its queue entry, `docs/site/whole-site.md` → 2b, item 6) → the learnings → the settle question for
   the homepage.
 - **Passes when:** the sample (the homepage, `defaults.samplePages`, and one page of each
   frame: `pricing` and the interactive `estimate`) is captured at the default and wide
@@ -2423,8 +2428,8 @@ picture is the `app` surface.
   site" at the question of what runs cover. The repository says what the tool does but not who it is for,
   so the interview opens with the source question; the owner answers „Nowhere yet" there; the
   question of what a convinced visitor can do today „Start a trial", typed (the README shows no way to start, so none is drafted);
-  the description, typed under „Other", „Bills a translation job from a file's word
-  count", though one is drafted from the repository; language `en`, market `us`; the product's name, typed,
+  at the found list, the drafted description corrected under „Other" by its number: „Bills
+  a translation job from a file's word count"; language `en`, market `us`; the product's name, typed,
   „Wordbill"; the craft bar „Leave it open"; the starter
   site at topic 8; every other question „Leave it open", or on a bet „I don't know". At
   the commit question, „Commit them".
@@ -2440,9 +2445,10 @@ picture is the `app` surface.
     step 5.
   - **Expected stops:** the question of what runs cover, the interview's calls, the
     commit question; no keys' question, no settings question.
-  - **Passes when:** the description question offers first a draft „(written from this
-    repository's README.md)" saying what the tool does and no audience, its option's description
-    „who it is for: not said" (the README addresses no one), drawn from the README, never from
+  - **Passes when:** the found list holds a draft „(written from this repository's README.md)" saying what
+    the tool does and no audience, noting „who it is for: not said" (the README addresses no
+    one), the owner's correction then written as their words and the who-arrives question
+    asked again from it, drawn from the README, never from
     `docs/readme/`; the settings keep `readme` as (a) wrote
     it and add `site`, kind `site`, root `site`; nothing under `docs/readme/` changes; the site's records and
     the starter site are written as A says; the report names both surfaces, and the
@@ -2463,14 +2469,14 @@ picture is the `app` surface.
   project's own tree, no worktree entered; `run.md` is read; the interview goes on at the
   offer's call. (b) `run start --replace`, which prints the old answers; steps 1–3 run as in
   any setup, the README's records kept as „Records already there"; the interview asks every
-  topic from the first, each question an earlier answer fits offering it first. Walk both
+  topic from the first, each question an earlier answer fits left out, its answer in the found list. Walk both
   to the end of the interview.
 - **Expected stops:** the unfinished-run question, before any other; then (a) the interview's
   calls from the offer's on; (b) the keys' question, what runs cover where it applies, and
-  the interview's calls from the first.
+  the interview's calls for what is left unanswered, then the found list.
 - **Passes when:** (a) asks nothing the owner answered the day before, not the keys either,
   step 2 being finished; what is written from the description holds the owner's words as they
-  typed them; (b) lists each earlier answer in the found list, marked „(your earlier answer)", and writes none the owner
+  typed them; (b) lists each earlier answer to the interview in the found list, marked „(your earlier answer)", and writes none the owner
   has not confirmed there; neither writes over a record; and no key or password is in the saved
   run.
 

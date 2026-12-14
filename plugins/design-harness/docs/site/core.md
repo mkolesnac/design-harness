@@ -82,14 +82,14 @@ two combined, a change named, all rejected for a new round.
   page rework whose sheet recommends today's page (`docs/site/page.md` → „Where a site
   run stops" → „The first screens"). Anywhere else the stop is not asked: the run takes
   its recommended answers, as under `auto` (a screen Assessment A's recompose marks
-  drew: `docs/site/maintain.md` → „Where a site run stops" → „The first screens"), and the
-  message that prints them links the sheet and says the page is being built from these
-  screens and that a change is asked for in the conversation. A word of the owner's that
+  drew: `docs/site/maintain.md` → „Where a site run stops" → „The first screens"), and the message that prints them links the sheet and says the page is being built (under
+  `--spec`, specified) from these screens and that a change is asked for in the conversation. A word of the owner's that
   comes before the build has started is taken as the answer it would have been at the
   stop (a screen to redo, today's page kept); after it, as a correction after the build
-  (below, „After the build"; the shared step 6, item 4). Where it is asked: one call, one
-  question, „Build the page from these screens?": „Build it" and „Keep today's page —
-  build nothing", in the order and with the mark `docs/site/page.md` gives; the owner names
+  (below, „After the build"; the shared step 6, item 4). Where it is asked: one call. In a
+  page rework whose sheet recommends today's page, one question, „Build the page from these
+  screens?": „Build it" and „Keep today's page — build nothing", in the order and with the
+  mark `docs/site/page.md` gives; the owner names
   the screens to redo under „Other", as the question's text says. In a page rework, and in a run that builds on the candidate, „Keep today's page"
   builds no screen and none of Assessment A's page-local fixes on that page, which are
   reported open, and puts into today's layout only the lines 3 → „The copy-fit pass"
@@ -108,8 +108,9 @@ two combined, a change named, all rejected for a new round.
   „Which screen for <its section>?": the screen the run recommends first and marked
   „(Recommended)" — the one its readers mark least, the gallery reader's place nearer
   „right" breaking a tie, the run saying why — then the other screen, then „Keep
-  today's section"; the call holds „Build the page from these screens?" only where it is
-  asked (above), and a kept section builds nothing. The stop is asked at most three times in all, its redone
+  today's section"; the call holds „Build the page from these screens?" only in such a page rework;
+  elsewhere it holds only the sections' questions, and a screen drawn once beside them is
+  built on recommendation. A kept section builds nothing. The stop is asked at most three times in all, its redone
   screens included: a third „Other" answer is drawn and built as the owner words it,
   and nothing further is asked about it. A page rework's recommendation at this stop,
   and its question after a structure pick: `docs/site/page.md` → „Where a site run
@@ -264,7 +265,7 @@ The site's own agents:
 | Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags; on a run that writes several arguments, each argument's whole read too — what it would remember, and whether it would take the door or stay with what it does today, a yes with the line that moved it — read once more after the fix round (3 → „The copy reader") |
 | Register readers (one per argument) | 3 | on a run that writes several arguments, beside the evaluator and the copy reader; a fresh one after the fix round | every line an established company would be embarrassed to publish, with its word, the page read blind among two of the register sheet's (`docs/site/page.md` → 3 → „The register") |
 | Comparison readers (three) | 3 | on a run that writes several arguments, once every argument's lines are final, all three together | each: which first screens it would read on from, every argument ranked by how much it makes the visitor want the product, what decided and what doubt is left (`docs/site/page.md` → 3 → „The arguments, compared") |
-| Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
+| Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, or whose section reader keeps today's section (`docs/site/maintain.md` → „Where a site run stops" → „The first screens"), where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
 
 **What runs together.** The argument agent starts beside the design review; on a run that
 starts a hooks agent, both it and the hooks agent wait for the material agent. The copy
@@ -353,8 +354,8 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   where it reaches them, for its arguments — only on a run whose route doc asks them
   (`docs/site/page.md` → „Where a site run stops" → „The arguments, as text"), asked
   here before any direction or composition is drawn; a run that carries today's
-  argument (`docs/site/maintain.md` → 3 → „Synthesis") asks none — at first screens
-  drawn without directions, at the redrawn pictures, at a new set of photographs and at
+  argument (`docs/site/maintain.md` → 3 → „Synthesis") asks none — at first screens drawn without directions where „Where a site run stops" →
+  „The first screens" asks them, at the redrawn pictures, at a new set of photographs and at
   a fix a binding rule blocks (above, „Where a site run stops").
 - **A rework rendered.** The run stops at the stops of „Where a site run stops" (above)
   that it reaches — its arguments; its language sheet, where it renders directions
@@ -712,8 +713,9 @@ from the layout component the page imports). A whole-site run's inventory:
    builds the one the owner picks („Where a site run stops" → „The redrawn pictures") and
    links the others in the report; once the look is settled, every candidate holds to
    `IDENTITY.md`'s fixed core. A section whose first screen the run draws (3 → „C"), and
-   that the owner does not keep at the compositions or first-screens stop (3 →
-   „Assessment A"), gets no picture agent: a marked picture in it is redrawn in that
+   that the owner does not keep at the compositions or first-screens stop and its section
+   reader does not keep (`docs/site/maintain.md` → „Where a site run stops" → „The first
+   screens"; 3 → „Assessment A"), gets no picture agent: a marked picture in it is redrawn in that
    screen from its own brief, and the checks there and on the built page judge it.
 
    **The order.** (1) The picture agent writes the briefs, makes each comp, runs
@@ -909,10 +911,12 @@ from the layout component the page imports). A whole-site run's inventory:
   lead or caption the copy path changed is a copy finding instead, which the copy-fit
   pass re-judges. Wherever nothing is built for a marked section — an exploring fixes
   run, a run that ends with argument and language kept, a section past the cap of three,
-  a page or a section the owner keeps at the compositions stop or the first-screens stop
-  — the mark goes to the report's queue as a run that draws its first screen. A picture
+  a page or a section the owner keeps at the compositions stop or the first-screens stop,
+  or that its section reader keeps (`docs/site/maintain.md` → „Where a site run stops" →
+  „The first screens") — the mark goes to the report's queue as a run that draws its first screen. A picture
   marked inside such a section is still redrawn: the picture agent takes it, after the
-  compositions or first-screens stop where the owner kept the page or the section, after
+  compositions or first-screens stop where the owner kept the page or the section, once
+  the sheet is read where its reader kept it, after
   the language stop in a run that ends with argument and language kept, and after the
   synthesis otherwise. What a recompose mark draws in a settled run that is not a page
   rework: `docs/site/maintain.md` → 3 → Assessment A. The verdicts in a rework, and
@@ -1370,7 +1374,9 @@ from the layout component the page imports). A whole-site run's inventory:
   sheet, each page's screens are put beside the craft bar's sections, and their
   places and the page's line are printed on the sheet (below, „Each section beside the
   craft bar").
-  One sheet, labelled by section and composition: the owner names screens to redo, and a
+  One sheet, labelled by section and composition: the owner names screens to redo (→ „Where
+  a site run stops" → „The first screens": at the stop where it is asked, else in the
+  conversation), and a
   redone screen comes back as two alternatives. The picked screens are the build's
   targets (step 5).
 - **Judged against the calibration gallery, not counted.** The calibration gallery
@@ -1412,7 +1418,8 @@ from the layout component the page imports). A whole-site run's inventory:
   directions is the owner's, and a pair redrawn towards the middle first is a direction
   the owner never saw. **A stage C first screen reaches the owner the same way**, its
   place and the reader's reason printed beside it, and nothing is redrawn for them: the
-  owner names a screen to redo at the first-screens stop. The hero's first screen is read
+  owner names a screen to redo at the first-screens stop where it is asked, and in the
+  conversation where it is not (→ „Where a site run stops" → „The first screens"). The hero's first screen is read
   with its headline here as on the built page („Beside the craft bar"): a picture of the
   app the reader says shows only part of the headline's claim, or neither the problem the
   headline names nor what ends it, is redrawn before the

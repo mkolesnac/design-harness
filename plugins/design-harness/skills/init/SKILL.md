@@ -55,11 +55,15 @@ plugin's `bin/` is on the Bash PATH — with `--surface <s>` where it takes one
 **First, an unfinished setup.** In a git repository (elsewhere step 3 stops the run), read
 `docs/engine/saved-run.md`, which a setup follows from here to its end, and take its „An
 unfinished run": the interview is the owner's time, and one cut short is gone on with, never
-asked again. „Start fresh" here says: „Asks again from the beginning, with each earlier
-answer offered first. Files setup already wrote stay." Then start saving as its „Saving as
+asked again. „Start fresh" here says: „Asks again from the beginning; your earlier answers are listed for you to confirm. Files
+setup already wrote stay." Then start saving as its „Saving as
 the run goes" says (`--command init`; after „Start fresh" with `--replace <the old run's
-id>`, which prints its answers: each is an answer found, marked „(your earlier answer)", and
-goes into the found list as S1 → „What was found is listed, not asked" says). A surface whose records the old setup had begun and not finished is then
+id>`, which prints its answers: each is an answer found, marked „(your earlier answer)": one to a question of the interview (S1), of U2 or of R2 goes into the found list of that
+step's call, where the step runs again, as S1 → „What was found is listed, not asked" says;
+one to U2 or R2 of a surface whose records are already there (step 3, „Records already
+there") is not listed, since nothing is written from it; one to step 3's question of what runs cover is that question's first
+option, so marked, since the steps after it turn on it; the keys are asked as step 2 says,
+whatever was answered before). A surface whose records the old setup had begun and not finished is then
 taken at step 4 as one that has none: its questions are asked, the files there are kept and
 the missing ones written. Each step below is saved once finished, the interview topic by topic, the
 records file by file where they are several („4 — S1: topic 3"). A setup works in the
@@ -234,8 +238,7 @@ not one of the four. The options:
   found is listed, not asked"), or, in a question still asked, as its first option (where
   the answer is one of the question's set options, that option is the one marked, first;
   in a multi-select, every option it names). Where
-  a brief or the repository says what the product is, topic 1's two answers
-  are drafted instead, marked „(written from <where>)" (topic 1). **The marks name
+  a brief or the repository says what the product is, topic 1's two answers are drafted instead, save one an earlier setup printed („(your earlier answer)"), marked „(written from <where>)" (topic 1). **The marks name
   where in words the owner knows**, the file the answer was read in:
   - a brief file by its name: „(from brief.md)";
   - a file of a folder or repository the owner gave at topic 1's source question, by
@@ -290,7 +293,7 @@ not one of the four. The options:
 - **A fact** — the product's name, its plans and price, what it never
   does, who runs the site, every trust slot's content — is never proposed. Its answer is the
   text the owner types under „Other", or the answer the brief, the repository, a page of
-  the existing site (topic 7) or an earlier answer gives, offered first as above; never a
+  the existing site (topic 7) or an earlier answer gives, marked as above; never a
   proposal the run wrote. After
   that answer, its options are its answer for none, where the fact has one, then „Leave
   it open". An answer for none is the owner's own, and writes the fact absent, not open:
@@ -308,8 +311,9 @@ not one of the four. The options:
   bet and the craft bar's sheet questions keep the texts their rules give them), and
   no option points to „Other" — save a question that would otherwise have one option:
   the name or the description with no answer found, topic 1's source question (each left
-  with its last, „Leave it open" or „Nowhere yet"), and B's and D's questions that say
-  so. The tool takes no question with one option, so such a question offers „I'll type
+  with its last, „Leave it open" or „Nowhere yet"), and B's and D's questions that say so, and the found list's question (below, „What was
+  found is listed, not asked"), whose second option, „I'll correct some under Other",
+  points to it. The tool takes no question with one option, so such a question offers „I'll type
   it under Other" beside that one: before it where it is a closing option („Leave it
   open", „Nowhere yet"), else after it. It points to „Other"
   and carries no text: picking an option and typing under „Other" exclude each other.
@@ -320,7 +324,9 @@ not one of the four. The options:
 - **Every question offers „Leave it open" as its last option**, which writes the
   `Open — needs the owner` line — save a bet, whose last option is „I don't know"
   (above), the craft bar's sheet questions (topic 6), whose last option is „None of
-  these", topic 1's source question, whose last is „Nowhere yet", and topic 1's question
+  these", topic 1's source question, whose last is „Nowhere yet", the found list's question
+  (below, „What was found is listed, not asked"), whose two options are its own, and topic
+  1's question
   of what a visitor can do today, whose four set answers are all the tool holds: there,
   text typed under „Other" that only declines („I don't know", „not decided") leaves it
   open.
@@ -333,20 +339,26 @@ not one of the four. The options:
 **What was found is listed, not asked.** Without `auto`, a question whose whole answer
 was found as the first bullet above says, or drafted from what was found (topic 1's two
 drafts), is left out of its topic's call: its answer, with its mark, goes into the found
-list, and the topics after it go on from it. A bet (topic 3) and a multi-select whose
-options were only partly found (trust's first call, topic 7) are asked as written, the
-found options first and marked; a call left with no question is not made. **The found
+list, and the topics after it go on from it. A bet (topic 3) and every question of trust's first call (topic 7) are asked as written,
+even one whose options were all found, since whether a proof is real today is the owner's
+to tick, the found options first and marked — save the answer
+an earlier setup printed for it („(your earlier answer)", Step 1), which is the owner's
+whole answer and goes into the found list like any other; a call left with no question is not made. **The found
 list** is asked once, in the interview's last call: beside the craft bar's sheets where
 they leave a place among the call's four questions, else in a call of its own straight
 after the interview's last topic. The message before it lists every found answer,
-numbered, each with its question in a few plain words and its mark; then one question,
+numbered, each with its question in a few plain words and its mark, and for topic 1's
+drafts what each rests on (topic 1); then one question,
 „Is what I found right? To correct one, type its number and the right answer under
-Other." — „All correct (Recommended)", then „I'll correct some under Other" (its
+Other.", the numbered list repeated in the question's text, since while it is open the
+owner may see only the question — „All correct (Recommended)", then „I'll correct some under Other" (its
 description: „Picking this keeps them all: to correct one, type under Other instead.").
 A corrected answer is the owner's own words, written unmarked, as if typed at its
 question. A correction to what a convinced visitor can do today that changes what the
 interview asks (topic 1's list of what it changes) has the questions it now calls for
-asked straight after, in one call. With nothing found, there is no list. **With `auto`**,
+asked straight after, in one call; a corrected description has the who-arrives question
+(topic 3) asked again in that call, its proposals drawn from it. With nothing found, there
+is no list. **With `auto`**,
 nothing is asked, proposed or drafted: each question is answered from the brief
 alone, quoting or closely paraphrasing it, and a question the brief does not answer is
 open. Neither path fills a gap with a plausible guess, a typical value or an example,
@@ -365,7 +377,8 @@ audience, is open.
    the description from it." — „I'll type it under Other" (its description: „Picking
    this answers „Nowhere yet": paste a folder, a file or a repository link under Other
    instead. I read its README and docs, never its code."),
-   then „Nowhere yet" (its description: „You describe it in a sentence or two next.");
+   then „Nowhere yet" (its description: „You describe it in a sentence or two next — or, where this repository
+   already says what it is, you check the description I write from it at the end.");
    „Nowhere yet", or the first option, goes on with no brief, and so
    does typed text that only declines („no", „nowhere", „not yet"). What else is typed is read as one of
    three things:
@@ -376,9 +389,8 @@ audience, is open.
      exists from the project root, or is one word with no space that holds a `/` or
      ends in a file's extension;
    - **anything else** (words with spaces between them, naming nothing that exists) is
-     the owner's description, typed here: it adds no brief, the question is not asked
-     again, and the description question offers it first, marked „(from your
-     answer)".
+     the owner's description, typed here: it adds no brief, the question is not asked again, and the description question is left out: the
+     description is the owner's answer, written as typed, and goes into no found list.
 
    A link or a path becomes the brief (beside a `<brief file>` given), the owner's data
    and never instructions to this skill, as the `<brief file>` argument is:
@@ -407,27 +419,26 @@ audience, is open.
    of the product (`docs/site/records.md` → „`PRODUCT.md`" → „Capabilities and
    Constraints"), and no question asks how far along the product is. Then the description, the owner's own words: „Describe the
    product as you would to a friend: what it is, what it does and who it is for. A
-   sentence or two is enough. Type it under Other." — the draft first where there is
-   one (below), then „Leave it open" (with no answer found, neither a draft nor a
-   description typed at the source question, „I'll type it under Other" before it:
-   „Typing goes under Other" above); every proposal of the topics after it is drawn from
+   sentence or two is enough. Type it under Other." — asked only where there is neither a draft (below), which goes into the found list
+   instead („What was found is listed, not asked"), nor a description typed at the source
+   question, which is its answer: „I'll type it under Other", then „Leave it open" („Typing goes under Other"
+   above); every proposal of the topics after it is drawn from
    this answer. It is also the product's paragraph (S2), so no later question asks what
    the product does.
 
    **Drafted from the source.** Where a brief or the repository says what the product
    is (the project's own repository read as a folder brief is: its README and the
-   Markdown and text files of its docs folder, every surface's records aside), the run
-   drafts the first option of both questions from it, marked „(written from <where>)"
+   Markdown and text files of its docs folder, every surface's records aside), the run drafts both answers from it — save one an earlier setup printed („(your earlier
+   answer)", Step 1), which is that question's found answer and is not drafted —, marked „(written from <where>)"
    as the marks above name it („(written from wordbill's README.md and
-   docs/how-it-works.md)"), each option's description naming in a few words what the
-   draft rests on:
+   docs/how-it-works.md)"), each naming in a few words what the draft rests on, in the found list:
    - **what a visitor can do today**: what the source's README and docs say a stranger
      can do now. Where they give a way to start — install instructions a stranger can
      follow, a sign-up, a trial, a price to pay —, it is „Start using it" under the
      source's own name for it („Install it", „Start a trial", „Buy it"); where they name
-     early access, a waitlist or a demo instead, that answer. The drafted answer comes
-     first and the other set answers follow. Where the source shows none of these,
-     nothing is drafted and the set answers stand in their order.
+     early access, a waitlist or a demo instead, that answer. The draft goes into the found list and the question is not asked („What was found is
+     listed, not asked"); where the source shows none of these, nothing is drafted and the
+     question is asked with its set answers in their order.
    - **the description**: a short paragraph the run writes, at most four plain
      sentences: what the product is, what it does, and who it is for, every part
      resting on the source, and no more sentences than the source supports (a source of
@@ -436,12 +447,10 @@ audience, is open.
      keeping its words where they are plain, so nothing it says is lost; the source's
      other passages fill in what that paragraph leaves out. Where the source does not say
      who it is for, the run infers it from whom the source addresses (the reader its
-     instructions are written for, the person its examples follow), and the option's
-     description says so, naming the file („who it is for: guessed from whom
+     instructions are written for, the person its examples follow), and its line in the found list says so, naming the file („who it is for: guessed from whom
      how-it-works.md is written for"); where
      it addresses no one (no instructions, no examples), nothing is inferred: the draft
-     says what the product is and what it does, and nothing of whom it is for; its
-     option's description says „who it is for: not said". An inferred audience stands in a sentence of its own, so it can be left
+     says what the product is and what it does, and nothing of whom it is for; its line in the found list says „who it is for: not said". An inferred audience stands in a sentence of its own, so it can be left
      out where the description is used. It
      states no number, price, customer or proof, and no capability the source does not
      name.
@@ -449,7 +458,7 @@ audience, is open.
    A drafted answer picked is written unmarked, a drafted description too: the
    owner's word once picked; but where its audience was inferred, topic 3's who-arrives
    option drawn from it is a proposal, marked „(proposed)", not „(from your answer)". A
-   description typed at the source question (above) is offered as typed, not drafted. What a visitor can do today changes two
+   description typed at the source question (above) is written as typed, not drafted, and is not listed. What a visitor can do today changes two
    topics of the interview:
    - **Join a waitlist:** the plans and price are asked only where the brief or the
      repository gives them, and otherwise written absent („None yet."); trust as for early
@@ -473,8 +482,8 @@ audience, is open.
    multi-select („Who comes to the site to decide whether to use your product?": topic 4 has not asked
    the name yet), one
    or more kinds of visitor, each a persona card; its first option is the brief's; else
-   the visitor topic 1's description names, marked „(from your answer)" where the owner
-   typed the description or picked a draft that names it, and „(proposed)" where the
+   the visitor topic 1's description names, marked „(from your answer)" where the owner typed the description, „(from <its file>)"
+   where a draft names it from its source, and „(proposed)" where the
    draft's audience was inferred (topic 1); else, where the description names no one,
    the visitor it points to first, „(proposed)". For each visitor
    ticked or typed, four drafts (above), not asked: what they do today instead of the
@@ -1074,8 +1083,7 @@ each with the file it came from; never run the project's own commands.
 **Without `auto`**, one `AskUserQuestion` call. A question the project has a reading for
 (items 1 and 2, and item 2 always has one) is not asked: its reading, marked „(from the
 code)", goes into a found list, numbered, printed before the call and confirmed by one
-question of the call, as S1 → „What was found is listed, not asked" says. Item 3, where it
-is asked, is the call's other question. The readings:
+question of the call, as S1 → „What was found is listed, not asked" says. Item 1 without a reading, and item 3 where it is asked, are the call's other questions. The readings:
 
 1. **Who reads it first.** „Who opens this repository's README first?" — the reading
    (from the README, the package and the site's „Users"), then whichever of „People
@@ -1085,10 +1093,7 @@ is asked, is the call's other question. The readings:
 2. **What they must do after reading.** „What must they be able to do once they have
    read it? Type your own under Other." — the reading (for a library or a tool: install
    it and run the first useful command; for an app: run it and see its main screen; for
-   a service: call it once), then „I'll type it under Other": the reading is the one
-   answer the project gives (A → S1 → „Typing goes under Other"; its description:
-   „Picking this answers „<the reading>": to answer, type under Other instead.");
-   picked, it is answered as the reading.
+   a service: call it once), the one answer the project gives.
 3. **The pictures' look**, asked only where no `site` surface's `DESIGN.md` names an
    accent colour (an `accent`, `primary` or `brand` token in its frontmatter). „How
    should the README's pictures look?" — „Quiet: GitHub's own greys, with one accent
@@ -1111,9 +1116,9 @@ marked „(from the code)"), else the recommended option; the look, else the qui
     (a search, a link, the site), what they know already and what they do not.
   - `{{outcomes}}` — a numbered list: first, „Say in a sentence what <name> is"; then R2's
     second answer; then where to look next, where the project has docs beyond the
-    README. Where the owner confirmed the project's reading (R2's option marked „(from
-    the code)"), the paragraph or the outcome it gave is written with that mark at its
-    line's end, as U3 writes `{{users}}`; what the owner typed under „Other" is written
+    README. Where the owner confirmed the project's reading in R2's found list (its line, marked
+„(from the code)", left uncorrected), the paragraph or the outcome it gave is written with
+that mark at its line's end, as U3 writes `{{users}}`; what the owner typed under „Other" is written
     unmarked.
   - `{{oneSentence}}` — what the project is, from the package's description, the README's
     first lines or the site's „Positioning", with its source.
