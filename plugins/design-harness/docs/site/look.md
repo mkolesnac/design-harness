@@ -89,8 +89,10 @@ pick".
     arrangement returns that arrangement. A third-party capture never goes to an image
     generator; a reader that only judges pictures may see the gallery's `references/`.
   - **One sheet**, the three pairs side by side beside the current candidate's same two
-    screens, each labelled by its direction, with the run's read of each in a line and
-    the one it reads as strongest — made once the pairs' readings are back, so the
+    screens, each labelled by its direction, with the run's read of each in a line that
+    also says where the direction moves, in its card's words (3a, „where it moves"), or
+    that it stays still, since the comps are stills and the motion is first built on the
+    coded pair, and the one it reads as strongest — made once the pairs' readings are back, so the
     strongest it names is the run's own read after them and the option the stop
     recommends, not the directions agent's pick before anything was drawn. The owner
     picks a direction, combines two, names what to change, rejects all three (a new
