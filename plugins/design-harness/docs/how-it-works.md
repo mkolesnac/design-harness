@@ -312,7 +312,8 @@ changed since the site was last checked, Claude says so in one sentence at the e
 first reply. It does this only when the last check is at least a week old, and at most once a
 day. It can't tell at that point whether a change matters to your visitors; the sync works
 that out. If an earlier sync is still waiting for you to merge it, the reminder says that
-instead.
+instead. A design run that finds the product facts older than your app also names the sync in
+its report.
 
 **The report** is what you read before you merge. It lists each change on the site with the
 old words, the new words and what changed in the app; what went into the product facts

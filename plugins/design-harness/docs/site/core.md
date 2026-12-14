@@ -524,8 +524,9 @@ A rework's comp round, and what its comps become without image generation:
   `defaults.facts.maxAgeDays` days old. A stamp the pattern does not find, or one with no
   commit while there is a `ui` surface, counts as behind. The run refreshes nothing:
   when they are behind, it goes on with them as they are, and its report says so in one
-  line, naming the commits or the stamp's age and `/design-harness:improve <s> refresh the facts`, which the
-  owner starts. No run starts it.
+  line, naming the commits or the stamp's age and `/design-harness:sync`, which the owner
+  starts, typed alone, and which brings the facts and the pages that state them up to date
+  together (`docs/site/sync.md`). No design run starts it.
 
 ## 2 — Capture
 

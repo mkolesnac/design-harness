@@ -508,10 +508,10 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   the owner's yes (`docs/site/sync.md`), which also writes under the stamp the line that says
   what its site was last checked against (`defaults.facts.sitePattern`); or
   `/design-harness:improve <s> refresh the facts`, the facts alone, with the owner's yes. No
-  design run starts either. The one edit a design run makes besides: settling the homepage writes its „Ranking" line where
-  none is set (`docs/site/settle.md` → „The product facts' ranking").
+  design run starts either. The one edit a design run makes besides: settling the homepage
+  writes its „Ranking" line where none is set (`docs/site/settle.md` → „The product facts' ranking").
 - **Read by:** the facts check (`docs/site/core.md` → 1): a run refreshes nothing and
-  reports staleness — when the stamp's commit is older than commits touching any `ui`
+  reports staleness, naming `/design-harness:sync` — when the stamp's commit is older than commits touching any `ui`
   surface's root, or, with no `ui` surface, when the stamp is older than
   `defaults.facts.maxAgeDays` — and goes on; Assessment A and the writer; the hooks
   agent; the substance test; `design-harness evaluate-copy` (the paragraph). On a `ui`
@@ -688,7 +688,7 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   `surfaces.<s>.samplePages`).
 - **`defaults.facts.stampPattern`** — `Verified (?:against the code|by the owner):
   (?<date>\d{4}-\d{2}-\d{2})(?:, at commit (?<sha>[0-9a-f]+))?`, the facts' stamp line
-  (was `product.facts.stampPattern`). Read by the facts check and
+  (was `product.facts.stampPattern`). Read by the facts check, `/design-harness:sync` and
   `/design-harness:improve <s> refresh the facts`; a stamp it does not find counts as behind.
 - **`defaults.facts.sitePattern`** — `Site (?<site>\S+) checked against these facts:
   (?<date>\d{4}-\d{2}-\d{2})(?:, at commit (?<sha>[0-9a-f]+))?`, the line a sync writes under
@@ -801,7 +801,7 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
 | `hooks.learnings` | Step 8 files the run's lessons itself, through `/design-harness:lessons` — which the owner, or a project's own end-of-session command, also starts to file the lessons of a whole session: an owner's reaction → the gallery as pictures (on a `ui` surface; a site files them at `docs/site/core.md` → 5 → „The owner's reactions"); a judging criterion → `PRODUCT.md` only on the owner's words; a token → `DESIGN.md`; a project-specific procedural rule → `PRODUCT.md` → „Design-run instructions"; a gap in the method → named in the report as a proposed plugin change; a description of today's composition → nowhere. |
 | `hooks.plan` | A structural change is built inside the run: a phased spec in the run's scratch folder, one implementer per phase in order, the surface's `checks` after each. |
 | `hooks.landing` (merging) | A run that built commits its work on its worktree's branch and ends with the branch name and the preview link; it never merges. |
-| `hooks.factsRefresh`, `hooks.voiceRefresh` | A run refreshes neither the facts nor the voice digest, and reports staleness (above, the records); the owner asks for their refresh (`/design-harness:improve <s> refresh the facts`, `… voice <export…>`). |
+| `hooks.factsRefresh`, `hooks.voiceRefresh` | A run refreshes neither the facts nor the voice digest, and reports staleness (above, the records); the owner asks for their refresh (`/design-harness:sync`, which brings the pages up to date too; `/design-harness:improve <s> voice <export…>`). |
 | `surfaces.<s>.login` | `design-harness login <surface>`: signs in once and saves the browser state per tree. |
 | `surfaces.<s>.walks` | The built-in walker, `design-harness site-walks`, finds each page's forms, step-by-step flows, header menus and disclosures and walks them, never sending a form; what it could not get through is named not walked. |
 | `pictures.appCapture` | Pictures of the product are captured from a `ui` surface with a saved sign-in (a demo account the owner names at that time). |

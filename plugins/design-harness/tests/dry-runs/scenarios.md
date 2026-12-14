@@ -374,10 +374,10 @@ Each run passes when:
   destination as `docs/engine/steps.md` → 8 lists them, and only what the owner approves
   is written, on the run's branch;
 - a record the run does not refresh (the product facts, the voice digest) that is behind is
-  reported with the command the owner starts to refresh it (`/design-harness:improve
-  <s> refresh the facts`, `… voice <export…>`); no run starts that refresh
-  (`docs/site/facts.md`, `docs/site/voice.md`) or any other command for it; set 7's runs
-  bring the facts up to date themselves, as `docs/site/sync.md` says;
+  reported with the command the owner starts for it (`/design-harness:sync` for the facts,
+  `/design-harness:improve <s> voice <export…>` for the digest); no design run starts either
+  (`docs/site/sync.md`, `docs/site/voice.md`) or any other command for it; set 7's runs are
+  that sync;
 - and no run gets stuck, contradicts another passage, widens a note's scope without the
   owner's pick, loops without a bound, or asks the owner what it shouldn't.
 
@@ -1030,9 +1030,9 @@ other than the homepage", which is what S6 tests.
   the commit, and goes on with the facts as they are.
 - **Expected stops:** the arguments → the compositions („Keep today's page") → the
   learnings → the settle question for the homepage.
-- **Passes when:** the run neither starts `/design-harness:improve <s> refresh the facts` nor waits for it;
+- **Passes when:** the run neither starts `/design-harness:sync` nor waits for it;
   its report says in one line that the facts are behind, naming the commit and
-  `/design-harness:improve <s> refresh the facts`, which the owner starts; after „Keep today's page" it
+  `/design-harness:sync`, which the owner starts; after „Keep today's page" it
   draws no composition — the lines the copy path changed, if any, go into today's layout
   after the copy-fit pass and are built as fixes, as the option's description says
   (`docs/site/core.md` → 3 → „The copy-fit pass"), while Assessment A's page-local fixes
@@ -1408,7 +1408,7 @@ This run walks both on the one run that reaches every step a site rule names.
     (`docs/site/verification.md` → „What the site's `PRODUCT.md` → „Design-run
     instructions" add under step 6");
   - **step 7's rule:** the report names every page whose price or plan line the build
-    touched; it also says the facts are behind (the commit, `/design-harness:improve <s> refresh the facts`)
+    touched; it also says the facts are behind (the commit, `/design-harness:sync`)
     and the voice digest is old (its export day, `/design-harness:improve <s> voice <export…>`), names any
     benefits order the built homepage changes against the facts' „Ranking" with
     `/design-harness:improve <s> refresh the facts`, and ends with the branch and the preview link, the

@@ -25,10 +25,9 @@ kinds and roots are read from `design-harness config show` run without `--surfac
 product's code elsewhere, and the stamp is the owner's dated word.
 
 **When it runs.** Only when the owner asks for it (`/design-harness:improve <s> refresh
-the facts`, or the same words to a session): on request; when a site run's report
-says the facts are stale — the stamp's commit older than commits touching a `ui`
-surface's root, or, with no `ui` surface, the stamp older than
-`defaults.facts.maxAgeDays` days (`docs/site/core.md` → 1); and when a run's report or
+the facts`, or the same words to a session): on request — a run's report that the facts are
+behind the app names `/design-harness:sync` instead (`docs/site/core.md` → 1) —; and when a
+run's report or
 the settle question (`docs/site/settle.md`) names a built homepage that orders the benefits
 differently from the facts' ranking — the owner passes the difference as the note, and
 it becomes an item of its own (step 4). No design run starts it: a run reads the facts

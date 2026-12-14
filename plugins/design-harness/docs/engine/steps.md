@@ -1147,8 +1147,9 @@ for steps 2–5, and the build is someone else's:
 - What the procedure adds to the report, and every staleness the run noticed in a
   record it does not refresh (the product facts, the voice digest), with what makes it
   behind (the facts' commits or the stamp's age; the digest's export day) and the
-  command the owner starts to refresh it — a site's record task, named on the
-  project's site surface whatever the run's surface.
+  command the owner starts for it: for the facts `/design-harness:sync`, typed alone, which
+  brings them and the site's pages up to date together; for the digest a site's record task,
+  named on the project's site surface whatever the run's surface.
 - Where the run committed the settings file step 0 wrote (1 → „Isolation", item 3),
   what the main tree's copy needs before the merge.
 - **The branch and the preview link.** A run that built has committed its work on its
