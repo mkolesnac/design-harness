@@ -56,14 +56,7 @@
  * run still closes. It saves nothing: a step that submits a form is a data write
  * and the caller's to undo. Prints one JSON line per capture with the final URL,
  * the page's scrollWidth (a horizontal-overflow check at phone width), its
- * docHeight and any measured boxes, then every file written. Where a state's steps
- * press or type, its entry also carries `actions`: the presses (`click`, `press`) and
- * the fields typed into (`fill`, `type`), counted up to each `shot` and then to the end
- * — `[{ "until": "first-item", "presses": 6, "typed": 4 }, { "until": "second-item", … },
- * { "until": "end", … }]` — so an entry made twice, with a shot after each item, gives
- * what the first item asks of a person, what each further one asks, and what finishes
- * them (a save of the whole form). Its steps run once per viewport: a state that writes
- * names one viewport.
+ * docHeight and any measured boxes, then every file written.
  *
  * Exit codes: 0 every capture written; 1 bad usage or an invalid settings
  * file; 2 the browser failed or a capture is missing (the
@@ -93,9 +86,7 @@ states file: [{ "name", "route", "viewports"?, "kinds"?, "steps"? }]; a step is 
   press "Enter"|"ArrowDown"|"Shift+Tab"… · measure {…as click, props?: ["backgroundColor",…]}
   scroll "top"|"bottom"|<css> · wait <ms> · waitFor <text>
   shot "<label>" (a screenshot at that moment: <name>-<label>-<width>.png) · report "<label>" (prints the focused
-  field, open dialogs' text and field values, toasts, lit rows and scroll position at that moment, clipped)
-each capture's JSON line carries "actions" where its steps press or type: presses (click, press) and
-  fields typed (fill, type), counted up to each shot and then to the end`;
+  field, open dialogs' text and field values, toasts, lit rows and scroll position at that moment, clipped)`;
 
 async function main() {
   const argv = process.argv.slice(2);

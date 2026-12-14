@@ -233,34 +233,6 @@ export function validateStates(json) {
   return { states: json };
 }
 
-/**
- * What a state's steps ask of a person: its presses (`click`, `press`) and the fields it
- * types into (`fill`, `type`), counted up to each `shot` step and then to the end — so an
- * entry made twice with a shot after each item gives the first item's cost, each further
- * item's, and what finishes them. `[{ until: <shot label> | 'end', presses, typed }]`, or
- * null where the steps hold no press and no typing.
- */
-export function countActions(steps) {
-  const segments = [];
-  let presses = 0;
-  let typed = 0;
-  let any = false;
-  for (const step of steps) {
-    if (step.click || step.press) presses += 1;
-    else if (step.fill || step.type) typed += 1;
-    else if (step.shot) {
-      segments.push({ until: step.shot, presses, typed });
-      presses = 0;
-      typed = 0;
-      continue;
-    } else continue;
-    any = true;
-  }
-  if (!any) return null;
-  segments.push({ until: 'end', presses, typed });
-  return segments;
-}
-
 /** `<name>-<width>-<kind>.png` — the width alone names the viewport, as `mock-shots` does. */
 export function captureName(name, viewport, kind) {
   return `${name}-${viewport.width}-${kind}.png`;
@@ -281,8 +253,7 @@ export function planCaptures(states, { viewports, kinds, outDir, base }) {
       for (const step of s.steps ?? []) {
         if (step.shot) files[`shot:${step.shot}`] = `${outDir}/${s.name}-${step.shot}-${viewport.width}.png`;
       }
-      const actions = countActions(s.steps ?? []);
-      plan.push({ name: s.name, url: `${base}${s.route}`, viewport, steps: s.steps ?? [], files, ...(actions ? { actions } : {}) });
+      plan.push({ name: s.name, url: `${base}${s.route}`, viewport, steps: s.steps ?? [], files });
     }
   }
   return plan;
@@ -428,7 +399,6 @@ export function buildRunCode({ hideCss = '', plan }) {
     '    const entry = { name: c.name, width: c.viewport.width, url: page.url(), ...size };',
     '    if (measured.length > 0) entry.measured = measured;',
     '    if (reports.length > 0) entry.reports = reports;',
-    '    if (c.actions) entry.actions = c.actions;',
     '    results.push(entry);',
     '  }',
     '  return JSON.stringify(results);',

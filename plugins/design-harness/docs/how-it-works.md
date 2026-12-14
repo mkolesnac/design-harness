@@ -212,24 +212,6 @@ does this while it diagnoses, and again after the build.
   customer tells you they couldn't find something, believe the customer: put it in your
   request, and it becomes the first thing the reader looks for.
 
-**How much work is it?** Finding the place is one question. Doing the job many times
-is another. When a task means entering several things in a row, such as the forty
-clients a new user brings, the run enters two of them on your empty test account. It
-counts the clicks and typed fields the first one takes, and the next one, and multiplies
-by the number from your usage figures. Clicks that aren't the item's own details are
-extra work: opening the form again, choosing the same place again, saving or confirming
-each item.
-
-- **When it is a problem.** If your usage figures say people enter about ten or more in
-  a row, extra work is a problem the run fixes. Below that, or with no number, you only
-  see the counts.
-- **Before and after.** The run counts again after the build, so you see whether the
-  extra work went down.
-- **What it writes.** It removes the two items afterwards and never sends anything:
-  where saving an item would also send it, it stops just before that click. It doesn't
-  count where the items can't be removed, where an item needs a file attached, where
-  your notes name no empty test account, or on records that other people work on.
-
 **A new screen of the app.** Name a route the app doesn't have yet and say what the
 screen is for: who uses it, what it shows and what they can do there. That description
 is the screen's brief. You can also leave the route out and ask for "a screen where…";

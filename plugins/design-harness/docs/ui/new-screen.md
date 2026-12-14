@@ -129,14 +129,13 @@ inventory.
   3 → „Assessment A's reading" returns them for step 4's `--labels` reading; and the findings
   on those screens that bear on the new one. It scores nothing, and none of its findings
   is built: each goes to the report with the command that would fix it.
-- **Assessment B, the before score, the copy reader, the path reader and the count of a
-  task that enters several things do not run here**: there is no screen to detect,
-  score, read, find or enter into, and nothing is persisted with `critique-storage`
+- **Assessment B, the before score, the copy reader and the path reader do not run
+  here**: there is no screen to detect, score, read or find, and nothing is persisted with `critique-storage`
   (this replaces the Detector row of `docs/engine/steps.md` → „Who does what" and that
   file's 3 → „Assessment B starts right after step 1", and, for step 3, the copy reader's
   and the path reader's rows and „The design review starts with the copy reader beside it" of
-  `docs/ui/core.md` → „Who does what", and core's 3 → „The copy reader", „The path
-  reader" and „A task that enters several things is counted").
+  `docs/ui/core.md` → „Who does what", and core's 3 → „The copy reader" and „The path
+  reader").
   Assessment B and the score run first at step 6; the new screen's lines, its entry's
   label among them, are read at step 4 (`docs/ui/core.md` → 4 → „New lines are read
   before they are printed"), the question file written then as `docs/ui/core.md` → 3 →
@@ -247,10 +246,7 @@ inventory.
   the build there was nothing to find: one task, the brief's one thing in the user's
   everyday words, with the amount the usage figures give it (`docs/ui/core.md` → 3 →
   „Usage figures"), starting where a signed-in user lands. A finding on the way to the
-  screen is a miss: its entry is the run's. Where that task enters several things, it
-  is counted here for the first time, after the build (`docs/ui/core.md` → 3 → „A task
-  that enters several things is counted"), and extra work on a figure of ten or more is
-  a miss.
+  screen is a miss: its entry is the run's.
 - **The screen readers** compare what the screen is for with the brief's one thing
   (`docs/ui/core.md` → 6 → „A blind screen reader per state").
 

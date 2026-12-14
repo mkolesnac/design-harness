@@ -50,10 +50,8 @@ the incumbent design.
   state, not walked, and gets no cognitive walkthrough — all of these belong to the
   screen runs in the queue. What lies outside the sample — a flow's other steps, a
   screen's other tabs and states — is not judged in this run, not from its source
-  either (`docs/engine/steps.md` → 2: never judge from source), the e-mails (below),
-  the screens the path reader passes on its way (3) and the places a counted task enters
-  its items (`docs/ui/core.md` → 3 → „A task that enters several things is counted")
-  aside: step 7 names it not
+  either (`docs/engine/steps.md` → 2: never judge from source), the e-mails (below) and
+  the screens the path reader passes on its way (3) aside: step 7 names it not
   judged, for a run of its screen.
 - **The e-mails are read whole.** With no inventory agent to read them, the e-mail
   reader — a background agent started with the first capture batch — reads every e-mail
