@@ -548,8 +548,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 
 - **Holds:** the stamp (export day, the days covered, rows per kind of source, the
   source, the mapping it was counted with), why they said no counted per segment, the
-  nos before the pitch apart from those after it, objections by theme, what decided a
-  demo or a purchase, the words they used, what the digest does not say; no names,
+  nos before the pitch apart from those after it, what frustrates them about today's way
+  by theme, objections by theme, what decided a demo or a purchase, the words they used, what the digest does not say; no names,
   organisations, towns, phone numbers, e-mails or registry numbers.
 - **Written by:** `/design-harness:improve <s> voice <export…>` only. A run never starts it.
 - **Read by:** the hooks agent, as committed in the run's own tree (`docs/site/page.md`

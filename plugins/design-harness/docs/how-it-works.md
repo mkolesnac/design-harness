@@ -243,8 +243,9 @@ evidence.
 demos, interviews, support messages or sales notes, as a CSV file or as text. Leave out
 the columns with names, e-mails and phone numbers. Then run
 `/design-harness:improve web voice <the files>`. Claude shows you how it will read the
-export, and after your yes it writes a summary of the reasons people gave for saying no and
-what made others buy, with counts, to `audience/voice.md`. Each export replaces the whole
+export, and after your yes it writes a summary to `audience/voice.md`: what bothers people
+about the way they manage today, the reasons they gave for saying no, and what made others
+buy, each with counts. Each export replaces the whole
 summary, so export the whole period you want counted, not only what is new. After two
 months a run's report says the summary is too old, and you make it again from a fresh
 export.

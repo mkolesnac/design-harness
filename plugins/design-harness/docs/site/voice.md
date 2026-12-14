@@ -104,6 +104,16 @@ The digest's layout:
   site's `PRODUCT.md` → Users → „Why they say no" (`surfaces.<s>.records.product`):
   where it quotes an earlier count, a share of the nos after the pitch that moved by
   more than five points is named.
+- **What frustrates them about today's way, by theme.** Every free text, whatever its
+  outcome and whether it came before the pitch or after it, read for what people say is
+  wrong with how they do the job today: what is wrong with the result it leaves them with
+  and what that costs them, then the effort it takes. The themes are in the audience's
+  own terms, in the language they were said, each with its count, the segments it comes
+  from and up to three short examples. What they do today, said without a complaint („we
+  use a spreadsheet"), is no frustration, and a doubt about this product is an objection;
+  a text that says both counts in each part. A complaint about a tool they use is written
+  as what it leaves them with, never as a judgement of the tool. Where nobody said
+  anything of the kind, the part says so.
 - **Objections by theme.** Every free text but the reasons given before the pitch, read
   and grouped into themes in the
   audience's own terms, in the language they were said, each theme with its count, the
@@ -127,8 +137,10 @@ generalises past them: thirty notes are thirty notes.
 
 ## Step 4 — Report
 
-Print the stamp, the five largest themes with their counts, every share that moved
-against `PRODUCT.md`, and the digest's path. A moved share is the owner's to carry into
+Print the stamp, the five largest themes of frustrations and the five largest of
+objections with their counts, every frustration the product facts do not hold or hold
+only as a draft („(drafted by Claude, <date>)"), every share that moved
+against `PRODUCT.md`, and the digest's path. Such a frustration and a moved share are the owner's to carry into
 `PRODUCT.md` or the product facts (`surfaces.<s>.records.facts`, through
 `/design-harness:improve <s> refresh the facts`, which the owner starts): say so in one line and edit
 neither. Say that the digest is stale once its export day is more than

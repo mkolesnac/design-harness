@@ -11,6 +11,11 @@ sales calls (a CSV export of the call log). Invented: the fixture's digest.
 | „Agencies want their own invoice format" | 4 | 29 % |
 | No reason given | 4 | 29 % |
 
+## What frustrates them about today's way, by theme
+
+- **A count they cannot prove** — 5 calls. „The agency questioned the words and I had nothing to send."
+- **Retyping the counts** — 3 calls. „I copy every number over by hand."
+
 ## Objections by theme
 
 - **The month-end evening is normal** — 6 calls. „It's one evening, I live with it."
