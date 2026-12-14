@@ -1,0 +1,360 @@
+/**
+ * run: the pure half (arguments, the answers that are never saved, the moved paths), then
+ * the tool run as a session runs it, in throwaway repositories: a run saved by one session
+ * and resumed, finished or thrown away by another.
+ */
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { afterAll, describe, expect, test } from 'vitest';
+
+import { BIN, addWorktree, cleanup, git, makeRepo, tempDir } from '../../tests/helpers.mjs';
+import { WITHHELD, ago, answersOf, holderOf, mayHoldSecret, movePaths, newId, notesHoldStep, parseArgs, withStep } from './runLib.mjs';
+import { copyFolder, processStart } from './runStore.mjs';
+
+const children = [];
+afterAll(() => {
+  for (const c of children) c.kill();
+  cleanup();
+});
+
+/** A process that stays alive, standing in for a Claude window. */
+function windowProcess() {
+  const c = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' });
+  children.push(c);
+  return c.pid;
+}
+/** Process numbers no system gives out, one per session that has ended. */
+let gone = 2 ** 22;
+const GONE = gone;
+
+/** One Claude session: its id, its process, its scratchpad. */
+function session(name, { pid = (gone += 1) } = {}) {
+  const scratch = tempDir('dh-scratch-');
+  const run = (cwd, ...args) => {
+    const r = spawnSync(process.execPath, [BIN, 'run', ...args], {
+      cwd, encoding: 'utf8', env: { ...process.env, CLAUDE_CODE_SESSION_ID: name, CLAUDE_PID: String(pid) },
+    });
+    return { code: r.status, out: r.stdout, err: r.stderr };
+  };
+  return { name, scratch, run };
+}
+
+const idOf = (out) => /^run: (\S+)$/m.exec(out)[1];
+const folderOf = (out) => /^folder: (.+)$/m.exec(out)[1];
+const record = (repo, id) => join(repo, '.design-harness', 'runs', id);
+
+function start(s, repo, ...args) {
+  const r = s.run(repo, 'start', '--command', 'improve', '--scratch', s.scratch, '--surface', 'web', '--scope', 'web/pricing', '--words', "the price doesn't convince", ...args);
+  expect(r.err).toBe('');
+  return { id: idOf(r.out), folder: folderOf(r.out), out: r.out };
+}
+
+function note(folder, ...steps) {
+  writeFileSync(join(folder, 'run.md'), steps.map((x) => `## ${x}\n\nWhat it found.\n`).join('\n'));
+}
+
+describe('the arguments', () => {
+  test('each command takes its own options', () => {
+    expect(parseArgs(['start', '--command', 'improve', '--scratch', '/s', '--auto'])).toEqual({ verb: 'start', command: 'improve', scratch: '/s', auto: true });
+    expect(parseArgs(['resume', '20261214-7f3a', '--scratch', '/s', '--take-over'])).toEqual({ verb: 'resume', id: '20261214-7f3a', scratch: '/s', 'take-over': true });
+    expect(parseArgs(['finish'])).toEqual({ verb: 'finish' });
+  });
+
+  test.each([
+    [[], 'no command'], [['begin'], 'unknown command'], [['start', '--scratch', '/s'], '--command'], [['start', '--command', 'lessons', '--scratch', '/s'], '--command'],
+    [['start', '--command', 'init'], '--scratch'], [['resume', '--scratch', '/s'], 'id'], [['resume', '../x', '--scratch', '/s'], 'not a run'], [['discard'], 'id'],
+    [['save', '--step', ' '], 'name'], [['save', '--all'], 'unknown option'], [['start', '--command', 'init', '--scratch', '/s', '--replace', '..'], 'not a run'],
+  ])('%j is refused', (argv, message) => {
+    expect(parseArgs(argv).error).toContain(message);
+  });
+});
+
+describe('what is never saved', () => {
+  const ask = (question, options = [], header = '') => ({ question, header, options: options.map((label) => ({ label })) });
+
+  test.each([
+    ["The account's e-mail and password?", []],
+    ['Which account should the run use?', ["I'll sign in myself in the browser"]],
+    ['Image generation needs keys of your own. Paste them into the file, then answer.', ["I've pasted them (Recommended)"]],
+  ])('the answer to „%s"', (question, options) => {
+    expect(mayHoldSecret(ask(question, options), 'x')).toBe(true);
+  });
+
+  test('an answer that looks like a key, whatever was asked', () => {
+    expect(mayHoldSecret(ask('Which argument?'), 'sk-proj-abcdefghijklmnop')).toBe(true);
+  });
+
+  test('a design choice is saved', () => {
+    for (const q of ['Which argument?', 'Which design language?', 'Which of the sites on sheet 1 look well made to you? Tick any.', 'What can a convinced visitor do today?']) {
+      expect(mayHoldSecret(ask(q, ['Start using it', 'Keep exploring']), 'the second, quieter'), q).toBe(false);
+    }
+  });
+
+  test("the owner's words are kept whole; a withheld answer says only that it was given", () => {
+    const input = { questions: [ask('Which argument?', ['A', 'B']), ask('The password?'), ask('Not answered?')] };
+    const response = { answers: { 'Which argument?': 'A, but „shorter"\nand no exclamation marks', 'The password?': 'hunter2' }, annotations: { 'Which argument?': { notes: 'see my draft' }, 'The password?': { notes: 'hunter2' } } };
+    const saved = answersOf(input, response);
+    expect(saved).toEqual([
+      { question: 'Which argument?', options: ['A', 'B'], answer: 'A, but „shorter"\nand no exclamation marks', note: 'see my draft' },
+      { question: 'The password?', options: [], answer: WITHHELD },
+    ]);
+    expect(JSON.stringify(saved)).not.toContain('hunter2');
+    expect(answersOf(input, 'The user declined')).toEqual([]);
+  });
+});
+
+describe('the pure rest', () => {
+  test('paths move, a longer name that starts alike does not', () => {
+    expect(movePaths('<img src="/a/r1/x.png"> /a/r1-old/y /a/r1', ['/a/r1'], '/b/r1')).toBe('<img src="/b/r1/x.png"> /a/r1-old/y /b/r1');
+    expect(movePaths('/private/t/r1/x /t/r1/x', ['/t/r1', '/private/t/r1'], '/n')).toBe('/n/x /n/x');
+  });
+
+  test("a run's id says nothing of the page", () => expect(newId(new Date(2026, 11, 14), '7f3a')).toBe('20261214-7f3a'));
+
+  test('a step is recorded once, where it was last finished', () => {
+    expect(withStep([{ name: '2' }, { name: '3' }], { name: '2', at: 'x' })).toEqual([{ name: '3' }, { name: '2', at: 'x' }]);
+  });
+
+  test("the notes hold a step only under its own heading", () => {
+    expect(notesHoldStep('## 3 — Diagnose\n\ntext', '3 — Diagnose')).toBe(true);
+    expect(notesHoldStep('then 3 — Diagnose ran', '3 — Diagnose')).toBe(false);
+  });
+
+  test('who holds a run', () => {
+    const run = { session: 'a', pid: 5, pidStart: 'x' };
+    const me = { session: 'b', pid: 9, pidStart: 'y' };
+    const yes = () => true;
+    expect(holderOf(run, { session: 'a', pid: 9, alive: yes })).toBe('here');
+    expect(holderOf(run, { session: 'b', pid: 5, pidStart: 'x', alive: yes })).toBe('here');
+    expect(holderOf(run, { session: 'b', pid: 5, pidStart: 'after a restart', alive: () => false })).toBe('free');
+    expect(holderOf(run, { ...me, alive: yes })).toBe('elsewhere');
+    expect(holderOf(run, { ...me, alive: () => false })).toBe('free');
+  });
+
+  test('how long ago', () => {
+    expect([60e3, 59 * 60e3, 3 * 3600e3, 4 * 86400e3].map(ago)).toEqual(['1 minute ago', '59 minutes ago', '3 hours ago', '4 days ago']);
+  });
+
+  test('a copy skips installed packages, and copies a file once', () => {
+    const from = tempDir();
+    const to = tempDir();
+    mkdirSync(join(from, 'a', 'node_modules'), { recursive: true });
+    writeFileSync(join(from, 'a', 'x.txt'), 'x');
+    writeFileSync(join(from, 'a', 'node_modules', 'y.js'), 'y');
+    expect(copyFolder(from, to)).toBe(1);
+    expect(copyFolder(from, to)).toBe(0);
+    expect(existsSync(join(to, 'a', 'node_modules'))).toBe(false);
+  });
+
+  test('a running process has a start time', () => {
+    expect(processStart(process.pid)).toBeTruthy();
+    expect(processStart(GONE)).toBeNull();
+  });
+});
+
+describe('a run saved by one session and resumed by another', () => {
+  test('its request, steps and files come back, under the new session\'s paths', () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const { id, folder } = start(one, repo);
+    mkdirSync(join(folder, 'mocks'));
+    writeFileSync(join(folder, 'mocks', 'a.html'), `<img src="${folder}/shot.png">`);
+    writeFileSync(join(folder, 'shot.png'), Buffer.from([0x89, 0x50, 0, 1]));
+    note(folder, '2 — Capture');
+    expect(one.run(repo, 'save', '--step', '2 — Capture').code).toBe(0);
+    rmSync(one.scratch, { recursive: true });
+
+    const two = session('two');
+    const listed = two.run(repo, 'list', '--command', 'improve').out;
+    expect(listed).toContain(id);
+    expect(listed).toContain("the price doesn't convince");
+    expect(listed).toContain('free to resume');
+
+    const r = two.run(repo, 'resume', id, '--scratch', two.scratch);
+    expect(r.err).toBe('');
+    expect(r.out).toContain('finished steps: 2 — Capture');
+    const there = folderOf(r.out);
+    expect(there.startsWith(two.scratch)).toBe(true);
+    expect(readFileSync(join(there, 'mocks', 'a.html'), 'utf8')).toBe(`<img src="${there}/shot.png">`);
+    expect(readFileSync(join(there, 'shot.png'))).toEqual(Buffer.from([0x89, 0x50, 0, 1]));
+
+    // The old session no longer holds it; a third can take it up after the second ends.
+    expect(one.run(repo, 'save', '--id', id).code).toBe(3);
+    rmSync(two.scratch, { recursive: true });
+    const three = session('three');
+    const last = three.run(repo, 'resume', id, '--scratch', three.scratch).out;
+    expect(readFileSync(join(folderOf(last), 'mocks', 'a.html'), 'utf8')).toBe(`<img src="${folderOf(last)}/shot.png">`);
+  });
+
+  test('a step is not recorded until the notes say what it found', () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const { folder } = start(one, repo);
+    const r = one.run(repo, 'save', '--step', '3 — Diagnose');
+    expect(r.code).toBe(1);
+    expect(r.err).toContain('run.md');
+    note(folder, '3 — Diagnose');
+    expect(one.run(repo, 'save', '--step', '3 — Diagnose').code).toBe(0);
+  });
+
+  test('a run open in another window is not taken without being told to', () => {
+    const repo = makeRepo();
+    const one = session('one', { pid: windowProcess() });
+    const { id } = start(one, repo);
+    const two = session('two');
+    expect(two.run(repo, 'list').out).toContain('STILL OPEN');
+    expect(two.run(repo, 'resume', id, '--scratch', two.scratch).code).toBe(3);
+    expect(two.run(repo, 'discard', id).code).toBe(3);
+    expect(two.run(repo, 'resume', id, '--scratch', two.scratch, '--take-over').code).toBe(0);
+  });
+
+  test("the project's changes since the start are named", () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const { id } = start(one, repo);
+    writeFileSync(join(repo, 'price.txt'), '1');
+    git(['add', '-A'], repo);
+    git(['commit', '-q', '-m', 'price'], repo);
+    const two = session('two');
+    expect(two.run(repo, 'resume', id, '--scratch', two.scratch).out).toMatch(/changed in the project since the run started: 1\n- price\.txt/);
+  });
+});
+
+describe("the run's own worktree", () => {
+  /** A run that made a worktree, finished a step with an uncommitted edit, then was cut short in the next. */
+  function interrupted() {
+    const repo = makeRepo();
+    writeFileSync(join(repo, 'page.html'), 'today\n');
+    git(['add', '-A'], repo);
+    git(['commit', '-q', '-m', 'page'], repo);
+    const one = session('one');
+    const { id, folder } = start(one, repo);
+    const tree = addWorktree(repo, 'pricing');
+    note(folder, '1 — Worktree', '5 — Build, phase 1');
+    expect(one.run(tree, 'save', '--step', '1 — Worktree', '--entered-tree').code).toBe(0);
+    writeFileSync(join(tree, 'page.html'), 'phase 1\n');
+    writeFileSync(join(tree, 'record.md'), 'kept\n');
+    expect(one.run(tree, 'save', '--step', '5 — Build, phase 1').code).toBe(0);
+    return { repo, id, tree, one };
+  }
+
+  test('goes back to what the last finished step left, the interrupted edits put aside', () => {
+    const { repo, id, tree } = interrupted();
+    writeFileSync(join(tree, 'page.html'), 'half of phase 2\n');
+    writeFileSync(join(tree, 'half.css'), 'x\n');
+    const two = session('two');
+    const r = two.run(repo, 'resume', id, '--scratch', two.scratch);
+    expect(r.err).toBe('');
+    expect(readFileSync(join(tree, 'page.html'), 'utf8')).toBe('phase 1\n');
+    expect(readFileSync(join(tree, 'record.md'), 'utf8')).toBe('kept\n');
+    expect(existsSync(join(tree, 'half.css'))).toBe(false);
+    expect(r.out).toContain(`put aside: refs/design-harness/aside/${id}`);
+    expect(git(['show', `refs/design-harness/aside/${id}:half.css`], repo)).toBe('x');
+    expect(git(['show', `refs/design-harness/aside/${id}:page.html`], repo)).toBe('half of phase 2');
+    expect(git(['diff', '--cached', '--name-only'], tree)).toBe('');
+  });
+
+  test('is left alone where nothing was edited since', () => {
+    const { repo, id, tree } = interrupted();
+    const two = session('two');
+    expect(two.run(repo, 'resume', id, '--scratch', two.scratch).out).not.toContain('put aside');
+    expect(readFileSync(join(tree, 'page.html'), 'utf8')).toBe('phase 1\n');
+  });
+
+  test('a commit made after the last finished step stays, and is named', () => {
+    const { repo, id, tree } = interrupted();
+    git(['add', '-A'], tree);
+    git(['commit', '-q', '-m', 'phase two built'], tree);
+    const two = session('two');
+    const { out } = two.run(repo, 'resume', id, '--scratch', two.scratch);
+    expect(out).toMatch(/after the last finished step:\n- \w+ phase two built/);
+    expect(git(['log', '-1', '--format=%s'], tree)).toBe('phase two built');
+  });
+
+  test('its folder gone, it is made again from the branch', () => {
+    const { repo, id, tree } = interrupted();
+    git(['add', '-A'], tree);
+    git(['commit', '-q', '-m', 'built'], tree);
+    rmSync(tree, { recursive: true });
+    const two = session('two');
+    expect(two.run(repo, 'resume', id, '--scratch', two.scratch).out).toContain('made again from the branch');
+    expect(readFileSync(join(tree, 'page.html'), 'utf8')).toBe('phase 1\n');
+  });
+
+  test("a worktree the run did not make is never put back or removed", () => {
+    const repo = makeRepo();
+    const tree = addWorktree(repo, 'theirs');
+    const one = session('one');
+    const { id, folder } = start(one, tree);
+    note(folder, '1 — Worktree');
+    expect(one.run(tree, 'save', '--step', '1 — Worktree').code).toBe(0);
+    writeFileSync(join(tree, 'mine.txt'), 'mine\n');
+    const two = session('two');
+    expect(two.run(repo, 'resume', id, '--scratch', two.scratch).out).toContain("not the run's own");
+    expect(existsSync(join(tree, 'mine.txt'))).toBe(true);
+    expect(two.run(repo, 'discard', id).code).toBe(0);
+    expect(existsSync(join(tree, 'mine.txt'))).toBe(true);
+    expect(existsSync(record(repo, id))).toBe(false);
+  });
+
+  test('thrown away, it goes with its branch; finished, the branch stays', () => {
+    const a = interrupted();
+    const two = session('two');
+    expect(two.run(a.tree, 'discard', a.id).err).toContain('leave it first');
+    expect(two.run(a.repo, 'discard', a.id).code).toBe(0);
+    expect(existsSync(a.tree)).toBe(false);
+    expect(git(['branch', '--list', 'wt-pricing'], a.repo)).toBe('');
+    expect(git(['for-each-ref', 'refs/design-harness'], a.repo)).toBe('');
+
+    const b = interrupted();
+    expect(b.one.run(b.tree, 'finish').code).toBe(0);
+    expect(existsSync(b.tree)).toBe(true);
+    expect(existsSync(record(b.repo, b.id))).toBe(false);
+  });
+});
+
+describe('the end of a run', () => {
+  test('a reported run is not offered, and goes once its branch is merged', () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const { id, folder } = start(one, repo);
+    const tree = addWorktree(repo, 'done');
+    writeFileSync(join(tree, 'page.html'), 'new\n');
+    git(['add', '-A'], tree);
+    git(['commit', '-q', '-m', 'built'], tree);
+    note(folder, '7 — Report');
+    expect(one.run(tree, 'save', '--step', '7 — Report', '--entered-tree').code).toBe(0);
+    const two = session('two');
+    expect(two.run(repo, 'list').out).toContain('no unfinished run');
+    expect(two.run(repo, 'list', '--all').out).toContain(id);
+    git(['merge', '-q', '--ff-only', 'wt-done'], repo);
+    expect(two.run(repo, 'list', '--all').out).toContain('no unfinished run');
+    expect(existsSync(record(repo, id))).toBe(false);
+    expect(existsSync(tree)).toBe(true);
+  });
+
+  test("a run that replaces another starts with that one's answers", () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const { id } = start(one, repo);
+    writeFileSync(join(record(repo, id), 'answers.jsonl'), `${JSON.stringify({ question: 'The price?', answer: '9 dollars' })}\n`);
+    const two = session('two');
+    const next = start(two, repo, '--replace', id);
+    expect(next.out).toContain('- The price?\n  → 9 dollars');
+    expect(existsSync(record(repo, id))).toBe(false);
+    const three = session('three');
+    expect(three.run(repo, 'resume', next.id, '--scratch', three.scratch).out).toContain('→ 9 dollars');
+  });
+
+  test('a session on no run is told so', () => {
+    expect(session('x').run(makeRepo(), 'save').code).toBe(2);
+  });
+
+  test('git never sees the records', () => {
+    const repo = makeRepo();
+    start(session('one'), repo);
+    expect(git(['status', '--porcelain'], repo)).toBe('');
+  });
+});

@@ -1,0 +1,104 @@
+#!/usr/bin/env node
+/**
+ * run — saves a run's work as it goes, so a later session can go on with it.
+ *
+ *   design-harness run start --command improve|init|sync --scratch <the session's scratchpad>
+ *       [--surface <s>] [--scope <surface/page>] [--words "<the owner's words>" | --words-file <file>]
+ *       [--auto] [--replace <id>]
+ *       starts a run's record and makes its folder in the scratchpad, which it prints;
+ *       --replace throws that run away first (as `discard`) and prints its answers
+ *   design-harness run save [--step "<step>"] [--entered-tree] [--id <id>]
+ *       saves the run's folder; with --step, records the step as finished, once run.md in
+ *       that folder has a section headed with the step's name; --entered-tree says that
+ *       the worktree this runs in was made by the run
+ *   design-harness run list [--command <c>] [--all]
+ *       the unfinished runs, the last saved first (--all: the reported ones too)
+ *   design-harness run resume <id> --scratch <the session's scratchpad> [--take-over]
+ *       puts the run's folder into this session's scratchpad, its worktree back to what
+ *       the last finished step left, and prints what the run holds
+ *   design-harness run finish [<id>]
+ *       the run is over: its record goes, its branch stays
+ *   design-harness run discard <id>
+ *       throws the run away, with the worktree and the branch it made
+ *
+ * The record is <main tree>/.design-harness/runs/<id>/ (`runStore.mjs`). The session is
+ * read from the environment Claude Code gives a command. The owner's answers are saved by
+ * the keep-run hook as they are given; one that may hold a password or a key never is.
+ *
+ * Exit 0 done · 1 bad arguments, or a step run.md does not hold · 2 no such run · 3 the run
+ * is open in another Claude window.
+ *
+ * Tested by `run.test.mjs`.
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { runMain } from '../../lib/browser/surface.mjs';
+import { projectContext } from '../../lib/projectRoot.mjs';
+import { excludeRunFolders } from '../../lib/setup.mjs';
+import { NOTES_FILE, formatRun, parseArgs } from './runLib.mjs';
+import { discardRun, finishRun, listRuns, resumeRun, saveRun, sessionOf, startRun } from './runStore.mjs';
+
+const USAGE = 'usage: design-harness run start|save|list|resume|finish|discard … (--help)';
+const CHANGED_SHOWN = 40;
+
+const answerLines = (answers) => answers.flatMap((a) => [`- ${a.question}`, `  → ${a.answer}${a.note ? ` (${a.note})` : ''}`]);
+
+function printResumed({ run, aside, commits, treeNote, changed, answers, earlier }) {
+  const lines = [
+    `run: ${run.id}`,
+    `command: ${run.command}${run.auto ? ' auto' : ''}`,
+    `surface: ${run.surface ?? '(none)'}`,
+    `scope: ${run.scope ?? '(none)'}`,
+    `request: ${run.words || '(none)'}`,
+    `folder: ${run.folder}`,
+    `notes: ${join(run.folder, NOTES_FILE)}`,
+    `started from: ${run.base ?? '(no commit)'}`,
+    `finished steps: ${run.steps.length ? run.steps.map((s) => s.name).join('; ') : 'none'}`,
+    `worktree: ${run.tree ? `${run.tree.path} (branch ${run.tree.branch}${run.tree.own ? '' : ', not the run\'s own'})` : 'none'}`,
+  ];
+  if (treeNote) lines.push(`worktree note: ${treeNote}`);
+  if (commits.length) lines.push('commits made after the last finished step:', ...commits.map((c) => `- ${c}`));
+  if (aside) lines.push(`edits of the interrupted step, put aside: ${aside}`);
+  lines.push(`files changed in the project since the run started: ${changed.length}`);
+  lines.push(...changed.slice(0, CHANGED_SHOWN).map((f) => `- ${f}`));
+  if (changed.length > CHANGED_SHOWN) lines.push(`- … ${changed.length - CHANGED_SHOWN} more (git diff --name-only ${run.base}...HEAD in the main tree)`);
+  if (earlier.length) lines.push('answers of the run this one replaced:', ...answerLines(earlier));
+  lines.push(`the owner's answers: ${answers.length || 'none'}`, ...answerLines(answers));
+  console.log(lines.join('\n'));
+}
+
+function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.error) {
+    console.error(`run: ${opts.error}\n${USAGE}`);
+    return 1;
+  }
+  const ctx = projectContext();
+  const me = sessionOf();
+  if (opts.verb === 'start') {
+    const words = opts['words-file'] ? readFileSync(opts['words-file'], 'utf8').trim() : opts.words;
+    excludeRunFolders(ctx.projectRoot);
+    const { run, earlier } = startRun(ctx, { ...opts, words }, me);
+    console.log([`run: ${run.id}`, `folder: ${run.folder}`, `notes: ${join(run.folder, NOTES_FILE)}`].join('\n'));
+    if (earlier.length) console.log(['answers of the run this one replaced:', ...answerLines(earlier)].join('\n'));
+  } else if (opts.verb === 'save') {
+    const { run, copied } = saveRun(ctx, { id: opts.id, step: opts.step, enteredTree: opts['entered-tree'] }, me);
+    console.log(`saved ${run.id}${opts.step ? ` after „${opts.step}"` : ''} (${copied} file${copied === 1 ? '' : 's'} new or changed)`);
+  } else if (opts.verb === 'list') {
+    const rows = listRuns(ctx, opts, me);
+    console.log(rows.length ? rows.map(({ run, ...rest }) => formatRun(run, { ...rest, now: Date.now() })).join('\n') : 'no unfinished run');
+  } else if (opts.verb === 'resume') {
+    printResumed(resumeRun(ctx, { id: opts.id, scratch: opts.scratch, takeOver: opts['take-over'] }, me));
+  } else if (opts.verb === 'finish') {
+    const { run, aside } = finishRun(ctx, opts, me);
+    console.log(`run ${run.id} is over: its record is removed${run.tree?.branch ? `, the branch ${run.tree.branch} stays` : ''}`);
+    if (aside) console.log(`edits put aside when it was resumed stay under ${aside}`);
+  } else {
+    const { run, removed } = discardRun(ctx, opts.id, me);
+    console.log(`run ${run.id} is thrown away${removed.length ? `: removed ${removed.join(', ')}` : ''}`);
+  }
+  return 0;
+}
+
+runMain('run', main);

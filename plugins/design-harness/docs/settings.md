@@ -857,6 +857,19 @@ state saved against one port of a local server is loaded on another (`config sho
 --port auto` picks a new one per run): its local storage moves to the run's origin,
 and cookies belong to the host, not the port.
 
+## The saved runs
+
+`design-harness run` keeps each design run, setup and sync that is not over yet in
+`<main tree>/.design-harness/runs/<id>/`, so a later session can go on with it: the
+request in the owner's words, the finished steps, the owner's answers, the run's
+worktree and branch, and a copy of the run's folder in the session's scratchpad. The
+plugin's `keep-run` hook adds each answer the owner gives, and saves the folder after it,
+after each agent's return and at the session's end. **An answer that may hold a password
+or a key is never saved**, only that it was given: a resumed run asks for it again. The
+record goes when the run is over or the owner throws it away. A run that has reported and
+that nobody came back to goes after 14 days, or once its branch is merged; its branch is
+never touched.
+
 ## The image keys
 
 The two image generators' keys are the user's, not a project's: one file serves every
@@ -904,7 +917,7 @@ Besides every key of the file, resolved: `settingsPath`, `projectRoot`, `mainTre
 parent of the git common dir), `tree` (the worktree's name, `main` in the main tree),
 `stateDir` (`<main tree>/.design-harness/`, the tools' project state — the craft-bar
 store, the spend ledger, the pending image generations, a replaced version-1 file, the
-record of each site's last sync, and the saved sign-ins; git ignores it through the
+record of each site's last sync, the saved sign-ins, and the saved runs; git ignores it through the
 clone's `.git/info/exclude`, „How setup detects", item 5), `userStateDir` (`~/.cache/design-harness/<project-slug>/`), `port` (with `--port`), `surface` (with `--surface`), `defaults`, and `imageKeys` — whether
 each image key is set, `true` or `false`, never its value („The image keys"). Per
 surface:
@@ -974,7 +987,7 @@ plugin disagree.
   `app-shots`, `measure`, `crop`, `page-mock`, `page-text`, `page-set`, `option-sheet`,
   `lightest-pixel`, `contrast`, `detect-overlay`, `site-walks`, `pw-walk`, `blind-read`,
   `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
-  `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`.
+  `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
   whole: `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,
   `settings`, `site/app-pictures`,

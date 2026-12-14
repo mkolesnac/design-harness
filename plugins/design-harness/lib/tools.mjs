@@ -197,4 +197,10 @@ export const TOOLS = [
     path: 'tools/sync-check/sync-check.mjs',
     summary: 'whether the app changed since each marketing site was last checked against it, and the record a sync leaves',
   },
+  {
+    name: 'run',
+    run: 'node',
+    path: 'tools/run/run.mjs',
+    summary: "save a run's work after each step, so a later session can go on with it: start, save, list, resume, finish, discard",
+  },
 ];

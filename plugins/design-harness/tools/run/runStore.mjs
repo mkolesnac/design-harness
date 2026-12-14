@@ -1,0 +1,438 @@
+/**
+ * Where `run` keeps a run, and what it does on disk and in git. One folder per run,
+ * `<main tree>/.design-harness/runs/<id>/`:
+ *
+ *   run.json       the request, the session that holds it, the finished steps, the tree
+ *   answers.jsonl  every question the owner answered, in their words (the keep-run hook)
+ *   earlier.jsonl  the answers of the run this one replaced
+ *   files/         a copy of the run's folder in the session's scratchpad
+ *   saved          touched at each save
+ *
+ * The run works in the scratchpad, which the session may write without asking and a
+ * worktree's guard does not refuse; the copy outlives the session. `run.json` is written
+ * by `run` alone and whole: the hook, which may run beside it, only adds answers, copies
+ * files and touches `saved`.
+ *
+ * The state of the run's own worktree at its last finished step is kept under the ref
+ * `refs/design-harness/runs/<id>` where it held uncommitted edits, so an interrupted step
+ * is repeated from what the step before it left. What the interrupted step had edited is
+ * put aside under `refs/design-harness/aside/<id>`, never thrown away.
+ */
+import { execFileSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import {
+  appendFileSync, constants, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync,
+  renameSync, rmSync, statSync, utimesSync, writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, join, resolve, sep } from 'node:path';
+
+import { HarnessError } from '../../lib/errors.mjs';
+import { NOTES_FILE, REPORTED_MAX_DAYS, holderOf, isReported, isTextFile, movePaths, newId, notesHoldStep, withStep } from './runLib.mjs';
+
+const RUNS = 'runs';
+/** Folders never copied: installed packages and clones are fetched again, not saved. */
+const SKIP = new Set(['node_modules', '.git']);
+const MAX_REWRITE = 8 * 1024 * 1024;
+
+// ---- files ------------------------------------------------------------------
+
+function readText(path) {
+  try {
+    return readFileSync(path, 'utf8');
+  } catch {
+    return null;
+  }
+}
+
+/** Writes a file whole or not at all: a session can end in the middle of any save. */
+function writeWhole(path, text) {
+  const part = `${path}.${process.pid}.part`;
+  writeFileSync(part, text);
+  renameSync(part, path);
+}
+
+/**
+ * Copies what is new or changed under `from` into `to`; a file gone from `from` stays in
+ * `to`. `rewrite(text)` changes a text file on its way. A file that goes while it is read
+ * (an agent at work) is passed over.
+ */
+export function copyFolder(from, to, rewrite = null) {
+  let copied = 0;
+  const walk = (dir, out) => {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    mkdirSync(out, { recursive: true });
+    for (const e of entries) {
+      const src = join(dir, e.name);
+      const dst = join(out, e.name);
+      if (e.isDirectory()) {
+        if (!SKIP.has(e.name)) walk(src, dst);
+        continue;
+      }
+      if (!e.isFile() || e.name.endsWith('.part')) continue;
+      try {
+        const s = statSync(src);
+        const d = existsSync(dst) ? statSync(dst) : null;
+        const text = rewrite && isTextFile(e.name) && s.size <= MAX_REWRITE ? readFileSync(src, 'utf8') : null;
+        const moved = text === null ? null : rewrite(text);
+        if (moved !== null && moved !== text) {
+          writeWhole(dst, moved);
+          copied += 1;
+          continue;
+        }
+        if (d && d.size === s.size && Math.abs(d.mtimeMs - s.mtimeMs) < 2) continue;
+        const part = `${dst}.${process.pid}.part`;
+        copyFileSync(src, part, constants.COPYFILE_FICLONE);
+        utimesSync(part, s.atime, s.mtime);
+        renameSync(part, dst);
+        copied += 1;
+      } catch (err) {
+        if (err.code !== 'ENOENT') throw err;
+      }
+    }
+  };
+  walk(from, to);
+  return copied;
+}
+
+// ---- the process that holds a run ---------------------------------------------
+
+/** When process `pid` started, as the system prints it, or null where it does not run. */
+export function processStart(pid) {
+  try {
+    return execFileSync('ps', ['-o', 'lstart=', '-p', String(pid)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000 }).trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+/** The session a command runs in, from the environment Claude Code gives it. */
+export function sessionOf(env = process.env) {
+  const pid = Number(env.CLAUDE_PID) || null;
+  return { session: env.CLAUDE_CODE_SESSION_ID || null, pid, pidStart: pid ? processStart(pid) : null };
+}
+
+const alive = ({ pid, pidStart }) => {
+  const start = processStart(pid);
+  return start !== null && (!pidStart || start === pidStart);
+};
+
+// ---- the store ----------------------------------------------------------------
+
+export const runDir = (stateDir, id) => join(stateDir, RUNS, id);
+
+export function readRun(stateDir, id) {
+  try {
+    return JSON.parse(readFileSync(join(runDir(stateDir, id), 'run.json'), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+function writeRun(stateDir, run) {
+  mkdirSync(runDir(stateDir, run.id), { recursive: true });
+  writeWhole(join(runDir(stateDir, run.id), 'run.json'), `${JSON.stringify(run, null, 2)}\n`);
+  touch(stateDir, run.id);
+}
+
+function touch(stateDir, id) {
+  writeFileSync(join(runDir(stateDir, id), 'saved'), `${new Date().toISOString()}\n`);
+}
+
+/** When a run was last saved, in ms. */
+export function savedAt(stateDir, run) {
+  try {
+    return statSync(join(runDir(stateDir, run.id), 'saved')).mtimeMs;
+  } catch {
+    return Date.parse(run.created);
+  }
+}
+
+export function readAnswers(stateDir, id, file = 'answers.jsonl') {
+  return (readText(join(runDir(stateDir, id), file)) ?? '').split('\n').flatMap((line) => {
+    try {
+      return line ? [JSON.parse(line)] : [];
+    } catch {
+      return [];
+    }
+  });
+}
+
+/** Every saved run, the one saved last first. */
+export function allRuns(stateDir) {
+  let ids;
+  try {
+    ids = readdirSync(join(stateDir, RUNS));
+  } catch {
+    return [];
+  }
+  return ids
+    .map((id) => readRun(stateDir, id))
+    .filter(Boolean)
+    .sort((a, b) => savedAt(stateDir, b) - savedAt(stateDir, a));
+}
+
+/** The run `session` is on: of those it holds, the one it took up last. */
+export function currentRun(stateDir, session) {
+  if (!session) return null;
+  return allRuns(stateDir)
+    .filter((r) => r.session === session)
+    .sort((a, b) => Date.parse(b.taken) - Date.parse(a.taken))[0] ?? null;
+}
+
+/** What the hook saves beside `run`: the answers, then the files. */
+export function keep(stateDir, run, answers = []) {
+  const at = new Date().toISOString();
+  if (answers.length) appendFileSync(join(runDir(stateDir, run.id), 'answers.jsonl'), answers.map((a) => `${JSON.stringify({ at, ...a })}\n`).join(''));
+  copyFolder(run.folder, join(runDir(stateDir, run.id), 'files'));
+  touch(stateDir, run.id);
+}
+
+// ---- git ------------------------------------------------------------------------
+
+const IDENTITY = {
+  GIT_AUTHOR_NAME: 'design-harness', GIT_AUTHOR_EMAIL: 'design-harness@localhost',
+  GIT_COMMITTER_NAME: 'design-harness', GIT_COMMITTER_EMAIL: 'design-harness@localhost',
+};
+
+function git(args, cwd, env = {}) {
+  return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...env }, maxBuffer: 64 * 1024 * 1024 }).trim();
+}
+
+function tryGit(args, cwd, env) {
+  try {
+    return git(args, cwd, env);
+  } catch {
+    return null;
+  }
+}
+
+const stepRef = (id) => `refs/design-harness/runs/${id}`;
+const asideRef = (id) => `refs/design-harness/aside/${id}`;
+const branchHead = (main, branch) => tryGit(['rev-parse', '-q', '--verify', `refs/heads/${branch}`], main);
+
+/** The tree object of everything in the working tree git does not ignore; the index is left as it is. */
+function workingTree(root) {
+  const index = join(tmpdir(), `dh-index-${process.pid}-${randomBytes(4).toString('hex')}`);
+  try {
+    const env = { GIT_INDEX_FILE: index };
+    git(['read-tree', 'HEAD'], root, env);
+    git(['add', '-A', '--', '.'], root, env);
+    return git(['write-tree'], root, env);
+  } finally {
+    rmSync(index, { force: true });
+  }
+}
+
+/** Keeps the working tree's state under `ref` where it differs from `head`, else drops the ref. */
+function keepTree(root, ref, message) {
+  const tree = workingTree(root);
+  const dirty = tree !== git(['rev-parse', 'HEAD^{tree}'], root);
+  if (dirty) git(['update-ref', ref, git(['commit-tree', tree, '-p', 'HEAD', '-m', message], root, IDENTITY)], root);
+  else tryGit(['update-ref', '-d', ref], root);
+  return dirty;
+}
+
+/**
+ * Puts the run's own worktree back to what its last finished step left. Edits made since
+ * are kept under the aside ref; a commit made since stays on the branch. Returns
+ * `{ aside, commits }`: the ref the edits are under, or null, and the commits.
+ */
+function restoreTree(run) {
+  const { path, head } = run.tree;
+  const now = git(['rev-parse', 'HEAD'], path);
+  const commits = now === head ? [] : (tryGit(['log', '--format=%h %s', `${head}..HEAD`], path) ?? '').split('\n').filter(Boolean);
+  // A commit made after the step took the step's uncommitted edits with it, or replaced them.
+  const step = now === head ? tryGit(['rev-parse', '-q', '--verify', `${stepRef(run.id)}^{tree}`], path) : null;
+  const want = step ?? git(['rev-parse', 'HEAD^{tree}'], path);
+  if (workingTree(path) === want) return { aside: null, commits };
+  const dirty = keepTree(path, asideRef(run.id), `design-harness: edits put aside when run ${run.id} was resumed`);
+  git(['reset', '-q', '--hard', 'HEAD'], path);
+  git(['clean', '-qfd'], path);
+  if (step) {
+    git(['read-tree', '-u', '--reset', step], path);
+    git(['reset', '-q'], path);
+  }
+  return { aside: dirty ? asideRef(run.id) : null, commits };
+}
+
+// ---- the commands ------------------------------------------------------------------
+
+function stillHeld(stateDir, run, me) {
+  return holderOf(run, { ...me, alive });
+}
+
+/** The run `id` names, else the one this session is on; a session no longer holding it is told so. */
+function heldRun(stateDir, id, me) {
+  const run = id ? readRun(stateDir, id) : currentRun(stateDir, me.session);
+  if (!run) throw new HarnessError(id ? `no saved run ${id}` : 'this session is on no saved run', { exitCode: 2 });
+  if (run.session && me.session && run.session !== me.session) {
+    throw new HarnessError(`run ${run.id} is held by another session now: stop here, it goes on there`, { exitCode: 3 });
+  }
+  return run;
+}
+
+export function startRun(ctx, { command, surface, scope, words, auto, scratch, replace }, me, now = new Date()) {
+  const earlier = replace ? readAnswers(ctx.stateDir, replace) : [];
+  if (replace) discardRun(ctx, replace, me);
+  let id;
+  do id = newId(now, randomBytes(2).toString('hex'));
+  while (existsSync(runDir(ctx.stateDir, id)));
+  const folder = join(resolve(scratch), id);
+  mkdirSync(folder, { recursive: true });
+  const run = {
+    version: 1, id, command, surface: surface ?? null, scope: scope ?? null, words: words ?? '', auto: Boolean(auto),
+    created: now.toISOString(), taken: now.toISOString(),
+    session: me.session, pid: me.pid, pidStart: me.pidStart,
+    folder, folders: [folder, realpathSync(folder)],
+    base: tryGit(['rev-parse', 'HEAD'], ctx.projectRoot), steps: [], tree: null,
+  };
+  writeRun(ctx.stateDir, run);
+  if (earlier.length) writeWhole(join(runDir(ctx.stateDir, id), 'earlier.jsonl'), earlier.map((a) => `${JSON.stringify(a)}\n`).join(''));
+  return { run, earlier };
+}
+
+export function saveRun(ctx, { id, step, enteredTree }, me) {
+  const run = heldRun(ctx.stateDir, id, me);
+  if (step) {
+    const notes = readText(join(run.folder, NOTES_FILE));
+    if (notes === null || !notesHoldStep(notes, step)) {
+      throw new HarnessError(`${join(run.folder, NOTES_FILE)} has no section headed „${step}": write there what the step found and decided, then save it`);
+    }
+  }
+  // The files first: a step is never recorded as finished before what it made is saved.
+  const copied = copyFolder(run.folder, join(runDir(ctx.stateDir, run.id), 'files'));
+  if (ctx.tree !== 'main') {
+    const same = run.tree?.path === ctx.projectRoot;
+    run.tree = {
+      path: ctx.projectRoot,
+      branch: tryGit(['symbolic-ref', '--short', '-q', 'HEAD'], ctx.projectRoot),
+      own: Boolean(enteredTree) || (same && run.tree.own),
+      head: step || !same ? git(['rev-parse', 'HEAD'], ctx.projectRoot) : run.tree.head,
+    };
+    if (step && run.tree.own) keepTree(ctx.projectRoot, stepRef(run.id), `design-harness: run ${run.id} after ${step}`);
+  }
+  if (step) run.steps = withStep(run.steps, { name: step, at: new Date().toISOString(), head: run.tree?.head ?? null });
+  writeRun(ctx.stateDir, run);
+  return { run, copied };
+}
+
+/** A reported run whose branch is merged or gone, or that nobody came back to, is over: its record goes, its branch stays. */
+function isOver(ctx, run, now) {
+  if (!isReported(run)) return false;
+  if (now - savedAt(ctx.stateDir, run) > REPORTED_MAX_DAYS * 86400000) return true;
+  if (!run.tree?.branch) return false;
+  const head = branchHead(ctx.mainTree, run.tree.branch);
+  return head === null || (head !== run.base && tryGit(['merge-base', '--is-ancestor', head, 'HEAD'], ctx.mainTree) !== null);
+}
+
+export function listRuns(ctx, { command, all }, me, now = Date.now()) {
+  const rows = [];
+  for (const run of allRuns(ctx.stateDir)) {
+    const holder = stillHeld(ctx.stateDir, run, me);
+    if (holder === 'free' && isOver(ctx, run, now)) {
+      drop(ctx, run);
+      continue;
+    }
+    if ((command && run.command !== command) || (!all && isReported(run))) continue;
+    rows.push({ run, holder, saved: savedAt(ctx.stateDir, run), answers: readAnswers(ctx.stateDir, run.id) });
+  }
+  return rows;
+}
+
+/** The files the project's commits changed since the run started, as the session's tree holds them. */
+function changedSince(ctx, run) {
+  if (!run.base) return [];
+  const here = tryGit(['rev-parse', 'HEAD'], ctx.mainTree);
+  if (!here || here === run.base) return [];
+  return (tryGit(['diff', '--name-only', `${run.base}...${here}`], ctx.mainTree) ?? '').split('\n').filter(Boolean);
+}
+
+export function resumeRun(ctx, { id, scratch, takeOver }, me, now = new Date()) {
+  const run = readRun(ctx.stateDir, id);
+  if (!run) throw new HarnessError(`no saved run ${id}`, { exitCode: 2 });
+  if (stillHeld(ctx.stateDir, run, me) === 'elsewhere' && !takeOver) {
+    throw new HarnessError(`run ${id} is still open in another Claude window`, { exitCode: 3 });
+  }
+  const files = join(runDir(ctx.stateDir, id), 'files');
+  const folder = join(resolve(scratch), id);
+  // The old session's folder, where it is still there, may hold more than its last save.
+  if (existsSync(run.folder)) copyFolder(run.folder, files);
+  if (resolve(run.folder) !== folder) {
+    mkdirSync(folder, { recursive: true });
+    copyFolder(files, folder, (text) => movePaths(text, run.folders, folder));
+  }
+
+  const out = { run, aside: null, commits: [], treeNote: null, changed: changedSince(ctx, run) };
+  if (run.tree) {
+    const branch = run.tree.branch && branchHead(ctx.mainTree, run.tree.branch);
+    if (!existsSync(run.tree.path) && branch) {
+      git(['worktree', 'prune'], ctx.mainTree);
+      git(['worktree', 'add', run.tree.path, run.tree.branch], ctx.mainTree);
+      out.treeNote = 'its folder was gone and is made again from the branch: install the dependencies the surface needs';
+    }
+    if (!existsSync(run.tree.path)) {
+      out.treeNote = `the branch ${run.tree.branch} and its worktree are gone`;
+      // What was committed or edited there is lost with it; what the steps before wrote to the folder is not.
+      const lost = run.steps.findIndex((s) => s.head && s.head !== run.base);
+      if (lost >= 0) run.steps = run.steps.slice(0, lost);
+      run.tree = null;
+    } else if (run.tree.own) {
+      Object.assign(out, restoreTree(run));
+    }
+  }
+
+  Object.assign(run, {
+    session: me.session, pid: me.pid, pidStart: me.pidStart,
+    folder, folders: [folder, realpathSync(folder)], taken: now.toISOString(),
+  });
+  // The copy then holds the new paths too, so a session that ends now can be resumed as well.
+  copyFolder(folder, files);
+  writeRun(ctx.stateDir, run);
+  return { ...out, answers: readAnswers(ctx.stateDir, id), earlier: readAnswers(ctx.stateDir, id, 'earlier.jsonl') };
+}
+
+/** Removes a run's record and its step ref; edits put aside stay under their ref. */
+function drop(ctx, run) {
+  tryGit(['update-ref', '-d', stepRef(run.id)], ctx.mainTree);
+  rmSync(runDir(ctx.stateDir, run.id), { recursive: true, force: true });
+}
+
+export function finishRun(ctx, { id }, me) {
+  const run = heldRun(ctx.stateDir, id, me);
+  const aside = tryGit(['rev-parse', '-q', '--verify', asideRef(run.id)], ctx.mainTree) ? asideRef(run.id) : null;
+  drop(ctx, run);
+  return { run, aside };
+}
+
+/** Throws a run away: its record, and the worktree and branch it made itself. */
+export function discardRun(ctx, id, me) {
+  const run = readRun(ctx.stateDir, id);
+  if (!run) throw new HarnessError(`no saved run ${id}`, { exitCode: 2 });
+  if (stillHeld(ctx.stateDir, run, me) === 'elsewhere') throw new HarnessError(`run ${id} is still open in another Claude window`, { exitCode: 3 });
+  const removed = [];
+  if (run.tree?.own) {
+    const { path, branch } = run.tree;
+    if (`${ctx.projectRoot}${sep}`.startsWith(`${path}${sep}`)) {
+      throw new HarnessError(`this session sits in the run's own worktree (${path}): leave it first (ExitWorktree, keep)`);
+    }
+    if (existsSync(path)) {
+      git(['worktree', 'remove', '--force', '--force', path], ctx.mainTree);
+      removed.push(path);
+    }
+    git(['worktree', 'prune'], ctx.mainTree);
+    if (branch && branchHead(ctx.mainTree, branch)) {
+      git(['branch', '-D', branch], ctx.mainTree);
+      removed.push(`branch ${branch}`);
+    }
+    tryGit(['update-ref', '-d', asideRef(id)], ctx.mainTree);
+  }
+  drop(ctx, run);
+  if (basename(run.folder) === id) rmSync(run.folder, { recursive: true, force: true });
+  return { run, removed };
+}
