@@ -440,7 +440,7 @@ that render directions or compositions, or build on the candidate. Each passes w
   surface, this repository's; else what „Read from" names, asked for once where the line is
   missing), only what is written for the product's customers, and returns selling points with
   their passages; no line of an argument carries a condition, an exception or what the product
-  may leave undone; no section of an argument
+  may leave undone, and none tells a standard the product is held to as a result it reaches; no section of an argument
   but its problem and its close is without one and no two share one, and the points the facts
   lack are printed before the arguments and written into the facts only with the build; each takes its own angle, no two differing
   only in which benefit comes first; three fresh readers compare them side by side, each in

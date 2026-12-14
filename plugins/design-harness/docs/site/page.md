@@ -313,9 +313,11 @@ stylesheet as built are what its first screens are drawn in and checked against 
     - **Every section after it carries one selling point of the material** (above, „The
       material"), and no other section carries it, in the material's order as far as the
       argument allows. Its heading is the result in two to eight words, never the mechanism;
-      its lead is one or two short sentences, thirty words at most, of what the visitor
-      picks, sees and gets,
-      with no step-by-step and no word about how the product is organised inside. What the
+      its lead is one or two short sentences, thirty words at most: what the visitor
+      picks, sees and gets, and the one detail that makes them believe the heading — what it
+      is compared with, who judges it, what they will have in front of them —, since a result
+      with no reason is what every product claims. No
+      step-by-step, and no word about how the product is organised inside. What the
       material marks „expected" shares one section near
       the end.
     - **The close** says where to start, in one line, and holds the button.
@@ -335,7 +337,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
       setting it needs, a step that can fail or be repeated is no part of the page, as it is
       none of the pages on the register sheet: the docs say it. So no line carries a
       qualifier („when there is a real choice to make"), reports what the product may leave
-      undone („any that still fail are listed"), or explains who does the checking. Where
+      undone („any that still fail are listed"). Where
       an ordinary customer would feel misled, the line makes another claim that is true and as
       strong, or goes; it is never mended with a condition.
     - **What a visitor could check** — a capability, a number, a price, a customer, a
@@ -344,7 +346,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
       state is one a visitor could check.
 
     None of it holds any other number, a result promised as measured or certain
-    („doubles your sign-ups"), a claim that a named product is bad or worse than this one, or
+    („doubles your sign-ups"), a standard told as a result reached (a product that checks its
+    count against the agency's says „checked against the agency's own count", never „always
+    the agency's count"), a claim that a named product is bad or worse than this one, or
     a threat.
 
     **A page that does this**, for the invented product of the examples. Its build is taken,

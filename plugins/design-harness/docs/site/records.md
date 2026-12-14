@@ -127,7 +127,8 @@ neither. Its sections:
     available yet. A benefit or a capability the facts word as planned („you will …") is
     said in the present.
   - **The button tells the visitor where things stand.** It asks for the outcome
-    „Users" names („a convinced visitor asks for early access", joins the waitlist), and no line beside it or elsewhere says that a
+    „Users" names („a convinced visitor asks for early access", joins the waitlist), with
+    nothing near it that says the door is open already (a licence, „open source", „free"), and no line beside it or elsewhere says that a
     visitor can start, install, sign up or buy today.
   - **What stays true:** the page claims only what the facts name as a capability, and
     never a customer, a testimonial or a number the product does not have.
