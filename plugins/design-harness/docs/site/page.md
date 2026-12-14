@@ -177,7 +177,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
     pain is gone — the result, never a step of using
     the product (what they type, what it reviews, where it puts the change);
   - the benefit it rests on, by its number in the product facts, and nothing they
-    forbid, said as „A pain picks the promise, and the page states it" (below)
+    forbid, said as „A pain picks the promise, and the page says it plainly" (below)
     says, which the prompt carries;
   - the frustration, belief or objection it answers, with its evidence: a theme of the
     digest with its count, or one the product facts name (their „What the visitor has
@@ -244,19 +244,34 @@ stylesheet as built are what its first screens are drawn in and checked against 
     comes only from the product
     facts and the proof `PRODUCT.md` → „Trust is content" holds, a guarantee only in its own words, no invented testimonial, count or number,
     no promise the product facts or `PRODUCT.md` rule out, and no threat.
-  - **A pain picks the promise, and the page states it.** The pain decides what an
-    argument promises and which proofs it needs; the page is written as an established,
-    well-designed company publishes its homepage, confident and short, and not as a talk
-    with somebody in pain. It makes two kinds of statement:
-    - **The pain and the result.** The result is stated as a fact about the visitor's
-      product or work, whole and without a hedge („finally", „if you don't like it"). The
-      pain is stated once beyond the headline, in one plain sentence: what today's way
-      leaves in the product or the work, and what that costs. Neither is about the
-      visitor's evenings, moods, embarrassment or private life, speaks in their inner
-      voice, quotes a complaint as a heading, or argues with them. Both rest on a
-      frustration, a belief or an objection of the facts and on a benefit, which they need
-      not quote: a frustration the facts hold in the visitor's own spoken words gives the
-      page its fact, never its tone. A benefit the facts word as a step of
+  - **A pain picks the promise, and the page says it plainly.** The pain decides what an
+    argument promises and which proofs it needs.
+    - **The headline, read alone, tells a stranger which problem the product solves or what
+      they get.** It holds the concrete thing it is about, in one sentence of three to ten
+      words; one that would fit a product of another kind („properly finished", „made to
+      work") says nothing, however well it sounds. An argument's three candidates take three
+      different forms of these (the examples sell invoicing to freelance translators: the
+      form is taken, never the words):
+      - the problem, to stop or leave behind: „Stop retyping word counts into invoices";
+      - why today's way does not work: „A better spreadsheet won't get you paid";
+      - the result: „Get invoices your clients never query";
+      - from the problem to the result: „Turn a finished job into a sent invoice";
+      - what the product is to them: „The bookkeeper you never hired";
+      - where the problem has left them: „Your business has outgrown its spreadsheet".
+    - **The hero's lead** answers the headline in one or two sentences of some thirty words
+      in all: what the product is and what it does about that problem, in concrete verbs, so
+      a visitor who reads the first screen alone knows both.
+    - **A section** makes one claim: a heading of two to eight words that says what the
+      visitor gets, and a lead of one or two sentences that says how, in things they can
+      picture. The problem may open one of them.
+    - **Direct, and professional.** The page speaks to the visitor („you", „stop", „get"),
+      may name the problem bluntly and may quote a complaint of a few words. It leaves out
+      their evenings, moods, pride and embarrassment, mocks nothing they made, and does not
+      plead („finally", „at last"), joke or chat. A frustration the facts hold in the
+      visitor's own spoken words gives the page its fact, never its tone.
+    - **What it rests on.** The problem and the result rest on a frustration, a belief or an
+      objection of the facts and on a benefit, which they need not quote. A benefit the
+      facts word as a step of
       the product (it reviews, it checks) is read for its result. A result is never left
       out because nothing proves it yet: the missing proof (a real before and after, a
       customer's words) is an item of the content to make (step 4).
@@ -264,10 +279,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
       testimonial, a guarantee, a date, when they can start — is stated only as the product
       facts and „Trust is content" hold it.
 
-    Neither kind holds a number the facts do not, a result promised as measured or certain
-    („doubles your sign-ups"), a judgement of a named product's quality, or a threat. The
-    hero's lead names what the product is and what it does about the pain, so a visitor who
-    reads the first screen alone knows both.
+    None of it holds a number the facts do not, a result promised as measured or certain
+    („doubles your sign-ups"), a judgement of a named product's quality, or a threat.
 - **The register — how the sites the owner admires word theirs.** A rule about tone swings
   from flat to shouting; lines the owner's own chosen sites publish do not. So on every run
   that writes several arguments:
@@ -276,30 +289,36 @@ stylesheet as built are what its first screens are drawn in and checked against 
     homepage's words (`design-harness page-text --base https://<site> --pages /`, with no
     `--surface`) and copies its headline, its headings and their leads as they stand, one
     group per site, without the words inside its pictures of the product, its menus and its
-    footer. A site whose words that does not give (a page drawn in the browser) is read
+    footer. Lines the owner has said they would publish (`PRODUCT.md` → Voice, the owner's
+    own voice) head the sheet. A site whose words that does not give (a page drawn in the browser) is read
     from its slices in the run's craft-bar snapshot. With the craft bar empty, or no site
     readable, the copy examples (`surfaces.<s>.records.copyExamples`) stand in, one group
-    per site. The writer gets the sheet and reads it for length, rhythm and confidence,
+    per site. The writer gets the sheet and reads it for length, directness and confidence,
     in whatever language it is; never for its wording or its claims.
   - **The register reading** judges each argument's page beside the evaluator, the argument
     agent's check and the copy reader: one fresh agent per argument that has seen nothing of the run
     gets one file, the argument's words and two groups of the register sheet as three
     pages under neutral labels, the argument's in a place that differs per argument. It is
-    told that it edits homepages for established, well-designed software companies (or
-    the kind of company the site's is) and has not seen the pages, and says of each:
-    whether it reads as such a company's homepage, **yes**, **nearly** or **no**; and every
-    line such a company would not publish as it stands, quoted, with one word and a reason —
-    *chatty* (a friend talking, a mock conversation), *sentimental* (the reader's feelings
-    or private life), *pushy* (a sales pitch), *awkward* (read twice), *flat* (a manual, or
-    nothing a buyer wants). A reading that gives a group of the sheet a „no" is taken once more
-    by another agent.
+    told that it edits homepages for established companies of the site's kind, that these speak
+    directly to the visitor, name a problem bluntly and use imperatives and short quoted
+    complaints, none of which is a fault, and that a line it would merely word differently is
+    no finding. It names only a line such a company would be embarrassed to publish, with one
+    word and a reason:
+    - *chatty*: a friend talking, a joke, a shrug;
+    - *sentimental*: about the visitor's evenings, moods, pride or embarrassment;
+    - *pushy*: pleading, or a salesman's urging;
+    - *vague*: read alone, the headline or heading does not tell which problem is solved or
+      what the visitor gets, and would fit a product of another kind.
+
+    A reading that names lines in both groups of the sheet is taken once more by another agent.
   - **What it changes.** The lines it names in the argument go to the writer's fix round
-    with the other marks. After that round the page is read once more by a fresh agent the
-    same way; where it is still not a „yes", the writer writes the lines it names a second
-    time, they go through the evaluator for a FAIL and the facts check, and the page is
-    read a last time. What still stands reaches the owner printed beside the line. A mark
-    of the evaluator or the copy reader is answered inside the rule above („A pain picks the
-    promise, and the page states it"), never by starting to talk to the visitor.
+    with the other marks, and a fresh agent reads the page once more after it; what that
+    reading names reaches the owner printed beside the line, and is not written again: a line
+    rewritten until nobody objects says nothing. **A rewrite, for this mark or any other,
+    keeps the concrete thing the line names**, the problem, the result or the object; where
+    the writer can answer a mark only by saying less, the line stands and reaches the owner
+    with the mark. A mark of the evaluator or the copy reader is never answered by starting
+    to chat.
 - **The arguments, compared — which one makes this visitor read on.** An argument read
   alone gets a polite yes; a visitor has other pages open. Once every argument's lines are
   final (the copy path's fix round and the checks after it, the register's among them, done), three fresh agents start
@@ -319,8 +338,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
     doubting.
 
   **The order of the arguments** is real evidence's where there is any („Several arguments on
-  a rework", above); of those it does not separate, one whose last register reading is a „no" stands
-  after the others, and the rest by the sum of their places with the three readers, a
+  a rework", above); those it does not separate stand by the sum of their places with the three readers, a
   tie by the first places, then by how many would read on, then by the argument agent's
   own reading. The product facts' ranking and the benefits' order decide nothing here. The order
   is a model's reading and no real evidence: it orders the new arguments and never clears

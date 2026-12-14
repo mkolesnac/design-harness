@@ -174,14 +174,14 @@ neither. Its sections:
   of these slots („Capabilities and Constraints", above).
 - **Voice** — the interface's copy rules the site adopts, and on top of them its
   discipline: active voice, things named by what the visitor controls; the hero's
-  headline states what the visitor's product or work is once their problem is gone, or the
-  problem itself, as a fact, never a step of using the product, in a few words (two to eight)
-  of everyday language; a section's heading is one claim of a few words (two to seven): a
+  headline, read alone, tells a stranger which problem the product solves or what they get,
+  in one sentence of three to ten everyday words that names the concrete thing it is about; a
+  section's heading is one claim of two to eight words: a
   thing the visitor gets or, where the section is about the problem, the problem; a lead
   says what the visitor gets in one or two short sentences, the how only
-  where it is the proof, in one clause; the problem is a fact about the visitor's product
-  or work, stated once and plainly, never their evenings, moods or embarrassment, never a
-  conversation with them; the result is claimed without a hedge, and whatever a visitor
+  where it is the proof; the page speaks to the visitor directly and may name the problem
+  bluntly, and leaves out their evenings, moods and embarrassment, pleading, jokes and chat;
+  whatever a visitor
   could check is said exactly as the product facts have it; a claim
   stands without a footnote; no sentence threatens (a problem the visitor has today is no
   threat, a harm that awaits them without the product is one); no number but the price, a date or

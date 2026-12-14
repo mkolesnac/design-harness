@@ -250,7 +250,7 @@ The site's own agents:
 | Argument and copy | 3 | captures and inventories are back; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines the fix round changed |
 | Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes, the product facts and the trust slots the notes name, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator") |
 | Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags; on a run that writes several arguments, each argument's whole read too — what it would remember and whether it would take the door — read once more after the fix round (3 → „The copy reader") |
-| Register readers (one per argument) | 3 | on a run that writes several arguments, beside the evaluator and the copy reader; a fresh one after the fix round | whether the argument's page reads as an established company's homepage beside two of the register sheet's, and every line that would not be published, with its word (`docs/site/page.md` → 3 → „The register") |
+| Register readers (one per argument) | 3 | on a run that writes several arguments, beside the evaluator and the copy reader; a fresh one after the fix round | every line an established company would be embarrassed to publish, with its word, the page read blind among two of the register sheet's (`docs/site/page.md` → 3 → „The register") |
 | Comparison readers (three) | 3 | on a run that writes several arguments, once every argument's lines are final, all three together | each: which first screens it would read on from, every argument ranked by how much it makes the visitor want the product, what decided and what doubt is left (`docs/site/page.md` → 3 → „The arguments, compared") |
 | Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
 
@@ -1009,8 +1009,7 @@ from the layout component the page imports). A whole-site run's inventory:
   writer works the run, resumed argument by argument. **A page's lines are written once,
   as one piece, checked once, and fixed once:** the writer's page goes to the evaluator,
   the argument agent's check and the copy reader together (of several arguments, to the
-  register reading too, which may send its lines back once more: `docs/site/page.md` → 3 →
-  „The register"), and every mark they leave
+  register reading too, `docs/site/page.md` → 3 → „The register"), and every mark they leave
   goes back to the writer in one fix round. A line still marked after that round reaches
   the owner with that check's words, printed with the lines (step 4), and the build uses
   it — save a line the argument agent still finds untrue to the product facts or to the
@@ -1031,10 +1030,9 @@ from the layout component the page imports). A whole-site run's inventory:
     a native copywriter would say the notes to the site's visitor (`PRODUCT.md`'s Users)
     who has not opened the app, the facts and the trust slots the notes name telling it what is true and the notes what
     each section must leave. It writes in the page's language (`surfaces.<s>.language`) from the first
-    draft, with no version in another language in between. Several arguments it writes as
-    an established company publishes its homepage, not as someone talking to the visitor:
+    draft, with no version in another language in between. For several arguments
     its prompt carries `docs/site/page.md` → 3 → „A pain picks the promise, and the page
-    states it" whole and the register sheet (there, „The register"). For the hero headline and
+    says it plainly" whole and the register sheet (there, „The register"). For the hero headline and
     every changed heading it writes three candidates, each passing Voice, ranks them and
     returns the best first with one line on why it beats the others; leads, captions and
     buttons once. It reads the page through once more in place, every line beside the
@@ -1081,7 +1079,7 @@ from the layout component the page imports). A whole-site run's inventory:
     is not bent to fit the fact; of an argument's lines that holds for what a visitor could
     check, and a pain or a result said more confidently than the facts is marked only where it
     rests on none of their lines, `docs/site/page.md` → 3 → „A pain picks the promise, and
-    the page states it"; a precise but awkward line is what the evaluator is
+    the page says it plainly"; a precise but awkward line is what the evaluator is
     there to catch). Its marks go to the fix round with the others; after it, it checks
     only the lines that round changed, against the product facts alone — with, for a
     line stating proof the company holds, its slot of `PRODUCT.md` → „Trust is content",

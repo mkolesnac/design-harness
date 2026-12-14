@@ -196,11 +196,12 @@ for a page, but it recommends one over today's only on real evidence: what your
 customers and prospects actually said, counted, or figures you give it, such as sign-ups.
 Without that evidence it recommends keeping today's message. Each proposed message starts
 from something that bothers your visitors today, and its headline names that problem or
-what your visitor has once it is gone, never how the product is used. The words follow the
+what your visitor gets, so that someone who reads only the headline knows what the product
+is for. The words follow the
 sites you picked to match: Claude reads how they word their homepages and writes yours as
-short and as confident. A separate reader, who doesn't know which page is yours, then marks every
-line an established company wouldn't publish, such as one that is chatty, pushy or
-sentimental, and Claude rewrites it. Anything a visitor
+short and as direct. A separate reader, who doesn't know which page is yours, then marks every
+line an established company would be embarrassed to publish, because it is chatty, pushy,
+sentimental or vague, and Claude rewrites it once. Anything a visitor
 could check, such as a feature, a number, a customer or a guarantee, is stated only as
 your product facts have it. If your product facts don't say what frustrates your visitors,
 Claude drafts it first and shows you the drafts above the messages. You can correct one
