@@ -152,7 +152,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   today's way), the orchestrator drafts that line as `docs/site/facts.md` →
   „Step 3 — Re-check what the file already says" → „A visitor with no frustration" drafts
   it; where the facts give no line of today's way either, from `PRODUCT.md` → Users and that
-  visitor's persona card; and where these say nothing of it, none. The drafts go into
+  visitor's persona card; and where these say nothing of it, or no visitor is known, none:
+  the arguments then start from what the facts' benefits put an end to. The drafts go into
   `<scratchpad>/frustrations.md`, one per visitor, each marked „(drafted by Claude,
   <date>)". The hooks agent, the argument agent and the writer are given them beside the
   facts and read them as lines of the facts. Nothing stops for them: step 4 prints them
@@ -177,15 +178,22 @@ stylesheet as built are what its first screens are drawn in and checked against 
     product facts do." — „I'll type it under Other" (its description: „Picking this goes on
     with the product facts alone: paste a folder, a file or a link under Other instead."),
     then „Nowhere else". The build writes the answer as that line (5, below), so no run
-    after that build is merged asks. Under `auto`, and where nothing can be read, the run goes on with the facts
-    alone and says so at step 4.
-  - **What it returns:** eight to twelve **selling points**. Each is *the point*, in one plain
+    after that build is merged asks. Under `auto` with no such line, where nothing can be
+    read, and where what is read holds no words for whoever uses the product, the
+    material agent writes its list from the product facts alone: each benefit, then each
+    capability no benefit states, in the facts' order, each a point with its line of the
+    facts as its passage, and no more points than the facts hold. The run goes on with that
+    list and says so at step 4.
+  - **What it returns:** eight to twelve **selling points**, or as many as the source and the
+    product facts hold between them where they hold fewer: none is split or padded to reach
+    the count. Each is *the point*, in one plain
     sentence about the result, in the present tense: what the customer has, sees or chooses,
     with the one concrete detail that makes it believable (how many, compared with what, what
     is on the screen), not how the product gets there; *the passage* it rests on, by file and
     line; and *the frustration, belief or objection it answers*. A point is true by the one
     test of „True, and not hedged" (below), and carries no list of its exceptions. Every objection of the facts is searched for in the source before
-    it is called unanswered. What the source says is planned or gone is no point.
+    it is called unanswered. What the source says is planned or gone is no point. Where the
+    source and the product facts disagree, the facts hold, and the report names both.
   - **What it looks for first**, since a guide often says it in passing: what the result is
     held to or measured against; what it looks or reads like beside what today's way leaves;
     what the customer chooses between; how they can tell it is better; what it keeps out of
@@ -195,6 +203,15 @@ stylesheet as built are what its first screens are drawn in and checked against 
     itself better than today's way gives; then what they get to decide; then what saves
     them work; last, marked „expected", what any tool of its kind has (a preview, an export,
     an undo). A mechanism whose result is already a point is no second point.
+
+  - **What joins the list without being read there**, each an entry that rests on its line of
+    the product facts or its slot of „Trust is content", marked „expected": the price, where
+    the facts state one; and, once the owner has picked a structure on a whole-site run, each
+    thing the pick brings to the homepage from another page (its prices, its questions). The
+    orchestrator adds both. Of these, what a pick brings has a section of its own on the
+    homepage, where a link to the page that went can land. On a page that is there to give
+    one thing, the price on a pricing page, that thing is not marked: it stands in the hero
+    of every argument, under the lead.
 
   The list goes into `<scratchpad>/material.md`; the hooks agent, the argument agent, the
   writer and the facts checks are given it beside the facts and read its points as lines of
@@ -321,7 +338,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
       with no reason is what every product claims. No
       step-by-step, and no word about how the product is organised inside. What the
       material marks „expected" shares one section near
-      the end.
+      the end, but for what a picked structure brings to the homepage, which keeps its own
+      there, and for the one thing a page is there to give, which stands in its hero (above,
+      „The material").
     - **The close** says where to start, in one line, and holds the button.
     - **Direct, and professional.** The page speaks to the visitor („you", „stop", „get"),
       may name the problem bluntly and may quote a complaint of a few words. It leaves out
@@ -385,8 +404,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   that writes several arguments:
   - **The register sheet**, `<scratchpad>/register.md`, is made before the writer starts.
     For each site of „The craft bar" (`surfaces.<s>.craftBar`) the orchestrator takes the
-    homepage's words (`design-harness page-text --base https://<site> --pages /`, with no
-    `--surface`) and copies its headline, its headings and their leads as they stand, one
+    homepage's words (`design-harness page-text --surface <s> --base https://<site> --pages
+    /`) and copies its headline, its headings and their leads as they stand, one
     group per site, without the words inside its pictures of the product, its menus and its
     footer. Lines the owner has said they would publish (`PRODUCT.md` → Voice, the owner's
     own voice) head the sheet. A site whose words that does not give (a page drawn in the browser) is read

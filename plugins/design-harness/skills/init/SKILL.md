@@ -368,10 +368,10 @@ audience, is open.
    clones) is said once, in one line naming why (a private repository needs the GitHub
    command-line tool signed in), and the question asked once more; a second such answer
    goes on with no brief. Then one call, two questions. First, what the site's button
-   asks for: „What can a convinced visitor do today? Type anything else under Other.",
+   asks for: „What can a convinced visitor do today? Type anything else, or your own name for
+   it such as „Start a free trial", under Other.",
    set answers: „Start using it" (its description: „Install it, sign up or buy it: the
-   button says which. To name it, type it under Other, for example „Start a free
-   trial"."), „Ask for early access", „Join a waitlist", „Book a demo". The answer is the
+   button says which."), „Ask for early access", „Join a waitlist", „Book a demo". The answer is the
    outcome a design is ranked by, so no later question asks what a visitor does next, and
    it gives the product facts their „Stage" line (S2). It never decides how a page speaks
    of the product (`docs/site/records.md` → „`PRODUCT.md`" → „Capabilities and
