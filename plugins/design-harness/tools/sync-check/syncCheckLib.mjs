@@ -1,7 +1,6 @@
 /**
  * Whether each marketing site still says what the app does, as far as git and the
- * records can tell: the pure half of `design-harness sync-check`, read by the
- * `remind-sync` hook too, so the reminder and `/design-harness:sync` never disagree.
+ * records can tell: the pure half of `design-harness sync-check`.
  *
  * What was last checked is read from two places, the newer one counting:
  *

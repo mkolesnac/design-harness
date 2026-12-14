@@ -1,11 +1,11 @@
 {
   "1": {
     "walked": "2026-12-14",
-    "stamp": "3d5314c2ac9f9485",
+    "stamp": "078a560588bb590a",
     "files": {
       "agents/dry-run-walker.md": "2ab372f66f284f10",
       "docs/engine/steps.md": "e619fe016d5bf5cc",
-      "docs/settings.md": "76d31ff17eb31422",
+      "docs/settings.md": "1f5074955b6403a3",
       "docs/site/app-pictures.md": "3e91289d906403b3",
       "docs/site/core.md": "219cbc7fde814c4c",
       "docs/site/look.md": "c552444d4df7911a",
@@ -94,13 +94,13 @@
   },
   "2": {
     "walked": "2026-12-14",
-    "stamp": "b776e83930f51b36",
+    "stamp": "6e6a60613fe09052",
     "files": {
       "agents/dry-run-walker.md": "2ab372f66f284f10",
       "docs/engine/steps.md": "e619fe016d5bf5cc",
       "docs/site/app-pictures.md": "3e91289d906403b3",
       "docs/site/core.md": "219cbc7fde814c4c",
-      "docs/site/facts.md": "5f9ba7f2ee61d860",
+      "docs/site/facts.md": "5447352b36306695",
       "docs/site/look.md": "c552444d4df7911a",
       "docs/site/page.md": "7117702e3889a61c",
       "docs/site/pictures.md": "35b2a5f7561aa509",
@@ -330,11 +330,11 @@
   },
   "5": {
     "walked": "2026-12-14",
-    "stamp": "2853995a4dca34f1",
+    "stamp": "b727947c82be565b",
     "files": {
       "agents/dry-run-walker.md": "2ab372f66f284f10",
       "docs/engine/steps.md": "e619fe016d5bf5cc",
-      "docs/settings.md": "76d31ff17eb31422",
+      "docs/settings.md": "1f5074955b6403a3",
       "docs/site/run.md": "000c7cadf6abf311",
       "docs/site/voice.md": "5a02e9f059e33c95",
       "docs/ui/core.md": "4a2ef9d6bb4a3358",
@@ -399,13 +399,13 @@
   },
   "6": {
     "walked": "2026-12-14",
-    "stamp": "468e1ea19f3433ea",
+    "stamp": "dc6cf50fcb461cde",
     "files": {
       "agents/dry-run-walker.md": "2ab372f66f284f10",
       "docs/engine/steps.md": "e619fe016d5bf5cc",
       "docs/readme/core.md": "76f22db8412b28dd",
       "docs/readme/run.md": "93ec1c40641ae621",
-      "docs/settings.md": "76d31ff17eb31422",
+      "docs/settings.md": "1f5074955b6403a3",
       "docs/site/records.md": "40bab3893254d6e8",
       "docs/site/voice.md": "5a02e9f059e33c95",
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
@@ -453,21 +453,21 @@
   },
   "7": {
     "walked": "2026-12-14",
-    "stamp": "ae909d50630ddb84",
+    "stamp": "0fb12d4cc5df17f8",
     "files": {
       "agents/dry-run-walker.md": "2ab372f66f284f10",
       "docs/engine/steps.md": "e619fe016d5bf5cc",
-      "docs/settings.md": "76d31ff17eb31422",
+      "docs/settings.md": "1f5074955b6403a3",
       "docs/site/app-pictures.md": "3e91289d906403b3",
       "docs/site/core.md": "219cbc7fde814c4c",
-      "docs/site/facts.md": "5f9ba7f2ee61d860",
+      "docs/site/facts.md": "5447352b36306695",
       "docs/site/maintain.md": "e3eb596745bf7e66",
       "docs/site/page.md": "7117702e3889a61c",
       "docs/site/pictures.md": "35b2a5f7561aa509",
       "docs/site/records.md": "40bab3893254d6e8",
       "docs/site/run.md": "000c7cadf6abf311",
       "docs/site/settle.md": "a7eb706bf543f194",
-      "docs/site/sync.md": "14b41790a98939eb",
+      "docs/site/sync.md": "a1f660579f1bcd86",
       "docs/site/verification.md": "cd61045757da79f9",
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
@@ -478,7 +478,7 @@
       "skills/lessons/SKILL.md": "35ee3f39c5efd192",
       "skills/organize/SKILL.md": "fc3e8b261bed04c8",
       "skills/sync/SKILL.md": "7c6beab263962616",
-      "tests/dry-runs/scenarios.md": "ef8a059546adfcb3",
+      "tests/dry-runs/scenarios.md": "2a161162d64d0655",
       "tests/fixtures/profile/README.md": "d610bd963adbc072",
       "tests/fixtures/profile/app/PRODUCT.md": "80cdf624f063e05e",
       "tests/fixtures/profile/app/package.json": "99953d05cea30ec9",
@@ -527,7 +527,7 @@
       "tests/fixtures/site/index.html": "769ca8e6553b43c2",
       "tests/fixtures/site/pricing/index.html": "91feaaec95cfde75",
       "tests/fixtures/site/styles.css": "9c2b03bc6917eea6",
-      "tools/sync-check/syncCheckLib.mjs": "a46f4f6dbcc8f2d2"
+      "tools/sync-check/syncCheckLib.mjs": "aaf1bcc1d10f1c8b"
     }
   }
 }

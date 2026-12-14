@@ -1,6 +1,6 @@
 /**
- * What `sync-check` and the `remind-sync` hook read from disk: the settings file, the
- * record a sync leaves in the project state, and git, handed to `checkSites`.
+ * What `sync-check` reads from disk: the settings file, the record a sync leaves in the
+ * project state, and git, handed to `checkSites`.
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -15,7 +15,7 @@ export function today(now = new Date()) {
 }
 
 /** A JSON file's value, or null where it is missing or broken. */
-export function readJson(path) {
+function readJson(path) {
   try {
     return JSON.parse(readFileSync(path, 'utf8'));
   } catch {

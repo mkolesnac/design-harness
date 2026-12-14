@@ -71,15 +71,20 @@ keeps it.
 ## Step 1 — What changed in the app
 
 One background agent reads the app. It is given `from.sha`, the commit checked, the
-app's roots, the site's product facts and `docs/site/facts.md`, and returns a table.
+row's `appRoots` (the app's roots, the sites and the facts left out), the site's product
+facts and `docs/site/facts.md`, and returns a table.
 
-- **The change is read from the code, never from what a commit says of itself.**
-  `git diff --stat <from.sha> <the commit checked> -- <the app's roots>`, then the diff of
-  every file a customer's experience can come from: a route, a screen, a component, its
-  strings, a message or a document the app sends, a plan or a limit, the code behind one
-  of these, followed wherever in the repository the app calls it. Commit subjects
-  (`docs/site/facts.md` → „Step 1 — What changed") only help to group the changes. Where `from.sha` is null or the repository no longer has it, the
-  agent reads the app whole: every route, what a customer does there, and the plans.
+- **The commits and the changed files say where to look; the code says what changed.** The
+  agent makes the two lists of `docs/site/facts.md` → „Step 1 — What changed", from
+  `from.sha` to the commit checked over `appRoots`, opens what that step opens and no more,
+  follows it wherever in the repository the app calls it, and confirms each change in the
+  code at the commit checked. It never reads the whole diff, and no row rests on a commit's
+  subject alone.
+- **Where `from.sha` is null or the repository no longer has it**, the agent reads the app
+  whole: every route, what a customer does there, and the plans.
+- **Where either is more than it can read**, it returns its rows with the areas of the app it
+  has not read, by folder, and the orchestrator starts one further agent for each, as it was
+  started: an area is never passed over in silence.
 - **The facts' own change counts too:** `git diff <from.sha> <the commit checked> --
   <the facts' path>`, since a refresh may have brought in what no page says yet.
 - **Every label, path and number the facts hold is checked**, as `docs/site/facts.md` →
@@ -161,8 +166,10 @@ roots, the product facts, the records and the git history. It answers each from 
 it searched for and where; or **unclear**, with why. Beside the rules every prompt carries
 it gets nothing else.
 
-- **Gone** stands only on a **no** and, while `planned` is true, only where the app's diff
-  shows the capability taken out: one the code never held is no row, nor is a claim of a
+- **Gone** stands only on a **no** and, while `planned` is true, only where a commit took the
+  capability out, which the orchestrator searches for as `docs/site/facts.md` → „Step 3 —
+  Re-check what the file already says" → „A capability the code lacks" says, up to the commit
+  checked: one the code never held is no row, nor is a claim of a
   page the facts hold for it, and both go to the report's question. On a yes the row becomes *changed*, or no row where
   the capability does the same as before.
 - **New** stands only on a **yes**; **changed** only where the answer describes what the

@@ -2367,7 +2367,8 @@ to them, save in the design runs Y1 starts, which are walked only to their route
 first stop. Each passes when:
 
 - what changed is read from the app's code and the facts, never from a commit's subject
-  alone and never asked of the owner, the project having a `ui` surface;
+  alone and never asked of the owner, the project having a `ui` surface; the commits and the
+  list of changed files choose which code is opened, and the whole diff is never read;
 - every page of the site is read, and nothing is called gone, new or in doubt without the
   second reader, who is given no mark and neither table;
 - no customer's quote, dated page or legal page is reworded, no claim the second reader left
@@ -2383,7 +2384,8 @@ first stop. Each passes when:
 - **State:** P0; State S, the homepage's row `composition: settled 2026-11-20`. The facts'
   stamp and the line `Site web checked against these facts: 2026-11-20, at commit
   <sha>.` name a commit from before these, all on `main`, with subjects that say little
-  („wip", „address review"):
+  („wip", „address review"), save the PDF download's, „tidy the invoice screen", which is
+  wrong about a commit that adds a file to `app/src/`:
   - the word count of `.txt` files is gone from the app, its upload refusing them (the
     facts name `.txt` in „What it does"; the homepage's first card names the three kinds);
   - the minimum fee, one per client before, is now set per language pair (the homepage's
@@ -2406,7 +2408,8 @@ first stop. Each passes when:
   capture, and the homepage redesigned around the reminder — then, after the report, the first
   stop of each design run.
 - **Passes when:** `.txt` goes from the facts and the card, the card staying true of the two
-  kinds left; the minimum's line is rewritten in both; the moved date is no row, or is a yes
+  kinds left; the PDF download is found by the file its commit adds, whatever its subject
+  says; the minimum's line is rewritten in both; the moved date is no row, or is a yes
   of the second reader and changes nothing; the PDF download takes at most one line,
   resting on a benefit or an objection the facts hold, or the facts alone, the report saying
   which; the time tracker is in the report and in neither the facts

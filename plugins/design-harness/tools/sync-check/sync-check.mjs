@@ -12,8 +12,7 @@
  *
  * The statuses are `checkSites`'s in `syncCheckLib.mjs`: no-facts, waiting, never,
  * changed, facts, aged, in-step. The product facts are read from the default branch, not
- * the working tree. The record is <main tree>/.design-harness/sync.json. The
- * `remind-sync` hook reads the same two.
+ * the working tree. The record is <main tree>/.design-harness/sync.json.
  *
  * Exit 0 printed or recorded · 1 bad arguments or an invalid settings file · 2 no settings
  * file, or no `site` surface.

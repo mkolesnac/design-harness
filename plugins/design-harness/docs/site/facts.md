@@ -73,16 +73,34 @@ date: the file is written, and steps 1 to 3 are passed over.
 ## Step 1 — What changed
 
 Read the stamp at the top of the facts with `defaults.facts.stampPattern`: its `date`
-group, and its `sha` group where the stamp names a commit. Then:
+group, and its `sha` group where the stamp names a commit. Then two lists, and never the
+whole diff, which on a busy app is more than one reader can hold:
 
 ```
 git log --no-merges --date=short --format='%h %ad %s' <sha>..HEAD -- <the root of each ui surface>
+git diff --name-status --find-renames <sha> HEAD -- <the root of each ui surface>
 ```
 
-Commit subjects are the input. Open a commit (`git show --stat <sha>`, then the diff)
-only when its subject is too vague to judge. No stamp, or a sha the log cannot resolve,
-means a full re-read: treat every section of the file as unverified and check it against
-the code.
+A folder that reaches no customer (docs, tests, tooling) is left out of the second with
+`':(exclude)<folder>'`. **The lists say where to look; only the code says what is true.** No
+form is asked of the project's commit messages: good ones save reading, poor ones cost more
+of it.
+
+- **What is opened.** Each file among those a customer's experience can come from (a route, a
+  screen, a component, its strings, a message or a document the app sends, a plan, a price or
+  a limit, a switch that turns a feature on) that was added, deleted or renamed, whatever the
+  commits say; and each such file of a commit whose subject says that what a customer can do
+  changed, or says too little to judge („wip", „address review"): `git show --name-status
+  <commit>` names a commit's files. The rest is set aside.
+- **How far it is read.** The diff of those files alone (`git diff <sha> HEAD -- <files>`),
+  and the code behind them where that does not settle it, as far as it takes to say what a
+  customer can do now and could not before, or the reverse.
+- **Every change is confirmed in the code as it is now**, its route or its label looked for
+  and found, or for one removed not found, before it goes on to step 2: a subject or a diff
+  says what was done on its day, and a later commit may have undone it.
+
+No stamp, or a sha the log cannot resolve, means a full re-read: treat every section of the
+file as unverified and check it against the code.
 
 **With no `ui` surface**, the product's code is not in this repository and the stamp is
 the owner's dated word: there is no log to read. Print the file's
@@ -159,7 +177,11 @@ proposal says so.
   open yet (`docs/site/records.md` → „`PRODUCT.md`" → „A product not open yet") and no
   commit took it out: the facts may then name it before its code is written, so it stays,
   and the proposal, or the report where there is none, names it and asks whether it is
-  still coming.
+  still coming. Whether a commit took it out is searched for, since step 1 opens too little
+  to show it: `git log --oneline -S'<term>' -- <the root of each ui surface>` for each term
+  its code would hold (a label the facts quote, its route, its name in the code's language)
+  lists the commits that added or removed that term, and one whose diff deletes what let a
+  customer do it took it out. None found means none did.
 - **The checkable numbers**, recounted by hand from the code against the file's
   „Checkable numbers"; a number that cannot be counted from here is named in the
   proposal as unverified, never kept silently. The run runs no command of the
@@ -190,7 +212,9 @@ checkable number has the source the file gives it, and the visitors' frustration
 ## Step 4 — Propose the edit
 
 One message, in three groups: **add**, **change** and **remove**. Each item gives the
-file's section and the commit or file it rests on, or that it rests on none, plus:
+file's section and what it rests on: the file of the code; for what is gone, the file it
+was taken out of, or what was searched for in the code and not found; for what the
+product's own docs say, that file; or that it rests on none. Then:
 
 - **add** — the new text in full, and the bullet or line it goes after;
 - **change** — the current text quoted verbatim from the file („Now:"), then the
@@ -200,7 +224,7 @@ file's section and the commit or file it rests on, or that it rests on none, plu
 - **remove** — the text being removed, quoted verbatim.
 
 Then one `AskUserQuestion`: „Apply all" first — marked „(Recommended)" where every item
-rests on the code or a file it cites, and otherwise unmarked, the question's text naming
+rests on the code, a search of it included, or a file it cites, and otherwise unmarked, the question's text naming
 the items that do not — then „Apply nothing"; „Other" applies with changes.
 
 **The owner approves text they can read, never a description of it.** Write every item
@@ -279,7 +303,7 @@ line.
 An unattended caller cannot approve text. Nothing is applied and the stamp does not
 move: the proposal of step 4 is printed in full as above and returned to the caller as a
 decision-stop item (`docs/engine/steps.md` → „Unattended runs (`auto`)") — the items, „Apply
-all" as the recommendation where every item rests on the code or a file it cites, and
+all" as the recommendation where every item rests on the code, a search of it included, or a file it cites, and
 otherwise the items that do, the others named as the owner's to judge; and the rule that
 the owner approves text they can read. With a `ui` surface and nothing to propose, the
 stamp moves as in step 5 and the caller is told so in one line. With no `ui` surface and a

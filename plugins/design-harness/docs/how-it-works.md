@@ -309,8 +309,10 @@ up to date. You type it with nothing after it: you don't need to know what chang
 also updates the **product facts** (`product-facts.md`, in your site's folder unless your
 project keeps it elsewhere). Every claim on the site rests on that file.
 
-It looks at everything that changed in your app's code since the last sync or, the first
-time, since the product facts were last checked. This works when the app's code is in the
+It looks for what changed in your app since the last sync or, the first time, since the
+product facts were last checked. The list of commits and changed files tells it where to
+look, and it then reads the code there to see what is true now. Your commit messages need no
+special form: clear ones only make it quicker. This works when the app's code is in the
 same repository as the site. If it is in another one, Claude can't read it: it shows you
 what the product facts say today, and asks you what is no longer true.
 
@@ -350,15 +352,10 @@ that design run for you once the sync's own updates are done, on the same branch
 request already written. That run then has its own moments where it asks you, like any other.
 Merge once, when it has finished too.
 
-**You don't have to remember it.** When you open Claude in your project and your app has
-changed since the site was last checked, Claude says so in one sentence at the end of its
-first reply. It does this only when the last check is at least a week old, and at most once a
-day. It can't tell at that point whether a change matters to your visitors; the sync works
-that out. If an earlier sync is still waiting for you to merge it, the reminder says that
-instead. A design run that finds the product facts older than your app also names the sync in
-its report. If your app's code is in another repository, Claude can't see that the app
-changed: it reminds you only when the last check is more than 60 days old, so run the sync
-yourself after a release that matters.
+**When to run it.** After a release that matters, or whenever you wonder whether the site
+is still right. Nothing starts it for you, and nothing interrupts your other work to
+suggest it. A design run that finds the product facts older than your app names the sync in
+its report.
 
 **The report** is what you read before you merge. It lists each change on the site with the
 old words, the new words and what changed in the app; what went into the product facts
