@@ -196,8 +196,11 @@ for a page, but it recommends one over today's only on real evidence: what your
 customers and prospects actually said, counted, or figures you give it, such as sign-ups.
 Without that evidence it recommends keeping today's message. Each proposed message starts
 from something that bothers your visitors today, and its headline names that problem or
-what life looks like without it, never how the product is used. Claude writes the problem
-and the result boldly, the way a visitor would complain to a friend. Anything a visitor
+what your visitor has once it is gone, never how the product is used. The words follow the
+sites you picked to match: Claude reads how they word their homepages and writes yours as
+short and as confident. A separate reader, who doesn't know which page is yours, then marks every
+line an established company wouldn't publish, such as one that is chatty, pushy or
+sentimental, and Claude rewrites it. Anything a visitor
 could check, such as a feature, a number, a customer or a guarantee, is stated only as
 your product facts have it. If your product facts don't say what frustrates your visitors,
 Claude drafts it first and shows you the drafts above the messages. You can correct one
@@ -509,7 +512,7 @@ flowchart LR
   leads with is written down for later runs.
 - **Sites to match.** You don't need to know any sites already: Claude can find up to six,
   show you their homepages side by side, and you tick the ones that look well made to
-  you. You are never asked why you like a site. If you tick none, the list stays empty,
+  you. Runs hold your site to their finish, and its words to their tone. You are never asked why you like a site. If you tick none, the list stays empty,
   and you can add sites to it later.
 - **For an app**, setup drafts the notes from your code and asks you to confirm or
   correct them. The notes include where your app's e-mails are built, and which e-mails

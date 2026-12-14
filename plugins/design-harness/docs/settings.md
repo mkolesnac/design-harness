@@ -420,9 +420,10 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
     (`- https://example.com/ (picked by the owner, <date>)`). The one list of them:
     `config show` prints its sites as `surfaces.<s>.craftBar`, a host with its path
     where it has one. Read by `design-harness craft-bar` (what it snapshots and saves),
-    the run's look at the craft bar (`docs/site/core.md` → 3) and the section lists
-    (`docs/site/core.md` → 2b, item 7). **Absent or empty:** the run looks at no craft
-    bar; the section lists, crops, section crops and type tables are skipped and step 4
+    the run's look at the craft bar (`docs/site/core.md` → 3), the section lists
+    (`docs/site/core.md` → 2b, item 7) and the register of a run's arguments
+    (`docs/site/page.md` → 3 → „The register"). **Absent or empty:** the run looks at no craft
+    bar; the register is read from the copy examples; the section lists, crops, section crops and type tables are skipped and step 4
     says so, and the craft-bar readings place nothing.
   - **„Design-run instructions"** — the project's own rules every design run of the
     surface follows, beyond the plugin's procedure: a rule that binds the whole run as a
