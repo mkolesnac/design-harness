@@ -5,7 +5,7 @@
  * `/commit` step 4 → „The trial"). A maintainer's script, not a `design-harness` tool: the
  * plugin's runs never try the plugin.
  *
- *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|sections|ui|readme> \
+ *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|sections|arguments|ui|readme> \
  *        --base <commit> --intent <improves|no-harm> --out <new folder> [--samples N] [--project <path>]
  *   node plugins/design-harness/tests/trial.mjs blind <folder>
  *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <X|Y|same|swung>

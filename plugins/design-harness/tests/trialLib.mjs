@@ -4,7 +4,7 @@
  */
 
 /** The kinds of change a trial is for (docs/maintaining.md → „A change to what a run draws"). */
-export const KINDS = ['look', 'page', 'picture', 'sections', 'ui', 'readme'];
+export const KINDS = ['look', 'page', 'picture', 'sections', 'arguments', 'ui', 'readme'];
 export const INTENTS = ['improves', 'no-harm'];
 export const PICKS = ['X', 'Y', 'same', 'swung'];
 export const ARMS = ['base', 'change'];

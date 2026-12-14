@@ -76,21 +76,24 @@ the owner judges the two blind before the change is committed:
 before it is called done" says how. It is tried before the dry runs: a trial the change
 fails changes the text, and a walk made before it would have to be walked again.
 
-**Which changes need a trial.** Read the staged diff against that passage's six kinds:
+**Which changes need a trial.** Read the staged diff against that passage's seven kinds:
 `look` (what a direction must be or keep, or how a sheet is judged or filtered), `page`
 (what a page rework's compositions must be or keep, or how the picked one is comped or
 drawn), `picture` (what a picture agent's candidates must be or keep), `sections` (the
-section reader, Assessment A's section or header verdicts), `ui` (what a product-UI
+section reader, Assessment A's section or header verdicts), `arguments` (how a site
+run's several arguments are written, checked, ranked or compared before the owner picks
+one, or the Voice rules a page's lines answer to), `ui` (what a product-UI
 run's directions must be or keep, or how the set is compared) and `readme` (what a
 README rework's directions of the first screen or its pictures must be or keep, or how
 the recommended direction is picked). Read every hunk against them where the diff
 touches `docs/site/`, `docs/ui/`, `docs/readme/`, `docs/engine/steps.md`,
-`tools/questions/`, or a tool a run draws or reads with (`blind-read`, `blind-set`,
-`image`, `page-mock`, `mock-shots`, `option-sheet`, `evaluate-copy`, `md-preview`,
+`tools/questions/`, `skills/init/templates/PRODUCT.template.md` (its Voice binds a page's
+lines), or a tool a run draws or reads with (`blind-read`, `blind-set`, `image`,
+`page-mock`, `mock-shots`, `option-sheet`, `evaluate-copy`, `md-preview`,
 `readme-pictures`, `doc-rules`). A change that only
 deletes a superseded passage, repairs a reference or moves text needs no trial. Name in the
 report which kinds the change is. Where it is none, name the files of that list it touches
-and why none of the six applies.
+and why none of the seven applies.
 
 **For each kind the change is:**
 
@@ -98,9 +101,9 @@ and why none of the six applies.
    `no-harm` where it closes a gap and must not make the output worse. Then check the
    machine, `plugins/design-harness/bin/design-harness doctor`. Where it reports a
    missing tool, or a missing image key for a kind that draws (every kind but
-   `sections`), stop and say what is missing. Ask the owner with `AskUserQuestion`
-   whether to fix it and run the trial, or skip the trial: this is the only place the
-   trial is skipped.
+   `sections` and `arguments`), stop and say what is missing. Ask the owner with
+   `AskUserQuestion` whether to fix it and run the trial, or skip the trial: this is the
+   only place the trial is skipped.
 2. Prepare the arms in the scratchpad, against `HEAD`:
 
    ```
@@ -108,7 +111,8 @@ and why none of the six applies.
    ```
 
    Write the stage's input into the trial's `input.md` (maintaining.md's bullet „One
-   input" says what it holds for each kind), once, before any sample runs.
+   input" says what it holds for each kind), once, before any sample runs. For a change to
+   the Voice rules, write each arm's rules into its samples first („The arms").
 3. Start one fresh background `general-purpose` agent per sample, all at once. Each is
    given only the line `prepare` printed for its sample, the trial's `input.md`, and from
    maintaining.md the bullet „One fresh background agent per sample" and its kind's entry
@@ -117,11 +121,11 @@ and why none of the six applies.
 4. Once every sample has written its sheet, run `trial.mjs blind <folder>`. Show the owner
    the two labels side by side: for a kind that draws, one sheet per label
    (`plugins/design-harness/bin/design-harness option-sheet`, one option per sample, its
-   files in their numbered order), opened with `open <png>`; for `sections`, the two
-   labels' verdict files, opened the same way. Then ask with `AskUserQuestion`. The
-   question names the change and the stage tried, never which arm is which, and its
-   options are „X is better", „Y is better", „No difference" and „Both swung". Where the
-   owner names a piece turned down for how finished it looks, file it into
+   files in their numbered order), opened with `open <png>`; for `sections` and
+   `arguments`, the two labels' text files, opened the same way. Then ask with
+   `AskUserQuestion`. The question names the change and the stage tried, never which arm
+   is which, and its options are „X is better", „Y is better", „No difference" and „Both
+   swung". Where the owner names a piece turned down for how finished it looks, file it into
    `~/.cache/design-harness/trial/anchors/`.
 5. Run `trial.mjs reveal <folder> --pick <X|Y|same|swung>`, then `trial.mjs clean
    <folder>`. Read each sample's `places.md`, and tell the owner the key, the verdict,

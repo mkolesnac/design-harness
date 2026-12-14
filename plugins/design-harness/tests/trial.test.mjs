@@ -11,6 +11,7 @@ describe('parseArgs', () => {
     });
     expect(parseArgs(['prepare', '--kind', 'ui', '--base', 'HEAD', '--intent', 'no-harm', '--out', 'd', '--samples', '3']).samples).toBe(3);
     expect(parseArgs(['prepare', '--kind', 'readme', '--base', 'main', '--intent', 'improves', '--out', 'd']).kind).toBe('readme');
+    expect(parseArgs(['prepare', '--kind', 'arguments', '--base', 'main', '--intent', 'improves', '--out', 'd']).kind).toBe('arguments');
   });
   test('prepare refuses an unknown kind or intent, a missing base or folder', () => {
     expect(() => parseArgs(['prepare', '--kind', 'hero', '--base', 'main', '--intent', 'improves', '--out', 'd'])).toThrow(UsageError);
@@ -36,9 +37,10 @@ describe('the scratch project', () => {
     expect(out).not.toContain('0a1b2c3d4');
     expect(() => restamp('# Facts\n', '2026-12-11', 'abc')).toThrow(/stamp/);
   });
-  test('identityFor sets the look exploring for a look trial, and settled with the homepage exploring for a page rework', () => {
+  test('identityFor sets the look exploring for a look or an arguments trial, and settled with the homepage exploring for a page rework', () => {
     const identity = readFileSync(join(FIXTURE_PROFILE, 'site', 'IDENTITY.md'), 'utf8');
     expect(identityFor('look', identity, '2026-12-11')).toMatch(/^look: exploring$/m);
+    expect(identityFor('arguments', identity.replace('look: exploring', 'look: settled 2026-11-01'), '2026-12-11')).toMatch(/^look: exploring$/m);
     const page = identityFor('page', identity.replace('composition: exploring', 'composition: settled 2026-11-01'), '2026-12-11');
     expect(page).toMatch(/^look: settled 2026-12-11$/m);
     expect(page).toContain('| Homepage | `/` | composition: exploring |');

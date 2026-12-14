@@ -40,7 +40,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   the trial, by the rules agent or a walk, that alters what a run draws sends the change
   back to the trial. A change made for a consuming project's owner is tried on a clone of
   that project (`--project`), used as committed: its `IDENTITY.md` is already in the mode
-  the stage needs, or the trial waits until it is. That owner judges it.
+  the stage needs, or the trial waits until it is. That owner judges it. A change of the
+  plugin's own, made because of what a run wrote or drew for one real project, may be
+  tried the same way.
   - **The arms.** `node tests/trial.mjs prepare --kind <kind> --base <commit> --intent
     <intent> --out <folder>` checks the base out (`HEAD` for a staged change, `main` for
     a branch) as a detached worktree and makes two samples of each arm, the base and the
@@ -48,9 +50,14 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     Each sample is a scratch git repository holding a copy of `tests/fixtures/profile/`,
     set up by its arm's own `bin/design-harness setup`, with the web and the app surface
     served by its arm's `static-server` over `tests/fixtures/site/`, `IDENTITY.md` in the
-    mode the stage needs (`look: exploring` for stage B; `look: settled <date>` with the
-    homepage's line `composition: exploring` for a page rework), and the product facts'
-    stamp at the scratch commit.
+    mode the stage needs (`look: exploring` for stage B and the arguments;
+    `look: settled <date>` with the homepage's line `composition: exploring` for a page
+    rework), and the product facts' stamp at the scratch commit. Both arms' projects hold
+    the same `PRODUCT.md`, so a change to the Voice rules reaches no sample by itself:
+    before any sample runs, the rules in „Voice" of each sample's `PRODUCT.md`
+    (`site/PRODUCT.md` in the fixture) are written as its own arm's
+    `skills/init/templates/PRODUCT.template.md` states them, the project's own words there
+    kept, and committed in the scratch project.
   - **The intent** is stated before anything runs. A change meant to improve the output
     (`improves`) passes only when the owner picks its arm. A change that closes a gap
     and must do no harm (`no-harm`) passes unless the owner picks the base. Both arms
@@ -58,9 +65,11 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   - **One input.** What the stage takes from the stages before it is written once into
     the trial's `input.md` and handed whole to every sample: stage B's argument; stage
     C's picked language and argument; a picture's brief; for `sections`, the homepage's
-    captures, taken once and named by their paths; for `ui`, the rework's request; for
-    `readme`, the README rework's new outline and its first screen's words as step 4
-    would print them.
+    captures, taken once and named by their paths; for `arguments`, the homepage's site
+    inventory and captures, taken once and named by their paths, the page's strings in
+    rendered order, and the run's note or that there is none; for `ui`, the rework's
+    request; for `readme`, the README rework's new outline and its first screen's words
+    as step 4 would print them.
   - **One fresh background agent per sample**, given only its plugin root, its scratch
     project, its kind's entry below, and the input. It follows that root's text for the
     stage, calls every `design-harness` command through that root's `bin/design-harness`,
@@ -102,6 +111,25 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       every sample reads the input's captures, and its `sheet/` holds one text file, its
       verdicts per section and the header's. The owner judges blind which arm's verdicts
       are right.
+    - `arguments`, a change to how a site run's several arguments are written, checked,
+      ranked or compared before the owner picks one (`docs/site/page.md` → 3 → „Hooks",
+      „Several arguments on a rework", „A. The argument, as text"; `docs/site/core.md` →
+      3 → „Argument and copy", „The copy path"), or to the rules a page's lines answer to
+      (`PRODUCT.md` → Voice, as `docs/site/records.md` and
+      `skills/init/templates/PRODUCT.template.md` state it): that stage alone, from the
+      hooks to what step 4 would print for the owner, stopping before the argument
+      question. The sample follows its arm's text for whatever that text says happens
+      before the arguments are written and before they are shown (checks, readers,
+      rankings). Its `sheet/` holds one text file, `arguments.md`: each argument in the
+      order its arm would offer them, the recommended one marked, and for each only what
+      a visitor would read — the headline ranked first, its two runners-up, the hero's
+      lead, then every section's heading and lead in order, and the button's words.
+      „Keep today's argument", where the arm would offer it, stands in its place as that
+      one line, marked where it is the recommended one. No angle's explanation, no hook,
+      no evidence, no reader's answer, no reason for the ranking and no line about the
+      run: any of them could tell the owner which arm wrote it. The owner judges blind
+      which arm's arguments would sell the product better. Nothing is drawn, so the trial
+      needs no image key, and its `places.md` says that no readings were given.
     - `ui`, a change to what a product-UI run's directions must be or keep, or to how
       the set is compared before the owner sees it (`docs/ui/core.md` → 3 → „Rework"):
       the fixture's invoice list (`/invoices/`, signed in through `/login/`) alone, as
