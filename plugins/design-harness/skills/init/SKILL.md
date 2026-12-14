@@ -58,8 +58,8 @@ unfinished run": the interview is the owner's time, and one cut short is gone on
 asked again. „Start fresh" here says: „Asks again from the beginning; your earlier answers are listed for you to confirm. Files
 setup already wrote stay." Then start saving as its „Saving as
 the run goes" says (`--command init`; after „Start fresh" with `--replace <the old run's
-id>`, which prints its answers: each is an answer found, marked „(your earlier answer)": one to a question of the interview (S1), of U2 or of R2 goes into the found list of that
-step's call, where the step runs again, as S1 → „What was found is listed, not asked" says;
+id>`, which prints its answers: each is an answer found, marked „(your earlier answer)": one to a question of the interview (S1), of U2 or of R2 goes into that
+step's found list, where the step runs again, as S1 → „What was found is listed, not asked" says;
 one to U2 or R2 of a surface whose records are already there (step 3, „Records already
 there") is not listed, since nothing is written from it; one to step 3's question of what runs cover is that question's first
 option, so marked, since the steps after it turn on it; the keys are asked as step 2 says,
@@ -998,7 +998,7 @@ reading and no other option offers „I'll type it under Other" before „Leave 
   - `{{purpose}}` — U2's second answer, one sentence, marked so the same way.
   - `{{context}}` — where and how it is used (at a desk, on a phone), from the brief or
     the owner's words, else an `Open — needs the owner` line.
-  - `{{usage}}` — the figures the brief or the project's own docs state (what a user
+  - `{{usage}}` — the figures the brief or the files U1 read state (what a user
     brings when they start, how often the main job is done and how many each time), one
     bullet each, quoted with their file; else „None recorded yet: a run names in its
     report the figure it needs, for the owner to add." Nothing is asked for them.

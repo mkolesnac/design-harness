@@ -417,11 +417,11 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   Product Principles, Accessibility & Inclusion — and sections of the plugin's:
   - **„Usage figures"**, on a `ui` surface — how much a user enters and how often: what
     a user brings when they start, how often the main job is done and how many each
-    time, one bullet per figure with who gave it and when. A figure names no customer
+    time, one bullet per figure with who gave it and when, or the file it is quoted from. A figure names no customer
     and leaves test accounts out. Read by a product-UI run wherever an answer turns on
     how much the users enter or how often (`docs/ui/core.md` → 3 → „Usage figures"),
     and for the amount each path reader's task carries (→ 3 → „The path reader").
-    **Absent or open:** the run takes a figure from the note or elsewhere in the
+    **Absent, open or none recorded:** the run takes a figure from the note or elsewhere in the
     records where one is given; a recommendation made without one says so and names
     the figure, and the report gives the line for this section, for the owner to fill
     in.
