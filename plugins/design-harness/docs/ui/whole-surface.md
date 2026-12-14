@@ -95,6 +95,12 @@ the incumbent design.
   - and it names a one thing for each sampled screen, which step 6's screen readers —
     one per sampled screen, in the state it was captured in — are compared against
     (`docs/ui/core.md` → 6).
+- **The path reader's tasks** (`docs/ui/core.md` → 3 → „The path reader") are the main
+  things the area's users come to do, two or three of them, wherever in the surface they
+  are done, each place found in the router and the navigation the sample was picked from.
+  A finding that changes a rule every screen follows (the navigation's grouping, how its
+  entries are named, what its search finds) joins the surface-wide tier; every other
+  joins the screen queue, under the screen where the reader went wrong.
 - **Assessment B** runs the detector over the surface's shared components (the folder
   its screens take their common parts from) and the sampled screens' components, and
   puts the browser overlay on three to five of the sampled screens.

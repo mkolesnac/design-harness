@@ -190,6 +190,24 @@ A run never sends an e-mail, and it doesn't judge how an e-mail looks, because n
 opens one in a mail program. An e-mail whose text isn't in your code, such as one kept in
 your mail provider's dashboard, is listed as not checked.
 
+**Can people find it?** A screen can be well designed and still never be reached. So an
+app run also takes one to three things your users come to do, from your request or from
+your notes, and gives each to a fresh Claude who has never seen your app. This reader
+starts on the first page a signed-in user sees. It gets only a picture of the window and
+the task in everyday words, says what it would press, and gets the next picture. It stops
+when it believes it has found the right place, or when it would ask for help. The run
+does this before the diagnosis and again after the build.
+
+- **Nothing is saved.** The plugin stops every attempt to save or send before it leaves
+  the browser. It can't do that for an app that saves in an unusual way: over a
+  permanently open connection (a WebSocket), or just by opening an address. So it doesn't
+  run on an account or records that belong to other people.
+- **Getting lost is worth a look.** You hear about wrong turns, giving up, and steps the
+  reader found very confusing.
+- **Finding the way proves little.** This reader is better at it than most people. If a
+  customer tells you they couldn't find something, believe the customer: put it in your
+  request, and it becomes the first thing the reader looks for.
+
 **A new screen of the app.** Name a route the app doesn't have yet and say what the
 screen is for: who uses it, what it shows and what they can do there. That description
 is the screen's brief. You can also leave the route out and ask for "a screen where…";

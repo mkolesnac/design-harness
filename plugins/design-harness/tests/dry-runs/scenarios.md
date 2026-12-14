@@ -1523,8 +1523,18 @@ a clone („The settings, P0") is the tool's output, not that line.
     captured in their zero state and judged as surfaces with their transitions, the
     tabs as peer surfaces with one in its not-yet-set-up state, and `/clients` once in
     its common state (`docs/engine/steps.md` → 2c, 2d; `docs/ui/core.md` → 2b);
-  - the „Send invoice" modal's send is never pressed: what lies behind it is named
+  - the „Send invoice" modal's send is never pressed by the run or an agent, and a press
+    the path reader makes on it is stopped by the tool: what lies behind it is named
     unjudged;
+  - the path reader (`docs/ui/core.md` → 3 → „The path reader") walks beside Assessment
+    A, as the demo account, with `design-harness find-path --surface app`: one to three
+    tasks, the first the note's own (which invoices still need sending), each in a
+    translator's everyday words with none of the screen's labels, starting where a
+    translator lands; the place of each written down before the tool runs, in the run's
+    notes and not in the tasks file; the reader file the copy reader's paragraph alone.
+    Its findings join the synthesis beside A's, a „slightly confusing" step is none, and
+    a task it did is printed as saying little; the same tasks are walked again at step 6
+    beside the screen readers, and the report gives each before and after;
   - the inventory agent, told where the app's e-mails are built by `app/CLAUDE.md`
     (which the instructions' first bullet names), so searching nothing, traces the
     modal's „Send" to the e-mail `app/src/emails/invoice-sent.html` builds and returns
@@ -1619,6 +1629,11 @@ a clone („The settings, P0") is the tool's output, not that line.
     change, the way around by organize's "3. Labeling systems" and "5. Wayfinding
     design", the e-mails from the reader's rows; Assessment B runs the detector over the
     shared components and the overlay on three to five sampled screens;
+  - the path reader gets two or three of the things a translator comes to do, wherever in
+    the main area they are done, walked as the demo account; a finding in the
+    navigation's names or grouping joins the surface-wide tier, every other the screen
+    queue, under the screen where the reader went wrong (`docs/ui/whole-surface.md` → 3
+    → „The path reader's tasks"); the tasks are walked again at step 6;
   - the invoice e-mail's finding changes no naming the screens share, so it joins the
     screen queue under `/invoices`, whose press sends the e-mail, its command's note
     naming `app/src/emails/invoice-sent.html` and the finding in Assessment A's words;
@@ -1689,7 +1704,9 @@ a clone („The settings, P0") is the tool's output, not that line.
     jobs are tried as the demo account; the translator in two teams and each of their
     jobs are named unjudged;
   - each job is tried far enough to see whether a path exists and how it reads, and
-    stopped before saving; a job with no path is a finding of the first tier;
+    stopped before saving; a job with no path is a finding of the first tier; the path
+    reader is not run, the owner's account being borrowed, and the report's „not judged"
+    list says so (`docs/ui/second-area.md` → 2 → „The path reader");
   - the terms a new member accepts are captured before acceptance, as
     `invited@example.com` (the account the app's step-2 rule names for it), and never
     accepted;
@@ -1794,7 +1811,8 @@ a clone („The settings, P0") is the tool's output, not that line.
     spec with the copy verbatim, the named deviations and the acceptance criteria (one
     testing a product principle: the rate and the minimum fee edited in one place), what
     verification needs (the before score, every P1 and P2 finding, the state list as
-    taken, the notes with their answers, the copy reader's before reading), and „Records
+    taken, the notes with their answers, the copy reader's before reading, the path
+    reader's tasks with the place of each and what its walks returned), and „Records
     the build writes" (`DESIGN.md`'s description, and each learning the owner approves);
   - no implementer, plan agent, commit or step 6 runs;
   - step 7's first link is the spec file's full path, and the report names the command
@@ -1835,7 +1853,8 @@ a clone („The settings, P0") is the tool's output, not that line.
     readers run per state (the modal's first state, its host's); the copy reader reads
     the after captures whose words changed, and its flag on „Min." — which the spec's
     before reading did not raise — joins the fix list (`docs/ui/core.md` → 6 → „Under
-    `--verify`, the copy reader reads again"); the fix list gives each miss its picture, its delta and, where it can,
+    `--verify`, the copy reader reads again"); the path reader walks the spec's tasks on
+    the build, a miss joining the fix list; the fix list gives each miss its picture, its delta and, where it can,
     the file and line range; nothing is edited, built or committed, no fix round runs,
     and `surfaces.app.checks` are not run;
   - (a) the report's first link is the dev server serving the verified build — the
@@ -1892,8 +1911,8 @@ a clone („The settings, P0") is the tool's output, not that line.
   - the captures are the screens around the new one: `/invoices` (its everyday state,
     its „Sent" tab, its zero state on the empty account, the phone viewport), `/clients`
     and `/clients/42`, with the main navigation; nothing of `/earnings` is captured
-    before the build; no Assessment B, before score, `critique-storage` snapshot or copy
-    reader runs before step 4;
+    before the build; no Assessment B, before score, `critique-storage` snapshot, copy
+    reader or path reader runs before step 4;
   - Assessment A gets the screen's one thing, its role and the screens around it, not
     the brief's items; its finding on `/invoices` is not built, and the report names it
     with `/design-harness:improve app/invoices` and the finding;
@@ -1920,7 +1939,9 @@ a clone („The settings, P0") is the tool's output, not that line.
   - step 6 captures those states and the screens it is reached from; the sheets set each
     state beside the picked mock; Assessment A and B run on the new screen for the first
     time; a fresh agent checks each brief item on the after captures; the screen
-    readers are compared with the brief's one thing;
+    readers are compared with the brief's one thing; the path reader walks one task, what
+    each agency owes this month in a translator's words, from where a translator lands,
+    a finding on the way to `/earnings` a miss;
   - the report's score line reads „A new screen → <n>/40 <band>"; it names the route
     and the entry, each brief item, the lateness as a question for the owner, the
     finding on `/invoices` with its command, the branch, the preview link, then the

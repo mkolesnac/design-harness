@@ -114,13 +114,16 @@ The procedure's own rows of the agent table (`docs/engine/steps.md` → „Who d
 | Agent | Step | Starts when | Returns |
 |---|---|---|---|
 | Copy reader | 3, 4 | beside Assessment A; again in step 4 on the run's new lines | per screen, what it tells the user and what they would do first, and every phrase it flags (3 → „The copy reader") |
+| Path reader | 3, 6 | beside Assessment A; again once the after captures are back | per task, the way it took, where it ended, and each step it found very confusing (3 → „The path reader") |
 | Screen readers | 6 | the after captures are back | per state, what the screen is for, what the reader would do first, where its eye landed first, every element it could not place (6 → „A blind screen reader per state") |
 | E-mail reader | 2, 6 | a whole-surface run: with the first capture batch (`docs/ui/whole-surface.md` → 2); any run whose build changed an e-mail: at step 6, item 1 (6 → „An e-mail the build changed is read again") | one row per e-mail of the surface or the area, or per changed e-mail („The surface's e-mails") |
 | Interface examples | 3 | beside Assessment A, where the surface's language has no interface examples; the directions lead starts only after it returns | the file it filled and the products it quotes (3 → „A language without interface examples") |
 
 The copy reader and the screen readers are blind readings with `design-harness
 blind-read` rather than agents: each reader sees only its pictures and the question the
-orchestrator writes, nothing of the run, the records or the code. The interface examples
+orchestrator writes, nothing of the run, the records or the code. The path reader is a
+blind reading too, with `design-harness find-path`, which shows it one picture at a time
+and makes the presses it names; the orchestrator runs it in the background. The interface examples
 are filled by a background agent. The design review starts with the copy reader beside
 it. The directions lead's builders: 3 → „Rework".
 
@@ -294,6 +297,52 @@ open, and the siblings.
   because A has read the records and the code, and a reviewer who knows what a label
   means reads past the place this audience stumbles. A generated surface has no copy
   reader: its words are the account's (4).
+- **The path reader.** The other readers judge the screens they are handed; none can
+  notice that a user would never reach one. Beside Assessment A, one blind reader gets a
+  task and the app's first screen, names what it would press, gets the next picture, and
+  goes on until it says the thing is done here, gives up or runs out of steps:
+  `design-harness find-path --surface <s> --base <dev server URL> --tasks
+  <scratchpad>/find-path.json --reader <scratchpad>/find-path-reader.md --out
+  <scratchpad>/find-path-before`, one walk per task, signed in as the account the
+  everyday state is captured on.
+  - **The tasks, one to three.** A note that tells of something the user could not find
+    or did not know how to do is the first, as the note tells it. The rest are what the
+    user comes to the scope's screen to do, from `PRODUCT.md` → Users and Product
+    Purpose. Each is written as what the user wants, in their everyday words, with the
+    app's own names for it left out: a menu's word in the task gives the way away. Each
+    starts where a signed-in user lands (`start` in the tasks file). A task the account
+    holds no data for, or whose place is reached only after something is saved, is not
+    used.
+  - **The place is written down first**, in the run's notes and never in the tasks file:
+    where each task is done and the ways there, from the inventories and the captures.
+  - **The reader** is the copy reader's paragraph alone, without its language line and
+    question, which the tool adds. It says what the records say of the user, and never an
+    invented age or character, which adds no finding.
+  - **Nothing it presses is saved:** the tool stops every request after a press that is
+    not a read, so a press on a button that sends or saves changes nothing, and what lies
+    behind it stays unjudged (2 → „Reaching a state"). An app that saves over a WebSocket,
+    or by opening an address, it cannot stop. So it is not run where a slip would touch
+    someone else's work: on a borrowed account, or on a surface whose records other
+    people work on (2 → „Reaching a state"), save on the empty account. The report's „not
+    judged" list then says so.
+  - **A request that only reads.** An app may read with a request the tool takes for a
+    save; the walk then ends on a press that shows something, naming the request. Where
+    the code shows it only reads, that task is run once more with its path in `--reads`.
+    Paths „Design-run instructions" name under step 2 are given from the start; the
+    report gives the bullet that names the ones the run found, for the owner to add (7).
+  - **What is a finding:** what the tool prints as one (a step the reader found very
+    confusing, giving up, running out of steps, leaving the app); a wrong turn, a page
+    that is on no way to the place; and a place it took for the right one that is not.
+    Each joins the synthesis on the same footing as A's, with the task and its picture. Its fix
+    belongs where the reader went wrong: on the scope's screen it is a change like any
+    other; in the navigation, a search or another screen it is a structural proposal, or
+    the surface-wide one of 4.
+  - **What is none:** a step it found slightly confusing, which is nearly every step; and
+    getting there. Such a reader finds its way more easily than a person does, so a task
+    it did is named with the number of its steps and the words that this says little,
+    never as a strength, and never as the answer to a note that says the user could not.
+  - A generated surface has none, as it has no copy reader; nor has a run whose scope is
+    a screen of the signed-out app.
 - **A language without interface examples.** Whoever writes the run's lines — the
   directions' builders (below, „Rework"), the orchestrator for step 4's new lines —
   first reads `<surfaces.<s>.records.copyExamples>/interface/<language>.md`, `<language>`
@@ -459,6 +508,8 @@ open, and the siblings.
   and the evaluator run on the recommended direction's lines; the lines of a direction
   the owner picks instead go through them once after the answer, before the spec is
   written.
+- **The path reader's tasks** are printed with the diagnosis, one line each: the task, how
+  it ended, and its findings (3 → „The path reader").
 - **An e-mail's new lines** — its subject, its text, the words of a link or a button —
   are printed verbatim under the e-mail's name, beside the press that sends it, a
   changed link with the route it now opens. Its sentences and its subject go through
@@ -536,6 +587,14 @@ open, and the siblings.
   the build holding a spec that describes it, and a reviewer who knows what a screen is
   meant to show fills in what a user cannot. A generated surface has no screen readers,
   as it has no copy reader (3).
+- **The path reader walks again** beside step 6's assessments, where it walked before the
+  build: the same tasks, start and reader, into a folder of its own, one walk per task. A
+  finding the build was to answer that is still there is a miss, and so is one on a
+  screen the build changed that the before walk did not have; any other is reported open.
+  A fix round walks again only the tasks it was to mend. Under `--spec` the tasks, the
+  place of each and what the before walk returned stand in the spec's „What verification
+  needs"; under `--verify` they are read from there, a miss joining the fix list, and a
+  spec that holds none has none walked, which the report says in one line.
 - **A walked sequence is walked again** in step 6, item 1: the walker on the same pages,
   into a new folder, both walks. They are the sequence's after captures and the check
   that the build left every walk running: a part the before walk got through and the
@@ -559,6 +618,9 @@ open, and the siblings.
 - **A generated surface's thin content** — the run to make on its source surface:
   `/design-harness:improve <source surface>/<route>` with a note naming what that
   screen should ask for or fill in from data the account already gave.
+- **The path reader:** each task before and after, as step 4 prints it, and, where the run
+  found requests that only read (3 → „The path reader"), the bullet for „Design-run
+  instructions" → „2 — Capture" that names their paths.
 - **A surface-wide proposal** a screen run found (4): the whole-surface run that would
   carry it, `/design-harness:improve <surface>`.
 - **The e-mails.** The „not judged" list names the look of every e-mail the run read

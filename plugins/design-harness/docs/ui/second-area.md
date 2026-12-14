@@ -66,6 +66,9 @@ screen of a second area is a screen run, as any other.
   steps a job passes through are captured and judged for that job, though they lie
   outside the sample (this replaces, for them, the sentence „What lies outside the
   sample" of `docs/ui/whole-surface.md` → 2 → „Steps 2b–2d are skipped").
+- **The path reader** (`docs/ui/core.md` → 3) takes its tasks from these jobs, and starts
+  at the area's start route. On a borrowed account it is not run, as that passage says:
+  there the jobs tried above stand alone.
 - **A press that writes for several workspaces at once** (a setup started for each
   ticked workspace) is not made: the screens behind it are named unjudged
   (`docs/ui/core.md` → 2 → „Reaching a state").
