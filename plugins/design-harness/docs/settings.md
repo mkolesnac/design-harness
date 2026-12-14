@@ -513,7 +513,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 - **Read by:** the facts check (`docs/site/core.md` → 1): a run refreshes nothing and
   reports staleness, naming `/design-harness:sync` — when the stamp's commit is older than commits touching any `ui`
   surface's root, or, with no `ui` surface, when the stamp is older than
-  `defaults.facts.maxAgeDays` — and goes on; Assessment A and the writer; the hooks
+  `defaults.facts.maxAgeDays`, unless `design-harness sync-check` says the site is `in-step`
+  — and goes on; Assessment A and the writer; the hooks
   agent; the substance test; `design-harness evaluate-copy` (the paragraph). On a `ui`
   surface: the source of a line that states a fact of the product's domain, where „Design-run
   instructions" name no other (`docs/ui/core.md` → 4).
@@ -626,7 +627,7 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
 
 ### The everyday section of a surface's `CLAUDE.md`
 
-Not a record: a design run passes over it. It is for the project's ordinary sessions — a
+Not a record: a design run passes over it, and so does `/design-harness:sync`. It is for the project's ordinary sessions — a
 feature, a fix, a component — which read only the `CLAUDE.md` files Claude Code loads
 for the files they work on, and so never the surface's records unless a `CLAUDE.md`
 names them.
@@ -636,7 +637,7 @@ names them.
   and `<!-- design-harness:everyday end <s> -->`: the surface's `PRODUCT.md` and
   `DESIGN.md` to read before changing what a user sees, and to build within; which
   requests go through `/design-harness:improve` (on a site, a new page and new copy as
-  well) and which are built directly; a token changed in the token source and in
+  well, save the copy a change in the app calls for, which is `/design-harness:sync`'s) and which are built directly; a token changed in the token source and in
   `DESIGN.md`'s frontmatter together; pages looked at with `playwright-cli`, never the
   owner's browser; and `/design-harness:lessons` offered after the owner corrected a
   design. A `readme` surface's section says instead: write for the reader its
@@ -651,7 +652,7 @@ names them.
   the file made where there is none, and the section rewritten between its lines where
   it is there, each time init runs.
 - **Read by:** Claude Code, in every session of the project that works on the surface's
-  files. A design run passes over it, and so do the changes the owner asks for in its
+  files. A design run and a sync pass over it, and so do the changes the owner asks for in its
   session after its report (`docs/engine/steps.md` → 8): the section says so.
 - **When absent:** `config show` warns, naming the file and `/design-harness:init`; a
   section with one of its two lines only is warned of the same way. Nothing else
@@ -695,8 +696,8 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   the stamp for its site (new). Read by `design-harness sync-check`.
 - **`defaults.sync.remindAfterDays`** — 7 (new): the age of a site's last check from which
   a new session in the project's main tree is told, at most once a day, that the app changed
-  since, or that a sync's branch waits to be merged, for it to pass on to the owner in one
-  sentence naming `/design-harness:sync`. Read by the `remind-sync` hook, which takes what
+  since, for it to pass on to the owner in one sentence naming `/design-harness:sync`, or that
+  a sync's branch waits, naming the branch to merge. Read by the `remind-sync` hook, which takes what
   changed from `design-harness sync-check`; in a project with no `ui` surface it waits for
   `defaults.facts.maxAgeDays`.
 - **`defaults.facts.paragraphSection`** — `## In one paragraph`, the facts' section the

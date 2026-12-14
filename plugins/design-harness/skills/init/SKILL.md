@@ -1126,7 +1126,8 @@ records that are not there, and the report names it.
    - `{{lane}}` — on a `site` surface: „On this site a new page and any new copy are
      design runs too: a page's message, its claims and its words follow the procedure.
      Built here: the site's mechanics, fixes, a feature or a component that adds no
-     copy, and copy the owner dictated word for word."; on a `ui` surface: „Everything else is built here: a feature, a component,
+     copy, and copy the owner dictated word for word. Where the app changed, what the site says
+     of it is brought up to date by `/design-harness:sync`."; on a `ui` surface: „Everything else is built here: a feature, a component,
      a screen whose design the request does not ask for, laid out like the app's nearest
      screen of its kind. Where such a build needs a design decision the records do not
      settle, say so at the end of the reply, with the `/design-harness:improve` command

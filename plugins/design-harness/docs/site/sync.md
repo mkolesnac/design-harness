@@ -36,18 +36,21 @@ run, is passed over, as a design run passes over it.
 
 Run `design-harness sync-check --surface <s> --json` and read the site's row. Its `branch`
 is the project's default branch and `commit` that branch's commit: **what is on it is what
-customers have**; work on another branch is not looked at. Its `last` is what the site was last
-checked against. By its `status`:
+customers have**; work on another branch is not looked at. Its `from` is what the pages on
+that branch were last checked against, and where Step 1 starts reading. By its `status`:
 
 - **`in-step`** — say in one line that nothing in the app changed since `last.date`, and
   end: no worktree, no question.
-- **`no-facts`** — say in one line that the site has no product facts to check against and
-  that `/design-harness:init` writes them, and end.
+- **`no-facts`** — say in one line that the site has no product facts on the default branch to
+  check against, name `/design-harness:improve <s> refresh the facts`, and end.
 - **`waiting`** — an earlier sync's branch is not merged. With `commits` 0, say in one line
   that the update is ready on the branch `waiting` and only its merge is missing, and end.
-  Otherwise go on: this sync starts from the default branch again, and the report says
-  that its branch replaces that one.
+  Otherwise go on: this sync starts from the default branch again, reading from `from`, so
+  it finds what that one found, and the report says that its branch replaces that one.
 - **`never`, `changed`, `facts`, `aged`** — go on.
+
+Where the owner typed something after the command, `in-step` and `waiting` go on too: what
+they noticed is looked for, whether git shows a change or not.
 
 With `planned` true (the facts' „Stage" line says an idea or being built) every
 capability is a plan: one the code lacks is planned, never removed, and one found in the
@@ -56,23 +59,26 @@ product is available, `/design-harness:improve <s> refresh the facts` brings the
 line up to date.
 
 **Enter a worktree** as `docs/engine/steps.md` → 1 → „Isolation" says, named
-`sync-<s>`, with `commit` in place of the commit the session sits on. A session that
-already sits in a worktree works there as it is, and the commit checked is its `git
-rev-parse --short HEAD`: the report says so. „The commit checked", below, is that one.
+`sync-<s>` (`sync-<s>-2`, and so on, where a worktree or a branch of an earlier sync has the
+name), with `commit` in place of the commit the session sits on. A session that sat in a
+worktree before the sync began works there as it is, unless that is the earlier sync's, and
+its `git rev-parse --short HEAD` then stands for `commit`: the report says so. **The commit
+checked**, below, is the one the first site's worktree started at, and every further site
+keeps it.
 
 ## Step 1 — What changed in the app
 
-One background agent reads the app. It is given `last.sha`, the commit checked, the
+One background agent reads the app. It is given `from.sha`, the commit checked, the
 app's roots, the site's product facts and `docs/site/facts.md`, and returns a table.
 
 - **The change is read from the code, never from what a commit says of itself.**
-  `git diff --stat <last.sha> <the commit checked> -- <the app's roots>`, then the diff of
+  `git diff --stat <from.sha> <the commit checked> -- <the app's roots>`, then the diff of
   every file a customer's experience can come from: a route, a screen, a component, its
   strings, a message or a document the app sends, a plan or a limit, the code behind one
   of these, followed wherever in the repository the app calls it. Commit subjects
-  (`docs/site/facts.md` → „Step 1 — What changed") only help to group the changes. Where `last.sha` is null or the repository no longer has it, the
+  (`docs/site/facts.md` → „Step 1 — What changed") only help to group the changes. Where `from.sha` is null or the repository no longer has it, the
   agent reads the app whole: every route, what a customer does there, and the plans.
-- **The facts' own change counts too:** `git diff <last.sha> <the commit checked> --
+- **The facts' own change counts too:** `git diff <from.sha> <the commit checked> --
   <the facts' path>`, since a refresh may have brought in what no page says yet.
 - **Every label, path and number the facts hold is checked**, as `docs/site/facts.md` →
   „Step 3 — Re-check what the file already says" says; its item on a visitor's
@@ -93,6 +99,10 @@ Each row: the capability in a visitor's words; **new**, **changed**, **gone** or
 **renamed**; the file and line it rests on; the line of the facts it touches, or none; and
 for a change, what was true and what is true now. A capability that moved to another
 screen or file and does the same is no row.
+
+**What the owner typed after the command** is a row of its own, whatever the code shows. One
+the code cannot show (a price set at a payment provider, a feature switched on from a
+dashboard) rests on their word, and Step 3 does not ask about it.
 
 **With no `ui` surface** there is no code to read: the step is the question of
 `docs/site/facts.md` → „Step 1 — What changed" → „With no `ui` surface", its claims
@@ -190,7 +200,9 @@ in a sync, the strongest first; the rest are named in the report.
 
 **When it is worth more than a line.** It solves a problem the site's visitor has before they
 open the app and that no benefit of the facts names as worded, or it makes a stronger case
-than the benefit a page leads with. At most two in a sync, the strongest first.
+than the benefit a page leads with. At most two in a sync, the strongest first. The page to
+redesign is the one whose leading benefit it outdoes, and otherwise the homepage
+(`defaults.indexPage`).
 
 **One call, at most four questions**, only where a row above calls for one; a sync with
 none asks nothing. In this order, a question that does not fit going to the report:
@@ -235,7 +247,8 @@ facts and the build puts in place. Their lines follow the rules of `docs/site/fa
 „Step 4 — Propose the edit" — one bullet per capability, no implementation detail, no word
 about build state, a removed capability removed everywhere it is stated, a mark kept until
 the owner's word lifts it. A benefit left with nothing behind it goes, the others keep their
-numbers, and the report says so first.
+numbers, and the report says so first; it goes from „Ranking" too. That and the correction
+of one that would be untrue are the only changes to the benefits that rest on the merge.
 
 **Then the pages' lines.** The notes are Step 4's: for each line that changes, one or two
 plain sentences naming the claim and the line of the new facts behind it. A line that only
@@ -276,18 +289,23 @@ for the Impeccable references, since nothing is designed:
   layout the site already has: a row of cards that loses one takes the site's own
   arrangement for that many;
 - **a page taken down**: its file removed with `git rm`, its redirect as the site's
-  „Design-run instructions" say redirects are made, the site's links to it rewritten, its
-  row in `IDENTITY.md` → „Pages" and „Built so far" gone.
+  „Design-run instructions" say redirects are made (else as the site's framework makes
+  them), the site's links to it rewritten, the page gone from `IDENTITY.md` → „Pages" and
+  „Built so far" (a row it shares with other pages stays, for them);
+- **a quote taken down**: it goes from its one writer and from `PRODUCT.md`'s lines that list
+  it, so that no later run puts it back as proof the page omits.
 
 It commits the facts and the pages as one commit on the branch, then runs
-`surfaces.<s>.checks` and fixes what its change broke. No other record changes.
+`surfaces.<s>.checks` and fixes what its change broke. No record changes beyond these.
 
 ## Step 7 — Check
 
 - **The words**: every page read again as Step 2 read it, an interactive part's later screens
   too, and a fresh agent, given only the new facts and those words, names every claim about
   what the app does that the facts contradict or do not hold. One Step 2 marked as never
-  reworded, Step 3 as unclear, or Step 4's answers left for now is no miss; any other is.
+  reworded, one Step 3 left unclear, and one Step 4 does not change in this sync, whatever
+  the reason (an answer „for now", a picture or a page a design run takes next, a question
+  that did not fit, a decision-stop item under `auto`), is no miss; any other is.
 - **The pages**: the changed sections captured again at the same viewports, each beside its
   before on one sheet (`design-harness option-sheet`); a fresh agent names what the change
   left broken: a gap, an orphaned card, a heading over nothing, a line that wraps badly. The
@@ -326,12 +344,16 @@ unclear.
    and the server's stop as `docs/engine/steps.md` → 7 → „The branch and the preview link"
    says. Then its „The lessons line". The sync never merges.
 
+What the owner answers to the report in the session — a line to word differently, a question
+that had found no room — is made on the branch in a further commit, each changed line through
+Step 5's facts check, before the merge.
+
 Under `auto` the report goes to the caller, with the branch, its commits and the
 decision-stop items, and no preview link; the server is stopped.
 
 **Then the design runs the owner asked for**, one after another, each on this worktree and
 branch, so one merge brings everything. The sync's server is left running for its preview
-link, and the design run starts its own. The report says which run starts next, and that the
+link. The report says which run starts next, and that the
 owner can stop it and merge what is there. Each is started with the Skill tool,
 `design-harness:improve`, one per page, every picture of that page in one note, the pictures' runs before the redesigns, and a page that
 is redesigned has its pictures named in that run's note. `<page>` is the page's name as
@@ -344,4 +366,6 @@ is redesigned has its pictures named in that run's note. `<page>` is the page's 
   <capability>: <its line in the facts>`; the look settled: `<s>/<page> new composition:
   the page carries <capability>: <its line in the facts>`.
 
-From there the design run follows its own procedure, with its own stops and report.
+From there the design run follows its own procedure, with its own stops and report. One that
+ends building nothing never offers to remove the worktree: its branch holds the sync's
+commit.

@@ -36,7 +36,8 @@ token fix or a line of copy the owner dictated, which is made directly; building
 feature, a component or a product UI's screen whose design the request does not ask for,
 which is built directly within the surface's records, as the everyday section of its
 `CLAUDE.md` says (`docs/settings.md` → „The everyday section of a surface's
-`CLAUDE.md`"; on a site, a new page and new copy stay a design run's); setting a
+`CLAUDE.md`"; on a site, a new page and new copy stay a design run's); bringing the site
+up to date with an app that has changed, which is `/design-harness:sync`'s; setting a
 project or a surface up, which is `/design-harness:init`'s; filing a session's lessons
 outside a run, which is `/design-harness:lessons`'s.
 

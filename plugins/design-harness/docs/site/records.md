@@ -397,7 +397,7 @@ mechanics, for the site's own sessions:
   it is committed.
 - **The everyday section** of the site's `CLAUDE.md`, for the project's sessions outside
   a design run: the records they keep to, and that a new page and new copy are design
-  runs (`docs/settings.md` → „The everyday section of a surface's `CLAUDE.md`").
+  runs, save what a change in the app calls for, which is `/design-harness:sync`'s (`docs/settings.md` → „The everyday section of a surface's `CLAUDE.md`").
 - **The product facts** (`product-facts.md`, a „Stage" line under its stamp), the persona cards
   (`audience/personas.md`), the blind readers' paragraphs (`audience/reader.md`), the
   calibration gallery (`calibration/`: its `README.md` and verdict folders with

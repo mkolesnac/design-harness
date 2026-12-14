@@ -56,6 +56,7 @@ Code reads that file whenever it works on files there. The section tells Claude 
 your product's notes first and to stay within the look they describe. It also says which
 requests are design runs. A request about how something should look, read or work goes
 through `/design-harness:improve`, and on the site so do a new page and any new text you have not dictated word for word.
+What the site says about your app is kept up to date by `/design-harness:sync`.
 Claude builds everything else directly, and tells you when a change needs a design
 decision your notes don't settle. If you corrected a design along the way, Claude offers
 `/design-harness:lessons` before the session ends, so your corrections are kept. With
@@ -277,6 +278,10 @@ time, since the product facts were last checked. This works when the app's code 
 same repository as the site. If it is in another one, Claude can't read it: it shows you
 what the product facts say today, and asks you what is no longer true.
 
+Some changes never reach your code, such as a price you set at your payment provider or a
+feature you switched on from a dashboard. If you know of one, say it after the command in
+your own words: `/design-harness:sync the yearly price is now $130`.
+
 ```mermaid
 flowchart TD
   a["Reads what changed<br>in your app's code"] --> c["A separate Claude checks<br>what is really gone or new"]
@@ -302,10 +307,11 @@ flowchart TD
 | A picture shows the app as it no longer is | A wrong word in a picture drawn in the page's code is corrected. Otherwise you are asked whether to have the picture redrawn. Recommended: yes |
 
 The questions come together, before anything is changed, and each marks the answer Claude
-recommends. What doesn't fit into four is listed in the report. If you choose to redesign a
-page or redraw a picture, Claude starts that design run for you afterwards, on the same
-branch, with the request already written. That run then has its own moments where it asks
-you, like any other.
+recommends. What doesn't fit into four is listed in the report, and you can answer it in the
+chat before you merge. If you choose to redesign a page or redraw a picture, Claude starts
+that design run for you once the sync's own updates are done, on the same branch, with the
+request already written. That run then has its own moments where it asks you, like any other.
+Merge once, when it has finished too.
 
 **You don't have to remember it.** When you open Claude in your project and your app has
 changed since the site was last checked, Claude says so in one sentence at the end of its
@@ -313,15 +319,19 @@ first reply. It does this only when the last check is at least a week old, and a
 day. It can't tell at that point whether a change matters to your visitors; the sync works
 that out. If an earlier sync is still waiting for you to merge it, the reminder says that
 instead. A design run that finds the product facts older than your app also names the sync in
-its report.
+its report. If your app's code is in another repository, Claude can't see that the app
+changed: it reminds you only when the last check is more than 60 days old, so run the sync
+yourself after a release that matters.
 
 **The report** is what you read before you merge. It lists each change on the site with the
 old words, the new words and what changed in the app; what went into the product facts
-only; and what was left alone, and why.
+only; and what was left alone, and why. If a line is wrong, say so in the chat before you
+merge, and Claude corrects it on the branch.
 
 - **It treats your main branch as what your customers have.** If you merge a feature
   before you release it, run the sync after the release. A new feature that is switched
-  off, or that no customer can reach yet, is listed in the report and not added to the site.
+  off, or that no customer can reach yet, is listed in the report and added neither to the
+  site nor to the product facts.
 - **It leaves the site alone when it isn't sure.** Code that has moved can look like a
   feature that was removed. So a separate Claude is asked of each change what a customer can
   do today, without being told what is suspected. Where it can't tell, the site keeps its

@@ -9,7 +9,8 @@ argument-hint: "[<surface>] [auto]"
 Bring the marketing site back in step with the app. The owner types this command alone,
 once the app has moved on: what changed, what of it matters to a visitor and where the
 site says it are found by the run, in the code and on the pages. It asks only what
-neither can answer, in one call, and it leaves a branch for the owner to merge.
+neither can answer, in one call (an app whose code is in another repository takes one more,
+for what changed), and it leaves a branch for the owner to merge.
 
 **Where things are.** This skill belongs to the `design-harness` plugin, whose root is
 `${CLAUDE_PLUGIN_ROOT}`; every `docs/…` and `skills/…` path in this file and in the docs
@@ -29,7 +30,8 @@ absolute path). Every setting and record is named by its path in the output of
   „Unattended runs (`auto`)").
 
 Any other words are what the owner has noticed („the export is gone"): each is one more
-change to look for at Step 1 and to answer in the report, never a limit on what is read.
+change to look for at Step 1 and to answer in the report, never a limit on what is read,
+and the run then goes on even where git shows no change.
 
 ## Step 0 — the settings and the sites
 

@@ -53,17 +53,18 @@ scratchpad mock as that same markup, never redrawn or replaced by an image.
 `site/` is the design-harness surface `web`, a marketing site. Its records say how
 it must look and read: `site/DESIGN.md`, the look as built, and `site/PRODUCT.md`:
 who uses it, „What binds every design direction" and „Design-run
-instructions". Paths here are relative to the project root. A design run follows its own
-procedure and passes over this section, and so does every change the owner asks for in
-a design run's session after its report, which `/design-harness:lessons` files as that
-session's lessons; it is for every other piece of work here.
+instructions". Paths here are relative to the project root. A design run and
+`/design-harness:sync` follow their own procedures and pass over this section, and so does
+every change the owner asks for in a design run's session after its report, which
+`/design-harness:lessons` files as that session's lessons; it is for every other piece of
+work here.
 
 - **Before changing anything a user sees**, read `site/DESIGN.md` and `site/PRODUCT.md` and build
   within them: a colour, a size or a spacing is a value the code already defines as a token, never a new literal value;
   a component is one the code already has.
 - **A request about how something should look, read or work** goes through
   `/design-harness:improve web/<page> <the request>`: a design problem
-  („this list is heavy"), a rework, a new page designed from a brief. On this site a new page and any new copy are design runs too: a page's message, its claims and its words follow the procedure. Built here: the site's mechanics, fixes, a feature or a component that adds no copy, and copy the owner dictated word for word.
+  („this list is heavy"), a rework, a new page designed from a brief. On this site a new page and any new copy are design runs too: a page's message, its claims and its words follow the procedure. Built here: the site's mechanics, fixes, a feature or a component that adds no copy, and copy the owner dictated word for word. Where the app changed, what the site says of it is brought up to date by `/design-harness:sync`.
 - **A change that adds or changes a token** edits the file that defines the code's tokens and, where `site/DESIGN.md`
   exists, its frontmatter, in the same change; a new class goes on its role's line in the role index at the head of the stylesheet's component layer. A change the rules of `site/DESIGN.md` do not
   cover is named at the end of the reply, with the `/design-harness:improve` command that

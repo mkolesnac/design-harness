@@ -153,7 +153,8 @@ describe('the record a sync leaves', () => {
     const sha = git(['rev-parse', '--short', 'HEAD'], repo);
     git(['branch', 'worktree-sync-web'], repo);
     expect(run(repo, '--record', '--surface', 'web', '--sha', sha, '--branch', 'worktree-sync-web').status).toBe(0);
-    expect(site(repo, today())).toMatchObject({ status: 'waiting', waiting: 'worktree-sync-web', commits: 0 });
+    expect(site(repo, today())).toMatchObject({ status: 'waiting', waiting: 'worktree-sync-web', commits: 0, last: { date: today(), sha }, from: { date: '2026-12-01' } });
+    expect(site(repo, today()).from.sha).not.toBe(sha);
     change(repo, 'app/package.json');
     expect(site(repo, today())).toMatchObject({ status: 'waiting', commits: 1 });
     expect(run(repo).stdout).toContain('1 commit to the app since');

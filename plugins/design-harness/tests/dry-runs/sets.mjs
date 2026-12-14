@@ -151,6 +151,9 @@ export const SETS = {
       'docs/site/records.md',
       'tests/fixtures/profile/site/PRODUCT.md',
       'tests/fixtures/profile/site/DESIGN.md',
+      // N7's C rewrites the web and the app surfaces' everyday sections.
+      'tests/fixtures/profile/site/CLAUDE.md',
+      'tests/fixtures/profile/app/CLAUDE.md',
     ],
   },
   7: {

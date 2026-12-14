@@ -88,8 +88,10 @@ function recordOf(state, site) {
  *   aged      no app code in this repository, and the last check is past its age
  *   in-step   nothing changed since the last check
  *
- * `commits` counts the commits to the app since `last` (null where git cannot say); of a
- * `waiting` site, since the commit its waiting update checked.
+ * `commits` counts the commits to the app since `last` (null where git cannot say). Of a
+ * `waiting` site, `last` is what its waiting update checked. `from` is what the default
+ * branch's own pages were last checked against, where a new sync starts reading: the
+ * same as `last`, but for a waiting update, whose changes are not on that branch.
  */
 export function checkSites({ surfaces, state, git, today }) {
   const branch = defaultBranch(git);
@@ -110,7 +112,8 @@ export function checkSites({ surfaces, state, git, today }) {
       const done = [checked, unchanged].filter(Boolean).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
       // Of two checks made on one day, the one that found nothing to change came after the merge.
       const synced = done.length === 2 && done[0].date === done[1].date ? unchanged : (done[0] ?? null);
-      const last = waiting ? record : (synced ?? stamp);
+      const from = synced ?? stamp;
+      const last = waiting ? record : from;
 
       const spec = appPathspec(surfaces, factsPath);
       let commits = null;
@@ -127,7 +130,7 @@ export function checkSites({ surfaces, state, git, today }) {
       else if (spec && commits !== 0) status = 'changed';
       else if (newerFacts) status = 'facts';
       else if (!spec && ageDays > DEFAULTS.facts.maxAgeDays) status = 'aged';
-      return { ...base, status, app: spec !== null, appRoots: spec, last: last && { date: last.date, sha: last.sha }, commits, ageDays, planned, waiting };
+      return { ...base, status, app: spec !== null, appRoots: spec, last: last && { date: last.date, sha: last.sha }, from: from && { date: from.date, sha: from.sha }, commits, ageDays, planned, waiting };
     });
 }
 

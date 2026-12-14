@@ -382,7 +382,9 @@ The procedure reads the argument and sets the scope. Then:
   every change made to reach a state and its revert, the build and the user's review
   then happen in one tree, on its own branch (on the account this session alone uses,
   where the surface signs in). If the run ends on „Verdict only", offer to remove the
-  tree (`ExitWorktree`), once step 8's skill has reported (8). A reading-only run — one that by its arguments builds nothing,
+  tree (`ExitWorktree`), once step 8's skill has reported (8) — never a tree a sync started
+  the run in, here or at any other end that offers it: its branch holds the sync's commit
+  (`docs/site/sync.md`). A reading-only run — one that by its arguments builds nothing,
   as a `--spec` or a `--verify` run („Spec and verify modes") — enters none, save where
   that section says a `--spec` run does.
 - **The surface's dev server.** The run first asks for its URL: the resolved
