@@ -262,8 +262,8 @@ not one of the four. The options:
   it, as the brief says, unmarked (what the product is sold as is stated where the brief
   names, in a few words, the kind of product it is — „<name> is invoicing for freelance
   translators" — and those words are taken); else drafted from the description (topic 1), the
-  brief, the repository and the owner's answers (the visitors, the next
-  step), each line carrying the mark „(drafted by Claude, <today>)", in `PRODUCT.md`,
+  brief, the repository and the owner's answers (the visitors, what a visitor can do
+  today), each line carrying the mark „(drafted by Claude, <today>)", in `PRODUCT.md`,
   the product facts and the persona cards alike. A draft states no fact, as a proposal
   states none. It is not the owner's word: a run builds on it as on any line of the
   records, and an argument that leads elsewhere needs no reason but selling better; the
@@ -712,12 +712,13 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   this section is the one list of them. Where the product facts are kept (step 3,
   „Records already there"), nothing is added to them: the run's Open lines stand in the
   records it wrote, and the report lists each with its record (step 5). Where the kept
-  facts hold no „Stage" line, or one that differs from topic 1's answer, that answer is
-  an Open line of the report too: the line the facts would take („Stage: launched,
-  <today>."), with `/design-harness:improve <s> refresh the facts — the stage: <topic 1's
-  answer>`, which the owner starts to write it there, the stage passed as its note
-  (`docs/site/facts.md` → „What the owner's note names": a change of the product's
-  stage is an item of its own).
+  facts hold no „Stage" line, or one that says otherwise than the line topic 1's answer
+  gives (above; „being built" and „an idea" say what early access and a waitlist say), that
+  line is an Open line of the report too, in full („Stage: launched,
+  <today>."), with `/design-harness:improve <s> refresh the facts — the stage: <launched |
+  early access | waitlist>`, which the owner starts to write it there, the stage passed as its note
+  (`docs/site/facts.md` → „What the owner's note names": a change of what a visitor can do
+  today is an item of its own).
 - **`<folder>/audience/personas.md`** from `personas.template.md`: one card per visitor
   named in topic 3 — `## <the visitor, in a few words>`, then `Market: <market>.`
   (`Market: worldwide.` for a product sold worldwide), then

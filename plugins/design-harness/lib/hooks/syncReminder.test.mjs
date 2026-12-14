@@ -31,7 +31,7 @@ describe('when a reminder is due', () => {
     expect(isDue(row({ status: 'never', last: null, ageDays: null }))).toBe(false);
   });
 
-  test('not where nothing changed, the facts are missing, or the product is not available yet', () => {
+  test('not where nothing changed, the facts are missing, or the product is not open yet', () => {
     expect(isDue(row({ status: 'in-step', commits: 0 }))).toBe(false);
     expect(isDue(row({ status: 'no-facts', last: undefined }))).toBe(false);
     expect(isDue(row({ planned: true }))).toBe(false);

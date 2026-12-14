@@ -5,7 +5,7 @@
  * reminder names only what `/design-harness:sync` would look at.
  *
  * It is a nudge, kept rare: only once the last check is `defaults.sync.remindAfterDays`
- * days old, at most once a day, never while the product is not available yet, and
+ * days old, at most once a day, never while the product is not open yet, and
  * never where nothing changed. It cannot tell whether a change matters to a visitor, and
  * says so to the session, which must not present it as a fault found.
  */

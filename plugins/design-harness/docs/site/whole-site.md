@@ -136,7 +136,8 @@ runs, the hooks agent (`docs/site/page.md` → 3 → „Hooks", a file such a ru
 step 0: `docs/site/run.md` → „The files a run reads") starts beside
 Assessment A, whatever the homepage's own mode, since a pick may make the homepage a
 page rework; where the homepage is settled and the pick leaves what it carries as it
-was, the hooks go unused and the report says so in one line.
+was, the hooks go unused, with a frustration drafted for them, which is neither printed nor
+written into the facts, and the report says so in one line.
 
 - **The site map.** The capture agent reads every page's words and first screen beside
   the sample's captures, and the craft-bar sites' page sets from the header and footer

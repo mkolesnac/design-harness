@@ -151,6 +151,11 @@ proposal says so.
   check each path it cites exists. A label assembled from parts is an expected miss —
   confirm it by reading its source. A renamed label gets its new wording; a moved path
   its new home.
+- **A capability the code lacks** goes as a **remove** item, save while the product is not
+  open yet (`docs/site/records.md` → „`PRODUCT.md`" → „A product not open yet") and no
+  commit took it out: the facts may then name it before its code is written, so it stays,
+  and the proposal, or the report where there is none, names it and asks whether it is
+  still coming.
 - **The checkable numbers**, recounted by hand from the code against the file's
   „Checkable numbers"; a number that cannot be counted from here is named in the
   proposal as unverified, never kept silently. The run runs no command of the
@@ -167,7 +172,7 @@ proposal says so.
   in a refresh: step 5's checks do not raise one the owner turned down. The same item
   brings the file's opening in line: what it says of the mark „(drafted by Claude,
   <date>)", or, in a file that says nothing of it, a sentence added there, reads that
-  the line is a guess of Claude's, drafted by `/design-harness:init` or by a refresh,
+  the line is a guess of Claude's, drafted by `/design-harness:init` or a later run,
   which a page builds on and which is not the owner's word. A frustration the file
   gives, in whatever words, is left as it is; one it lists as open is drafted; and where
   the section does not say what a visitor does today, nothing is drafted for them.

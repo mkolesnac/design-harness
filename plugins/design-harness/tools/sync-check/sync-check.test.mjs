@@ -191,7 +191,7 @@ describe('the command', () => {
     expect(line.stdout).toMatch(/^web: in-step — nothing changed since 2026-12-01 \([0-9a-f]+\) \[main at [0-9a-f]+\]\n$/);
     expect(JSON.parse(run(repo, '--json').stdout)).toMatchObject([{ site: 'web', status: 'in-step', appRoots: ['app'] }]);
     expect(formatSite({ site: 'web', status: 'never', app: true, commits: 2, last: null, branch: 'main', commit: 'aaaa', planned: true })).toBe(
-      'web: never — never synced; 2 commits to the app [main at aaaa] (the product is not available yet)',
+      'web: never — never synced; 2 commits to the app [main at aaaa] (the product is not open yet)',
     );
   });
 

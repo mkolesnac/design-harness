@@ -155,7 +155,7 @@ export function formatSite(r) {
     aged: `no app code in this repository; last checked ${r.ageDays} days ago`,
     'in-step': `nothing changed${since}`,
   };
-  return `${r.site}: ${r.status} — ${says[r.status]} [${r.branch} at ${r.commit}]${r.planned ? ' (the product is not available yet)' : ''}`;
+  return `${r.site}: ${r.status} — ${says[r.status]} [${r.branch} at ${r.commit}]${r.planned ? ' (the product is not open yet)' : ''}`;
 }
 
 /** The arguments of the CLI: `{ surface, json, record, sha, branch }` or `{ error }`. */

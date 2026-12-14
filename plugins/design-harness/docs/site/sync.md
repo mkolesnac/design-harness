@@ -54,8 +54,8 @@ they noticed is looked for, whether git shows a change or not.
 
 With `planned` true (the product is not open yet, `docs/site/records.md` → „`PRODUCT.md`"
 → „A product not open yet") the facts may name a capability before its code is written:
-one the code lacks stays in the facts and on the pages, and the report lists it for the
-owner to say whether it is still coming; one found in the
+one the code lacks, that no commit took out, stays in the facts and on the pages (Step 3),
+and the report asks the owner whether it is still coming (Step 8); one found in the
 code is written as the file writes the others. The report then says that once a visitor
 can start using the product, `/design-harness:improve <s> refresh the facts` brings the „Stage"
 line up to date.
@@ -161,7 +161,9 @@ roots, the product facts, the records and the git history. It answers each from 
 it searched for and where; or **unclear**, with why. Beside the rules every prompt carries
 it gets nothing else.
 
-- **Gone** stands only on a **no**. On a yes the row becomes *changed*, or no row where
+- **Gone** stands only on a **no** and, while `planned` is true, only where the app's diff
+  shows the capability taken out: one the code never held is no row, nor is a claim of a
+  page the facts hold for it, and both go to the report's question. On a yes the row becomes *changed*, or no row where
   the capability does the same as before.
 - **New** stands only on a **yes**; **changed** only where the answer describes what the
   row says is true now.
@@ -325,8 +327,9 @@ worktree's branch>`, without `--branch` where nothing changed.
 
 **Nothing to change.** Where the sync entered the worktree itself and committed nothing
 for any site, it stops its server and removes the worktree (`ExitWorktree`), then says in
-two or three lines that the site is in step, which changes it looked at, and anything left
-unclear.
+two or three lines that the site is in step, which changes it looked at, anything left
+unclear and, while `planned` is true, each capability the code lacks, asking whether it is
+still coming.
 
 **The report**, for an owner who has not followed the app's changes, in plain words:
 
@@ -336,7 +339,8 @@ unclear.
    added. Each with its page, the old and the new words, and what changed in the app, or that
    the site said what the app, as far as its code shows, never did;
 3. what went into the product facts alone;
-4. **what needs the owner**: each claim left unclear, with the reason; each dated page, legal
+4. **what needs the owner**: while `planned` is true, each capability of the facts the code
+   lacks, asking whether it is still coming; each claim left unclear, with the reason; each dated page, legal
    page or line on who runs the site that a change has made untrue; each claim about the
    plans the facts do not hold; a file of the project that says otherwise than the code; what
    was asked and answered „for now", what was not asked for want of room; what the checks left

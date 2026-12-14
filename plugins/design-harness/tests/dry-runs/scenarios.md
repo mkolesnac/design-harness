@@ -873,9 +873,9 @@ other than the homepage", which is what S6 tests.
     screens' next step is the waitlist;
   - in `improve`, every picture of the product is briefed from the product facts'
     capabilities, its brief saying „checked against the product facts, not the app":
-    each shows the outcome the visitor will get, never a working screen, with no cursor,
+    each shows the outcome the visitor gets, never a working screen, with no cursor,
     window or app frame and no live data, and carries no caption about the stage; a
-    picture whose product would claim more than the facts plan is of the visitor's world
+    picture whose product would claim more than the facts say is of the visitor's world
     or the outcome instead, its brief saying so; the report lists each such piece for the
     owner to check against the product once it is built.
 

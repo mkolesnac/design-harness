@@ -1082,7 +1082,7 @@ from the layout component the page imports). A whole-site run's inventory:
     there to catch). Its marks go to the fix round with the others; after it, it checks
     only the lines that round changed, against the product facts alone — with, for a
     line stating proof the company holds, its slot of `PRODUCT.md` → „Trust is content",
-    in that slot's words — save a line written from a note it changed to answer a no of
+    in that slot's words, a pain or a result read as just said — save a line written from a note it changed to answer a no of
     the copy reader (below, „Each argument read whole, for whether it persuades"), which
     it reads three ways, as above.
   - **The copy reader — what each section tells a visitor.** A fifth agent, started
@@ -1389,7 +1389,8 @@ from the layout component the page imports). A whole-site run's inventory:
   place and the reader's reason printed beside it, and nothing is redrawn for them: the
   owner names a screen to redo at the first-screens stop. The hero's first screen is read
   with its headline here as on the built page („Beside the craft bar"): a picture of the
-  app the reader says shows only part of the headline's claim is redrawn before the
+  app the reader says shows only part of the headline's claim, or neither the problem the
+  headline names nor what ends it, is redrawn before the
   sheet.
 - **The identity's open layer** (`IDENTITY.md` → „Fixed and open"): its atmosphere,
   stagings, graphics and picture style are the candidate's examples. Once the look is
@@ -1466,19 +1467,21 @@ from the layout component the page imports). A whole-site run's inventory:
     words pass the plain-words rule, which decides whether a capture can be the picture's
     form (`docs/site/app-pictures.md` → „The brief's screen"). Where nothing of the app
     is at hand — the project has no `ui` surface, so the app's code is not in the
-    repository and no screen of it can be captured — the screen, its states and its
+    repository and no screen of it can be captured, and nothing the product itself made or
+    shows (a screen, a document, a page it built) is in the project's files or given by the
+    owner — the screen, its states and its
     records are those the product facts (`surfaces.<s>.records.facts`) describe, named in the visitor's words rather
     than as the app's labels; a label or a state the facts do not name is not drawn. The
     brief then says „checked against the product facts, not the app", and the report
-    lists each such piece for the owner to check against the app. **While the product is
+    lists each such piece for the owner to check against the app. Where there is something
+    the product made or shows, and no `ui` surface, it is what the brief is drawn from and
+    checked against, whether or not the product is open yet. **While the product is
     not open yet** (`docs/site/records.md` → „`PRODUCT.md`" → „A product not open yet")
-    **and nothing of it is at hand** — no `ui` surface, and nothing the product itself
-    made or shows (a screen, a document, a page it built) in the project's files or given
-    by the owner —, there is no app to check against:
+    **and nothing of it is at hand**, there is no app to check against, and the rest of
+    this passage holds:
     the brief draws one of the facts' capabilities as the outcome
     the visitor gets — the finished document, the number, the message received —
-    never as a working screen. Where there is one, it is the screen a brief is drawn from
-    and checked against, as for any product, and this rule does not hold. Nothing in the piece reads as a screenshot of a product in
+    never as a working screen. Nothing in the piece reads as a screenshot of a product in
     use: no cursor, no window or app frame, and no live data (a „just now", a progress
     bar, a count of new items); a piece the picture reader (3 → „The built page is
     checked as a whole page, too") calls a real app piece reads as one, and is redrawn
@@ -1734,7 +1737,8 @@ from the layout component the page imports). A whole-site run's inventory:
   agent's candidates are ordered by their places. Where the hero's picture is a picture
   of the app, it is also read with its headline: a separate reader (`--question
   headline`) gets the hero's first screen alone and says whether the picture shows the
-  headline's claim happening; a piece that reads on its own but shows another claim (a
+  headline's claim happening or, where the headline names the visitor's problem, that
+  problem or what ends it; a piece that reads on its own but shows another claim (a
   list of clients beside a headline about getting paid) fails, and is redrawn before the
   owner sees it. A hero led by a photograph, an illustration or an atmosphere claims
   nothing about the product; the reader says, in its own words, whether it suits the

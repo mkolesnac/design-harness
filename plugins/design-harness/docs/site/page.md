@@ -146,8 +146,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
     bar's lists, and on the compositions' sheet beside each composition's own, and stays
     out of the compositions' cards (3 → „C").
 - **A visitor with no frustration in the facts is given one first.** On every run that
-  writes several arguments (below, „Several arguments on a rework"), before the hooks agent
-  starts, the orchestrator reads the product facts' „What the visitor has today, and what
+  starts a hooks agent (below, „Hooks"), before that agent starts, the orchestrator reads the product facts' „What the visitor has today, and what
   they believe". For each visitor it gives a line of today's way and none of what
   frustrates them about it, the orchestrator drafts that line as `docs/site/facts.md` →
   „Step 3 — Re-check what the file already says" → „A visitor with no frustration" drafts
@@ -268,7 +267,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   final (the copy path's fix round and the checks after it done), three fresh agents start
   together, each a **comparison reader** that has seen nothing of the run. Each gets one
   file and the site's visitor's paragraph (`surfaces.<s>.records.reader`, its
-  `## understand`). The file holds the arguments' words alone, as a visitor would read them,
+  `## understand`; with no such record, one written from `PRODUCT.md` → Users, naming no
+  product). The file holds the arguments' words alone, as a visitor would read them,
   under neutral labels: first every argument's first screen (headline, lead, button), then
   every argument whole; no angle, no hook, no ranking, no name. The order differs per
   reader: the first reads them as written, the second in reverse, the third starting from
@@ -702,7 +702,8 @@ path).
 given one first") go into the product facts in the build's commit, as the owner left them:
 each in „What the visitor has today, and what they believe", after what that visitor does
 today, in the form the section's other lines take, with its mark, or without one where the
-owner worded it. An Open line for it leaves the facts' „Open" list. The stamp stays, since nothing else was checked, and the
+owner worded it; the file's opening is brought in line as `docs/site/facts.md` → „Step 3 —
+Re-check what the file already says" → „A visitor with no frustration" says. An Open line for it leaves the facts' „Open" list. The stamp stays, since nothing else was checked, and the
 report names the lines: the merge is the owner's yes to them. A run that builds nothing
 writes none.
 
