@@ -82,11 +82,12 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     judged. A sample that fails is run again by a fresh agent; one that fails twice ends
     the trial, and the owner is told why.
   - **The owner judges blind.** `trial.mjs blind <folder>` copies the arms' `sheet/`
-    folders under the labels X and Y in a random order and keeps the key in a file. The
-    owner sees both and answers „X is better", „Y is better", „No difference" or „Both
-    swung"; `trial.mjs reveal <folder> --pick <X|Y|same|swung>` records the answer, then
-    prints the key, the verdict and the line the commit message carries. A piece the
-    owner turns down in a trial for how finished it looks is filed into the trial
+    folders under the labels X and Y in a random order and keeps the key in a file. Texts
+    it also sets side by side on one page, `blind/compare.html`, which is what the owner is
+    shown. The owner sees both and answers „X is better", „Y is better", „No difference"
+    or „Both swung"; `trial.mjs reveal <folder> --pick <X|Y|same|swung>` records the
+    answer, then prints the key, the verdict and the line the commit message carries. A
+    piece the owner turns down in a trial for how finished it looks is filed into the trial
     anchors, `~/.cache/design-harness/trial/anchors/`, never into the repository.
   - **A score beside the pick**, once the trial anchors hold four pieces: `prepare`
     copies them into each scratch project's gallery `anchors/`, so the stage's own

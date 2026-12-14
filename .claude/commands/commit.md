@@ -121,12 +121,15 @@ and why none of the seven applies.
 4. Once every sample has written its sheet, run `trial.mjs blind <folder>`. Show the owner
    the two labels side by side: for a kind that draws, one sheet per label
    (`plugins/design-harness/bin/design-harness option-sheet`, one option per sample, its
-   files in their numbered order), opened with `open <png>`; for `sections` and
-   `arguments`, the two labels' text files, opened the same way. Then ask with
-   `AskUserQuestion`. The question names the change and the stage tried, never which arm
-   is which, and its options are „X is better", „Y is better", „No difference" and „Both
-   swung". Where the owner names a piece turned down for how finished it looks, file it into
-   `~/.cache/design-harness/trial/anchors/`.
+   files in their numbered order), both opened with one `open <png> <png>`; for `sections`
+   and `arguments`, the page `blind` prints last, `<folder>/blind/compare.html`, opened
+   with `open`. Never open the text files themselves: they land in whichever editor window
+   is in front. Then ask with `AskUserQuestion`. The question names the change and the
+   stage tried, never which arm is which, says where the two versions are open (the
+   browser, X on the left and Y on the right) and gives the full path of what was opened,
+   so the owner can open it again. Its options are „X is better", „Y is better", „No
+   difference" and „Both swung". Where the owner names a piece turned down for how finished
+   it looks, file it into `~/.cache/design-harness/trial/anchors/`.
 5. Run `trial.mjs reveal <folder> --pick <X|Y|same|swung>`, then `trial.mjs clean
    <folder>`. Read each sample's `places.md`, and tell the owner the key, the verdict,
    and each arm's places beside the craft bar, or that the readings gave none. A change

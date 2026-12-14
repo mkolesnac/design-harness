@@ -29,6 +29,9 @@
  * blind: copies each sample's `sheet/` to `<folder>/blind/<X|Y>-<n>/`, the arms given the
  * labels in a random order, the files renamed 01, 02 … in their sorted order; the key goes
  * to `<folder>/.key.json`, which nobody reads before the owner has picked. Prints the folders.
+ * Where the sheets hold text files only, it also writes `<folder>/blind/compare.html`, X
+ * and Y side by side with a row per sample, and prints its path last: the page the owner
+ * judges on.
  *
  * reveal: records the owner's pick, then prints the key, the verdict for the intent stated at
  * prepare, and a line for the commit message. Exit 3 when the change fails the trial.
@@ -43,7 +46,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync,
 import { homedir } from 'node:os';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assignLabels, ARMS, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, sampleDir, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, ARMS, comparePage, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, sampleDir, UsageError, verdict } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
@@ -124,6 +127,8 @@ function blind(opts) {
   const key = assignLabels(Math.random());
   const n = Math.max(...trial.samples.map((s) => s.n));
   const folders = [];
+  const texts = { X: [], Y: [] };
+  let textOnly = true;
   for (const label of ['X', 'Y']) {
     for (let i = 1; i <= n; i++) {
       const src = join(out, sampleDir(key[label], i), 'sheet');
@@ -133,10 +138,17 @@ function blind(opts) {
       mkdirSync(dest, { recursive: true });
       files.forEach((f, j) => copyFileSync(join(src, f), join(dest, `${String(j + 1).padStart(2, '0')}${extname(f)}`)));
       folders.push(dest);
+      if (files.every((f) => /\.(md|txt)$/i.test(f))) texts[label].push(files.map((f) => readFileSync(join(src, f), 'utf8')).join('\n\n'));
+      else textOnly = false;
     }
   }
   writeJson(keyFile, key);
   for (const f of folders) console.log(f);
+  if (textOnly) {
+    const page = join(out, 'blind', 'compare.html');
+    writeFileSync(page, comparePage(texts));
+    console.log(page);
+  }
 }
 
 function reveal(opts) {

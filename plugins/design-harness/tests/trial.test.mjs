@@ -1,8 +1,11 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE } from './helpers.mjs';
-import { assignLabels, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, comparePage, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, textToHtml, UsageError, verdict } from './trialLib.mjs';
 
 describe('parseArgs', () => {
   test('prepare takes the kind, the base, the intent and a folder; two samples by default', () => {
@@ -84,5 +87,51 @@ describe('the blind pick', () => {
   test('both arms swung fails either intent', () => {
     expect(verdict('improves', 'swung', key).pass).toBe(false);
     expect(verdict('no-harm', 'swung', key).pass).toBe(false);
+  });
+});
+
+describe('the page two texts are judged on', () => {
+  test('textToHtml draws headings, lists, rules, tables and paragraphs, and shows HTML as text', () => {
+    expect(textToHtml('# The arguments\n\n**Headline:** Bill a *whole* job\n\n- one\n- two\n  goes on\n\n1. first\n\n---\n')).toBe(
+      '<h2>The arguments</h2>\n<p><strong>Headline:</strong> Bill a <em>whole</em> job</p>\n<ul><li>one</li><li>two goes on</li></ul>\n<ol><li>first</li></ol>\n<hr>',
+    );
+    expect(textToHtml('| a | b |\n|---|---|')).toBe('<pre>| a | b |\n|---|---|</pre>');
+    expect(textToHtml('<script>x</script> & `a < b`')).toBe('<p>&lt;script&gt;x&lt;/script&gt; &amp; <code>a &lt; b</code></p>');
+  });
+  test('comparePage sets X beside Y, a row per sample', () => {
+    const page = comparePage({ X: ['x one', 'x two'], Y: ['y one', 'y two'] });
+    const at = ['Version X</h1>', 'Version Y</h1>', 'x one', 'y one', 'x two', 'y two'].map((t) => page.indexOf(t));
+    expect(at.every((i) => i > 0)).toBe(true);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+  });
+
+  const blindTrial = (file) => {
+    const dir = mkdtempSync(join(tmpdir(), 'trial-blind-'));
+    const samples = [];
+    for (const arm of ['base', 'change']) {
+      for (const n of [1, 2]) {
+        mkdirSync(join(dir, `${arm}-${n}`, 'sheet'), { recursive: true });
+        writeFileSync(join(dir, `${arm}-${n}`, 'sheet', file), `words of ${n}`);
+        samples.push({ arm, n });
+      }
+    }
+    writeFileSync(join(dir, 'trial.json'), JSON.stringify({ samples }));
+    const script = join(dirname(fileURLToPath(import.meta.url)), 'trial.mjs');
+    const printed = execFileSync('node', [script, 'blind', dir], { encoding: 'utf8' }).trim().split('\n');
+    return { dir, printed };
+  };
+  test('blind writes the page for texts, prints it last, and it does not say which arm is which', () => {
+    const { dir, printed } = blindTrial('arguments.md');
+    const page = join(dir, 'blind', 'compare.html');
+    expect(printed).toHaveLength(5);
+    expect(printed.at(-1)).toBe(page);
+    expect(readFileSync(page, 'utf8')).not.toMatch(/base|change/);
+    rmSync(dir, { recursive: true });
+  });
+  test('blind writes no page where the sheets hold pictures', () => {
+    const { dir, printed } = blindTrial('hero.png');
+    expect(printed).toHaveLength(4);
+    expect(existsSync(join(dir, 'blind', 'compare.html'))).toBe(false);
+    rmSync(dir, { recursive: true });
   });
 });

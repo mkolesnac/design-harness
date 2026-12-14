@@ -1,6 +1,6 @@
 /**
  * The pure half of `tests/trial.mjs`: the arguments, the scratch project's rewrites, the
- * blind labels and the verdict. Tested by `tests/trial.test.mjs`.
+ * blind labels, the page two texts are judged on and the verdict. Tested by `tests/trial.test.mjs`.
  */
 
 /** The kinds of change a trial is for (docs/maintaining.md → „A change to what a run draws"). */
@@ -117,3 +117,99 @@ export function verdict(intent, pick, key) {
 
 /** The folder of one sample of one arm, under the trial's folder. */
 export const sampleDir = (arm, n) => `${arm}-${n}`;
+
+const escapeHtml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const inline = (t) =>
+  escapeHtml(t)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, '$1<em>$2</em>');
+
+/**
+ * The Markdown a sample's text file holds, as HTML: headings, lists, rules, tables (as
+ * written, in a fixed-width face) and paragraphs, with bold, italic and code. All else,
+ * HTML included, is shown as text.
+ */
+export function textToHtml(text) {
+  const out = [];
+  let open = null;
+  let held = [];
+  const flush = () => {
+    if (!held.length) return;
+    if (open === 'p') out.push(`<p>${held.map(inline).join('<br>')}</p>`);
+    else if (open === 'pre') out.push(`<pre>${held.map(escapeHtml).join('\n')}</pre>`);
+    else out.push(`<${open}>${held.map((i) => `<li>${inline(i)}</li>`).join('')}</${open}>`);
+    held = [];
+  };
+  const hold = (kind, line) => {
+    if (open !== kind) flush();
+    open = kind;
+    held.push(line);
+  };
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    const heading = /^(#{1,6})\s+(.*)$/.exec(line);
+    const item = /^(?:([-*+])|\d+[.)])\s+(.*)$/.exec(line);
+    if (!line) flush();
+    else if (heading) {
+      flush();
+      const level = Math.min(heading[1].length + 1, 6);
+      out.push(`<h${level}>${inline(heading[2])}</h${level}>`);
+    } else if (/^([-*_])(\s*\1){2,}$/.test(line)) {
+      flush();
+      out.push('<hr>');
+    } else if (line.startsWith('|')) hold('pre', line);
+    else if (item) hold(item[1] ? 'ul' : 'ol', item[2]);
+    else if (/^\s{2,}/.test(raw) && held.length && (open === 'ul' || open === 'ol')) held[held.length - 1] += ` ${line}`;
+    else hold('p', line);
+  }
+  flush();
+  return out.join('\n');
+}
+
+/**
+ * The page the owner judges a trial of texts on: version X in the left column, Y in the
+ * right, a row per sample. `texts` is `{ X: [text, …], Y: [text, …] }`, a text per sample.
+ * It names the labels and nothing else: no arm, no path, no kind.
+ */
+export function comparePage(texts) {
+  const labels = ['X', 'Y'];
+  const rows = Math.max(...labels.map((l) => texts[l].length));
+  const cells = [];
+  for (let i = 0; i < rows; i++) {
+    for (const l of labels) {
+      cells.push(`<article><p class="sample">${l}, sample ${i + 1} of ${texts[l].length}</p>\n${textToHtml(texts[l][i] ?? '')}\n</article>`);
+    }
+  }
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version X and version Y</title>
+<style>
+  :root { color-scheme: light dark; --ground: light-dark(#f3f3f1, #161616); --sheet: light-dark(#fff, #212121); --ink: light-dark(#1b1b1b, #ececec); --quiet: light-dark(#666, #a5a5a5); --line: light-dark(#d9d9d6, #3b3b3b); }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-width: 1500px; margin: auto; padding: 0 24px 24px; }
+  .label { position: sticky; top: 0; z-index: 1; margin: 0; padding: 14px 0 10px; background: var(--ground); font-size: 24px; line-height: 1.2; }
+  article { margin-bottom: 24px; padding: 20px 28px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); overflow-wrap: anywhere; }
+  .sample { margin: 0; color: var(--quiet); font-size: 14px; }
+  h2, h3, h4, h5, h6 { line-height: 1.25; margin: 22px 0 6px; }
+  h2 { font-size: 20px; }
+  h3 { margin-top: 36px; padding-top: 14px; border-top: 3px solid var(--ink); font-size: 22px; }
+  h4, h5, h6 { font-size: 18px; }
+  p, ul, ol, pre { margin: 6px 0 10px; }
+  ul, ol { padding-left: 22px; }
+  pre { overflow-x: auto; font-size: 13px; }
+  hr { border: 0; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+${labels.map((l) => `<h1 class="label">Version ${l}</h1>`).join('\n')}
+${cells.join('\n')}
+</main>
+</body>
+</html>
+`;
+}
