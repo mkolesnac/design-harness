@@ -304,7 +304,8 @@ open, and the siblings.
   `design-harness find-path --surface <s> --base <dev server URL> --tasks
   <scratchpad>/find-path.json --reader <scratchpad>/find-path-reader.md --out
   <scratchpad>/find-path-before`, one walk per task, signed in as the account the
-  everyday state is captured on.
+  everyday state is captured on (with `--viewport <the judging viewport>` where „Design-run
+  instructions" name one of their own).
   - **The tasks, one to three.** A note that tells of something the user could not find
     or did not know how to do is the first, as the note tells it. The rest are what the
     user comes to the scope's screen to do, from `PRODUCT.md` → Users and Product
@@ -315,16 +316,19 @@ open, and the siblings.
     used.
   - **The place is written down first**, in the run's notes and never in the tasks file:
     where each task is done and the ways there, from the inventories and the captures.
-  - **The reader** is the copy reader's paragraph alone, without its language line and
+  - **The reader** is told as little as a reader of `blind-read`
+    (`docs/engine/steps.md` → „Who does what"; → 0 → „The surface's own rules"): neither the
+    rules every agent prompt carries nor the surface's go into its two files. Its file is
+    the copy reader's paragraph alone, without its language line and
     question, which the tool adds. It says what the records say of the user, and never an
     invented age or character, which adds no finding.
   - **Nothing it presses is saved:** the tool stops every request after a press that is
     not a read, so a press on a button that sends or saves changes nothing, and what lies
-    behind it stays unjudged (2 → „Reaching a state"). An app that saves over a WebSocket,
-    or by opening an address, it cannot stop. So it is not run where a slip would touch
-    someone else's work: on a borrowed account, or on a surface whose records other
-    people work on (2 → „Reaching a state"), save on the empty account. The report's „not
-    judged" list then says so.
+    behind it stays unjudged (2 → „Reaching a state"). Two ways of
+    saving it cannot stop: over a WebSocket, and by opening an address. So it is not run
+    where the code shows the surface saves over a WebSocket, on a borrowed account, or on
+    a surface whose records other people work on (2 → „Reaching a state"), whichever
+    account is signed in; the report's „not judged" list then says so.
   - **A request that only reads.** An app may read with a request the tool takes for a
     save; the walk then ends on a press that shows something, naming the request. Where
     the code shows it only reads, that task is run once more with its path in `--reads`.

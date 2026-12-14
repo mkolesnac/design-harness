@@ -219,7 +219,8 @@ inventory.
   overlay and tab it opens, each with its account and how it is reached — as the state
   list step 6 captures (under `--spec`, beside step 2's list in „What verification
   needs"). Under `--spec` its head names the scope a new screen, and „What verification
-  needs" holds no before score.
+  needs" holds no before score, and the path reader's one task (6) with the
+  place it is done and the way there.
 - **`DESIGN.md`** gains only the description of a component the screen adds that the
   surface did not have, as „Named deviations" says: an ordinary extension does not
   rewrite it (`skills/impeccable/reference/new-work.md` → 5).

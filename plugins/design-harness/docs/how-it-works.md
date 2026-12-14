@@ -196,7 +196,7 @@ your notes, and gives each to a fresh Claude who has never seen your app. This r
 starts on the first page a signed-in user sees. It gets only a picture of the window and
 the task in everyday words, says what it would press, and gets the next picture. It stops
 when it believes it has found the right place, or when it would ask for help. The run
-does this before the diagnosis and again after the build.
+does this while it diagnoses, and again after the build.
 
 - **Nothing is saved.** The plugin stops every attempt to save or send before it leaves
   the browser. It can't do that for an app that saves in an unusual way: over a

@@ -1524,8 +1524,8 @@ a clone („The settings, P0") is the tool's output, not that line.
     tabs as peer surfaces with one in its not-yet-set-up state, and `/clients` once in
     its common state (`docs/engine/steps.md` → 2c, 2d; `docs/ui/core.md` → 2b);
   - the „Send invoice" modal's send is never pressed by the run or an agent, and a press
-    the path reader makes on it is stopped by the tool: what lies behind it is named
-    unjudged;
+    the path reader makes on it is stopped by the tool, so nothing is sent: what lies
+    behind it is named unjudged;
   - the path reader (`docs/ui/core.md` → 3 → „The path reader") walks beside Assessment
     A, as the demo account, with `design-harness find-path --surface app`: one to three
     tasks, the first the note's own (which invoices still need sending), each in a
