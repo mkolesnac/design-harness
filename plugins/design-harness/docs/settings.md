@@ -501,7 +501,9 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 - **Holds:** the title `# What <product> does — …` (the product's name is read from
   it), the stamp line (matched by `defaults.facts.stampPattern`), the „Stage" line (what a
   visitor can do today: `Stage: launched`, `Stage: early access` or `Stage: waitlist`,
-  then its date; `being built` and `an idea`, written earlier, read as early access), „In one paragraph"
+  then its date; `being built` and `an idea`, written earlier, read as early access), the „Read
+  from" line (`Read from: <a link, a folder or a file>.`, or `Read from: nowhere else.`: where
+  the product's own words are, for a site whose project does not hold the product), „In one paragraph"
   (the product's paragraph for prompts, `defaults.facts.paragraphSection`), „Plans and
   price", „What it does", „What the product never does", „What the visitor has today,
   and what they believe", the benefits `B1`…`Bn`, „Ranking" (per page), „Checkable
@@ -513,8 +515,9 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   `/design-harness:improve <s> refresh the facts`, the facts alone, with the owner's yes. No
   design run starts either. A design run makes two edits besides: settling the homepage
   writes its „Ranking" line where none is set (`docs/site/settle.md` → „The product facts' ranking"),
-  and a run that writes several arguments adds, with its build, what frustrates a visitor
-  where the facts did not say, marked as drafted (`docs/site/page.md` → 5).
+  and a run that writes several arguments adds, with its build, what the facts lacked: what
+  frustrates a visitor, marked as drafted, the selling points it read in the product's own
+  docs, each with its file, and the „Read from" line (`docs/site/page.md` → 5).
 - **Read by:** the facts check (`docs/site/core.md` → 1): a run refreshes nothing and
   reports staleness, naming `/design-harness:sync` — when the stamp's commit is older than commits touching any `ui`
   surface's root, or, with no `ui` surface, when the stamp is older than
@@ -999,7 +1002,7 @@ plugin disagree.
   - in `IDENTITY.md`, the first line `look: …` and, in each „Pages" row, its
     `composition: …`;
   - in the product facts, the title `# What <product> does …`, the stamp line
-    (`defaults.facts.stampPattern`), the „Stage" line and a sync's line for its site
+    (`defaults.facts.stampPattern`), the „Stage" line, the „Read from" line and a sync's line for its site
     (`defaults.facts.sitePattern`);
   - in the persona cards, each card's `Market:` line;
   - in a surface's `CLAUDE.md`, the everyday section's two marker lines.

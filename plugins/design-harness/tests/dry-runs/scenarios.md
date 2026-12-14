@@ -436,7 +436,11 @@ that render directions or compositions, or build on the candidate. Each passes w
   product solves or what the visitor gets; where the facts say what a visitor does today and nothing of what frustrates
   them, the run drafts it before the hooks, prints the draft before the arguments and
   writes it into the facts only with its build, and it drafts none where the facts give
-  one; each takes its own angle, no two differing
+  one; before the hooks a fresh agent reads the product's own README and docs (with the `app`
+  surface, this repository's; else what „Read from" names, asked for once where the line is
+  missing) and returns selling points with their passages and limits, no section of an argument
+  but its problem and its close is without one and no two share one, and the points the facts
+  lack are printed before the arguments and written into the facts only with the build; each takes its own angle, no two differing
   only in which benefit comes first; three fresh readers compare them side by side, each in
   another order and given nothing but the words and the visitor's paragraph, and where no
   real evidence ranks the arguments their places order them, so on a page that makes no
@@ -701,7 +705,9 @@ other than the homepage", which is what S6 tests.
   `site/PRODUCT.md` („The craft bar": none recorded yet; „Design-run instructions": one
   bullet naming `site/CLAUDE.md`, no step rule), the `site/IDENTITY.md` stub (`look:
   exploring`, an empty „Pages"), no `DESIGN.md`, `site/product-facts.md` with the
-  owner's dated stamp (`Verified by the owner: 2026-12-07.`), its „Stage: launched" line
+  owner's dated stamp (`Verified by the owner: 2026-12-07.`), its „Stage: launched" line, its
+  „Read from" line naming the folder typed (by its remote's web address where it has one), „What it
+  does" holding the brief's capabilities each with its file,
   and its „Open — needs the owner" list, `site/audience/personas.md` (the card), `site/audience/reader.md`, no
   voice digest, the gallery `site/calibration/` with a folder per verdict holding a
   `.gitkeep` and a `README.md` saying no craft-bar site is named, no copy-examples and no
@@ -852,7 +858,8 @@ other than the homepage", which is what S6 tests.
     carry no mark; the name, typed, carries none;
   - the product facts carry the stamp `Verified by the owner: 2026-12-07.`, which
     `defaults.facts.stampPattern` matches, and under it the line „Stage: waitlist,
-    2026-12-07. A visitor leaves their address and cannot start alone yet.";
+    2026-12-07. A visitor leaves their address and cannot start alone yet.", then „Read
+    from: nowhere else.", so that `improve` does not ask where to read about the product;
     `PRODUCT.md` → „Capabilities and Constraints" points to that line, restating no
     stage, and says that a page speaks of the product in the present tense whatever it
     reads; „Users" → the outcome is the waitlist;

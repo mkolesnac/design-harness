@@ -31,9 +31,9 @@ run's report or
 the settle question (`docs/site/settle.md`) names a built homepage that orders the benefits
 differently from the facts' ranking — the owner passes the difference as the note, and
 it becomes an item of its own (step 4). No design run starts it: a run reads the facts
-as they stand and reports their staleness. The one line a run adds to them by itself is a
-visitor's missing frustration, drafted before its arguments are written (`docs/site/page.md`
-→ 3 → „A visitor with no frustration in the facts is given one first").
+as they stand and reports their staleness. What a run adds to them by itself, with its
+build, is what it found them to lack before its arguments: a visitor's frustration, and the
+selling points the product's own docs hold (`docs/site/page.md` → 3 → „The material").
 
 ## What the owner's note names
 
@@ -100,6 +100,10 @@ already named: it goes through steps 2, 3 and 4 whatever the answer. „All stil
 nothing else changed and confirms no guess: every mark stays. A mark goes only where the
 owner, under „Other", restates the line or names it as confirmed, a change item of step 4;
 the question's text says so.
+
+**Where the facts hold a „Read from" line**, what it names is read too (as
+`docs/site/page.md` → 3 → „The material" reads it), and a capability it states that the facts
+lack, or state otherwise, is a change already named, its file beside it.
 
 If nothing is listed and the note names no item, go to step 3: labels and counts can
 still have moved under the existing claims. An item the note names goes through steps 2, 3

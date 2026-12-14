@@ -65,7 +65,9 @@ stops, each with the doc whose „Where a site run stops" holds it:
 Beside these, only the settings' questions at step 0 (the values setup is unsure of,
 `docs/settings.md` → „Writing the settings"; none under `auto`), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the sign-in's
 (`docs/engine/steps.md` → 2 → „Signing in"; `docs/site/app-pictures.md` → „The capture
-command") are asked, each only where the session lacks the answer.
+command") are asked, each only where the session lacks the answer; and, on a run that writes
+several arguments for a product whose own words are in no file the run can find, where to read
+about it (`docs/site/page.md` → 3 → „The material"), once for the project.
 
 **Every stop is asked with one `AskUserQuestion` call** (a stop of more than four
 questions asks the rest in further calls, each straight after the one before), made
@@ -246,6 +248,7 @@ The site's own agents:
 | Agent | Step | Starts when | Returns |
 |---|---|---|---|
 | Structure (whole-site run only) | 3 | the site map is back (`docs/site/whole-site.md` → „The structure pass"), beside Assessment A; resumed with a change the owner names at the structure stop | today's structure as a site map, its findings, and two or three structures ranked, each with its URLs that go, their 301s, the code tied to them, its gain and its cost |
+| Material | 3 | on a run that starts a hooks agent, once the site inventory is back | eight to twelve selling points, each with the passage it rests on, its limits and the objection it answers, in the order of how much a visitor wants the result (`docs/site/page.md` → 3 → „The material") |
 | Hooks | 3 | on a run that writes several arguments, beside Assessment A | ten to fifteen hooks, each with the pain it opens on, its promise, its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
 | Argument and copy | 3 | captures and inventories are back; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines the fix round changed |
 | Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes, the product facts and the trust slots the notes name, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator") |
@@ -254,7 +257,8 @@ The site's own agents:
 | Comparison readers (three) | 3 | on a run that writes several arguments, once every argument's lines are final, all three together | each: which first screens it would read on from, every argument ranked by how much it makes the visitor want the product, what decided and what doubt is left (`docs/site/page.md` → 3 → „The arguments, compared") |
 | Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
 
-**What runs together.** The argument agent starts beside the design review. The copy
+**What runs together.** The argument agent starts beside the design review; on a run that
+starts a hooks agent, both it and the hooks agent wait for the material agent. The copy
 path (writer, then the evaluator, the argument agent's check and the copy reader
 together, then one fix round — 3 → „The copy path") follows the argument agent and may
 overlap Assessment A; where it changed or cut lines and no first screens are set to be
@@ -369,7 +373,8 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
 - **Named deviations:** a build that replaces the look names none: the picked language
   is its design record (`docs/site/page.md` → 5 → „The implementer").
 - **Records a build rewrites** besides `DESIGN.md`: a component's header comment, and
-  the product facts, for a visitor's frustration the run drafted and nothing else
+  the product facts, for what the run found them to lack before its arguments (a visitor's
+  frustration, the material's selling points, the „Read from" line) and nothing else
   (`docs/site/page.md` → 5), and
   every record the site's „Design-run instructions" name as describing what is built (a
   pictures README, its own screenshot checks), as descriptions of what now ships.
@@ -1019,7 +1024,8 @@ from the layout component the page imports). A whole-site run's inventory:
   `claude` CLI cannot run, or the evaluator exits 1 or 2, the lines are marked „not
   evaluated", the best-ranked candidate is the line, and the report says so in one line.
   - **The writer — the page's lines, in one voice.** A fourth agent, started when the
-    notes are back. It gets the notes, the product facts, `PRODUCT.md` (its Users and
+    notes are back. It gets the notes, the product facts (and, of several arguments, the
+    material, `docs/site/page.md` → 3 → „The material"), `PRODUCT.md` (its Users and
     Voice sections, and „Trust is content" where a note names one of its slots), the page's kept lines in rendered order, and the native examples
     for the language (`<surfaces.<s>.records.copyExamples>/<language>.md`: real headings and leads from
     sites written in that language, each one the evaluator passed) — not the app, the

@@ -156,10 +156,44 @@ stylesheet as built are what its first screens are drawn in and checked against 
   <date>)". The hooks agent, the argument agent and the writer are given them beside the
   facts and read them as lines of the facts. Nothing stops for them: step 4 prints them
   before the arguments, and the build writes them into the facts (5, below).
+- **The material — what the product does that a visitor would tell a colleague about.** An
+  argument written from a few bare capabilities retells them, whatever its angle. So on every
+  run that starts a hooks agent, once the site inventory is back and before that agent and
+  the argument agent start, a fresh **material agent** reads the product's own words in full:
+  - **Where they are:** with a `ui` surface, the repository's README, its docs, and the app's
+    README and screens (its routes and their strings); with none, what the product facts'
+    „Read from" line names — a folder, a file or a link, read as
+    `skills/init/SKILL.md` → S1 → topic 1 reads one, never its code. Where the facts hold no
+    such line and there is no `ui` surface, the run asks once, before the agent starts, in one
+    question: „Where can I read about <product>? Paste its repository (a folder on this
+    computer or a link) or any file about it under Other, so the page can say more than your
+    product facts do." — „I'll type it under Other" (its description: „Picking this goes on
+    with the product facts alone: paste a folder, a file or a link under Other instead."),
+    then „Nowhere else". The build writes the answer as that line (5, below), so no later run
+    asks. Under `auto`, and where nothing can be read, the run goes on with the facts
+    alone and says so at step 4.
+  - **What it returns:** eight to twelve **selling points**. Each is *the point*, in one plain
+    sentence about the result, in the present tense: what the customer has, sees or chooses,
+    with the one concrete detail that makes it believable (how many, compared with what, what
+    is on the screen), not how the product gets there; *the passage* it rests on, by file and
+    line; *its limits*, kept apart from the sentence — where a limit would make the sentence
+    untrue, the sentence is made smaller, never hedged —; and *the frustration, belief or
+    objection it answers*. Every objection of the facts is searched for in the source before
+    it is called unanswered. What the source says is planned or gone is no point.
+  - **Their order** is how much the visitor wants the result, not how clever the mechanism
+    is: would they want it if nobody told them how it is done? First what makes the outcome
+    itself better than today's way gives; then what they get to decide; then what saves
+    them work; last, marked „expected", what any tool of its kind has (a preview, an export,
+    an undo). A mechanism whose result is already a point is no second point.
+
+  The list goes into `<scratchpad>/material.md`; the hooks agent, the argument agent, the
+  writer and the facts checks are given it beside the facts and read its points, with their
+  limits, as lines of the facts. Step 4 prints the points the facts lack, and the build
+  writes them there (5, below).
 - **Hooks — what moves this audience, before any argument.** On every run that writes
   several arguments (below, „Several arguments on a rework"), a hooks agent starts with
-  Assessment A and the argument agent, seeing neither's output, the page or its
-  captures. Prompt: the voice digest (`surfaces.<s>.records.voice`, as committed in the
+  the argument agent, beside Assessment A and once the material is back, seeing neither's output, the page or its
+  captures. Prompt: the material (above); the voice digest (`surfaces.<s>.records.voice`, as committed in the
   run's own tree — what the audience said, on calls, in demos or interviews as the
   digest records them, counted, its export day in its stamp; absent until the owner has
   run `/design-harness:improve <s> voice <export…>`), the product facts (`surfaces.<s>.records.facts`:
@@ -176,8 +210,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   - the promise, one sentence in the same language: what that product or work is once the
     pain is gone — the result, never a step of using
     the product (what they type, what it reviews, where it puts the change);
-  - the benefit it rests on, by its number in the product facts, and nothing they
-    forbid, said as „A pain picks the promise, and the page says it plainly" (below)
+  - the benefit it rests on, by its number in the product facts, or the selling point, by
+    its number in the material, and nothing the facts forbid, said as „A pain picks the promise, and the page says it plainly" (below)
     says, which the prompt carries;
   - the frustration, belief or objection it answers, with its evidence: a theme of the
     digest with its count, or one the product facts name (their „What the visitor has
@@ -220,7 +254,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   of their own to send the visitor to. Each argument leads with one hook, named, and
   answers in its proofs the frustration, belief or objection that hook answers. Each also starts from
   the audience (`PRODUCT.md` → Users, and what the product facts say the visitor has
-  today and believes) and from everything the product facts say the product does, never
+  today and believes) and from everything the product facts and the material say the product does, never
   from the current page's copy, and is named by its angle in a few words — for example
   „approvals that stall", „reports nobody trusts", „the disputed bill"; names for the run's
   own use, never lines for the page.
@@ -245,7 +279,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
     facts and the proof `PRODUCT.md` → „Trust is content" holds, a guarantee only in its own words, no invented testimonial, count or number,
     no promise the product facts or `PRODUCT.md` rule out, and no threat.
   - **A pain picks the promise, and the page says it plainly.** The pain decides what an
-    argument promises and which proofs it needs.
+    argument promises and which selling points it needs.
     - **The headline, read alone, tells a stranger which problem the product solves or what
       they get.** It holds the concrete thing it is about, in one sentence of three to ten
       words; one that would fit a product of another kind („properly finished", „made to
@@ -258,29 +292,69 @@ stylesheet as built are what its first screens are drawn in and checked against 
       - from the problem to the result: „Turn a finished job into a sent invoice";
       - what the product is to them: „The bookkeeper you never hired";
       - where the problem has left them: „Your business has outgrown its spreadsheet".
-    - **The hero's lead** answers the headline in one or two sentences of some thirty words
-      in all: what the product is and what it does about that problem, in concrete verbs, so
+    - **The hero's lead** answers the headline in one or two sentences: what the product is
+      and the two or three strongest things it does about that problem, named, so
       a visitor who reads the first screen alone knows both.
-    - **A section** makes one claim: a heading of two to eight words that says what the
-      visitor gets, and a lead of one or two sentences that says how, in things they can
-      picture. The problem may open one of them.
+    - **The first section is the problem**, in things the visitor can see in what today's way
+      gives them, and what it costs their product or their work. It may name the tool they
+      use today and what comes out of it, as they see it themselves. Its heading may run to
+      two short sentences.
+    - **Every section after it carries one selling point of the material** (above, „The
+      material"), and no other section carries it, in the material's order as far as the
+      argument allows. Its heading is the result in two to eight words, never the mechanism;
+      its lead is one to three short sentences of what the visitor picks, sees and gets,
+      with no step-by-step and no word about how the product is organised inside. A point
+      whose limits cannot be kept in a plain sentence is left out, never hedged („when there
+      is a real choice to make"). What the material marks „expected" shares one section near
+      the end.
+    - **The close** says where to start, in one line, and holds the button.
     - **Direct, and professional.** The page speaks to the visitor („you", „stop", „get"),
       may name the problem bluntly and may quote a complaint of a few words. It leaves out
       their evenings, moods, pride and embarrassment, mocks nothing they made, and does not
       plead („finally", „at last"), joke or chat. A frustration the facts hold in the
       visitor's own spoken words gives the page its fact, never its tone.
     - **What it rests on.** The problem and the result rest on a frustration, a belief or an
-      objection of the facts and on a benefit, which they need not quote. A benefit the
-      facts word as a step of
+      objection of the facts and on a benefit or a selling point, which they need not quote. A
+      benefit the facts word as a step of
       the product (it reviews, it checks) is read for its result. A result is never left
       out because nothing proves it yet: the missing proof (a real before and after, a
       customer's words) is an item of the content to make (step 4).
     - **What a visitor could check** — a capability, a number, a price, a customer, a
       testimonial, a guarantee, a date, when they can start — is stated only as the product
-      facts and „Trust is content" hold it.
+      facts, the material and „Trust is content" hold it; a number the product's own docs
+      state is one a visitor could check.
 
-    None of it holds a number the facts do not, a result promised as measured or certain
-    („doubles your sign-ups"), a judgement of a named product's quality, or a threat.
+    None of it holds any other number, a result promised as measured or certain
+    („doubles your sign-ups"), a claim that a named product is bad or worse than this one, or
+    a threat.
+
+    **A page that does this**, for the invented product of the examples. Its build is taken,
+    never its words:
+
+    > **Stop retyping word counts into invoices**
+    > Wordbill counts your source files, applies each client's rate and sends an invoice the
+    > client can check.
+    >
+    > **A spreadsheet can't settle a dispute over words**
+    > You count one way, the agency counts another, and the invoice waits while you both look
+    > for the difference.
+    >
+    > **The count travels with the invoice**
+    > Every invoice lists its files and their words. Clients check the number before they
+    > question it.
+    >
+    > **Every client's rate, remembered**
+    > Set a per-word rate and a minimum fee once. Each new job is priced as soon as its files
+    > are in.
+    >
+    > **Word, XLIFF and plain text**
+    > Drop the job in as the agency sent it. Wordbill counts each file and adds them up.
+    >
+    > **Nothing goes out until you send it**
+    > Read the invoice, change what you like, then send it.
+    >
+    > **Start with the job you just finished**
+    > Its files are all Wordbill needs.
 - **The register — how the sites the owner admires word theirs.** A rule about tone swings
   from flat to shouting; lines the owner's own chosen sites publish do not. So on every run
   that writes several arguments:
@@ -307,8 +381,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     - *chatty*: a friend talking, a joke, a shrug;
     - *sentimental*: about the visitor's evenings, moods, pride or embarrassment;
     - *pushy*: pleading, or a salesman's urging;
-    - *vague*: read alone, the headline or heading does not tell which problem is solved or
-      what the visitor gets, and would fit a product of another kind.
+    - *vague*: the headline read alone, or a heading read with its lead, does not tell which
+      problem is solved or what the visitor gets, and would fit a product of another kind.
 
     A reading that names lines in both groups of the sheet is taken once more by another agent.
   - **What it changes.** The lines it names in the argument go to the writer's fix round
@@ -726,7 +800,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   pair and on a first screen: `docs/site/core.md` → 3 → „A picture of the app on a first
   screen".
 - **Length is judged.** A homepage carries the argument in the fewest sections that hold
-  its proofs; the report states the built page's height beside the current page's, so a
+  its proofs, each a selling point of its own: five to eight and a close, where the material
+  has that many; the report states the built page's height beside the current page's, so a
   longer page is a choice the owner sees.
 
 ## 4 — The recommendation
@@ -737,6 +812,12 @@ gave none, that the arguments below start from these guesses, and that the owner
 correct one beside their pick, under „Other"; a correction replaces the draft, and the
 picked argument's lines that rest on it are written again as a changed argument's are (3 →
 „What the owner's words change").
+
+On a run whose material holds selling points the product facts lack (3 → „The material"),
+print those too, each with the file it was read in, saying that the arguments rest on them
+and the build adds them to the product facts, and that the owner may strike one under „Other":
+a struck point leaves the arguments' lines as a correction changes them. Where no
+source could be read, one line says that the arguments rest on the facts alone.
 
 On a run that wrote several arguments, next print the hooks (3 → „Hooks") — each hook's
 pain, its promise, its evidence and the frustration, belief or objection it answers — with the voice digest's export day
@@ -759,7 +840,10 @@ path).
 given one first") go into the product facts in the build's commit, as the owner left them:
 each in „What the visitor has today, and what they believe", after what that visitor does
 today, in the form the section's other lines take, with its mark, or without one where the
-owner worded it; the file's opening is brought in line as `docs/site/facts.md` → „Step 3 —
+owner worded it. **The selling points the facts lacked** (3 → „The material") go in the same
+way, in „What it does", one bullet each: the point, then „(from <its file, as the source's
+name and the path within it>)"; a point the owner struck stays out. So does the „Read from"
+line where the run asked for it, under the „Stage" line. The file's opening is brought in line as `docs/site/facts.md` → „Step 3 —
 Re-check what the file already says" → „A visitor with no frustration" says. An Open line for it leaves the facts' „Open" list. The stamp stays, since nothing else was checked, and the
 report names the lines: the merge is the owner's yes to them. A run that builds nothing
 writes none.

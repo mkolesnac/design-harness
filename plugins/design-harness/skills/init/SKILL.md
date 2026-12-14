@@ -464,7 +464,7 @@ audience, is open.
    (above), not asked: one name.
 5. **The benefits.** Not asked: a draft (above), written once the interview's answers
    are in. Three, each what the customer gets, in a sentence, most important first,
-   each resting on a capability the description (topic 1) names, and
+   each resting on a capability the description (topic 1) or the source names, and
    said in the present tense, whatever a visitor can do today. A benefit names what the
    customer ends up with, or no longer has to do, in their own world — the finished
    thing, the hours back, the worry gone —, never a step the product takes (it reviews,
@@ -694,10 +694,21 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   for access and cannot start alone yet."; for „Join a waitlist", and what topic 1 counts
   as one, „Stage: waitlist, <today>. A visitor leaves their address and cannot start alone
   yet."; for any other answer, „Stage: launched, <today>.";
-  open, „Stage: Open — needs the owner." The title names the product
+  open, „Stage: Open — needs the owner." Under that, `{{sourceLine}}`: „Read from: <the source or the brief that
+  describes the product>." — a
+  link as given; a folder that is a git repository with a remote, by that remote's web
+  address; any other folder or file by its path, from the project root where it is in this
+  repository —, so later runs read the product's own words
+  there; where the owner answered „Nowhere yet", „Read from: nowhere else."; left out where
+  the repository holds the product's own app, whose code and docs a run reads. The title names the product
   (`# What <name> does — …`: the product's name is read from it). One paragraph, plans
-  and price („None yet." on „No price yet", or for a waitlist with no price), „What it does" (one bullet
-  per capability topic 1's description names, open where it
+  and price („None yet." on „No price yet", or for a waitlist with no price), „What it does" (read from the whole source and not from the description alone: eight to
+  twelve bullets where the source holds that many, each what the customer has, sees or
+  chooses, in one present-tense sentence with the detail that makes it concrete — how many,
+  compared with what, what is on the screen —, ending with the file it was read in, „(from
+  wordbill's docs/guide.md)"; first what makes the result better than what the visitor has today
+  and what answers a drafted frustration or objection, last what any tool of its kind has;
+  with no source, one bullet per capability topic 1's description names, open where it
   names none), „never does" (one bullet each; „None named by the owner yet." on „Nothing
   yet"), „What the visitor has today, and what
   they believe" (topic 3: what each visitor does today instead, what frustrates them

@@ -205,7 +205,15 @@ sentimental or vague, and Claude rewrites it once. Anything a visitor
 could check, such as a feature, a number, a customer or a guarantee, is stated only as
 your product facts have it. If your product facts don't say what frustrates your visitors,
 Claude drafts it first and shows you the drafts above the messages. You can correct one
-when you pick a message. The drafts are saved with the build, marked as Claude's guess. A separate reader reads each message the way a visitor
+when you pick a message. The drafts are saved with the build, marked as Claude's guess.
+
+**A message needs something to say.** Before it writes any, Claude reads your product's own
+README and docs and lists what a visitor would tell a colleague about: what they get, what
+they choose, how they can tell it is better. Each section of the page then carries one of
+these, not a step of how the product works. If your site lives apart from your product, Claude asks once
+where it can read about the product, and remembers the answer. What it finds that your product
+facts did not say is shown to you with the messages and added to the product facts with the
+build. A separate reader reads each message the way a visitor
 would. It says what it would remember and whether it would take the page's next step,
 such as asking for access. If the answer is no, Claude reworks that message once. You
 see the reader's final answer beside each message. Then three more readers each see all

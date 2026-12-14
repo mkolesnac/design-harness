@@ -4,12 +4,15 @@
 
 {{stageLine}}
 
+{{sourceLine}}
+
 Every claim a page of the site makes rests on a line of this file. It is brought up to
 date by `/design-harness:sync`, with the pages that state it, on a branch the owner merges,
 or alone by `/design-harness:improve {{surface}} refresh the facts`, line by line with the
 owner's yes; no other session edits it, save the „Ranking" of the homepage, which
-settling the homepage writes where none is set, and what frustrates a visitor, which a
-design run drafts where this file does not say. A line marked „Open — needs the
+settling the homepage writes where none is set, and what a design run found missing here
+before it wrote a page's arguments: what frustrates a visitor, and what the product's own docs
+say it does. A line marked „Open — needs the
 owner" is a slot no page fills with a stand-in. A line marked „(proposed, picked by the
 owner, <date>)" is a guess the owner chose from the proposals `/design-harness:init`
 made: a page treats it as the owner's word, and a refresh asks whether it still holds.
@@ -32,8 +35,9 @@ present tense.
 
 ## What it does
 
-One bullet per capability, in the product's own words; `/design-harness:sync` adds each
-new one here.
+One bullet per capability, said as what the customer has, sees or chooses, with the detail
+that makes it concrete and the file it was read in; `/design-harness:sync` adds each new one
+here.
 
 {{facts.capabilities}}
 
