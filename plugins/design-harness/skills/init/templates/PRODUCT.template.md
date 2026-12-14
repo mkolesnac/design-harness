@@ -94,8 +94,8 @@ owner's word, and the voice digest may overturn it.
   never does".
 - **One writer per fact:** a fact that copy depends on has one module that writes it
   and one component that sets it; no page types it.
-- **The numbers a page may print:** the price, dates, and the product facts' „Checkable
-  numbers"; no other number.
+- **The numbers a page may print:** the price, dates, the product facts' „Checkable
+  numbers", and a number the product's own docs state; no other number.
 - **Who runs the site:** {{operator}} A fact the site states once, where a visitor
   looks for it (the footer, or a page of its own); never a proof, a homepage section or
   a line of the first screen, and no founding year or „years in business" stands as
@@ -147,7 +147,7 @@ voice, things named by what the visitor controls; the hero's headline, read alon
 stranger which problem the product solves or what they get, in one sentence of three to ten
 everyday words that names the concrete thing it is about; a section's heading is one claim
 of two to eight words: a thing the visitor gets or, where the section is about the problem,
-the problem; a lead says what the visitor gets in one or two short sentences, the how only
+the problem, which may take two short sentences; a lead says what the visitor gets in one or two short sentences, the how only
 where it is the proof; the page speaks to the visitor directly and may name the problem
 bluntly, and leaves out their evenings, moods and embarrassment, pleading, jokes and chat;
 a line is true where an ordinary customer gets what it says, and carries no condition, no

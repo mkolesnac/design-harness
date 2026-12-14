@@ -134,10 +134,11 @@ one section); that run keeps today's pages and skips it. A note may name a page 
 still call for it („the homepage is thin and the site has too many levels"). Where it
 runs, the hooks agent (`docs/site/page.md` → 3 → „Hooks", a file such a run reads from
 step 0: `docs/site/run.md` → „The files a run reads") starts beside
-Assessment A, whatever the homepage's own mode, since a pick may make the homepage a
+Assessment A, once the material agent has returned (there, „The material"), whatever the homepage's own mode, since a pick may make the homepage a
 page rework; where the homepage is settled and the pick leaves what it carries as it
-was, the hooks go unused, with a frustration drafted for them, which is neither printed nor
-written into the facts, and the report says so in one line.
+was, the hooks go unused with what was gathered for them — a drafted frustration and the
+material's selling points are neither printed nor written into the facts; a „Read from"
+line the run asked for still is —, and the report says so in one line.
 
 - **The site map.** The capture agent reads every page's words and first screen beside
   the sample's captures, and the craft-bar sites' page sets from the header and footer

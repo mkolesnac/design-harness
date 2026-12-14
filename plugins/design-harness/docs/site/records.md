@@ -107,7 +107,8 @@ neither. Its sections:
   product's stage, pointing to the product facts' „Stage" line (below, „A product not
   open yet"); never claim what
   the app does not do (the product facts' „never does"); one writer per fact (below);
-  which numbers a page may print (the price, dates, the facts' checkable numbers); and
+  which numbers a page may print (the price, dates, the facts' checkable numbers, a number
+  the product's own docs state); and
   **who runs the site** — the operator's details as the owner gave them (the legal
   name, registration, address and e-mail a visitor or the market's law needs), with
   what the owner has decided the site never shows. They are a fact the site states, not
@@ -129,7 +130,9 @@ neither. Its sections:
   - **The button tells the visitor where things stand.** It asks for the outcome
     „Users" names („a convinced visitor asks for early access", joins the waitlist), with
     nothing near it that says the door is open already (a licence, „open source", „free"), and no line beside it or elsewhere says that a
-    visitor can start, install, sign up or buy today.
+    visitor can start, install, sign up or buy today; a close that names the thing to begin
+    with („Start with the job you just finished") says no such thing, its button asking for
+    access.
   - **What stays true:** the page claims only what the facts name as a capability, and
     never a customer, a testimonial or a number the product does not have.
   - **Its pictures** show a real screen or result of the product wherever there is one
@@ -178,7 +181,8 @@ neither. Its sections:
   headline, read alone, tells a stranger which problem the product solves or what they get,
   in one sentence of three to ten everyday words that names the concrete thing it is about; a
   section's heading is one claim of two to eight words: a
-  thing the visitor gets or, where the section is about the problem, the problem; a lead
+  thing the visitor gets or, where the section is about the problem, the problem, which may
+  take two short sentences; a lead
   says what the visitor gets in one or two short sentences, the how only
   where it is the proof; the page speaks to the visitor directly and may name the problem
   bluntly, and leaves out their evenings, moods and embarrassment, pleading, jokes and chat;
@@ -277,7 +281,9 @@ hands the file to:
   section's heading says one thing the visitor gets" and „no sentence threatens", with the
   substance test's six items standing alone — as „Voice" and the substance test above;
 - in Positioning, „it rests on the benefits of the product facts in their ranking" — as: it
-  starts from a problem the visitor has today and rests on the facts' benefits.
+  starts from a problem the visitor has today and rests on the facts' benefits;
+- in Capabilities and Constraints, „no other number" after the checkable numbers — as: and
+  none the product's own docs do not state.
 
 A rule the owner wrote in their own words, or dated as theirs, stands as written.
 

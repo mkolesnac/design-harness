@@ -67,7 +67,8 @@ Beside these, only the settings' questions at step 0 (the values setup is unsure
 (`docs/engine/steps.md` → 2 → „Signing in"; `docs/site/app-pictures.md` → „The capture
 command") are asked, each only where the session lacks the answer; and, on a run that writes
 several arguments for a product whose own words are in no file the run can find, where to read
-about it (`docs/site/page.md` → 3 → „The material"), once for the project.
+about it (`docs/site/page.md` → 3 → „The material"), and not again once a build has written
+the answer into the product facts.
 
 **Every stop is asked with one `AskUserQuestion` call** (a stop of more than four
 questions asks the rest in further calls, each straight after the one before), made
@@ -249,8 +250,8 @@ The site's own agents:
 |---|---|---|---|
 | Structure (whole-site run only) | 3 | the site map is back (`docs/site/whole-site.md` → „The structure pass"), beside Assessment A; resumed with a change the owner names at the structure stop | today's structure as a site map, its findings, and two or three structures ranked, each with its URLs that go, their 301s, the code tied to them, its gain and its cost |
 | Material | 3 | on a run that starts a hooks agent, once the site inventory is back | eight to twelve selling points, each with the passage it rests on and the objection it answers, in the order of how much a visitor wants the result (`docs/site/page.md` → 3 → „The material") |
-| Hooks | 3 | on a run that writes several arguments, beside Assessment A | ten to fifteen hooks, each with the pain it opens on, its promise, its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
-| Argument and copy | 3 | captures and inventories are back; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines the fix round changed |
+| Hooks | 3 | on a run that writes several arguments, once the material is back, beside Assessment A | ten to fifteen hooks, each with the pain it opens on, its promise, its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
+| Argument and copy | 3 | captures and inventories are back and, on a run that starts a hooks agent, the material too; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines the fix round changed |
 | Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes, the product facts and the trust slots the notes name, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator") |
 | Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags; on a run that writes several arguments, each argument's whole read too — what it would remember and whether it would take the door — read once more after the fix round (3 → „The copy reader") |
 | Register readers (one per argument) | 3 | on a run that writes several arguments, beside the evaluator and the copy reader; a fresh one after the fix round | every line an established company would be embarrassed to publish, with its word, the page read blind among two of the register sheet's (`docs/site/page.md` → 3 → „The register") |
@@ -264,8 +265,8 @@ together, then one fix round — 3 → „The copy path") follows the argument a
 overlap Assessment A; where it changed or cut lines and no first screens are set to be
 drawn, the copy-fit pass (3 → „The copy-fit pass") resumes the capture agent and then
 Assessment A on them before the synthesis. On a run that writes several arguments the
-hooks agent starts beside Assessment A and the argument agent (`docs/site/page.md` → 3 →
-„Hooks"). Where the directions agent and picture agents all start after the synthesis
+hooks agent starts with the argument agent, once the material agent has returned, while
+Assessment A runs (`docs/site/page.md` → 3 → „Hooks"). Where the directions agent and picture agents all start after the synthesis
 (the agent table), the directions agent starts first, then the picture agents one at a
 time, in the order of their sections on the page (on a whole-site run, page by page:
 `docs/site/whole-site.md` → 2b, item 6). On a whole-site run whose structure pass runs, the structure agent starts
@@ -944,7 +945,8 @@ from the layout component the page imports). A whole-site run's inventory:
 - **Hooks**, on a run that writes several arguments: `docs/site/page.md` → 3 →
   „Hooks".
 - **Argument and copy — the page's case and its words.** A third isolated agent,
-  started with Assessment A and seeing neither assessment's output, because no layout
+  started with Assessment A (on a run that starts a hooks agent, once the material agent has
+  returned: `docs/site/page.md` → 3 → „The material") and seeing neither assessment's output, because no layout
   makes a weak argument convincing and an agent that writes the argument and then judges
   the design against it anchors one judgement on the other. Prompt: `PRODUCT.md`, the
   product facts (`surfaces.<s>.records.facts`), the site inventory (2b), the captures with what

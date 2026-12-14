@@ -571,7 +571,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 - **When absent:** a warning in `config show` on a `site` surface (a `ui` surface's
   readers take their paragraph from its instructions or `PRODUCT.md` → Users); a
   persona question stops naming the file, and the run reads without blind readers and
-  says so.
+  says so; the arguments' comparison readers alone take a paragraph written from
+  `PRODUCT.md` → Users (`docs/site/page.md` → 3).
 
 ### The audience folder, `audience/` (`audience`)
 

@@ -187,49 +187,65 @@ area. You can also name it in words, such as `/design-harness:improve app the te
 Reviewing the area signs in as someone who can use it and also checks that they can do
 what they came for. If your app has one menu for everyone, you never see this question.
 
-**A site run asks you more**, because a marketing page has to persuade. Before drawing
-anything, Claude agrees with you on the page's *message* — what it claims, to whom, in
-what order. And it lets you choose the site's *look*.
+**A site run asks you more**, because a marketing page has to persuade. Before it draws a
+new design of a page, Claude agrees with you on the page's *message*: what it claims, to
+whom, in what order. And it lets you choose the site's *look*.
 
-**What your customers said decides the message.** Claude proposes several new messages
-for a page, but it recommends one over today's only on real evidence: what your
-customers and prospects actually said, counted, or figures you give it, such as sign-ups.
-Without that evidence it recommends keeping today's message. Each proposed message starts
-from something that bothers your visitors today, and its headline names that problem or
-what your visitor gets, so that someone who reads only the headline knows what the product
-is for. The words follow the
-sites you picked to match: Claude reads how they word their homepages and writes yours as
-short and as direct. A separate reader, who doesn't know which page is yours, then marks every
-line an established company would be embarrassed to publish, because it is chatty, pushy,
-sentimental or vague, and Claude rewrites it once. Anything a visitor
-could check, such as a feature, a number, a customer or a guarantee, is stated only as
-your product facts have it. If your product facts don't say what frustrates your visitors,
-Claude drafts it first and shows you the drafts above the messages. You can correct one
-when you pick a message. The drafts are saved with the build, marked as Claude's guess.
+### The page's message
 
-**A message needs something to say.** Before it writes any, Claude reads your product's own
-README and docs and lists what a visitor would tell a colleague about: what they get, what
-they choose, how they can tell it is better. Each section of the page then carries one of
-these, not a step of how the product works. If your site lives apart from your product, Claude asks once
-where it can read about the product, and remembers the answer. What it finds that your product
-facts did not say is shown to you with the messages and added to the product facts with the
-build. A separate reader reads each message the way a visitor
-would. It says what it would remember and whether it would take the page's next step,
-such as asking for access. If the answer is no, Claude reworks that message once. You
-see the reader's final answer beside each message. Then three more readers each see all
-the new messages side by side, in a different order each. They say which ones they would
-keep reading, and which makes them want the product most. Their choice decides the order
-you see the messages in. If your page has no message yet, it also decides which one is
-recommended. It never outweighs the message your page already has, because a reader's
-guess is not what real visitors do. To give Claude real evidence,
-export your conversations from wherever they live: calls, demos, interviews, support
-messages or sales notes, as a CSV file or as text. Leave out the columns with names,
-e-mails and phone numbers. Then run `/design-harness:improve web voice <the files>`.
-Claude shows you how it will read the export, and after your yes it writes a summary of
-the reasons people gave for saying no and what made others buy, with counts, to
-`audience/voice.md`. Each export replaces the whole summary, so export the whole
-period you want counted, not only what is new. After two months a run's report says the
-summary is too old, and you make it again from a fresh export.
+A run that redesigns a page proposes three or four messages as plain text, and you pick
+one, or keep the message the page has. A small fix never asks.
+
+**1. Claude gathers what there is to say.** It reads your product's README and the guides
+written for your customers, and lists what a visitor would tell a colleague about: what
+they get, what they choose, how they can tell it beats what they do today. It sets this beside your
+**product facts**, the file that says what your product does, costs and never does
+(`product-facts.md`). If your site lives in another repository than your product, Claude
+asks where it can read about the product, unless you already said so at setup. It asks
+once and remembers the answer.
+
+**2. It fills the gaps and shows you.** Two things may be missing from your product facts:
+something your product's own docs say it does, and what bothers your visitors about the
+way they manage today. Claude takes the first from your docs and drafts the second as its
+own guess. You see both above the messages. To refuse or correct one, say so under "Other"
+when you pick a message. What you leave standing is written into your product facts when
+the page is built, the guesses marked as guesses. Like the page itself it is on the run's
+branch, so your main branch gets it only when you merge.
+
+**3. It writes the messages.** Each starts from a different thing that bothers your visitors.
+Its headline names that problem, or what the visitor gets, so that someone who reads
+nothing else knows what the product is for. Each section then makes one of the points Claude
+gathered, never a step of how the product works. The tone follows the sites you picked to
+match: Claude reads how they word their homepages and writes yours as short and as direct.
+Whatever a visitor could check, such as a feature, a number or a guarantee, comes from your
+product facts or your product's docs.
+
+**4. Other Claudes read them.** None of them has seen the run.
+
+- An **editor** gets the words of each message mixed in with the words of two of the sites
+  you picked, not knowing which are yours. It marks every line an established company would be embarrassed to publish,
+  because it is chatty, pushy, sentimental or vague. Claude rewrites those lines once.
+- A **visitor** reads each message alone. It says what it would remember and whether it
+  would take the page's next step, such as asking for access. After a "no", Claude reworks
+  that message once. You see the final answer beside the message.
+- **Three more visitors** each compare all the new messages side by side. Their choice
+  decides the order you see them in.
+
+**5. It recommends one.** If your page has no message yet, the one the three visitors
+preferred is recommended. If your page already has a message, Claude recommends keeping it,
+unless real evidence speaks for another: a count of what your customers and prospects
+actually said, or figures you give it, such as sign-ups. Claude playing a visitor is a guess, not
+evidence.
+
+**To give Claude real evidence**, export your conversations from wherever they live: calls,
+demos, interviews, support messages or sales notes, as a CSV file or as text. Leave out
+the columns with names, e-mails and phone numbers. Then run
+`/design-harness:improve web voice <the files>`. Claude shows you how it will read the
+export, and after your yes it writes a summary of the reasons people gave for saying no and
+what made others buy, with counts, to `audience/voice.md`. Each export replaces the whole
+summary, so export the whole period you want counted, not only what is new. After two
+months a run's report says the summary is too old, and you make it again from a fresh
+export.
 
 ### The site's look: still being chosen, or settled
 
@@ -290,9 +306,8 @@ proposals.
 Your app goes on changing after the site is built. A feature is added, works differently
 or goes, and the site still describes the old one. `/design-harness:sync` brings the site
 up to date. You type it with nothing after it: you don't need to know what changed. It
-also updates the **product facts**, the file that says what your product does, costs and
-never does (`product-facts.md`, in your site's folder unless your project keeps it
-elsewhere). Every claim on the site rests on that file.
+also updates the **product facts** (`product-facts.md`, in your site's folder unless your
+project keeps it elsewhere). Every claim on the site rests on that file.
 
 It looks at everything that changed in your app's code since the last sync or, the first
 time, since the product facts were last checked. This works when the app's code is in the
@@ -353,7 +368,8 @@ merge, and Claude corrects it on the branch.
 - **It treats your main branch as what your customers have.** If you merge a feature
   before you release it, run the sync after the release. A new feature that is switched
   off, or that no customer can reach yet, is listed in the report and added neither to the
-  site nor to the product facts.
+  site nor to the product facts. One your product facts already name is left where it is, if
+  your product isn't open to everyone yet.
 - **It leaves the site alone when it isn't sure.** Code that has moved can look like a
   feature that was removed. So a separate Claude is asked of each change what a customer can
   do today, without being told what is suspected. Where it can't tell, the site keeps its
@@ -417,8 +433,8 @@ repository's root.
 
 `/design-harness:init` works in an existing project or an empty one, and for a product
 that is still only an idea. It asks only what it cannot read from your code. You can
-leave any interview question open, and Claude never fills an open question with a
-guess of its own.
+leave any interview question open, and Claude then leaves it open too. What it drafts by
+itself, without asking you, is marked as its guess (see "Claude drafts what sells", below).
 
 ```mermaid
 flowchart LR
@@ -533,8 +549,8 @@ flowchart LR
   README runs too: the first one writes the README from scratch.
 - **Before your first run**, commit what setup wrote (it offers to, on the branch you
   are on), and on a site
-  answer the questions it marked as open about the visitor, the offer and the benefits:
-  a page's message is built from them.
+  correct what Claude drafted about your visitors and your product's benefits, and answer
+  the questions it marked as open: a page's message is built from them.
 
 ## What it keeps in your project
 
@@ -551,7 +567,7 @@ branch, so nothing changes until you merge. Your own rules change only when you 
 | `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, sites you admire, and your own rules for runs | both |
 | `DESIGN.md` | The look as built: colours, type, components. Rewritten by a run that changes the look, to match what ships | both |
 | `IDENTITY.md` | Whether the site's look is still being chosen or settled, and each page's status | site |
-| `product-facts.md` | What the product does, costs and never does. Runs warn when it is out of date; `/design-harness:sync` brings it up to date together with the site | site |
+| `product-facts.md` | What the product does, costs and never does, its benefits, what your visitors do today and what bothers them about it. Runs warn when it is out of date; `/design-harness:sync` brings it up to date together with the site | site |
 | `audience/` | Short portraits of typical visitors; optionally a summary of what customers said | site |
 | `calibration/` | A gallery of pictures you reacted to, in folders such as liked, approved, too-loud. On a site, new pictures are judged against it | both |
 | `copy-examples/` | Real headings written natively in your language, and for an app real buttons and labels from apps first built in it, so new text doesn't sound translated. The first run that needs them collects them from public websites | both |
@@ -613,6 +629,7 @@ answer or ask for something different.
 | 1 · Understand | What to improve (the site, the app or the README), only when more than one is set up and you typed no words, or words that could mean more than one of them | all |
 | 1 · Understand | Which part of the app to review, the main app or a second area, only in a whole-app run on an app that has one | app |
 | 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run or a README run that shows screenshots of your app |
+| 3 · Diagnose | Where to read about your product, only before a page's message, when it isn't in this repository and you haven't said | site |
 | 3 · Diagnose | A fix that a rule of yours forbids, or a part of a new screen's brief that one forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
 | 4 · Propose | Which alternative, only when it drew several, with "keep today's" as an answer too | all |
 | 4 · Propose | The site's structure (whole-site runs), the page's message, the look or layout, one screen per section, redrawn pictures and photographs | site |

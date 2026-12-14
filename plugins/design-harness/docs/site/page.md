@@ -165,17 +165,19 @@ stylesheet as built are what its first screens are drawn in and checked against 
     and its help pages, never what is written for those who build it (specifications, internal
     procedures, changelogs, comments in the code), whose exceptions and steps end up on the
     page. With a `ui` surface they are this repository's, with the app's screens beside them
-    (its routes and their strings); with none, what the product facts'
+    (its routes and their strings); with none, this repository's where they describe the
+    product, and what the product facts'
     „Read from" line names — a folder, a file or a link, read as
     `skills/init/SKILL.md` → S1 → topic 1 reads one, never its code, and of it only those
     words. Where the facts hold no
-    such line and there is no `ui` surface, the run asks once, before the agent starts, in one
+    such line, there is no `ui` surface and this repository's README and docs do not describe
+    the product, the run asks once, before the agent starts, in one
     question: „Where can I read about <product>? Paste its repository (a folder on this
     computer or a link) or any file about it under Other, so the page can say more than your
     product facts do." — „I'll type it under Other" (its description: „Picking this goes on
     with the product facts alone: paste a folder, a file or a link under Other instead."),
-    then „Nowhere else". The build writes the answer as that line (5, below), so no later run
-    asks. Under `auto`, and where nothing can be read, the run goes on with the facts
+    then „Nowhere else". The build writes the answer as that line (5, below), so no run
+    after that build is merged asks. Under `auto`, and where nothing can be read, the run goes on with the facts
     alone and says so at step 4.
   - **What it returns:** eight to twelve **selling points**. Each is *the point*, in one plain
     sentence about the result, in the present tense: what the customer has, sees or chooses,
@@ -299,7 +301,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
       form is taken, never the words):
       - the problem, to stop or leave behind: „Stop retyping word counts into invoices";
       - why today's way does not work: „A better spreadsheet won't get you paid";
-      - the result: „Get invoices your clients never query";
+      - the result: „Get invoices your clients can check";
       - from the problem to the result: „Turn a finished job into a sent invoice";
       - what the product is to them: „The bookkeeper you never hired";
       - where the problem has left them: „Your business has outgrown its spreadsheet".
@@ -394,8 +396,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     in whatever language it is; never for its wording or its claims.
   - **The register reading** judges each argument's page beside the evaluator, the argument
     agent's check and the copy reader: one fresh agent per argument that has seen nothing of the run
-    gets one file, the argument's words and two groups of the register sheet as three
-    pages under neutral labels, the argument's in a place that differs per argument. It is
+    gets one file, the argument's words and two groups of the register sheet (the one there
+    is, where it holds one) as separate pages under neutral labels, the argument's in a place that differs per argument. It is
     told that it edits homepages for established companies of the site's kind, that these speak
     directly to the visitor, name a problem bluntly and use imperatives and short quoted
     complaints, none of which is a fault, and that a line it would merely word differently is

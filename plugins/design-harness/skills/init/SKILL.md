@@ -725,7 +725,7 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   „Records already there"), nothing is added to them: the run's Open lines stand in the
   records it wrote, and the report lists each with its record (step 5). Where the kept
   facts hold no „Stage" line, or one that says otherwise than the line topic 1's answer
-  gives (above; „being built" and „an idea" say what early access and a waitlist say), that
+  gives (above; „being built" and „an idea" both say what early access says), that
   line is an Open line of the report too, in full („Stage: launched,
   <today>."), with `/design-harness:improve <s> refresh the facts — the stage: <launched |
   early access | waitlist>`, which the owner starts to write it there, the stage passed as its note

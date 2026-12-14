@@ -77,7 +77,9 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
   the `app` surface where it captures it for a picture's brief
   (`docs/site/app-pictures.md` → „The capture command"): `app/PRODUCT.md` →
   „Design-run instructions" → `### 2 — Capture`, `app/package.json` and
-  `scripts/dev-url.mjs`;
+  `scripts/dev-url.mjs`; and, where a run writes several arguments, what its material agent
+  reads of the product's own words: `README.md`, the docs named above and the app's screens,
+  `app/src/routes/`;
 - the fixture site's pages, which the site's page files stand for:
   `tests/fixtures/site/index.html`, `tests/fixtures/site/pricing/index.html`,
   `tests/fixtures/site/estimate/index.html` with `estimate/estimate.js` — the
@@ -849,8 +851,8 @@ other than the homepage", which is what S6 tests.
     how they arrive or what the product is sold as: the persona card holds what they do
     today, why they say no and how they arrive, drafted for the picked visitor, the
     product facts' „What the visitor has today, and what they believe" what they do
-    today, what frustrates them about it — the cost in their own world, as they would say
-    it, judging no other product — and why they say no, and `PRODUCT.md` → „Positioning" what it is sold as, each
+    today, what frustrates them about it — what is wrong with the result it leaves them with
+    and what that costs them, as they would say it, judging no other product — and why they say no, and `PRODUCT.md` → „Positioning" what it is sold as, each
     ending „(drafted by Claude, 2026-12-07)", none stating a number, price or customer,
     and each listed under the report's „Drafted for you";
   - the who-arrives question's first option is the freelance translator the typed

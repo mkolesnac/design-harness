@@ -38,8 +38,10 @@ const SITE = [
   'docs/site/settle.md',
   'tests/fixtures/profile/site/',
   'tests/fixtures/profile/docs/',
-  // What a run's material agent reads of the product's own words: the README, and docs/ above.
+  // What a run's material agent reads of the product's own words: the README, docs/ above
+  // and the app's screens.
   'tests/fixtures/profile/README.md',
+  'tests/fixtures/profile/app/src/routes/',
   // The files the site's instructions name.
   'tests/fixtures/profile/app/src/routes/invoices.html',
   'tests/fixtures/profile/app/src/routes/login.html',

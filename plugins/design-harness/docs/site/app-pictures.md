@@ -6,7 +6,8 @@ cropped detail of a real screen of the app, captured from that surface signed in
 the demo account the owner names at that time. Where the project has no `ui` surface no
 capture is taken, no brief carries one, and the pictures of the app are designed pieces
 and generated pictures alone (`docs/site/core.md` → its opening); a designed piece is
-then checked against the product facts rather than against a capture, and nothing below
+then checked against what `docs/site/core.md` → 3 → „The screen" names (something the
+product made or shows, else the product facts) rather than against a capture, and nothing below
 applies.
 
 This file adds to `docs/site/core.md` and `docs/site/pictures.md` at the places they

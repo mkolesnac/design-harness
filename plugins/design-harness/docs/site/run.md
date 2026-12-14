@@ -239,8 +239,9 @@ table sends there says so in one line and ends. What the site adds:
   build, not by this run. The copy-fit pass (`docs/site/core.md` → 3 → „The copy-fit
   pass") puts lines into the page and takes them out again, so a run that reaches it
   enters a worktree for it. The records a site run commits before step 5 — the copy
-  examples, a sheet filed in the calibration gallery — and the gallery's records of a
-  built composition (`docs/site/page.md` → 7) go into the spec's „Records the build
+  examples, a sheet filed in the calibration gallery —, the gallery's records of a
+  built composition (`docs/site/page.md` → 7) and what the run found the product facts to
+  lack (`docs/site/page.md` → 5) go into the spec's „Records the build
   writes" instead.
 - **`--verify`** runs the site's step 6 (`docs/site/core.md` → 6) as written against
   the spec's picked screens and pictures — the lettering read again, the craft-bar
