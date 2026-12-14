@@ -160,10 +160,14 @@ stylesheet as built are what its first screens are drawn in and checked against 
   `surfaces.<s>.records.product` → „Capabilities and Constraints" → „The site's
   language" gives, or reads `worldwide`; every card where that line names none or the cards name one market). It writes ten to fifteen
   hooks that differ from one another, each numbered and:
-  - the promise, one sentence in the site's language (`surfaces.<s>.language`), as the
-    site's visitor (`PRODUCT.md` → Users) would want to hear it;
+  - the pain it opens on, one sentence in the site's language (`surfaces.<s>.language`), as
+    sharply as the site's visitor (`PRODUCT.md` → Users) would put it to a friend;
+  - the promise, one sentence in the same language: what that visitor has, or no longer
+    has to bear, once the pain is gone — the result in their world, never a step of using
+    the product (what they type, what it reviews, where it puts the change);
   - the benefit it rests on, by its number in the product facts, and nothing they
-    forbid;
+    forbid, said as „Bold about the pain and the result, exact about the facts" (below)
+    allows, which the prompt carries;
   - the frustration, belief or objection it answers, with its evidence: a theme of the
     digest with its count, or one the product facts name (their „What the visitor has
     today, and what they believe");
@@ -179,13 +183,20 @@ stylesheet as built are what its first screens are drawn in and checked against 
   directions, on a page rework in the settled look, and on a run that builds on the
   candidate and was asked for new content (3 → „B, on a run that builds on the
   candidate"), the argument agent (`docs/site/core.md` → 3 → „Argument and copy") also
-  writes three or four arguments that differ from one another and from today's page:
-  each leaves a different belief and takes a different angle — the problem it starts
-  from (a frustration of the product facts), the outcome it promises (a benefit), or the
-  way of today it replaces —, and chooses and orders its own proofs and their carriers.
+  writes three or four arguments that differ from one another and from today's page.
+  **Every argument starts from a pain of the visitor's**: a frustration of the product
+  facts, what the visitor settles for today, or the doubt that keeps them where they are.
+  Its headline names that pain or the result of its end, and its page goes from the pain to
+  what the product does about it to the proof. Each leaves a different belief and takes a
+  different angle — another pain, another visitor's pain, or another result set against the
+  same one —, and chooses and orders its own proofs and their carriers.
   Two arguments may lead with the same benefit where their angles
-  differ; two whose only difference is which benefit comes first are one argument, and
-  the second is rewritten from another angle. Each has its own notes, from which the writer writes
+  differ; two whose only difference is which benefit comes first, or which part of the
+  product they show, are one argument, and
+  the second is rewritten from another angle. An argument whose headline says how the
+  product is used (what the visitor asks it, how many screens at a time, that it reviews
+  its work) has no angle yet: it is rewritten from the pain that use ends, and the use is
+  a proof further down. Each has its own notes, from which the writer writes
   its headline (three ranked candidates, `docs/site/core.md` → 3 → „The writer"), hero
   lead and section headings and leads, each through the copy path (`docs/site/core.md`
   → 3 → „The copy path"). They are written from the hooks (above, „Hooks"): the agent's
@@ -200,8 +211,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   the audience (`PRODUCT.md` → Users, and what the product facts say the visitor has
   today and believes) and from everything the product facts say the product does, never
   from the current page's copy, and is named by its angle in a few words — for example
-  „set up in an afternoon", „no more chasing approvals", „every change on the record",
-  „live before the quarter ends"; examples, not a list to pick from.
+  „the evening lost to paperwork", „no more chasing approvals", „the client who disputes
+  the bill"; examples, not a list to pick from.
   - **The one test of an argument is how well it sells the product (named in the
     product facts' title) to this audience.** The product facts' ranking for the page —
     the homepage's order, or its area's lead benefit — is one candidate among them; an
@@ -218,19 +229,29 @@ stylesheet as built are what its first screens are drawn in and checked against 
     count; where none does, „Keep today's argument" is the recommendation („Where a site
     run stops" → „The arguments, as text"; on a page that makes no argument today, that
     stop says which is).
-  - **Honesty binds every argument as it binds the page:** claims only from the product
+  - **Honesty binds every argument as it binds the page:** whatever a visitor could check
+    comes only from the product
     facts and the proof `PRODUCT.md` → „Trust is content" holds, a guarantee only in its own words, no invented testimonial, count or number,
     no promise the product facts or `PRODUCT.md` rule out, and no threat.
-  - **The visitor's problem may be named as plainly as the product facts state it.** A
-    frustration the facts give („What the visitor has today, and what they believe") is
-    the visitor's own experience, not a claim about the product, and an argument may
-    open on it in the visitor's words, as sharply as they would say it: the honesty
-    rules bind what the product will do about it, which rests on a benefit. It opens a
-    lead — the hero's or a section's — whose next sentence names what the product will
-    do about it, so the lead passes the substance test whole (`PRODUCT.md` → Voice); the
-    headline and every heading still name what the visitor gets. It stays the visitor's
-    experience — never a judgement of another product's quality, and never a number the
-    facts do not hold.
+  - **Bold about the pain and the result, exact about the facts.** An argument makes two
+    kinds of statement, each held to its own rule:
+    - **The pain and the result** — what today's way costs the visitor and how it feels,
+      and what they have in hand once the product has taken it over — are written to sell:
+      vivid, in the visitor's words, with the exaggeration a friend would use and nobody
+      takes for a measurement („another evening gone"), the result said whole and not
+      hedged. They rest on a frustration, a belief or an objection of the facts and on a
+      benefit, which they sharpen and need not quote. A benefit the facts word as a step of
+      the product (it reviews, it checks) is read for its result. A result is never left
+      out because nothing proves it yet: the missing proof (a real before and after, a
+      customer's words) is an item of the content to make (step 4).
+    - **What a visitor could check** — a capability, a number, a price, a customer, a
+      testimonial, a guarantee, a date, when they can start — is stated only as the product
+      facts and „Trust is content" hold it.
+
+    Neither kind holds a number the facts do not, a result promised as measured or certain
+    („doubles your sign-ups"), a judgement of a named product's quality, or a threat. The
+    hero's lead names what the product is and what it does about the pain, so a visitor who
+    reads the first screen alone knows both.
 - **What the owner's words change.** An argument the owner combines or changes at the
   argument stop gets its new lines through the copy path before the language sheet or
   the compositions are drawn; a runner-up swapped in afterwards is read once more beside
@@ -617,7 +638,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
 ## 4 — The recommendation
 
 On a run that wrote several arguments, next print the hooks (3 → „Hooks") — each hook's
-promise, its evidence and the frustration, belief or objection it answers — with the voice digest's export day
+pain, its promise, its evidence and the frustration, belief or objection it answers — with the voice digest's export day
 from its stamp; where there was no digest, or its export day is more than
 `defaults.voice.maxAgeMonths` months back, one line says the hooks rest on the product
 facts alone and names `/design-harness:improve <s> voice <export…>`, which the owner starts; the run does

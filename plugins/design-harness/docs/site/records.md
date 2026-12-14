@@ -174,11 +174,17 @@ neither. Its sections:
   of these slots („Capabilities and Constraints", above).
 - **Voice** — the interface's copy rules the site adopts, and on top of them its
   discipline: active voice, things named by what the visitor controls; the hero's
-  headline names what the visitor gets in a few words of everyday language, in one plain
-  clause; a section's heading says one thing the visitor gets, in one plain clause with
+  headline names the visitor's problem or what they have once it is gone, never a step of
+  using the product, in a few words of everyday language, one plain clause or two short
+  sentences; a section's heading says one thing the visitor gets or, where the section is
+  about the problem, the problem, in one plain clause with
   a verb; a lead says what the visitor gets in one or two plain sentences, the how only
-  where it is the proof, in one clause, and runs past no more than a few lines; a claim
-  stands without a footnote; no sentence threatens; no number but the price, a date or
+  where it is the proof, in one clause, and runs past no more than a few lines, and may
+  open on the problem; the problem and the result are said as strongly as the visitor would
+  say them to a friend, and whatever a visitor could check exactly as the product facts
+  have it; a claim
+  stands without a footnote; no sentence threatens (a problem the visitor has today is no
+  threat, a harm that awaits them without the product is one); no number but the price, a date or
   one a visitor could check. Then **every line says something**: every section rests on
   a fact of the product facts or on a slot of „Trust is content" the company holds, and a
   section whose fact is „Open — needs the owner" is an
@@ -192,6 +198,13 @@ neither. Its sections:
   4. **swappable** — it would stand unchanged on a competitor's site;
   5. **a repeat** — it restates the heading above it or the line before it;
   6. **inside** — it explains how the app behaves to a visitor who has not seen it.
+
+  **A line that names the visitor's problem or the result they get** is not vague for
+  naming no part of the product, nor unbacked for saying it more strongly than the product
+  facts do, nor nothing new for being what the visitor already feels. It fails where it
+  rests on no frustration, belief, objection or benefit of the facts, where this visitor
+  would not say it of themselves or want it, or where it would open the site of another
+  kind of product unchanged; and the line beside it names what the product does about it.
 
   A failing line is quoted with its replacement, or „cut — nothing needs to say this".
   Concrete is not longer: the substance goes into the nouns, not into more sentences. A
@@ -256,7 +269,12 @@ hands the file to:
 
 - „every capability is planned", „a page says what the product will do, never that it
   does", and a picture's „while the product facts' „Stage" line says an idea or being
-  built" — as „A product not open yet" (above, „Capabilities and Constraints").
+  built" — as „A product not open yet" (above, „Capabilities and Constraints");
+- in Voice, „the hero's headline names what the visitor gets …, in one plain clause", „a
+  section's heading says one thing the visitor gets" and „no sentence threatens", with the
+  substance test's six items standing alone — as „Voice" and the substance test above;
+- in Positioning, „it rests on the benefits of the product facts in their ranking" — as: it
+  starts from a problem the visitor has today and rests on the facts' benefits.
 
 A rule the owner wrote in their own words, or dated as theirs, stands as written.
 

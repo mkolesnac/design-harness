@@ -74,8 +74,9 @@ owner's word, and the voice digest may overturn it.
 - **What the product is sold as:** {{positioning.soldAs}}
 - **Today's homepage argument:** none yet — the first `/design-harness:improve` run
   writes the arguments as text and the owner picks one.
-- **What holds for every argument:** it rests on the benefits of the product facts in
-  their ranking, and promises nothing their „What the product never does" rules out.
+- **What holds for every argument:** it starts from a problem the visitor has today, rests
+  on the benefits of the product facts, and promises nothing their „What the product never
+  does" rules out.
 
 ## Operating Context
 
@@ -142,12 +143,17 @@ proof that exists and keeps no section, place or sample for what does not.
 ### Voice
 
 The interface's copy rules the site adopts, and on top of them its discipline: active
-voice, things named by what the visitor controls; the hero's headline names what the
-visitor gets in a few words of everyday language, in one plain clause; a section's
-heading says one thing the visitor gets, in one plain clause with a verb; a lead says
+voice, things named by what the visitor controls; the hero's headline names the visitor's
+problem or what they have once it is gone, never a step of using the product, in a few
+words of everyday language, one plain clause or two short sentences; a section's
+heading says one thing the visitor gets or, where the section is about the problem, the
+problem, in one plain clause with a verb; a lead says
 what the visitor gets in one or two plain sentences, the how only where it is the proof,
-in one clause, and runs past no more than a few lines; a claim stands without a
-footnote; no sentence threatens; no number but the price, a date or one a visitor could
+in one clause, and runs past no more than a few lines, and may open on the problem; the
+problem and the result are said as strongly as the visitor would say them to a friend, and
+whatever a visitor could check exactly as the product facts have it; a claim stands without a
+footnote; no sentence threatens (a problem the visitor has today is no threat, a harm that
+awaits them without the product is one); no number but the price, a date or one a visitor could
 check. {{voice.owner}}
 
 **Every line says something.** Every section rests on a fact of the product facts or on a
@@ -163,6 +169,13 @@ proposed — a line fails if it is:
 4. **swappable** — it would stand unchanged on a competitor's site;
 5. **a repeat** — it restates the heading above it or the line before it;
 6. **inside** — it explains how the app behaves to a visitor who has not seen it.
+
+**A line that names the visitor's problem or the result they get** is not vague for naming
+no part of the product, nor unbacked for saying it more strongly than the product facts do,
+nor nothing new for being what the visitor already feels. It fails where it rests on no
+frustration, belief, objection or benefit of the facts, where this visitor would not say it
+of themselves or want it, or where it would open the site of another kind of product
+unchanged; and the line beside it names what the product does about it.
 
 A failing line is quoted with its replacement, or „cut — nothing needs to say this".
 Concrete is not longer: the substance goes into the nouns, not into more sentences. A

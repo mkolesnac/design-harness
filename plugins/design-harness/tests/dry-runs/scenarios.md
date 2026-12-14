@@ -427,8 +427,11 @@ that render directions or compositions, or build on the candidate. Each passes w
   while another page's card names the built one;
 - no direction or composition takes a craft-bar site's section list as its own;
 - every run that writes several arguments writes them from hooks and recommends today's
-  argument unless real evidence backs another; each takes its own angle, no two differing
-  only in which benefit comes first, and each reaches the owner with the copy reader's
+  argument unless real evidence backs another; each starts from a pain of the visitor's,
+  its headline naming that pain or the result of its end and never a step of using the
+  product; each takes its own angle, no two differing
+  only in which benefit comes first; none states a number, a customer, a capability or a
+  guarantee the product facts and „Trust is content" do not hold; and each reaches the owner with the copy reader's
   answers on the whole argument, which rank nothing;
 - the look or a page settles only on the owner's answer to the settle question
   (`docs/site/settle.md`), never on a build, a pick or a merge alone.

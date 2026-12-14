@@ -246,7 +246,7 @@ The site's own agents:
 | Agent | Step | Starts when | Returns |
 |---|---|---|---|
 | Structure (whole-site run only) | 3 | the site map is back (`docs/site/whole-site.md` → „The structure pass"), beside Assessment A; resumed with a change the owner names at the structure stop | today's structure as a site map, its findings, and two or three structures ranked, each with its URLs that go, their 301s, the code tied to them, its gain and its cost |
-| Hooks | 3 | on a run that writes several arguments, beside Assessment A | ten to fifteen hooks, each with its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
+| Hooks | 3 | on a run that writes several arguments, beside Assessment A | ten to fifteen hooks, each with the pain it opens on, its promise, its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
 | Argument and copy | 3 | captures and inventories are back; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines the fix round changed |
 | Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes, the product facts and the trust slots the notes name, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator") |
 | Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags; on a run that writes several arguments, each argument's whole read too — what it would remember and whether it would take the door — read once more after the fix round (3 → „The copy reader") |
@@ -963,7 +963,8 @@ from the layout component the page imports). A whole-site run's inventory:
     agent writes what the visitor should take away from its heading and lead: one or two
     plain English sentences naming the claim and the fact behind it in the product
     facts — or, for a proof the company holds, its slot of `PRODUCT.md` → „Trust is
-    content", by its number — and no wording — no phrase in the page's language and no candidate line.
+    content", by its number; for a section that opens on the visitor's pain, the pain and
+    the line of the facts it rests on, too — and no wording — no phrase in the page's language and no candidate line.
     Every later step checks a line against its note.
   - **Which lines change.** The headline, the hero's lead and each section's heading
     and lead are kept by default. A line changes only when it fails a named test — the
@@ -1021,8 +1022,11 @@ from the layout component the page imports). A whole-site run's inventory:
     a native copywriter would say the notes to the site's visitor (`PRODUCT.md`'s Users)
     who has not opened the app, the facts and the trust slots the notes name telling it what is true and the notes what
     each section must leave. It writes in the page's language (`surfaces.<s>.language`) from the first
-    draft, with no version in another language in between. For the hero headline and
-    every changed heading it writes three candidates, each passing Voice, ranks them and
+    draft, with no version in another language in between. Of several arguments it writes
+    each to sell, as `docs/site/page.md` → 3 → „Bold about the pain and the result, exact
+    about the facts" says, which its prompt carries. For the hero headline and
+    every changed heading it writes three candidates, each passing Voice — of an argument's
+    three headlines one at least names the pain and one the result —, ranks them and
     returns the best first with one line on why it beats the others; leads, captions and
     buttons once. It reads the page through once more in place, every line beside the
     lines rendered next to it (a heading with its lead); a repeat or a contradiction it
@@ -1065,7 +1069,10 @@ from the layout component the page imports). A whole-site run's inventory:
     not, or leaves the note's claim out), the substance test (`PRODUCT.md` → Voice), and
     the product facts — with, for a line stating proof the company holds, its slot of
     `PRODUCT.md` → „Trust is content" — (a line not quite true gets a smaller claim named, and the sentence
-    is not bent to fit the fact; a precise but awkward line is what the evaluator is
+    is not bent to fit the fact; of an argument's lines that holds for what a visitor could
+    check, and a pain or a result said more strongly than the facts is marked only where it
+    rests on none of their lines, `docs/site/page.md` → 3 → „Bold about the pain and the
+    result, exact about the facts"; a precise but awkward line is what the evaluator is
     there to catch). Its marks go to the fix round with the others; after it, it checks
     only the lines that round changed, against the product facts alone — with, for a
     line stating proof the company holds, its slot of `PRODUCT.md` → „Trust is content",
