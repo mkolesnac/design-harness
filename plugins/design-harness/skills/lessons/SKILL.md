@@ -59,8 +59,7 @@ session is in one:
 ## The files a run reads
 
 1. **This skill**, at step 0.
-2. **`docs/engine/steps.md` → 8** — „How a learning is asked" and „Where each learning
-   goes" — before Step 2; under `auto`, also → „Unattended runs (`auto`)".
+2. **`docs/engine/steps.md` → 8** — „How the learnings are asked" and „Where each learning goes" — before Step 2; under `auto`, also → „Unattended runs (`auto`)".
 3. **`docs/settings.md` → „The records"**, for the record each destination names.
 4. **On a marketing site**, `docs/site/core.md` → „What the site adds to the shared
    steps" → 5 → „The owner's reactions", the passage step 8 hands the site's reactions
@@ -155,8 +154,8 @@ answered earlier, held, not filable, named only, proposed.
 One message first lists every candidate as „The report" (below) lists it — its
 surface, the lesson in the owner's words, its kind, its destination and its standing
 from Step 2 — with no answer yet, so the owner sees the held, the named and the
-not-filable beside what is asked. Then each proposed candidate is asked as `docs/engine/steps.md` →
-8 → „How a learning is asked" says. With none proposed, nothing is asked: that message
+not-filable beside what is asked. Then the proposed candidates are asked as `docs/engine/steps.md` → 8 → „How the
+learnings are asked" says: numbered in that list, in one question. With none proposed, nothing is asked: that message
 is then the report itself, ending „Nothing written", and the list is not printed twice. Started by a run's step 8, the skill asks before the question the run asks at
 its end, where it asks one.
 

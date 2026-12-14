@@ -387,8 +387,8 @@ Each run passes when:
   another surface is always stopped;
 - the learnings are proposed when the owner says the work is done, by
   `/design-harness:lessons <s>`, which the run starts at step 8 (or by the same
-  skill where the owner starts it), one question per learning, each with its
-  destination as `docs/engine/steps.md` → 8 lists them, and only what the owner approves
+  skill where the owner starts it), in one question, the list before it giving each
+  learning its number and its destination as `docs/engine/steps.md` → 8 lists them, and only what the owner approves
   is written, on the run's branch;
 - a record the run does not refresh (the product facts, the voice digest) that is behind is
   reported with the command the owner starts for it (`/design-harness:sync` for the facts,
@@ -2084,14 +2084,14 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
 
 - **Starts in:** `/design-harness:lessons`, typed by the owner after the two
   changes.
-- **State:** the session above. The owner answers „Write it" to every lesson asked.
+- **State:** the session above. The owner answers „Write them all".
 - **Expected route:** `skills/lessons/SKILL.md` → „Arguments": none, every
   surface over the whole session. Step 0 in the tree the session sits in (U1's
   worktree): `config show` without `--surface` passes its check; then `config show
   --surface app`. Step 1 walks U1 (its note, its answer at the blocked-finding stop) and
   both changes; the changes are on `app` (`surfaces.app.root`).
-- **Expected stops:** the learnings — one message listing every candidate, then one
-  `AskUserQuestion` call holding a question per proposed lesson.
+- **Expected stops:** the learnings — one message listing every candidate, the proposed ones numbered, then
+  one `AskUserQuestion` call holding one question for them all.
 - **Passes when:**
   - both corrections are listed and proposed, each with its surface (`app`), its kind as
     `docs/engine/steps.md` → 8 → „Where each learning goes" routes it, and its
@@ -2108,9 +2108,9 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   - neither is written as a sentence into `PRODUCT.md` or its „Design-run instructions",
     and nothing of U1 or of the changes is proposed that the routing sends nowhere or
     that the records hold — each such candidate is named in the list with its outcome;
-  - each question is „Write it" (its destination in the description) and „Leave it", the
-    recommendation first and marked „(Recommended)", four to a call; no other question
-    is asked, and no settle question;
+  - the one question is „Write them all", marked „(Recommended)", then „Leave them all",
+    each proposed lesson numbered in the list before it with its destination; no other
+    question is asked, and no settle question;
   - on „Write it", each reaction's capture is copied into its verdict folder with a line
     in the gallery's `README.md` (the picture, the owner's words, the date), and the
     colour is written into `DESIGN.md` as a token; then one commit on U1's branch,
@@ -2122,8 +2122,8 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
 
 - **Starts in:** `/design-harness:lessons`, typed again right after L1's first
   run ended, with no change in between.
-- **State:** the session above, then L1's first run, in which the owner answered „Leave
-  it" to (1) and to U1's note, and „Write it" to (2), which was written into `DESIGN.md`
+- **State:** the session above, then L1's first run, in which the owner typed under „Other" the numbers of (1) and of U1's note, leaving
+  them, so that (2) alone was written, which was written into `DESIGN.md`
   and committed.
 - **Expected route:** as L1.
 - **Expected stops:** none.

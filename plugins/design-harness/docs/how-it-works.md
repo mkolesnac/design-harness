@@ -132,7 +132,7 @@ the run's branch, so they reach your main branch when you merge.
 | **5 · Build** | Writes a plan with 3–7 measurable goals, then builds it, commits it to its branch and runs your project's tests. | Nothing. |
 | **6 · Check** | Takes the same screenshots again; fresh reviewers compare before and after; every earlier problem is checked one by one. A missed goal goes back to the builder, at most twice. | Nothing. |
 | **7 · Hand over** | Reports the score before and after, each goal met or missed, anything still open, and gives you the preview link (your site or app, or for a README the README as GitHub will show it, running on your computer from the run's branch) and the branch name. It never merges. | Try the preview, ask for more changes. |
-| **Learn** | Collects what you rejected or corrected and proposes each as a note. A design you picked or reacted to is kept as a picture in your gallery (a README keeps none). | "Write it" or "Leave it", one at a time. Then merge the branch. |
+| **Learn** | Collects what you rejected or corrected and proposes each as a note. A design you picked or reacted to is kept as a picture in your gallery (a README keeps none). | "Write them all", or type the numbers of those to leave. Then merge the branch. |
 
 ### An example: "the invoice list is heavy"
 
@@ -148,7 +148,7 @@ transcript):
 | **5 · Build** | It writes the change on a new branch, `improve-invoices`, and runs your project's own tests. |
 | **6 · Check** | It takes the same screenshots again. Fresh reviewers compare before and after: 33/40. One goal was missed, so the builder fixes it (at most two such rounds). |
 | **7 · Hand over** | You get a preview link to try the new list, and the branch name. You ask for one more change; it is made and checked the same way. |
-| **Learn** | You said "the empty state should say *No invoices yet*". It asks "Write it?" and, on yes, saves that in your notes on the branch. You merge. |
+| **Learn** | You said "the empty state should say *No invoices yet*". It lists that, and on your "Write them all" saves it in your notes on the branch. You merge. |
 
 Behind the scenes, the Claude session you talk to plans and decides. It hands the
 legwork (screenshots, reviewing, drawing and building) to separate helper agents. Each
@@ -638,8 +638,9 @@ sign in with. A rule there applies to every run; a rule under a heading such as
 
 When you say the work is done, the run lists what you rejected or corrected in the
 session, including changes you asked for after the build, and the designs you reacted
-to. It asks about each one:
-"Write it" or "Leave it". Only what you approve is written, in your words and dated.
+to, numbered, each with where it would be written. You answer once: "Write them all",
+"Leave them all", or the numbers of those to leave or to word differently. Only what you
+approve is written, in your words and dated.
 
 | What you said | Where it goes | Example |
 |---|---|---|
@@ -690,7 +691,7 @@ answer or ask for something different.
 | 4 · Propose | Which account's screens the README may show, only when it needs a screenshot of your app and your notes name no account | README |
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
-| Learn | "Write it" or "Leave it", one per lesson | all |
+| Learn | Which lessons to keep, all in one answer | all |
 
 `/design-harness:sync` is not a design run. It has one such moment of its own, the questions
 listed under "Keeping the site in step with your app", and it asks first about a sync that

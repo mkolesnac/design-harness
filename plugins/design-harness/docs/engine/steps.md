@@ -1236,13 +1236,18 @@ run is closed last, after the question the procedure asks at the end and any rem
 worktree (`docs/engine/saved-run.md` → „The end of a run"). The owner, or a project's own end-of-session command, starts the same skill when the session goes
 on past the run (7 → „The lessons line").
 
-**How a learning is asked:** with `AskUserQuestion`, one question per learning, four to
-a call: „Write it" (its destination in the description) and „Leave it", the
-recommendation first and marked „(Recommended)". „Write it" is the recommendation for
-every learning proposed; „Leave it" only where a later word of the owner's in the
-session takes the lesson back, the question's text saying so. A criterion or a
-procedural rule is proposed only from what the owner said in the session, and the
-owner's „Write it" to it is the owner asking for that standing rule in so many words
+**How the learnings are asked:** all at once, as one list. The message before the call
+lists every learning proposed, numbered, each with the lesson in the owner's words and
+its destination; one the owner took back by a later word in the session is marked so
+(„you took this back") and is left unless named. Then one `AskUserQuestion` call, one
+question: „Write these lessons? To leave some, or to word one differently, type their
+numbers under Other." — „Write them all (Recommended)", its description naming how many
+and where, then „Leave them all". Under „Other" the owner names the numbers to leave,
+or a number with other words, which are then that lesson's words; every number not named
+is written (one taken back, only where named). A lesson written so is the owner's „Write
+it" to it, and one left their „Leave it": the passages that name those two answers mean
+these. A criterion or a procedural rule is proposed only from what the owner said in the
+session, and the owner's „Write it" to it is the owner asking for that standing rule in so many words
 (5 → „The owner's reactions stay in the run"): it is written in the owner's words from
 the session, credited to them and dated.
 
