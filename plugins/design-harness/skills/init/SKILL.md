@@ -8,8 +8,8 @@ argument-hint: "[<folder>] [<brief file>] [auto]"
 
 Make a project ready for its first design run, with as few questions as possible:
 everything the machine, the repository and the code can answer is answered by them, and
-the owner is asked only what nobody else knows, or confirms with one click what the
-brief, the repository or the code already says. It sets up the machine, the image keys,
+the owner is asked only what nobody else knows, and confirms in one answer, as one list,
+what the brief, the repository or the code already says. It sets up the machine, the image keys,
 the settings file, and the records of every surface that has none — a marketing site's
 from the owner's interview, a product UI's drafted from its code, a README's from the
 project and at most three questions —, and gives every
@@ -58,8 +58,8 @@ unfinished run": the interview is the owner's time, and one cut short is gone on
 asked again. „Start fresh" here says: „Asks again from the beginning, with each earlier
 answer offered first. Files setup already wrote stay." Then start saving as its „Saving as
 the run goes" says (`--command init`; after „Start fresh" with `--replace <the old run's
-id>`, which prints its answers: each is the first option of its question, marked „(your
-earlier answer)"). A surface whose records the old setup had begun and not finished is then
+id>`, which prints its answers: each is an answer found, marked „(your earlier answer)", and
+goes into the found list as S1 → „What was found is listed, not asked" says). A surface whose records the old setup had begun and not finished is then
 taken at step 4 as one that has none: its questions are asked, the files there are kept and
 the missing ones written. Each step below is saved once finished, the interview topic by topic, the
 records file by file where they are several („4 — S1: topic 3"). A setup works in the
@@ -230,9 +230,10 @@ not one of the four. The options:
 
 - **Where the brief, the repository, a page of the existing site (topic 7) or an earlier
   answer already answers a question**,
-  that answer is its first option, marked with where it was found, so the owner
-  confirms it with one click (where the answer is one of the question's set options,
-  that option is the one marked, first; in a multi-select, every option it names). Where
+  that answer is marked with where it was found: in the found list (below, „What was
+  found is listed, not asked"), or, in a question still asked, as its first option (where
+  the answer is one of the question's set options, that option is the one marked, first;
+  in a multi-select, every option it names). Where
   a brief or the repository says what the product is, topic 1's two answers
   are drafted instead, marked „(written from <where>)" (topic 1). **The marks name
   where in words the owner knows**, the file the answer was read in:
@@ -329,8 +330,23 @@ not one of the four. The options:
   call to action) and no name of a style. A question about how something looks shows
   pictures, never names.
 
-Without `auto`, a question the brief or the repository answers is still asked, that
-answer offered first (above), so the owner confirms it with one click. **With `auto`**,
+**What was found is listed, not asked.** Without `auto`, a question whose whole answer
+was found as the first bullet above says, or drafted from what was found (topic 1's two
+drafts), is left out of its topic's call: its answer, with its mark, goes into the found
+list, and the topics after it go on from it. A bet (topic 3) and a multi-select whose
+options were only partly found (trust's first call, topic 7) are asked as written, the
+found options first and marked; a call left with no question is not made. **The found
+list** is asked once, in the interview's last call: beside the craft bar's sheets where
+they leave a place among the call's four questions, else in a call of its own straight
+after the interview's last topic. The message before it lists every found answer,
+numbered, each with its question in a few plain words and its mark; then one question,
+„Is what I found right? To correct one, type its number and the right answer under
+Other." — „All correct (Recommended)", then „I'll correct some under Other" (its
+description: „Picking this keeps them all: to correct one, type under Other instead.").
+A corrected answer is the owner's own words, written unmarked, as if typed at its
+question. A correction to what a convinced visitor can do today that changes what the
+interview asks (topic 1's list of what it changes) has the questions it now calls for
+asked straight after, in one call. With nothing found, there is no list. **With `auto`**,
 nothing is asked, proposed or drafted: each question is answered from the brief
 alone, quoting or closely paraphrasing it, and a question the brief does not answer is
 open. Neither path fills a gap with a plausible guess, a typical value or an example,
@@ -567,8 +583,8 @@ audience, is open.
      `Open — needs the owner` line like any other.
    - **The second, straight after:** what each real one is (the operator's legal name
      and address, the guarantee's wording, the contact path), one question per real
-     one, each the owner's own words, four to a call (a fifth takes one more call); what
-     the site check read for it is its first option, with its mark. A real proof from
+     one, each the owner's own words, four to a call (a fifth takes one more call); one the
+     site check read is not asked but goes into the found list, with its mark. A real proof from
      peers found on the site needs no second question: its quotes are where the site
      shows them, named by page. With none to ask, there is no second call.
 8. **Running and building.** One call, asked only where the project has no site yet
@@ -932,9 +948,11 @@ came from; never run the app's own commands beyond reading.
 
 ### U2 — Ask what the code cannot say
 
-**Without `auto`**, one `AskUserQuestion` call, four questions, each with the code's
-reading first where it has one, marked „(from the code)", so the owner confirms it with
-one click; „Leave it open" last. Typing goes under „Other", as S1 → „Typing goes under
+**Without `auto`**, one `AskUserQuestion` call. A question the code has a reading for
+(items 1 and 2) is not asked: its reading, marked „(from the code)", goes into a found
+list, numbered, printed before the call and confirmed by one question of the call, as S1
+→ „What was found is listed, not asked" says. The other questions offer „Leave it open"
+last. Typing goes under „Other", as S1 → „Typing goes under
 Other" says: each question's text says what to type there, and a question with no
 reading and no other option offers „I'll type it under Other" before „Leave it open".
 
@@ -1053,9 +1071,11 @@ each with the file it came from; never run the project's own commands.
 
 ### R2 — Ask what the project cannot say
 
-**Without `auto`**, one `AskUserQuestion` call, at most three questions, each with the
-project's reading first where it has one, marked „(from the code)", so the owner
-confirms it with one click:
+**Without `auto`**, one `AskUserQuestion` call. A question the project has a reading for
+(items 1 and 2, and item 2 always has one) is not asked: its reading, marked „(from the
+code)", goes into a found list, numbered, printed before the call and confirmed by one
+question of the call, as S1 → „What was found is listed, not asked" says. Item 3, where it
+is asked, is the call's other question. The readings:
 
 1. **Who reads it first.** „Who opens this repository's README first?" — the reading
    (from the README, the package and the site's „Users"), then whichever of „People

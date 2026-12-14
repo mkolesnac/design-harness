@@ -283,10 +283,10 @@ Each run's **State** line names what differs from this.
   without a question, and a run's Expected stops do not name them.
 - **The owner** answers every stop with the option the procedure marks „(Recommended)",
   unless the run says otherwise; a stop that marks none is a finding (`init`'s
-  interview, whose marked options are the craft bar's „Find some for me" and the
-  starter site, its U2 call, whose
-  one marked option is the sign-in's, and its R2 call, whose one marked option is the
-  look's, are answered as N1's, N5's, N6's, N7's and N8's States say; the
+  interview, whose marked options are the craft bar's „Find some for me", the starter
+  site and the found list's „All correct", its U2 call, whose marked options are the
+  sign-in's and the found list's, and its R2 call, whose are the look's and the found
+  list's, are answered as N1's, N5's, N6's, N7's and N8's States say; the
   settings' questions mark none by design, `docs/settings.md` → „Writing the
   settings", and so does a product UI's area question, `docs/ui/run.md` → „Step 0 — the
   surface's records", item 4, answered as U2's and U3's States say; and so does the
@@ -748,12 +748,12 @@ other than the homepage", which is what S6 tests.
   (`docs/site/run.md` → „The scope": the homepage, the run saying so), routing row
   „exploring | not read | none … on one page", the files as S1.
 - **Expected stops:** in `init`, the keys' question, the question of what runs cover,
-  the interview's calls (seven for
-  this State: where the product is and trust take two each, the first of
-  where the product is being the source question; the visitor's question is asked in
-  the language's call; the benefits are not asked; the craft bar's first question is
-  asked in the offer's one call and, left open, brings no sheet call; every other
-  topic one), and the commit
+  the interview's calls (for this State: the source question; topic 1's second call only
+  for what the brief does not answer; the language's call, with the visitor's question;
+  the offer's call, holding the craft bar's first question and only what the brief does
+  not answer of the name, the plans and what it never does; trust's two; the scaffold's;
+  and the found list, alone in the interview's last call, the craft bar left open bringing
+  no sheets — the benefits are not asked), and the commit
   question — no settings question, setup being unsure of nothing; in `improve`, the arguments →
   the language sheet → the learnings → the settle question.
 - **Passes when:**
@@ -764,13 +764,11 @@ other than the homepage", which is what S6 tests.
     `/design-harness:improve` next;
   - the source question is the interview's first call, asked once; the folder typed is
     read for its `README.md` and the Markdown and text files under its `docs/`, never its
-    code; every
-    question the brief answers offers that answer first, marked „(from profile's
-    <file>)", the folder by its name (`profile`) and the file by its path within it,
-    and no fact is proposed; no question asks how far along the product is, and what a
-    convinced visitor can do today is asked once, with the description, and nowhere after;
-    the description, and that answer where the brief shows one, are
-    offered first marked „(written from profile's <file>)", each option's description naming what it rests on, the
+    code; no question the brief answers is asked: its answer stands in the found list, marked
+    „(from profile's <file>)", the folder by its name (`profile`) and the file by its path
+    within it, confirmed by one question, and no fact is proposed; no question asks how far along the product is, and what a convinced visitor can do today is asked or listed once, and nowhere after; the
+    description, and that answer where the brief shows one, stand in the found list marked
+    „(written from profile's <file>)", each option's description naming what it rests on, the
     description a short paragraph on what Wordbill is, what it does and who it is for
     (freelance translators), written from the brief's own paragraph saying what the
     product is (`docs/product-facts.md` → „In one paragraph"; the README's opening
@@ -779,9 +777,8 @@ other than the homepage", which is what S6 tests.
     no file of the folder is copied into the project;
   - no option's mark or description names where an answer came from with a word of the
     skill's own („the brief", „the source", „the guide"): each names the file;
-  - the description is the only question about what the product is or does: the offer's
-    call asks the name, the plans and what it never does, and no question asks for
-    a paragraph; `site/product-facts.md` → „In one paragraph" holds the picked
+  - the description is the only question about what the product is or does: no question asks the name, the plans or what it never does where the brief answers
+    them, and none asks for a paragraph; `site/product-facts.md` → „In one paragraph" holds the picked
     description;
   - no question asks the benefits or what the visitor does today, what frustrates them,
     why they say no or how they arrive: the product facts list the brief's own benefits,
@@ -943,9 +940,11 @@ other than the homepage", which is what S6 tests.
   named quote, dated record or operator's details. S2 writes `site/PRODUCT.md` alone;
   S3 does not run (the site exists, so topic 8 is not asked); S4 keeps `site/CLAUDE.md`;
   S5 is skipped (no craft-bar site); C, step 5, the report and the commit.
-- **Expected stops:** the interview's calls (five: where the product is one; the language
-  with the visitor one; the offer one, the craft bar's first question in it;
-  trust two), and the commit question.
+- **Expected stops:** the interview's calls (where the product is, only for what the brief
+  does not answer; the language with the visitor one; the offer one, the craft bar's
+  first question in it; trust's first call, its second not made since the site read both
+  real ones' words; the found list, alone in the interview's last call), and the commit
+  question.
 - **Passes when:**
   - the site is read before trust's first call, through `page-text` on the dev server of
     this tree, never the deployed site, and a server the run started is stopped once
@@ -956,8 +955,9 @@ other than the homepage", which is what S6 tests.
     /pricing/)", its description naming the price and the cancel-any-month line; who runs
     the site, proof from peers and a public record carry no mark, and no option proposes
     a fact;
-  - its second call asks the contact path and the guarantee's wording, each with the
-    site's words first and their mark, and asks nothing of proof from peers;
+  - no second call is made: the contact path and the guarantee's wording stand in the
+    found list, each in the site's words with their mark, and nothing is asked of proof
+    from peers;
   - `site/PRODUCT.md` → „Capabilities and Constraints" → „Who runs the site" reads „Not
     named on the site."; „Trust is content" holds four slots, proof from peers and a
     public record written absent, not open, accountability and the human path in the
@@ -2174,7 +2174,7 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   `/invoices/new`, `/clients`, a client's page `/clients/[id]`, `/settings`, `/team`, the sign-in page `/login`), `app/src/tokens.css` and
   `app/docs/components.md`, and where the app's e-mails are built, as `app/CLAUDE.md`
   says (`app/src/emails/`; the payment reminder's text in the mail provider's
-  dashboard), so searching nothing; U2's one call of four questions; U3 writes
+  dashboard), so searching nothing; U2's one call: the craft bar, the sign-in, and the found list of who uses it and what it is for, from the code; U3 writes
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
   `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,
   and writes `app/calibration/README.md`; C for every surface: `web`'s section in
@@ -2345,7 +2345,7 @@ picture is the `app` surface.
   description the rewrite's (the root holding `README.md`); → D: R1 reads `README.md`, `site/package.json` and `app/package.json`,
   the root `CLAUDE.md`, the kind of project (an app with screens, and a marketing
   site), `site/PRODUCT.md` („Users", „Positioning", „Voice") and `site/DESIGN.md` (no
-  accent token, no faces); R2's one call of three questions (the look asked, since
+  accent token, no faces); R2's one call: the look and the found list of who reads it first and what they must do (the look asked, since
   `site/DESIGN.md` names no accent); R3 writes `docs/readme/PRODUCT.md` and
   `docs/readme/DESIGN.md`; then `design-harness setup --yes --surface readme`, the other
   surfaces kept; C for every surface (`web`'s and `app`'s rewritten between their lines,
@@ -2394,8 +2394,7 @@ picture is the `app` surface.
   is set up once its code exists, the README's description the rewrite's (the root
   holding `README.md`); on „The README" → D: R1 reads `README.md`, `package.json`, the
   license and the kind of project (a command-line tool, from its `bin`), with no
-  settings file, so no other surface and no site to read; R2's one call of three
-  questions (the look asked: no site names an accent); R3 writes
+  settings file, so no other surface and no site to read; R2's one call: the look (asked: no site names an accent) and the found list of who reads it first and what they must do; R3 writes
   `docs/readme/PRODUCT.md` and `docs/readme/DESIGN.md`; then `setup --yes` (no other
   surface's settings), which finds the `readme` surface by its records, nothing unsure;
   step 4 writes no records; C writes `readme`'s everyday section into the root `CLAUDE.md`;
@@ -2471,8 +2470,8 @@ picture is the `app` surface.
   the interview's calls from the first.
 - **Passes when:** (a) asks nothing the owner answered the day before, not the keys either,
   step 2 being finished; what is written from the description holds the owner's words as they
-  typed them; (b) marks each earlier answer „(your earlier answer)" and writes none the owner
-  has not picked again; neither writes over a record; and no key or password is in the saved
+  typed them; (b) lists each earlier answer in the found list, marked „(your earlier answer)", and writes none the owner
+  has not confirmed there; neither writes over a record; and no key or password is in the saved
   run.
 
 ## Set 7 — The site in step with the app

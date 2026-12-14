@@ -90,7 +90,7 @@ sign in again.
 
 `/design-harness:init` and `/design-harness:sync` are saved too, and ask the same question
 when you type them again. **Start fresh** on a setup asks its questions from the beginning,
-with each of your earlier answers offered first, and keeps the files it already wrote.
+with your earlier answers in its list of what it found, and keeps the files it already wrote.
 
 ## What happens in a design run
 
@@ -546,9 +546,10 @@ flowchart LR
   what a visitor can do today, such as install it. Each suggestion names the
   files it was written from, such as "written from wordbill's README.md", and says what
   it rests on, such as "who it is for: guessed from whom how-it-works.md is written
-  for". For the rest of the interview, an answer setup finds there is offered first,
-  marked with the file it was found in, so you confirm it with one click or write your
-  own. If
+  for". For the rest of the interview, setup doesn't ask what it finds there. It shows you
+  everything it found in one numbered list at the end of the interview, each answer
+  marked with the file it was found in, and you answer once: all correct, or the numbers
+  to correct, with the right answer. If
   you type the description itself at that first question instead, setup offers it back
   at the description question, for you to confirm.
 - **You don't need every answer.** Where you may not know yet, such as who your
@@ -591,13 +592,13 @@ flowchart LR
   show you their homepages side by side, and you tick the ones that look well made to
   you. Runs hold your site to their finish, and its words to their tone. You are never asked why you like a site. If you tick none, the list stays empty,
   and you can add sites to it later.
-- **For an app**, setup drafts the notes from your code and asks you to confirm or
-  correct them. The notes include where your app's e-mails are built, and which e-mails
+- **For an app**, setup drafts the notes from your code and lists them for you to
+  confirm or correct in one answer. The notes include where your app's e-mails are built, and which e-mails
   keep their text outside your code.
 - **For the README**, setup reads your code and your README, if there is one, and
-  asks at most three questions: who opens the README first, what they must be able to
-  do after reading it, and how its pictures should look. It asks the last one only when
-  your site's notes name no colour to borrow. A project with no README yet can have
+  lists what it reads there about who opens the README first and what they must be able
+  to do after reading it, for you to confirm or correct in one answer. It asks how the
+  README's pictures should look only when your site's notes name no colour to borrow. A project with no README yet can have
   README runs too: the first one writes the README from scratch.
 - **Before your first run**, commit what setup wrote (it offers to, on the branch you
   are on), and on a site
