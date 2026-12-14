@@ -371,7 +371,11 @@ open, and the siblings.
     where the task's place opens, the first item entered — and saved, where the screen
     saves each item — up to `{ "shot": "first-item" }`; the second the same way up to `{
     "shot": "second-item" }`; then whatever finishes them (a save of the whole form),
-    ending on a `waitFor` of what shows both saved. The two items are two a user would
+    ending on a `waitFor` of a text only the saved state shows (the list's new count, the
+    saved message), never one the form shows too, which passes before the save is done
+    and lets the run close the page on a write still on its way; a field a table's
+    headings name, or one of several fields that share a label, is found by its role and
+    name or by `nth` (`app-shots --help`). The two items are two a user would
     enter one after the other: different where such items differ (a name, a date), the
     same where they would be the same (the place they are kept, the client they are for).
     The way is the shortest the screen offers a user who knows it: no press the save does

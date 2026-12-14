@@ -128,7 +128,7 @@ describe('validateStates', () => {
     [[{ ...ok, steps: [{ click: {}, wait: 1 }] }], 'one of click'],
     [[{ ...ok, steps: [{ click: { role: 'button' } }] }], 'click needs'],
     [[{ ...ok, steps: [{ fill: { label: 'x' } }] }], 'fill needs'],
-    [[{ ...ok, steps: [{ fill: { value: 'x' } }] }], 'fill needs "label" or "placeholder"'],
+    [[{ ...ok, steps: [{ fill: { value: 'x' } }] }], 'fill needs "label", "placeholder" or "role" with "name"'],
     [[{ ...ok, steps: [{ measure: { role: 'button' } }] }], 'measure needs'],
     [[{ ...ok, steps: [{ type: { label: 'x' } }] }], 'type needs'],
     [[{ ...ok, steps: [{ press: '' }] }], 'press needs a key name'],
@@ -245,7 +245,7 @@ describe('buildRunCode', () => {
 
   test('types key by key and presses keys on the focused element', () => {
     const code = buildRunCode({ plan });
-    expect(code).toContain('page.keyboard.type(f.value');
+    expect(code).toContain('page.keyboard.type(step.type.value');
     expect(code).toContain('page.keyboard.press(step.press)');
   });
 
@@ -366,6 +366,36 @@ describe('what a state asks of a person', () => {
     expect(plan[1]).not.toHaveProperty('actions');
     const code = buildRunCode({ plan });
     expect(code).toContain('if (c.actions) entry.actions = c.actions;');
+    // eslint-disable-next-line no-new-func
+    expect(() => new Function(`return (${code});`)).not.toThrow();
+  });
+});
+
+describe('a field by its role and name, and among fields that share one', () => {
+  const state = (steps) => [{ name: 'lines', route: '/invoices/new', steps }];
+
+  test('fill and type take a role with a name, or a label or placeholder, and an optional nth', () => {
+    expect(validateStates(state([
+      { fill: { role: 'textbox', name: 'Words 2. line', value: '1200' } },
+      { type: { placeholder: 'Client name', nth: 1, value: 'Northword' } },
+      { fill: { label: 'Due date', nth: 0, value: '2026-11-10' } },
+    ])).error).toBeUndefined();
+  });
+
+  test('a role without a name, or a negative or fractional nth, is refused', () => {
+    expect(validateStates(state([{ fill: { role: 'textbox', value: 'x' } }])).error).toContain('"role" with "name"');
+    expect(validateStates(state([{ type: { placeholder: 'Client name', nth: -1, value: 'x' } }])).error).toContain('"nth"');
+    expect(validateStates(state([{ fill: { label: 'Due date', nth: 1.5, value: 'x' } }])).error).toContain('"nth"');
+  });
+
+  test('the run code finds the field by placeholder, role and name, or label, then picks its nth', () => {
+    const plan = planCaptures(state([{ fill: { role: 'textbox', name: 'Words 2. line', value: '1200' } }]), {
+      viewports: ['1366x768'], kinds: [], outDir: '/o', base: 'http://h',
+    });
+    const code = buildRunCode({ plan });
+    expect(code).toContain('page.getByRole(f.role, { name: f.name, exact: true })');
+    expect(code).toContain('.nth(f.nth ?? 0)');
+    expect(code).toContain('await fieldOf(step.fill).fill(step.fill.value);');
     // eslint-disable-next-line no-new-func
     expect(() => new Function(`return (${code});`)).not.toThrow();
   });

@@ -89,7 +89,7 @@ const USAGE = `usage: design-harness app-shots [--base <url>] --out <dir> [--sur
   (--routes /a,/b | --states <file.json>)
 states file: [{ "name", "route", "viewports"?, "kinds"?, "steps"? }]; a step is one of
   click {role?,name|text|placeholder,nth?} · hover {…as click} (the pointer stays, so later shots
-  and measures show the hovered state) · fill {label|placeholder,value} · type {label|placeholder,value}
+  and measures show the hovered state) · fill {label|placeholder|role+name,nth?,value} · type {…as fill}
   press "Enter"|"ArrowDown"|"Shift+Tab"… · measure {…as click, props?: ["backgroundColor",…]}
   scroll "top"|"bottom"|<css> · wait <ms> · waitFor <text>
   shot "<label>" (a screenshot at that moment: <name>-<label>-<width>.png) · report "<label>" (prints the focused

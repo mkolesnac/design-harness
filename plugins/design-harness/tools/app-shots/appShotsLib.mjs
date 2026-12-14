@@ -156,8 +156,10 @@ function hasTarget(value) {
  * `{ hover: { role?, name?, text?, placeholder?, nth? } }` (rests the pointer
  * on the element and leaves it there, so later `shot`, `measure` and the
  * captures show the hovered state),
- * `{ fill: { label | placeholder, value } }`,
- * `{ type: { label | placeholder, value } }` (focuses the field and types key by
+ * `{ fill: { label | placeholder | role + name, nth?, value } }` (a field by its
+ * label, its placeholder, or its role and accessible name — the name a table's
+ * headings give a cell's field; `nth` picks among fields that share it, from 0),
+ * `{ type: { …as fill } }` (focuses the field and types key by
  * key, so an autocomplete opens as it does for a person),
  * `{ press: 'Enter' | 'ArrowDown' | 'Shift+Tab' | … }` (a key on whatever has
  * focus — walking a keyboard flow),
@@ -203,8 +205,11 @@ export function validateStates(json) {
           return { error: `${where}, step ${j + 1}: measure "props" is a list of camelCase style names such as "backgroundColor"` };
         }
       }
-      if ((key === 'fill' || key === 'type') && !(value && (value.label || value.placeholder) && typeof value.value === 'string')) {
-        return { error: `${where}, step ${j + 1}: ${key} needs "label" or "placeholder", and a string "value"` };
+      if ((key === 'fill' || key === 'type') && !(value && (value.label || value.placeholder || (value.role && value.name)) && typeof value.value === 'string')) {
+        return { error: `${where}, step ${j + 1}: ${key} needs "label", "placeholder" or "role" with "name", and a string "value"` };
+      }
+      if ((key === 'fill' || key === 'type') && value.nth !== undefined && !(Number.isInteger(value.nth) && value.nth >= 0)) {
+        return { error: `${where}, step ${j + 1}: ${key} "nth" is a whole number from 0` };
       }
       if (key === 'press' && !(typeof value === 'string' && KEY_PATTERN.test(value))) {
         return { error: `${where}, step ${j + 1}: press needs a key name such as "Enter", "ArrowDown" or "Shift+Tab"` };
@@ -323,6 +328,11 @@ export function buildRunCode({ hideCss = '', plan }) {
     '  const locate = (t) => t.placeholder',
     '    ? page.getByPlaceholder(t.placeholder, { exact: true })',
     '    : t.role ? page.getByRole(t.role, { name: t.name, exact: true }) : page.getByText(t.text ?? t.name, { exact: true });',
+    // A field: by its placeholder, its role and accessible name (a name a table's headings
+    // give it), or its label; `nth` picks among fields that share it (a form's lines).
+    '  const fieldOf = (f) => (f.placeholder',
+    '    ? page.getByPlaceholder(f.placeholder, { exact: true })',
+    '    : f.role ? page.getByRole(f.role, { name: f.name, exact: true }) : page.getByLabel(f.label, { exact: true })).nth(f.nth ?? 0);',
     '  const results = [];',
     '  for (const c of plan) {',
     '    const measured = [];',
@@ -350,15 +360,11 @@ export function buildRunCode({ hideCss = '', plan }) {
     '        await locate(step.hover).nth(step.hover.nth ?? 0).hover();',
     '        await page.waitForTimeout(300);',
     '      } else if (step.fill) {',
-    '        const f = step.fill;',
-    '        const field = f.placeholder ? page.getByPlaceholder(f.placeholder, { exact: true }) : page.getByLabel(f.label, { exact: true });',
-    '        await field.first().fill(f.value);',
+    '        await fieldOf(step.fill).fill(step.fill.value);',
     '        await page.waitForTimeout(300);',
     '      } else if (step.type) {',
-    '        const f = step.type;',
-    '        const field = f.placeholder ? page.getByPlaceholder(f.placeholder, { exact: true }) : page.getByLabel(f.label, { exact: true });',
-    '        await field.first().click();',
-    '        await page.keyboard.type(f.value, { delay: 40 });',
+    '        await fieldOf(step.type).click();',
+    '        await page.keyboard.type(step.type.value, { delay: 40 });',
     '        await page.waitForTimeout(600);',
     '      } else if (step.press) {',
     '        await page.keyboard.press(step.press);',
