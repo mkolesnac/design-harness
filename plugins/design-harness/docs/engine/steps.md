@@ -53,7 +53,11 @@ live in Impeccable, the Intent sections named here and the surface's `PRODUCT.md
 A caller that cannot ask anyone — another command, a build lead working a queue of
 tasks — runs a design procedure with `auto` as the last word of the arguments. Such
 runs build without the owner, who corrects the result afterwards with a scoped run of
-their own. Then:
+their own. A caller that starts one in an unattended session (`claude -p`) sets
+`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` in its environment: by default Claude Code stops
+a background agent the session still waits on after ten minutes, and a run's directions,
+its drawn sections and its build each take longer, so the run would end without them.
+Then:
 
 - **The caller's task is the user's notes** (step 0), and a proposed solution in it is
   a note to answer, never an instruction: the run's own design decides how. Where

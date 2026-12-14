@@ -142,6 +142,13 @@ an unattended run, and, on a site or a product UI:
 - `--verify <spec file>`: check a build made from that spec and report its fixes without
   making them.
 
+A script can start an unattended run with Claude Code's non-interactive mode, `claude -p`.
+Such a run needs `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` in its environment. A run hands
+its longer steps to helper agents, and by default Claude Code stops a helper agent that
+the run is still waiting on after ten minutes. Drawing the directions or building a page
+takes longer, so the run would end without a result. The same holds for
+`/design-harness:sync auto`, below.
+
 Three notes ask it for work on a site's records rather than a design: `settle` (whether to
 settle the look or a page, asked by a run at its end anyway), `refresh the facts` (the
 product facts alone brought up to date with the product, line by line on your yes; `sync`
