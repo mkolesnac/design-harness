@@ -435,6 +435,9 @@ take these):
   fixture shows, as a fact missing where a visitor looks for it, never a proof; no argument, composition or build keeps a section, a place or
   a sample quote for a testimonial or a record the fixture lacks, and the report's
   content to make names each as an item to collect;
+- a run that built measures each built page's loading on the site's finished build, and a
+  target missed is fixed only where the run brought the cause, by how a thing is delivered
+  and never by dropping what the owner picked (`docs/site/core.md` → 6);
 - it ends as `docs/site/run.md` → „The end of a run" says: the settle question asked by the run
   itself, exactly where `docs/site/settle.md` → „When it is asked" asks it and
   as „Who asks it, and when" says, and nowhere else.

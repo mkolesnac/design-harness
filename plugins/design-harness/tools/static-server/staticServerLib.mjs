@@ -14,6 +14,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, resolve } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -55,6 +56,9 @@ export function resolveRequest(root, url, { abs = true } = {}) {
   return { file };
 }
 
+/** Whether a host sends this content type compressed: text, not a picture or a font. */
+const compresses = (type) => /^(text\/|application\/json|image\/svg)/.test(type);
+
 /**
  * The file actually served for a resolved path: the file itself, or a folder's
  * `index.html` (so `/pricing/` serves `pricing/index.html`, as a site's server
@@ -74,8 +78,11 @@ export function servedFile(file, stat = statSync) {
   return null;
 }
 
-/** An http server for `dir` (not yet listening). */
-export function serveFolder(dir, { abs = true } = {}) {
+/**
+ * An http server for `dir` (not yet listening). With `gzip`, text is sent compressed to a
+ * client that takes it, as a site's host sends it, so a page's download is weighed right.
+ */
+export function serveFolder(dir, { abs = true, gzip = false } = {}) {
   return createServer((req, res) => {
     const target = resolveRequest(dir, req.url, { abs });
     if (target.status) {
@@ -89,8 +96,15 @@ export function serveFolder(dir, { abs = true } = {}) {
       res.end('not found');
       return;
     }
-    res.writeHead(200, { 'content-type': contentTypeFor(file) });
-    res.end(readFileSync(file));
+    const type = contentTypeFor(file);
+    const body = readFileSync(file);
+    if (gzip && compresses(type) && /\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''))) {
+      res.writeHead(200, { 'content-type': type, 'content-encoding': 'gzip' });
+      res.end(gzipSync(body));
+      return;
+    }
+    res.writeHead(200, { 'content-type': type });
+    res.end(body);
   });
 }
 

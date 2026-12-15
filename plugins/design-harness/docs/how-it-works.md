@@ -390,6 +390,19 @@ pick the site's structure, meaning which pages there are and how they link, from
 proposals. The one exception is a new site made by `/design-harness:create`, where Claude
 picks the structure itself.
 
+### Last checks on a finished page
+
+Once a site run has built its changes, it tests each page it took screenshots of:
+
+- **Speed.** It loads the finished page the way a mid-range phone on a slow connection
+  would. The main content should appear within 2.5 seconds, and the page shouldn't jump
+  about while it loads. Both limits are Google's. If something the run added makes the
+  page too slow, Claude makes it lighter or loads it later, without dropping a picture or
+  typeface you picked. If the page was slow before, the report names the cause and Claude
+  changes nothing. The check can't tell you how fast your host answers or what real
+  visitors get. It also needs the finished version of your site on disk: if your project's
+  own checks don't make one, the report says speed wasn't measured.
+
 ## Keeping the site in step with your app
 
 Your app goes on changing after the site is built. A feature is added, works differently
@@ -876,7 +889,7 @@ them yourself.
 | Job | What the tools do | Tools |
 |---|---|---|
 | Screenshots | Pages and mock-ups at set sizes; app screens state by state while signed in; walks through forms and menus; a README as GitHub shows it, in light and dark mode | `mock-shots`, `app-shots`, `site-walks`, `md-preview` |
-| Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast; a page as it looks in shades of grey and to colour-blind eyes | `measure`, `contrast`, `lightest-pixel`, `vision` |
+| Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast; a page as it looks in shades of grey and to colour-blind eyes; how fast a site's finished pages load on a phone with a slow connection | `measure`, `contrast`, `lightest-pixel`, `vision`, `load-speed` |
 | Reading | A page's words in reading order; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options | `page-mock`, `option-sheet` |
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |

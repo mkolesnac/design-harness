@@ -21,6 +21,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   lib/projectRoot.mjs               project root, main tree, tree name, state folder
   lib/doctor.mjs, lib/docs.mjs      `doctor`; `docs path`
   lib/keys.mjs                      the user's image-key file, read by the dispatcher, made by doctor
+  lib/builtSite.mjs                 where a site's build leaves its pages, and whether it is older than the source
   lib/browser/                      what the browser tools share; signIn.mjs: the saved sign-in a tool loads
   lib/frameworks/<name>.mjs         framework presets (dev-toolbar CSS, dev-only strips, island tag)
   lib/languages/<code>.mjs          language presets (diacritics, non-breaking-space rules, glyph subset, the walker's words)

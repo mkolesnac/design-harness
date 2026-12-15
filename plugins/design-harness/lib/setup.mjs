@@ -42,6 +42,7 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 
+import { BUILT_PAGES } from './builtSite.mjs';
 import { checkSettings, loadPreset, loadSchema, PLUGIN_ROOT, presetNames, relPath, surfaceLayout, validateSettings, versionProblem } from './config.mjs';
 import { DEFAULTS, frameworkOf, RECORD_GROUPS, RECORD_PATH_KEYS, RECORDS, SETTINGS_VERSION } from './defaults.mjs';
 import { HarnessError, UsageError } from './errors.mjs';
@@ -197,7 +198,6 @@ export function htmlLang(text) {
   return m ? m[1].toLowerCase() : null;
 }
 
-const BUILT_PAGES = ['dist/index.html', 'build/index.html', 'out/index.html', '.output/public/index.html', 'build/client/index.html'];
 const SOURCE_EXT = /\.(html|astro|tsx|jsx|vue|svelte|ts|js|mjs)$/;
 
 function sourceFiles(rootAbs, limit = 400) {

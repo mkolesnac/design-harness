@@ -72,6 +72,30 @@ describe('servedFile and the server', () => {
   });
 });
 
+describe('gzip', () => {
+  test('sends text compressed and a picture as it is, only where asked', async () => {
+    const dir = tempDir();
+    writeFileSync(join(dir, 'index.html'), '<p>invoice</p>'.repeat(50));
+    writeFileSync(join(dir, 'shot.webp'), 'not really a picture');
+    const encodings = async (opts) => {
+      const server = serveFolder(dir, opts);
+      const port = await listen(server, 0);
+      try {
+        const get = async (path) => {
+          const r = await fetch(`http://127.0.0.1:${port}${path}`);
+          await r.text();
+          return r.headers.get('content-encoding');
+        };
+        return [await get('/'), await get('/shot.webp')];
+      } finally {
+        server.close();
+      }
+    };
+    expect(await encodings({ gzip: true })).toEqual(['gzip', null]);
+    expect(await encodings({})).toEqual([null, null]);
+  });
+});
+
 describe('parseArgs', () => {
   test('a folder, a port and --abs', () => {
     expect(parseArgs(['site'])).toEqual({ dir: 'site', port: 0, abs: false });

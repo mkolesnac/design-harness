@@ -72,6 +72,12 @@ export const TOOLS = [
     summary: 'measure boxes, computed styles, text lines and sideways overflow on pages, at viewports or swept across widths',
   },
   {
+    name: 'load-speed',
+    run: 'node',
+    path: 'tools/load-speed/load-speed.mjs',
+    summary: "how fast a site's built pages load on a slow phone: when the main content is there, how far the page jumps, what is downloaded",
+  },
+  {
     name: 'crop',
     run: 'node',
     path: 'tools/crop/crop.mjs',

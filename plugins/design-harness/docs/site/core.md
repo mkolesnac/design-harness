@@ -2083,6 +2083,26 @@ from the layout component the page imports). A whole-site run's inventory:
   These misses are reported, never fixed: none is a miss of the fix rounds, none is
   drawn or asked, and the report lists each under its page with the view or the
   `contrast` line that shows it, for the owner to act on.
+- **Every built page's loading is measured**, on the pages the site's build wrote and
+  never on the dev server, whose files are not what a visitor downloads. The capture
+  agent, once the after captures are back, runs `design-harness load-speed --surface <s>
+  --pages <the after captures' pages>` and returns what it printed: when the main content
+  is there and how far the page jumps, each beside its target, and the heaviest files. The
+  tool builds nothing: the pages are those the surface's checks (`surfaces.<s>.checks`)
+  left when the implementer ran them. Its exit 4 (no built pages, or a build older than
+  the source) is no miss: the report says that loading was not measured, with the reason
+  the tool printed. A target marked ✗ is a miss of the fix rounds (`docs/engine/steps.md`
+  → 6, item 4) where the run brought its cause: the build's diff adds or changes what the
+  tool names as the main content, what it names as moved, or one of the heaviest files.
+  The fix changes how a thing is delivered, never what the owner picked — no picture,
+  typeface or section goes or is swapped for it: a picture prepared at the width it is
+  shown at, its size written in the markup, one below the first screen loaded late and the
+  first screen's own loaded first, a typeface cut to the glyphs the page's language needs
+  (`docs/site/records.md` → „The glyph subset gates a new typeface"), a script deferred.
+  The round ends with the surface's checks run again, so the new build is what is measured
+  again. Any other ✗, and any file the tool names as not found that the build's diff did
+  not bring, is reported under its page with the tool's lines, and nothing is changed for
+  it.
 - **The built page is checked as a whole page and placed against the gallery** — 3 →
   „The built page is checked as a whole page, too" (the thumbnail's section count, every
   picture of the app read blind with `--question piece`, the hero's first screen with
