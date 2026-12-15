@@ -26,10 +26,12 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   what it sits on and each state a piece shows (a selected tab, a status, a chart's
   series) still read and are told apart in every view. One that only hue carried gets a
   lightness step, a label or a shape.
-- **Strong colours:** no text or thin line in one strong hue on another, and no two
-  strong fields that meet under the ground floor against each other — the page's colour
-  pairs measured with `design-harness contrast`, none marked `hues ✗` (`docs/site/look.md` →
-  3a, „its palette").
+- **Strong colours:** text and a thin line on a strong colour (OKLCH chroma 0.10 or
+  more) are never a second strong hue, whose edge flickers whatever the ratio, and two
+  strong fields that meet clear the ground floor against each other, so they differ in
+  lightness and not in hue alone — the page's colour pairs measured with
+  `design-harness contrast`. A text pair marked `hues ✗` takes a near-neutral for its
+  text; two fields under the floor are moved apart in lightness.
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text;
   cropped alone, the piece still makes sense; every picture of the app on the page —
   new, redrawn, reframed or untouched — has its place beside the craft-bar sites'

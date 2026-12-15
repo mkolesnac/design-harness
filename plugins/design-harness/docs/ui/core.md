@@ -489,9 +489,7 @@ open, and the siblings.
     (`docs/engine/steps.md` → 0 → „The surface's own rules"). A builder makes its mock pages and their
     captures, the brief of each picture its direction carries (below, „A picture"), a
     blind reading of its own screens with the screen readers' question (6 → „A blind
-    screen reader per state"), its type table, and its screens seen through `design-harness
-    vision`, judged as 6 → „Lightness and colour vision" judges a state, its palette's
-    pairs measured (below, „Strong colour"), and returns paths and results, with
+    screen reader per state"), and its type table, and returns paths and results, with
     each mock page's labels as rendered, one list per page (4 → „New lines are read
     before they are printed"). It
     makes no comp: a product UI is built code-led (`docs/engine/steps.md` → „How
@@ -517,13 +515,6 @@ open, and the siblings.
     honesty rules and the standing decisions the owner made as rules bind every
     direction, and, on a screen run queued by a whole-surface run, the surface-wide tier
     its note names.
-  - **Strong colour.** Text and a thin line on a strong colour (OKLCH chroma 0.10 or
-    more) are never a second strong hue, whose edge flickers whatever the ratio, and two
-    strong fields that meet differ in lightness, not in hue alone: each direction's text
-    pairs and its strong fields that meet are measured with `design-harness contrast`, a
-    pair marked `hues ✗` takes a near-neutral for its text, and two fields under the
-    `ground` floor against each other are moved apart in lightness before the builder
-    returns.
   - **A picture.** Where `PRODUCT.md`'s pictures' rules or „Design-run instructions"
     give the screen a picture (a completion, an introduction, an empty state), at least
     one direction carries one, an approved picture of the nearest style in the image
@@ -667,8 +658,10 @@ open, and the siblings.
   (the screen readers' bullet above) still leads in grey, and every status, selection,
   error and chart series it shows is still told apart in each view. One told apart by
   hue alone is a miss, fixed within the two rounds by a lightness step, a label or a
-  shape: colour is never the only code (`skills/impeccable/reference/colorize.md`). A
-  colour pair the build added that breaks 3 → „Strong colour" is a miss too.
+  shape: colour is never the only code (`skills/impeccable/reference/colorize.md`).
+  The colour pairs the build added are measured with `design-harness contrast`: text or
+  a thin line in one strong hue on another (a pair marked `hues ✗`) is a miss, and so
+  are two strong fields that meet under the `ground` floor against each other.
 - **The path reader walks again** beside step 6's assessments, where it walked before the
   build: the same tasks, start and reader, into a folder of its own, one walk per task. A
   task finished before the build whose findings the build was to answer is finished
