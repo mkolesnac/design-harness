@@ -1637,9 +1637,10 @@ from the layout component the page imports). A whole-site run's inventory:
   opening, a menu, a part's answer) with one `film` step per motion of `design-harness
   app-shots --surface <s> --signed-out --base <url> --states <file> --out <dir>/film`.
   Each is filmed once more by the same command with `--reduced-motion`, into
-  `<dir>/film-reduced`, where it must stand still and whole, as its film's last frame
-  shows it: `mock-shots` says of each piece „stands still" or „MOVES", and `app-shots`
-  counts the animations, none where it stands still. On a scratchpad mock
+  `<dir>/film-reduced`, where it must stand still and whole: `mock-shots` says of each
+  piece „stands still" or „MOVES", and `app-shots` counts in its `films` line the
+  animations the press started, none where it stands still. A motion a press starts is
+  built in CSS or the Web Animations API, which a `film` step holds. On a scratchpad mock
   `<url>` is the URL `design-harness static-server <the mock's folder>` prints, started
   in the background by the agent that films and stopped once the films are taken, before
   it returns (`docs/engine/steps.md` → „Who does what"); on the built page it is this
@@ -2014,10 +2015,11 @@ from the layout component the page imports). A whole-site run's inventory:
 ## 6 — Verify
 
 - **Each motion the spec lists is filmed on the built page**, by the capture agent with
-  the after captures, as 3 → „Graphics built in the page, and their motion" says. The
-  after-run of Assessment A gets each motion's line from the spec beside its frames and
-  returns whether they show what the line says it tells, and whether its reduced-motion
-  film stands still and whole. One that fails either is a miss of the fix rounds
+  the after captures, as 3 → „Graphics built in the page, and their motion" says; it
+  returns both films' folders with what the tool printed of the second. The after-run of
+  Assessment A gets these beside each motion's line from the spec, and returns whether
+  the frames show what the line says it tells, and whether under reduced motion the
+  piece stands still and whole. One that fails either is a miss of the fix rounds
   (`docs/engine/steps.md` → 6, item 4).
 - **Each generated picture the build placed or re-prepared has its lettering read
   again** (one it left as it was is read too, against the list in its sources record,

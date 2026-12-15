@@ -102,8 +102,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       judges; the generated pairs stand beside them. Where the change is to where a
       direction moves or what its motion must be, the coded pair's motion is judged too:
       after each pair that moves stands one sheet of its films' frames, a film a column
-      in the order they play (`design-harness option-sheet`), and the question tells the
-      owner that those sheets show motion.
+      in the order they play, the reduced-motion ones left out (`design-harness
+      option-sheet`), and the question tells the owner that those sheets show motion.
     - `page`, a change to what a settled page rework's compositions must be or keep:
       that stage alone, the roll's three comps of the homepage (`docs/site/page.md` → 3
       → „C"). A change to how the picked composition is comped or drawn is tried on one

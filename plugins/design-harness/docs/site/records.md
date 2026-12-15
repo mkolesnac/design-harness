@@ -354,9 +354,9 @@ records these, whatever its look:
 - **Outer gaps larger than inner ones.** The gap between two blocks is clearly larger
   than any gap inside one, so the sections can be counted on the thumbnail (the
   perception check, above).
-- **Reduced motion.** Under the reduced-motion preference every duration is zeroed, so
-  whatever moves reads correctly as its final frame, and nothing waits to be scrolled to
-  before it shows.
+- **Reduced motion.** Under the reduced-motion preference every duration and delay is
+  zeroed, so whatever moves reads correctly as its final frame, and nothing waits to be
+  scrolled to before it shows.
 - **Text measured at the lightest point.** Every text is measured against the ground it
   stands on at the ground's lightest point, and every ground against what it sits on, by
   number (`docs/site/verification.md` → „Grounds and text, measured").

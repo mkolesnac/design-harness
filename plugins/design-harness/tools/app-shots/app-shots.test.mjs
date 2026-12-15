@@ -329,7 +329,7 @@ describe('film steps and reduced motion', () => {
     expect(Object.keys(eight[0].files)).toHaveLength(8);
   });
 
-  test('the code holds the timeline before the press, steps every finite animation, lets go, and stays valid JavaScript', () => {
+  test('the code holds the timeline before the press, steps every animation it started, an endless one for a round, lets go, and stays valid JavaScript', () => {
     const plan = planCaptures(state([{ film: { label: 'panel-opens', click: { text: 'Atelier Morel' } } }]), opts);
     const code = buildRunCode({ plan });
     const hold = code.indexOf("'Animation.setPlaybackRate', { playbackRate: 0 }");
@@ -338,7 +338,9 @@ describe('film steps and reduced motion', () => {
     expect(press).toBeGreaterThan(hold);
     expect(code).toContain('Number.isFinite(t.endTime)');
     // A reduced-motion style that shortens an animation to 0.01 ms is no motion.
-    expect(code).toContain(`t.endTime > ${FILM_INSTANT_MS}`);
+    expect(code).toContain(`lengthOf(a) > ${FILM_INSTANT_MS}`);
+    expect(code).toContain('t.delay + (Number(t.duration) || 0)');
+    expect(code).toContain('else a.play();');
     // What the page already held before the press (a load animation that keeps its last frame) is no motion of it.
     const before = code.indexOf('window.__appShotsBefore = new Map(');
     expect(before).toBeGreaterThan(hold);

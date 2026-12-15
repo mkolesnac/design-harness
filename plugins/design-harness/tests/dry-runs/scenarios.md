@@ -2336,8 +2336,8 @@ picture is the `app` surface.
     line; the pictures agent makes it with `readme-pictures svg … --animate --frames-out`,
     one `data-step` per box in the order the README's words tell, and reads the frames in
     order; the README shows its `<picture>` of four files, the stills first; step 6
-    judges it from its frames and its stills, which Assessment A gets; the report says
-    what its motion shows;
+    judges its motion from its frames, which Assessment A gets beside the after captures,
+    where it stands as its still; the report says what its motion shows;
   - step 6 reads FIRST-SCREEN 4 and FIRST-STEP yes, `doc-rules` reports nothing, and the
     facts hold;
   - the report's first link is the `md-preview --serve` URL, labelled as the README as

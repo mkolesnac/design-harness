@@ -53,9 +53,11 @@
  * end, writing `<name>-panel-opens-<width>-f01.png` … `-f06.png` — a filmstrip
  * of motion a press starts, however short, how a session that cannot watch
  * motion judges it; the capture's JSON line gains `films`, each with the count
- * of animations stepped through and the longest one's duration (0 animations:
+ * of animations stepped through and the longest one's duration (an endless one
+ * is filmed for one round and counted under `endless` too; 0 animations:
  * nothing moved, or a script drew the motion frame by frame, which is not
- * held, and every frame shows the screen as it then stood); and `{ "report": "after-save" }` prints what the screen says
+ * held, and every frame shows the screen as it then stood); and
+ * `{ "report": "after-save" }` prints what the screen says
  * then — the focused field, each open dialog's text and field values, toasts,
  * lit rows and the scroll position, each clipped — under `reports`.
  *
