@@ -28,7 +28,8 @@ window. With none, the run goes on and says nothing of it.
 - **`/design-harness:improve` where it asks for a sync of a named surface, or with news of
   the product** (`skills/improve/SKILL.md` → „A sync, or a design run") — every sync listed
   that covers a surface this one would, and a design run whose request is the same, word for
-  word.
+  word. The others are left as they are, and the run says in one line which they are and that
+  they stay saved.
 - **`/design-harness:improve` with any other arguments** — those design runs whose request is the same, word for
   word, or whose scope is what the arguments name (the same page, screen, new screen,
   whole surface or README), both with `--spec` or both without. The others are left as
@@ -56,14 +57,16 @@ on with it?" — no step numbers, no file names. Its options:
   on another request."
 
 Where the command is about several, the options are the three saved last, „Continue:
-<what, in plain words>" each, the first marked „(Recommended)", then the last option above,
-and the question's text names any left out; one to throw away is named under „Other".
+<what, in plain words>" each, the first marked „(Recommended)", then, with no argument
+to `/design-harness:improve`, the last option above, and for any other command „Something
+else", and the question's text names any left out; one to throw away is named under „Other".
 
 **A run still open in another window** is never gone on with beside it: two sessions
 editing one worktree undo each other's work. The question then says so in its text, with
 when it was last saved, and its options are „Leave it to that window (Recommended)", which
 ends this run with one line, and „Go on here instead", whose description says the other
-window must not go on with it.
+window must not go on with it. With no argument to `/design-harness:improve`, the last option
+above stands third.
 
 **A run this session holds** whose work is in the conversation is not asked about and not
 resumed: the session goes on with it. Where the conversation no longer holds it (it was
@@ -93,22 +96,29 @@ it in one line.
 **What each answer does:**
 
 - „Continue", „Go on here instead" (with `--take-over`) → „Going on with a run", below.
-- „Start fresh" → `design-harness run discard <id>`, then the run starts from the
-  beginning, its arguments the ones given, or with none the saved run's request. A setup
-  starts with `--replace <id>` in place of `discard` (`skills/init/SKILL.md` → „Step 1 —
-  The machine").
   A sync gone on with takes news the owner typed now as rows more of its Step 1, each taken
   through the steps already finished on its own, what those steps had settled standing as it
-  is.
+  is. Where the command typed now covers a site or a README the saved sync does not, the
+  report names each with the command that brings it up to date (`/design-harness:improve <its
+  name>`, with the news where some was typed).
+- „Start fresh" → `design-harness run discard <id>`, then the run starts from the
+  beginning, its arguments the ones given, or with none the saved run's request; a saved
+  design run whose request is empty starts again as a design run on its saved surface and
+  scope, never as a sync. A setup
+  starts with `--replace <id>` in place of `discard` (`skills/init/SKILL.md` → „Step 1 —
+  The machine").
 - „Bring everything up to date" → the saved run stays, and the command is the sync it asks
   for with no argument (`docs/engine/sync.md`). What the owner types under „Other" is read as
-  the arguments.
-- „Something else" → the saved run stays. What is asked of the new one is
-  `/design-harness:improve`'s surface question (`skills/improve/SKILL.md` → „Step 0", item
-  3), here in a project of one surface too: its options are then what a run can take there
-  (a site's homepage, the whole site; a product UI's home screen, the whole app), and what
-  the owner types under „Other" is read as the arguments. Where the one surface is a
-  README there is nothing else, and the option is not offered.
+  the arguments, but for a saved run they say to throw away: that one is discarded
+  (`design-harness run discard <id>`), and the question is asked again where others are left.
+- „Something else" → the saved runs stay. Where the command is `/design-harness:improve` with
+  no argument, what is asked of the new one is its surface question
+  (`skills/improve/SKILL.md` → „Step 0", item 3), here in a project of one surface too: its
+  options are then what a run can take there (a site's homepage, the whole site; a product
+  UI's home screen, the whole app), and what the owner types under „Other" is read as that
+  step's items 2 and 3 say. Where the one surface is a README there is nothing else, and the
+  option is not offered. Any other command starts from its beginning with the arguments it was
+  typed with, asking no surface question for this answer.
 
 ## Saving as the run goes
 

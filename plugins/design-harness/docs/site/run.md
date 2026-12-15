@@ -40,9 +40,12 @@ What follows the surface's name in the arguments (`skills/improve/SKILL.md` →
   there, even one that names a page, keeps the run on the whole site:
   `docs/site/whole-site.md` → „The structure pass"), which also reads
   `docs/site/whole-site.md` in the place „The files a run reads" (below) gives it.
-- **No surface named, no note** (the project's only surface, a site still to be made) — the homepage
+- **Nothing typed, or only a flag with its file or `auto`** (the project's only surface: a site
+  still to be made, or any site under `--spec`) — the homepage
   (`<surface>/<defaults.indexPage>`), the run saying so in one line.
-- **No surface named, a note** — a note that names a page („the pricing page") runs on
+- **No surface named, a note** — a note that asks for the whole site is `<surface>`
+  alone, above, what it says beyond that being the run's note (`skills/improve/SKILL.md` → „A
+  sync, or a design run"); any other note that names a page („the pricing page") runs on
   that page, its file under `surfaces.<s>.pagesDir`; no page named, only a problem („the
   price card's text is too small") → find the page from `surfaces.<s>.pagesDir` and the
   site's navigation, and say which you chose; a note that judges the look („dull",

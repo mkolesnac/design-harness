@@ -58,8 +58,10 @@ starter page, or a README that does not exist, in one go, which is
   `readme`, alone or with `/<page>` or `/<route>` as a key has it; every „surface named"
   below and in the docs is named so too. Where the project has several of the kind, a sync
   covers each of them, and a design run picks among them alone (item 3). Where it has none,
-  the run says so in one line, names `/design-harness:create site` or
-  `/design-harness:create readme`, or `/design-harness:init` for an app, and ends.
+  the run says so in one line and ends, naming `/design-harness:create site` for a site;
+  `/design-harness:create readme` for a README where the project root holds no README file
+  (`defaults.readme.file`, its case ignored); and `/design-harness:init` for a README that is
+  there and not set up, or for an app.
 - **A first word that only opens a sentence** is part of the note, a key or a plain word
   alike, where the sentence speaks of another surface („app store badge on the homepage is
   blurry").
@@ -110,7 +112,11 @@ From the project root:
    „A part of a creation").
 
    **Then whether it is a sync**, by „A sync, or a design run" (below): a sync goes on in
-   `docs/engine/sync.md` and takes neither item 3 nor item 4.
+   `docs/engine/sync.md` and takes neither item 3 nor item 4. After „Something else" to a
+   command typed with no argument (`docs/engine/saved-run.md` → „An unfinished run") it is not
+   asked: the run goes to item 3's surface question. A surface the owner names there under
+   „Other", and nothing more, is item 3's: a run on the whole of it. Any other words they type
+   there are read as the arguments, this decision taken on them.
 3. **The surface.** Under `--verify`, the spec's head names it (below); otherwise the
    one the first word names (a plain word that stands for several: among those alone, by the
    rest of this item); else the settings' only surface;
@@ -133,7 +139,7 @@ From the project root:
    design run wrote, and a scope the arguments give that differs from the spec's is not
    its scope — either ends the run with one line naming what the head lacks or how the
    scopes differ. Where none of these picks the surface — a project of several surfaces, and
-   a note that fits several or none, or no note where there is nothing to sync — the run asks the owner which surface (below, „The surface question").
+   a note that fits several or none, or no note — the run asks the owner which surface (below, „The surface question").
    Under `auto` nobody can answer: the run names the surfaces in one line, each with
    the command that runs the note on it (`/design-harness:improve <s> <the note>`), and ends.
 
@@ -146,7 +152,8 @@ From the project root:
    (`readme`) — and its description says what a run on it does and the folder it works
    in (`surfaces.<s>.root`). No option is marked „(Recommended)": which surface is
    meant is the owner's to say. The surface picked, or one the owner names under
-   „Other", is the run's surface: with no note, as if the first word had named it; with
+   „Other", is the run's surface: with no note, a run on the whole of it, as if the words „review the
+   whole design" followed its name, never a sync; with
    a note, as if the note had picked it, the procedure's „The scope" reading the note as
    it reads one where no surface is named; an „Other" answer that names no surface is read as the note, in place of any the
    arguments gave, and this item
@@ -197,8 +204,9 @@ Decided at step 0, once item 2 has the surfaces and no unfinished run goes on:
   - **a surface still to be made alone** — a site that is still its starter page, a README
     that does not exist (`docs/engine/create.md` → „What a creation makes") —: the run that
     makes it, since it holds nothing to bring up to date;
-  - **no argument, in a project with no site and no README that is made**: item 3 picks the
-    surface.
+  - **no argument, in a project with no site that is made and no `readme` surface whose README
+    exists** (a README that is not set up is no surface, and a sync does not cover it): item 3
+    picks the surface.
 
 **The whole surface, asked for in words.** A note that asks for a review or an improvement
 of the whole surface and says nothing else („review the whole design", „the whole site",
@@ -208,7 +216,9 @@ beyond that is the note. These are the words the procedure's own commands use:
 
 **A note that holds both**, news and a design request, is a design run for the request; its
 report names the news in one line, with `/design-harness:improve` and those words, the
-command that brings it into the site and the README. **The words of a site's record task** („refresh the
+command that brings it into the site and the README. A run a sync starts (`docs/site/sync.md`
+→ „Step 8 — Record, report, and what comes next"), and one whose note is a command a sync's
+report gave, names none: that sync has dealt with the news. **The words of a site's record task** („refresh the
 facts", „settle", an export: item 4) are that task's, whatever else they say of the product.
 
 ## Where a run stops, and how it ends
@@ -216,7 +226,8 @@ facts", „settle", an export: item 4) are that task's, whatever else they say o
 At the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An
 unfinished run"), where there is one the command is about, at the surface question of step 0, item 3, where the project has several surfaces and no word picks one, and after it
 only at the stops its procedure lists: `docs/site/sync.md` → „Step 4 — What each change
-does to the site" for a sync, `docs/site/core.md` → „Where a site run stops"
+does to the site", and with no `ui` surface the question of its „Step 1 — What changed in the
+app", for a sync, `docs/site/core.md` → „Where a site run stops"
 for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a product-UI run,
 `docs/readme/core.md` → „Where a README run stops" for a README run, and the questions
 each record task's doc asks. Every design run that built ends with its

@@ -1338,7 +1338,7 @@ Once that question is answered, or right before the report under `auto`, the sav
 
 **Next:** `/design-harness:improve` — for a new or unsettled site,
 `/design-harness:improve <s>/index` explores the site's design language on the homepage
-(`/design-harness:improve` alone, where the site is the project's only surface; answer
+(`/design-harness:improve` alone, where the site is the project's only surface and still its starter page; answer
 the open lines first where they are the visitor, the offer or the benefits: the
 arguments are written from them), while `/design-harness:improve <s> review the
 whole design` is a whole-site run, which first weighs the site's structure; for a site with a look, `/design-harness:improve <s>/<page>`; for a product UI,

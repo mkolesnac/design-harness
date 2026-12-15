@@ -40,8 +40,10 @@ surface's root, `surfaces.<s>.root`, as GitHub shows it on the repository's page
 
 **`--spec` and `--verify` are a site's and a product UI's**: a README is built by the run
 itself, with nothing for a project's own planning to build. A README run given either
-ends at step 0 with one line saying so and naming `/design-harness:improve <s>` without
-the flag.
+ends at step 0 with one line saying so and naming the command without the flag and its file:
+`/design-harness:improve <s> <the note>`, or, with no note, `/design-harness:improve <s>
+review the whole design` (`<s>` alone is a sync: `skills/improve/SKILL.md` → „A sync, or a
+design run").
 
 ## Step 0 — the surface's records
 

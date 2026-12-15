@@ -293,9 +293,9 @@ describe("a README's status", () => {
   test('merged with nothing since is in step; a branch that is gone leaves nothing to go by', () => {
     const repo = synced();
     git(['merge', '-q', '--ff-only', 'worktree-sync-readme'], repo);
-    expect(readme(repo).status).toBe('in-step');
+    expect(readme(repo)).toMatchObject({ status: 'in-step', lost: false });
     git(['branch', '-q', '-D', 'worktree-sync-readme'], repo);
-    expect(readme(repo).status).toBe('changed');
+    expect(readme(repo)).toMatchObject({ status: 'changed', lost: true });
   });
 
   test('its own spelling, a README in a folder, and none', () => {

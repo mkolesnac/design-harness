@@ -49,7 +49,9 @@ What follows the surface's name in the arguments (`skills/improve/SKILL.md` →
   (`docs/ui/second-area.md`) — the run covers one area, the main one or a second, as
   step 0 settles (below, item 4); on a second area it reads `docs/ui/second-area.md`
   too.
-- **No surface named** — the note: a note that names a second area („the team view")
+- **No surface named** — the note: a note that asks for the whole app („review the whole
+  design") is `<surface>` alone, above, what it says beyond that being the run's note
+  (`skills/improve/SKILL.md` → „A sync, or a design run"); a note that names a second area („the team view")
   runs on that area, as a whole-surface run on its surface, the words that name it
   being the scope's (below, item 4); a note that names a screen
   („the invoice list") runs
@@ -59,8 +61,8 @@ What follows the surface's name in the arguments (`skills/improve/SKILL.md` →
   the surface does not have („a screen where a translator sees what each agency owes")
   is a new screen, the note its brief and its route the run's proposal
   (`docs/ui/new-screen.md` → 0); a note that names no screen,
-  only a problem, has the run find the screen (`docs/ui/core.md` → 0). With no note
-  either (the project's only surface), the scope is the surface's home route, `/`, the
+  only a problem, has the run find the screen (`docs/ui/core.md` → 0). With nothing
+  typed, or only a flag with its file or `auto` (the project's only surface), the scope is the surface's home route, `/`, the
   run saying so in one line.
 
 A note that names an overlay after `<surface>/<route>` makes the overlay the screen of

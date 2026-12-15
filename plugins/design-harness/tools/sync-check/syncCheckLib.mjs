@@ -167,6 +167,9 @@ function readmePathOn(git, branch, root) {
  *              included, or the branch or the commit of that check is gone
  *   in-step    nothing changed since the last check
  *
+ * `lost` is true where the last check's branch is gone, merged or thrown away: git cannot
+ * say which.
+ *
  * A README states commands, files and features from anywhere in the repository, so every
  * commit counts, but those of the sync's own branch. An update is merged once the default
  * branch holds the branch's README, now or at a commit since the check (a squash merge
@@ -180,9 +183,9 @@ export function checkReadmes({ surfaces, state, git }) {
     .map(([readme, s]) => {
       const path = readmePathOn(git, branch, s.root);
       const base = { readme, branch, commit, path };
-      if (!path) return { ...base, status: 'no-readme', last: null, commits: null, waiting: null };
+      if (!path) return { ...base, status: 'no-readme', last: null, commits: null, waiting: null, lost: false };
       const record = recordOf(state, readme);
-      if (!record?.sha) return { ...base, status: 'never', last: null, commits: null, waiting: null };
+      if (!record?.sha) return { ...base, status: 'never', last: null, commits: null, waiting: null, lost: false };
 
       const ref = record.branch ? `refs/heads/${record.branch}` : null;
       const standing = ref !== null && git(['rev-parse', '--verify', '--quiet', ref]) !== null;
@@ -195,7 +198,7 @@ export function checkReadmes({ surfaces, state, git }) {
       const commits = n === null ? null : Number(n.trim());
       const lost = ref !== null && !standing;
       const status = waiting ? 'waiting' : commits === 0 && !lost ? 'in-step' : 'changed';
-      return { ...base, status, last: { date: record.date, sha: record.sha }, commits, waiting };
+      return { ...base, status, last: { date: record.date, sha: record.sha }, commits, waiting, lost };
     });
 }
 

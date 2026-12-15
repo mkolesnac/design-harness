@@ -29,10 +29,12 @@ part of a creation.
   reads `look: exploring`, its „Built so far" names nothing built in a look, and its page
   folder (`surfaces.<s>.pagesDir`) holds that one page alone. A site with any other page, or with a look built,
   is not created again: the creation says so in one line and names
-  `/design-harness:improve <s>`.
+  `/design-harness:improve <s> review the whole design`, which improves it, and
+  `/design-harness:improve <s>`, which brings it up to date.
 - **A README**, where the project root holds no README file (`defaults.readme.file`, its
   case ignored). A README that exists is not created again: the creation says so in one
-  line and names `/design-harness:improve <readme surface>` (or `/design-harness:init`
+  line and names `/design-harness:improve <readme surface> review the whole design` and
+  `/design-harness:improve <readme surface>`, as for a site (or `/design-harness:init`
   where no `readme` surface is set up).
 
 The owner's words after the command narrow it: `site` or `readme` as the first word, or words
@@ -145,7 +147,7 @@ and build the other pages in it?", the pages named after it in plain words. Its 
 - **„Show me three other looks"** — „New designs for the homepage, beside the one built
   now, which stays one to compare."
 - **„Stop here"** — „The homepage stays on its branch, the look not settled; nothing more
-  is built. `/design-harness:improve` goes on from it later."
+  is built. `/design-harness:improve <s>`, followed by what you want, goes on from it later."
 
 What each does:
 

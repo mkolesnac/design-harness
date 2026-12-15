@@ -627,7 +627,8 @@ The pink, rounded boxes are where you answer questions.
   page from now on. "Show me three other looks" draws three new designs for the homepage
   beside the built one. You pick one, it rebuilds the homepage in it, and then it asks
   again. "Stop here" keeps the homepage on its branch and builds nothing more. To go on
-  from there later, merge the branch and use `/design-harness:improve`.
+  from there later, merge the branch and type `/design-harness:improve` followed by what
+  you want next.
 - **The other pages** are each built in the settled look without a question. Claude
   picks each page's text and layout itself, following the message and the look you chose.
   After each page it tells you which is next. You can stop at any point and merge what is

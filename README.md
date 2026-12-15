@@ -9,7 +9,7 @@ skills that run it. A project provides only its design records; the plugin write
 one small settings file, `design-harness.json`, itself. Nothing in a project's
 configuration names a command, a hook or a module of the project's own.
 
-**How it works**, in plain terms and diagrams — the five commands, setup, what a
+**How it works**, in plain terms and diagrams — the four commands, setup, what a
 project keeps, which run a request gets, each step of a run, what it reads and writes,
 when the owner is asked: [`plugins/design-harness/docs/how-it-works.md`](plugins/design-harness/docs/how-it-works.md).
 

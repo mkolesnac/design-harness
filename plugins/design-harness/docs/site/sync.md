@@ -65,8 +65,9 @@ can start using the product, `/design-harness:improve <s> refresh the facts` bri
 line up to date.
 
 **Start saving** as `docs/engine/saved-run.md` → „Saving as the run goes" says, before the
-worktree (`--command sync`, the scope the sites), and save after every step from here on, each named
-with its site where there are several („3 — web: …").
+worktree (`--command sync`, the scope every site and README the sync covers, by name), and save after
+every step from here on, each named with its site or README where the sync covers more than
+one („3 — web: …", „3 — readme: …").
 
 **Enter a worktree** as `docs/engine/steps.md` → 1 → „Isolation" says, named
 `sync-<s>` (`sync-<s>-2`, and so on, where a worktree or a branch of an earlier sync has the
@@ -74,7 +75,9 @@ name), with `commit` in place of the commit the session sits on. A session that 
 worktree before the sync began works there as it is, unless that is the earlier sync's, and
 its `git rev-parse --short HEAD` then stands for `commit`: the report says so. Where that
 tree lacks a commit of `branch` to the facts (`git log --oneline HEAD..<branch> --
-<the facts' path>` lists one), the sync ends here in one line instead: `branch` has to be
+<the facts' path>` lists one), this site's part ends here in one line instead, as a part that ends at its
+Step 0 does (`docs/engine/sync.md` → „The order"; where every part ended so, its „The end"
+closes the record): `branch` has to be
 brought into this worktree first, since `from` is what newer pages than its own were
 checked against, and the changes would read backwards. The site's
 „Design-run instructions" and every other record are read in the worktree, once it is
@@ -263,7 +266,8 @@ benefit and its place; without it, no benefit is added and no ranking changes.
 item with the recommendation, and everything else is built.
 
 **Nothing to change** — no row reaches the facts or a page, and no question was answered
-with work: go to Step 8, „Nothing to change".
+with work: Steps 5 to 7 are passed over and this site's part is done. The sync goes on with
+its next part (`docs/engine/sync.md` → „The order"); Step 8 comes once, after the last.
 
 ## Step 5 — The words
 
@@ -359,9 +363,10 @@ reported open.
 
 ## Step 8 — Record, report, and what comes next
 
-**Record the end of the sync**, whatever it found:
-`design-harness sync-check --record --surface <s> --sha <the commit checked> --branch <the
-worktree's branch>`, without `--branch` where nothing changed.
+**Record the end of the sync** for each site whose part went past Step 0, whatever it found:
+`design-harness sync-check --record --surface <s> --sha <the commit checked>`, with `--branch
+<the worktree's branch>` only where this site's facts or pages changed (a README's part
+records itself, `docs/readme/sync.md` → „Step 5 — Record and report").
 
 **Nothing to change.** Where the sync entered the worktree itself and committed nothing
 for any site or README (`docs/engine/sync.md` → „The order"), it stops its server and removes the worktree (`ExitWorktree`; where the tool refuses

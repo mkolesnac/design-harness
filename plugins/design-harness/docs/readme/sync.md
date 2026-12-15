@@ -36,7 +36,7 @@ project's default branch and `commit` that branch's commit, as `docs/site/sync.m
 Where the owner typed news of the product, `in-step` and `waiting` go on too.
 
 **The worktree** is the one a site's part of this sync entered. Where none did, it is
-entered now, saving begun before it, as that Step 0 says, named `sync-<r>`, at the row's
+entered now, saving begun before it where no part has begun it, as that Step 0 says, named `sync-<r>`, at the row's
 `commit`. „The commit checked" is the one the sync's worktree started at.
 
 ## Step 1 — What is no longer true
@@ -44,8 +44,9 @@ entered now, saving begun before it, as that Step 0 says, named `sync-<r>`, at t
 One background agent reads the README whole, the files it links to, and the code, and
 captures nothing. It runs no command the README prints. It is given the commit checked,
 `last.sha` where there is one, the README's `PRODUCT.md`, the owner's news, and, where this
-sync read a site's app (`docs/site/sync.md` → Steps 1 to 5), that site's new facts
-(`facts-<s>.md`), which say what the product does; otherwise the code does, with the
+sync read a site's app, that site's facts as they will stand (`facts-<s>.md` where
+`docs/site/sync.md` → „Step 5 — The words" wrote it, else the product facts as they are),
+which say what the product does; otherwise the code does, with the
 project's product facts beside it where it has them. It returns one row for each statement
 that does not hold:
 
@@ -61,15 +62,23 @@ that does not hold:
 - **what a list of features, commands or options lacks**, only where the README keeps such a
   list, and only what came since `last.sha` and a user of the project can reach. With no
   `last`, what the list lacks is named in the report and not added: whether it was left out
-  on purpose cannot be told.
+  on purpose cannot be told. Where the row is `waiting`, `last.sha` is what the unmerged update
+  checked, so the agent also gets that update's own change of the README (`git diff <last.sha>
+  <waiting> -- <the README>`): each item it added to a list is a row again, judged by the code
+  at the commit checked. Where the row's `lost` is true (the last update's branch is gone,
+  merged or thrown away: git cannot say which), what came since `last.sha` is added as ever,
+  and what the list lacks from before it is named in the report and not added.
 
 Each row: the statement verbatim with its line; what is true now, with the file and line it
 rests on; and **untrue**, **missing** or **unchecked** (what it would take to know). A
-statement the owner's news makes untrue rests on their word.
+statement the owner's news makes untrue rests on their word as `docs/site/sync.md` → „Step 1 —
+What changed in the app" → „What the owner typed" says, and the second reader (below) is not
+asked about a row that does.
 
 **Before a feature is called gone or new**, a second reader answers as `docs/site/sync.md` →
 „Step 3 — A second reader, before anything is called gone" has it, the README left out of
-what it searches as the site is; a row that reader has settled for the site in this sync is
+what it searches as the site is; in a project with no `ui` surface it is asked all the same,
+starting from the project root; a row that reader has settled for the site in this sync is
 not asked again. Unclear, or an answer that differs from the row, changes nothing and goes
 to the report.
 
@@ -102,8 +111,9 @@ on the branch.
 
 ## Step 4 — Check
 
-- **One fresh agent**, given the README as it now is, the lines that changed and the
-  repository, names every changed line the code contradicts, every command or path in one
+- **One fresh agent**, given the README as it now is, the lines that changed, each that rests
+  on the owner's word marked so, and the repository, names every changed line the code
+  contradicts (a marked line is not held to the code: the owner's word is what is true), every command or path in one
   that is not there, and every line left standing that a cut made wrong („both packages",
   „the third step", „as above").
 - **`design-harness doc-rules <the README>`** reports nothing it did not report before.
@@ -120,4 +130,7 @@ reported open.
 was corrected, each with the old words, the new ones and what changed in the code; what was
 taken out or added; then what needs the owner: each picture and each larger change left,
 with its command, what a list lacks and was not added, and each statement left unchecked,
-with why. Where nothing changed, one line says that the README holds.
+with why. Where nothing changed, one line says that the README holds, or, where a
+picture or a larger change is left, that nothing was corrected; what needs the owner follows
+all the same, also where the sync ends by „Nothing to change" (`docs/site/sync.md` → „Step 8 —
+Record, report, and what comes next").

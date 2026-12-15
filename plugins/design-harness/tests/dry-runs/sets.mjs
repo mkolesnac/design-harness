@@ -93,6 +93,11 @@ export const SETS = {
       'docs/site/voice.md',
       'docs/settings.md',
       'skills/init/',
+      // N1 and N6 set up a site that „What a creation makes" says is still to be made.
+      'docs/engine/create.md',
+      // N9's C compares every surface's everyday section with today's templates.
+      'tests/fixtures/profile/app/CLAUDE.md',
+      'tests/fixtures/profile/CLAUDE.md',
       // N1's owner names the fixture project's folder as the brief: its README and docs/.
       'tests/fixtures/profile/README.md',
     ],
@@ -171,6 +176,8 @@ export const SETS = {
       ...SITE,
       ...README,
       'docs/engine/sync.md',
+      // „What a creation makes": whether a site or a README is still to be made.
+      'docs/engine/create.md',
       'docs/site/sync.md',
       'docs/site/facts.md',
       'docs/settings.md',

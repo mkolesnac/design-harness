@@ -35,7 +35,7 @@ screens, naming `/design-harness:improve <u>`, the run that judges the whole app
 
 The settings are checked, the surfaces known and an unfinished sync asked about before this
 doc is read (`skills/improve/SKILL.md` → „Step 0", items 1 and 2). A project with no
-site and no README that is made has nothing to sync: where news of the product
+site that is made and no `readme` surface whose README exists has nothing to sync: where news of the product
 brought the run here, it says so in one line and ends.
 
 ## The order
@@ -44,24 +44,34 @@ The sites first, each through `docs/site/sync.md` from its Step 0 to its Step 7;
 README, through `docs/readme/sync.md`; then the end, once. All of it works in one worktree,
 which the first part that has something to do enters, and on one branch. A part that ends at
 its Step 0 with one line (nothing changed, no product facts, an update that waits) ends that
-part alone: the next goes on. The sites come first because their product facts are what the
+part alone: the next goes on. **One waiting branch can hold several parts.** Every part's
+`sync-check` row is read before the first begins: where one part goes on from `waiting`, every
+other part this sync covers whose row names the same branch goes on too, whatever its
+`commits`, since this sync's branch replaces the whole of that one. Where that branch also
+holds the update of a part this sync does not cover, the report says so. The sites come first because their product facts are what the
 README's features are checked against.
 
 **The end** is `docs/site/sync.md` → „Step 8 — Record, report, and what comes next", for the
 whole sync: one report, the sites' parts before the README's; one branch; „nothing to
 change" only where no part committed anything; and the design runs the owner asked for, after
-the report. **Where no site's part reached it**, the README's part takes that step's place
-for the branch, the saving and the worktree, and the report's link is the README as GitHub
-shows it, `design-harness md-preview --serve` started as `docs/readme/core.md` → 1 says;
-where it cannot be shown (exit 3: the GitHub CLI signed out), the sync does not stop, and
-the report says so in place of the link.
+the report. **Where no site's part changed anything** (each ended at its Step 0, or had nothing to
+change), a server a site's part started is stopped, and that step is taken for the README as it
+is for a site: the branch is the one its change is on, the worktree goes where it changed
+nothing either, the sync is saved as „8 — Report" and its record closed as that step says;
+and the report's link is the README as GitHub shows it, `design-harness md-preview --serve` started as `docs/readme/core.md` → 1 says;
+where it cannot be shown (exit 3, the GitHub CLI signed out, or any other failure of it or of
+the wait), the sync does not stop and offers no removal of the worktree, and the report says
+why in place of the link. Under `auto`, and where the README did not change either, no preview
+is started and the report carries no link. **Where every part ended at its Step 0**, their
+lines are all the sync says: no preview, no report, no worktree, nothing recorded; a saved run
+it had begun is closed (`design-harness run finish`).
 
 ## The files a sync reads
 
 1. **`skills/improve/SKILL.md`**, **this doc** and **`docs/engine/saved-run.md`**, at the
    start.
-2. **`docs/site/sync.md`** — the procedure, followed from its Step 0 to its end for each
-   site.
+2. **`docs/site/sync.md`** — the procedure, followed from its Step 0 to its Step 7 for each
+   site, its Step 8 once, at the end.
 3. **`docs/engine/steps.md`** → „Who does what", 0, 1, 5 and 7, and **`docs/site/facts.md`**,
    before its Step 1.
 4. **`docs/site/core.md`** → 1 → „The dev server", before its Step 2; **`docs/site/run.md`** →

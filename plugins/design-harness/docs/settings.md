@@ -92,9 +92,10 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
   the current file gives the same folder; else the folder's name; else, for the project
   root, `web` for a site and `app` for anything else. A README's surface is named by its
   records folder instead: the name the current file gives it, else `readme`.
-- **Read by:** every command that takes `--surface <s>`; `/design-harness:improve` takes
-  the only surface where none is named, else the one the note names or is about
-  (`skills/improve/SKILL.md` → „Step 0", item 3). Below, `<s>` is a surface's name.
+- **Read by:** every command that takes `--surface <s>`; a design run of
+  `/design-harness:improve` takes the only surface where none is named, else the one the note
+  names or is about (`skills/improve/SKILL.md` → „Step 0", item 3), and a sync every site and
+  README (→ „A sync, or a design run"). Below, `<s>` is a surface's name.
 
 ### `surfaces.<s>.kind`
 
