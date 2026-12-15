@@ -697,7 +697,7 @@ itself, without asking you, is marked as its guess (see "Claude drafts what sell
 flowchart LR
   m["Check your computer<br>installs what it can"] --> k(["Image keys<br>optional"])
   k --> s["Look at the project<br>find how your site or app is started"]
-  s --> r(["Write your product's notes<br>site: a short interview<br>app and README:<br>drafted from the code"])
+  s --> r(["Write your product's notes<br>site: read first,<br>or a short interview<br>app and README:<br>drafted from the code"])
   r --> c["Check and commit,<br>then go on with your request"]
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class k,r you
@@ -718,7 +718,12 @@ flowchart LR
   Claude finds a site or an app by its code, and asks only what the code can't say, such as
   which folder holds the site. With `auto`, which means nobody is there to answer, a run on
   something that isn't set up ends with one line that says so.
-- **For a site**, setup interviews you on seven topics. It starts with what a convinced
+- **For a site that exists**, setup reads its pages before it asks you anything. It takes the
+  language, the product's name, price and description, and any contact details from there, and
+  shows you what it found in one numbered list to confirm. It asks only what your pages can't
+  say: who your visitors are, which customers' quotes or guarantees are real, and which sites
+  you'd like yours to match. So a small request isn't held up by a long interview.
+- **For a new site**, setup interviews you on seven topics. It starts with what a convinced
   visitor can do today (start using the product, ask for early access, join a waitlist or
   book a demo) and a short description of the product: what
   it is, what it does and who it is for. This is the only time it asks what the product
@@ -728,14 +733,13 @@ flowchart LR
   worldwide; who visits; the offer and its price; sites as well made as you want yours
   to be; who runs the site, if it names anyone; and which proof a visitor can check is real
   today, such as customers' quotes, a dated track record, a guarantee in writing or a
-  way to reach a person. If your site already exists, setup first reads its pages and offers what it
-  finds, such as quotes or a contact address, for you to confirm. Proof you don't have
+  way to reach a person. Proof you don't have
   yet is never invented or given an empty place on the page: a design run lists it in
   its report as something to collect. The questions use plain words, with no design or marketing
   terms.
 - **Setup can read about your product elsewhere.** A site often lives in its own
   repository, apart from the product it sells. When setup finds no description of the
-  product, its first question asks where it can read about the product. You paste a
+  product, on a site's pages or in the project's files, its first question asks where it can read about the product. You paste a
   folder on your computer, a file, or a link to the product's repository, or answer
   "Nowhere yet". Setup reads the
   README and docs it finds there, never the code. A private repository on GitHub can be

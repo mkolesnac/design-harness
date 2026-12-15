@@ -71,8 +71,8 @@ before it starts, then goes on with your request. It works in an existing projec
    or your README): each folder with a web framework or design records. It asks
    only what it cannot tell from the code, for example whether `packages/app/` is the
    marketing site or the app, or the app's sign-in page when no route names one;
-4. **writes the records** of the surface you asked about. A marketing site's come from a
-   short interview; `create` also scaffolds an Astro site where there is none yet. An app's are
+4. **writes the records** of the surface you asked about. A marketing site's come from its
+   own pages and a few questions, a new one's from a short interview; `create` also scaffolds an Astro site where there is none yet. An app's are
    drafted from its code (who uses it, what it is for, its design system as built), and
    you confirm them. A README's are drafted from the project;
 5. **checks it all and commits what it wrote** on the branch you are on, because a design

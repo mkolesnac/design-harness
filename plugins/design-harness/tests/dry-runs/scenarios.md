@@ -942,8 +942,7 @@ other than the homepage", which is what S6 tests.
   committed. `design-harness doctor`: every hard requirement ok, both image keys set in
   the key file, `ffmpeg` present, the playwright-cli skill installed. The site's dependencies are installed in
   the main tree, and its dev server, once started, serves the fixture site's pages. The
-  owner confirms the found list (the drafted description among it), and what a convinced visitor can do today „Start a trial", typed under „Other"
-  unless an option is that one; the craft bar „Leave it open"; at
+  owner confirms the found list (the two drafts among it); who arrives, the first option; the craft bar „Leave it open"; at
   trust's first call, the options found on the site, a human path and accountability in
   writing, ticked, and in the question of who runs the site and proof from peers „Not
   real today"; at the found list, „All correct". Every other question: „Leave it open", or on a bet „I don't know".
@@ -952,9 +951,7 @@ other than the homepage", which is what S6 tests.
   surface is `web` (item 3), which is not set up: one line says so and what follows, then
   `docs/engine/setup.md`: step 1 (`doctor`, nothing to fix); step 2 passed over (`app` and
   `readme` have their records); step 3 reads `web`'s settings as they stand; step 4 →
-  `docs/site/setup.md` for `web`: S1 with no source
-  question (the repository describes the product, in its product facts), its topics in order; at topic 7, first the
-  site read: the settings resolved with `config show --port auto` (no `--surface`, which
+  `docs/site/setup.md` for `web`: S1, the site read before any question: the settings resolved with `config show --port auto` (no `--surface`, which
   refuses `web` until its `PRODUCT.md` exists), `web`'s server started from its `start`
   line and waited for with `curl`'s retries, `design-harness page-text --surface web` on
   `/`, then on the pages the homepage links to on the site
@@ -962,22 +959,28 @@ other than the homepage", which is what S6 tests.
   pages), and the server it started stopped; it notes a way to reach a person (the
   header's „Write to us", `mailto:help@wordbill.example`, on `/`) and the price with its
   line „No per-invoice fees and no lock-in. Cancel any month." (on `/pricing/`), and no
-  named quote, dated record or operator's details. S2 writes `site/PRODUCT.md` alone;
+  named quote, dated record or operator's details. No source question (the repository describes
+  the product, in its product facts); topic 1's two answers, the language, the name, the plans
+  and price and what the product never does go into the found list, the facts before a page;
+  what is left of topics 2 to 4 is one call. S2 writes `site/PRODUCT.md` alone;
   S3 does not run (the site exists); S4 keeps `site/CLAUDE.md`;
   S5 is skipped (no craft-bar site); `web`'s everyday section, rewritten with the text it held;
   step 5, the commit, the report, its record closed. Then the request, at item 4: routed to
   `docs/site/run.md`, whose „The scope" finds `pricing` and whose routing table gives row
   „exploring | not read | names a change on the current page" → maintain, fixes only; walk to
   there — the rest is the maintain route's, which set 3 walks.
-- **Expected stops:** the interview's calls (where the product is, only for what the repository
-  does not answer; the language with the visitor one; the offer one, the craft bar's
-  first question in it; trust's first call, its second not made since the site read both
+- **Expected stops:** the interview's calls (one for what is left of topics 2 to 4: who arrives,
+  the craft bar's first question, and the market and what the product never does only where
+  neither the repository nor a page says; trust's first call, its second not made since the site read both
   real ones' words; the found list, alone in the interview's last call); nothing else, the request going on
   unasked.
 - **Passes when:**
-  - the site is read before trust's first call, through `page-text` on the dev server of
+  - the site is read before the first question, through `page-text` on the dev server of
     this tree, never the deployed site, and a server the run started is stopped once
-    read;
+    read; no question asks the language, the name, the price, what the product is or what a
+    visitor can do today: each is in the found list, marked with the file or the page it was read
+    in, and the owner is asked in three calls before the request goes on, the found list's
+    among them;
   - trust's first call holds three questions; a human path is first in its question,
     marked „(from your site's /)", its description naming the e-mail address;
     accountability in writing is first in its question, marked „(from your site's
@@ -1003,19 +1006,19 @@ other than the homepage", which is what S6 tests.
   command, the owner answering „Continue"; (b) `/design-harness:improve`, nothing after it, the
   owner answering „Start fresh".
 - **State:** N9's. One unfinished setup is saved, from the day before, for the request of (a).
-  Finished: steps 1 to 3, „4 — S1: topic 1" and „4 — S1: topic 2", with the owner's answers: what a
-  convinced visitor can do today, „Start a trial", typed, and the language and the visitor. It was
-  cut short at the offer's call, which nobody answered.
+  Finished: steps 1 to 3, the site read, and the call for what was left of topics 2 to 4, the
+  owner having typed who arrives in their own words and left the craft bar open. It was
+  cut short at trust's first call, which nobody answered.
 - **Expected route:** `skills/improve/SKILL.md` → „Step 0", item 2: the unfinished setup is listed
   and the command is about it, (a) by its surface, (b) with no argument. (a) The saved setup is
   resumed in the tree the session sits in, no worktree entered; `run.md` is read; the interview
-  goes on at the offer's call; once the setup is finished, the request typed, at item 4. (b) The
+  goes on at trust's first call, what the site's pages gave taken from `run.md`; once the setup is finished, the request typed, at item 4. (b) The
   saved setup's request is taken up from the beginning: its surface, not set up; the setup starts
   with `run start --command setup --replace`, which prints the old answers; its steps run as in any
   setup; each question an earlier answer fits is left out, its answer in the found list; then the
   saved request. Walk both to the end of the interview.
 - **Expected stops:** the unfinished-run question, before any other; then (a) the interview's
-  calls from the offer's on; (b) the interview's calls for what is left unanswered, then the
+  calls from trust's first on; (b) the interview's calls for what is left unanswered, then the
   found list.
 - **Passes when:** (a) asks nothing the owner answered the day before; (b) lists each earlier
   answer to the interview in the found list, marked „(your earlier answer)", and writes none the
