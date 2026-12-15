@@ -260,6 +260,10 @@ from the same run started by the owner only here:
   place, so step 1 finds the server answering (`docs/engine/steps.md` → 1 → „The surface's
   dev server"); where it no longer answers, the part starts it on that port. A server a
   part found running is not its own to stop, under `auto` neither.
+- **Its links.** A design run on the site follows the site's links as every site run does,
+  save that a link to a page of the queue not built yet stands as it is, listed in its
+  report as waiting for its page (`docs/site/core.md` → 6 → „The site's every link is
+  followed").
 - **Its end.** A design run that is a part reports as its procedure says, but for the
   lessons line and any question the procedure asks at a run's end (the site's settle
   question): the creation asks those once, for the whole. A part not under `auto` leaves

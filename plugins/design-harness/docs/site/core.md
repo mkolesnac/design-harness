@@ -2097,9 +2097,12 @@ from the layout component the page imports). A whole-site run's inventory:
   tool names as the main content, what it names as moved, or one of the heaviest files.
   The fix changes how a thing is delivered, never what the owner picked — no picture,
   typeface or section goes or is swapped for it: a picture prepared at twice the widest
-  width it is shown at and no wider (`docs/site/pictures.md`; one prepared larger for
-  its lettering, above, keeps that width), its size written in the markup, one below the first screen loaded late and the
-  first screen's own loaded first, a typeface cut to the glyphs the page's language needs
+  width it is drawn at, whatever a CSS crop hides counted in, and no wider
+  (`docs/site/pictures.md`) — but a picture with lettering stays as its check (above) left
+  it, and a composed capture keeps its width, from which its scale is read
+  (`docs/site/app-pictures.md` → „The scale, measured"), and only its quality is lowered —,
+  its size written in the markup, one below the first screen loaded late and the first
+  screen's own loaded first, a typeface cut to the glyphs the page's language needs
   (`docs/site/records.md` → „The glyph subset gates a new typeface"), a script deferred.
   The round ends with the surface's checks run again, so the new build is what is measured
   again. Any other ✗, and any file the tool names as not found that the build's diff did
@@ -2143,11 +2146,15 @@ from the layout component the page imports). A whole-site run's inventory:
   the site is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4) where the run
   broke it: the build's diff adds or changes the link, or takes away or renames the page,
   the file or the place it leads to. The fix leads it to where the thing now is, or takes
-  the link out where the thing went; an id a script adds is opened in the browser before it
-  is called broken. In a part of a creation, a link to a page not built yet (one
+  the link out where the thing went — an item of the navigation too, which is then a mended
+  link and no structural proposal (3 → Assessment A, „A structural proposal"), and is named
+  in the report; an id a script adds is opened in the browser before it
+  is called broken. After a fix round that changed the site's markup, or a file or an
+  address a link leads to, the same command is run once more, within the two rounds. In a part of a creation, a link to a page not built yet (one
   this run's page queue names, or one of the queue the creation's `run.md` holds that has no
-  „6 — Page" section there) stands as it is and is listed in the report as waiting for its
-  page. A link that was broken before the run, and every address on another
+  „6 — Page" section there, the page this run builds aside) stands as it is and is listed in
+  the report as waiting for its page. A link to the page this run builds waits no longer:
+  one still broken is a miss of this run, whichever part wrote it. Any other link that was broken before the run, and every address on another
   site, broken or unclear, is reported with the pages that hold it, and nothing is changed
   for it.
 - **The built page is checked as a whole page and placed against the gallery** — 3 →

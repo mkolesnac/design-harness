@@ -242,7 +242,13 @@ line the run asked for still is —, and the report says so in one line.
   - a page it adds, or another is merged into (the homepage aside, reworked in this
     run), is built in the frame of the nearest page kind, carrying the content of the
     pages it replaces — its new head, lead and navigation label through the copy path
-    (`docs/site/core.md` → 3 → „The copy path") — and joins the queue as a page rework;
+    (`docs/site/core.md` → 3 → „The copy path") — and joins the queue as a page rework. At step 6 the orchestrator's
+    state list adds it where step 2's does not hold it, whole at the judging and the phone
+    viewport, with no before state, so the checks of every built page (`docs/site/core.md` →
+    6) read it too. Of what they find on it, this run mends a certain slip, a link it broke
+    and a loading target it missed; everything else, the body still to build included, is no
+    miss and goes into its queue entry, save in a fix or a picture this run built on the
+    page itself (4 → „The page queue"), which is judged as on any page;
   - its new lines — each navigation label it adds or rewords, and the head, lead and
     label of a page it adds or merges into another — go through the copy path once,
     together, when the argument agent is resumed with the hooks and the pick
@@ -344,7 +350,8 @@ structural tiers are built at step 5.
   above), a page sent to this queue builds nothing in this run but the frame
   (`docs/site/page.md` → „Two modes") and the certain slips the proofreader finds on it at
   step 6 (`docs/site/core.md` → 6 → „Every built page is proofread"), and the links the run
-  broke on it (there, „The site's every link is followed"): its changed lines and fixes go into its queue
+  broke on it (there, „The site's every link is followed") — and, on a page the structure
+  pick adds or merges another into, what „Everything else the pick does" (above) says —: its changed lines and fixes go into its queue
   entry, with no copy-fit pass (`docs/site/core.md` → 3 → „The copy-fit pass"). On any
   other whole-site run — its note asking for fixes or naming a part of the site, or its
   homepage settled with no pick that changes it — what the run does is built in this

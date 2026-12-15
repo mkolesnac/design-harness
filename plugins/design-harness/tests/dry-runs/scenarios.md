@@ -1321,7 +1321,8 @@ candidates and their stops.
   fails or the craft-bar readings place below the median, and names the others with
   their places in the report; the pictures of one section are drawn by one picture
   agent; today's argument and composition stay; no heading or lead changes (a
-  pictures-only run), its copy findings going to the report as a copy run.
+  pictures-only run) but for a certain slip the proofreader finds (`docs/site/core.md` →
+  6), its copy findings going to the report as a copy run.
 
 ### S20 — „the price card's text is too small", look exploring
 
@@ -1333,8 +1334,8 @@ candidates and their stops.
 - **Expected stops:** none before the build (a fixes run draws no first screen); after the
   build only on a correction judging the look.
 - **Passes when:** no direction is rendered and no argument asked; the lines that change
-  are those the note names plus those a FAIL or a reader flag marks, the report listing
-  the ones the note did not ask for; the price cards' text is measured before and after;
+  are those the note names plus those a FAIL or a reader flag marks, and a certain slip
+  the proofreader finds (`docs/site/core.md` → 6), the report listing the ones the note did not ask for; the price cards' text is measured before and after;
   the price itself stays read from `site/src/data/plans.ts`, and the report names
   `pricing` as a page whose price line the build touched (the step-7 rule); no settle
   question.

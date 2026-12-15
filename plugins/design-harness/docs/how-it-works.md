@@ -415,6 +415,9 @@ third covers your whole site.
   links that were already broken, and dead links to other sites. Some sites refuse
   automatic visits, so a link to one of them may work even though Claude couldn't open it.
   The report lists those separately, for you to try in your browser.
+  Claude checks links to other sites only when your site's files or notes say what its own
+  web address is, so that it never mistakes your live site for someone else's. Otherwise
+  the report says those links weren't checked.
 
 **If the report says speed wasn't measured**, nothing is wrong with the page: Claude
 couldn't test it. The preview on your computer is a working version that loads differently
