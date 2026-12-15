@@ -492,7 +492,10 @@ with these differences:
   shows a command and its output, copied from output your repository already holds or
   that you paste: a run never runs your README's commands. Each picture comes in a light
   and a dark version in the colours of the README's notes, and GitHub shows the one that
-  matches the reader's mode. Its source, the drawing it is made from, is kept beside
+  matches the reader's mode. A picture can move where it shows steps the reader follows
+  in order: a terminal types each command and then shows its output, or a diagram adds
+  one box at a time. Its last frame is the whole picture, and readers who have asked
+  their computer for less motion see that still picture instead. Its source, the drawing it is made from, is kept beside
   it, so both versions can be made again together.
 - **It asks you almost nothing.** It asks which of two versions of the README's first
   screen to build only when it drew two, which happens only when the README's notes

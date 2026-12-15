@@ -36,6 +36,13 @@ boxes in a row; a longer story runs top to bottom.
 The code face on the ground colour, a thin window frame, the prompt in the muted colour
 and the command in the ink; what the project prints on success in the accent.
 
+## Moving pictures
+
+A picture moves only where it shows a sequence the reader follows in order: each step
+adds one thing, at a calm pace, in the order the README tells it. Its last frame is the
+whole picture, which a reader who asks for less motion sees in its place. Nothing loops
+only to draw the eye.
+
 ## Screenshots
 
 The product as it really is, captured, never mocked: its own data or its demo data, at

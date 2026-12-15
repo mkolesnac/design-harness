@@ -15,8 +15,9 @@ for every other piece of work here.
 - **A rewrite, a new section or a new picture** goes through `/design-harness:improve
   {{surface}} <the request>`. Built here: a fact that changed (a command, a version, a path),
   a broken link, a line the owner dictated word for word.
-- **A picture** keeps its light and dark versions together: both are made again from
-  their one source in `{{pictures}}`, never one edited alone.
+- **A picture** keeps its light and dark versions together, and a moving picture its
+  moving files and its stills: all are made again from their one source in
+  `{{pictures}}`, never one edited alone.
 - **After any change to the README**, `design-harness doc-rules {{readme}}` reports
   nothing.
 - **When the owner corrected the README in this session**, offer `/design-harness:lessons

@@ -84,7 +84,8 @@ A `readme` surface has two records (`docs/settings.md` → „The records"), wri
   screenshot look.
 
 **The pictures' folder**, `<records folder>/<defaults.readme.pictures>/`, is no record:
-it holds each picture's source and its light and dark files, which the README shows,
+it holds each picture's source and its light and dark files (a moving picture's also
+its two moving files), which the README shows,
 committed with the README. The first run that makes a picture makes it.
 
 ## The files a run reads

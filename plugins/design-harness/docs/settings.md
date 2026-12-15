@@ -395,7 +395,8 @@ folder beside them (`defaults.readme.pictures`), which is no record:
 <records>/PRODUCT.md              who reads the README, what they must be able to do after reading,
                                   what may be claimed, Voice, Pictures, „Design-run instructions"
 <records>/DESIGN.md               the look of the README's pictures: light and dark colours, faces
-<records>/pictures/               each picture's source and its light and dark files, which the README shows
+<records>/pictures/               each picture's source and its light and dark files (a moving
+                                  picture's also its two moving ones), which the README shows
 ```
 
 The product facts, the audience records, the calibration gallery, the copy examples and
@@ -760,7 +761,8 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   `PRODUCT.md` heading that makes a records folder a README's (new). Read by setup (the
   kind) and the README procedure (the reader every judgement is made for).
 - **`defaults.readme.pictures`** — `pictures`, the folder under a `readme` surface's
-  records where its run puts each picture's source and its light and dark files (new).
+  records where its run puts each picture's source and its light and dark files, and a
+  moving picture's two moving ones (new).
 - **`defaults.readme.maxPictureKB`** — `500`, the largest picture file a README run
   commits, in kilobytes (new). Read by `design-harness doc-rules`.
 - **`defaults.readme.columnWidth`** — `830`, the width in CSS pixels of the README's

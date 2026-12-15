@@ -71,7 +71,7 @@ which replace its rows for the detector and the plan agent:
 | Agent | Step | Starts when | Returns |
 |---|---|---|---|
 | The 30-second reader | 3, 6 | the captures are back; again on the after captures | what the first screen told them, whether they could do the first useful thing, where they got lost, and the two lines FIRST-SCREEN and FIRST-STEP (3 → „The 30-second reader") |
-| Pictures | 5 | the README's builder has written the text | each picture's source and its light and dark files, made with `design-harness readme-pictures`, and the `<picture>` it printed (5 → „The pictures") |
+| Pictures | 5 | the README's builder has written the text | each picture's source and its light and dark files (a moving picture's also its two moving files), made with `design-harness readme-pictures`, and the `<picture>` it printed (5 → „The pictures") |
 
 The 30-second reader is a blind reading with `design-harness blind-read`: it sees only
 its pictures and the question, nothing of the run, the records or the code. The inventory
@@ -152,7 +152,9 @@ links to and the code, and capturing nothing:
   words before the first heading below the title; where the first screen of the
   judging viewport ends (from the capture's height, the heading or line it cuts).
 - **The pictures**: each with its file, its size, its width and height, whether a
-  `<picture>` gives it a dark version, and whether it is a Mermaid block (named so).
+  `<picture>` gives it a dark version, whether it moves (an animated file) and then
+  whether a still stands in for it under reduced motion, and whether it is a Mermaid
+  block (named so).
 - **The facts check**: every command, path, file name, script, flag, version, port and
   URL the README states, checked against the repository — a script against the
   package's `scripts`, a path against the tree, a flag against the code that reads it, a
@@ -185,7 +187,10 @@ beside the engine's:
   the README column's width and on a phone, whether it reads in both modes, whether a
   diagram looks drawn for the project or is a default chart (Mermaid's default look on
   GitHub, its boxes too small at the column's width, is a finding where a drawn picture
-  would read better); and which passage would read better as a picture;
+  would read better); which passage would read better as a picture; and which picture
+  would read better moving: one that shows a sequence the reader follows in order (a
+  session run command by command, a flow followed box by box), which a still shows all
+  at once;
 - the facts check and the `doc-rules` findings (below), as findings already made;
 - the honesty rules: every claim the README makes is one „What may be claimed" allows,
   or a fact the code shows.
@@ -257,7 +262,8 @@ The engine's print (`docs/engine/steps.md` → 4), with these:
 - **the new first screen verbatim** — the title, the one sentence, what the top picture
   shows, how to start — in place of every new line of copy: the rest of the README's new
   text is the build's, written within the outline and printed in the report as the diff;
-- **each picture to be made**: its kind, what it shows, where it stands in the outline;
+- **each picture to be made**: its kind, what it shows, where it stands in the outline,
+  and, where it moves, in one line what the motion shows that the still does not;
 - where the surface has no `DESIGN.md`, one line: the pictures take GitHub's own greys and
   its blue as the accent (5 → „The pictures").
 
@@ -321,6 +327,19 @@ prints:
   `<the pictures' folder>/<name>.txt`, then `design-harness readme-pictures terminal
   <that file> --design … --out … --alt … --title <the project's name> --readme <the
   README>`.
+- **A moving picture** — a diagram or a terminal session made to show its sequence one
+  step at a time — is made only where step 4 printed it so, and only for a sequence the
+  reader follows in order: a session's commands, a flow's boxes, a change before and
+  after. A loop that only draws the eye is never made. Its last frame is the whole
+  picture, the still shown to a reader who asks for reduced motion, so it must read
+  alone as any picture does. A diagram's source marks each element with the step it
+  first shows in (`data-step="1"`, `"2"` …: one step per thing the reader follows, in the
+  order the words around it tell), as `DESIGN.md`'s body says („Moving pictures"); a
+  terminal session is marked by the tool. It is made as the picture's kind says, with
+  `--animate --frames-out <scratchpad>/frames/<name>` added, and the `<picture>` the tool
+  prints names its four files, the stills first. The agent reads the frames in order: a
+  frame that adds nothing, adds two things at once or adds them out of the words' order
+  is a miss, fixed in the source and made again.
 - **A screenshot of the app** is the capture below („A screenshot of the app"), copied
   into the pictures' folder as `<name>.png`, cropped to what the README shows of it
   (`design-harness crop`), shown with an `<img>` and its description, no `<picture>`:
@@ -330,8 +349,8 @@ prints:
   `#4493f8` as `{{accentDark}}`, the default faces and the quiet look's overview
   (`skills/init/SKILL.md` → „D" → R3), and the report names it among the records the
   build wrote.
-- Every file stays under `defaults.readme.maxPictureKB` (a PNG over it is made again at
-  a smaller `--width`); then `design-harness doc-rules` as above; then the agent commits
+- Every file stays under `defaults.readme.maxPictureKB` (a PNG or a moving picture's
+  WebP over it is made again at a smaller `--width`, a WebP also in fewer steps); then `design-harness doc-rules` as above; then the agent commits
   the pictures, their sources and the README on the run's branch.
 
 **A screenshot of the app.** Where the spec makes a screenshot of the project's app (the
@@ -375,7 +394,9 @@ The engine's step 6, with these:
    the reader's words; a reading lower than the before on either line is a miss however
    the rest reads.
 3. **Each picture** is looked at in both modes on the after captures; one that does not
-   read in a mode is a miss, fixed by its source, both files made again together.
+   read in a mode is a miss, fixed by its source, both files made again together. A
+   moving picture is judged from its frames (5 → „The pictures") and its still: the
+   captures show whatever frame was playing.
 
 ## 7 — Report
 
@@ -386,7 +407,8 @@ The engine's report, with these:
   screen, before beside after;
 - **beside the score before → after**, the 30-second reader's two lines before → after,
   and the `doc-rules` findings before → after (none after);
-- **the pictures made**, each with its source, its two files and what it shows; each
+- **the pictures made**, each with its source, its files and what it shows, and a
+  moving one with what its motion shows; each
   section moved to another file, with the file;
 - **in place of the checks**, `doc-rules`'s result;
 - **the preview's end**: its port, how to stop it and the time it stops by itself, as
