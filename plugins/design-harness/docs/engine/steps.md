@@ -203,7 +203,9 @@ the agent judges:
 - **Wait for your own commands before you return.** Run each command in the
   foreground with a timeout long enough for it — several at once as separate calls in
   one message — and never end your turn while a command you started in the background
-  is still running: the end of your turn is your return, and in an unattended session
+  is still running (a server a passage has you start for your own captures,
+  `design-harness static-server`, is started in the background and stopped before you
+  return): the end of your turn is your return, and in an unattended session
   (`claude -p`) a command left running keeps the session open, or is stopped when it
   ends.
 - **The dev server is the orchestrator's.** Where a dev server's URL you were given
@@ -881,8 +883,9 @@ step.
   from a filmstrip:
   motion that plays as the page loads or comes into view with `design-harness
   mock-shots --surface <s> … --element <selector> --frames 8`, motion a press starts
-  with a `film` step of `design-harness app-shots` (`docs/ui/core.md` → 3 → „Where it
-  moves"); under reduced motion it stands as its final frame.
+  with a `film` step of `design-harness app-shots`, as the procedure films it
+  (`docs/ui/core.md` → 3 → „Rework" → „Where it moves"; `docs/site/core.md` → 3 →
+  „Graphics built in the page, and their motion"); under reduced motion it stands as its final frame.
 
 Nothing lands until the owner merges the run's branch, with the project's own workflow
 (the run never merges, step 7) — so every one of these is the user's to undo after
@@ -894,7 +897,9 @@ absolute path, says which option each belongs to, and leads with one side-by-sid
 sheet from `design-harness option-sheet --out <scratchpad>/<name>.png --title
 "<question>" --option "<label>" <abs path>::<caption> …`. Never open a browser or a
 window for the user (the sign-in window of 2 → „Signing in" aside); never hand over an
-`.html` file to look at.
+`.html` file in place of the sheet and its captures: a mock page is linked beside them
+only where a motion starts or plays there (above, „What the run decides itself" →
+„Motion built in code").
 
 ## 5 — Build, routed by the answers
 

@@ -131,9 +131,10 @@ pick".
     coded pair's sheet is linked; one it calls a real app piece is redrawn once from its
     brief by the agent that built the pair, and one still so read is marked on the sheet
     with the reader's words. **Where the direction moves**, the motion is built here and
-    captured as a filmstrip (`design-harness mock-shots <dir> --surface <s> --pages
-    <section>/index.html --element <selector> --frames 8`) beside a link the owner can
-    open, named in one line: what moves and what it tells the visitor.
+    filmed as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"
+    says (`--pages <section>/index.html` for a filmstrip of motion on load or in view),
+    beside a link the owner can open, named in one line: what moves, what starts it and
+    what it tells the visitor.
   - A note that the last set was dull, loud or busy goes into the directions' brief, and
     a sheet the owner supplies or names goes, filed by the capture agent, into the
     calibration gallery

@@ -528,15 +528,17 @@ open, and the siblings.
     (`skills/impeccable/reference/animate.md` → „Visitor mode"); motion that only
     decorates is left out. The builder builds its direction's motion in its mock pages,
     each started by the press that starts it in the app, and films every one at the
-    judging viewport: `design-harness app-shots --surface <s> --signed-out --base <its
-    mock folder, served by design-harness static-server> --states <file> --out <its
-    folder>/film`, one `film` step per motion, then once more with `--reduced-motion`
+    judging viewport: `design-harness app-shots --surface <s> --signed-out --base <the
+    URL design-harness static-server <its mock folder> prints, started in the background
+    and stopped once the films are taken, before the builder returns> --states <file>
+    --out <its folder>/film`, one `film` step per motion, then once more with `--reduced-motion`
     into `<its folder>/film-reduced`, under which the screen shows the motion's end at
     once. It reads its filmstrips before it returns: a motion whose frames do not show
     what its card says it tells, that the run's `films` count as 0, or that the
     reduced-motion run counts as moving, is rebuilt once, then dropped from the card. It returns each
-    motion in one line — what moves, on which press, what it tells the user — with its
-    filmstrip's folder. Step 4's print gives each rendered direction's motion in those
+    motion in one line — what moves, on which press, what it tells the user, its
+    duration as its film's `films` line gave it (`durationMs`) — with its filmstrip's
+    folder. Step 4's print gives each rendered direction's motion in those
     lines, with a link to its mock page where the owner can make the press.
   - **A picture.** Where `PRODUCT.md`'s pictures' rules or „Design-run instructions"
     give the screen a picture (a completion, an introduction, an empty state), at least
@@ -744,8 +746,14 @@ open, and the siblings.
 - **Each motion the spec names is filmed** in step 6, item 1, on this tree's dev server,
   signed in as the after captures are: `design-harness app-shots --surface <s> --states
   <file> --out <scratchpad>/film-after`, one `film` step per motion at the judging
-  viewport, then once more with `--reduced-motion` into a folder of its own. A motion is
-  a miss, fixed within the two rounds, where its frames do not show what the spec says
+  viewport, then once more with `--reduced-motion` into a folder of its own. The capture
+  agent returns each film's folder with its `films` line; step 6's Assessment A
+  (`docs/engine/steps.md` → 6, item 2) gets each motion's line from the spec beside its
+  two folders and returns, per motion, whether its frames show what the line says it
+  tells, with the frame that shows it. A motion a press starts that sends, writes for
+  several accounts at once or cannot be undone (2 → „Reaching a state") is not filmed on
+  the build: it is judged from its direction's film alone and named not judged (7). A
+  motion is a miss, fixed within the two rounds, where its frames do not show what the spec says
   it tells; where its film counts animations under `--reduced-motion`; or where its film
   counts none and the code shows it built in CSS or the Web Animations API. One the code
   shows a script draws frame by frame, which a `film` step does not hold, is a miss
@@ -776,7 +784,9 @@ open, and the siblings.
   finished and none was (3 → „Finishing a task"), the bullet for the same heading that
   names the two throwaway accounts and how a run reaches them, for the owner to fill in.
 - **Motion:** each motion the build added or changed, one line — what moves, on which
-  press, what it tells the user — with its filmstrip's folder; a motion a script draws
+  press, what it tells the user — with a link, by its full absolute path, to its frames
+  on one sheet (`design-harness option-sheet`, the film's frames beside the
+  reduced-motion film's last); a motion a script draws
   frame by frame in the „not judged" list, with why.
 - **A surface-wide proposal** a screen run found (4): the whole-surface run that would
   carry it, `/design-harness:improve <surface>`.

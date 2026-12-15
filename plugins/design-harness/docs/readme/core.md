@@ -277,7 +277,8 @@ the judging viewport, light and dark.
 ## 5 — Build
 
 **The spec** is the engine's, with the new outline and the first screen verbatim in
-place of the copy, each picture to be made with its kind, and the Impeccable references
+place of the copy, each picture to be made with its kind and, where it moves, the line
+step 4 printed of what its motion shows, and the Impeccable references
 `skills/impeccable/reference/clarify.md` (the words), `distill.md` (what goes) and, last,
 `polish.md`, as the engine says. Its acceptance criteria include at least: the first
 screen answers what, who, why and how to start; every fact the facts check found stale
@@ -328,8 +329,8 @@ prints:
   <that file> --design … --out … --alt … --title <the project's name> --readme <the
   README>`.
 - **A moving picture** — a diagram or a terminal session made to show its sequence one
-  step at a time — is made only where step 4 printed it so, and only for a sequence the
-  reader follows in order: a session's commands, a flow's boxes, a change before and
+  step at a time — is made only where the spec names it moving, as step 4 printed it,
+  and only for a sequence the reader follows in order: a session's commands, a flow's boxes, a change before and
   after. A loop that only draws the eye is never made. Its last frame is the whole
   picture, the still shown to a reader who asks for reduced motion, so it must read
   alone as any picture does. A diagram's source marks each element with the step it
@@ -351,8 +352,9 @@ prints:
   (`skills/init/SKILL.md` → „D" → R3), and the report names it among the records the
   build wrote.
 - Every file stays under `defaults.readme.maxPictureKB` (a PNG or a moving picture's
-  WebP over it is made again at a smaller `--width`, a WebP also in fewer steps, a
-  session's being a shorter session); then `design-harness doc-rules` as above; then
+  WebP over it is made again at a smaller `--width`; a session's WebP still over it as
+  a shorter session; a diagram's that would need a frame adding two things at once is
+  made still instead, and the report says so); then `design-harness doc-rules` as above; then
   the agent commits
   the pictures, their sources and the README on the run's branch.
 
@@ -398,8 +400,10 @@ The engine's step 6, with these:
    the rest reads.
 3. **Each picture** is looked at in both modes on the after captures; one that does not
    read in a mode is a miss, fixed by its source, its files made again together. A
-   moving picture is judged from its frames (5 → „The pictures") and its still: the
-   captures show whatever frame was playing.
+   moving picture is judged from its frames (5 → „The pictures",
+   `<scratchpad>/frames/<name>`) and its two stills, which Assessment A gets beside the
+   after captures, since the captures show whatever frame was playing; a fix makes its
+   frames again with its files.
 
 ## 7 — Report
 

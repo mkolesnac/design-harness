@@ -1630,11 +1630,21 @@ from the layout component the page imports). A whole-site run's inventory:
   material and questions, or a data source the product really reads, named in text.
   Motion built this way is built in the page, not deferred as a paid clip is
   (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
-  picture is built as its still"): every moving piece is captured as a filmstrip
-  (`design-harness mock-shots <dir> --surface <s> --base <url> --pages / --element
-  <selector> --frames 8`), judged from it beside the craft bar's moving pieces, and named in the report in
-  one line — what moves and what it tells the visitor — with a link to the page so the
-  owner can watch it. Under reduced motion it reads as its final frame.
+  picture is built as its still"): every moving piece is filmed and judged from its
+  frames beside the craft bar's moving pieces. One that plays as the page loads or comes
+  into view is captured as a filmstrip (`design-harness mock-shots <dir> --surface <s>
+  --base <url> --pages / --element <selector> --frames 8`); one a press starts (a fold
+  opening, a menu, a part's answer) with one `film` step per motion of `design-harness
+  app-shots --surface <s> --signed-out --base <url> --states <file> --out <dir>/film`,
+  then once more with `--reduced-motion` into `<dir>/film-reduced`. On a scratchpad mock
+  `<url>` is the URL `design-harness static-server <the mock's folder>` prints, started
+  in the background by the agent that films and stopped once the films are taken, before
+  it returns (`docs/engine/steps.md` → „Who does what"); on the built page it is this
+  tree's dev server's. A motion whose frames do not show what it is said to tell, or
+  that its reduced-motion film counts as moving, is rebuilt once, then dropped. Each is
+  named in the report in one line — what moves, what starts it and what it tells the
+  visitor — with a link to the page so the owner can watch it. Under reduced motion it
+  reads as its final frame.
 - **Every first screen is checked for how much it asks the visitor to read** before it
   reaches the owner: one idea per section, a short lead, space around it, and a picture,
   a number or a confident display line carrying the section rather than paragraphs
@@ -1996,6 +2006,10 @@ from the layout component the page imports). A whole-site run's inventory:
 
 ## 6 — Verify
 
+- **Each motion a press starts is filmed on the built page** as 3 → „Graphics built in
+  the page, and their motion" says, against this tree's dev server, and once more with
+  `--reduced-motion`; one whose frames do not show what the spec says it tells, or that
+  moves under reduced motion, is a miss of the fix rounds (`docs/engine/steps.md` → 6).
 - **Each generated picture the build placed or re-prepared has its lettering read
   again** (one it left as it was is read too, against the list in its sources record,
   and a mismatch reported as an open finding) from a crop of the piece in a 2×

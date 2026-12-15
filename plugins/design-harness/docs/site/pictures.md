@@ -151,8 +151,8 @@ The poster and the reduced-motion still are the same picture prepared with
 meaning.
 
 Motion built in the page's own code (a CSS or SVG animation) is not a clip: it ships with
-the page, reads as its final frame under reduced motion, and is judged from a filmstrip
-(`design-harness mock-shots --surface <s> … --element <selector> --frames 8`).
+the page, reads as its final frame under reduced motion, and is judged from its frames,
+filmed as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion" says.
 
 ## Photographs
 

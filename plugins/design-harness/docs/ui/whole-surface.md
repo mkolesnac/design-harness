@@ -47,7 +47,10 @@ the incumbent design.
 - **Steps 2b–2d are skipped** — no screen's content is being judged. So are the
   screen-level Intent methods: each sampled screen is captured in the one state named here,
   not checked against fortify's state catalogue, and the flow's step is captured as a
-  state, not walked, and gets no cognitive walkthrough — all of these belong to the
+  state, not walked, and gets no cognitive walkthrough, and Assessment A returns no
+  change of state a press makes without showing it (`docs/ui/core.md` → 3 →
+  „Assessment A's reading"; on a second area, but on the jobs' captured steps) — all of
+  these belong to the
   screen runs in the queue. What lies outside the sample — a flow's other steps, a
   screen's other tabs and states — is not judged in this run, not from its source
   either (`docs/engine/steps.md` → 2: never judge from source), the e-mails (below) and

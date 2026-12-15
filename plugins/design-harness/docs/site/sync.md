@@ -246,7 +246,7 @@ none asks nothing. In this order, a question that does not fit going to the repo
    pick from; then „Leave them for now".
 4. **A new capability worth more than a line**, a question each — „<Capability, in a
    visitor's words>: redesign <page> around it?", the text giving the benefit line the
-   facts would take and its place in the ranking (before the first benefit it makes a
+   facts would take and its place in the facts' list of benefits (before the first benefit it makes a
    stronger case than, else last): „Redesign the page next", its description saying that it
    is a full design run with choices of its own, and „Not now", its description saying what
    the sync does with it instead: its line, with the words' place, where it earns one, else
@@ -274,6 +274,11 @@ about build state, a removed capability removed everywhere it is stated, a mark 
 the owner's word lifts it. A benefit left with nothing behind it goes, the others keep their
 numbers, and the report says so first; it goes from „Ranking" too. That and the correction
 of one that would be untrue are the only changes to the benefits that rest on the merge.
+A benefit the owner's „Redesign the page next" adds (Step 4, question 4) takes the next
+free number, `B<n>`, and stands in „The benefits" at the place the question gave it,
+every other benefit keeping its number; „Ranking" is not changed by the sync: the
+redesigned page's line there is written when the owner settles it
+(`docs/site/settle.md` → „The product facts' ranking").
 
 **Then the pages' lines.** The notes are Step 4's: for each line that changes, one or two
 plain sentences naming the claim and the line of the new facts behind it. A line that only

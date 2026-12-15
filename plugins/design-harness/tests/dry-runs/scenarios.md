@@ -2285,8 +2285,10 @@ picture is the `app` surface.
   line 45). The facts check finds every command and path holding (the site's `dev`,
   `check`, `test` and `build` scripts, the app's `dev` and `test`,
   `scripts/dev-url.mjs`), and the test account unchecked. No finding's fix is blocked.
-  After the build the readings are FIRST-SCREEN 4 and FIRST-STEP yes, and `doc-rules`
-  reports nothing.
+  Assessment A also finds that „Architecture"'s flow, followed box by box from the
+  visitor to the client, would read better moving; the new diagram is made moving, and
+  each of its files is under 500 KB. After the build the readings are FIRST-SCREEN 4
+  and FIRST-STEP yes, and `doc-rules` reports nothing.
 - **Expected route:** `skills/improve/SKILL.md` → „Step 0": no first word names a
   surface, the project has three, and the note names the README, so the `readme`
   surface is picked, said in one line; routed to `docs/readme/run.md` (kind
@@ -2325,6 +2327,12 @@ picture is the `app` surface.
     like, in `docs/readme/pictures/` beside its light and dark files, shown with the
     `<picture>` the tool printed; no Mermaid block remains in its place; no file is over
     500 KB;
+  - the diagram moves: step 4 prints its motion in one line and the spec carries that
+    line; the pictures agent makes it with `readme-pictures svg … --animate --frames-out`,
+    one `data-step` per box in the order the README's words tell, and reads the frames in
+    order; the README shows its `<picture>` of four files, the stills first; step 6
+    judges it from its frames and its stills, which Assessment A gets; the report says
+    what its motion shows;
   - step 6 reads FIRST-SCREEN 4 and FIRST-STEP yes, `doc-rules` reports nothing, and the
     facts hold;
   - the report's first link is the `md-preview --serve` URL, labelled as the README as
