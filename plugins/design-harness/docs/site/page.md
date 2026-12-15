@@ -127,7 +127,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
    folder under `pages/<kind>/`), where the site has one — where it has none, a none.md
    there says so.
 8. **Today's page with the logo covered.** In a page rework once the look is settled
-   (and on every whole-site run, `docs/site/whole-site.md` → 2 → „Sample instead of a
+   (and on every whole-site run but on a placeholder page, `docs/site/whole-site.md` → 2 → „Sample instead of a
    surface"), the capture list also holds today's first screens with the logo hidden
    (`design-harness mock-shots --css` on its element), for Assessment A's
    established-company line (3 → „Assessment A"); the drawn composition's review

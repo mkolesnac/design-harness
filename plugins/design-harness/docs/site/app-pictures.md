@@ -47,8 +47,9 @@ are made up:
 - **Which account.** When the run first needs a capture, it asks the owner once which
   account is the demo account, unless the session already knows it (the owner named it
   in this session); the answer holds for every tree, and its sign-in is saved per tree
-  (below). Under `auto` nobody is asked: the demo account is the one `<u>`'s `### 2 —
-  Capture` calls the demo account, and where it names none, or the session has no
+  (below). Under `auto` nobody is asked: the demo account is the one this session
+  or the saved run's notes know, else the one `<u>`'s `### 2 —
+  Capture` calls the demo account, and where neither names one, or the session has no
   credentials for it and no sign-in is saved for this tree, no capture is taken — every
   brief says „no capture taken", and the report names, as a decision-stop item, the
   account or the variables the run lacked.

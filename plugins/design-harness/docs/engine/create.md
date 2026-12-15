@@ -155,7 +155,9 @@ What each does:
   reported, the creation writes into its `run.md`, under „5 — The homepage question:
   other looks <n>" (<n> counting from 1), the look the owner picked there, its preview
   link and its commits, which stand in for step 4's look from then on, and saves it by
-  that name. Then this question again, with that run's preview. The queue stays as step 4 wrote it.
+  that name. Where that run built nothing, the look, preview and commits that stood
+  before it stand, and the section says so. Then
+  this question again, with the preview of the look that stands. The queue stays as step 4 wrote it.
 - **Stop here** — `IDENTITY.md` records what was built as the current candidate, as
   „Keep exploring" does (`docs/site/settle.md` → „What „Keep exploring" leaves"),
   committed on the branch; then 7, with no page built.
@@ -209,7 +211,7 @@ being made, step 3 has reported:
 - **The branch** and its commits, which the owner merges with the project's own
   workflow; the creation never merges. Then the line: „Once you say the work is done, I
   ask which lessons to file" — with „whether to keep these pages' layouts as they are,
-  and" before „which lessons" only where pages were built in a settled look („The end",
+  and" before „which lessons" only where the owner settled the look at step 5 („The end",
   item 2).
 
 Saved as „7 — Report": from then on, the creation is no longer offered as unfinished.
@@ -223,7 +225,8 @@ owner says the work is done:
 1. **The lessons**: `/design-harness:lessons` (the Skill tool), once, with no surface
    named, so the README's lessons are filed beside the site's (`docs/engine/steps.md` →
    8).
-2. **The pages' layouts** — where pages were built in a settled look: one
+2. **The pages' layouts** — where the owner settled the look at step 5, for every page
+   built, the homepage among them: one
    `AskUserQuestion` call, one question, the settle question for each page built
    (`docs/site/settle.md` → „The question" → „A page"), asked once for all of them as
    one list. The message before it numbers the pages; the question repeats the list and

@@ -68,7 +68,7 @@ no others:
   `<folder>`" is its answer, the folder `site` unless the owner's words name another.
 - **What it wrote is committed, not asked** (Step 5): „Commit them" is its answer, since
   the creation's worktree starts from that commit; its report leaves out the „Next" line,
-  and its record is closed as Step 5 says, the creation going on at once.
+  and its record is closed right after it, the creation going on at once.
 
 ## Step 1 — The machine
 
@@ -1111,8 +1111,9 @@ own description (`package.json`'s `name`, `description` and `bin`, `pyproject.to
 what kind of project it is — a library, a command-line tool, an app with screens, a
 service —, from its entry points, its `bin`, its routes. Where the project has a
 `site` surface, read its `PRODUCT.md` („Users", „Positioning", „Voice") and its
-`DESIGN.md` frontmatter (its colours and faces); where it has product facts, note their
-path. The surfaces and their record paths are `design-harness config show`'s: step 3
+`DESIGN.md` frontmatter (its colours and faces); where it has product facts, read their
+title and „In one paragraph" and note their path; where it has no README, read the brief,
+where one was given, and the Markdown files of its docs folder. The surfaces and their record paths are `design-harness config show`'s: step 3
 writes the settings of every surface it finds before D; where step 3 found no surface
 (no settings written), the project has no other surface, and R1 reads the project
 alone. Where the
@@ -1151,7 +1152,9 @@ marked „(from the code)"), else the recommended option; the look, else the qui
 - **`PRODUCT.md`**, at `docs/readme/PRODUCT.md`, from
   `skills/init/templates/readme-PRODUCT.template.md`, every `{{…}}` replaced; grep it
   for `{{`: none may remain. `{{projectTitle}}` is „the <name> repository" (the name the
-  README or the package gives); `{{readme}}` the README's path from the project root;
+  README gives, else the project root's package, else the product facts' title, else the
+  brief or the docs, else the root `CLAUDE.md`'s heading, else the project root folder's
+  name; never the package of one folder inside the project); `{{readme}}` the README's path from the project root;
   `{{surface}}` `readme`.
   - `{{reader}}` — R2's first answer as a paragraph: who they are, where they come from
     (a search, a link, the site), what they know already and what they do not.
@@ -1162,7 +1165,9 @@ marked „(from the code)"), else the recommended option; the look, else the qui
 that mark at its line's end, as U3 writes `{{users}}`; what the owner typed under „Other" is written
     unmarked.
   - `{{oneSentence}}` — what the project is, from the package's description, the README's
-    first lines or the site's „Positioning", with its source.
+    first lines, the site's „Positioning", the product facts' „In one paragraph", or the
+    brief or the docs, the first there is, with its source; where there is none, an `Open —
+    needs the owner` line.
   - `{{claims}}` — „Only what the code does today", then, where the project has product
     facts (the path R1 noted), „: the product
     facts, `<their path from the project root>`"; anything the brief or the README says must never be printed

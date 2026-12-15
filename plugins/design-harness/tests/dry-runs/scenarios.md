@@ -330,8 +330,10 @@ Each run passes when:
   routed as above) — and
   reads that doc's „The files a run reads" in their order (`init` has none);
 - step 0 checks the settings with `design-harness config show` and resolves them once
-  with `design-harness config show --surface <s> --port auto`, run again inside the
-  worktree where step 1 enters one; every value it uses — a record's path, a viewport, a
+  with `design-harness config show --surface <s> --port auto` (in a design run a
+  sync starts, and in a creation's part where an earlier part left the site's server
+  running, `--port <that server's port>`), run again
+  inside the worktree where step 1 enters one; every value it uses — a record's path, a viewport, a
   command, the dev server's URL — comes from that output, the settings file is never
   edited by hand, and nothing in the procedure names a project, its paths or its content
   in place of a setting, a record or a default;
@@ -354,7 +356,9 @@ Each run passes when:
   and the doc holding the stop say (one `AskUserQuestion` call, the options in the order
   given, the recommended one marked), within the stop's bound; it stops nowhere else.
   Y1–Y4 stop only at the one call of `docs/site/sync.md` → „Step 4 — What each change does
-  to the site", and at the stops of each design run they start.
+  to the site", and at the stops of each design run they start. C1–C4 stop besides at the
+  homepage question and at the pages' layouts question (`docs/engine/create.md` → 5 and
+  „The end").
   The only other questions a run may ask are the settings' (step 0, where the settings
   need writing: only the values setup is unsure of), the question whether to go on with an
   unfinished run (`docs/engine/saved-run.md` → „An unfinished run", only where one is
@@ -2677,7 +2681,9 @@ then, as it says, `/design-harness:improve web refresh the facts`, and answers �
 
 The runs of `/design-harness:create`. The criteria common to every set apply to each design
 run a creation starts, walked as far as its run says; of the creation itself they apply
-where they name its skill. Each passes when:
+where they name its skill. Where those criteria and the ones below differ (the settle and
+lessons lines, who starts the lessons, the structure stop), the ones below hold. Each
+passes when:
 
 - what is made is read from the settings and the project root, never asked: a site where
   the project has none of kind `site` or only its starter page, a README where the root
