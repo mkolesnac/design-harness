@@ -331,6 +331,12 @@ unless real evidence speaks for another: a count of what your customers and pros
 actually said, or figures you give it, such as sign-ups. Claude playing a visitor is a guess, not
 evidence.
 
+**6. It polishes the one you pick.** Some lines reach you with an objection beside them, such
+as a sentence that still sounds stiff. Once you have picked a message, Claude rewrites those
+lines once more and has them read again. A new line is used only if it does better than the
+one you picked. Claude shows you each change beside the old line, and you can ask for the
+old one back. It leaves alone any line you worded yourself or said to keep.
+
 **To give Claude real evidence**, export your conversations from wherever they live: calls,
 demos, interviews, support messages or sales notes, as a CSV file or as text. Leave out
 the columns with names, e-mails and phone numbers. Then run

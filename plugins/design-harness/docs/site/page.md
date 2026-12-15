@@ -442,7 +442,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     A reading that names lines in both groups of the sheet is taken once more by another agent.
   - **What it changes.** The lines it names in the argument go to the writer's fix round
     with the other marks, and a fresh agent reads the page once more after it; what that
-    reading names reaches the owner printed beside the line, and is not written again: a line
+    reading names reaches the owner printed beside the line, and is written again only in the
+    argument the owner picks, once („The picked argument's round", below): a line
     rewritten until nobody objects says nothing. **A rewrite, for this mark or any other,
     keeps the concrete thing the line names**, the problem, the result or the object; where
     the writer can answer a mark only by saying less, the line stands and reaches the owner
@@ -474,9 +475,40 @@ stylesheet as built are what its first screens are drawn in and checked against 
   is a model's reading and no real evidence: it orders the new arguments and never clears
   today's. Nothing is rewritten for it: the readers' doubts are printed with the arguments
   (4, below).
+- **The picked argument's round — one more, on the lines that will ship.** Every argument
+  gets one fix round, since all but one are dropped. Once the owner has picked one (under
+  `auto`, once the run has taken the recommended one), and before anything is drawn, each of
+  its lines that a check still marks goes to the writer once more, with the check's words: a
+  FAIL or an `edit` of the evaluator with its rewrites, a flag of the copy reader, a mark of
+  the argument agent's check, a word of the register reading. A line is a heading or a lead,
+  written and taken whole; a mark counts where it stands on the line as the owner read it,
+  not where the first round answered it.
+  - **What is not sent:** a line the owner worded, chose from its runners-up or said to keep;
+    a line the writer kept with its reason; and a mark no wording can answer — a doubt that
+    asks for proof nobody has made yet, which is an item of the content to make (step 4), or
+    an `edit` the product facts or the facts' „Stage" line rule out. With nothing left to
+    send, there is no round.
+  - **The writer answers** as in the first round („The register" → „What it changes"): it
+    keeps the concrete thing the line names, and leaves the line as it stands where it could
+    only say less.
+  - **The new lines are read once,** by all the copy path's checks together: the evaluator,
+    the argument agent's check, the copy reader on their sections and a fresh register
+    reader on the page. The comparison is not made again.
+  - **A new line is taken only where no check marks what it changed.** A mark on words, or
+    for a reason, the two lines share speaks against neither: the new line is taken and the
+    mark printed. Where the line it replaces carried more than an `edit`, an `edit` on the
+    new one does not keep it out. Otherwise, and where the evaluator could not read the new
+    line, the line the owner picked stands, with its mark.
+  - **The owner sees it and is not asked.** One message prints each line taken, the line it
+    replaced first among its runners-up, and each mark that stands; the run goes on. A line
+    the owner then asks to have back is a runner-up swapped in afterwards (below).
+  - „Keep today's argument" has no such round. A combined or changed argument has its own
+    (below).
 - **What the owner's words change.** An argument the owner combines or changes at the
   argument stop gets its new lines through the copy path before the language sheet or
-  the compositions are drawn; a runner-up swapped in afterwards is read once more beside
+  the compositions are drawn, and the lines it keeps that a check still marks join that
+  path's fix round, as „The picked argument's round" (above) says which and when a new one is
+  taken; a runner-up swapped in afterwards is read once more beside
   its lead.
 - **Synthesis.** On a rework in either look mode the owner picks the argument as text,
   before anything is drawn (3 → „A. The argument, as text") — save a run that builds on
@@ -530,7 +562,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   (`docs/site/core.md` → 3 → „The copy reader") —, and what the comparison readers said
   of it: how many would read on, its places, and the first one's doubt („The arguments,
   compared", above); and each line the last register reading still names, with its word. No argument is rendered. The owner picks
-  one, combines two, or keeps today's page's. What is drawn next waits for this answer:
+  one, combines two, or keeps today's page's. What is drawn next waits for this answer and
+  for the picked argument's round (above):
   the argument sets the headline's length, which proof leads and what the hero's picture
   shows, so a direction or a composition drawn round another argument is judged on
   content that will not ship.
@@ -556,8 +589,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
 
   **In a page rework once the look is settled, C deals three compositions of the whole
   page with Impeccable's roll, shows them as comps, and draws the one the owner picks.**
-  The directions agent (the agent table) starts once the owner has picked the argument (a
-  combined or changed one once its lines have passed the copy path) and runs
+  The directions agent (the agent table) starts once the owner has picked the argument and
+  its round is done („The picked argument's round", above; a combined or changed one once
+  its lines have passed the copy path) and runs
   `design-harness impeccable concept-seed --scope surface --mode persuade` from the
   site's root (`surfaces.<s>.root`; in a worktree, `cd <that root> && …`, as
   `docs/engine/steps.md` → „Who does what" allows), following what it prints and new-work's surface
@@ -888,9 +922,9 @@ there is any, that it sells better than today's argument (3 → „Several argum
 rework"), the copy reader's last answers on the whole argument and what the comparison
 readers said of it (3 → „A. The argument, as text"), the blocks in the arguments' order (3 →
 „The arguments, compared"). On a run that will render directions or compositions this report is printed
-before any is drawn and ends on the argument question; the directions agent starts on
-the answer (for a combined or changed argument, once its lines have passed the copy
-path).
+before any is drawn and ends on the argument question; the directions agent starts
+once the picked argument's round is done (3 → „The picked argument's round"; for a combined
+or changed argument, once its lines have passed the copy path).
 
 ## 5 — Build
 

@@ -1079,7 +1079,10 @@ other than the homepage", which is what S6 tests.
   redrawn pictures (only where a picture is marked and the owner keeps today's page at the compositions: a section drawn at C and built gets no picture agent, `docs/site/core.md` → 2b, item 6) → the learnings → the settle question for the
   homepage, asked by the run itself.
 - **Passes when:** the note is written down at step 0 with how the run reads it and kept
-  out of the diagnosis agents' prompts; the hooks agent runs beside Assessment A; the
+  out of the diagnosis agents' prompts; the hooks agent runs beside Assessment A; the lines
+  of the picked argument that a check still marks go to the writer once more before the
+  cards are dealt, a new line taken only where its checks clear it as `docs/site/page.md` →
+  3 → „The picked argument's round" says, the swaps printed and nothing asked; the
   three cards come from `concept-seed` with its seed reference, each card arranging the
   header and each hero's comp showing it, none sharing its sections' carriers and order
   with today's page; the picked card is comped section by section, then drawn by one
