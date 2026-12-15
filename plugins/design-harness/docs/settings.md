@@ -675,9 +675,10 @@ names them.
   `PRODUCT.md` names; a rewrite, a new section or a new picture goes through
   `/design-harness:improve`, a changed fact or a broken link is fixed directly, and the
   whole README is checked by a sync; a
-  picture's light and dark versions are made again together from their source; and
-  `design-harness doc-rules` reports nothing after any change. The rest of the file is
-  the project's own.
+  picture's light and dark versions are made again together from their source;
+  `design-harness doc-rules` reports nothing after any change; and
+  `/design-harness:lessons` is offered in the reply that makes a correction of the
+  owner's. The rest of the file is the project's own.
 - **Written by:** `/design-harness:init` (`skills/init/SKILL.md` → „C"), from
   `skills/init/templates/everyday.template.md`, with `everyday-ui-check.template.md` in a
   `ui` surface's (a `readme` surface's from `readme-everyday.template.md`): appended to a `CLAUDE.md` without it,

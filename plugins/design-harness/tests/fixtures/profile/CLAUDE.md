@@ -26,6 +26,6 @@ for every other piece of work here.
   `docs/readme/pictures/`, never one edited alone.
 - **After any change to the README**, `design-harness doc-rules README.md` reports
   nothing.
-- **When the owner corrected the README in this session**, offer `/design-harness:lessons
-  readme` before the session ends, so the correction reaches the records.
+- **When the owner corrects the README**, the reply that makes the correction ends by
+  offering `/design-harness:lessons readme`, so the correction reaches the records.
 <!-- design-harness:everyday end readme -->

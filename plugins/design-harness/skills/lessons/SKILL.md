@@ -136,10 +136,12 @@ Then each candidate has one standing:
 - **not filable** — a reaction to a picture that no longer exists. A reaction is filed
   as pictures only where the picture it was about is still at hand: a capture in the
   run's scratch folder (`docs/engine/saved-run.md` → „Saving as the run goes"; a `--spec`
-  run's assets folder), or
-  the page as built where the reaction is to what is built now (a picked direction, as
-  built, where the run built it whole; one a whole-surface run built only as its
-  surface-wide tier is filed from its mocks). Otherwise it is named in the report as not filable, with what is missing;
+  run's assets folder), a screenshot this session took of it before the change, where its
+  file is still there (for an anchor, only one at the judging viewport's width that holds
+  the section or the piece whole), or the page as built where the reaction is to what is
+  built now (a picked direction, as built, where the run built it whole; one a whole-surface run
+  built only as its surface-wide tier is filed from its mocks). Otherwise it is named in
+  the report as not filable, with what is missing;
 - **answered earlier** — listed at an earlier `/design-harness:lessons` of this
   session (a run's step 8 included) and answered „Write it" or „Leave it" there: never
   proposed again, and counted in the report — one written then is reported as answered
