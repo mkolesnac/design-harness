@@ -17,7 +17,7 @@
 import { posix } from 'node:path';
 
 /** Every rule, by the name a finding carries and `--skip` takes. */
-export const RULES = ['quotes', 'dash-aside', 'diagram', 'alt-text', 'missing-file', 'anchor', 'dark-version', 'heading-level', 'picture-size'];
+export const RULES = ['quotes', 'dash-aside', 'diagram', 'alt-text', 'missing-file', 'anchor', 'dark-version', 'heading-level', 'picture-size', 'table-row'];
 
 /** The rules of English prose: checked where the doc's language is `en`. */
 export const ENGLISH_RULES = ['quotes', 'dash-aside'];
@@ -138,6 +138,22 @@ export function proseLines(text) {
   return out;
 }
 
+/**
+ * The first line of each run of table rows with no separator row (`|---|---|`): rows cut
+ * off from their table, by a paragraph put inside it, which a page shows as plain text.
+ */
+export function looseTableRows(prose) {
+  const blocks = [];
+  for (const { n, text } of prose) {
+    if (!/^\s*\|.*\|\s*$/.test(text)) continue;
+    if (blocks.at(-1)?.end === n - 1) Object.assign(blocks.at(-1), { end: n, ruled: blocks.at(-1).ruled || isSeparator(text) });
+    else blocks.push({ start: n, end: n, ruled: isSeparator(text) });
+  }
+  return blocks.filter((b) => !b.ruled).map((b) => b.start);
+}
+
+const isSeparator = (row) => /^\s*\|(?:\s*:?-+:?\s*\|)+\s*$/.test(row);
+
 /** The line each ```mermaid block opens on. */
 function mermaidLines(text) {
   return text.split('\n').flatMap((l, i) => (/^```mermaid\s*$/.test(l) ? [i + 1] : []));
@@ -238,6 +254,7 @@ export function docRules(text, { language = 'en', docDir = '', exists = null, si
 
   const prose = proseLines(text);
   const own = anchors(text);
+  if (on('table-row')) for (const n of looseTableRows(prose)) add(n, 'table-row', 'a table row outside a table: the text above it cut the table in two, so it shows as plain text');
   // A <picture> runs from its opening line to its closing one; what lies between is read together.
   const pictures = [];
   let open = null;

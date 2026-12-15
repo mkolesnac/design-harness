@@ -159,7 +159,7 @@ doc-rules`'s (a README run checks a project's README with the same tool): low qu
 aside between two dashes, a `subgraph`, a label that starts like a list, a left-to-right
 chain of more than six boxes, a marking colour too pale or too dark or without a text
 colour, an image without a description, a link or a jump link that lands nowhere, a
-skipped heading level. The rest is the writer's, and the fresh reader's.
+skipped heading level, a table row cut off from its table. The rest is the writer's, and the fresh reader's.
 
 ## Writing to the owner
 

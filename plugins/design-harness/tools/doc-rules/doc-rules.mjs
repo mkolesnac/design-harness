@@ -18,6 +18,7 @@
  *                  with no dark-mode source or no <img>
  *   heading-level  a second top-level heading, or a heading that skips a level
  *   picture-size   a local picture over --max-kb (defaults.readme.maxPictureKB)
+ *   table-row      a table row cut off from its table, which shows as plain text
  *
  * Paths resolve from each doc's folder, a leading `/` from the repository's root (the
  * git work tree the doc is in), as GitHub resolves them. Prints `<file>:<line>: <rule>:

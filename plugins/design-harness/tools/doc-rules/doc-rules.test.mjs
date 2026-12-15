@@ -14,13 +14,21 @@ describe('doc-rules', () => {
     expect(parseArgs([]).error).toMatch(/name the Markdown file/);
     expect(parseArgs(['a.md', '--skip', 'tone']).error).toMatch(/no rule tone/);
     expect(parseArgs(['a.md', '--max-kb', '0']).error).toMatch(/kilobytes/);
-    expect(RULES).toHaveLength(9);
+    expect(RULES).toHaveLength(10);
   });
 
   test('the rules of English prose, in English only', () => {
     const text = 'The house „style".\n\nThe look — its type and colours — is open.\n';
     expect(rules(text)).toEqual(['1 quotes', '3 dash-aside']);
     expect(rules(text, { language: 'cs' })).toEqual([]);
+  });
+
+  test('a table row cut off from its table by a paragraph, and no row of a whole table or of code', () => {
+    const table = '| Stage | Asked |\n|---|:--:|\n| Look | which look |';
+    expect(rules(`# T\n\n${table}\n`)).toEqual([]);
+    expect(rules(`# T\n\n${table}\n\nA paragraph put inside it.\n| Learn | which lessons |\n`)).toEqual(['8 table-row']);
+    expect(rules('# T\n\n```\n| a | b |\n```\n')).toEqual([]);
+    expect(rules(`# T\n\n| a | b |\n`, { skip: ['table-row'] })).toEqual([]);
   });
 
   test('a diagram is reported on the line its block opens', () => {
