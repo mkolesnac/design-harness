@@ -2117,11 +2117,24 @@ from the layout component the page imports). A whole-site run's inventory:
   name written in two ways; each with its page, the line as it stands and the line put
   right. Each is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4), in a line
   the run wrote and in one it kept alike, whatever the note's scope: the fix mends the slip
-  and no other word of the line, where the line is written once, and takes no copy path.
+  and no other word of the line, where the line is written once, and takes no copy path;
+  the report lists each slip mended in a line the run did not write.
   Three are reported and not fixed: a slip in a customer's own words, in a wording the
   owner dictated (3 → „What the owner's words change"), and in a label a picture shows as
   the app shows it, which is the app's to mend first. The pages a fix changed are read once
   more by a fresh proofreader, within the two rounds.
+- **The site's every link is followed**, on every page and not only the built ones, since a
+  page renamed or a section gone breaks the links of pages the run never opened. The
+  capture agent, once the after captures are back, runs `design-harness link-check
+  --surface <s> --base <url> --start /,<the after captures' pages> --external` on the dev
+  server, which never asks the live site, and returns what it printed. A link broken inside
+  the site is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4) where the run
+  broke it: the build's diff adds or changes the link, or takes away or renames the page,
+  the file or the place it leads to. The fix leads it to where the thing now is, or takes
+  the link out where the thing went; an id a script adds is opened in the browser before it
+  is called broken. A link that was broken before the run, and every address on another
+  site, broken or unclear, is reported with the pages that hold it, and nothing is changed
+  for it.
 - **The built page is checked as a whole page and placed against the gallery** — 3 →
   „The built page is checked as a whole page, too" (the thumbnail's section count, every
   picture of the app read blind with `--question piece`, the hero's first screen with

@@ -136,7 +136,7 @@ the run's branch, so they reach your main branch when you merge.
 | **3 · Diagnose** | Two reviewers work separately and score the page out of 40: the higher, the better, with a band such as Acceptable or Good. When the page needs a redesign rather than fixes, it draws complete alternative designs: 2–3 on an app, three on a site. | Nothing, unless a fix would break a rule you wrote down: then you decide. |
 | **4 · Propose** | Prints the score, what it will change and why, every new line of text, and any assumptions it made. | Pick an alternative, only if it drew several. On a site there are more decisions here (see below). |
 | **5 · Build** | Writes a plan with 3–7 measurable goals, then builds it, commits it to its branch and runs your project's tests. | Nothing. |
-| **6 · Check** | Takes the same screenshots again; fresh reviewers compare before and after; every earlier problem is checked one by one. A missed goal goes back to the builder, at most twice. | Nothing. |
+| **6 · Check** | Takes the same screenshots again; fresh reviewers compare before and after; every earlier problem is checked one by one. On a site it also checks speed, spelling and links. A missed goal goes back to the builder, at most twice. | Nothing. |
 | **7 · Hand over** | Reports the score before and after, each goal met or missed, anything still open, and gives you the preview link (your site or app, or for a README the README as GitHub will show it, running on your computer from the run's branch) and the branch name. It never merges. | Try the preview, ask for more changes. |
 | **Learn** | Collects what you rejected or corrected and proposes each as a note. A design you picked or reacted to is kept as a picture in your gallery (a README keeps none). | "Write them all", or type the numbers of those to leave. Then merge the branch. |
 
@@ -392,22 +392,35 @@ picks the structure itself.
 
 ### Last checks on a finished page
 
-Once a site run has built its changes, it tests each page it took screenshots of:
+Every site run that changes something makes three more checks at stage 6, Check, before it
+hands the result over. The first two cover the pages the run took screenshots of. The
+third covers your whole site.
 
-- **Speed.** It loads the finished page the way a mid-range phone on a slow connection
-  would. The main content should appear within 2.5 seconds, and the page shouldn't jump
-  about while it loads. Both limits are Google's. If something the run added makes the
-  page too slow, Claude makes it lighter or loads it later, without dropping a picture or
-  typeface you picked. If the page was slow before, the report names the cause and Claude
-  changes nothing. The check can't tell you how fast your host answers or what real
-  visitors get. It also needs the finished version of your site on disk: if your project's
-  own checks don't make one, the report says speed wasn't measured.
+- **Speed.** Claude loads each page the way a mid-range phone on a slow connection would.
+  It uses two limits from Google: the largest picture or block of text should appear
+  within 2.5 seconds, and the page should barely move while it loads (a shift score under
+  0.1). If something the run added breaks a limit, Claude shrinks the file or has it load
+  after the rest. It never drops a picture or typeface you picked. If the cause was there
+  before the run, Claude names it in the report and leaves it alone; ask for a fix if you
+  want one.
 - **Spelling.** A fresh Claude reads every word on the page, including menus, the footer
-  and picture descriptions, and marks only definite mistakes: a misspelling, a missing or
-  doubled word, wrong grammar, or one name spelled two ways. Claude fixes these, also in
-  text that was there before the run. It leaves three kinds alone and tells you about them
-  in the report: a customer's own words, wording you gave it yourself, and a label copied
-  from your app.
+  and the hidden descriptions of pictures that blind visitors hear. It marks only definite
+  mistakes: a misspelling, a missing or doubled word, wrong grammar, or one name spelled
+  two ways. Claude corrects these, also in text that was there before the run, and the
+  report lists what it corrected there. Three kinds are only reported: a customer's own
+  words, wording you dictated during the run, and a label copied from your app.
+- **Links.** Claude follows every link on every page of your site, because renaming one
+  page can break a link on another. It repairs the links the run broke. The report lists
+  links that were already broken, and dead links to other sites. Some sites refuse
+  automatic visits, so a link to one of them may work even though Claude couldn't open it.
+  The report lists those separately, for you to try in your browser.
+
+**If the report says speed wasn't measured**, nothing is wrong with the page: Claude
+couldn't test it. The preview on your computer is a working version that loads differently
+from what visitors get. The speed check needs the version you would publish, which a
+site's build command makes. A run uses that command when your project has a script called
+`build`. If yours has none, ask Claude to add one, then run `/design-harness:init` again
+so that later runs use it.
 
 ## Keeping the site in step with your app
 
@@ -896,7 +909,7 @@ them yourself.
 |---|---|---|
 | Screenshots | Pages and mock-ups at set sizes; app screens state by state while signed in; walks through forms and menus; a README as GitHub shows it, in light and dark mode | `mock-shots`, `app-shots`, `site-walks`, `md-preview` |
 | Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast; a page as it looks in shades of grey and to colour-blind eyes; how fast a site's finished pages load on a phone with a slow connection | `measure`, `contrast`, `lightest-pixel`, `vision`, `load-speed` |
-| Reading | A page's words in reading order; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `nbsp-diff`, `doc-rules` |
+| Reading | A page's words in reading order; a site's links, followed one by one; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `link-check`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options | `page-mock`, `option-sheet` |
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |
 | Pictures | Generated pictures in saved styles, cropping, web-ready files; a README's diagrams and terminal pictures in a light and a dark version, still or moving | `image`, `crop`, `prepare-web`, `readme-pictures` |

@@ -439,8 +439,9 @@ take these):
   target missed is fixed only where the run brought the cause, by how a thing is delivered
   and never by dropping what the owner picked; and one fresh proofreader reads every built
   page's words, whose certain slips are fixed in new and kept lines alike, but for a
-  customer's own words, a wording the owner dictated and an app's label, which are reported
-  (`docs/site/core.md` → 6);
+  customer's own words, a wording the owner dictated and an app's label, which are reported;
+  and the whole site's links are followed, those the run broke fixed, the older ones and
+  those to other sites reported (`docs/site/core.md` → 6);
 - it ends as `docs/site/run.md` → „The end of a run" says: the settle question asked by the run
   itself, exactly where `docs/site/settle.md` → „When it is asked" asks it and
   as „Who asks it, and when" says, and nowhere else.

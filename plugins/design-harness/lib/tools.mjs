@@ -96,6 +96,12 @@ export const TOOLS = [
     summary: "a served page's words in rendered order: headings, links, landmarks, alt text, islands",
   },
   {
+    name: 'link-check',
+    run: 'node',
+    path: 'tools/link-check/link-check.mjs',
+    summary: 'follow every link of a running site: pages, pictures and files that do not answer, jump links that land nowhere, and (--external) addresses on other sites',
+  },
+  {
     name: 'page-set',
     run: 'node',
     path: 'tools/page-set/page-set.mjs',
