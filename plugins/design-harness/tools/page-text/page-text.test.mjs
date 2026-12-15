@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { decodeEntities, formatPage, htmlToOutline, pageStem, parsePageTextArgs } from './pageTextLib.mjs';
+import { decodeEntities, formatPage, htmlToOutline, pageStem, parsePageTextArgs, readHead } from './pageTextLib.mjs';
 
 describe('parsePageTextArgs', () => {
   test('reads the base without its trailing slash, the pages and the out folder', () => {
@@ -81,9 +81,37 @@ describe('htmlToOutline', () => {
   });
 });
 
+describe('readHead', () => {
+  test('reads the description, the tab icon and the share picture, whatever the order and quotes of their attributes', () => {
+    const head = `<html><head><meta data-x content='Bill by the word &amp; get paid.' name=description>
+      <link rel="stylesheet" href="/a.css"><link href="/icon.svg" type="image/svg+xml" rel="shortcut icon">
+      <meta property="og:image" content="https://wordbill.example/share/index.jpg"></head><body></body></html>`;
+    expect(readHead(head)).toEqual({
+      description: 'Bill by the word & get paid.',
+      icon: '/icon.svg',
+      sharePicture: 'https://wordbill.example/share/index.jpg',
+    });
+  });
+
+  test('names none that is missing, empty, commented out or outside the head, and takes no touch icon for the tab icon', () => {
+    const html = `<head><meta name="description" content=" "><!-- <link rel="icon" href="/old.svg"> -->
+      <link rel="apple-touch-icon" href="/touch.png"></head><body><meta property="og:image" content="/x.png"></body>`;
+    expect(readHead(html)).toEqual({ description: '', icon: '', sharePicture: '' });
+  });
+
+  test('falls back to the Twitter card\'s picture', () => {
+    expect(readHead('<head><meta name="twitter:image" content="/card.png"></head>').sharePicture).toBe('/card.png');
+  });
+});
+
 describe('formatPage and pageStem', () => {
   test('heads a page with its path and status, and names its file as mock-shots does', () => {
-    expect(formatPage('/pricing/', 200, { title: 'T', description: 'D', text: 'x' })).toBe('## /pricing/ · 200\nTITLE T\nDESCRIPTION D\n\nx\n');
+    expect(formatPage('/pricing/', 200, { title: 'T', description: 'D', icon: '/i.svg', sharePicture: '/s.jpg', text: 'x' })).toBe(
+      '## /pricing/ · 200\nTITLE T\nDESCRIPTION D\nTAB ICON /i.svg\nSHARE PICTURE /s.jpg\n\nx\n',
+    );
+    expect(formatPage('/', 200, { title: 'T', description: '', icon: '', sharePicture: '', text: 'x' })).toBe(
+      '## / · 200\nTITLE T\nDESCRIPTION (none)\nTAB ICON (none)\nSHARE PICTURE (none)\n\nx\n',
+    );
     expect(pageStem('/')).toBe('index');
     expect(pageStem('/features/invoices/')).toBe('features-invoices');
   });

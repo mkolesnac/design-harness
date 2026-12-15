@@ -137,7 +137,7 @@ the run's branch, so they reach your main branch when you merge.
 | **3 · Diagnose** | Two reviewers work separately and score the page out of 40: the higher, the better, with a band such as Acceptable or Good. When the page needs a redesign rather than fixes, it draws complete alternative designs: 2–3 on an app, three on a site. | Nothing, unless a fix would break a rule you wrote down: then you decide. |
 | **4 · Propose** | Prints the score, what it will change and why, every new line of text, and any assumptions it made. | Pick an alternative, only if it drew several. On a site there are more decisions here (see below). |
 | **5 · Build** | Writes a plan with 3–7 measurable goals, then builds it, commits it to its branch and runs your project's tests. | Nothing. |
-| **6 · Check** | Takes the same screenshots again; fresh reviewers compare before and after; every earlier problem is checked one by one. On a site it also checks speed, spelling and links. A missed goal goes back to the builder, at most twice. | Nothing. |
+| **6 · Check** | Takes the same screenshots again; fresh reviewers compare before and after; every earlier problem is checked one by one. On a site it also checks speed, spelling, links and how a page looks elsewhere, such as in a search result. A missed goal goes back to the builder, at most twice. | Nothing. |
 | **7 · Hand over** | Reports the score before and after, each goal met or missed, anything still open, and gives you the preview link (your site or app, or for a README the README as GitHub will show it, running on your computer from the run's branch) and the branch name. It never merges. | Try the preview, ask for more changes. |
 | **Learn** | Collects what you rejected or corrected and proposes each as a note. A design you picked or reacted to is kept as a picture in your gallery (a README keeps none). | "Write them all", or type the numbers of those to leave. Then merge the branch. |
 
@@ -398,9 +398,9 @@ picks the structure itself.
 
 ### Last checks on a finished page
 
-Every site run that changes something makes three more checks at stage 6, Check, before it
-hands the result over. The first two cover the pages the run took screenshots of. The
-third covers your whole site.
+Every site run that changes something makes four more checks at stage 6, Check, before it
+hands the result over. The first three cover the pages the run took screenshots of. The
+fourth covers your whole site.
 
 - **Speed.** Claude loads each page the way a mid-range phone on a slow connection would.
   It uses two limits from Google: the largest picture or block of text should appear
@@ -416,6 +416,14 @@ third covers your whole site.
   report lists what it corrected there. Four kinds are only reported: a customer's own
   words; wording that is yours, such as your guarantee or a line you dictated during the
   run; text copied from your app; and lettering that is part of a generated picture.
+- **How the page looks elsewhere.** People also meet a page in a search result, in a
+  browser tab and as a link in a message. So a page the run designed as a whole gets a
+  description, the one or two sentences a search engine can show under its link. Claude
+  prints it for you with the page's other text. If your site has no tab icon, the run makes
+  one from your logo, or from the first letter of your product's name. A shared link shows
+  a picture of the top of the page, but only when your site's files or notes say what its
+  public web address is. Otherwise the report says that shared links show no picture yet.
+  After a smaller run, the report only names what is missing.
 - **Links.** Claude follows every link on every page of your site, because renaming one
   page can break a link on another. It repairs the links the run broke. The report lists
   links that were already broken, and dead links to other sites. Some sites refuse
@@ -948,7 +956,7 @@ them yourself.
 |---|---|---|
 | Screenshots | Pages and mock-ups at set sizes; app screens state by state while signed in; walks through forms and menus; a README as GitHub shows it, in light and dark mode | `mock-shots`, `app-shots`, `site-walks`, `md-preview` |
 | Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast; a page as it looks in shades of grey and to colour-blind eyes; how fast a site's finished pages load on a phone with a slow connection | `measure`, `contrast`, `lightest-pixel`, `vision`, `load-speed` |
-| Reading | A page's words in reading order; a site's links, followed one by one; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `link-check`, `nbsp-diff`, `doc-rules` |
+| Reading | A page's words in reading order, with its description, tab icon and shared picture; a site's links, followed one by one; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `link-check`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options | `page-mock`, `option-sheet` |
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |
 | Pictures | Generated pictures in saved styles, cropping, web-ready files; a README's diagrams and terminal pictures in a light and a dark version, still or moving | `image`, `crop`, `prepare-web`, `readme-pictures` |

@@ -83,8 +83,35 @@ function landmark(tag, name) {
 const LANDMARKS = 'header|nav|main|footer|section|aside|figure|form|dialog|details';
 const BLOCKS = 'p|li|div|figcaption|blockquote|summary|dt|dd|tr|th|td|label|button|ul|ol|dl|table';
 
+/** A tag's attributes by lower-case name, whatever their order and quotes. */
+function attributes(tag) {
+  const found = {};
+  for (const [, name, double, single, bare] of tag.matchAll(/\s([a-z][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
+    found[name.toLowerCase()] ??= decodeEntities(double ?? single ?? bare ?? '');
+  }
+  return found;
+}
+
 /**
- * The page's title, meta description and visible text in rendered order:
+ * What stands for the page outside the site, read from its head: the meta
+ * description a search result shows, the address of the icon a browser tab
+ * shows (`rel="icon"`, or „shortcut icon"), and the picture a shared link shows
+ * (`og:image`, else `twitter:image`). Each is '' where the head names none.
+ */
+export function readHead(html) {
+  const head = (html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i) ?? [null, html])[1]
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1>/gi, '');
+  const metas = [...head.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => attributes(tag));
+  const meta = (name) => metas.find((m) => (m.name ?? m.property ?? '').toLowerCase() === name && m.content?.trim())?.content.trim() ?? '';
+  const icon = [...head.matchAll(/<link\b[^>]*>/gi)]
+    .map(([tag]) => attributes(tag))
+    .find((l) => l.href && (l.rel ?? '').toLowerCase().split(/\s+/).includes('icon'));
+  return { description: meta('description'), icon: icon?.href ?? '', sharePicture: meta('og:image') || meta('twitter:image') };
+}
+
+/**
+ * The page's title, its head's facts (`readHead`) and its visible text in rendered order:
  * headings as `#h1 …`, links as `text → href`, landmarks as `«tag #id .class
  * @label»`, images with alt text as `[img: …]`, islands (elements named
  * `islandTag`, their component from `component-url`) as `[island Name]` …
@@ -92,9 +119,6 @@ const BLOCKS = 'p|li|div|figcaption|blockquote|summary|dt|dd|tr|th|td|label|butt
  */
 export function htmlToOutline(html, { islandTag = null } = {}) {
   const title = decodeEntities((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) ?? [])[1]?.trim() ?? '');
-  const description = decodeEntities(
-    (html.match(/<meta\s+name="description"\s+content="([^"]*)"/i) ?? html.match(/<meta\s+content="([^"]*)"\s+name="description"/i) ?? [])[1] ?? '',
-  );
   let body = (html.match(/<body[\s\S]*<\/body>/i) ?? [html])[0];
   body = body.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1>/gi, '');
   if (islandTag) {
@@ -129,10 +153,23 @@ export function htmlToOutline(html, { islandTag = null } = {}) {
     .map((line) => line.replace(/[ \t]+/g, ' ').trim())
     .filter(Boolean)
     .join('\n');
-  return { title, description, text };
+  return { title, ...readHead(html), text };
 }
 
-/** The block printed for one page: its path, HTTP status, title, description and text. */
+/**
+ * The block printed for one page: its path, HTTP status, title, description,
+ * tab icon, share picture and text. A head's fact the page lacks is printed
+ * `(none)`, so it is seen to be missing.
+ */
 export function formatPage(page, status, outline) {
-  return [`## ${page} · ${status}`, `TITLE ${outline.title}`, `DESCRIPTION ${outline.description}`, '', outline.text, ''].join('\n');
+  return [
+    `## ${page} · ${status}`,
+    `TITLE ${outline.title}`,
+    `DESCRIPTION ${outline.description || '(none)'}`,
+    `TAB ICON ${outline.icon || '(none)'}`,
+    `SHARE PICTURE ${outline.sharePicture || '(none)'}`,
+    '',
+    outline.text,
+    '',
+  ].join('\n');
 }

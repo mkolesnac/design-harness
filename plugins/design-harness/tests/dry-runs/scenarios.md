@@ -445,6 +445,11 @@ take these):
   a picture shows as the app has it and a generated picture's lettering, which are reported;
   and the whole site's links are followed, those the run broke fixed, the older ones and
   those to other sites reported (`docs/site/core.md` → 6);
+- a page built whole (`docs/site/core.md` → 3 → „A page built whole has a description") ends
+  with a description, printed before the build and never asked, and the site with a tab
+  icon; the fixture states no public address, so no tag of a shared link is written, no
+  picture of one taken and no question asked about it, and the report says so in one line; a
+  run that builds no page whole writes none of these and reports what is missing;
 - it ends as `docs/site/run.md` → „The end of a run" says: the settle question asked by the run
   itself, exactly where `docs/site/settle.md` → „When it is asked" asks it and
   as „Who asks it, and when" says, and nowhere else.

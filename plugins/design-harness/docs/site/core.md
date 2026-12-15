@@ -266,7 +266,7 @@ The site's own agents:
 | Material | 3 | on a run that starts a hooks agent, once the site inventory is back | eight to twelve selling points (fewer where the source and the facts hold fewer), each with the passage it rests on and the objection it answers, in the order of how much a visitor wants the result (`docs/site/page.md` → 3 → „The material") |
 | Hooks | 3 | on a run that writes several arguments, once the material is back, beside Assessment A | ten to fifteen hooks, each with the pain it opens on, its promise, its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
 | Argument and copy | 3 | captures and inventories are back and, on a run that starts a hooks agent, the material too; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines the fix round changed |
-| Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes, the product facts and the trust slots the notes name, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator") |
+| Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes, the product facts and the trust slots the notes name, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator"); for a page the run builds whole, its description (3 → „A page built whole has a description") |
 | Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags; on a run that writes several arguments, each argument's whole read too — what it would remember, and whether it would take the door or stay with what it does today, a yes with the line that moved it — read once more after the fix round (3 → „The copy reader") |
 | Register readers (one per argument) | 3 | on a run that writes several arguments, beside the evaluator and the copy reader; a fresh one after the fix round | every line an established company would be embarrassed to publish, with its word, the page read blind among two of the register sheet's (`docs/site/page.md` → 3 → „The register") |
 | Comparison readers (three) | 3 | on a run that writes several arguments, once every argument's lines are final, all three together | each: which first screens it would read on from, every argument ranked by how much it makes the visitor want the product, what decided and what doubt is left (`docs/site/page.md` → 3 → „The arguments, compared") |
@@ -1189,6 +1189,19 @@ from the layout component the page imports). A whole-site run's inventory:
     is written in the run's tree and is committed with the run's work („What the site adds to
     the shared steps" → „Constraints"); the report names the file and the sites it
     quotes, in one line.
+- **A page built whole has a description** — the page's `description`, the sentence or two
+  a search engine prints under its link; without one the engine picks some text of the
+  page. A page is **built whole** when the run builds its body, not its frame alone, in a
+  picked language, on the current candidate, or in a page rework's picked composition. Once such a
+  page's argument is settled and its lines are final, the writer (started for this alone
+  where no line changed) writes the description in the page's language: at most 155
+  characters that say what the product is and what the visitor gets. It says only what
+  the page's own lines say, so nobody checks it against the facts again; it answers to
+  Voice, and goes through `design-harness evaluate-copy` once, written again once on a
+  FAIL. One the page has already is kept where it is still true of the settled page. The
+  description is printed, never asked, in the first message the run prints once it is
+  written, step 4's or a later one, and before the build. A run that builds no page whole
+  writes none.
 - **The copy-fit pass — Assessment A on the new lines, before the synthesis.**
   Assessment A judged how today's lines sit in the design; the synthesis decides on the
   lines the writer returned, so where they differ A has judged words that will not ship.
@@ -2000,6 +2013,24 @@ from the layout component the page imports). A whole-site run's inventory:
   their order.
 - **A frame change siblings share** is also an edit to the shared layout component and
   its header comment.
+- **What stands for a page outside the site** — in a search result, a browser tab, a
+  shared link. The spec gives each page built whole (3 → „A page built whole has a
+  description") three things in its head, the last two read first with `design-harness
+  page-text` (its `TAB ICON` and `SHARE PICTURE` lines):
+  - **its description**, as printed;
+  - **a tab icon**, where the site has none: one SVG in the site's served public folder,
+    linked by the frame every page shares. It is the product's mark, drawn as the site's
+    „Design-run instructions" say a build draws it; where they name none, or the mark
+    cannot be made out at 16 px, the first letter of the product's name in the look's
+    display face, drawn as an outline, in the look's colours. An icon the site has stays,
+    save a letter an earlier run made, which a build that replaces the look draws again;
+  - **the tags of a shared link**, where the site's configuration or its records state
+    its public address: the page's title, its description, its address and its picture
+    (`og:` tags, and the large card), each address absolute. The picture is
+    `share/<the page's stem>.jpg` in the served public folder, 1200 × 630, which step 6
+    takes of the built page, again where an earlier run made one. A site that makes its
+    share pictures in a way of its own keeps it. Where no address is stated, the tags are
+    left out, nothing is asked, and the report says so (7).
 - **A site-wide change** is the shared step 5's three-part deliverable with the site's
   parts: the stylesheet with its role index (the token source), the rule in `DESIGN.md`,
   and the redone checks that attach to it, as the site's „Design-run instructions" name
@@ -2139,6 +2170,21 @@ from the layout component the page imports). A whole-site run's inventory:
   text a picture shows as the app has it, which is the app's to mend first; and in a
   generated picture's lettering, which the lettering check above handles. The pages a fix changed are read once
   more by a fresh proofreader, within the two rounds.
+- **What stands for each page outside the site is checked**, in the files `page-text` wrote
+  for the proofreader: their `DESCRIPTION`, `TAB ICON` and `SHARE PICTURE` lines. On a page
+  built whole (3 → „A page built whole has a description") a `(none)` is a miss of the fix
+  rounds (`docs/engine/steps.md` → 6, item 4), `SHARE PICTURE`'s only where the site's
+  public address is stated (5 → „What stands for a page outside the site"), and so is a
+  description other than the one printed, a slip the proofreader had mended aside. On any
+  other page it is reported, and nothing is changed for it. **The shared link's picture is
+  taken last**, once the fix rounds are over, of each page built whole whose tags name
+  `share/<stem>.jpg`: the capture agent runs `design-harness mock-shots <scratchpad>/share
+  --surface <s> --base <url> --pages <those pages> --viewports 1200x630`, writes each
+  first screen into the site with `design-harness crop <its -first.png> <the served
+  public folder>/share/<stem>.jpg --rect 0,0,1200,630`, and commits the pictures on the
+  run's branch by their paths. A correction made after that which changes a page's first
+  screen takes its picture again. Under `--verify` none is taken: a picture the tags name
+  and the tree does not hold joins the fix list, with these two commands.
 - **The site's every link is followed**, on every page and not only the built ones, since a
   page renamed or a section gone breaks the links of pages the run never opened. The
   capture agent, once the after captures are back, runs `design-harness link-check
@@ -2198,6 +2244,12 @@ from the layout component the page imports). A whole-site run's inventory:
   where it would stand (the footer, or a page of its own): a line for the owner to have
   added through its one writer (`docs/site/records.md` → „One writer per trust fact").
   Where `PRODUCT.md` says it is not named on the site, nothing is listed.
+- **Outside the site:** for each page built whole, its description, and the tab icon and
+  the shared link's picture the run made, each linked by its full absolute path. Where no
+  public address is stated (5 → „What stands for a page outside the site"), one line says
+  that a shared link shows no picture until the site's configuration states it. A
+  description or an icon missing on a page the run did not build whole is one line for
+  them all, naming the pages.
 - **New stagings and missing shots:** each staging a built picture brought that the
   site did not show before, so the owner can keep it as an example (`IDENTITY.md` →
   „Fixed and open"), and, where the project has a `ui` surface, each shot a brief found
