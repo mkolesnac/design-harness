@@ -437,7 +437,10 @@ take these):
   content to make names each as an item to collect;
 - a run that built measures each built page's loading on the site's finished build, and a
   target missed is fixed only where the run brought the cause, by how a thing is delivered
-  and never by dropping what the owner picked (`docs/site/core.md` → 6);
+  and never by dropping what the owner picked; and one fresh proofreader reads every built
+  page's words, whose certain slips are fixed in new and kept lines alike, but for a
+  customer's own words, a wording the owner dictated and an app's label, which are reported
+  (`docs/site/core.md` → 6);
 - it ends as `docs/site/run.md` → „The end of a run" says: the settle question asked by the run
   itself, exactly where `docs/site/settle.md` → „When it is asked" asks it and
   as „Who asks it, and when" says, and nowhere else.

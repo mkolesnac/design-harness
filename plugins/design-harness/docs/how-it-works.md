@@ -402,6 +402,12 @@ Once a site run has built its changes, it tests each page it took screenshots of
   changes nothing. The check can't tell you how fast your host answers or what real
   visitors get. It also needs the finished version of your site on disk: if your project's
   own checks don't make one, the report says speed wasn't measured.
+- **Spelling.** A fresh Claude reads every word on the page, including menus, the footer
+  and picture descriptions, and marks only definite mistakes: a misspelling, a missing or
+  doubled word, wrong grammar, or one name spelled two ways. Claude fixes these, also in
+  text that was there before the run. It leaves three kinds alone and tells you about them
+  in the report: a customer's own words, wording you gave it yourself, and a label copied
+  from your app.
 
 ## Keeping the site in step with your app
 

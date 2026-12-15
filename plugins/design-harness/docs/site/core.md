@@ -271,6 +271,7 @@ The site's own agents:
 | Register readers (one per argument) | 3 | on a run that writes several arguments, beside the evaluator and the copy reader; a fresh one after the fix round | every line an established company would be embarrassed to publish, with its word, the page read blind among two of the register sheet's (`docs/site/page.md` → 3 → „The register") |
 | Comparison readers (three) | 3 | on a run that writes several arguments, once every argument's lines are final, all three together | each: which first screens it would read on from, every argument ranked by how much it makes the visitor want the product, what decided and what doubt is left (`docs/site/page.md` → 3 → „The arguments, compared") |
 | Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, or whose section reader keeps today's section (`docs/site/maintain.md` → „Where a site run stops" → „The first screens"), where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
+| Proofreader | 6 | the capture agent has written the built pages' words; a fresh one for the pages a fix changed | every certain slip of spelling, grammar or a name, with the line put right (6 → „Every built page is proofread") |
 
 **What runs together.** The argument agent starts beside the design review; on a run that
 starts a hooks agent, both it and the hooks agent wait for the material agent. The copy
@@ -2103,6 +2104,24 @@ from the layout component the page imports). A whole-site run's inventory:
   again. Any other ✗, and any file the tool names as not found that the build's diff did
   not bring, is reported under its page with the tool's lines, and nothing is changed for
   it.
+- **Every built page is proofread.** The copy path read the lines the run wrote, for
+  whether a native writer would write them; nobody has read the page's every word for a
+  slip. The capture agent, once the after captures are back, writes each captured page's
+  words with `design-harness page-text --surface <s> --base <url> --pages <the pages>
+  --out <folder>`, and one fresh **proofreader** gets only those files, the after captures
+  of the same pages (whole, and the later screens of their interactive parts), the page's
+  language and the product's name (the product facts' title). It is told that a wording it
+  would merely put differently is no mistake, and that a word the file splits or joins
+  where the capture shows it whole is the file's slip and none of the page's. It returns only what is certainly wrong: a misspelt word, a
+  word missing or doubled, grammar or punctuation the language leaves no choice about, one
+  name written in two ways; each with its page, the line as it stands and the line put
+  right. Each is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4), in a line
+  the run wrote and in one it kept alike, whatever the note's scope: the fix mends the slip
+  and no other word of the line, where the line is written once, and takes no copy path.
+  Three are reported and not fixed: a slip in a customer's own words, in a wording the
+  owner dictated (3 → „What the owner's words change"), and in a label a picture shows as
+  the app shows it, which is the app's to mend first. The pages a fix changed are read once
+  more by a fresh proofreader, within the two rounds.
 - **The built page is checked as a whole page and placed against the gallery** — 3 →
   „The built page is checked as a whole page, too" (the thumbnail's section count, every
   picture of the app read blind with `--question piece`, the hero's first screen with
