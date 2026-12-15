@@ -124,4 +124,6 @@ and its commits and no preview link (`docs/engine/steps.md` → „Unattended ru
 (`auto`)"). The report's last line is the lessons line (`docs/engine/steps.md` → 7 →
 „The lessons line"). The learnings are step 8's: when the owner says the work is done,
 the run starts `/design-harness:lessons <s>`, which files the session's lessons
-(`docs/engine/steps.md` → 8).
+(`docs/engine/steps.md` → 8). A run that is a part of a creation prints no lessons line and
+starts no lessons: the creation does, once (`docs/engine/create.md` → „A part's start and
+end").

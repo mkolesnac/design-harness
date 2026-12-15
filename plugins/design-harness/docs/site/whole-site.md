@@ -71,7 +71,9 @@ Joins step 2 of every whole-site run, on both routes.
   URL> --pages <the same paths, an interactive surface's left out: it is never captured at
   rest> --viewports <the judging viewport> --css "<the logo's
   selector>{visibility:hidden!important}"` (the selector the stylesheet's role index
-  names for the product's mark); and the first screen of any page
+  names for the product's mark) — not taken on a placeholder page (`docs/site/core.md` →
+  3 → „Assessment A"), whose role index names no mark, as a new site's scaffold: there is
+  no logo to hide, and the capture list says so in one line; and the first screen of any page
   whose hero or stage grows with the window at the owner's width as well (the first of
   `surfaces.<s>.viewports.owner`; none where that list is empty). The sample serves the
   look and the words; which pages the site has is judged from every page, by the

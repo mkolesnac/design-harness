@@ -3,10 +3,10 @@
 The settle question of the marketing-site procedure: whether the look a design session
 built is the site's look from now on, or a page's composition the page's — and what each
 answer writes. It is asked once, after the session's corrections to the build and never
-earlier in a run: by the site run itself at its end, or when the owner asks for it
-(below, „Who asks it, and when").
+earlier in a run: by the site run itself at its end, or when the owner asks for it — in
+a creation, by the creation, at the points it names (below, „Who asks it, and when").
 
-**Where it is read.** By a site run at its end (below, „Who asks it, and when"), whose
+**Where it is read.** By a site run at its end, or by a creation (below, „Who asks it, and when"), whose
 settings' values are its step-0 `design-harness config show` output (rerun in its
 worktree); and by `/design-harness:improve` when the owner's note asks to settle
 (`skills/improve/SKILL.md` → „Step 0", item 4), which has checked the settings and
@@ -40,6 +40,11 @@ conversation. `auto` last: an unattended caller (below).
   whole-site session asks once per
   page it ran a page rework on. A settle that has just settled the look asks no page
   question: every page then starts as `composition: exploring`.
+- **In a creation**, apart from these conditions: the look once its homepage is built,
+  and, where the owner settled that look there, every page it built once the owner says
+  the work is done — the homepage, built as the
+  look's candidate, and each page whose composition its run took on recommendation —
+  as `docs/engine/create.md` → 5 and „The end" say.
 - **Not asked** by a session that built no new candidate look and ran no page rework on
   a page whose line reads exploring at the run's end —
   fixes, a picture, a section, a build on the current candidate, a page kept settled —
@@ -55,7 +60,7 @@ conversation. `auto` last: an unattended caller (below).
   the lessons line, with one line saying the question comes then, so the owner answers
   after any
   corrections to the build. The run reads this doc and asks its question; nothing else
-  asks it in the run's place.
+  asks it in the run's place, save in a creation (below).
 - **The owner may ask for it** — `/design-harness:improve <s> settle`, or the same words
   to a session — after a session whose run ended before the owner said the work was
   done: the run reads what the session's site runs did from their reports (or the note)
@@ -70,7 +75,7 @@ conversation. `auto` last: an unattended caller (below).
   report to the caller returns the question as a decision-stop item
   (`docs/engine/steps.md` → „Unattended runs (`auto`)") — the question, its two options,
   „Keep exploring" as the recommendation, and the rule that only the owner settles the
-  look or a page.
+  look or a page. A part of a creation returns none: its creation asks the question.
 
 ## The question
 

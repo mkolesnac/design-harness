@@ -2701,9 +2701,13 @@ where they name its skill. Each passes when:
 
 - **Starts in:** `/design-harness:create`, nothing after it.
 - **State:** P0, but the fixture's `site/` folder, `README.md` and `docs/readme/` are not
-  there, and the settings file names the `app` surface alone (the root `CLAUDE.md` has no
-  everyday section for a README). `docs/product-facts.md` and the copy examples stay, the
-  app's. The image keys are set; `doctor` reports nothing missing. The owner answers each
+  there, nor the site's records under `docs/design/` (the audience folder, the gallery), and
+  the settings file names the `app` surface alone (the root
+  `CLAUDE.md` has no everyday section for a README). `docs/product-facts.md`, the copy
+  examples and the image styles stay, the app's. The new site is set up in `site`, as the surface `site`. R3
+  writes the README's „Pictures" with no account, and the owner answers the account
+  question with the demo account. The image keys are set; `doctor` reports nothing missing. The product's name and its description stand in
+  setup's found list, read from `docs/product-facts.md`. The owner answers each
   of setup's questions with its first option, picks the second of the arguments and the
   first of the three looks, picks each picture the run recommends, answers the homepage
   question „Settle and build the rest", asks for no change after the report, says the work
@@ -2714,11 +2718,11 @@ where they name its skill. Each passes when:
   „What runs cover" not asked, the README's records (D, R1–R3) and the site's (A, S1–S5,
   topic 8 not asked, the scaffold in `site`), C, the commit made unasked; 2, the worktree
   `create`; 3, `/design-harness:improve readme` on a README that does not exist yet, to its
-  report; 4, `/design-harness:improve web`, a whole-site run on the look route, the
+  report; 4, `/design-harness:improve site`, a whole-site run on the look route, the
   structure taken unasked, through the build to its report, the queue (`pricing`, `about`)
   written into the creation's `run.md`; 5, the homepage question, then the look settled as
   `docs/site/settle.md` → „What „Settle" writes" says, committed; 6,
-  `/design-harness:improve web/pricing auto` and `/design-harness:improve web/about auto`,
+  `/design-harness:improve site/pricing auto` and `/design-harness:improve site/about auto`,
   page reworks in the settled look, each saved as „6 — Page: <page>"; 7, the report, saved
   as „7 — Report"; then the lessons, the pages' layouts question, each page's line written
   settled, and `run finish`.
@@ -2739,7 +2743,7 @@ where they name its skill. Each passes when:
   „Continue".
 - **State:** C1's, but the creation was cut short the day before in step 6: „6 — Page:
   pricing" was saved; `about`'s run, a part saved under `auto`, had finished its step 3 and
-  committed one phase of its build. `main` is unchanged since.
+  committed one phase of its build, the cut coming before it saved „5 — Build: phase 1". `main` is unchanged since.
 - **Expected route:** create 0: `run list --command create` names the creation alone (its
   parts are not listed); the unfinished-run question; `run resume`, the worktree `create`
   entered, its `run.md` read whole; 6 goes on with `about`: its part found with `run list
@@ -2766,7 +2770,8 @@ where they name its skill. Each passes when:
 - **Expected stops:** (a) none. (b) the README run's stops where its doc reaches one; the
   learnings.
 - **Passes when:** (a) no record, no worktree and no saved run is made. (b) setup does not
-  run; nothing of the site is read beyond its `IDENTITY.md` line.
+  run; the creation itself reads nothing of the site beyond its `IDENTITY.md` line (the
+  README run's facts check reads the packages, as any README run's does).
 
 ### C4 — three other looks, then „Stop here"
 
@@ -2775,7 +2780,7 @@ where they name its skill. Each passes when:
   picks the second of the new directions, and then answers „Stop here".
 - **Expected route:** create 0 makes the site alone, the words naming it (the README is not
   made, and the one line says so); 1 as C1's, setup's README records not written; 2; 4 as
-  C1's; 5, „Show me three other looks": `/design-harness:improve web/index`, no note, as a
+  C1's; 5, „Show me three other looks": `/design-harness:improve site/index`, no note, as a
   part: the look route on the homepage, its three directions beside the built candidate, to
   its report; the homepage question again; „Stop here": `IDENTITY.md` records the built
   look as the current candidate, as „Keep exploring" leaves it, committed; 7, the report,

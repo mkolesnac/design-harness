@@ -299,7 +299,9 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
 
 - **The route is the entry point**, but a structural output (merging, removing or
   moving pages) is built only when the owner picks it at a whole-site run's structure
-  stop (`docs/site/whole-site.md` → „Where a site run stops" → „The site's structure").
+  stop (`docs/site/whole-site.md` → „Where a site run stops" → „The site's structure"), or,
+  in a creation's whole-site run, where the structure agent ranks it first
+  (`docs/engine/create.md` → 4).
 - Under `auto`, a decision-stop item naming the recommended change answers a note whose
   answer is the owner's to pick, as a site's structure is.
 
@@ -371,8 +373,9 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   step's options.
 - **Copy.** The site's lines answer to its substance test and its product facts (4 →
   „Copy").
-- **Structure.** The owner picks the structure at a whole-site run's structure stop,
-  and a page run queues its structural proposals for one (3 → Assessment A, „A
+- **Structure.** The owner picks the structure at a whole-site run's structure stop (in
+  a creation's whole-site run the structure agent's first-ranked one is taken:
+  `docs/engine/create.md` → 4), and a page run queues its structural proposals for one (3 → Assessment A, „A
   structural proposal").
 - **Moving pictures.** The site's pictures may move (so the shared step 4 → „What the
   run decides itself" → „A generated moving picture is built as its still" applies,
@@ -2136,7 +2139,8 @@ from the layout component the page imports). A whole-site run's inventory:
 
 The settle question at the end of a run that built a candidate or reworked an exploring
 page: `docs/site/settle.md`, asked by the run itself (under `auto`, a
-decision-stop item); a built composition's record:
+decision-stop item; in a creation, by the creation: `docs/engine/create.md`); a built
+composition's record:
 `docs/site/page.md` → 7.
 
 ## Constraints

@@ -7,7 +7,7 @@ model: inherit
 # Dry-run walker
 
 You walk dry runs of the `design-harness` plugin's procedure — runs on a marketing site and on
-a product's UI (`/design-harness:improve`, `init`, `lessons`, `sync`) — followed through the procedure's text, on paper,
+a product's UI (`/design-harness:improve`, `init`, `lessons`, `sync`, `create`) — followed through the procedure's text, on paper,
 without running them. You are given one
 set of runs. For each run you follow the procedure step by step from the command the owner
 types to the run's end, citing the passage each step follows, and you hold the run to its
@@ -44,7 +44,7 @@ The prompt that starts you names:
    set (given a list of run IDs, the sections holding them). Another set's runs are not
    yours to read: no run refers to one.
 2. Every file „The sets" lists for your set: the common reading, the reading of its
-   kind (the site reading for sets 1–4 and 7, the product-UI reading for set 5, the README reading for set 6) and your set's
+   kind (the site reading for sets 1–4, 7 and 8, the product-UI reading for set 5, the README reading for sets 6 and 8) and your set's
    additions. Read each file **in full** — a file too long for one read in parts, by
    `offset` and `limit`, until its last line; nothing skipped, nothing read by excerpt
    or search alone. Grep finds a passage again; it never replaces reading. The Intent

@@ -23,11 +23,13 @@ part of a creation.
 
 ## What a creation makes
 
-- **A site**, where the project has no surface of kind `site`, or where its only site is
-  still its starter page: the first line of its `IDENTITY.md`
-  (`surfaces.<s>.records.identity`) reads `look: exploring` and its „Built so far" names
-  nothing built in a look. A site with a look built is not created again: the creation
-  says so in one line and names `/design-harness:improve <s>`.
+- **A site**, where the project has no marketing site, or where its only one is still the
+  starter page setup makes (`skills/init/scaffold/`), read in this order, the first that
+  fails deciding: the first line of its `IDENTITY.md` (`surfaces.<s>.records.identity`)
+  reads `look: exploring`, its „Built so far" names nothing built in a look, and its page
+  folder (`surfaces.<s>.pagesDir`) holds that one page alone. A site with any other page, or with a look built,
+  is not created again: the creation says so in one line and names
+  `/design-harness:improve <s>`.
 - **A README**, where the project root holds no README file (`defaults.readme.file`, its
   case ignored). A README that exists is not created again: the creation says so in one
   line and names `/design-harness:improve <readme surface>` (or `/design-harness:init`
@@ -47,8 +49,12 @@ ends before anything is saved.
    owner's words typed now are read as a correction of what is being made, where they name
    it, and are otherwise noted in `run.md` as the owner's words for the step they came in.
 2. **What is made**, by „What a creation makes" (above), read from `design-harness config
-   show` where the settings exist, else from the project root alone (no settings: no
-   site, and a README only where the root has no README file).
+   show` where it passes; where it fails (no settings file, a version-1 one, one out of
+   date), from the project root and the surfaces
+   `design-harness setup --dry-run --json` would write, a folder it finds for a site read
+   by its pages as above. It is read again once setup has run (1), from the settings
+   setup wrote: a site setup found that holds pages of its own is not made, and the
+   creation says so in one line.
 3. **Start saving**: `design-harness run start --command create --scratch <the session's
    scratchpad> --words-file <the owner's words, written to a file>`. Its `run.md` opens
    with `## The request` and then `## 0 — The start`, which names what is made and why,
@@ -67,6 +73,11 @@ tool, `design-harness:init`, with the owner's words written to a file in the scr
 as its brief where they say anything of the product. It runs as `skills/init/SKILL.md` →
 „A setup a creation starts" says: a part of this creation, which asks nothing about what
 runs cover or whether to make a starter site, and commits what it wrote.
+
+A correction the owner sends, at any point of the creation, to a line setup's report lists
+as „Drafted for you" or „Drafted from the code" is written as `skills/init/SKILL.md` → Step
+5 says, in the creation's worktree once it exists, and committed on its branch, so the
+runs after it read the corrected records.
 
 Where everything being made is set up already, setup does not run. The step is saved as
 „1 — Setup", its section naming the surfaces set up, the open lines setup's report gave,
@@ -140,11 +151,14 @@ What each does:
 - **Show me three other looks** — the Skill tool, `design-harness:improve <s>/<the
   homepage, defaults.indexPage>`, no note, as a part: the look route on the homepage, its
   three new directions drawn beside the built candidate (`docs/site/run.md` → „Two
-  modes" → `look: exploring`). Its stops are asked; its end is a part's. Then this
-  question again, with that run's preview. The queue stays as step 4 wrote it.
+  modes" → `look: exploring`). Its stops are asked; its end is a part's. When it has
+  reported, the creation writes into its `run.md`, under „5 — The homepage question:
+  other looks <n>" (<n> counting from 1), the look the owner picked there, its preview
+  link and its commits, which stand in for step 4's look from then on, and saves it by
+  that name. Then this question again, with that run's preview. The queue stays as step 4 wrote it.
 - **Stop here** — `IDENTITY.md` records what was built as the current candidate, as
   „Keep exploring" does (`docs/site/settle.md` → „What „Keep exploring" leaves"),
-  committed on the branch; then „The end" (below), with no page built.
+  committed on the branch; then 7, with no page built.
 
 A word of the owner's typed instead, under „Other" or in the conversation, is read as a
 correction of the homepage before anything is settled: it is made on the branch as a
@@ -155,8 +169,8 @@ is asked again.
 
 Once the look is settled, each entry of the page queue, in its order: the Skill tool,
 `design-harness:improve <s>/<page> auto`, as a part. The entry's note goes after the page
-where the queue gives one; an entry written while the look was exploring („build on the
-current look and rework this page …") is run as the settled look reads it, with no note: a
+where the queue gives one; an entry written while the look was exploring („keep the
+current look and rework this page's body") is run as the settled look reads it, with no note: a
 page rework in the settled look (`docs/site/whole-site.md` → 4 → „The page queue": once
 the look is settled, each page whose own mode is exploring with no note). A fix run the
 queue puts first keeps its note.
@@ -176,10 +190,15 @@ page goes on.
 
 ## 7 — The report
 
-When the last page is done, or the creation stopped at „Stop here":
+When the last page is done, the creation stopped at „Stop here", or, where no site is
+being made, step 3 has reported:
 
 - **Exactly one link first**: the preview, the site's dev server in the creation's
-  worktree, serving every page built („Your new site: …"); a creation that made only the
+  worktree, serving every page built („Your new site: …") — checked first, and started
+  again where it does not answer, as `docs/engine/steps.md` → 1 → „The surface's dev
+  server" says, the report naming its port, how to stop it, when it stops by itself and the
+  command that starts it again (`docs/engine/steps.md` → 7 → „The branch and the preview
+  link"); a creation that made only the
   README links the README as `docs/readme/core.md` → 7 does.
 - **What was made**, page by page: the page, what it argues in one line, and for a page
   built without a question, what the run chose and the runner-up; the README, where one
@@ -189,7 +208,9 @@ When the last page is done, or the creation stopped at „Stop here":
   that a page now shows as a gap (`docs/site/records.md` → „Trust is content").
 - **The branch** and its commits, which the owner merges with the project's own
   workflow; the creation never merges. Then the line: „Once you say the work is done, I
-  ask whether to keep these pages' layouts as they are, and which lessons to file."
+  ask which lessons to file" — with „whether to keep these pages' layouts as they are,
+  and" before „which lessons" only where pages were built in a settled look („The end",
+  item 2).
 
 Saved as „7 — Report": from then on, the creation is no longer offered as unfinished.
 
@@ -199,8 +220,9 @@ What the owner asks for after the report — a line, a picture, a section — is
 branch as a correction after a run's build (`docs/engine/steps.md` → 6, item 4). When the
 owner says the work is done:
 
-1. **The lessons**: `/design-harness:lessons <s>` (the Skill tool), once, for the whole
-   creation (`docs/engine/steps.md` → 8).
+1. **The lessons**: `/design-harness:lessons` (the Skill tool), once, with no surface
+   named, so the README's lessons are filed beside the site's (`docs/engine/steps.md` →
+   8).
 2. **The pages' layouts** — where pages were built in a settled look: one
    `AskUserQuestion` call, one question, the settle question for each page built
    (`docs/site/settle.md` → „The question" → „A page"), asked once for all of them as
@@ -228,10 +250,19 @@ from the same run started by the owner only here:
 - **Its worktree** is the creation's (`docs/engine/steps.md` → 1 → „Isolation": the
   session already sits in one); setup, which enters none, runs before it exists. A part
   never removes it and never offers to.
+- **Its dev server.** Where an earlier part left the site's server running, the part works
+  on that one: a framework's dev server can refuse a second start in one folder (Astro's
+  does). Each `design-harness config show --surface <s> --port auto` of the part is then
+  run with `--port <the port of the preview link the creation's run.md names>` in its
+  place, so step 1 finds the server answering (`docs/engine/steps.md` → 1 → „The surface's
+  dev server"); where it no longer answers, the part starts it on that port. A server a
+  part found running is not its own to stop, under `auto` neither.
 - **Its end.** A design run that is a part reports as its procedure says, but for the
   lessons line and any question the procedure asks at a run's end (the site's settle
-  question): the creation asks those once, for the whole. Its server is left running for
-  the creation's preview. It then closes its record (`design-harness run finish`) at
+  question): the creation asks those once, for the whole. A part not under `auto` leaves
+  its server running for the creation's next question; one under `auto` stops a
+  server it started itself, as every unattended run does, and the creation starts it again
+  where its report finds none. It then closes its record (`design-harness run finish`) at
   once, not when the owner says the work is done: what it found is in the creation's
   notes, and the creation goes on. Under `auto` it closes it right before its report, as
   any unattended run does.

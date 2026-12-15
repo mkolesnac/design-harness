@@ -335,6 +335,13 @@ function stillHeld(stateDir, run, me) {
   return holderOf(run, { ...me, alive });
 }
 
+/** Whether another window has `run` open. A part goes with its whole: once this session holds that, the part is its too. */
+function openElsewhere(stateDir, run, me) {
+  if (stillHeld(stateDir, run, me) !== 'elsewhere') return false;
+  const whole = run.partOf ? readRun(stateDir, run.partOf) : null;
+  return !whole || stillHeld(stateDir, whole, me) !== 'here';
+}
+
 /** The run `id` names, else the one this session is on; a session no longer holding it is told so. */
 function heldRun(stateDir, id, me) {
   const run = id ? readRun(stateDir, id) : currentRun(stateDir, me.session);
@@ -432,18 +439,25 @@ export function listRuns(ctx, { command, all, 'part-of': partOf }, me, now = Dat
   return rows;
 }
 
+/**
+ * The commit the project's later changes are read from: the one the run started on, or, for
+ * a creation, the one its worktree did, since its own setup commits to the project first.
+ */
+export const comparedFrom = (run) => (run.command === 'create' && run.tree?.start) || run.base;
+
 /** The files the project's commits changed since the run started, as the session's tree holds them. */
 function changedSince(ctx, run) {
-  if (!run.base) return [];
+  const from = comparedFrom(run);
+  if (!from) return [];
   const here = tryGit(['rev-parse', 'HEAD'], ctx.mainTree);
-  if (!here || here === run.base) return [];
-  return (tryGit(['diff', '--name-only', `${run.base}...${here}`], ctx.mainTree) ?? '').split('\n').filter(Boolean);
+  if (!here || here === from) return [];
+  return (tryGit(['diff', '--name-only', `${from}...${here}`], ctx.mainTree) ?? '').split('\n').filter(Boolean);
 }
 
 export function resumeRun(ctx, { id, scratch, takeOver }, me, now = new Date()) {
   const run = readRun(ctx.stateDir, id);
   if (!run) throw new HarnessError(`no saved run ${id}`, { exitCode: 2 });
-  if (stillHeld(ctx.stateDir, run, me) === 'elsewhere' && !takeOver) {
+  if (openElsewhere(ctx.stateDir, run, me) && !takeOver) {
     throw new HarnessError(`run ${id} is still open in another Claude window`, { exitCode: 3 });
   }
   const files = join(runDir(ctx.stateDir, id), 'files');
@@ -473,6 +487,10 @@ export function resumeRun(ctx, { id, scratch, takeOver }, me, now = new Date()) 
     } else if (run.tree.own) {
       out.stopped = stopServers(run.tree.path);
       Object.assign(out, restoreTree(run));
+    } else if (run.tree.head) {
+      // A tree the run did not make is never put back; its commits since the run's last step are still named.
+      const now = tryGit(['rev-parse', 'HEAD'], run.tree.path);
+      if (now && now !== run.tree.head) out.commits = (tryGit(['log', '--format=%h %s', `${run.tree.head}..HEAD`], run.tree.path) ?? '').split('\n').filter(Boolean);
     }
   }
 
@@ -508,7 +526,7 @@ export function finishRun(ctx, { id }, me) {
 export function discardRun(ctx, id, me) {
   const run = readRun(ctx.stateDir, id);
   if (!run) throw new HarnessError(`no saved run ${id}`, { exitCode: 2 });
-  if (stillHeld(ctx.stateDir, run, me) === 'elsewhere') throw new HarnessError(`run ${id} is still open in another Claude window`, { exitCode: 3 });
+  if (openElsewhere(ctx.stateDir, run, me)) throw new HarnessError(`run ${id} is still open in another Claude window`, { exitCode: 3 });
   const removed = [];
   // Its parts first: a part's own worktree goes with it, and none is left with nobody to go on with it.
   for (const part of partsOf(ctx.stateDir, run)) removed.push(...discardRun(ctx, part.id, me).removed);

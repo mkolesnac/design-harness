@@ -67,14 +67,18 @@ comes next") asks nothing either: an unfinished run of the same request in the s
 worktree is continued.
 
 **A part of a creation** — the setup and the design runs `/design-harness:create` starts
-(`docs/engine/create.md`) — asks nothing about unfinished work either. It is started with
+(`docs/engine/create.md`) — asks nothing about unfinished work either. A run is one where
+this session holds an unfinished creation (`design-harness run list --command create`
+names one „held by this session") and that creation started it with the Skill tool. It is started with
 `--part-of <the creation's id>`, so `run list` names it only beside that id (`run list
 --part-of <id>`) and no other command offers it alone: it is gone on with through the
 creation. Where the creation goes on, an unfinished part of the same request is continued
 („Going on with a run", below), and any other part is thrown away
 (`design-harness run discard <id>`).
 
-**Under `auto`** nothing is asked. A free run started under `auto` by the same arguments,
+**Under `auto`** nothing is asked. A part of a creation under `auto` follows „A part of a
+creation" (above), its list being `run list --part-of <the creation's id>`; for any other,
+a free run started under `auto` by the same arguments,
 word for word, whose worktree is the one this session sits in, or that has none, or where
 this session sits in none, is continued. Any other is left as it is, and the report names
 it in one line.
@@ -161,9 +165,9 @@ with it there: the run stops at once, with one line saying so.
    in it. Where it says the worktree and its branch are gone, the run enters a new one at
    step 1 and repeats the steps it no longer lists as finished.
 3. **What the project changed meanwhile.** Where the files it prints touch the surface's
-   root or a record of the surface, and the worktree is a design run's own, the run brings
+   root or a record of the surface, and the worktree is a design run's or a creation's own, the run brings
    them in (a sync brings in nothing, since what it checks is the commit it started at,
-   and a setup has no worktree): `git merge --no-edit <the commit the main tree sits on>`.
+   and a setup has no worktree; a creation does it before it takes up a part): `git merge --no-edit <the commit the main tree sits on>`.
    A conflict is given up (`git merge --abort`): the run goes on from the commit it
    started on, and the report says the branch will conflict. After a merge, only what the
    changed files reach is done again, once items 4 and 5 have given the run its settings,

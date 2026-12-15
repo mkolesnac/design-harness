@@ -21,7 +21,7 @@
  *       the last finished step left, stops a server still running from that worktree, and
  *       prints what the run holds
  *   design-harness run finish [<id>]
- *       the run is over: its record goes, its branch stays
+ *       the run is over: its record goes, and its parts' records with it; its branch stays
  *   design-harness run discard <id>
  *       throws the run away, with the worktree and the branch it made and any server still
  *       running from it, and its parts with theirs
@@ -42,7 +42,7 @@ import { runMain } from '../../lib/browser/surface.mjs';
 import { projectContext } from '../../lib/projectRoot.mjs';
 import { excludeRunFolders } from '../../lib/setup.mjs';
 import { NOTES_FILE, formatRun, parseArgs } from './runLib.mjs';
-import { discardRun, finishRun, listRuns, resumeRun, saveRun, sessionOf, startRun } from './runStore.mjs';
+import { comparedFrom, discardRun, finishRun, listRuns, resumeRun, saveRun, sessionOf, startRun } from './runStore.mjs';
 
 const USAGE = 'usage: design-harness run start|save|list|resume|finish|discard … (--help)';
 const CHANGED_SHOWN = 40;
@@ -69,7 +69,7 @@ function printResumed({ run, aside, commits, treeNote, stopped, changed, answers
   if (aside) lines.push(`edits of the interrupted step, put aside: ${aside}`);
   lines.push(`files changed in the project since the run started: ${changed.length}`);
   lines.push(...changed.slice(0, CHANGED_SHOWN).map((f) => `- ${f}`));
-  if (changed.length > CHANGED_SHOWN) lines.push(`- … ${changed.length - CHANGED_SHOWN} more (git diff --name-only ${run.base}...HEAD in the main tree)`);
+  if (changed.length > CHANGED_SHOWN) lines.push(`- … ${changed.length - CHANGED_SHOWN} more (git diff --name-only ${comparedFrom(run)}...HEAD in the main tree)`);
   if (earlier.length) lines.push('answers of the run this one replaced:', ...answerLines(earlier));
   lines.push(`the owner's answers: ${answers.length || 'none'}`, ...answerLines(answers));
   console.log(lines.join('\n'));

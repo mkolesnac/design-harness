@@ -60,8 +60,11 @@ are made up:
   this tree — else asked of the owner once — or the
   owner signs in in the browser — then `design-harness login <u> --base <its URL>
   [--user … --password …]`. They are never written down. Where a sign-in of
-  `<u>` was already saved for this tree before the run, the run asks whether it is the demo account's
-  before it captures, and signs in again when it is not; under `auto` nobody is asked —
+  `<u>` was already saved for this tree before the run, the run signs in again when it is
+  not the demo account's. Where this session saved it (an earlier run of the session, or
+  an earlier part of the same creation), or the saved run's notes name its account, the
+  run knows whose it is and asks nothing; else it asks the owner whether it is the demo
+  account's before it captures; under `auto` nobody is asked —
   the run signs in again as the demo account where it has its credentials, and
   otherwise captures in the saved sign-in and says so in the report.
 - **Every capture** of the run is taken in that state: `app-shots`, `measure` and

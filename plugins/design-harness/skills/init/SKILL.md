@@ -449,7 +449,9 @@ audience, is open.
 
    **Drafted from the source.** Where a brief or the repository says what the product
    is (the project's own repository read as a folder brief is: its README and the
-   Markdown and text files of its docs folder, every surface's records aside), the run drafts both answers from it — save one an earlier setup printed („(your earlier
+   Markdown and text files of its docs folder, every surface's records aside
+   but the product facts already there (Step 3, „Records already there"), which say what the
+   product is in „In one paragraph"), the run drafts both answers from it — save one an earlier setup printed („(your earlier
    answer)", Step 1), which is that question's found answer and is not drafted —, marked „(written from <where>)"
    as the marks above name it („(written from wordbill's README.md and
    docs/how-it-works.md)"), each naming in a few words what the draft rests on, in the found list:
@@ -694,7 +696,8 @@ project root: `{{paths.indexPage}}` `<folder>/src/pages/index.astro` for the sca
 where the settings name the surface already, its `surfaces.<s>.records.facts`,
 `.personas` and `.imageStyles` from step 3's `config show` (`recordPaths` may put them
 outside the folder); for a new site, `<folder>/product-facts.md`,
-`<folder>/audience/personas.md` and `<folder>/image-styles/` —, `{{paths.instructions}}`
+`<folder>/audience/personas.md` and `<folder>/image-styles/`, or, for a record found
+already there (step 3, „Records already there"), the path it was found at —, `{{paths.instructions}}`
 `<folder>/CLAUDE.md`; `{{folder}}` the
 site's folder; `{{framework}}` the framework preset's name and `{{frameworkName}}` the
 framework as written (Astro); `{{stackShort}}` the stack in a few words (`{{stack}}`
@@ -1328,14 +1331,17 @@ committed: the report says the files must be committed before a run starts.
 Once that question is answered, or right before the report under `auto`, the saved run is closed
 (`docs/engine/saved-run.md` → „The end of a run": `design-harness run finish`).
 
-**Next:** for a site that is still its starter page, or a README that does not exist yet,
-`/design-harness:create`, which makes them in one go: the homepage on the argument and the
-look the owner picks, then every other page in that look (`docs/engine/create.md`). Else
-`/design-harness:improve` — for a new or unsettled site,
+**Next:** `/design-harness:improve` — for a new or unsettled site,
 `/design-harness:improve <s>/index` explores the site's design language on the homepage
 (`/design-harness:improve` alone, where the site is the project's only surface; answer
 the open lines first where they are the visitor, the offer or the benefits: the
 arguments are written from them), while `/design-harness:improve <s>` is a whole-site
 run, which first weighs the site's structure; for a site with a look, `/design-harness:improve <s>/<page>`; for a product UI,
 `/design-harness:improve <u>/<route>` on one screen, or `/design-harness:improve <u>`
-for the whole surface; for the README, `/design-harness:improve readme`.
+for the whole surface; for the README, `/design-harness:improve readme`. Where a site is still
+its starter page, or a README does not exist yet, the report also names
+`/design-harness:create`, which makes what is missing in one go: the README where there is
+none, the homepage on the argument and the look the owner picks, then every other page in
+that look (`docs/engine/create.md`). Where the owner left the README out at „What runs
+cover", it is named with the words that keep it out, `/design-harness:create just the
+website`.

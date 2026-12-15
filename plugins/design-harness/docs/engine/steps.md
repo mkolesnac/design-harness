@@ -82,7 +82,8 @@ Then:
   branch and its commits, and the full paths of one or two after-captures of the
   changed state at `surfaces.<s>.viewports.judging`. „Good as it is" is reported the
   same way, without the offer to remove the worktree. A question the procedure asks at
-  the end of a run (the site's settle question) is returned as a decision-stop item.
+  the end of a run (the site's settle question) is returned as a decision-stop item,
+  save by a part of a creation, whose creation asks it (`docs/engine/create.md`).
 - **Step 8 does not apply**: the run held no correction from the owner.
 
 ## Spec and verify modes (`--spec`, `--verify`)
@@ -395,9 +396,10 @@ The procedure reads the argument and sets the scope. Then:
   every change made to reach a state and its revert, the build and the user's review
   then happen in one tree, on its own branch (on the account this session alone uses,
   where the surface signs in). If the run ends on „Verdict only", offer to remove the
-  tree (`ExitWorktree`), once step 8's skill has reported (8) — never a tree a sync started
-  the run in, here or at any other end that offers it: its branch holds the sync's commit
-  (`docs/site/sync.md`); a run that was resumed removes its tree as
+  tree (`ExitWorktree`), once step 8's skill has reported (8) — never a tree a sync or a
+  creation started the run in, here or at any other end that offers it: its branch holds
+  the sync's commit (`docs/site/sync.md`) or the creation's other work
+  (`docs/engine/create.md`); a run that was resumed removes its tree as
   `docs/engine/saved-run.md` → „The end of a run" says, here and wherever these docs say
   `ExitWorktree`. A reading-only run — one that by its arguments builds nothing,
   as a `--spec` or a `--verify` run („Spec and verify modes") — enters none, save where
@@ -549,8 +551,8 @@ the surface's saved sign-in for this tree (`docs/settings.md` → „The saved s
 before its first page. Before the capture agent, or any agent that captures this
 surface, is spawned, the orchestrator makes sure one is saved, once per tree and surface; where `<stateDir>/sign-in/<tree>/<s>.json`
 exists (`config show` gives `stateDir` and `tree`), nothing is asked — save where the
-procedure asks whose sign-in it is (a site's pictures of the product:
-`docs/site/app-pictures.md` → „Its sign-in"):
+procedure asks whose sign-in it is and neither this session nor the saved run's notes say
+(a site's pictures of the product: `docs/site/app-pictures.md` → „Its sign-in"):
 
 - **The account** is the one the procedure names (as whom, below) — for pictures of the
   product on a marketing site, the demo account the owner names

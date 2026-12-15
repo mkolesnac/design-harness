@@ -60,7 +60,10 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   since the pick changes what they sit beside —, and the argument agent fits its proofs to what the pick gives the
   homepage, the question's text saying so. **On a page that makes no argument today** —
   a placeholder (`IDENTITY.md` → „Built so far" names nothing built on it, as a new
-  site's scaffold), or a page the run adds — „Keep today's argument" is not offered: the
+  site's scaffold), a page the run adds, or a page an earlier run added that carries only
+  its frame and head (`IDENTITY.md` → „Built so far"; a whole-site run's structure build
+  adds one so, `docs/site/whole-site.md` → „The structure pass") — „Keep today's
+  argument" is not offered: the
   options are the arguments in their order (3 → „The arguments, compared"), the first
   marked „(Recommended)", its description saying why in one line: the real evidence that
   backs it, or how many of the three comparison readers put it first and the words one of
@@ -97,7 +100,8 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
 The settle question at the end of the run, after a run that built a new candidate or
 ran a page rework on a page whose own mode is exploring at the run's end:
 `docs/site/settle.md`'s question, asked by the run itself (never under `auto`,
-where it is a decision-stop item).
+where it is a decision-stop item; in a creation, by the creation:
+`docs/engine/create.md`).
 
 ## Build paths
 

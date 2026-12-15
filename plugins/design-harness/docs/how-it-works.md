@@ -795,11 +795,11 @@ answer or ask for something different.
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
 | After the homepage | Settle on this look and build the other pages, see three other looks, or stop | `/design-harness:create` |
 | At the end | Keep the built pages' layouts as they are, all in one answer | `/design-harness:create` |
+| Learn | Which lessons to keep, all in one answer | all |
 
 `/design-harness:create` also asks the questions of setup and of the runs it starts, as
 listed above, except the site's structure, the settle question at the end of a run, and
 anything in the pages it builds by itself.
-| Learn | Which lessons to keep, all in one answer | all |
 
 `/design-harness:sync` is not a design run. It has one such moment of its own, the questions
 listed under "Keeping the site in step with your app", and it asks first about a sync that

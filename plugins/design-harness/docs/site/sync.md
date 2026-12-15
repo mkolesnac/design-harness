@@ -387,7 +387,13 @@ decision-stop items, and no preview link; the server is stopped.
 
 **Then the design runs the owner asked for**, one after another, each on this worktree and
 branch, so one merge brings everything. The sync's server is left running for its preview
-link. The report says which run starts next, and that the
+link, and each design run works on it, since a framework's dev server can refuse a second
+start in one folder (Astro's does): each `design-harness config show --surface <s> --port
+auto` of the run is run with `--port <the port of the sync's server>` in its place, so its
+step 1 finds the server answering (`docs/engine/steps.md` → 1 → „The surface's dev
+server"); where it no longer answers, the run starts it on that port. A server a design
+run found running is not its own to stop, and its report names how to stop it as the
+sync's did. The report says which run starts next, and that the
 owner can stop it and merge what is there. Each is started with the Skill tool,
 `design-harness:improve`, one per page, every picture of that page in one note, the pictures' runs before the redesigns, and a page that
 is redesigned has its pictures named in that run's note. `<page>` is the page's name as

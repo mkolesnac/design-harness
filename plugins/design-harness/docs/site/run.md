@@ -104,7 +104,8 @@ line of `IDENTITY.md`. Only the owner's words change it.
   → „Built so far") — the run says so and ends.
 - **`look: settled <date>`** — written only when the owner answers „Settle on this look"
   to the settle question the run asks at its end (`docs/site/settle.md`) after a site
-  design session that built a candidate, or says so in so many words, with the owner's
+  design session that built a candidate — or, in a creation, „Settle" at its homepage
+  question (`docs/engine/create.md` → 5) — or says so in so many words, with the owner's
   words beside it; the other answer, „Keep exploring — keep it as a candidate", keeps
   the work on the run's branch as the current candidate and leaves the line
   `exploring`. Approving pictures, picking a variant to see, or merging the branch never
@@ -359,4 +360,6 @@ lessons line and, where the run asks it, the settle line (`docs/engine/steps.md`
 starts `/design-harness:lessons <s>`, which files the session's lessons, when the owner
 says the work is done, before the settle question where the run asks it — or, on a run
 that ends building nothing and asks nothing at its end, at once, before it ends and
-before any offer to remove its worktree.
+before any offer to remove its worktree. A run that is a part of a creation prints no
+lessons line and starts no lessons: the creation does, once (`docs/engine/create.md` →
+„A part's start and end").

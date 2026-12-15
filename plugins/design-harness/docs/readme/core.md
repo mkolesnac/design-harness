@@ -39,7 +39,8 @@ P1 or P2 finding whose recommended fix a binding rule blocks"), the direction wh
 more were rendered (→ 4 → „Then exactly one of three things"; below, 3 → „Rework"), a
 correction after the build that judges the look without naming the fix, or a miss whose
 fix would change the picked look (→ 6, item 4), and the learnings (→ 8, asked by
-`/design-harness:lessons`). Beside these, only the account a screenshot of the app is
+`/design-harness:lessons`; in a part of a creation, asked by the creation at its end:
+`docs/engine/create.md`). Beside these, only the account a screenshot of the app is
 captured as (below, 5 → „A screenshot of the app"), the settings' questions at step 0
 (the values setup is unsure of, `docs/settings.md` → „Writing the settings"), the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An unfinished run"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the
 sign-in's (`docs/engine/steps.md` → 2 → „Signing in") are asked, each only where the
@@ -141,6 +142,15 @@ never judged from the list: the captures show it in place.
 
 No screen of another surface is captured here: a screenshot of the app is the build's
 (5 → „A screenshot of the app").
+
+**A README that does not exist yet** (`docs/readme/run.md` → „The scope") has no before
+state: step 2 captures nothing, and step 3 runs no Assessment A, no `doc-rules` and no
+30-second reader on it; the inventory agent's facts check reads the repository for the
+commands, paths and scripts a newcomer needs, for the builder. The decision is a rework,
+its outline written from the records. Step 4 prints „no README yet" in place of the before
+score and the reader's two lines; step 6 holds its readings to their own bars alone, with
+no before to fall below; step 7 prints the after alone, its sheets the after's first
+screen in each mode.
 
 ## 2b — The README inventory
 
@@ -370,8 +380,10 @@ surface's dev server" says for `<u>`, and captured with `design-harness app-shot
 „Design-run instructions" name for it under `### 2 — Capture`. Where „Pictures" names
 none, the owner is asked once, right after step 4's print and before the spec is
 written (`AskUserQuestion`: „The README is public: which account's screens may it
-show?" — each account `<u>`'s instructions name under `### 2 — Capture`, its e-mail and
-what it holds, then „No screenshot: draw the top picture instead"; no option is marked
+show?" — the accounts `<u>`'s instructions name under `### 2 — Capture`, the one its
+everyday state is captured as first, at most three, each with its e-mail and what it
+holds, the question's text naming any left out, to type under „Other"; then „No
+screenshot: draw the top picture instead"; no option is marked
 „(Recommended)", since which data may be public is the owner's to say). Under `auto`
 nothing is asked: with no account named, or with its credentials neither in the session
 nor saved for this tree, no screenshot is taken, the top picture is a title picture, and
