@@ -578,6 +578,12 @@ U1–U7. Each passes when:
   changing data is reached through the surface on the empty account, every change noted,
   set back through the surface and the setting-back checked on a capture; a state the run
   may not reach is named unjudged, never asked;
+- Assessment A reads from the code, for each form and each overlay that takes over the
+  screen in scope, when an error appears and goes and where the focus goes, and what it
+  finds there, with every such form and overlay the build added or changed, is played
+  after the build with nothing sent (`docs/ui/core.md` → 3 → „Assessment A's reading", 6 →
+  „What a form and an overlay do is pressed"), what could not be played named read, not
+  pressed;
 - the copy reader's paragraph is written from `PRODUCT.md` → Users (the app's
   instructions give none), and every new sentence goes through `design-harness
   evaluate-copy --surface app` as interface text (`--context`, `--rules-file

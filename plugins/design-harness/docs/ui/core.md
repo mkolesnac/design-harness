@@ -274,7 +274,13 @@ open, and the siblings.
   panel that replaces what stood there, a total that changes away from the field that
   changed it — as a finding whose fix may be motion
   (`skills/impeccable/reference/animate.md`), read from the captures before and after
-  the press and from the code; and each structural
+  the press and from the code; for each form in scope, and each overlay that takes over
+  the screen, what no picture shows, read from its code — when a field's error appears and
+  when it goes, what takes an error off the screen, and where the keyboard focus goes as
+  the overlay opens and closes: an error shown before the user has finished with the
+  field, one that stays once the field is right, one a timer takes away, and a focus left
+  behind the overlay or not given back to what opened it, each a finding with its file
+  and line, its fix mapped to `harden`; and each structural
   proposal names the duplicate it removes and what it costs: the users' spatial memory,
   what they learned to find where it stood. The Intent methods the engine names — the
   cognitive walkthrough of a sequence, the journey and wayfinding of a task that
@@ -737,6 +743,23 @@ open, and the siblings.
   order, the place of each, what the before walk returned and which of its findings the
   spec's changes answer stand in the spec's „What verification needs"; under `--verify` they are read from there, a miss joining the fix list, and a
   spec that holds none has none walked, which the report says in one line.
+- **What a form and an overlay do is pressed**, since no picture shows it: each finding of
+  step 3 on when an error appears and goes or where the focus goes (3 → „Assessment A's
+  reading"), and each form and each overlay that takes over the screen the build added or
+  changed. The capture agent, in step 6, item 1, plays each with `design-harness app-shots
+  --surface <s> --states <file> --out <scratchpad>/behaviour-after`: the overlay opened and
+  closed, a `report` after each (it prints the focused field or button); a field filled
+  wrongly and left, then put right, a `shot` at each moment; an error still there after a
+  `wait` of ten seconds. It presses a send control only where `docs/engine/steps.md` → 6 →
+  „An owner's request to check more" lets a form's error lines be reached, and nothing
+  else that sends or saves; a form whose code saves a field as it is typed or left is not
+  filled. The fresh agent that checks the before findings one by one
+  (`docs/engine/steps.md` → 6, item 2) gets what was printed and shot for these findings
+  beside the after captures, and step 6's Assessment A gets all of it. A fault of these
+  kinds the build was to answer, or on a form or an overlay the build added or changed, is
+  a miss, fixed within the two rounds; any other is reported open. What could not be
+  played so, Assessment A reads from the built code, and the report names it read, not
+  pressed. Under `--verify` the findings are the spec's, a miss joining the fix list.
 - **A walked sequence is walked again** in step 6, item 1: the walker on the same pages,
   into a new folder, both walks. They are the sequence's after captures and the check
   that the build left every walk running: a part the before walk got through and the

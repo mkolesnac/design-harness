@@ -215,6 +215,14 @@ motion asked for. A motion that doesn't show what it was meant to, or that still
 for someone who asked for less motion, counts as a miss of the build and is fixed like
 any other. The report lists each motion with its frames.
 
+**Forms and pop-ups.** A screenshot can't show how a form behaves. So an app run also reads
+your code for four faults: an error that appears before someone has finished typing, an
+error that stays after they have corrected it, an error message that disappears by itself,
+and a pop-up that loses the place of someone who uses the keyboard when it opens or closes.
+After the build, the run tries out the forms and pop-ups it fixed or changed, without
+sending or saving anything. If it can't try one safely, the report says that it only read
+the code.
+
 **Can people find it?** A screen can be well designed and still never be reached. So an
 app run also takes one to three things your users come to do, from your request or from
 your notes: what they enter in their first days with the app, what they repeat, and a
