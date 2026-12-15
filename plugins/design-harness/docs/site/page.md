@@ -178,7 +178,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
     (its routes and their strings); with none, this repository's where they describe the
     product, and what the product facts'
     „Read from" line names — a folder, a file or a link, read as
-    `skills/init/SKILL.md` → S1 → topic 1 reads one, never its code, and of it only those
+    `docs/site/setup.md` → S1 → topic 1 reads one, never its code, and of it only those
     words. Where the facts hold no
     such line, there is no `ui` surface and this repository's README and docs do not describe
     the product, the run asks once, before the agent starts, in one

@@ -66,8 +66,8 @@ describe('the arguments', () => {
 
   test.each([
     [[], 'no command'], [['begin'], 'unknown command'], [['start', '--scratch', '/s'], '--command'], [['start', '--command', 'lessons', '--scratch', '/s'], '--command'],
-    [['start', '--command', 'init'], '--scratch'], [['resume', '--scratch', '/s'], 'id'], [['resume', '../x', '--scratch', '/s'], 'not a run'], [['discard'], 'id'],
-    [['save', '--step', ' '], 'name'], [['save', '--all'], 'unknown option'], [['start', '--command', 'init', '--scratch', '/s', '--replace', '..'], 'not a run'],
+    [['start', '--command', 'setup'], '--scratch'], [['resume', '--scratch', '/s'], 'id'], [['resume', '../x', '--scratch', '/s'], 'not a run'], [['discard'], 'id'],
+    [['save', '--step', ' '], 'name'], [['save', '--all'], 'unknown option'], [['start', '--command', 'setup', '--scratch', '/s', '--replace', '..'], 'not a run'],
     [['list', '--part-of', 'x'], 'not a run'],
   ])('%j is refused', (argv, message) => {
     expect(parseArgs(argv).error).toContain(message);
@@ -561,10 +561,10 @@ describe('the end of a run', () => {
     const one = session('one');
     const whole = one.run(repo, 'start', '--command', 'create', '--scratch', one.scratch);
     const wholeId = idOf(whole.out);
-    const setup = one.run(repo, 'start', '--command', 'init', '--scratch', one.scratch, '--part-of', wholeId);
+    const setup = one.run(repo, 'start', '--command', 'setup', '--scratch', one.scratch, '--part-of', wholeId);
     const setupId = idOf(setup.out);
     const page = start(one, repo, '--part-of', wholeId);
-    expect(one.run(repo, 'start', '--command', 'init', '--scratch', one.scratch, '--part-of', '20200101-0000').code).toBe(2);
+    expect(one.run(repo, 'start', '--command', 'setup', '--scratch', one.scratch, '--part-of', '20200101-0000').code).toBe(2);
 
     const two = session('two');
     const listed = two.run(repo, 'list').out;
@@ -590,7 +590,7 @@ describe('the end of a run', () => {
     expect(existsSync(record(repo, wholeId))).toBe(false);
 
     const again = idOf(one.run(repo, 'start', '--command', 'create', '--scratch', one.scratch).out);
-    const part = idOf(one.run(repo, 'start', '--command', 'init', '--scratch', one.scratch, '--part-of', again).out);
+    const part = idOf(one.run(repo, 'start', '--command', 'setup', '--scratch', one.scratch, '--part-of', again).out);
     expect(one.run(repo, 'finish', again).code).toBe(0);
     expect(existsSync(record(repo, part))).toBe(false);
   });

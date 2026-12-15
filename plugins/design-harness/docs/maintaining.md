@@ -6,9 +6,9 @@ The procedure is the skill every run starts in (`skills/improve/SKILL.md`), the 
 (`docs/engine/steps.md`), the site docs (`docs/site/*.md`), the product-UI docs
 (`docs/ui/*.md`), the lessons skill (`skills/lessons/SKILL.md`), the sync
 (`docs/engine/sync.md`, `docs/site/sync.md`, `docs/readme/sync.md`), the create skill (`skills/create/SKILL.md`, with
-`docs/engine/create.md`) and what
-`/design-harness:init` writes
-(`skills/init/templates/`, `skills/init/scaffold/`); a consuming project adds
+`docs/engine/create.md`), the setup (`docs/engine/setup.md`, with `docs/site/setup.md`,
+`docs/ui/setup.md` and `docs/readme/setup.md`) and what it
+writes (`setup/templates/`, `setup/scaffold/`); a consuming project adds
 its records (`PRODUCT.md` with its „Design-run instructions", `IDENTITY.md`, `DESIGN.md`
 and the rest of the layout, `docs/settings.md` → „The records"), and `design-harness
 setup` writes its settings file. Text of
@@ -57,7 +57,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     the same `PRODUCT.md`, so a change to the Voice rules reaches no sample by itself:
     before any sample runs, the rules in „Voice" of each sample's `PRODUCT.md`
     (`site/PRODUCT.md` in the fixture) are written as its own arm's
-    `skills/init/templates/PRODUCT.template.md` states them, the project's own words there
+    `setup/templates/PRODUCT.template.md` states them, the project's own words there
     kept, and committed in the scratch project.
   - **The intent** is stated before anything runs. A change meant to improve the output
     (`improves`) passes only when the owner picks its arm. A change that closes a gap
@@ -122,7 +122,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       „Several arguments on a rework", „A. The argument, as text"; `docs/site/core.md` →
       3 → „Argument and copy", „The copy path"), or to the rules a page's lines answer to
       (`PRODUCT.md` → Voice, as `docs/site/records.md` and
-      `skills/init/templates/PRODUCT.template.md` state it): that stage alone, from the
+      `setup/templates/PRODUCT.template.md` state it): that stage alone, from the
       hooks to what step 4 would print for the owner, stopping before the argument
       question. The sample follows its arm's text for whatever that text says happens
       before the arguments are written and before they are shown (checks, readers,

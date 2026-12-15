@@ -371,9 +371,9 @@ prints:
   (`design-harness crop`), shown with an `<img>` and its description, no `<picture>`:
   the app is shown as it looks.
 - **Where the surface has no `DESIGN.md`**, the agent first writes it, from
-  `skills/init/templates/readme-DESIGN.template.md`, with `#0969da` as `{{accent}}` and
+  `setup/templates/readme-DESIGN.template.md`, with `#0969da` as `{{accent}}` and
   `#4493f8` as `{{accentDark}}`, the default faces and the quiet look's overview
-  (`skills/init/SKILL.md` → „D" → R3), and the report names it among the records the
+  (`docs/readme/setup.md` → R3), and the report names it among the records the
   build wrote.
 - Every file stays under `defaults.readme.maxPictureKB` (a PNG or a moving picture's
   WebP over it is made again at a smaller `--width`; a session's WebP still over it as

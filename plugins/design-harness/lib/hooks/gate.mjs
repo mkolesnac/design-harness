@@ -12,7 +12,7 @@
  *     directory (the payload's `cwd`, else the hook's own), falling back to
  *     `CLAUDE_PROJECT_DIR` outside a git repository.
  *
- * Two hooks ask only the first, since `/design-harness:init` runs before the settings file
+ * Two hooks ask only the first, since a setup runs before the settings file
  * is written: `require-sheet-link` acts on its craft-bar sheet question, whose own wording
  * is its gate (`sheetLinkLib.mjs`), and `keep-run` in a session that is on a saved run
  * (`keepRunLib.mjs`).

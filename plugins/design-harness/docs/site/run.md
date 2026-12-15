@@ -63,8 +63,9 @@ scope compared being `<surface>[/<page>]` alone; the note and the rest are the s
    values from this output; the project's other surfaces — whether it has a `ui`
    surface, and its root — are those `skills/improve/SKILL.md` → „Step 0", item 2 read,
    not read again (`docs/engine/steps.md` → 0 → „Resolve the settings once"). Settings that do not resolve stop the run with the message the
-   command prints — a site without `PRODUCT.md` among them, which ends the run naming
-   `/design-harness:init` (`skills/improve/SKILL.md` → „Step 0", item 1).
+   command prints. A site without
+   `PRODUCT.md` has been set up before this step (`skills/improve/SKILL.md` → „A surface not set up
+   yet").
 2. **Read the three inputs**: the look's line (the first line of
    `surfaces.<s>.records.identity`, `IDENTITY.md`), the page's own line (`IDENTITY.md`
    → „Pages"; read only once the look is settled and the note does not hold the owner's

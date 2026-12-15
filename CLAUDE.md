@@ -29,13 +29,14 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   tools/<tool>/                     one folder per tool: the CLI, its pure Lib half, its test (login, site-walks …)
   tools/questions/                  blind-reader question bodies (persona-free)
   hooks/                            the hooks that guard Claude's own tool use
-  skills/init/                      sets a project up: the machine, the keys, the settings, every surface's records
   skills/improve/                   the one way into a sync and a design run: picks the surface, routes by its kind
   skills/lessons/                   files a session's design lessons by step 8's routing
   skills/create/                    makes a new site and/or README in one go (docs/engine/create.md)
+  setup/templates/, setup/scaffold/ what a setup writes: the records' templates, the starter site
   skills/impeccable/, skills/{evaluate,fortify,journey,organize}/   the vendored skills
   agents/                           the vendored Impeccable agents; the dry-run walker
   docs/engine/steps.md              the steps every design run takes; saved-run.md, create.md; sync.md, what exists brought back in step with the product
+  docs/engine/setup.md              a surface made ready, by improve or create; its parts in docs/{site,ui,readme}/setup.md
   docs/site/, docs/ui/              the marketing-site procedure; the product-UI procedure
   docs/readme/                      the README procedure; sync.md, the README's part of a sync
   docs/settings.md                  the settings file, the records layout, the plugin's defaults
@@ -79,8 +80,8 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
 - **One name to call.** Procedures, hooks and consuming projects call
   `design-harness <command>`, never a path into the plugin. A consuming project reads a
   plugin doc through `design-harness docs path <name>`.
-- **The owner runs skills, Claude runs commands.** The owner's whole setup is
-  `/design-harness:init`; every `design-harness` command is called by a skill, an agent
+- **The owner runs skills, Claude runs commands.** The owner sets nothing up: the command
+  they ask with sets its surface up first (`docs/engine/setup.md`); every `design-harness` command is called by a skill, an agent
   or a hook, never handed to the owner to type. No command prompts on a terminal. A
   question for the owner is asked by a skill with `AskUserQuestion`, and only where the
   code, the repository and the records cannot answer it.

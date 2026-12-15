@@ -2,7 +2,7 @@
 
 What a marketing site's records hold, which record holds which kind of thing, and the
 rules every build keeps in the site's code. The implementer reads it on every build
-(`docs/site/core.md` → 5 → „The implementer"); `/design-harness:init` writes a new
+(`docs/site/core.md` → 5 → „The implementer"); setup writes a new
 site's records from it („What a new site's records hold", below). The records follow
 the layout of `docs/settings.md` → „The records", under the surface's records folder
 (any record elsewhere named in `surfaces.<s>.recordPaths`), and `design-harness config
@@ -269,7 +269,7 @@ neither. Its sections:
   `/design-harness:lessons` (`docs/engine/steps.md` → 8) when a lesson of the
   session is a project-specific procedural rule the owner approves.
 
-**A `PRODUCT.md` or product facts written earlier.** `/design-harness:init` once wrote rules
+**A `PRODUCT.md` or product facts written earlier.** Setup once wrote rules
 into these files that this one has replaced. A run reads them as this file states them now,
 changes nothing in the project's file for it, and says so in the prompt of every agent it
 hands the file to:
@@ -377,10 +377,10 @@ mechanics, for the site's own sessions:
   styled, how a scratch page stays out of the build — are the framework preset's
   `notes` (`lib/frameworks/<framework>.mjs`, printed by `design-harness config show
   --surface <s>` as `surfaces.<s>.frameworkPreset.notes`); the mechanics
-  `/design-harness:init` writes copy them, and the implementer reads them with
+  setup writes copy them, and the implementer reads them with
   this section. A preset with no notes (`none`) leaves the rules as written here.
 - **A locked palette.** Where the stylesheet's token block clears the CSS framework's
-  built-in palette (the scaffold `/design-harness:init` writes does; how, and its
+  built-in palette (the scaffold setup writes does; how, and its
   symptom: the preset's notes), only the declared tokens exist. A new colour is a
   token, documented in its comment; a new class goes on its role's line in the role
   index.
@@ -424,8 +424,8 @@ mechanics, for the site's own sessions:
 
 ## What a new site's records hold
 
-`/design-harness:init` writes, for a site that has none (its templates are
-`skills/init/templates/`):
+Setup (`docs/site/setup.md`) writes, for a site that has none (its templates are
+`setup/templates/`):
 
 - **`PRODUCT.md`** with the sections of „`PRODUCT.md`" above, filled from the owner's
   interview; a slot the interview leaves open is an „Open — needs the owner" line, never

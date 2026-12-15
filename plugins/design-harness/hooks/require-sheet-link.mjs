@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PreToolUse on AskUserQuestion: refuses `/design-harness:init`'s craft-bar sheet question when a
+// PreToolUse on AskUserQuestion: refuses a site setup's craft-bar sheet question when a
 // sheet's question does not carry that sheet's absolute path. What counts and why:
 // `lib/hooks/sheetLinkLib.mjs`, tested in `sheetLink.test.mjs` beside it.
 //

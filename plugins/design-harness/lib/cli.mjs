@@ -146,7 +146,7 @@ export async function waitForUrl({ load, surface, seconds, probe = answers, paus
  * `config show`'s check, before anything is printed: the file against the schema and
  * every path it records. An out-of-date file throws a HarnessError saying to write the
  * settings again. A surface with no PRODUCT.md throws only where `--surface` names it
- * (`/design-harness:init` writes its records); any other is a warning, so a run on
+ * (a run of `/design-harness:improve` on it writes its records first); any other is a warning, so a run on
  * one surface is not stopped by another's missing records. Returns the warnings,
  * those of `surface` alone where one is named.
  */
@@ -160,9 +160,9 @@ export async function checkBeforeShow({ cwd, pluginRoot, surface }) {
   const noRecords = errors.filter(isNoRecords);
   const named = noRecords.filter((e) => e.split('.')[1] === surface);
   if (named.length) {
-    throw new HarnessError(`no records for ${surface}: a surface without PRODUCT.md has nothing to judge against; \`/design-harness:init\` writes its records:`, { details: named });
+    throw new HarnessError(`no records for ${surface}: a surface without PRODUCT.md has nothing to judge against; \`/design-harness:improve\` on it writes its records first:`, { details: named });
   }
-  const all = [...noRecords.map((e) => `surfaces.${e.split('.')[1]}: no records for ${e.split('.')[1]} (${e.slice(e.indexOf(': ') + 2)}); \`/design-harness:init\` writes them`), ...warnings];
+  const all = [...noRecords.map((e) => `surfaces.${e.split('.')[1]}: no records for ${e.split('.')[1]} (${e.slice(e.indexOf(': ') + 2)}); \`/design-harness:improve\` on it writes them first`), ...warnings];
   return surface === undefined ? all : all.filter((w) => w.startsWith(`surfaces.${surface}.`) || w.startsWith(`surfaces.${surface}:`));
 }
 

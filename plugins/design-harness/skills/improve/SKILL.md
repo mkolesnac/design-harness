@@ -1,6 +1,6 @@
 ---
 name: improve
-description: "Use when the owner of a project set up with design-harness asks how a page of its marketing site, a screen of its product UI or its README should look, read or work, or reports a design problem with one („the homepage doesn't convince\", „the invoice list is heavy\"): a page, screen, section or picture, the whole design, new directions for the site's look, a new screen designed from a brief; --spec writes the change's spec, --verify checks its build. Typed alone, it brings the site and the README back in step with the product: also when they say one is out of date, or tell a fact that changed („the yearly price is now $130\"). Also to settle the site's look or a page, refresh the product facts, or count what customers said from an export. Not for building a feature, a component or an app screen whose design the request does not ask for, nor a token fix or a line of copy the owner dictated: those are built directly, within the surface's records. On a site, a new page and new copy stay a design run's."
+description: "Use when the owner of a project asks how a page of its marketing site, a screen of its product UI or its README should look, read or work, or reports a design problem with one („the homepage doesn't convince\", „the invoice list is heavy\"): a page, screen, section or picture, the whole design, new directions for the site's look, a new screen; --spec writes the change's spec, --verify checks its build. Typed alone, it brings the site and the README back in step with the product: also when they say one is out of date, or tell a fact that changed („the yearly price is now $130\"). Also to settle the site's look or a page, refresh the product facts, or count what customers said from an export. It sets the surface up first where it isn't: also when they ask to set design-harness up. Not for building a feature, a component or an app screen whose design the request does not ask for, nor a token fix or dictated copy: those are built directly. On a site, a new page and new copy stay a design run's."
 argument-hint: "[site | app | readme | <surface>][/<page or route>] [note…] [--spec <file> | --verify <spec file>] [auto]"
 ---
 
@@ -31,15 +31,16 @@ where it takes one (`docs/engine/steps.md` → 2), and Impeccable's launcher as
 looks, reads or works — how intuitive or easy to use a screen is included —, a rework,
 a new page of the site, a new screen designed from a brief, a new picture, the site's look, a surface's design vocabulary,
 the README rewritten or given pictures; the site and the README brought up to date with a
-product that has changed; and three tasks on a site's records the owner asks for (below, item 4). **Not
+product that has changed; and three tasks on a site's records the owner asks for (below, item 4).
+A surface that is not set up yet is set up first, by the run itself (below, „A surface not set
+up yet"). **Not
 for:** a
 sweep of many pages or screens for conformance to a rule, which is not a design run; a
 token fix or a line of copy the owner dictated, which is made directly; building a
 feature, a component or a product UI's screen whose design the request does not ask for,
 which is built directly within the surface's records, as the everyday section of its
 `CLAUDE.md` says (`docs/settings.md` → „The everyday section of a surface's
-`CLAUDE.md`"; on a site, a new page and new copy stay a design run's); setting a
-project or a surface up, which is `/design-harness:init`'s; filing a session's lessons
+`CLAUDE.md`"; on a site, a new page and new copy stay a design run's); filing a session's lessons
 outside a run, which is `/design-harness:lessons`'s; making a site that is still its
 starter page, or a README that does not exist, in one go, which is
 `/design-harness:create`'s (it starts this skill for each of its runs).
@@ -57,11 +58,12 @@ starter page, or a README that does not exist, in one go, which is
   `surfaces` is spelled so, stands for the project's surface of kind `site`, `ui` or
   `readme`, alone or with `/<page>` or `/<route>` as a key has it; every „surface named"
   below and in the docs is named so too. Where the project has several of the kind, a sync
-  covers each of them, and a design run picks among them alone (item 3). Where it has none,
-  the run says so in one line and ends, naming `/design-harness:create site` for a site;
-  `/design-harness:create readme` for a README where the project root holds no README file
-  (`defaults.readme.file`, its case ignored); and `/design-harness:init` for a README that is
-  there and not set up, or for an app.
+  covers each of them, and a design run picks among them alone (item 3). `readme` also stands
+  for a README that is there and no surface yet (below, „A surface not set up yet"). Where the
+  project has none of the kind, the run says so in one line and ends, naming
+  `/design-harness:create site` for a site; `/design-harness:create readme` for a README where
+  the project root holds no README file (`defaults.readme.file`, its case ignored); and for an
+  app, that a run finds it once its code is there.
 - **A first word that only opens a sentence** is part of the note, a key or a plain word
   alike, where the sentence speaks of another surface („app store badge on the homepage is
   blurry").
@@ -93,21 +95,23 @@ From the project root:
    current" says: `design-harness config show`. Where it fails saying the settings file,
    `design-harness.json`, is missing, is version 1 or is out of date, write it as
    `docs/settings.md` → „Writing the settings" says — only what setup is unsure of is
-   asked; under `auto`, nothing — and run it again. A project with no surface has
-   nothing to design yet: the run says so in one line, names `/design-harness:init`,
-   and ends. A surface with no `PRODUCT.md` is only a warning here; where it is the
-   run's own, the procedure's `config show --surface <s>` fails naming it — there is
-   nothing to judge against: the run says so in one line, names `/design-harness:init`,
-   and ends. Another surface's missing records do not stop the run.
+   asked; under `auto`, nothing — and run it again. Where setup finds no surface, no
+   settings are written, and the project's README, where it has one, is the one surface a
+   run can take (below, „A surface not set up yet"); with no README either, there is
+   nothing to design yet: the run says so in one line, names `/design-harness:create`,
+   which makes a site and a README, and ends. A surface with no `PRODUCT.md` is only a
+   warning here: where it is the run's own, it is set up once it is picked (the same
+   section). Another surface's missing records do not stop the run.
 2. **The surfaces**, from item 1's `design-harness config show` output, run without
    `--surface` — each surface's `kind` (`surfaces.<s>.kind`: `site`, a marketing site; `ui`, any other web surface; `readme`, the repository's README),
    `root` and `pagesDir`, and, of a `ui` surface, `records.product`, whose second areas
    item 3 reads. Then, but under `--verify` and for a site's record task (item 4), **the unfinished runs**: read
    `docs/engine/saved-run.md`, which every run follows from here to its end, and take its
-   „An unfinished run" — where an earlier design run or sync this command is about was cut
+   „An unfinished run" — where an earlier design run, sync or setup this command is about was cut
    short, the owner is asked whether to go on with it, and a run that goes on with one skips
    items 3 and 4, its surface and its route being the saved run's (a sync goes on in
-   `docs/engine/sync.md`). A run a creation starts is a
+   `docs/engine/sync.md`; a setup in `docs/engine/setup.md`, its surface this run's, item 4
+   following it). A run a creation starts is a
    part of it, and asks nothing here (`docs/engine/saved-run.md` → „An unfinished run" →
    „A part of a creation").
 
@@ -119,7 +123,8 @@ From the project root:
    there are read as the arguments, this decision taken on them.
 3. **The surface.** Under `--verify`, the spec's head names it (below); otherwise the
    one the first word names (a plain word that stands for several: among those alone, by the
-   rest of this item); else the settings' only surface;
+   rest of this item); else the README, where the note is about it, whether it is a surface yet or
+   not; else the settings' only surface, or, in a project with no settings, the README (item 1);
    else the one the note names („the pricing page", „the invoice list", „the team view")
    or on which the note's problem is found — among the site's pages, the product UI's
    routes (each surface's `surfaces.<s>.pagesDir` and its navigation) and the second
@@ -142,12 +147,15 @@ From the project root:
    a note that fits several or none, or no note — the run asks the owner which surface (below, „The surface question").
    Under `auto` nobody can answer: the run names the surfaces in one line, each with
    the command that runs the note on it (`/design-harness:improve <s> <the note>`), and ends.
+   A surface picked that is not set up yet is set up now, before item 4 (below, „A surface not
+   set up yet").
 
    **The surface question.** One `AskUserQuestion` call, one question: „What do you
    want to improve?", the note quoted after it where there is one. Its options are the
    surfaces the note fits, else every surface, in the order `config show` lists them,
    at most four; where more are left out, the question names them, for the owner to
-   type one under „Other". Each option's label is the surface's name and its kind in
+   type one under „Other". Where no surface of the project is set up yet, the README that is
+   there is one of them. Each option's label is the surface's name and its kind in
    plain words — `<s>: the website` (`site`), `<s>: the app` (`ui`), `<s>: the README`
    (`readme`) — and its description says what a run on it does and the folder it works
    in (`surfaces.<s>.root`). No option is marked „(Recommended)": which surface is
@@ -184,6 +192,33 @@ Then the run follows the doc item 4 names, from its own step 0 on; its „Check 
 settings" is item 1 above, not run twice. The doc says what the run reads after it, in
 order, where it stops, and how it ends.
 
+## A surface not set up yet
+
+A surface is set up once it has its records: `design-harness config show` warns „no records for
+<s>" of one that has no `PRODUCT.md`. A README that is there (`defaults.readme.file` at the
+project root, its case ignored) is not set up either where the settings name no surface of kind
+`readme`: it counts as one, named `readme`, wherever this skill picks a surface by its name or
+by a note that names the README.
+
+**The run sets its surface up first, then goes on.** Once the surface is picked — by item 3, or
+named for a sync (below) — and it is not set up, one line says so and what follows („Your site
+isn't set up for design runs yet. I'll do that first, with a few questions about the product, then go on
+with <the request, in the owner's words>."), and the run follows `docs/engine/setup.md` from its
+start to its end, where the surface's records are written and committed. Then it goes on where it
+was, with the request as it was typed: at item 4, or into the sync. `--spec` is no exception:
+the design its spec holds is judged against the records. A note that asks for the setup and
+nothing else („set the app up for design runs") ends with it: its last line names
+`/design-harness:improve <s>` with what it does.
+
+- **That surface alone.** Another one not set up is left as it is, and nothing is said of it but
+  in a sync with no surface named, which covers the surfaces that are set up and names each other
+  site and README in its one line of what it leaves out (`docs/engine/sync.md` → „What a sync
+  covers").
+- **Under `auto`** nobody can answer a setup's questions: the run says in one line that the
+  surface is not set up, names its own command without `auto`, and ends.
+- **Under `--verify`** there is nothing a build could have been specified against: the run says
+  so in one line and ends.
+
 ## A sync, or a design run
 
 With no request the command brings what exists up to date; with one it does design work.
@@ -191,7 +226,8 @@ Decided at step 0, once item 2 has the surfaces and no unfinished run goes on:
 
 - **A sync** (`docs/engine/sync.md`), in two cases, never with `--spec` or `--verify`:
   - **nothing is asked**: the arguments are empty or name a site or a README alone (`auto`
-    aside). It covers the one named, else every site and every README;
+    aside). It covers the one named, set up first where it is not, else every site and every
+    README that is set up;
   - **the note is news of the product**: it says what the product does, costs or is called
     now, or no longer does („the yearly price is now $130", „the export is gone"), that the
     site or the README is behind it („the site still mentions the export"), or asks whether
@@ -204,9 +240,9 @@ Decided at step 0, once item 2 has the surfaces and no unfinished run goes on:
   - **a surface still to be made alone** — a site that is still its starter page, a README
     that does not exist (`docs/engine/create.md` → „What a creation makes") —: the run that
     makes it, since it holds nothing to bring up to date;
-  - **no argument, in a project with no site that is made and no `readme` surface whose README
-    exists** (a README that is not set up is no surface, and a sync does not cover it): item 3
-    picks the surface.
+  - **no argument, in a project with no site that is made and set up and no `readme` surface whose
+    README exists** (a sync with no surface named covers none that is not set up): item 3 picks the
+    surface.
 
 **The whole surface, asked for in words.** A note that asks for a review or an improvement
 of the whole surface and says nothing else („review the whole design", „the whole site",
@@ -224,7 +260,8 @@ facts", „settle", an export: item 4) are that task's, whatever else they say o
 ## Where a run stops, and how it ends
 
 At the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An
-unfinished run"), where there is one the command is about, at the surface question of step 0, item 3, where the project has several surfaces and no word picks one, and after it
+unfinished run"), where there is one the command is about, at the questions of a setup, where
+its surface is not set up yet (`docs/engine/setup.md`), at the surface question of step 0, item 3, where the project has several surfaces and no word picks one, and after it
 only at the stops its procedure lists: `docs/site/sync.md` → „Step 4 — What each change
 does to the site", and with no `ui` surface the question of its „Step 1 — What changed in the
 app", for a sync, `docs/site/core.md` → „Where a site run stops"

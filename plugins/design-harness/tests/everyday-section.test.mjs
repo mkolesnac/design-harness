@@ -1,7 +1,7 @@
 /**
- * The fixture's everyday sections are what `/design-harness:init` would write today: the
- * template filled with the fixture's values, the lanes read from the skill's own text. The
- * dry runs that set a project up (N5, N7) expect init to rewrite these sections with no
+ * The fixture's everyday sections are what setup would write today: the
+ * template filled with the fixture's values, the lanes read from the procedure's own text. The
+ * dry runs that set a project up (N5, N7) expect setup to rewrite these sections with no
  * change, so a template edited without the fixture fails here rather than in a walk.
  */
 import { readFileSync } from 'node:fs';
@@ -11,13 +11,13 @@ import { describe, expect, test } from 'vitest';
 
 import { FIXTURE_PROFILE, PLUGIN_ROOT } from './helpers.mjs';
 
-const template = readFileSync(join(PLUGIN_ROOT, 'skills/init/templates/everyday.template.md'), 'utf8').trim();
-const uiCheck = readFileSync(join(PLUGIN_ROOT, 'skills/init/templates/everyday-ui-check.template.md'), 'utf8').trimEnd();
-const skill = readFileSync(join(PLUGIN_ROOT, 'skills/init/SKILL.md'), 'utf8');
+const template = readFileSync(join(PLUGIN_ROOT, 'setup/templates/everyday.template.md'), 'utf8').trim();
+const uiCheck = readFileSync(join(PLUGIN_ROOT, 'setup/templates/everyday-ui-check.template.md'), 'utf8').trimEnd();
+const procedure = readFileSync(join(PLUGIN_ROOT, 'docs/engine/setup.md'), 'utf8');
 
-/** The text init puts in `{{lane}}` for a kind of surface, as the skill quotes it. */
+/** The text setup puts in `{{lane}}` for a kind of surface, as the procedure quotes it. */
 export function laneOf(kind) {
-  const item = /- `\{\{lane\}\}` — ([\s\S]*?)\n\n/.exec(skill)?.[1].replace(/\s+/g, ' ') ?? '';
+  const item = /- `\{\{lane\}\}` — ([\s\S]*?)\n\n/.exec(procedure)?.[1].replace(/\s+/g, ' ') ?? '';
   return new RegExp(`on a \`${kind}\` surface: „(.*?)"(?=;|\\.?$)`).exec(item)?.[1];
 }
 
@@ -49,7 +49,7 @@ const SURFACES = {
 
 describe("the fixture's everyday sections", () => {
   test.each(Object.entries(SURFACES))('%s: the template, filled', (surface, v) => {
-    expect(v.lane, 'the lane quoted in skills/init/SKILL.md').toBeTruthy();
+    expect(v.lane, 'the lane quoted in docs/engine/setup.md').toBeTruthy();
     const values = { ...v, surface, where: `\`${v.folder}/\``, whereStart: `\`${v.folder}/\``, design: `${v.folder}/DESIGN.md`, product: `${v.folder}/PRODUCT.md`, designAbsent: '' };
     const fill = (text) => text.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] ?? `{{${key}}}`);
     // Twice: the app's check holds placeholders of its own.

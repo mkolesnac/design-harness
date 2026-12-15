@@ -6,9 +6,9 @@ is written for. It is the owner's picture of the visitor, with Claude's drafts w
 marked, not a count of what visitors said — that is the voice digest's (`audience/voice.md`, written by
 `/design-harness:improve {{surface}} voice <export…>` when the owner runs it). No hook cites a card as evidence.
 A line marked „(proposed, picked by the owner, <date>)" is a guess the owner chose from
-the proposals `/design-harness:init` made, not something the owner has seen visitors do:
+the proposals design-harness's setup made, not something the owner has seen visitors do:
 the voice digest, once there is one, may overturn it. A line marked „(drafted by
-Claude, <date>)" is a guess `/design-harness:init` wrote without asking: not the
+Claude, <date>)" is a guess design-harness's setup wrote without asking: not the
 owner's word, and the voice digest may overturn it too.
 
 {{cards}}

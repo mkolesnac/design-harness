@@ -291,9 +291,8 @@ The procedure reads the argument and sets the scope. Then:
   version 1 or is out of date, write it as `docs/settings.md` → „Writing the settings"
   says — the owner is asked only what the detection is unsure of; under `auto`, nothing
   — and run it again. A surface with no records (no `PRODUCT.md`) is only a warning
-  here: where it is the run's own, „Resolve the settings once" below fails naming it,
-  and the run says so in one line, names `/design-harness:init`, and ends — there is
-  nothing to judge against. Another surface's missing records never stop the run.
+  here: where it is the run's own, the run has set it up before this step
+  (`skills/improve/SKILL.md` → „A surface not set up yet"). Another surface's missing records never stop the run.
 - **Resolve the settings once.** From the project root run
   `design-harness config show --surface <s> --port auto` (`<s>`: the surface the scope
   names; `--port auto` picks the free port `{port}` stands for in `surfaces.<s>.start`,
@@ -315,7 +314,10 @@ The procedure reads the argument and sets the scope. Then:
   product) resolves it when it first needs it, with `design-harness config show
   --surface <u> --port auto` run in the run's tree once this surface's server answers
   (so its port is another), and finds or starts `<u>`'s server as step 1 → „The
-  surface's dev server" says, for `<u>`; that output is `<u>`'s for the rest of the run.
+  surface's dev server" says, for `<u>`; that output is `<u>`'s for the rest of the run. Where
+  `<u>` has no records yet, `--surface <u>` is refused: the command is run without it, its
+  `surfaces.<u>.…` lines read, and what the records would say of signing in is asked as 2 →
+  „Signing in" says.
   A server the run started for another surface is stopped before the report (7), once
   no step left needs it: no preview link points at it.
 - **The surface's own rules.** Read `PRODUCT.md` → „Design-run instructions"

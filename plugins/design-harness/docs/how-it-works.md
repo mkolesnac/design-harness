@@ -18,22 +18,17 @@ so the next run starts closer to what you want.
 
 ## How you use it
 
-Everything goes through four commands, typed in Claude Code, in your project. These
-three carry the everyday work:
+Everything goes through three commands, typed in Claude Code, in your project:
 
 ```mermaid
 flowchart LR
-  init(["/design-harness:init<br>once, to set the project up"]) --> improve(["/design-harness:improve<br>each time you want something improved,<br>or brought up to date"])
+  create(["/design-harness:create<br>once, if you have no site<br>or no README yet"]) --> improve(["/design-harness:improve<br>each time you want something improved,<br>or brought up to date"])
   improve --> lessons(["/design-harness:lessons<br>when you are done:<br>keep what you taught it"])
   lessons -. "next request" .-> improve
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
-  class init,improve,lessons you
+  class create,improve,lessons you
 ```
 
-- **`/design-harness:init`** checks your computer, looks at what your project already
-  has, asks what design runs should cover (a marketing site, your app, your README), and
-  writes a few text files that describe your product (more on them below). Once per
-  project.
 - **`/design-harness:improve`**, followed by what you want in your own words, is a
   **design run**: one request carried all the way to a finished, checked change.
   Examples: `/design-harness:improve the invoice list is heavy`, or name the page:
@@ -46,10 +41,15 @@ flowchart LR
 - **`/design-harness:lessons`** turns what you rejected or corrected into notes the next
   run reads. You rarely type it: a run starts it for you when you say the work is done.
 
-The fourth, **`/design-harness:create`**, is for a project with no marketing site (or only
-the one-page starter site setup can make) or no README yet. You type it alone, and it makes them in one go: it sets the project up where
-needed, then builds the whole site and the README on one branch (see "Making a new site or
-README in one go").
+- **`/design-harness:create`** is for a project with no marketing site (or only the one-page
+  starter site it makes first) or no README yet. You type it alone, and it makes them in one
+  go: the whole site and the README, on one branch (see "Making a new site or README in one
+  go").
+
+**There is no setup to run first.** The first time you ask for something on your site, your
+app or your README, Claude sets that one up before it starts. It checks your computer, asks
+what your project can't tell it, and writes a few text files that describe your product (see
+"The first time: setup"). Then it goes on with what you asked for.
 
 Claude runs everything else behind the scenes: the screenshots, the measurements and
 the reviewers. Nothing needs configuring by hand.
@@ -102,8 +102,9 @@ choose whether to go on there or here. A window that crashed or was closed doesn
 open. Your app's password is never saved, so if your sign-in has expired meanwhile, you
 sign in again.
 
-A catch-up, `/design-harness:init` and `/design-harness:create` are saved too, and ask the
-same question when you type the command again. **Start fresh** on a setup asks its questions from the beginning,
+A catch-up, a setup and `/design-harness:create` are saved too, and you are asked the
+same question when you type the command again. **Continue** on a setup finishes it, then goes on
+with what you had asked for. **Start fresh** asks its questions from the beginning,
 with your earlier answers in its list of what it found, and keeps the files it already wrote.
 
 ## What happens in a design run
@@ -462,7 +463,7 @@ fourth covers your whole site.
 couldn't test it. The preview on your computer is a working version that loads differently
 from what visitors get. The speed check needs the version you would publish, which a
 site's build command makes. A run uses that command when your project has a script called
-`build`. If yours has none, ask Claude to add one, then run `/design-harness:init` again
+`build`. If yours has none, ask Claude to add one and to write the plugin's settings again,
 so that later runs use it.
 
 ## Keeping the site and the README in step with your app
@@ -627,7 +628,7 @@ repository's root.
 `/design-harness:create` makes what your project doesn't have yet: a marketing site, where
 there is none, and a README, where your repository has none. A site that is still the
 starter site counts as none. The starter site is a single placeholder page with your
-product's name and description and no design yet, which setup can make for you. You type it alone, or
+product's name and description and no design yet, which the command makes first and then builds on. You type it alone, or
 add `site` or `readme` to make only one of the two. Any other words are read as a description of your product. A site
 or README that already exists is left alone: improving it is `/design-harness:improve`'s.
 
@@ -646,11 +647,9 @@ flowchart TD
 
 The pink, rounded boxes are where you answer questions.
 
-- **Setup** is the same as `/design-harness:init` (see "Setting a project up"), with two
-  questions fewer: what design runs should cover, and the interview's last question,
-  whether to make a starter site. Typing the command already answered both. Setup also
-  commits the files it writes without asking, on the branch you are on, because the build
-  starts from them.
+- **Setup** prepares what is being made, and your app too if it isn't set up yet, so the new
+  site can show its screens (see "The first time: setup"). It commits the files it writes on
+  the branch you are on, because the build starts from them.
 - **The README** comes first because it is quick. It asks little: at most which of two
   opening pictures you prefer, or which account's screens of your app it may show.
 - **The homepage** comes from a design run on the whole site. That run decides which
@@ -686,21 +685,22 @@ run is cut short"), it asks whether to continue or start fresh. Continue goes on
 stopped, with your picks kept. Start fresh throws away the branch with everything built on
 it, but keeps the files setup wrote, which are already committed.
 
-## Setting a project up
+## The first time: setup
 
-`/design-harness:init` works in an existing project or an empty one, and for a product
-that is still only an idea. It asks only what it cannot read from your code. You can
+Setup is no command of its own. `/design-harness:improve` does it for the site, the app or the
+README you ask about, the first time you ask, and `/design-harness:create` does it for what it
+makes, even in an empty project or for a product that is still only an idea. It asks only what it cannot read from your code. You can
 leave any interview question open, and Claude then leaves it open too. What it drafts by
 itself, without asking you, is marked as its guess (see "Claude drafts what sells", below).
 
 ```mermaid
 flowchart LR
   m["Check your computer<br>installs what it can"] --> k(["Image keys<br>optional"])
-  k --> s(["Look at the project<br>ask what runs cover"])
+  k --> s["Look at the project<br>find how your site or app is started"]
   s --> r(["Write your product's notes<br>site: a short interview<br>app and README:<br>drafted from the code"])
-  r --> c(["Check and commit"])
+  r --> c["Check and commit,<br>then go on with your request"]
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
-  class k,s,r,c you
+  class k,r you
 ```
 
 - **Your computer needs** Node 24 or later, git, `playwright-cli` (the browser Claude
@@ -709,21 +709,16 @@ flowchart LR
   `gh`, signed in. ffmpeg is needed only for
   video, and python3 only for a detail of the log of image spending. Setup installs
   what it can.
-- **Image keys** let runs generate pictures: an OpenAI key for design mock-ups, a fal.ai
+- **Image keys**, asked for once in a project, let runs generate pictures: an OpenAI key for design mock-ups, a fal.ai
   key for paintings, photographs and short clips. You paste them into one file on your
   computer, `~/.config/design-harness/keys.env`; Claude never reads it and never asks
   for a key in the chat. Without keys, runs draw pictures in code instead.
-- **What runs cover.** Setup first looks at your project. It finds a site or an app by
-  its code, and a README already set up by its notes. Then it asks one question: what
-  design runs should cover. It names what it found and offers what can be added: a
-  marketing site, the README, or both. It recommends none of them, because you know what
-  your project is for. A library or a command-line tool may want only its README; a
-  product may want a site and its app. An empty repository is offered a site, the
-  README, or both. An app is set up once its code exists. Setup skips the question when
-  your request or your brief already says what to cover, and asks nothing when a site
-  and the README are both set up. You can add anything you skipped later by running
-  setup again.
-- **For a site**, setup interviews you on eight topics. It starts with what a convinced
+- **What is set up.** Only what your request is about. Asking about the invoice list sets up
+  your app and nothing else; your site and your README wait until you first ask about them.
+  Claude finds a site or an app by its code, and asks only what the code can't say, such as
+  which folder holds the site. With `auto`, which means nobody is there to answer, a run on
+  something that isn't set up ends with one line that says so.
+- **For a site**, setup interviews you on seven topics. It starts with what a convinced
   visitor can do today (start using the product, ask for early access, join a waitlist or
   book a demo) and a short description of the product: what
   it is, what it does and who it is for. This is the only time it asks what the product
@@ -731,10 +726,9 @@ flowchart LR
   (see below).
   Then it asks the site's language and the country you sell to, or whether you sell
   worldwide; who visits; the offer and its price; sites as well made as you want yours
-  to be; who runs the site, if it names anyone; which proof a visitor can check is real
+  to be; who runs the site, if it names anyone; and which proof a visitor can check is real
   today, such as customers' quotes, a dated track record, a guarantee in writing or a
-  way to reach a person; and, if there is no site yet, whether to create a starter
-  site. If your site already exists, setup first reads its pages and offers what it
+  way to reach a person. If your site already exists, setup first reads its pages and offers what it
   finds, such as quotes or a contact address, for you to confirm. Proof you don't have
   yet is never invented or given an empty place on the page: a design run lists it in
   its report as something to collect. The questions use plain words, with no design or marketing
@@ -806,10 +800,12 @@ flowchart LR
   to do after reading it, for you to confirm or correct in one answer. It asks how the
   README's pictures should look only when your site's notes name no colour to borrow. A project with no README yet can have
   README runs too: the first one writes the README from scratch.
-- **Before your first run**, commit what setup wrote (it offers to, on the branch you
-  are on), and on a site
-  correct what Claude drafted about your visitors and your product's benefits, and answer
-  the questions it marked as open: a page's message is built from them.
+- **At the end**, setup commits what it wrote on the branch you are on, because a design run
+  works on a copy of your project made from a commit. It pushes nothing. It lists what it
+  drafted and what is still open, then goes on with your request without waiting. On a site,
+  correct what Claude drafted about your visitors and your product's benefits as soon as you
+  can, and answer what is open: a page's message is built from them. You can do it while the
+  run works.
 
 ## What it keeps in your project
 

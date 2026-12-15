@@ -25,15 +25,15 @@ import { PLUGIN_ROOT } from './helpers.mjs';
 /** The procedure's text, where its references stand (the vendored skills keep their own). */
 const SCANNED = [
   'docs',
+  'skills/create',
   'skills/improve',
-  'skills/init',
   'skills/lessons',
   'agents/dry-run-walker.md',
   'tests/dry-runs',
 ];
 
 /** A path in the plugin's own tree; one that does not exist is a broken reference. */
-const PLUGIN_PATH = /^(docs\/(engine|site|ui)\/|docs\/readme\/(core|run|sync)\.md$|docs\/(settings|maintaining)\.md$|skills\/|agents\/|tests\/dry-runs\/)/;
+const PLUGIN_PATH = /^(docs\/(engine|site|ui)\/|docs\/readme\/(core|run|setup|sync)\.md$|docs\/(settings|maintaining)\.md$|skills\/|agents\/|tests\/dry-runs\/)/;
 
 const norm = (s) => s.replace(/\s+/g, ' ').replace(/’/g, "'").trim();
 

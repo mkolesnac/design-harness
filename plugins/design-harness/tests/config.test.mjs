@@ -394,7 +394,7 @@ describe('no 1.0.0 name is left on the resolved config', () => {
 });
 
 describe('everydaySection', () => {
-  const section = (s) => [`<!-- design-harness:everyday begin ${s}: written by /design-harness:init -->`, '## Design work', `<!-- design-harness:everyday end ${s} -->`].join('\n');
+  const section = (s) => [`<!-- design-harness:everyday begin ${s}: written by design-harness -->`, '## Design work', `<!-- design-harness:everyday end ${s} -->`].join('\n');
 
   test('both marker lines of the surface, begin first, are the section', () => {
     expect(everydaySection(`# The app\n\n${section('app')}\n`, 'app')).toBe('ok');
@@ -446,7 +446,7 @@ describe('checkSettings', () => {
     ]);
   });
 
-  test('a surface whose CLAUDE.md lacks its everyday section is a warning naming init', async () => {
+  test('a surface whose CLAUDE.md lacks its everyday section is a warning', async () => {
     const repo = makeRepo({ fixture: true });
     rmSync(join(repo, 'app/CLAUDE.md'));
     const site = readFileSync(join(repo, 'site/CLAUDE.md'), 'utf8');
@@ -454,8 +454,8 @@ describe('checkSettings', () => {
     const r = await checkSettings({ cwd: repo });
     expect(r.errors).toEqual([]);
     expect(r.warnings).toEqual([
-      `surfaces.web.root → CLAUDE.md: ${join(repo, 'site/CLAUDE.md')} holds the everyday section of web without one of its two marker lines; \`/design-harness:init\` writes it`,
-      `surfaces.app.root → CLAUDE.md: ${join(repo, 'app/CLAUDE.md')} has no everyday section of app; \`/design-harness:init\` writes it`,
+      `surfaces.web.root → CLAUDE.md: ${join(repo, 'site/CLAUDE.md')} holds the everyday section of web without one of its two marker lines`,
+      `surfaces.app.root → CLAUDE.md: ${join(repo, 'app/CLAUDE.md')} has no everyday section of app`,
     ]);
   });
 

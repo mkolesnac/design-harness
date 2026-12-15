@@ -19,7 +19,7 @@ changes is below.
 instructions" say so, in a bullet outside a step heading that opens with the bold
 words „A second area:", the area's name as the owner calls it inside the same bold
 (`**A second area: <its name>**`), then its start route and who works in
-it in place of the main navigation (`/design-harness:init` drafts it where the code
+it in place of the main navigation (setup drafts it where the code
 gives a role a navigation of its own). In the fixture's app: „**A second area: the team
 view** (`/team`). A team owner works in it, in place of a translator's sidebar: the
 team's own navigation over its translators' workspaces." The

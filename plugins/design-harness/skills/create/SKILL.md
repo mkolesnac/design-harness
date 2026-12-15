@@ -29,8 +29,10 @@ as the owner's brief (`docs/engine/create.md` → „What a creation makes").
 
 1. **This skill** and **`docs/engine/create.md`**, the procedure, from its step 0 to its
    end; **`docs/engine/saved-run.md`**, at its step 0.
-2. **What each run it starts reads**, by that run's skill: `skills/init/SKILL.md` for
-   setup, `skills/improve/SKILL.md` for each design run.
+2. **`docs/engine/setup.md`**, where the project is not set up for what is made, with the docs it
+   names for each kind of surface (`docs/site/setup.md`, `docs/readme/setup.md`,
+   `docs/ui/setup.md`).
+3. **What each run it starts reads**, by `skills/improve/SKILL.md`.
 
 ## Where it stops, and how it ends
 

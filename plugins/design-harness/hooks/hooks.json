@@ -1,5 +1,5 @@
 {
-  "description": "design-harness hooks. Each one does nothing in a cloud session (CLAUDE_CODE_REMOTE=true) or in a project without design-harness.json at its root, save two that act before init has written the settings: require-sheet-link, on its one question wherever it is asked, and keep-run, in a session that is on a saved run.",
+  "description": "design-harness hooks. Each one does nothing in a cloud session (CLAUDE_CODE_REMOTE=true) or in a project without design-harness.json at its root, save two that act before setup has written the settings: require-sheet-link, on its one question wherever it is asked, and keep-run, in a session that is on a saved run.",
   "hooks": {
     "PreToolUse": [
       {

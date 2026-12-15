@@ -87,7 +87,7 @@ run's directions must be or keep, or how the set is compared) and `readme` (what
 README rework's directions of the first screen or its pictures must be or keep, or how
 the recommended direction is picked). Read every hunk against them where the diff
 touches `docs/site/`, `docs/ui/`, `docs/readme/`, `docs/engine/steps.md`,
-`tools/questions/`, `skills/init/templates/PRODUCT.template.md` (its Voice binds a page's
+`tools/questions/`, `setup/templates/PRODUCT.template.md` (its Voice binds a page's
 lines), or a tool a run draws or reads with (`blind-read`, `blind-set`, `image`,
 `page-mock`, `mock-shots`, `option-sheet`, `evaluate-copy`, `md-preview`,
 `readme-pictures`, `doc-rules`). A change that only

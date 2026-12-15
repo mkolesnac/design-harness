@@ -1,4 +1,4 @@
-<!-- design-harness:everyday begin {{surface}}: written by /design-harness:init, which rewrites what lies between these two lines -->
+<!-- design-harness:everyday begin {{surface}}: written by design-harness, which rewrites what lies between these two lines -->
 ## Design work on {{where}} outside a design run
 
 {{whereStart}} is the design-harness surface `{{surface}}`, {{kindNoun}}. Its records say how

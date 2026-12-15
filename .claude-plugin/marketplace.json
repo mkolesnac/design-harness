@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "design-harness",
-      "description": "Design runs for a product's marketing site and its product UI: the procedure, capture and image tools behind one dispatcher, and three skills: init, improve, lessons.",
+      "description": "Design runs for a product's marketing site and its product UI: the procedure, capture and image tools behind one dispatcher, and three skills: create, improve, lessons.",
       "source": "./plugins/design-harness"
     }
   ]

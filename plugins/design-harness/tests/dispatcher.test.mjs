@@ -221,11 +221,11 @@ describe('main', () => {
     expect(otherSurface.err).not.toContain('no records');
     const whole = await run(['config', 'show'], { cwd: repo });
     expect(whole.code).toBe(0);
-    expect(whole.err).toMatch(/warning: surfaces\.app: no records for app \(.*PRODUCT\.md does not exist\); `\/design-harness:init` writes them/);
+    expect(whole.err).toMatch(/warning: surfaces\.app: no records for app \(.*PRODUCT\.md does not exist\); `\/design-harness:improve` on it writes them first/);
     expect(whole.out).toContain('surfaces.app.kind: ui');
     const noRecords = await run(['config', 'show', '--surface', 'app'], { cwd: repo });
     expect(noRecords.code).toBe(1);
-    expect(noRecords.err).toMatch(/^design-harness: no records for app: a surface without PRODUCT\.md has nothing to judge against; `\/design-harness:init` writes its records:/);
+    expect(noRecords.err).toMatch(/^design-harness: no records for app: a surface without PRODUCT\.md has nothing to judge against; `\/design-harness:improve` on it writes its records first:/);
     expect(noRecords.out).toBe('');
     rmSync(join(repo, 'app'), { recursive: true });
     const stale = await run(['config', 'show'], { cwd: repo });

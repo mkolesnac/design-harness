@@ -24,7 +24,7 @@ function runHook(payload, env = {}) {
 
 function started(session = 's1') {
   const repo = makeRepo();
-  const r = spawnSync(process.execPath, [BIN, 'run', 'start', '--command', 'init', '--scratch', tempDir()], {
+  const r = spawnSync(process.execPath, [BIN, 'run', 'start', '--command', 'setup', '--scratch', tempDir()], {
     cwd: repo, encoding: 'utf8', env: { ...process.env, CLAUDE_CODE_SESSION_ID: session, CLAUDE_PID: '' },
   });
   const id = /^run: (\S+)$/m.exec(r.stdout)[1];

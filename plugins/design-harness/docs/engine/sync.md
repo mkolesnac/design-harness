@@ -16,9 +16,10 @@ it follows only what it names.
 
 ## What a sync covers
 
-- **No surface named** — every marketing site of the project that is made, one after
-  another, then every README (the surfaces of kind `readme`).
-- **A site or a README named** — that one alone; by a plain word (`site`, `readme`), every one
+- **No surface named** — every marketing site of the project that is made and set up, one after
+  another, then every README that is (the surfaces of kind `readme`).
+- **A site or a README named** — that one alone, set up first where it is not yet
+  (`skills/improve/SKILL.md` → „A surface not set up yet"); by a plain word (`site`, `readme`), every one
   of that kind.
 - **News of the product** („the export is gone") is one more change to look for at Step 1 and
   to answer in the report, never a limit on what is read or which pages change, and the run
@@ -30,12 +31,14 @@ it follows only what it names.
 
 **What it leaves out is said in one line**, before it starts: a site or a README
 still to be made (`skills/improve/SKILL.md` → „A sync, or a design run"), naming `/design-harness:create`;
+one that is there and not set up yet, where no surface was named, naming
+`/design-harness:improve <s>`, which sets it up first;
 and, where no surface was named, each `ui` surface, since a sync does not check an app's
 screens, naming `/design-harness:improve <u>`, the run that judges the whole app.
 
 The settings are checked, the surfaces known and an unfinished sync asked about before this
 doc is read (`skills/improve/SKILL.md` → „Step 0", items 1 and 2). A project with no
-site that is made and no `readme` surface whose README exists has nothing to sync: where news of the product
+site that is made and set up and no `readme` surface whose README exists has nothing to sync: where news of the product
 brought the run here, it says so in one line and ends.
 
 ## The order

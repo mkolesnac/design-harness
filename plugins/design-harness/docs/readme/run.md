@@ -51,8 +51,9 @@ design run").
    `design-harness config show --surface <s> --port auto` (`docs/engine/steps.md` → 0).
    Every step names settings, records and defaults by their dotted path and takes their
    values from this output; settings that do not resolve stop the run with the message
-   the command prints — a surface without `PRODUCT.md` among them, which ends the run
-   naming `/design-harness:init` (`skills/improve/SKILL.md` → „Step 0", item 1).
+   the command prints. A surface without
+   `PRODUCT.md` has been set up before this step (`skills/improve/SKILL.md` → „A surface not set up
+   yet").
 2. **Read the surface's records** (below, „The records"): `PRODUCT.md`
    (`surfaces.<s>.records.product`), `DESIGN.md` (`surfaces.<s>.records.design`; a
    surface without one is said to have none: its build writes one with GitHub's own
@@ -72,7 +73,7 @@ twice).
 ## The records
 
 A `readme` surface has two records (`docs/settings.md` → „The records"), written by
-`/design-harness:init` (`skills/init/SKILL.md` → „D"):
+its setup (`docs/readme/setup.md`):
 
 - **`PRODUCT.md`** — „Who reads the README" (the reader every judgement is made for, and
   the paragraph the 30-second reader reads as, `design-harness blind-read --question

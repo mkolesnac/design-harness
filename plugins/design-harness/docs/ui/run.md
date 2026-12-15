@@ -85,8 +85,9 @@ reassessment, the blind readers and the fix list, fixes reported, not made
    `design-harness config show --surface <s> --port auto` (`docs/engine/steps.md` → 0).
    Every step names settings, records and defaults by their dotted path and takes their
    values from this output; settings that do not resolve stop the run with the message
-   the command prints — a surface without `PRODUCT.md` among them, which ends the run
-   naming `/design-harness:init` (`skills/improve/SKILL.md` → „Step 0", item 1).
+   the command prints. A surface without
+   `PRODUCT.md` has been set up before this step (`skills/improve/SKILL.md` → „A surface not set up
+   yet").
 3. **Read the surface's records**: `PRODUCT.md` (`surfaces.<s>.records.product`),
    `DESIGN.md` (`surfaces.<s>.records.design`; a surface without one is said to have
    none), and `PRODUCT.md` → „Design-run instructions", held through the run as

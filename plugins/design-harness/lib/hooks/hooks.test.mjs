@@ -103,7 +103,7 @@ describe('the settings gate', () => {
 });
 
 describe('require-sheet-link', () => {
-  test("refuses init's sheet question without its sheet's path, in a project with no settings yet; silent otherwise", () => {
+  test("refuses a setup's sheet question without its sheet's path, in a project with no settings yet; silent otherwise", () => {
     const bare = makeRepo();
     const sheet = join(bare, 'sheet-1.png');
     writeFileSync(sheet, '');

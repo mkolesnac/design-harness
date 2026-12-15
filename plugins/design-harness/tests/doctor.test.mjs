@@ -145,12 +145,12 @@ describe('doctor', () => {
       const c = await doctorWith({ state, path: '/r/design-harness.json', detail: `the ${state} detail` });
       expect(c.settings.status, state).toBe('degraded');
       expect(c.settings.detail, state).toContain(`the ${state} detail`);
-      expect(c.settings.without, state).toMatch(/`\/design-harness:init` writes it/);
+      expect(c.settings.without, state).toMatch(/a run's step 0 writes it/);
     }
     expect((await doctorWith({ state: 'stale', path: '/r', detail: 'x' })).settings.detail).toMatch(/^stale — /);
     const records = (await doctorWith({ state: 'records', path: '/r', detail: '/r: no records for app (no PRODUCT.md)' })).settings;
     expect(records).toMatchObject({ status: 'degraded', detail: '/r: no records for app (no PRODUCT.md)' });
-    expect(records.without).toMatch(/`\/design-harness:init` writes its records/);
+    expect(records.without).toMatch(/`\/design-harness:improve` on it writes its records first/);
     expect(byName(await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', probe: fakeProbe() })).settings).toBeUndefined();
   });
 
@@ -161,7 +161,7 @@ describe('doctor', () => {
     const keys = join(home, '.config/design-harness/keys.env');
     const out = [];
     await main(['doctor'], { pluginRoot: PLUGIN_ROOT, cwd: repo, env, out: (s) => out.push(s), err: () => {} });
-    expect(out.join('\n')).toMatch(/\[degraded\] *settings +no .*design-harness\.json: the project has no settings file yet — without it: no surface is known to a run until it is written: `\/design-harness:init` writes it/);
+    expect(out.join('\n')).toMatch(/\[degraded\] *settings +no .*design-harness\.json: the project has no settings file yet — without it: no surface is known to a run until it is written: a run's step 0 writes it/);
     expect(out[0]).toBe(`made the key file ${keys} (empty, readable by its owner alone): the image keys go there`);
     expect(statSync(keys).mode & 0o777).toBe(0o600);
     expect(out.join('\n')).toMatch(/\[degraded\] *OPENAI_API_KEY +not set: paste it after/);

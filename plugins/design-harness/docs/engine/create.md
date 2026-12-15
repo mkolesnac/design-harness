@@ -17,14 +17,14 @@ creation"). Its own notes, `run.md` in its folder, hold everything a later sessi
 to go on: what is being created, each step's result, the pages still to build, and what
 each part returned.
 
-**It never merges, never pushes, and has no unattended mode.** Its steps start runs with
+**It never merges, never pushes, and has no unattended mode.** Its steps after setup start runs with
 the Skill tool and the runs follow their own procedures, save what this doc changes for a
 part of a creation.
 
 ## What a creation makes
 
 - **A site**, where the project has no marketing site, or where its only one is still the
-  starter page setup makes (`skills/init/scaffold/`), read in this order, the first that
+  starter page setup makes (`setup/scaffold/`), read in this order, the first that
   fails deciding: the first line of its `IDENTITY.md` (`surfaces.<s>.records.identity`)
   reads `look: exploring`, its „Built so far" names nothing built in a look, and its page
   folder (`surfaces.<s>.pagesDir`) holds that one page alone. A site with any other page, or with a look built,
@@ -34,14 +34,14 @@ part of a creation.
 - **A README**, where the project root holds no README file (`defaults.readme.file`, its
   case ignored). A README that exists is not created again: the creation says so in one
   line and names `/design-harness:improve <readme surface> review the whole design` and
-  `/design-harness:improve <readme surface>`, as for a site (or `/design-harness:init`
-  where no `readme` surface is set up).
+  `/design-harness:improve <readme surface>`, as for a site (`readme` where no such
+  surface is set up yet: the run sets it up first).
 
 The owner's words after the command narrow it: `site` or `readme` as the first word, or words
 that ask for the site alone or the README alone („just the website"), make only that one.
 `app` as the first word, or words that ask for the product's app to be made, end the
-creation with one line: it makes no app; once the app's code exists, `/design-harness:init`
-sets it up and `/design-harness:improve app` works on its design. Every other word is about the
+creation with one line: it makes no app; once the app's code exists, `/design-harness:improve app`
+sets it up and works on its design. Every other word is about the
 product, and goes to setup as the owner's brief (below, „1 — Setup"). Where nothing is
 left to make, the creation says so in one line, naming the command for each surface, and
 ends before anything is saved.
@@ -73,15 +73,14 @@ ends before anything is saved.
 ## 1 — Setup
 
 Where `design-harness config show` fails, or names no surface for something being made
-(a site, a `readme` surface), or warns „no records for" one, setup runs first: the Skill
-tool, `design-harness:init`, with the owner's words written to a file in the scratchpad
-as its brief where they say anything of the product. It runs as `skills/init/SKILL.md` →
-„A setup a creation starts" says: a part of this creation, which asks nothing about what
-runs cover or whether to make a starter site, and commits what it wrote.
+(a site, a `readme` surface), or warns „no records for" one, setup runs first, in this
+session: `docs/engine/setup.md`, from its start to its end, the owner's words its brief where
+they say anything of the product. What it covers, and what differs in a creation's:
+there, „What a setup covers".
 
 A correction the owner sends, at any point of the creation, to a line setup's report lists
-as „Drafted for you" or „Drafted from the code" is written as `skills/init/SKILL.md` → Step
-5 says, in the creation's worktree once it exists, and committed on its branch, so the
+as „Drafted for you" or „Drafted from the code" is written as `docs/engine/setup.md` → „Step 5 — Check,
+report and commit" says, in the creation's worktree once it exists, and committed on its branch, so the
 runs after it read the corrected records.
 
 Where everything being made is set up already, setup does not run. The step is saved as

@@ -26,7 +26,7 @@ every `design-harness` tool that takes `--surface` is called with `--surface <s>
 „Design-run instructions", read at step 0 and held through the run: a rule under a
 heading naming a step (`### 3 — Diagnose`) is read with that step, by whoever reads the
 step, and a file the section names is read where the section says. Where `PRODUCT.md` or
-the product facts carry a rule of `/design-harness:init`'s that has since been replaced,
+the product facts carry a rule an earlier setup wrote and that has since been replaced,
 it is read as `docs/site/records.md` → „A `PRODUCT.md` or product facts written earlier"
 says, and the prompt of every agent given the file says so.
 

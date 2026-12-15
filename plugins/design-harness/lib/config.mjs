@@ -56,7 +56,7 @@ export function readSettings(settingsPath, projectRoot = dirname(settingsPath)) 
   if (!existsSync(settingsPath)) {
     throw new HarnessError(
       `no settings file: ${settingsPath} does not exist. The settings file is design-harness.json at the project root (${projectRoot}); ` +
-        'write it as docs/settings.md → „Writing the settings" says (`/design-harness:init` and every run\'s step 0 do).',
+        'write it as docs/settings.md → „Writing the settings" says (every run\'s step 0 does).',
     );
   }
   const text = readFileSync(settingsPath, 'utf8');
@@ -320,7 +320,7 @@ export function referencedFiles(config) {
 
 /**
  * Whether a CLAUDE.md's text holds the everyday section of `surface` that
- * `/design-harness:init` writes (skills/init/SKILL.md → „C"): 'ok' with both its
+ * setup writes (docs/engine/setup.md → „The everyday section"): 'ok' with both its
  * marker lines, begin before end; 'missing' with neither; 'broken' otherwise.
  */
 export function everydaySection(text, surface) {
@@ -348,7 +348,7 @@ function everydayWarning(name, root) {
   const state = everydaySection(text, name);
   if (state === 'ok') return null;
   const what = state === 'missing' ? `has no everyday section of ${name}` : `holds the everyday section of ${name} without one of its two marker lines`;
-  return `surfaces.${name}.root → CLAUDE.md: ${path} ${what}; \`/design-harness:init\` writes it`;
+  return `surfaces.${name}.root → CLAUDE.md: ${path} ${what}`;
 }
 
 /**

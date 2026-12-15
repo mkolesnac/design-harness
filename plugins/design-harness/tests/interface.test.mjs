@@ -82,7 +82,7 @@ describe('docs/settings.md → „What a project may rely on"', () => {
 
   test("gives each skill's arguments as its argument-hint", () => {
     const pairs = [...bullets['The skills'].matchAll(/`\/design-harness:([a-z-]+)` `([^`\n]+)`/g)];
-    expect(pairs.map((m) => m[1]).sort()).toEqual(['create', 'improve', 'init', 'lessons']);
+    expect(pairs.map((m) => m[1]).sort()).toEqual(['create', 'improve', 'lessons']);
     for (const [, skill, args] of pairs) {
       const hint = /^argument-hint: "(.*)"$/m.exec(read(`skills/${skill}/SKILL.md`))?.[1];
       expect(args, skill).toBe(hint);
@@ -121,7 +121,7 @@ describe('docs/settings.md → „What a project may rely on"', () => {
     const named = ticked(bullets['The records']).filter((t) => t.endsWith('.template.md'));
     expect(sorted(named)).toEqual(sorted(Object.keys(RECORD_TEMPLATE_HEADINGS)));
     for (const [template, headings] of Object.entries(RECORD_TEMPLATE_HEADINGS)) {
-      expect(templateHeadings(read(`skills/init/templates/${template}`)), template).toEqual(headings);
+      expect(templateHeadings(read(`setup/templates/${template}`)), template).toEqual(headings);
     }
   });
 
@@ -141,19 +141,19 @@ describe('docs/settings.md → „What a project may rely on"', () => {
     expect(records).toContain('`defaults.facts.stampPattern`');
     expect(DEFAULTS.facts.stampPattern).toBeTruthy();
     expect(quoted(records)).toContain('Stage');
-    expect(read('skills/init/templates/product-facts.template.md')).toContain('{{stageLine}}');
+    expect(read('setup/templates/product-facts.template.md')).toContain('{{stageLine}}');
     expect(quoted(records)).toContain('Read from');
-    expect(read('skills/init/templates/product-facts.template.md')).toContain('{{sourceLine}}');
+    expect(read('setup/templates/product-facts.template.md')).toContain('{{sourceLine}}');
     expect(records).toContain('`composition: …`');
     expect(read('tests/fixtures/profile/site/IDENTITY.md')).toMatch(/\| composition: /);
     expect(read('docs/site/run.md')).toContain('composition:');
     expect(records).toContain('`# What <product> does …`');
-    expect(read('skills/init/templates/product-facts.template.md')).toMatch(/^# What \{\{productName\}\} does /);
+    expect(read('setup/templates/product-facts.template.md')).toMatch(/^# What \{\{productName\}\} does /);
     expect(productName(read('tests/fixtures/profile/docs/product-facts.md'))).toBe('Wordbill');
     expect(records).toContain('`Market:`');
     expect(read('tests/fixtures/profile/docs/design/audience/personas.md')).toMatch(/^Market: /m);
     for (const template of ['everyday.template.md', 'readme-everyday.template.md']) {
-      const everyday = read(`skills/init/templates/${template}`);
+      const everyday = read(`setup/templates/${template}`);
       expect(everyday, template).toContain('<!-- design-harness:everyday begin ');
       expect(everyday, template).toContain('<!-- design-harness:everyday end ');
     }

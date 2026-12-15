@@ -9,7 +9,7 @@ skills that run it. A project provides only its design records; the plugin write
 one small settings file, `design-harness.json`, itself. Nothing in a project's
 configuration names a command, a hook or a module of the project's own.
 
-**How it works**, in plain terms and diagrams — the four commands, setup, what a
+**How it works**, in plain terms and diagrams — the three commands, setup, what a
 project keeps, which run a request gets, each step of a run, what it reads and writes,
 when the owner is asked: [`plugins/design-harness/docs/how-it-works.md`](plugins/design-harness/docs/how-it-works.md).
 
@@ -43,14 +43,22 @@ counts in the OpenAI image log.
 
 ## Set a project up
 
-In a Claude Code session at the project's root, run once:
+There is no setup command. In a Claude Code session at the project's root, ask for what
+you want:
 
 ```
-/design-harness:init
+/design-harness:improve the invoice list is heavy
 ```
 
-It works in an existing project or an empty one, with a marketing site, a product's app,
-or both in one repository. It:
+or, for a project with no site or no README yet:
+
+```
+/design-harness:create
+```
+
+The first time a command is about your site, your app or your README, it sets that one up
+before it starts, then goes on with your request. It works in an existing project or, with
+`create`, in an empty one. Setup:
 
 1. **checks the machine** and fixes what it can (the playwright-cli skill, the plugin's
    packages, `ffmpeg` through Homebrew), and stops only on what you must do yourself;
@@ -59,22 +67,24 @@ or both in one repository. It:
    (`OPENAI_API_KEY` for comps and renders, `FAL_KEY` for paintings, photographs and
    clips). Claude never reads that file and never asks for a key in the conversation.
    Without the keys, runs draw those pictures in HTML or CSS;
-3. **finds the surfaces**: each folder with a web framework or design records. It asks
+3. **finds the surfaces** (a surface is one thing design runs work on: your site, your app
+   or your README): each folder with a web framework or design records. It asks
    only what it cannot tell from the code, for example whether `packages/app/` is the
    marketing site or the app, or the app's sign-in page when no route names one;
-4. **writes the records** of every surface that has none. A marketing site's come from a
-   short interview, with an Astro site scaffolded where there is none yet. An app's are
+4. **writes the records** of the surface you asked about. A marketing site's come from a
+   short interview; `create` also scaffolds an Astro site where there is none yet. An app's are
    drafted from its code (who uses it, what it is for, its design system as built), and
-   you confirm them;
-5. **checks it all** and offers to commit what it wrote.
+   you confirm them. A README's are drafted from the project;
+5. **checks it all and commits what it wrote** on the branch you are on, because a design
+   run works on a copy of the project made from a commit. It pushes nothing.
 
-After that you use only the skills below. Nothing needs configuring, inspecting or
-validating by hand.
+Setup asks you questions, so an unattended run (`auto`) on a surface that is not set up ends
+with one line that says so. Nothing needs configuring, inspecting or validating by hand.
 
 ## What a project holds
 
 Its **records**, per surface, under the surface's records folder: by default the
-surface's own folder. `/design-harness:init` writes them and the runs keep them up to
+surface's own folder. Setup writes them and the runs keep them up to
 date:
 
 ```
@@ -121,9 +131,8 @@ From a Claude Code session in the project:
 
 | Skill | What it does |
 |---|---|
-| `/design-harness:init` | sets the project up, once (above) |
 | `/design-harness:create` | makes a new marketing site, a new README, or both, in one go: sets the project up where it isn't, then builds everything on one branch you merge |
-| `/design-harness:improve` | typed alone: brings the marketing site and the README back in step with the app, correcting, removing or adding what changed on the pages, in the README and in the product facts, on a branch you merge. With a request: every design run, on the site, the product UI or the README: say what is wrong, or name a page or a screen |
+| `/design-harness:improve` | typed alone: brings the marketing site and the README back in step with the app, correcting, removing or adding what changed on the pages, in the README and in the product facts, on a branch you merge. With a request: every design run, on the site, the product UI or the README: say what is wrong, or name a page or a screen. It sets up what you ask about first, where it isn't (above) |
 | `/design-harness:lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
 
 `/design-harness:improve` with no request is a catch-up, below. For a design run it takes a
@@ -186,17 +195,15 @@ settings, the machine check, and the capture, measuring, blind-reading and image
 ## Upgrading from 3.x
 
 In 4.0.0, `/design-harness:improve` with no request brings your site and your README up to
-date with your app, and `/design-harness:sync`, which did that, is gone. The settings file and your
-project's notes are unchanged.
+date with your app, and `/design-harness:sync`, which did that, is gone. So is
+`/design-harness:init`: `improve` and `create` set up what you ask about themselves. The
+settings file and your project's notes are unchanged.
 
 To upgrade:
 
 1. **Move the pin**, if your project has one ("Pin a version", below), and fetch the new
    version ("Update", below).
-2. **Run `/design-harness:init` once**, in a Claude Code session at the project's root. It
-   rewrites the short section it keeps in each surface's `CLAUDE.md`, which named the old
-   command. Commit what it writes.
-3. **Rename what your own files call**: your project's own commands, skills, agents and
+2. **Rename what your own files call**: your project's own commands, skills, agents and
    hooks that start the plugin's skills. `<site>` and `<readme>` stand for your surfaces'
    names.
 
@@ -209,6 +216,9 @@ To upgrade:
 | `/design-harness:improve <site>`, a design run on the whole site | `/design-harness:improve <site> review the whole design` |
 | `/design-harness:improve <readme>`, a README run | `/design-harness:improve <readme> review the whole design` |
 | `/design-harness:improve` alone, which asked what to improve | say what to improve after the command |
+| `/design-harness:init` | nothing to run first: `/design-harness:improve <what you want>` for a site, an app or a README that is there, `/design-harness:create` for a site or a README that isn't |
+| `/design-harness:init <folder> <brief file>` | `/design-harness:create site`, followed by the folder and the file in your own words |
+| `/design-harness:init auto` | none: setup asks you questions |
 
 A single page or screen (`/design-harness:improve <site>/pricing`), a request in words, the
 whole app (`/design-harness:improve <app>`), `--spec` and `--verify` work as before.
@@ -232,7 +242,8 @@ To upgrade:
    claude plugin update design-harness@design-harness
    ```
 
-3. **Run `/design-harness:init` once**, in a Claude Code session at the project's root. It
+3. **Run `/design-harness:init` once** (3.x's setup command), in a Claude Code session at the
+   project's root. It
    rewrites the short section it keeps in each surface's `CLAUDE.md` (the everyday
    section, which tells every session how to work on that surface), and asks only what it
    cannot detect. Commit what it writes.
@@ -265,8 +276,8 @@ this one.
 
 2.0.0 has no extension points: no project hooks, no project modules, no project
 commands in the configuration (the plugin's own hooks, which guard Claude's tool use,
-stay), and the settings file is the plugin's to write. After updating, run
-`/design-harness:init` in the project (any design run's first step does the same). It
+stay), and the settings file is the plugin's to write. After updating, the
+first step of any design run rewrites the settings. It
 keeps the old profile as
 `.design-harness/design-harness.v1.json`, carries over what still applies (the
 surfaces, a URL command, the record paths), and prints what it dropped and where each

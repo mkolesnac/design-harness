@@ -15,8 +15,8 @@
  *
  * Inside a project, a last line reports its settings file (design-harness.json):
  * ok when it is version 2 and every path it records is there; degraded when it is
- * missing, version 1, invalid or stale (a recorded path gone) — `/design-harness:init`
- * writes it, and a run's step 0 writes it where it finds it so.
+ * missing, version 1, invalid or stale (a recorded path gone): a run's step 0 writes it
+ * where it finds it so.
  *
  * `projectRoot`, when doctor runs inside a git repository, is where a project-level
  * install of the playwright-cli skill is looked for, beside the user's.
@@ -240,12 +240,12 @@ export async function runDoctor({
   else add('FAL_KEY', 'degraded', fill('FAL_KEY'), 'no `design-harness image` (generate, adopt, train, animate): what it would make falls back as docs/site/core.md → „Build paths" → „Without image generation" says');
 
   if (settings) {
-    const fix = 'no surface is known to a run until it is written: `/design-harness:init` writes it (a run\'s step 0 does too)';
+    const fix = 'no surface is known to a run until it is written: a run\'s step 0 writes it';
     if (settings.state === 'ok') add('settings', 'ok', settings.detail);
     else if (settings.state === 'none') add('settings', 'degraded', `${settings.detail}: the project has no settings file yet`, fix);
     else if (settings.state === 'old') add('settings', 'degraded', `${settings.detail}`, fix);
     else if (settings.state === 'stale') add('settings', 'degraded', `stale — ${settings.detail}`, fix);
-    else if (settings.state === 'records') add('settings', 'degraded', settings.detail, 'a surface without PRODUCT.md has nothing to judge against: `/design-harness:init` writes its records');
+    else if (settings.state === 'records') add('settings', 'degraded', settings.detail, 'a surface without PRODUCT.md has nothing to judge against: `/design-harness:improve` on it writes its records first');
     else add('settings', 'degraded', `invalid — ${settings.detail}`, fix);
   }
   return checks;

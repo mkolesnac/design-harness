@@ -433,7 +433,9 @@ export function listRuns(ctx, { command, all, 'part-of': partOf }, me, now = Dat
       continue;
     }
     if ((run.partOf ?? null) !== (partOf ?? null)) continue;
-    if ((command && run.command !== command) || (!all && isReported(run))) continue;
+    // A setup saved by a plugin older than 4.0.0 was started by its own command, `init`.
+    const kind = run.command === 'init' ? 'setup' : run.command;
+    if ((command && kind !== command) || (!all && isReported(run))) continue;
     rows.push({ run, holder, saved: savedAt(ctx.stateDir, run), answers: readAnswers(ctx.stateDir, run.id) });
   }
   return rows;

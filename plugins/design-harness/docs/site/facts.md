@@ -48,8 +48,8 @@ Where there is no file at `surfaces.<s>.records.facts`, there is nothing to brin
 date: the file is written, and steps 1 to 3 are passed over.
 
 - **A draft is made in the scratchpad** from
-  `skills/init/templates/product-facts.template.md`, every slot filled in the form
-  `skills/init/SKILL.md` → „S2 — The records" gives it. In place of setup's interview it
+  `setup/templates/product-facts.template.md`, every slot filled in the form
+  `docs/site/setup.md` → „S2 — The records" gives it. In place of setup's interview it
   rests on the site's `PRODUCT.md`, the persona cards, the owner's note — a fact it states
   is written as the owner's word — and, where there is a `ui` surface, its code: what a
   customer can do, with the product's own labels. It never rests on the site's pages, which
@@ -192,7 +192,7 @@ proposal says so.
 - **A visitor with no frustration.** Where „What the visitor has today, and what they
   believe" says what a visitor does today and nothing of what frustrates them about it,
   an **add** item (step 4) drafts the line, from that visitor's own lines and the file's
-  paragraph, as `/design-harness:init` drafts it for a new site: **what is wrong with the
+  paragraph, as setup drafts it for a new site: **what is wrong with the
   result today's way leaves them with, as the people it is for see it, and what that costs
   them** (the client queries the invoice and pays late), before the effort it takes (the
   hours, the rounds). What the visitor does, however tiresome, is today's way and no
@@ -204,7 +204,7 @@ proposal says so.
   in a refresh: step 5's checks do not raise one the owner turned down. The same item
   brings the file's opening in line: what it says of the mark „(drafted by Claude,
   <date>)", or, in a file that says nothing of it, a sentence added there, reads that
-  the line is a guess of Claude's, drafted by `/design-harness:init` or a later run,
+  the line is a guess of Claude's, drafted by setup or a later run,
   which a page builds on and which is not the owner's word. A frustration the file
   gives, in whatever words, is left as it is; one it lists as open is drafted; and where
   the section does not say what a visitor does today, nothing is drafted for them. A

@@ -12,8 +12,8 @@ a run to do beyond the procedure, it writes in its records (`PRODUCT.md` →
 
 - **Writing it.** `design-harness setup` detects the project's surfaces and writes the
   file; the owner is asked only about what it could not settle (below, „Writing the
-  settings"). `/design-harness:init` writes it first, and step 0 of `/design-harness:improve` and
-  `/design-harness:lessons` writes it again when the file is missing, is version 1, or records a path that is gone. Nobody
+  settings"). Step 0 of `/design-harness:improve` and
+  `/design-harness:lessons`, and a creation's setup, write it when the file is missing, is version 1, or records a path that is gone. Nobody
   edits it, reads it or checks it by hand: a correction is an answer to a skill's
   question, and setup rewrites the file.
 - **Reading it.** Every step resolves the settings once, with `design-harness config
@@ -26,8 +26,8 @@ a run to do beyond the procedure, it writes in its records (`PRODUCT.md` →
   express (a language preset exists for each surface's language; `signIn` is a `ui`
   surface's), then every path the file records and every record of the layout. A
   missing folder or `recordPaths` entry is an error that says to write the settings
-  again. A missing `PRODUCT.md` is a warning naming the surface and
-  `/design-harness:init`, which writes its records — an error only with `--surface`
+  again. A missing `PRODUCT.md` is a warning naming the surface: a run of
+  `/design-harness:improve` on it writes its records first (`docs/engine/setup.md`) — an error only with `--surface`
   naming that very surface, so a run is never stopped by another surface's missing
   records. A missing record with a fallback is a warning, and so is a surface whose
   `<root>/CLAUDE.md` lacks its everyday section (below, „The everyday section of a
@@ -309,7 +309,7 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
 
 ## Writing the settings
 
-The one way the settings file is written — by `/design-harness:init`, and by step 0 of
+The one way the settings file is written — by a setup (`docs/engine/setup.md`), and by step 0 of
 any skill that finds it missing, version 1 or stale (`config show` fails saying to
 write it again). From the project root:
 
@@ -458,7 +458,7 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
     (`docs/engine/steps.md` → 8) when a lesson of the session is a project-specific
     procedural rule the owner approves. **Absent:** nothing is added; where the procedure
     leaves a choice to the project's rules, its default applies.
-- **Written by:** `/design-harness:init` — on a `site` surface from the owner's
+- **Written by:** setup — on a `site` surface from the owner's
   interview (open slots as `Open — needs the owner`), on a `ui` surface drafted from the
   app's code and what the owner answers; then the owner, and `/design-harness:lessons`
   only on the owner's „Write it" to a criterion or a procedural rule it proposes, in
@@ -477,7 +477,7 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   interface text, with `--context` and the writing rules the instructions name as
   `--rules-file` and `--rules-section`, and a screen's labels as interface text with those
   same rules, whatever the Voice (`--labels`; `docs/ui/core.md` → 4).
-- **When absent:** `config show` warns, naming the surface and `/design-harness:init`;
+- **When absent:** `config show` warns, naming the surface: a run on it sets it up first;
   `config show --surface <s>` on that surface fails, and a run on it stops at step 0
   and says so. A run on another surface goes on.
 
@@ -487,7 +487,7 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   look as built (a site) or the app's design rules (a `ui` surface), naming no code. The
   frontmatter colour `canvas` (else `background`, `surface`, `paper` or `ground`,
   `defaults.canvasTokens`) is the page's ground, `surfaces.<s>.canvasHex`.
-- **Written by:** on a `ui` surface whose app is built, `/design-harness:init`, from
+- **Written by:** on a `ui` surface whose app is built, its setup, from
   the app as built; on a site, the first build of a look; then every build that changes it
   (`docs/site/records.md` → „`DESIGN.md`"); `/design-harness:lessons`, a token
   the owner approves (`docs/engine/steps.md` → 8).
@@ -505,7 +505,7 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 - **Holds:** site surfaces only. Line 1 the look's mode (`look: exploring` | `look:
   settled <date>`); „Pages", one row per page with its `composition:` mode; „Fixed and
   open"; „Built so far"; the look by part.
-- **Written by:** `/design-harness:init` (a stub: `look: exploring`); the builds;
+- **Written by:** setup (a stub: `look: exploring`); the builds;
   the settle question (`docs/site/settle.md`).
 - **Read by:** step 0 of every site run — the routing (`docs/site/run.md` →
   „Two modes"); setup (its presence makes a surface a `site`).
@@ -524,7 +524,7 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   price", „What it does", „What the product never does", „What the visitor has today,
   and what they believe", the benefits `B1`…`Bn`, „Ranking" (per page), „Checkable
   numbers", „Open — needs the owner".
-- **Written by:** `/design-harness:init` on a site (minimal, an owner-dated stamp); then
+- **Written by:** setup on a site (minimal, an owner-dated stamp); then
   a sync (`/design-harness:improve` with no request), on the branch that brings the pages up to date with them, the merge
   the owner's yes (`docs/site/sync.md`), which also writes under the stamp the line that says
   what its site was last checked against (`defaults.facts.sitePattern`); or
@@ -552,7 +552,7 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   they are, what they do today instead, their objection, how they arrive, several
   answers to one of them a bullet each. „A lens, not
   evidence": no hook cites a card as evidence.
-- **Written by:** `/design-harness:init`; the owner.
+- **Written by:** setup; the owner.
 - **Read by:** the hooks agent (`docs/site/page.md` → 3 → „Hooks", the cards of the
   market `PRODUCT.md` → „Capabilities and Constraints" → „The site's language" gives); `/design-harness:improve <s> voice <export…>`'s segments. A `ui` surface's runs read
   none of the audience records: their readers' paragraph is the instructions' or
@@ -580,7 +580,7 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 
 - **Holds:** `## headline`, `## piece`, `## section`, `## understand`: one second-person
   paragraph each, naming no product.
-- **Written by:** `/design-harness:init`, from the first persona card; the owner.
+- **Written by:** setup, from the first persona card; the owner.
 - **Read by:** `design-harness blind-read`, which puts the paragraph of its question's
   kind in front of a persona question; the copy path's section reader
   (`docs/site/core.md` → 3); that reader's whole read of each argument (there, „The copy
@@ -605,7 +605,7 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
   `defaults.calibration.verdictFolders`, and any folder a run (`docs/site/look.md` → 3 →
   „B. The language") or `/design-harness:lessons` names for a reaction none of them
   names (`docs/engine/steps.md` → 8).
-- **Written by:** `/design-harness:init` (on a `site` surface the folders, the README
+- **Written by:** setup (on a `site` surface the folders, the README
   and the craft bar's crops in `references/`; on a `ui` surface the README alone); on a `site` surface, the run at the steps `docs/site/core.md` → „What
   the site adds to the shared steps" → 5 → „The owner's reactions" names,
   `/design-harness:lessons` for the anchors that passage names (a piece into `anchors/`,
@@ -679,15 +679,15 @@ names them.
   `design-harness doc-rules` reports nothing after any change; and
   `/design-harness:lessons` is offered in the reply that makes a correction of the
   owner's. The rest of the file is the project's own.
-- **Written by:** `/design-harness:init` (`skills/init/SKILL.md` → „C"), from
-  `skills/init/templates/everyday.template.md`, with `everyday-ui-check.template.md` in a
+- **Written by:** setup (`docs/engine/setup.md` → „The everyday section"), from
+  `setup/templates/everyday.template.md`, with `everyday-ui-check.template.md` in a
   `ui` surface's (a `readme` surface's from `readme-everyday.template.md`): appended to a `CLAUDE.md` without it,
   the file made where there is none, and the section rewritten between its lines where
-  it is there, each time init runs.
+  it is there.
 - **Read by:** Claude Code, in every session of the project that works on the surface's
   files. A design run and a sync pass over it, and so do the changes the owner asks for in its
   session after its report (`docs/engine/steps.md` → 8): the section says so.
-- **When absent:** `config show` warns, naming the file and `/design-harness:init`; a
+- **When absent:** `config show` warns, naming the file; a
   section with one of its two lines only is warned of the same way. Nothing else
   changes: a design run goes on, and an ordinary session works without it.
 
@@ -913,17 +913,17 @@ there is none, and says of each key whether it is set and where — never its va
 dispatcher reads the file every time it runs and gives each key it holds to the tool it
 starts, unless the environment already sets that key: the environment wins. **Claude
 never reads the file and never asks for a key in the conversation**: the owner pastes
-each key into it (`/design-harness:init` → step 2). Without a key, runs fall back as
+each key into it (`docs/engine/setup.md` → „Step 2 — The image keys"). Without a key, runs fall back as
 `docs/site/core.md` → „Build paths" → „Without image generation" says.
 
 ## The commands the skills call
 
-The owner starts skills (`/design-harness:init` and the rest); the skills, their agents
+The owner starts skills; the skills, their agents
 and the hooks call `design-harness <command>`. No command is meant for the owner's own
 terminal. The ones every procedure uses:
 
 - `design-harness doctor` — the machine's prerequisites, one line each with what a run
-  loses without it; makes the empty key file. `/design-harness:init` runs it.
+  loses without it; makes the empty key file. A setup runs it.
 - `design-harness setup --dry-run --json` / `setup --yes --set … --drop …` — the
   settings file, as „Writing the settings" says.
 - `design-harness config show [--surface <s>] [--port auto|<n>] [--wait <seconds>]
@@ -981,11 +981,10 @@ plugin disagree.
   skill: it does not restate the run's steps, cite a heading inside a doc, or describe
   what the run does on its way. A rule the project wants a run to follow is a line of
   its „Design-run instructions", which the run reads at step 0. The everyday section of
-  a surface's `CLAUDE.md` is the plugin's text, rewritten each time
-  `/design-harness:init` runs, and is exempt.
+  a surface's `CLAUDE.md` is the plugin's text, rewritten by the
+  plugin's runs, and is exempt.
 - **The skills, with their arguments** as each skill's `argument-hint` gives them:
   - `/design-harness:create` `[site | readme] [note…]`
-  - `/design-harness:init` `[<folder>] [<brief file>] [auto]`
   - `/design-harness:improve` `[site | app | readme | <surface>][/<page or route>] [note…] [--spec <file> | --verify <spec file>] [auto]`
     — what each argument means, a folder of captures the note names included:
     `skills/improve/SKILL.md` → „Arguments"; what the command does where no request is
@@ -1014,11 +1013,11 @@ plugin disagree.
   `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
-  whole: `engine/create`, `engine/saved-run`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`, `readme/sync`,
+  whole: `engine/create`, `engine/saved-run`, `engine/setup`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`, `readme/setup`, `readme/sync`,
   `settings`, `site/app-pictures`,
   `site/core`, `site/facts`, `site/look`, `site/maintain`, `site/page`, `site/pictures`,
-  `site/records`, `site/run`, `site/settle`, `site/sync`, `site/verification`, `site/voice`,
-  `site/whole-site`, `ui/core`, `ui/new-screen`, `ui/run`, `ui/second-area`,
+  `site/records`, `site/run`, `site/settle`, `site/setup`, `site/sync`, `site/verification`, `site/voice`,
+  `site/whole-site`, `ui/core`, `ui/new-screen`, `ui/run`, `ui/second-area`, `ui/setup`,
   `ui/whole-surface`. The name is stable; a heading or a step number inside the doc is
   not.
 - **The settings file**, `design-harness.json`, version 2, written by `setup` alone;
@@ -1026,7 +1025,7 @@ plugin disagree.
   describes („What `config show` adds").
 - **The records**: each record's name and default path in the layout (above, „The
   records"), and what the plugin reads in them by name —
-  - every `##` and `###` heading a record's template writes (`skills/init/templates/`:
+  - every `##` and `###` heading a record's template writes (`setup/templates/`:
     `PRODUCT.template.md`, `ui-PRODUCT.template.md`, `IDENTITY.template.md`,
     `product-facts.template.md`, `reader.template.md`, `readme-PRODUCT.template.md`),
     „The craft bar", „Design-run instructions" and „Who reads the README" among them;

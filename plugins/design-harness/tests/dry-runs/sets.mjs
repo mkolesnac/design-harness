@@ -91,14 +91,18 @@ export const SETS = {
       ...SITE,
       'docs/site/page.md',
       'docs/site/look.md',
+      // N9's request goes on to the maintain route once its site is set up.
+      'docs/site/maintain.md',
       'docs/site/voice.md',
       'docs/settings.md',
-      'skills/init/',
-      // N1 and N6 set up a site that „What a creation makes" says is still to be made.
+      'docs/engine/setup.md',
+      'docs/site/setup.md',
+      'docs/ui/setup.md',
+      'docs/readme/setup.md',
+      'setup/',
+      // N1 and N6 start in a creation.
+      'skills/create/SKILL.md',
       'docs/engine/create.md',
-      // N9's C compares every surface's everyday section with today's templates.
-      'tests/fixtures/profile/app/CLAUDE.md',
-      'tests/fixtures/profile/CLAUDE.md',
       // N1's owner names the fixture project's folder as the brief: its README and docs/.
       'tests/fixtures/profile/README.md',
     ],
@@ -128,13 +132,16 @@ export const SETS = {
   },
   5: {
     name: 'Product UI',
-    // N5 sets an app's records up with init, which may reach the voice digest's doc.
+    // N5 sets an app's records up, which may reach the voice digest's doc.
     reads: [
       ...COMMON,
       ...UI,
       'docs/settings.md',
-      'skills/init/SKILL.md',
-      'skills/init/templates/',
+      'docs/engine/setup.md',
+      'docs/site/setup.md',
+      'docs/ui/setup.md',
+      'docs/readme/setup.md',
+      'setup/templates/',
       'docs/site/voice.md',
       // N4 (f) to (i) and N10 (f) are syncs, walked to the site's own procedure.
       'docs/engine/sync.md',
@@ -142,31 +149,29 @@ export const SETS = {
       'docs/site/run.md',
       'tests/fixtures/profile/site/IDENTITY.md',
       'tests/fixtures/profile/site/src/pages/',
-      // N5's C rewrites the web surface's everyday section, filled from these, and the
-      // README's in the root CLAUDE.md.
-      'tests/fixtures/profile/site/CLAUDE.md',
-      'tests/fixtures/profile/site/PRODUCT.md',
-      'tests/fixtures/profile/site/DESIGN.md',
-      'tests/fixtures/profile/CLAUDE.md',
     ],
   },
   6: {
     name: 'README',
-    // N7 sets the README up with init, reading the site's records for its voice and look;
-    // N8 (b) adds a site to a README set up alone, through init's site interview and
+    // N7 sets the README up, reading the site's records for its voice and look;
+    // N8 (b) adds a site to a README set up alone, through the site's interview and
     // its starter site, which may reach the voice digest's doc.
     reads: [
       ...COMMON,
       ...README,
       'docs/settings.md',
-      'skills/init/',
+      'docs/engine/setup.md',
+      'docs/site/setup.md',
+      'docs/ui/setup.md',
+      'docs/readme/setup.md',
+      'setup/',
       'docs/site/voice.md',
       'docs/site/records.md',
       'tests/fixtures/profile/site/PRODUCT.md',
       'tests/fixtures/profile/site/DESIGN.md',
-      // N7's C rewrites the web and the app surfaces' everyday sections.
-      'tests/fixtures/profile/site/CLAUDE.md',
-      'tests/fixtures/profile/app/CLAUDE.md',
+      // N8 (b) starts in a creation.
+      'skills/create/SKILL.md',
+      'docs/engine/create.md',
     ],
   },
   7: {
@@ -186,9 +191,9 @@ export const SETS = {
       'docs/site/page.md',
       'docs/site/maintain.md',
       'tools/sync-check/syncCheckLib.mjs',
-      // Y2 (b) writes the facts as init's S2 does, from its template.
-      'skills/init/SKILL.md',
-      'skills/init/templates/product-facts.template.md',
+      // Y2 (b) writes the facts as setup's S2 does, from its template.
+      'docs/site/setup.md',
+      'setup/templates/product-facts.template.md',
     ],
   },
   8: {
@@ -202,7 +207,11 @@ export const SETS = {
       'skills/create/SKILL.md',
       'docs/engine/create.md',
       'docs/settings.md',
-      'skills/init/',
+      'docs/engine/setup.md',
+      'docs/site/setup.md',
+      'docs/ui/setup.md',
+      'docs/readme/setup.md',
+      'setup/',
       'docs/site/page.md',
       'docs/site/look.md',
       'docs/site/whole-site.md',

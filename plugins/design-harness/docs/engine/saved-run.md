@@ -1,7 +1,7 @@
 # The saved run — what outlives a session, and how a run goes on
 
-Read at step 0 by every `/design-harness:create`, `/design-harness:improve` and
-`/design-harness:init`. A run is long, and the session it runs in can end anywhere: a
+Read at step 0 by every `/design-harness:create` and `/design-harness:improve`, the setup
+either starts included (`docs/engine/setup.md`). A run is long, and the session it runs in can end anywhere: a
 limit reached, a window closed, an owner who answers tomorrow. `design-harness run`
 (`--help` prints its commands) keeps what the run has, so the same command typed again
 goes on with it instead of starting over.
@@ -17,14 +17,15 @@ every sync and every creation. A `--verify` run and a site's record task (`skill
 ## An unfinished run
 
 Before the run starts anything, `design-harness run list --command <create | improve |
-init | sync>` prints the unfinished runs of its kind: the request, the steps finished, the
+setup | sync>` prints the unfinished runs of its kind: the request, the steps finished, the
 owner's answers, and whether each is free, held by this session or still open in another
 window. With none, the run goes on and says nothing of it.
 
 **Which of them the command is about:**
 
 - **`/design-harness:improve` with no argument** — every one listed, design runs (`--command
-  improve`) and syncs (`--command sync`) alike, in one list, the last saved first.
+  improve`), syncs (`--command sync`) and setups (`--command setup`) alike, in one list, the last
+  saved first.
 - **`/design-harness:improve` where it asks for a sync of a named surface, or with news of
   the product** (`skills/improve/SKILL.md` → „A sync, or a design run") — every sync listed
   that covers a surface this one would, and a design run whose request is the same, word for
@@ -36,7 +37,10 @@ window. With none, the run goes on and says nothing of it.
   they are, and the run says in one line which they are and that they stay saved. Where
   the owner asks in so many words to go on with a run that has already reported, `run list
   --all` names it.
-- **`/design-harness:create` and `/design-harness:init`** — every one listed.
+- **An unfinished setup** — any `/design-harness:improve` whose surface, its arguments
+  reading as `skills/improve/SKILL.md` → „Step 0" says, is the setup's, whatever it asks for:
+  that surface cannot be worked on before its setup is finished.
+- **`/design-harness:create`** — every creation listed.
 
 **The unfinished-run question.** Where the command is about one, one `AskUserQuestion`
 call, one question, asked before any other of the run's but the settings' (step 0). It is
@@ -96,6 +100,8 @@ it in one line.
 **What each answer does:**
 
 - „Continue", „Go on here instead" (with `--take-over`) → „Going on with a run", below.
+  A setup gone on with is followed, once it is finished, by the request typed now, or where
+  none was typed by the one it was saved with.
   A sync gone on with takes news the owner typed now as rows more of its Step 1, each taken
   through the steps already finished on its own, what those steps had settled standing as it
   is. Where the command typed now covers a site or a README the saved sync does not, the
@@ -104,9 +110,9 @@ it in one line.
 - „Start fresh" → `design-harness run discard <id>`, then the run starts from the
   beginning, its arguments the ones given, or with none the saved run's request; a saved
   design run whose request is empty starts again as a design run on its saved surface and
-  scope, never as a sync. A setup
-  starts with `--replace <id>` in place of `discard` (`skills/init/SKILL.md` → „Step 1 —
-  The machine").
+  scope, never as a sync. For a setup, nothing is discarded first: the command goes on as it was
+  typed, or with no argument with the saved setup's request, and the setup it starts begins with
+  `--replace <id>` (`docs/engine/setup.md` → „Step 1 — The machine").
 - „Bring everything up to date" → the saved run stays, and the command is the sync it asks
   for with no argument (`docs/engine/sync.md`). What the owner types under „Other" is read as
   the arguments, but for a saved run they say to throw away: that one is discarded
@@ -123,12 +129,12 @@ it in one line.
 ## Saving as the run goes
 
 **Where a run starts saving:** a design run at step 1, before it enters a worktree, so one
-that ends at step 0 leaves nothing; a setup where its skill says, a sync where
+that ends at step 0 leaves nothing; a setup where `docs/engine/setup.md` → „Step 1 — The machine" says, a sync where
 `docs/site/sync.md` → „Step 0 — Is there anything to do, and where" does. The owner's
 arguments are written to a file in the session's scratchpad, then:
 
 ```
-design-harness run start --command <create|improve|init|sync> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>] [--scope <the scope, as the owner would name it>] [--auto] [--part-of <the creation's id>]
+design-harness run start --command <create|improve|setup|sync> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>] [--scope <the scope, as the owner would name it>] [--auto] [--part-of <the creation's id>]
 ```
 
 `save` and `finish` without an id act on the run this session took up last: a part while it
@@ -229,6 +235,9 @@ it is:
   the end is answered, `design-harness run finish` removes its record; the branch stays.
 - **A run that ends building nothing**, and one under `--spec`, once it has reported and
   step 8's skill has too, runs `design-harness run finish`.
+- **A setup** runs `design-harness run finish` right after its report
+  (`docs/engine/setup.md` → „Step 5 — Check, report and commit"): the command goes on at once,
+  with a run of its own.
 - **A part of a creation**, not under `auto`, runs `design-harness run finish` right
   after its report (`docs/engine/create.md` → „A part's start and end"): the creation goes
   on, and holds what the part found in its own notes.

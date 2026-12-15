@@ -1,5 +1,5 @@
 // Pure half of the `require-sheet-link` hook (`hooks/require-sheet-link.mjs`): recognises
-// `/design-harness:init`'s craft-bar sheet question (`skills/init/SKILL.md` → S1 → topic 6 →
+// a site setup's craft-bar sheet question (`docs/site/setup.md` → S1 → topic 6 →
 // „The sheets") and says what it lacks.
 //
 // Why a refusal: the owner picks sites from pictures they must open, and the session twice asked
@@ -10,7 +10,7 @@
 // that does not name an existing `sheet-<n>.png` of the same number.
 //
 // The question is recognised by its own wording, not by the settings file: on a new project the
-// interview runs before `design-harness.json` is written (`skills/init/SKILL.md` → step 3).
+// interview runs before `design-harness.json` is written (`docs/engine/setup.md` → step 3).
 
 /** The craft-bar sheet question, with the sheet's number as its one group. */
 export const SHEET_QUESTION = /Which of the sites on sheet (\d+) look well made to you\?/;
@@ -62,7 +62,7 @@ export function refusal(missing) {
     'and the sheets are what they answer from. Missing: ' +
     missing.join('; ') +
     '. Ask each question as „Which of the sites on sheet <n> look well made to you? Tick any. The sheet: <the sheet\'s full absolute path>", ' +
-    'the path the candidates\' agent reported, in one piece (`skills/init/SKILL.md` → topic 6 → „The sheets"). ' +
+    'the path the candidates\' agent reported, in one piece (`docs/site/setup.md` → S1 → topic 6 → „The sheets"). ' +
     'Write the sheets\' link lines as the text of your reply right before the call too, not in your reasoning.'
   );
 }

@@ -39,7 +39,7 @@ export function readFacts(text, site) {
   let line = null;
   for (const m of text.matchAll(new RegExp(DEFAULTS.facts.sitePattern, 'g'))) if (m.groups.site === site) line = m.groups;
   const pick = (g) => (g ? { date: g.date, sha: g.sha ?? null } : null);
-  // „being built" and „an idea" are the lines `init` wrote before it asked what a visitor can do today.
+  // „being built" and „an idea" are the lines setup wrote before it asked what a visitor can do today.
   return { stamp: pick(stamp), checked: pick(line), planned: /^\W*Stage:\s*(early access|waitlist|being built|an idea)\b/m.test(text) };
 }
 
