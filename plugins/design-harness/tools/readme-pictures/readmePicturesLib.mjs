@@ -2,12 +2,19 @@
  * The pure half of `readme-pictures`: the two palettes a README's pictures are drawn in
  * (from its `DESIGN.md` frontmatter: each colour token for GitHub's light mode, the same
  * token with `-dark` for its dark mode), a picture's source with its `{{token}}`
- * placeholders filled for one mode, a terminal session drawn as a source, and the
- * `<picture>` element a README shows the two files with.
+ * placeholders filled for one mode, a terminal session drawn as a source, a moving
+ * picture's frames (each the source with its later steps hidden) and how long each is
+ * held, and the `<picture>` element a README shows the files with.
  */
 import { DEFAULTS } from '../../lib/defaults.mjs';
 
 export const MODES = ['light', 'dark'];
+
+/** A moving picture's defaults: how long a step is held, how long its last frame is, the most frames it may have. */
+export const MOTION = { stepMs: 700, holdMs: 3000, maxFrames: 120 };
+
+/** A terminal command is typed this many characters a frame, each frame held this long. */
+export const TYPING = { chars: 4, ms: 60 };
 
 /** The colours and faces of a DESIGN.md's YAML frontmatter: `{ colors, typography }`, each name → value. */
 export function designTokens(designText) {
@@ -139,23 +146,49 @@ export function wrap(segments, cols) {
  * and the title in its bar, each `$ command` line its prompt in the muted colour and its
  * command in the ink, each output line in the ink or the tone its colour codes give. The
  * error colour is `{{error}}` where a line uses it, so a palette without it is named.
+ * With `animate`, every piece of text carries the `data-step` it first shows in (and a
+ * typed piece its `data-hold`), so `frameSvg` makes the session play.
  */
-export function terminalSvg(text, { title = '', cols = 80, width = DEFAULTS.readme.columnWidth, fontSize = 14 } = {}) {
+export function terminalSvg(text, { title = '', cols = 80, width = DEFAULTS.readme.columnWidth, fontSize = 14, animate = false } = {}) {
   const lineHeight = Math.round(fontSize * 1.6);
   const pad = 20;
   const bar = title ? 36 : 0;
   const rows = [];
+  // Moving: each command is typed `TYPING.chars` characters a frame, its prompt with the
+  // first, and its output shows whole one step after its last characters; output before
+  // any command shows in the first frame.
+  let step = 1;
+  let typed = false;
   for (const raw of text.replace(/\s+$/, '').split('\n')) {
     const command = raw.match(/^\$ (.*)$/);
-    const segs = command ? [{ text: '$ ', tone: 'muted' }, ...ansiSegments(command[1])] : ansiSegments(raw);
-    rows.push(...wrap(segs.length ? segs : [{ text: '', tone: 'ink' }], cols));
+    let segs = command ? [{ text: '$ ', tone: 'muted' }, ...ansiSegments(command[1])] : ansiSegments(raw);
+    if (animate && command) {
+      if (typed) step += 1;
+      const [prompt, ...rest] = segs;
+      segs = [{ ...prompt, step }];
+      rest.forEach((s, i) => {
+        for (let at = 0; at < s.text.length; at += TYPING.chars) {
+          if (i > 0 || at > 0) step += 1;
+          segs.push({ ...s, text: s.text.slice(at, at + TYPING.chars), step, hold: TYPING.ms });
+        }
+      });
+      // The command typed whole is held a step, as if Enter were pressed, before its output.
+      delete segs[segs.length - 1].hold;
+      step += 1;
+      typed = false;
+    } else if (animate) {
+      segs = segs.map((s) => ({ ...s, step }));
+      typed = true;
+    }
+    rows.push(...wrap(segs.length ? segs : [{ text: '', tone: 'ink', ...(animate ? { step } : {}) }], cols));
   }
   const height = bar + pad * 2 + rows.length * lineHeight;
   const toneColor = { ink: '{{ink}}', muted: '{{muted}}', accent: '{{accent}}', error: '{{error}}' };
   const body = rows
     .map((row, i) => {
       const y = bar + pad + (i + 1) * lineHeight - Math.round((lineHeight - fontSize) / 2) - 2;
-      const spans = row.map((s) => `<tspan fill="${toneColor[s.tone]}">${escapeXml(s.text)}</tspan>`).join('');
+      const stepAttrs = (s) => (s.step ? ` data-step="${s.step}"${s.hold ? ` data-hold="${s.hold}"` : ''}` : '');
+      const spans = row.map((s) => `<tspan fill="${toneColor[s.tone]}"${stepAttrs(s)}>${escapeXml(s.text)}</tspan>`).join('');
       return `    <text x="${pad}" y="${y}" xml:space="preserve">${spans}</text>`;
     })
     .join('\n');
@@ -174,11 +207,56 @@ export function terminalSvg(text, { title = '', cols = 80, width = DEFAULTS.read
     .join('\n');
 }
 
-/** The `<picture>` a README shows a picture with: the dark file for dark mode, the light one and its description for the rest. */
-export function pictureSnippet({ alt, light, dark, width = null }) {
+/** A start tag that carries `data-step="<n>"`: its name, its step, and whether it closes itself. */
+const STEP_TAG = /<([A-Za-z][\w:.-]*)\b([^<>]*?\sdata-step="([^"]*)"[^<>]*?)(\/?)>/g;
+
+/**
+ * A moving picture's steps, from its source's `data-step` attributes: each a whole
+ * number from 1, in order, without repeats. Throws where a step is not such a number.
+ */
+export function stepsOf(svg) {
+  const steps = new Set();
+  for (const m of svg.matchAll(STEP_TAG)) {
+    if (!/^[1-9]\d*$/.test(m[3])) throw new Error(`data-step="${m[3]}" on <${m[1]}> is not a whole number from 1`);
+    steps.add(Number(m[3]));
+  }
+  return [...steps].sort((a, b) => a - b);
+}
+
+/** Frame `step` of a moving picture: its source with every element of a later step hidden (`display="none"`). */
+export function frameSvg(svg, step) {
+  return svg.replace(STEP_TAG, (all, name, attrs, n, close) => (Number(n) > step ? `<${name}${attrs} display="none"${close}>` : all));
+}
+
+/**
+ * How long each frame is held, in milliseconds, one per step: the longest `data-hold`
+ * of the elements the frame first shows, else `stepMs`; the last frame `holdMs`.
+ */
+export function frameHolds(svg, steps, { stepMs = MOTION.stepMs, holdMs = MOTION.holdMs } = {}) {
+  const holds = new Map();
+  for (const m of svg.matchAll(STEP_TAG)) {
+    const hold = /\sdata-hold="(\d+)"/.exec(m[2]);
+    if (hold) holds.set(Number(m[3]), Math.max(holds.get(Number(m[3])) ?? 0, Number(hold[1])));
+  }
+  return steps.map((step, i) => (i === steps.length - 1 ? holdMs : holds.get(step) ?? stepMs));
+}
+
+/**
+ * The `<picture>` a README shows a picture with: the dark file for dark mode, the light one
+ * and its description for the rest. A moving picture (`stillLight` and `stillDark` given)
+ * shows its last frame, the still, to a reader who asks for reduced motion: those sources
+ * come first, since a browser takes the first source whose media matches.
+ */
+export function pictureSnippet({ alt, light, dark, stillLight = null, stillDark = null, width = null }) {
   const w = width ? ` width="${width}"` : '';
   return [
     '<picture>',
+    ...(stillLight && stillDark
+      ? [
+          `  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="${stillDark}">`,
+          `  <source media="(prefers-reduced-motion: reduce)" srcset="${stillLight}">`,
+        ]
+      : []),
     `  <source media="(prefers-color-scheme: dark)" srcset="${dark}">`,
     `  <img alt="${escapeXml(alt)}" src="${light}"${w}>`,
     '</picture>',
@@ -188,16 +266,21 @@ export function pictureSnippet({ alt, light, dark, width = null }) {
 /**
  * `svg <source.svg> | terminal <session.txt>`, then `--design <DESIGN.md>`, `--out
  * <dir>`, `--name <n>`, `--alt <text>`, `--readme <README.md>`, `--width <css px>`,
- * `--font <file>`…, and for a terminal `--title <t>`, `--cols <n>`.
+ * `--font <file>`…, for a terminal `--title <t>`, `--cols <n>`, and for a moving picture
+ * `--animate` with `--step-ms <ms>`, `--hold-ms <ms>`, `--frames-out <dir>`.
  */
 export function parseArgs(argv) {
   const [mode, input, ...rest] = argv;
   if (mode === '--help' || mode === '-h') return { help: true };
   if (mode !== 'svg' && mode !== 'terminal') return { error: 'the first word is svg (a drawn picture) or terminal (a session)' };
   if (!input || input.startsWith('--')) return { error: `name the ${mode === 'svg' ? 'SVG source' : 'session file'}` };
-  const opts = { mode, input, design: null, out: null, name: null, alt: null, readme: null, width: DEFAULTS.readme.columnWidth, fonts: [], title: '', cols: 80 };
+  const opts = { mode, input, design: null, out: null, name: null, alt: null, readme: null, width: DEFAULTS.readme.columnWidth, fonts: [], title: '', cols: 80, animate: false, stepMs: MOTION.stepMs, holdMs: MOTION.holdMs, framesOut: null };
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
+    if (a === '--animate') {
+      opts.animate = true;
+      continue;
+    }
     const v = rest[i + 1];
     if (v === undefined) return { error: `${a} needs a value` };
     i += 1;
@@ -208,6 +291,12 @@ export function parseArgs(argv) {
     else if (a === '--readme') opts.readme = v;
     else if (a === '--font') opts.fonts.push(v);
     else if (a === '--title' && mode === 'terminal') opts.title = v;
+    else if (a === '--frames-out') opts.framesOut = v;
+    else if (a === '--step-ms' || a === '--hold-ms') {
+      const n = Number(v);
+      if (!Number.isInteger(n) || n < 20 || n > 20_000) return { error: `${a} takes milliseconds, 20–20000` };
+      opts[a === '--step-ms' ? 'stepMs' : 'holdMs'] = n;
+    }
     else if (a === '--width' || (a === '--cols' && mode === 'terminal')) {
       const n = Number(v);
       if (!Number.isInteger(n) || n < 20) return { error: `${a} takes a whole number of at least 20` };
@@ -218,5 +307,7 @@ export function parseArgs(argv) {
   if (!opts.out) return { error: '--out names the folder the files go to (the surface\'s pictures folder)' };
   if (!opts.alt) return { error: '--alt gives the picture its text description' };
   if (opts.name && !/^[a-z0-9][a-z0-9-]*$/.test(opts.name)) return { error: '--name takes lower-case letters, digits and hyphens' };
+  const moving = opts.framesOut !== null || opts.stepMs !== MOTION.stepMs || opts.holdMs !== MOTION.holdMs;
+  if (moving && !opts.animate) return { error: '--step-ms, --hold-ms and --frames-out are for a moving picture: add --animate' };
   return opts;
 }
