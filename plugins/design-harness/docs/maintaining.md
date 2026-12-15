@@ -201,10 +201,16 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
      set for a change to `docs/ui/`), else the one `status` names with the most changed
      files. Each failure is fixed, and it is walked again by a fresh walker until it
      passes.
-  3. **Then every other set `status` names walks, in parallel, on that text.** A failure
-     is fixed in the procedure, and every set whose reading the fix changed — the failing
-     one, and any other that reads a file the fix touched — is walked again by a fresh
-     walker until every run passes.
+  3. **Then every other set `status` names walks, in parallel, on that text.** The
+     failures are fixed in the procedure together, once every walker of the round has
+     reported. Before any set walks on a fix, here or in 2, 1's agent, started afresh on
+     the whole diff, says whether the fix contradicts a passage, and what it finds is
+     fixed first: a fix can contradict a passage as the change could, and the agent reads a
+     handful of files where a walk reads a set. Then one failing set, the
+     one with the most failures, walks again alone until it passes, and only then every
+     other set whose reading the fixes changed — another that failed, and any that reads
+     a file a fix touched — walks again, in parallel, each by a fresh walker, until every
+     run passes.
 
   The change's report names the sets walked, in their order, their results, and the
   follow-ups as judged: the kept ones, and the dropped ones with their reasons.

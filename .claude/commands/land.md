@@ -110,8 +110,12 @@ that reports every run passing is recorded with the stamp `status` gave before i
 node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp>
 ```
 
-A failure is fixed in the procedure here; then `status` again, and the sets it names are
-walked by fresh walkers until none is left. Only a failure is fixed here; a note is a
+A failure is fixed in the procedure here. The fix is checked and the sets are walked again
+in the order `/commit` step 4 → „The dry runs" items 2 and 3 give — one agent checks the
+fix for contradictions, one failing set walks alone until it passes, then the others
+`status` names — until none is left. The agent and the walkers are given the branch's diff
+with the fixes in it (`git diff --merge-base main`), which `git diff main...HEAD` leaves
+out until they are committed. Only a failure is fixed here; a note is a
 follow-up, judged before the report (step 7). Skip the walk
 only when the owner says so.
 
