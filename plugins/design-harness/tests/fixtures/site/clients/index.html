@@ -8,7 +8,9 @@
     The app's clients, for `design-harness find-path`: an agency's rate is changed in a
     panel that opens from its row. The page sends two requests no static server answers:
     POST /api/seen, by itself, when it opens, and POST /api/rates when a rate is saved.
-    `window.saved` counts the saves that reached the network.
+    `window.saved` counts the saves that reached the network. The panel slides in as it
+    opens (240 ms), and appears at once for a browser that asks for reduced motion: the
+    motion `design-harness app-shots`'s film step is tested on.
   -->
   <script>
     (() => {
@@ -23,6 +25,9 @@
     .panel { max-width: 640px; margin-top: 28px; }
     .panel form { display: grid; gap: 8px; max-width: 320px; margin-top: 16px; }
     .panel input { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+    .panel:not([hidden]) { animation: panel-in 240ms ease-out; }
+    @keyframes panel-in { from { opacity: 0; transform: translateY(-12px); } }
+    @media (prefers-reduced-motion: reduce) { .panel:not([hidden]) { animation: none; } }
   </style>
 </head>
 <body>

@@ -6,6 +6,7 @@
  *   design-harness app-shots [--base http://localhost:5173] --out <scratch>/captures \
  *     [--surface NAME] [--signed-out] \
  *     [--viewports 1366x768,1920x1080,390x844] [--kinds first,full] [--session NAME] [--keep-open] \
+ *     [--reduced-motion] \
  *     (--routes /invoices,/invoices/<id> | --states <states.json>)
  *
  * For every route (or state) × viewport it opens the route, scrolls it through
@@ -45,7 +46,16 @@
  * moment; it is printed with the capture's JSON line, beside the page height.
  * A state with `"kinds": []` measures without writing a picture.
  * `{ "shot": "after-save" }` writes `<name>-after-save-<width>.png` at that point
- * of the steps, and `{ "report": "after-save" }` prints what the screen says
+ * of the steps; `{ "film": { "label": "panel-opens", "frames": 6, "click": {
+ * "text": "Atelier Morel" } } }` (or `"press": "Enter"` in place of `click`)
+ * makes that press with the page's animations held, then steps every CSS
+ * animation, transition and Web Animation it started from its start to its
+ * end, writing `<name>-panel-opens-<width>-f01.png` … `-f06.png` — a filmstrip
+ * of motion a press starts, however short, how a session that cannot watch
+ * motion judges it; the capture's JSON line gains `films`, each with the count
+ * of animations stepped through and the longest one's duration (0 animations:
+ * nothing moved, or a script drew the motion frame by frame, which is not
+ * held, and every frame shows the screen as it then stood); and `{ "report": "after-save" }` prints what the screen says
  * then — the focused field, each open dialog's text and field values, toasts,
  * lit rows and the scroll position, each clipped — under `reports`.
  *
@@ -57,6 +67,10 @@
  * and the caller's to undo. Prints one JSON line per capture with the final URL,
  * the page's scrollWidth (a horizontal-overflow check at phone width), its
  * docHeight and any measured boxes, then every file written.
+ *
+ * `--reduced-motion` opens every page as a browser that asks for reduced motion
+ * (`prefers-reduced-motion: reduce`) does: a film step then shows what such a
+ * user sees after the press.
  *
  * Exit codes: 0 every capture written; 1 bad usage or an invalid settings
  * file; 2 the browser failed or a capture is missing (the
@@ -79,14 +93,18 @@ const USAGE = `usage: design-harness app-shots [--base <url>] --out <dir> [--sur
   [--viewports 1366x768,…] [--kinds first,full] [--session <name>]
   [--keep-open]  with --session: leave the session open (on the last captured
                  state) for your own playwright-cli calls; you close it
+  [--reduced-motion]  open every page as a browser that asks for reduced motion
   (--routes /a,/b | --states <file.json>)
 states file: [{ "name", "route", "viewports"?, "kinds"?, "steps"? }]; a step is one of
   click {role?,name|text|placeholder,nth?} · hover {…as click} (the pointer stays, so later shots
   and measures show the hovered state) · fill {label|placeholder|role+name,nth?,value} · type {…as fill}
   press "Enter"|"ArrowDown"|"Shift+Tab"… · measure {…as click, props?: ["backgroundColor",…]}
   scroll "top"|"bottom"|<css> · wait <ms> · waitFor <text>
-  shot "<label>" (a screenshot at that moment: <name>-<label>-<width>.png) · report "<label>" (prints the focused
-  field, open dialogs' text and field values, toasts, lit rows and scroll position at that moment, clipped)`;
+  shot "<label>" (a screenshot at that moment: <name>-<label>-<width>.png) ·
+  film {label, frames? (6; 2–24), click {…as click} | press "<key>"} (the press made with animations held, its
+  motion stepped from start to end: <name>-<label>-<width>-f01.png …; the JSON line's films count what moved) ·
+  report "<label>" (prints the focused field, open dialogs' text and field values, toasts, lit rows and
+  scroll position at that moment, clipped)`;
 
 async function main() {
   const argv = process.argv.slice(2);
@@ -128,7 +146,7 @@ async function main() {
   mkdirSync(outDir, { recursive: true });
   const plan = planCaptures(states, { viewports: opts.viewports, kinds: opts.kinds, outDir, base: opts.base });
   const codeFile = join(outDir, `_app-shots-${process.pid}.js`);
-  writeFileSync(codeFile, wrapForSignIn(signIn, buildRunCode({ hideCss, plan }), plan.map((c) => c.url)));
+  writeFileSync(codeFile, wrapForSignIn(signIn, buildRunCode({ hideCss, plan, reducedMotion: opts.reducedMotion }), plan.map((c) => c.url)));
 
   let failed = false;
   try {

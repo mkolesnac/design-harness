@@ -1,10 +1,13 @@
 import { describe, expect, test } from 'vitest';
 
 import {
+  FILM_FRAMES_DEFAULT,
+  FILM_FRAMES_MAX,
   REPORT_LIST_CAP,
   REPORT_TEXT_CAP,
   buildRunCode,
   captureName,
+  filmFrameName,
   parseArgs,
   planCaptures,
   redirectWarnings,
@@ -288,6 +291,65 @@ describe('shot and report steps', () => {
     expect(code).toContain('entry.reports = reports');
     // eslint-disable-next-line no-new-func
     expect(() => new Function(`return (${code});`)).not.toThrow();
+  });
+});
+
+describe('film steps and reduced motion', () => {
+  const state = (steps) => [{ name: 'clients', route: '/clients/', steps }];
+  const opts = { viewports: ['1366x768', '390x844'], kinds: [], outDir: '/o', base: 'http://h' };
+
+  test('a film makes one press, a click or a key, under a file-name-safe label', () => {
+    expect(validateStates(state([{ film: { label: 'panel-opens', click: { text: 'Atelier Morel' } } }]))).toHaveProperty('states');
+    expect(validateStates(state([{ film: { label: 'menu', press: 'Enter', frames: 8 } }]))).toHaveProperty('states');
+    expect(validateStates(state([{ film: { label: 'x' } }])).error).toContain('one press');
+    expect(validateStates(state([{ film: { label: 'x', click: { text: 'A' }, press: 'Enter' } }])).error).toContain('one press');
+    expect(validateStates(state([{ film: { label: 'x', click: { role: 'button' } } }])).error).toContain('film "click" needs');
+    expect(validateStates(state([{ film: { label: 'x', press: 'not a key' } }])).error).toContain('film "press"');
+    expect(validateStates(state([{ film: { label: 'a b', press: 'Enter' } }])).error).toContain('file-name-safe "label"');
+    expect(validateStates(state([{ film: 'panel' }])).error).toContain('film takes');
+    expect(validateStates(state([{ film: { label: 'x', press: 'Enter', wait: 3 } }])).error).toContain('not "wait"');
+  });
+
+  test('its frame count is 2 to the most, its label shared with the shots and never a capture kind', () => {
+    expect(validateStates(state([{ film: { label: 'x', press: 'Enter', frames: 1 } }])).error).toContain(`2–${FILM_FRAMES_MAX}`);
+    expect(validateStates(state([{ film: { label: 'x', press: 'Enter', frames: FILM_FRAMES_MAX + 1 } }])).error).toContain('whole number');
+    expect(validateStates(state([{ shot: 'x' }, { film: { label: 'x', press: 'Enter' } }])).error).toContain('duplicate film "x"');
+    expect(validateStates(state([{ film: { label: 'full', press: 'Enter' } }])).error).toContain('capture kind');
+  });
+
+  test('plans one file per frame and viewport, numbered as mock-shots numbers a filmstrip', () => {
+    const plan = planCaptures(state([{ film: { label: 'panel-opens', click: { text: 'Atelier Morel' } } }]), opts);
+    const frames = Object.entries(plan[0].files).filter(([k]) => k.startsWith('film:'));
+    expect(frames).toHaveLength(FILM_FRAMES_DEFAULT);
+    expect(plan[0].files['film:panel-opens:1']).toBe('/o/clients-panel-opens-1366-f01.png');
+    expect(plan[1].files[`film:panel-opens:${FILM_FRAMES_DEFAULT}`]).toBe(`/o/clients-panel-opens-390-f0${FILM_FRAMES_DEFAULT}.png`);
+    expect(filmFrameName('a', 'b', { width: 1440 }, 12)).toBe('a-b-1440-f12.png');
+    const eight = planCaptures(state([{ film: { label: 'm', press: 'Enter', frames: 8 } }]), opts);
+    expect(Object.keys(eight[0].files)).toHaveLength(8);
+  });
+
+  test('the code holds the timeline before the press, steps every finite animation, lets go, and stays valid JavaScript', () => {
+    const plan = planCaptures(state([{ film: { label: 'panel-opens', click: { text: 'Atelier Morel' } } }]), opts);
+    const code = buildRunCode({ plan });
+    const hold = code.indexOf("'Animation.setPlaybackRate', { playbackRate: 0 }");
+    const press = code.indexOf('if (f.click) await locate(f.click)');
+    expect(hold).toBeGreaterThan(0);
+    expect(press).toBeGreaterThan(hold);
+    expect(code).toContain('Number.isFinite(t.endTime)');
+    expect(code).toContain("c.files['film:' + f.label + ':' + i]");
+    expect(code).toContain("'Animation.setPlaybackRate', { playbackRate: 1 }");
+    expect(code).toContain('entry.films = films');
+    expect(code).not.toContain('emulateMedia');
+    // eslint-disable-next-line no-new-func
+    expect(() => new Function(`return (${code});`)).not.toThrow();
+  });
+
+  test('--reduced-motion opens every page as a browser asking for reduced motion', () => {
+    expect(parseArgs([...REQUIRED, '--routes', '/a']).reducedMotion).toBe(false);
+    expect(parseArgs([...REQUIRED, '--routes', '/a', '--reduced-motion']).reducedMotion).toBe(true);
+    const plan = planCaptures(state([]), opts);
+    const code = buildRunCode({ plan, reducedMotion: true });
+    expect(code.indexOf("emulateMedia({ reducedMotion: 'reduce' })")).toBeLessThan(code.indexOf('page.goto'));
   });
 });
 

@@ -51,6 +51,7 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     kinds: [...CAPTURE_KINDS],
     session: `app-shots-${process.pid}`, // per process: session names are machine-wide
     keepOpen: false,
+    reducedMotion: false,
   };
   let sessionNamed = false;
   for (let i = 0; i < argv.length; i += 1) {
@@ -90,6 +91,8 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
       sessionNamed = true;
     } else if (arg === '--keep-open') {
       opts.keepOpen = true;
+    } else if (arg === '--reduced-motion') {
+      opts.reducedMotion = true;
     } else {
       return { error: `unknown argument: ${arg}` };
     }
@@ -126,7 +129,11 @@ export function statesFromRoutes(routes) {
   return routes.map((route) => ({ name: routeStem(route), route, steps: [] }));
 }
 
-const STEP_KEYS = ['click', 'hover', 'fill', 'type', 'press', 'measure', 'shot', 'report', 'scroll', 'wait', 'waitFor'];
+const STEP_KEYS = ['click', 'hover', 'fill', 'type', 'press', 'measure', 'shot', 'film', 'report', 'scroll', 'wait', 'waitFor'];
+
+/** A `film` step's frame count when it names none, and the most it may name. */
+export const FILM_FRAMES_DEFAULT = 6;
+export const FILM_FRAMES_MAX = 24;
 
 /** A computed-style property a `measure` step may read: camelCase, as `getComputedStyle` names it. */
 const STYLE_PROP = /^[a-z][A-Za-z]*$/;
@@ -149,6 +156,21 @@ function hasTarget(value) {
   return Boolean(value && (value.name || value.text || value.placeholder));
 }
 
+/** What is wrong with a `film` step's value, or null. */
+function checkFilm(value) {
+  const v = value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+  if (!v) return 'film takes { label, frames?, click | press }';
+  for (const k of Object.keys(v)) if (!['label', 'frames', 'click', 'press'].includes(k)) return `film takes label, frames and click or press, not "${k}"`;
+  if (!(typeof v.label === 'string' && LABEL_PATTERN.test(v.label))) return 'film needs a file-name-safe "label"';
+  if (v.frames !== undefined && !(Number.isInteger(v.frames) && v.frames >= 2 && v.frames <= FILM_FRAMES_MAX)) {
+    return `film "frames" is a whole number, 2–${FILM_FRAMES_MAX}`;
+  }
+  if (Boolean(v.click) === Boolean(v.press)) return 'film makes one press: "click" (a target) or "press" (a key)';
+  if (v.click && !hasTarget(v.click)) return 'film "click" needs "name" (with optional "role"), "text" or "placeholder"';
+  if (v.press && !(typeof v.press === 'string' && KEY_PATTERN.test(v.press))) return 'film "press" needs a key name such as "Enter"';
+  return null;
+}
+
 /**
  * Validate a states file's parsed JSON. A state is
  * `{ name, route, viewports?, kinds?, steps? }`; a step is one of
@@ -168,6 +190,13 @@ function hasTarget(value) {
  * `["backgroundColor", "boxShadow"]` — adds those computed styles),
  * `{ shot: <label> }` (a screenshot of the screen at that moment, written as
  * `<name>-<label>-<width>.png` — several moments of one flow from one run),
+ * `{ film: { label, frames?, click: {…as click} | press: <key> } }` (makes the
+ * press with the page's animations held, then steps every CSS animation,
+ * transition and Web Animation it started from its start to its end in
+ * `frames` evenly spaced moments (6; 2–24), a screenshot at each, written as
+ * `<name>-<label>-<width>-f01.png` … — a filmstrip of motion a press starts,
+ * however short; motion a script draws frame by frame is not held, and the
+ * capture's JSON line says how many animations were stepped through),
  * `{ report: <label> }` (prints what the screen says at that moment: the focused
  * field, each open dialog's text and field values, toasts, lit rows and the
  * scroll position, each clipped),
@@ -217,10 +246,16 @@ export function validateStates(json) {
       if ((key === 'shot' || key === 'report') && !(typeof value === 'string' && LABEL_PATTERN.test(value))) {
         return { error: `${where}, step ${j + 1}: ${key} needs a file-name-safe label` };
       }
-      if (key === 'shot') {
-        if (CAPTURE_KINDS.includes(value)) return { error: `${where}, step ${j + 1}: shot "${value}" is the name of a capture kind` };
-        if (shots.has(value)) return { error: `${where}, step ${j + 1}: duplicate shot "${value}"` };
-        shots.add(value);
+      if (key === 'film') {
+        const filmError = checkFilm(value);
+        if (filmError) return { error: `${where}, step ${j + 1}: ${filmError}` };
+      }
+      if (key === 'shot' || key === 'film') {
+        // A shot's and a film's labels name files side by side, so they share one set.
+        const label = key === 'shot' ? value : value.label;
+        if (CAPTURE_KINDS.includes(label)) return { error: `${where}, step ${j + 1}: ${key} "${label}" is the name of a capture kind` };
+        if (shots.has(label)) return { error: `${where}, step ${j + 1}: duplicate ${key} "${label}"` };
+        shots.add(label);
       }
       if (key === 'wait' && !(Number.isInteger(value) && value >= 0 && value <= 30_000)) {
         return { error: `${where}, step ${j + 1}: wait is milliseconds, 0–30000` };
@@ -238,6 +273,11 @@ export function captureName(name, viewport, kind) {
   return `${name}-${viewport.width}-${kind}.png`;
 }
 
+/** `<name>-<label>-<width>-f01.png` — one frame of a `film` step, numbered as `mock-shots` numbers its filmstrips. */
+export function filmFrameName(name, label, viewport, frame) {
+  return `${name}-${label}-${viewport.width}-f${String(frame).padStart(2, '0')}.png`;
+}
+
 /**
  * The capture plan: one entry per state × viewport, carrying the files it
  * writes. A state's own viewports and kinds win over the run's.
@@ -252,6 +292,11 @@ export function planCaptures(states, { viewports, kinds, outDir, base }) {
       // A `shot` step's file sits beside the state's own captures, under a key no kind can take.
       for (const step of s.steps ?? []) {
         if (step.shot) files[`shot:${step.shot}`] = `${outDir}/${s.name}-${step.shot}-${viewport.width}.png`;
+        if (step.film) {
+          for (let f = 1; f <= (step.film.frames ?? FILM_FRAMES_DEFAULT); f += 1) {
+            files[`film:${step.film.label}:${f}`] = `${outDir}/${filmFrameName(s.name, step.film.label, viewport, f)}`;
+          }
+        }
       }
       plan.push({ name: s.name, url: `${base}${s.route}`, viewport, steps: s.steps ?? [], files });
     }
@@ -286,15 +331,52 @@ export function redirectWarnings(plan, resultJson) {
 }
 
 /**
+ * A `film` step's lines in the run code. The document's timeline is held first
+ * (Chromium's DevTools protocol), so whatever the press starts waits at its
+ * first moment; where the protocol is not there, the motion is caught a few
+ * milliseconds in. Every finite animation the page then holds is paused and set
+ * to each frame's moment in turn, the longest one's end spread over the frames
+ * (an animation that ended sooner shows its end), then finished, and the
+ * timeline let go.
+ */
+const FILM_STEP_CODE = [
+  '        const f = step.film;',
+  `        const count = f.frames ?? ${FILM_FRAMES_DEFAULT};`,
+  '        const cdp = await page.context().newCDPSession(page).catch(() => null);',
+  "        if (cdp) { await cdp.send('Animation.enable').catch(() => {}); await cdp.send('Animation.setPlaybackRate', { playbackRate: 0 }).catch(() => {}); }",
+  '        if (f.click) await locate(f.click).nth(f.click.nth ?? 0).click(); else await page.keyboard.press(f.press);',
+  '        const held = await page.evaluate(() => {',
+  '          const all = document.getAnimations().filter((a) => { const t = a.effect && a.effect.getComputedTiming(); return t && Number.isFinite(t.endTime) && t.endTime > 0; });',
+  '          all.forEach((a) => a.pause());',
+  '          window.__appShotsFilm = all;',
+  '          return { count: all.length, end: all.reduce((m, a) => Math.max(m, a.effect.getComputedTiming().endTime), 0) };',
+  '        });',
+  '        for (let i = 1; i <= count; i += 1) {',
+  '          await page.evaluate((t) => {',
+  '            for (const a of window.__appShotsFilm) a.currentTime = Math.min(t, a.effect.getComputedTiming().endTime);',
+  '            return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));',
+  '          }, (held.end * (i - 1)) / (count - 1));',
+  "          await page.screenshot({ path: c.files['film:' + f.label + ':' + i] });",
+  '        }',
+  '        await page.evaluate(() => { for (const a of window.__appShotsFilm) { try { a.finish(); } catch {} } delete window.__appShotsFilm; });',
+  "        if (cdp) { await cdp.send('Animation.setPlaybackRate', { playbackRate: 1 }).catch(() => {}); await cdp.detach().catch(() => {}); }",
+  '        await page.waitForTimeout(300);',
+  '        films.push({ label: f.label, animations: held.count, durationMs: Math.round(held.end), frames: count });',
+].join('\n');
+
+/**
  * The Playwright code `playwright-cli run-code` runs: hide the dev chrome
  * (`hideCss`), then for each planned capture set the viewport, open the route,
  * scroll the page through so lazy content renders, return to the top, play the
- * state's steps, and write the captures.
+ * state's steps, and write the captures. With `reducedMotion` every page is
+ * opened as by a browser that asks for reduced motion
+ * (`prefers-reduced-motion: reduce`).
  */
-export function buildRunCode({ hideCss = '', plan }) {
+export function buildRunCode({ hideCss = '', plan, reducedMotion = false }) {
   return [
     'async page => {',
     ...(hideCss ? [hideDevChromeCode(hideCss)] : []),
+    ...(reducedMotion ? ["  await page.emulateMedia({ reducedMotion: 'reduce' });"] : []),
     `  const plan = ${JSON.stringify(plan)};`,
     '  const locate = (t) => t.placeholder',
     '    ? page.getByPlaceholder(t.placeholder, { exact: true })',
@@ -308,6 +390,7 @@ export function buildRunCode({ hideCss = '', plan }) {
     '  for (const c of plan) {',
     '    const measured = [];',
     '    const reports = [];',
+    '    const films = [];',
     '    await page.setViewportSize({ width: c.viewport.width, height: c.viewport.height });',
     "    await page.goto(c.url, { waitUntil: 'load' });",
     "    await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});",
@@ -351,6 +434,8 @@ export function buildRunCode({ hideCss = '', plan }) {
     '        measured.push({ target: t.placeholder ?? t.name ?? t.text, ...box });',
     '      } else if (step.shot) {',
     "        await page.screenshot({ path: c.files['shot:' + step.shot] });",
+    '      } else if (step.film) {',
+    FILM_STEP_CODE,
     '      } else if (step.report) {',
     '        const facts = await page.evaluate(({ cap, max }) => {',
     "          const clip = (s) => String(s ?? '').replace(/\\s+/g, ' ').trim().slice(0, cap);",
@@ -399,6 +484,7 @@ export function buildRunCode({ hideCss = '', plan }) {
     '    const entry = { name: c.name, width: c.viewport.width, url: page.url(), ...size };',
     '    if (measured.length > 0) entry.measured = measured;',
     '    if (reports.length > 0) entry.reports = reports;',
+    '    if (films.length > 0) entry.films = films;',
     '    results.push(entry);',
     '  }',
     '  return JSON.stringify(results);',
