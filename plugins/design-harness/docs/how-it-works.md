@@ -40,8 +40,8 @@ flowchart LR
   `/design-harness:improve web/pricing`.
 
   Typed alone, with nothing after it, it is a **catch-up**: it finds what changed in your
-  app's code and corrects your site where the two no longer match (see "Keeping the site in
-  step with your app").
+  app's code and corrects your site and your README where they no longer match it (see
+  "Keeping the site and the README in step with your app").
 - **`/design-harness:lessons`** turns what you rejected or corrected into notes the next
   run reads. You rarely type it: a run starts it for you when you say the work is done.
 
@@ -83,9 +83,9 @@ is done, what you picked and what is left, and asks what to do:
 - **Start fresh** begins the same request again. It deletes the unfinished run with its
   mock-ups and its branch, including anything already built on that branch. Your product's
   notes stay.
-- **Bring the site up to date**, offered when you typed no request, keeps the unfinished run
+- **Bring everything up to date**, offered when you typed no request, keeps the unfinished run
   for later and starts a catch-up instead. To work on something else, type it under "Other".
-  Where the unfinished work is itself a catch-up, or you have no site, this answer is
+  Where the unfinished work is itself a catch-up, or you have neither a site nor a README, this answer is
   called **Something else** and asks what to work on.
 
 A request about another page starts as usual, and the unfinished run stays saved. You can
@@ -174,7 +174,7 @@ it chose.
 | `/design-harness:improve app` | The whole app: fixes what all screens share (colours, type, navigation) and gives you a ranked list of screens to improve next |
 | `/design-harness:improve web/pricing` | One page of the site |
 | `/design-harness:improve web review the whole design` | The whole site, in the same spirit as the whole app |
-| `/design-harness:improve web` | No design run: a catch-up of the site with your app |
+| `/design-harness:improve web` | No design run: a catch-up of the site alone |
 | `/design-harness:improve the price card's text is too small` | No name: Claude finds the page and says which one it chose |
 
 **An app run** usually asks you nothing beyond picking an alternative, when there is one.
@@ -427,12 +427,18 @@ site's build command makes. A run uses that command when your project has a scri
 `build`. If yours has none, ask Claude to add one, then run `/design-harness:init` again
 so that later runs use it.
 
-## Keeping the site in step with your app
+## Keeping the site and the README in step with your app
 
-Your app goes on changing after the site is built. A feature is added, works differently
-or goes, and the site still describes the old one. A **catch-up** brings the site up to
-date. You type `/design-harness:improve` with nothing after it: you don't need to know what
-changed. It also updates the **product facts** (`product-facts.md`, in your site's folder unless your
+Your app goes on changing after the site and the README are written. A feature is added,
+works differently or goes, and they still describe the old one. A **catch-up** brings both up
+to date, on one branch. You type `/design-harness:improve` with nothing after it: you don't
+need to know what changed. To catch up only one of them, add its name:
+`/design-harness:improve web` or `/design-harness:improve readme`. Your app's own screens are
+not checked.
+
+### The site
+
+A catch-up of the site also updates the **product facts** (`product-facts.md`, in your site's folder unless your
 project keeps it elsewhere). Every claim on the site rests on that file.
 
 It looks for what changed in your app since the last catch-up or, the first time, since the
@@ -480,12 +486,30 @@ that design run for you once the catch-up's own updates are done, on the same br
 request already written. That run then has its own moments where it asks you, like any other.
 Merge once, when it has finished too.
 
+### The README
+
+The README is checked as a whole against your code, and corrected without asking you
+anything.
+
+| What Claude finds | What happens in the README |
+|---|---|
+| A command, a file name, a version, a link or a feature's description that is no longer true | It is corrected everywhere the README states it |
+| A step a newcomer now needs, such as a new setting | It is added where it is taken |
+| A feature that is gone | What the README says about it is taken out |
+| A new feature | It is added only if the README already lists your features. The first time, there is no earlier check to compare with, so the report names what the list lacks instead |
+| A picture that shows the old app | A wrong word in a drawn diagram is corrected. A screenshot is left as it is, and the report gives you the command that redraws it |
+| Something that needs a new section or a new order | It is left as it is, and the report gives you the command for a README run |
+
+Claude never runs the commands your README prints. It reads the code they rely on.
+
+### For both
+
 **When to run it.** After a release that matters, or whenever you wonder whether the site
-is still right. Nothing starts it for you, and nothing interrupts your other work to
+or the README is still right. Nothing starts it for you, and nothing interrupts your other work to
 suggest it. A design run that finds the product facts older than your app says so in its
 report.
 
-**The report** is what you read before you merge. It lists each change on the site with the
+**The report** is what you read before you merge. It lists each change with the
 old words, the new words and what changed in the app; what went into the product facts
 only; and what was left alone, and why. If a line is wrong, say so in the chat before you
 merge, and Claude corrects it on the branch.
@@ -495,10 +519,10 @@ merge, and Claude corrects it on the branch.
   off, or that no customer can reach yet, is listed in the report and added neither to the
   site nor to the product facts. One your product facts already name is left where it is, if
   your product isn't open to everyone yet.
-- **It leaves the site alone when it isn't sure.** Code that has moved can look like a
+- **It leaves your text alone when it isn't sure.** Code that has moved can look like a
   feature that was removed. So a separate Claude is asked of each change what a customer can
-  do today, without being told what is suspected. Where it can't tell, the site keeps its
-  text and the report says so.
+  do today, without being told what is suspected. Where it can't tell, the site or
+  the README keeps its text and the report says so.
 - **It never rewrites** a customer's quote, an article or another page with a date, or a legal
   page. If a change made an article or a legal page untrue, the report names it. Only a link
   in one of them that the catch-up itself broke is repaired, and the words stay as they are.
@@ -506,7 +530,7 @@ merge, and Claude corrects it on the branch.
   break a link on another page. So the catch-up follows every link within your site at the end
   and repairs the ones it broke. Links that were already broken are listed in the report.
 - **It never merges.** You are not asked about each line, so merging the branch is your yes
-  to the new pages and the new product facts together.
+  to the new pages, the new README and the new product facts together.
 
 ## README runs
 
@@ -824,7 +848,7 @@ answer or ask for something different.
 |---|---|---|
 | 1 · Understand | Settings it can't work out, only if `design-harness.json` is missing or out of date | all |
 | 1 · Understand | Whether to continue an unfinished run or start fresh, only when you typed no request or one about the same page, screen or README | all |
-| 1 · Understand | What to improve (the site, the app or the README), only when more than one is set up and your words could mean more than one of them, or when you typed none and have no site to bring up to date | all |
+| 1 · Understand | What to improve (the site, the app or the README), only when more than one is set up and your words could mean more than one of them, or when you typed none and have no site and no README to bring up to date | all |
 | 1 · Understand | Which part of the app to review, the main app or a second area, only in a whole-app run on an app that has one | app |
 | 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run or a README run that shows screenshots of your app |
 | 3 · Diagnose | Where to read about your product, only before a page's message, when it isn't in this repository and you haven't said | site |
@@ -843,7 +867,7 @@ listed above, except the site's structure, the settle question at the end of a r
 anything in the pages it builds by itself.
 
 A catch-up is not a design run. It has one such moment of its own, the questions listed
-under "Keeping the site in step with your app", and it asks first about work that was cut
+under "Keeping the site and the README in step with your app", and it asks first about work that was cut
 short.
 
 ### Other ways to run it
@@ -922,7 +946,7 @@ them yourself.
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options | `page-mock`, `option-sheet` |
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |
 | Pictures | Generated pictures in saved styles, cropping, web-ready files; a README's diagrams and terminal pictures in a light and a dark version, still or moving | `image`, `crop`, `prepare-web`, `readme-pictures` |
-| Keeping up | Whether your app changed since the site was last checked against it | `sync-check` |
+| Keeping up | Whether your app changed since the site and the README were last checked against it | `sync-check` |
 | Saving | Saves a run's work as it goes, so you can continue it later | `run` |
 | Setup | Saves an app sign-in; checks your computer; writes and shows the settings | `login`, `doctor`, `setup`, `config` |
 | Design judgement | The bundled Impeccable design skill — its critique, playbooks and polish — plus four smaller skills for flows, states and navigation | `impeccable` |

@@ -25,7 +25,7 @@ docs path <name>` where a run reads a doc through it.
 The prompt that starts you names:
 
 - **The set** — `1` to `8` (`tests/dry-runs/scenarios.md` → „The sets"), or a list
-  of run IDs (S1 … S22, X3, N1 … N11, N3', U1 … U7, L1 … L3, R1 … R3, Y1 … Y4, C1 … C4).
+  of run IDs (S1 … S22, X3, N1 … N11, N3', U1 … U7, L1 … L3, R1 … R3, Y1 … Y5, C1 … C4).
 - **The plugin root** — the folder holding `agents/`, `docs/`, `skills/` and `tests/`.
   Where the prompt names none, it is the folder that holds the `agents/` folder this file
   is in. Every path below is relative to it; read each by its absolute path.
@@ -44,7 +44,7 @@ The prompt that starts you names:
    set (given a list of run IDs, the sections holding them). Another set's runs are not
    yours to read: no run refers to one.
 2. Every file „The sets" lists for your set: the common reading, the reading of its
-   kind (the site reading for sets 1–4, 7 and 8, the product-UI reading for set 5, the README reading for sets 6 and 8) and your set's
+   kind (the site reading for sets 1–4, 7 and 8, the product-UI reading for set 5, the README reading for sets 6, 7 and 8) and your set's
    additions. Read each file **in full** — a file too long for one read in parts, by
    `offset` and `limit`, until its last line; nothing skipped, nothing read by excerpt
    or search alone. Grep finds a passage again; it never replaces reading. The Intent

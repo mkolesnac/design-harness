@@ -37,6 +37,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   agents/                           the vendored Impeccable agents; the dry-run walker
   docs/engine/steps.md              the steps every design run takes; saved-run.md, create.md; sync.md, what exists brought back in step with the product
   docs/site/, docs/ui/              the marketing-site procedure; the product-UI procedure
+  docs/readme/                      the README procedure; sync.md, the README's part of a sync
   docs/settings.md                  the settings file, the records layout, the plugin's defaults
   docs/maintaining.md               changing the procedure, the dry runs, updating the vendored skills
   docs/how-it-works.md              the plain-language guide for a project's owner (CLAUDE.md → "Writing docs for people")

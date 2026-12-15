@@ -33,7 +33,7 @@ const SCANNED = [
 ];
 
 /** A path in the plugin's own tree; one that does not exist is a broken reference. */
-const PLUGIN_PATH = /^(docs\/(engine|site|ui)\/|docs\/(settings|maintaining)\.md$|skills\/|agents\/|tests\/dry-runs\/)/;
+const PLUGIN_PATH = /^(docs\/(engine|site|ui)\/|docs\/readme\/(core|run|sync)\.md$|docs\/(settings|maintaining)\.md$|skills\/|agents\/|tests\/dry-runs\/)/;
 
 const norm = (s) => s.replace(/\s+/g, ' ').replace(/’/g, "'").trim();
 

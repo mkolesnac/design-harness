@@ -1,12 +1,12 @@
 /**
  * What `sync-check` reads from disk: the settings file, the record a sync leaves in the
- * project state, and git, handed to `checkSites`.
+ * project state, and git, handed to `checkSites` and `checkReadmes`.
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { STATE_FILE, checkSites, withRecord } from './syncCheckLib.mjs';
+import { STATE_FILE, checkReadmes, checkSites, withRecord } from './syncCheckLib.mjs';
 
 /** Today, in the machine's own time zone. */
 export function today(now = new Date()) {
@@ -41,7 +41,14 @@ export function readSites(ctx, { date = today() } = {}) {
   return checkSites({ surfaces: settings.surfaces, state: readJson(join(ctx.stateDir, STATE_FILE)), git: gitIn(ctx.projectRoot), today: date });
 }
 
-/** Records the end of a sync of `site`; returns the file's path. */
+/** Every README of the project `ctx` names, as `checkReadmes` judges it. */
+export function readReadmes(ctx) {
+  const settings = readJson(ctx.settingsPath);
+  if (!settings?.surfaces) return [];
+  return checkReadmes({ surfaces: settings.surfaces, state: readJson(join(ctx.stateDir, STATE_FILE)), git: gitIn(ctx.projectRoot) });
+}
+
+/** Records the end of a sync of `site`, a site's or a README's surface; returns the file's path. */
 export function writeRecord(ctx, site, { sha, branch, date = today() }) {
   const path = join(ctx.stateDir, STATE_FILE);
   mkdirSync(ctx.stateDir, { recursive: true });

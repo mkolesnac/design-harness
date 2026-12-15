@@ -50,7 +50,7 @@ on with it?" — no step numbers, no file names. Its options:
   branch <branch>, with what is built on it", then „and starts this from the beginning.
   Your product's notes stay.";
 - with no argument to `/design-harness:improve`, where none of the runs listed is a sync
-  and the project has something to sync: „Bring the site up to date" — „This work stays
+  and the project has something to sync: „Bring everything up to date" — „This work stays
   saved, and Claude checks what changed in the product instead. To start on something else,
   type it under Other."; otherwise „Something else" — „This work stays saved, and you start
   on another request."
@@ -100,7 +100,7 @@ it in one line.
   A sync gone on with takes news the owner typed now as rows more of its Step 1, each taken
   through the steps already finished on its own, what those steps had settled standing as it
   is.
-- „Bring the site up to date" → the saved run stays, and the command is the sync it asks
+- „Bring everything up to date" → the saved run stays, and the command is the sync it asks
   for with no argument (`docs/engine/sync.md`). What the owner types under „Other" is read as
   the arguments.
 - „Something else" → the saved run stays. What is asked of the new one is

@@ -164,10 +164,12 @@ export const SETS = {
     ],
   },
   7: {
-    name: 'The site in step with the app',
+    name: 'The site and the README in step with the app',
+    // docs/readme/, within README, holds the README's own part of a sync.
     reads: [
       ...COMMON,
       ...SITE,
+      ...README,
       'docs/engine/sync.md',
       'docs/site/sync.md',
       'docs/site/facts.md',

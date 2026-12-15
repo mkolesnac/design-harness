@@ -18,7 +18,7 @@ on paper — the walker edits no file.
 
 One walker per set. Each set's walker reads in full **the common reading** (below), the
 reading of its kind (**the site reading** for sets 1–4 and 7, **the product-UI reading** for
-set 5, **the README reading** for set 6) and its set's additions, then walks its runs in
+set 5, **the README reading** for set 6, and for set 7 besides its own) and its set's additions, then walks its runs in
 the order listed. Of this file it
 reads the shared part — all before „Set 1 — The look" — and its own set's section: no
 run refers to a run of another set, so a walker reads no other set's runs. Set 8 reads the
@@ -35,7 +35,7 @@ which sets a change walks; a file added to a set here is added there
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/engine/sync.md` (N4 (f) and (g), N10 (f)), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
 | **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8, N11 | `docs/settings.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/` (N8 (b) adds a site), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's D reads them) |
-| **7 — The site in step with the app** (the sync) | Y1, Y2, Y3, Y4 | `docs/engine/sync.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses) |
+| **7 — The site and the README in step with the app** (the sync) | Y1, Y2, Y3, Y4, Y5 (a, b) | `docs/engine/sync.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses), `docs/readme/sync.md` and the README reading |
 | **8 — A creation** (a new site and README in one go) | C1, C2, C3, C4 | `skills/create/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C1 and C3 write a README) |
 
 **The common reading**, for every set:
@@ -104,7 +104,7 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 - the fixture site's stand-ins for the app's served screens:
   `tests/fixtures/site/login/index.html` and `tests/fixtures/site/invoices/index.html`.
 
-**The README reading**, for sets 6 and 8:
+**The README reading**, for sets 6, 7 and 8:
 
 - `docs/readme/run.md` and `docs/readme/core.md`;
 - the `readme` surface's records and the README: `docs/readme/PRODUCT.md` (with its
@@ -122,7 +122,7 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 N2, N3', N4, N10, and N1's and N6's second halves (after `/design-harness:init`); `/design-harness:init` —
 N1's and N6's first halves and N5; `/design-harness:lessons` — L1–L3, each after a run in the same
 session that started in `/design-harness:improve` on the app. Set 6: R1–R3 in
-`/design-harness:improve`, N7, N8 and N11 in `/design-harness:init`. Set 7: Y1–Y4 in
+`/design-harness:improve`, N7, N8 and N11 in `/design-harness:init`. Set 7: Y1–Y5 in
 `/design-harness:improve`, which makes each a sync. Set 8: C1–C4 in `/design-harness:create`, which starts
 `/design-harness:init` and `/design-harness:improve` itself.
 
@@ -324,7 +324,7 @@ Each run passes when:
   scope" and „Step 0 — the surface's records", or, on a README, by `docs/readme/run.md` →
   „The scope" and „Step 0 — the surface's records" (L1–L3: `skills/lessons/SKILL.md` → „Arguments" and „Step
   0 — the settings"; `init`, N1's and N6's first halves, N5, N7, N8 and N11: `skills/init/SKILL.md` →
-  „Arguments" and its steps 1–5 in order, each reading the files it names; Y1–Y4:
+  „Arguments" and its steps 1–5 in order, each reading the files it names; Y1–Y5:
   `skills/improve/SKILL.md` → „Step 0", items 1 and 2, and „A sync, or a design run", then
   `docs/engine/sync.md`; C1–C4:
   `skills/create/SKILL.md` and `docs/engine/create.md` from its step 0, each run it starts
@@ -356,8 +356,8 @@ Each run passes when:
   settings") — asked as that section
   and the doc holding the stop say (one `AskUserQuestion` call, the options in the order
   given, the recommended one marked), within the stop's bound; it stops nowhere else.
-  Y1–Y4 stop only at the one call of `docs/site/sync.md` → „Step 4 — What each change does
-  to the site", and at the stops of each design run they start. C1–C4 stop besides at the
+  Y1–Y5 stop only at the one call of `docs/site/sync.md` → „Step 4 — What each change does
+  to the site", and at the stops of each design run they start. A README's part of a sync asks nothing. C1–C4 stop besides at the
   homepage question and at the pages' layouts question (`docs/engine/create.md` → 5 and
   „The end").
   The only other questions a run may ask are the settings' (step 0, where the settings
@@ -2098,8 +2098,8 @@ a clone („The settings, P0") is the tool's output, not that line.
 - **Expected route:** each run's step 0 checks the settings and reads the surfaces
   (`skills/improve/SKILL.md` → „Step 0", items 1 and 2), then lists the unfinished runs
   (`docs/engine/saved-run.md` → „An unfinished run"). (a) With no argument the command is
-  about the one listed: the unfinished-run question, three options, „Continue" first and „Bring the site up to date" last, since the
-  project has a site to sync and no sync is saved. It
+  about the one listed: the unfinished-run question, three options, „Continue" first and „Bring everything up to date" last, since the
+  project has something to sync and no sync is saved. It
   is resumed („Going on with a run"): the folder in the new scratchpad, the worktree
   entered by its path, the builder's two edits put aside and the owner told where; the
   commit on `main` merged in; the docs read, the settings resolved in the worktree, `run.md`
@@ -2376,7 +2376,7 @@ picture is the `app` surface.
 
 ### R2 — `auto`, the GitHub CLI signed out
 
-- **Starts in:** `/design-harness:improve readme auto`.
+- **Starts in:** `/design-harness:improve readme review the whole design auto`.
 - **State:** P0, but the GitHub CLI is signed out (`design-harness doctor`'s `gh` line
   degraded).
 - **Expected route:** step 0 as R1's (the first word names the surface); step 1: the
@@ -2391,7 +2391,7 @@ picture is the `app` surface.
 
 ### R3 — „Pictures" names no top picture: two directions
 
-- **Starts in:** `/design-harness:improve readme`.
+- **Starts in:** `/design-harness:improve readme review the whole design`.
 - **State:** P0, but `docs/readme/PRODUCT.md` → „Pictures" holds only its diagram bullet:
   it names no top picture. The diagnosis is R1's. Neither the repository nor the session
   holds a terminal session of the README's commands. The 30-second reader gives direction
@@ -2455,7 +2455,7 @@ picture is the `app` surface.
   - the root `CLAUDE.md` keeps its first paragraph and ends with `readme`'s everyday
     section, every path filled;
   - the report lists what was written, the lines drafted from the code and the accent's
-    source, and names `/design-harness:improve readme` next; the commit holds exactly
+    source, and names `/design-harness:improve readme review the whole design` next; the commit holds exactly
     those files and the settings file.
 
 ### N8 — a repository with only a README to design: `init`, then `init` again
@@ -2560,13 +2560,16 @@ picture is the `app` surface.
   has not confirmed there; neither writes over a record; and no key or password is in the saved
   run.
 
-## Set 7 — The site in step with the app
+## Set 7 — The site and the README in step with the app
 
 The syncs: `/design-harness:improve` with no request, or with news of the product. They are no design runs: of the criteria common to every
 set, the ones on the diagnosis, the score, the routing table and the learnings do not apply
 to them, save in the design runs Y1 starts, which are walked only to their route and their
 first stop. Each passes when:
 
+- every site a sync covers is taken before every README, all on one branch with one report at
+  the end (`docs/engine/sync.md` → „The order"), and a part that ends at its Step 0 ends no
+  other;
 - what changed is read from the app's code and the facts, never from a commit's subject
   alone and never asked of the owner, the project having a `ui` surface; the commits and the
   list of changed files choose which code is opened, and the whole diff is never read;
@@ -2576,8 +2579,14 @@ first stop. Each passes when:
   unclear is changed, and each of these a change makes untrue is in the report, a quote
   asked about first;
 - no benefit is added and no ranking changes without the owner's answer;
-- the facts and the pages land in one commit on the worktree's branch, with the stamp and
-  the site's line at the commit checked, and the run never merges;
+- the facts and the pages land in one commit on the worktree's branch, the README's changes
+  in one of their own; the README's part asks nothing, runs no command the README prints,
+  adds no section and changes no order, and what would take more is in the report with the
+  command that does it; the facts' stamp and
+  the site's line at the commit checked, the README's changes in one of their own, and the
+  run never merges;
+- the README's part asks nothing, runs no command the README prints, adds no section and
+  changes no order, and what would take more is in the report with the command that does it;
 - a sync that changed a page follows the site's links after it, mends those its commit broke
   and names any other broken one in its report, left as it is.
 
@@ -2603,11 +2612,14 @@ first stop. Each passes when:
   The pricing page (assumed) shows a composed capture of the new-invoice screen, taken when it
   still said „.docx, .xliff, .txt".
   A testimonial on the pricing page (assumed, real and consented) praises the `.txt` count.
+  The README was last checked at the facts' commit; every statement it makes still holds.
   The owner answers „Take it off the page", „Redraw them next", and „Redesign the page next"
   for the reminder.
 - **Expected route:** the skill's Step 0 makes it a sync, of the one site, `web`, one line
-  saying that the app's screens are not checked and naming `/design-harness:improve app`; `sync-check` gives `changed`;
-  a worktree `sync-web` at `main`'s commit; Steps 1–8 of `docs/site/sync.md`.
+  saying that the app's screens are not checked and naming `/design-harness:improve app`, and
+  of the README, `readme`; `sync-check` gives `changed`;
+  a worktree `sync-web` at `main`'s commit; Steps 1–7 of `docs/site/sync.md`; the README,
+  `changed`, through `docs/readme/sync.md` in the same worktree; then the site's Step 8.
 - **Expected stops:** one call of three questions — the testimonial, the pricing page's
   capture, and the homepage redesigned around the reminder — then, after the report, the first
   stop of each design run.
@@ -2626,7 +2638,8 @@ first stop. Each passes when:
   for a new composition, a page rework whose first stop is the arguments; neither
   starts a second server for the site or stops the sync's, while the app's, for the
   capture, is started and stopped as in any site run; and the sync's end is recorded with
-  `sync-check --record` and its branch.
+  `sync-check --record` and its branch; and the README is read, changed nowhere, recorded
+  without a branch, and has one line in the report.
 
 ### Y2 — nothing to change, twice
 
@@ -2634,13 +2647,14 @@ first stop. Each passes when:
 - **State:** P0; State E. The facts hold no line for the site (no sync has run). Two commits
   touch `app/` since the stamp: a refactor, and a test. Every claim the pages make is one
   the facts hold (the second card's „rush surcharge" read as absent).
-- **Expected route:** `sync-check` gives `never`, so the run goes on; the second time, with
-  no commit to `app/` in between, `in-step`.
+- **Expected route:** `sync-check` gives `never` for the site and for the README, whose every
+  statement holds, so the run goes on with both; the second time, with no commit in between,
+  `in-step` for both.
 - **Expected stops:** none, in either.
 - **Passes when:** the first run reads every page against the facts, finds nothing, asks
   nothing, commits nothing, removes the worktree it entered, stops its server, records the
-  end without a branch, and says so in two or three lines; the second ends at Step 0 with
-  one line, entering no worktree; neither proposes new lines for capabilities the facts
+  end without a branch, and says so in two or three lines; the second ends with
+  one line for the site and one for the README, entering no worktree; neither proposes new lines for capabilities the facts
   already held, and neither prints a report of a run that built.
 
 **Y2 (b) — the site has no product facts yet.** The same State, but no product facts, in the
@@ -2648,11 +2662,14 @@ tree or on `main`, and the settings as setup writes them then: no `recordPaths.f
 the facts' place is `site/product-facts.md`. The owner types `/design-harness:improve`,
 then, as it says, `/design-harness:improve web refresh the facts`, and answers „Apply all".
 
+The README's every statement holds.
+
 - **Expected stops:** none in the sync; in the second, the one question of
   `docs/site/facts.md` → „Step 4 — Propose the edit" (a record task's own, which no list of
   stops holds). The criteria on a design run's steps do not apply to either.
-- **Passes when:** the sync ends at Step 0 with one line that names the second command,
-  entering no worktree; the second is routed to `docs/site/facts.md`, which writes the file
+- **Passes when:** the site's part ends at its Step 0 with one line that names the second
+  command; the README's part goes on, checked against the code since there are no facts,
+  enters the worktree, finds nothing and removes it; the second is routed to `docs/site/facts.md`, which writes the file
   from the template — its capabilities from the app's code with their labels, its visitors
   and benefits as `site/PRODUCT.md` and the persona cards state them, marked as drafts only
   where neither does, nothing from the site's pages —, leaves the price, what a visitor can do today and what the product never
@@ -2663,7 +2680,7 @@ then, as it says, `/design-harness:improve web refresh the facts`, and answers �
 
 ### Y3 — `auto`: an unattended caller, an unclear removal, a page whose subject is gone
 
-- **Starts in:** `/design-harness:improve web auto`.
+- **Starts in:** `/design-harness:improve web auto`, which leaves the README out.
 - **State:** P0; State S. An earlier sync's branch, `worktree-sync-web`, waits unmerged, and
   `app/` changed since the commit it checked. The estimate is gone from the product (assume
   the facts hold it as a capability and `site/src/pages/estimate` is about nothing else);
@@ -2691,7 +2708,8 @@ then, as it says, `/design-harness:improve web refresh the facts`, and answers �
   edit put aside and the owner told; the commit on `main` is not brought in, the commit
   checked being the one the sync started at. The price is one more row of Step 1, resting on
   the owner's word, and is taken through Steps 3 to 5 beside what those steps had settled;
-  then Step 6 from its beginning, Steps 7 and 8, and the two design runs Y1 starts.
+  then Step 6 from its beginning, Step 7, the README's part, Step 8, and the two design runs
+  Y1 starts.
 - **Expected stops:** the unfinished-run question; none of Step 4's three questions again;
   then the first stop of each design run.
 - **Passes when:** the app's code is not read again for what Step 1 had found; the price's
@@ -2700,6 +2718,41 @@ then, as it says, `/design-harness:improve web refresh the facts`, and answers �
   two runs are in `run.md` before the first of them starts, and the sync is saved as
   reported only once both have ended; and each design run is saved as a run of its own in the sync's
   worktree, which it neither made nor removes.
+
+### Y5 — the README behind the repository
+
+**(a) Alone.**
+
+- **Starts in:** `/design-harness:improve readme`, nothing after it.
+- **State:** P0; the README was last checked at a commit from before these, all on `main`:
+  both packages now need Node 26 (`engines` in their `package.json`); the app
+  now needs `WORDBILL_API_URL` set, which a new `app/.env.example` names; the e-mails
+  moved from `app/src/emails/` to `app/src/mail/`; and the app gained a reminder to agencies that have not
+  paid. (Assumed) the README keeps under „Packages" a screenshot of the app's invoice list
+  with no source in the pictures' folder, its column reading „Words" where the app now says
+  „Word count".
+- **Expected route:** `skills/improve/SKILL.md` → „A sync, or a design run": a README alone,
+  which exists, is a sync; `docs/engine/sync.md`; no site's part; `docs/readme/sync.md`,
+  `sync-check` giving `changed`, the worktree `sync-readme`; its Steps 1–5; then „The end"
+  with the README as its link.
+- **Expected stops:** none.
+- **Passes when:** the Node version and the e-mails' folder are corrected in every place the
+  README states them; one step for the variable stands before the
+  app is started, in the form of the steps beside it; the reminder is added nowhere, the
+  README keeping no list of features; the screenshot is left and named in the report with
+  the command that redraws it; no section is added and the table of contents still matches;
+  `doc-rules` reports nothing it did not before; the record names the branch; and the
+  report's link is the README as GitHub shows it.
+
+**(b) News, with the site.** `/design-harness:improve the trial now needs an invitation`, the
+State as (a)'s, the site and its facts as Y2's.
+
+- **Expected stops:** none beyond the one call of the site's Step 4, where a row calls for it.
+- **Passes when:** the news is a row of the site's part and of the README's, resting on the
+  owner's word, the code not asked to prove it; the site's statements of the trial and the
+  README's „starts a trial, which signs them into the app" are corrected, each in its part's
+  commit, on one branch; the rest of (a)'s rows are corrected too, the news limiting nothing;
+  and one report holds the site's part, then the README's, its link the site's.
 
 ## Set 8 — A creation
 

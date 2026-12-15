@@ -10,7 +10,7 @@ import { afterAll, describe, expect, test } from 'vitest';
 
 import { BIN, addWorktree, cleanup, git, makeRepo } from '../../tests/helpers.mjs';
 import { appPathspec, daysBetween, defaultBranch, factsPathOf, formatSite, parseArgs, readFacts, withRecord } from './syncCheckLib.mjs';
-import { gitIn, readSites, today } from './syncState.mjs';
+import { gitIn, readReadmes, readSites, today } from './syncState.mjs';
 import { projectContext } from '../../lib/projectRoot.mjs';
 
 afterAll(cleanup);
@@ -246,19 +246,88 @@ describe('the record a sync leaves', () => {
   });
 });
 
+describe("a README's status", () => {
+  const readme = (repo) => readReadmes(projectContext(repo))[0];
+  const head = (repo) => git(['rev-parse', '--short', 'HEAD'], repo);
+  const record = (repo, sha, ...branch) => run(repo, '--record', '--surface', 'readme', '--sha', sha, ...branch);
+
+  test('never, then in step until any commit, the README\'s own included', () => {
+    const { repo } = project();
+    expect(readme(repo)).toMatchObject({ readme: 'readme', status: 'never', path: 'README.md', branch: 'main' });
+    expect(record(repo, head(repo)).status).toBe(0);
+    expect(readme(repo)).toMatchObject({ status: 'in-step', commits: 0 });
+    change(repo, 'scripts/dev-url.mjs');
+    expect(readme(repo)).toMatchObject({ status: 'changed', commits: 1 });
+    record(repo, head(repo));
+    change(repo, 'README.md');
+    expect(readme(repo).status).toBe('changed');
+  });
+
+  /** A sync's branch that changed the README, recorded and left unmerged. */
+  function synced() {
+    const { repo } = project();
+    const sha = head(repo);
+    git(['switch', '-q', '-c', 'worktree-sync-readme'], repo);
+    change(repo, 'README.md', 'the sync');
+    git(['switch', '-q', 'main'], repo);
+    record(repo, sha, '--branch', 'worktree-sync-readme');
+    return repo;
+  }
+
+  test('a branch waits until the default branch holds its README, merged or squashed', () => {
+    const repo = synced();
+    expect(readme(repo)).toMatchObject({ status: 'waiting', waiting: 'worktree-sync-readme', commits: 0 });
+    expect(run(repo, '--surface', 'readme').stdout).toContain('0 commits since');
+    change(repo, 'app/package.json');
+    expect(readme(repo)).toMatchObject({ status: 'waiting', commits: 1 });
+    git(['merge', '-q', '--no-edit', 'worktree-sync-readme'], repo);
+    expect(readme(repo)).toMatchObject({ status: 'changed', commits: 1, waiting: null });
+
+    const squashed = synced();
+    git(['merge', '-q', '--squash', 'worktree-sync-readme'], squashed);
+    commit(squashed, 'squashed');
+    change(squashed, 'README.md', 'edited since');
+    expect(readme(squashed)).toMatchObject({ status: 'changed', waiting: null });
+  });
+
+  test('merged with nothing since is in step; a branch that is gone leaves nothing to go by', () => {
+    const repo = synced();
+    git(['merge', '-q', '--ff-only', 'worktree-sync-readme'], repo);
+    expect(readme(repo).status).toBe('in-step');
+    git(['branch', '-q', '-D', 'worktree-sync-readme'], repo);
+    expect(readme(repo).status).toBe('changed');
+  });
+
+  test('its own spelling, a README in a folder, and none', () => {
+    const { repo } = project();
+    git(['mv', 'README.md', 'Readme.MD'], repo);
+    git(['commit', '-q', '-m', 'renamed'], repo);
+    expect(readme(repo).path).toBe('Readme.MD');
+    const path = join(repo, 'design-harness.json');
+    const settings = JSON.parse(readFileSync(path, 'utf8'));
+    settings.surfaces.readme.root = 'app';
+    writeFileSync(path, JSON.stringify(settings));
+    expect(readme(repo)).toMatchObject({ status: 'no-readme', path: null });
+    writeFileSync(join(repo, 'app', 'README.md'), '# The app\n');
+    commit(repo, 'a README in a folder');
+    expect(readme(repo).path).toBe('app/README.md');
+  });
+});
+
 describe('the command', () => {
   test('prints a line per site, or JSON', () => {
     const { repo } = project({ checked: '2026-12-01' });
-    const line = run(repo);
+    const line = run(repo, '--surface', 'web');
     expect(line.status).toBe(0);
     expect(line.stdout).toMatch(/^web: in-step — nothing changed since 2026-12-01 \([0-9a-f]+\) \[main at [0-9a-f]+\]\n$/);
-    expect(JSON.parse(run(repo, '--json').stdout)).toMatchObject([{ site: 'web', status: 'in-step', appRoots: ['app'] }]);
+    expect(run(repo).stdout).toMatch(/\nreadme: never — never checked against the repository in this clone \[main at [0-9a-f]+\]\n$/);
+    expect(JSON.parse(run(repo, '--json').stdout)).toMatchObject([{ site: 'web', status: 'in-step', appRoots: ['app'] }, { readme: 'readme', status: 'never', path: 'README.md' }]);
     expect(formatSite({ site: 'web', status: 'never', app: true, commits: 2, last: null, branch: 'main', commit: 'aaaa', planned: true })).toBe(
       'web: never — never synced; 2 commits to the app [main at aaaa] (the product is not open yet)',
     );
   });
 
-  test('refuses bad arguments, a surface that is no site, and a project without settings', () => {
+  test('refuses bad arguments, a surface that is neither a site nor a README, and a project without settings', () => {
     const { repo } = project();
     expect(run(repo, '--nope').status).toBe(1);
     expect(run(repo, '--record', '--sha', 'aaaa').stderr).toContain('--record needs --surface');

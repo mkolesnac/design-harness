@@ -123,12 +123,12 @@ From a Claude Code session in the project:
 |---|---|
 | `/design-harness:init` | sets the project up, once (above) |
 | `/design-harness:create` | makes a new marketing site, a new README, or both, in one go: sets the project up where it isn't, then builds everything on one branch you merge |
-| `/design-harness:improve` | typed alone: brings the marketing site back in step with the app, correcting, removing or adding what changed on the pages and in the product facts, on a branch you merge. With a request: every design run, on the site, the product UI or the README: say what is wrong, or name a page or a screen |
+| `/design-harness:improve` | typed alone: brings the marketing site and the README back in step with the app, correcting, removing or adding what changed on the pages, in the README and in the product facts, on a branch you merge. With a request: every design run, on the site, the product UI or the README: say what is wrong, or name a page or a screen |
 | `/design-harness:lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
 
 `/design-harness:improve` with no request is a catch-up, below. For a design run it takes a
-scope (`web/pricing`, `app/invoices`; for the whole site, `web review the whole design`; for
-the whole app, `app` alone, which asks which part to review when the app has a
+scope (`web/pricing`, `app/invoices`; for the whole site or README, `web review the whole
+design`; for the whole app, `app` alone, which asks which part to review when the app has a
 second area with its own menu, or a route the app does not have yet, with a note that
 describes the new screen) and a note in your
 words — or the note alone ("the price card's text is too small"), and it finds the page
@@ -165,10 +165,11 @@ settle on that look and build the other pages. It then builds each other page by
 that look, and shows you all of them at the end. Typing it again after a break asks
 whether to continue where it stopped or start fresh.
 
-**A catch-up** is `/design-harness:improve` with nothing after it, or with a site's name
-alone. News of the product, such as "the yearly price is now $130", starts one too. It asks,
+**A catch-up** is `/design-harness:improve` with nothing after it, or with the name of a
+site or a README alone. News of the product, such as "the yearly price is now $130", starts one too. It asks,
 in one go, only what the code can't answer: whether to take down a page or a customer's quote about a feature that is gone, redraw a picture that
-shows the old app, or redesign a page around a new feature. It takes `auto` too.
+shows the old app, or redesign a page around a new feature. In the README it corrects what the code no
+longer bears out, asking nothing. It takes `auto` too.
 
 A run that builds works in its own git worktree, commits on its branch, and ends with the
 branch's name and a preview link; it never merges. When you say the work is done, the run
@@ -183,8 +184,8 @@ settings, the machine check, and the capture, measuring, blind-reading and image
 
 ## Upgrading from 3.x
 
-In 4.0.0, `/design-harness:improve` with no request brings your site up to date with your
-app, and `/design-harness:sync`, which did that, is gone. The settings file and your
+In 4.0.0, `/design-harness:improve` with no request brings your site and your README up to
+date with your app, and `/design-harness:sync`, which did that, is gone. The settings file and your
 project's notes are unchanged.
 
 To upgrade:
@@ -200,11 +201,12 @@ To upgrade:
 
 | 3.x | 4.0.0 |
 |---|---|
-| `/design-harness:sync` | `/design-harness:improve` |
+| `/design-harness:sync` | `/design-harness:improve`, which covers the README too |
 | `/design-harness:sync <site>` | `/design-harness:improve <site>` |
 | `/design-harness:sync auto` | `/design-harness:improve auto` |
 | `/design-harness:sync the yearly price is now $130` | `/design-harness:improve the yearly price is now $130` |
 | `/design-harness:improve <site>`, a design run on the whole site | `/design-harness:improve <site> review the whole design` |
+| `/design-harness:improve <readme>`, a README run | `/design-harness:improve <readme> review the whole design` |
 | `/design-harness:improve` alone, which asked what to improve | say what to improve after the command |
 
 A single page or screen (`/design-harness:improve <site>/pricing`), a request in words, the

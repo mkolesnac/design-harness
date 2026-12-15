@@ -3,11 +3,12 @@
 Read by `/design-harness:improve` where its arguments ask for nothing
 or tell news of the product (`skills/improve/SKILL.md` → „A sync, or a design run"), from
 there to its end. The app
-goes on changing after the site is built. The owner types the command alone, once the app
-has moved on: what changed, what of it matters to a visitor and where the site says it are
-found by the run, in the code and on the pages. It asks only what neither can answer, in one
-call (an app whose code is in another repository takes one more, for what changed, and a
-sync that was cut short one first, whether to go on with it), and it leaves a branch for
+goes on changing after the site and the README are written. The owner types the command
+alone, once the app has moved on: what changed, what of it matters to a visitor or a
+newcomer and where the site and the README say it are found by the run, in the code and on
+the pages. It asks only what neither can answer, in one call for each site and none for a
+README (an app whose code is in another repository takes one more, for what changed, and a
+sync that was cut short one first, whether to go on with it), and it leaves one branch for
 the owner to merge.
 
 **It is no design run**: it draws nothing and scores nothing, and of `docs/engine/steps.md`
@@ -16,8 +17,8 @@ it follows only what it names.
 ## What a sync covers
 
 - **No surface named** — every marketing site of the project that is made, one after
-  another.
-- **A site named** — that site alone.
+  another, then every README (the surfaces of kind `readme`).
+- **A site or a README named** — that one alone.
 - **News of the product** („the export is gone") is one more change to look for at Step 1 and
   to answer in the report, never a limit on what is read or which pages change, and the run
   goes on even where git shows no change. „What the owner typed" below and in
@@ -26,15 +27,33 @@ it follows only what it names.
   owner can decide is returned as a decision-stop item (`docs/engine/steps.md` →
   „Unattended runs (`auto`)").
 
-**What it leaves out is said in one line**, before it starts: a site still to be made
-(`skills/improve/SKILL.md` → „A sync, or a design run"), naming `/design-harness:create`;
+**What it leaves out is said in one line**, before it starts: a site or a README
+still to be made (`skills/improve/SKILL.md` → „A sync, or a design run"), naming `/design-harness:create`;
 and, where no surface was named, each `ui` surface, since a sync does not check an app's
 screens, naming `/design-harness:improve <u>`, the run that judges the whole app.
 
 The settings are checked, the surfaces known and an unfinished sync asked about before this
-doc is read (`skills/improve/SKILL.md` → „Step 0", items 1 and 2). A project whose sites are
-all still to be made, or that has none, has nothing to sync: where news of the product
+doc is read (`skills/improve/SKILL.md` → „Step 0", items 1 and 2). A project with no
+site and no README that is made has nothing to sync: where news of the product
 brought the run here, it says so in one line and ends.
+
+## The order
+
+The sites first, each through `docs/site/sync.md` from its Step 0 to its Step 7; then each
+README, through `docs/readme/sync.md`; then the end, once. All of it works in one worktree,
+which the first part that has something to do enters, and on one branch. A part that ends at
+its Step 0 with one line (nothing changed, no product facts, an update that waits) ends that
+part alone: the next goes on. The sites come first because their product facts are what the
+README's features are checked against.
+
+**The end** is `docs/site/sync.md` → „Step 8 — Record, report, and what comes next", for the
+whole sync: one report, the sites' parts before the README's; one branch; „nothing to
+change" only where no part committed anything; and the design runs the owner asked for, after
+the report. **Where no site's part reached it**, the README's part takes that step's place
+for the branch, the saving and the worktree, and the report's link is the README as GitHub
+shows it, `design-harness md-preview --serve` started as `docs/readme/core.md` → 1 says;
+where it cannot be shown (exit 3: the GitHub CLI signed out), the sync does not stop, and
+the report says so in place of the link.
 
 ## The files a sync reads
 
@@ -48,3 +67,5 @@ brought the run here, it says so in one line and ends.
    „The scope", for a design run's page, **`docs/site/core.md`** → 3 → „The copy path", and
    **`docs/site/records.md`** → „The code's rules", before its Step 5; **the site's
    „Design-run instructions"** once that procedure's Step 0 has entered the worktree.
+5. **`docs/readme/sync.md`**, for a README, with **`docs/readme/core.md`** → its opening, 1,
+   2b and 5 → „The pictures", and the README's `PRODUCT.md` and „Design-run instructions".

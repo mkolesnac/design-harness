@@ -1343,7 +1343,8 @@ the open lines first where they are the visitor, the offer or the benefits: the
 arguments are written from them), while `/design-harness:improve <s> review the
 whole design` is a whole-site run, which first weighs the site's structure; for a site with a look, `/design-harness:improve <s>/<page>`; for a product UI,
 `/design-harness:improve <u>/<route>` on one screen, or `/design-harness:improve <u>`
-for the whole surface; for the README, `/design-harness:improve readme`. Where a site is still
+for the whole surface; for the README, `/design-harness:improve readme
+review the whole design`. Where a site is still
 its starter page, or a README does not exist yet, the report also names
 `/design-harness:create`, which makes what is missing in one go: the README where there is
 none, the homepage on the argument and the look the owner picks, then every other page in

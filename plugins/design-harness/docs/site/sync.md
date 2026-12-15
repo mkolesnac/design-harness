@@ -364,7 +364,7 @@ reported open.
 worktree's branch>`, without `--branch` where nothing changed.
 
 **Nothing to change.** Where the sync entered the worktree itself and committed nothing
-for any site, it stops its server and removes the worktree (`ExitWorktree`; where the tool refuses
+for any site or README (`docs/engine/sync.md` → „The order"), it stops its server and removes the worktree (`ExitWorktree`; where the tool refuses
 over commits while `git status --porcelain` prints nothing and `git rev-parse --short HEAD`
 is still the commit checked, again with `discard_changes`, asking nobody: those commits are
 the default branch's own, none the sync's), then says in two or three lines that the site is in step, which changes it looked at, anything left

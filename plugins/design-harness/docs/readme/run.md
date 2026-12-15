@@ -25,7 +25,8 @@ The README is one page: the file `defaults.readme.file` (its case ignored) in th
 surface's root, `surfaces.<s>.root`, as GitHub shows it on the repository's page.
 
 - **`<surface>` alone, or with words that ask for the whole of it, with or without a note**
-  („review the whole design": `skills/improve/SKILL.md` → „A sync, or a design run") — the README. A note is the owner's
+  („review the whole design": `skills/improve/SKILL.md` → „A sync, or a design run", which
+  says when the surface alone is a sync instead, `docs/readme/sync.md`) — the README. A note is the owner's
   words for its problem („it's a wall of text") or a task on it („add a picture of the
   app"); with none, the run judges the README whole.
 - **`<surface>/<anything>`** names no page: the README is the surface's only one. The
@@ -104,7 +105,7 @@ numbers:
    a file the section names is read where it says. A `PRODUCT.md` without the section
    adds nothing.
 
-A README run reads no file of `docs/site/` or `docs/ui/`. Where its top picture is a
+A README run reads neither `docs/readme/sync.md` nor any file of `docs/site/` or `docs/ui/`. Where its top picture is a
 screenshot of the project's app, it captures another surface as the engine says
 (`docs/engine/steps.md` → 0 → „Resolve the settings once" and 2 → „Signing in"), and
 `docs/readme/core.md` → 5 → „A screenshot of the app" says which account.

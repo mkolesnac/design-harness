@@ -5,7 +5,7 @@
 The procedure is the skill every run starts in (`skills/improve/SKILL.md`), the engine
 (`docs/engine/steps.md`), the site docs (`docs/site/*.md`), the product-UI docs
 (`docs/ui/*.md`), the lessons skill (`skills/lessons/SKILL.md`), the sync
-(`docs/engine/sync.md`, `docs/site/sync.md`), the create skill (`skills/create/SKILL.md`, with
+(`docs/engine/sync.md`, `docs/site/sync.md`, `docs/readme/sync.md`), the create skill (`skills/create/SKILL.md`, with
 `docs/engine/create.md`) and what
 `/design-harness:init` writes
 (`skills/init/templates/`, `skills/init/scaffold/`); a consuming project adds

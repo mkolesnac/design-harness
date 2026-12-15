@@ -1,6 +1,6 @@
 ---
 name: improve
-description: "Use when the owner of a project set up with design-harness asks how a page of its marketing site, a screen of its product UI or its README should look, read or work, or reports a design problem with one („the homepage doesn't convince\", „the invoice list is heavy\"): a page, screen, section or picture, the whole design, new directions for the site's look, a new screen designed from a brief; --spec writes the change's spec, --verify checks its build. Typed alone, it brings the site back in step with the product: also when they say the site is out of date, or tell a fact that changed („the yearly price is now $130\"). Also to settle the site's look or a page, refresh the product facts, or count what customers said from an export. Not for building a feature, a component or an app screen whose design the request does not ask for, nor a token fix or a line of copy the owner dictated: those are built directly, within the surface's records. On a site, a new page and new copy stay a design run's."
+description: "Use when the owner of a project set up with design-harness asks how a page of its marketing site, a screen of its product UI or its README should look, read or work, or reports a design problem with one („the homepage doesn't convince\", „the invoice list is heavy\"): a page, screen, section or picture, the whole design, new directions for the site's look, a new screen designed from a brief; --spec writes the change's spec, --verify checks its build. Typed alone, it brings the site and the README back in step with the product: also when they say one is out of date, or tell a fact that changed („the yearly price is now $130\"). Also to settle the site's look or a page, refresh the product facts, or count what customers said from an export. Not for building a feature, a component or an app screen whose design the request does not ask for, nor a token fix or a line of copy the owner dictated: those are built directly, within the surface's records. On a site, a new page and new copy stay a design run's."
 argument-hint: "[<surface>[/<page or route>]] [note…] [--spec <file> | --verify <spec file>] [auto]"
 ---
 
@@ -30,8 +30,8 @@ where it takes one (`docs/engine/steps.md` → 2), and Impeccable's launcher as
 **Use it for:** any question about how a page of the site or a screen of the product
 looks, reads or works — how intuitive or easy to use a screen is included —, a rework,
 a new page of the site, a new screen designed from a brief, a new picture, the site's look, a surface's design vocabulary,
-the README rewritten or given pictures; the site brought up to date with a product that has
-changed; and three tasks on a site's records the owner asks for (below, item 4). **Not
+the README rewritten or given pictures; the site and the README brought up to date with a
+product that has changed; and three tasks on a site's records the owner asks for (below, item 4). **Not
 for:** a
 sweep of many pages or screens for conformance to a rule, which is not a design run; a
 token fix or a line of copy the owner dictated, which is made directly; building a
@@ -172,21 +172,22 @@ With no request the command brings what exists up to date; with one it does desi
 Decided at step 0, once item 2 has the surfaces and no unfinished run goes on:
 
 - **A sync** (`docs/engine/sync.md`), in two cases, never with `--spec` or `--verify`:
-  - **nothing is asked**: the arguments are empty or name a site alone (`auto` aside). It
-    covers the site named, else every site;
+  - **nothing is asked**: the arguments are empty or name a site or a README alone (`auto`
+    aside). It covers the one named, else every site and every README;
   - **the note is news of the product**: it says what the product does, costs or is called
     now, or no longer does („the yearly price is now $130", „the export is gone"), that the
-    site is behind it („the site still mentions the export"), or asks whether it is („is the
-    site still up to date?"), and asks for nothing about how a page or a screen looks, reads
-    or works. It covers the site named, alone or with a page, else every site; a `ui` surface
-    it names says where the product changed, not what to bring up to date.
+    site or the README is behind it („the site still mentions the export"), or asks whether
+    it is („is the site still up to date?"), and asks for nothing about how a page or a screen looks, reads
+    or works. It covers the site or the README named, alone or with a page, else every one; a
+    `ui` surface it names says where the product changed, not what to bring up to date.
 - **A design run** (items 3 and 4) — everything else, and these, which ask for nothing:
   - **a `ui` surface alone**: the run on the whole surface. A sync does not check an app's
     screens;
   - **a surface still to be made alone** — a site that is still its starter page, a README
     that does not exist (`docs/engine/create.md` → „What a creation makes") —: the run that
     makes it, since it holds nothing to bring up to date;
-  - **no argument, in a project with no site that is made**: item 3 picks the surface.
+  - **no argument, in a project with no site and no README that is made**: item 3 picks the
+    surface.
 
 **The whole surface, asked for in words.** A note that asks for a review or an improvement
 of the whole surface and says nothing else („review the whole design", „the whole site",
@@ -196,7 +197,7 @@ beyond that is the note. These are the words the procedure's own commands use:
 
 **A note that holds both**, news and a design request, is a design run for the request; its
 report names the news in one line, with `/design-harness:improve` and those words, the
-command that brings it into the site. **The words of a site's record task** („refresh the
+command that brings it into the site and the README. **The words of a site's record task** („refresh the
 facts", „settle", an export: item 4) are that task's, whatever else they say of the product.
 
 ## Where a run stops, and how it ends

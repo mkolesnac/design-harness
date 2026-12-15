@@ -669,7 +669,8 @@ names them.
   owner's browser; and `/design-harness:lessons` offered after the owner corrected a
   design. A `readme` surface's section says instead: write for the reader its
   `PRODUCT.md` names; a rewrite, a new section or a new picture goes through
-  `/design-harness:improve`, a changed fact or a broken link is fixed directly; a
+  `/design-harness:improve`, a changed fact or a broken link is fixed directly, and the
+  whole README is checked by a sync; a
   picture's light and dark versions are made again together from their source; and
   `design-harness doc-rules` reports nothing after any change. The rest of the file is
   the project's own.
@@ -935,7 +936,7 @@ Besides every key of the file, resolved: `settingsPath`, `projectRoot`, `mainTre
 parent of the git common dir), `tree` (the worktree's name, `main` in the main tree),
 `stateDir` (`<main tree>/.design-harness/`, the tools' project state — the craft-bar
 store, the spend ledger, the pending image generations, a replaced version-1 file, the
-record of each site's last sync, the saved sign-ins, and the saved runs; git ignores it through the
+record of each site's and README's last sync, the saved sign-ins, and the saved runs; git ignores it through the
 clone's `.git/info/exclude`, „How setup detects", item 5), `userStateDir` (`~/.cache/design-harness/<project-slug>/`), `port` (with `--port`), `surface` (with `--surface`), `defaults`, and `imageKeys` — whether
 each image key is set, `true` or `false`, never its value („The image keys"). Per
 surface:
@@ -1008,7 +1009,7 @@ plugin disagree.
   `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
-  whole: `engine/create`, `engine/saved-run`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,
+  whole: `engine/create`, `engine/saved-run`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`, `readme/sync`,
   `settings`, `site/app-pictures`,
   `site/core`, `site/facts`, `site/look`, `site/maintain`, `site/page`, `site/pictures`,
   `site/records`, `site/run`, `site/settle`, `site/sync`, `site/verification`, `site/voice`,
