@@ -34,8 +34,9 @@ export const DEFAULT_ELEMENT_WAIT_MS = 3000;
 export const SCROLL_SETTLE_CAP_MS = 2000;
 
 /**
- * Time between two frames of `--frames`. A frame is a screenshot, which itself
- * takes a moment, so the real spacing is this plus the capture's own time.
+ * Time between two frames of `--frames`. On our own page the animations are held
+ * while a frame is taken, so this is the motion's own time between them; on
+ * another site's, the capture's time comes on top.
  */
 export const DEFAULT_FRAME_INTERVAL_MS = 400;
 
@@ -643,8 +644,9 @@ export const MOTION_INSTANT_MS = 16;
 /**
  * Run in every page before its own scripts (`--reduced-motion`): notes each CSS
  * animation, transition and Web Animation the page starts, with its element,
- * from the first moment on. The frames begin about a second after the load, so a
- * short motion can be over before the first one; this catches it all the same.
+ * from the first moment on. Nothing is held there, so the frames begin about a
+ * second after the load and a short motion can be over before the first one; this
+ * catches it all the same.
  */
 export const WATCH_MOTION_FN = `(instant) => {
   const seen = new WeakSet();
@@ -807,16 +809,100 @@ export function buildRunCode({
 }
 
 /**
+ * The lines that film every `--element` match of our own page (`--frames`). Each
+ * match is scrolled to and let come to rest, and where it rests is read. Then, for each match, the page is loaded afresh, since an entry motion
+ * plays once, with its animations held from the load on (Chromium's DevTools
+ * protocol; a motion shorter than the load's own waits would otherwise be over
+ * before the first frame), and scrolled to the match. The first frame is the
+ * motion's first moment; between two frames the animations run for
+ * `frameInterval` ms and are held again, so the time a screenshot takes is none
+ * of theirs. A frame is the part of the page where the match rests, not the
+ * match itself: an element's own screenshot waits for it to stop moving. Then
+ * everything runs on and the match is captured once at rest. What a script draws
+ * frame by frame is not held, and is filmed as it plays. Under `reducedMotion`
+ * nothing is held: the frames show what such a visitor sees.
+ */
+function filmLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss, reducedMotion }) {
+  const rest = Math.max(0, Number(elementWait) - (frames - 1) * Number(frameInterval));
+  const rate = (r) => (reducedMotion ? [] : [`        if (cdp) await cdp.send('Animation.setPlaybackRate', { playbackRate: ${r} }).catch(() => {});`]);
+  return [
+    '      const els = page.locator(g.selector);',
+    '      const n = await els.count();',
+    '      const rests = [];',
+    '      for (let i = 0; i < n; i += 1) {',
+    "        await els.nth(i).evaluate((node) => node.scrollIntoView({ block: 'center' }));",
+    ...settleLines(elementWait, '        '),
+    '        rests.push(await els.nth(i).evaluate((node) => {',
+    '          const r = node.getBoundingClientRect();',
+    // A piece taller than the window is taken from the whole page, in its coordinates.
+    '          const whole = r.height > window.innerHeight;',
+    '          const x = Math.max(0, Math.floor(r.left));',
+    '          const y = Math.max(0, Math.floor(r.top + (whole ? window.scrollY : 0)));',
+    '          const width = Math.min(window.innerWidth, Math.ceil(r.right)) - x;',
+    '          const height = (whole ? Math.ceil(r.bottom + window.scrollY) : Math.min(window.innerHeight, Math.ceil(r.bottom))) - y;',
+    '          return { top: window.scrollY, whole, clip: width > 0 && height > 0 ? { x, y, width, height } : null };',
+    '        }));',
+    '      }',
+    ...(reducedMotion
+      ? []
+      : [
+          '      const cdp = await page.context().newCDPSession(page).catch(() => null);',
+          "      if (cdp) await cdp.send('Animation.enable').catch(() => {});",
+        ]),
+    '      for (let i = 0; i < n; i += 1) {',
+    "        const tag = g.prefix + String(i + 1).padStart(2, '0');",
+    '        const el = els.nth(i);',
+    '        const { top, clip, whole } = rests[i];',
+    "        if (!clip) throw new Error('--frames: ' + g.selector + ' (match ' + (i + 1) + ') takes up no room at rest on ' + s.url);",
+    ...rate(0),
+    "        await page.goto(s.url, { waitUntil: 'load' });",
+    "        await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});",
+    ...hideCssLines(hideCss, '        '),
+    `        await page.addStyleTag({ content: ${JSON.stringify(INSTANT_SCROLL_CSS)} });`,
+    ...injectedCssLines(css, '        '),
+    '        await page.waitForTimeout(400);',
+    '        await page.evaluate((y) => window.scrollTo(0, y), top);',
+    // What starts on coming into view starts within a frame or two, and is held there.
+    '        await page.waitForTimeout(100);',
+    ...(keepFixed ? [] : [`        await el.evaluate(${HIDE_FIXED_OUTSIDE_FN});`]),
+    `        for (let f = 0; f < ${Number(frames)}; f += 1) {`,
+    '          if (f > 0) {',
+    ...rate(1).map((l) => `    ${l}`),
+    `            await page.waitForTimeout(${Number(frameInterval)});`,
+    ...rate(0).map((l) => `    ${l}`),
+    '          }',
+    "          await page.screenshot({ path: tag + '-f' + String(f + 1).padStart(2, '0') + '.png', clip, fullPage: whole });",
+    '        }',
+    ...rate(1),
+    `        await page.waitForTimeout(${rest});`,
+    "        await page.screenshot({ path: tag + '.png', clip, fullPage: whole });",
+    ...(reducedMotion
+      ? [
+          '        motionReport.push(await el.evaluate((node, t) => {',
+          '          const on = (window.__mockShotsRan ?? []).filter((r) => r.el && (node.contains(r.el) || r.el.contains(node)));',
+          '          const longest = on.reduce((m, r) => Math.max(m, r.ms), 0);',
+          '          return { tag: t, count: on.length, longest: Number.isFinite(longest) ? longest : null };',
+          '        }, tag));',
+        ]
+      : []),
+    ...(keepFixed ? [] : [`        await page.evaluate(${RESTORE_FIXED_FN});`]),
+    '      }',
+    ...(reducedMotion ? [] : ['      if (cdp) await cdp.detach().catch(() => {});']),
+  ];
+}
+
+/**
  * The lines that capture every `--element` match. Without `--frames`: each match
  * scrolled to the screen's middle, held `elementWait` ms, captured once at rest
- * (`…-el01.png`). With `--frames N`: the page is loaded afresh first — the
- * scroll-through above has already played every entry motion, and a payoff plays
- * once — then each match is captured `N` times from the moment it enters view,
- * `frameInterval` ms apart (`…-el01-f01.png` … `-f0N.png`), a filmstrip of its
- * motion for a session that cannot watch it, and then once more at rest after
- * whatever is left of `elementWait`.
+ * (`…-el01.png`). With `--frames N`: `N` captures of each, `frameInterval` ms
+ * apart (`…-el01-f01.png` … `-f0N.png`), a filmstrip of its motion for a session
+ * that cannot watch it, then one at rest: `filmLoop` on our own page. On another
+ * site's (`--dismiss-consent`) nothing is held, since a held consent dialog would
+ * never fade, and its layout may differ from load to load: the page is loaded
+ * afresh once and each match captured as it plays from the moment it enters view.
  */
 function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, css = '', hideCss = '', dismissConsent = false, reducedMotion = false }) {
+  if (frames > 0 && !dismissConsent) return filmLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss, reducedMotion });
   const out = [];
   const hide = keepFixed ? [] : [`        await el.evaluate(${HIDE_FIXED_OUTSIDE_FN});`];
   const restore = keepFixed ? [] : [`        await page.evaluate(${RESTORE_FIXED_FN});`];
@@ -849,15 +935,6 @@ function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, cs
       '        }',
       `        await page.waitForTimeout(${rest});`,
       "        await el.screenshot({ path: tag + '.png' });",
-      ...(reducedMotion
-        ? [
-            '        motionReport.push(await el.evaluate((node, t) => {',
-            '          const on = (window.__mockShotsRan ?? []).filter((r) => r.el && (node.contains(r.el) || r.el.contains(node)));',
-            '          const longest = on.reduce((m, r) => Math.max(m, r.ms), 0);',
-            '          return { tag: t, count: on.length, longest: Number.isFinite(longest) ? longest : null };',
-            '        }, tag));',
-          ]
-        : []),
       ...restore,
     );
   } else {

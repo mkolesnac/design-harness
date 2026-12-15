@@ -386,21 +386,34 @@ describe('--frames: a filmstrip of each element', () => {
     expect(parseArgs(['d', '--pages', 'a.html', '--element', '.x', '--frames', '4', '--frame-interval', '10']).error).toMatch(/50–10000/);
   });
 
-  test('reloads the page, then captures N frames from entry, an interval apart, and one at rest', () => {
-    const code = buildRunCode({
+  test('films each match from its first moment: its resting place read, the page reloaded with its animations held, run an interval between frames', () => {
+    const args = {
       baseUrl: 'http://127.0.0.1:1', element: '.loop', elementWait: 3000, frames: 4, frameInterval: 500,
       captures: planCaptures(['d1.html'], ['1366x768']), shotsDir: '/s', compare: null,
-    });
-    const elBlock = code.slice(code.indexOf('if (s.elGroups)'));
-    expect(elBlock.indexOf("page.goto(s.url")).toBeGreaterThan(0);
-    expect(elBlock.indexOf("page.goto(s.url")).toBeLessThan(elBlock.indexOf('page.locator(g.selector)'));
-    expect(elBlock).toContain('for (let f = 0; f < 4; f += 1)');
-    expect(elBlock).toContain('if (f > 0) await page.waitForTimeout(500);');
-    expect(elBlock).toContain("'-f' + String(f + 1).padStart(2, '0') + '.png'");
+    };
+    const code = buildRunCode(args);
+    const film = code.slice(code.indexOf('if (s.elGroups)'));
+    const hold = "'Animation.setPlaybackRate', { playbackRate: 0 }";
+    const run = "'Animation.setPlaybackRate', { playbackRate: 1 }";
+    // Where it rests, then held before the load, so a motion shorter than the load's waits is not over.
+    expect(film.indexOf('rests.push(')).toBeLessThan(film.indexOf('page.goto(s.url'));
+    expect(film.indexOf(hold)).toBeLessThan(film.indexOf('page.goto(s.url'));
+    const frames = film.slice(film.indexOf('for (let f = 0; f < 4; f += 1)'));
+    expect(frames.indexOf(run)).toBeLessThan(frames.indexOf('waitForTimeout(500)'));
+    expect(frames.indexOf('waitForTimeout(500)')).toBeLessThan(frames.indexOf(hold));
+    // The part of the window it rests in, never its own screenshot, which waits for it to stop.
+    expect(frames).toContain("'-f' + String(f + 1).padStart(2, '0') + '.png', clip, fullPage: whole }");
+    expect(film).not.toContain('el.screenshot(');
     // What is left of the 3000 ms wait after three 500 ms gaps.
-    expect(elBlock).toContain('await page.waitForTimeout(1500);');
+    expect(film).toContain('await page.waitForTimeout(1500);');
     expect(() => new Function(`return (${code})`)).not.toThrow();
+    // A visitor who asks for reduced motion sees the page unheld; another site's page is filmed as it plays.
+    expect(buildRunCode({ ...args, reducedMotion: true })).not.toContain('setPlaybackRate');
+    const other = buildRunCode({ ...args, dismissConsent: true });
+    expect(other).not.toContain('setPlaybackRate');
+    expect(other).toContain('el.screenshot(');
   });
+
 
   test('--reduced-motion needs frames, opens the page as such a visitor does, and watches from before its scripts', () => {
     expect(parseArgs(['d', '--pages', 'a.html', '--element', '.x', '--reduced-motion']).error).toMatch(/needs --frames/);

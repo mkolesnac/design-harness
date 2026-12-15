@@ -47,8 +47,13 @@
  *      fixed or sticky element outside the match (a floating header) is hidden
  *      for the shot unless --keep-fixed is passed; with --frames N also a
  *      filmstrip of each match, <out>/<page>-<width>-el01-f01.png … -f0N.png,
- *      --frame-interval ms apart (400) from the moment it enters view on a freshly
- *      loaded page — how a session that cannot watch motion judges it; with
+ *      --frame-interval ms apart (400) from its first moment on a freshly loaded
+ *      page, however soon after the load it plays: the page's CSS and Web
+ *      Animations are held from the load on and run only between two frames, and
+ *      a frame is the part of the page where the match comes to rest — how a
+ *      session that cannot watch motion judges it (nothing is held with
+ *      --reduced-motion, nor on another site's page, with --dismiss-consent,
+ *      which is filmed as it plays); with
  *      --reduced-motion beside --frames the pages are opened as by a visitor
  *      who asks for reduced motion (`prefers-reduced-motion: reduce`), and one
  *      line per match says whether it "stands still" or "MOVES": an animation
