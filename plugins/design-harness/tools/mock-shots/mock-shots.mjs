@@ -49,6 +49,11 @@
  *      filmstrip of each match, <out>/<page>-<width>-el01-f01.png … -f0N.png,
  *      --frame-interval ms apart (400) from the moment it enters view on a freshly
  *      loaded page — how a session that cannot watch motion judges it; with
+ *      --reduced-motion beside --frames the pages are opened as by a visitor
+ *      who asks for reduced motion (`prefers-reduced-motion: reduce`), and one
+ *      line per match says whether it "stands still" or "MOVES": an animation
+ *      longer than a display frame that ran on it from the load on, however
+ *      short, or frames that are not all alike; with
  *      --css RULES (repeatable) or --css-file PATH every page gets that
  *      stylesheet before anything is captured (never the comparison sheet);
  *      with --dismiss-consent, a cookie or consent dialog (one floating over
@@ -74,7 +79,7 @@
  * The pure halves are in `mockShotsLib.mjs`, tested by `mock-shots.test.mjs`.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 
 import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
 import { pwAsync as pw } from '../../lib/browser/playwright.mjs';
@@ -90,14 +95,16 @@ import {
   elementPrefix,
   isNumberedCapture,
   joinInjectedCss,
+  motionLine,
   pageStem,
   parseConsentReport,
+  parseMotionReport,
   parseArgs,
   planCaptures,
   resolveCompareImages,
 } from './mockShotsLib.mjs';
 
-const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS]] [--css RULES]… [--css-file PATH]… [--dismiss-consent] [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME] [--signed-out]`;
+const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS] [--reduced-motion]] [--css RULES]… [--css-file PATH]… [--dismiss-consent] [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME] [--signed-out]`;
 
 /** Rewrites an image path so the static server can serve it: absolute → /abs/…, relative → as is. */
 function sheetSrc(path) {
@@ -175,6 +182,7 @@ async function main() {
       css,
       hideCss,
       dismissConsent: opts.dismissConsent,
+      reducedMotion: opts.reducedMotion,
       captures,
       shotsDir,
       compare,
@@ -200,6 +208,17 @@ async function main() {
       failed = true;
     }
     if (opts.dismissConsent) for (const line of consentReportLines(parseConsentReport(run.stdout))) console.error(line);
+    if (opts.reducedMotion && !failed) {
+      const report = parseMotionReport(run.stdout);
+      if (!report) {
+        console.error('mock-shots: the run did not say what moved under reduced motion');
+        failed = true;
+      }
+      for (const piece of report ?? []) {
+        const frames = Array.from({ length: opts.frames }, (_, i) => readFileSync(`${piece.tag}-f${String(i + 1).padStart(2, '0')}.png`));
+        console.log(motionLine({ ...piece, tag: basename(piece.tag) }, frames.every((f) => f.equals(frames[0]))));
+      }
+    }
     for (const c of captures) written.push(join(shotsDir, c.file));
     if (opts.slices) {
       // The slice count depends on each page's height, so the files are listed

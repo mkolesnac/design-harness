@@ -11,6 +11,11 @@ import {
   DEFAULT_FRAME_INTERVAL_MS,
   DEFAULT_VIEWPORTS,
   INSTANT_SCROLL_CSS,
+  MOTION_INSTANT_MS,
+  MOTION_REPORT_MARK,
+  WATCH_MOTION_FN,
+  motionLine,
+  parseMotionReport,
   SCROLL_SETTLE_CAP_MS,
   buildCompareHtml,
   isNumberedCapture,
@@ -395,6 +400,33 @@ describe('--frames: a filmstrip of each element', () => {
     // What is left of the 3000 ms wait after three 500 ms gaps.
     expect(elBlock).toContain('await page.waitForTimeout(1500);');
     expect(() => new Function(`return (${code})`)).not.toThrow();
+  });
+
+  test('--reduced-motion needs frames, opens the page as such a visitor does, and watches from before its scripts', () => {
+    expect(parseArgs(['d', '--pages', 'a.html', '--element', '.x', '--reduced-motion']).error).toMatch(/needs --frames/);
+    expect(parseArgs(['d', '--pages', 'a.html', '--element', '.x', '--frames', '4', '--reduced-motion', '--dismiss-consent']).error).toMatch(/one of them/);
+    expect(parseArgs(['d', '--pages', 'a.html', '--element', '.x', '--frames', '4', '--reduced-motion']).reducedMotion).toBe(true);
+    const args = { baseUrl: 'http://127.0.0.1:1', element: '.loop', frames: 4, captures: planCaptures(['d1.html'], ['1366x768']), shotsDir: '/s', compare: null };
+    const code = buildRunCode({ ...args, reducedMotion: true });
+    expect(code.indexOf("emulateMedia({ reducedMotion: 'reduce' })")).toBeLessThan(code.indexOf('page.goto('));
+    expect(code.indexOf('page.addInitScript(')).toBeLessThan(code.indexOf('page.goto('));
+    expect(code).toContain(`}, ${MOTION_INSTANT_MS});`);
+    expect(code).toContain(`return ${JSON.stringify(MOTION_REPORT_MARK)}`);
+    expect(() => new Function(`return (${code})`)).not.toThrow();
+    expect(() => new Function(`return (${WATCH_MOTION_FN})`)).not.toThrow();
+    const plain = buildRunCode(args);
+    expect(plain).not.toContain('emulateMedia');
+    expect(plain).not.toContain('motionReport');
+  });
+
+  test('its report says of each piece whether it stands still, and why it does not', () => {
+    const report = [{ tag: '/s/d1-1366-el01', count: 0, longest: 0 }];
+    expect(parseMotionReport(`### Result\n${JSON.stringify(MOTION_REPORT_MARK + JSON.stringify(report))}\n### Ran`)).toEqual(report);
+    expect(parseMotionReport('### Result\nundefined')).toBe(null);
+    expect(motionLine({ tag: 'el01', count: 0, longest: 0 }, true)).toBe('reduced motion, el01: stands still');
+    expect(motionLine({ tag: 'el01', count: 1, longest: 1200 }, true)).toBe('reduced motion, el01: MOVES (1 animation ran, the longest 1200 ms)');
+    expect(motionLine({ tag: 'el01', count: 2, longest: null }, false)).toBe('reduced motion, el01: MOVES (2 animations ran, the longest endless; its frames differ)');
+    expect(motionLine({ tag: 'el01', count: 0, longest: 0 }, false)).toBe('reduced motion, el01: MOVES (its frames differ)');
   });
 
   test('a filmstrip longer than the wait leaves no wait before the capture at rest', () => {

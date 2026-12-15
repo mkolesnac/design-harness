@@ -12,7 +12,7 @@
  */
 
 import { pathOfUrl } from '../../lib/browser/signIn.mjs';
-import { INSTANT_SCROLL_CSS, parseViewport } from '../mock-shots/mockShotsLib.mjs';
+import { INSTANT_SCROLL_CSS, MOTION_INSTANT_MS, parseViewport } from '../mock-shots/mockShotsLib.mjs';
 
 /** Viewports captured when neither the run, a state nor the surface names any. */
 export const DEFAULT_VIEWPORTS = ['1366x768'];
@@ -136,7 +136,7 @@ const STEP_KEYS = ['click', 'hover', 'fill', 'type', 'press', 'measure', 'shot',
  * so it is not counted or stepped through. Reduced-motion styles often shorten every
  * animation to 0.01 ms rather than remove it.
  */
-export const FILM_INSTANT_MS = 16;
+export const FILM_INSTANT_MS = MOTION_INSTANT_MS;
 
 /** A `film` step's frame count when it names none, and the most it may name. */
 export const FILM_FRAMES_DEFAULT = 6;

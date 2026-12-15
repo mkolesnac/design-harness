@@ -1408,7 +1408,7 @@ candidates and their stops.
   directions are drawn on the homepage after the structure pass; the picked language is
   carried to every page's frame and head; a marked picture on another page goes into
   that page's queue entry; both motions are filmed in the coded pair, the figure with
-  `mock-shots --frames`, the fold with an `app-shots` `film` step and again with
+  `mock-shots --frames`, the fold with an `app-shots` `film` step, each again with
   `--reduced-motion`, against a `static-server` the agent that built the pair starts and
   stops; the spec lists both by the lines it returned; step 6 films both on the built
   page and Assessment A's after-run judges them; the report names both.

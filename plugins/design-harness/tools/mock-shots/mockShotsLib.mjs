@@ -67,6 +67,7 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     css: [],
     cssFiles: [],
     dismissConsent: false,
+    reducedMotion: false,
   };
   const rest = [];
   for (let i = 0; i < argv.length; i += 1) {
@@ -121,6 +122,8 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
       if (!opts.element) opts.element = group.selector;
     } else if (arg === '--dismiss-consent') {
       opts.dismissConsent = true;
+    } else if (arg === '--reduced-motion') {
+      opts.reducedMotion = true;
     } else if (arg === '--keep-fixed') {
       opts.keepFixed = true;
     } else if (arg === '--element-wait') {
@@ -159,6 +162,12 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   }
   if (opts.frames > 0 && !opts.element) {
     return { error: '--frames needs --element: the frames follow each matching piece as it moves' };
+  }
+  if (opts.reducedMotion && opts.frames === 0) {
+    return { error: '--reduced-motion needs --frames: it says whether a piece still moves for a visitor who asks for reduced motion' };
+  }
+  if (opts.reducedMotion && opts.dismissConsent) {
+    return { error: '--reduced-motion checks our own page; --dismiss-consent is for another site: give one of them' };
   }
   if (opts.base) {
     for (const p of opts.pages) {
@@ -586,6 +595,11 @@ function consentCallLines(on, indent, press) {
  * none.
  */
 export function parseConsentReport(stdout) {
+  return parseMarkedReport(stdout, CONSENT_REPORT_MARK);
+}
+
+/** A JSON list the run code returned behind `mark`, from `playwright-cli`'s output; null where it is not there. */
+function parseMarkedReport(stdout, mark) {
   const text = String(stdout ?? '');
   const candidates = [text];
   const at = text.indexOf('### Result');
@@ -599,9 +613,9 @@ export function parseConsentReport(stdout) {
     }
   }
   for (const c of candidates) {
-    const start = c.indexOf(CONSENT_REPORT_MARK);
+    const start = c.indexOf(mark);
     if (start === -1) continue;
-    const rest = c.slice(start + CONSENT_REPORT_MARK.length);
+    const rest = c.slice(start + mark.length);
     const end = rest.lastIndexOf(']');
     try {
       return JSON.parse(rest.slice(0, end + 1));
@@ -618,6 +632,52 @@ export function consentReportLines(report) {
     const did = [e.pressed ? `pressed "${e.pressed}"` : null, e.hidden ? `hid ${e.hidden} element${e.hidden === 1 ? '' : 's'}` : null].filter(Boolean);
     return `consent dialog on ${e.url} at ${e.width}: ${did.join(', ')}`;
   });
+}
+
+/** What the run code puts before its report of what moved under `--reduced-motion`. */
+export const MOTION_REPORT_MARK = 'mock-shots-motion:';
+
+/** An animation that ends within a display frame is instant: no motion (as `app-shots`' film step counts it). */
+export const MOTION_INSTANT_MS = 16;
+
+/**
+ * Run in every page before its own scripts (`--reduced-motion`): notes each CSS
+ * animation, transition and Web Animation the page starts, with its element,
+ * from the first moment on. The frames begin about a second after the load, so a
+ * short motion can be over before the first one; this catches it all the same.
+ */
+export const WATCH_MOTION_FN = `(instant) => {
+  const seen = new WeakSet();
+  const ran = window.__mockShotsRan = [];
+  const note = (a) => {
+    if (!a || seen.has(a)) return;
+    seen.add(a);
+    const t = a.effect && a.effect.getComputedTiming();
+    if (t && t.endTime > instant) ran.push({ el: a.effect.target, ms: t.endTime });
+  };
+  const scan = (e) => { if (e.target && e.target.getAnimations) e.target.getAnimations({ subtree: true }).forEach(note); };
+  document.addEventListener('animationstart', scan, true);
+  document.addEventListener('transitionrun', scan, true);
+  const animate = Element.prototype.animate;
+  Element.prototype.animate = function (...args) { const a = animate.apply(this, args); note(a); return a; };
+}`;
+
+/** What moved under `--reduced-motion`, as the run code reported it: `[{ tag, count, longest }]`, longest null for an endless one. */
+export function parseMotionReport(stdout) {
+  return parseMarkedReport(stdout, MOTION_REPORT_MARK);
+}
+
+/**
+ * One line per filmed piece: whether it stood still for a visitor who asks for
+ * reduced motion. It moved where an animation ran on it, in it or on what holds
+ * it, or where its frames are not all alike (a script that draws frame by frame).
+ */
+export function motionLine({ tag, count, longest }, framesAlike) {
+  if (count === 0 && framesAlike) return `reduced motion, ${tag}: stands still`;
+  const why = [];
+  if (count > 0) why.push(`${count} animation${count === 1 ? '' : 's'} ran, the longest ${longest === null ? 'endless' : `${Math.round(longest)} ms`}`);
+  if (!framesAlike) why.push('its frames differ');
+  return `reduced motion, ${tag}: MOVES (${why.join('; ')})`;
 }
 
 /**
@@ -640,6 +700,7 @@ export function buildRunCode({
   css = '',
   hideCss = '',
   dismissConsent = false,
+  reducedMotion = false,
   captures,
   shotsDir,
   compare,
@@ -674,6 +735,13 @@ export function buildRunCode({
     // filed under the page's name.
     '  const missing = [];',
     ...(dismissConsent ? consentHelperLines() : []),
+    ...(reducedMotion
+      ? [
+          "  await page.emulateMedia({ reducedMotion: 'reduce' });",
+          `  await page.addInitScript(${WATCH_MOTION_FN}, ${MOTION_INSTANT_MS});`,
+          '  const motionReport = [];',
+        ]
+      : []),
     '  for (const s of steps) {',
     '    await page.setViewportSize({ width: s.viewport.width, height: s.viewport.height });',
     // Load, then wait for the network to go quiet for at most ten seconds: a page
@@ -716,7 +784,7 @@ export function buildRunCode({
     // held until its entry motion has played, so it is captured at rest.
     '    if (s.elGroups) {',
     '     for (const g of s.elGroups) {',
-    ...elementLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss, dismissConsent }),
+    ...elementLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss, dismissConsent, reducedMotion }),
     '      await page.evaluate(() => window.scrollTo(0, 0));',
     '     }',
     '    }',
@@ -733,6 +801,7 @@ export function buildRunCode({
   }
   lines.push("  if (missing.length) throw new Error('page not found: ' + missing.join(' · '));");
   if (dismissConsent) lines.push(`  return ${JSON.stringify(CONSENT_REPORT_MARK)} + JSON.stringify(consentReport);`);
+  if (reducedMotion) lines.push(`  return ${JSON.stringify(MOTION_REPORT_MARK)} + JSON.stringify(motionReport);`);
   lines.push('}');
   return lines.join('\n');
 }
@@ -747,7 +816,7 @@ export function buildRunCode({
  * motion for a session that cannot watch it, and then once more at rest after
  * whatever is left of `elementWait`.
  */
-function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, css = '', hideCss = '', dismissConsent = false }) {
+function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, css = '', hideCss = '', dismissConsent = false, reducedMotion = false }) {
   const out = [];
   const hide = keepFixed ? [] : [`        await el.evaluate(${HIDE_FIXED_OUTSIDE_FN});`];
   const restore = keepFixed ? [] : [`        await page.evaluate(${RESTORE_FIXED_FN});`];
@@ -780,6 +849,15 @@ function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, cs
       '        }',
       `        await page.waitForTimeout(${rest});`,
       "        await el.screenshot({ path: tag + '.png' });",
+      ...(reducedMotion
+        ? [
+            '        motionReport.push(await el.evaluate((node, t) => {',
+            '          const on = (window.__mockShotsRan ?? []).filter((r) => r.el && (node.contains(r.el) || r.el.contains(node)));',
+            '          const longest = on.reduce((m, r) => Math.max(m, r.ms), 0);',
+            '          return { tag: t, count: on.length, longest: Number.isFinite(longest) ? longest : null };',
+            '        }, tag));',
+          ]
+        : []),
       ...restore,
     );
   } else {

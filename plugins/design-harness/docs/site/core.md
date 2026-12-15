@@ -1635,16 +1635,19 @@ from the layout component the page imports). A whole-site run's inventory:
   into view is captured as a filmstrip (`design-harness mock-shots <dir> --surface <s>
   --base <url> --pages / --element <selector> --frames 8`); one a press starts (a fold
   opening, a menu, a part's answer) with one `film` step per motion of `design-harness
-  app-shots --surface <s> --signed-out --base <url> --states <file> --out <dir>/film`,
-  then once more with `--reduced-motion` into `<dir>/film-reduced`. On a scratchpad mock
+  app-shots --surface <s> --signed-out --base <url> --states <file> --out <dir>/film`.
+  Each is filmed once more by the same command with `--reduced-motion`, into
+  `<dir>/film-reduced`, where it must stand still and whole, as its film's last frame
+  shows it: `mock-shots` says of each piece „stands still" or „MOVES", and `app-shots`
+  counts the animations, none where it stands still. On a scratchpad mock
   `<url>` is the URL `design-harness static-server <the mock's folder>` prints, started
   in the background by the agent that films and stopped once the films are taken, before
   it returns (`docs/engine/steps.md` → „Who does what"); on the built page it is this
   tree's dev server's. The agent that builds a motion in a mock films it and returns it
   in one line: what moves, what starts it (the page's load, its coming into view, or the
   press) and what it tells the visitor. In a mock, a motion whose frames do not show
-  that, or that its reduced-motion film counts as moving, is rebuilt once, then dropped;
-  on the built page it is a miss of the fix rounds (6). Each motion built is named in
+  that, or whose reduced-motion film moves or leaves the piece hidden or half drawn, is
+  rebuilt once, then dropped; on the built page it is a miss of the fix rounds (6). Each motion built is named in
   the report by its line, with a link to the page so the owner can watch it. Under
   reduced motion it reads as its final frame.
 - **Every first screen is checked for how much it asks the visitor to read** before it
@@ -2013,9 +2016,9 @@ from the layout component the page imports). A whole-site run's inventory:
 - **Each motion the spec lists is filmed on the built page**, by the capture agent with
   the after captures, as 3 → „Graphics built in the page, and their motion" says. The
   after-run of Assessment A gets each motion's line from the spec beside its frames and
-  returns whether they show what the line says it tells. One that does not, or one a
-  press starts that its reduced-motion film counts as moving, is a miss of the fix
-  rounds (`docs/engine/steps.md` → 6, item 4).
+  returns whether they show what the line says it tells, and whether its reduced-motion
+  film stands still and whole. One that fails either is a miss of the fix rounds
+  (`docs/engine/steps.md` → 6, item 4).
 - **Each generated picture the build placed or re-prepared has its lettering read
   again** (one it left as it was is read too, against the list in its sources record,
   and a mismatch reported as an open finding) from a crop of the piece in a 2×
