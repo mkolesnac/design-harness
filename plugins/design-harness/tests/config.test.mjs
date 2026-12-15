@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
-import { checkSettings, everydaySection, flatten, loadConfig, loadSchema, presetNames, settingsStatus, substitute, validateSettings } from '../lib/config.mjs';
+import { checkSettings, everydaySection, everydayStamp, flatten, loadConfig, loadSchema, presetNames, settingsStatus, substitute, validateSettings } from '../lib/config.mjs';
 import { DEFAULTS, RECORD_PATH_KEYS, RECORDS } from '../lib/defaults.mjs';
 import { HarnessError } from '../lib/errors.mjs';
 import { canvasFromDesign, craftBarSites, oneParagraph, productName, recordFiles } from '../lib/records.mjs';
@@ -414,6 +414,17 @@ describe('everydaySection', () => {
     expect(everydaySection(`${end}\n${begin}`, 'app')).toBe('broken');
   });
 
+  test('a section without the stamp of today\'s text is another version\'s', () => {
+    const stamp = everydayStamp('ui');
+    expect(stamp).toMatch(/^[0-9a-f]{8}$/);
+    expect(new Set(['site', 'ui', 'readme'].map((k) => everydayStamp(k))).size).toBe(3);
+    const stamped = section('app').replace('written by design-harness', `written by design-harness (text ${stamp}), which`);
+    expect(everydaySection(stamped, 'app', stamp)).toBe('ok');
+    expect(everydaySection(stamped, 'app', '00000000')).toBe('old');
+    expect(everydaySection(section('app'), 'app', stamp)).toBe('old');
+    expect(everydaySection('', 'app', stamp)).toBe('missing');
+  });
+
   test("two surfaces' sections in one file are each found", () => {
     const text = `${section('web')}\n\n${section('app')}\n`;
     expect(everydaySection(text, 'web')).toBe('ok');
@@ -457,6 +468,14 @@ describe('checkSettings', () => {
       `surfaces.web.root → CLAUDE.md: ${join(repo, 'site/CLAUDE.md')} holds the everyday section of web without one of its two marker lines`,
       `surfaces.app.root → CLAUDE.md: ${join(repo, 'app/CLAUDE.md')} has no everyday section of app`,
     ]);
+  });
+
+  test("a section another version of the plugin wrote is a warning", async () => {
+    const repo = makeRepo({ fixture: true });
+    const path = join(repo, 'app/CLAUDE.md');
+    writeFileSync(path, readFileSync(path, 'utf8').replace(/written by design-harness \(text [0-9a-f]{8}\)/, 'written by /design-harness:init'));
+    const r = await checkSettings({ cwd: repo });
+    expect(r.warnings).toEqual([`surfaces.app.root → CLAUDE.md: ${path} holds the everyday section of app as another version of the plugin wrote it`]);
   });
 
   test('a recorded path that is gone is an error: the file is stale', async () => {

@@ -16,7 +16,7 @@ in `docs/components.md`.
   reminder flow) is not in this repository: its text is kept in the mail provider's
   dashboard.
 
-<!-- design-harness:everyday begin app: written by design-harness, which rewrites what lies between these two lines -->
+<!-- design-harness:everyday begin app: written by design-harness (text dff2de04), which rewrites what lies between these two lines -->
 ## Design work on `app/` outside a design run
 
 `app/` is the design-harness surface `app`, a product UI. Its records say how

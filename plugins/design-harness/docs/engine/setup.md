@@ -191,23 +191,19 @@ records, when a request is a design run's, and how a correction reaches the reco
      nothing. Its `{{viewports}}` are `defaults.viewports.ui.default`, a judging or a
      phone viewport that `PRODUCT.md` → „Design-run instructions" names standing in place
      of the default's, written „1440 × 900 and 390 × 844".
-   - `{{lane}}` — on a `site` surface: „On this site a new page and any new copy are
-     design runs too: a page's message, its claims and its words follow the procedure.
-     Built here: the site's mechanics, fixes, a feature or a component that adds no
-     copy, and copy the owner dictated word for word. Where the app changed, what the site says
-     of it is brought up to date by `/design-harness:improve`, typed with nothing after it."; on a `ui` surface: „Everything else is built here: a feature, a component,
-     a screen whose design the request does not ask for, laid out like the app's nearest
-     screen of its kind. Where such a build needs a design decision the records do not
-     settle, say so at the end of the reply, with the `/design-harness:improve` command
-     that would settle it."
+   - `{{lane}}` — the text of `setup/templates/everyday-site-lane.template.md` on a `site`
+     surface, of `setup/templates/everyday-ui-lane.template.md` on a `ui` surface, without its
+     last line break;
+   - `{{stamp}}`, in the first line — `surfaces.<s>.everydayStamp`, which says the text of which
+     version this is: by it `config show` finds a section an older plugin wrote.
 
    Grep the result for `{{`: none may remain.
 
    **A `readme` surface** fills `setup/templates/readme-everyday.template.md`
    instead: `{{surface}}` `<s>`; `{{readme}}` the README's path from the project root
    (`<root>/README.md`, the file's own spelling; `README.md` alone where `<root>` is the
-   project root); `{{product}}` and `{{design}}` as
-   above; `{{pictures}}` `<surfaces.<s>.records.folder>/<defaults.readme.pictures>/`, relative to
+   project root); `{{product}}`, `{{design}}` and
+   `{{stamp}}` as above; `{{pictures}}` `<surfaces.<s>.records.folder>/<defaults.readme.pictures>/`, relative to
    the project root.
 2. **Write it into `<root>/CLAUDE.md`**, between its two marker lines
    (`<!-- design-harness:everyday begin <s>: …` and `<!-- design-harness:everyday end
@@ -223,6 +219,13 @@ records, when a request is a design run's, and how a correction reaches the reco
 
    Two surfaces with one root each take their own section in the same file, the site's
    first and the README's last.
+
+**A section kept up to date after that.** `design-harness config show` warns of a surface whose
+section is missing, or is the text of another version of the plugin. A run that builds, and a
+sync that changed something, writes the sections warned of as above, every surface's and not its
+own alone, in one commit of its own on its branch (`docs/engine/steps.md` → 5 → „The everyday
+sections"). A surface with no `PRODUCT.md` takes none: the section would point at records that
+are not there.
 
 ## Step 5 — Check, report and commit
 

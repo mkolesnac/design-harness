@@ -1,4 +1,4 @@
-<!-- design-harness:everyday begin {{surface}}: written by design-harness, which rewrites what lies between these two lines -->
+<!-- design-harness:everyday begin {{surface}}: written by design-harness (text {{stamp}}), which rewrites what lies between these two lines -->
 ## The README outside a design run
 
 `{{readme}}` is the design-harness surface `{{surface}}`, the repository's README as GitHub

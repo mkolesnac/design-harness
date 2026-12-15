@@ -191,6 +191,9 @@ export const SETS = {
       'docs/site/page.md',
       'docs/site/maintain.md',
       'tools/sync-check/syncCheckLib.mjs',
+      // Y5 (a) rewrites the README's everyday section.
+      'docs/engine/setup.md',
+      'setup/templates/readme-everyday.template.md',
       // Y2 (b) writes the facts as setup's S2 does, from its template.
       'docs/site/setup.md',
       'setup/templates/product-facts.template.md',

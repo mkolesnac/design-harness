@@ -3,7 +3,7 @@
 The repository of Wordbill: the marketing site in `site/`, the signed-in app in `app/`,
 each with a `CLAUDE.md` of its own.
 
-<!-- design-harness:everyday begin readme: written by design-harness, which rewrites what lies between these two lines -->
+<!-- design-harness:everyday begin readme: written by design-harness (text 295c5055), which rewrites what lies between these two lines -->
 ## The README outside a design run
 
 `README.md` is the design-harness surface `readme`, the repository's README as GitHub

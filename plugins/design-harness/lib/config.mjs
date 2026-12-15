@@ -15,6 +15,7 @@
  * `design-harness doctor` prints settingsStatus.
  */
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { homedir } from 'node:os';
@@ -227,6 +228,7 @@ export async function resolveSettings(settings, ctx, { surface, port, runUrl = t
       frameworkPreset: await loadPreset('frameworks', layout.preset, pluginRoot),
       pagesDir: layout.pagesDir,
       srcGlob: layout.srcGlob,
+      everydayStamp: everydayStamp(raw.kind, pluginRoot),
       viewports: structuredClone(DEFAULTS.viewports[raw.kind]),
       canvasHex: values.canvasHex ?? DEFAULTS.canvasHex,
       craftBar: values.craftBar,
@@ -321,22 +323,39 @@ export function referencedFiles(config) {
 /**
  * Whether a CLAUDE.md's text holds the everyday section of `surface` that
  * setup writes (docs/engine/setup.md → „The everyday section"): 'ok' with both its
- * marker lines, begin before end; 'missing' with neither; 'broken' otherwise.
+ * marker lines, begin before end; 'missing' with neither; 'broken' otherwise. With `stamp`,
+ * a section whose first line does not carry it is 'old': another version of the plugin
+ * wrote it (one older than 4.0.0 left no stamp at all).
  */
-export function everydaySection(text, surface) {
+export function everydaySection(text, surface, stamp) {
   const lines = text.split('\n');
   const begin = lines.findIndex((l) => l.startsWith(`<!-- design-harness:everyday begin ${surface}:`));
   const end = lines.findIndex((l) => l.trim() === `<!-- design-harness:everyday end ${surface} -->`);
   if (begin === -1 && end === -1) return 'missing';
-  return begin !== -1 && end > begin ? 'ok' : 'broken';
+  if (begin === -1 || end < begin) return 'broken';
+  return stamp === undefined || lines[begin].includes(`(text ${stamp})`) ? 'ok' : 'old';
+}
+
+/** The templates a kind of surface's everyday section is filled from (docs/engine/setup.md). */
+const EVERYDAY_TEMPLATES = {
+  site: ['everyday.template.md', 'everyday-site-lane.template.md'],
+  ui: ['everyday.template.md', 'everyday-ui-lane.template.md', 'everyday-ui-check.template.md'],
+  readme: ['readme-everyday.template.md'],
+};
+
+/** Which text a section filled today holds: eight hex digits of its templates' hash. */
+export function everydayStamp(kind, pluginRoot = PLUGIN_ROOT) {
+  const hash = createHash('sha256');
+  for (const name of EVERYDAY_TEMPLATES[kind]) hash.update(readFileSync(join(pluginRoot, 'setup', 'templates', name)));
+  return hash.digest('hex').slice(0, 8);
 }
 
 /**
  * The warning for a surface whose `<root>/CLAUDE.md` lacks its everyday section,
- * or holds it broken; null where the section is there, or the root is gone (an
+ * holds it broken, or holds another version's text; null where the section is there, or the root is gone (an
  * error of its own).
  */
-function everydayWarning(name, root) {
+function everydayWarning(name, root, stamp) {
   if (kindOf(root) !== 'dir') return null;
   const path = join(root, 'CLAUDE.md');
   let text = '';
@@ -345,9 +364,13 @@ function everydayWarning(name, root) {
   } catch {
     // no CLAUDE.md: no section
   }
-  const state = everydaySection(text, name);
+  const state = everydaySection(text, name, stamp);
   if (state === 'ok') return null;
-  const what = state === 'missing' ? `has no everyday section of ${name}` : `holds the everyday section of ${name} without one of its two marker lines`;
+  const what = {
+    missing: `has no everyday section of ${name}`,
+    broken: `holds the everyday section of ${name} without one of its two marker lines`,
+    old: `holds the everyday section of ${name} as another version of the plugin wrote it`,
+  }[state];
   return `surfaces.${name}.root → CLAUDE.md: ${path} ${what}`;
 }
 
@@ -376,7 +399,7 @@ export async function checkSettings({ cwd = process.cwd(), pluginRoot = PLUGIN_R
     if (problem) (ref.absent === 'error' ? errors : warnings).push(`${ref.key}: ${problem}`);
   }
   for (const [name, s] of Object.entries(config.surfaces)) {
-    const w = everydayWarning(name, s.root);
+    const w = everydayWarning(name, s.root, everydayStamp(s.kind, pluginRoot));
     if (w) warnings.push(w);
   }
   return { settingsPath: ctx.settingsPath, errors, warnings, checked: refs.length };

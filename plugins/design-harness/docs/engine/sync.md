@@ -56,7 +56,9 @@ README's features are checked against.
 
 **The end** is `docs/site/sync.md` → „Step 8 — Record, report, and what comes next", for the
 whole sync: one report, the sites' parts before the README's; one branch; „nothing to
-change" only where no part committed anything; and the design runs the owner asked for, after
+change" only where no part committed anything; the everyday sections `config show` warns of,
+written in a commit of their own before the report where a part did
+(`docs/engine/steps.md` → 5 → „The everyday sections"); and the design runs the owner asked for, after
 the report. **Where no site's part changed anything** (each ended at its Step 0, or had nothing to
 change), a server a site's part started is stopped, and that step is taken for the README as it
 is for a site: the branch is the one its change is on, the worktree goes where it changed

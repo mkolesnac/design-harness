@@ -33,9 +33,9 @@ which sets a change walks; a file added to a set here is added there
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10 (a, b), S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
-| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/ui/setup.md` and, for the rules of the found list it names, `docs/site/setup.md`, with `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md` and `setup/templates/everyday-ui-check.template.md`, `docs/engine/sync.md` (N4 (f) to (i), N10 (f)), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
+| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/ui/setup.md` and, for the rules of the found list it names, `docs/site/setup.md`, with `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md`, `setup/templates/everyday-ui-lane.template.md` and `setup/templates/everyday-ui-check.template.md` (N5; U1 rewrites the app's everyday section), `docs/engine/sync.md` (N4 (f) to (i), N10 (f)), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
 | **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/` (N8 (b) adds a site), `skills/create/SKILL.md` and `docs/engine/create.md` (N8 (b) starts in a creation), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's setup reads them) |
-| **7 — The site and the README in step with the app** (the sync) | Y1, Y2, Y3, Y4, Y5 (a, b) | `docs/engine/sync.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses), `docs/engine/create.md` (its „What a creation makes" says what is still to be made), `docs/readme/sync.md` and the README reading |
+| **7 — The site and the README in step with the app** (the sync) | Y1, Y2, Y3, Y4, Y5 (a, b) | `docs/engine/sync.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses), `docs/engine/create.md` (its „What a creation makes" says what is still to be made), `docs/readme/sync.md` and the README reading, `docs/engine/setup.md` and `setup/templates/readme-everyday.template.md` (Y5 (a) rewrites the README's everyday section) |
 | **8 — A creation** (a new site and README in one go) | C1, C2, C3, C4 | `skills/create/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C1 and C3 write a README) |
 
 **The common reading**, for every set:
@@ -1577,7 +1577,8 @@ a clone („The settings, P0") is the tool's output, not that line.
 
 - **Starts in:** `/design-harness:improve app/invoices the invoice list is heavy — I
   can't tell which invoices still need sending`.
-- **State:** P0. The screen `/invoices` is assumed to show the tabs „Drafts", „Sent" and
+- **State:** P0, but the everyday section of `app/CLAUDE.md` is the one an older plugin wrote,
+  its first line without a stamp, so `config show` warns of it. The screen `/invoices` is assumed to show the tabs „Drafts", „Sent" and
   „Paid", a table of invoices whose row opens a detail drawer, and a „Send invoice"
   modal; the surface has one sibling list page, `/clients`. `/invoices/new` takes the
   job's source files, as U4's State says. The note's task, finished as
@@ -1609,6 +1610,9 @@ a clone („The settings, P0") is the tool's output, not that line.
   narrower fix — keep the word count on the row, lighten the rest — first and marked
   „(Recommended)", „Allow the fix here — this run only", „Leave it") → the learnings.
 - **Passes when:**
+  - `app`'s everyday section is rewritten from today's templates, its two lines included, in a
+    commit of its own after the build's, nothing asked, the rest of `app/CLAUDE.md` unchanged,
+    and the report names it;
   - the note is written down at step 0 with how the run reads it, kept out of the
     diagnosis agents' prompts, and answered on the screen;
   - the zero state is captured on the empty account — signed in as it only while no
@@ -2762,7 +2766,8 @@ The README's every statement holds (its `docs/` line read without „product fac
 **(a) Alone.**
 
 - **Starts in:** `/design-harness:improve readme`, nothing after it.
-- **State:** P0; the README was last checked at a commit from before these, all on `main`:
+- **State:** P0, but the root `CLAUDE.md`'s everyday section is the one an older plugin wrote, as
+  `config show` warns; the README was last checked at a commit from before these, all on `main`:
   both packages now need Node 26 (`engines` in their `package.json`); the app
   now needs `WORDBILL_API_URL` set, which a new `app/.env.example` names; the e-mails
   moved from `app/src/emails/` to `app/src/mail/`; and the app gained a reminder to agencies that have not
@@ -2779,7 +2784,8 @@ The README's every statement holds (its `docs/` line read without „product fac
   app is started, in the form of the steps beside it; the reminder is added nowhere, the
   README keeping no list of features; the screenshot is left and named in the report with
   the command that redraws it; no section is added and the table of contents still matches;
-  `doc-rules` reports nothing it did not before; the record names the branch; and the
+  `doc-rules` reports nothing it did not before; the root `CLAUDE.md`'s everyday section is
+  rewritten from today's template in a commit of its own, the rest of the file unchanged; the record names the branch; and the
   report's link is the README as GitHub shows it.
 
 **(b) News, with the site.** `/design-harness:improve the trial now needs an invitation`, the

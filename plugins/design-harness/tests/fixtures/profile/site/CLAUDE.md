@@ -47,7 +47,7 @@ scratchpad mock as that same markup, never redrawn or replaced by an image.
   and what must change with it (the product facts' „Plans and price"); the site's test
   (`npm --prefix site test`) holds every page that shows a price to it.
 
-<!-- design-harness:everyday begin web: written by design-harness, which rewrites what lies between these two lines -->
+<!-- design-harness:everyday begin web: written by design-harness (text 882c584d), which rewrites what lies between these two lines -->
 ## Design work on `site/` outside a design run
 
 `site/` is the design-harness surface `web`, a marketing site. Its records say how

@@ -197,7 +197,9 @@ settings, the machine check, and the capture, measuring, blind-reading and image
 In 4.0.0, `/design-harness:improve` with no request brings your site and your README up to
 date with your app, and `/design-harness:sync`, which did that, is gone. So is
 `/design-harness:init`: `improve` and `create` set up what you ask about themselves. The
-settings file and your project's notes are unchanged.
+settings file and your project's notes are unchanged. The short section the plugin keeps in
+each surface's `CLAUDE.md` still names the old command: the next `improve` that builds
+something rewrites it, in a commit of its own on its branch.
 
 To upgrade:
 

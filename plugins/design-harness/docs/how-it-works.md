@@ -822,7 +822,7 @@ branch, so nothing changes until you merge. Your own rules change only when you 
 | File | What it holds | For |
 |---|---|---|
 | `design-harness.json` | Where your site and app live, how to start them, their language. Written by the plugin, never by hand: if something in it is wrong, tell Claude and it corrects it through the plugin's setup | both |
-| `CLAUDE.md` | Your own instructions file for Claude Code. Setup adds one section to it, between two marker lines, telling everyday sessions how to keep to your notes (see "Work outside a design run"). The rest of the file stays yours. Setup rewrites that section each time it runs, so edits inside it don't last | both |
+| `CLAUDE.md` | Your own instructions file for Claude Code. Setup adds one section to it, between two marker lines, telling everyday sessions how to keep to your notes (see "Work outside a design run"). The rest of the file stays yours. When a new version of the plugin words that section differently, the next run that builds something rewrites it on its branch, so edits inside it don't last | both |
 | `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, sites you admire, for an app how much its users enter and how often, and your own rules for runs | both |
 | `DESIGN.md` | The look as built: colours, type, components. Rewritten by a run that changes the look, to match what ships | both |
 | `IDENTITY.md` | Whether the site's look is still being chosen or settled, and each page's status | site |

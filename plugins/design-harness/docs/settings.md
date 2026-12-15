@@ -30,7 +30,7 @@ a run to do beyond the procedure, it writes in its records (`PRODUCT.md` →
   `/design-harness:improve` on it writes its records first (`docs/engine/setup.md`) — an error only with `--surface`
   naming that very surface, so a run is never stopped by another surface's missing
   records. A missing record with a fallback is a warning, and so is a surface whose
-  `<root>/CLAUDE.md` lacks its everyday section (below, „The everyday section of a
+  `<root>/CLAUDE.md` lacks its everyday section or holds another version's (below, „The everyday section of a
   surface's `CLAUDE.md`"); warnings go to standard
   error, the named surface's alone with `--surface`. A record that is normally absent
   until a run fills it is not checked. On an error nothing is printed on standard
@@ -678,17 +678,20 @@ names them.
   picture's light and dark versions are made again together from their source;
   `design-harness doc-rules` reports nothing after any change; and
   `/design-harness:lessons` is offered in the reply that makes a correction of the
-  owner's. The rest of the file is the project's own.
+  owner's. The rest of the file is the project's own. The begin line carries the stamp of the text it was filled from, `(text <8
+  hex digits>)`.
 - **Written by:** setup (`docs/engine/setup.md` → „The everyday section"), from
-  `setup/templates/everyday.template.md`, with `everyday-ui-check.template.md` in a
+  `setup/templates/everyday.template.md`, with `everyday-site-lane.template.md` in a `site`
+  surface's, and `everyday-ui-lane.template.md` and `everyday-ui-check.template.md` in a
   `ui` surface's (a `readme` surface's from `readme-everyday.template.md`): appended to a `CLAUDE.md` without it,
   the file made where there is none, and the section rewritten between its lines where
-  it is there.
+  it is there; then by each run that builds, where `config show` warns of it
+  (`docs/engine/steps.md` → 5 → „The everyday sections").
 - **Read by:** Claude Code, in every session of the project that works on the surface's
   files. A design run and a sync pass over it, and so do the changes the owner asks for in its
   session after its report (`docs/engine/steps.md` → 8): the section says so.
 - **When absent:** `config show` warns, naming the file; a
-  section with one of its two lines only is warned of the same way. Nothing else
+  section with one of its two lines only, or with another version's text, is warned of the same way. Nothing else
   changes: a design run goes on, and an ordinary session works without it.
 
 ## The plugin's defaults
@@ -957,6 +960,8 @@ surface:
 - `srcGlob`, the surface's source relative to the project root (`<root>/src/**`, or
   `<root>/**` without a `src` folder), which the non-breaking-space hook and
   `design-harness nbsp-diff` scope by;
+- `everydayStamp`, which text its everyday section is filled from in this version of the plugin
+  („The everyday section of a surface's `CLAUDE.md`");
 - `viewports`, the kind's (`defaults.viewports.<kind>`); `canvasHex`, `DESIGN.md`'s
   canvas colour or `defaults.canvasHex`; `craftBar`, the sites of `PRODUCT.md` → „The
   craft bar".

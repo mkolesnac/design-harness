@@ -1072,6 +1072,15 @@ not kept once this one is over, so the file stands alone:
   a record the procedure would have committed before step 5 — and each learning the
   owner approved at step 8, with its destination.
 
+**The everyday sections.** Once the build is committed, the orchestrator reads the warnings of
+step 0's `config show` run without `--surface` (in the run's tree): where one says that a
+surface's `CLAUDE.md` has no everyday section, or holds it as another version of the plugin
+wrote it, the section is written as `docs/engine/setup.md` → „The everyday section" says, for
+each surface warned of that has its records, in one commit of its own, `design-harness: the
+everyday section of <the surfaces' names>`. Nothing is asked; the report names it in one line
+(7). A run that builds nothing, and one under `--spec`, leaves them as they are: the next that
+builds writes them.
+
 ## 6 — Verify (at most two fix rounds)
 
 When the build reports:

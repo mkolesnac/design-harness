@@ -1,0 +1,1 @@
+Everything else is built here: a feature, a component, a screen whose design the request does not ask for, laid out like the app's nearest screen of its kind. Where such a build needs a design decision the records do not settle, say so at the end of the reply, with the `/design-harness:improve` command that would settle it.

@@ -1,6 +1,6 @@
 /**
  * The fixture's everyday sections are what setup would write today: the
- * template filled with the fixture's values, the lanes read from the procedure's own text. The
+ * template filled with the fixture's values and stamped with that text's version. The
  * dry runs that set a project up (N5, N7) expect setup to rewrite these sections with no
  * change, so a template edited without the fixture fails here rather than in a walk.
  */
@@ -9,17 +9,15 @@ import { join } from 'node:path';
 
 import { describe, expect, test } from 'vitest';
 
+import { everydayStamp } from '../lib/config.mjs';
 import { FIXTURE_PROFILE, PLUGIN_ROOT } from './helpers.mjs';
 
 const template = readFileSync(join(PLUGIN_ROOT, 'setup/templates/everyday.template.md'), 'utf8').trim();
 const uiCheck = readFileSync(join(PLUGIN_ROOT, 'setup/templates/everyday-ui-check.template.md'), 'utf8').trimEnd();
-const procedure = readFileSync(join(PLUGIN_ROOT, 'docs/engine/setup.md'), 'utf8');
+const readmeTemplate = readFileSync(join(PLUGIN_ROOT, 'setup/templates/readme-everyday.template.md'), 'utf8').trim();
 
-/** The text setup puts in `{{lane}}` for a kind of surface, as the procedure quotes it. */
-export function laneOf(kind) {
-  const item = /- `\{\{lane\}\}` — ([\s\S]*?)\n\n/.exec(procedure)?.[1].replace(/\s+/g, ' ') ?? '';
-  return new RegExp(`on a \`${kind}\` surface: „(.*?)"(?=;|\\.?$)`).exec(item)?.[1];
-}
+/** The text setup puts in `{{lane}}` for a kind of surface. */
+const laneOf = (kind) => readFileSync(join(PLUGIN_ROOT, `setup/templates/everyday-${kind}-lane.template.md`), 'utf8').trimEnd();
 
 const SURFACES = {
   web: {
@@ -49,8 +47,7 @@ const SURFACES = {
 
 describe("the fixture's everyday sections", () => {
   test.each(Object.entries(SURFACES))('%s: the template, filled', (surface, v) => {
-    expect(v.lane, 'the lane quoted in docs/engine/setup.md').toBeTruthy();
-    const values = { ...v, surface, where: `\`${v.folder}/\``, whereStart: `\`${v.folder}/\``, design: `${v.folder}/DESIGN.md`, product: `${v.folder}/PRODUCT.md`, designAbsent: '' };
+    const values = { ...v, surface, where: `\`${v.folder}/\``, whereStart: `\`${v.folder}/\``, design: `${v.folder}/DESIGN.md`, product: `${v.folder}/PRODUCT.md`, designAbsent: '', stamp: everydayStamp(v.folder === 'site' ? 'site' : 'ui') };
     const fill = (text) => text.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] ?? `{{${key}}}`);
     // Twice: the app's check holds placeholders of its own.
     const filled = fill(fill(template));
@@ -58,5 +55,12 @@ describe("the fixture's everyday sections", () => {
     const file = readFileSync(join(FIXTURE_PROFILE, v.folder, 'CLAUDE.md'), 'utf8');
     const section = file.slice(file.indexOf('<!-- design-harness:everyday begin'), file.indexOf('<!-- design-harness:everyday end')) + `<!-- design-harness:everyday end ${surface} -->`;
     expect(section).toBe(filled);
+  });
+
+  test('readme: the template, filled', () => {
+    const values = { surface: 'readme', readme: 'README.md', product: 'docs/readme/PRODUCT.md', design: 'docs/readme/DESIGN.md', pictures: 'docs/readme/pictures/', stamp: everydayStamp('readme') };
+    const filled = readmeTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] ?? `{{${key}}}`);
+    expect(filled).not.toContain('{{');
+    expect(readFileSync(join(FIXTURE_PROFILE, 'CLAUDE.md'), 'utf8')).toContain(filled);
   });
 });
