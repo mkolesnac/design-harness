@@ -11,8 +11,9 @@ const PAGE = 'http://localhost:4100/pricing/';
 
 describe('parseArgs', () => {
   test('a base, with the defaults', () => {
-    expect(parseArgs(['--base', 'http://localhost:4100/'])).toEqual({ base: 'http://localhost:4100', start: ['/'], external: false, max: DEFAULT_MAX, out: null });
+    expect(parseArgs(['--base', 'http://localhost:4100/'])).toEqual({ base: 'http://localhost:4100', start: ['/'], external: false, ownHost: null, max: DEFAULT_MAX, out: null });
     expect(parseArgs(['--base', PAGE, '--start', '/, /new/', '--external'])).toMatchObject({ start: ['/', '/new/'], external: true });
+    expect(parseArgs(['--base', PAGE, '--own-host', 'https://Wordbill.example/']).ownHost).toBe('wordbill.example');
   });
   test('refuses no base, a start that is no path, a bad cap and an unknown option', () => {
     expect(parseArgs([]).error).toMatch(/--base is required/);
@@ -51,6 +52,7 @@ describe('resolveLink', () => {
   });
   test('the site’s own live address is the same path here, another host is outside', () => {
     expect(resolveLink('https://wordbill.example/pricing/#faq', PAGE, ['wordbill.example'])).toEqual({ internal: PAGE, jump: 'faq' });
+    expect(resolveLink('https://www.wordbill.example/pricing/', PAGE, ['wordbill.example']).internal).toBe(PAGE);
     expect(resolveLink('https://other.example/a#b', PAGE, ['wordbill.example'])).toEqual({ external: 'https://other.example/a' });
   });
   test('mail, telephone and data lead nowhere to check; a broken address is said so', () => {
@@ -117,6 +119,17 @@ describe('the command, on a served site', () => {
     const { code, out } = await check({ '/': '<a href="/gone/">Gone</a>' }, [200, '<p>Not here</p>']);
     expect(code).toBe(3);
     expect(out).toContain('✗ /gone/  gives the page for an address that does not exist');
+  });
+  test('asks no other site until it knows the site’s own live address, which it never asks', async () => {
+    const site = { '/': '<a href="https://live.invalid/gone/">Own</a><a href="/about/">About</a>', '/about/': '<p>About</p>' };
+    const unknown = await check(site, [404, 'no'], '--external');
+    expect(unknown.code).toBe(0);
+    expect(unknown.out).toContain('no page states the site\'s live address, so no other site was asked');
+    const named = await check(site, [404, 'no'], '--external', '--own-host', 'live.invalid');
+    expect(named.out).toContain('✗ /gone/  answers 404');
+    const later = await check({ ...site, '/about/': '<link rel="canonical" href="https://live.invalid/about/">' }, [404, 'no'], '--external');
+    expect(later.out).toContain('✗ /gone/  answers 404');
+    expect(later.out).toContain('0 addresses on other sites');
   });
   test('exits 2 where a start page does not answer, 0 where all is well', async () => {
     expect((await check({}, [404, 'no'])).code).toBe(2);

@@ -409,7 +409,8 @@ Each run passes when:
 - and no run gets stuck, contradicts another passage, widens a note's scope without the
   owner's pick (a section Assessment A marks to recompose in a settled run that is not a
   page rework, built where its section reader passes its screen, aside:
-  `docs/site/maintain.md` → „Where a site run stops" → „The first screens"), loops without a bound, or asks the owner what it shouldn't.
+  `docs/site/maintain.md` → „Where a site run stops" → „The first screens"; and a certain
+  slip the proofreader finds, mended wherever it stands: `docs/site/core.md` → 6), loops without a bound, or asks the owner what it shouldn't.
 
 ### The site sets
 
@@ -439,7 +440,8 @@ take these):
   target missed is fixed only where the run brought the cause, by how a thing is delivered
   and never by dropping what the owner picked; and one fresh proofreader reads every built
   page's words, whose certain slips are fixed in new and kept lines alike, but for a
-  customer's own words, a wording the owner dictated and an app's label, which are reported;
+  customer's own words, a wording of the owner's (dictated, or fixed in `PRODUCT.md`), what
+  a picture shows as the app has it and a generated picture's lettering, which are reported;
   and the whole site's links are followed, those the run broke fixed, the older ones and
   those to other sites reported (`docs/site/core.md` → 6);
 - it ends as `docs/site/run.md` → „The end of a run" says: the settle question asked by the run

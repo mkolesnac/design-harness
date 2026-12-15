@@ -26,7 +26,8 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
 - **A frame a picked composition changes** — the header, the close, the footer, the
   heads — is built on every page, settled ones included, since the sheet showed it on
   another page's head and the homepage's hero (3 → „C"); a settled page's body stays as
-  it is. A page rework of a page other than the homepage after that keeps the built
+  it is, but for a certain slip and
+  a link the run broke (`docs/site/core.md` → 6). A page rework of a page other than the homepage after that keeps the built
   frame unless its note asks for another (the homepage's compositions each arrange the
   header afresh, 3 → „C"), and reads the craft bar's nearest pages of the same kind (a
   product page, a pricing page, an about page; 2b, item 7).

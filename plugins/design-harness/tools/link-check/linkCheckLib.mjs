@@ -6,22 +6,23 @@
 import { decodeEntities } from '../page-text/pageTextLib.mjs';
 
 export const DEFAULT_MAX = 500;
-const USAGE_HINT = 'design-harness link-check [--base <url>] [--surface NAME] [--start /,/new/] [--external] [--max 500] [--out FILE.json]';
+const USAGE_HINT = 'design-harness link-check [--base <url>] [--surface NAME] [--start /,/new/] [--external [--own-host <domain>|none]] [--max 500] [--out FILE.json]';
 
-/** argv → `{ base, start, external, max, out }`, or `{ error }`. */
+/** argv → `{ base, start, external, ownHost, max, out }`, or `{ error }`. */
 export function parseArgs(argv) {
-  const opts = { base: null, start: ['/'], external: false, max: DEFAULT_MAX, out: null };
+  const opts = { base: null, start: ['/'], external: false, ownHost: null, max: DEFAULT_MAX, out: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--external') {
       opts.external = true;
       continue;
     }
-    if (!['--base', '--start', '--max', '--out'].includes(arg)) return { error: `unknown argument ${arg} (${USAGE_HINT})` };
+    if (!['--base', '--start', '--own-host', '--max', '--out'].includes(arg)) return { error: `unknown argument ${arg} (${USAGE_HINT})` };
     const value = argv[i + 1];
     if (value === undefined || value.startsWith('--')) return { error: `${arg} needs a value (${USAGE_HINT})` };
     i += 1;
     if (arg === '--start') opts.start = value.split(',').map((s) => s.trim()).filter(Boolean);
+    else if (arg === '--own-host') opts.ownHost = value.replace(/^https?:\/\//, '').replace(/\/.*$/, '').toLowerCase();
     else if (arg === '--max') opts.max = Number(value);
     else if (arg === '--base') opts.base = value.replace(/\/+$/, '');
     else opts.out = value;
@@ -80,10 +81,13 @@ export function readPage(html) {
   return { links, ids, canonical };
 }
 
+/** A host without its `www.`: both names are the one site. */
+export const bareHost = (host) => host.toLowerCase().replace(/^www\./, '');
+
 /**
  * Where a link found on `page` (a full URL on the checked server) leads: `{ skip: true }`
  * (mail, telephone, a script, data), `{ external: url }`, or `{ internal: url, jump }`. An
- * address on one of the site's own live hosts (`ownHosts`) is the same path here: the live
+ * address on one of the site's own live hosts (`ownHosts`, with or without `www.`) is the same path here: the live
  * site is never asked.
  */
 export function resolveLink(to, page, ownHosts = []) {
@@ -97,7 +101,7 @@ export function resolveLink(to, page, ownHosts = []) {
   if (!/^https?:$/.test(url.protocol)) return { skip: true };
   const here = new URL(page);
   if (url.origin !== here.origin) {
-    if (!ownHosts.includes(url.host)) {
+    if (!ownHosts.some((h) => bareHost(h) === bareHost(url.host))) {
       url.hash = '';
       return { external: url.href };
     }
@@ -139,7 +143,7 @@ export function groupFindings(findings) {
 const SHOWN = 5;
 
 /** The report: what is broken inside the site, then the outside addresses, then the count. */
-export function formatReport({ broken, external, pages, files, capped, externalCount }) {
+export function formatReport({ broken, external, pages, files, capped, externalCount, noOwnHost = false }) {
   const lines = [];
   const list = (title, groups) => {
     if (!groups.length) return;
@@ -157,6 +161,7 @@ export function formatReport({ broken, external, pages, files, capped, externalC
   if (lines.length) lines.push('');
   const outside = externalCount === null ? 'other sites not asked' : `${externalCount} addresses on other sites`;
   lines.push(`${pages} pages and ${files} files read, ${outside}: ${broken.length} broken inside the site${externalCount === null ? '' : `, ${external.filter((g) => g.state === 'broken').length} on other sites`}`);
+  if (noOwnHost) lines.push('no page states the site\'s live address, so no other site was asked: name it with --own-host <domain>, or --own-host none where it has none');
   if (capped) lines.push(`stopped at ${pages} pages (--max): the rest of the site was not read`);
   return lines.join('\n');
 }

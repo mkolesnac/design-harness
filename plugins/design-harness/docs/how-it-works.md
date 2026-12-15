@@ -407,8 +407,9 @@ third covers your whole site.
   and the hidden descriptions of pictures that blind visitors hear. It marks only definite
   mistakes: a misspelling, a missing or doubled word, wrong grammar, or one name spelled
   two ways. Claude corrects these, also in text that was there before the run, and the
-  report lists what it corrected there. Three kinds are only reported: a customer's own
-  words, wording you dictated during the run, and a label copied from your app.
+  report lists what it corrected there. Four kinds are only reported: a customer's own
+  words; wording that is yours, such as your guarantee or a line you dictated during the
+  run; text copied from your app; and lettering that is part of a generated picture.
 - **Links.** Claude follows every link on every page of your site, because renaming one
   page can break a link on another. It repairs the links the run broke. The report lists
   links that were already broken, and dead links to other sites. Some sites refuse

@@ -89,7 +89,9 @@ call that one a pictures-only run.
   FAIL or a reader flag marks; the report lists the ones the note did not ask for. A run
   whose note names only pictures changes no heading or lead and starts no writer: the
   copy path checks the words inside the pictures, and its findings on the page's lines
-  go to the report as a copy run.
+  go to the report as a copy run. On either run a certain slip the proofreader finds at
+  step 6 is mended all the same (`docs/site/core.md` → 6 → „Every built page is
+  proofread").
 - **Synthesis** (`docs/site/core.md` → 3 → „Synthesis"). In a settled run that is not a
   page rework, and in a fixes run while the look is exploring, the page carries today's
   argument, and a finding against it goes to the report's queue as the page-level

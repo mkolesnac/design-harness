@@ -2096,8 +2096,9 @@ from the layout component the page imports). A whole-site run's inventory:
   → 6, item 4) where the run brought its cause: the build's diff adds or changes what the
   tool names as the main content, what it names as moved, or one of the heaviest files.
   The fix changes how a thing is delivered, never what the owner picked — no picture,
-  typeface or section goes or is swapped for it: a picture prepared at the width it is
-  shown at, its size written in the markup, one below the first screen loaded late and the
+  typeface or section goes or is swapped for it: a picture prepared at twice the widest
+  width it is shown at and no wider (`docs/site/pictures.md`; one prepared larger for
+  its lettering, above, keeps that width), its size written in the markup, one below the first screen loaded late and the
   first screen's own loaded first, a typeface cut to the glyphs the page's language needs
   (`docs/site/records.md` → „The glyph subset gates a new typeface"), a script deferred.
   The round ends with the surface's checks run again, so the new build is what is measured
@@ -2116,23 +2117,37 @@ from the layout component the page imports). A whole-site run's inventory:
   word missing or doubled, grammar or punctuation the language leaves no choice about, one
   name written in two ways; each with its page, the line as it stands and the line put
   right. Each is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4), in a line
-  the run wrote and in one it kept alike, whatever the note's scope: the fix mends the slip
+  the run wrote and in one it kept alike, whatever the note's scope. It holds, as does a
+  link the run broke (the next check), over every passage that leaves a page or its lines as
+  they are: a page the owner kept at a stop, one sent to the page queue, a settled page's
+  body, the lines of a run whose note names only pictures. The fix mends the slip
   and no other word of the line, where the line is written once, and takes no copy path;
   the report lists each slip mended in a line the run did not write.
-  Three are reported and not fixed: a slip in a customer's own words, in a wording the
-  owner dictated (3 → „What the owner's words change"), and in a label a picture shows as
-  the app shows it, which is the app's to mend first. The pages a fix changed are read once
+  Four are reported and not fixed: a slip in a customer's own words; in a wording that is
+  the owner's, dictated in the run (3 → „What the owner's words change") or fixed in
+  `PRODUCT.md` (the guarantee, a wording a standing rule keeps); in a label or a document's
+  text a picture shows as the app has it, which is the app's to mend first; and in a
+  generated picture's lettering, which the lettering check above handles. The pages a fix changed are read once
   more by a fresh proofreader, within the two rounds.
 - **The site's every link is followed**, on every page and not only the built ones, since a
   page renamed or a section gone breaks the links of pages the run never opened. The
   capture agent, once the after captures are back, runs `design-harness link-check
   --surface <s> --base <url> --start /,<the after captures' pages> --external` on the dev
-  server, which never asks the live site, and returns what it printed. A link broken inside
+  server, and returns what it printed. The live site is never asked: the tool follows a link
+  to the site's own address on the dev server, and knows that address from the pages'
+  canonical links. Where they state none it says so and asks no other site, and the agent
+  runs it again with `--own-host <the site's domain>`, read from the site's configuration or
+  its records, or `--own-host none` where the site has no address yet. Where the site is
+  public and neither states its address, the tool is not run again: the links inside the
+  site are followed, and the report says that those to other sites were not, and why. A link broken inside
   the site is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4) where the run
   broke it: the build's diff adds or changes the link, or takes away or renames the page,
   the file or the place it leads to. The fix leads it to where the thing now is, or takes
   the link out where the thing went; an id a script adds is opened in the browser before it
-  is called broken. A link that was broken before the run, and every address on another
+  is called broken. In a part of a creation, a link to a page not built yet (one
+  this run's page queue names, or one of the queue the creation's `run.md` holds that has no
+  „6 — Page" section there) stands as it is and is listed in the report as waiting for its
+  page. A link that was broken before the run, and every address on another
   site, broken or unclear, is reported with the pages that hold it, and nothing is changed
   for it.
 - **The built page is checked as a whole page and placed against the gallery** — 3 →

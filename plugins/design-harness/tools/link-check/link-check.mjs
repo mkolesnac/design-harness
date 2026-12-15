@@ -5,7 +5,7 @@
  *
  * Usage:
  *   design-harness link-check --surface <s> [--base http://localhost:4321] \
- *     [--start /,/new/] [--external] [--max 500] [--out FILE.json]
+ *     [--start /,/new/] [--external [--own-host <domain>|none]] [--max 500] [--out FILE.json]
  *
  * It starts at `--start` (the front page), reads each page's HTML as served (no browser)
  * and follows every link inside the site, at most `--max` pages. Name in `--start` a page
@@ -17,7 +17,9 @@
  * seen). A form's address is never asked for.
  *
  * With `--external` each address on another site is asked for once, by a plain client that
- * names no project. Gone (404, 410) or no such host is broken; any other refusal is
+ * names no project. It asks none while the site's own live address is unknown, since a link
+ * to it would then pass for another site's: where no page has a canonical link, give
+ * `--own-host <domain>`, or `--own-host none` for a site with no address yet. Gone (404, 410) or no such host is broken; any other refusal is
  * printed apart, since many sites turn an automated visit away from a page that is there.
  *
  * Exit codes: 0 nothing broken · 1 bad arguments or an invalid settings file · 2 the
@@ -79,7 +81,7 @@ async function main() {
   const none = await ask(`${opts.base}/link-check-no-such-page-${process.pid}/`);
   const noSuchPage = none.html ? devStrip.strip(none.html) : null;
 
-  const ownHosts = [];
+  const ownHosts = opts.ownHost && opts.ownHost !== 'none' ? [opts.ownHost] : [];
   const answers = new Map(); // url → { why, ids } once asked
   const wanted = []; // every link: { url, jump, from, text }
   const outside = new Map(); // url → [{ from, text }]
@@ -119,7 +121,17 @@ async function main() {
       if (page.canonical) {
         try {
           const host = new URL(page.canonical, at).host;
-          if (new URL(page.canonical, at).origin !== origin && !ownHosts.includes(host)) ownHosts.push(host);
+          if (new URL(page.canonical, at).origin !== origin && !ownHosts.includes(host)) {
+            ownHosts.push(host);
+            // Addresses taken for another site's before this page named the site's own.
+            for (const [address, places] of [...outside]) {
+              const { internal } = resolveLink(address, at, ownHosts);
+              if (!internal) continue;
+              outside.delete(address);
+              for (const place of places) wanted.push({ url: internal, jump: null, ...place });
+              want(internal, 'link');
+            }
+          }
         } catch {
           // a canonical link that is no address names no host
         }
@@ -151,7 +163,8 @@ async function main() {
   const broken = groupFindings(findings);
 
   const external = [];
-  if (opts.external) {
+  const noOwnHost = opts.external && !ownHosts.length && opts.ownHost !== 'none';
+  if (opts.external && !noOwnHost) {
     const checked = await mapLimit([...outside.keys()], 4, async (url) => ({ url, ...externalVerdict(await ask(url, { follow: true })) }));
     for (const { url, state, why } of checked) {
       if (state === 'ok') continue;
@@ -159,7 +172,7 @@ async function main() {
     }
   }
 
-  const report = { broken, external, pages, files, capped, externalCount: opts.external ? outside.size : null };
+  const report = { broken, external, pages, files, capped, externalCount: opts.external && !noOwnHost ? outside.size : null, noOwnHost };
   console.log(formatReport(report));
   if (opts.out) {
     const file = resolve(opts.out);
