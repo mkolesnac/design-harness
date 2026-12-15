@@ -24,4 +24,4 @@ with no row is `composition: exploring`.
 
 ## Built so far
 
-Nothing built in a look yet: `{{paths.indexPage}}` holds one placeholder section.
+{{builtSoFar}}

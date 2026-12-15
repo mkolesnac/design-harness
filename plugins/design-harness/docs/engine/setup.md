@@ -54,7 +54,8 @@ instructions to the setup. Words that say nothing of the product are no brief.
 (`--command setup`, the request the command's own words, `--surface` and `--scope` where they
 are known): the interview is the owner's time, and one cut short is gone on with, never asked
 again. Whether to go on with an unfinished setup has been asked before this doc is read
-(`docs/engine/saved-run.md` → „An unfinished run"). After its „Start fresh", this one starts
+(`skills/improve/SKILL.md` → „A surface not set up yet", `docs/engine/create.md` → 0, by
+`docs/engine/saved-run.md` → „An unfinished run"). After its „Start fresh", this one starts
 with `--replace <the old setup's id>`, which prints its answers: each is an answer found,
 marked „(your earlier answer)", and goes into the found list of the step that would ask it
 (`docs/site/setup.md` → S1 → „What was found is listed, not asked"; `docs/ui/setup.md` → U2;
@@ -62,7 +63,7 @@ marked „(your earlier answer)", and goes into the found list of the step that 
 not listed, since nothing is written from it; and the keys are asked as step 2 says, whatever
 was answered before. A surface whose records the old setup had begun and not finished is taken
 as one that has none: its questions are asked, the files there are kept and the missing ones
-written.
+written; an answer the owner corrects now is corrected in the record the old setup wrote it in.
 
 Each step below is saved once finished, the interview topic by topic, the records file by file
 where they are several („4 — S1: topic 3"). A setup works in the tree the session sits in and
@@ -115,8 +116,9 @@ project needs one (`git init` and a first commit are the owner's).
 - **`design-harness config show` names the surface**: its settings stand as they are, and its
   `kind`, `root`, `records` (its records folder, `records.folder`, and every record's path) and
   `signIn` are read from the output.
-- **It fails** — the settings file missing, version 1 or out of date, which only a creation
-  still finds here (`/design-harness:improve` writes the file before a setup starts): write the
+- **It fails** — the settings file missing, version 1 or out of date. `/design-harness:improve`
+  has written it before a setup starts, but in a project where nothing is found but a README
+  (below, „A README the settings do not name"); a creation still finds it so here: write the
   settings as `docs/settings.md` → „Writing the settings" says, where `design-harness setup
   --dry-run --json` finds a surface; where it finds none („no surface found", exit 1), none are
   written yet. A version-1 file (design-harness 1.x) is replaced by setup, which keeps the old
@@ -146,7 +148,8 @@ takes the everyday section (below), and nothing else of it changes.
 ## Step 4 — The records
 
 Each surface the setup covers, by its kind, where it has no `PRODUCT.md`; several are taken one
-at a time, the README first, then the sites, then the apps:
+at a time, the sites first, then the README, which reads what the site's records say of the
+product, then the apps:
 
 - **a marketing site** (kind `site`, or a new one): `docs/site/setup.md`, S1 to S5 in order;
   for a new site its settings (step 3) are written between S3 and S4;
@@ -252,7 +255,8 @@ gallery folders, another surface with no records) are expected and printed as th
 **Commit what the setup wrote**, unasked: a design run works in a worktree started from a
 commit, which would not hold these files otherwise. One commit, `design-harness: set up <the
 surfaces' names>`, on the branch the session sits on, of the files the report lists as written
-or changed, each staged by its path, the settings file among them where this command wrote it.
+or changed, each staged by its path, with the settings file and every record of
+the surfaces set up that git does not hold as it stands (one a setup cut short had written).
 A file that already held uncommitted changes of the owner's before the setup changed it (a
 `CLAUDE.md`, the `.gitignore`) is left out, and the report names it: its edits are theirs to
 commit. Where the project's own commit checks refuse the commit, what they name in the setup's

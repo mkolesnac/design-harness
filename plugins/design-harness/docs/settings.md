@@ -477,9 +477,9 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   interface text, with `--context` and the writing rules the instructions name as
   `--rules-file` and `--rules-section`, and a screen's labels as interface text with those
   same rules, whatever the Voice (`--labels`; `docs/ui/core.md` → 4).
-- **When absent:** `config show` warns, naming the surface: a run on it sets it up first;
-  `config show --surface <s>` on that surface fails, and a run on it stops at step 0
-  and says so. A run on another surface goes on.
+- **When absent:** `config show` warns, naming the surface, and
+  `config show --surface <s>` on that surface fails: a run on it sets it up first
+  (`skills/improve/SKILL.md` → „A surface not set up yet"). A run on another surface goes on.
 
 ### `DESIGN.md` (`design`)
 

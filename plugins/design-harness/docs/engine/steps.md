@@ -385,9 +385,10 @@ The procedure reads the argument and sets the scope. Then:
      run designs on the tree it was started from.
   3. It saves the new worktree: `design-harness run save --entered-tree`
      (`docs/engine/saved-run.md` → „Saving as the run goes").
-  4. Where step 0 wrote the settings file, the new worktree does not hold it (a
+  4. Where step 0 wrote the settings file and no setup has committed it since
+     (`docs/engine/setup.md` → „Step 5 — Check, report and commit"), the new worktree does not hold it (a
      worktree holds only what is committed): the run writes it there the same way —
-     `design-harness setup --yes` with step 0's `--set` and `--drop` — and commits it on
+     `design-harness setup --yes` with step 0's `--surface`, `--set` and `--drop` — and commits it on
      the run's branch, its first commit, for the owner to merge with the rest. The
      report (7) then says what the main tree's copy needs before the merge: a file step 0
      created is deleted (git refuses to overwrite an untracked file); a tracked file step
@@ -1188,7 +1189,7 @@ for steps 2–5, and the build is someone else's:
   command the owner starts for it: for the facts `/design-harness:improve <the site>` with
   nothing after it, the sync that brings them and the site's pages up to date together; for the digest a site's record task,
   named on the project's site surface whatever the run's surface.
-- Where the run committed the settings file step 0 wrote (1 → „Isolation", item 4),
+- Where the run committed the settings file step 0 wrote in its worktree (1 → „Isolation", item 4),
   what the main tree's copy needs before the merge.
 - **The branch and the preview link.** A run that built has committed its work on its
   worktree's branch; the report ends with the branch's name and the preview link above

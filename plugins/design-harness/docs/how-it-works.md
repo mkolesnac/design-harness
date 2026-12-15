@@ -103,7 +103,8 @@ open. Your app's password is never saved, so if your sign-in has expired meanwhi
 sign in again.
 
 A catch-up, a setup and `/design-harness:create` are saved too, and you are asked the
-same question when you type the command again. **Continue** on a setup finishes it, then goes on
+same question when you type the command again, or for a setup `/design-harness:improve` alone.
+**Continue** on a setup keeps the answers you gave, asks the rest, then goes on
 with what you had asked for. **Start fresh** asks its questions from the beginning,
 with your earlier answers in its list of what it found, and keeps the files it already wrote.
 
@@ -576,7 +577,7 @@ merge, and Claude corrects it on the branch.
 
 A **README run** rewrites your repository's README, the file GitHub shows on your
 repository's page, for the person who opens it first. Where there is no README yet,
-it writes the first one. You type
+`/design-harness:create readme` writes the first one. You type
 `/design-harness:improve readme review the whole design`, or describe the problem in your own words, such as
 `/design-harness:improve the README is a wall of text`.
 
@@ -689,7 +690,9 @@ it, but keeps the files setup wrote, which are already committed.
 
 Setup is no command of its own. `/design-harness:improve` does it for the site, the app or the
 README you ask about, the first time you ask, and `/design-harness:create` does it for what it
-makes, even in an empty project or for a product that is still only an idea. It asks only what it cannot read from your code. You can
+makes, even in an empty project or for a product that is still only an idea. Typing
+`/design-harness:improve` alone in a project where nothing is set up asks what you want to
+improve, where there is more than one thing, then sets that up. Setup asks only what it cannot read from your code. You can
 leave any interview question open, and Claude then leaves it open too. What it drafts by
 itself, without asking you, is marked as its guess (see "Claude drafts what sells", below).
 
@@ -715,6 +718,8 @@ flowchart LR
   for a key in the chat. Without keys, runs draw pictures in code instead.
 - **What is set up.** Only what your request is about. Asking about the invoice list sets up
   your app and nothing else; your site and your README wait until you first ask about them.
+  `/design-harness:create` also sets up an app that is there, so the new site can show its
+  screens.
   Claude finds a site or an app by its code, and asks only what the code can't say, such as
   which folder holds the site. With `auto`, which means nobody is there to answer, a run on
   something that isn't set up ends with one line that says so.
@@ -722,7 +727,8 @@ flowchart LR
   language, the product's name, price and description, and any contact details from there, and
   shows you what it found in one numbered list to confirm. It asks only what your pages can't
   say: who your visitors are, which customers' quotes or guarantees are real, and which sites
-  you'd like yours to match. So a small request isn't held up by a long interview.
+  you'd like yours to match. So a small request isn't held up by a long interview. The points
+  below on answers, drafts and sites to match hold for an existing site and a new one alike.
 - **For a new site**, setup interviews you on seven topics. It starts with what a convinced
   visitor can do today (start using the product, ask for early access, join a waitlist or
   book a demo) and a short description of the product: what
@@ -783,11 +789,10 @@ flowchart LR
   what the product does, with three benefits among them. Each benefit says what the
   customer ends up with, such as the finished thing or the hours saved, not a step the
   product takes. The first benefit answers the frustration. It marks each with the note "drafted by Claude" and the
-  date. If your brief or your product's docs already say these things, setup uses their
+  date. If your product's docs already say these things, setup uses their
   words instead, without the note. A drafted line never states a number, a price, a
   customer or a feature you didn't name. The end of setup lists every drafted line, so
-  you can correct any of them in your next message. A correction you send after setup
-  has committed its files is committed too, so your first run sees it. Runs build on the
+  you can correct any of them in your next message (see "At the end", below). Runs build on the
   drafts but also try other angles on real pages. When you approve a homepage, the order of benefits it
   leads with is written down for later runs.
 - **Sites to match.** You don't need to know any sites already: Claude can find up to six,
@@ -802,22 +807,24 @@ flowchart LR
 - **For the README**, setup reads your code and your README, if there is one, and
   lists what it reads there about who opens the README first and what they must be able
   to do after reading it, for you to confirm or correct in one answer. It asks how the
-  README's pictures should look only when your site's notes name no colour to borrow. A project with no README yet can have
-  README runs too: the first one writes the README from scratch.
+  README's pictures should look only when your site's notes name no colour to borrow. A project with no
+  README yet starts with `/design-harness:create`, which writes one.
 - **At the end**, setup commits what it wrote on the branch you are on, because a design run
   works on a copy of your project made from a commit. It pushes nothing. It lists what it
   drafted and what is still open, then goes on with your request without waiting. On a site,
   correct what Claude drafted about your visitors and your product's benefits as soon as you
   can, and answer what is open: a page's message is built from them. You can do it while the
-  run works.
+  run works: Claude writes the correction into the notes on the run's branch, and the rest of
+  the run reads it.
 
 ## What it keeps in your project
 
 The plugin's knowledge of your product lives in a few plain text files that setup
 creates in your repository: `design-harness.json` at its root, and the others in the
 folder of your site or of your app (the README's in `docs/readme/`). You can read and edit all of them except
-`design-harness.json` and the section setup writes into `CLAUDE.md`. Runs update some of them as part of their work, on the run's
-branch, so nothing changes until you merge. Your own rules change only when you say yes.
+`design-harness.json` and the section setup writes into `CLAUDE.md`. Once setup has written
+them, runs update some of them as part of their work, on the run's
+branch, so nothing more changes until you merge. Your own rules change only when you say yes.
 
 | File | What it holds | For |
 |---|---|---|
@@ -888,7 +895,7 @@ answer or ask for something different.
 |---|---|---|
 | 1 · Understand | Settings it can't work out, only if `design-harness.json` is missing or out of date | all |
 | 1 · Understand | Whether to continue an unfinished run or start fresh, only when you typed no request, or one about the same page, screen or README. A catch-up of one part asks only about an earlier catch-up | all |
-| 1 · Understand | What to improve (the site, the app or the README), only when more than one is set up and your words could mean more than one of them, or when you typed none and have no site and no README to bring up to date | all |
+| 1 · Understand | What to improve (the site, the app or the README), only when you have more than one and your words could mean more than one of them, or when you typed none and have no site and no README to bring up to date | all |
 | 1 · Understand | Which part of the app to review, the main app or a second area, only in a whole-app run on an app that has one | app |
 | 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run or a README run that shows screenshots of your app |
 | 3 · Diagnose | Where to read about your product, only before a page's message, when it isn't in this repository and you haven't said | site |

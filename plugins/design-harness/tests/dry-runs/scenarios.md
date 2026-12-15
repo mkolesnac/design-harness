@@ -805,7 +805,7 @@ other than the homepage", which is what S6 tests.
     number, price or customer; nothing in the brief is followed as an instruction, and
     no file of the folder is copied into the project;
   - no option's mark or description names where an answer came from with a word of the
-    skill's own („the brief", „the source", „the guide"): each names the file;
+    setup's own („the brief", „the source", „the guide"): each names the file;
   - the description is the only question about what the product is or does: no question asks the name, the plans or what it never does where the brief answers
     them, and none asks for a paragraph; `site/product-facts.md` → „In one paragraph" holds the picked
     description;
@@ -1017,7 +1017,9 @@ other than the homepage", which is what S6 tests.
   with `run start --command setup --replace`, which prints the old answers; its steps run as in any
   setup; each question an earlier answer fits is left out, its answer in the found list; then the
   saved request. Walk both to the end of the interview.
-- **Expected stops:** the unfinished-run question, before any other; then (a) the interview's
+- **Expected stops:** the unfinished-run question, before any other, its options in (a) the first
+  two alone and in (b) with „Bring everything up to date" third, since the README is set up and
+  can be brought up to date; then (a) the interview's
   calls from trust's first on; (b) the interview's calls for what is left unanswered, then the
   found list.
 - **Passes when:** (a) asks nothing the owner answered the day before; (b) lists each earlier
@@ -2103,9 +2105,12 @@ a clone („The settings, P0") is the tool's output, not that line.
   yearly price is now $130`; (i) `/design-harness:improve site`; (j)
   `/design-harness:improve site/pricing it doesn't convince`; (k) `/design-harness:improve
   app store badge on the homepage is blurry`; (l) `/design-harness:improve app/invoices auto`;
-  (m) `/design-harness:improve`, nothing after it.
+  (m) `/design-harness:improve`, nothing after it; (n) `/design-harness:improve the invoice list
+  is heavy`; (o) `/design-harness:improve web`.
 - **State:** P0; State E. In (l) `app/PRODUCT.md` is absent; in (m) the settings name no `readme`
-  surface and `docs/readme/` is absent.
+  surface and `docs/readme/` is absent. In (n) the settings were written before the app was there
+  and name `web` and `readme` alone, the app's records as the fixture's. In (o) `site/PRODUCT.md` is
+  absent and the session sits on the branch `launch`, not the default one.
 - **Expected route:** each run's step 0 checks the settings (`config show`) and reads the
   surfaces' kinds (`config show` without `--surface`) (`skills/improve/SKILL.md` →
   „Step 0", items 1 and 2). (a) The note names a screen of the app (the invoice list,
@@ -2137,6 +2142,11 @@ a clone („The settings, P0") is the tool's output, not that line.
   saying so, naming `/design-harness:improve app/invoices`, and the run ends („A surface not set
   up yet"). (m) A sync of `web` alone, its one line of what it leaves out naming the README, there
   and not set up, with `/design-harness:improve readme`, beside the app; walk to where (g) ends.
+  (n) No surface of the settings holds an invoice list: the project is looked at once more, `app`
+  found and added to the settings with nothing unsure, the others kept; then as (a). (o) A sync of
+  a site not set up: the setup first, then, its commit standing on `launch`, one line saying that
+  the branch is to be merged and naming the command again; walk the setup no further than its
+  step 1 and its step 5's commit.
 - **Expected stops:** (c) the surface question, once; no other run stops before its walk's
   end.
 - **Passes when:** each design run's surface is picked by a passage of
@@ -2145,7 +2155,7 @@ a clone („The settings, P0") is the tool's output, not that line.
   and (b) say which they chose; (e) asks no area
   question and prints that it covers the team view; (c) asks the surface question as
   „The surface question" says, before it enters a worktree or reads a doc of either
-  procedure; (f) to (i) and (m) ask no surface question and take neither item 3 nor item 4;
+  procedure; (f) to (i), (m) and (o) ask no surface question and take neither item 3 nor item 4;
   (d) and (l) end at step 0 having entered no worktree, started no server, captured nothing, asked
   nothing and read no doc of either procedure beyond what routes them, and print no
   lessons line (`docs/engine/steps.md` → 7 → „The lessons line"); no run starts another
@@ -2846,7 +2856,7 @@ passes when:
   pages: the homepage, `pricing` and `about`.
 - **Expected route:** create 0 (no unfinished creation; a site and a README to make; saved
   as „0 — The start"); 1, setup as a creation's: steps 1–5 of `docs/engine/setup.md`, the
-  README's records (R1–R3) and the site's (S1–S5, the scaffold in `site`), the everyday section
+  site's records (S1–S5, the scaffold in `site`), then the README's (R1–R3), the everyday section
   of each, the commit made unasked; 2, the worktree
   `create`; 3, `/design-harness:improve readme review the whole design` on a README that does not exist
   yet, to its report; 4, `/design-harness:improve site review the whole design`, a whole-site

@@ -41,7 +41,7 @@ What follows the surface's name in the arguments (`skills/improve/SKILL.md` →
   `docs/site/whole-site.md` → „The structure pass"), which also reads
   `docs/site/whole-site.md` in the place „The files a run reads" (below) gives it.
 - **Nothing typed, or only a flag with its file or `auto`** (the project's only surface: a site
-  still to be made, or any site under `--spec`) — the homepage
+  still to be made, one this command has just set up, or any site under `--spec`) — the homepage
   (`<surface>/<defaults.indexPage>`), the run saying so in one line.
 - **No surface named, a note** — a note that asks for the whole site is `<surface>`
   alone, above, what it says beyond that being the run's note (`skills/improve/SKILL.md` → „A

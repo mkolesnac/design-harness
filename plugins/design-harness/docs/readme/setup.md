@@ -30,7 +30,7 @@ each with the file it came from; never run the project's own commands.
 ## R2 — Ask what the project cannot say
 
 One `AskUserQuestion` call. A question the project has a reading for
-(items 1 and 2, and item 2 always has one) is not asked: its reading, marked „(from the
+(items 1 and 2, and item 2 always has one, but in a repository that holds nothing to read) is not asked: its reading, marked „(from the
 code)", goes into a found list, numbered, printed before the call and confirmed by one
 question of the call, as `docs/site/setup.md` → S1 → „What was found is listed, not asked" says. Item 1 without a reading, and item 3 where it is asked, are the call's other questions. The readings:
 

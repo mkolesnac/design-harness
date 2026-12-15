@@ -12,7 +12,8 @@ agents, the servers, and any answer that may hold a password or a key.
 
 **The runs that are saved:** every design run, under `--spec` and `auto` too, every setup,
 every sync and every creation. A `--verify` run and a site's record task (`skills/improve/SKILL.md` →
-„Step 0", item 4) are short and are not: they skip this doc.
+„Step 0", item 4) are short and are not: they skip this doc, but for an unfinished setup of their surface
+(below).
 
 ## An unfinished run
 
@@ -37,9 +38,12 @@ window. With none, the run goes on and says nothing of it.
   they are, and the run says in one line which they are and that they stay saved. Where
   the owner asks in so many words to go on with a run that has already reported, `run list
   --all` names it.
-- **An unfinished setup** — any `/design-harness:improve` whose surface, its arguments
-  reading as `skills/improve/SKILL.md` → „Step 0" says, is the setup's, whatever it asks for:
-  that surface cannot be worked on before its setup is finished.
+- **An unfinished setup** — every `/design-harness:improve` on its surface, whatever it asks
+  for, a site's record task and `--spec` included, since that surface cannot be worked on before
+  its setup is finished: it is asked about once the surface is known (`skills/improve/SKILL.md` →
+  „A surface not set up yet"). Under `auto` the surface counts as not set up, and the run ends as
+  that section says. A setup of another surface is left as it is, and named in the same line as
+  the runs left.
 - **`/design-harness:create`** — every creation listed.
 
 **The unfinished-run question.** Where the command is about one, one `AskUserQuestion`
@@ -53,12 +57,14 @@ on with it?" — no step numbers, no file names. Its options:
 - „Start fresh" — its description says what goes: „Throws away its drawings" and, where
   the run has a branch of its own (`run list` says where it is not), „and its unfinished
   branch <branch>, with what is built on it", then „and starts this from the beginning.
-  Your product's notes stay.";
+  Your product's notes stay."; for a setup: „Asks again from the beginning; your earlier answers
+  are listed for you to confirm. Files setup already wrote stay.";
 - with no argument to `/design-harness:improve`, where none of the runs listed is a sync
   and the project has something to sync: „Bring everything up to date" — „This work stays
   saved, and Claude checks what changed in the product instead. To start on something else,
   type it under Other."; otherwise „Something else" — „This work stays saved, and you start
-  on another request."
+  on another request." Neither is offered for a setup where the command names its
+  surface, or that surface is the project's only one: there is nothing else to do there first.
 
 Where the command is about several, the options are the three saved last, „Continue:
 <what, in plain words>" each, the first marked „(Recommended)", then, with no argument
@@ -101,7 +107,7 @@ it in one line.
 
 - „Continue", „Go on here instead" (with `--take-over`) → „Going on with a run", below.
   A setup gone on with is followed, once it is finished, by the request typed now, or where
-  none was typed by the one it was saved with.
+  none was typed by the one it was saved with, a sync or a design run as that request asks.
   A sync gone on with takes news the owner typed now as rows more of its Step 1, each taken
   through the steps already finished on its own, what those steps had settled standing as it
   is. Where the command typed now covers a site or a README the saved sync does not, the

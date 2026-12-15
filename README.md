@@ -57,7 +57,8 @@ or, for a project with no site or no README yet:
 ```
 
 The first time a command is about your site, your app or your README, it sets that one up
-before it starts, then goes on with your request. It works in an existing project or, with
+before it starts, then goes on with your request. `create` also sets up an app that is there,
+so the new site can show its screens. It works in an existing project or, with
 `create`, in an empty one. Setup:
 
 1. **checks the machine** and fixes what it can (the playwright-cli skill, the plugin's
@@ -245,7 +246,7 @@ To upgrade:
    claude plugin update design-harness@design-harness
    ```
 
-3. **Run `/design-harness:init` once** (3.x's setup command), in a Claude Code session at the
+3. **Run `/design-harness:init` once** (the setup command 3.x had; 4.0.0 has none), in a Claude Code session at the
    project's root. It
    rewrites the short section it keeps in each surface's `CLAUDE.md` (the everyday
    section, which tells every session how to work on that surface), and asks only what it

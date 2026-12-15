@@ -41,7 +41,7 @@ not one of the four. The options:
   - an earlier answer: „(from your answer)".
 
   An answer resting on several files names each, up to three, then „and its docs". No
-  mark or option description uses a word of this skill's own for the source („the
+  mark or option description uses a word of the setup's own for the source („the
   brief", „the source", „the guide", „the repository" alone): the owner gave a file, a
   folder or a link, and knows it by that. The drafted
   description is neither a fact quoted nor a proposal: the fact and bet rules below do
@@ -468,8 +468,7 @@ Open line's own text, and a missing name or language stops the setup, and the co
 The mechanical placeholders take their values from this run, never an Open
 line: `{{surface}}` is the surface's name — the folder's name, as setup names it
 (`docs/settings.md` → „`surfaces`") — and each `{{paths.…}}` a path relative to the
-project root: `{{paths.indexPage}}` `<folder>/src/pages/index.astro` for the scaffold
-(else the site's homepage file), `{{paths.factsFile}}`, `{{paths.personasFile}}` and
+project root: `{{paths.factsFile}}`, `{{paths.personasFile}}` and
 `{{paths.stylesDir}}` the paths of the records `facts`, `personas` and `imageStyles` —
 where the settings name the surface already, its `surfaces.<s>.records.facts`,
 `.personas` and `.imageStyles` from Step 3's `config show` (`recordPaths` may put them
@@ -525,7 +524,12 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
     rule under a step's heading yet. The owner adds rules there; a run adds one only
     where the owner asks for it (`docs/engine/steps.md` → 8).
 - **`<folder>/IDENTITY.md`** from `IDENTITY.template.md`: line 1 `look: exploring`, an
-  empty Pages table, nothing fixed.
+  empty Pages table, nothing fixed. `{{builtSoFar}}`: for a new site, „Nothing built in a look yet:
+  `<the index page's path>` holds one placeholder section."; for a site that exists, which a run
+  takes as its current candidate, „The current candidate is the site as it stood on <today>, before
+  its first design run: <each page of `surfaces.<s>.pagesDir`, by name>, each built whole, its body
+  as well as its frame and head. No record describes its look yet: the pages and the stylesheet
+  do.".
 - **No `DESIGN.md`**: the first build of a look writes it.
 - **`<folder>/product-facts.md`** from `product-facts.template.md`: minimal. The stamp
   is the owner's dated word, `Verified by the owner: <today>.` (where the repository
