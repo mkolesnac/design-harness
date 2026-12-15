@@ -173,14 +173,17 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   body read from the tree being checked: the installed plugin is a pinned release, and its
   walker's instructions lag the tree a change is made in. Each walker reads in full the skills and docs its set's runs follow and the
   fixture project's settings file with every record its set's runs read, walks each run
-  step by step citing the passage each step follows, and returns pass or fail for every
-  criterion common to every set and for its runs' own, with the passage at fault and a
-  proposed fix. A walk reads a set's twenty or thirty files in full, and a change to a
+  step by step citing the passage each step follows, and holds it to every criterion
+  common to every set and to its own. It returns a result per run, each failure with the
+  passage at fault and a proposed fix, and a few lines a run; it keeps the walk itself, to
+  be asked for it (`SendMessage`) where a fix needs the steps around a failure. A walk
+  reads a set's twenty or thirty files in full, and a change to a
   file every set reads sends every set back to the start, so the walk is ordered to find
   what is wrong as cheaply as it can. **Only a failure is fixed in the change, and only a
   failure walks a set again.** A failure names the run, the step and what a run following
   the text would do wrong there: stop, guess, contradict a passage, or do something its
-  criteria rule out. Every other finding is a note — wording, a clearer reference, a
+  criteria rule out. Two passages that say different things, one of them the change's, are a
+  failure too where no run of the set meets the difference. Every other finding is a note — wording, a clearer reference, a
   passage that could say more. A careful reader of the procedure always finds notes, so a
   change that fixed them and walked again would find a fresh set each time and never
   settle: a note is never fixed in the change whose walk found it. It is a follow-up, and
@@ -190,8 +193,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   of its own, and names the dropped ones. A note names nothing a run would get wrong, so
   few pass, and the rounds end. The walk of a change that takes follow-ups judges
   failures only, as every walk does, and the notes it finds are judged in turn. A walker's
-  prompt asks for pass or fail per criterion, each failure with the passage at fault and
-  a fix, and nothing more:
+  prompt asks for the report its instructions describe, and nothing more:
 
   1. **The rules the change touches are found before anything is walked.** Name each rule
      of the procedure the change adds to or alters — where a run may stop, what it reads

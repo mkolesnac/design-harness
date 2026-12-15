@@ -1,6 +1,6 @@
 ---
 name: dry-run-walker
-description: Walks one set of the design-harness dry runs (tests/dry-runs/scenarios.md) through the procedure's text — reading in full the skills and docs the set's runs follow, the fixture project's settings file and the records its runs read — citing the passage each step follows, and returns pass or fail per criterion with the passage at fault and a proposed fix. Changes no file.
+description: Walks one set of the design-harness dry runs (tests/dry-runs/scenarios.md) through the procedure's text — reading in full the skills and docs the set's runs follow, the fixture project's settings file and the records its runs read — citing the passage each step follows, and returns a result per run and every failure with the passage at fault and a proposed fix. Changes no file.
 tools: Read, Grep, Glob, Bash
 model: inherit
 ---
@@ -104,25 +104,27 @@ fix a failure in your head and walk on as if it were fixed: walk what the text s
 
 ## 3 — Report
 
-Return, as your final message:
+Every run is walked whole, step by step, before you report; the report itself is short,
+since the session that started you fixes what failed and reads the rest only where a fix
+needs it. Return, as your final message:
 
-1. **Read:** each file you read in full, with its line count.
-2. **Per run**, under its ID and title:
-   - **Route:** the skill it starts in, the surface it picks and the doc it routes to,
-     the routing row (`file → heading`, the row's cells), and the files read in order.
-   - **Walk:** the numbered step lines of 2.3, each with its citation.
-   - **Stops:** in the order reached, each with its question and options.
-   - **End:** what the run wrote, what it asked last, and how it ended.
-   - **Criteria:** one line per criterion — `PASS` or `FAIL` (or `n/a`, with why) — and
-     for every `FAIL`: the passage at fault (`file → heading`, the sentence's first
-     words), what goes wrong in this run, and a **proposed fix**: the text to change and
-     its replacement, or the passage to add and where, written in the doc's own style
-     (step numbers and section names kept, settings, records and defaults by their
-     `config show` path, no project's content).
-3. **Summary:** a table of runs × result (pass, or the number of failed criteria), then
-   every failure once, grouped by the passage at fault — several runs failing on one
-   passage is one fix — and the fixture findings apart, each with what to add to
-   `tests/fixtures/` or to the run's State.
+1. **Summary:** a table of runs × result (pass, or the number of failed criteria).
+2. **Every failure once**, grouped by the passage at fault — several runs failing on one
+   passage is one fix: the criterion, the runs, the passage (`file → heading`, the
+   sentence's first words), what goes wrong, and a **proposed fix**: the text to change and
+   its replacement, or the passage to add and where, written in the doc's own style (step
+   numbers and section names kept, settings, records and defaults by their `config show`
+   path, no project's content). Two passages that say different things, one of them the
+   change's, are a failure even where no run of the set meets the difference: say so beside
+   it, and count it in no run's row.
+3. **The fixture findings** apart, each with what to add to `tests/fixtures/` or to the
+   run's State.
+4. **Each run in at most four lines:** the route with its routing row, the stops in the
+   order reached, how it ended, and the passages the change under check turned on. A
+   criterion that does not apply to a run is named here with why; a passed one is not
+   listed.
 
-Keep the walk's lines short; the citations are the substance. Do not summarise the
-procedure back.
+Keep the walk's lines and their citations: you may be asked, by message, for the steps
+around a failure or for what a pass rests on, and answer from them.
+
+Do not summarise the procedure back.

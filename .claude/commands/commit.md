@@ -159,7 +159,9 @@ default means, add the sets of 2–4 whose runs have it so.
 Name the sets, then walk them in that section's order. **Only a failure is fixed in this
 commit, and only a failure walks a set again.** A failure names the run, the step and
 what a run following the text would do wrong there: stop, guess, contradict a passage,
-or do something the scenario's criteria rule out. Every other finding is a note, however
+or do something the scenario's criteria rule out. Two passages that say different things,
+one of them the change's, are a failure too where no run of the set meets the difference.
+Every other finding is a note, however
 good — wording, a clearer reference, a passage that could say more. A note is never
 fixed in the commit whose walk found it, and never sends a set back to be walked: it is a
 follow-up, judged in step 7, and then done in this session as a commit of its own or
@@ -179,9 +181,9 @@ own walk finds are judged in turn.
    in place of opening the files, and to open a file only to find a passage again. A walker is a `general-purpose` agent whose prompt opens with the body of
    `plugins/design-harness/agents/dry-run-walker.md` as it is in this tree (all below its
    front matter), never the installed plugin's `design-harness:dry-run-walker`: the
-   installed copy is the pinned release's, and its instructions lag this tree's. Its prompt asks for pass or fail per criterion,
-   each failure with the passage at fault and a fix, and asks for nothing else: no list of
-   improvements. Fix and stage each failure, have the fix checked as item 1 checks the
+   installed copy is the pinned release's, and its instructions lag this tree's. Its prompt asks for the
+   report its instructions describe, and for nothing else: no list of improvements. Where a
+   fix needs the steps around a failure, ask the walker for them (`SendMessage`). Fix and stage each failure, have the fix checked as item 1 checks the
    change (one fresh agent, the whole staged diff; what it finds is fixed and staged
    before any set walks on it), and walk the set again with a fresh walker until it
    passes. A walker that stops on a server error or the usage limit is resumed
