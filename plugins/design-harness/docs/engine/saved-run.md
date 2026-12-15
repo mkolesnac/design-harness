@@ -1,7 +1,7 @@
 # The saved run — what outlives a session, and how a run goes on
 
-Read at step 0 by every `/design-harness:improve`, `/design-harness:init` and
-`/design-harness:sync`. A run is long, and the session it runs in can end anywhere: a
+Read at step 0 by every `/design-harness:create`, `/design-harness:improve`,
+`/design-harness:init` and `/design-harness:sync`. A run is long, and the session it runs in can end anywhere: a
 limit reached, a window closed, an owner who answers tomorrow. `design-harness run`
 (`--help` prints its commands) keeps what the run has, so the same command typed again
 goes on with it instead of starting over.
@@ -10,14 +10,14 @@ What is kept (`docs/settings.md` → „The saved runs"): the request, the steps
 owner's answers, the run's folder and its worktree. What is not: the conversation, the
 agents, the servers, and any answer that may hold a password or a key.
 
-**The runs that are saved:** every design run, under `--spec` and `auto` too, every setup
-and every sync. A `--verify` run and a site's record task (`skills/improve/SKILL.md` →
+**The runs that are saved:** every design run, under `--spec` and `auto` too, every setup,
+every sync and every creation. A `--verify` run and a site's record task (`skills/improve/SKILL.md` →
 „Step 0", item 4) are short and are not: they skip this doc.
 
 ## An unfinished run
 
-Before the run starts anything, `design-harness run list --command <improve | init |
-sync>` prints the unfinished runs of its kind: the request, the steps finished, the
+Before the run starts anything, `design-harness run list --command <create | improve |
+init | sync>` prints the unfinished runs of its kind: the request, the steps finished, the
 owner's answers, and whether each is free, held by this session or still open in another
 window. With none, the run goes on and says nothing of it.
 
@@ -30,7 +30,8 @@ window. With none, the run goes on and says nothing of it.
   they are, and the run says in one line which they are and that they stay saved. Where
   the owner asks in so many words to go on with a run that has already reported, `run list
   --all` names it.
-- **`/design-harness:init` and `/design-harness:sync`** — every one listed.
+- **`/design-harness:create`, `/design-harness:init` and `/design-harness:sync`** — every
+  one listed.
 
 **The unfinished-run question.** Where the command is about one, one `AskUserQuestion`
 call, one question, asked before any other of the run's but the settings' (step 0). It is
@@ -65,6 +66,14 @@ cleared or summarised), it is asked about and resumed as any other.
 comes next") asks nothing either: an unfinished run of the same request in the sync's
 worktree is continued.
 
+**A part of a creation** — the setup and the design runs `/design-harness:create` starts
+(`docs/engine/create.md`) — asks nothing about unfinished work either. It is started with
+`--part-of <the creation's id>`, so `run list` names it only beside that id (`run list
+--part-of <id>`) and no other command offers it alone: it is gone on with through the
+creation. Where the creation goes on, an unfinished part of the same request is continued
+(„Going on with a run", below), and any other part is thrown away
+(`design-harness run discard <id>`).
+
 **Under `auto`** nothing is asked. A free run started under `auto` by the same arguments,
 word for word, whose worktree is the one this session sits in, or that has none, or where
 this session sits in none, is continued. Any other is left as it is, and the report names
@@ -91,8 +100,11 @@ that ends at step 0 leaves nothing; a setup and a sync where their skill says. T
 arguments are written to a file in the session's scratchpad, then:
 
 ```
-design-harness run start --command <improve|init|sync> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>] [--scope <the scope, as the owner would name it>] [--auto]
+design-harness run start --command <create|improve|init|sync> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>] [--scope <the scope, as the owner would name it>] [--auto] [--part-of <the creation's id>]
 ```
+
+`save` and `finish` without an id act on the run this session took up last: a part while it
+runs, its creation again once the part is finished.
 
 **The run's folder** is the one it prints. From then on „the scratchpad", `<scratchpad>`
 and „the run's scratch folder" in every doc mean that folder: what is written beside it is
@@ -187,6 +199,12 @@ it is:
   the end is answered, `design-harness run finish` removes its record; the branch stays.
 - **A run that ends building nothing**, and one under `--spec`, once it has reported and
   step 8's skill has too, runs `design-harness run finish`.
+- **A part of a creation**, not under `auto`, runs `design-harness run finish` right
+  after its report (`docs/engine/create.md` → „A part's start and end"): the creation goes
+  on, and holds what the part found in its own notes.
+- **A creation** is finished as `docs/engine/create.md` says, and its finish removes the
+  record of each part still saved; thrown away, it takes its parts, and the worktree any
+  of them made, with it.
 - **A run under `auto`**, whatever it built, runs `design-harness run finish` right before
   its report, once its server is stopped and any worktree it must leave is gone: the
   report is its last message, which is all its caller gets back.

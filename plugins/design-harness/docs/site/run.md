@@ -342,7 +342,8 @@ decision-stop item:
   „Keep today's page" at the compositions stop or the first-screens stop.
 
 Every other run — fixes, a picture, a section, a build on the current candidate, a page
-kept settled — asks nothing about settling.
+kept settled — asks nothing about settling. Nor does a run that is a part of a creation:
+the creation asks it (`docs/engine/create.md` → 5 and „The end").
 
 A `--spec` or `--verify` run asks no settle question (above, „Spec and verify modes"): it
 ends as `docs/engine/steps.md` → 7 → „Under `--spec` and `--verify`" says.

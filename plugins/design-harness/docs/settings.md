@@ -875,14 +875,16 @@ and cookies belong to the host, not the port.
 
 ## The saved runs
 
-`design-harness run` keeps each design run, setup and sync that is not over yet in
+`design-harness run` keeps each design run, setup, sync and creation that is not over yet in
 `<main tree>/.design-harness/runs/<id>/`, so a later session can go on with it
 (`docs/engine/saved-run.md`): the request in the owner's words, the finished steps, the owner's answers, the run's
 worktree and branch, and a copy of the run's folder in the session's scratchpad. The
 plugin's `keep-run` hook adds each answer the owner gives, and saves the folder after it,
 after each agent's return and at the session's end. **An answer that may hold a password
 or a key is never saved**, only that it was given: a resumed run asks for it again where a
-step still needs it. The record goes when the run is over or the owner throws it away. A
+step still needs it. The record goes when the run is over or the owner throws it away. The setup and the
+design runs a creation starts are saved as its parts, gone on with through it and gone with
+it. A
 run that has reported and that nobody came back to goes after 14 days, or once its branch
 is merged; its branch is never touched.
 
@@ -976,6 +978,7 @@ plugin disagree.
   a surface's `CLAUDE.md` is the plugin's text, rewritten each time
   `/design-harness:init` runs, and is exempt.
 - **The skills, with their arguments** as each skill's `argument-hint` gives them:
+  - `/design-harness:create` `[note…]`
   - `/design-harness:init` `[<folder>] [<brief file>] [auto]`
   - `/design-harness:improve` `[<surface>[/<page or route>]] [note…] [--spec <file> | --verify <spec file>] [auto]`
     — what each argument means, a folder of captures the note names included:
@@ -1005,7 +1008,7 @@ plugin disagree.
   `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
-  whole: `engine/saved-run`, `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,
+  whole: `engine/create`, `engine/saved-run`, `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,
   `settings`, `site/app-pictures`,
   `site/core`, `site/facts`, `site/look`, `site/maintain`, `site/page`, `site/pictures`,
   `site/records`, `site/run`, `site/settle`, `site/sync`, `site/verification`, `site/voice`,

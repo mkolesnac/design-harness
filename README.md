@@ -122,6 +122,7 @@ From a Claude Code session in the project:
 | Skill | What it does |
 |---|---|
 | `/design-harness:init` | sets the project up, once (above) |
+| `/design-harness:create` | makes a new marketing site, a new README, or both, in one go: sets the project up where it isn't, then builds everything on one branch you merge |
 | `/design-harness:improve` | every design run, on the site, the product UI or the README: say what is wrong, or name a page, a screen or a surface |
 | `/design-harness:lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
 | `/design-harness:sync` | brings the marketing site back in step with the app: finds what changed in the app's code, then corrects, removes or adds it on the pages and in the product facts, on a branch you merge |
@@ -154,6 +155,15 @@ settle the look or a page, asked by a run at its end anyway), `refresh the facts
 product facts alone brought up to date with the product, line by line on your yes; `sync`
 does it together with the pages), and `voice <export…>` (what customers said, counted into the voice
 digest).
+
+`/design-harness:create` needs nothing after it. It makes what the project lacks: a site,
+where there is none or only the starter page, and a README, where there is none. Words
+after it such as "just the website" narrow it; other words describe the product. You
+answer setup's questions, then pick the homepage's message, one of three looks, and any
+pictures it shows you alternatives for. Once the homepage is built, it asks whether to
+settle on that look and build the other pages. It then builds each other page by itself in
+that look, and shows you all of them at the end. Typing it again after a break asks
+whether to continue where it stopped or start fresh.
 
 `/design-harness:sync` needs nothing after it. It asks, in one go, only what the code can't
 answer: whether to take down a page or a customer's quote about a feature that is gone, redraw a picture that

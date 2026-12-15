@@ -5,7 +5,8 @@
 design-harness is a plugin for Claude Code that redesigns your product's **marketing
 site** and your **app**, one page or screen at a time, the way a careful design studio
 would. It can also rewrite your repository's **README**, the page GitHub shows on your
-repository, so a newcomer understands it in a glance.
+repository, so a newcomer understands it in a glance. If your project has no site or no
+README yet, it can make them from nothing in one go.
 
 You say what feels wrong, for example "the invoice list is heavy" or "the pricing page
 doesn't convince", and Claude takes it from there. It photographs the page in every state,
@@ -17,7 +18,7 @@ so the next run starts closer to what you want.
 
 ## How you use it
 
-Everything goes through four commands, typed in Claude Code, in your project. These
+Everything goes through five commands, typed in Claude Code, in your project. These
 three carry each design request:
 
 ```mermaid
@@ -45,6 +46,11 @@ flowchart LR
 The fourth, **`/design-harness:sync`**, is for later, when your app has changed and your
 site may no longer match it. You type it alone, and it finds what changed from your app's
 code (see "Keeping the site in step with your app").
+
+The fifth, **`/design-harness:create`**, is for a project with no marketing site (or only
+the one-page starter site setup can make) or no README yet. You type it alone, and it makes them in one go: it sets the project up where
+needed, then builds the whole site and the README on one branch (see "Making a new site or
+README in one go").
 
 Claude runs everything else behind the scenes: the screenshots, the measurements and
 the reviewers. Nothing needs configuring by hand.
@@ -88,8 +94,8 @@ choose whether to go on there or here. A window that crashed or was closed doesn
 open. Your app's password is never saved, so if your sign-in has expired meanwhile, you
 sign in again.
 
-`/design-harness:init` and `/design-harness:sync` are saved too, and ask the same question
-when you type them again. **Start fresh** on a setup asks its questions from the beginning,
+`/design-harness:init`, `/design-harness:sync` and `/design-harness:create` are saved too,
+and ask the same question when you type them again. **Start fresh** on a setup asks its questions from the beginning,
 with your earlier answers in its list of what it found, and keeps the files it already wrote.
 
 ## What happens in a design run
@@ -381,7 +387,8 @@ that needs a new layout, it draws one and builds it if its checks pass, without 
 
 "Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
 pick the site's structure, meaning which pages there are and how they link, from 2–3
-proposals.
+proposals. The one exception is a new site made by `/design-harness:create`, where Claude
+picks the structure itself.
 
 ## Keeping the site in step with your app
 
@@ -510,6 +517,69 @@ The README's notes live in `docs/readme/` at your repository's root: its `PRODUC
 which pictures it shows) and its `DESIGN.md` (the pictures' colours and fonts). The
 pictures live in `docs/readme/pictures/`. A README run works on the README at your
 repository's root.
+
+## Making a new site or README in one go
+
+`/design-harness:create` makes what your project doesn't have yet: a marketing site, where
+there is none, and a README, where your repository has none. A site that is still the
+starter site counts as none. The starter site is a single placeholder page with your
+product's name and description and no design yet, which setup can make for you. You type it alone. Words after it such as "just the website" limit it
+to one of the two, and any other words are read as a description of your product. A site
+or README that already exists is left alone: improving it is `/design-harness:improve`'s.
+
+It works in this order:
+
+```mermaid
+flowchart TD
+  setup(["Set the project up<br>only where needed"]) --> readme["Write the README"]
+  readme --> home(["Build the homepage<br>you pick the message and the look"])
+  home --> settle(["Settle on this look<br>and build the other pages?"])
+  settle --> pages["Build each other page<br>in that look, by itself"]
+  pages --> review(["Look at the whole site<br>keep the pages' layouts?"])
+  classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
+  class setup,home,settle,review you
+```
+
+The pink, rounded boxes are where you answer questions.
+
+- **Setup** is the same as `/design-harness:init` (see "Setting a project up"), with two
+  questions fewer: what design runs should cover, and the interview's last question,
+  whether to make a starter site. Typing the command already answered both. Setup also
+  commits the files it writes without asking, on the branch you are on, because the build
+  starts from them.
+- **The README** comes first because it is quick. It asks little: at most which of two
+  opening pictures you prefer, or which account's screens of your app it may show.
+- **The homepage** comes from a design run on the whole site. That run decides which
+  pages the site has, then designs and builds the homepage, and lists the other pages to
+  build. It decides the pages without asking you, because nothing is public yet and a page
+  is easy to add or remove later. You pick the page's message, one of three looks, and any
+  picture it draws in several versions. Then it builds the homepage and checks it.
+- **"Settle on this look and build the other pages?"** You get a preview link to the
+  built homepage and three answers. "Settle and build the rest" keeps this look for every
+  page from now on. "Show me three other looks" draws three new designs for the homepage
+  beside the built one. You pick one, it rebuilds the homepage in it, and then it asks
+  again. "Stop here" keeps the homepage on its branch and builds nothing more. To go on
+  from there later, merge the branch and use `/design-harness:improve`.
+- **The other pages** are each built in the settled look without a question. Claude
+  picks each page's text and layout itself, following the message and the look you chose.
+  After each page it tells you which is next. You can stop at any point and merge what is
+  there.
+- **At the end** you get one preview link to the whole site. The report lists, for each
+  page, the text and layout Claude chose and the alternative it passed over, so you can
+  ask for that one instead. It also lists the decisions only you can make, such as a price
+  it could not find, and any page it could not finish. Ask for changes in the chat.
+- **When you say the work is done**, it asks which lessons to keep, and whether to keep the
+  pages' layouts as they are from now on. A layout you keep is improved within itself by
+  later runs, as with any settled page (see "The site's look: still being chosen, or
+  settled"). A page you leave open gets three new layouts to choose from the next time you
+  run `/design-harness:improve` on it.
+
+Everything is built on one branch, so one merge brings in the whole site and the README.
+Claude never merges it. Building a whole site takes hours. You don't have to sit through
+it. If it is cut short, type `/design-harness:create` again. As with any run (see "If a
+run is cut short"), it asks whether to continue or start fresh. Continue goes on where it
+stopped, with your picks kept. Start fresh throws away the branch with everything built on
+it, but keeps the files setup wrote, which are already committed.
 
 ## Setting a project up
 
@@ -719,10 +789,16 @@ answer or ask for something different.
 | 3 · Diagnose | Where to read about your product, only before a page's message, when it isn't in this repository and you haven't said | site |
 | 3 · Diagnose | A fix that a rule of yours forbids, or a part of a new screen's brief that one forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
 | 4 · Propose | Which alternative, only when it drew several, with "keep today's" as an answer too | all |
-| 4 · Propose | The site's structure (whole-site runs), the page's message, the look or layout, whether to build a new layout when Claude recommends your current page, which of two versions of a section, redrawn pictures and photographs | site |
+| 4 · Propose | The site's structure (whole-site runs, but not in `/design-harness:create`), the page's message, the look or layout, whether to build a new layout when Claude recommends your current page, which of two versions of a section, redrawn pictures and photographs | site |
 | 4 · Propose | Which account's screens the README may show, only when it needs a screenshot of your app and your notes name no account | README |
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
+| After the homepage | Settle on this look and build the other pages, see three other looks, or stop | `/design-harness:create` |
+| At the end | Keep the built pages' layouts as they are, all in one answer | `/design-harness:create` |
+
+`/design-harness:create` also asks the questions of setup and of the runs it starts, as
+listed above, except the site's structure, the settle question at the end of a run, and
+anything in the pages it builds by itself.
 | Learn | Which lessons to keep, all in one answer | all |
 
 `/design-harness:sync` is not a design run. It has one such moment of its own, the questions

@@ -46,7 +46,8 @@ The shared „The user is asked only which direction to take" (`docs/engine/step
 Constraints) is, on the site, the stops listed here, and a run stops nowhere else. The
 stops, each with the doc whose „Where a site run stops" holds it:
 
-- **The site's structure** — `docs/site/whole-site.md`.
+- **The site's structure** — `docs/site/whole-site.md`; not asked in a creation's
+  whole-site run, which takes the recommended structure (`docs/engine/create.md` → 4).
 - **The arguments, as text** — `docs/site/page.md`.
 - **The language sheet** — `docs/site/look.md`.
 - **The compositions** — `docs/site/page.md`.
@@ -61,6 +62,9 @@ stops, each with the doc whose „Where a site run stops" holds it:
   `/design-harness:lessons`, which the run starts there.
 - **At the end of the run, settle or keep exploring** — `docs/site/settle.md`,
   whose question the run asks itself at its end.
+
+A run that is a part of a creation (`docs/engine/create.md` → „A part's start and end")
+asks neither of the last two: the creation asks them, once, for the whole.
 
 Beside these, only the settings' questions at step 0 (the values setup is unsure of,
 `docs/settings.md` → „Writing the settings"; none under `auto`), the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An unfinished run"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the sign-in's

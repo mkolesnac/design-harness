@@ -39,7 +39,9 @@ which is built directly within the surface's records, as the everyday section of
 `CLAUDE.md`"; on a site, a new page and new copy stay a design run's); bringing the site
 up to date with an app that has changed, which is `/design-harness:sync`'s; setting a
 project or a surface up, which is `/design-harness:init`'s; filing a session's lessons
-outside a run, which is `/design-harness:lessons`'s.
+outside a run, which is `/design-harness:lessons`'s; making a site that is still its
+starter page, or a README that does not exist, in one go, which is
+`/design-harness:create`'s (it starts this skill for each of its runs).
 
 ## Arguments
 
@@ -89,7 +91,9 @@ From the project root:
    `docs/engine/saved-run.md`, which every run follows from here to its end, and take its
    „An unfinished run" — where an earlier run this command is about was cut short, the
    owner is asked whether to go on with it, and a run that goes on with one skips items 3
-   and 4, its surface and its route being the saved run's.
+   and 4, its surface and its route being the saved run's. A run a creation starts is a
+   part of it, and asks nothing here (`docs/engine/saved-run.md` → „An unfinished run" →
+   „A part of a creation").
 3. **The surface.** Under `--verify`, the spec's head names it (below); otherwise the
    one the first word names; else the settings' only surface;
    else the one the note names („the pricing page", „the invoice list", „the team view")
@@ -165,4 +169,5 @@ for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a pro
 each record task's doc asks. Every design run that built ends with its
 work committed on its worktree's branch, never merged, the report naming the branch and
 the preview link (`docs/engine/steps.md` → 7); its lessons are filed by
-`/design-harness:lessons`, which the run starts at step 8 (`docs/engine/steps.md` → 8).
+`/design-harness:lessons`, which the run starts at step 8 (`docs/engine/steps.md` → 8). A
+run a creation starts ends as `docs/engine/create.md` → „A part's start and end" says.

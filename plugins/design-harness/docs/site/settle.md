@@ -60,6 +60,12 @@ conversation. `auto` last: an unattended caller (below).
   to a session — after a session whose run ended before the owner said the work was
   done: the run reads what the session's site runs did from their reports (or the note)
   and asks as below, in the tree of the run's branch.
+- **In a creation** (`docs/engine/create.md`) the creation asks it, never the runs it
+  starts: the look's question once the homepage is built, as its homepage question
+  (there, 5), with a third option, „Show me three other looks", beside „Settle" and
+  „Stop here", which keeps exploring; each page's question once the owner says the work
+  is done, for every page built, in one question (there, „The end"). Each answer writes
+  what this doc says it writes.
 - **Never under `auto`.** An unattended run asks nothing and writes nothing here: its
   report to the caller returns the question as a decision-stop item
   (`docs/engine/steps.md` → „Unattended runs (`auto`)") — the question, its two options,
@@ -68,7 +74,10 @@ conversation. `auto` last: an unattended caller (below).
 
 ## The question
 
-One `AskUserQuestion` call, with exactly two options. „Keep exploring …" comes first and
+One `AskUserQuestion` call, with exactly two options — save in a creation, whose questions
+`docs/engine/create.md` words, with its own options and marks (5 and „The end"): there the
+owner has just seen the look or the pages built on their own picks, and the creation goes
+on only once the look is settled. „Keep exploring …" comes first and
 carries the mark „(Recommended)", unless the owner has said in their own words — not by
 a pick at a stop — that they want this look or this page kept as it stands: then
 „Settle …" comes first, carries the mark, and quotes those words in its description. A

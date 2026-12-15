@@ -1197,7 +1197,9 @@ for steps 2–5, and the build is someone else's:
   `auto`, after the decision-stop items) and before only the line the procedure names
   for a question it asks at the end of the run: „If
   you go on changing this design in this session, run `/design-harness:lessons`
-  before you finish." (8). A run that ends at step 0 with one line (no surface
+  before you finish." (8). A run that is a part of a creation prints neither that line
+  nor the end question's: the creation asks both, once, for the whole
+  (`docs/engine/create.md` → „A part's start and end"). A run that ends at step 0 with one line (no surface
   picked, a site's record task on a surface that is not a
   site, a note already met, a new screen without its brief, a `--verify` file no design run wrote or a scope that is
   not its spec's, `--spec` and `--verify` together, a README run given `--spec` or
@@ -1225,7 +1227,9 @@ report names the command the owner runs for it once the build is merged.
 ## 8 — Learnings, when the owner is done
 
 The run files its lessons itself, never at the end of a build or a fix round — the
-user tweaks the design after it is built. The run starts
+user tweaks the design after it is built. A run that is a part of a creation files none:
+the creation starts `/design-harness:lessons` once, at its end
+(`docs/engine/create.md` → „The end"). The run starts
 `/design-harness:lessons <s>` (the Skill tool, the run's surface as its
 argument):
 

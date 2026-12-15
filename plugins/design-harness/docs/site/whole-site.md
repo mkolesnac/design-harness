@@ -44,7 +44,12 @@ Joins the stops of both routes, in step 3.
   word for every page it changes (`IDENTITY.md` → „Pages"). A kept structure builds
   nothing for it. Under `auto` today's structure is kept, the run goes on in it, and a
   recommended change is listed in the report as a decision-stop item, since a page that
-  goes takes a public URL with it.
+  goes takes a public URL with it. **In a creation's whole-site run**
+  (`docs/engine/create.md` → 4) the stop is not asked: a new site has no public URL to
+  lose, so the structure agent's first-ranked structure is taken as the pick, its site
+  map printed in the stop's place and named in the report; a word of the owner's about the
+  site's pages, given before the argument agent is resumed with the pick, is taken as the
+  answer the stop would have had.
 
 ## 2 — Capture
 

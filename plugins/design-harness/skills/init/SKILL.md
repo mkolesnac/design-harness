@@ -50,11 +50,31 @@ plugin's `bin/` is on the Bash PATH — with `--surface <s>` where it takes one
   is nothing to write them from; where it is the project's only surface, the run stops
   at once.
 
+## A setup a creation starts
+
+`/design-harness:create` starts this skill as its first step where the project is not set
+up for what it makes (`docs/engine/create.md` → 1). A setup is the creation's where the
+session holds an unfinished creation when it starts (`design-harness run list --command
+create` names one „held by this session"). It runs as below, with these differences, and
+no others:
+
+- **Its saved run is a part of the creation** (`docs/engine/create.md` → „A part's start
+  and end"): it starts saving with `--part-of <the creation's id>` and asks nothing about
+  an unfinished setup (Step 1).
+- **What runs cover is not asked** (Step 3): it is what the creation makes — a site where
+  it makes one, the README where it makes one — and nothing else is added. The creation
+  has told the owner already.
+- **The starter site is made, not asked** (S1, topic 8): „Make a starter site in
+  `<folder>`" is its answer, the folder `site` unless the owner's words name another.
+- **What it wrote is committed, not asked** (Step 5): „Commit them" is its answer, since
+  the creation's worktree starts from that commit; its report leaves out the „Next" line,
+  and its record is closed as Step 5 says, the creation going on at once.
+
 ## Step 1 — The machine
 
 **First, an unfinished setup.** In a git repository (elsewhere step 3 stops the run), read
 `docs/engine/saved-run.md`, which a setup follows from here to its end, and take its „An
-unfinished run": the interview is the owner's time, and one cut short is gone on with, never
+unfinished run" (a creation's setup: its „A part of a creation"): the interview is the owner's time, and one cut short is gone on with, never
 asked again. „Start fresh" here says: „Asks again from the beginning; your earlier answers are listed for you to confirm. Files
 setup already wrote stay." Then start saving as its „Saving as
 the run goes" says (`--command init`; after „Start fresh" with `--replace <the old run's
@@ -136,7 +156,8 @@ them for now".
   - **It finds none** („no surface found", exit 1) — an empty repository, or one with no
     web framework and no records: no settings are written yet, and „What runs cover"
     (below) follows with nothing set up.
-- **What runs cover.** Asked once the surfaces are known: those the settings name, as
+- **What runs cover.** In a creation's setup, not asked: it is what the creation makes
+  („A setup a creation starts"). Otherwise asked once the surfaces are known: those the settings name, as
   current or as just written, or none. What can be added is a marketing site, where the
   project has no surface of kind `site`, and the README, where it has none of kind
   `readme`; where it has both, nothing is asked. Where the `<folder>` argument, the
@@ -597,7 +618,7 @@ audience, is open.
      peers found on the site needs no second question: its quotes are where the site
      shows them, named by page. With none to ask, there is no second call.
 8. **Running and building.** One call, asked only where the project has no site yet
-   (step 3), its text ending „If the site is in another folder, type that folder under
+   (step 3) and the setup is not a creation's („A setup a creation starts"), its text ending „If the site is in another folder, type that folder under
    Other.": „Make a starter site in `<folder>` (Recommended)" — its description: „A
    one-page site Claude builds on; your first design run gives it its look" (how it is
    built, Astro with Tailwind CSS v4, goes into `PRODUCT.md` → Stack and the report's
@@ -1292,7 +1313,8 @@ Then the report, in this order:
   `gh` line is degraded, the report says that README runs need the GitHub CLI signed in
   (`gh auth login`, the owner's).
 
-Then, **without `auto`**, one question: „Commit what this run wrote? A design run works
+Then, **without `auto`** and in a setup that is not a creation's („A setup a creation
+starts": there „Commit them" is taken unasked), one question: „Commit what this run wrote? A design run works
 in a worktree started from a commit, which would not hold these files." — „Commit them
 (Recommended)": every file the report lists as written, in one commit, `design-harness: set up <the surfaces' names>`, on the branch
 the session sits on; then „I'll commit them myself". A correction the owner sends after
@@ -1306,7 +1328,10 @@ committed: the report says the files must be committed before a run starts.
 Once that question is answered, or right before the report under `auto`, the saved run is closed
 (`docs/engine/saved-run.md` → „The end of a run": `design-harness run finish`).
 
-**Next:** `/design-harness:improve` — for a new or unsettled site,
+**Next:** for a site that is still its starter page, or a README that does not exist yet,
+`/design-harness:create`, which makes them in one go: the homepage on the argument and the
+look the owner picks, then every other page in that look (`docs/engine/create.md`). Else
+`/design-harness:improve` — for a new or unsettled site,
 `/design-harness:improve <s>/index` explores the site's design language on the homepage
 (`/design-harness:improve` alone, where the site is the project's only surface; answer
 the open lines first where they are the visitor, the offer or the benefits: the
