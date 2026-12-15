@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import {
   FILM_FRAMES_DEFAULT,
+  FILM_INSTANT_MS,
   FILM_FRAMES_MAX,
   REPORT_LIST_CAP,
   REPORT_TEXT_CAP,
@@ -336,6 +337,8 @@ describe('film steps and reduced motion', () => {
     expect(hold).toBeGreaterThan(0);
     expect(press).toBeGreaterThan(hold);
     expect(code).toContain('Number.isFinite(t.endTime)');
+    // A reduced-motion style that shortens an animation to 0.01 ms is no motion.
+    expect(code).toContain(`t.endTime > ${FILM_INSTANT_MS}`);
     expect(code).toContain("c.files['film:' + f.label + ':' + i]");
     expect(code).toContain("'Animation.setPlaybackRate', { playbackRate: 1 }");
     expect(code).toContain('entry.films = films');

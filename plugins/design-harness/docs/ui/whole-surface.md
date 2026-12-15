@@ -149,7 +149,7 @@ the incumbent design.
   navigation model it changes — its contrast measured in its own palette; its rendered
   screens go to the head of the screen queue, each entry's command carrying a note that
   says, in words from the direction's card, what the direction drew on that screen (its
-  composition, which data leads, the density), the scratchpad's mocks not outliving the
+  composition, which data leads, the density, where it moves), the scratchpad's mocks not outliving the
   run, the note also saying that the screen keeps the surface-wide tier this run built —
   its tokens and the rule `DESIGN.md` now states for them —, which the queued run
   answers as it answers any note (`docs/engine/steps.md` → 0); the rest of `DESIGN.md` stays

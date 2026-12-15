@@ -334,8 +334,9 @@ prints:
   picture, the still shown to a reader who asks for reduced motion, so it must read
   alone as any picture does. A diagram's source marks each element with the step it
   first shows in (`data-step="1"`, `"2"` …: one step per thing the reader follows, in the
-  order the words around it tell), as `DESIGN.md`'s body says („Moving pictures"); a
-  terminal session is marked by the tool. It is made as the picture's kind says, with
+  order the words around it tell), paced as `DESIGN.md`'s body says („Moving pictures",
+  where it has one); a terminal session is marked by the tool, each command and its
+  output being one thing. It is made as the picture's kind says, with
   `--animate --frames-out <scratchpad>/frames/<name>` added, and the `<picture>` the tool
   prints names its four files, the stills first. The agent reads the frames in order: a
   frame that adds nothing, adds two things at once or adds them out of the words' order
@@ -350,7 +351,9 @@ prints:
   (`skills/init/SKILL.md` → „D" → R3), and the report names it among the records the
   build wrote.
 - Every file stays under `defaults.readme.maxPictureKB` (a PNG or a moving picture's
-  WebP over it is made again at a smaller `--width`, a WebP also in fewer steps); then `design-harness doc-rules` as above; then the agent commits
+  WebP over it is made again at a smaller `--width`, a WebP also in fewer steps, a
+  session's being a shorter session); then `design-harness doc-rules` as above; then
+  the agent commits
   the pictures, their sources and the README on the run's branch.
 
 **A screenshot of the app.** Where the spec makes a screenshot of the project's app (the
@@ -394,7 +397,7 @@ The engine's step 6, with these:
    the reader's words; a reading lower than the before on either line is a miss however
    the rest reads.
 3. **Each picture** is looked at in both modes on the after captures; one that does not
-   read in a mode is a miss, fixed by its source, both files made again together. A
+   read in a mode is a miss, fixed by its source, its files made again together. A
    moving picture is judged from its frames (5 → „The pictures") and its still: the
    captures show whatever frame was playing.
 

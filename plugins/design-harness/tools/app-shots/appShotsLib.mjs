@@ -131,6 +131,13 @@ export function statesFromRoutes(routes) {
 
 const STEP_KEYS = ['click', 'hover', 'fill', 'type', 'press', 'measure', 'shot', 'film', 'report', 'scroll', 'wait', 'waitFor'];
 
+/**
+ * An animation that ends within this many milliseconds is instant: one display frame,
+ * so it is not counted or stepped through. Reduced-motion styles often shorten every
+ * animation to 0.01 ms rather than remove it.
+ */
+export const FILM_INSTANT_MS = 16;
+
 /** A `film` step's frame count when it names none, and the most it may name. */
 export const FILM_FRAMES_DEFAULT = 6;
 export const FILM_FRAMES_MAX = 24;
@@ -195,7 +202,8 @@ function checkFilm(value) {
  * transition and Web Animation it started from its start to its end in
  * `frames` evenly spaced moments (6; 2–24), a screenshot at each, written as
  * `<name>-<label>-<width>-f01.png` … — a filmstrip of motion a press starts,
- * however short; motion a script draws frame by frame is not held, and the
+ * however short, but for one that ends within a display frame (16 ms), which
+ * is instant; motion a script draws frame by frame is not held, and the
  * capture's JSON line says how many animations were stepped through),
  * `{ report: <label> }` (prints what the screen says at that moment: the focused
  * field, each open dialog's text and field values, toasts, lit rows and the
@@ -346,7 +354,7 @@ const FILM_STEP_CODE = [
   "        if (cdp) { await cdp.send('Animation.enable').catch(() => {}); await cdp.send('Animation.setPlaybackRate', { playbackRate: 0 }).catch(() => {}); }",
   '        if (f.click) await locate(f.click).nth(f.click.nth ?? 0).click(); else await page.keyboard.press(f.press);',
   '        const held = await page.evaluate(() => {',
-  '          const all = document.getAnimations().filter((a) => { const t = a.effect && a.effect.getComputedTiming(); return t && Number.isFinite(t.endTime) && t.endTime > 0; });',
+  `          const all = document.getAnimations().filter((a) => { const t = a.effect && a.effect.getComputedTiming(); return t && Number.isFinite(t.endTime) && t.endTime > ${FILM_INSTANT_MS}; });`,
   '          all.forEach((a) => a.pause());',
   '          window.__appShotsFilm = all;',
   '          return { count: all.length, end: all.reduce((m, a) => Math.max(m, a.effect.getComputedTiming().endTime), 0) };',

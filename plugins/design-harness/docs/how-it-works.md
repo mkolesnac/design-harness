@@ -202,8 +202,8 @@ their computer for less motion: they get the end of the motion at once. The run 
 in one line what moves and on which press, with a link to the mock-up where you can try
 it. After the build, the run films each motion again in your app, normally and with less
 motion asked for. A motion that doesn't show what it was meant to, or that still plays
-for someone who asked for less motion, is fixed before the run hands over. The report
-lists each motion with its frames.
+for someone who asked for less motion, counts as a miss of the build and is fixed like
+any other. The report lists each motion with its frames.
 
 **Can people find it?** A screen can be well designed and still never be reached. So an
 app run also takes one to three things your users come to do, from your request or from
@@ -804,7 +804,7 @@ them yourself.
 | Reading | A page's words in reading order; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options | `page-mock`, `option-sheet` |
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |
-| Pictures | Generated pictures in saved styles, cropping, web-ready files; a README's diagrams and terminal pictures in a light and a dark version | `image`, `crop`, `prepare-web`, `readme-pictures` |
+| Pictures | Generated pictures in saved styles, cropping, web-ready files; a README's diagrams and terminal pictures in a light and a dark version, still or moving | `image`, `crop`, `prepare-web`, `readme-pictures` |
 | Keeping up | Whether your app changed since the site was last checked against it | `sync-check` |
 | Saving | Saves a run's work as it goes, so you can continue it later | `run` |
 | Setup | Saves an app sign-in; checks your computer; writes and shows the settings | `login`, `doctor`, `setup`, `config` |

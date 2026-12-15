@@ -525,15 +525,16 @@ open, and the siblings.
     tells the user — that a thing was saved, where a new row went, what a press opened,
     a finding of Assessment A's on a change of state it answers — or that it stays
     still. On an Operate surface motion only explains a change of state
-    (`skills/impeccable/reference/animate.md` → „Find the job"); motion that only
+    (`skills/impeccable/reference/animate.md` → „Visitor mode"); motion that only
     decorates is left out. The builder builds its direction's motion in its mock pages,
     each started by the press that starts it in the app, and films every one at the
-    judging viewport: `design-harness app-shots --signed-out --base <its mock folder,
-    served by design-harness static-server> --states <file> --out <its folder>/film`,
-    one `film` step per motion, then once more with `--reduced-motion`, under which the
-    screen shows the motion's end at once. It reads its filmstrips before it returns: a
-    motion whose frames do not show what its card says it tells, or that the run's
-    `films` count as 0, is rebuilt once, then dropped from the card. It returns each
+    judging viewport: `design-harness app-shots --surface <s> --signed-out --base <its
+    mock folder, served by design-harness static-server> --states <file> --out <its
+    folder>/film`, one `film` step per motion, then once more with `--reduced-motion`
+    into `<its folder>/film-reduced`, under which the screen shows the motion's end at
+    once. It reads its filmstrips before it returns: a motion whose frames do not show
+    what its card says it tells, that the run's `films` count as 0, or that the
+    reduced-motion run counts as moving, is rebuilt once, then dropped from the card. It returns each
     motion in one line — what moves, on which press, what it tells the user — with its
     filmstrip's folder. Step 4's print gives each rendered direction's motion in those
     lines, with a link to its mock page where the owner can make the press.
@@ -647,10 +648,17 @@ open, and the siblings.
   on a whole-surface run, the e-mail reader (`docs/ui/whole-surface.md` → 2).
 - **Motion the spec names** — the picked direction's, from its card and its builder's
   lines, or a fix's — is listed in the spec one motion a line: the press that starts it,
-  what moves, what it tells the user, its duration as the direction's filmstrip gave
-  it, and that under reduced motion the screen shows its end at once. The implementer
-  builds it with `skills/impeccable/reference/animate.md`, in CSS or the Web
-  Animations API, which a `film` step holds and steps through.
+  what moves, what it tells the user, its duration (as the direction's filmstrip gave
+  it; a fix's from `skills/impeccable/reference/animate.md` → „Timing and easing"), and
+  that under reduced motion the screen shows its end at once — nothing animates, in
+  place of animate.md → „Accessibility and control"'s gentler alternative, as
+  `docs/engine/steps.md` → 4 says of motion built in code. The implementer builds it
+  with animate.md, in CSS or the Web Animations API (the project's motion library only
+  where it runs on them), which a `film` step holds and steps through; where the
+  project's motion library draws frame by frame in a script, the spec names that
+  motion so. On a whole-surface run the picked direction's motion is no part of this
+  build: it goes with its screen's note to the screen queue
+  (`docs/ui/whole-surface.md` → 4).
 - **A surface-wide change** (a whole-surface run's) is the engine's three-part
   deliverable: the token source — the file „Design-run instructions" name, else the one
   the build finds the surface's tokens in (its theme module, its stylesheet's custom
@@ -740,8 +748,8 @@ open, and the siblings.
   a miss, fixed within the two rounds, where its frames do not show what the spec says
   it tells; where its film counts animations under `--reduced-motion`; or where its film
   counts none and the code shows it built in CSS or the Web Animations API. One the code
-  shows a script draws frame by frame, which a `film` step does not hold, is named not
-  judged (7). Each fix round that touches a motion films it again. Under `--verify` the
+  shows a script draws frame by frame, which a `film` step does not hold, is a miss
+  unless the spec names it so (5), and is then named not judged (7). Each fix round that touches a motion films it again. Under `--verify` the
   motions are read from the spec and filmed the same way, a miss joining the fix list.
 - **An e-mail the build changed is read again** in step 6, item 1, by a fresh agent
   that returns its row from the committed code. The orchestrator compares each line
