@@ -130,7 +130,7 @@ export const SETS = {
       'skills/init/SKILL.md',
       'skills/init/templates/',
       'docs/site/voice.md',
-      // N4 (f) to (h) and N10 (f) are syncs, walked to the site's own procedure.
+      // N4 (f) to (i) and N10 (f) are syncs, walked to the site's own procedure.
       'docs/engine/sync.md',
       // N4 (b) is routed by the site's run.md: it reads the look's line and finds its page.
       'docs/site/run.md',

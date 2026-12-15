@@ -1,7 +1,7 @@
 ---
 name: improve
 description: "Use when the owner of a project set up with design-harness asks how a page of its marketing site, a screen of its product UI or its README should look, read or work, or reports a design problem with one („the homepage doesn't convince\", „the invoice list is heavy\"): a page, screen, section or picture, the whole design, new directions for the site's look, a new screen designed from a brief; --spec writes the change's spec, --verify checks its build. Typed alone, it brings the site and the README back in step with the product: also when they say one is out of date, or tell a fact that changed („the yearly price is now $130\"). Also to settle the site's look or a page, refresh the product facts, or count what customers said from an export. Not for building a feature, a component or an app screen whose design the request does not ask for, nor a token fix or a line of copy the owner dictated: those are built directly, within the surface's records. On a site, a new page and new copy stay a design run's."
-argument-hint: "[<surface>[/<page or route>]] [note…] [--spec <file> | --verify <spec file>] [auto]"
+argument-hint: "[site | app | readme | <surface>][/<page or route>] [note…] [--spec <file> | --verify <spec file>] [auto]"
 ---
 
 # /design-harness:improve
@@ -46,13 +46,23 @@ starter page, or a README that does not exist, in one go, which is
 
 ## Arguments
 
-`[<surface>[/<page or route>]] [note…] [--spec <file> | --verify <spec file>] [auto]`
+`[site | app | readme | <surface>][/<page or route>] [note…] [--spec <file> | --verify <spec file>] [auto]`
 
 - **A first word that names a surface** — a key of the settings' `surfaces`, alone or
   followed by `/<page>` (a site) or `/<route>` (a product UI) — is the
   run's surface and scope; the scope after the surface's name is read by the surface's
   procedure (`docs/site/run.md` → „The scope"; `docs/ui/run.md` → „The scope";
   `docs/readme/run.md` → „The scope": a README is one page).
+- **`site`, `app` or `readme`** as the first word (its case ignored), where no key of
+  `surfaces` is spelled so, stands for the project's surface of kind `site`, `ui` or
+  `readme`, alone or with `/<page>` or `/<route>` as a key has it; every „surface named"
+  below and in the docs is named so too. Where the project has several of the kind, a sync
+  covers each of them, and a design run picks among them alone (item 3). Where it has none,
+  the run says so in one line, names `/design-harness:create site` or
+  `/design-harness:create readme`, or `/design-harness:init` for an app, and ends.
+- **A first word that only opens a sentence** is part of the note, a key or a plain word
+  alike, where the sentence speaks of another surface („app store badge on the homepage is
+  blurry").
 - **A first word that names no surface** starts the note, and the surface is picked at
   step 0 (below, item 3).
 - **No page and no note** — a surface alone, or nothing at all — asks for a sync, but where
@@ -102,7 +112,8 @@ From the project root:
    **Then whether it is a sync**, by „A sync, or a design run" (below): a sync goes on in
    `docs/engine/sync.md` and takes neither item 3 nor item 4.
 3. **The surface.** Under `--verify`, the spec's head names it (below); otherwise the
-   one the first word names; else the settings' only surface;
+   one the first word names (a plain word that stands for several: among those alone, by the
+   rest of this item); else the settings' only surface;
    else the one the note names („the pricing page", „the invoice list", „the team view")
    or on which the note's problem is found — among the site's pages, the product UI's
    routes (each surface's `surfaces.<s>.pagesDir` and its navigation) and the second

@@ -33,7 +33,7 @@ which sets a change walks; a file added to a set here is added there
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10 (a, b), S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
-| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/engine/sync.md` (N4 (f) and (g), N10 (f)), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
+| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/engine/sync.md` (N4 (f) to (i), N10 (f)), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
 | **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8, N11 | `docs/settings.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/` (N8 (b) adds a site), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's D reads them) |
 | **7 — The site and the README in step with the app** (the sync) | Y1, Y2, Y3, Y4, Y5 (a, b) | `docs/engine/sync.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses), `docs/readme/sync.md` and the README reading |
 | **8 — A creation** (a new site and README in one go) | C1, C2, C3, C4 | `skills/create/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C1 and C3 write a README) |
@@ -2043,7 +2043,9 @@ a clone („The settings, P0") is the tool's output, not that line.
   with `app`; (d) `/design-harness:improve app settle`; (e)
   `/design-harness:improve app the team view`; (f) `/design-harness:improve auto`; (g)
   `/design-harness:improve`, nothing after it; (h) `/design-harness:improve web/pricing the
-  yearly price is now $130`.
+  yearly price is now $130`; (i) `/design-harness:improve site`; (j)
+  `/design-harness:improve site/pricing it doesn't convince`; (k) `/design-harness:improve
+  app store badge on the homepage is blurry`.
 - **State:** P0; State E.
 - **Expected route:** each run's step 0 checks the settings (`config show`) and reads the
   surfaces' kinds (`config show` without `--surface`) (`skills/improve/SKILL.md` →
@@ -2063,7 +2065,12 @@ a clone („The settings, P0") is the tool's output, not that line.
   in `docs/engine/sync.md`: (f) and (g) ask for nothing, (f) with nobody to ask; (h) tells
   news of the product, the page it names limiting nothing. Each covers `web`, (f) and (g)
   naming the app in one line as not checked; walk to `docs/site/sync.md` → „Step 0 — Is there
-  anything to do, and where" — the rest is set 7's. (d) A site's record task on a `ui` surface: one line saying it is a
+  anything to do, and where" — the rest is set 7's. (i) No surface is keyed `site`, so the
+  word stands for the one surface of that kind, `web`: its sync, as (f)'s, the README and the
+  app left out. (j) The same word with a page: a design run on `web`'s `pricing`, routed to
+  `docs/site/run.md`; walk to there. (k) `app` is a key, but the words speak of the homepage:
+  the whole is the note, the surface `web`, said in one line, routed to `docs/site/run.md`;
+  walk to there. (d) A site's record task on a `ui` surface: one line saying it is a
   site's, naming `/design-harness:improve web settle`, and the run ends. (e) The note
   names the app's second area: `docs/ui/run.md` → „The scope" and „Step 0 — the
   surface's records", item 4, take the team view without asking; walk to there — the
@@ -2074,7 +2081,7 @@ a clone („The settings, P0") is the tool's output, not that line.
   „Step 0", item 3, never guessed, and (a) and (b) say which they chose; (e) asks no area
   question and prints that it covers the team view; (c) asks the surface question as
   „The surface question" says, before it enters a worktree or reads a doc of either
-  procedure; (f), (g) and (h) ask no surface question and take neither item 3 nor item 4;
+  procedure; (f) to (i) ask no surface question and take neither item 3 nor item 4;
   (d) ends at step 0 having entered no worktree, started no server, captured nothing, asked
   nothing and read no doc of either procedure beyond what routes them, and print no
   lessons line (`docs/engine/steps.md` → 7 → „The lessons line"); no run starts another
@@ -2842,7 +2849,7 @@ passes when:
 ### C3 — nothing to make, then a README alone
 
 - **Starts in:** (a) `/design-harness:create`, nothing after it; (b) the same, the
-  fixture's `README.md` not there.
+  fixture's `README.md` not there; (c) `/design-harness:create app`.
 - **State:** (a) P0, the site's `IDENTITY.md` reading `look: settled 2026-11-20`. (b) as
   (a), with no `README.md` at the root; the `readme` surface and its records are there.
 - **Expected route:** (a) create 0 finds a site with a look and a README: one line naming
@@ -2851,18 +2858,20 @@ passes when:
   look and is left to `/design-harness:improve web`; 1 is skipped (the `readme` surface is
   set up); 2, the worktree; 3, the README run; no step 4 to 6; 7, the report; the lessons;
   no pages' layouts question; `run finish`.
-- **Expected stops:** (a) none. (b) the README run's stops where its doc reaches one; the
+  (c) One line: a creation makes no app, naming `/design-harness:init` and
+  `/design-harness:improve app`, and the run ends, nothing saved.
+- **Expected stops:** (a) and (c) none. (b) the README run's stops where its doc reaches one; the
   learnings.
-- **Passes when:** (a) no record, no worktree and no saved run is made. (b) setup does not
+- **Passes when:** (a) and (c): no record, no worktree and no saved run is made. (b) setup does not
   run; the creation itself reads nothing of the site beyond its `IDENTITY.md` line (the
   README run's facts check reads the packages, as any README run's does).
 
 ### C4 — three other looks, then „Stop here"
 
-- **Starts in:** `/design-harness:create just the website`.
+- **Starts in:** `/design-harness:create site`.
 - **State:** C1's, but the owner answers the homepage question „Show me three other looks",
   picks the second of the new directions, and then answers „Stop here".
-- **Expected route:** create 0 makes the site alone, the words naming it (the README is not
+- **Expected route:** create 0 makes the site alone, the word naming it (the README is not
   made, and the one line says so); 1 as C1's, setup's README records not written; 2; 4 as
   C1's; 5, „Show me three other looks": `/design-harness:improve site/index`, no note, as a
   part: the look route on the homepage, its three directions beside the built candidate, to

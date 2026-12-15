@@ -35,8 +35,11 @@ part of a creation.
   line and names `/design-harness:improve <readme surface>` (or `/design-harness:init`
   where no `readme` surface is set up).
 
-The owner's words after the command narrow it: words that ask for the site alone or the
-README alone („just the website") make only that one. Every other word is about the
+The owner's words after the command narrow it: `site` or `readme` as the first word, or words
+that ask for the site alone or the README alone („just the website"), make only that one.
+`app` as the first word, or words that ask for the product's app to be made, end the
+creation with one line: it makes no app; once the app's code exists, `/design-harness:init`
+sets it up and `/design-harness:improve app` works on its design. Every other word is about the
 product, and goes to setup as the owner's brief (below, „1 — Setup"). Where nothing is
 left to make, the creation says so in one line, naming the command for each surface, and
 ends before anything is saved.

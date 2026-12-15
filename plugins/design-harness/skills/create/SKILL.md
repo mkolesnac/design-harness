@@ -1,7 +1,7 @@
 ---
 name: create
 description: "Use when the owner of a project wants a marketing site, the repository's README, or both, made from nothing in one go (design-harness): it sets the project up where it is not, writes the README, builds the homepage on the argument and the look the owner picks, then, once the owner settles that look, builds every other page in it by itself, all on one branch the owner merges. Started by the owner, or when they ask to create, make or build a website or a README for a project that has none, or whose site is still the starter page. Not for a site or a README that exists: improving one is /design-harness:improve's. Not for a product's app."
-argument-hint: "[note…]"
+argument-hint: "[site | readme] [note…]"
 ---
 
 # /design-harness:create
@@ -20,8 +20,9 @@ of `design-harness config show`. Every tool is called as `design-harness <tool>`
 
 ## Arguments
 
-`[note…]` — none is needed. Words that ask for the site alone or the README alone („just
-the website") make only that one; every other word is about the product and goes to setup
+`[site | readme] [note…]` — none is needed. `site` or `readme` as the first word, or words
+that ask for the site alone or the README alone („just the website"), make only that one;
+`app` is none of a creation's; every other word is about the product and goes to setup
 as the owner's brief (`docs/engine/create.md` → „What a creation makes").
 
 ## The files a run reads

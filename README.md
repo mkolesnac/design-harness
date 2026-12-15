@@ -127,7 +127,8 @@ From a Claude Code session in the project:
 | `/design-harness:lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
 
 `/design-harness:improve` with no request is a catch-up, below. For a design run it takes a
-scope (`web/pricing`, `app/invoices`; for the whole site or README, `web review the whole
+scope, named by the surface or by `site`, `app` or `readme` (`web/pricing`, `site/pricing`,
+`app/invoices`; for the whole site or README, `web review the whole
 design`; for the whole app, `app` alone, which asks which part to review when the app has a
 second area with its own menu, or a route the app does not have yet, with a note that
 describes the new screen) and a note in your
@@ -158,7 +159,7 @@ digest).
 
 `/design-harness:create` needs nothing after it. It makes what the project lacks: a site,
 where there is none or only the starter page, and a README, where there is none. Words
-after it such as "just the website" narrow it; other words describe the product. You
+after it describe the product; `site` or `readme` first makes only that one. You
 answer setup's questions, then pick the homepage's message, one of three looks, and any
 pictures it shows you alternatives for. Once the homepage is built, it asks whether to
 settle on that look and build the other pages. It then builds each other page by itself in

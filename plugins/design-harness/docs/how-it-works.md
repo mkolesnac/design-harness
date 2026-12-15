@@ -39,7 +39,8 @@ flowchart LR
   Examples: `/design-harness:improve the invoice list is heavy`, or name the page:
   `/design-harness:improve web/pricing`.
 
-  Typed alone, with nothing after it, it is a **catch-up**: it finds what changed in your
+  Typed alone, with nothing after it, it first asks about any work that was cut short (see
+  "If a run is cut short", below). With none, it is a **catch-up**: it finds what changed in your
   app's code and corrects your site and your README where they no longer match it (see
   "Keeping the site and the README in step with your app").
 - **`/design-harness:lessons`** turns what you rejected or corrected into notes the next
@@ -164,17 +165,19 @@ helper sees only what it is given, which is what keeps the reviewers independent
 
 A project can have a marketing site, an app, or both. Setup gives each a short name,
 usually its folder's name, such as `web` or `app`. You can put that name in front of a
-request. Without one, Claude finds the page your request describes and tells you which
-it chose.
+request, or one of three words that work in every project: `site`, `app` and `readme`.
+Without one, Claude finds the page your request describes and tells you which it chose.
+The examples below are for a project whose site is called `web`. Typing `site` instead does
+the same.
 
 | You type | What it does |
 |---|---|
 | `/design-harness:improve app/invoices` | One screen of the app: the screen at `/invoices` |
 | `/design-harness:improve app/earnings what each client owes me this month` | A new screen of the app, designed from what you describe (below) |
-| `/design-harness:improve app` | The whole app: fixes what all screens share (colours, type, navigation) and gives you a ranked list of screens to improve next |
+| `/design-harness:improve app` | The whole app, a full design review: fixes what all screens share (colours, type, navigation) and gives you a ranked list of screens to improve next |
 | `/design-harness:improve web/pricing` | One page of the site |
 | `/design-harness:improve web review the whole design` | The whole site, in the same spirit as the whole app |
-| `/design-harness:improve web` | No design run: a catch-up of the site alone |
+| `/design-harness:improve web` | No design run: a catch-up of the site alone. An app has no catch-up yet, so there its name alone starts the full review |
 | `/design-harness:improve the price card's text is too small` | No name: Claude finds the page and says which one it chose |
 
 **An app run** usually asks you nothing beyond picking an alternative, when there is one.
@@ -351,7 +354,7 @@ flowchart LR
   req(["Your request on the site"]) --> q{"Is the look<br>settled?"}
   q -- "still being chosen" --> a1{"What does<br>your request say?"}
   q -- settled --> b1{"What does<br>your request say?"}
-  a1 -- "nothing, or judges the look:<br>dull, loud, busy" --> A["Three new directions"]
+  a1 -- "only a page, or the look:<br>dull, loud, busy" --> A["Three new directions"]
   a1 -- "names a small change" --> B["Fixes and parts"]
   a1 -- "build on the current look" --> C["New screens in today's look"]
   b1 -- "the page as a whole,<br>or asks for a new layout" --> D["Page rework:<br>3 layouts to choose from"]
@@ -433,8 +436,14 @@ Your app goes on changing after the site and the README are written. A feature i
 works differently or goes, and they still describe the old one. A **catch-up** brings both up
 to date, on one branch. You type `/design-harness:improve` with nothing after it: you don't
 need to know what changed. To catch up only one of them, add its name:
-`/design-harness:improve web` or `/design-harness:improve readme`. Your app's own screens are
+`/design-harness:improve site` or `/design-harness:improve readme`. Your app's own screens are
 not checked.
+
+Some changes never reach your code, such as a price you set at your payment provider or a
+feature you switched on from a dashboard. If you know of one, say it after the command in
+your own words: `/design-harness:improve the yearly price is now $130`. Claude corrects it on
+the site and in the README, and checks everything else as usual. It tells such news from a
+design request, such as "the pricing page doesn't convince", which starts a design run.
 
 ### The site
 
@@ -447,12 +456,6 @@ look, and it then reads the code there to see what is true now. Your commit mess
 special form: clear ones only make it quicker. This works when the app's code is in the
 same repository as the site. If it is in another one, Claude can't read it: it shows you
 what the product facts say today, and asks you what is no longer true.
-
-Some changes never reach your code, such as a price you set at your payment provider or a
-feature you switched on from a dashboard. If you know of one, say it after the command in
-your own words: `/design-harness:improve the yearly price is now $130`. Claude tells such
-news from a design request, such as "the pricing page doesn't convince", which starts a
-design run.
 
 ```mermaid
 flowchart TD
@@ -588,8 +591,8 @@ repository's root.
 `/design-harness:create` makes what your project doesn't have yet: a marketing site, where
 there is none, and a README, where your repository has none. A site that is still the
 starter site counts as none. The starter site is a single placeholder page with your
-product's name and description and no design yet, which setup can make for you. You type it alone. Words after it such as "just the website" limit it
-to one of the two, and any other words are read as a description of your product. A site
+product's name and description and no design yet, which setup can make for you. You type it alone, or
+add `site` or `readme` to make only one of the two. Any other words are read as a description of your product. A site
 or README that already exists is left alone: improving it is `/design-harness:improve`'s.
 
 It works in this order:
@@ -847,7 +850,7 @@ answer or ask for something different.
 | Stage | What you are asked | In which runs |
 |---|---|---|
 | 1 · Understand | Settings it can't work out, only if `design-harness.json` is missing or out of date | all |
-| 1 · Understand | Whether to continue an unfinished run or start fresh, only when you typed no request or one about the same page, screen or README | all |
+| 1 · Understand | Whether to continue an unfinished run or start fresh, only when you typed no request, or one about the same page, screen or README. A catch-up of one part asks only about an earlier catch-up | all |
 | 1 · Understand | What to improve (the site, the app or the README), only when more than one is set up and your words could mean more than one of them, or when you typed none and have no site and no README to bring up to date | all |
 | 1 · Understand | Which part of the app to review, the main app or a second area, only in a whole-app run on an app that has one | app |
 | 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run or a README run that shows screenshots of your app |

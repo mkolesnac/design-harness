@@ -979,9 +979,9 @@ plugin disagree.
   a surface's `CLAUDE.md` is the plugin's text, rewritten each time
   `/design-harness:init` runs, and is exempt.
 - **The skills, with their arguments** as each skill's `argument-hint` gives them:
-  - `/design-harness:create` `[note…]`
+  - `/design-harness:create` `[site | readme] [note…]`
   - `/design-harness:init` `[<folder>] [<brief file>] [auto]`
-  - `/design-harness:improve` `[<surface>[/<page or route>]] [note…] [--spec <file> | --verify <spec file>] [auto]`
+  - `/design-harness:improve` `[site | app | readme | <surface>][/<page or route>] [note…] [--spec <file> | --verify <spec file>] [auto]`
     — what each argument means, a folder of captures the note names included:
     `skills/improve/SKILL.md` → „Arguments"; what the command does where no request is
     given, a sync or a design run: → „A sync, or a design run"

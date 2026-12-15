@@ -18,7 +18,8 @@ it follows only what it names.
 
 - **No surface named** — every marketing site of the project that is made, one after
   another, then every README (the surfaces of kind `readme`).
-- **A site or a README named** — that one alone.
+- **A site or a README named** — that one alone; by a plain word (`site`, `readme`), every one
+  of that kind.
 - **News of the product** („the export is gone") is one more change to look for at Step 1 and
   to answer in the report, never a limit on what is read or which pages change, and the run
   goes on even where git shows no change. „What the owner typed" below and in
