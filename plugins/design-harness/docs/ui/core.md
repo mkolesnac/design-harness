@@ -645,6 +645,12 @@ open, and the siblings.
   hold. Under `--spec` the rows and the e-mails' new lines go into the spec beside the
   screens' copy, and „What verification needs" holds the rows as 2b returned them, or,
   on a whole-surface run, the e-mail reader (`docs/ui/whole-surface.md` → 2).
+- **Motion the spec names** — the picked direction's, from its card and its builder's
+  lines, or a fix's — is listed in the spec one motion a line: the press that starts it,
+  what moves, what it tells the user, its duration as the direction's filmstrip gave
+  it, and that under reduced motion the screen shows its end at once. The implementer
+  builds it with `skills/impeccable/reference/animate.md`, in CSS or the Web
+  Animations API, which a `film` step holds and steps through.
 - **A surface-wide change** (a whole-surface run's) is the engine's three-part
   deliverable: the token source — the file „Design-run instructions" name, else the one
   the build finds the surface's tokens in (its theme module, its stylesheet's custom
@@ -727,6 +733,16 @@ open, and the siblings.
   after walk stops in (a label it pressed is gone, a step whose button now changes
   nothing) is a miss the builder fixes first. Each fix round that touches the sequence
   walks it again.
+- **Each motion the spec names is filmed** in step 6, item 1, on this tree's dev server,
+  signed in as the after captures are: `design-harness app-shots --surface <s> --states
+  <file> --out <scratchpad>/film-after`, one `film` step per motion at the judging
+  viewport, then once more with `--reduced-motion` into a folder of its own. A motion is
+  a miss, fixed within the two rounds, where its frames do not show what the spec says
+  it tells; where its film counts animations under `--reduced-motion`; or where its film
+  counts none and the code shows it built in CSS or the Web Animations API. One the code
+  shows a script draws frame by frame, which a `film` step does not hold, is named not
+  judged (7). Each fix round that touches a motion films it again. Under `--verify` the
+  motions are read from the spec and filmed the same way, a miss joining the fix list.
 - **An e-mail the build changed is read again** in step 6, item 1, by a fresh agent
   that returns its row from the committed code. The orchestrator compares each line
   with step 4's print and each link with a route the surface serves: a line that
@@ -751,6 +767,9 @@ open, and the siblings.
   instructions" → „2 — Capture" that names their paths; where a task could have been
   finished and none was (3 → „Finishing a task"), the bullet for the same heading that
   names the two throwaway accounts and how a run reaches them, for the owner to fill in.
+- **Motion:** each motion the build added or changed, one line — what moves, on which
+  press, what it tells the user — with its filmstrip's folder; a motion a script draws
+  frame by frame in the „not judged" list, with why.
 - **A surface-wide proposal** a screen run found (4): the whole-surface run that would
   carry it, `/design-harness:improve <surface>`.
 - **A figure the run lacked** (3 → „Usage figures"): the bullet for `PRODUCT.md` → Usage

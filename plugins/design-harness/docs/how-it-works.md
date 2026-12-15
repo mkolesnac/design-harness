@@ -200,7 +200,10 @@ decorates is left out. Claude can't watch a screen move, so it films each motion
 frame and judges it from those frames. It also films it as someone sees it who has asked
 their computer for less motion: they get the end of the motion at once. The run tells you
 in one line what moves and on which press, with a link to the mock-up where you can try
-it.
+it. After the build, the run films each motion again in your app, normally and with less
+motion asked for. A motion that doesn't show what it was meant to, or that still plays
+for someone who asked for less motion, is fixed before the run hands over. The report
+lists each motion with its frames.
 
 **Can people find it?** A screen can be well designed and still never be reached. So an
 app run also takes one to three things your users come to do, from your request or from

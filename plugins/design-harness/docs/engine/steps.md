@@ -877,9 +877,11 @@ step.
   (`defaults.images.clipCap` clips per brief at most; a miss at the cap goes back to
   the owner). **Motion built in code** — a CSS or SVG animation in the page, a dot
   travelling a loop — is not a clip: it is part of the design, built in the mock and
-  the page, shown to the owner by a link to the mock page and judged from a filmstrip
-  (`design-harness mock-shots --surface <s> … --element <selector> --frames 8`); under
-  reduced motion it stands as its final frame.
+  the page, shown to the owner by a link to the mock page and judged from a filmstrip:
+  motion that plays as the page loads or comes into view with `design-harness
+  mock-shots --surface <s> … --element <selector> --frames 8`, motion a press starts
+  with a `film` step of `design-harness app-shots` (`docs/ui/core.md` → 3 → „Where it
+  moves"); under reduced motion it stands as its final frame.
 
 Nothing lands until the owner merges the run's branch, with the project's own workflow
 (the run never merges, step 7) — so every one of these is the user's to undo after
