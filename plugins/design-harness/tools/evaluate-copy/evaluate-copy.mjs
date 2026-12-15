@@ -39,8 +39,9 @@
  *
  * Usage:
  *   design-harness evaluate-copy [--lang en] [--context "<text>"] [--model <id>] [--runs 3] \
- *     [--effort high] [--max-requests 150] [--out result.json] [--concurrency 4] \
+ *     [--effort high] [--max-requests 150] [--out result.json] [--concurrency 24] \
  *     [--surface NAME] copy.txt                                # or - to read stdin
+ *   design-harness evaluate-copy … --out a.json --out b.json a.txt b.txt   # several files, judged together
  *   design-harness evaluate-copy --context "<what the text is>" --rules-file <path> \
  *     [--rules-section "<heading>"] [--lang …] … copy.txt      # another kind of text
  *   design-harness evaluate-copy --labels --context "<the screen, and who uses it>" \
@@ -71,11 +72,17 @@
  * and each rewrite with its back-translation. `--out` also writes the JSON. Needs the `claude` CLI on the PATH,
  * signed in.
  *
- * Spend. Before sending anything the run counts its worst case — every sentence (or
+ * Several copy files (a run's arguments, a site's pages) go in one command, since a
+ * session runs separate commands one after another: every file's calls share one pool,
+ * `--concurrency` of them open at once. Each file keeps its own report, its own cap and its
+ * own `--out`, given once per file in the files' order; a file that cannot be read or
+ * passes the cap stops the command before anything is sent.
+ *
+ * Spend. Before sending anything the run counts each copy file's worst case — every sentence (or
  * screen) flagged, every run sent — and stops with exit 1 when that exceeds the cap, printing the count,
  * so a large batch is a decision. At the end it prints its calls and what the CLI
  * reports they would cost at API list prices (on a subscription they draw on the plan
- * instead). A call takes about ten seconds; a page's copy, a few minutes.
+ * instead). A call takes about ten seconds; a page's copy, well under a minute.
  *
  * Exit codes: 0 every sentence passes · 1 bad arguments, no or an invalid settings file,
  * an unreadable file or a missing section · 2 the CLI or a reply failed for some sentence
@@ -115,11 +122,9 @@ import {
 } from './evaluateCopyLib.mjs';
 
 const CALL_TIMEOUT_MS = 180_000;
-let calls = 0;
-let costUsd = 0;
 
-/** One blind call, started outside the repository so no CLAUDE.md is read in. */
-function runClaude({ args, input }) {
+/** One blind call, started outside the repository so no CLAUDE.md is read in, counted in `spent`, its copy file's tally. */
+function runClaude({ args, input }, spent) {
   return new Promise((resolve) => {
     let out = '';
     let err = '';
@@ -133,10 +138,10 @@ function runClaude({ args, input }) {
     });
     child.on('close', (code) => {
       clearTimeout(timer);
-      calls++;
+      spent.calls++;
       try {
         const data = JSON.parse(out);
-        costUsd += Number(data.total_cost_usd) || 0;
+        spent.costUsd +=Number(data.total_cost_usd) || 0;
         resolve({ data });
       } catch {
         resolve({ error: `the CLI exited ${code} without a JSON result${err ? `: ${err.trim().slice(0, 200)}` : ''}` });
@@ -218,19 +223,25 @@ async function main() {
   }
 
   const labels = parsed.mode === 'labels';
-  let jobs;
-  let sets;
-  try {
-    const sections = parseCopyFile(readFileSync(parsed.file === '-' ? 0 : parsed.file, 'utf8'));
-    if (labels) sets = labelSets(sections);
-    else jobs = sentenceJobs(sections, preset?.abbreviations ?? []);
-  } catch (err) {
-    console.error(`evaluate-copy: ${err.message}`);
-    return 1;
-  }
-  if ((labels ? sets : jobs).length === 0) {
-    console.error(`evaluate-copy: the copy file holds no ${labels ? 'label to judge' : 'sentence'}`);
-    return 1;
+  const several = parsed.files.length > 1;
+  // Every file is read and counted before anything is sent.
+  const texts = [];
+  for (const file of parsed.files) {
+    const where = several ? `${file}: ` : '';
+    let units;
+    try {
+      const sections = parseCopyFile(readFileSync(file === '-' ? 0 : file, 'utf8'));
+      units = labels ? labelSets(sections) : sentenceJobs(sections, preset?.abbreviations ?? []);
+    } catch (err) {
+      console.error(`evaluate-copy: ${err.message}`);
+      return 1;
+    }
+    if (units.length === 0) {
+      console.error(`evaluate-copy: ${where}the copy file holds no ${labels ? 'label to judge' : 'sentence'}`);
+      return 1;
+    }
+    const spent = { calls: 0, costUsd: 0 };
+    texts.push({ file, where, spent, asked: units.map((unit) => ({ unit, spent, runs: [] })) });
   }
   const examples = labels
     ? join(surface.records.copyExamples, 'interface', `${parsed.lang}.md`)
@@ -240,18 +251,19 @@ async function main() {
       `evaluate-copy: note — no ${labels ? 'interface examples' : 'copy examples'} for "${parsed.lang}" (${examples}): the evaluator is uncalibrated for this language${labels ? "'s labels" : ''}.`,
     );
   }
-  const count = labels ? sets.length : jobs.length;
-  const plan = requestPlan(count, parsed.runs);
-  if (plan.worstCase > parsed.maxRequests) {
-    console.error(
-      `evaluate-copy: ${count} ${labels ? 'screens' : 'sentences'} × up to ${parsed.runs} runs could send ${plan.worstCase} requests, over the cap of ${parsed.maxRequests}.\n` +
-        'Send only the lines that ship (a runner-up only when the line before it fails), split the file, or pass --max-requests deliberately.',
-    );
-    return 1;
+  for (const { where, asked } of texts) {
+    const plan = requestPlan(asked.length, parsed.runs);
+    if (plan.worstCase > parsed.maxRequests) {
+      console.error(
+        `evaluate-copy: ${where}${asked.length} ${labels ? 'screens' : 'sentences'} × up to ${parsed.runs} runs could send ${plan.worstCase} requests, over the cap of ${parsed.maxRequests}.\n` +
+          'Send only the lines that ship (a runner-up only when the line before it fails), split the file, or pass --max-requests deliberately.',
+      );
+      return 1;
+    }
   }
 
-  async function judge(job) {
-    const reply = await runClaude(buildSentenceCall({ model: parsed.model, brief, job, effort: parsed.effort }));
+  async function judge(job, spent) {
+    const reply = await runClaude(buildSentenceCall({ model: parsed.model, brief, job, effort: parsed.effort }), spent);
     if (reply.error) return { error: reply.error };
     try {
       return { result: parseSentenceVerdict(cliReplyText(reply.data), job.sentence) };
@@ -260,8 +272,8 @@ async function main() {
     }
   }
 
-  async function judgeSet(set) {
-    const reply = await runClaude(buildLabelsCall({ model: parsed.model, brief, set, effort: parsed.effort }));
+  async function judgeSet(set, spent) {
+    const reply = await runClaude(buildLabelsCall({ model: parsed.model, brief, set, effort: parsed.effort }), spent);
     if (reply.error) return { error: reply.error };
     try {
       return { result: parseLabelsVerdict(cliReplyText(reply.data), set.labels) };
@@ -270,38 +282,45 @@ async function main() {
     }
   }
 
-  // One run per sentence (per screen, under --labels); one that run flags gets the rest of
-  // its runs, and the runs of one sentence (of one label) are folded after.
-  const units = labels ? sets : jobs;
+  // One run per sentence (per screen, under --labels) of every file, in one pool; one that
+  // run flags gets the rest of its runs, and the runs of one sentence (of one label) are
+  // folded after.
   const judgeOne = labels ? judgeSet : judge;
   const flagged = labels ? setNeedsMoreRuns : needsMoreRuns;
-  const first = await mapLimit(units, parsed.concurrency, (unit) => judgeOne(unit));
-  const more = units.flatMap((unit, index) =>
-    flagged(first[index]) ? Array.from({ length: parsed.runs - 1 }, () => ({ unit, index })) : [],
-  );
-  const moreAnswers = await mapLimit(more, parsed.concurrency, (call) => judgeOne(call.unit));
-  const runsOf = (index) => [first[index], ...moreAnswers.filter((_, i) => more[i].index === index)];
-  const results = labels
-    ? sets.flatMap((set, index) =>
-        set.jobs.map((job, at) => aggregateRuns(job, runsOf(index).map((run) => (run.result ? { result: run.result[at] } : run)))),
-      )
-    : jobs.map((job, index) => aggregateRuns(job, runsOf(index)));
-  const effortLabel = parsed.effort ?? 'CLI default';
-  if (parsed.out) {
-    writeFileSync(
-      parsed.out,
-      JSON.stringify(
-        { lang: parsed.lang, mode: parsed.mode, model: parsed.model, effort: effortLabel, runs: parsed.runs, usage: { calls, costUsd }, results },
-        null,
-        2,
-      ),
-    );
-  }
-  console.log(formatCopyReport(results, labels ? 'labels' : 'sentences'));
-  console.log(`\nSpent: ${calls} calls · $${costUsd.toFixed(2)} at API list prices · ${parsed.model}, effort ${effortLabel}`);
+  const ask = async (entry) => {
+    entry.runs.push(await judgeOne(entry.unit, entry.spent));
+  };
+  const first = texts.flatMap((text) => text.asked);
+  await mapLimit(first, parsed.concurrency, ask);
+  const more = first.filter((entry) => flagged(entry.runs[0])).flatMap((entry) => Array.from({ length: parsed.runs - 1 }, () => entry));
+  await mapLimit(more, parsed.concurrency, ask);
 
-  if (results.some((r) => r.error)) return 2;
-  if (results.some((r) => r.fails)) return 3;
+  const effortLabel = parsed.effort ?? 'CLI default';
+  const all = [];
+  texts.forEach(({ file, asked, spent }, index) => {
+    const results = asked.flatMap(({ unit, runs }) =>
+      labels
+        ? unit.jobs.map((job, at) => aggregateRuns(job, runs.map((run) => (run.result ? { result: run.result[at] } : run))))
+        : [aggregateRuns(unit, runs)],
+    );
+    all.push(...results);
+    if (parsed.outs[index]) {
+      writeFileSync(
+        parsed.outs[index],
+        JSON.stringify(
+          { lang: parsed.lang, mode: parsed.mode, model: parsed.model, effort: effortLabel, runs: parsed.runs, usage: spent, results },
+          null,
+          2,
+        ),
+      );
+    }
+    if (several) console.log(`${index > 0 ? '\n' : ''}=== ${file}`);
+    console.log(formatCopyReport(results, labels ? 'labels' : 'sentences'));
+    console.log(`\nSpent: ${spent.calls} calls · $${spent.costUsd.toFixed(2)} at API list prices · ${parsed.model}, effort ${effortLabel}`);
+  });
+
+  if (all.some((r) => r.error)) return 2;
+  if (all.some((r) => r.fails)) return 3;
   return 0;
 }
 

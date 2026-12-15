@@ -34,6 +34,13 @@ const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
 export const DEFAULT_MAX_REQUESTS = 150;
 
 /**
+ * How many calls are open at once, over every copy file of the command. Each is a `claude`
+ * process that mostly waits for its reply, so a narrow pool makes sentences wait on one
+ * another for nothing.
+ */
+export const DEFAULT_CONCURRENCY = 24;
+
+/**
  * What a run judges: the marketing site's copy (`site`), unless `--rules-file` names
  * the rules of another kind of text (`rules`), or `--labels` reads a screen's labels as
  * a set by those rules (`labels`).
@@ -63,8 +70,8 @@ export function languageName(code) {
 
 /**
  * Reads `[--lang <code>] [--context <text>] [--rules-file <path> [--rules-section <heading>]]
- * [--labels] [--model m] [--runs n] [--effort e] [--max-requests n] [--out file]
- * [--concurrency n] [--print-brief] <copy.txt | ->`. `defaults` come from the settings: the language
+ * [--labels] [--model m] [--runs n] [--effort e] [--max-requests n] [--out file]…
+ * [--concurrency n] [--print-brief] <copy.txt… | ->`. `defaults` come from the settings: the language
  * (`surfaces.<s>.language`), the model (`defaults.copy.model`) and the cap
  * (`defaults.copy.maxRequests`).
  *
@@ -74,7 +81,9 @@ export function languageName(code) {
  * `--rules-section` (a heading, `## Voice`), else the whole file — and then needs
  * `--context`. `--labels` reads each section of the copy file as one screen's labels, all
  * judged in one call as interface text, and so needs `--rules-file` and `--context` too.
- * Returns `{ lang, mode, model, out, concurrency, runs, effort, maxRequests, file,
+ * Several copy files are judged together; `--out` is then given once per file, in the
+ * files' order, or not at all.
+ * Returns `{ lang, mode, model, outs, concurrency, runs, effort, maxRequests, files,
  * printBrief, context, rulesFile, rulesSection }` or `{ error }`; `mode` is `site`, with
  * `--rules-file` `rules`, and with `--labels` `labels`.
  * @param {string[]} argv
@@ -86,12 +95,12 @@ export function parseCopyArgs(argv, defaults = {}) {
   let rulesFile = null;
   let rulesSection = null;
   let model = defaults.model ?? null;
-  let out = null;
-  let concurrency = 4;
+  const outs = [];
+  let concurrency = DEFAULT_CONCURRENCY;
   let runs = DEFAULT_RUNS;
   let effort = DEFAULT_EFFORT;
   let maxRequests = defaults.maxRequests ?? DEFAULT_MAX_REQUESTS;
-  let file = null;
+  const files = [];
   let printBrief = false;
   let labels = false;
   for (let i = 0; i < argv.length; i++) {
@@ -114,7 +123,7 @@ export function parseCopyArgs(argv, defaults = {}) {
       } else if (arg === '--rules-file') rulesFile = value;
       else if (arg === '--rules-section') rulesSection = value;
       else if (arg === '--model') model = value;
-      else if (arg === '--out') out = value;
+      else if (arg === '--out') outs.push(value);
       else if (arg === '--effort') {
         if (!EFFORTS.includes(value)) return { error: `--effort must be one of ${EFFORTS.join(', ')}` };
         effort = value;
@@ -132,17 +141,21 @@ export function parseCopyArgs(argv, defaults = {}) {
       continue;
     }
     if (arg.startsWith('--')) return { error: `unknown option ${arg}` };
-    if (file) return { error: 'give one copy file (or - for stdin)' };
-    file = arg;
+    files.push(arg);
   }
   if (!lang) return { error: '--lang is required (for example --lang de): the evaluator judges the copy as that language' };
   if (!model) return { error: '--model is required outside a project (defaults.copy.model names it)' };
   if (rulesSection && !rulesFile) return { error: '--rules-section needs --rules-file (the file the section is read from)' };
   if (labels && !rulesFile) return { error: "--labels needs --rules-file: a screen's labels are judged as interface text, by the rules its writers follow" };
   if (rulesFile && !context) return { error: '--rules-file needs --context: what the text is, in a sentence (a support reply to a customer who wrote in about an invoice)' };
-  if (!file && !printBrief) return { error: 'give the copy file (or - for stdin)' };
+  if (files.length === 0 && !printBrief) return { error: 'give the copy file (or - for stdin)' };
+  if (files.includes('-') && files.length > 1) return { error: '- (stdin) is read alone, not beside other copy files' };
+  if (outs.length > 0 && files.length > 0 && outs.length !== files.length) {
+    return { error: `--out is given once per copy file, in the files' order: ${files.length} copy file(s), ${outs.length} --out` };
+  }
+  if (new Set(outs).size !== outs.length) return { error: '--out names one file twice: each copy file needs its own' };
   const mode = labels ? 'labels' : rulesFile ? 'rules' : DEFAULT_MODE;
-  return { lang, mode, model, out, concurrency, runs, effort, maxRequests, file, printBrief, context, rulesFile, rulesSection };
+  return { lang, mode, model, outs, concurrency, runs, effort, maxRequests, files, printBrief, context, rulesFile, rulesSection };
 }
 
 /**

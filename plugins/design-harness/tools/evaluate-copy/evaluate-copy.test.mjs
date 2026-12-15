@@ -1,11 +1,12 @@
 import { spawnSync } from 'node:child_process';
-import { rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { chmodSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { delimiter, join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { BIN, cleanup, makeRepo, tempDir } from '../../tests/helpers.mjs';
 import {
+  DEFAULT_CONCURRENCY,
   DEFAULT_EFFORT,
   DECIDING_RULE,
   DEFAULT_MAX_REQUESTS,
@@ -47,11 +48,11 @@ describe('parseCopyArgs', () => {
       lang: 'de',
       model: 'm',
       runs: 5,
-      out: 'r.json',
+      outs: ['r.json'],
       concurrency: 2,
       effort: DEFAULT_EFFORT,
       maxRequests: 150,
-      file: 'copy.txt',
+      files: ['copy.txt'],
       printBrief: false,
       context: null,
       rulesFile: null,
@@ -60,8 +61,8 @@ describe('parseCopyArgs', () => {
   });
 
   test('takes the language, model and cap from the settings unless told otherwise', () => {
-    expect(parseCopyArgs(['c.txt'], { ...DEFAULTS, maxRequests: 40 })).toMatchObject({ lang: 'en', model: 'claude-opus-5-5', maxRequests: 40, runs: DEFAULT_RUNS });
-    expect(parseCopyArgs(['--lang', 'de', '-'], DEFAULTS)).toMatchObject({ lang: 'de', file: '-' });
+    expect(parseCopyArgs(['c.txt'], { ...DEFAULTS, maxRequests: 40 })).toMatchObject({ lang: 'en', model: 'claude-opus-5-5', maxRequests: 40, runs: DEFAULT_RUNS, concurrency: DEFAULT_CONCURRENCY, outs: [] });
+    expect(parseCopyArgs(['--lang', 'de', '-'], DEFAULTS)).toMatchObject({ lang: 'de', files: ['-'] });
   });
 
   test('reads the effort and the request cap, and refuses bad ones', () => {
@@ -77,7 +78,7 @@ describe('parseCopyArgs', () => {
       context: 'A support reply.',
       rulesFile: 'docs/replies.md',
       rulesSection: '## How a reply is written',
-      file: 'r.txt',
+      files: ['r.txt'],
     });
     expect(parseCopyArgs(['--context', 'A reply.', '--rules-file', 'r.md', 'r.txt'], DEFAULTS)).toMatchObject({ mode: 'rules', rulesSection: null });
     expect(parseCopyArgs(['--rules-file', 'r.md', 'r.txt'], DEFAULTS).error).toMatch(/--rules-file needs --context/);
@@ -99,7 +100,6 @@ describe('parseCopyArgs', () => {
     expect(parseCopyArgs(['copy.txt']).error).toMatch(/--lang is required/);
     expect(parseCopyArgs(['--lang', 'de', 'copy.txt']).error).toMatch(/--model is required/);
     expect(parseCopyArgs([], DEFAULTS).error).toMatch(/copy file/);
-    expect(parseCopyArgs(['a.txt', 'b.txt'], DEFAULTS).error).toMatch(/one copy file/);
     expect(parseCopyArgs(['--lang'], DEFAULTS).error).toMatch(/needs a value/);
     expect(parseCopyArgs(['--runs', '0', 'a.txt'], DEFAULTS).error).toMatch(/--runs/);
     expect(parseCopyArgs(['--concurrency', 'x', 'a.txt'], DEFAULTS).error).toMatch(/--concurrency/);
@@ -107,7 +107,15 @@ describe('parseCopyArgs', () => {
   });
 
   test('--print-brief needs no copy file', () => {
-    expect(parseCopyArgs(['--print-brief'], DEFAULTS)).toMatchObject({ printBrief: true, file: null });
+    expect(parseCopyArgs(['--print-brief'], DEFAULTS)).toMatchObject({ printBrief: true, files: [] });
+  });
+
+  test('takes several copy files, with one --out each in their order or none', () => {
+    expect(parseCopyArgs(['--out', 'a.json', '--out', 'b.json', 'a.txt', 'b.txt'], DEFAULTS)).toMatchObject({ files: ['a.txt', 'b.txt'], outs: ['a.json', 'b.json'] });
+    expect(parseCopyArgs(['a.txt', 'b.txt'], DEFAULTS)).toMatchObject({ files: ['a.txt', 'b.txt'], outs: [] });
+    expect(parseCopyArgs(['--out', 'a.json', 'a.txt', 'b.txt'], DEFAULTS).error).toMatch(/--out is given once per copy file.*2 copy file\(s\), 1 --out/);
+    expect(parseCopyArgs(['--out', 'a.json', '--out', 'a.json', 'a.txt', 'b.txt'], DEFAULTS).error).toMatch(/names one file twice/);
+    expect(parseCopyArgs(['-', 'b.txt'], DEFAULTS).error).toMatch(/stdin.* read alone/);
   });
 });
 
@@ -598,5 +606,68 @@ describe('the CLI against the fixture project (no call is sent)', () => {
     expect(noSection.status).toBe(1);
     expect(noSection.stderr).toMatch(/records\.product: .* has no "## Users" section/);
     expect(run(['--print-brief'], tempDir()).stderr).toMatch(/inside a project with a design-harness\.json/);
+  });
+});
+
+describe('several copy files in one command (a stand-in for the claude CLI answers)', () => {
+  // The stand-in answers only once two calls are open at the same time, so files judged one
+  // after another would time out; it fails a sentence that says „flagged" and breaks on one that
+  // says „broken".
+  const standIn = `#!${process.execPath}
+const { appendFileSync, readFileSync } = require('node:fs');
+const log = process.env.STAND_IN_LOG;
+const input = readFileSync(0, 'utf8');
+appendFileSync(log, 'x');
+const until = Date.now() + 10000;
+const wait = () => {
+  if (readFileSync(log, 'utf8').length < 2 && Date.now() < until) return setTimeout(wait, 20);
+  if (Date.now() >= until || input.includes('broken')) process.exit(1);
+  const bad = input.includes('flagged') ? 'yes' : 'no';
+  const structured_output = { verdict: bad === 'yes' ? 'awkward' : 'natural', translated: bad, carried_over: bad === 'yes' ? 'a calque' : '', generated: 'no', generated_pattern: '', problems: [], rewrite: 'Same.', difference: 'none', back_translation: 'Same.', rewrite_back_translation: '' };
+  console.log(JSON.stringify({ structured_output, total_cost_usd: 0.01 }));
+};
+wait();
+`;
+  const judge = (first, second, extra = []) => {
+    const repo = makeRepo({ fixture: true });
+    const dir = tempDir();
+    writeFileSync(join(dir, 'claude'), standIn);
+    chmodSync(join(dir, 'claude'), 0o755);
+    writeFileSync(join(dir, 'a.txt'), first);
+    writeFileSync(join(dir, 'b.txt'), second);
+    const outs = [join(dir, 'a.json'), join(dir, 'b.json')];
+    const r = spawnSync(process.execPath, [BIN, 'evaluate-copy', ...extra, '--out', outs[0], '--out', outs[1], join(dir, 'a.txt'), join(dir, 'b.txt')], {
+      cwd: repo,
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${dir}${delimiter}${process.env.PATH}`, STAND_IN_LOG: join(dir, 'log') },
+    });
+    const read = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null);
+    return { r, dir, a: read(outs[0]), b: read(outs[1]) };
+  };
+
+  test('their sentences are judged together, and each file keeps its own results and spend', () => {
+    const { r, dir, a, b } = judge('# Hero\nOne clean line.\n', '# Hero\nOne flagged line.\n');
+    expect(r.status).toBe(3);
+    expect(a).toMatchObject({ usage: { calls: 1 }, results: [{ sentence: 'One clean line.', fails: false, runs: 1 }] });
+    expect(b).toMatchObject({ usage: { calls: 3 }, results: [{ sentence: 'One flagged line.', fails: true, runs: 3 }] });
+    expect(r.stdout.indexOf(`=== ${join(dir, 'a.txt')}`)).toBe(0);
+    expect(r.stdout).toContain(`\n=== ${join(dir, 'b.txt')}`);
+  });
+
+  test('a call that breaks is an error of its own file alone', () => {
+    const { r, a, b } = judge('# Hero\nOne clean line.\n', '# Hero\nOne broken line.\n');
+    expect(r.status).toBe(2);
+    expect(a.results[0]).toMatchObject({ fails: false });
+    expect(a.results[0].error).toBeFalsy();
+    expect(b.results[0].error).toBeTruthy();
+  });
+
+  test('the cap is per file, and a file over it stops the command before anything is sent', () => {
+    const within = judge('# Hero\nOne.\n', '# Hero\nTwo.\n', ['--max-requests', '3']);
+    expect(within.r.status).toBe(0);
+    const over = judge('# Hero\nOne.\n', '# Hero\nTwo. Three.\n', ['--max-requests', '3']);
+    expect(over.r.status).toBe(1);
+    expect(over.r.stderr).toMatch(/b\.txt: 2 sentences × up to 3 runs could send 6 requests, over the cap of 3/);
+    expect(existsSync(join(over.dir, 'log'))).toBe(false);
   });
 });

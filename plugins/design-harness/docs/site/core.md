@@ -1035,7 +1035,9 @@ from the layout component the page imports). A whole-site run's inventory:
   argument agent changes no line starts no writer, and its evaluator pass on today's
   lines is reported only. The orchestrator moves the work between agents, resuming the
   argument agent (SendMessage) for its check; every evaluator run writes
-  `--out <scratchpad>/copy-<page>-<argument>-<round>.json`, which is the handoff; one
+  `--out <scratchpad>/copy-<page>-<argument>-<round>.json`, which is the handoff (several
+  arguments' or pages' copy files go in one command, with an `--out` for each in their
+  order: it judges them together, where separate commands wait for one another); one
   writer works the run, resumed argument by argument. **A page's lines are written once,
   as one piece, checked once, and fixed once:** the writer's page goes to the evaluator,
   the argument agent's check and the copy reader together (of several arguments, to the
@@ -1046,8 +1048,9 @@ from the layout component the page imports). A whole-site run's inventory:
   trust slot it states, which is
   left out, today's line standing where the page has one and, where it has none, the
   line listed as an open question at the report's end (step 4 → „Copy"). When the
-  `claude` CLI cannot run, or the evaluator exits 1 or 2, the lines are marked „not
-  evaluated", the best-ranked candidate is the line, and the report says so in one line.
+  `claude` CLI cannot run, or the evaluator exits 1 or 2, the lines (at 2, those its
+  report marks ERROR) are marked „not evaluated", the best-ranked candidate is the line,
+  and the report says so in one line.
   - **The writer — the page's lines, in one voice.** A fourth agent, started when the
     notes are back. It gets the notes, the product facts (and, of several arguments, the
     material, `docs/site/page.md` → 3 → „The material"), `PRODUCT.md` (its Users and
