@@ -60,12 +60,15 @@ describe('the arguments', () => {
     expect(parseArgs(['start', '--command', 'improve', '--scratch', '/s', '--auto'])).toEqual({ verb: 'start', command: 'improve', scratch: '/s', auto: true });
     expect(parseArgs(['resume', '20261214-7f3a', '--scratch', '/s', '--take-over'])).toEqual({ verb: 'resume', id: '20261214-7f3a', scratch: '/s', 'take-over': true });
     expect(parseArgs(['finish'])).toEqual({ verb: 'finish' });
+    expect(parseArgs(['start', '--command', 'create', '--scratch', '/s', '--part-of', '20261214-7f3a']).command).toBe('create');
+    expect(parseArgs(['list', '--part-of', '20261214-7f3a'])).toEqual({ verb: 'list', 'part-of': '20261214-7f3a' });
   });
 
   test.each([
     [[], 'no command'], [['begin'], 'unknown command'], [['start', '--scratch', '/s'], '--command'], [['start', '--command', 'lessons', '--scratch', '/s'], '--command'],
     [['start', '--command', 'init'], '--scratch'], [['resume', '--scratch', '/s'], 'id'], [['resume', '../x', '--scratch', '/s'], 'not a run'], [['discard'], 'id'],
     [['save', '--step', ' '], 'name'], [['save', '--all'], 'unknown option'], [['start', '--command', 'init', '--scratch', '/s', '--replace', '..'], 'not a run'],
+    [['list', '--part-of', 'x'], 'not a run'],
   ])('%j is refused', (argv, message) => {
     expect(parseArgs(argv).error).toContain(message);
   });
@@ -478,6 +481,45 @@ describe('the end of a run', () => {
     expect(existsSync(record(repo, id))).toBe(false);
     const three = session('three');
     expect(three.run(repo, 'resume', next.id, '--scratch', three.scratch).out).toContain('→ 9 dollars');
+  });
+
+  test("a creation's parts are gone on with through it, and go with it", () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const whole = one.run(repo, 'start', '--command', 'create', '--scratch', one.scratch);
+    const wholeId = idOf(whole.out);
+    const setup = one.run(repo, 'start', '--command', 'init', '--scratch', one.scratch, '--part-of', wholeId);
+    const setupId = idOf(setup.out);
+    const page = start(one, repo, '--part-of', wholeId);
+    expect(one.run(repo, 'start', '--command', 'init', '--scratch', one.scratch, '--part-of', '20200101-0000').code).toBe(2);
+
+    const two = session('two');
+    const listed = two.run(repo, 'list').out;
+    expect(listed).toContain(wholeId);
+    expect(listed).not.toContain(setupId);
+    expect(listed).not.toContain(page.id);
+    expect(two.run(repo, 'list', '--command', 'improve').out).toContain('no unfinished run');
+    const parts = two.run(repo, 'list', '--part-of', wholeId).out;
+    expect(parts).toContain(`part of: ${wholeId}`);
+    expect(parts).toContain(setupId);
+    expect(parts).toContain(page.id);
+    expect(two.run(repo, 'resume', page.id, '--scratch', two.scratch).out).toContain(`part of: ${wholeId}`);
+
+    // The part saved last is the one a bare save goes to; once it is finished, the whole again.
+    note(page.folder.replace(one.scratch, two.scratch), '3 — Diagnose');
+    expect(two.run(repo, 'save', '--step', '3 — Diagnose').out).toContain(page.id);
+    expect(two.run(repo, 'finish').code).toBe(0);
+    expect(two.run(repo, 'resume', wholeId, '--scratch', two.scratch).code).toBe(0);
+    expect(two.run(repo, 'save').out).toContain(wholeId);
+
+    expect(two.run(repo, 'discard', wholeId).out).toContain('thrown away');
+    expect(existsSync(record(repo, setupId))).toBe(false);
+    expect(existsSync(record(repo, wholeId))).toBe(false);
+
+    const again = idOf(one.run(repo, 'start', '--command', 'create', '--scratch', one.scratch).out);
+    const part = idOf(one.run(repo, 'start', '--command', 'init', '--scratch', one.scratch, '--part-of', again).out);
+    expect(one.run(repo, 'finish', again).code).toBe(0);
+    expect(existsSync(record(repo, part))).toBe(false);
   });
 
   test('a session on no run is told so', () => {

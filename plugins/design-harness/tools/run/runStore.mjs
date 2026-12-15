@@ -345,7 +345,8 @@ function heldRun(stateDir, id, me) {
   return run;
 }
 
-export function startRun(ctx, { command, surface, scope, words, auto, scratch, replace }, me, now = new Date()) {
+export function startRun(ctx, { command, surface, scope, words, auto, scratch, replace, 'part-of': partOf }, me, now = new Date()) {
+  if (partOf && !readRun(ctx.stateDir, partOf)) throw new HarnessError(`no saved run ${partOf} to be part of`, { exitCode: 2 });
   const earlier = replace ? readAnswers(ctx.stateDir, replace) : [];
   if (replace) discardRun(ctx, replace, me);
   let id;
@@ -355,6 +356,7 @@ export function startRun(ctx, { command, surface, scope, words, auto, scratch, r
   mkdirSync(folder, { recursive: true });
   const run = {
     version: 1, id, command, surface: surface ?? null, scope: scope ?? null, words: words ?? '', auto: Boolean(auto),
+    partOf: partOf ?? null,
     created: now.toISOString(), taken: now.toISOString(),
     session: me.session, pid: me.pid, pidStart: me.pidStart,
     folder, folders: [folder, realpathSync(folder)],
@@ -401,14 +403,22 @@ function isOver(ctx, run, now) {
   return head === null || (head !== run.tree.start && tryGit(['merge-base', '--is-ancestor', head, 'HEAD'], ctx.mainTree) !== null);
 }
 
-export function listRuns(ctx, { command, all }, me, now = Date.now()) {
+/**
+ * The unfinished runs, the last saved first. A run that is part of another (a creation's
+ * setup, its design runs) is listed only with `partOf`, its whole's id: it is gone on with
+ * through that run, never alone. A part whose whole is gone is dropped.
+ */
+export function listRuns(ctx, { command, all, 'part-of': partOf }, me, now = Date.now()) {
   const rows = [];
-  for (const run of allRuns(ctx.stateDir)) {
+  const runs = allRuns(ctx.stateDir);
+  const ids = new Set(runs.map((r) => r.id));
+  for (const run of runs) {
     const holder = stillHeld(ctx.stateDir, run, me);
-    if (holder === 'free' && isOver(ctx, run, now)) {
+    if (holder === 'free' && (isOver(ctx, run, now) || (run.partOf && !ids.has(run.partOf)))) {
       drop(ctx, run);
       continue;
     }
+    if ((run.partOf ?? null) !== (partOf ?? null)) continue;
     if ((command && run.command !== command) || (!all && isReported(run))) continue;
     rows.push({ run, holder, saved: savedAt(ctx.stateDir, run), answers: readAnswers(ctx.stateDir, run.id) });
   }
@@ -475,9 +485,14 @@ function drop(ctx, run) {
   rmSync(runDir(ctx.stateDir, run.id), { recursive: true, force: true });
 }
 
+/** The saved runs that are part of `run`. */
+const partsOf = (stateDir, run) => allRuns(stateDir).filter((r) => r.partOf === run.id);
+
 export function finishRun(ctx, { id }, me) {
   const run = heldRun(ctx.stateDir, id, me);
   const aside = tryGit(['rev-parse', '-q', '--verify', asideRef(run.id)], ctx.mainTree) ? asideRef(run.id) : null;
+  // A whole that is over takes its parts with it: nothing goes on with them alone.
+  for (const part of partsOf(ctx.stateDir, run)) drop(ctx, part);
   drop(ctx, run);
   return { run, aside };
 }
@@ -488,6 +503,8 @@ export function discardRun(ctx, id, me) {
   if (!run) throw new HarnessError(`no saved run ${id}`, { exitCode: 2 });
   if (stillHeld(ctx.stateDir, run, me) === 'elsewhere') throw new HarnessError(`run ${id} is still open in another Claude window`, { exitCode: 3 });
   const removed = [];
+  // Its parts first: a part's own worktree goes with it, and none is left with nobody to go on with it.
+  for (const part of partsOf(ctx.stateDir, run)) removed.push(...discardRun(ctx, part.id, me).removed);
   if (run.tree?.own) {
     const { path, branch } = run.tree;
     if (`${ctx.projectRoot}${sep}`.startsWith(`${path}${sep}`)) {

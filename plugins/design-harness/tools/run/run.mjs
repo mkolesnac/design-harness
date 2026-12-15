@@ -2,17 +2,20 @@
 /**
  * run — saves a run's work as it goes, so a later session can go on with it.
  *
- *   design-harness run start --command improve|init|sync --scratch <the session's scratchpad>
+ *   design-harness run start --command create|improve|init|sync --scratch <the session's scratchpad>
  *       [--surface <s>] [--scope <surface/page>] [--words "<the owner's words>" | --words-file <file>]
- *       [--auto] [--replace <id>]
+ *       [--auto] [--replace <id>] [--part-of <id>]
  *       starts a run's record and makes its folder in the scratchpad, which it prints;
- *       --replace throws that run away first (as `discard`) and prints its answers
+ *       --replace throws that run away first (as `discard`) and prints its answers;
+ *       --part-of makes it a part of that run (a creation's setup or design run): it is
+ *       listed only with that run's id, and goes when that run is finished or thrown away
  *   design-harness run save [--step "<step>"] [--entered-tree] [--id <id>]
  *       saves the run's folder; with --step, records the step as finished, once run.md in
  *       that folder has a section headed with the step's name; --entered-tree says that
  *       the worktree this runs in was made by the run
- *   design-harness run list [--command <c>] [--all]
- *       the unfinished runs, the last saved first (--all: the reported ones too)
+ *   design-harness run list [--command <c>] [--all] [--part-of <id>]
+ *       the unfinished runs, the last saved first (--all: the reported ones too), but
+ *       those that are part of another; with --part-of, only that run's parts
  *   design-harness run resume <id> --scratch <the session's scratchpad> [--take-over]
  *       puts the run's folder into this session's scratchpad, its worktree back to what
  *       the last finished step left, stops a server still running from that worktree, and
@@ -21,7 +24,7 @@
  *       the run is over: its record goes, its branch stays
  *   design-harness run discard <id>
  *       throws the run away, with the worktree and the branch it made and any server still
- *       running from it
+ *       running from it, and its parts with theirs
  *
  * The record is <main tree>/.design-harness/runs/<id>/ (`runStore.mjs`). The session is
  * read from the environment Claude Code gives a command. The owner's answers are saved by
@@ -52,6 +55,7 @@ function printResumed({ run, aside, commits, treeNote, stopped, changed, answers
     `command: ${run.command}${run.auto ? ' auto' : ''}`,
     `surface: ${run.surface ?? '(none)'}`,
     `scope: ${run.scope ?? '(none)'}`,
+    ...(run.partOf ? [`part of: ${run.partOf}`] : []),
     `request: ${run.words || '(none)'}`,
     `folder: ${run.folder}`,
     `notes: ${join(run.folder, NOTES_FILE)}`,

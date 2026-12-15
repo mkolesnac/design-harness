@@ -4,7 +4,7 @@
  * `runStore.mjs`'s.
  */
 
-export const COMMANDS = ['improve', 'init', 'sync'];
+export const COMMANDS = ['create', 'improve', 'init', 'sync'];
 
 /** The file of the run's folder that tells a later session what each step found. */
 export const NOTES_FILE = 'run.md';
@@ -19,9 +19,9 @@ export const REPORT_STEP = /— Report$/;
 export const REPORTED_MAX_DAYS = 14;
 
 const VALUE_OPTIONS = {
-  start: ['--command', '--surface', '--scope', '--words', '--words-file', '--scratch', '--replace'],
+  start: ['--command', '--surface', '--scope', '--words', '--words-file', '--scratch', '--replace', '--part-of'],
   save: ['--step', '--id'],
-  list: ['--command'],
+  list: ['--command', '--part-of'],
   resume: ['--scratch'],
   finish: [],
   discard: [],
@@ -52,7 +52,9 @@ export function parseArgs(argv) {
   }
   if (TAKES_ID[verb] && !opts.id) return { error: `${verb} needs a run's id (\`run list\` prints them)` };
   if (opts.id !== undefined && !/^\d{8}-[0-9a-f]{4}$/.test(opts.id)) return { error: `${opts.id} is not a run's id` };
-  if (opts.replace !== undefined && !/^\d{8}-[0-9a-f]{4}$/.test(opts.replace)) return { error: `${opts.replace} is not a run's id` };
+  for (const key of ['replace', 'part-of']) {
+    if (opts[key] !== undefined && !/^\d{8}-[0-9a-f]{4}$/.test(opts[key])) return { error: `${opts[key]} is not a run's id` };
+  }
   if ((verb === 'start' || verb === 'resume') && !opts.scratch) return { error: `${verb} needs --scratch <the session's scratchpad>` };
   if (verb === 'start' && !COMMANDS.includes(opts.command)) return { error: `start needs --command ${COMMANDS.join('|')}` };
   if (verb === 'start' && opts.words !== undefined && opts['words-file'] !== undefined) return { error: '--words and --words-file are given together' };
@@ -179,6 +181,7 @@ export function formatRun(run, { holder, saved, now, answers }) {
   const last = run.steps.at(-1);
   return [
     `${run.id}  ${run.command}${run.scope ? ` ${run.scope}` : ''}${run.auto ? ' (auto)' : ''} — ${HOLDER[holder]}`,
+    ...(run.partOf ? [`  part of: ${run.partOf}`] : []),
     `  request: ${run.words || '(none)'}`,
     `  started ${ago(now - Date.parse(run.created))}, last saved ${ago(now - saved)}`,
     `  finished: ${run.steps.length ? run.steps.map((s) => s.name).join('; ') : 'nothing yet'}`,
