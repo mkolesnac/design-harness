@@ -10,7 +10,7 @@ description: >
   Use this skill any time the structural organization of information is the problem — not the
   flow through it, not the words in it, not the visual presentation of it.
 version: 1.7.4
-user-invocable: true
+user-invocable: false
 disable-model-invocation: true
 ---
 

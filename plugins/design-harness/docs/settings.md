@@ -996,10 +996,8 @@ plugin disagree.
     given, a sync or a design run: → „A sync, or a design run"
   - `/design-harness:lessons` `[<surface>] [auto]`
 
-  The vendored skills, by name only (what they do is their upstream's, „Updating
-  Impeccable and Intent" in `docs/maintaining.md`): `/design-harness:impeccable`,
-  `/design-harness:evaluate`, `/design-harness:fortify`, `/design-harness:journey`,
-  `/design-harness:organize`.
+  These three are all the commands there are. The vendored skills beside them (`impeccable`,
+  `evaluate`, `fortify`, `journey`, `organize`: `docs/maintaining.md` → „Updating Impeccable and Intent") are the runs' own, read by path; no project's text names them.
 - **What a run gives back.** A run that built ends with its work committed on its
   worktree's branch, never merged, and a report naming the branch: with the preview
   link, or under `auto` with the branch's commits and no preview link. Under `--spec` it

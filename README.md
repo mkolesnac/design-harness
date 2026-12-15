@@ -221,6 +221,7 @@ To upgrade:
 | `/design-harness:init` | nothing to run first: `/design-harness:improve <what you want>` for a site, an app or a README that is there, `/design-harness:create` for a site or a README that isn't |
 | `/design-harness:init <folder> <brief file>` | `/design-harness:create site`, followed by the folder and the file in your own words |
 | `/design-harness:init auto` | none: setup asks you questions |
+| `/design-harness:impeccable`, `evaluate`, `fortify`, `journey`, `organize` | no longer commands: design runs use them, so ask `/design-harness:improve` |
 
 A single page or screen (`/design-harness:improve <site>/pricing`), a request in words, the
 whole app (`/design-harness:improve <app>`), `--spec` and `--verify` work as before.

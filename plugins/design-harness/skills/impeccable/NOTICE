@@ -8,9 +8,11 @@ License:   Apache License 2.0 (LICENSE in this folder, copied from the upstream
 Pinned:    skill 4.8.0 (upstream tag skill-v4.8.0; `version: 4.8.0` in SKILL.md)
            engine 0.1.18 (scripts/VERSION; upstream ENGINE_VERSION at that tag)
 
-Unmodified copy. Every file in this folder except LICENSE and this NOTICE is
+Modified in one place: in SKILL.md's frontmatter `user-invocable: true` is
+`false`, so the skill is no command of the owner's, and a comment line says so.
+Every other file in this folder except LICENSE and this NOTICE is
 byte-for-byte the upstream `.claude/skills/impeccable/` folder at tag
-skill-v4.8.0 (58 files, compared by git blob hash). Do not edit these files;
+skill-v4.8.0 (57 files, compared by git blob hash). Do not edit these files;
 an update replaces the folder (docs/maintaining.md -> "Updating Impeccable and
 Intent").
 

@@ -12,7 +12,7 @@ description: >
   modes", zero states, timeout handling, or any question about how a design
   behaves outside ideal conditions.
 version: 1.7.4
-user-invocable: true
+user-invocable: false
 disable-model-invocation: true
 ---
 

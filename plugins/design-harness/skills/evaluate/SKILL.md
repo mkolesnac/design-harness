@@ -15,7 +15,7 @@ description: >
   the diagnostic entry point of the Intent system — the UX doctor that
   diagnoses issues and refers to specialists.
 version: 1.7.4
-user-invocable: true
+user-invocable: false
 disable-model-invocation: true
 ---
 

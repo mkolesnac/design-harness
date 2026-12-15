@@ -319,7 +319,10 @@ report and carries on with the pinned copy.
 | `agents/impeccable-finish-reviewer.md`, `agents/impeccable-asset-producer.md` | the same tag's `.claude/agents/` | 4.8.0 | Apache-2.0 (the same `NOTICE` names the change to the asset producer) |
 | `skills/evaluate/`, `skills/fortify/`, `skills/journey/`, `skills/organize/` | github.com/ghaida/intent, `skills/<name>/SKILL.md` | 1.7.4 (tag `v1.7.4`) | CC0-1.0: `LICENSE` and `NOTICE` in each folder |
 
-**Impeccable is unmodified.** Every file of `skills/impeccable/` except `LICENSE` and
+**Impeccable is modified in one place:** its `SKILL.md`'s frontmatter has `user-invocable:
+false` where upstream has `true`, under a comment line saying so, so it is no command in the
+owner's `/` list: they ask through `/design-harness:improve`. Every other file of
+`skills/impeccable/` except `LICENSE` and
 `NOTICE` is byte-for-byte upstream's; never edit one. The engine binary is not in the
 plugin: the launcher downloads it on first run into `~/.impeccable/bin/<engine version>/`
 (or under `IMPECCABLE_HOME`) and refuses it unless its SHA-256 matches
@@ -342,8 +345,9 @@ file at tag `v1.7.4`): CC0 1.0 Universal, a public-domain dedication that permit
 copying, modifying and redistributing without conditions. (The skill files themselves
 carry no license line, which is why the license was first reported missing; the
 repository's `LICENSE` covers them.) The four `SKILL.md` files are upstream's at
-`v1.7.4` with one line added to each frontmatter, `disable-model-invocation: true` under
-`user-invocable: true`: they never trigger on their own and are read by path, section by
+`v1.7.4` with two lines of each frontmatter changed: `user-invocable: false` for upstream's
+`true`, and `disable-model-invocation: true` added under it. They are no command of the owner's,
+never trigger on their own and are read by path, section by
 section. `doctor` does not look for them under `~/.claude/skills/`; they ship in the
 plugin.
 
@@ -383,7 +387,7 @@ section never follows those.
      <new release>/.claude/skills/impeccable/ plugins/design-harness/skills/impeccable/
    ```
 
-   Then copy `impeccable-finish-reviewer.md` and `impeccable-asset-producer.md` from the
+   Put `user-invocable: false` and its comment line back into its `SKILL.md`. Then copy `impeccable-finish-reviewer.md` and `impeccable-asset-producer.md` from the
    release's agents folder into `plugins/design-harness/agents/`, and redo the one
    change: every `.claude/skills/impeccable/scripts/impeccable <verb>` becomes
    `design-harness impeccable <verb>`
@@ -444,8 +448,8 @@ section never follows those.
    keep the pinned copy, or remove the four folders and have `design-harness doctor`
    check for them under `~/.claude/skills/` with install instructions in this section.
 2. Copy `skills/{evaluate,fortify,journey,organize}/SKILL.md` over the pinned copies and
-   the release's `LICENSE` into each folder, then put `disable-model-invocation: true`
-   back under `user-invocable: true` in each `SKILL.md`, and update the version in each
+   the release's `LICENSE` into each folder, then set `user-invocable: false` and put
+   `disable-model-invocation: true` back under it in each `SKILL.md`, and update the version in each
    folder's `NOTICE`. Leave an installer's `.agents/`, `agent/` and `skills-lock.json`
    out of the plugin.
 3. Check that every section named above still exists under the same heading and still

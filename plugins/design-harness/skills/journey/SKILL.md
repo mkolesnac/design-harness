@@ -11,7 +11,7 @@ description: >
   Use this skill broadly — any time someone is working through how a user moves through
   a product experience, this skill applies.
 version: 1.7.4
-user-invocable: true
+user-invocable: false
 disable-model-invocation: true
 ---
 
