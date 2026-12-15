@@ -643,8 +643,9 @@ export const MOTION_INSTANT_MS = 16;
 
 /**
  * Run in every page before its own scripts (`--reduced-motion`): notes each CSS
- * animation, transition and Web Animation the page starts, with its element,
- * from the first moment on. Nothing is held there, so the frames begin about a
+ * animation, transition and Web Animation the page starts, and each of SVG's own
+ * (`<animate>`, `<animateTransform>`, `<animateMotion>`) on a shape that is
+ * shown, with its element, from the first moment on. Nothing is held there, so the frames begin about a
  * second after the load and a short motion can be over before the first one; this
  * catches it all the same.
  */
@@ -660,6 +661,16 @@ export const WATCH_MOTION_FN = `(instant) => {
   const scan = (e) => { if (e.target && e.target.getAnimations) e.target.getAnimations({ subtree: true }).forEach(note); };
   document.addEventListener('animationstart', scan, true);
   document.addEventListener('transitionrun', scan, true);
+  document.addEventListener('beginEvent', (e) => {
+    const a = e.target;
+    const el = a && a.targetElement;
+    if (!el || seen.has(a) || el.getClientRects().length === 0) return;
+    let ms = 0;
+    try { ms = a.getSimpleDuration() * 1000; } catch { return; } // <set>: a change, no motion
+    if (!(ms > instant)) return;
+    seen.add(a);
+    ran.push({ el, ms: a.getAttribute('repeatCount') === 'indefinite' || a.getAttribute('repeatDur') === 'indefinite' ? Infinity : ms });
+  }, true);
   const animate = Element.prototype.animate;
   Element.prototype.animate = function (...args) { const a = animate.apply(this, args); note(a); return a; };
 }`;

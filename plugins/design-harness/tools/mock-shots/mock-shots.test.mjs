@@ -427,6 +427,8 @@ describe('--frames: a filmstrip of each element', () => {
     expect(code).toContain(`return ${JSON.stringify(MOTION_REPORT_MARK)}`);
     expect(() => new Function(`return (${code})`)).not.toThrow();
     expect(() => new Function(`return (${WATCH_MOTION_FN})`)).not.toThrow();
+    // SVG's own animations start no CSS or Web Animation; a short one shows in no frame either.
+    expect(WATCH_MOTION_FN).toContain("addEventListener('beginEvent'");
     const plain = buildRunCode(args);
     expect(plain).not.toContain('emulateMedia');
     expect(plain).not.toContain('motionReport');

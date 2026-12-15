@@ -57,8 +57,8 @@
  *      --reduced-motion beside --frames the pages are opened as by a visitor
  *      who asks for reduced motion (`prefers-reduced-motion: reduce`), and one
  *      line per match says whether it "stands still" or "MOVES": an animation
- *      longer than a display frame that ran on it from the load on, however
- *      short, or frames that are not all alike; with
+ *      longer than a display frame that ran on it from the load on (CSS, Web
+ *      Animations or SVG's own), however short, or frames that are not all alike; with
  *      --css RULES (repeatable) or --css-file PATH every page gets that
  *      stylesheet before anything is captured (never the comparison sheet);
  *      with --dismiss-consent, a cookie or consent dialog (one floating over
