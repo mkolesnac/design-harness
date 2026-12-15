@@ -160,8 +160,8 @@ inventory.
     instructions" name for the token source binds step 5, not this step), and every mock
     is drawn from them and anchored on step 2's captures of the screens of its kind. A
     card names the surface's look once and spends its words on the composition: which
-    data leads, how it is drawn, the density, the mechanics. The directions the bullets
-    below require — one built as the nearest screen of its kind is (the card names
+    data leads, how it is drawn, the density, the mechanics, where it moves. The
+    directions the bullets below require — one built as the nearest screen of its kind is (the card names
     which), one onto an existing screen where 2b found one — are among the two or three
     rendered, each in place of a dealt structure, the dealt lead kept, its card saying
     which structure it replaced; where the bullets below require two, three are

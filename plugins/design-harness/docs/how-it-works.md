@@ -191,6 +191,17 @@ account, whose e-mails reach no one. It doesn't judge how an e-mail looks, becau
 opens one in a mail program. An e-mail whose text isn't in your code, such as one kept in
 your mail provider's dashboard, is listed as not checked.
 
+**Motion.** In an app, motion is there to explain a change: a panel that slides open
+from the row you pressed, a new row that eases into its list, a total that briefly lights
+up when it changes. An app run looks for changes your screens make without showing them,
+such as a saved row that lands out of sight. When it draws alternatives, each one says
+where it moves and what that tells your users, or that it stays still. Motion that only
+decorates is left out. Claude can't watch a screen move, so it films each motion frame by
+frame and judges it from those frames. It also films it as someone sees it who has asked
+their computer for less motion: they get the end of the motion at once. The run tells you
+in one line what moves and on which press, with a link to the mock-up where you can try
+it.
+
 **Can people find it?** A screen can be well designed and still never be reached. So an
 app run also takes one to three things your users come to do, from your request or from
 your notes: what they enter in their first days with the app, what they repeat, and a

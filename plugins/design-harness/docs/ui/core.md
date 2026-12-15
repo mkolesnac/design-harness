@@ -269,7 +269,12 @@ open, and the siblings.
   of a sequence, which the screen readers are compared against (6); per in-scope screen,
   overlay and tab, its labels as rendered — buttons, field labels, column headings, tabs,
   menu entries, status tags, its title — one list each, which step 4's `--labels`
-  reading takes as the screen's other labels; and each structural
+  reading takes as the screen's other labels; each change of state a press on the
+  scope makes without showing it — a row saved where the screen does not show it, a
+  panel that replaces what stood there, a total that changes away from the field that
+  changed it — as a finding whose fix may be motion
+  (`skills/impeccable/reference/animate.md`), read from the captures before and after
+  the press and from the code; and each structural
   proposal names the duplicate it removes and what it costs: the users' spatial memory,
   what they learned to find where it stood. The Intent methods the engine names — the
   cognitive walkthrough of a sequence, the journey and wayfinding of a task that
@@ -478,7 +483,7 @@ open, and the siblings.
     viewport.
   - **One builder per direction.** Once the roll is done and every direction's card
     (composition, modules and what carries each, palette, faces, how the screen's data
-    is drawn) is written to one file in the scratchpad, the lead spawns one background
+    is drawn, where it moves) is written to one file in the scratchpad, the lead spawns one background
     builder per direction — at once, since each writes only its own folder of the
     scratchpad — each given the brief, every card (so it knows what its direction must
     differ from), its own direction's slot, the interface examples' path (above, „A
@@ -500,8 +505,8 @@ open, and the siblings.
     them all in one context and runs out of it long before the last.
   - **One direction is always the current surface, evolved.** It keeps the frame,
     palette, type and components, and improves the surface by local changes only —
-    more presence for a colour already in the palette, motion where it informs, a
-    richer picture, detail polish — each named on its card. It is the recommendation
+    more presence for a colour already in the palette, motion where it informs (below,
+    „Where it moves"), a richer picture, detail polish — each named on its card. It is the recommendation
     when the notes find the surface sound but flat („dull", „needs polish", „OK but")
     and Assessment A returned no page-level finding; with that finding, local changes
     leave the one pattern in place, so the recommendation is one of the structurally
@@ -516,6 +521,22 @@ open, and the siblings.
     honesty rules and the standing decisions the owner made as rules bind every
     direction, and, on a screen run queued by a whole-surface run, the surface-wide tier
     its note names.
+  - **Where it moves.** Each card says where its direction moves and what each motion
+    tells the user — that a thing was saved, where a new row went, what a press opened,
+    a finding of Assessment A's on a change of state it answers — or that it stays
+    still. On an Operate surface motion only explains a change of state
+    (`skills/impeccable/reference/animate.md` → „Find the job"); motion that only
+    decorates is left out. The builder builds its direction's motion in its mock pages,
+    each started by the press that starts it in the app, and films every one at the
+    judging viewport: `design-harness app-shots --signed-out --base <its mock folder,
+    served by design-harness static-server> --states <file> --out <its folder>/film`,
+    one `film` step per motion, then once more with `--reduced-motion`, under which the
+    screen shows the motion's end at once. It reads its filmstrips before it returns: a
+    motion whose frames do not show what its card says it tells, or that the run's
+    `films` count as 0, is rebuilt once, then dropped from the card. It returns each
+    motion in one line — what moves, on which press, what it tells the user — with its
+    filmstrip's folder. Step 4's print gives each rendered direction's motion in those
+    lines, with a link to its mock page where the owner can make the press.
   - **A picture.** Where `PRODUCT.md`'s pictures' rules or „Design-run instructions"
     give the screen a picture (a completion, an introduction, an empty state), at least
     one direction carries one, an approved picture of the nearest style in the image
