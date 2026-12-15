@@ -134,7 +134,8 @@ facts as they are.
 ## Step 2 — What the site says, on every page
 
 The site's dev server is found or started as `docs/engine/steps.md` → 1 → „The surface's
-dev server" says. One background agent, started beside Step 1's and given none of its
+dev server" says, with any sample proof off as `docs/site/core.md` → 1 → „The dev server"
+says. One background agent, started beside Step 1's and given none of its
 work, reads every page: every route under `surfaces.<s>.pagesDir` that serves one, and
 every live page of a dynamic route — not a sample.
 
@@ -387,14 +388,17 @@ decision-stop items, and no preview link; the server is stopped.
 
 **Then the design runs the owner asked for**, one after another, each on this worktree and
 branch, so one merge brings everything. The sync's server is left running for its preview
-link, and each design run works on it, since a framework's dev server can refuse a second
-start in one folder (Astro's does): each `design-harness config show --surface <s> --port
-auto` of the run is run with `--port <the port of the sync's server>` in its place, so its
-step 1 finds the server answering (`docs/engine/steps.md` → 1 → „The surface's dev
-server"); where it no longer answers, the run starts it on that port. A server a design
-run found running is not its own to stop, and its report names how to stop it as the
-sync's did. The report says which run starts next, and that the
-owner can stop it and merge what is there. Each is started with the Skill tool,
+link (one for each site, where it took several), and each design run works on its own
+site's, since a framework's dev server can refuse a second start in one folder (Astro's
+does): each `design-harness config show --surface <s> --port auto` of the run is run with
+`--port <the port of the sync's server for that site>` in its place, so its step 1 finds
+the server answering (`docs/engine/steps.md` → 1 → „The surface's dev server"). The run
+checks it before each step that needs it, as that passage says of a server it started, and
+where it no longer answers, at step 1 or later, starts it on that port. That server is not
+a design run's to stop, one it started again included, since the sync's preview link points
+at it, and its report names how to stop it as the sync's did. The report says which run
+starts next, and that the owner can stop it and merge what is there. Each is started with
+the Skill tool,
 `design-harness:improve`, one per page, every picture of that page in one note, the pictures' runs before the redesigns, and a page that
 is redesigned has its pictures named in that run's note. `<page>` is the page's name as
 `docs/site/run.md` → „The scope" gives it (`defaults.indexPage` the homepage):

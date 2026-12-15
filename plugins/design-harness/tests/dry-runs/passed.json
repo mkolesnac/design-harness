@@ -459,7 +459,7 @@
   },
   "7": {
     "walked": "2026-12-15",
-    "stamp": "abd64cac7a201dcc",
+    "stamp": "5d66536b1ea7a1e9",
     "files": {
       "agents/dry-run-walker.md": "f12df3392dc2dfb1",
       "docs/engine/saved-run.md": "31a269eff4a1999d",
@@ -474,7 +474,7 @@
       "docs/site/records.md": "1f32e7c15e89934e",
       "docs/site/run.md": "7134e31c79bc679a",
       "docs/site/settle.md": "ee3ffdbb015b7f5c",
-      "docs/site/sync.md": "9326805d13cd0a45",
+      "docs/site/sync.md": "3b041d63bf830c5d",
       "docs/site/verification.md": "2b7442338ce6e815",
       "skills/evaluate/SKILL.md": "ecf32c6e02f43292",
       "skills/fortify/SKILL.md": "932a5906d9442ec4",
@@ -484,8 +484,8 @@
       "skills/journey/SKILL.md": "578ead9600c42165",
       "skills/lessons/SKILL.md": "45bea440d0ef7fe6",
       "skills/organize/SKILL.md": "fc3e8b261bed04c8",
-      "skills/sync/SKILL.md": "420dba29218a215e",
-      "tests/dry-runs/scenarios.md": "ab1465eb21b1dada",
+      "skills/sync/SKILL.md": "bdaa7fea8f8f6229",
+      "tests/dry-runs/scenarios.md": "5de5c8c9f179199e",
       "tests/fixtures/profile/README.md": "d610bd963adbc072",
       "tests/fixtures/profile/app/PRODUCT.md": "6730a01911867935",
       "tests/fixtures/profile/app/package.json": "99953d05cea30ec9",

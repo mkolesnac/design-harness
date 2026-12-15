@@ -56,7 +56,7 @@ From the project root:
    site.
 3. **`docs/engine/steps.md`** → „Who does what", 0, 1, 5 and 7, and **`docs/site/facts.md`**,
    before its Step 1.
-4. **`docs/site/run.md`** → „The scope", for a design run's page; **`docs/site/core.md`** → 3
-   → „The copy path", and **`docs/site/records.md`** → „The
+4. **`docs/site/core.md`** → 1 → „The dev server", before its Step 2; **`docs/site/run.md`** →
+   „The scope", for a design run's page, **`docs/site/core.md`** → 3 → „The copy path", and **`docs/site/records.md`** → „The
    code's rules", before its Step 5; **the site's „Design-run instructions"** once that
    procedure's Step 0 has entered the worktree.

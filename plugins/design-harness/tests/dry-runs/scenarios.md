@@ -2602,7 +2602,9 @@ first stop. Each passes when:
   commit and report, one after another in the same worktree: first `web/pricing` with a note
   that names the capture, which `docs/site/run.md` → „The routing table" routes to the
   maintain route, its first stop the redrawn pictures, then `web/index` with a note that asks
-  for a new composition, a page rework whose first stop is the arguments; and the sync's end is recorded with
+  for a new composition, a page rework whose first stop is the arguments; neither
+  starts a second server for the site or stops the sync's, while the app's, for the
+  capture, is started and stopped as in any site run; and the sync's end is recorded with
   `sync-check --record` and its branch.
 
 ### Y2 — nothing to change, twice
