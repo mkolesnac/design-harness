@@ -76,8 +76,9 @@ const README = [
   'tests/fixtures/profile/app/PRODUCT.md',
   'tests/fixtures/profile/app/package.json',
   'tests/fixtures/profile/scripts/dev-url.mjs',
-  // The README's facts check.
+  // The README's facts check, and N7's setup, which reads the product facts' first lines.
   'tests/fixtures/profile/site/package.json',
+  'tests/fixtures/profile/docs/product-facts.md',
   'tests/fixtures/site/login/',
   'tests/fixtures/site/invoices/',
 ];

@@ -408,7 +408,7 @@
   },
   "6": {
     "walked": "2026-12-15",
-    "stamp": "bd3cac8bd73daec7",
+    "stamp": "b52a315fbb411a4a",
     "files": {
       "agents/dry-run-walker.md": "a7117db95c6cb170",
       "docs/engine/saved-run.md": "5ea731de046dc139",
@@ -451,6 +451,7 @@
       "tests/fixtures/profile/app/PRODUCT.md": "6730a01911867935",
       "tests/fixtures/profile/app/package.json": "99953d05cea30ec9",
       "tests/fixtures/profile/design-harness.json": "618ca1a360a6ef4f",
+      "tests/fixtures/profile/docs/product-facts.md": "bb2a722874eecbd3",
       "tests/fixtures/profile/docs/readme/DESIGN.md": "fa54054336ab7d44",
       "tests/fixtures/profile/docs/readme/PRODUCT.md": "f96a3fe61116975f",
       "tests/fixtures/profile/scripts/dev-url.mjs": "82ca49c652f8018b",
