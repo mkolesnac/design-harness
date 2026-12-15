@@ -660,9 +660,12 @@ open, and the siblings.
   2 → „A generated surface is captured on two accounts' data"), in lightness alone and
   as the two red–green deficiencies see it, and sets each state's capture beside its views
   on one sheet (`design-harness option-sheet`, one per state); it also runs
-  `design-harness contrast` on every colour pair the build added, read from the build's
-  diff of the token source and the changed markup (under `--verify`, the diff from the
-  commit the spec's head names), and returns the sheets' paths and the lines `contrast`
+  `design-harness contrast` on every colour pair the build added or set on a new ground,
+  read from the build's diff of the token source and of the changed markup and styles
+  (under `--verify`, the diff from the commit the spec's head names), each custom
+  property resolved to its value in the token source and each pair labelled
+  (`label=#hex`) with what it is and where — text, a thin line, or a field that meets
+  another, with its state — and returns the sheets' paths and the lines `contrast`
   printed. Step 6's Assessment A gets them beside its prompt and returns, per state,
   whether the state's one thing (the screen readers' bullet above) still leads in grey
   and every status, selection, error and chart series it shows is still told apart in

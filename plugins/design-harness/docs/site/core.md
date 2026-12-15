@@ -2040,7 +2040,11 @@ from the layout component the page imports). A whole-site run's inventory:
   option-sheet`, one per capture); it also runs `design-harness contrast` on every colour
   pair the build added or set on a new ground, read from the build's diff of the
   stylesheet — its token block and its component layer, each custom property resolved
-  to its value in the token block — and of the changed markup, each pair labelled (`label=#hex`)
+  to its value in the token block — and of the changed markup, a colour there that is
+  no one solid hex (a translucent value, a gradient, a photograph under words) read off
+  the after capture at its lightest point with `design-harness lightest-pixel --surface
+  <s>`, as `docs/site/verification.md` → „Grounds and text, measured" reads a ground,
+  each pair labelled (`label=#hex`)
   with what it is and where — text, a thin line, or a field that meets another, with
   its section — and returns the sheets' paths and the lines `contrast` printed. Assessment A's after-run gets them beside its prompt and
   returns each miss those two bullets name, with the view or the line that shows it.
