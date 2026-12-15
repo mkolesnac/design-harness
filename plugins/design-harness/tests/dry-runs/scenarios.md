@@ -445,11 +445,6 @@ take these):
   a picture shows as the app has it and a generated picture's lettering, which are reported;
   and the whole site's links are followed, those the run broke fixed, the older ones and
   those to other sites reported (`docs/site/core.md` → 6);
-- a page built whole (`docs/site/core.md` → 3 → „A page built whole has a description") ends
-  with a description, printed before the build and never asked, and the site with a tab
-  icon; the fixture states no public address, so no tag of a shared link is written, no
-  picture of one taken and no question asked about it, and the report says so in one line; a
-  run that builds no page whole writes none of these and reports what is missing;
 - it ends as `docs/site/run.md` → „The end of a run" says: the settle question asked by the run
   itself, exactly where `docs/site/settle.md` → „When it is asked" asks it and
   as „Who asks it, and when" says, and nowhere else.
@@ -578,12 +573,6 @@ U1–U7. Each passes when:
   changing data is reached through the surface on the empty account, every change noted,
   set back through the surface and the setting-back checked on a capture; a state the run
   may not reach is named unjudged, never asked;
-- Assessment A reads from the code, for each form and each overlay that takes over the
-  screen in scope, when an error appears and goes and where the focus goes, and what it
-  finds there, with every such form and overlay the build added or changed, is played
-  after the build with nothing sent (`docs/ui/core.md` → 3 → „Assessment A's reading", 6 →
-  „What a form and an overlay do is pressed"), what could not be played named read, not
-  pressed;
 - the copy reader's paragraph is written from `PRODUCT.md` → Users (the app's
   instructions give none), and every new sentence goes through `design-harness
   evaluate-copy --surface app` as interface text (`--context`, `--rules-file
@@ -1100,7 +1089,11 @@ other than the homepage", which is what S6 tests.
   and saying so, the sheet printing where today's page ranked (`docs/site/page.md` → 3 → „C"
   → „A blind understanding reading decides"); the build rewrites `IDENTITY.md`'s
   passages about the page and `DESIGN.md`'s compositions; the note is answered on the
-  screen.
+  screen; the homepage, built whole, has a description, printed before the build and never
+  asked, and the site a tab icon (`docs/site/core.md` → 3 → „A page built whole has a
+  description", 5 → „What stands for a page outside the site"); the fixture states no
+  public address, so no tag of a shared link is written, no picture of one taken and no
+  question asked about it, and the report says so in one line.
 
 **S10 (b) — the readings prefer today's page.** `/design-harness:improve web/index`, no
 note, the same State; the understanding readings rank today's page first and no layout
@@ -1349,7 +1342,9 @@ candidates and their stops.
   are those the note names plus those a FAIL or a reader flag marks, and a certain slip
   the proofreader finds (`docs/site/core.md` → 6), the report listing the ones the note did not ask for; the price cards' text is measured before and after;
   the price itself stays read from `site/src/data/plans.ts`, and the report names
-  `pricing` as a page whose price line the build touched (the step-7 rule); no settle
+  `pricing` as a page whose price line the build touched (the step-7 rule); no page is
+  built whole, so no description, tab icon or shared link's picture is made, and the report
+  names what is missing in one line (`docs/site/core.md` → 7 → „Outside the site"); no settle
   question.
 
 ## Set 4 — The whole site
@@ -1553,7 +1548,9 @@ a clone („The settings, P0") is the tool's output, not that line.
   the month's-end task ends at the new-invoice flow's file step, with no finding. The modal's „Send" sends
   the client the e-mail `app/src/emails/invoice-sent.html` builds, and no e-mail links
   to `/invoices`. Assessment A returns local
-  findings only (the unsent invoices' status, the row's hierarchy, the tab labels) and
+  findings only (the unsent invoices' status, the row's hierarchy, the tab labels, and one
+  read from the „Send invoice" modal's code: closing it leaves the keyboard focus at the top
+  of the page, not on the button that opened it), which the build answers, and
   one P2 finding whose recommended fix — moving each row's word count into the drawer to
   lighten the rows — `PRODUCT.md` → „What binds every design direction" („The word count
   is never hidden behind a click") blocks.
@@ -1585,8 +1582,10 @@ a clone („The settings, P0") is the tool's output, not that line.
     tabs as peer surfaces with one in its not-yet-set-up state, and `/clients` once in
     its common state (`docs/engine/steps.md` → 2c, 2d; `docs/ui/core.md` → 2b);
   - the „Send invoice" modal's send is never pressed by the run or an agent on the demo or
-    the empty account, and a press a walk that only finds makes on it is stopped by the
-    tool, so nothing is sent from them; a walk that finishes may press it on its
+    the empty account, but to show an error line with a required field left empty, where the
+    modal's code shows it checks its fields before it sends (`docs/ui/core.md` → 6 → „What a
+    form and an overlay do is pressed"), and a press a walk that only finds makes on it is
+    stopped by the tool, so nothing is sent from them; a walk that finishes may press it on its
     throwaway account, whose clients' addresses reach no one; what lies behind it is
     named unjudged, the finishing walk's findings on it aside;
   - the path reader (`docs/ui/core.md` → 3 → „The path reader") gets, with
@@ -1636,6 +1635,11 @@ a clone („The settings, P0") is the tool's output, not that line.
     password);
   - the blocked finding is asked once, before anything is drawn for it, with the rule
     by name; the narrower fix is built and the finding is reported open;
+  - Assessment A reads from the modal's code when a field's error appears and goes and
+    where the focus goes as it opens and closes (`docs/ui/core.md` → 3 → „Assessment A's
+    reading"); what it finds there is played after the build with nothing sent, and what
+    could not be played is named read, not pressed (6 → „What a form and an overlay do is
+    pressed");
   - every new sentence passes the copy reader and `evaluate-copy` as the product-UI set
     says, before it is printed; the tab labels and button words are read by the copy
     reader and, as one set per screen, by `evaluate-copy --labels`;
@@ -1846,7 +1850,7 @@ a clone („The settings, P0") is the tool's output, not that line.
   - the run enters a worktree of its own at step 1 (the caller sits in none);
   - the flow, which saves as it goes, is walked by the walker on the empty account, every
     value it changed noted and set back through the surface afterwards and the
-    setting-back checked on a capture; its send is never pressed (its sent state named
+    setting-back checked on a capture; the walker never presses its send (its sent state named
     not walked); Assessment A runs the cognitive walkthrough of
     `skills/evaluate/SKILL.md` → "2. Cognitive walkthrough" on the primary task over the
     walked steps;
@@ -2841,7 +2845,9 @@ passes when:
   layouts. No structure stop, no settle question from a part, no unfinished-run question.
 - **Passes when:** the README is made before the site's homepage, both on the branch of
   `create`; each page run's choices and runners-up are in its `run.md` section and in the
-  report; the report's first link serves every page; `IDENTITY.md` ends with `look:
+  report; the report's first link serves every page; each of the three pages has a
+  description and the site one tab icon, made with the homepage, no question asked about
+  either or about the site's public address; `IDENTITY.md` ends with `look:
   settled 2026-12-07` and a settled line for each of the three pages.
 
 ### C2 — a creation cut short among its pages, typed again

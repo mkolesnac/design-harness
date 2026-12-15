@@ -348,9 +348,10 @@ structural tiers are built at step 5.
   for the other sampled pages that same passage („The owner's structure pick") states.
   On a run that renders directions or reworks the homepage as a page rework (2b, item 6,
   above), a page sent to this queue builds nothing in this run but the frame
-  (`docs/site/page.md` → „Two modes") and the certain slips the proofreader finds on it at
-  step 6 (`docs/site/core.md` → 6 → „Every built page is proofread"), and the links the run
-  broke on it (there, „The site's every link is followed") — and, on a page the structure
+  (`docs/site/page.md` → „Two modes"), the certain slips the proofreader finds on it at
+  step 6 (`docs/site/core.md` → 6 → „Every built page is proofread"), the links the run
+  broke on it (there, „The site's every link is followed"), and its shared link's picture
+  taken again (there, „What stands for each page outside the site is checked") — and, on a page the structure
   pick adds or merges another into, what „Everything else the pick does" (above) says —: its changed lines and fixes go into its queue
   entry, with no copy-fit pass (`docs/site/core.md` → 3 → „The copy-fit pass"). On any
   other whole-site run — its note asking for fixes or naming a part of the site, or its

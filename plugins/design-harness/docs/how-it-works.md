@@ -215,8 +215,8 @@ motion asked for. A motion that doesn't show what it was meant to, or that still
 for someone who asked for less motion, counts as a miss of the build and is fixed like
 any other. The report lists each motion with its frames.
 
-**Forms and pop-ups.** A screenshot can't show how a form behaves. So an app run also reads
-your code for four faults: an error that appears before someone has finished typing, an
+**Forms and pop-ups.** A screenshot can't show how a form behaves. So a run on one screen
+also reads your code for four faults: an error that appears before someone has finished typing, an
 error that stays after they have corrected it, an error message that disappears by itself,
 and a pop-up that loses the place of someone who uses the keyboard when it opens or closes.
 After the build, the run tries out the forms and pop-ups it fixed or changed, without
@@ -431,7 +431,9 @@ fourth covers your whole site.
   one from your logo, or from the first letter of your product's name. A shared link shows
   a picture of the top of the page, but only when your site's files or notes say what its
   public web address is. Otherwise the report says that shared links show no picture yet.
-  After a smaller run, the report only names what is missing.
+  A smaller run adds none of
+  these, and its report names what is missing. It only takes the picture of a shared link
+  again where it changed the top of the page.
 - **Links.** Claude follows every link on every page of your site, because renaming one
   page can break a link on another. It repairs the links the run broke. The report lists
   links that were already broken, and dead links to other sites. Some sites refuse

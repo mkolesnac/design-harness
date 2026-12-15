@@ -49,7 +49,10 @@ the incumbent design.
   not checked against fortify's state catalogue, and the flow's step is captured as a
   state, not walked, and gets no cognitive walkthrough, and Assessment A returns no
   change of state a press makes without showing it (`docs/ui/core.md` → 3 →
-  „Assessment A's reading"; on a second area, but on the jobs' captured steps) — all of
+  „Assessment A's reading"; on a second area, but on the jobs' captured steps) and, from
+  the same reading, nothing on when a form's error appears or goes or where an overlay's
+  focus goes, and step 6 plays none (`docs/ui/core.md` → 6 → „What a form and an overlay do
+  is pressed") — all of
   these belong to the
   screen runs in the queue. What lies outside the sample — a flow's other steps, a
   screen's other tabs and states — is not judged in this run, not from its source

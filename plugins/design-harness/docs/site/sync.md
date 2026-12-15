@@ -357,6 +357,10 @@ It commits the facts and the pages as one commit on the branch, then runs
   included: there only the link changes, and its words stay. An id a script adds is opened
   in the browser before it is called broken. Any other broken link is named in the report
   with the pages that hold it, and left. After a fix the command is run once more.
+- **A shared link's picture**: once the fixes are over, the picture of each page whose tags
+  name `share/<stem>.jpg` and whose first screen the sync changed is taken again and
+  committed, as `docs/site/core.md` → 6 → „What stands for each page outside the site is
+  checked" takes it.
 
 A miss goes back to the implementer with the concrete fix, at most twice; what is left is
 reported open.

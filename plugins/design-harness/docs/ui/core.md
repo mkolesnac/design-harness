@@ -280,7 +280,8 @@ open, and the siblings.
   the overlay opens and closes: an error shown before the user has finished with the
   field, one that stays once the field is right, one a timer takes away, and a focus left
   behind the overlay or not given back to what opened it, each a finding with its file
-  and line, its fix mapped to `harden`; and each structural
+  and line, its fix mapped to `harden` (for these alone this
+  replaces `docs/engine/steps.md` → 2 → „Never judge from source"); and each structural
   proposal names the duplicate it removes and what it costs: the users' spatial memory,
   what they learned to find where it stood. The Intent methods the engine names — the
   cognitive walkthrough of a sequence, the journey and wayfinding of a task that
@@ -759,7 +760,9 @@ open, and the siblings.
   kinds the build was to answer, or on a form or an overlay the build added or changed, is
   a miss, fixed within the two rounds; any other is reported open. What could not be
   played so, Assessment A reads from the built code, and the report names it read, not
-  pressed. Under `--verify` the findings are the spec's, a miss joining the fix list.
+  pressed. Each fix round that touches one plays it again. Under `--verify` the findings
+  are the spec's, and the forms and overlays those the diff from the commit its head names
+  adds or changes, a miss joining the fix list.
 - **A walked sequence is walked again** in step 6, item 1: the walker on the same pages,
   into a new folder, both walks. They are the sequence's after captures and the check
   that the build left every walk running: a part the before walk got through and the

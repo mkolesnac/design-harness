@@ -1032,7 +1032,8 @@ from the layout component the page imports). A whole-site run's inventory:
   arguments, compared"), each with its
   lines and whether that evidence clears today's argument.
 - **The copy path — from notes to lines.** It runs in every site run: a run whose
-  argument agent changes no line starts no writer, and its evaluator pass on today's
+  argument agent changes no line starts no writer (save for the description of a page
+  built whole, below), and its evaluator pass on today's
   lines is reported only. The orchestrator moves the work between agents, resuming the
   argument agent (SendMessage) for its check; every evaluator run writes
   `--out <scratchpad>/copy-<page>-<argument>-<round>.json`, which is the handoff; one
@@ -1192,14 +1193,15 @@ from the layout component the page imports). A whole-site run's inventory:
 - **A page built whole has a description** — the page's `description`, the sentence or two
   a search engine prints under its link; without one the engine picks some text of the
   page. A page is **built whole** when the run builds its body, not its frame alone, in a
-  picked language, on the current candidate, or in a page rework's picked composition. Once such a
-  page's argument is settled and its lines are final, the writer (started for this alone
-  where no line changed) writes the description in the page's language: at most 155
-  characters that say what the product is and what the visitor gets. It says only what
+  language picked or kept at the language sheet, on the current candidate, or in a page
+  rework's picked composition. Once such a page's argument is settled, its lines are final
+  and no stop is left that can keep today's page, the writer (started for this alone where
+  no line changed) writes the description in the page's language: at most 155 characters
+  that say what the product is and what the visitor gets. It says only what
   the page's own lines say, so nobody checks it against the facts again; it answers to
-  Voice, and goes through `design-harness evaluate-copy` once, written again once on a
-  FAIL. One the page has already is kept where it is still true of the settled page. The
-  description is printed, never asked, in the first message the run prints once it is
+  Voice, and goes through `design-harness evaluate-copy` once; on a FAIL it is written
+  again once and used as it then stands. One the page has already is kept where it is still
+  true of the settled page. The description is printed, never asked, in the first message the run prints once it is
   written, step 4's or a later one, and before the build. A run that builds no page whole
   writes none.
 - **The copy-fit pass — Assessment A on the new lines, before the synthesis.**
@@ -2020,10 +2022,14 @@ from the layout component the page imports). A whole-site run's inventory:
   - **its description**, as printed;
   - **a tab icon**, where the site has none: one SVG in the site's served public folder,
     linked by the frame every page shares. It is the product's mark, drawn as the site's
-    „Design-run instructions" say a build draws it; where they name none, or the mark
-    cannot be made out at 16 px, the first letter of the product's name in the look's
-    display face, drawn as an outline, in the look's colours. An icon the site has stays,
-    save a letter an earlier run made, which a build that replaces the look draws again;
+    „Design-run instructions" (or a file they name) say a build draws it, else as the site's
+    layout sets it; where the site has no mark, or it cannot be made out at 16 px, the first
+    letter of the product's name in the look's
+    colours, drawn as a path after its display face (a `<text>` takes whatever face the
+    visitor's computer has) and recorded in a sources record of its own kind
+    (`docs/site/pictures.md` → „Records beside, never in, the served folder") as drawn by a
+    design run in place of a mark. An icon the site has stays, save a letter so recorded,
+    which a build that replaces the look draws again;
   - **the tags of a shared link**, where the site's configuration or its records state
     its public address: the page's title, its description, its address and its picture
     (`og:` tags, and the large card), each address absolute. The picture is
@@ -2159,7 +2165,7 @@ from the layout component the page imports). A whole-site run's inventory:
   name written in two ways; each with its page, the line as it stands and the line put
   right. Each is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4), in a line
   the run wrote and in one it kept alike, whatever the note's scope. It holds, as does a
-  link the run broke (the next check), over every passage that leaves a page or its lines as
+  link the run broke (below, „The site's every link is followed"), over every passage that leaves a page or its lines as
   they are: a page the owner kept at a stop, one sent to the page queue, a settled page's
   body, the lines of a run whose note names only pictures. The fix mends the slip
   and no other word of the line, where the line is written once, and takes no copy path;
@@ -2176,15 +2182,18 @@ from the layout component the page imports). A whole-site run's inventory:
   rounds (`docs/engine/steps.md` → 6, item 4), `SHARE PICTURE`'s only where the site's
   public address is stated (5 → „What stands for a page outside the site"), and so is a
   description other than the one printed, a slip the proofreader had mended aside. On any
-  other page it is reported, and nothing is changed for it. **The shared link's picture is
-  taken last**, once the fix rounds are over, of each page built whole whose tags name
-  `share/<stem>.jpg`: the capture agent runs `design-harness mock-shots <scratchpad>/share
+  other page it is reported as 7 → „Outside the site" says, and nothing is changed for it.
+  **The shared link's picture is taken last**, once the fix rounds are over, of each page
+  whose tags name `share/<stem>.jpg` and which the run built whole or whose first screen it
+  changed, the frame included, so no link shows a page as it no longer is: the capture
+  agent runs `design-harness mock-shots <scratchpad>/share
   --surface <s> --base <url> --pages <those pages> --viewports 1200x630`, writes each
   first screen into the site with `design-harness crop <its -first.png> <the served
   public folder>/share/<stem>.jpg --rect 0,0,1200,630`, and commits the pictures on the
   run's branch by their paths. A correction made after that which changes a page's first
-  screen takes its picture again. Under `--verify` none is taken: a picture the tags name
-  and the tree does not hold joins the fix list, with these two commands.
+  screen takes its picture again. Under `--verify` none is taken: each `share/<stem>.jpg` the
+  tags name that the tree does not hold, or that the build did not take again, joins the
+  fix list, with these two commands.
 - **The site's every link is followed**, on every page and not only the built ones, since a
   page renamed or a section gone breaks the links of pages the run never opened. The
   capture agent, once the after captures are back, runs `design-harness link-check
@@ -2245,11 +2254,13 @@ from the layout component the page imports). A whole-site run's inventory:
   added through its one writer (`docs/site/records.md` → „One writer per trust fact").
   Where `PRODUCT.md` says it is not named on the site, nothing is listed.
 - **Outside the site:** for each page built whole, its description, and the tab icon and
-  the shared link's picture the run made, each linked by its full absolute path. Where no
-  public address is stated (5 → „What stands for a page outside the site"), one line says
-  that a shared link shows no picture until the site's configuration states it. A
-  description or an icon missing on a page the run did not build whole is one line for
-  them all, naming the pages.
+  the shared link's picture the run made, each linked by its full absolute path; on any
+  other, a shared link's picture it took again. Where
+  the run built a page whole and no public address is stated (5 → „What stands for a page
+  outside the site"), one line says that a shared link shows no picture until the site's
+  configuration states it. On a run that
+  reached step 6, what is missing on pages it did not build whole (a description, an icon or, where the address is stated, a shared link's picture) is one
+  line for them all, naming the pages.
 - **New stagings and missing shots:** each staging a built picture brought that the
   site did not show before, so the owner can keep it as an example (`IDENTITY.md` →
   „Fixed and open"), and, where the project has a `ui` surface, each shot a brief found
