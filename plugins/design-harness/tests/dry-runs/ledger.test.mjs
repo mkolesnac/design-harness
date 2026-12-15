@@ -3,8 +3,9 @@ import { join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
-import { cleanup, git, tempDir } from '../helpers.mjs';
-import { conflictSides, expand, lanes, pass, PLUGIN_ROOT, readers, reading, reconcile, scenariosFor, status, unstaged } from './ledger.mjs';
+import { processStart } from '../../tools/run/runStore.mjs';
+import { addWorktree, cleanup, git, makeRepo, tempDir } from '../helpers.mjs';
+import { behindMain, claim, conflictSides, expand, lanes, pass, PLUGIN_ROOT, readers, reading, readingChange, readingParts, reconcile, release, scenariosFor, status, unstaged } from './ledger.mjs';
 import { SCENARIOS, SETS } from './sets.mjs';
 
 afterAll(cleanup);
@@ -322,6 +323,90 @@ function namedReading() {
   add(['6'], paths(block('**The README reading**')));
   return named;
 }
+
+describe('a set’s reading in parts', () => {
+  const sets = { 1: { name: 'one', reads: [SCENARIOS, 'docs/'] } };
+  const long = Array.from({ length: 60 }, (_, i) => `line ${i + 1} ${'x'.repeat(20)}`);
+  const files = { [SCENARIOS]: SCENARIO_TEXT, 'docs/a.md': 'alpha\n', 'docs/long.md': `${long.join('\n')}\n` };
+
+  test('holds every file whole, the scenarios as the set reads them, no part over the limit', () => {
+    const root = project(files);
+    writeFileSync(join(root, 'docs/p.png'), Buffer.from([1, 0, 2]));
+    const { parts, binary } = readingParts(root, '1', { max: 900, sets });
+    const all = parts.join('');
+    for (const part of parts) expect(part.length).toBeLessThanOrEqual(900);
+    expect(parts.length).toBeGreaterThan(2);
+    expect(all).toContain('===== docs/a.md =====\nalpha\n');
+    expect(all).toContain('- docs/long.md, 60 lines');
+    for (const line of long) expect(all.split(`${line}\n`)).toHaveLength(2);
+    expect(all).toContain('## Set 1 — The look');
+    expect(all).not.toContain('## Set 2');
+    expect(binary).toEqual(['docs/p.png']);
+    expect(all).toContain('docs/p.png: not text');
+    expect(() => readingParts(root, '9', { sets })).toThrow(/no set 9/);
+  });
+
+  test('the change names only the set’s files, the working tree included, a new file by its name', () => {
+    const root = makeRepo();
+    const write = (rel, text) => {
+      mkdirSync(join(root, rel, '..'), { recursive: true });
+      writeFileSync(join(root, rel), text);
+    };
+    for (const [rel, text] of Object.entries({ ...files, 'other.md': 'o\n' })) write(rel, text);
+    git(['add', '-A'], root);
+    git(['commit', '-q', '-m', 'base'], root);
+    git(['checkout', '-q', '-b', 'work'], root);
+    write('docs/new.md', 'new\n');
+    write('other.md', 'changed\n');
+    write(SCENARIOS, SCENARIO_TEXT.replace('one', 'one, changed').replace('two', 'two, changed'));
+    git(['add', '-A'], root);
+    git(['commit', '-q', '-m', 'work'], root);
+    write('docs/a.md', 'beta\n');
+    const change = readingChange(root, '1', 'main', ['docs/a.md', 'docs/long.md', 'docs/new.md', SCENARIOS]);
+    expect(change).toContain('-alpha\n+beta');
+    expect(change).toContain('whole in the parts: docs/new.md');
+    expect(change).toContain('+one, changed');
+    expect(change).not.toContain('two, changed');
+    expect(change).not.toContain('other.md');
+  });
+
+  test('the real sets fit in a few parts', () => {
+    for (const set of Object.keys(SETS)) expect(readingParts(PLUGIN_ROOT, set).parts.length).toBeLessThanOrEqual(10);
+  });
+});
+
+describe('one landing at a time', () => {
+  const running = { session: 'one', pid: process.pid, pidStart: processStart(process.pid) };
+  const other = { session: 'two', pid: 2 ** 22 + 1, pidStart: null };
+
+  test('a running session’s claim holds in every worktree, until it releases it', () => {
+    const repo = makeRepo();
+    const tree = addWorktree(repo, 'feature');
+    expect(claim(tree, running)).toEqual({ held: null });
+    expect(claim(repo, running)).toEqual({ held: null });
+    expect(claim(repo, other).held).toMatchObject({ session: 'one' });
+    expect(release(repo, other)).toBe(false);
+    expect(release(repo, running)).toBe(true);
+    expect(claim(repo, other)).toEqual({ held: null });
+    expect(git(['status', '--porcelain'], repo)).toBe('');
+  });
+
+  test('the claim of a session that ended counts for nothing', () => {
+    const repo = makeRepo();
+    expect(claim(repo, other)).toEqual({ held: null });
+    expect(claim(repo, running)).toEqual({ held: null });
+    expect(() => claim(repo, { session: 'x', pid: null, pidStart: null })).toThrow(/CLAUDE_PID/);
+  });
+
+  test('a branch main has moved past is told so', () => {
+    const repo = makeRepo();
+    const tree = addWorktree(repo, 'late');
+    expect(behindMain(tree)).toBe(0);
+    git(['commit', '-q', '--allow-empty', '-m', 'another landing'], repo);
+    expect(behindMain(tree)).toBe(1);
+    expect(behindMain(tempDir())).toBe(0);
+  });
+});
 
 describe('the sets’ reading, against „The sets"', () => {
   const text = readFileSync(join(PLUGIN_ROOT, SCENARIOS), 'utf8');

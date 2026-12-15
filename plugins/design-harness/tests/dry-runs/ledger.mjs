@@ -7,13 +7,16 @@
  *   node tests/dry-runs/ledger.mjs reconcile
  *   node tests/dry-runs/ledger.mjs reads <file>...
  *   node tests/dry-runs/ledger.mjs lanes <items.json> [--json]
+ *   node tests/dry-runs/ledger.mjs reading <set> --out <dir> [--base <commit>]
+ *   node tests/dry-runs/ledger.mjs claim | release
  *
  * `status` prints, for each set, `passed` where every file it reads
  * (`tests/dry-runs/sets.mjs`) is as it was when the set last passed, or `walk` with the
  * files changed since, and the set's stamp: the hash of its reading now. Started from
  * the plugin root or the repository's; it reads the working tree, as the walkers do,
  * and names the set's files whose working copy differs from the staged one (what the
- * walker reads is then not what the commit holds).
+ * walker reads is then not what the commit holds). Where `main` has commits this branch
+ * lacks, it says so first: a walk on this text would be walked again after the rebase.
  *
  * `pass` records a set as passed, once its walker reports every run passing, with the
  * stamp `status` gave when the walker started: where the set's reading changed since —
@@ -32,14 +35,27 @@
  * which items share a lane, which lane the session builds and which agents build, and the
  * order they land in. `items.json` is a list of `{ id, slug, files, after }`.
  *
+ * `reading` writes all a set's walker reads, whole, into numbered parts of at most
+ * 150,000 characters in <dir>, each file under its path, `scenarios.md` as the set's
+ * walker reads it, and prints the set's stamp and the parts. A walker then reads a set in
+ * five to eight calls instead of one per file: every call reads its whole context again.
+ * With --base, it adds `change.diff`: what changed in those files since the branch left
+ * that commit, the working tree included.
+ *
+ * `claim` takes `main` for one landing: it writes the branch, the time and the session's
+ * process into the shared git folder, and exits 3, naming the holder, where another
+ * Claude session still running holds it. A claim whose session ended counts for nothing.
+ * `release` gives up this session's claim.
+ *
  * The ledger is `tests/dry-runs/passed.json`, committed with the change it checked.
  */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { processStart, sessionOf } from '../../tools/run/runStore.mjs';
 import { SCENARIOS, SETS } from './sets.mjs';
 
 export const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -275,8 +291,160 @@ export function unstaged(root, set, files) {
   });
 }
 
+// ---- a set's reading, in parts -------------------------------------------------
+
+/** The most characters a part holds: one Read call takes it whole, with `allow_large`. */
+export const PART_CHARS = 150000;
+
+/**
+ * Everything a set's walker reads, as `{ parts, files, binary }`: the parts' texts, each
+ * file whole under its path (one longer than a part split between lines), and the names
+ * of what is no text, which the walker is only told of.
+ */
+export function readingParts(root, set, { max = PART_CHARS, sets = SETS } = {}) {
+  if (!sets[set]) throw new Error(`no set ${set}: the sets are ${Object.keys(sets).join(', ')}`);
+  const files = [];
+  const binary = [];
+  for (const rel of expand(root, sets[set].reads)) {
+    const data = readFileSync(join(root, rel));
+    if (data.includes(0)) binary.push(rel);
+    else files.push({ rel, lines: (rel === SCENARIOS ? scenariosFor(data.toString('utf8'), set) : data.toString('utf8')).replace(/\n$/, '').split('\n') });
+  }
+  const parts = [''];
+  const put = (text) => {
+    if (parts.at(-1) && parts.at(-1).length + text.length > max) parts.push('');
+    parts[parts.length - 1] += text;
+  };
+  const note = (rel) => (rel === SCENARIOS ? ` (the shared part and set ${set}'s own runs)` : '');
+  put([
+    `The whole reading of set ${set}, ${files.length} files:`,
+    ...files.map((f) => `- ${f.rel}, ${f.lines.length} lines${note(f.rel)}`),
+    ...binary.map((rel) => `- ${rel}: not text, not included`),
+    '', '',
+  ].join('\n'));
+  for (const { rel, lines } of files) {
+    for (let from = 0; from < lines.length; ) {
+      let to = from;
+      let size = 0;
+      while (to < lines.length && (to === from || size + lines[to].length + 1 <= max - 200)) size += lines[to++].length + 1;
+      const range = from || to < lines.length ? `, lines ${from + 1}–${to} of ${lines.length}` : '';
+      put(`===== ${rel}${range} =====\n${lines.slice(from, to).join('\n')}\n\n`);
+      from = to;
+    }
+  }
+  return { parts, files: files.map((f) => f.rel), binary };
+}
+
+/** What changed in the set's files since the branch left `base`, the working tree included: no context lines, a new file only named. */
+export function readingChange(root, set, base, files) {
+  const from = git(root, ['merge-base', base, 'HEAD']).trim();
+  const others = files.filter((f) => f !== SCENARIOS);
+  const added = git(root, ['diff', '--name-only', '--relative', '--diff-filter=A', from, '--', ...files]).split('\n').filter(Boolean);
+  let text = git(root, ['diff', '-U0', '--relative', '--diff-filter=M', from, '--', ...others]);
+  if (files.includes(SCENARIOS)) {
+    let before = null;
+    try {
+      before = scenariosFor(git(root, ['show', `${from}:./${SCENARIOS}`]), set).split('\n');
+    } catch {
+      // the set, or the file, is new: it is in the parts whole
+    }
+    if (before) {
+      const was = new Set(before);
+      const now = scenariosFor(readFileSync(join(root, SCENARIOS), 'utf8'), set).split('\n');
+      const is = new Set(now);
+      const lines = [...before.filter((l) => !is.has(l)).map((l) => `-${l}`), ...now.filter((l) => !was.has(l)).map((l) => `+${l}`)];
+      if (lines.length) text += `${SCENARIOS}, the shared part and set ${set}'s own runs (lines taken out, then lines put in):\n${lines.join('\n')}\n`;
+    }
+  }
+  return [...(added.length ? [`New files, whole in the parts: ${added.join(', ')}`, ''] : []), text || 'No file that was there before changed.', ''].join('\n');
+}
+
+// ---- one landing at a time -----------------------------------------------------
+
+/** How many commits `main` has that this branch lacks; 0 where there is no `main` or no repository. */
+export function behindMain(root) {
+  try {
+    return Number(git(root, ['rev-list', '--count', 'HEAD..main']).trim());
+  } catch {
+    return 0;
+  }
+}
+
+const claimFile = (root) => join(git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim(), 'dry-run-landing.json');
+
+function readClaim(file) {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+const isMine = (claim, me) => (claim.session && claim.session === me.session) || (claim.pid === me.pid && claim.pidStart === me.pidStart);
+
+/** Takes `main` for this session's landing: `{ held: null }`, or `{ held }`, the claim of another session still running. */
+export function claim(root, me, now = new Date()) {
+  if (!me.pid) throw new Error('claim is for a Claude session: CLAUDE_PID is not set');
+  const file = claimFile(root);
+  const mine = { branch: git(root, ['rev-parse', '--abbrev-ref', 'HEAD']).trim(), since: now.toISOString(), session: me.session, pid: me.pid, pidStart: me.pidStart };
+  const there = readClaim(file);
+  if (there && !isMine(there, me)) {
+    const start = processStart(there.pid);
+    if (start && start === there.pidStart) return { held: there };
+  }
+  if (existsSync(file)) rmSync(file);
+  try {
+    writeFileSync(file, `${JSON.stringify(mine, null, 2)}\n`, { flag: 'wx' });
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    return { held: readClaim(file) ?? mine };
+  }
+  return { held: null };
+}
+
+/** Gives up this session's claim; false where it holds none. */
+export function release(root, me) {
+  const file = claimFile(root);
+  const there = readClaim(file);
+  if (!there || !isMine(there, me)) return false;
+  rmSync(file);
+  return true;
+}
+
 function main(argv) {
   const [command, ...rest] = argv;
+  if (command === 'reading' && rest.length >= 3) {
+    const opt = (name) => (rest.includes(name) ? rest[rest.indexOf(name) + 1] : null);
+    const [set] = rest;
+    if (!opt('--out')) throw new Error('reading needs --out <dir>');
+    const out = resolve(process.cwd(), opt('--out'));
+    const { parts, files } = readingParts(PLUGIN_ROOT, set);
+    const change = opt('--base') ? readingChange(PLUGIN_ROOT, set, opt('--base'), files) : null;
+    mkdirSync(out, { recursive: true });
+    for (const name of readdirSync(out)) if (/^part-\d+\.md$|^change\.diff$/.test(name)) rmSync(join(out, name));
+    const paths = parts.map((_, i) => join(out, `part-${String(i + 1).padStart(2, '0')}.md`));
+    paths.forEach((path, i) => writeFileSync(path, parts[i]));
+    if (change !== null) {
+      paths.push(join(out, 'change.diff'));
+      writeFileSync(paths.at(-1), change);
+    }
+    console.log(`set ${set} — stamp ${reading(PLUGIN_ROOT, set).stamp} — ${files.length} files in ${parts.length} parts${change === null ? '' : ', then the change'}:`);
+    console.log(paths.join('\n'));
+    return 0;
+  }
+  if (command === 'claim' && rest.length === 0) {
+    const { held } = claim(PLUGIN_ROOT, sessionOf());
+    if (held) {
+      console.log(`main is taken: the session ${held.session ?? `of process ${held.pid}`} is landing ${held.branch} since ${held.since}`);
+      return 3;
+    }
+    console.log('main is claimed for this landing: release it once landed, or when this landing is left for later');
+    return 0;
+  }
+  if (command === 'release' && rest.length === 0) {
+    console.log(release(PLUGIN_ROOT, sessionOf()) ? 'main is released' : 'this session holds no claim on main');
+    return 0;
+  }
   if (command === 'reads' && rest.length) {
     const found = readers(PLUGIN_ROOT, rest.map((f) => (f.startsWith('/') ? f : resolve(process.cwd(), f))));
     for (const [i, { file, sets }] of found.entries()) {
@@ -321,6 +489,8 @@ function main(argv) {
       console.log(JSON.stringify(sets.map(({ files, ...s }) => s), null, 2));
       return 0;
     }
+    const behind = behindMain(PLUGIN_ROOT);
+    if (behind) console.log(`main has ${behind} commit${behind === 1 ? '' : 's'} this branch lacks: rebase before walking, or the walks are walked again`);
     for (const s of sets) {
       const why = s.state === 'passed' ? `passed ${s.walked}, unchanged since` : s.changed ? `changed: ${s.changed.join(', ')}` : 'never walked';
       console.log(`set ${s.set} (${s.name}): ${s.state} — stamp ${s.stamp} — ${why}`);
@@ -337,7 +507,7 @@ function main(argv) {
     console.log(`set ${set} passed on stamp ${stamp}: recorded in ${relative(process.cwd(), LEDGER)}`);
     return 0;
   }
-  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> | reconcile | reads <file>... | lanes <items.json> [--json]');
+  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> | reconcile | reads <file>... | lanes <items.json> [--json] | reading <set> --out <dir> [--base <commit>] | claim | release');
   return 2;
 }
 

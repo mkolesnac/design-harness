@@ -262,7 +262,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   branch: it rebases onto `main`, runs the tests and the trial of a change to what a run
   draws, walks the sets `ledger.mjs status` names
   on the combined text (this branch's change and every landing before it), records them,
-  fast-forwards `main` and removes the worktree. A change that touches no set's reading
+  fast-forwards `main` and removes the worktree. One session lands at a time:
+  `ledger.mjs claim` takes `main` before the rebase, and another session's landing waits
+  for its `release`. A change that touches no set's reading
   walks nothing; two changes to a file every set reads walk every set once each, as they
   would one after the other. Where two branches' ledgers meet in a conflict,
   `ledger.mjs reconcile` keeps for each set the side that passed on its text now, and

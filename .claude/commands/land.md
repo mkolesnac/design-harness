@@ -48,6 +48,19 @@ be removed. Ask whether to commit them; nothing is discarded unless the owner sa
 
 ## Step 2 — Rebase onto main
 
+First claim `main` for this landing: two sessions walking at once send each other's walks
+back to the start.
+
+```
+node plugins/design-harness/tests/dry-runs/ledger.mjs claim
+```
+
+Where it names another session's landing (exit 3), say so and wait for it with one
+background command, then go on: `until node plugins/design-harness/tests/dry-runs/ledger.mjs
+claim; do sleep 30; done`. A session that is open but has stopped landing keeps its claim:
+ask it (`SendMessage`), or the owner. The claim is released in step 6, and at every stop
+that leaves this landing for later.
+
 ```
 git rebase main
 ```
@@ -100,7 +113,8 @@ Name the sets, then walk them in the order `maintaining.md` → „A change pass
 before it is committed" gives — the rules the change touches checked first by one agent, then
 the first set alone until it passes, then the others in parallel — one
 fresh walker per set, each given this worktree's plugin root
-(`<worktree root>/plugins/design-harness`, never the main tree's) and the branch's diff. The
+(`<worktree root>/plugins/design-harness`, never the main tree's) and the parts `ledger.mjs reading <set>
+--base main` prints, as `/commit` step 4 → „The dry runs" item 2 says. The
 walker is a `general-purpose` agent whose prompt opens with the body of
 `plugins/design-harness/agents/dry-run-walker.md` from this worktree, as `/commit` step 4 →
 „The dry runs" item 2 says, never the installed plugin's agent. Each set
@@ -113,9 +127,9 @@ node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp>
 A failure is fixed in the procedure here. The fix is checked and the sets are walked again
 in the order `/commit` step 4 → „The dry runs" items 2 and 3 give — one agent checks the
 fix for contradictions, one failing set walks alone until it passes, then the others
-`status` names — until none is left. The agent and the walkers are given the branch's diff
+`status` names — until none is left. The agent is given the branch's diff
 with the fixes in it (`git diff --merge-base main`), which `git diff main...HEAD` leaves
-out until they are committed. Only a failure is fixed here; a note is a
+out until they are committed; each walker its set's parts, made anew after the fix. Only a failure is fixed here; a note is a
 follow-up, judged before the report (step 7). Skip the walk
 only when the owner says so.
 
@@ -175,6 +189,8 @@ git branch -d <branch>
 
 `git branch -d` refuses a branch that is not on `main`: that is a stop, never a reason for
 `-D`.
+
+Then give `main` back: `node plugins/design-harness/tests/dry-runs/ledger.mjs release`.
 
 ## Step 7 — Report
 
