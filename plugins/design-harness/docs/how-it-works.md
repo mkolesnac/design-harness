@@ -341,8 +341,10 @@ It is either still being chosen or settled. Only you decide when it is settled: 
 merging a branch never settles anything.
 
 - **While the look is still being chosen**, a run on a page offers three complete new
-  directions to choose from (unless your request asks only for a small fix). The look
-  you built most recently is shown beside them for comparison.
+  directions to choose from. The look you built most recently is shown beside them for
+  comparison. Two kinds of request skip the three directions. One asks only for a small fix.
+  The other asks to build on the look you have, such as `/design-harness:improve web/pricing
+  build on the current look`: the page is then designed in the look you built last.
 - **Once the look is settled**, runs work within it: they rework a page's layout, or fix
   a section, a picture or a line. Saying "new design language" in a request reopens the
   look.
