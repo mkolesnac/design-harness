@@ -1035,10 +1035,10 @@ from the layout component the page imports). A whole-site run's inventory:
   argument agent changes no line starts no writer, and its evaluator pass on today's
   lines is reported only. The orchestrator moves the work between agents, resuming the
   argument agent (SendMessage) for its check; every evaluator run writes
-  `--out <scratchpad>/copy-<page>-<argument>-<round>.json`, which is the handoff (several
-  arguments' or pages' copy files go in one command, with an `--out` for each in their
-  order: it judges them together, where separate commands wait for one another); one
-  writer works the run, resumed argument by argument. **A page's lines are written once,
+  `--out <scratchpad>/copy-<page>-<argument>-<round>.json`, which is the handoff; one
+  writer works the run, resumed argument by argument, and runs the evaluator on several
+  arguments together, once the last one's page is written; today's page's changed lines
+  do not wait for them. **A page's lines are written once,
   as one piece, checked once, and fixed once:** the writer's page goes to the evaluator,
   the argument agent's check and the copy reader together (of several arguments, to the
   register reading too, `docs/site/page.md` → 3 → „The register"), and every mark they leave
@@ -1048,9 +1048,10 @@ from the layout component the page imports). A whole-site run's inventory:
   trust slot it states, which is
   left out, today's line standing where the page has one and, where it has none, the
   line listed as an open question at the report's end (step 4 → „Copy"). When the
-  `claude` CLI cannot run, or the evaluator exits 1 or 2, the lines (at 2, those its
-  report marks ERROR) are marked „not evaluated", the best-ranked candidate is the line,
-  and the report says so in one line.
+  `claude` CLI cannot run, or the evaluator exits 1 (but for a file over the cap,
+  which is split: below) or 2, the lines (at 2, those its report marks ERROR) are marked
+  „not evaluated", a heading's line is its best-ranked candidate without a FAIL, and the
+  report says so in one line.
   - **The writer — the page's lines, in one voice.** A fourth agent, started when the
     notes are back. It gets the notes, the product facts (and, of several arguments, the
     material, `docs/site/page.md` → 3 → „The material"), `PRODUCT.md` (its Users and
@@ -1082,12 +1083,15 @@ from the layout component the page imports). A whole-site run's inventory:
     another) on the lines that would ship — for each heading the candidate it ranks
     first, and each lead and caption — and on a runner-up only when the candidate ranked
     above it FAILs; the argument agent runs it on today's lines before it decides which
-    change, one copy file per page. It sends each sentence on its own to a blind Claude
+    change, one copy file per page. The copy files of several arguments or pages go in
+    one command, with an `--out` for each in their order, and are judged together. It
+    sends each sentence on its own to a blind Claude
     call that sees only the brief and the sentence's section — no tools, no settings, no
     CLAUDE.md, nothing of the run: one run, and two more only for a sentence that first
     run flags, so a majority decides every flag. A file whose worst case would pass the
-    request cap (`defaults.copy.maxRequests`) is refused before anything is sent; the run splits
-    it rather than raising the cap. Each candidate goes in a section of its own in the
+    request cap (`defaults.copy.maxRequests`, counted per file) stops the command before
+    anything is sent; the run splits that file rather than raising the cap (its parts'
+    `--out` names ending `-a`, `-b`), and sends the command again. Each candidate goes in a section of its own in the
     copy file, with the lines rendered beside it and its note as the section's `>` line,
     so no sentence is judged beside its rivals.
     - **A FAIL** — most runs read the sentence as carried over from another language,

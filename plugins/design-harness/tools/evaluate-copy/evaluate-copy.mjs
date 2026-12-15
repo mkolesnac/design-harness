@@ -72,20 +72,20 @@
  * and each rewrite with its back-translation. `--out` also writes the JSON. Needs the `claude` CLI on the PATH,
  * signed in.
  *
- * Several copy files (a run's arguments, a site's pages) go in one command, since a
- * session runs separate commands one after another: every file's calls share one pool,
+ * Several copy files (a run's arguments, a site's pages) go in one command, since
+ * separate commands may wait for one another: every file's calls share one pool,
  * `--concurrency` of them open at once. Each file keeps its own report, its own cap and its
  * own `--out`, given once per file in the files' order; a file that cannot be read or
  * passes the cap stops the command before anything is sent.
  *
  * Spend. Before sending anything the run counts each copy file's worst case — every sentence (or
  * screen) flagged, every run sent — and stops with exit 1 when that exceeds the cap, printing the count,
- * so a large batch is a decision. At the end it prints its calls and what the CLI
+ * so a large file is a decision. At the end it prints its calls and what the CLI
  * reports they would cost at API list prices (on a subscription they draw on the plan
  * instead). A call takes about ten seconds; a page's copy, well under a minute.
  *
  * Exit codes: 0 every sentence passes · 1 bad arguments, no or an invalid settings file,
- * an unreadable file or a missing section · 2 the CLI or a reply failed for some sentence
+ * an unreadable file, a missing section or a file over the cap · 2 the CLI or a reply failed for some sentence
  * (the rest are still printed) · 3 at least one sentence fails (an `edit` alone exits 0).
  *
  * The pure half is `evaluateCopyLib.mjs`, tested by `evaluate-copy.test.mjs`.
@@ -141,7 +141,7 @@ function runClaude({ args, input }, spent) {
       spent.calls++;
       try {
         const data = JSON.parse(out);
-        spent.costUsd +=Number(data.total_cost_usd) || 0;
+        spent.costUsd += Number(data.total_cost_usd) || 0;
         resolve({ data });
       } catch {
         resolve({ error: `the CLI exited ${code} without a JSON result${err ? `: ${err.trim().slice(0, 200)}` : ''}` });

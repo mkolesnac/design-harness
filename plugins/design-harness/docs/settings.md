@@ -745,7 +745,7 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   `craftBar.minCrops`, `craftBar.minCropSites`). Read by `design-harness craft-bar` and
   `design-harness blind-set`.
 - **`defaults.copy.model`** — `claude-opus-5-5` (was `copy.model`);
-  **`defaults.copy.maxRequests`** — `150`, the cap over which a batch is refused before
+  **`defaults.copy.maxRequests`** — `150`, the cap over which a copy file is refused before
   anything is sent (was `copy.maxRequests`); **`defaults.copy.readerSection`** —
   `## Users` and **`defaults.copy.voiceSection`** — `### Voice`, the sections of
   `PRODUCT.md` the copy is judged by (were `copy.modes.site.*`). Read by `design-harness

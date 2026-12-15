@@ -28,7 +28,7 @@ const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
 
 /**
  * A run refuses to start when its worst case — every sentence flagged and given every run —
- * would send more requests than this (`defaults.copy.maxRequests`). A larger batch
+ * of one copy file would send more requests than this (`defaults.copy.maxRequests`). A larger file
  * passes `--max-requests` deliberately.
  */
 export const DEFAULT_MAX_REQUESTS = 150;
