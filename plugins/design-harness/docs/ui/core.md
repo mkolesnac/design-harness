@@ -655,8 +655,10 @@ open, and the siblings.
   as it has no copy reader (3).
 - **Lightness and colour vision.** The capture agent, once the after captures are back
   (step 6, item 1), runs `design-harness vision <png>...` on the after capture at the
-  judging viewport of every state the screen readers read (in lightness alone, and as
-  the two red–green deficiencies see it) and sets each state's capture beside its views
+  judging viewport of every state the screen readers read (on a generated surface,
+  which has none, the states they would have read, on each account it is captured on:
+  2 → „A generated surface is captured on two accounts' data"), in lightness alone and
+  as the two red–green deficiencies see it, and sets each state's capture beside its views
   on one sheet (`design-harness option-sheet`, one per state); it also runs
   `design-harness contrast` on every colour pair the build added, read from the build's
   diff of the token source and the changed markup (under `--verify`, the diff from the
