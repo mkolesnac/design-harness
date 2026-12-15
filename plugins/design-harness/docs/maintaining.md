@@ -99,7 +99,11 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       judged or filtered before the owner sees it: stage B alone (`docs/site/look.md` →
       3 → „B. The language"), the coded pair of the direction the sample recommends
       first, its three generated pairs after it. The coded pairs are what the owner
-      judges; the generated pairs stand beside them.
+      judges; the generated pairs stand beside them. Where the change is to where a
+      direction moves or what its motion must be, the coded pair's motion is judged too:
+      after each pair that moves stands one sheet of its films' frames, a film a column
+      in the order they play (`design-harness option-sheet`), and the question tells the
+      owner that those sheets show motion.
     - `page`, a change to what a settled page rework's compositions must be or keep:
       that stage alone, the roll's three comps of the homepage (`docs/site/page.md` → 3
       → „C"). A change to how the picked composition is comped or drawn is tried on one
@@ -135,7 +139,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       the set is compared before the owner sees it (`docs/ui/core.md` → 3 → „Rework"):
       the fixture's invoice list (`/invoices/`, signed in through `/login/`) alone, as
       far as the comparison sheet (`mock-shots --compare`), that sheet first and the
-      directions' captures after it. A change to `docs/ui/new-screen.md`'s directions is
+      directions' captures after it, and, where the change is to where a direction moves
+      or what its motion must be, after each direction that moves one sheet of its films'
+      frames, as `look` has them. A change to `docs/ui/new-screen.md`'s directions is
       tried the same way, on one new screen briefed beside the invoice list. A run's
       built screens are code, which the build's checks and the finish reviewer already
       judge, so they take no trial.
