@@ -472,7 +472,7 @@ that render directions or compositions, or build on the candidate. Each passes w
   product; the writer works from a register sheet of the craft-bar sites' own lines (the
   copy examples' where the craft bar is empty), each argument's page is read blind among
   two of its groups and its named lines rewritten once, and what the next reading names
-  reaches the owner beside the line; each headline, read alone, says which problem the
+  reaches the owner beside the line, written again only in the argument the owner picks; each headline, read alone, says which problem the
   product solves or what the visitor gets; where the facts say what a visitor does today and nothing of what is wrong with
   the result it leaves them with, the run drafts that before the hooks, prints the draft before the arguments and
   writes it into the facts only with its build, and it drafts none where the facts give
@@ -1072,7 +1072,9 @@ other than the homepage", which is what S6 tests.
 
 - **Starts in:** `/design-harness:improve web/index every section looks the same`.
 - **State:** P0; State S, the homepage's row `composition: exploring`. Assessment A
-  returns the page-level finding (the sections read as one).
+  returns the page-level finding (the sections read as one). The owner picks the first of
+  the new arguments; after its fix round, in which the writer rewrote both, one of its
+  headings still carries a word of the register reading and one lead an `edit`.
 - **Expected route:** row „settled | exploring | none, or about the page as a whole" →
   the page route, a page rework (`docs/site/page.md`).
 - **Expected stops:** the arguments, as text → the compositions → the
@@ -1629,7 +1631,7 @@ a clone („The settings, P0") is the tool's output, not that line.
     copy reader and the screen readers do not read it; any new line of it is printed
     under the e-mail's name and goes through `evaluate-copy` with a `--context` naming
     the e-mail, its press and the client; a changed e-mail is read again from the
-    committed code at step 6 and compared with the print; the report's „not judged" list
+    committed code at step 6 and compared with the spec's lines; the report's „not judged" list
     names the e-mail's look;
   - step 4's print says in one line that the copy reader's paragraph was written from
     Users, and that the sentences were judged as interface text; the report says in one

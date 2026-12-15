@@ -480,8 +480,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   `auto`, once the run has taken the recommended one), and before anything is drawn, each of
   its lines that a check still marks goes to the writer once more, with the check's words: a
   FAIL or an `edit` of the evaluator with its rewrites, a flag of the copy reader, a mark of
-  the argument agent's check, a word of the register reading. A line is a heading or a lead,
-  written and taken whole; a mark counts where it stands on the line as the owner read it,
+  the argument agent's check, a word of the register reading. A line is a heading, a lead or a
+  caption, written and taken whole; a mark counts where it stands on the line as the owner read it,
   not where the first round answered it.
   - **What is not sent:** a line the owner worded, chose from its runners-up or said to keep;
     a line the writer kept with its reason; and a mark no wording can answer — a doubt that
@@ -492,23 +492,29 @@ stylesheet as built are what its first screens are drawn in and checked against 
     keeps the concrete thing the line names, and leaves the line as it stands where it could
     only say less.
   - **The new lines are read once,** by all the copy path's checks together: the evaluator,
-    the argument agent's check, the copy reader on their sections and a fresh register
-    reader on the page. The comparison is not made again.
+    the argument agent's check (the facts alone, as after the first round), the copy reader
+    on their sections and a fresh register reader on the page. The comparison is not made again.
   - **A new line is taken only where no check marks what it changed.** A mark on words, or
     for a reason, the two lines share speaks against neither: the new line is taken and the
     mark printed. Where the line it replaces carried more than an `edit`, an `edit` on the
     new one does not keep it out. Otherwise, and where the evaluator could not read the new
-    line, the line the owner picked stands, with its mark.
+    line, the line the owner picked stands, with its mark. An untrue line does not
+    stand on its mark: a new line the argument agent finds untrue is not taken, and a
+    picked one it finds untrue, with no new line to take its place, is left out
+    (`docs/site/core.md` → 3 → „The copy path"). A wording the owner dictated is the
+    exception: it is used as given, its mark in the report (there, „What the owner's words
+    change").
   - **The owner sees it and is not asked.** One message prints each line taken, the line it
-    replaced first among its runners-up, and each mark that stands; the run goes on. A line
+    replaced first among its runners-up, each mark that stands and each line left out as
+    untrue; the run goes on. A line
     the owner then asks to have back is a runner-up swapped in afterwards (below).
   - „Keep today's argument" has no such round. A combined or changed argument has its own
     (below).
 - **What the owner's words change.** An argument the owner combines or changes at the
   argument stop gets its new lines through the copy path before the language sheet or
   the compositions are drawn, and the lines it keeps that a check still marks join that
-  path's fix round, as „The picked argument's round" (above) says which and when a new one is
-  taken; a runner-up swapped in afterwards is read once more beside
+  path's fix round: which of them, when a new one is taken and how it is printed is as „The
+  picked argument's round" (above) says, the new lines printed with them; a runner-up swapped in afterwards is read once more beside
   its lead.
 - **Synthesis.** On a rework in either look mode the owner picks the argument as text,
   before anything is drawn (3 → „A. The argument, as text") — save a run that builds on

@@ -316,7 +316,7 @@ product facts or your product's docs.
 
 - An **editor** gets the words of each message mixed in with the words of two of the sites
   you picked, not knowing which are yours. It marks every line an established company would be embarrassed to publish,
-  because it is chatty, pushy, sentimental or vague. Claude rewrites those lines once.
+  because it is chatty, pushy, sentimental or vague. Claude rewrites those lines once before you see them.
 - A **visitor** reads each message alone, knowing how it manages today. It says what it
   would remember, and whether it would take the page's next step, such as asking for
   access, or carry on as it does now. A "yes" must quote the line that convinced it, and
@@ -335,7 +335,9 @@ evidence.
 as a sentence that still sounds stiff. Once you have picked a message, Claude rewrites those
 lines once more and has them read again. A new line is used only if it does better than the
 one you picked. Claude shows you each change beside the old line, and you can ask for the
-old one back. It leaves alone any line you worded yourself or said to keep.
+old one back. It never rewrites a line you worded yourself or said to keep.
+A line that isn't true is left out, unless you worded it: then it is used, and the report
+says so.
 
 **To give Claude real evidence**, export your conversations from wherever they live: calls,
 demos, interviews, support messages or sales notes, as a CSV file or as text. Leave out

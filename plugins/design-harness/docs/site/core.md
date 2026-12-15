@@ -267,7 +267,7 @@ The site's own agents:
 | Hooks | 3 | on a run that writes several arguments, once the material is back, beside Assessment A | ten to fifteen hooks, each with the pain it opens on, its promise, its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
 | Argument and copy | 3 | captures and inventories are back and, on a run that starts a hooks agent, the material too; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines a fix round changed |
 | Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes, the product facts and the trust slots the notes name, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator"), and one more on the argument the owner picks (`docs/site/page.md` → 3 → „The picked argument's round"); for a page the run builds whole, its description (3 → „A page built whole has a description") |
-| Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags; on a run that writes several arguments, each argument's whole read too — what it would remember, and whether it would take the door or stay with what it does today, a yes with the line that moved it — read once more after the fix round (3 → „The copy reader") |
+| Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags; on a run that writes several arguments, each argument's whole read too — what it would remember, and whether it would take the door or stay with what it does today, a yes with the line that moved it — read once more after the fix round (3 → „The copy reader"); the sections the picked argument's round changed |
 | Register readers (one per argument) | 3 | on a run that writes several arguments, beside the evaluator and the copy reader; a fresh one after the fix round, and one after the picked argument's round | every line an established company would be embarrassed to publish, with its word, the page read blind among two of the register sheet's (`docs/site/page.md` → 3 → „The register") |
 | Comparison readers (three) | 3 | on a run that writes several arguments, once every argument's lines are final, all three together | each: which first screens it would read on from, every argument ranked by how much it makes the visitor want the product, what decided and what doubt is left (`docs/site/page.md` → 3 → „The arguments, compared") |
 | Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, or whose section reader keeps today's section (`docs/site/maintain.md` → „Where a site run stops" → „The first screens"), where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
@@ -1045,8 +1045,9 @@ from the layout component the page imports). A whole-site run's inventory:
   register reading too, `docs/site/page.md` → 3 → „The register"), and every mark they leave
   goes back to the writer in one fix round; of several arguments, the one the owner picks
   then gets one more (`docs/site/page.md` → 3 → „The picked argument's round"). A line still
-  marked after the first round reaches the owner with that check's words, printed with the lines (step 4), and the build uses
-  it — save a line the argument agent still finds untrue to the product facts or to the
+  marked after the first round reaches the owner with that check's words, printed with the
+  lines (step 4), and the build uses it, or the line taken in its place once the owner has
+  picked — save a line the argument agent still finds untrue to the product facts or to the
   trust slot it states, which is
   left out, today's line standing where the page has one and, where it has none, the
   line listed as an open question at the report's end (step 4 → „Copy"). When the
@@ -1938,7 +1939,7 @@ from the layout component the page imports). A whole-site run's inventory:
   several arguments, what it prints next:
   `docs/site/page.md` → 4.
 - **The lines with their runners-up.** Every changed heading and lead is printed as the
-  writer ranked it — the line the run builds, then its runners-up under it, with any mark
+  writer ranked it — the line the run builds unless one taken after the owner's pick replaces it (5 → „The spec"), then its runners-up under it, with any mark
   the copy path left on it („not evaluated" included, which a runner-up carries when the
   line above it passed) and any copy-fit finding still open on its section (3), a newly
   caused one included — so the owner can name a runner-up afterwards and have it swapped
@@ -1968,7 +1969,8 @@ from the layout component the page imports). A whole-site run's inventory:
 - **The spec.** The picked first screens are the target, one per section, and the spec
   names each with its mock file — and a picture the owner picked at „The redrawn
   pictures" is the target for its section, named with its candidate's mock file; their
-  copy is step 4's, as printed. Each motion those screens carry is listed in the spec by
+  copy is each line as it last stood: step 4's, as printed, unless it was replaced, swapped
+  back, worded by the owner, written for a new section or left out since. Each motion those screens carry is listed in the spec by
   the line the agent that built it in the mock returned (3 → „Graphics built in the
   page, and their motion"), and as standing at its final frame under reduced motion. A
   region showing the app is built in the form its picked screen or candidate shows — a designed piece drawn in code, a generated picture of the

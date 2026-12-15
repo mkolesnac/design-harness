@@ -919,7 +919,7 @@ now, by the capture agent, before any builder starts.
 without seeing any screenshot:
 
 - Per surface: the one thing the user should do there, the structure (the zero state
-  included), and the copy verbatim as printed in step 4.
+  included), and the copy verbatim, each line as it last stood: as printed in step 4, unless it changed since.
 - The Impeccable reference(s) to follow for each change, by path — always ending with
   `skills/impeccable/reference/polish.md`, which the builder runs with no
   `critique-storage` call and answering the playbook's questions itself: its backlog
@@ -1215,7 +1215,7 @@ report names the command the owner runs for it once the build is merged.
 
 - **`--spec`:** the one link first, labelled as the result, is the spec file's full
   path. Then the before score, the direction picked (or taken on recommendation), the
-  recommended changes and every new line of copy as step 4 printed them, every finding
+  recommended changes as step 4 printed them, every new line of copy as the spec holds it, every finding
   open, the „not judged" list, the questions left for the owner, any staleness, and the
   command that checks the build once the project has made it:
   `/design-harness:improve <the scope> --verify <file>`.

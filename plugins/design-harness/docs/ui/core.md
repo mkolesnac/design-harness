@@ -649,8 +649,8 @@ open, and the siblings.
   with none named, `DESIGN.md` is its skill.
 - **Its checks** are `surfaces.<s>.checks`, as the engine runs them.
 - **An e-mail the spec changes** is edited where its row says the code builds it: the
-  spec names the file, the e-mail's lines verbatim as step 4 printed them and the route
-  each link opens, and the builder never sends it to check it. A change that removes,
+  spec names the file, the e-mail's lines verbatim, each as it last stood
+  (`docs/engine/steps.md` → 5 → „Write the spec"), and the route each link opens, and the builder never sends it to check it. A change that removes,
   renames or moves a route rewrites, in the same build, every e-mail link to it the rows
   hold. Under `--spec` the rows and the e-mails' new lines go into the spec beside the
   screens' copy, and „What verification needs" holds the rows as 2b returned them, or,
@@ -787,7 +787,7 @@ open, and the siblings.
   motions are read from the spec and filmed the same way, a miss joining the fix list.
 - **An e-mail the build changed is read again** in step 6, item 1, by a fresh agent
   that returns its row from the committed code. The orchestrator compares each line
-  with step 4's print and each link with a route the surface serves: a line that
+  with the spec's and each link with a route the surface serves: a line that
   differs, or a link onto the surface that opens a route the surface does not serve, is
   a miss, fixed within the two rounds. Under `--verify` the rows are read from the
   build's code and compared with the spec's lines the same way, a difference joining
