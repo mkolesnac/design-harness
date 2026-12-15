@@ -388,6 +388,13 @@ export function saveRun(ctx, { id, step, enteredTree }, me) {
       start: same ? run.tree.start : git(['rev-parse', 'HEAD'], ctx.projectRoot),
     };
     if (step && run.tree.own) keepTree(ctx.projectRoot, stepRef(run.id), `design-harness: run ${run.id} after ${step}`);
+    // A part works in its whole's worktree: what its step left there is what the whole goes back to.
+    const whole = step && !run.tree.own && run.partOf ? readRun(ctx.stateDir, run.partOf) : null;
+    if (whole?.tree?.own && whole.tree.path === ctx.projectRoot) {
+      keepTree(ctx.projectRoot, stepRef(whole.id), `design-harness: run ${whole.id} after ${run.id}'s ${step}`);
+      whole.tree.head = run.tree.head;
+      writeRun(ctx.stateDir, whole);
+    }
   }
   if (step) run.steps = withStep(run.steps, { name: step, at: new Date().toISOString(), head: run.tree?.head ?? null });
   writeRun(ctx.stateDir, run);

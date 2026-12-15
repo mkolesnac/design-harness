@@ -117,7 +117,9 @@ path in it.
 run starts from (`docs/engine/steps.md` → 1 → „Isolation") and before the step it belongs
 to is finished: `design-harness run save --entered-tree`. A session that ended before it
 would leave a worktree nobody goes back to. A worktree the session already sat in is saved
-without the flag: only one the run made is ever put back or removed.
+without the flag: only one the run made is ever put back or removed. A part of a creation
+works in the creation's worktree, so each step it saves is kept as the creation's too: a
+creation gone on with puts the worktree back to what its part's last finished step left.
 
 **The notes, `run.md`** in that folder, are what a session that has seen nothing of this
 one goes on from, so they are written for that reader, as the run goes:

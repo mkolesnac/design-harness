@@ -283,6 +283,27 @@ describe("the run's own worktree", () => {
     return { repo, id, tree, one };
   }
 
+  test("goes back to what a part's last finished step left there, not only its own", () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const whole = idOf(one.run(repo, 'start', '--command', 'create', '--scratch', one.scratch).out);
+    const tree = addWorktree(repo, 'create');
+    const wholeFolder = join(one.scratch, whole);
+    note(wholeFolder, '2 — The worktree');
+    expect(one.run(tree, 'save', '--step', '2 — The worktree', '--entered-tree').code).toBe(0);
+    const part = start(one, tree, '--part-of', whole);
+    note(part.folder, '3 — Diagnose');
+    writeFileSync(join(tree, 'copy-examples.md'), 'written by the part\n');
+    expect(one.run(tree, 'save', '--step', '3 — Diagnose').code).toBe(0);
+    writeFileSync(join(tree, 'half.css'), 'x\n');
+    const two = session('two');
+    const r = two.run(repo, 'resume', whole, '--scratch', two.scratch);
+    expect(r.err).toBe('');
+    expect(readFileSync(join(tree, 'copy-examples.md'), 'utf8')).toBe('written by the part\n');
+    expect(existsSync(join(tree, 'half.css'))).toBe(false);
+    expect(git(['show', `refs/design-harness/aside/${whole}:half.css`], repo)).toBe('x');
+  });
+
   test('goes back to what the last finished step left, the interrupted edits put aside', () => {
     const { repo, id, tree } = interrupted();
     writeFileSync(join(tree, 'page.html'), 'half of phase 2\n');
