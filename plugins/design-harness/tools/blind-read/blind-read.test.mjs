@@ -151,13 +151,15 @@ describe('assembling the question', () => {
 });
 
 describe('buildReadCall', () => {
-  test('gives the reader the question as its whole prompt, Read alone and no settings', () => {
+  test('gives the reader the question as its whole prompt, Read alone, no settings and no MCP server', () => {
     const { args, input } = buildReadCall({ model: 'm', question: 'Q?', pictures: ['/s/a.png', '/s/b.png', '/t/c.png'] });
     expect(args.slice(0, 5)).toEqual(['-p', '--model', 'm', '--system-prompt', 'Q?']);
     expect(args).toContain('--no-session-persistence');
     expect(args[args.indexOf('--tools') + 1]).toBe('Read');
     expect(args[args.indexOf('--allowedTools') + 1]).toBe('Read');
     expect(args[args.indexOf('--setting-sources') + 1]).toBe('');
+    expect(args).toContain('--strict-mcp-config');
+    expect(args).not.toContain('--mcp-config');
     expect(args.filter((a) => a === '--add-dir')).toHaveLength(2);
     expect(args).not.toContain('--effort');
     expect(input).toContain('these 3 pictures, together');

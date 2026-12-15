@@ -190,7 +190,10 @@ export function stepPrompt({ task, steps, picture }) {
   return `What you want to get done:\n${task}\n\nWhat you did so far:\n${done.length ? done.join('\n') : 'nothing yet: you have just opened the app'}\n\nOpen this picture of the window with the Read tool, and no other file, then answer:\n- ${picture}`;
 }
 
-/** The `claude -p` call of one step: the question as the whole system prompt, the Read tool alone. */
+/**
+ * The `claude -p` call of one step: the question as the whole system prompt, the Read tool
+ * alone, and no MCP server (`--strict-mcp-config`: why is at `blind-read`'s `buildReadCall`).
+ */
 export function buildReaderCall({ model, effort, question, prompt, picture, finish = false }) {
   const args = [
     '-p',
@@ -200,6 +203,7 @@ export function buildReaderCall({ model, effort, question, prompt, picture, fini
     '--allowedTools', 'Read',
     '--add-dir', dirname(picture),
     '--setting-sources', '',
+    '--strict-mcp-config',
     '--no-session-persistence',
     '--output-format', 'json',
     '--json-schema', JSON.stringify(answerSchema(finish)),

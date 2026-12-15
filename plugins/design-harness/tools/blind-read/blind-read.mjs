@@ -2,8 +2,8 @@
 /**
  * blind-read — blind readings of pictures: each labelled group of pictures goes to its
  * own `claude -p` call whose whole system prompt is the reader's question, with the Read
- * tool alone — no CLAUDE.md, no settings, no memory, no other file — so a reader has seen
- * nothing of the brief, the spec or the run. This is how a design run reads a picture of
+ * tool alone — no CLAUDE.md, no settings, no memory, no MCP server, no other file — so a
+ * reader has seen nothing of the brief, the spec or the run. This is how a design run reads a picture of
  * the app or a section alone, ranks a whole set of pictures or of sections beside the
  * craft bar's (the set as one label, made by `blind-set`), and places a page or a
  * section against the calibration gallery (the gallery's pictures in place and a folder named candidates as
@@ -40,7 +40,8 @@
  * reader; separate readers never see each other's pictures or answers. The answer is
  * written verbatim to `<label>.reading.md` (in `--out-dir`, else beside the label's first
  * picture), and one line per label is printed with its path, then the cost at API list
- * prices. A reading that hits the 300 s timeout is taken once more. Needs the `claude`
+ * prices and the tokens sent (cached ones included) and answered, over all readings: a few
+ * thousand sent per small picture is usual. A reading that hits the 300 s timeout is taken once more. Needs the `claude`
  * CLI on the PATH, signed in.
  *
  * Exit codes: 0 every label answered · 1 bad arguments, an unreadable question, a
@@ -55,7 +56,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 import { resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
-import { cliReplyText, mapLimit } from '../../lib/claudeCli.mjs';
+import { cliReplyText, mapLimit, tokensOf } from '../../lib/claudeCli.mjs';
 import { loadPreset, PLUGIN_ROOT } from '../../lib/config.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
 import { markdownSection } from '../../lib/markdown.mjs';
@@ -75,6 +76,7 @@ import {
 const QUESTIONS_DIR = join(PLUGIN_ROOT, 'tools', 'questions');
 const CALL_TIMEOUT_MS = 300_000;
 let costUsd = 0;
+const tokens = { input: 0, output: 0 };
 
 /** The subfolders of a gallery folder, or null when there is no such folder. */
 function subfolders(dir) {
@@ -177,6 +179,9 @@ function runClaudeOnce({ args, input }) {
       try {
         const data = JSON.parse(out);
         costUsd += Number(data.total_cost_usd) || 0;
+        const { input: sent, output: answered } = tokensOf(data);
+        tokens.input += sent;
+        tokens.output += answered;
         if (Array.isArray(data.permission_denials) && data.permission_denials.length > 0) {
           resolvePromise({ error: `the reader was refused a file (${JSON.stringify(data.permission_denials).slice(0, 200)})` });
           return;
@@ -233,7 +238,7 @@ async function main() {
       console.log(`${r.group.label}: FAILED — ${r.error}`);
     } else console.log(`${r.group.label}: ${r.path}`);
   }
-  console.log(`${results.length} reading(s), ${failed} failed · $${costUsd.toFixed(2)} at API list prices`);
+  console.log(`${results.length} reading(s), ${failed} failed · $${costUsd.toFixed(2)} at API list prices · ${tokens.input} input and ${tokens.output} output tokens`);
   return failed > 0 ? 2 : 0;
 }
 

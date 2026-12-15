@@ -97,12 +97,14 @@ describe('the reader', () => {
     expect(q).toContain('Choose "here" as soon as');
   });
 
-  test('is called with the Read tool alone, in the picture\'s folder, and no settings', () => {
+  test('is called with the Read tool alone, in the picture\'s folder, no settings and no MCP server', () => {
     const { args, input } = buildReaderCall({ model: 'm', effort: 'high', question: 'Q', prompt: 'P', picture: '/o/t1/01.png' });
     const after = (flag) => args[args.indexOf(flag) + 1];
     expect(after('--tools')).toBe('Read');
     expect(after('--add-dir')).toBe('/o/t1');
     expect(after('--setting-sources')).toBe('');
+    expect(args).toContain('--strict-mcp-config');
+    expect(args).not.toContain('--mcp-config');
     expect(after('--system-prompt')).toBe('Q');
     expect(after('--effort')).toBe('high');
     expect(JSON.parse(after('--json-schema'))).toEqual(ANSWER_SCHEMA);

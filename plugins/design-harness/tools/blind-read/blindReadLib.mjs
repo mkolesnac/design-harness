@@ -239,9 +239,14 @@ export function assembleQuestion({ body, kind, readerText = null, preset, values
 /**
  * One reading's call to the Claude Code CLI: the question as the whole system prompt, the
  * Read tool alone (allowed without asking, on the pictures' folders only), no settings (so
- * no hooks, no CLAUDE.md, no memory) and no saved session — so the reader sees nothing of
- * the repository, the run or the brief behind the pictures. The CLI must be started
- * outside the repository (the caller's `cwd`), or the project's CLAUDE.md is read in.
+ * no hooks, no CLAUDE.md, no memory), no MCP server and no saved session — so the reader
+ * sees nothing of the repository, the run or the brief behind the pictures. The CLI must be
+ * started outside the repository (the caller's `cwd`), or the project's CLAUDE.md is read in.
+ *
+ * `--tools` and `--setting-sources` do not keep out the servers connected to the user's
+ * account; `--strict-mcp-config` does. Without it their tools join the request that follows
+ * the Read, every definition in full (tool search, which defers them, is off where Read is
+ * the only tool), and a large server costs many times the reading itself.
  * @param {{ model: string, question: string, pictures: string[], effort?: string|null }} input
  * @returns {{ args: string[], input: string }}
  */
@@ -255,6 +260,7 @@ export function buildReadCall({ model, question, pictures, effort = null }) {
     '--allowedTools', 'Read',
     ...dirs.flatMap((d) => ['--add-dir', d]),
     '--setting-sources', '',
+    '--strict-mcp-config',
     '--no-session-persistence',
     '--output-format', 'json',
   ];

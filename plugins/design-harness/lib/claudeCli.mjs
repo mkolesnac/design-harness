@@ -19,6 +19,21 @@ export function cliReplyText(data) {
 }
 
 /**
+ * The tokens a call took in and gave out, from the CLI's JSON result. The input counts
+ * every token sent, cached or not, so what a reader was sent shows whatever the cache made
+ * it cost. A count the result does not give is 0.
+ * @param {{ usage?: Record<string, unknown> }} data
+ * @returns {{ input: number, output: number }}
+ */
+export function tokensOf(data) {
+  const count = (key) => Number(data?.usage?.[key]) || 0;
+  return {
+    input: count('input_tokens') + count('cache_creation_input_tokens') + count('cache_read_input_tokens'),
+    output: count('output_tokens'),
+  };
+}
+
+/**
  * Runs `worker` over `items` with at most `limit` in flight, results in input order.
  * @template T, R
  * @param {T[]} items
