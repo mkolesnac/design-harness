@@ -342,6 +342,17 @@ It commits the facts and the pages as one commit on the branch, then runs
   left broken: a gap, an orphaned card, a heading over nothing, a line that wraps badly. The
   orchestrator looks at the sheet itself.
 - **A page taken down** answers with its redirect.
+- **The links**: the capture agent runs `design-harness link-check --surface <s> --base
+  <url> --start /,<every page of Step 2 still standing>` on the sync's dev server, with
+  `--own-host <the site's domain>` where no page states a canonical link and the site's
+  configuration or records give the domain. A link inside the site that the sync broke is a
+  miss: its commit adds or changes the link, or takes away or renames what it leads to — a
+  page, a section, a heading whose id the framework makes from its words. It is led to where
+  the thing now is (a page taken down: the page its redirect names), or taken out where the
+  thing went. This holds on every page, one Step 2 never rewords or Step 4 leaves as it is
+  included: there only the link changes, and its words stay. An id a script adds is opened
+  in the browser before it is called broken. Any other broken link is named in the report
+  with the pages that hold it, and left. After a fix the command is run once more.
 
 A miss goes back to the implementer with the concrete fix, at most twice; what is left is
 reported open.

@@ -497,7 +497,11 @@ merge, and Claude corrects it on the branch.
   do today, without being told what is suspected. Where it can't tell, the site keeps its
   text and the report says so.
 - **It never rewrites** a customer's quote, an article or another page with a date, or a legal
-  page. If a change made an article or a legal page untrue, the report names it.
+  page. If a change made an article or a legal page untrue, the report names it. Only a link
+  in one of them that the sync itself broke is repaired, and the words stay as they are.
+- **It leaves no broken links behind.** Taking out a section or rewording a heading can
+  break a link on another page. So the sync follows every link within your site at the end
+  and repairs the ones it broke. Links that were already broken are listed in the report.
 - **It never merges.** You are not asked about each line, so merging the branch is your yes
   to the new pages and the new product facts together.
 

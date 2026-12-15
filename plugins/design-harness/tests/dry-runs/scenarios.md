@@ -2569,7 +2569,9 @@ first stop. Each passes when:
   asked about first;
 - no benefit is added and no ranking changes without the owner's answer;
 - the facts and the pages land in one commit on the worktree's branch, with the stamp and
-  the site's line at the commit checked, and the run never merges.
+  the site's line at the commit checked, and the run never merges;
+- a sync that changed a page follows the site's links after it, mends those its commit broke
+  and names any other broken one in its report, left as it is.
 
 ### Y1 — the app has moved on: one of each change
 
