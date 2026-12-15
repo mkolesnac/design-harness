@@ -489,7 +489,8 @@ open, and the siblings.
     (`docs/engine/steps.md` → 0 → „The surface's own rules"). A builder makes its mock pages and their
     captures, the brief of each picture its direction carries (below, „A picture"), a
     blind reading of its own screens with the screen readers' question (6 → „A blind
-    screen reader per state"), and its type table, and returns paths and results, with
+    screen reader per state"), its type table, and its screens seen through `design-harness
+    vision`, judged as 6 → „Lightness and colour vision" judges a state, and returns paths and results, with
     each mock page's labels as rendered, one list per page (4 → „New lines are read
     before they are printed"). It
     makes no comp: a product UI is built code-led (`docs/engine/steps.md` → „How
@@ -652,6 +653,13 @@ open, and the siblings.
   the build holding a spec that describes it, and a reviewer who knows what a screen is
   meant to show fills in what a user cannot. A generated surface has no screen readers,
   as it has no copy reader (3).
+- **Lightness and colour vision.** The after capture at the judging viewport of every
+  state the screen readers read, seen through `design-harness vision <png>...` (in
+  lightness alone, and as the two red–green deficiencies see it): the state's one thing
+  (the screen readers' bullet above) still leads in grey, and every status, selection,
+  error and chart series it shows is still told apart in each view. One told apart by
+  hue alone is a miss, fixed within the two rounds by a lightness step, a label or a
+  shape: colour is never the only code (`skills/impeccable/reference/colorize.md`).
 - **The path reader walks again** beside step 6's assessments, where it walked before the
   build: the same tasks, start and reader, into a folder of its own, one walk per task. A
   task finished before the build whose findings the build was to answer is finished

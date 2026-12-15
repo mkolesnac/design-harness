@@ -20,6 +20,12 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   `docs/site/core.md` → 1 → „The dev server" names; every ground and every text at its floor, measured (below, „Grounds and text,
   measured"); no horizontal scroll at any width from 320 to 1920 (`design-harness
   measure --overflow --sweep 320-1920:8`).
+- **Lightness and colour vision:** the page's captures at the judging viewport seen
+  through `design-harness vision <png>...` (in lightness alone, and as the two
+  red–green deficiencies see them): what leads, the button, each ground's edge against
+  what it sits on and each state a piece shows (a selected tab, a status, a chart's
+  series) still read and are told apart in every view. One that only hue carried gets a
+  lightness step, a label or a shape.
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text;
   cropped alone, the piece still makes sense; every picture of the app on the page —
   new, redrawn, reframed or untouched — has its place beside the craft-bar sites'

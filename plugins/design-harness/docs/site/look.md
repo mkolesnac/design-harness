@@ -119,7 +119,10 @@ pick".
     size at the owner's width (at the judging width where `surfaces.<s>.viewports.owner`
     is empty, the owner's width named skipped) beside theirs, where the craft bar has any (with
     `PRODUCT.md` → „The craft bar" empty, alone): a wide capture shrunk onto a sheet
-    hides how large the page is. A generated comp promises a finish; the coded pair proves it,
+    hides how large the page is. Its captures at the judging width are seen in lightness
+    alone (`design-harness vision <png>... --as lightness`): the headline, the button and
+    each ground's edge against what it sits on still read in grey, and one that only hue
+    told apart is given a lightness step before the coded pair's sheet is linked. A generated comp promises a finish; the coded pair proves it,
     and its pieces' places beside the craft bar's captures (the blind reader,
     `docs/site/core.md` → 3 → „Beside the craft bar"; a picture of the visitor's world
     aside, `docs/site/core.md` → 3 → „The screen") are printed on the coded pair's
