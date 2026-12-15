@@ -12,6 +12,7 @@ import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE, PLUGIN_ROOT } from './helpers.mjs';
 
 const template = readFileSync(join(PLUGIN_ROOT, 'skills/init/templates/everyday.template.md'), 'utf8').trim();
+const uiCheck = readFileSync(join(PLUGIN_ROOT, 'skills/init/templates/everyday-ui-check.template.md'), 'utf8').trimEnd();
 const skill = readFileSync(join(PLUGIN_ROOT, 'skills/init/SKILL.md'), 'utf8');
 
 /** The text init puts in `{{lane}}` for a kind of surface, as the skill quotes it. */
@@ -30,6 +31,7 @@ const SURFACES = {
     tokenFile: "the file that defines the code's tokens",
     classRule: "; a new class goes on its role's line in the role index at the head of the stylesheet's component layer",
     lane: laneOf('site'),
+    check: '',
   },
   app: {
     folder: 'app',
@@ -40,6 +42,8 @@ const SURFACES = {
     tokenFile: '`app/src/tokens.css`',
     classRule: '',
     lane: laneOf('ui'),
+    check: `\n${uiCheck}`,
+    viewports: '1440 × 900 and 390 × 844',
   },
 };
 
@@ -47,7 +51,9 @@ describe("the fixture's everyday sections", () => {
   test.each(Object.entries(SURFACES))('%s: the template, filled', (surface, v) => {
     expect(v.lane, 'the lane quoted in skills/init/SKILL.md').toBeTruthy();
     const values = { ...v, surface, where: `\`${v.folder}/\``, whereStart: `\`${v.folder}/\``, design: `${v.folder}/DESIGN.md`, product: `${v.folder}/PRODUCT.md`, designAbsent: '' };
-    const filled = template.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] ?? `{{${key}}}`);
+    const fill = (text) => text.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] ?? `{{${key}}}`);
+    // Twice: the app's check holds placeholders of its own.
+    const filled = fill(fill(template));
     expect(filled).not.toContain('{{');
     const file = readFileSync(join(FIXTURE_PROFILE, v.folder, 'CLAUDE.md'), 'utf8');
     const section = file.slice(file.indexOf('<!-- design-harness:everyday begin'), file.indexOf('<!-- design-harness:everyday end')) + `<!-- design-harness:everyday end ${surface} -->`;

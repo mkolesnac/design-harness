@@ -1234,6 +1234,12 @@ records that are not there, and the report names it.
    - `{{classRule}}` — on a `site` surface, „; a new class goes on its role's line in
      the role index at the head of the stylesheet's component layer"; on a `ui`
      surface, nothing;
+   - `{{check}}` — on a `ui` surface, a line break and then the text of
+     `skills/init/templates/everyday-ui-check.template.md` without its last line break,
+     filled as this item says: how a session looks at what it built before it says it is done; on a `site` surface,
+     nothing. Its `{{viewports}}` are `defaults.viewports.ui.default`, a judging or a
+     phone viewport that `PRODUCT.md` → „Design-run instructions" names standing in place
+     of the default's, written „1440 × 900 and 390 × 844".
    - `{{lane}}` — on a `site` surface: „On this site a new page and any new copy are
      design runs too: a page's message, its claims and its words follow the procedure.
      Built here: the site's mechanics, fixes, a feature or a component that adds no

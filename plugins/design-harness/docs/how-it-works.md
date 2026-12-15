@@ -63,9 +63,16 @@ requests are design runs. A request about how something should look, read or wor
 through `/design-harness:improve`, and on the site so do a new page and any new text you have not dictated word for word.
 What the site says about your app is kept up to date by a catch-up.
 Claude builds everything else directly, and tells you when a change needs a design
-decision your notes don't settle. If you corrected a design along the way, Claude offers
-`/design-harness:lessons` before the session ends, so your corrections are kept. With
-README runs set up, the `CLAUDE.md` at your repository's root gets a section too: it
+decision your notes don't settle. When you correct a design along the way, the reply that
+makes the correction offers `/design-harness:lessons`, so your corrections are kept.
+
+In your app, Claude also looks at what it built before it says it is done. It opens each
+screen it changed at laptop and phone size, presses the new buttons that are safe to
+press, and looks at the empty and error states. It fixes the faults it finds, and its
+reply says what it looked at and what it could not. This catches things like cut-off text
+or a button that does nothing. Whether you like the design is still for you to say.
+
+With README runs set up, the `CLAUDE.md` at your repository's root gets a section too: it
 tells Claude who the README is written for, and that a rewrite or a new picture is a
 README run while a changed command or a broken link is fixed directly.
 

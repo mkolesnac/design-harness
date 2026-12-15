@@ -71,7 +71,7 @@ work here.
   would design it.
 - **Pages are looked at** with `playwright-cli` in a named session or a `design-harness`
   capture tool, never the owner's own browser.
-- **When the owner corrected a design in this session** („make it quieter", „the empty
-  state should say X"), offer `/design-harness:lessons web` before the session
-  ends, so the correction reaches the records.
+- **When the owner corrects a design** („make it quieter", „the empty state should say
+  X"), the reply that makes the correction ends by offering `/design-harness:lessons
+  web`, so the correction reaches the records.
 <!-- design-harness:everyday end web -->

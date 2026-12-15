@@ -1,6 +1,6 @@
 ---
 name: lessons
-description: "Use to file the design lessons of a session (design-harness): what the owner picked, rejected or corrected in every design run of the session, and every change they asked for afterwards on a surface's files or records (make the hero quieter, the empty state should say X) — each routed to its record by the design-run steps' step 8 and written only on the owner's yes. Started by a design run's step 8 when the owner says the work is done; by the owner before ending a session in which they went on changing a design; or by a project's own end-of-session command."
+description: "Use to file the design lessons of a session (design-harness): what the owner picked, rejected or corrected in every design run of the session, and every change they asked for afterwards on a surface's files or records (make the hero quieter, the empty state should say X) — each routed to its record by the design-run steps' step 8 and written only on the owner's yes. Started by a design run's step 8 when the owner says the work is done; by the owner, when a reply that corrected a design offers it, or before ending a session in which they went on changing one; or by a project's own end-of-session command."
 argument-hint: "[<surface>] [auto]"
 ---
 

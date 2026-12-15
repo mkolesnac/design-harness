@@ -21,8 +21,8 @@ work here.
   cover is named at the end of the reply, with the `/design-harness:improve` command that
   would design it.
 - **Pages are looked at** with `playwright-cli` in a named session or a `design-harness`
-  capture tool, never the owner's own browser.
-- **When the owner corrected a design in this session** („make it quieter", „the empty
-  state should say X"), offer `/design-harness:lessons {{surface}}` before the session
-  ends, so the correction reaches the records.
+  capture tool, never the owner's own browser.{{check}}
+- **When the owner corrects a design** („make it quieter", „the empty state should say
+  X"), the reply that makes the correction ends by offering `/design-harness:lessons
+  {{surface}}`, so the correction reaches the records.
 <!-- design-harness:everyday end {{surface}} -->

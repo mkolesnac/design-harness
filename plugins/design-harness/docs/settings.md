@@ -667,8 +667,11 @@ names them.
   requests go through `/design-harness:improve` (on a site, a new page and new copy as
   well, save the copy a change in the app calls for, which is a sync's) and which are built directly; a token changed in the token source and in
   `DESIGN.md`'s frontmatter together; pages looked at with `playwright-cli`, never the
-  owner's browser; and `/design-harness:lessons` offered after the owner corrected a
-  design. A `readme` surface's section says instead: write for the reader its
+  owner's browser; on a `ui` surface, a change looked at before it is called done — what
+  it touched at the surface's viewports, every new or changed control pressed where
+  that is safe, the empty and the error state —, its faults fixed and the reply saying what was looked at; and
+  `/design-harness:lessons` offered in the reply that makes a correction of the owner's to
+  a design. A `readme` surface's section says instead: write for the reader its
   `PRODUCT.md` names; a rewrite, a new section or a new picture goes through
   `/design-harness:improve`, a changed fact or a broken link is fixed directly, and the
   whole README is checked by a sync; a
@@ -676,8 +679,8 @@ names them.
   `design-harness doc-rules` reports nothing after any change. The rest of the file is
   the project's own.
 - **Written by:** `/design-harness:init` (`skills/init/SKILL.md` → „C"), from
-  `skills/init/templates/everyday.template.md` (a `readme` surface's from
-  `readme-everyday.template.md`): appended to a `CLAUDE.md` without it,
+  `skills/init/templates/everyday.template.md`, with `everyday-ui-check.template.md` in a
+  `ui` surface's (a `readme` surface's from `readme-everyday.template.md`): appended to a `CLAUDE.md` without it,
   the file made where there is none, and the section rewritten between its lines where
   it is there, each time init runs.
 - **Read by:** Claude Code, in every session of the project that works on the surface's
