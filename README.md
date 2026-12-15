@@ -123,12 +123,12 @@ From a Claude Code session in the project:
 |---|---|
 | `/design-harness:init` | sets the project up, once (above) |
 | `/design-harness:create` | makes a new marketing site, a new README, or both, in one go: sets the project up where it isn't, then builds everything on one branch you merge |
-| `/design-harness:improve` | every design run, on the site, the product UI or the README: say what is wrong, or name a page, a screen or a surface |
+| `/design-harness:improve` | typed alone: brings the marketing site back in step with the app, correcting, removing or adding what changed on the pages and in the product facts, on a branch you merge. With a request: every design run, on the site, the product UI or the README: say what is wrong, or name a page or a screen |
 | `/design-harness:lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
-| `/design-harness:sync` | brings the marketing site back in step with the app: finds what changed in the app's code, then corrects, removes or adds it on the pages and in the product facts, on a branch you merge |
 
-`/design-harness:improve` takes a scope (`web/pricing`, `app/invoices`, or a surface
-alone for the whole site or app, which asks which part to review when the app has a
+`/design-harness:improve` with no request is a catch-up, below. For a design run it takes a
+scope (`web/pricing`, `app/invoices`; for the whole site, `web review the whole design`; for
+the whole app, `app` alone, which asks which part to review when the app has a
 second area with its own menu, or a route the app does not have yet, with a note that
 describes the new screen) and a note in your
 words — or the note alone ("the price card's text is too small"), and it finds the page
@@ -148,12 +148,12 @@ Such a run needs `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` in its environment. A 
 its longer steps to helper agents, and by default Claude Code stops a helper agent that
 the run is still waiting on after ten minutes. Drawing the directions or building a page
 takes longer, so the run would end without a result. The same holds for
-`/design-harness:sync auto`, below.
+an unattended catch-up, `/design-harness:improve auto`, below.
 
 Three notes ask it for work on a site's records rather than a design: `settle` (whether to
 settle the look or a page, asked by a run at its end anyway), `refresh the facts` (the
-product facts alone brought up to date with the product, line by line on your yes; `sync`
-does it together with the pages), and `voice <export…>` (what customers said, counted into the voice
+product facts alone brought up to date with the product, line by line on your yes; a
+catch-up does it together with the pages), and `voice <export…>` (what customers said, counted into the voice
 digest).
 
 `/design-harness:create` needs nothing after it. It makes what the project lacks: a site,
@@ -165,8 +165,9 @@ settle on that look and build the other pages. It then builds each other page by
 that look, and shows you all of them at the end. Typing it again after a break asks
 whether to continue where it stopped or start fresh.
 
-`/design-harness:sync` needs nothing after it. It asks, in one go, only what the code can't
-answer: whether to take down a page or a customer's quote about a feature that is gone, redraw a picture that
+**A catch-up** is `/design-harness:improve` with nothing after it, or with a site's name
+alone. News of the product, such as "the yearly price is now $130", starts one too. It asks,
+in one go, only what the code can't answer: whether to take down a page or a customer's quote about a feature that is gone, redraw a picture that
 shows the old app, or redesign a page around a new feature. It takes `auto` too.
 
 A run that builds works in its own git worktree, commits on its branch, and ends with the
@@ -179,6 +180,35 @@ end-of-session command may run it too.
 Behind the skills is one command, `design-harness`, which only Claude calls. It covers the
 settings, the machine check, and the capture, measuring, blind-reading and image tools:
 `plugins/design-harness/docs/settings.md` → "The commands the skills call".
+
+## Upgrading from 3.x
+
+In 4.0.0, `/design-harness:improve` with no request brings your site up to date with your
+app, and `/design-harness:sync`, which did that, is gone. The settings file and your
+project's notes are unchanged.
+
+To upgrade:
+
+1. **Move the pin**, if your project has one ("Pin a version", below), and fetch the new
+   version ("Update", below).
+2. **Run `/design-harness:init` once**, in a Claude Code session at the project's root. It
+   rewrites the short section it keeps in each surface's `CLAUDE.md`, which named the old
+   command. Commit what it writes.
+3. **Rename what your own files call**: your project's own commands, skills, agents and
+   hooks that start the plugin's skills. `<site>` and `<readme>` stand for your surfaces'
+   names.
+
+| 3.x | 4.0.0 |
+|---|---|
+| `/design-harness:sync` | `/design-harness:improve` |
+| `/design-harness:sync <site>` | `/design-harness:improve <site>` |
+| `/design-harness:sync auto` | `/design-harness:improve auto` |
+| `/design-harness:sync the yearly price is now $130` | `/design-harness:improve the yearly price is now $130` |
+| `/design-harness:improve <site>`, a design run on the whole site | `/design-harness:improve <site> review the whole design` |
+| `/design-harness:improve` alone, which asked what to improve | say what to improve after the command |
+
+A single page or screen (`/design-harness:improve <site>/pricing`), a request in words, the
+whole app (`/design-harness:improve <app>`), `--spec` and `--verify` work as before.
 
 ## Upgrading from 2.x
 

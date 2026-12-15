@@ -1238,7 +1238,7 @@ records that are not there, and the report names it.
      design runs too: a page's message, its claims and its words follow the procedure.
      Built here: the site's mechanics, fixes, a feature or a component that adds no
      copy, and copy the owner dictated word for word. Where the app changed, what the site says
-     of it is brought up to date by `/design-harness:sync`."; on a `ui` surface: „Everything else is built here: a feature, a component,
+     of it is brought up to date by `/design-harness:improve`, typed with nothing after it."; on a `ui` surface: „Everything else is built here: a feature, a component,
      a screen whose design the request does not ask for, laid out like the app's nearest
      screen of its kind. Where such a build needs a design decision the records do not
      settle, say so at the end of the reply, with the `/design-harness:improve` command
@@ -1340,8 +1340,8 @@ Once that question is answered, or right before the report under `auto`, the sav
 `/design-harness:improve <s>/index` explores the site's design language on the homepage
 (`/design-harness:improve` alone, where the site is the project's only surface; answer
 the open lines first where they are the visitor, the offer or the benefits: the
-arguments are written from them), while `/design-harness:improve <s>` is a whole-site
-run, which first weighs the site's structure; for a site with a look, `/design-harness:improve <s>/<page>`; for a product UI,
+arguments are written from them), while `/design-harness:improve <s> review the
+whole design` is a whole-site run, which first weighs the site's structure; for a site with a look, `/design-harness:improve <s>/<page>`; for a product UI,
 `/design-harness:improve <u>/<route>` on one screen, or `/design-harness:improve <u>`
 for the whole surface; for the README, `/design-harness:improve readme`. Where a site is still
 its starter page, or a README does not exist yet, the report also names

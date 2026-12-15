@@ -3,7 +3,7 @@
 The app goes on changing after the site is built: a capability is added, works
 differently, or goes, often in sessions whose owner never hears of it. This procedure
 finds what changed, and brings the product facts and every page that states them up to
-date in one pass, on one branch. The owner types `/design-harness:sync` and nothing
+date in one pass, on one branch. The owner types `/design-harness:improve` and nothing
 after it: where the app's code is in the project, what changed is read from it and never
 asked of them.
 
@@ -18,8 +18,8 @@ composition and argument: it changes sentences, takes out what is no longer true
 adds a line where a section takes one as built. Anything larger is a design
 run, which it starts for the owner with the note written (Step 8).
 
-**Where it is read.** By `/design-harness:sync` (`skills/sync/SKILL.md`), which has
-checked the settings and picked the sites; every step below is taken for one site `<s>`,
+**Where it is read.** By a sync (`docs/engine/sync.md`), once `/design-harness:improve` has
+checked the settings and the sites are known; every step below is taken for one site `<s>`,
 and each further site is taken after it, in the same worktree. Every value is read from
 `design-harness config show --surface <s>`. „The app" is the code under the roots of the
 project's `ui` surfaces (`surfaces.<u>.root`, from `config show` run without
@@ -53,7 +53,7 @@ that branch were last checked against, and where Step 1 starts reading. By its `
   it finds what that one found, and the report says that its branch replaces that one.
 - **`never`, `changed`, `facts`, `aged`** — go on.
 
-Where the owner typed something after the command, `in-step`, `behind` and `waiting` go on too: what
+Where the owner told news of the product, `in-step`, `behind` and `waiting` go on too: what
 they noticed is looked for, whether git shows a change or not.
 
 With `planned` true (the product is not open yet, `docs/site/records.md` → „`PRODUCT.md`"
@@ -121,7 +121,7 @@ Each row: the capability in a visitor's words; **new**, **changed**, **gone** or
 for a change, what was true and what is true now. A capability that moved to another
 screen or file and does the same is no row.
 
-**What the owner typed after the command** is a row of its own, whatever the code shows. One
+**What the owner typed**, news of the product, is a row of its own, whatever the code shows. One
 the code cannot show (a price set at a payment provider, a feature switched on from a
 dashboard) rests on their word, and Step 3 does not ask about it.
 

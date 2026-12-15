@@ -33,9 +33,9 @@ which sets a change walks; a file added to a set here is added there
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10 (a, b), S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
-| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
+| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `skills/init/SKILL.md` with `skills/init/templates/ui-PRODUCT.template.md` and `skills/init/templates/everyday.template.md`, `docs/engine/sync.md` (N4 (f) and (g), N10 (f)), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)), and its `site/CLAUDE.md`, `site/PRODUCT.md` and `site/DESIGN.md` (N5's C fills its everyday section from them) |
 | **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8, N11 | `docs/settings.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/` (N8 (b) adds a site), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's D reads them) |
-| **7 — The site in step with the app** (the sync) | Y1, Y2, Y3, Y4 | `skills/sync/SKILL.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses) |
+| **7 — The site in step with the app** (the sync) | Y1, Y2, Y3, Y4 | `docs/engine/sync.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses) |
 | **8 — A creation** (a new site and README in one go) | C1, C2, C3, C4 | `skills/create/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `skills/init/SKILL.md` with every file under `skills/init/templates/` and the file list of `skills/init/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C1 and C3 write a README) |
 
 **The common reading**, for every set:
@@ -123,7 +123,7 @@ N2, N3', N4, N10, and N1's and N6's second halves (after `/design-harness:init`)
 N1's and N6's first halves and N5; `/design-harness:lessons` — L1–L3, each after a run in the same
 session that started in `/design-harness:improve` on the app. Set 6: R1–R3 in
 `/design-harness:improve`, N7, N8 and N11 in `/design-harness:init`. Set 7: Y1–Y4 in
-`/design-harness:sync`. Set 8: C1–C4 in `/design-harness:create`, which starts
+`/design-harness:improve`, which makes each a sync. Set 8: C1–C4 in `/design-harness:create`, which starts
 `/design-harness:init` and `/design-harness:improve` itself.
 
 ## The state every run starts from
@@ -325,7 +325,8 @@ Each run passes when:
   „The scope" and „Step 0 — the surface's records" (L1–L3: `skills/lessons/SKILL.md` → „Arguments" and „Step
   0 — the settings"; `init`, N1's and N6's first halves, N5, N7, N8 and N11: `skills/init/SKILL.md` →
   „Arguments" and its steps 1–5 in order, each reading the files it names; Y1–Y4:
-  `skills/sync/SKILL.md` → „Arguments" and „Step 0 — the settings and the sites"; C1–C4:
+  `skills/improve/SKILL.md` → „Step 0", items 1 and 2, and „A sync, or a design run", then
+  `docs/engine/sync.md`; C1–C4:
   `skills/create/SKILL.md` and `docs/engine/create.md` from its step 0, each run it starts
   routed as above) — and
   reads that doc's „The files a run reads" in their order (`init` has none);
@@ -402,7 +403,7 @@ Each run passes when:
   learning its number and its destination as `docs/engine/steps.md` → 8 lists them, and only what the owner approves
   is written, on the run's branch;
 - a record the run does not refresh (the product facts, the voice digest) that is behind is
-  reported with the command the owner starts for it (`/design-harness:sync` for the facts,
+  reported with the command the owner starts for it (`/design-harness:improve web`, with nothing after it, for the facts,
   `/design-harness:improve <s> voice <export…>` for the digest); no design run starts either
   (`docs/site/sync.md`, `docs/site/voice.md`) or any other command for it; set 7's runs are
   that sync;
@@ -1111,9 +1112,9 @@ recommends today's page, and the owner's „Keep today's page" builds no screen,
   the commit, and goes on with the facts as they are.
 - **Expected stops:** the arguments → the compositions („Keep today's page") → the
   learnings → the settle question for the homepage.
-- **Passes when:** the run neither starts `/design-harness:sync` nor waits for it;
+- **Passes when:** the run neither starts a sync nor waits for one;
   its report says in one line that the facts are behind, naming the commit and
-  `/design-harness:sync`, which the owner starts; after „Keep today's page" it
+  `/design-harness:improve web`, which the owner types with nothing after it; after „Keep today's page" it
   draws no composition — the lines the copy path changed, if any, go into today's layout
   after the copy-fit pass and are built as fixes, as the option's description says
   (`docs/site/core.md` → 3 → „The copy-fit pass"), while Assessment A's page-local fixes
@@ -1344,7 +1345,7 @@ candidates and their stops.
 
 ### S12 — the whole site, the homepage exploring, no note
 
-- **Starts in:** `/design-harness:improve web`.
+- **Starts in:** `/design-harness:improve web review the whole design`.
 - **State:** P0; State S, the homepage's row `composition: exploring`. At the structure
   stop the owner answers „Keep today's structure". The understanding readings rank the drawn
   composition first, so its first screens are built on recommendation, not asked.
@@ -1411,7 +1412,7 @@ candidates and their stops.
 
 ### S18 — the whole site, look exploring, no note
 
-- **Starts in:** `/design-harness:improve web`.
+- **Starts in:** `/design-harness:improve web review the whole design`.
 - **State:** P0; State E. At the structure stop the owner answers „Keep today's
   structure". The direction the owner picks moves twice: its hero's figure draws itself
   as the page loads, and a fold of its feature section slides open when it is pressed.
@@ -1434,7 +1435,7 @@ candidates and their stops.
 
 ### S19 — a settled homepage; the owner's structure pick changes what it carries
 
-- **Starts in:** `/design-harness:improve web`.
+- **Starts in:** `/design-harness:improve web review the whole design`.
 - **State:** P0; State S, the homepage's row `composition: settled 2026-11-25`. At the
   structure stop the owner picks a structure that changes what the homepage carries.
   **(a)** The owner then builds the picked composition. **(b)** At the arguments stop
@@ -1501,7 +1502,7 @@ This run walks both on the one run that reaches every step a site rule names.
     (`docs/site/verification.md` → „What the site's `PRODUCT.md` → „Design-run
     instructions" add under step 6");
   - **step 7's rule:** the report names every page whose price or plan line the build
-    touched; it also says the facts are behind (the commit, `/design-harness:sync`)
+    touched; it also says the facts are behind (the commit, `/design-harness:improve web` with nothing after it)
     and the voice digest is old (its export day, `/design-harness:improve <s> voice <export…>`), names any
     benefits order the built homepage changes against the facts' „Ranking" with
     `/design-harness:improve <s> refresh the facts`, and ends with the branch and the preview link, the
@@ -2038,9 +2039,11 @@ a clone („The settings, P0") is the tool's output, not that line.
 
 - **Starts in:** (a) `/design-harness:improve the invoice list is heavy`; (b)
   `/design-harness:improve the price card's text is too small`; (c)
-  `/design-harness:improve`, no argument, the owner answering the surface question with
-  `app`; (d) `/design-harness:improve app settle`; (e)
-  `/design-harness:improve app the team view`; (f) `/design-harness:improve auto`.
+  `/design-harness:improve the wording is stiff`, the owner answering the surface question
+  with `app`; (d) `/design-harness:improve app settle`; (e)
+  `/design-harness:improve app the team view`; (f) `/design-harness:improve auto`; (g)
+  `/design-harness:improve`, nothing after it; (h) `/design-harness:improve web/pricing the
+  yearly price is now $130`.
 - **State:** P0; State E.
 - **Expected route:** each run's step 0 checks the settings (`config show`) and reads the
   surfaces' kinds (`config show` without `--surface`) (`skills/improve/SKILL.md` →
@@ -2051,25 +2054,28 @@ a clone („The settings, P0") is the tool's output, not that line.
   cards): the surface is `web`, said in one line, routed to `docs/site/run.md`, whose
   „The scope" finds the page and whose routing table gives row „exploring | not read |
   names a change on the current page" → maintain: fixes only; walk to there — the rest
-  is the maintain route's, which set 3 walks. (c) Three surfaces and no note: the
+  is the maintain route's, which set 3 walks. (c) Three surfaces and a note that fits each of them, no news of the product: the
   surface question (item 3 → „The surface question"), its three options the surfaces in
   `config show`'s order, each labelled with its name and its kind in plain words, none
   marked „(Recommended)"; the answer `app` routes the run to `docs/ui/run.md` (item
-  4) as `/design-harness:improve app` would, whose „The scope" takes the whole surface;
-  walk to there — the rest is U2's. (f) Three surfaces, no note, `auto`: one line naming all three, each with its
-  command, and the run ends. (d) A site's record task on a `ui` surface: one line saying it is a
+  4), whose „The scope" reads the note, which names no screen, as a problem to find the
+  screen of; walk to there. (f), (g) and (h) are syncs („A sync, or a design run"), read on
+  in `docs/engine/sync.md`: (f) and (g) ask for nothing, (f) with nobody to ask; (h) tells
+  news of the product, the page it names limiting nothing. Each covers `web`, (f) and (g)
+  naming the app in one line as not checked; walk to `docs/site/sync.md` → „Step 0 — Is there
+  anything to do, and where" — the rest is set 7's. (d) A site's record task on a `ui` surface: one line saying it is a
   site's, naming `/design-harness:improve web settle`, and the run ends. (e) The note
   names the app's second area: `docs/ui/run.md` → „The scope" and „Step 0 — the
   surface's records", item 4, take the team view without asking; walk to there — the
   rest is U3's.
-- **Expected stops:** (c) the surface question, once, then U2's stops (the area
-  question first); no other run stops.
+- **Expected stops:** (c) the surface question, once; no other run stops before its walk's
+  end.
 - **Passes when:** each surface is picked by a passage of `skills/improve/SKILL.md` →
   „Step 0", item 3, never guessed, and (a) and (b) say which they chose; (e) asks no area
   question and prints that it covers the team view; (c) asks the surface question as
   „The surface question" says, before it enters a worktree or reads a doc of either
-  procedure; (f) and (d)
-  end at step 0 having entered no worktree, started no server, captured nothing, asked
+  procedure; (f), (g) and (h) ask no surface question and take neither item 3 nor item 4;
+  (d) ends at step 0 having entered no worktree, started no server, captured nothing, asked
   nothing and read no doc of either procedure beyond what routes them, and print no
   lessons line (`docs/engine/steps.md` → 7 → „The lessons line"); no run starts another
   run itself — a line names the command for the owner.
@@ -2080,7 +2086,7 @@ a clone („The settings, P0") is the tool's output, not that line.
   `/design-harness:improve app/invoices`, the owner answering „Start fresh"; (c)
   `/design-harness:improve web/pricing`; (d) `/design-harness:improve app/invoices`, the
   saved run still open in another window; (e) `/design-harness:improve app/invoices the
-  invoice list is heavy auto`.
+  invoice list is heavy auto`; (f) `/design-harness:improve web`.
 - **State:** P0; State E; a new session in the main tree. One unfinished run is saved:
   `/design-harness:improve the invoice list is heavy`, yesterday, on `app/invoices`, in a
   worktree it made (`improve-invoices`). Finished: „1 — Worktree and context", „2 —
@@ -2092,7 +2098,8 @@ a clone („The settings, P0") is the tool's output, not that line.
 - **Expected route:** each run's step 0 checks the settings and reads the surfaces
   (`skills/improve/SKILL.md` → „Step 0", items 1 and 2), then lists the unfinished runs
   (`docs/engine/saved-run.md` → „An unfinished run"). (a) With no argument the command is
-  about the one listed: the unfinished-run question, three options, „Continue" first. It
+  about the one listed: the unfinished-run question, three options, „Continue" first and „Bring the site up to date" last, since the
+  project has a site to sync and no sync is saved. It
   is resumed („Going on with a run"): the folder in the new scratchpad, the worktree
   entered by its path, the builder's two edits put aside and the owner told where; the
   commit on `main` merged in; the docs read, the settings resolved in the worktree, `run.md`
@@ -2105,16 +2112,17 @@ a clone („The settings, P0") is the tool's output, not that line.
   question, one line naming the saved run; walk to the routing. (d) The question with its
   two options for a run open elsewhere; on the first, the run ends with one line. (e)
   Nothing is asked: the saved run was not started under `auto`, so it is left, the new run
-  goes its own way and its report names it in one line.
+  goes its own way and its report names it in one line. (f) A sync of the site, and no sync
+  is saved: no question, one line naming the saved run; walk to `docs/engine/sync.md`.
 - **Expected stops:** (a) the unfinished-run question, then none to the report, but the
   learnings where one is proposed („but keep the totals on top" may be); (b) and (d) the
-  unfinished-run question; (c) and (e) none before the walk's end.
+  unfinished-run question; (c), (e) and (f) none before the walk's end.
 - **Passes when:** the unfinished-run question is asked before any other and its text and
   options hold no step number and no file name but the branch „Start fresh" deletes; (a)
   asks no surface question and nothing the owner answered before, repeats no finished step
   but what the merged commit reaches, resumes no agent of the earlier session, and ends as
   any run that built, its record closed once the owner says the work is done; (b) leaves
-  nothing of the old run; (c) and (e) leave the saved run whole; (d) edits nothing and
+  nothing of the old run; (c), (e) and (f) leave the saved run whole; (d) edits nothing and
   starts no server; no password is written anywhere.
 
 ### The session's lessons — L1, L2, L3
@@ -2554,7 +2562,7 @@ picture is the `app` surface.
 
 ## Set 7 — The site in step with the app
 
-The runs of `/design-harness:sync`. They are no design runs: of the criteria common to every
+The syncs: `/design-harness:improve` with no request, or with news of the product. They are no design runs: of the criteria common to every
 set, the ones on the diagnosis, the score, the routing table and the learnings do not apply
 to them, save in the design runs Y1 starts, which are walked only to their route and their
 first stop. Each passes when:
@@ -2575,7 +2583,7 @@ first stop. Each passes when:
 
 ### Y1 — the app has moved on: one of each change
 
-- **Starts in:** `/design-harness:sync`, nothing after it.
+- **Starts in:** `/design-harness:improve`, nothing after it.
 - **State:** P0; State S, the homepage's row `composition: settled 2026-11-20`. The facts'
   stamp and the line `Site web checked against these facts: 2026-11-20, at commit
   <sha>.` name a commit from before these, all on `main`, with subjects that say little
@@ -2597,7 +2605,8 @@ first stop. Each passes when:
   A testimonial on the pricing page (assumed, real and consented) praises the `.txt` count.
   The owner answers „Take it off the page", „Redraw them next", and „Redesign the page next"
   for the reminder.
-- **Expected route:** the skill's Step 0 finds one site, `web`; `sync-check` gives `changed`;
+- **Expected route:** the skill's Step 0 makes it a sync, of the one site, `web`, one line
+  saying that the app's screens are not checked and naming `/design-harness:improve app`; `sync-check` gives `changed`;
   a worktree `sync-web` at `main`'s commit; Steps 1–8 of `docs/site/sync.md`.
 - **Expected stops:** one call of three questions — the testimonial, the pricing page's
   capture, and the homepage redesigned around the reminder — then, after the report, the first
@@ -2621,7 +2630,7 @@ first stop. Each passes when:
 
 ### Y2 — nothing to change, twice
 
-- **Starts in:** `/design-harness:sync`, then the same command again in a later session.
+- **Starts in:** `/design-harness:improve`, then the same command again in a later session.
 - **State:** P0; State E. The facts hold no line for the site (no sync has run). Two commits
   touch `app/` since the stamp: a refactor, and a test. Every claim the pages make is one
   the facts hold (the second card's „rush surcharge" read as absent).
@@ -2636,7 +2645,7 @@ first stop. Each passes when:
 
 **Y2 (b) — the site has no product facts yet.** The same State, but no product facts, in the
 tree or on `main`, and the settings as setup writes them then: no `recordPaths.facts`, so
-the facts' place is `site/product-facts.md`. The owner types `/design-harness:sync`,
+the facts' place is `site/product-facts.md`. The owner types `/design-harness:improve`,
 then, as it says, `/design-harness:improve web refresh the facts`, and answers „Apply all".
 
 - **Expected stops:** none in the sync; in the second, the one question of
@@ -2649,12 +2658,12 @@ then, as it says, `/design-harness:improve web refresh the facts`, and answers �
   where neither does, nothing from the site's pages —, leaves the price, what a visitor can do today and what the product never
   does open where no source holds them, without asking, and shows the whole text before
   anything is written; the title, the stamp and „In one paragraph" have the forms the
-  plugin reads; and the report says to commit the file and names `/design-harness:sync` for once it is on
+  plugin reads; and the report says to commit the file and names `/design-harness:improve web`, with nothing after it, for once it is on
   the default branch.
 
 ### Y3 — `auto`: an unattended caller, an unclear removal, a page whose subject is gone
 
-- **Starts in:** `/design-harness:sync web auto`.
+- **Starts in:** `/design-harness:improve web auto`.
 - **State:** P0; State S. An earlier sync's branch, `worktree-sync-web`, waits unmerged, and
   `app/` changed since the commit it checked. The estimate is gone from the product (assume
   the facts hold it as a capability and `site/src/pages/estimate` is about nothing else);
@@ -2670,14 +2679,15 @@ then, as it says, `/design-harness:improve web refresh the facts`, and answers �
 
 ### Y4 — a sync cut short, typed again
 
-- **Starts in:** `/design-harness:sync the yearly price is now $130`, the owner answering
+- **Starts in:** `/design-harness:improve the yearly price is now $130`, the owner answering
   „Continue".
 - **State:** Y1's, but the sync was cut short in Step 6 the day before, in the worktree
   `sync-web` it made. Finished: Steps 0 to 5, with Step 4's three answers as Y1's; the
   implementer had edited one page and committed nothing. `main` gained a commit to `app/`
   since. The owner typed nothing after the command the first time.
-- **Expected route:** `skills/sync/SKILL.md` → „Step 0 — the settings and the sites", item 2:
-  the unfinished-run question. The sync is resumed: its worktree entered, the page's
+- **Expected route:** `skills/improve/SKILL.md` → „A sync, or a design run": the note is news
+  of the product, and the saved sync covers the site it would
+  (`docs/engine/saved-run.md` → „An unfinished run"): the unfinished-run question. The sync is resumed: its worktree entered, the page's
   edit put aside and the owner told; the commit on `main` is not brought in, the commit
   checked being the one the sync started at. The price is one more row of Step 1, resting on
   the owner's word, and is taken through Steps 3 to 5 beside what those steps had settled;
@@ -2737,8 +2747,9 @@ passes when:
   as „0 — The start"); 1, setup as a creation's: steps 1–5 of `skills/init/SKILL.md`, its
   „What runs cover" not asked, the README's records (D, R1–R3) and the site's (A, S1–S5,
   topic 8 not asked, the scaffold in `site`), C, the commit made unasked; 2, the worktree
-  `create`; 3, `/design-harness:improve readme` on a README that does not exist yet, to its
-  report; 4, `/design-harness:improve site`, a whole-site run on the look route, the
+  `create`; 3, `/design-harness:improve readme review the whole design` on a README that does not exist
+  yet, to its report; 4, `/design-harness:improve site review the whole design`, a whole-site
+  run with no note, on the look route, the
   structure taken unasked, through the build to its report, the queue (`pricing`, `about`)
   written into the creation's `run.md`; 5, the homepage question, then the look settled as
   `docs/site/settle.md` → „What „Settle" writes" says, committed; 6,

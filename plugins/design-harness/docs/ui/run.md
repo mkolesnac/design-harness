@@ -41,7 +41,8 @@ What follows the surface's name in the arguments (`skills/improve/SKILL.md` →
   screen of the surface serves is a new screen (`docs/ui/new-screen.md`): with a note,
   the note is its brief; with none, the run ends at step 0 with one line naming the
   command that designs it (`docs/ui/new-screen.md` → 0).
-- **`<surface>` alone** — a whole-surface run (`docs/ui/whole-surface.md`): a sample of
+- **`<surface>` alone, or with words that ask for the whole of it** („review the whole
+  design": `skills/improve/SKILL.md` → „A sync, or a design run") — a whole-surface run (`docs/ui/whole-surface.md`): a sample of
   the surface's screens judged as one product, the vocabulary set once and the screens
   queued; with or without a note. Where the surface's records name a second area — a
   role's own navigation over the same records, in place of the main one

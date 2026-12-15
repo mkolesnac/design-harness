@@ -130,6 +130,8 @@ export const SETS = {
       'skills/init/SKILL.md',
       'skills/init/templates/',
       'docs/site/voice.md',
+      // N4 (f) to (h) and N10 (f) are syncs, walked to the site's own procedure.
+      'docs/engine/sync.md',
       // N4 (b) is routed by the site's run.md: it reads the look's line and finds its page.
       'docs/site/run.md',
       'tests/fixtures/profile/site/IDENTITY.md',
@@ -166,7 +168,7 @@ export const SETS = {
     reads: [
       ...COMMON,
       ...SITE,
-      'skills/sync/SKILL.md',
+      'docs/engine/sync.md',
       'docs/site/sync.md',
       'docs/site/facts.md',
       'docs/settings.md',

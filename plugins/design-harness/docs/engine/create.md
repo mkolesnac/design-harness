@@ -94,7 +94,8 @@ as „2 — The worktree".
 ## 3 — The README
 
 Where a README is being made: the Skill tool, `design-harness:improve <the readme
-surface>`, no note. The run writes the README from the records (`docs/readme/run.md` →
+surface> review the whole design`, which is no note (`skills/improve/SKILL.md` → „A sync, or
+a design run"). The run writes the README from the records (`docs/readme/run.md` →
 „The scope": a README that does not exist yet), as a part (below, „A part's start and
 end"), asking only at its own stops (`docs/readme/core.md` → „Where a README run stops").
 The README is made first because it is short and asks little, so the owner has one
@@ -103,8 +104,8 @@ report's open items.
 
 ## 4 — The homepage
 
-Where a site is being made: the Skill tool, `design-harness:improve <s>`, no note — a
-whole-site run on a site whose look is exploring (`docs/site/run.md` → „The routing
+Where a site is being made: the Skill tool, `design-harness:improve <s> review the whole
+design`, which is no note — a whole-site run on a site whose look is exploring (`docs/site/run.md` → „The routing
 table": the look route, the structure pass first). As a part, it differs from such a run
 started by the owner only where this doc says:
 

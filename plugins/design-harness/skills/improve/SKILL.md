@@ -1,6 +1,6 @@
 ---
 name: improve
-description: "Use when the owner of a project set up with design-harness asks how a page of its marketing site, a screen of its product UI or its README should look, read or work, or reports a design problem with one („the homepage doesn't convince\", „the invoice list is heavy\"): a page or a screen to improve, a section, a picture, new design directions for the site's look, a page rework, a whole-site or whole-surface run, a new screen designed from a brief, a second area of an app (a role's own navigation); with --spec it writes the change's spec for the project's own planning to build, with --verify it checks such a build. Also to settle the site's look or a page, bring the product facts up to date, or count what customers said from an export. Not for building a feature, a component or an app screen whose design the request does not ask for, nor a token fix or a line of copy the owner dictated: those are built directly, within the surface's records. On a site, a new page and new copy stay a design run's."
+description: "Use when the owner of a project set up with design-harness asks how a page of its marketing site, a screen of its product UI or its README should look, read or work, or reports a design problem with one („the homepage doesn't convince\", „the invoice list is heavy\"): a page, screen, section or picture, the whole design, new directions for the site's look, a new screen designed from a brief; --spec writes the change's spec, --verify checks its build. Typed alone, it brings the site back in step with the product: also when they say the site is out of date, or tell a fact that changed („the yearly price is now $130\"). Also to settle the site's look or a page, refresh the product facts, or count what customers said from an export. Not for building a feature, a component or an app screen whose design the request does not ask for, nor a token fix or a line of copy the owner dictated: those are built directly, within the surface's records. On a site, a new page and new copy stay a design run's."
 argument-hint: "[<surface>[/<page or route>]] [note…] [--spec <file> | --verify <spec file>] [auto]"
 ---
 
@@ -9,10 +9,11 @@ argument-hint: "[<surface>[/<page or route>]] [note…] [--spec <file> | --verif
 Take what the owner says about the product's site or UI, or the repository's README —
 „the homepage doesn't convince", „the invoice list is heavy", „the README is a wall of
 text", or just a page or a screen — and carry it to a
-verified result. This skill is the one way into a design run: it reads the arguments,
-checks the settings, picks the surface, and hands the run to the procedure of the
-surface's kind, which routes it from there (below, „Step 0 — the settings, the surface
-and the route"). The run asks the owner which surface only where the project has several
+verified result. Typed with nothing to say, it brings what exists back in step with the
+product instead: **a sync** (below, „A sync, or a design run"). This skill is the one way
+into both: it reads the arguments, checks the settings, picks the surface, and hands the
+run to the procedure of the surface's kind, which routes it from there (below, „Step 0 —
+the settings, the surface and the route"). A design run asks the owner which surface only where the project has several
 surfaces and no word picks one, and after that only at the stops its procedure lists; the rest
 it settles on its own recommendation (`docs/engine/steps.md` → 4).
 
@@ -29,15 +30,15 @@ where it takes one (`docs/engine/steps.md` → 2), and Impeccable's launcher as
 **Use it for:** any question about how a page of the site or a screen of the product
 looks, reads or works — how intuitive or easy to use a screen is included —, a rework,
 a new page of the site, a new screen designed from a brief, a new picture, the site's look, a surface's design vocabulary,
-the README rewritten or given pictures; and three tasks on a site's records the owner
-asks for (below, item 4). **Not for:** a
+the README rewritten or given pictures; the site brought up to date with a product that has
+changed; and three tasks on a site's records the owner asks for (below, item 4). **Not
+for:** a
 sweep of many pages or screens for conformance to a rule, which is not a design run; a
 token fix or a line of copy the owner dictated, which is made directly; building a
 feature, a component or a product UI's screen whose design the request does not ask for,
 which is built directly within the surface's records, as the everyday section of its
 `CLAUDE.md` says (`docs/settings.md` → „The everyday section of a surface's
-`CLAUDE.md`"; on a site, a new page and new copy stay a design run's); bringing the site
-up to date with an app that has changed, which is `/design-harness:sync`'s; setting a
+`CLAUDE.md`"; on a site, a new page and new copy stay a design run's); setting a
 project or a surface up, which is `/design-harness:init`'s; filing a session's lessons
 outside a run, which is `/design-harness:lessons`'s; making a site that is still its
 starter page, or a README that does not exist, in one go, which is
@@ -54,6 +55,8 @@ starter page, or a README that does not exist, in one go, which is
   `docs/readme/run.md` → „The scope": a README is one page).
 - **A first word that names no surface** starts the note, and the surface is picked at
   step 0 (below, item 3).
+- **No page and no note** — a surface alone, or nothing at all — asks for a sync, but where
+  „A sync, or a design run" (below) says otherwise.
 - **The note** — every word after the scope that is neither a flag, a flag's file nor
   `auto`: the owner's words for the problem or the task. On a `ui` surface the note may
   name a folder of screenshots of a flow walked outside the run (by a project's own
@@ -89,11 +92,15 @@ From the project root:
    `root` and `pagesDir`, and, of a `ui` surface, `records.product`, whose second areas
    item 3 reads. Then, but under `--verify` and for a site's record task (item 4), **the unfinished runs**: read
    `docs/engine/saved-run.md`, which every run follows from here to its end, and take its
-   „An unfinished run" — where an earlier run this command is about was cut short, the
-   owner is asked whether to go on with it, and a run that goes on with one skips items 3
-   and 4, its surface and its route being the saved run's. A run a creation starts is a
+   „An unfinished run" — where an earlier design run or sync this command is about was cut
+   short, the owner is asked whether to go on with it, and a run that goes on with one skips
+   items 3 and 4, its surface and its route being the saved run's (a sync goes on in
+   `docs/engine/sync.md`). A run a creation starts is a
    part of it, and asks nothing here (`docs/engine/saved-run.md` → „An unfinished run" →
    „A part of a creation").
+
+   **Then whether it is a sync**, by „A sync, or a design run" (below): a sync goes on in
+   `docs/engine/sync.md` and takes neither item 3 nor item 4.
 3. **The surface.** Under `--verify`, the spec's head names it (below); otherwise the
    one the first word names; else the settings' only surface;
    else the one the note names („the pricing page", „the invoice list", „the team view")
@@ -114,10 +121,10 @@ From the project root:
    scope taken from its head; a file whose head names no surface and scope is no spec a
    design run wrote, and a scope the arguments give that differs from the spec's is not
    its scope — either ends the run with one line naming what the head lacks or how the
-   scopes differ. Where none of these picks the surface — a project of several surfaces, with no
-   note or a note that fits several or none — the run asks the owner which surface (below, „The surface question").
+   scopes differ. Where none of these picks the surface — a project of several surfaces, and
+   a note that fits several or none, or no note where there is nothing to sync — the run asks the owner which surface (below, „The surface question").
    Under `auto` nobody can answer: the run names the surfaces in one line, each with
-   the command that runs on it (`/design-harness:improve <s>`), and ends.
+   the command that runs the note on it (`/design-harness:improve <s> <the note>`), and ends.
 
    **The surface question.** One `AskUserQuestion` call, one question: „What do you
    want to improve?", the note quoted after it where there is one. Its options are the
@@ -159,11 +166,45 @@ Then the run follows the doc item 4 names, from its own step 0 on; its „Check 
 settings" is item 1 above, not run twice. The doc says what the run reads after it, in
 order, where it stops, and how it ends.
 
+## A sync, or a design run
+
+With no request the command brings what exists up to date; with one it does design work.
+Decided at step 0, once item 2 has the surfaces and no unfinished run goes on:
+
+- **A sync** (`docs/engine/sync.md`), in two cases, never with `--spec` or `--verify`:
+  - **nothing is asked**: the arguments are empty or name a site alone (`auto` aside). It
+    covers the site named, else every site;
+  - **the note is news of the product**: it says what the product does, costs or is called
+    now, or no longer does („the yearly price is now $130", „the export is gone"), that the
+    site is behind it („the site still mentions the export"), or asks whether it is („is the
+    site still up to date?"), and asks for nothing about how a page or a screen looks, reads
+    or works. It covers the site named, alone or with a page, else every site; a `ui` surface
+    it names says where the product changed, not what to bring up to date.
+- **A design run** (items 3 and 4) — everything else, and these, which ask for nothing:
+  - **a `ui` surface alone**: the run on the whole surface. A sync does not check an app's
+    screens;
+  - **a surface still to be made alone** — a site that is still its starter page, a README
+    that does not exist (`docs/engine/create.md` → „What a creation makes") —: the run that
+    makes it, since it holds nothing to bring up to date;
+  - **no argument, in a project with no site that is made**: item 3 picks the surface.
+
+**The whole surface, asked for in words.** A note that asks for a review or an improvement
+of the whole surface and says nothing else („review the whole design", „the whole site",
+„the whole README") is the scope, the surface alone, and the run has no note; what it says
+beyond that is the note. These are the words the procedure's own commands use:
+`/design-harness:improve <s> review the whole design`.
+
+**A note that holds both**, news and a design request, is a design run for the request; its
+report names the news in one line, with `/design-harness:improve` and those words, the
+command that brings it into the site. **The words of a site's record task** („refresh the
+facts", „settle", an export: item 4) are that task's, whatever else they say of the product.
+
 ## Where a run stops, and how it ends
 
 At the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An
 unfinished run"), where there is one the command is about, at the surface question of step 0, item 3, where the project has several surfaces and no word picks one, and after it
-only at the stops its procedure lists: `docs/site/core.md` → „Where a site run stops"
+only at the stops its procedure lists: `docs/site/sync.md` → „Step 4 — What each change
+does to the site" for a sync, `docs/site/core.md` → „Where a site run stops"
 for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a product-UI run,
 `docs/readme/core.md` → „Where a README run stops" for a README run, and the questions
 each record task's doc asks. Every design run that built ends with its

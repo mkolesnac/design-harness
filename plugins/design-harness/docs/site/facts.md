@@ -6,7 +6,8 @@ what the product does, its price, what it never does, its benefits and their ran
 the numbers a page may state. Sessions working on the product never edit them — each
 would draw its own line between a feature and a detail, so the file would bloat and
 still go stale. This procedure brings it up to date in one batch, against one relevance test,
-with the owner's approval. `/design-harness:sync` (`docs/site/sync.md`) brings the facts up
+with the owner's approval. A sync, which `/design-harness:improve` with no request starts
+(`docs/site/sync.md`), brings the facts up
 to date too, and the site's pages with them, by this file's test and its rules for a line;
 this procedure is for the facts alone, and for what only the owner can say: the „Stage"
 line, a draft to confirm, a benefit or a ranking in their words.
@@ -26,7 +27,7 @@ product's code elsewhere, and the stamp is the owner's dated word.
 
 **When it runs.** Only when the owner asks for it (`/design-harness:improve <s> refresh
 the facts`, or the same words to a session): on request — a run's report that the facts are
-behind the app names `/design-harness:sync` instead (`docs/site/core.md` → 1) —; and when a
+behind the app names `/design-harness:improve <s>` with nothing after it instead (`docs/site/core.md` → 1) —; and when a
 run's report or
 the settle question (`docs/site/settle.md`) names a built homepage that orders the benefits
 differently from the facts' ranking — the owner passes the difference as the note, and
@@ -68,7 +69,7 @@ date: the file is written, and steps 1 to 3 are passed over.
   nothing" writes no file and no stamp. Once it is written, step 5's report says to commit
   it, with `design-harness.json` where the settings were written again because the path
   they held was gone, and that once it is on the project's default branch
-  `/design-harness:sync`, typed alone, checks the site's pages against it.
+  `/design-harness:improve <s>`, with nothing after it, checks the site's pages against it.
 
 ## Step 1 — What changed
 

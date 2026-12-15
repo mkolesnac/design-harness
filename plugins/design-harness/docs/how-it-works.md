@@ -18,12 +18,12 @@ so the next run starts closer to what you want.
 
 ## How you use it
 
-Everything goes through five commands, typed in Claude Code, in your project. These
-three carry each design request:
+Everything goes through four commands, typed in Claude Code, in your project. These
+three carry the everyday work:
 
 ```mermaid
 flowchart LR
-  init(["/design-harness:init<br>once, to set the project up"]) --> improve(["/design-harness:improve<br>each time you want a page,<br>a screen or the README improved"])
+  init(["/design-harness:init<br>once, to set the project up"]) --> improve(["/design-harness:improve<br>each time you want something improved,<br>or brought up to date"])
   improve --> lessons(["/design-harness:lessons<br>when you are done:<br>keep what you taught it"])
   lessons -. "next request" .-> improve
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
@@ -37,17 +37,15 @@ flowchart LR
 - **`/design-harness:improve`**, followed by what you want in your own words, is a
   **design run**: one request carried all the way to a finished, checked change.
   Examples: `/design-harness:improve the invoice list is heavy`, or name the page:
-  `/design-harness:improve web/pricing`. You can also type it alone. Where your project
-  has more than one part set up (a site, an app, a README), it then asks which one to
-  improve.
+  `/design-harness:improve web/pricing`.
+
+  Typed alone, with nothing after it, it is a **catch-up**: it finds what changed in your
+  app's code and corrects your site where the two no longer match (see "Keeping the site in
+  step with your app").
 - **`/design-harness:lessons`** turns what you rejected or corrected into notes the next
   run reads. You rarely type it: a run starts it for you when you say the work is done.
 
-The fourth, **`/design-harness:sync`**, is for later, when your app has changed and your
-site may no longer match it. You type it alone, and it finds what changed from your app's
-code (see "Keeping the site in step with your app").
-
-The fifth, **`/design-harness:create`**, is for a project with no marketing site (or only
+The fourth, **`/design-harness:create`**, is for a project with no marketing site (or only
 the one-page starter site setup can make) or no README yet. You type it alone, and it makes them in one go: it sets the project up where
 needed, then builds the whole site and the README on one branch (see "Making a new site or
 README in one go").
@@ -62,7 +60,7 @@ Code reads that file whenever it works on files there. The section tells Claude 
 your product's notes first and to stay within the look they describe. It also says which
 requests are design runs. A request about how something should look, read or work goes
 through `/design-harness:improve`, and on the site so do a new page and any new text you have not dictated word for word.
-What the site says about your app is kept up to date by `/design-harness:sync`.
+What the site says about your app is kept up to date by a catch-up.
 Claude builds everything else directly, and tells you when a change needs a design
 decision your notes don't settle. If you corrected a design along the way, Claude offers
 `/design-harness:lessons` before the session ends, so your corrections are kept. With
@@ -85,8 +83,10 @@ is done, what you picked and what is left, and asks what to do:
 - **Start fresh** begins the same request again. It deletes the unfinished run with its
   mock-ups and its branch, including anything already built on that branch. Your product's
   notes stay.
-- **Something else**, offered when you typed no request, keeps the unfinished run for later
-  and asks what to work on instead.
+- **Bring the site up to date**, offered when you typed no request, keeps the unfinished run
+  for later and starts a catch-up instead. To work on something else, type it under "Other".
+  Where the unfinished work is itself a catch-up, or you have no site, this answer is
+  called **Something else** and asks what to work on.
 
 A request about another page starts as usual, and the unfinished run stays saved. You can
 have several. If the run is still open in another Claude window, Claude says so, and you
@@ -94,8 +94,8 @@ choose whether to go on there or here. A window that crashed or was closed doesn
 open. Your app's password is never saved, so if your sign-in has expired meanwhile, you
 sign in again.
 
-`/design-harness:init`, `/design-harness:sync` and `/design-harness:create` are saved too,
-and ask the same question when you type them again. **Start fresh** on a setup asks its questions from the beginning,
+A catch-up, `/design-harness:init` and `/design-harness:create` are saved too, and ask the
+same question when you type the command again. **Start fresh** on a setup asks its questions from the beginning,
 with your earlier answers in its list of what it found, and keeps the files it already wrote.
 
 ## What happens in a design run
@@ -173,7 +173,8 @@ it chose.
 | `/design-harness:improve app/earnings what each client owes me this month` | A new screen of the app, designed from what you describe (below) |
 | `/design-harness:improve app` | The whole app: fixes what all screens share (colours, type, navigation) and gives you a ranked list of screens to improve next |
 | `/design-harness:improve web/pricing` | One page of the site |
-| `/design-harness:improve web` | The whole site, in the same spirit as the whole app |
+| `/design-harness:improve web review the whole design` | The whole site, in the same spirit as the whole app |
+| `/design-harness:improve web` | No design run: a catch-up of the site with your app |
 | `/design-harness:improve the price card's text is too small` | No name: Claude finds the page and says which one it chose |
 
 **An app run** usually asks you nothing beyond picking an alternative, when there is one.
@@ -429,12 +430,12 @@ so that later runs use it.
 ## Keeping the site in step with your app
 
 Your app goes on changing after the site is built. A feature is added, works differently
-or goes, and the site still describes the old one. `/design-harness:sync` brings the site
-up to date. You type it with nothing after it: you don't need to know what changed. It
-also updates the **product facts** (`product-facts.md`, in your site's folder unless your
+or goes, and the site still describes the old one. A **catch-up** brings the site up to
+date. You type `/design-harness:improve` with nothing after it: you don't need to know what
+changed. It also updates the **product facts** (`product-facts.md`, in your site's folder unless your
 project keeps it elsewhere). Every claim on the site rests on that file.
 
-It looks for what changed in your app since the last sync or, the first time, since the
+It looks for what changed in your app since the last catch-up or, the first time, since the
 product facts were last checked. The list of commits and changed files tells it where to
 look, and it then reads the code there to see what is true now. Your commit messages need no
 special form: clear ones only make it quicker. This works when the app's code is in the
@@ -443,7 +444,9 @@ what the product facts say today, and asks you what is no longer true.
 
 Some changes never reach your code, such as a price you set at your payment provider or a
 feature you switched on from a dashboard. If you know of one, say it after the command in
-your own words: `/design-harness:sync the yearly price is now $130`.
+your own words: `/design-harness:improve the yearly price is now $130`. Claude tells such
+news from a design request, such as "the pricing page doesn't convince", which starts a
+design run.
 
 ```mermaid
 flowchart TD
@@ -473,14 +476,14 @@ flowchart TD
 The questions come together, before anything is changed, and each marks the answer Claude
 recommends. What doesn't fit into four is listed in the report, and you can answer it in the
 chat before you merge. If you choose to redesign a page or redraw a picture, Claude starts
-that design run for you once the sync's own updates are done, on the same branch, with the
+that design run for you once the catch-up's own updates are done, on the same branch, with the
 request already written. That run then has its own moments where it asks you, like any other.
 Merge once, when it has finished too.
 
 **When to run it.** After a release that matters, or whenever you wonder whether the site
 is still right. Nothing starts it for you, and nothing interrupts your other work to
-suggest it. A design run that finds the product facts older than your app names the sync in
-its report.
+suggest it. A design run that finds the product facts older than your app says so in its
+report.
 
 **The report** is what you read before you merge. It lists each change on the site with the
 old words, the new words and what changed in the app; what went into the product facts
@@ -488,7 +491,7 @@ only; and what was left alone, and why. If a line is wrong, say so in the chat b
 merge, and Claude corrects it on the branch.
 
 - **It treats your main branch as what your customers have.** If you merge a feature
-  before you release it, run the sync after the release. A new feature that is switched
+  before you release it, run the catch-up after the release. A new feature that is switched
   off, or that no customer can reach yet, is listed in the report and added neither to the
   site nor to the product facts. One your product facts already name is left where it is, if
   your product isn't open to everyone yet.
@@ -498,9 +501,9 @@ merge, and Claude corrects it on the branch.
   text and the report says so.
 - **It never rewrites** a customer's quote, an article or another page with a date, or a legal
   page. If a change made an article or a legal page untrue, the report names it. Only a link
-  in one of them that the sync itself broke is repaired, and the words stay as they are.
+  in one of them that the catch-up itself broke is repaired, and the words stay as they are.
 - **It leaves no broken links behind.** Taking out a section or rewording a heading can
-  break a link on another page. So the sync follows every link within your site at the end
+  break a link on another page. So the catch-up follows every link within your site at the end
   and repairs the ones it broke. Links that were already broken are listed in the report.
 - **It never merges.** You are not asked about each line, so merging the branch is your yes
   to the new pages and the new product facts together.
@@ -510,9 +513,7 @@ merge, and Claude corrects it on the branch.
 A **README run** rewrites your repository's README, the file GitHub shows on your
 repository's page, for the person who opens it first. Where there is no README yet,
 it writes the first one. You type
-`/design-harness:improve`. Where your project also has a site or an app set up, it asks
-what to improve, and you pick the README. You can skip that question: type
-`/design-harness:improve readme`, or describe the problem in your own words, such as
+`/design-harness:improve readme review the whole design`, or describe the problem in your own words, such as
 `/design-harness:improve the README is a wall of text`.
 
 The run goes through the same stages as any design run, scored by the same reviewers,
@@ -761,7 +762,7 @@ branch, so nothing changes until you merge. Your own rules change only when you 
 | `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, sites you admire, for an app how much its users enter and how often, and your own rules for runs | both |
 | `DESIGN.md` | The look as built: colours, type, components. Rewritten by a run that changes the look, to match what ships | both |
 | `IDENTITY.md` | Whether the site's look is still being chosen or settled, and each page's status | site |
-| `product-facts.md` | What the product does, costs and never does, its benefits, what your visitors do today and what bothers them about it. Runs warn when it is out of date; `/design-harness:sync` brings it up to date together with the site | site |
+| `product-facts.md` | What the product does, costs and never does, its benefits, what your visitors do today and what bothers them about it. Runs warn when it is out of date; a catch-up brings it up to date together with the site | site |
 | `audience/` | Short portraits of typical visitors; optionally a summary of what customers said | site |
 | `calibration/` | A gallery of pictures you reacted to, in folders such as liked, approved, too-loud. On a site, new pictures are judged against it | both |
 | `copy-examples/` | Real headings written natively in your language, and for an app real buttons and labels from apps first built in it, so new text doesn't sound translated. The first run that needs them collects them from public websites | both |
@@ -823,7 +824,7 @@ answer or ask for something different.
 |---|---|---|
 | 1 · Understand | Settings it can't work out, only if `design-harness.json` is missing or out of date | all |
 | 1 · Understand | Whether to continue an unfinished run or start fresh, only when you typed no request or one about the same page, screen or README | all |
-| 1 · Understand | What to improve (the site, the app or the README), only when more than one is set up and you typed no words, or words that could mean more than one of them | all |
+| 1 · Understand | What to improve (the site, the app or the README), only when more than one is set up and your words could mean more than one of them, or when you typed none and have no site to bring up to date | all |
 | 1 · Understand | Which part of the app to review, the main app or a second area, only in a whole-app run on an app that has one | app |
 | 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run or a README run that shows screenshots of your app |
 | 3 · Diagnose | Where to read about your product, only before a page's message, when it isn't in this repository and you haven't said | site |
@@ -841,9 +842,9 @@ answer or ask for something different.
 listed above, except the site's structure, the settle question at the end of a run, and
 anything in the pages it builds by itself.
 
-`/design-harness:sync` is not a design run. It has one such moment of its own, the questions
-listed under "Keeping the site in step with your app", and it asks first about a sync that
-was cut short.
+A catch-up is not a design run. It has one such moment of its own, the questions listed
+under "Keeping the site in step with your app", and it asks first about work that was cut
+short.
 
 ### Other ways to run it
 
@@ -851,10 +852,10 @@ was cut short.
 |---|---|
 | `/design-harness:improve app/invoices auto` | **Unattended.** Asks nothing and takes each recommended option. You get the branch, its commits and a couple of screenshots. Anything only you can decide comes back as a list of decisions. If it is cut short, the same command continues it, also without asking. |
 | `/design-harness:improve app/invoices --spec plan.md` | **Design only.** Goes up to stage 4, then writes the plan for your own team to build. Builds nothing. Not available while a site's look is still being chosen, nor on the README, which a run always builds itself. |
-| `/design-harness:sync auto` | **Unattended**, for the sync: asks nothing, makes the updates it is sure of, and returns its questions as a list of decisions. |
+| `/design-harness:improve auto` | **Unattended**, for a catch-up: asks nothing, makes the updates it is sure of, and returns its questions as a list of decisions. |
 | `/design-harness:improve --verify plan.md` | **Check someone's build** of such a plan: stage 6 only, returning a list of fixes with pictures. Makes no changes. |
 | `/design-harness:improve web settle` | Settle the site's look. |
-| `/design-harness:improve web refresh the facts` | Updates the product facts alone, line by line with your yes, and leaves the pages as they are. If your site has no such file yet, it writes one and shows you all of it first. For when the facts need your own words; when the app has changed, use `/design-harness:sync`. |
+| `/design-harness:improve web refresh the facts` | Updates the product facts alone, line by line with your yes, and leaves the pages as they are. If your site has no such file yet, it writes one and shows you all of it first. For when the facts need your own words; when the app has changed, use a catch-up. |
 | `/design-harness:improve web voice <the files>` | Summarises what customers said, from messages you exported. |
 
 ### Safety rails
@@ -862,8 +863,8 @@ was cut short.
 Some rules are part of the procedure; others are enforced by small guards that watch
 Claude's own actions in your project (and do nothing in projects without the plugin).
 
-- **Never merges.** Every design run and every sync ends on a branch of its own. A design
-  run that a sync starts shares the sync's branch.
+- **Never merges.** Every design run and every catch-up ends on a branch of its own. A design
+  run that a catch-up starts shares its branch.
 - **Never uses your browser.** Screenshots come from a separate browser at fixed sizes,
   without your extensions or sign-ins; a guard blocks your own Chrome.
 - **Never reads your keys or writes down passwords.** A saved sign-in keeps only browser

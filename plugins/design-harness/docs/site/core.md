@@ -558,9 +558,9 @@ A rework's comp round, and what its comps become without image generation:
   judged are not: where `design-harness sync-check --surface <s>` says `in-step`, they are
   current. The run refreshes nothing:
   when they are behind, it goes on with them as they are, and its report says so in one
-  line, naming the commits or the stamp's age and `/design-harness:sync`, which the owner
-  starts, typed alone, and which brings the facts and the pages that state them up to date
-  together (`docs/site/sync.md`). No design run starts it.
+  line, naming the commits or the stamp's age and `/design-harness:improve <s>`, which the
+  owner types with nothing after it: a sync, which brings the facts and the pages that state
+  them up to date together (`docs/site/sync.md`). No design run starts it.
 
 ## 2 — Capture
 

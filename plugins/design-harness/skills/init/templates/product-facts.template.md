@@ -7,7 +7,8 @@
 {{sourceLine}}
 
 Every claim a page of the site makes rests on a line of this file. It is brought up to
-date by `/design-harness:sync`, with the pages that state it, on a branch the owner merges,
+date by `/design-harness:improve {{surface}}`, with nothing after it, together with the pages
+that state it, on a branch the owner merges,
 or alone by `/design-harness:improve {{surface}} refresh the facts`, line by line with the
 owner's yes; no other session edits it, save the „Ranking" of the homepage, which
 settling the homepage writes where none is set, and what a design run found missing here
@@ -36,8 +37,8 @@ present tense.
 ## What it does
 
 One bullet per capability, said as what the customer has, sees or chooses, with the detail
-that makes it concrete and the file it was read in; `/design-harness:sync` adds each new one
-here.
+that makes it concrete and the file it was read in; `/design-harness:improve {{surface}}` with nothing after it
+adds each new one here.
 
 {{facts.capabilities}}
 

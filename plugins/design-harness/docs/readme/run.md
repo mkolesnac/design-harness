@@ -24,7 +24,8 @@ engine's step applies as written.
 The README is one page: the file `defaults.readme.file` (its case ignored) in the
 surface's root, `surfaces.<s>.root`, as GitHub shows it on the repository's page.
 
-- **`<surface>` alone, with or without a note** — the README. A note is the owner's
+- **`<surface>` alone, or with words that ask for the whole of it, with or without a note**
+  („review the whole design": `skills/improve/SKILL.md` → „A sync, or a design run") — the README. A note is the owner's
   words for its problem („it's a wall of text") or a task on it („add a picture of the
   app"); with none, the run judges the README whole.
 - **`<surface>/<anything>`** names no page: the README is the surface's only one. The

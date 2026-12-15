@@ -4,8 +4,8 @@
 {{whereStart}} is the design-harness surface `{{surface}}`, {{kindNoun}}. Its records say how
 it must look and read: `{{design}}`, the look as built{{designAbsent}}, and `{{product}}`:
 who uses it, „What binds every design direction" and „Design-run
-instructions". Paths here are relative to the project root. A design run and
-`/design-harness:sync` follow their own procedures and pass over this section, and so does
+instructions". Paths here are relative to the project root. A run of
+`/design-harness:improve` follows its own procedure and passes over this section, and so does
 every change the owner asks for in a design run's session after its report, which
 `/design-harness:lessons` files as that session's lessons; it is for every other piece of
 work here.

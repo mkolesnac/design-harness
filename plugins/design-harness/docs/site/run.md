@@ -34,11 +34,13 @@ What follows the surface's name in the arguments (`skills/improve/SKILL.md` →
 
 - **`<surface>/<page>`** — one page: `<page>` the page's file name under
   `surfaces.<s>.pagesDir` without its extension, `defaults.indexPage` the homepage.
-- **`<surface>` alone** — a whole-site run, with or without a note after it (a note
+- **`<surface>` alone, or with words that ask for the whole of it** („review the whole
+  design": `skills/improve/SKILL.md` → „A sync, or a design run", which says when the surface
+  alone is a sync instead) — a whole-site run, with or without a note after it (a note
   there, even one that names a page, keeps the run on the whole site:
   `docs/site/whole-site.md` → „The structure pass"), which also reads
   `docs/site/whole-site.md` in the place „The files a run reads" (below) gives it.
-- **No surface named, no note** (the project's only surface) — the homepage
+- **No surface named, no note** (the project's only surface, a site still to be made) — the homepage
   (`<surface>/<defaults.indexPage>`), the run saying so in one line.
 - **No surface named, a note** — a note that names a page („the pricing page") runs on
   that page, its file under `surfaces.<s>.pagesDir`; no page named, only a problem („the

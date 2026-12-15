@@ -1,7 +1,7 @@
 # The saved run — what outlives a session, and how a run goes on
 
-Read at step 0 by every `/design-harness:create`, `/design-harness:improve`,
-`/design-harness:init` and `/design-harness:sync`. A run is long, and the session it runs in can end anywhere: a
+Read at step 0 by every `/design-harness:create`, `/design-harness:improve` and
+`/design-harness:init`. A run is long, and the session it runs in can end anywhere: a
 limit reached, a window closed, an owner who answers tomorrow. `design-harness run`
 (`--help` prints its commands) keeps what the run has, so the same command typed again
 goes on with it instead of starting over.
@@ -23,15 +23,19 @@ window. With none, the run goes on and says nothing of it.
 
 **Which of them the command is about:**
 
-- **`/design-harness:improve` with no argument** — every one listed.
-- **`/design-harness:improve` with arguments** — those whose request is the same, word for
+- **`/design-harness:improve` with no argument** — every one listed, design runs (`--command
+  improve`) and syncs (`--command sync`) alike, in one list, the last saved first.
+- **`/design-harness:improve` where it asks for a sync of a named surface, or with news of
+  the product** (`skills/improve/SKILL.md` → „A sync, or a design run") — every sync listed
+  that covers a surface this one would, and a design run whose request is the same, word for
+  word.
+- **`/design-harness:improve` with any other arguments** — those design runs whose request is the same, word for
   word, or whose scope is what the arguments name (the same page, screen, new screen,
   whole surface or README), both with `--spec` or both without. The others are left as
   they are, and the run says in one line which they are and that they stay saved. Where
   the owner asks in so many words to go on with a run that has already reported, `run list
   --all` names it.
-- **`/design-harness:create`, `/design-harness:init` and `/design-harness:sync`** — every
-  one listed.
+- **`/design-harness:create` and `/design-harness:init`** — every one listed.
 
 **The unfinished-run question.** Where the command is about one, one `AskUserQuestion`
 call, one question, asked before any other of the run's but the settings' (step 0). It is
@@ -45,12 +49,15 @@ on with it?" — no step numbers, no file names. Its options:
   the run has a branch of its own (`run list` says where it is not), „and its unfinished
   branch <branch>, with what is built on it", then „and starts this from the beginning.
   Your product's notes stay.";
-- with no argument to `/design-harness:improve`, „Something else" — „This work stays
-  saved, and you start on another request."
+- with no argument to `/design-harness:improve`, where none of the runs listed is a sync
+  and the project has something to sync: „Bring the site up to date" — „This work stays
+  saved, and Claude checks what changed in the product instead. To start on something else,
+  type it under Other."; otherwise „Something else" — „This work stays saved, and you start
+  on another request."
 
 Where the command is about several, the options are the three saved last, „Continue:
-<what, in plain words>" each, the first marked „(Recommended)", then „Something else", and
-the question's text names any left out; one to throw away is named under „Other".
+<what, in plain words>" each, the first marked „(Recommended)", then the last option above,
+and the question's text names any left out; one to throw away is named under „Other".
 
 **A run still open in another window** is never gone on with beside it: two sessions
 editing one worktree undo each other's work. The question then says so in its text, with
@@ -90,6 +97,12 @@ it in one line.
   beginning, its arguments the ones given, or with none the saved run's request. A setup
   starts with `--replace <id>` in place of `discard` (`skills/init/SKILL.md` → „Step 1 —
   The machine").
+  A sync gone on with takes news the owner typed now as rows more of its Step 1, each taken
+  through the steps already finished on its own, what those steps had settled standing as it
+  is.
+- „Bring the site up to date" → the saved run stays, and the command is the sync it asks
+  for with no argument (`docs/engine/sync.md`). What the owner types under „Other" is read as
+  the arguments.
 - „Something else" → the saved run stays. What is asked of the new one is
   `/design-harness:improve`'s surface question (`skills/improve/SKILL.md` → „Step 0", item
   3), here in a project of one surface too: its options are then what a run can take there
@@ -100,7 +113,8 @@ it in one line.
 ## Saving as the run goes
 
 **Where a run starts saving:** a design run at step 1, before it enters a worktree, so one
-that ends at step 0 leaves nothing; a setup and a sync where their skill says. The owner's
+that ends at step 0 leaves nothing; a setup where its skill says, a sync where
+`docs/site/sync.md` → „Step 0 — Is there anything to do, and where" does. The owner's
 arguments are written to a file in the session's scratchpad, then:
 
 ```
