@@ -342,19 +342,25 @@ export function redirectWarnings(plan, resultJson) {
  * A `film` step's lines in the run code. The document's timeline is held first
  * (Chromium's DevTools protocol), so whatever the press starts waits at its
  * first moment; where the protocol is not there, the motion is caught a few
- * milliseconds in. Every finite animation the page then holds is paused and set
- * to each frame's moment in turn, the longest one's end spread over the frames
- * (an animation that ended sooner shows its end), then finished, and the
- * timeline let go.
+ * milliseconds in. Only what the press starts is filmed: an animation the page
+ * already held (one still running, or one that ended and keeps its last frame,
+ * which the browser goes on listing) is left out unless the press set it going
+ * again. Every finite animation the press started is paused and set to each
+ * frame's moment in turn, the longest one's end spread over the frames (an
+ * animation that ended sooner shows its end), then finished, and the timeline
+ * let go.
  */
 const FILM_STEP_CODE = [
   '        const f = step.film;',
   `        const count = f.frames ?? ${FILM_FRAMES_DEFAULT};`,
   '        const cdp = await page.context().newCDPSession(page).catch(() => null);',
   "        if (cdp) { await cdp.send('Animation.enable').catch(() => {}); await cdp.send('Animation.setPlaybackRate', { playbackRate: 0 }).catch(() => {}); }",
+  '        await page.evaluate(() => { window.__appShotsBefore = new Map(document.getAnimations().map((a) => [a, a.playState])); });',
   '        if (f.click) await locate(f.click).nth(f.click.nth ?? 0).click(); else await page.keyboard.press(f.press);',
   '        const held = await page.evaluate(() => {',
-  `          const all = document.getAnimations().filter((a) => { const t = a.effect && a.effect.getComputedTiming(); return t && Number.isFinite(t.endTime) && t.endTime > ${FILM_INSTANT_MS}; });`,
+  '          const before = window.__appShotsBefore ?? new Map();',
+  "          const started = (a) => !before.has(a) || (before.get(a) !== 'running' && a.playState === 'running');",
+  `          const all = document.getAnimations().filter(started).filter((a) => { const t = a.effect && a.effect.getComputedTiming(); return t && Number.isFinite(t.endTime) && t.endTime > ${FILM_INSTANT_MS}; });`,
   '          all.forEach((a) => a.pause());',
   '          window.__appShotsFilm = all;',
   '          return { count: all.length, end: all.reduce((m, a) => Math.max(m, a.effect.getComputedTiming().endTime), 0) };',
@@ -366,7 +372,7 @@ const FILM_STEP_CODE = [
   '          }, (held.end * (i - 1)) / (count - 1));',
   "          await page.screenshot({ path: c.files['film:' + f.label + ':' + i] });",
   '        }',
-  '        await page.evaluate(() => { for (const a of window.__appShotsFilm) { try { a.finish(); } catch {} } delete window.__appShotsFilm; });',
+  '        await page.evaluate(() => { for (const a of window.__appShotsFilm) { try { a.finish(); } catch {} } delete window.__appShotsFilm; delete window.__appShotsBefore; });',
   "        if (cdp) { await cdp.send('Animation.setPlaybackRate', { playbackRate: 1 }).catch(() => {}); await cdp.detach().catch(() => {}); }",
   '        await page.waitForTimeout(300);',
   '        films.push({ label: f.label, animations: held.count, durationMs: Math.round(held.end), frames: count });',

@@ -1640,11 +1640,13 @@ from the layout component the page imports). A whole-site run's inventory:
   `<url>` is the URL `design-harness static-server <the mock's folder>` prints, started
   in the background by the agent that films and stopped once the films are taken, before
   it returns (`docs/engine/steps.md` → „Who does what"); on the built page it is this
-  tree's dev server's. A motion whose frames do not show what it is said to tell, or
-  that its reduced-motion film counts as moving, is rebuilt once, then dropped. Each is
-  named in the report in one line — what moves, what starts it and what it tells the
-  visitor — with a link to the page so the owner can watch it. Under reduced motion it
-  reads as its final frame.
+  tree's dev server's. The agent that builds a motion in a mock films it and returns it
+  in one line: what moves, what starts it (the page's load, its coming into view, or the
+  press) and what it tells the visitor. In a mock, a motion whose frames do not show
+  that, or that its reduced-motion film counts as moving, is rebuilt once, then dropped;
+  on the built page it is a miss of the fix rounds (6). Each motion built is named in
+  the report by its line, with a link to the page so the owner can watch it. Under
+  reduced motion it reads as its final frame.
 - **Every first screen is checked for how much it asks the visitor to read** before it
   reaches the owner: one idea per section, a short lead, space around it, and a picture,
   a number or a confident display line carrying the section rather than paragraphs
@@ -1931,8 +1933,10 @@ from the layout component the page imports). A whole-site run's inventory:
 - **The spec.** The picked first screens are the target, one per section, and the spec
   names each with its mock file — and a picture the owner picked at „The redrawn
   pictures" is the target for its section, named with its candidate's mock file; their
-  copy is step 4's, as printed. A region showing the app is built in the form its picked
-  screen or candidate shows — a designed piece drawn in code, a generated picture of the
+  copy is step 4's, as printed. Each motion those screens carry is listed in the spec by
+  the line the agent that built it in the mock returned (3 → „Graphics built in the
+  page, and their motion"), and as standing at its final frame under reduced motion. A
+  region showing the app is built in the form its picked screen or candidate shows — a designed piece drawn in code, a generated picture of the
   app's output, alone or under a designed piece's HTML, or, where the project has a
   `ui` surface, a composed capture (`docs/site/app-pictures.md` → „In the build"), as
   `PRODUCT.md`'s pictures' rules allow. The
@@ -2006,10 +2010,12 @@ from the layout component the page imports). A whole-site run's inventory:
 
 ## 6 — Verify
 
-- **Each motion a press starts is filmed on the built page** as 3 → „Graphics built in
-  the page, and their motion" says, against this tree's dev server, and once more with
-  `--reduced-motion`; one whose frames do not show what the spec says it tells, or that
-  moves under reduced motion, is a miss of the fix rounds (`docs/engine/steps.md` → 6).
+- **Each motion the spec lists is filmed on the built page**, by the capture agent with
+  the after captures, as 3 → „Graphics built in the page, and their motion" says. The
+  after-run of Assessment A gets each motion's line from the spec beside its frames and
+  returns whether they show what the line says it tells. One that does not, or one a
+  press starts that its reduced-motion film counts as moving, is a miss of the fix
+  rounds (`docs/engine/steps.md` → 6, item 4).
 - **Each generated picture the build placed or re-prepared has its lettering read
   again** (one it left as it was is read too, against the list in its sources record,
   and a mismatch reported as an open finding) from a crop of the piece in a 2×

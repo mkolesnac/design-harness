@@ -339,6 +339,11 @@ describe('film steps and reduced motion', () => {
     expect(code).toContain('Number.isFinite(t.endTime)');
     // A reduced-motion style that shortens an animation to 0.01 ms is no motion.
     expect(code).toContain(`t.endTime > ${FILM_INSTANT_MS}`);
+    // What the page already held before the press (a load animation that keeps its last frame) is no motion of it.
+    const before = code.indexOf('window.__appShotsBefore = new Map(');
+    expect(before).toBeGreaterThan(hold);
+    expect(before).toBeLessThan(press);
+    expect(code).toContain('document.getAnimations().filter(started)');
     expect(code).toContain("c.files['film:' + f.label + ':' + i]");
     expect(code).toContain("'Animation.setPlaybackRate', { playbackRate: 1 }");
     expect(code).toContain('entry.films = films');

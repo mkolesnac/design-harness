@@ -132,7 +132,7 @@ pick".
     brief by the agent that built the pair, and one still so read is marked on the sheet
     with the reader's words. **Where the direction moves**, the motion is built here and
     filmed as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"
-    says (`--pages <section>/index.html` for a filmstrip of motion on load or in view),
+    says (`--pages /<section>/index.html` for a filmstrip of motion on load or in view),
     beside a link the owner can open, named in one line: what moves, what starts it and
     what it tells the visitor.
   - A note that the last set was dull, loud or busy goes into the directions' brief, and

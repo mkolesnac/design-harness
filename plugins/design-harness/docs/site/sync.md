@@ -276,9 +276,9 @@ numbers, and the report says so first; it goes from „Ranking" too. That and th
 of one that would be untrue are the only changes to the benefits that rest on the merge.
 A benefit the owner's „Redesign the page next" adds (Step 4, question 4) takes the next
 free number, `B<n>`, and stands in „The benefits" at the place the question gave it,
-every other benefit keeping its number; „Ranking" is not changed by the sync: the
-redesigned page's line there is written when the owner settles it
-(`docs/site/settle.md` → „The product facts' ranking").
+every other benefit keeping its number. The sync gives it no entry in „Ranking": what
+settling the homepage does with that section is `docs/site/settle.md` → „The product
+facts' ranking".
 
 **Then the pages' lines.** The notes are Step 4's: for each line that changes, one or two
 plain sentences naming the claim and the line of the new facts behind it. A line that only
