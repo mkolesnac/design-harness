@@ -114,6 +114,12 @@ export const TOOLS = [
     summary: 'WCAG contrast of hex colour pairs against the text, large/UI and ground floors',
   },
   {
+    name: 'vision',
+    run: 'node',
+    path: 'tools/vision/vision.mjs',
+    summary: 'a screenshot in lightness alone and as colour-blind eyes see it (protan, deutan, tritan), one picture per view',
+  },
+  {
     name: 'detect-overlay',
     run: 'node',
     path: 'tools/detect-overlay/detect-overlay.mjs',

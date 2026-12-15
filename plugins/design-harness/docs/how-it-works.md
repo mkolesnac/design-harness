@@ -783,7 +783,7 @@ them yourself.
 | Job | What the tools do | Tools |
 |---|---|---|
 | Screenshots | Pages and mock-ups at set sizes; app screens state by state while signed in; walks through forms and menus; a README as GitHub shows it, in light and dark mode | `mock-shots`, `app-shots`, `site-walks`, `md-preview` |
-| Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast | `measure`, `contrast`, `lightest-pixel` |
+| Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast; a page as it looks in shades of grey and to colour-blind eyes | `measure`, `contrast`, `lightest-pixel`, `vision` |
 | Reading | A page's words in reading order; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options | `page-mock`, `option-sheet` |
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |

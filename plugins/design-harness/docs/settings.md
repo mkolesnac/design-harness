@@ -999,7 +999,7 @@ plugin disagree.
   prints: `setup`, `config`, `docs`, `doctor`, `help`; and the tools `impeccable`,
   `static-server`, `md-preview`, `doc-rules`, `readme-pictures`, `mock-shots`, `login`,
   `app-shots`, `measure`, `crop`, `page-mock`, `page-text`, `page-set`, `option-sheet`,
-  `lightest-pixel`, `contrast`, `detect-overlay`, `site-walks`, `pw-walk`, `blind-read`,
+  `lightest-pixel`, `contrast`, `vision`, `detect-overlay`, `site-walks`, `pw-walk`, `blind-read`,
   `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
