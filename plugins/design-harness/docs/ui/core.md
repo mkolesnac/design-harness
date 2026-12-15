@@ -79,7 +79,8 @@ P1 or P2 finding whose recommended fix a binding rule blocks"; on a new screen, 
 of its brief one rules out, `docs/ui/new-screen.md` → 3), the direction when two
 or more were rendered (→ 4 → „Then exactly one of three things"), a correction after the
 build that judges the look without naming the fix, or a miss whose fix would change the
-picked look (→ 6, item 4), and the learnings (→ 8, asked by
+picked look (→ 6, item 4; not a miss of 6 → „Lightness and colour vision", which is
+reported open), and the learnings (→ 8, asked by
 `/design-harness:lessons`). Beside these, only the area a whole-surface run covers, on a
 surface whose „Design-run instructions" name a second area (`docs/ui/run.md` → „Step 0 —
 the surface's records", item 4), the settings' questions at step 0 (the
@@ -652,16 +653,28 @@ open, and the siblings.
   the build holding a spec that describes it, and a reviewer who knows what a screen is
   meant to show fills in what a user cannot. A generated surface has no screen readers,
   as it has no copy reader (3).
-- **Lightness and colour vision.** The after capture at the judging viewport of every
-  state the screen readers read, seen through `design-harness vision <png>...` (in
-  lightness alone, and as the two red–green deficiencies see it): the state's one thing
-  (the screen readers' bullet above) still leads in grey, and every status, selection,
-  error and chart series it shows is still told apart in each view. One told apart by
-  hue alone is a miss, fixed within the two rounds by a lightness step, a label or a
-  shape: colour is never the only code (`skills/impeccable/reference/colorize.md`).
-  The colour pairs the build added are measured with `design-harness contrast`: text or
-  a thin line in one strong hue on another (a pair marked `hues ✗`) is a miss, and so
-  are two strong fields that meet under the `ground` floor against each other.
+- **Lightness and colour vision.** The capture agent, once the after captures are back
+  (step 6, item 1), runs `design-harness vision <png>...` on the after capture at the
+  judging viewport of every state the screen readers read (in lightness alone, and as
+  the two red–green deficiencies see it) and sets each state's capture beside its views
+  on one sheet (`design-harness option-sheet`, one per state); it also runs
+  `design-harness contrast` on every colour pair the build added, read from the build's
+  diff of the token source and the changed markup (under `--verify`, the diff from the
+  commit the spec's head names), and returns the sheets' paths and the lines `contrast`
+  printed. Step 6's Assessment A gets them beside its prompt and returns, per state,
+  whether the state's one thing (the screen readers' bullet above) still leads in grey
+  and every status, selection, error and chart series it shows is still told apart in
+  each view, each miss with the view that shows it. One told apart by hue alone is a
+  miss, fixed within the two rounds by a lightness step, a label or a shape: colour is
+  never the only code (`skills/impeccable/reference/colorize.md`). Of the colour pairs,
+  text or a thin line in one strong hue on another (a pair marked `hues ✗`) is a miss,
+  and so are two strong fields that meet under the `ground` floor against each other. A
+  miss whose fix would change a colour the owner picked (the picked direction's palette
+  or a picked screen's ground) takes a label or a shape where one tells the thing apart,
+  and is otherwise left as picked and reported open, with the view that shows it (under
+  `--verify`, in the fix list as open, not as a question): for such a miss this replaces
+  `docs/engine/steps.md` → 6, item 4's „is drawn the same way and asked" and → „Under
+  `--verify`", item 4's „listed as a question for the owner".
 - **The path reader walks again** beside step 6's assessments, where it walked before the
   build: the same tasks, start and reader, into a folder of its own, one walk per task. A
   task finished before the build whose findings the build was to answer is finished

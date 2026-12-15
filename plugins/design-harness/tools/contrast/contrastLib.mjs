@@ -3,8 +3,10 @@
  * the floors a design pass checks: 4.5 : 1 (text), 3 : 1 (large text and UI
  * parts) and 1.3 : 1 (a ground told apart from what it sits on); and whether
  * the pair's hues clash: both colours strong (OKLCH chroma 0.10 or more) and
- * their hues 60° or more apart, a pair whose shared edge flickers whatever its
- * ratio (red on blue, green beside red). Tested by `contrast.test.mjs`.
+ * their hues 60° or more apart, so that text or a thin line in the one on the
+ * other flickers at its edge whatever the ratio (red on blue, green on red).
+ * Two strong fields that meet are judged by the ground floor. Tested by
+ * `contrast.test.mjs`.
  *
  * It exists because design runs kept writing the same luminance function in
  * several agents to check a palette's pairs; the formula itself lives in

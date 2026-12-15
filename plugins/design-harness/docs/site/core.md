@@ -172,7 +172,8 @@ two combined, a change named, all rejected for a new round.
 - **After the build**, only where a correction judges the look without naming the fix,
   or where a miss's fix would change the look the owner picked — a picked screen's or
   picture's ground, picture or staging (the shared step 6, item 4): its two or three
-  variants as the options.
+  variants as the options. A miss of 6 → „Every built page is seen in lightness and
+  colour vision" is never asked here: it is reported (6).
 - **The learnings**, where the run proposes any, as `docs/engine/steps.md` → 8 asks
   them, through `/design-harness:lessons`, at the time that step names: when the
   owner says the work is done, before the settle question where the run asks one; or,
@@ -2031,6 +2032,21 @@ from the layout component the page imports). A whole-site run's inventory:
   the owner picked; every other place is information for the owner.
 - **Every composed capture's scale is measured**, where the project has a `ui` surface:
   `docs/site/app-pictures.md` → „The scale, measured".
+- **Every built page is seen in lightness and colour vision, and its colour pairs
+  measured** (`docs/site/verification.md` → „Lightness and colour vision" and „Strong
+  colours"). The capture agent, once the after captures are back (the shared step 6,
+  item 1), runs `design-harness vision <png>...` on each after capture at the judging
+  viewport that item took and sets each beside its views on one sheet (`design-harness
+  option-sheet`, one per capture); it also runs `design-harness contrast` on every colour
+  pair the build added or set on a new ground, read from the build's diff of the
+  stylesheet — its token block and its component layer, each custom property resolved
+  to its value in the token block — and of the changed markup, each pair labelled (`label=#hex`)
+  with what it is and where — text, a thin line, or a field that meets another, with
+  its section — and returns the sheets' paths and the lines `contrast` printed. Assessment A's after-run gets them beside its prompt and
+  returns each miss those two bullets name, with the view or the line that shows it.
+  These misses are reported, never fixed: none is a miss of the fix rounds, none is
+  drawn or asked, and the report lists each under its page with the view or the
+  `contrast` line that shows it, for the owner to act on.
 - **The built page is checked as a whole page and placed against the gallery** — 3 →
   „The built page is checked as a whole page, too" (the thumbnail's section count, every
   picture of the app read blind with `--question piece`, the hero's first screen with

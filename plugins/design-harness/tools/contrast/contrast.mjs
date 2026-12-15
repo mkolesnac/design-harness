@@ -12,9 +12,10 @@
  * `label=#hex`. Two fields that meet are given as a pair too. Prints one line
  * per pair: the ratio, a mark per floor, `hues ✗` where both colours are
  * strong (OKLCH chroma 0.10 or more) and their hues 60° or more apart — text
- * or a thin line in one strong hue on another, or two strong fields side by
- * side, whose edge flickers whatever the ratio — and each colour's chroma. A
- * colour read off a screenshot is `lightest-pixel`'s job; this one takes the
+ * or a thin line in one strong hue on another, whose edge flickers whatever
+ * the ratio — and each colour's chroma. Two strong fields that meet are
+ * judged by the `ground` mark, which keeps them apart in lightness. A colour
+ * read off a screenshot is `lightest-pixel`'s job; this one takes the
  * palette's values.
  *
  * Exit codes: 0 printed · 1 bad arguments. The pure half is `contrastLib.mjs`,
