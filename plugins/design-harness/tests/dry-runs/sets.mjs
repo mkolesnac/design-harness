@@ -179,4 +179,22 @@ export const SETS = {
       'skills/init/templates/product-facts.template.md',
     ],
   },
+  8: {
+    name: 'A creation',
+    // A creation starts setup, a README run and the site's runs on both the look and the
+    // page route, so it reads the site reading and the README reading both.
+    reads: [
+      ...COMMON,
+      ...SITE,
+      ...README,
+      'skills/create/SKILL.md',
+      'docs/engine/create.md',
+      'docs/settings.md',
+      'skills/init/',
+      'docs/site/page.md',
+      'docs/site/look.md',
+      'docs/site/whole-site.md',
+      'docs/site/voice.md',
+    ],
+  },
 };
