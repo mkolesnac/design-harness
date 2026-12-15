@@ -111,7 +111,7 @@ export const TOOLS = [
     name: 'contrast',
     run: 'node',
     path: 'tools/contrast/contrast.mjs',
-    summary: 'WCAG contrast of hex colour pairs against the text, large/UI and ground floors',
+    summary: 'WCAG contrast of hex colour pairs against the text, large/UI and ground floors, and whether two strong hues clash',
   },
   {
     name: 'vision',

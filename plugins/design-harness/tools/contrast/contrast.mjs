@@ -1,15 +1,21 @@
 #!/usr/bin/env node
 /**
  * contrast — WCAG contrast of hex colour pairs, rated against the 4.5 : 1 text
- * floor, the 3 : 1 large-text/UI floor and the 1.3 : 1 ground check.
+ * floor, the 3 : 1 large-text/UI floor and the 1.3 : 1 ground check, and
+ * whether two strong hues clash.
  *
  * Usage:
  *   design-harness contrast '#6E7A74' '#F7F7F4' [--pair '#FFFFFF' '#099268' …]
  *   design-harness contrast 'muted=#6E7A74' '#F7F7F4' 'button=#FFFFFF' '#099268'
  *
  * Each pair is foreground then background; the foreground may carry a label as
- * `label=#hex`. Prints one line per pair. A colour read off a screenshot is
- * `lightest-pixel`'s job; this one takes the palette's values.
+ * `label=#hex`. Two fields that meet are given as a pair too. Prints one line
+ * per pair: the ratio, a mark per floor, `hues ✗` where both colours are
+ * strong (OKLCH chroma 0.10 or more) and their hues 60° or more apart — text
+ * or a thin line in one strong hue on another, or two strong fields side by
+ * side, whose edge flickers whatever the ratio — and each colour's chroma. A
+ * colour read off a screenshot is `lightest-pixel`'s job; this one takes the
+ * palette's values.
  *
  * Exit codes: 0 printed · 1 bad arguments. The pure half is `contrastLib.mjs`,
  * tested by `contrast.test.mjs`.

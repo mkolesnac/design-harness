@@ -184,7 +184,10 @@ sentence per part, and the parts hold together as one system:
 - **its palette** — the colours the direction chooses, each with its job named on the
   card; where `PRODUCT.md` → Brand Commitments names an action colour the owner has
   fixed for the product, it is the default, and a direction that departs from it says
-  so;
+  so. Text and a thin line on a strong colour (OKLCH chroma 0.10 or more) are never a
+  second strong hue, whose edge flickers whatever the ratio (`design-harness contrast`
+  marks such a pair `hues ✗`), and two strong fields that meet clear the ground floor
+  against each other, so they differ in lightness and not in hue alone;
 - **its grounds** — what the page stands on and how its sections are told apart; every
   ground clears 1.3 : 1 against its parent (`PRODUCT.md`'s perception checks);
 - **its composition and spacing** — the grid, the measure, the space between and inside
@@ -224,7 +227,9 @@ fails that test, not a rule.
 - **Measured before it is built:** every text-on-ground pair of the picked direction with
   `design-harness contrast '#fg' '#bg' …`. A ground under 1.3 : 1 against what it sits
   on is darkened or given an edge, and a colour that carries small text only below
-  4.5 : 1 gets a deeper step for it.
+  4.5 : 1 gets a deeper step for it. Every two strong fields that meet are measured as
+  a pair too: a text pair marked `hues ✗` takes a near-neutral for its text, and two
+  fields under the ground floor against each other are moved apart in lightness.
 - **Recorded when the owner has a candidate built:** the palette with each colour's job
   and its measured ratios, the grounds, the motion and the picture style go into
   `IDENTITY.md` as the current candidate, with the pages that carry it in „Built so

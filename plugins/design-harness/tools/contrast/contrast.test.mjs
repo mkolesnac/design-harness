@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { formatPair, normalizeHex, parseContrastArgs, ratePair } from './contrastLib.mjs';
+import { clashes, formatPair, hexOklch, hueDistance, normalizeHex, parseContrastArgs, ratePair, STRONG_CHROMA } from './contrastLib.mjs';
 
 describe('normalizeHex', () => {
   test('accepts six and three digits, with or without #, and rejects the rest', () => {
@@ -48,7 +48,40 @@ describe('ratePair', () => {
 describe('formatPair', () => {
   test('prints the ratio, each floor and the labelled pair', () => {
     expect(formatPair({ label: 'muted', fg: '#6e7a74', bg: '#f7f7f4' })).toBe(
-      ' 4.16  text ✗  large/UI ✓  ground ✓  muted: #6e7a74 on #f7f7f4',
+      ' 4.16  text ✗  large/UI ✓  ground ✓  hues ✓  muted: #6e7a74 on #f7f7f4  (chroma 0.02 on 0.00)',
     );
+  });
+
+  test('marks two strong hues far apart, whatever their ratio', () => {
+    expect(formatPair({ label: '', fg: '#ffffff', bg: '#2f6feb' })).toMatch(/hues ✓/);
+    expect(formatPair({ label: 'band', fg: '#e5484d', bg: '#2f6feb' })).toMatch(/hues ✗  band: #e5484d on #2f6feb  \(chroma 0\.\d\d on 0\.\d\d\)$/);
+  });
+});
+
+describe('clashes', () => {
+  test('needs both colours strong and their hues at least 60° apart', () => {
+    const red = hexOklch('#e5484d');
+    const blue = hexOklch('#2f6feb');
+    const orange = hexOklch('#f08c2e');
+    const tintedGrey = hexOklch('#eef1f6');
+    expect(red.C).toBeGreaterThanOrEqual(STRONG_CHROMA);
+    expect(clashes(red, blue)).toBe(true);
+    expect(clashes(blue, red)).toBe(true);
+    expect(clashes(red, orange)).toBe(false);
+    expect(clashes(blue, tintedGrey)).toBe(false);
+  });
+
+  test('measures hue around the circle', () => {
+    expect(hueDistance(350, 10)).toBe(20);
+    expect(hueDistance(10, 350)).toBe(20);
+    expect(hueDistance(0, 180)).toBe(180);
+    expect(hueDistance(90, 300)).toBe(150);
+  });
+
+  test('ratePair carries each colour\'s chroma and the clash', () => {
+    const r = ratePair({ fg: '#e5484d', bg: '#2f6feb' });
+    expect(r.clash).toBe(true);
+    expect(r.fg.C).toBeGreaterThan(0.15);
+    expect(ratePair({ fg: '#6e7a74', bg: '#f7f7f4' }).clash).toBe(false);
   });
 });

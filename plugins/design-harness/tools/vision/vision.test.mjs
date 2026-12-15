@@ -6,6 +6,7 @@ import {
   greyOfLightness,
   linearToSrgb,
   oklabLightness,
+  oklch,
   outputPathFor,
   parseVisionArgs,
   seeAs,
@@ -30,6 +31,14 @@ describe('the colour maths', () => {
     expect(oklabLightness(...hex('#ff0000'))).toBeCloseTo(0.628, 3);
     expect(oklabLightness(...hex('#0000ff'))).toBeCloseTo(0.452, 3);
     expect(oklabLightness(...hex('#ffff00'))).toBeCloseTo(0.968, 3);
+  });
+
+  test('OKLCH matches the reference values', () => {
+    const red = oklch(...hex('#ff0000'));
+    expect(red.C).toBeCloseTo(0.258, 3);
+    expect(red.h).toBeCloseTo(29.2, 1);
+    expect(oklch(...hex('#0000ff')).h).toBeCloseTo(264.1, 1);
+    expect(oklch(128, 128, 128).C).toBeLessThan(1e-6);
   });
 
   test("a grey keeps its own value: its lightness view is itself", () => {

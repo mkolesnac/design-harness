@@ -1,14 +1,17 @@
 /**
  * Pure half of `contrast` — WCAG contrast of hex colour pairs, rated against
  * the floors a design pass checks: 4.5 : 1 (text), 3 : 1 (large text and UI
- * parts) and 1.3 : 1 (a ground told apart from what it sits on). Tested by
- * `contrast.test.mjs`.
+ * parts) and 1.3 : 1 (a ground told apart from what it sits on); and whether
+ * the pair's hues clash: both colours strong (OKLCH chroma 0.10 or more) and
+ * their hues 60° or more apart, a pair whose shared edge flickers whatever its
+ * ratio (red on blue, green beside red). Tested by `contrast.test.mjs`.
  *
  * It exists because design runs kept writing the same luminance function in
  * several agents to check a palette's pairs; the formula itself lives in
  * `lightestPixelLib.mjs`.
  */
 import { contrast, hexLuminance } from '../lightest-pixel/lightestPixelLib.mjs';
+import { oklch } from '../vision/visionLib.mjs';
 
 export const FLOORS = [
   { name: 'text', ratio: 4.5 },
@@ -51,16 +54,46 @@ export function parseContrastArgs(argv) {
   return { pairs };
 }
 
-/** The pair's ratio and, per floor, whether it clears it. */
-export function ratePair({ fg, bg }) {
-  const ratio = contrast(hexLuminance(fg), hexLuminance(bg));
-  return { ratio, passes: FLOORS.map((f) => ({ name: f.name, ok: ratio >= f.ratio })) };
+/** A colour is strong from this OKLCH chroma up: tinted neutrals sit near 0.01–0.03, accents near 0.12–0.20. */
+export const STRONG_CHROMA = 0.1;
+/** Two strong hues this many degrees apart or more clash. */
+export const CLASH_HUE = 60;
+
+/** `#rrggbb` → its OKLCH `{ L, C, h }`. */
+export function hexOklch(hex) {
+  const c = hex.replace('#', '');
+  return oklch(parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16));
 }
 
-/** One line per pair: `4.16  text ✗  large/UI ✓  ground ✓  muted: #6e7a74 on #f7f7f4`. */
+/** The angle between two hues, 0–180. */
+export const hueDistance = (a, b) => {
+  const d = Math.abs(a - b) % 360;
+  return d > 180 ? 360 - d : d;
+};
+
+/** Whether two colours clash: both strong, their hues far apart. */
+export function clashes(fg, bg) {
+  return fg.C >= STRONG_CHROMA && bg.C >= STRONG_CHROMA && hueDistance(fg.h, bg.h) >= CLASH_HUE;
+}
+
+/** The pair's ratio; per floor, whether it clears it; each colour's OKLCH; and whether the hues clash. */
+export function ratePair({ fg, bg }) {
+  const ratio = contrast(hexLuminance(fg), hexLuminance(bg));
+  const f = hexOklch(fg);
+  const b = hexOklch(bg);
+  return {
+    ratio,
+    passes: FLOORS.map((fl) => ({ name: fl.name, ok: ratio >= fl.ratio })),
+    fg: f,
+    bg: b,
+    clash: clashes(f, b),
+  };
+}
+
+/** One line per pair: `4.16  text ✗  large/UI ✓  ground ✓  hues ✓  muted: #6e7a74 on #f7f7f4  (chroma 0.02 on 0.00)`. */
 export function formatPair(pair) {
-  const { ratio, passes } = ratePair(pair);
-  const marks = passes.map((p) => `${p.name} ${p.ok ? '✓' : '✗'}`).join('  ');
+  const { ratio, passes, fg, bg, clash } = ratePair(pair);
+  const marks = [...passes.map((p) => `${p.name} ${p.ok ? '✓' : '✗'}`), `hues ${clash ? '✗' : '✓'}`].join('  ');
   const name = pair.label ? `${pair.label}: ` : '';
-  return `${ratio.toFixed(2).padStart(5)}  ${marks}  ${name}${pair.fg} on ${pair.bg}`;
+  return `${ratio.toFixed(2).padStart(5)}  ${marks}  ${name}${pair.fg} on ${pair.bg}  (chroma ${fg.C.toFixed(2)} on ${bg.C.toFixed(2)})`;
 }
