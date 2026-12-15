@@ -156,8 +156,13 @@ git merge --ff-only <branch>
 Uncommitted changes in the main tree to other files stay as they were.
 
 Where the session cannot leave the worktree (it was started inside it, with
-`claude --worktree`, and `ExitWorktree` does nothing), stop here and give the owner the
-lines to run from the main tree: the merge above, then step 6's two commands.
+`claude --worktree`, or is a copy (`/fork`) of the session that made it, and `ExitWorktree`
+does nothing), stop here and give the owner the lines to run from the main tree: the merge
+above, then step 6's two commands. Where `git worktree list --porcelain` shows the worktree
+`locked`, both of those are refused while the lock stands. Its reason names the session that
+holds it, so tell the owner which session to close first, and give `git worktree unlock
+<worktree root>` before the two for a lock that outlives it. The merge needs no wait. Never
+force the removal (`remove -f -f`): the session may still be working there.
 
 ## Step 6 — Remove the worktree
 
