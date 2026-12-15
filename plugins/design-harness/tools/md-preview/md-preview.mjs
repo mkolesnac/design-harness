@@ -21,7 +21,8 @@
  * theme, the first screen and the full page, as `<dir>/<stem>-<width>-<theme>-<kind>.png`,
  * in a playwright-cli session of its own, and prints each file's path. --open-folds
  * captures every fold (`<details>`) open, as `<stem>-open-<width>-<theme>-<kind>.png`
- * (the served page opens them at `?folds=open`). --serve: prints
+ * (the served page opens them at `?folds=open`). The captures ask for reduced motion,
+ * so a moving picture shows the still its `<picture>` gives for it. --serve: prints
  * the preview's URL and serves until stopped, the file rendered again whenever it has
  * changed: the preview link of a README run's report.
  *

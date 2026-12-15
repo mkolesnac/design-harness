@@ -400,10 +400,10 @@ The engine's step 6, with these:
    the rest reads.
 3. **Each picture** is looked at in both modes on the after captures; one that does not
    read in a mode is a miss, fixed by its source, its files made again together. A
-   moving picture is judged from its frames (5 → „The pictures",
-   `<scratchpad>/frames/<name>`) and its two stills, which Assessment A gets beside the
-   after captures, since the captures show whatever frame was playing; a fix makes its
-   frames again with its files.
+   moving picture stands there as its still, whole, since `md-preview` captures the page
+   as a reader who asks for reduced motion sees it; its motion is judged from its frames
+   (5 → „The pictures", `<scratchpad>/frames/<name>`), which Assessment A gets beside the
+   after captures, and a fix makes its frames again with its files.
 
 ## 7 — Report
 

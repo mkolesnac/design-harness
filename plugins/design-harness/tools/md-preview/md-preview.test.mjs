@@ -74,7 +74,7 @@ describe('md-preview', () => {
   test('the browser code: the colour scheme set before each load, the page awaited until ready, then the first screen and the full page', () => {
     const code = buildRunCode({ url: 'http://localhost:1/__md-preview/', captures: planCaptures({ stem: 'r', viewports: ['1280x800'], themes: ['dark'], kinds: ['first', 'full'], outDir: '/o' }) });
     const at = (s) => code.indexOf(s);
-    expect(at('emulateMedia({ colorScheme: s.theme })')).toBeGreaterThan(-1);
+    expect(at("emulateMedia({ colorScheme: s.theme, reducedMotion: 'reduce' })")).toBeGreaterThan(-1);
     expect(at('emulateMedia')).toBeLessThan(at('page.goto('));
     expect(at('page.goto(')).toBeLessThan(at('data-md-preview="ready"'));
     expect(code).toContain('fullPage: true');

@@ -185,7 +185,8 @@ export function planCaptures({ stem, viewports, themes, kinds, outDir }) {
 /**
  * The Playwright code that takes the captures: per viewport and theme, emulate the
  * colour scheme before the page loads (Mermaid picks its theme then, and a `<picture>`
- * its dark source), wait until the page says it is ready, then take the first screen
+ * its dark source) and ask for reduced motion (a moving picture's `<picture>` then
+ * shows its still, whole, never whatever frame was playing), wait until the page says it is ready, then take the first screen
  * and the full page. It prints one line per Mermaid failure so the caller can name it.
  */
 export function buildRunCode({ url, captures }) {
@@ -202,7 +203,7 @@ export function buildRunCode({ url, captures }) {
     '  const problems = [];',
     '  for (const s of steps) {',
     '    await page.setViewportSize(s.viewport);',
-    '    await page.emulateMedia({ colorScheme: s.theme });',
+    '    await page.emulateMedia({ colorScheme: s.theme, reducedMotion: \'reduce\' });',
     `    await page.goto(${JSON.stringify(url)}, { waitUntil: 'load' });`,
     "    await page.waitForSelector('body[data-md-preview=\"ready\"]', { timeout: 30000 });",
     "    await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});",
