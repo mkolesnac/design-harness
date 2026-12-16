@@ -77,6 +77,15 @@ describe('the shipped questions', () => {
     }
   });
 
+  test('likeness reads candidates against references by folder, and takes no reader paragraph', () => {
+    expect(resolveQuestion('likeness', { questionsDir: QUESTIONS_DIR })).toEqual({ path: join(QUESTIONS_DIR, 'likeness.md'), kind: 'likeness', shipped: true });
+    expect(PERSONA_KINDS).not.toContain('likeness');
+    const body = readFileSync(join(QUESTIONS_DIR, 'likeness.md'), 'utf8');
+    expect(body).toMatch(/`references`/);
+    expect(body).toMatch(/`candidates`/);
+    expect(body).not.toMatch(/\{\{/);
+  });
+
   test('a name, a name with .md or a path into the folder is shipped; anything else is the caller\'s', () => {
     expect(resolveQuestion('section', { questionsDir: QUESTIONS_DIR })).toEqual({ path: join(QUESTIONS_DIR, 'section.md'), kind: 'section', shipped: true });
     expect(resolveQuestion('rank.md', { questionsDir: QUESTIONS_DIR }).kind).toBe('rank');

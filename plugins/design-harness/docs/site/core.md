@@ -237,7 +237,9 @@ The shared rows extend so:
   understanding readings' folders (`design-harness page-set`; `docs/site/page.md` → 3 →
   „C" → „The sheet, and the recommendation"). It also returns the craft bar's section
   lists, and makes each set of sections the section readings read, at the diagnosis, at
-  C and at step 6 (3 → „Each section beside the craft bar"). On a run that files pictures in the calibration gallery it files them too:
+  C and at step 6 (3 → „Each section beside the craft bar"). On a run that renders
+  directions it writes the craft bar's ambition at the diagnosis, with the section lists
+  (3 → „Before the directions or the compositions"). On a run that files pictures in the calibration gallery it files them too:
   the sheet the owner supplies or names, before the directions are written
   (`docs/site/look.md` → 3 → „B. The language"), and, resumed once more after the
   build's commit, the run's own (7 → „What the run files after the build's commit").
@@ -245,7 +247,7 @@ The shared rows extend so:
   at C, after its one round (`docs/site/page.md` → 3 → „C"); it is resumed for the
   copy-fit pass, returning each copy finding as covered, open or new; on the drawn
   composition it returns its review, and once more after a P0 it sent back.
-- **Directions** — start once the owner has picked the argument and its round is done
+- **Directions** — start, the craft bar's ambition written where the craft bar has sites, once the owner has picked the argument and its round is done
   (`docs/site/page.md` → 3 → „The picked argument's round"; for a combined or changed
   argument, once its lines have passed the copy path); on a run that builds on the
   candidate, when the synthesis has set which screens it draws, or, where the note asked
@@ -341,8 +343,10 @@ two of its states and without script, beside the still (`docs/site/interactive.m
   (`surfaces.<s>.records.calibration`), and the page built from the picked screens; once the site's look
   is settled, no directions: on a page still being explored, the arguments, then three
   compositions of the whole page dealt by Impeccable's `concept-seed` and shown as comps
-  in the settled look, the picked one drawn and its first screens picked. Its
-  directions lead compares the set with the craft bar's captures before it returns.
+  in the settled look, the picked one drawn and its first screens picked. The
+  directions agent has its renders read for likeness to the craft bar before the sheet, and the
+  compositions compared with the craft bar's captures (`docs/site/look.md` → 3 → „B. The
+  language"; `docs/site/page.md` → 3 → „C").
 
 ### 4 — Print the recommendation
 
@@ -875,9 +879,10 @@ from the layout component the page imports). A whole-site run's inventory:
    section-crops/done.md once every listed section is cut or left out. What a rework of a
    page other than the homepage adds:
    `docs/site/page.md` → 2b, item 7. Step 4 prints them beside Assessment A's list of our
-   page (3 → „The page's sections, read as a sequence"); the directions and the
-   compositions read them as a vocabulary of what can carry a section — not an order, a
-   grouping or a sequence — and neither takes one site's list as its own (3 → „the run
+   page (3 → „The page's sections, read as a sequence"); the compositions read them as a
+   vocabulary of what can carry a section — not an order, a grouping or a sequence — and
+   take no one site's list as its own, and the directions get what carries the sites'
+   sections only as counts, in the craft bar's ambition (3 → „the run
    looks at the craft bar"; `docs/site/look.md` → 3a and `docs/site/page.md` → 3 →
    „C").
 
@@ -1342,13 +1347,27 @@ from the layout component the page imports). A whole-site run's inventory:
   step 4 names it), read for their kinds of modules, scale and contrast, and for the
   design language each one is: what it leads with (the product, a photograph, an
   illustration, a gradient), where its colour stands and how strong it is, its type and
-  its depth. A capture goes to no image generator. The directions and the compositions
-  take from that reading ambition and finish — what each site leads with, how strong its
-  colour is, its materials, how its product stands and how finished its pictures are —
+  its depth. A capture goes to no image generator. The directions (through the craft
+  bar's ambition alone, below) and the compositions
+  take from that reading ambition and finish — what the sites lead with, how strong their
+  colour is, their materials, how their product stands and how finished their pictures are —
   in the run's own words, and neither takes a site's section list as its own: a
   direction's two screens are composed from its own idea of how this page sells to this
   audience (`docs/site/look.md` → 3a), a composition's sections from the roll
-  (`docs/site/page.md` → 3 → „C"). Each site is read for what carries its sections, not
+  (`docs/site/page.md` → 3 → „C"). **The craft bar's ambition**, for a run that renders
+  directions: once the type tables are in, the capture agent writes
+  `<scratchpad>/craft-bar-ambition.md`, the bar read as a whole, so that the directions
+  agent, which never opens a capture (`docs/site/look.md` → 3a → „The craft bar is the
+  measure of a direction, never its source"), learns how far to go and not what any site
+  looks like. It names no site, no colour value, no typeface and no move one site is known
+  by, and says, counted across the sites: what their heroes lead with (the product, a
+  photograph, an illustration, a gradient, type alone); how strong their colour is and
+  where it stands (none, an accent, fields, in the pictures); whether their grounds are
+  light or dark and how their sections are told apart; their depth; how many sections
+  carry a picture of the product, and how many a number, a quote or type alone, and how
+  finished those pictures are; what moves and what
+  it tells; and the range of their headline, section-heading and body sizes and of the
+  steps between them, from the type tables. Each site is read for what carries its sections, not
   only for its pictures: how many sections carry a picture of the product and how many
   stand on type, a number, a quote or space alone. **Their product pictures and designed
   graphics are cut out too**: every picture of a product the slices show, cropped whole
@@ -1382,9 +1401,11 @@ from the layout component the page imports). A whole-site run's inventory:
   heading, section heading to card title) as ratios — the proportion a page's hierarchy
   rests on, which a thumbnail hides. The built page is measured the same way (step 6).
   The numbers inform; they never set the page's scale, which is its own. These captures,
-  lists, crops and tables serve the directions (`docs/site/look.md` → 3a), the page's
+  lists, crops and tables serve the directions (through the craft bar's ambition,
+  above, and their likeness reading, `docs/site/look.md` → 3 → „B. The language"), the page's
   screens and the build alike. With „The craft bar" absent or empty the run looks at no
-  craft bar: the section lists, the crops, the section crops and the type tables are
+  craft bar: the section lists, the crops, the section crops, the type tables and the
+  ambition are
   skipped and step 4 says so, and the craft-bar readings place nothing, as where the crops stay under the floor
   (below).
 
@@ -1413,7 +1434,7 @@ from the layout component the page imports). A whole-site run's inventory:
   that set, as below. The section crops are printed against the same floor, and where
   they stay under it the section readings place nothing in that set. Where the user's notes say a craft-bar site has changed, its first
   `snapshot` takes it afresh (`--refresh <site>`). The store keeps captures, lists,
-  crops and tables, and no run's reading of them: each run that reads a site's design
+  crops and tables, and no run's reading of them, its ambition included: each run that reads a site's design
   language reads it from the slices as above, and its blind readings copy the crops
   under neutral names as „Beside the craft bar" says.
 
@@ -1471,7 +1492,9 @@ from the layout component the page imports). A whole-site run's inventory:
   each in the verdict folder that names the reaction (its subfolders;
   `defaults.calibration.verdictFolders` names the usual ones), with a line on why (its
   `README.md`). The run reads the pictures before it writes the directions' prompts, for
-  how much a page carries, never as a layout to describe. With the gallery empty — no
+  how much a page carries, never as a layout to describe; the directions agent reads every
+  folder but `references/`, the craft bar's own pictures (`docs/site/look.md` → 3a → „The
+  craft bar is the measure of a direction, never its source"). With the gallery empty — no
   picture in any verdict folder — the reading is skipped, the run says so on the sheet
   and in the report, and the candidates go to the owner unplaced. Each sheet, and later
   the built page, goes to a blind reader with the gallery's pictures and the candidates,
@@ -1501,7 +1524,7 @@ from the layout component the page imports). A whole-site run's inventory:
   fixed — are the project's gallery rules, in its „Design-run instructions" under step 3; without
   them, each reader's answers are printed as given. **A direction's pair reaches the
   owner as drawn**, nothing redrawn for the reader's answer (the directions agent's own check
-  of its renders comes before it: `docs/site/look.md` → 3 → „B. The language"), marked with the reader's placement and reason: choosing among
+  of its renders, and the likeness reading, come before it: `docs/site/look.md` → 3 → „B. The language"), marked with the reader's placement and reason: choosing among
   directions is the owner's, and a pair redrawn towards the middle first is a direction
   the owner never saw. **A stage C first screen reaches the owner the same way**, its
   place and the reader's reason printed beside it, and nothing is redrawn for them: the

@@ -639,7 +639,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   picks (C). **While the look is exploring there is no `concept-seed` roll:** at
   direction scope a roll deals worlds from Impeccable's catalogue, and here the
   directions (`docs/site/look.md` → 3 → „B. The language") are the exploration, written
-  from the argument, the site's records and the craft bar (what the agent that writes them is
+  from the argument, the site's records and the craft bar's ambition (what the agent that writes them is
   given: there, „The directions agent's brief holds what is settled, and no taste of the
   run's own"). Once it is settled, a page rework's
   compositions are dealt by the roll at surface scope, where the world is settled and the

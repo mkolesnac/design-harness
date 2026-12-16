@@ -87,7 +87,9 @@ pick".
     It names what to read: this file's, `docs/site/core.md`'s and `docs/site/page.md`'s
     passages for this stage, the site's records, the calibration gallery as
     `docs/site/core.md` → 3 → „Judged against the calibration gallery, not counted" has it
-    read, the craft bar's captures and, where the
+    read, less its `references/`, the craft bar's ambition (3a; never the craft bar's
+    captures or crops), the run's craft-bar snapshot folder, written out, for the
+    likeness reading's copies alone, never opened, and, where the
     project has a `ui` surface, its server's URL (`docs/site/app-pictures.md` → „Its
     server"). It gives what the run has settled, each where the run has it:
     - the picked argument, the two screens' copy, and what each screen's picture claims;
@@ -132,6 +134,28 @@ pick".
     pair is built in code, and what the render shows wrong is from then on neither the
     reference a picture is made from (`--ref`) nor the target a screen is checked against,
     unless the owner's words ask to keep it.
+  - **Then the renders are read for likeness to the craft bar** (3a → „The craft bar is
+    the measure of a direction, never its source"), where it has any sites, by a blind
+    reader the directions agent starts without opening the craft bar's pictures itself. It
+    copies with `cp`, every path written out, each direction's current hero and feature
+    render into `<scratchpad>/likeness/candidates/` as `c1.png`, `c2.png` …, and each
+    craft-bar site's first three slices its capture left uncovered (`home/` in the run's
+    snapshot: `index-<width>-first.png`, `-s02.png`, `-s03.png` where none is covered,
+    as its `notes.md` says) into `<scratchpad>/likeness/references/`
+    as `r1.png`, `r2.png` …, the folders made first with `mkdir -p`, the key of both
+    written to `<scratchpad>/likeness-key.md`, outside them; then runs `design-harness
+    blind-read --question likeness --out-dir <scratchpad>/likeness "likeness=<every
+    candidate>,<every reference>"`. A direction the reader names as one reference's look
+    with its content swapped is written again as a language of its own, changed in what
+    the reader says it shares and still differing from the other two as 3a says, and both
+    its screens are rendered again with any other fault of theirs put right — their second
+    render. Where either of its screens is already at its second render, the direction is
+    not written again, so its pair keeps one language: it goes on the sheet with the site it
+    reads as in its caption. The renders made again are read
+    once more, alone under new names, with the same references. One still named goes on
+    the sheet with the
+    site it reads as in its caption. A reading that fails is printed so on the sheet, and
+    nothing is rendered for it. With „The craft bar" empty there is no reading.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
     sheet"), the three pairs side by side beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and
@@ -214,19 +238,30 @@ leads the page — from one another and from the candidate: two whose hero, or w
 feature section, shares a layout and a lead and differs in face and colour are one
 direction, and the second is rewritten before anything is rendered. No kind of lead is
 asked for or ruled out: the product, a photograph, an illustration, a gradient under the
-type and type alone all work, and a direction may be modelled on one craft-bar site's
-design language (`PRODUCT.md` → „The craft bar", with the owner's reason where one is
-given; read from its captures: what it leads with, how strong its colour is, its type and its depth — its language,
-not its sections), saying so on its card. Each is as committed as those sites
+type and type alone all work.
+
+**The craft bar is the measure of a direction, never its source.** `PRODUCT.md` → „The
+craft bar" says how finished and how committed a direction must be; what it looks like
+is its own. No direction is modelled on a craft-bar site, and none takes one site's
+look with its content swapped: its palette, its faces, its lead and the move it is known
+by (a ribbon of gradient, a near-black canvas with one bright accent, type set huge on a
+pale ground) together. A direction may share any one of these with a site, as any well-made
+site shares something with others; it is the set taken together that makes a copy. So the
+directions agent reads the craft bar only through the craft bar's ambition
+(`docs/site/core.md` → 3 → „Before the directions or the compositions"), which names no
+site, colour or face, and never its captures, its crops or the gallery's `references/`;
+and its renders are read for likeness to the craft bar before the sheet (3 → „B. The
+language"). Each direction is as committed as those sites
 are — one visual world carried through its two screens, more than an accent on a
 neutral template — and what makes it a language is that its parts are visually
 compatible and read as one polished site. Type and palette follow from each direction's
-own idea of how this page sells to this audience; two directions may share a face or a
+own idea of how this page sells to this audience, drawn from the product, what it makes
+and who it is for; two directions may share a face or a
 hue, and neither is changed only to tell the directions apart. It is written one
 sentence per part, and the parts hold together as one system:
 
 - **its type** — the faces and their roles, the scale from the headline down, with the
-  craft bar's measured tables as reference where there are any, and how headings, leads and labels differ;
+  craft bar's ambition's measured sizes as reference where there are any, and how headings, leads and labels differ;
 - **its palette** — the colours the direction chooses, each with its job named on the
   card; where `PRODUCT.md` → Brand Commitments names an action colour the owner has
   fixed for the product, it is the default, and a direction that departs from it says
@@ -282,12 +317,11 @@ is judged only by how well its page sells to the audience (`PRODUCT.md` → User
 gradient, a large visualization or purposeful motion is modern design, and an art piece
 fails that test, not a rule.
 
-- **Where the reference sites' colour comes from** is read from the craft bar's lists —
-  a material, an image, a gradient or a flat fill — and **what moves on them, and why**,
-  from the filmstrips the capture took of their moving graphics, where it took any
-  (crops/frames, `docs/site/core.md` → 3 → „Before the directions or the
-  compositions"); each is a source of directions, and a direction's own motion (its
-  card's „where it moves") needs neither.
+- **How strong the reference sites' colour is, and how much moves on them**, reaches the
+  directions in the craft bar's ambition alone, as kinds (a material, an image, a
+  gradient or a flat fill; what moves and what it tells), never as one site's colours or
+  one site's motion; a direction's own motion (its card's „where it moves") needs
+  neither.
 - **The run marks the direction it reads as strongest** as recommended on the language
   sheet, and gives the reason in that option's description.
 - **Measured before it is built:** every text-on-ground pair of the picked direction with

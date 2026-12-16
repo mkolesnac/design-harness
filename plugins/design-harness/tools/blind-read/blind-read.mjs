@@ -7,7 +7,8 @@
  * the app or a section alone, ranks a whole set of pictures or of sections beside the
  * craft bar's (the set as one label, made by `blind-set`), and places a page or a
  * section against the calibration gallery (the gallery's pictures in place and a folder named candidates as
- * one label, `--out-dir` in the scratchpad). The reader is given each picture's full
+ * one label, `--out-dir` in the scratchpad), and reads a direction's renders for likeness
+ * to the craft bar's homepages (`likeness`: folders named candidates and references). The reader is given each picture's full
  * path, so the caller keeps folder and file names neutral — no site, no side, no verdict
  * in them, but for the gallery's own folders, whose names are the verdicts a gallery
  * reading places against — at a fraction of a subagent's cost: a subagent carries the
@@ -20,7 +21,7 @@
  *   design-harness blind-read --question my-question.md [--reader piece] …
  *   design-harness blind-read --question understand --print-question
  *
- * `--question` names a shipped question (rank, section-rank, gallery, transcribe,
+ * `--question` names a shipped question (rank, section-rank, gallery, likeness, transcribe,
  * headline, piece, section, understand, readme — the files in `tools/questions/`) or a question file of the
  * caller's. headline, piece, section and understand are written persona-free: the reader
  * paragraph for that kind — the `## <kind>` section of the surface's `audience/reader.md`

@@ -406,7 +406,10 @@ merging a branch never settles anything.
 
 - **While the look is still being chosen**, a run on a page offers three complete new
   directions to choose from. The look you built most recently is shown beside them for
-  comparison. Two kinds of request skip the three directions. One asks only for a small fix.
+  comparison. Each direction is Claude's own design: the sites you admire set how
+  finished it must be, but the step that invents the directions never sees them, and a
+  separate reader checks that no direction is one of those sites with your words swapped
+  in. Two kinds of request skip the three directions. One asks only for a small fix.
   The other asks to build on the look you have, such as `/design-harness:improve web/pricing
   build on the current look`: the page is then designed in the look you built last.
 - **Once the look is settled**, runs work within it: they rework a page's layout, or fix
@@ -955,7 +958,7 @@ branch, so nothing more changes until you merge. Your own rules change only when
 
 Three parts of `PRODUCT.md` are yours to grow: **"The craft bar"**, the sites you picked
 as well made, with a reason wherever you care to add one, which new work is measured
-against; for an app, **"Usage figures"**, how much a new user brings to enter and how
+against and never copied from; for an app, **"Usage figures"**, how much a new user brings to enter and how
 often the main job is done, which runs weigh a screen's work by; and **"Design-run
 instructions"**, your project's own rules for runs — for example which test account to
 sign in with. A rule there applies to every run; a rule under a heading such as
