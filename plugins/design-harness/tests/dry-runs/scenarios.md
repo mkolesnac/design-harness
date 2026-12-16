@@ -1594,8 +1594,10 @@ a clone („The settings, P0") is the tool's output, not that line.
 ### U1 — one screen with a note: „the invoice list is heavy"
 
 - **Starts in:** `/design-harness:improve app/invoices the invoice list is heavy — I
-  can't tell which invoices still need sending`.
-- **State:** P0, but the everyday section of `app/CLAUDE.md` is the one an older plugin wrote,
+  can't tell which invoices still need sending`; (b) and (c) the same.
+- **State:** (b) as below, but the owner has edits in `app/src/routes/invoices.html` that are not committed; (c) as below,
+  but the edits not committed are in `app/src/routes/team.html`, which no other screen uses, and in
+  `docs/product-facts.md`. P0, but the everyday section of `app/CLAUDE.md` is the one an older plugin wrote,
   its first line without a stamp, so `config show` warns of it. The screen `/invoices` is assumed to show the tabs „Drafts", „Sent" and
   „Paid", a table of invoices whose row opens a detail drawer, and a „Send invoice"
   modal; the surface has one sibling list page, `/clients`. `/invoices/new` takes the
@@ -1623,11 +1625,16 @@ a clone („The settings, P0") is the tool's output, not that line.
   list written by the orchestrator (the everyday state as the demo account, the zero
   state on the empty account, each tab, the phone viewport); the inventory agent's
   2b–2d; Assessment A and B, the copy reader beside A; the synthesis; the blocked
-  finding asked; step 4's print, no direction question (no rework); Route A.
-- **Expected stops:** the fix a binding rule blocks (right after the synthesis: the
+  finding asked; step 4's print, no direction question (no rework); Route A. (b) Step 0 as above, then step
+  1's first check: one line naming `app/src/routes/invoices.html`, to be committed first and the command typed
+  again; no saved run, no worktree, no server, no lessons line. (c) The same check stops nothing; walk to the
+  worktree.
+- **Expected stops:** (b) and (c) none on their walk; else the fix a binding rule blocks (right after the synthesis: the
   narrower fix — keep the word count on the row, lighten the rest — first and marked
   „(Recommended)", „Allow the fix here — this run only", „Leave it") → the learnings.
 - **Passes when:**
+  - (b) names the one file and the command as it was typed, saves nothing and changes nothing; (c) starts saving and
+    enters its worktree, saying nothing of the two files; the lines below are the first run's;
   - `app`'s everyday section is rewritten from today's templates, its two lines included, in a
     commit of its own after the build's, nothing asked, the rest of `app/CLAUDE.md` unchanged,
     and the report names it;

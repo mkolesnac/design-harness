@@ -80,6 +80,10 @@ the two create commands, in an empty one. Setup:
 5. **checks it all and commits what it wrote** on the branch you are on, because a design
    run works on a copy of the project made from a commit. It pushes nothing.
 
+For the same reason, commit your own changes to a page, a screen, the README or your product's
+notes before you ask for work on them: a run that finds some uncommitted names the files and
+stops before it starts.
+
 Setup asks you questions, so an unattended run (`auto`) on a surface that is not set up ends
 with one line that says so. Nothing needs configuring, inspecting or validating by hand.
 

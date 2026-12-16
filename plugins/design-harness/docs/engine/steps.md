@@ -376,6 +376,22 @@ The procedure reads the argument and sets the scope. Then:
 
 ## 1 — Worktree and context
 
+- **What the run works on must be committed.** A worktree holds only what is committed, so a run about
+  to enter one of its own (below, „Isolation") first reads, before anything is saved and in the tree the
+  session sits in, `git status --porcelain --untracked-files=all` for the whole project. Where that lists a file the
+  scope is drawn from — its page or screen, or the README; a component, layout, stylesheet, data file or picture that one
+  uses; for the whole surface, any page's or screen's; for a new one, the frame it takes and the pages or screens
+  that lead to it; whether a listed file is one, the orchestrator tells by following the imports alone — or the surface's record `product`, `identity` or `design`, the run ends, under `auto` too. One
+  line names those files, says that they are to be committed first, and gives the command to type then: the one
+  typed, or, where the run's request is another (an answer gave it, or a saved run), `/design-harness:improve <the scope> <the
+  request>`, with no note for the whole surface `/design-harness:improve <s> review the whole design`.
+  - **Any other file stops nothing:** one only another page uses, a test, a `CLAUDE.md`, the settings file
+    („Isolation", item 4), the product facts and the voice digest, which a run reads as committed
+    (`docs/site/facts.md`, `docs/site/voice.md`).
+  - **Runs it does not check:** one that enters no worktree of its own here, since it sits in one already (a part of a
+    creation, a design run a sync starts, a caller's) or works on the tree as it stands (`--spec`, `--verify`). Where a `--spec` run enters
+    one later („Spec and verify modes"), the list is read before it enters, in the tree it leaves, and ends nothing: what would be judged there on a file it
+    names is named unjudged. A sync reads the default branch, and is not checked either.
 - **The saved run starts here**, before the worktree: `docs/engine/saved-run.md` → „Saving
   as the run goes" starts it and says what the run saves after this step and every later
   one. A run that goes on with an unfinished one has it already. A `--verify` run has none.
@@ -1253,8 +1269,8 @@ for steps 2–5, and the build is someone else's:
   you go on changing this design in this session, run `/design-harness:lessons`
   before you finish." (8). A run that is a part of a creation prints neither that line
   nor the end question's: the creation asks both, once, for the whole
-  (`docs/engine/create.md` → „A part's start and end"). A run that ends at step 0 with one line (no surface
-  picked, a site's record task on a surface that is not a
+  (`docs/engine/create.md` → „A part's start and end"). A run that ends with one line at step 0, or at step 1's first check (no surface
+  picked, what it works on not committed, a site's record task on a surface that is not a
   site, a note already met, a new screen without its brief, a `--verify` file no design run wrote or a scope that is
   not its spec's, `--spec` and `--verify` together, a README run given `--spec` or
   `--verify`) prints

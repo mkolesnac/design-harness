@@ -84,6 +84,13 @@ With README runs set up, the `CLAUDE.md` at your repository's root gets a sectio
 tells Claude who the README is written for, and that a rewrite or a new picture is a
 README run while a changed command or a broken link is fixed directly.
 
+**Commit your work first.** A design run works on a copy of your project made from your last
+commit, so it can't see changes you haven't committed to git. Before it starts, Claude checks the
+page, screen or README you ask about, the parts it uses, and the notes in your `PRODUCT.md`,
+`DESIGN.md` and `IDENTITY.md`. If any of them has such changes, it names the files, tells you what
+to type once you have committed them, and stops. Other uncommitted changes don't stop a run, but
+it doesn't see them either.
+
 **If a run is cut short.** A design run is long, and you don't have to sit through it.
 Claude saves its work on your computer as it goes: your request, each finished part, your
 answers in your own words, and its screenshots and mock-ups. So nothing finished is lost

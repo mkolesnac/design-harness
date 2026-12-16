@@ -329,4 +329,5 @@ each record task's doc asks. Every design run that built ends with its
 work committed on its worktree's branch, never merged, the report naming the branch and
 the preview link (`docs/engine/steps.md` → 7); its lessons are filed by
 `/design-harness:lessons`, which the run starts at step 8 (`docs/engine/steps.md` → 8). A
-run a creation starts ends as `docs/engine/create.md` → „A part's start and end" says.
+run about to enter a worktree of its own ends before it starts, with one line that says so, where what it works on
+is not committed (`docs/engine/steps.md` → 1). A run a creation starts ends as `docs/engine/create.md` → „A part's start and end" says.
