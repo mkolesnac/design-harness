@@ -574,7 +574,7 @@ flowchart TD
 | Any other new feature | It is added to the product facts only, and the site stays as it is |
 | A new feature is worth more than a line | You are asked whether to redesign the page to give it a place of its own |
 | A page is about nothing but a feature that is gone | You are asked whether to take the page down. Recommended: yes, sending its visitors to the nearest page |
-| A customer's quote praises something that is gone | You are asked whether to take the quote off the page. Recommended: yes |
+| A customer's quote praises something that is gone | You are asked whether to take the quote off the page. Recommended: yes. It is also taken off the list of proof in your `PRODUCT.md`, so no later run puts it back |
 | A picture, or a part of the page visitors can use, shows the app as it no longer is | A wrong word in one drawn in the page's code is corrected. Otherwise you are asked whether to have it redrawn. Recommended: yes |
 
 The questions come together, before anything is changed, and each marks the answer Claude

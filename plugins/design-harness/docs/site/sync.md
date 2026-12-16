@@ -7,8 +7,8 @@ date in one pass, on one branch. The owner types `/design-harness:improve` and n
 after it: where the app's code is in the project, what changed is read from it and never
 asked of them.
 
-**Its output is a branch** holding the facts and the pages, never merged. **The merge is
-the owner's yes** to both: unlike a refresh of the facts (`docs/site/facts.md`), which
+**Its output is a branch** holding the facts, the pages and the records they take with
+them, never merged. **The merge is the owner's yes** to all of it: unlike a refresh of the facts (`docs/site/facts.md`), which
 asks before it writes, a sync shows its changes as a finished result. What no code can
 decide — whether a new capability gets a place of its own on a page, a page or a customer's
 quote that goes, a picture or an interactive element to make again — is asked (Step 4).
@@ -335,9 +335,13 @@ for the Impeccable references, since nothing is designed:
   them), the site's links to it rewritten, the page gone from `IDENTITY.md` → „Pages" and
   „Built so far" (a row it shares with other pages stays, for them);
 - **a quote taken down**: it goes from its one writer and from `PRODUCT.md`'s lines that list
-  it, so that no later run puts it back as proof the page omits.
+  it (`surfaces.<s>.records.product`: its „Trust is content" slot, and „Evidence on Hand"
+  where it lists it), so that no later run puts it back as proof the page omits; a slot it
+  was the only proof of is then written absent, in the form setup writes one („absent: no
+  testimonial yet"), and „Evidence on Hand", where the file has that section, then names
+  testimonials as absent; a file without it is given none.
 
-It commits the facts and the pages as one commit on the branch, then runs
+It commits the facts, the pages and these records as one commit on the branch, then runs
 `surfaces.<s>.checks` and fixes what its change broke. No record changes beyond these.
 
 ## Step 7 — Check
@@ -393,7 +397,8 @@ still coming.
 
 1. the preview link, then one sentence on what the sync did;
 2. **what changed on the site and why**: what was taken out or corrected, first, with the
-   price, a benefit and a page that went at its top; then what was reworded; then what was
+   price, a benefit and a page that went at its top, and a customer's quote taken down with
+   the lines of `PRODUCT.md` that listed it, and a slot of „Trust is content" it left absent; then what was reworded; then what was
    added. Each with its page, the old and the new words, and what changed in the app, or that
    the site said what the app, as far as its code shows, never did;
 3. what went into the product facts alone;
@@ -406,7 +411,7 @@ still coming.
    was asked and answered „for now", what was not asked for want of room; what the checks left
    open;
 5. new capabilities found that customers cannot reach yet, for the next sync;
-6. that merging the branch accepts the facts and the pages together, the branch's name,
+6. that merging the branch accepts the facts, the pages and the records they changed together, the branch's name,
    and the server's stop as `docs/engine/steps.md` → 7 → „The branch and the preview link"
    says. Then its „The lessons line". The sync never merges.
 

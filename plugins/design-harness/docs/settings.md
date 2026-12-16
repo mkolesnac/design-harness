@@ -466,7 +466,11 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   app's code and what the owner answers; then the owner, and `/design-harness:lessons`
   only on the owner's „Write it" to a criterion or a procedural rule it proposes, in
   the owner's words (`docs/engine/steps.md` → 8; `docs/site/records.md` → „Four
-  places").
+  places"); and on a `site` surface a sync, which, where the owner answers that a
+  customer's quote comes off the page, takes out the lines that list it („Trust is content", and
+  „Evidence on Hand" where it lists it) and writes a slot it was the only proof of absent,
+  with testimonials named absent in „Evidence on Hand" where the file has that section (`docs/site/sync.md` → „Step 6 — Build"), the merge the
+  owner's yes.
 - **Read by:** every run of the surface (the user or visitor, the honesty rules, the
   craft bar, the instructions). On a `site` surface: the trust list, Assessment A and the
   writer (`docs/site/core.md` → 3), `design-harness evaluate-copy` („Users" and „Voice",
