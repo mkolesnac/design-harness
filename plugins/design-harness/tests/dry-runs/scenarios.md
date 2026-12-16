@@ -33,7 +33,7 @@ which sets a change walks; a file added to a set here is added there
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10 (a, b), S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
-| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/ui/setup.md` and, for the rules of the found list it names, `docs/site/setup.md`, with `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md`, `setup/templates/everyday-ui-lane.template.md` and `setup/templates/everyday-ui-check.template.md` (N5; U1 rewrites the app's everyday section), `docs/engine/sync.md` (N4 (f) to (i), N10 (f)), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
+| **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/ui/setup.md` and, for the rules of the found list it names, `docs/site/setup.md`, with `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md`, `setup/templates/everyday-ui-lane.template.md` and `setup/templates/everyday-ui-check.template.md` (N5; U1 rewrites the app's everyday section), `docs/engine/sync.md` (N4 (f) to (i), N10 (f)), `docs/engine/create.md` (its „What a creation makes" says what is still to be made) and `docs/readme/run.md` (N4 (s) is routed by it), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
 | **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/` (N8 (b) adds a site), `skills/create/SKILL.md` and `docs/engine/create.md` (N8 (b) starts in a creation), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's setup reads them) |
 | **7 — The site and the README in step with the app** (the sync) | Y1, Y2, Y3, Y4, Y5 (a, b) | `docs/engine/sync.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses), `docs/engine/create.md` (its „What a creation makes" says what is still to be made), `docs/readme/sync.md` and the README reading, `docs/engine/setup.md` and `setup/templates/readme-everyday.template.md` (Y5 (a) rewrites the README's everyday section) |
 | **8 — A creation** (a new site and README in one go; a README or a site replaced) | C1, C2, C3, C4, C5, C6 | `skills/create/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C1, C3 and C5 write a README) |
@@ -2115,12 +2115,14 @@ a clone („The settings, P0") is the tool's output, not that line.
   (m) `/design-harness:improve`, nothing after it; (n) `/design-harness:improve the invoice list
   is heavy`; (o) `/design-harness:improve web`; (p) `/design-harness:improve site it has to
   convince an agency too`, the owner answering „Create it"; (q) the same with `auto` as its last word; (r)
-  `/design-harness:improve our website has to convince an agency too`, the owner answering „Not now".
+  `/design-harness:improve our website has to convince an agency too`, the owner answering „Not now";
+  (s) `/design-harness:improve readme`.
 - **State:** P0; State E. In (l) `app/PRODUCT.md` is absent; in (m) the settings name no `readme`
   surface and `docs/readme/` is absent. In (n) the settings were written before the app was there
   and name `web` and `readme` alone, the app's records as the fixture's. In (o) `site/PRODUCT.md` is
   absent and the session sits on the branch `launch`, not the default one. In (p), (q) and (r) there is
-  no `site/` folder, and the settings name `app` and `readme` alone.
+  no `site/` folder, and the settings name `app` and `readme` alone. In (s) the root's `README.md`
+  holds the title „wordbill" and one line under it.
 - **Expected route:** each run's step 0 checks the settings (`config show`) and reads the
   surfaces' kinds (`config show` without `--surface`) (`skills/improve/SKILL.md` →
   „Step 0", items 1 and 2). (a) The note names a screen of the app (the invoice list,
@@ -2161,6 +2163,8 @@ a clone („The settings, P0") is the tool's output, not that line.
   `/design-harness:create site it has to convince an agency too`; walk to there. (q) One line: there
   is no site, naming `/design-harness:create site`, and the run ends. (r) The note asks for work on
   a website the project has none of: the same offer (item 2), never the app; one line, and the run ends.
+  (s) A README that holds nothing yet is still to be made: no sync, but the design run that writes it,
+  routed to `docs/readme/run.md`; walk to there.
 - **Expected stops:** (c) the surface question, once; (p) and (r) the offer to make a site, once; no other run stops before its walk's
   end.
 - **Passes when:** each design run's surface is picked by a passage of

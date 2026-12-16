@@ -145,6 +145,9 @@ export const SETS = {
       'docs/site/voice.md',
       // N4 (f) to (i) and N10 (f) are syncs, walked to the site's own procedure.
       'docs/engine/sync.md',
+      // N4 (s): whether the README is still to be made, and the doc that routes it.
+      'docs/engine/create.md',
+      'docs/readme/run.md',
       // N4 (b) is routed by the site's run.md: it reads the look's line and finds its page.
       'docs/site/run.md',
       'tests/fixtures/profile/site/IDENTITY.md',

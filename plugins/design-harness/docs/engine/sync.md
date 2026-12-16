@@ -8,8 +8,7 @@ alone, once the app has moved on: what changed, what of it matters to a visitor 
 newcomer and where the site and the README say it are found by the run, in the code and on
 the pages. It asks only what neither can answer, in one call for each site and none for a
 README (an app whose code is in another repository takes one more, for what changed, and a
-sync that was cut short one first, whether to go on with it; a site or a README named that is not
-set up yet has its setup's questions first, `docs/engine/setup.md`), and it leaves one branch for
+sync that was cut short one first, whether to go on with it; a site or a README named that is made and not set up yet has its setup's questions first, `docs/engine/setup.md`), and it leaves one branch for
 the owner to merge.
 
 **It is no design run**: it draws nothing and scores nothing, and of `docs/engine/steps.md`
@@ -19,7 +18,7 @@ it follows only what it names.
 
 - **No surface named** — every marketing site of the project that is made and set up, one after
   another, then every README that is (the surfaces of kind `readme`).
-- **A site or a README named** — that one alone, set up first where it is not yet
+- **A site or a README named** — that one alone, where it is made, set up first where it is not yet
   (`skills/improve/SKILL.md` → „A surface not set up yet"); by a plain word (`site`, `readme`), every one
   of that kind.
 - **News of the product** („the export is gone") is one more change to look for at Step 1 and
@@ -39,8 +38,11 @@ screens, naming `/design-harness:improve <u>`, the run that judges the whole app
 
 The settings are checked, the surfaces known and an unfinished sync asked about before this
 doc is read (`skills/improve/SKILL.md` → „Step 0", items 1 and 2). A project with no
-site that is made and set up and no `readme` surface that is set up and whose README exists has nothing to sync: where news of the product
-brought the run here, it says so in one line and ends.
+site and no README that is made and set up (`skills/improve/SKILL.md` → „A sync, or a design run")
+has nothing to sync, and neither has news that names only a site or a README still to be made:
+where news of the product brought the run here, it says so in one line, naming
+`/design-harness:create site` or `/design-harness:create readme` for what is still to be made,
+and ends.
 
 ## The order
 

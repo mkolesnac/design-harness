@@ -95,7 +95,8 @@ is done, what you picked and what is left, and asks what to do:
   notes stay.
 - **Bring everything up to date**, offered when you typed no request, keeps the unfinished run
   for later and starts a catch-up instead. To work on something else, type it under "Other".
-  Where the unfinished work is itself a catch-up, or you have no site and no README that is set up, this answer is
+  Where the unfinished work is itself a catch-up, or you have no site and no README that is set up and has
+  something in it yet, this answer is
   called **Something else** and asks what to work on.
 
 A request about another page starts as usual, and the unfinished run stays saved. An
@@ -953,7 +954,7 @@ answer or ask for something different.
 | 1 · Understand | Settings it can't work out, only if `design-harness.json` is missing or out of date | all |
 | 1 · Understand | Setup's questions, about your product and what Claude found, only the first time you ask about that site, app or README (see "The first time: setup") | all |
 | 1 · Understand | Whether to continue an unfinished run or start fresh, only when you typed no request, or one about the same page, screen or README. A catch-up of one part asks only about an earlier catch-up. An unfinished setup is asked about whatever you ask for on that site, app or README | all |
-| 1 · Understand | What to improve (the site, the app or the README), only when you have more than one and your words could mean more than one of them, or when you typed none and have no site and no README that is set up to bring up to date | all |
+| 1 · Understand | What to improve (the site, the app or the README), only when you have more than one and your words could mean more than one of them, or when you typed none and have no site and no README that is set up and has something in it to bring up to date | all |
 | 1 · Understand | Whether to create a site or a README you asked about and don't have | site, README |
 | 1 · Understand | Which part of the app to review, the main app or a second area, only in a whole-app run on an app that has one | app |
 | 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run or a README run that shows screenshots of your app |

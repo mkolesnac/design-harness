@@ -239,7 +239,7 @@ project root, its case ignored) is not set up either where the settings name no 
 by a note that names the README.
 
 **The run sets its surface up first, then goes on.** Once the surface is picked — by item 3, or
-named for a sync (below) — and it is not set up, one line says so and what follows („Your site
+named for a sync that covers it (below) — and it is not set up, one line says so and what follows („Your site
 isn't set up for design runs yet. I'll do that first, with a few questions about the product, then go on
 with <the request, in the owner's words>."), and the run follows `docs/engine/setup.md` from its
 start to its end, where the surface's records are written and committed. Then it goes on where it
@@ -258,7 +258,7 @@ nothing else („set the app up for design runs") ends with it: its last line na
   turn. Another one not set up is left as it is, and nothing is said of it but in two cases:
   a setup of it that was cut short is named in the line that names the runs left
   (`docs/engine/saved-run.md` → „An unfinished run"), and a sync with no surface named, which
-  covers the surfaces that are set up, names each other site and README in its one line of what it
+  covers the sites and READMEs that are made and set up, names each other site and README in its one line of what it
   leaves out (`docs/engine/sync.md` → „What a sync covers").
 - **Under `auto`** nobody can answer a setup's questions: the run says in one line that the
   surface is not set up, names its own command without `auto`, and ends.
@@ -273,21 +273,24 @@ Decided at step 0, once item 2 has the surfaces and no unfinished run goes on:
 - **A sync** (`docs/engine/sync.md`), in two cases, never with `--spec` or `--verify`:
   - **nothing is asked**: the arguments are empty or name a site or a README alone (`auto`
     aside). It covers the one named, set up first where it is not, else every site and every
-    README that is set up;
+    README that is made and set up;
   - **the note is news of the product**: it says what the product does, costs or is called
     now, or no longer does („the yearly price is now $130", „the export is gone"), that the
     site or the README is behind it („the site still mentions the export"), or asks whether
     it is („is the site still up to date?"), and asks for nothing about how a page or a screen looks, reads
-    or works. It covers the site or the README named, alone or with a page, else every one; a
+    or works. It covers the site or the README named, alone or with a
+    page, set up first where it is not (one still to be made, below, is neither set up nor synced,
+    under `auto` too: `docs/engine/sync.md` → „What a sync covers" ends the run in one line), else
+    every one that is made and set up; a
     `ui` surface it names says where the product changed, not what to bring up to date.
 - **A design run** (items 3 and 4) — everything else, and these, which ask for nothing:
   - **a `ui` surface alone**: the run on the whole surface. A sync does not check an app's
     screens;
   - **a surface still to be made alone** — a site that is still its starter page, a README
-    that does not exist (`docs/engine/create.md` → „What a creation makes") —: the run that
+    that does not exist or holds nothing yet (`docs/engine/create.md` → „What a creation makes") —: the run that
     makes it, since it holds nothing to bring up to date;
-  - **no argument, in a project with no site that is made and set up and no `readme`
-    surface that is set up and whose README exists** (a sync with no surface named covers none that is not set up): item 3 picks the
+  - **no argument, in a project with no site and no README that is made and set up** (a sync
+    with no surface named covers no other): item 3 picks the
     surface.
 
 **The whole surface, asked for in words.** A note that asks for a review or an improvement
