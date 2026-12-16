@@ -169,7 +169,9 @@ digest).
 
 `/design-harness:create` needs nothing after it. It makes what the project lacks: a site,
 where there is none or only the starter page, and a README, where there is none. Words
-after it describe the product; `site` or `readme` first makes only that one. You
+after it describe the product; `site` or `readme` first makes only that one. Where what you
+name exists already, or nothing is missing, it asks whether to improve it, replace it with a new
+one, or leave it. A README of a title and a line or two counts as missing. You
 answer setup's questions, then pick the homepage's message, one of three looks, and any
 pictures it shows you alternatives for. Once the homepage is built, it asks whether to
 settle on that look and build the other pages. It then builds each other page by itself in

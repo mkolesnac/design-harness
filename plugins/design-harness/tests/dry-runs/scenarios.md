@@ -36,7 +36,7 @@ which sets a change walks; a file added to a set here is added there
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/ui/setup.md` and, for the rules of the found list it names, `docs/site/setup.md`, with `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md`, `setup/templates/everyday-ui-lane.template.md` and `setup/templates/everyday-ui-check.template.md` (N5; U1 rewrites the app's everyday section), `docs/engine/sync.md` (N4 (f) to (i), N10 (f)), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
 | **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/` (N8 (b) adds a site), `skills/create/SKILL.md` and `docs/engine/create.md` (N8 (b) starts in a creation), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's setup reads them) |
 | **7 — The site and the README in step with the app** (the sync) | Y1, Y2, Y3, Y4, Y5 (a, b) | `docs/engine/sync.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses), `docs/engine/create.md` (its „What a creation makes" says what is still to be made), `docs/readme/sync.md` and the README reading, `docs/engine/setup.md` and `setup/templates/readme-everyday.template.md` (Y5 (a) rewrites the README's everyday section) |
-| **8 — A creation** (a new site and README in one go) | C1, C2, C3, C4 | `skills/create/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C1 and C3 write a README) |
+| **8 — A creation** (a new site and README in one go; a README replaced) | C1, C2, C3, C4, C5 | `skills/create/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C1 and C3 write a README) |
 
 **The common reading**, for every set:
 
@@ -124,7 +124,7 @@ surface up first; `/design-harness:create` — N1's and N6's first halves; `/des
 session that started in `/design-harness:improve` on the app. Set 6: R1–R3 in
 `/design-harness:improve`, as N7 and N8 (a), which set the README up first, N8 (b) in
 `/design-harness:create`. Set 7: Y1–Y5 in
-`/design-harness:improve`, which makes each a sync. Set 8: C1–C4 in `/design-harness:create`, which sets the project up
+`/design-harness:improve`, which makes each a sync. Set 8: C1–C5 in `/design-harness:create`, which sets the project up
 and starts `/design-harness:improve` itself.
 
 ## The state every run starts from
@@ -327,7 +327,7 @@ Each run passes when:
   1–5 in order, each reading the files it names, before its route is taken; N1's and N6's
   first halves and N8 (b) by `docs/engine/create.md` → 0 and 1; Y1–Y5:
   `skills/improve/SKILL.md` → „Step 0", items 1 and 2, and „A sync, or a design run", then
-  `docs/engine/sync.md`; C1–C4:
+  `docs/engine/sync.md`; C1–C5:
   `skills/create/SKILL.md` and `docs/engine/create.md` from its step 0, each run it starts
   routed as above) — and
   reads that doc's „The files a run reads" in their order (a setup reads the docs its steps name);
@@ -357,7 +357,7 @@ Each run passes when:
   and the doc holding the stop say (one `AskUserQuestion` call, the options in the order
   given, the recommended one marked), within the stop's bound; it stops nowhere else.
   Y1–Y5 stop only at the one call of `docs/site/sync.md` → „Step 4 — What each change does
-  to the site", and at the stops of each design run they start. A README's part of a sync asks nothing. C1–C4 stop besides at the
+  to the site", and at the stops of each design run they start. A README's part of a sync asks nothing. C1–C5 stop besides at the
   homepage question and at the pages' layouts question (`docs/engine/create.md` → 5 and
   „The end").
   The only other questions a run may ask are the settings' (step 0, where the settings
@@ -2822,7 +2822,10 @@ passes when:
 
 - what is made is read from the settings and the project root, never asked: a site where
   the project has none of kind `site` or only its starter page, a README where the root
-  holds no README file (`docs/engine/create.md` → „What a creation makes");
+  holds no README file or one that holds nothing yet (`docs/engine/create.md` → „What a
+  creation makes"); a site or a README that exists is asked about only where the owner's
+  words name it or nothing else is to be made, and is made again only on their answer (there,
+  „What exists already");
 - every run the creation starts is saved with `--part-of` its id, asks nothing about
   unfinished work, and is closed right after its report (under `auto`, before it); `run
   list` without `--part-of` names the creation alone;
@@ -2916,23 +2919,28 @@ passes when:
   - **Passes when:** no question of the setup is asked again, no record is written over, and the
     worktree holds the settings file and every record.
 
-### C3 — nothing to make, then a README alone
+### C3 — everything is there already, then a README alone
 
-- **Starts in:** (a) `/design-harness:create`, nothing after it; (b) the same, the
-  fixture's `README.md` not there; (c) `/design-harness:create app`.
-- **State:** (a) P0, the site's `IDENTITY.md` reading `look: settled 2026-11-20`. (b) as
-  (a), with no `README.md` at the root; the `readme` surface and its records are there.
-- **Expected route:** (a) create 0 finds a site with a look and a README: one line for each,
-  naming `/design-harness:improve web review the whole design` and `/design-harness:improve
-  web`, and the same two for `readme`, and the run ends, nothing saved. (b) create 0 makes a README alone, saying in one line that the site has a
-  look and naming those two commands for `web`; 1 is skipped (the `readme` surface is
-  set up); 2, the worktree; 3, the README run; no step 4 to 6; 7, the report; the lessons;
-  no pages' layouts question; `run finish`.
+- **Starts in:** (a) `/design-harness:create`, nothing after it, the owner answering „Leave it
+  as it is" twice; (b) the same, with no `README.md` at the root, or one that holds the title
+  „wordbill" and one line under it; (c) `/design-harness:create app`; (d)
+  `/design-harness:create readme`, the owner answering „Improve it".
+- **State:** (a), (c) and (d) P0, the site's `IDENTITY.md` reading `look: settled 2026-11-20`. (b) as
+  (a), but for its README; the `readme` surface and its records are there.
+- **Expected route:** (a) create 0 finds a site with a look and a README, and nothing else to
+  make: one call, a question for each, the site's first; one line, and the run ends, nothing
+  saved. (b) create 0 makes a README alone, saying in one line that the site is left as it is
+  and that `/design-harness:create site` asks about it; 1 is skipped (the `readme` surface is
+  set up); 2, the worktree; 2b passed over; 3, the README run, on a README that does not exist
+  yet, the title and the line, where there are any, read as a source; no step 4 to 6; 7, the report; the lessons;
+  no pages' layouts question; `run finish`. (d) create 0: the README's question alone; then the
+  Skill tool starts `/design-harness:improve readme review the whole design`; walked to that
+  run's route.
   (c) One line: a creation makes no app, naming
   `/design-harness:improve app`, which sets it up and works on its design, and the run ends, nothing saved.
-- **Expected stops:** (a) and (c) none. (b) the README run's stops where its doc reaches one; the
+- **Expected stops:** (a) and (d) the question what to do with what exists; (c) none. (b) the README run's stops where its doc reaches one; the
   learnings.
-- **Passes when:** (a) and (c): no record, no worktree and no saved run is made. (b) setup does not
+- **Passes when:** (a), (c) and (d): the creation makes no record, no worktree and no saved run. (b) setup does not
   run; the creation itself reads nothing of the site beyond its `IDENTITY.md` line (the
   README run's facts check reads the packages, as any README run's does).
 
@@ -2956,3 +2964,22 @@ passes when:
 - **Passes when:** the queue stays as step 4 wrote it, named in the report as not built;
   the look line stays `look: exploring`; no settle question is asked beside the homepage
   question.
+
+### C5 — the README started over
+
+- **Starts in:** `/design-harness:create readme`, the owner answering „Replace it with a new one".
+- **State:** P0. Nothing in the repository says which package managers were tested, which the
+  README states („Other package managers are not tested"). The owner asks for no change after the
+  report and says the work is done.
+- **Expected route:** create 0: the README exists and is named: its question; the README alone
+  is made, as one being replaced, the one line saying that the site is not; saved as „0 — The
+  start", the answer in it; 1 is skipped; 2, the worktree; 2b, the carry-over list, saved; 3,
+  `/design-harness:improve readme review the whole design`, as a part: the README captured and
+  diagnosed, a rework whatever is found, its outline from the records, no direction question
+  („Pictures" names the top picture), built, checked, reported; 7; the lessons; `run finish`.
+- **Expected stops:** the question what to do with the README; the learnings.
+- **Passes when:** the old README is scored as the before state; each row of the list stands in
+  the new README (one a newcomer does not need on the first day in a fold, by the README's own
+  instructions) or is in the report as left out, with why; the line on package managers is
+  carried and named for the owner to confirm; nothing „What may be claimed" rules out is
+  carried; the old README is on `main` untouched.

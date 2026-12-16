@@ -36,7 +36,18 @@ surface's root, `surfaces.<s>.root`, as GitHub shows it on the repository's page
   only a README holds („the install section", „the badges") (`skills/improve/SKILL.md` →
   „Step 0", item 3).
 - **A README that does not exist yet** is a scope too: the run writes it from the
-  records, its before state being the empty page, said so in one line.
+  records, its before state being the empty page, said so in one line. One that holds nothing
+  yet (`docs/engine/create.md` → „What a creation makes") counts as one, here and in
+  `docs/readme/core.md`: its few words are read as a source, beside the records.
+- **A README being replaced** — a creation's run, where the owner asked for a new one in place of
+  the one that is there (`docs/engine/create.md` → „What exists already"). It is captured,
+  inventoried and diagnosed as any README, so the report sets the new one beside it. What differs: the decision is
+  a rework, whatever the diagnosis finds; its outline is written from the records and the
+  outcomes, never from the old outline; the creation's carry-over list (there, 2b) goes to
+  whoever writes the outline and to the builder, each carried row given its place in the README
+  or in a file it links to, and step 4 prints each one left out, with why; and where the
+  direction question is asked, neither „Fixes only" nor „Verdict only" is offered. A picture or a
+  file only the old README showed stays in the repository and is named in the report.
 
 **`--spec` and `--verify` are a site's and a product UI's**: a README is built by the run
 itself, with nothing for a project's own planning to build. A README run given either

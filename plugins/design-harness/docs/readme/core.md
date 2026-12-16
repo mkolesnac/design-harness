@@ -247,7 +247,8 @@ first step; FIRST-SCREEN below 4 and FIRST-STEP no are findings of the page.
 „Decide what the change needs") reads so here:
 
 - **Fixes** — the README keeps its outline: a stale fact, a sentence, a section's
-  order within it, a picture fixed or added in place, a finding of `doc-rules`.
+  order within it, a picture fixed or added in place, a finding of `doc-rules`. A README
+  being replaced (`docs/readme/run.md` → „The scope") is a rework, never this.
 - **Rework** — the README's outline changes: a new first screen, sections reordered,
   merged or cut, a section moved to a file the README links to (a new file in the
   repository, or one it already links to), new pictures. A rework is built in the run,
@@ -295,7 +296,7 @@ Where the rework rendered two directions, the direction question is the engine's
 option per direction, the one 3 → „Rework" recommends first and marked
 „(Recommended)", each option's description giving its reading's FIRST-SCREEN, then
 „Fixes only — keep the current outline" where fixes were found too, and „Verdict only —
-build nothing"; the sheet is `design-harness option-sheet` of the two first screens at
+build nothing" (neither on a README being replaced: `docs/readme/run.md` → „The scope"); the sheet is `design-harness option-sheet` of the two first screens at
 the judging viewport, light and dark.
 
 ## 5 — Build

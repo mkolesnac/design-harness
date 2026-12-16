@@ -579,7 +579,8 @@ merge, and Claude corrects it on the branch.
 
 A **README run** rewrites your repository's README, the file GitHub shows on your
 repository's page, for the person who opens it first. Where there is no README yet,
-`/design-harness:create readme` writes the first one. You type
+`/design-harness:create readme` writes the first one. Where there is one, the same command can
+start it over (see "Making a new site or README in one go"). To improve the one you have, you type
 `/design-harness:improve readme review the whole design`, or describe the problem in your own words, such as
 `/design-harness:improve the README is a wall of text`.
 
@@ -632,8 +633,22 @@ repository's root.
 there is none, and a README, where your repository has none. A site that is still the
 starter site counts as none. The starter site is a single placeholder page with your
 product's name and description and no design yet, which the command makes first and then builds on. You type it alone, or
-add `site` or `readme` to make only one of the two. Any other words are read as a description of your product. A site
-or README that already exists is left alone: improving it is `/design-harness:improve`'s.
+add `site` or `readme` to make only one of the two. Any other words are read as a description of your product.
+
+**If you already have one**, nothing is overwritten. When only one of the two is missing,
+the command makes that one and leaves the other alone. When you name something that exists
+(`/design-harness:create readme`), or nothing is missing, it asks what you want:
+
+- **Improve it** keeps what is there and makes it better. It carries on as
+  `/design-harness:improve`, with nothing more to type.
+- **Replace it with a new one** starts over. Claude first lists what the old README says, such
+  as its commands, its licence and its links. What is still true goes into the new one, and the
+  report lists what was left out and what it could not check. The new README is built on a
+  branch, so the old one stays as it is until you merge, and git keeps it after that.
+- **Leave it as it is** changes nothing.
+
+A README with only a title and a line or two, like the one GitHub adds to a new repository,
+counts as missing: Claude writes a real one without asking.
 
 It works in this order:
 
@@ -908,6 +923,7 @@ answer or ask for something different.
 | 4 · Propose | Which account's screens the README may show, only when it needs a screenshot of your app and your notes name no account | README |
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
+| At the start | Improve, replace or leave a site or README that already exists, only when you name it or nothing is missing | `/design-harness:create` |
 | After the homepage | Settle on this look and build the other pages, see three other looks, or stop | `/design-harness:create` |
 | At the end | Keep the built pages' layouts as they are, all in one answer | `/design-harness:create` |
 | Learn | Which lessons to keep, all in one answer | all |

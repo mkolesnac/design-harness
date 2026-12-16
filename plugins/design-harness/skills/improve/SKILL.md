@@ -43,8 +43,8 @@ which is built directly within the surface's records, as the everyday section of
 `CLAUDE.md` says (`docs/settings.md` → „The everyday section of a surface's
 `CLAUDE.md`"; on a site, a new page and new copy stay a design run's); filing a session's lessons
 outside a run, which is `/design-harness:lessons`'s; making a site that is still its
-starter page, or a README that does not exist, in one go, which is
-`/design-harness:create`'s (it starts this skill for each of its runs).
+starter page, or a README that does not exist, in one go, or a new README in place of the old
+one, which is `/design-harness:create`'s (it starts this skill for each of its runs).
 
 ## Arguments
 
