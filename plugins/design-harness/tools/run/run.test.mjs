@@ -60,7 +60,7 @@ describe('the arguments', () => {
     expect(parseArgs(['start', '--command', 'improve', '--scratch', '/s', '--auto'])).toEqual({ verb: 'start', command: 'improve', scratch: '/s', auto: true });
     expect(parseArgs(['resume', '20261214-7f3a', '--scratch', '/s', '--take-over'])).toEqual({ verb: 'resume', id: '20261214-7f3a', scratch: '/s', 'take-over': true });
     expect(parseArgs(['finish'])).toEqual({ verb: 'finish' });
-    expect(parseArgs(['start', '--command', 'create', '--scratch', '/s', '--part-of', '20261214-7f3a']).command).toBe('create');
+    expect(parseArgs(['start', '--command', 'create-site', '--scratch', '/s', '--part-of', '20261214-7f3a']).command).toBe('create-site');
     expect(parseArgs(['list', '--part-of', '20261214-7f3a'])).toEqual({ verb: 'list', 'part-of': '20261214-7f3a' });
   });
 
@@ -293,8 +293,8 @@ describe("the run's own worktree", () => {
   test("goes back to what a part's last finished step left there, not only its own", () => {
     const repo = makeRepo();
     const one = session('one');
-    const whole = idOf(one.run(repo, 'start', '--command', 'create', '--scratch', one.scratch).out);
-    const tree = addWorktree(repo, 'create');
+    const whole = idOf(one.run(repo, 'start', '--command', 'create-site', '--scratch', one.scratch).out);
+    const tree = addWorktree(repo, 'create-site');
     const wholeFolder = join(one.scratch, whole);
     note(wholeFolder, '2 — The worktree');
     expect(one.run(tree, 'save', '--step', '2 — The worktree', '--entered-tree').code).toBe(0);
@@ -314,7 +314,7 @@ describe("the run's own worktree", () => {
   test("a creation taken over from another window brings its parts with it", () => {
     const repo = makeRepo();
     const one = session('one', { pid: windowProcess() });
-    const whole = idOf(one.run(repo, 'start', '--command', 'create', '--scratch', one.scratch).out);
+    const whole = idOf(one.run(repo, 'start', '--command', 'create-site', '--scratch', one.scratch).out);
     const page = start(one, repo, '--part-of', whole);
     const other = start(one, repo, '--part-of', whole);
     const two = session('two');
@@ -328,11 +328,11 @@ describe("the run's own worktree", () => {
   test("the files a creation's own setup committed are not the project's changes since", () => {
     const repo = makeRepo();
     const one = session('one');
-    const whole = idOf(one.run(repo, 'start', '--command', 'create', '--scratch', one.scratch).out);
+    const whole = idOf(one.run(repo, 'start', '--command', 'create-site', '--scratch', one.scratch).out);
     writeFileSync(join(repo, 'PRODUCT.md'), 'set up\n');
     git(['add', '-A'], repo);
     git(['commit', '-q', '-m', 'set up'], repo);
-    const tree = addWorktree(repo, 'create-3');
+    const tree = addWorktree(repo, 'create-site-3');
     note(join(one.scratch, whole), '2 — The worktree');
     expect(one.run(tree, 'save', '--step', '2 — The worktree', '--entered-tree').code).toBe(0);
     const two = session('two');
@@ -348,8 +348,8 @@ describe("the run's own worktree", () => {
   test("a part resumed in a tree it did not make names the commits made after its last step", () => {
     const repo = makeRepo();
     const one = session('one');
-    const whole = idOf(one.run(repo, 'start', '--command', 'create', '--scratch', one.scratch).out);
-    const tree = addWorktree(repo, 'create-2');
+    const whole = idOf(one.run(repo, 'start', '--command', 'create-site', '--scratch', one.scratch).out);
+    const tree = addWorktree(repo, 'create-site-2');
     note(join(one.scratch, whole), '2 — The worktree');
     expect(one.run(tree, 'save', '--step', '2 — The worktree', '--entered-tree').code).toBe(0);
     const part = start(one, tree, '--part-of', whole);
@@ -566,7 +566,7 @@ describe('the end of a run', () => {
   test("a creation's parts are gone on with through it, and go with it", () => {
     const repo = makeRepo();
     const one = session('one');
-    const whole = one.run(repo, 'start', '--command', 'create', '--scratch', one.scratch);
+    const whole = one.run(repo, 'start', '--command', 'create-site', '--scratch', one.scratch);
     const wholeId = idOf(whole.out);
     const setup = one.run(repo, 'start', '--command', 'setup', '--scratch', one.scratch, '--part-of', wholeId);
     const setupId = idOf(setup.out);
@@ -596,7 +596,7 @@ describe('the end of a run', () => {
     expect(existsSync(record(repo, setupId))).toBe(false);
     expect(existsSync(record(repo, wholeId))).toBe(false);
 
-    const again = idOf(one.run(repo, 'start', '--command', 'create', '--scratch', one.scratch).out);
+    const again = idOf(one.run(repo, 'start', '--command', 'create-site', '--scratch', one.scratch).out);
     const part = idOf(one.run(repo, 'start', '--command', 'setup', '--scratch', one.scratch, '--part-of', again).out);
     expect(one.run(repo, 'finish', again).code).toBe(0);
     expect(existsSync(record(repo, part))).toBe(false);

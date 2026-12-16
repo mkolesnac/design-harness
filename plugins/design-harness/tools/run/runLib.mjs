@@ -4,7 +4,7 @@
  * `runStore.mjs`'s.
  */
 
-export const COMMANDS = ['create', 'improve', 'setup', 'sync'];
+export const COMMANDS = ['create-site', 'create-readme', 'improve', 'setup', 'sync'];
 
 /** The file of the run's folder that tells a later session what each step found. */
 export const NOTES_FILE = 'run.md';

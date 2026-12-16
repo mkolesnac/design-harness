@@ -4,7 +4,7 @@ look: exploring
 
 The look the site is built in. Line 1 is the look's mode: `look: exploring` until the
 owner settles a look by the settle question a site run asks at its end, or
-`/design-harness:create` once its homepage is built (or
+`/design-harness:create-site` once its homepage is built (or
 `/design-harness:improve {{surface}} settle`), which writes `look: settled <date>` and the owner's
 words under it.
 

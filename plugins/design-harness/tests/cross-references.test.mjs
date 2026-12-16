@@ -25,7 +25,8 @@ import { PLUGIN_ROOT } from './helpers.mjs';
 /** The procedure's text, where its references stand (the vendored skills keep their own). */
 const SCANNED = [
   'docs',
-  'skills/create',
+  'skills/create-readme',
+  'skills/create-site',
   'skills/improve',
   'skills/lessons',
   'agents/dry-run-walker.md',

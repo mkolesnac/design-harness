@@ -6,7 +6,7 @@ design-harness is a plugin for Claude Code that redesigns your product's **marke
 site** and your **app**, one page or screen at a time, the way a careful design studio
 would. It can also rewrite your repository's **README**, the page GitHub shows on your
 repository, so a newcomer understands it in a glance. If your project has no site or no
-README yet, it can make them from nothing in one go.
+README yet, it can make either from nothing.
 
 You say what feels wrong, for example "the invoice list is heavy" or "the pricing page
 doesn't convince", and Claude takes it from there. It photographs the page in every state,
@@ -18,21 +18,27 @@ so the next run starts closer to what you want.
 
 ## How you use it
 
-Everything goes through three commands, typed in Claude Code, in your project:
+Everything goes through four commands, typed in Claude Code, in your project:
 
 ```mermaid
 flowchart LR
-  create(["/design-harness:create<br>when you have no site or README yet,<br>or want to start over"]) --> improve(["/design-harness:improve<br>each time you want something improved,<br>or brought up to date"])
-  improve --> lessons(["/design-harness:lessons<br>when you are done:<br>keep what you taught it"])
+  site(["/design-harness:<br>create-site<br>when you have no website,<br>or want to start it over"]) --> improve(["/design-harness:<br>improve<br>each time you want something improved,<br>or brought up to date"])
+  readme(["/design-harness:<br>create-readme<br>when you have no README,<br>or want to start it over"]) --> improve
+  improve --> lessons(["/design-harness:<br>lessons<br>when you are done:<br>keep what you taught it"])
   lessons -. "next request" .-> improve
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
-  class create,improve,lessons you
+  class site,readme,improve,lessons you
 ```
 
-- **`/design-harness:create`** is for a site or a README you don't have yet. You type it
-  alone, and it makes whichever is missing, or both, in one go, on one branch (see "Making a new
-  site or README in one go"). It can also start over: if you already have the one you name, or have both, it asks
-  whether to improve what is there, replace it with a new one, or leave it.
+- **`/design-harness:create-site`** makes a marketing website, all its pages in one go, on one
+  branch (see "Making a new website"). You type it alone. It leaves your README as it is. If you
+  already have a website, it asks whether to improve it, replace it with a new one, or leave it.
+- **`/design-harness:create-readme`** writes the README at your repository's root (see "Making a
+  new README"). You type it alone too, and it leaves your website as it is. If you already have a
+  README, it asks the same question.
+
+  If you want both a website and a README, run one command, merge its branch, then run the other.
+  The order is up to you.
 - **`/design-harness:improve`** is for what you have and want better. Followed by what you want in your own words, it is a
   **design run**: one request carried all the way to a finished, checked change.
   Examples: `/design-harness:improve the invoice list is heavy`, or name the page:
@@ -44,7 +50,7 @@ flowchart LR
   "Keeping the site and the README in step with your app").
 
   If you ask for something on a site or a README you don't have, it offers to create one and
-  then carries on as `/design-harness:create`.
+  then carries on as `/design-harness:create-site` or `/design-harness:create-readme`.
 - **`/design-harness:lessons`** turns what you rejected or corrected into notes the next
   run reads. You rarely type it: a run starts it for you when you say the work is done.
 
@@ -107,7 +113,7 @@ choose whether to go on there or here. A window that crashed or was closed doesn
 open. Your app's password is never saved, so if your sign-in has expired meanwhile, you
 sign in again.
 
-A catch-up, a setup and `/design-harness:create` are saved too, and you are asked the
+A catch-up, a setup and the two create commands are saved too, and you are asked the
 same question when you type the command again, or for a setup `/design-harness:improve` alone.
 **Continue** on a setup keeps the answers you gave, asks the rest, then goes on
 with what you had asked for. **Start fresh** asks its questions from the beginning,
@@ -439,7 +445,7 @@ that needs a new layout, it draws one and builds it if its checks pass, without 
 
 "Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
 pick the site's structure, meaning which pages there are and how they link, from 2–3
-proposals. The one exception is a site made by `/design-harness:create` where there was none:
+proposals. The one exception is a site made by `/design-harness:create-site` where there was none:
 there Claude picks the structure itself.
 
 ### Last checks on a finished page
@@ -599,8 +605,8 @@ merge, and Claude corrects it on the branch.
 
 A **README run** rewrites your repository's README, the file GitHub shows on your
 repository's page, for the person who opens it first. Where there is no README yet,
-`/design-harness:create readme` writes the first one. Where there is one, the same command can
-start it over (see "Making a new site or README in one go"). To improve the one you have, you type
+`/design-harness:create-readme` writes the first one. Where there is one, the same command can
+start it over (see "If you already have one"). To improve the one you have, you type
 `/design-harness:improve readme review the whole design`, or describe the problem in your own words, such as
 `/design-harness:improve the README is a wall of text`.
 
@@ -647,56 +653,20 @@ which pictures it shows) and its `DESIGN.md` (the pictures' colours and fonts). 
 pictures live in `docs/readme/pictures/`. A README run works on the README at your
 repository's root.
 
-## Making a new site or README in one go
+## Making a new website
 
-`/design-harness:create` makes what your project doesn't have yet: a marketing site, where
-there is none, and a README, where your repository has none. A site that is still the
-starter site counts as none. The starter site is a single placeholder page with your
-product's name and description and no design yet, which the command makes first and then builds on. You type it alone, or
-add `site` or `readme` to make only one of the two. Any other words are read as a description of your product.
+`/design-harness:create-site` makes a marketing website where your project has none. A site that
+is still the starter site counts as none. The starter site is a single placeholder page with your
+product's name and description and no design yet, which the command makes first and then builds
+on. You type the command alone. You can add words that describe your product, which saves you some
+of the questions. If you already have a website, it asks what to do with it first (see "If you
+already have one", below).
 
-**If you already have one**, nothing is overwritten. When only one of the two is missing,
-the command makes that one and leaves the other alone. When you name something that exists
-(`/design-harness:create site`), or nothing is missing, it asks what you want. If you
-name neither and have both, it asks about each one separately, so you can replace one and leave the other. If your words
-already ask for a new one, such as "start my site over", it doesn't ask.
-
-- **Improve it** keeps what is there and makes it better. Claude starts a design run on the
-  whole site or README, and you have nothing more to type.
-- **Replace it with a new one** starts over. The new one is built on a branch, so the old one
-  stays as it is until you merge, and git keeps it after that. Claude first lists what the old
-  one says, such as a price, a licence, a contact address or where a form sends its answers.
-  What is still true goes into the new one. The report lists what was left out and what Claude
-  could not check. A new README asks you as little as any README run.
-- **Leave it as it is** changes nothing.
-
-**Replacing a site** changes its text, its layouts and its look. These things stay:
-
-- **Its folder, its technology and how it is published**, so your hosting keeps working.
-- **The words of your legal pages and of dated ones**, such as articles and release notes. They
-  get the new look's header, footer and page titles.
-- **Links that lead to it.** You pick which pages the new site has, from two or three proposals
-  or today's own set of pages. When a page goes, its old address leads to the page that takes
-  its place.
-
-You then pick a new message and a new look, as for a new site. Keeping today's message or look
-is not offered, because you asked to start over. If you stop before every page is built again,
-the remaining pages keep their old text under the new header and footer. They work, but
-the site is half old and half new. If you don't want to publish it like that, let Claude build
-the rest before you merge.
-
-To keep your pages and what they say and change only the look, don't replace the site. Type
-`/design-harness:improve site new design language` instead.
-
-A README with only a title and a line or two, like the one GitHub adds to a new repository,
-counts as missing: Claude writes a real one without asking.
-
-Once it knows what to make, it works in this order:
+It works in this order:
 
 ```mermaid
 flowchart TD
-  setup(["Set the project up<br>only where needed"]) --> readme["Write the README"]
-  readme --> home(["Build the homepage<br>you pick the message and the look"])
+  setup(["Set the project up<br>only where needed"]) --> home(["Build the homepage<br>you pick the message and the look"])
   home --> settle(["Settle on this look<br>and build the other pages?"])
   settle --> pages["Build each other page<br>in that look, by itself"]
   pages --> review(["Look at the whole site<br>keep the pages' layouts?"])
@@ -706,11 +676,9 @@ flowchart TD
 
 The pink, rounded boxes are where you answer questions.
 
-- **Setup** prepares what is being made, and your app too if it isn't set up yet, so the new
+- **Setup** prepares the site, and your app too if it isn't set up yet, so the new
   site can show its screens (see "The first time: setup"). It commits the files it writes on
   the branch you are on, because the build starts from them.
-- **The README** comes first because it is quick. It asks little: at most which of two
-  opening pictures you prefer, or which account's screens of your app it may show.
 - **The homepage** comes from a design run on the whole site. That run decides which
   pages the site has, then designs and builds the homepage, and lists the other pages to
   build. On a new site it decides the pages without asking you, because nothing is public yet
@@ -737,18 +705,71 @@ The pink, rounded boxes are where you answer questions.
   settled"). A page you leave open gets three new layouts to choose from the next time you
   run `/design-harness:improve` on it.
 
-Everything is built on one branch, so one merge brings in the whole site and the README.
+Everything is built on one branch, so one merge brings in the whole site.
 Claude never merges it. Building a whole site takes hours. You don't have to sit through
-it. If it is cut short, type `/design-harness:create` again. As with any run (see "If a
+it. If it is cut short, type `/design-harness:create-site` again. As with any run (see "If a
 run is cut short"), it asks whether to continue or start fresh. Continue goes on where it
 stopped, with your picks kept. Start fresh throws away the branch with everything built on
 it, but keeps the files setup wrote, which are already committed.
 
+## Making a new README
+
+`/design-harness:create-readme` writes the README at your repository's root where there is none.
+In a repository that holds several projects, that is the README of the whole repository, never
+the one of a single project's folder. A README with only a title and a line or two, like the one
+GitHub adds to a new repository, counts as none: Claude writes a real one without asking. You type
+the command alone. You can add words that describe your project.
+
+It works in two steps:
+
+- **Setup** writes the README's notes, where there are none yet. You confirm or correct what
+  Claude read in your code about who reads the README and what they must be able to do after
+  reading it. It may also ask how the pictures should look (see "The first time: setup"). It
+  commits the notes on the branch you are on.
+- **A README run** then writes the README itself, on a branch that you merge (see "README runs").
+  It asks at most which of two opening pictures you prefer, and which test account's screens of
+  your app the README may show.
+
+If it is cut short, type the same command again.
+
+## If you already have one
+
+Nothing is overwritten. When you type `/design-harness:create-site` and have a website, or
+`/design-harness:create-readme` and have a README, the command asks what you want. It doesn't ask
+where the words you added already say so, as in `/design-harness:create-site start my site over`.
+
+- **Improve it** keeps what is there and makes it better. Claude starts a design run on the
+  whole site or README right away, with the questions such a run asks.
+- **Replace it with a new one** starts over. The new one is built on a branch, so the old one
+  stays as it is until you merge, and git keeps it after that. Claude first lists what the old
+  one says, such as a price, a licence, a contact address or where a form sends its answers.
+  What is still true goes into the new one. The report lists what was left out and what Claude
+  could not check. A new README asks you as little as any README run.
+- **Leave it as it is** changes nothing.
+
+**Replacing a site** changes its text, its layouts and its look. These things stay:
+
+- **Its folder, its technology and how it is published**, so your hosting keeps working.
+- **The words of your legal pages and of dated ones**, such as articles and release notes. They
+  get the new look's header, footer and page titles.
+- **Links that lead to it.** You pick which pages the new site has, from two or three proposals
+  or today's own set of pages. When a page goes, its old address leads to the page that takes
+  its place.
+
+You then pick a new message and a new look, as for a new site. Keeping today's message or look
+is not offered, because you asked to start over. If you stop before every page is built again,
+the remaining pages keep their old text under the new header and footer. They work, but
+the site is half old and half new. If you don't want to publish it like that, let Claude build
+the rest before you merge.
+
+To keep your pages and what they say and change only the look, don't replace the site. Type
+`/design-harness:improve site new design language` instead.
+
 ## The first time: setup
 
 Setup is no command of its own. `/design-harness:improve` does it for the site, the app or the
-README you ask about, the first time you ask, and `/design-harness:create` does it for what it
-makes, even in an empty project or for a product that is still only an idea. Typing
+README you ask about, the first time you ask, and the two create commands do it for what they
+make, even in an empty project or for a product that is still only an idea. Typing
 `/design-harness:improve` alone in a project where nothing is set up asks what you want to
 improve, where there is more than one thing, then sets that up. Setup asks only what it cannot read from your code. You can
 leave any interview question open, and Claude then leaves it open too. What it drafts by
@@ -776,7 +797,7 @@ flowchart LR
   for a key in the chat. Without keys, runs draw pictures in code instead.
 - **What is set up.** Only what your request is about. Asking about the invoice list sets up
   your app and nothing else; your site and your README wait until you first ask about them.
-  `/design-harness:create` also sets up an app that is there, so the new site can show its
+  `/design-harness:create-site` also sets up an app that is there, so the new site can show its
   screens.
   Claude finds a site or an app by its code, and asks only what the code can't say, such as
   which folder holds the site. With `auto`, which means nobody is there to answer, a run on
@@ -866,7 +887,7 @@ flowchart LR
   lists what it reads there about who opens the README first and what they must be able
   to do after reading it, for you to confirm or correct in one answer. It asks how the
   README's pictures should look only when your site's notes name no colour to borrow. A project with no
-  README yet starts with `/design-harness:create`, which writes one.
+  README yet starts with `/design-harness:create-readme`, which writes one.
 - **At the end**, setup commits what it wrote on the branch you are on, because a design run
   works on a copy of your project made from a commit. It pushes nothing. It lists what it
   drafted and what is still open, then goes on with your request without waiting. On a site,
@@ -966,18 +987,18 @@ numbers and adds what speaks for and against each. To see one at full size, ask 
 | 3 · Diagnose | Where to read about your product, only before a page's message, when it isn't in this repository and you haven't said | site |
 | 3 · Diagnose | A fix that a rule of yours forbids, or a part of a new screen's brief that one forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
 | 4 · Propose | Which alternative, only when it drew several, with "keep today's" as an answer too, except on a site or a README being replaced | all |
-| 4 · Propose | The site's structure (whole-site runs, but in `/design-harness:create` only when it replaces a site), the page's message, the look or layout, whether to build a new layout when Claude recommends your current page, which of two versions of a section, redrawn pictures and photographs | site |
+| 4 · Propose | The site's structure (whole-site runs, but in `/design-harness:create-site` only when it replaces a site), the page's message, the look or layout, whether to build a new layout when Claude recommends your current page, which of two versions of a section, redrawn pictures and photographs | site |
 | 4 · Propose | Which account's screens the README may show, only when it needs a screenshot of your app and your notes name no account | README |
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
-| At the start | Improve, replace or leave a site or README that already exists, only when you name it or nothing is missing. For a site you replace, then also which pages it has | `/design-harness:create` |
-| After the homepage | Settle on this look and build the other pages, see three other looks, or stop | `/design-harness:create` |
-| At the end | Keep the built pages' layouts as they are, all in one answer | `/design-harness:create` |
+| At the start | Improve, replace or leave the site or README that already exists. For a site you replace, then also which pages it has | `/design-harness:create-site`, `/design-harness:create-readme` |
+| After the homepage | Settle on this look and build the other pages, see three other looks, or stop | `/design-harness:create-site` |
+| At the end | Keep the built pages' layouts as they are, all in one answer | `/design-harness:create-site` |
 | Learn | Which lessons to keep, all in one answer | all |
 
-`/design-harness:create` also asks the questions of setup and of the runs it starts, as
+The two create commands also ask the questions of setup and of the runs they start, as
 listed above, except the site's structure where there was no site before, the settle question at the end of a run, and
-anything in the pages it builds by itself.
+anything in the pages `/design-harness:create-site` builds by itself.
 
 A catch-up is not a design run. It has one such moment of its own, the questions listed
 under "Keeping the site and the README in step with your app", and it asks first about work that was cut

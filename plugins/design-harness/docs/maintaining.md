@@ -5,8 +5,8 @@
 The procedure is the skill every run starts in (`skills/improve/SKILL.md`), the engine
 (`docs/engine/steps.md`), the site docs (`docs/site/*.md`), the product-UI docs
 (`docs/ui/*.md`), the lessons skill (`skills/lessons/SKILL.md`), the sync
-(`docs/engine/sync.md`, `docs/site/sync.md`, `docs/readme/sync.md`), the create skill (`skills/create/SKILL.md`, with
-`docs/engine/create.md`), the setup (`docs/engine/setup.md`, with `docs/site/setup.md`,
+(`docs/engine/sync.md`, `docs/site/sync.md`, `docs/readme/sync.md`), the two create skills
+(`skills/create-site/SKILL.md` and `skills/create-readme/SKILL.md`, with `docs/engine/create.md`), the setup (`docs/engine/setup.md`, with `docs/site/setup.md`,
 `docs/ui/setup.md` and `docs/readme/setup.md`) and what it
 writes (`setup/templates/`, `setup/scaffold/`); a consuming project adds
 its records (`PRODUCT.md` with its „Design-run instructions", `IDENTITY.md`, `DESIGN.md`

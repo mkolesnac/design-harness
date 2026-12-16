@@ -27,7 +27,7 @@ project's default branch and `commit` that branch's commit, as `docs/site/sync.m
 - **`in-step`** — one line: nothing in the repository changed since `last.date`. The
   README's part ends.
 - **`no-readme`** — one line: the default branch holds no README, and
-  `/design-harness:create readme` writes one. The part ends.
+  `/design-harness:create-readme` writes one. The part ends.
 - **`waiting`** — with `commits` 0, one line: the README's update is ready on the branch
   `waiting` and only its merge is missing; the part ends. Otherwise go on: this sync starts
   from the default branch again, and the report says that its branch replaces that one.

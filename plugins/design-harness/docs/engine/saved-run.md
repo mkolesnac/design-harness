@@ -1,7 +1,7 @@
 # The saved run — what outlives a session, and how a run goes on
 
-Read at step 0 by every `/design-harness:create` and `/design-harness:improve`, the setup
-either starts included (`docs/engine/setup.md`). A run is long, and the session it runs in can end anywhere: a
+Read at step 0 by every `/design-harness:create-site`, `/design-harness:create-readme` and
+`/design-harness:improve`, the setup any of them starts included (`docs/engine/setup.md`). A run is long, and the session it runs in can end anywhere: a
 limit reached, a window closed, an owner who answers tomorrow. `design-harness run`
 (`--help` prints its commands) keeps what the run has, so the same command typed again
 goes on with it instead of starting over.
@@ -17,8 +17,8 @@ setup of its surface (below).
 
 ## An unfinished run
 
-Before the run starts anything, `design-harness run list --command <create | improve |
-setup | sync>` prints the unfinished runs of its kind: the surface, the request, the steps finished, the
+Before the run starts anything, `design-harness run list --command <create-site |
+create-readme | improve | setup | sync>` prints the unfinished runs of its kind: the surface, the request, the steps finished, the
 owner's answers, and whether each is free, held by this session or still open in another
 window. With none, the run goes on and says nothing of it.
 
@@ -44,7 +44,9 @@ window. With none, the run goes on and says nothing of it.
   „A surface not set up yet"). Under `auto` and `--verify` nothing is asked: the surface counts as not
   set up, and the run ends as that section says. A setup of another surface is left as it is, and named in the same line as
   the runs left.
-- **`/design-harness:create`** — every creation listed.
+- **`/design-harness:create-site`, `/design-harness:create-readme`** — every creation the same
+  command started (`--command create-site`, `--command create-readme`). One the other command
+  started stays saved, and nothing is said of it.
 
 **The unfinished-run question.** Where the command is about one, one `AskUserQuestion`
 call, one question, asked before any other of the run's but the settings' (step 0) and, for a setup asked about
@@ -89,10 +91,10 @@ cleared or summarised), it is asked about and resumed as any other.
 comes next") asks nothing either: an unfinished run of the same request in the sync's
 worktree is continued.
 
-**A part of a creation** — the setup and the design runs `/design-harness:create` starts
-(`docs/engine/create.md`) — asks nothing about unfinished work either. A run is one where
-this session holds an unfinished creation (`design-harness run list --command create`
-names one „held by this session") and that creation started it: the setup by following
+**A part of a creation** — the setup and the design runs `/design-harness:create-site` or
+`/design-harness:create-readme` starts (`docs/engine/create.md`) — asks nothing about unfinished work either. A run is one where
+this session holds an unfinished creation (`design-harness run list --command create-site`
+or `--command create-readme` names one „held by this session") and that creation started it: the setup by following
 `docs/engine/setup.md` as its step 1, a design run with the Skill tool. It is saved with
 `--part-of <the creation's id>`, so `run list` names it only beside that id (`run list
 --part-of <id>`) and no other command offers it alone: it is gone on with through the
@@ -151,7 +153,7 @@ that ends at step 0 leaves nothing; a setup where `docs/engine/setup.md` → „
 arguments are written to a file in the session's scratchpad, then:
 
 ```
-design-harness run start --command <create|improve|setup|sync> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>] [--scope <the scope, as the owner would name it>] [--auto] [--part-of <the creation's id>]
+design-harness run start --command <create-site|create-readme|improve|setup|sync> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>] [--scope <the scope, as the owner would name it>] [--auto] [--part-of <the creation's id>]
 ```
 
 `save` and `finish` without an id act on the run this session took up last: a part while it

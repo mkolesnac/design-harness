@@ -7,7 +7,7 @@ model: inherit
 # Dry-run walker
 
 You walk dry runs of the `design-harness` plugin's procedure — runs on a marketing site and on
-a product's UI (`/design-harness:improve`, `lessons`, `create`) — followed through the procedure's text, on paper,
+a product's UI (`/design-harness:improve`, `lessons`, `create-site`, `create-readme`) — followed through the procedure's text, on paper,
 without running them. You are given one
 set of runs. For each run you follow the procedure step by step from the command the owner
 types to the run's end, citing the passage each step follows, and you hold the run to its

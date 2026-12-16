@@ -995,14 +995,15 @@ plugin disagree.
   a surface's `CLAUDE.md` is the plugin's text, rewritten by the
   plugin's runs, and is exempt.
 - **The skills, with their arguments** as each skill's `argument-hint` gives them:
-  - `/design-harness:create` `[site | readme] [note…]`
+  - `/design-harness:create-site` `[note…]`
+  - `/design-harness:create-readme` `[note…]`
   - `/design-harness:improve` `[site | app | readme | <surface>][/<page or route>] [note…] [--spec <file> | --verify <spec file>] [auto]`
     — what each argument means, a folder of captures the note names included:
     `skills/improve/SKILL.md` → „Arguments"; what the command does where no request is
     given, a sync or a design run: → „A sync, or a design run"
   - `/design-harness:lessons` `[<surface>] [auto]`
 
-  These three are all the commands there are. The vendored skills beside them (`impeccable`,
+  These four are all the commands there are. The vendored skills beside them (`impeccable`,
   `evaluate`, `fortify`, `journey`, `organize`: `docs/maintaining.md` → „Updating Impeccable and Intent") are the runs' own, read by path; no project's text names them.
 - **What a run gives back.** A run that built ends with its work committed on its
   worktree's branch, never merged, and a report naming the branch: with the preview

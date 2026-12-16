@@ -2,7 +2,8 @@
 /**
  * run — saves a run's work as it goes, so a later session can go on with it.
  *
- *   design-harness run start --command create|improve|setup|sync --scratch <the session's scratchpad>
+ *   design-harness run start --command create-site|create-readme|improve|setup|sync
+ *       --scratch <the session's scratchpad>
  *       [--surface <s>] [--scope <surface/page>] [--words "<the owner's words>" | --words-file <file>]
  *       [--auto] [--replace <id>] [--part-of <id>]
  *       starts a run's record and makes its folder in the scratchpad, which it prints;

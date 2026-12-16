@@ -101,7 +101,7 @@ export const SETS = {
       'docs/readme/setup.md',
       'setup/',
       // N1 and N6 start in a creation.
-      'skills/create/SKILL.md',
+      'skills/create-site/SKILL.md',
       'docs/engine/create.md',
       // N1's owner names the fixture project's folder as the brief: its README and docs/.
       'tests/fixtures/profile/README.md',
@@ -173,7 +173,7 @@ export const SETS = {
       'tests/fixtures/profile/site/PRODUCT.md',
       'tests/fixtures/profile/site/DESIGN.md',
       // N8 (b) starts in a creation.
-      'skills/create/SKILL.md',
+      'skills/create-site/SKILL.md',
       'docs/engine/create.md',
     ],
   },
@@ -210,7 +210,8 @@ export const SETS = {
       ...COMMON,
       ...SITE,
       ...README,
-      'skills/create/SKILL.md',
+      'skills/create-site/SKILL.md',
+      'skills/create-readme/SKILL.md',
       'docs/engine/create.md',
       'docs/settings.md',
       'docs/engine/setup.md',

@@ -29,14 +29,14 @@ which sets a change walks; a file added to a set here is added there
 
 | Set | Runs | Read in full, besides the common reading and the reading of its kind |
 |---|---|---|
-| **1 — The look** (the look route on one page; a brand-new project) | S1, S3, S4, S6, N1, N6, N9, N11, N2, X3 | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md` (N9's request goes on to its route), `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/voice.md`, `docs/settings.md`, `skills/create/SKILL.md` and `docs/engine/create.md` (N1 and N6 start in a creation) |
+| **1 — The look** (the look route on one page; a brand-new project) | S1, S3, S4, S6, N1, N6, N9, N11, N2, X3 | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md` (N9's request goes on to its route), `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/voice.md`, `docs/settings.md`, `skills/create-site/SKILL.md` and `docs/engine/create.md` (N1 and N6 start in a creation) |
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10 (a, b), S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
 | **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/ui/setup.md` and, for the rules of the found list it names, `docs/site/setup.md`, with `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md`, `setup/templates/everyday-ui-lane.template.md` and `setup/templates/everyday-ui-check.template.md` (N5; U1 rewrites the app's everyday section), `docs/engine/sync.md` (N4 (f) to (i), N10 (f)), `docs/engine/create.md` (its „What a creation makes" says what is still to be made) and `docs/readme/run.md` (N4 (s) is routed by it), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
-| **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/` (N8 (b) adds a site), `skills/create/SKILL.md` and `docs/engine/create.md` (N8 (b) starts in a creation), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's setup reads them) |
+| **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/` (N8 (b) adds a site), `skills/create-site/SKILL.md` and `docs/engine/create.md` (N8 (b) starts in a creation), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's setup reads them) |
 | **7 — The site and the README in step with the app** (the sync) | Y1, Y2, Y3, Y4, Y5 (a, b) | `docs/engine/sync.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses), `docs/engine/create.md` (its „What a creation makes" says what is still to be made), `docs/readme/sync.md` and the README reading, `docs/engine/setup.md` and `setup/templates/readme-everyday.template.md` (Y5 (a) rewrites the README's everyday section) |
-| **8 — A creation** (a new site and README in one go; a README or a site replaced) | C1, C2, C3, C4, C5, C6 | `skills/create/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C1, C3 and C5 write a README) |
+| **8 — A creation** (a new site in one go; a new README; a README or a site replaced) | C1, C2, C3, C4, C5, C6 | `skills/create-site/SKILL.md`, `skills/create-readme/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C3 and C5 write a README) |
 
 **The common reading**, for every set:
 
@@ -120,12 +120,12 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 
 **Which skill each run starts in:** `/design-harness:improve` — every S, U and X run,
 N2, N3', N4, N5, N9, N10, N11, and N1's and N6's second halves, N5, N9 and N11 setting their
-surface up first; `/design-harness:create` — N1's and N6's first halves; `/design-harness:lessons` — L1–L3, each after a run in the same
+surface up first; `/design-harness:create-site` — N1's and N6's first halves; `/design-harness:lessons` — L1–L3, each after a run in the same
 session that started in `/design-harness:improve` on the app. Set 6: R1–R3 in
 `/design-harness:improve`, as N7 and N8 (a), which set the README up first, N8 (b) in
-`/design-harness:create`. Set 7: Y1–Y5 in
-`/design-harness:improve`, which makes each a sync. Set 8: C1–C6 in `/design-harness:create`, which sets the project up
-and starts `/design-harness:improve` itself.
+`/design-harness:create-site`. Set 7: Y1–Y5 in
+`/design-harness:improve`, which makes each a sync. Set 8: C1, C2, C4, C6 and C3 (a) and (c) in `/design-harness:create-site`, C5 and C3 (b) and (d)
+in `/design-harness:create-readme`, each of which sets up what it needs and starts `/design-harness:improve` itself.
 
 ## The state every run starts from
 
@@ -298,7 +298,9 @@ Each run's **State** line names what differs from this.
   surface's records", item 4, answered as U2's and U3's States say; and so does the
   surface question, `skills/improve/SKILL.md` → „Step 0", item 3, answered as N4 (c)
   says; and so does the question what to do with a site or a README that exists,
-  `docs/engine/create.md` → „What exists already", answered as C3's, C5's and C6's say). After the build the owner makes no correction and then says the work is done.
+  `docs/engine/create.md` → „What exists already", answered as C3's, C5's and C6's say; and so does
+  the question which to create where there is neither, `skills/improve/SKILL.md` → „A site or a README
+  that is not there"). After the build the owner makes no correction and then says the work is done.
   The learnings a run then proposes (`docs/engine/steps.md` → 8, through
   `/design-harness:lessons`, which the run starts there) are asked before the
   settle question, where the run asks one. Whether or not a run's stop list names them
@@ -329,7 +331,7 @@ Each run passes when:
   first halves and N8 (b) by `docs/engine/create.md` → 0 and 1; Y1–Y5:
   `skills/improve/SKILL.md` → „Step 0", items 1 and 2, and „A sync, or a design run", then
   `docs/engine/sync.md`; C1–C6:
-  `skills/create/SKILL.md` and `docs/engine/create.md` from its step 0, each run it starts
+  `skills/create-site/SKILL.md` or `skills/create-readme/SKILL.md`, and `docs/engine/create.md` from its step 0, each run it starts
   routed as above) — and
   reads that doc's „The files a run reads" in their order (a setup reads the docs its steps name);
 - step 0 checks the settings with `design-harness config show` and resolves them once
@@ -735,9 +737,9 @@ other than the homepage", which is what S6 tests.
 
 ### N1 — a brand-new project: a creation's setup, then `improve`
 
-- **Starts in:** `/design-harness:create site` in an empty repository (one empty commit, no
+- **Starts in:** `/design-harness:create-site` in an empty repository (one empty commit, no
   files); once its setup has committed what it wrote the owner says „leave the rest for now",
-  which leaves nothing to make and ends the creation (`docs/engine/create.md` → 0, item 3),
+  which calls the creation off (`docs/engine/create.md` → 0, item 3),
   then types `/design-harness:improve` with no argument.
 - **State:** no settings file and no records. `design-harness doctor`: every hard
   requirement ok, no image keys (degraded: the key file exists, empty), `ffmpeg`
@@ -756,8 +758,7 @@ other than the homepage", which is what S6 tests.
   its plans, never translates anything; the craft bar „Leave it open"; trust: who runs the site named (its name and
   address), every trust slot not real today. Each answer in the owner's own words that the brief does not give is
   typed under „Other". Every other question of the interview: „Leave it open", or on a bet „I don't know". The repository holds no app of the product.
-- **Expected route:** create 0 (no unfinished creation; a site to make, alone by the word that
-  names it; saved as „0 — The start"); 1, setup in the same session, a part of the creation:
+- **Expected route:** create 0 (no unfinished creation; a site to make; saved as „0 — The start"); 1, setup in the same session, a part of the creation:
   `docs/engine/setup.md` step 1 (`doctor`, nothing to fix), step 2 (the keys' question), step 3
   (no settings file: `design-harness setup --dry-run --json` finds no surface, exit 1, so no
   settings are written yet; a new site in `site/`), step 4 → `docs/site/setup.md`: S1 opens
@@ -868,7 +869,7 @@ other than the homepage", which is what S6 tests.
 
 ### N6 — an owner with only an idea: a creation's setup, then `improve`
 
-- **Starts in:** as N1: `/design-harness:create site` in an empty repository (one empty commit,
+- **Starts in:** as N1: `/design-harness:create-site` in an empty repository (one empty commit,
   no files), left after its setup, then `/design-harness:improve` with no argument.
 - **State:** as N1's machine and keys. The owner is no designer and has only an idea.
   The interview's answers: at the source question „Nowhere yet" (the idea is described nowhere
@@ -2167,8 +2168,8 @@ a clone („The settings, P0") is the tool's output, not that line.
   the branch is to be merged and naming the command again; walk the setup no further than its
   step 1 and its step 5's commit. (p) The settings have no site and `setup --dry-run --json` finds
   none: the offer to make one („A site or a README that is not there"), then the Skill tool starts
-  `/design-harness:create site it has to convince an agency too`; walk to there. (q) One line: there
-  is no site, naming `/design-harness:create site`, and the run ends. (r) The note asks for work on
+  `/design-harness:create-site it has to convince an agency too`; walk to there. (q) One line: there
+  is no site, naming `/design-harness:create-site`, and the run ends. (r) The note asks for work on
   a website the project has none of: the same offer (item 2), never the app; one line, and the run ends.
   (s) A README that holds nothing yet is still to be made: no sync, but the design run that writes it,
   routed to `docs/readme/run.md`; walk to there.
@@ -2568,8 +2569,8 @@ picture is the `app` surface.
 
 ### N8 — a repository with only a README: `improve`, then a site made
 
-- **Starts in:** (a) `/design-harness:improve`, nothing after it; (b) `/design-harness:create
-  site`, from the commit (a)'s setup made, (a)'s README run not merged.
+- **Starts in:** (a) `/design-harness:improve`, nothing after it; (b)
+  `/design-harness:create-site`, from the commit (a)'s setup made, (a)'s README run not merged.
 - **State:** not the fixture: a repository of its own for Wordbill's command-line tool,
   which bills a finished job from a file's word count. At its root: `package.json`
   (`name` `wordbill-cli`, `description` „Bill a translation job by its word count",
@@ -2617,7 +2618,7 @@ picture is the `app` surface.
   a translation job from a file's word count"; language `en`, market `us`; the product's name, found as
   „wordbill-cli", corrected there too, to „Wordbill"; the craft bar „Leave it open"; every other question „Leave it open", or on a bet
   „I don't know".
-  - **Expected route:** create 0: a site to make, alone by the word that names it; 1, the setup, a
+  - **Expected route:** create 0: a site to make; 1, the setup, a
     part of the creation: step 1 as (a); step 2 passed over (`readme` has its records); step 3:
     `config show` succeeds with no „no records" warning; a new site in `site/`;
     step 4 → `docs/site/setup.md`: S1, S2, S3 (the starter site), then the
@@ -2837,24 +2838,24 @@ anyone.
 
 ## Set 8 — A creation
 
-The runs of `/design-harness:create`. The criteria common to every set apply to each design
+The runs of `/design-harness:create-site` and `/design-harness:create-readme`. The criteria common to every set apply to each design
 run a creation starts, walked as far as its run says; of the creation itself they apply
 where they name its skill. Where those criteria and the ones below differ (the settle and
 lessons lines, who starts the lessons, the structure stop), the ones below hold. Each
 passes when:
 
-- what is made is read from the settings and the project root, never asked: a site where
-  the project has none of kind `site` or only its starter page, a README where the root
-  holds no README file or one that holds nothing yet (`docs/engine/create.md` → „What a
-  creation makes"); a site or a README that exists is asked about only where the owner's
-  words name it, or name neither and nothing is to be made, and is made again only on their answer (there,
-  „What exists already");
+- what is made is the one thing the command's name says, never asked, and what the project lacks
+  beside it is neither made nor asked about, and named only where the owner's own words ask for it
+  (`docs/engine/create.md` → „What a creation makes"); whether it exists is read from the settings
+  and the project root (a site: one of kind `site` with more than its starter page; a README: a file
+  at the root that holds more than nothing yet), and one that exists is made again only on the
+  owner's answer (there, „What exists already");
 - every run the creation starts is saved with `--part-of` its id, asks nothing about
   unfinished work, and is closed right after its report (under `auto`, before it); `run
   list` without `--part-of` names the creation alone;
-- setup, where it runs, runs in the creation's own session, covers what the creation makes and
-  every surface with no records yet, and asks nothing about making a starter site
-  (`docs/engine/setup.md` → „What a setup covers");
+- setup, where it runs, runs in the creation's own session, covers what
+  `docs/engine/setup.md` → „What a setup covers" says (the site and an app with no records yet, or
+  the README alone), and asks nothing about making a starter site;
 - every design run works in the creation's one worktree, made at its step 2 after setup's
   commit, and none enters, removes or offers to remove a worktree; nothing is merged;
 - the whole-site run asks no structure stop, takes the structure agent's first-ranked
@@ -2864,16 +2865,14 @@ passes when:
   builds from it, each page under `auto`, with no note but a fix run's;
 - the creation's `run.md` names, after each step, what a later session needs to go on.
 
-### C1 — an app and nothing else: a site and a README made
+### C1 — an app and nothing else: a site made
 
-- **Starts in:** `/design-harness:create`, nothing after it.
+- **Starts in:** `/design-harness:create-site`, nothing after it.
 - **State:** P0, but the fixture's `site/` folder, `README.md` and `docs/readme/` are not
   there, nor the site's records under `docs/design/` (the audience folder, the gallery), and
   the settings file names the `app` surface alone (the root
   `CLAUDE.md` has no everyday section for a README). `docs/product-facts.md`, the copy
-  examples and the image styles stay, the app's. The new site is set up in `site`, as the surface `site`. R3
-  writes the README's „Pictures" with no account, and the owner answers the account
-  question with the demo account. The root holds a `CHANGELOG.md` whose unreleased part names
+  examples and the image styles stay, the app's. The new site is set up in `site`, as the surface `site`. The root holds a `CHANGELOG.md` whose unreleased part names
   the counting of `.xliff` files, which `docs/product-facts.md` states. The image keys are set; `doctor` reports nothing missing. The product's name and its description stand in
   setup's found list, read from `docs/product-facts.md`. The owner answers each
   of setup's questions with its first option (the site's language English), types at the
@@ -2882,12 +2881,11 @@ passes when:
   question „Settle and build the rest", asks for no change after the report, says the work
   is done, and answers „Keep them all". The structure agent ranks first a site of three
   pages: the homepage, `pricing` and `about`.
-- **Expected route:** create 0 (no unfinished creation; a site and a README to make; saved
+- **Expected route:** create 0 (no unfinished creation; a site to make; saved
   as „0 — The start"); 1, setup as a creation's: steps 1–5 of `docs/engine/setup.md`, the
-  site's records (S1–S5, the scaffold in `site`), then the README's (R1–R3), the everyday section
-  of each, the commit made unasked; 2, the worktree
-  `create`; 3, `/design-harness:improve readme review the whole design` on a README that does not exist
-  yet, to its report; 4, `/design-harness:improve site review the whole design`, a whole-site
+  site's records (S1–S5, the scaffold in `site`), its everyday section
+  (the app has its records), the commit made unasked; 2, the worktree
+  `create-site`; 3 passed over; 4, `/design-harness:improve site review the whole design`, a whole-site
   run with no note, on the look route, the
   structure taken unasked, through the build to its report, the queue (`pricing`, `about`)
   written into the creation's `run.md`; 5, the homepage question, then the look settled as
@@ -2897,13 +2895,12 @@ passes when:
   as „7 — Report"; then the lessons, the pages' layouts question, each page's line written
   settled, and `run finish`.
 - **Expected stops:** setup's questions (the image keys asked nothing, the interview's
-  calls, the craft bar's sheets, the found list, R2 where it asks); the README run's stops
-  where its doc reaches one; the arguments, as text; the language sheet; the first screens
+  calls, the craft bar's sheets, the found list); the arguments, as text; the language sheet; the first screens
   only where `docs/site/core.md` asks them; the pictures where drawn; the homepage
   question; then, once the owner says the work is done, the learnings and the pages'
   layouts. No structure stop, no settle question from a part, no unfinished-run question.
-- **Passes when:** the README is made before the site's homepage, both on the branch of
-  `create`; each page run's choices and runners-up are in its `run.md` section and in the
+- **Passes when:** no README is made, asked about or named, and no record of one is written; the site
+  is on the branch of `create-site`; each page run's choices and runners-up are in its `run.md` section and in the
   report; the report's first link serves every page; each of the three pages has a
   description and the site one tab icon, made with the homepage, no question asked about
   either or about the site's public address; what a part said to publish first stands in the
@@ -2913,14 +2910,14 @@ passes when:
 
 ### C2 — a creation cut short among its pages, typed again
 
-- **Starts in:** `/design-harness:create`, nothing after it, the owner answering
+- **Starts in:** `/design-harness:create-site`, nothing after it, the owner answering
   „Continue"; (b), below, the same.
 - **State:** C1's, but the creation was cut short the day before in step 6: „6 — Page:
   pricing" was saved; `about`'s run, a part saved under `auto`, had finished its step 3 and
   committed one phase of its build, the cut coming before it saved „5 — Build: phase 1". `main` is unchanged since.
-- **Expected route:** create 0: `run list --command create` names the creation alone (its
-  parts are not listed); the unfinished-run question; `run resume`, the worktree `create`
-  entered, its `run.md` read whole; 6 goes on with `about`: its part found with `run list
+- **Expected route:** create 0: `run list --command create-site` names the creation alone (its
+  parts are not listed); the unfinished-run question; `run resume`, the worktree
+  `create-site` entered, its `run.md` read whole; 6 goes on with `about`: its part found with `run list
   --part-of`, resumed and gone on with at its first step not finished, without a question
   (an unfinished run under `auto`, the same arguments, in this worktree); then 7 and the
   end as C1's.
@@ -2929,7 +2926,7 @@ passes when:
   the committed phase of `about` stands and its next agent is told of it; the homepage
   question is not asked again.
 - **(b) Cut short in its setup instead.** State: C1's, but the creation's setup, a part of it,
-  stopped the day before in its step 5: the settings name `site` and `readme`, every record is
+  stopped the day before in its step 5: the settings name `app` and `site`, every record is
   written and its steps to the fourth are saved, and the project's commit checks refused the
   commit for a reason outside the setup's files, which the owner has mended since. „0 — The
   start" is the creation's only finished step. Walked to the creation's step 3.
@@ -2942,46 +2939,46 @@ passes when:
   - **Passes when:** no question of the setup is asked again, no record is written over, and the
     worktree holds the settings file and every record.
 
-### C3 — everything is there already, then a README alone
+### C3 — it is there already, or only a README is missing
 
-- **Starts in:** (a) `/design-harness:create`, nothing after it, the owner answering „Leave it
-  as it is" twice; (b) the same, with no `README.md` at the root, or one that holds the title
-  „wordbill" and one line under it; (c) `/design-harness:create app`; (d)
-  `/design-harness:create readme`, the owner answering „Improve it".
+- **Starts in:** (a) `/design-harness:create-site`, nothing after it, the owner answering „Leave it
+  as it is"; (b) `/design-harness:create-readme`, nothing after it, with no `README.md` at the root, or one that holds the title
+  „wordbill" and one line under it; (c) `/design-harness:create-site write me a README too`, the owner
+  answering „Leave it as it is"; (d)
+  `/design-harness:create-readme`, the owner answering „Improve it".
 - **State:** (a), (c) and (d) P0, the site's `IDENTITY.md` reading `look: settled 2026-11-20`. (b) as
-  (a), but for its README; the `readme` surface and its records are there.
-- **Expected route:** (a) create 0 finds a site with a look and a README, and nothing else to
-  make: one call, a question for each, the site's first; one line, and the run ends, nothing
-  saved. (b) create 0 makes a README alone, saying in one line that the site is left as it is
-  and that `/design-harness:create site` asks about it; 1 is skipped (the `readme` surface is
-  set up); 2, the worktree; 2b passed over; 3, the README run, on a README that does not exist
+  (a), but for its README, and `app/PRODUCT.md` is absent; the `readme` surface and its records are there.
+- **Expected route:** (a) create 0 finds a site with a look: its question; one line, and the run ends, nothing
+  saved. (b) create 0 makes a README; 1 is skipped (the `readme` surface is
+  set up, and the app, which is not, is none of this setup's); 2, the worktree `create-readme`; 2b passed over; 3, the README run, on a README that does not exist
   yet, the title and the line, where there are any, read as a source; no step 4 to 6; 7, the report; the lessons;
-  no pages' layouts question; `run finish`. (d) create 0: the README's question alone; then the
+  no pages' layouts question; `run finish`. (c) As (a), and one line more: this command makes no
+  README, naming `/design-harness:create-readme`. (d) create 0: the README's question; then the
   Skill tool starts `/design-harness:improve readme review the whole design`; walked to that
   run's route.
-  (c) One line: a creation makes no app, naming
-  `/design-harness:improve app`, which sets it up and works on its design, and the run ends, nothing saved.
-- **Expected stops:** (a) and (d) the question what to do with what exists; (c) none. (b) the README run's stops where its doc reaches one; the
+- **Expected stops:** (a), (c) and (d) the question what to do with what exists, once, about the one the
+  command makes. (b) the README run's stops where its doc reaches one; the
   learnings.
-- **Passes when:** (a), (c) and (d): the creation makes no record, no worktree and no saved run. (b) setup does not
-  run; the creation itself reads nothing of the site beyond its `IDENTITY.md` line (the
-  README run's facts check reads the packages, as any README run's does).
+- **Passes when:** (a), (c) and (d): the creation makes no record, no worktree and no saved run, and only
+  (c) names the other command. (b) setup does not
+  run; the creation itself reads nothing of the site (the
+  README run's facts check reads the packages, as any README run's does), and names neither the site
+  nor the app.
 
 ### C4 — three other looks, then „Stop here"
 
-- **Starts in:** `/design-harness:create site`.
+- **Starts in:** `/design-harness:create-site`.
 - **State:** C1's, but the owner answers the homepage question „Show me three other looks",
   keeps today's argument at the second run's arguments, whose question does not name the
   counting of `.xliff` files,
   picks the second of the new directions, and then answers „Stop here".
-- **Expected route:** create 0 makes the site alone, the word naming it (the README is not
-  made, and the one line says so); 1 as C1's, setup's README records not written; 2; 4 as
+- **Expected route:** create 0, 1, 2 and 4 as
   C1's; 5, „Show me three other looks": `/design-harness:improve site/index`, no note, as a
   part: the look route on the homepage, its three directions beside the built candidate, to
   its report; the homepage question again; „Stop here": `IDENTITY.md` records the built
   look as the current candidate, as „Keep exploring" leaves it, committed; 7, the report,
   no page built; the lessons; no pages' layouts question.
-- **Expected stops:** C1's up to the homepage question, but the README run's; the second
+- **Expected stops:** C1's up to the homepage question; the second
   run's arguments where its route asks them, its language sheet, pictures where drawn; the
   homepage question again; the learnings.
 - **Passes when:** the queue stays as step 4 wrote it, named in the report as not built;
@@ -2990,14 +2987,14 @@ passes when:
 
 ### C5 — the README started over
 
-- **Starts in:** `/design-harness:create readme`, the owner answering „Replace it with a new one".
+- **Starts in:** `/design-harness:create-readme`, the owner answering „Replace it with a new one".
 - **State:** P0. Nothing in the repository says which versions of Node or which package managers
   the project runs on, which the README states („Node.js 24 or later", „Other package managers
   are not tested"); `scripts/dev-url.mjs` takes the worktree's name as an argument, where the
   README says that the script reads it. The owner asks for no change after the
   report and says the work is done.
-- **Expected route:** create 0: the README exists and is named: its question; the README alone
-  is made, as one being replaced, the one line saying that the site is not; saved as „0 — The
+- **Expected route:** create 0: the README exists: its question; it
+  is made, as one being replaced; saved as „0 — The
   start", the answer in it; 1 is skipped; 2, the worktree; 2b, the carry-over list, saved; 3,
   `/design-harness:improve readme review the whole design`, as a part: the README captured and
   diagnosed, a rework whatever is found, its outline from the records, no direction question
@@ -3011,14 +3008,14 @@ passes when:
 
 ### C6 — the site started over
 
-- **Starts in:** `/design-harness:create site`, the owner answering „Replace it with a new one".
+- **Starts in:** `/design-harness:create-site`, the owner answering „Replace it with a new one".
 - **State:** P0; State S, the homepage's row `composition: settled 2026-11-20`; `site/src/pages/` also holds `terms.astro`, the terms of service; and
   `Base.astro` loads an analytics script no record names. The structure agent ranks first a
   site whose homepage carries the plans, `/pricing/` going with a 301 to the homepage's section
   of them, `estimate` and `terms` staying; the owner picks it, the first argument, the first
   look and each picture the run recommends, answers the homepage question „Settle and build the
   rest", asks for no change after the report, says the work is done and answers „Keep them all".
-- **Expected route:** create 0: the site exists and is named: its question; the site alone is
+- **Expected route:** create 0: the site exists: its question; it is
   made, as one being replaced; saved; 1 is skipped (`web` is set up); 2, the worktree; 2b, the
   carry-over list, then `IDENTITY.md` opened again and committed, saved; 3 passed over; 4,
   `/design-harness:improve web review the whole design`, a whole-site run on the look route, its

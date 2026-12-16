@@ -445,7 +445,7 @@ export function listRuns(ctx, { command, all, 'part-of': partOf }, me, now = Dat
  * The commit the project's later changes are read from: the one the run started on, or, for
  * a creation, the one its worktree did, since its own setup commits to the project first.
  */
-export const comparedFrom = (run) => (run.command === 'create' && run.tree?.start) || run.base;
+export const comparedFrom = (run) => (run.command.startsWith('create-') && run.tree?.start) || run.base;
 
 /** The files the project's commits changed since the run started, as the session's tree holds them. */
 function changedSince(ctx, run) {

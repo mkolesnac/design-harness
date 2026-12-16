@@ -30,7 +30,8 @@ it follows only what it names.
   „Unattended runs (`auto`)").
 
 **What it leaves out is said in one line**, before it starts: a site or a README
-still to be made (`skills/improve/SKILL.md` → „A sync, or a design run"), naming `/design-harness:create`;
+still to be made (`skills/improve/SKILL.md` → „A sync, or a design run"), naming the
+command that makes it (`/design-harness:create-site`, `/design-harness:create-readme`);
 one that is there and not set up yet, where no surface was named, naming
 `/design-harness:improve <s>`, which sets it up first;
 and, where no surface was named, each `ui` surface, since a sync does not check an app's
@@ -41,7 +42,7 @@ doc is read (`skills/improve/SKILL.md` → „Step 0", items 1 and 2). A project
 site and no README that is made and set up (`skills/improve/SKILL.md` → „A sync, or a design run")
 has nothing to sync, and neither has news that names only a site or a README still to be made:
 where news of the product brought the run here, it says so in one line, naming
-`/design-harness:create site` or `/design-harness:create readme` for what is still to be made,
+`/design-harness:create-site` or `/design-harness:create-readme` for what is still to be made,
 and ends.
 
 ## The order

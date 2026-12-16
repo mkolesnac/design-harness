@@ -9,7 +9,7 @@ skills that run it. A project provides only its design records; the plugin write
 one small settings file, `design-harness.json`, itself. Nothing in a project's
 configuration names a command, a hook or a module of the project's own.
 
-**How it works**, in plain terms and diagrams — the three commands, setup, what a
+**How it works**, in plain terms and diagrams — the four commands, setup, what a
 project keeps, which run a request gets, each step of a run, what it reads and writes,
 when the owner is asked: [`plugins/design-harness/docs/how-it-works.md`](plugins/design-harness/docs/how-it-works.md).
 
@@ -50,16 +50,17 @@ you want:
 /design-harness:improve the invoice list is heavy
 ```
 
-or, for a project with no site or no README yet:
+or, for a project with no site yet, or no README yet:
 
 ```
-/design-harness:create
+/design-harness:create-site
+/design-harness:create-readme
 ```
 
 The first time a command is about your site, your app or your README, it sets that one up
-before it starts, then goes on with your request. `create` also sets up an app that is there,
+before it starts, then goes on with your request. `create-site` also sets up an app that is there,
 so the new site can show its screens. It works in an existing project or, with
-`create`, in an empty one. Setup:
+the two create commands, in an empty one. Setup:
 
 1. **checks the machine** and fixes what it can (the playwright-cli skill, the plugin's
    packages, `ffmpeg` through Homebrew), and stops only on what you must do yourself;
@@ -73,7 +74,7 @@ so the new site can show its screens. It works in an existing project or, with
    only what it cannot tell from the code, for example whether `packages/app/` is the
    marketing site or the app, or the app's sign-in page when no route names one;
 4. **writes the records** of the surface you asked about. A marketing site's come from its
-   own pages and a few questions, a new one's from a short interview; `create` also scaffolds an Astro site where there is none yet. An app's are
+   own pages and a few questions, a new one's from a short interview; `create-site` also scaffolds an Astro site where there is none yet. An app's are
    drafted from its code (who uses it, what it is for, its design system as built), and
    you confirm them. A README's are drafted from the project;
 5. **checks it all and commits what it wrote** on the branch you are on, because a design
@@ -132,7 +133,8 @@ From a Claude Code session in the project:
 
 | Skill | What it does |
 |---|---|
-| `/design-harness:create` | makes a new marketing site, a new README, or both, in one go: sets the project up where it isn't, then builds everything on one branch you merge |
+| `/design-harness:create-site` | makes a new marketing site in one go: sets it up where it isn't, then builds every page on one branch you merge |
+| `/design-harness:create-readme` | writes a new README for the repository: sets it up where it isn't, then writes it on a branch you merge |
 | `/design-harness:improve` | typed alone: brings the marketing site and the README back in step with the app, correcting, removing or adding what changed on the pages, in the README and in the product facts, on a branch you merge. With a request: every design run, on the site, the product UI or the README: say what is wrong, or name a page or a screen. It sets up what you ask about first, where it isn't (above), and offers to create a site or a README you ask about and don't have |
 | `/design-harness:lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
 
@@ -167,18 +169,20 @@ product facts alone brought up to date with the product, line by line on your ye
 catch-up does it together with the pages), and `voice <export…>` (what customers said, counted into the voice
 digest).
 
-`/design-harness:create` needs nothing after it. It makes what the project lacks: a site,
-where there is none or only the starter page, and a README, where there is none. Words
-after it describe the product; `site` or `readme` first makes only that one. Where what you
-name exists already, or nothing is missing, it asks whether to improve it, replace it with a new
-one, or leave it. Replacing a site starts its text and its look over, keeps its folder, its
-technology and how it is published, asks you which pages stay, and leads old addresses to the
-new pages. A README of a title and a line or two counts as missing. You
-answer setup's questions, then pick the homepage's message, one of three looks, and any
-pictures it shows you alternatives for. Once the homepage is built, it asks whether to
-settle on that look and build the other pages. It then builds each other page by itself in
-that look, and shows you all of them at the end. Typing it again after a break asks
-whether to continue where it stopped or start fresh.
+`/design-harness:create-site` and `/design-harness:create-readme` need nothing after them. Each
+makes the one thing its name says and nothing else; words after it describe the product. Where
+you have one already, it asks whether to improve it, replace it with a new one, or leave it. A
+README of a title and a line or two counts as none, and so does a site that is only the starter
+page. The README is the one at the repository's root, for the whole repository. Replacing a site
+starts its text and its look over, keeps its folder, its technology and how it is published, asks
+you which pages stay, and leads old addresses to the new pages.
+
+For a new site you answer setup's questions, then pick the homepage's message, one of three
+looks, and any pictures it shows you alternatives for. Once the homepage is built, it asks
+whether to settle on that look and build the other pages. It then builds each other page by itself
+in that look, and shows you all of them at the end. A new README asks little beside setup's
+questions. Typing either command again after a break asks whether to continue where it stopped or
+start fresh.
 
 **A catch-up** is `/design-harness:improve` with nothing after it, or with the name of a
 site or a README alone. News of the product, such as "the yearly price is now $130", starts one too. It asks,
@@ -201,7 +205,7 @@ settings, the machine check, and the capture, measuring, blind-reading and image
 
 In 4.0.0, `/design-harness:improve` with no request brings your site and your README up to
 date with your app, and `/design-harness:sync`, which did that, is gone. So is
-`/design-harness:init`: `improve` and `create` set up what you ask about themselves. The
+`/design-harness:init`: `improve`, `create-site` and `create-readme` set up what you ask about themselves. The
 settings file and your project's notes are unchanged. The short section the plugin keeps in
 each surface's `CLAUDE.md` still names the old command: the next `improve` that builds
 something rewrites it, in a commit of its own on its branch.
@@ -223,8 +227,8 @@ To upgrade:
 | `/design-harness:improve <site>`, a design run on the whole site | `/design-harness:improve <site> review the whole design` |
 | `/design-harness:improve <readme>`, a README run | `/design-harness:improve <readme> review the whole design` |
 | `/design-harness:improve` alone, which asked what to improve | say what to improve after the command |
-| `/design-harness:init` | nothing to run first: `/design-harness:improve <what you want>` for a site, an app or a README that is there, `/design-harness:create` for a site or a README that isn't |
-| `/design-harness:init <folder> <brief file>` | `/design-harness:create site`, followed by the folder and the file in your own words |
+| `/design-harness:init` | nothing to run first: `/design-harness:improve <what you want>` for a site, an app or a README that is there, `/design-harness:create-site` or `/design-harness:create-readme` for one that isn't |
+| `/design-harness:init <folder> <brief file>` | `/design-harness:create-site`, followed by the folder and the file in your own words |
 | `/design-harness:init auto` | none: setup asks you questions |
 | `/design-harness:impeccable`, `evaluate`, `fortify`, `journey`, `organize` | no longer commands: design runs use them, so ask `/design-harness:improve` |
 

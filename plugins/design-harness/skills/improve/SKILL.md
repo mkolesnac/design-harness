@@ -43,8 +43,9 @@ which is built directly within the surface's records, as the everyday section of
 `CLAUDE.md` says (`docs/settings.md` → „The everyday section of a surface's
 `CLAUDE.md`"; on a site, a new page and new copy stay a design run's); filing a session's lessons
 outside a run, which is `/design-harness:lessons`'s; making a site that is still its
-starter page, or a README that does not exist, in one go, or a new one in place of the site or the
-README that is there, which is `/design-harness:create`'s (it starts this skill for each of its runs).
+starter page, in one go, or a new one in place of the site that is there, which is
+`/design-harness:create-site`'s; making a README that does not exist or holds nothing yet, or a new
+one in place of the README that is there, which is `/design-harness:create-readme`'s (each starts this skill for each of its runs).
 
 ## Arguments
 
@@ -104,7 +105,7 @@ From the project root:
    or a README there is none of and for nothing that is there, as „A site or a README that is not there" does. Where setup finds no surface, no
    settings are written, and the project's README, where it has one, is the one surface a
    run can take (below, „A surface not set up yet"); with no README either, there is
-   nothing to design yet: the run offers to make them (below, „A site or a README that is not
+   nothing to design yet: the run offers to make one of them (below, „A site or a README that is not
    there"). A surface with no `PRODUCT.md` is only a
    warning here: where it is the run's own, it is set up once it is picked (the same
    section). Another surface's missing records do not stop the run.
@@ -120,7 +121,7 @@ From the project root:
    they ask for work on a README, the project root holds none and the settings name no such surface, the run
    offers to make it (below, „A site or a README that is not there") and takes nothing further of this
    step; where they ask for something of a surface that is there too, it goes on with that one instead, and
-   names `/design-harness:create site` or `/design-harness:create readme` for the other in one line. Then, but under `--verify` and for a site's record task (item 4), **the unfinished runs**: read
+   names `/design-harness:create-site` or `/design-harness:create-readme` for the other in one line. Then, but under `--verify` and for a site's record task (item 4), **the unfinished runs**: read
    `docs/engine/saved-run.md`, which every run follows from here to its end, and take its
    „An unfinished run" — where an earlier design run or sync this command is about was cut
    short, or with no argument a setup, the owner is asked whether to go on with it, and a run that goes on with one skips
@@ -214,20 +215,23 @@ order, where it stops, and how it ends.
 Asked for something that does not exist, the run offers to make it, so the owner has no second
 command to type. One `AskUserQuestion` call, one question, at step 0, before anything is saved:
 
-- **the arguments or the note ask for a site or a README there is none of, and for nothing that is
+- **the arguments or the note ask for a site or a README there is none of, one of the two alone, and for nothing that is
   there, and no surface of its kind is in the settings** — „You don't have a website yet. Do
   you want me to create one?" („a README"): „Create it (Recommended)" („Asks a few questions about
   your product, then builds it on a branch of its own"), then „Not now" („Nothing is changed");
 - **the project holds no surface and no README, and the arguments name neither a site, an app nor a README** — „There is no website, app or README here yet.
-  What do you want me to create?": „A website and a README (Recommended)", „Just the website",
-  „Just the README", „Nothing for now".
+  What do you want me to create?": „A website", „A README", „Nothing for now", none marked
+  „(Recommended)": which is wanted is the owner's to say;
+- **the words ask for a site and a README, and there is neither** — „You have neither a website nor a
+  README yet. Which do you want me to create first?", with the same options; the creation names the
+  other's command for after, from the owner's own words.
 
-On a yes the Skill tool starts `design-harness:create` with `site`, `readme`, or neither where
-both are wanted, then the owner's words after the scope, and this run is over: the creation asks, saves and reports for
-itself (`skills/create/SKILL.md`). On a no, one line says that nothing was changed. Words typed
+On a yes the Skill tool starts `design-harness:create-site` or `design-harness:create-readme` with
+the owner's words after the scope, and this run is over: the creation asks, saves and reports for
+itself (`docs/engine/create.md`). On a no, one line says that nothing was changed. Words typed
 under „Other" are read as the answer they come nearest to. Under `auto`, `--spec` and `--verify`
-nothing is asked: one line says what is missing and names `/design-harness:create site`,
-`/design-harness:create readme` or `/design-harness:create`, and the run ends.
+nothing is asked: one line says what is missing and names `/design-harness:create-site`,
+`/design-harness:create-readme` or both, and the run ends.
 
 ## A surface not set up yet
 

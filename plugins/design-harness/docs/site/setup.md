@@ -510,7 +510,7 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   present tense whatever that line says, never mentions that the product is still being
   built, and never says a visitor can start today where they can only ask for access or
   join a waitlist." `{{stack}}`
-  is „Astro with Tailwind CSS v4, scaffolded by `/design-harness:create` on
+  is „Astro with Tailwind CSS v4, scaffolded by `/design-harness:create-site` on
   <today>." for the scaffold, else the site's own. `{{standingRules}}` and
   `{{refuseItem}}` are the owner's own standing rules, dated and in the owner's words, or
   „none yet". `{{captureForm}}` is „, or a composed capture of its screen"

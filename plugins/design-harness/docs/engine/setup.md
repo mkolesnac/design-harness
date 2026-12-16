@@ -1,8 +1,9 @@
 # Setup — a surface made ready for its first run
 
 Read by `/design-harness:improve` where the surface its command is about is not set up yet
-(`skills/improve/SKILL.md` → „A surface not set up yet"), and by `/design-harness:create` as
-its first step (`docs/engine/create.md` → 1), from here to its end. The owner never starts a
+(`skills/improve/SKILL.md` → „A surface not set up yet"), and by
+`/design-harness:create-site` and `/design-harness:create-readme` as their first step
+(`docs/engine/create.md` → 1), from here to its end. The owner never starts a
 setup by itself: they ask for what they want, and the command that needs records writes them
 first, then does what they asked.
 
@@ -30,10 +31,11 @@ and `docs/readme/setup.md`. Every tool is called as `design-harness <tool>`, wit
 - **Started by `/design-harness:improve`**: the one surface its command is about, and no other.
   The project's other surfaces stay as they are: each is set up by the first command that is
   about it.
-- **Started by `/design-harness:create`**: what the creation makes or replaces — a site, the
-  README —, and every surface the settings name that has no records yet,
-  since a new site shows the app's screens as the app's records say. It differs from the other
-  only here:
+- **Started by `/design-harness:create-readme`**: the README alone.
+- **Started by `/design-harness:create-site`**: the site the creation makes or replaces, and every
+  `ui` surface the settings name that has no records yet,
+  since a new site shows the app's screens as the app's records say.
+- **A setup either of these two starts** (a creation's) differs from the first only here:
   - its saved run is a part of the creation (`docs/engine/create.md` → „A part's start and
     end"): it starts saving with `--part-of <the creation's id>`;
   - a site it makes where there was none is **a new site** (one it replaces is set up as the site
@@ -150,9 +152,8 @@ takes the everyday section (below), and nothing else of it changes.
 
 ## Step 4 — The records
 
-Each surface the setup covers, by its kind, where it has no `PRODUCT.md`; several are taken one
-at a time, the sites first, then the README, which reads what the site's records say of the
-product, then the apps:
+Each surface the setup covers, by its kind, where it has no `PRODUCT.md`; several (a creation's
+site, and an app) are taken one at a time, the site first:
 
 - **a marketing site** (kind `site`, or a new one): `docs/site/setup.md`, S1 to S5 in order;
   for a new site its settings (step 3) are written between S3 and S4;
@@ -253,7 +254,8 @@ Then run `design-harness config show` from the project root. An error is fixed �
 written, a value or path setup recorded that is gone corrected by writing the settings
 again (`docs/settings.md` → „Writing the settings"), never by editing the file — and the
 check run again until it passes; its warnings (no `DESIGN.md` yet on a new site, empty
-gallery folders, another surface with no records) are expected and printed as they stand.
+gallery folders, another surface with no records) are expected and printed as they stand, but that
+a creation prints none about a surface its setup does not cover.
 
 **Commit what the setup wrote**, unasked: a design run works in a worktree started from a
 commit, which would not hold these files otherwise. One commit, `design-harness: set up <the
@@ -282,7 +284,7 @@ Then the report, short, in this order:
   degraded, that README runs need the GitHub CLI signed in (`gh auth login`, the owner's).
 - **The craft bar:** per site, the crops filed in `references/` (or why none), whether
   the captures came from the store, and the crops against the floor.
-- **The checks:** `config show`'s warnings; a scaffold's build result.
+- **The checks:** `config show`'s warnings, as above; a scaffold's build result.
 - **Open — needs the owner:** every Open line, each with the record it stands in (a
   site's are listed in its product facts' „Open — needs the owner" section where this
   setup wrote the facts; where it kept them, each in the record it stands in, the kept

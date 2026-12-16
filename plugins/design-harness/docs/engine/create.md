@@ -1,16 +1,17 @@
-# A creation — a new site and a new README, built in one go
+# A creation — a new site, or a new README, made in one go
 
-Read by `/design-harness:create` (`skills/create/SKILL.md`), from its step 0 to its end.
-A creation builds what a project does not have yet — a marketing site, the repository's
-README, or both — from nothing to a branch the owner merges, and, where the owner says so,
-a new one in place of a site or a README that is there. It sets the project up
-where it is not, then runs the design runs a new site and a new README take, one after
-another, on one worktree and one branch. The owner is asked where only they can answer
-or choose: what to do with a site or a README that exists, setup's questions, which pages a
-site being replaced keeps, the README's opening picture where its run draws two, which
-argument sells the product, which of three looks, the pictures a run draws alternatives
-for, and, once the homepage is built, whether to settle on its look and build the other
-pages. The other pages are built without a question: the argument and the look they
+Read by `/design-harness:create-site` and `/design-harness:create-readme`
+(`skills/create-site/SKILL.md`, `skills/create-readme/SKILL.md`), from its step 0 to its end.
+Each command makes one thing, the one its name says, from nothing to a branch the owner merges:
+a marketing site, or the repository's README; and, where the owner says so, a new one in place of
+the one that is there. What this doc says holds for both commands, save where it names one or
+speaks of a site or of a README. A creation sets up what it needs where it is not, then runs the design runs a new
+site or a new README takes, one after another, on one worktree and one branch. The owner is
+asked where only they can answer or choose: what to do with a site or a README that exists, and setup's
+questions; for a README, its opening picture where its run draws two; for a site, which pages one
+being replaced keeps, which argument sells the product, which of three looks, the pictures a run
+draws alternatives for, and, once the homepage is built, whether to settle on its look and build
+the other pages. The other pages are built without a question: the argument and the look they
 follow are already the owner's picks.
 
 A creation is long, and outlives sessions: it is a saved run (`docs/engine/saved-run.md`),
@@ -25,42 +26,41 @@ part of a creation.
 
 ## What a creation makes
 
-- **A site**, where the project has no marketing site, or where its only one is still the
+- **`create-site`: a site**, where the project has no marketing site, or where its only one is still the
   starter page setup makes (`setup/scaffold/`), read in this order, the first that
   fails deciding: the first line of its `IDENTITY.md` (`surfaces.<s>.records.identity`)
   reads `look: exploring`, its „Built so far" names nothing built in a look, and its page
   folder (`surfaces.<s>.pagesDir`) holds that one page alone. A site with any other page, or
   with a look built, exists.
-- **A README**, where the project root holds no README file (`defaults.readme.file`, its
+- **`create-readme`: a README**, where the project root holds no README file (`defaults.readme.file`, its
   case ignored), or one that **holds nothing yet**: beside its title at most fifty words, and
   no other heading, code block, list, table or picture — the file a code host makes with a new
   repository. Such a file is written anew without a question, its words read as a source
   (`docs/readme/run.md` → „The scope"). Any other README exists.
 - **What exists is made again only on the owner's word** (below, „What exists already").
 
-The owner's words after the command narrow it: `site` or `readme` as the first word, or words
-that ask for the site alone or the README alone („just the website"), make only that one.
-`app` as the first word, or words that ask for the product's app to be made, end the
-creation with one line: it makes no app; once the app's code exists, `/design-harness:improve app`
-sets it up and works on its design. Every other word, but those that say what to do with what
-exists (below, „What exists already"), is about the
-product, and goes to setup as the owner's brief (below, „1 — Setup").
+**One command makes one thing.** What the project lacks beside it is neither made, nor asked
+about, nor named. Words after the command that ask for something it does not make (under
+`create-site` a README, under `create-readme` a site, under either the product's app) change
+nothing of what it makes: one line names the command for it, `/design-harness:create-readme`,
+`/design-harness:create-site`, or for an app `/design-harness:improve app`, which sets up an app
+whose code exists and works on its design. Where the words ask for that alone, the creation ends
+with the line, nothing saved. Every other word, but those that say what to do with what exists
+(below, „What exists already"), is about the product, and goes to setup as the owner's brief
+(below, „1 — Setup").
 
 ## What exists already
 
 A site or a README that exists is never made again unasked, and never a dead end either.
 
-**When it is asked about.** Where the owner's words name it (`site`, „just the website"), and it
-alone; where they name neither, where the command has nothing to make, and then each one that
-exists. Otherwise it is left as it is, in one line: what
-stays, and `/design-harness:create site` or `/design-harness:create readme`, which asks about
-it. Words that already ask for it to be replaced („start the README over", „a new site
-instead of this one") are the answer „Replace it with a new one", and it is not asked.
+**When it is asked about.** Whenever the one the command makes exists, but where the creation ends
+with the line that names another command (above). Words that already ask for
+it to be replaced („start the README over", „a new site instead of this one") are the answer
+„Replace it with a new one", and it is not asked.
 
-**The question.** One `AskUserQuestion` call, before anything is saved, a question for each
-one asked about, the site's first: „You already have a website (`<its folder>`). What do you
-want to do with it?", „You already have a README. What do you want to do with it?", each
-going on „A new one is built on a branch of its own: today's stays as it is until
+**The question.** One `AskUserQuestion` call, one question, before anything is saved: „You already
+have a website (`<its folder>`). What do you want to do with it?", or „You already have a README.
+What do you want to do with it?", going on „A new one is built on a branch of its own: today's stays as it is until
 you merge that branch, and git keeps it after that." No option is marked „(Recommended)": which is meant is the
 owner's to say. The options, in this order:
 
@@ -78,53 +78,54 @@ the description, at most four, any other named in the text.
 
 **What each answer does.**
 
-- **Improve it** — where nothing is left to make or to replace, the creation ends here, nothing
+- **Improve it** — the creation ends here, nothing
   saved, and the Skill tool starts `design-harness:improve <s> <the owner's words>`, or with no
   words about it `design-harness:improve <s> review the whole design` (`<s>` the surface's name,
-  or `site` or `readme` where none is set up yet: that run sets it up first). Where both are to
-  be improved, the site's run starts, and one line names the README's command for after it. Where
-  the creation makes or replaces the other one, it goes on with that, and one line
-  now and the report (7, „The branch") name the command that improves this one, for once the branch
-  is merged.
+  or `site` or `readme` where it is not set up yet: that run sets it up first).
 - **Replace it with a new one** — it is made, as one that is **being replaced**: each step below
   says what differs. A site being replaced keeps its folder, its framework, its build and
   publishing settings, the files it serves and the endpoints it answers on; its pages' words,
   layouts and look start over.
-- **Leave it as it is** — nothing is done with it. Where nothing is left to make, the creation
-  says so in one line and ends, nothing saved.
+- **Leave it as it is** — nothing is done with it: the creation says so in one line and ends,
+  nothing saved.
 - **Typed under „Other"** — read as the answer it comes nearest to: words for a change to what is
   there are „Improve it", with those words.
 
 ## 0 — An unfinished creation, and the start
 
-1. **An unfinished creation.** `docs/engine/saved-run.md` → „An unfinished run", with
-   `--command create`: every unfinished creation is what the command is about. A creation
+Where the session still sits in a worktree another run of it made (a site's creation, where a README
+is asked for next), it leaves that one first (`ExitWorktree` with `keep`): what exists is read, setup
+commits and this creation's worktree starts from the project's own branch, never from another run's.
+
+1. **An unfinished creation.** `docs/engine/saved-run.md` → „An unfinished run", with the
+   command's own name (`--command create-site` or `--command create-readme`): every unfinished
+   creation it lists is what the command is about. A creation
    that goes on reads its `run.md` whole and goes on at its first step not finished; the
    owner's words typed now are read as a correction of what is being made, where they name
    it, and are otherwise noted in `run.md` as the owner's words for the step they came in.
-2. **What is made**, by „What a creation makes" (above), read from `design-harness config
+2. **Whether it exists**, by „What a creation makes" (above), read from `design-harness config
    show` where it passes; where it fails (no settings file, a version-1 one, one out of
    date), from the project root and the surfaces
    `design-harness setup --dry-run --json` would write, a folder it finds for a site read
-   by its pages as above. What exists is asked about, or named in its one line, now (above,
+   by its pages as above. One that exists is asked about now (above,
    „What exists already"). It is read again once setup has run (1), from the settings
    setup wrote: a site setup found that holds pages of its own, which nobody was asked about, is
    no new site to make, and is treated as that section says, then; an answer that leaves nothing to
    make closes the creation's record (`design-harness run finish`) before what it names starts.
-3. **Start saving**: `design-harness run start --command create --scratch <the session's
+3. **Start saving**: `design-harness run start --command <create-site | create-readme> --scratch <the session's
    scratchpad> --words-file <the owner's words, written to a file>`. Its `run.md` opens
    with `## The request` and then `## 0 — The start`, which names what is made and why,
-   with each answer to the question above, and is saved as „0 — The start". One line tells the owner what will be made and in
-   what order, that a word from them changes it (setup's questions come first), and that
+   with the answer to the question above, and is saved as „0 — The start". One line tells the owner what will be made and in
+   what order, setup's questions first, and that
    the work can be stopped at any time and gone on with by typing the command again. Beyond the question of item 2, what
    is made is not asked: the command is the owner's word for it. A word of the owner's that
-   leaves one out („no README") before its step starts drops it, noted in `run.md`; one
-   that leaves nothing ends the creation, its record closed.
+   calls it off („leave the rest for now") ends the creation, its record closed.
 
 ## 1 — Setup
 
-Where `design-harness config show` fails, or names no surface for something being made
-(a site, a `readme` surface), or warns „no records for" one, setup runs first, in this
+Where `design-harness config show` fails, names no surface for what is being made
+(a site, a `readme` surface), or warns „no records for" a surface this creation's setup covers
+(`docs/engine/setup.md` → „What a setup covers"), setup runs first, in this
 session: `docs/engine/setup.md`, from its start to its end, the owner's words its brief where
 they say anything of the product. What it covers, and what differs in a creation's:
 there, „What a setup covers".
@@ -139,15 +140,15 @@ as „Drafted for you" or „Drafted from the code" is written as `docs/engine/s
 report and commit" says, in the creation's worktree once it exists, and committed on its branch, so the
 runs after it read the corrected records.
 
-Where everything being made is set up already and no such setup is left, setup does not run.
+Where everything it would cover is set up already and no such setup is left, setup does not run.
 The step is saved as „1 — Setup", its section naming the surfaces set up, the open lines
 setup's report gave, and what the owner corrected in its found list.
 
 ## 2 — The worktree
 
 The creation's worktree is entered now, from the commit setup made (`docs/engine/steps.md`
-→ 1 → „Isolation", items 1–3, the worktree named `create`, `create-2` where that name is
-taken), and saved at once with `design-harness run save --entered-tree`. `design-harness config show` is
+→ 1 → „Isolation", items 1–3, the worktree named as the command, `create-site` or `create-readme`,
+with `-2` after it where that name is taken), and saved at once with `design-harness run save --entered-tree`. `design-harness config show` is
 then run once more inside it (there, item 5): the record paths it prints are absolute, so every
 record the creation itself reads or writes from here on (2b, 5, „The end") is taken from this
 output, never from step 0's. Every run the
@@ -157,7 +158,7 @@ as „2 — The worktree".
 ## 2b — What the old one holds
 
 Only where something is being replaced. The old pages or the old README go, and with them whatever
-only they said. So before anything is written, one background agent for each reads it whole — a
+only they said. So before anything is written, one background agent reads it whole — a
 README with the files it links to, a site's every page from its source —, the code and the
 project's records, and writes `<scratchpad>/old-<s>.md`, the
 **carry-over list**: one row for each thing a reader could use, check or rely on, with the place
@@ -214,13 +215,11 @@ Saved as „2b — What the old one holds", its section naming the file and its 
 
 ## 3 — The README
 
-Where a README is being made: the Skill tool, `design-harness:improve <the readme
+`create-readme` alone; `create-site` passes over it, as `create-readme` does 4, 5 and 6: the Skill tool, `design-harness:improve <the readme
 surface> review the whole design`, which is no note (`skills/improve/SKILL.md` → „A sync, or
 a design run"). The run writes the README from the records (`docs/readme/run.md` →
 „The scope": a README that does not exist yet), as a part (below, „A part's start and
 end"), asking only at its own stops (`docs/readme/core.md` → „Where a README run stops").
-The README is made first because it is short and asks little, so the owner has one
-finished result early.
 
 **A README being replaced** is written anew, whatever its diagnosis finds (`docs/readme/run.md`
 → „The scope" → „A README being replaced"), from the records and the carry-over list (2b).
@@ -231,7 +230,7 @@ carried row now stands and each row left out, with why.
 
 ## 4 — The homepage
 
-Where a site is being made: the Skill tool, `design-harness:improve <s> review the whole
+`create-site` alone: the Skill tool, `design-harness:improve <s> review the whole
 design`, which is no note — a whole-site run on a site whose look is exploring (`docs/site/run.md` → „The routing
 table": the look route, the structure pass first). As a part, it differs from such a run
 started by the owner only where this doc says:
@@ -363,33 +362,30 @@ homepage and of the old addresses. Saved as „6 — The old site's check".
 
 ## 7 — The report
 
-When the last page is done, the creation stopped at „Stop here", or, where no site is
-being made, step 3 has reported:
+When the last page is done or the creation stopped at „Stop here", or, for a README, step 3
+has reported:
 
 - **Exactly one link first**: the preview, the site's dev server in the creation's
   worktree, serving every page built („Your new site: …") — checked first, and started
   again where it does not answer, as `docs/engine/steps.md` → 1 → „The surface's dev
   server" says, the report naming its port, how to stop it, when it stops by itself and the
   command that starts it again (`docs/engine/steps.md` → 7 → „The branch and the preview
-  link"); a creation that made only the
-  README links the README as `docs/readme/core.md` → 7 does.
+  link"); `create-readme`
+  links the README as `docs/readme/core.md` → 7 does.
 - **What to publish before the branch is merged**, right under the link: each capability a
   page or the README states that the published version lacks, as the parts named them.
 - **What was made**, page by page: the page, what it argues in one line, and for a page
-  built without a question, what the run chose and the runner-up; the README, where one
-  was made.
+  built without a question, what the run chose and the runner-up; or the README.
 - **What the old one said that the new one does not**, where something was replaced: each row of
   the carry-over list left out, with its reason, and each carried over unchecked, for the owner
   to confirm. Of a site also: each old address that now leads elsewhere, with where; the pages that
   still hold their old text; and the old pages' parts and pictures nothing uses any more, left in
   place.
 - **What the owner may want to change**: every decision-stop item, every page left
-  unbuilt with its reason, every finding the parts left open, a capability left out of the
-  site that the README states, the setup's open lines
+  unbuilt with its reason, every finding the parts left open, the setup's open lines
   that a page now shows as a gap (`docs/site/records.md` → „Trust is content").
 - **The branch** and its commits, which the owner merges with the project's own
-  workflow; the creation never merges; and, where the owner chose „Improve it" for the one not made,
-  its command, for once the branch is merged. Then the line: „Once you say the work is done, I
+  workflow; the creation never merges. Then the line: „Once you say the work is done, I
   ask which lessons to file" — with „whether to keep these pages' layouts as they are,
   and" before „which lessons" only where the owner settled the look at step 5 („The end",
   item 2).
@@ -403,8 +399,8 @@ branch as a correction after a run's build (`docs/engine/steps.md` → 6, item 4
 owner says the work is done:
 
 1. **The lessons**: `/design-harness:lessons` (the Skill tool), once, with no surface
-   named, so the README's lessons are filed beside the site's (`docs/engine/steps.md` →
-   8).
+   named, so those on another surface it touched, an app set up with the site, are filed too
+   (`docs/engine/steps.md` → 8).
 2. **The pages' layouts** — where the owner settled the look at step 5, for every page
    built, the homepage among them: one
    `AskUserQuestion` call, one question, the settle question for each page built
