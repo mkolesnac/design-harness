@@ -47,7 +47,7 @@ Constraints) is, on the site, the stops listed here, and a run stops nowhere els
 stops, each with the doc whose „Where a site run stops" holds it:
 
 - **The site's structure** — `docs/site/whole-site.md`; not asked in a creation's
-  whole-site run, which takes the recommended structure (`docs/engine/create.md` → 4).
+  whole-site run on a new site, which takes the recommended structure (`docs/engine/create.md` → 4).
 - **The arguments, as text** — `docs/site/page.md`.
 - **The language sheet** — `docs/site/look.md`.
 - **The compositions** — `docs/site/page.md`.
@@ -301,7 +301,7 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
 - **The route is the entry point**, but a structural output (merging, removing or
   moving pages) is built only when the owner picks it at a whole-site run's structure
   stop (`docs/site/whole-site.md` → „Where a site run stops" → „The site's structure"), or,
-  in a creation's whole-site run, where the structure agent ranks it first
+  in a creation's whole-site run on a new site, where the structure agent ranks it first
   (`docs/engine/create.md` → 4).
 - Under `auto`, a decision-stop item naming the recommended change answers a note whose
   answer is the owner's to pick, as a site's structure is.
@@ -375,7 +375,7 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
 - **Copy.** The site's lines answer to its substance test and its product facts (4 →
   „Copy").
 - **Structure.** The owner picks the structure at a whole-site run's structure stop (in
-  a creation's whole-site run the structure agent's first-ranked one is taken:
+  a creation's whole-site run on a new site the structure agent's first-ranked one is taken:
   `docs/engine/create.md` → 4), and a page run queues its structural proposals for one (3 → Assessment A, „A
   structural proposal").
 - **Moving pictures.** The site's pictures may move (so the shared step 4 → „What the

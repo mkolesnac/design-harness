@@ -171,7 +171,9 @@ digest).
 where there is none or only the starter page, and a README, where there is none. Words
 after it describe the product; `site` or `readme` first makes only that one. Where what you
 name exists already, or nothing is missing, it asks whether to improve it, replace it with a new
-one, or leave it. A README of a title and a line or two counts as missing. You
+one, or leave it. Replacing a site starts its text and its look over, keeps its folder, its
+technology and how it is published, asks you which pages stay, and leads old addresses to the
+new pages. A README of a title and a line or two counts as missing. You
 answer setup's questions, then pick the homepage's message, one of three looks, and any
 pictures it shows you alternatives for. Once the homepage is built, it asks whether to
 settle on that look and build the other pages. It then builds each other page by itself in

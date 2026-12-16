@@ -118,7 +118,7 @@ line of `IDENTITY.md`. Only the owner's words change it.
   writes it. **What settles is the look, not the page.** From then on the identity's
   fixed core (`IDENTITY.md` → „Fixed and open") binds every page, and a run renders no
   new design language until the owner says „new design language" (below, „The owner's
-  „new design language""). So a run on a page whose own mode is exploring (below, „A
+  „new design language"") or has a creation replace the site (`docs/engine/create.md` → 2b). So a run on a page whose own mode is exploring (below, „A
   page's own mode") with no note, or whose note is about the page as a whole — its
   layout, composition, structure or content, its sameness from section to section, or
   how it stands beside the craft bar — is a **page rework in the settled look**: the
@@ -225,6 +225,9 @@ picked pictures that run builds, or alone where it builds nothing (`docs/site/lo
 the line is committed with that build (`docs/site/look.md` → 3 → „B. The language").
 Either way no new candidate is built, and the run asks nothing about settling (below,
 „The end of a run").
+
+**A creation that replaces the site** (`docs/engine/create.md` → 2b) has written the line back
+itself before its runs start, and recorded no candidate: there is no language to keep.
 
 ## Spec and verify modes
 

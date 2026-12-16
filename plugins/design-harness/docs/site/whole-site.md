@@ -49,7 +49,8 @@ Joins the stops of both routes, in step 3.
   lose, so the structure agent's first-ranked structure is taken as the pick, its site
   map printed in the stop's place and named in the report; a word of the owner's about the
   site's pages, given before the argument agent is resumed with the pick, is taken as the
-  answer the stop would have had.
+  answer the stop would have had. Where the creation replaces a site, whose pages have addresses
+  to lose, the stop is asked as above.
 
 ## 2 — Capture
 

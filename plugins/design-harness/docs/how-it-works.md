@@ -420,8 +420,8 @@ that needs a new layout, it draws one and builds it if its checks pass, without 
 
 "Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
 pick the site's structure, meaning which pages there are and how they link, from 2–3
-proposals. The one exception is a new site made by `/design-harness:create`, where Claude
-picks the structure itself.
+proposals. The one exception is a site made by `/design-harness:create` where there was none:
+there Claude picks the structure itself.
 
 ### Last checks on a finished page
 
@@ -637,15 +637,28 @@ add `site` or `readme` to make only one of the two. Any other words are read as 
 
 **If you already have one**, nothing is overwritten. When only one of the two is missing,
 the command makes that one and leaves the other alone. When you name something that exists
-(`/design-harness:create readme`), or nothing is missing, it asks what you want:
+(`/design-harness:create site`), or nothing is missing, it asks what you want:
 
 - **Improve it** keeps what is there and makes it better. It carries on as
   `/design-harness:improve`, with nothing more to type.
-- **Replace it with a new one** starts over. Claude first lists what the old README says, such
-  as its commands, its licence and its links. What is still true goes into the new one, and the
-  report lists what was left out and what it could not check. The new README is built on a
-  branch, so the old one stays as it is until you merge, and git keeps it after that.
+- **Replace it with a new one** starts over. The new one is built on a branch, so the old one
+  stays as it is until you merge, and git keeps it after that. Claude first lists what the old
+  one says, such as a price, a licence, a contact address or where a form sends its answers.
+  What is still true goes into the new one. The report lists what was left out and what Claude
+  could not check.
 - **Leave it as it is** changes nothing.
+
+**Replacing a site** changes its text, its layouts and its look. These things stay:
+
+- **Its folder, its technology and how it is published**, so your hosting keeps working.
+- **The words of your legal pages and of dated ones**, such as articles and release notes. They
+  get the new look's header, footer and page heads.
+- **Its addresses.** You pick which pages the new site has, from two or three proposals or
+  today's own pages. The address of a page that goes leads to the page that took its place.
+
+You then pick a new message and a new look, as for a new site. Keeping today's is not offered
+there, because you asked to start over. If you want a new look on the site you have, with its
+pages and what they say as the starting point, choose "Improve it" instead.
 
 A README with only a title and a line or two, like the one GitHub adds to a new repository,
 counts as missing: Claude writes a real one without asking.
@@ -673,7 +686,7 @@ The pink, rounded boxes are where you answer questions.
 - **The homepage** comes from a design run on the whole site. That run decides which
   pages the site has, then designs and builds the homepage, and lists the other pages to
   build. It decides the pages without asking you, because nothing is public yet and a page
-  is easy to add or remove later. You pick the page's message, one of three looks, and any
+  is easy to add or remove later. Only when you replace a site does it ask which pages to have. You pick the page's message, one of three looks, and any
   picture it draws in several versions. Then it builds the homepage and checks it.
 - **"Settle on this look and build the other pages?"** You get a preview link to the
   built homepage and three answers. "Settle and build the rest" keeps this look for every
@@ -919,7 +932,7 @@ answer or ask for something different.
 | 3 · Diagnose | Where to read about your product, only before a page's message, when it isn't in this repository and you haven't said | site |
 | 3 · Diagnose | A fix that a rule of yours forbids, or a part of a new screen's brief that one forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
 | 4 · Propose | Which alternative, only when it drew several, with "keep today's" as an answer too | all |
-| 4 · Propose | The site's structure (whole-site runs, but not in `/design-harness:create`), the page's message, the look or layout, whether to build a new layout when Claude recommends your current page, which of two versions of a section, redrawn pictures and photographs | site |
+| 4 · Propose | The site's structure (whole-site runs, but in `/design-harness:create` only when it replaces a site), the page's message, the look or layout, whether to build a new layout when Claude recommends your current page, which of two versions of a section, redrawn pictures and photographs | site |
 | 4 · Propose | Which account's screens the README may show, only when it needs a screenshot of your app and your notes name no account | README |
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
@@ -929,7 +942,7 @@ answer or ask for something different.
 | Learn | Which lessons to keep, all in one answer | all |
 
 `/design-harness:create` also asks the questions of setup and of the runs it starts, as
-listed above, except the site's structure, the settle question at the end of a run, and
+listed above, except the site's structure where there was no site before, the settle question at the end of a run, and
 anything in the pages it builds by itself.
 
 A catch-up is not a design run. It has one such moment of its own, the questions listed

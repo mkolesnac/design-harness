@@ -297,7 +297,8 @@ machine: a new site starts `exploring`; every look built while exploring is a ca
 the owner settles it only when asked at the end of a run that built a candidate
 (`docs/site/settle.md`'s question, asked by the run; in a creation, asked by it as its
 homepage question, `docs/engine/create.md` → 5), which writes `look:
-settled <date>`; only the owner's call for a new design language writes `exploring`
+settled <date>`; only the owner's call for a new design language, or their having a creation replace the site
+(`docs/engine/create.md` → 2b), writes `exploring`
 again (`docs/site/run.md` → „Two modes"). What each mode lets a run do: `docs/site/run.md` → „Two modes".
 
 **Pages** — once the look is settled, each page has a mode of its own for what stands

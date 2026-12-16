@@ -63,7 +63,8 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   a placeholder (`IDENTITY.md` → „Built so far" names nothing built on it, as a new
   site's scaffold), a page the run adds, or a page an earlier run added that carries only
   its frame and head (`IDENTITY.md` → „Built so far"; a whole-site run's structure build
-  adds one so, `docs/site/whole-site.md` → „The structure pass") — „Keep today's
+  adds one so, `docs/site/whole-site.md` → „The structure pass"), or, in a creation that replaces
+  the site, a page it has not built again yet (`docs/engine/create.md` → 2b) — „Keep today's
   argument" is not offered: the
   options are the arguments in their order (3 → „The arguments, compared"), the first
   marked „(Recommended)", its description saying why in one line: the real evidence that
@@ -260,8 +261,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   - **What joins the list without being read there**, each an entry that rests on its line of
     the product facts or its slot of „Trust is content", marked „expected": the price, where
     the facts state one; and, once the owner has picked a structure on a whole-site run, each
-    thing the pick brings to the homepage from another page (its prices, its questions). The
-    orchestrator adds both. Of these, what a pick brings has a section of its own on the
+    thing the pick brings to the homepage from another page (its prices, its questions); and, in a
+    creation that replaces the site, each carried row of its list that says something of the product
+    and goes with this page (`docs/engine/create.md` → 2b), resting on its row. The
+    orchestrator adds them. Of these, what a pick brings has a section of its own on the
     homepage, where a link to the page that went can land. On a page that is there to give
     one thing, the price on a pricing page, that thing is not marked: it stands in the hero
     of every argument, under the lead.
@@ -891,7 +894,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     structure pick that changed what the homepage carries, today's page is read beside
     the composition but is not the recommendation either, since keeping it undoes the
     pick (`docs/site/run.md` → „Two modes" → „The owner's structure pick"); where it ranks first
-    the sheet says so. Where no reading answered, the layout marks and the
+    the sheet says so. So too in a creation that replaces the site (`docs/engine/create.md` → 6),
+    where the owner asked for the old page to go. Where no reading answered, the layout marks and the
     orchestrator's reading of the first screens decide, and the sheet says the readings
     failed.
   - **Layout marks are printed, break a tie, and a P0 rules a candidate out** (above),

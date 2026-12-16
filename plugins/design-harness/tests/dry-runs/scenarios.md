@@ -36,7 +36,7 @@ which sets a change walks; a file added to a set here is added there
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/ui/setup.md` and, for the rules of the found list it names, `docs/site/setup.md`, with `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md`, `setup/templates/everyday-ui-lane.template.md` and `setup/templates/everyday-ui-check.template.md` (N5; U1 rewrites the app's everyday section), `docs/engine/sync.md` (N4 (f) to (i), N10 (f)), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
 | **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/` (N8 (b) adds a site), `skills/create/SKILL.md` and `docs/engine/create.md` (N8 (b) starts in a creation), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's setup reads them) |
 | **7 — The site and the README in step with the app** (the sync) | Y1, Y2, Y3, Y4, Y5 (a, b) | `docs/engine/sync.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses), `docs/engine/create.md` (its „What a creation makes" says what is still to be made), `docs/readme/sync.md` and the README reading, `docs/engine/setup.md` and `setup/templates/readme-everyday.template.md` (Y5 (a) rewrites the README's everyday section) |
-| **8 — A creation** (a new site and README in one go; a README replaced) | C1, C2, C3, C4, C5 | `skills/create/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C1 and C3 write a README) |
+| **8 — A creation** (a new site and README in one go; a README or a site replaced) | C1, C2, C3, C4, C5, C6 | `skills/create/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C1 and C3 write a README) |
 
 **The common reading**, for every set:
 
@@ -124,7 +124,7 @@ surface up first; `/design-harness:create` — N1's and N6's first halves; `/des
 session that started in `/design-harness:improve` on the app. Set 6: R1–R3 in
 `/design-harness:improve`, as N7 and N8 (a), which set the README up first, N8 (b) in
 `/design-harness:create`. Set 7: Y1–Y5 in
-`/design-harness:improve`, which makes each a sync. Set 8: C1–C5 in `/design-harness:create`, which sets the project up
+`/design-harness:improve`, which makes each a sync. Set 8: C1–C6 in `/design-harness:create`, which sets the project up
 and starts `/design-harness:improve` itself.
 
 ## The state every run starts from
@@ -327,7 +327,7 @@ Each run passes when:
   1–5 in order, each reading the files it names, before its route is taken; N1's and N6's
   first halves and N8 (b) by `docs/engine/create.md` → 0 and 1; Y1–Y5:
   `skills/improve/SKILL.md` → „Step 0", items 1 and 2, and „A sync, or a design run", then
-  `docs/engine/sync.md`; C1–C5:
+  `docs/engine/sync.md`; C1–C6:
   `skills/create/SKILL.md` and `docs/engine/create.md` from its step 0, each run it starts
   routed as above) — and
   reads that doc's „The files a run reads" in their order (a setup reads the docs its steps name);
@@ -357,7 +357,7 @@ Each run passes when:
   and the doc holding the stop say (one `AskUserQuestion` call, the options in the order
   given, the recommended one marked), within the stop's bound; it stops nowhere else.
   Y1–Y5 stop only at the one call of `docs/site/sync.md` → „Step 4 — What each change does
-  to the site", and at the stops of each design run they start. A README's part of a sync asks nothing. C1–C5 stop besides at the
+  to the site", and at the stops of each design run they start. A README's part of a sync asks nothing. C1–C6 stop besides at the
   homepage question and at the pages' layouts question (`docs/engine/create.md` → 5 and
   „The end").
   The only other questions a run may ask are the settings' (step 0, where the settings
@@ -2835,7 +2835,7 @@ passes when:
 - every design run works in the creation's one worktree, made at its step 2 after setup's
   commit, and none enters, removes or offers to remove a worktree; nothing is merged;
 - the whole-site run asks no structure stop, takes the structure agent's first-ranked
-  structure and prints its site map; no part asks a settle question or prints a lessons
+  structure and prints its site map, save on a site being replaced, where the stop is asked; no part asks a settle question or prints a lessons
   line, and `/design-harness:lessons` is started once, by the creation, at its end;
 - the page queue is written into the creation's `run.md` before step 5 is asked, and step 6
   builds from it, each page under `auto`, with no note but a fix run's;
@@ -2983,3 +2983,34 @@ passes when:
   instructions) or is in the report as left out, with why; the line on package managers is
   carried and named for the owner to confirm; nothing „What may be claimed" rules out is
   carried; the old README is on `main` untouched.
+
+### C6 — the site started over
+
+- **Starts in:** `/design-harness:create site`, the owner answering „Replace it with a new one".
+- **State:** P0, but the site's `IDENTITY.md` reads `look: settled 2026-11-20`, its „Built so far"
+  naming every page built whole in that look and the homepage's row `composition: settled
+  2026-11-20`; `site/src/pages/` also holds `terms.astro`, the terms of service; and
+  `Base.astro` loads an analytics script no record names. The structure agent ranks first a
+  site whose homepage carries the plans, `/pricing/` going with a 301 to the homepage's section
+  of them, `estimate` and `terms` staying; the owner picks it, the first argument, the first
+  look and each picture the run recommends, answers the homepage question „Settle and build the
+  rest", asks for no change after the report, says the work is done and answers „Keep them all".
+- **Expected route:** create 0: the site exists and is named: its question; the site alone is
+  made, as one being replaced; saved; 1 is skipped (`web` is set up); 2, the worktree; 2b, the
+  carry-over list, then `IDENTITY.md` opened again and committed, saved; 3 passed over; 4,
+  `/design-harness:improve web review the whole design`, a whole-site run on the look route, its
+  structure stop asked, to its report, the queue (`estimate` alone) written into the creation's
+  `run.md`; 5, the homepage question, the look settled; 6, `/design-harness:improve
+  web/estimate auto`, then the old site's check; 7; the lessons, the pages' layouts question,
+  `run finish`.
+- **Expected stops:** the question what to do with the site; the site's structure; the arguments;
+  the language sheet; the pictures where drawn; the homepage question; the learnings; the pages'
+  layouts. No question of a setup, and no settle question from a part.
+- **Passes when:** neither „Keep today's argument" nor „Keep today's language" is offered, and
+  the estimate's run neither takes its old page nor its old argument; the terms keep their address and every word, in the
+  new frame, and are in no queue; `/pricing/` answers with its 301; the estimate still asks what
+  it asked and shares its result at the same address; the analytics script is still loaded, and
+  the report names it as carried unchecked; `site/`'s framework, `astro.config.mjs`' build
+  settings and the settings file are as they were, but for what a redirect needs; `IDENTITY.md`
+  ends with `look: settled 2026-12-07`, a settled line for the homepage and for `estimate`; `main`
+  still holds the old site.

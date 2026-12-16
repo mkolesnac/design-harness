@@ -30,13 +30,14 @@ and `docs/readme/setup.md`. Every tool is called as `design-harness <tool>`, wit
 - **Started by `/design-harness:improve`**: the one surface its command is about, and no other.
   The project's other surfaces stay as they are: each is set up by the first command that is
   about it.
-- **Started by `/design-harness:create`**: what the creation makes — a site where it makes one,
-  the README where it makes or replaces one —, and every surface the settings name that has no records yet,
+- **Started by `/design-harness:create`**: what the creation makes or replaces — a site, the
+  README —, and every surface the settings name that has no records yet,
   since a new site shows the app's screens as the app's records say. It differs from the other
   only here:
   - its saved run is a part of the creation (`docs/engine/create.md` → „A part's start and
     end"): it starts saving with `--part-of <the creation's id>`;
-  - a site it makes is **a new site**, in the folder `site` unless the owner's words name
+  - a site it makes where there was none is **a new site** (one it replaces is set up as the site
+    that exists it is: its pages read first, no starter page), in the folder `site` unless the owner's words name
     another, and its starter page is made, not asked (`docs/site/setup.md` → „S3 — The
     scaffold").
 
