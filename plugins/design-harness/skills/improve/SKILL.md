@@ -62,10 +62,10 @@ README that is there, which is `/design-harness:create`'s (it starts this skill 
   covers each of them, and a design run picks among them alone (item 3). `readme` also stands
   for a README that is there and no surface yet (below, „A surface not set up yet"). Where the
   settings have none of the kind, it is looked for in the project (step 0, item 2); where there is
-  none, the run says so in one line and ends, naming
-  `/design-harness:create site` for a site; `/design-harness:create readme` for a README where
-  the project root holds no README file (`defaults.readme.file`, its case ignored); and for an
-  app, that a run finds it once its code is there.
+  none, the run offers to make a site, or a README where
+  the project root holds no README file (`defaults.readme.file`, its case ignored) (below, „A site
+  or a README that is not there"); for an
+  app, it says in one line that a run finds it once its code is there, and ends.
 - **A first word that only opens a sentence** is part of the note, a key or a plain word
   alike, where the sentence speaks of another surface („app store badge on the homepage is
   blurry").
@@ -103,8 +103,8 @@ From the project root:
    yet" (below) says. Where setup finds no surface, no
    settings are written, and the project's README, where it has one, is the one surface a
    run can take (below, „A surface not set up yet"); with no README either, there is
-   nothing to design yet: the run says so in one line, names `/design-harness:create`,
-   which makes a site and a README, and ends. A surface with no `PRODUCT.md` is only a
+   nothing to design yet: the run offers to make them (below, „A site or a README that is not
+   there"). A surface with no `PRODUCT.md` is only a
    warning here: where it is the run's own, it is set up once it is picked (the same
    section). Another surface's missing records do not stop the run.
 2. **The surfaces**, from item 1's `design-harness config show` output, run without
@@ -203,6 +203,25 @@ Then the run follows the doc item 4 names, from its own step 0 on; its „Check 
 settings" is item 1 above, not run twice. The doc says what the run reads after it, in
 order, where it stops, and how it ends.
 
+## A site or a README that is not there
+
+Asked for something that does not exist, the run offers to make it, so the owner has no second
+command to type. One `AskUserQuestion` call, one question, at step 0, before anything is saved:
+
+- **the arguments name a site or a README there is none of** — „You don't have a website yet. Do
+  you want me to create one?" („a README"): „Create it (Recommended)" („Asks a few questions about
+  your product, then builds it on a branch of its own"), then „Not now" („Nothing is changed");
+- **the project holds no surface and no README** — „There is no website, app or README here yet.
+  What do you want me to create?": „A website and a README (Recommended)", „Just the website",
+  „Just the README", „Nothing for now".
+
+On a yes the Skill tool starts `design-harness:create` with `site`, `readme`, or neither where
+both are wanted, then the owner's words after the scope, and this run is over: the creation asks, saves and reports for
+itself (`skills/create/SKILL.md`). On a no, one line says that nothing was changed. Words typed
+under „Other" are read as the answer they come nearest to. Under `auto`, `--spec` and `--verify`
+nothing is asked: one line says what is missing and names `/design-harness:create site`,
+`/design-harness:create readme` or `/design-harness:create`, and the run ends.
+
 ## A surface not set up yet
 
 A surface is set up once its setup is finished. One that has no `PRODUCT.md` is not
@@ -280,7 +299,8 @@ facts", „settle", an export: item 4) are that task's, whatever else they say o
 ## Where a run stops, and how it ends
 
 At the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An
-unfinished run"), where there is one the command is about; at the surface question of step 0,
+unfinished run"), where there is one the command is about; at the offer to make a site or a README
+that is not there (above, „A site or a README that is not there"); at the surface question of step 0,
 item 3, where the project has several surfaces and no word picks one; then, where the surface is not
 set up yet, at the questions of its setup (`docs/engine/setup.md`); and after these only at the stops its procedure lists: `docs/site/sync.md` → „Step 4 — What each change
 does to the site", and with no `ui` surface the question of its „Step 1 — What changed in the

@@ -2108,11 +2108,13 @@ a clone („The settings, P0") is the tool's output, not that line.
   `/design-harness:improve site/pricing it doesn't convince`; (k) `/design-harness:improve
   app store badge on the homepage is blurry`; (l) `/design-harness:improve app/invoices auto`;
   (m) `/design-harness:improve`, nothing after it; (n) `/design-harness:improve the invoice list
-  is heavy`; (o) `/design-harness:improve web`.
+  is heavy`; (o) `/design-harness:improve web`; (p) `/design-harness:improve site it has to
+  convince an agency too`, the owner answering „Create it"; (q) the same with `auto` as its last word.
 - **State:** P0; State E. In (l) `app/PRODUCT.md` is absent; in (m) the settings name no `readme`
   surface and `docs/readme/` is absent. In (n) the settings were written before the app was there
   and name `web` and `readme` alone, the app's records as the fixture's. In (o) `site/PRODUCT.md` is
-  absent and the session sits on the branch `launch`, not the default one.
+  absent and the session sits on the branch `launch`, not the default one. In (p) and (q) there is
+  no `site/` folder, and the settings name `app` and `readme` alone.
 - **Expected route:** each run's step 0 checks the settings (`config show`) and reads the
   surfaces' kinds (`config show` without `--surface`) (`skills/improve/SKILL.md` →
   „Step 0", items 1 and 2). (a) The note names a screen of the app (the invoice list,
@@ -2148,8 +2150,11 @@ a clone („The settings, P0") is the tool's output, not that line.
   found and added to the settings with nothing unsure, the others kept; then as (a). (o) A sync of
   a site not set up: the setup first, then, its commit standing on `launch`, one line saying that
   the branch is to be merged and naming the command again; walk the setup no further than its
-  step 1 and its step 5's commit.
-- **Expected stops:** (c) the surface question, once; no other run stops before its walk's
+  step 1 and its step 5's commit. (p) The settings have no site and `setup --dry-run --json` finds
+  none: the offer to make one („A site or a README that is not there"), then the Skill tool starts
+  `/design-harness:create site it has to convince an agency too`; walk to there. (q) One line: there
+  is no site, naming `/design-harness:create site`, and the run ends.
+- **Expected stops:** (c) the surface question, once; (p) the offer to make a site, once; no other run stops before its walk's
   end.
 - **Passes when:** each design run's surface is picked by a passage of
   `skills/improve/SKILL.md` → „Step 0", item 3 (or „Arguments", where the first word names
@@ -2158,10 +2163,10 @@ a clone („The settings, P0") is the tool's output, not that line.
   question and prints that it covers the team view; (c) asks the surface question as
   „The surface question" says, before it enters a worktree or reads a doc of either
   procedure; (f) to (i), (m) and (o) ask no surface question and take neither item 3 nor item 4;
-  (d) and (l) end at step 0 having entered no worktree, started no server, captured nothing, asked
+  (d), (l) and (q) end at step 0 having entered no worktree, started no server, captured nothing, asked
   nothing and read no doc of either procedure beyond what routes them, and print no
-  lessons line (`docs/engine/steps.md` → 7 → „The lessons line"); no run starts another
-  run itself — a line names the command for the owner.
+  lessons line (`docs/engine/steps.md` → 7 → „The lessons line"); no run but (p), on the
+  owner's answer, starts another run itself — a line names the command for the owner.
 
 ### N10 — a run cut short, and the command typed again
 

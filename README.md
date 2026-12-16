@@ -133,7 +133,7 @@ From a Claude Code session in the project:
 | Skill | What it does |
 |---|---|
 | `/design-harness:create` | makes a new marketing site, a new README, or both, in one go: sets the project up where it isn't, then builds everything on one branch you merge |
-| `/design-harness:improve` | typed alone: brings the marketing site and the README back in step with the app, correcting, removing or adding what changed on the pages, in the README and in the product facts, on a branch you merge. With a request: every design run, on the site, the product UI or the README: say what is wrong, or name a page or a screen. It sets up what you ask about first, where it isn't (above) |
+| `/design-harness:improve` | typed alone: brings the marketing site and the README back in step with the app, correcting, removing or adding what changed on the pages, in the README and in the product facts, on a branch you merge. With a request: every design run, on the site, the product UI or the README: say what is wrong, or name a page or a screen. It sets up what you ask about first, where it isn't (above), and offers to create a site or a README you ask about and don't have |
 | `/design-harness:lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
 
 `/design-harness:improve` with no request is a catch-up, below. For a design run it takes a
