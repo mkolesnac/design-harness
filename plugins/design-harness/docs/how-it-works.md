@@ -567,7 +567,7 @@ flowchart TD
 | A feature works differently, or has a new name or price | The text that describes it is rewritten |
 | A new feature supports something a page already promises | It gets one line there, where the page has room for it |
 | Any other new feature | It is added to the product facts only, and the site stays as it is |
-| A new feature could change what a page is about | You are asked whether to redesign the page around it |
+| A new feature is worth more than a line | You are asked whether to redesign the page to give it a place of its own |
 | A page is about nothing but a feature that is gone | You are asked whether to take the page down. Recommended: yes, sending its visitors to the nearest page |
 | A customer's quote praises something that is gone | You are asked whether to take the quote off the page. Recommended: yes |
 | A picture shows the app as it no longer is | A wrong word in a picture drawn in the page's code is corrected. Otherwise you are asked whether to have the picture redrawn. Recommended: yes |

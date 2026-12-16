@@ -9,8 +9,7 @@ asked of them.
 
 **Its output is a branch** holding the facts and the pages, never merged. **The merge is
 the owner's yes** to both: unlike a refresh of the facts (`docs/site/facts.md`), which
-asks before it writes, a sync shows its changes as a finished result. What no code can
-decide — what the site leads with, a page or a customer's quote that goes, a picture to
+asks before it writes, a sync shows its changes as a finished result. What no code can decide — whether a new capability gets a place of its own on a page, a page or a customer's quote that goes, a picture to
 draw again — is asked (Step 4).
 
 **It is no design run.** It draws nothing, scores nothing and keeps every page's look,
@@ -255,10 +254,11 @@ none asks nothing. In this order, a question that does not fit going to the repo
    its description saying that a design run starts after this one and shows candidates to
    pick from; then „Leave them for now".
 4. **A new capability worth more than a line**, a question each — „<Capability, in a
-   visitor's words>: redesign <page> around it?", the text giving the benefit line the
-   facts would take and its place in the facts' list of benefits (before the first benefit it makes a
-   stronger case than, else last): „Redesign the page next", its description saying that it
-   is a full design run with choices of its own, and „Not now", its description saying what
+   visitor's words>: redesign <page> to give it a place of its own?", the text giving the benefit line the
+   facts would take and its place in the facts' list of benefits (before the first benefit it makes a stronger
+   case than, but never before the list's first; else last): „Redesign the page next", its description saying that it
+   is a full design run with choices of its own and, on the homepage, that the headline stays
+   about what the product is mainly for, and „Not now", its description saying what
    the sync does with it instead: its line, with the words' place, where it earns one, else
    the facts alone. „Redesign" comes first and is marked „(Recommended)" where the
    capability answers what most frustrates the site's first visitor; otherwise „Not now"
@@ -435,7 +435,7 @@ is redesigned has its pictures named in that run's note. `<page>` is the page's 
 
 - **pictures**: `<s>/<page> the picture of <what> in <section> shows the app as it no
   longer is (<what changed>): redraw it`;
-- **a page around a capability**, the look still exploring (`IDENTITY.md`, line 1):
+- **a page that gives a capability its place**, the look still exploring (`IDENTITY.md`, line 1):
   `<s>/<page> build on the current look and rework this page so that it carries
   <capability>: <its line in the facts>`; the look settled: `<s>/<page> new composition:
   the page carries <capability>: <its line in the facts>`.

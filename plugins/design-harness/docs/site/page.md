@@ -331,8 +331,12 @@ stylesheet as built are what its first screens are drawn in and checked against 
   gives them one, and not only who has a trouble with the one they have. The headline names
   that one thing; the page goes on to what is in the way of it today, what the product does
   about it and the proof. What else the product does, for another visitor or with another
-  thing, is a section further down or the argument of the page that is about it: a headline
-  and a lead that list every part of the product, or take a word wide enough to cover them all
+  thing, is a section further down or the argument of the page that is about it. **A capability the
+  owner's note asks the page to carry**, as a sync's redesign does (`docs/site/sync.md` →
+  „Step 4 — What each change does to the site"), has a section of its own in every new
+  argument, high among its proofs: the orchestrator gives it to the argument agent with the
+  hooks. It does not change what the homepage is about.
+  „Keep today's argument" leaves it out, and that option's description then says so. A headline and a lead that list every part of the product, or take a word wide enough to cover them all
   („your pages", „your product"), name nothing. **What bothers the visitors comes after the promise, never before it**: each
   argument answers a frustration of the product facts, of the result they have or of the
   effort it takes them, or what they settle for today, in its first section; a visitor who has
@@ -392,7 +396,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
     facts and the proof `PRODUCT.md` → „Trust is content" holds, a guarantee only in its own words, no invented testimonial, count or number,
     no promise the product facts or `PRODUCT.md` rule out, and no threat.
   - **The promise first, said plainly.** The promise is the one finished
-    thing (above); what bothers the visitors decides the first section and which selling points
+    thing the page's visitors come for; what bothers the visitors decides the first section and which selling points
     the argument needs.
     - **The headline, read alone, tells a stranger in a few seconds what they get.** It is
       positive: it names the good thing the visitor ends up with, never the trouble („Stop
@@ -1059,7 +1063,9 @@ what the sheet cannot:
   frustration replaces the draft, the run's own or the facts'; a struck one is dropped, and the
   argument then rests on what a benefit puts an end to. Either way the picked argument's lines that rest on it are written
   again as a changed argument's are (3 → „What the owner's words change"); a struck point
-  leaves the arguments' lines as a correction changes them.
+  leaves the arguments' lines as a correction changes them. An answer that only corrects or
+  strikes picks no argument: every argument's lines that rest on it are written again and the
+  question is asked again, as 3 → „Nothing is left out without asking" says.
 - **Under `auto`** no sheet is made and nothing is asked. Once the taken argument's round is
   done, step 4 prints that argument's name and what it promises, why it is the recommended one,
   its lines with the marks that stand, the names of those passed over, and items 3 and 4 of
@@ -1079,14 +1085,16 @@ each in „What the visitor has today, and what they believe", after what that v
 today, in the form the section's other lines take, with its mark, or without one where the
 owner worded it. A line the facts already held as a draft, which the owner corrected at the
 arguments' question, is replaced there by the owner's words, without the mark;
-one they struck is taken out. **The selling points the facts lacked** (3 → „The material") go in the same
+one they struck is taken out. Where this session's or this creation's setup listed that line
+as „Drafted for you", both are done at once instead, whether or not the run then builds, in a
+commit of its own (`docs/engine/setup.md` → „Step 5 — Check, report and commit"). **The selling points the facts lacked** (3 → „The material") go in the same
 way, in „What it does", one bullet each: the point, then „(from <its file, as the source's
 name and the path within it>)"; a point the owner struck stays out, and so does a carried row marked
 unchecked (`docs/engine/create.md` → 2b). The „Read from"
 line, where the run asked for it, is written too, under the „Stage" line. The file's opening is brought in line as `docs/site/facts.md` → „Step 3 —
 Re-check what the file already says" → „A visitor with no frustration" says. An Open line for it leaves the facts' „Open" list. The stamp stays, since nothing else was checked, and the
 report names the lines: the merge is the owner's yes to them. A run that builds nothing
-writes none.
+writes none, save a correction of a line the setup listed (above).
 
 A rework that replaces the look rewrites `DESIGN.md` from the built site; a built
 composition rewrites its compositions, and every passage of `IDENTITY.md` that describes

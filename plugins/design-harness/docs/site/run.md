@@ -253,7 +253,8 @@ table sends there says so in one line and ends. What the site adds:
   enters a worktree for it (save where `docs/engine/steps.md` → 1 says it enters none). The records a site run commits before step 5 — the copy
   examples, a sheet filed in the calibration gallery —, the gallery's records of a
   built composition (`docs/site/page.md` → 7) and what the run found the product facts to
-  lack (`docs/site/page.md` → 5) go into the spec's „Records the build
+  lack, with a drafted frustration the owner corrected or struck
+  (`docs/site/page.md` → 5; one this session's setup listed is committed at once instead), go into the spec's „Records the build
   writes" instead.
 - **`--verify`** runs the site's step 6 (`docs/site/core.md` → 6) as written against
   the spec's picked screens and pictures — the lettering read again, the craft-bar

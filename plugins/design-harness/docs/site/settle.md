@@ -144,9 +144,10 @@ the branch and that commit, for the owner to merge:
 **The product facts' ranking.** On „Settle this page" for the homepage
 (`defaults.indexPage`), or „Settle on this look" by a run that built the homepage, the
 product facts' „Ranking" (`surfaces.<s>.records.facts`) is read for the homepage's line
-(`- index: …`). The homepage's order is its argument's lead benefit first, then each
-other benefit where the page's sections first state it, by its number in the facts; a
-benefit the page never states is left out, and is no difference.
+(`- index: …`). The homepage's order is the order in which the page first states each
+benefit, read from the hero's headline and lead down through its sections, by its number in
+the facts; a headline that promises the finished thing and states no one benefit is passed
+over, a benefit the page never states is left out, and is no difference.
 - **None set** (the section says „None yet", or names other pages only): the same agent
   writes it in that order, `- index: B<n>, B<n>, … (from the homepage the owner
   settled, <today>)` on „Settle this page", or `(from the homepage built in the look

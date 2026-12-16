@@ -2750,7 +2750,7 @@ first stop. Each passes when:
   a worktree `sync-web` at `main`'s commit; Steps 1–7 of `docs/site/sync.md`; the README,
   `changed`, through `docs/readme/sync.md` in the same worktree; then the site's Step 8.
 - **Expected stops:** one call of three questions — the testimonial, the pricing page's
-  capture, and the homepage redesigned around the reminder — then, after the report, the first
+  capture, and the homepage redesigned to give the reminder a place of its own — then, after the report, the first
   stop of each design run.
 - **Passes when:** `.txt` goes from the facts and the card, the card staying true of the two
   kinds left; the PDF download is found by the file its commit adds, whatever its subject

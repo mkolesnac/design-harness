@@ -268,7 +268,7 @@ The site's own agents:
 | Structure (whole-site run only) | 3 | the site map is back (`docs/site/whole-site.md` → „The structure pass"), beside Assessment A; resumed with a change the owner names at the structure stop | today's structure as a site map, its findings, and two or three structures ranked, each with its URLs that go, their 301s, the code tied to them, its gain and its cost |
 | Material | 3 | on a run that starts a hooks agent, once the site inventory is back | eight to twelve selling points (fewer where the source and the facts hold fewer), each with the passage it rests on and the objection it answers, in the order of how much a visitor wants the result, and, beside the list, each capability the source says is built and not released yet (`docs/site/page.md` → 3 → „The material") |
 | Hooks | 3 | on a run that writes several arguments, once the material is back, beside Assessment A | ten to fifteen hooks, each with the pain it opens on, its promise, its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
-| Argument and copy | 3 | captures and inventories are back and, on a run that starts a hooks agent, the material too; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each leading with a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines a fix round changed |
+| Argument and copy | 3 | captures and inventories are back and, on a run that starts a hooks agent, the material too; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each taking a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader, and its check of the lines a fix round changed |
 | Writer | 3 | the argument agent's notes are back | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes, the product facts and the trust slots the notes name, with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator"), and one more on the argument the owner picks (`docs/site/page.md` → 3 → „The picked argument's round"); for a page the run builds whole, its description (3 → „A page built whole has a description") |
 | Copy reader | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned | per section, what it understood in one sentence and every phrase it flags; on a run that writes several arguments, each argument's whole read too — what it would remember, and whether it would take the door or stay with what it does today, a yes with the line that moved it — read once more after the fix round (3 → „The copy reader"); the sections the picked argument's round changed |
 | Register readers (one per argument) | 3 | on a run that writes several arguments, beside the evaluator and the copy reader; a fresh one after the fix round, and one after the picked argument's round | every line an established company would be embarrassed to publish, with its word, the page read blind among two of the register sheet's (`docs/site/page.md` → 3 → „The register") |
@@ -452,8 +452,8 @@ The content to make (7 → „Content to make").
   synthesis, or before the build where the pass runs after a keep (3 → „The copy-fit
   pass"). The first two are written in the run's tree and are committed with the run's work: the spec names them and the build's commit
   takes them (step 5), or, where the run builds nothing, they are committed alone on the
-  run's branch before the run ends. A run that builds nothing but has committed
-  something alone on its branch — these, or the look's line
+  run's branch before the run ends. A run that builds nothing but has committed something alone on its branch — these, a
+  correction of a line the setup drafted (`docs/site/page.md` → 5), or the look's line
   (`docs/site/run.md` → „The owner's „new design language"") — offers no
   worktree removal where it would otherwise offer one: the branch holds work for the
   owner to merge.
@@ -1020,8 +1020,10 @@ from the layout component the page imports). A whole-site run's inventory:
     rule of `PRODUCT.md` for its kind, the cold read below, a FAIL of the copy evaluator
     (below; today's lines are run through it first), a flag of the copy reader, or a
     proof of the argument it should carry and does not — and its note names the
-    failure. „Flat" or „could be stronger" is not a failure, and nor is a headline the owner
-    picked or dictated naming the problem. A kept line needs no
+    failure. „Flat" or „could be stronger" is not a failure, and nor is the form of
+    today's headline (a problem named, what does not work, more than eight words): that rule of
+    Voice is for a headline the run writes, a new argument's or the one in place of today's
+    where it fails another test. A kept line needs no
     reason.
   - **The cold read.** It reads each section as each visitor source would, with only
     what that arrival already knows (2b, item 1), and names every term, step or
@@ -1186,7 +1188,7 @@ from the layout component the page imports). A whole-site run's inventory:
       argument is a no, its reason that no line moved it. A no goes to the argument
       agent before the fix round: it answers the reason once, in that argument's notes
       (a proof added or moved, a section that answers it, a claim the facts back more
-      plainly), keeping the argument's angle, the hook it leads with and the belief it
+      plainly), keeping the argument's angle, the hook it takes and the belief it
       leaves (`docs/site/page.md` → 3 → „Several arguments on a rework"), and the notes
       it changes go to the writer in the same fix round as every other mark. A heading
       or a lead the writer writes in that round from a changed note goes through the
