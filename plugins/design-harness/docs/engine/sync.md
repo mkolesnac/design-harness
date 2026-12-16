@@ -67,7 +67,7 @@ the report. **Where no site's part changed anything** (each ended at its Step 0,
 change), a server a site's part started is stopped, and that step is taken for the README as it
 is for a site: the branch is the one its change is on, the worktree goes where it changed
 nothing either, the sync is saved as „8 — Report" and its record closed as that step says;
-and the report's link is the README as GitHub shows it, `design-harness md-preview --serve` started as `docs/readme/core.md` → 1 says;
+and the report's link is the README as GitHub shows it, `design-harness md-preview --serve` started as `docs/readme/core.md` → 1 says, its port the one `design-harness config show --surface <r> --port auto`, run in the sync's worktree, prints as `port`;
 where it cannot be shown (exit 3, the GitHub CLI signed out, or any other failure of it or of
 the wait), the sync does not stop and offers no removal of the worktree, and the report says
 why in place of the link. Under `auto`, and where the README did not change either, no preview

@@ -35,7 +35,8 @@ file adds:
 - **The language sheet** (3 → „B. The language"), drawn in the picked argument — an
   exploring run that renders directions. One call, one question, „Which look
   should your site have?": one option per direction, the one the run reads as strongest first and
-  marked „(Recommended)", then „Keep today's language", which the owner reads as „Keep today's look" — offered only where a candidate
+  marked „(Recommended)" (never one the likeness reading names while another is not named:
+  3 → „B. The language" → „One sheet"), then „Keep today's language", which the owner reads as „Keep today's look" — offered only where a candidate
   is recorded (3 → „B. The language"). Picking a direction as it stands ends this stop. A
   pair that comes back changed, and a new round after all three were turned down, are
   asked the same way, the redrawn pairs as the options and „Keep today's language" last.
@@ -87,9 +88,12 @@ pick".
     It names what to read: this file's, `docs/site/core.md`'s and `docs/site/page.md`'s
     passages for this stage, the site's records, the calibration gallery as
     `docs/site/core.md` → 3 → „Judged against the calibration gallery, not counted" has it
-    read, less its `references/`, the craft bar's ambition (3a; never the craft bar's
-    captures or crops), the run's craft-bar snapshot folder, written out, for the
-    likeness reading's copies alone, never opened, and, where the
+    read, less its `references/`, the craft bar's ambition (3a; until the language is set at the sheet, never the
+    craft bar's captures or crops), the folder of the likeness reading's references the
+    capture agent prepared, whose paths it passes to `blind-read` and never opens (3 →
+    „Then the renders are read for likeness to the craft bar"), the run's craft-bar
+    snapshot folder, written out, opened only once the language is set (the coded pair's craft-bar
+    copies, „Then the pair is built in code"), and, where the
     project has a `ui` surface, its server's URL (`docs/site/app-pictures.md` → „Its
     server"). It gives what the run has settled, each where the run has it:
     - the picked argument, the two screens' copy, and what each screen's picture claims;
@@ -135,24 +139,31 @@ pick".
     reference a picture is made from (`--ref`) nor the target a screen is checked against,
     unless the owner's words ask to keep it.
   - **Then the renders are read for likeness to the craft bar** (3a → „The craft bar is
-    the measure of a direction, never its source"), where it has any sites, by a blind
-    reader the directions agent starts without opening the craft bar's pictures itself. It
-    copies with `cp`, every path written out, each direction's current hero and feature
-    render into `<scratchpad>/likeness/candidates/` as `c1.png`, `c2.png` …, and each
-    craft-bar site's first three slices its capture left uncovered (`home/` in the run's
-    snapshot: `index-<width>-first.png`, `-s02.png`, `-s03.png` where none is covered,
-    as its `notes.md` says) into `<scratchpad>/likeness/references/`
-    as `r1.png`, `r2.png` …, the folders made first with `mkdir -p`, the key of both
-    written to `<scratchpad>/likeness-key.md`, outside them; then runs `design-harness
-    blind-read --question likeness --out-dir <scratchpad>/likeness "likeness=<every
-    candidate>,<every reference>"`. A direction the reader names as one reference's look
-    with its content swapped is written again as a language of its own, changed in what
+    the measure of a direction, never its source"), where `<scratchpad>/likeness/references/` holds any picture, by a blind
+    reader the directions agent starts without opening the craft bar's pictures itself.
+    The references are ready: the capture agent copied them at the diagnosis into
+    `<scratchpad>/likeness/references/`, their key in `<scratchpad>/likeness-key.md`
+    (`docs/site/core.md` → 3 → „Before the directions or the compositions"). The
+    directions agent copies with `cp`, every path written out, each direction's current
+    hero and feature render into `<scratchpad>/likeness/candidates/` as `c1.png`,
+    `c2.png` …, the folder made first with `mkdir -p` and its key written to
+    `<scratchpad>/likeness-candidates.md`; then runs `design-harness blind-read --question
+    likeness --out-dir <scratchpad>/likeness "likeness=<every candidate>,<every
+    reference>"`. A direction either of whose renders the reader names a copy of a reference
+    (`<scratchpad>/likeness-candidates.md` gives the direction of each `c<n>.png`) is
+    named, and is written again as a language of its own, changed in what
     the reader says it shares and still differing from the other two as 3a says, and both
     its screens are rendered again with any other fault of theirs put right — their second
     render. Where either of its screens is already at its second render, the direction is
     not written again, so its pair keeps one language: it goes on the sheet with the site it
-    reads as in its caption. The renders made again are read
-    once more, alone under new names, with the same references. One still named goes on
+    reads as in its caption (each site its renders are named for, where they name two). The renders made again are read
+    once more, alone, copied as `c1.png` … into `<scratchpad>/likeness-2/candidates/` and
+    read with `--out-dir <scratchpad>/likeness-2` beside the same references, their key in
+    `<scratchpad>/likeness-2-candidates.md`. A new round's pairs are read the same way before they are
+    shown, in folders numbered on from the last. A pair redrawn for the owner's change, or
+    two combined, is read so too, but a direction the reader names there is not written
+    again, since the owner picked it: it goes on the sheet with the site it reads as in its
+    caption. A language set by the stop's last answer is not read. One still named goes on
     the sheet with the
     site it reads as in its caption. A reading that fails is printed so on the sheet, and
     nothing is rendered for it. With „The craft bar" empty there is no reading.
@@ -161,7 +172,7 @@ pick".
     screens, a column per direction under its name, its one sentence the run's read of it and
     where it moves (3a, „where it moves"), or
     that it stays still, since the comps are stills and the motion is first built on the
-    coded pair; the one the run reads as strongest is marked recommended — made once the pairs' readings are back, so the
+    coded pair; the one the run reads as strongest, among the directions the likeness reading does not name (among all of them where it names every one, or where no reading ran), is marked recommended — made once the pairs' readings are back, so the
     strongest it names is the run's own read after them and the option the stop
     recommends, not the directions agent's pick before anything was drawn. The owner
     picks a direction, combines two, names what to change, rejects all three (a new
@@ -182,15 +193,15 @@ pick".
     width and at the owner's width (the first of `surfaces.<s>.viewports.owner`; the
     judging width alone where that list is empty), and set on a sheet of its own — the
     coded pair's sheet, linked in a message and not asked: the language goes on to C
-    after it without a stop. Its type is measured at both widths as the references'
+    after it without a stop. Its type is measured at both widths as the craft bar's
     were (`docs/site/core.md` → 3 → „Before the directions or the compositions"), and
     the message that links the coded pair's sheet states the headline's and the body's
     size at the owner's width (at the judging width where `surfaces.<s>.viewports.owner`
     is empty, the owner's width named skipped) beside theirs, where the craft bar has any (with
     `PRODUCT.md` → „The craft bar" empty, alone): a wide capture shrunk onto a sheet
     hides how large the page is. A generated comp promises a finish; the coded pair proves it,
-    and its pieces' places beside the craft bar's captures (the blind reader, its copies
-    made by the capture agent, `docs/site/core.md` → 3 → „Beside the craft bar"; a picture of the visitor's world
+    and its pieces' places beside the craft bar's captures (the blind reader,
+    `docs/site/core.md` → 3 → „Beside the craft bar"; a picture of the visitor's world
     aside, `docs/site/core.md` → 3 → „The screen") are printed on the coded pair's
     sheet before the language goes on to C. While the product is not open yet and nothing
     of it is at hand (`docs/site/core.md` → 3 → „The screen"), each picture
@@ -246,12 +257,17 @@ is its own. No direction is modelled on a craft-bar site, and none takes one sit
 look with its content swapped: its palette, its faces, its lead and the move it is known
 by (a ribbon of gradient, a near-black canvas with one bright accent, type set huge on a
 pale ground) together. A direction may share any one of these with a site, as any well-made
-site shares something with others; it is the set taken together that makes a copy. So the
-directions agent reads the craft bar only through the craft bar's ambition
-(`docs/site/core.md` → 3 → „Before the directions or the compositions"), which names no
-site, colour or face, and never its captures, its crops or the gallery's `references/`;
+site shares something with others; it is the set taken together that makes a copy. So
+while the directions are written and rendered, until the language is set at the sheet
+(a direction picked as it stands, today's language kept, or the stop's last answer, once drawn), the directions agent sees
+no picture of the craft bar's sites: it may read which sites they are and the owner's
+reasons for them in `PRODUCT.md`, the craft bar's ambition (`docs/site/core.md` → 3 →
+„Before the directions or the compositions"), which names no site, colour or face, and,
+for one of its own directions the likeness reading names, what the reader says it shares
+with a site (3 → „B. The language"), but never their captures, their crops or the gallery's `references/`;
 and its renders are read for likeness to the craft bar before the sheet (3 → „B. The
-language"). Each direction is as committed as those sites
+language"). Once the language is set, the coded pair and C read the
+craft bar as their own passages say. Each direction is as committed as those sites
 are — one visual world carried through its two screens, more than an accent on a
 neutral template — and what makes it a language is that its parts are visually
 compatible and read as one polished site. Type and palette follow from each direction's
@@ -323,7 +339,8 @@ fails that test, not a rule.
   one site's motion; a direction's own motion (its card's „where it moves") needs
   neither.
 - **The run marks the direction it reads as strongest** as recommended on the language
-  sheet, and gives the reason in that option's description.
+  sheet, never one the likeness reading names while another is not named (3 → „B. The
+  language" → „One sheet"), and gives the reason in that option's description.
 - **Measured before it is built:** every text-on-ground pair of the picked direction with
   `design-harness contrast '#fg' '#bg' …`. A ground under 1.3 : 1 against what it sits
   on is darkened or given an edge, and a colour that carries small text only below

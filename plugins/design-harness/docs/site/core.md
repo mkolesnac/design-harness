@@ -228,7 +228,7 @@ starts a new worktree at the session's commit (`docs/engine/steps.md` → 1 →
 The shared rows extend so:
 
 - **Capture** — again with the sections the copy changed, the craft bar's product
-  pictures where the page holds a picture of the app, and the craft bar's homepages for
+  pictures where the page holds a picture of the app or the run renders directions, and the craft bar's homepages for
   their section lists and, where section anchors are filed, their section crops (2b, item
   7), all in the run's craft-bar snapshot, captured only
   where the store lacks them or holds them from `defaults.craftBar.maxAgeDays` days ago or more
@@ -238,8 +238,9 @@ The shared rows extend so:
   „C" → „The sheet, and the recommendation"). It also returns the craft bar's section
   lists, and makes each set of sections the section readings read, at the diagnosis, at
   C and at step 6 (3 → „Each section beside the craft bar"). On a run that renders
-  directions it writes the craft bar's ambition at the diagnosis, with the section lists
-  (3 → „Before the directions or the compositions"). On a run that files pictures in the calibration gallery it files them too:
+  directions it writes the craft bar's ambition and copies the likeness reading's
+  references at the diagnosis, with the section lists (3 → „Before the directions or the
+  compositions"). On a run that files pictures in the calibration gallery it files them too:
   the sheet the owner supplies or names, before the directions are written
   (`docs/site/look.md` → 3 → „B. The language"), and, resumed once more after the
   build's commit, the run's own (7 → „What the run files after the build's commit").
@@ -247,7 +248,7 @@ The shared rows extend so:
   at C, after its one round (`docs/site/page.md` → 3 → „C"); it is resumed for the
   copy-fit pass, returning each copy finding as covered, open or new; on the drawn
   composition it returns its review, and once more after a P0 it sent back.
-- **Directions** — start, the craft bar's ambition written where the craft bar has sites, once the owner has picked the argument and its round is done
+- **Directions** — start (on a run that renders directions, once the craft bar's ambition is written where the craft bar has sites) once the owner has picked the argument and its round is done
   (`docs/site/page.md` → 3 → „The picked argument's round"; for a combined or changed
   argument, once its lines have passed the copy path); on a run that builds on the
   candidate, when the synthesis has set which screens it draws, or, where the note asked
@@ -1355,19 +1356,26 @@ from the layout component the page imports). A whole-site run's inventory:
   direction's two screens are composed from its own idea of how this page sells to this
   audience (`docs/site/look.md` → 3a), a composition's sections from the roll
   (`docs/site/page.md` → 3 → „C"). **The craft bar's ambition**, for a run that renders
-  directions: once the type tables are in, the capture agent writes
+  directions: once the type tables and the crops, with their filmstrips, are in, the capture agent writes
   `<scratchpad>/craft-bar-ambition.md`, the bar read as a whole, so that the directions
-  agent, which never opens a capture (`docs/site/look.md` → 3a → „The craft bar is the
-  measure of a direction, never its source"), learns how far to go and not what any site
-  looks like. It names no site, no colour value, no typeface and no move one site is known
+  agent, which opens no capture or crop of the craft bar's sites until the language is set at the sheet (`docs/site/look.md` → 3a → „The craft bar is the
+  measure of a direction, never its source"), learns how far to go and sees nothing of what any
+  site looks like. It names no site, no colour value, no typeface and no move one site is known
   by, and says, counted across the sites: what their heroes lead with (the product, a
-  photograph, an illustration, a gradient, type alone); how strong their colour is and
-  where it stands (none, an accent, fields, in the pictures); whether their grounds are
+  photograph, an illustration, a gradient, type alone); how strong their colour is, where it stands (none, an accent, fields, in the pictures)
+  and what it comes from (a material, an image, a gradient, a flat fill); whether their grounds are
   light or dark and how their sections are told apart; their depth; how many sections
   carry a picture of the product, and how many a number, a quote or type alone, and how
-  finished those pictures are; what moves and what
+  finished those pictures are; how those pictures stand (how large beside their section,
+  framed, tilted or bare, and on what ground); what moves and what
   it tells; and the range of their headline, section-heading and body sizes and of the
-  steps between them, from the type tables. Each site is read for what carries its sections, not
+  steps between them, from the type tables. With it, the capture agent copies the likeness
+  reading's references (`docs/site/look.md` → 3 → „B. The language"): each site's first
+  three slices, `home/index-<width>-s01.png` to `-s03.png`, or, where its `notes.md`
+  names one of them covered, the first three it does not, into
+  `<scratchpad>/likeness/references/` as `r1.png`, `r2.png` …, the folder made first with
+  `mkdir -p`, every path written out, and the site of each into
+  `<scratchpad>/likeness-key.md`, outside it. Each site is read for what carries its sections, not
   only for its pictures: how many sections carry a picture of the product and how many
   stand on type, a number, a quote or space alone. **Their product pictures and designed
   graphics are cut out too**: every picture of a product the slices show, cropped whole
@@ -1414,7 +1422,9 @@ from the layout component the page imports). A whole-site run's inventory:
   under the main tree's `.design-harness/craft-bar/`, for every worktree. The capture
   agent starts with `design-harness craft-bar snapshot <scratchpad>/craft-bar --need
   <parts>`, the parts this run reads — `home` and `sections` on every run on a page,
-  `crops` where it puts a picture of the app beside the craft bar, `section-crops` where
+  `crops` where it puts a picture of the app beside the craft bar or renders directions
+  (the craft bar's ambition counts how finished the sites' pictures are and what moves on
+  them), `section-crops` where
   it puts the page's sections beside the craft bar's (2b, item 7), `type` where it
   renders directions or first screens or builds, `page:<kind>` where
   `docs/site/page.md` → 2b, item 7 takes it. That copies each site's capture under
@@ -1492,9 +1502,10 @@ from the layout component the page imports). A whole-site run's inventory:
   each in the verdict folder that names the reaction (its subfolders;
   `defaults.calibration.verdictFolders` names the usual ones), with a line on why (its
   `README.md`). The run reads the pictures before it writes the directions' prompts, for
-  how much a page carries, never as a layout to describe; the directions agent reads every
-  folder but `references/`, the craft bar's own pictures (`docs/site/look.md` → 3a → „The
-  craft bar is the measure of a direction, never its source"). With the gallery empty — no
+  how much a page carries, never as a layout to describe; on a run that renders directions, until the language is
+  set at the sheet, the directions agent leaves out `references/` too, the craft bar's own
+  pictures (`docs/site/look.md` → 3a → „The craft bar is the measure of a direction, never
+  its source"), beside the pictures this passage leaves out below. With the gallery empty — no
   picture in any verdict folder — the reading is skipped, the run says so on the sheet
   and in the report, and the candidates go to the owner unplaced. Each sheet, and later
   the built page, goes to a blind reader with the gallery's pictures and the candidates,
@@ -1864,9 +1875,8 @@ from the layout component the page imports). A whole-site run's inventory:
   (below) — is copied under a neutral name in a shuffled order, the key kept in the
   scratchpad, and all of them go to one reading as one label of `design-harness
   blind-read`. The agent that cut the crops makes the copies — the capture agent at the
-  diagnosis, on the coded pair's pieces at B (cut by the agent that built the pair, which
-  opens no craft-bar picture: `docs/site/look.md` → 3a), at C and at step 6, the picture
-  agent on its candidates — one folder per
+  diagnosis, at C and at step 6, the directions agent on the coded pair's pieces once
+  the language is set, the picture agent on its candidates — one folder per
   reading whose path names no site and no side, the anchors drawn into each, the key kept
   outside them, all in one call of `design-harness blind-set` once it has opened every
   crop, which copies, shuffles and names every reading's pictures at once — and the
@@ -2189,14 +2199,14 @@ from the layout component the page imports). A whole-site run's inventory:
   mismatched after that stands as picked and is listed as an open finding at the
   report's end. Where the blind call cannot run after the pick, the piece is reported as
   not re-read and nothing is redrawn.
-- **The built page's type and density are measured** as the references' were (3 → the
+- **The built page's type and density are measured** as the craft bar's were (3 → the
   craft bar), at the judging width and the owner's width (the judging width alone where
   `surfaces.<s>.viewports.owner` is empty, the report saying the owner's width is
   skipped), and the report prints its
   table beside theirs (alone where `PRODUCT.md` → „The craft bar" is empty, the report
   saying so) — a step that flattened between the first screens and the build is
   named, and so is a size that grows between the judging width and the owner's width
-  where the references' sizes hold, with its factor.
+  where the craft bar's sizes hold, with its factor.
 - **Every picture of the app on the built page** is put beside the craft bar once more,
   cropped from the after-screenshots at the judging viewport (3 → „Beside the craft
   bar") — the ones the build placed or redrew, the ones it only reframed, rescaled or
