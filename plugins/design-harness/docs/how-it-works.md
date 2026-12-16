@@ -552,10 +552,11 @@ old words, the new words and what changed in the app; what went into the product
 only; and what was left alone, and why. If a line is wrong, say so in the chat before you
 merge, and Claude corrects it on the branch.
 
-- **It treats your main branch as what your customers have.** If you merge a feature
-  before you release it, run the catch-up after the release. A new feature that is switched
-  off, or that no customer can reach yet, is listed in the report and added neither to the
-  site nor to the product facts. One your product facts already name is left where it is, if
+- **It holds the site and the README to your main branch, released or not.** A feature you
+  have merged and not released yet is added like any other. Where your project says it isn't
+  released, the report tells you to publish it before you merge. A new feature that is
+  switched off, or that customers couldn't reach even once it is released, is listed in the
+  report and added neither to the site nor to the product facts. One your product facts already name is left where it is, if
   your product isn't open to everyone yet.
 - **It leaves your text alone when it isn't sure.** Code that has moved can look like a
   feature that was removed. So a separate Claude is asked of each change what a customer can

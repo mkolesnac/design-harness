@@ -44,7 +44,7 @@ export function readFacts(text, site) {
 }
 
 /**
- * The branch the released product is on: the remote's default, else main, else master, else
+ * The branch a site and a README are held to, released yet or not: the remote's default, else main, else master, else
  * HEAD. Of the clone's own copy and the remote's as last fetched, its own, unless that one is
  * only behind: a project that merges on its git host may not have pulled for months. A copy
  * with commits of its own stays, since a merge not pushed yet counts. Nothing is fetched.

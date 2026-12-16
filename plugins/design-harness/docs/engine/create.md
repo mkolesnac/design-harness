@@ -104,8 +104,8 @@ a design run"). The run writes the README from the records (`docs/readme/run.md`
 „The scope": a README that does not exist yet), as a part (below, „A part's start and
 end"), asking only at its own stops (`docs/readme/core.md` → „Where a README run stops").
 The README is made first because it is short and asks little, so the owner has one
-finished result early. Saved as „3 — The README", its section naming the commits and the
-report's open items.
+finished result early. Saved as „3 — The README", its section naming the commits, what the
+report says to publish first and the report's open items.
 
 ## 4 — The homepage
 
@@ -127,8 +127,10 @@ started by the owner only where this doc says:
 
 When it has reported, the creation writes into its own `run.md`, under „4 — The
 homepage": the argument and the look the owner picked, the preview link, the structure
-taken, and **the page queue** (`docs/site/whole-site.md` → 4 → „The page queue") as the
-report gave it, each entry its page and its note — the queue is in no other record, and
+taken, what the report says to publish before the site goes live, each capability the owner
+left out at the arguments question (`docs/site/page.md` → 3 → „The material" → „Nothing is
+left out without asking"), and **the page queue** (`docs/site/whole-site.md` → 4 → „The page
+queue") as the report gave it, each entry its page and its note — the queue is in no other record, and
 step 6 builds from it. Saved as „4 — The homepage".
 
 ## 5 — The homepage question
@@ -157,12 +159,15 @@ What each does:
 - **Show me three other looks** — the Skill tool, `design-harness:improve <s>/<the
   homepage, defaults.indexPage>`, no note, as a part: the look route on the homepage, its
   three new directions drawn beside the built candidate (`docs/site/run.md` → „Two
-  modes" → `look: exploring`). Its stops are asked; its end is a part's. When it has
+  modes" → `look: exploring`). Its stops are asked; its end is a part's. A capability the
+  owner left out at an earlier arguments question of this creation stays out of its
+  arguments and its pictures, and is not asked about again. When it has
   reported, the creation writes into its `run.md`, under „5 — The homepage question:
-  other looks <n>" (<n> counting from 1), the look the owner picked there, its preview
-  link and its commits, which stand in for step 4's look from then on, and saves it by
-  that name. Where that run built nothing, the look, preview and commits that stood
-  before it stand, and the section says so. Then
+  other looks <n>" (<n> counting from 1), the argument and the look the owner picked there,
+  its preview link, its commits, what its report says to publish first and every capability
+  left out so far, which stand in for step 4's from then on, and saves it by
+  that name. Where that run built nothing, what stood
+  before it stands, with any capability left out there added, and the section says so. Then
   this question again, with the preview of the look that stands. The queue stays as step 4 wrote it.
 - **Stop here** — `IDENTITY.md` records what was built as the current candidate, as
   „Keep exploring" does (`docs/site/settle.md` → „What „Keep exploring" leaves"),
@@ -186,7 +191,9 @@ queue puts first keeps its note.
 Under `auto` the run takes its recommended answer at each stop — the argument, the
 composition, the first screens, the pictures — and returns what only the owner can decide
 as decision-stop items (`docs/engine/steps.md` → „Unattended runs (`auto`)"); it works in
-the creation's worktree and ends with its record closed. After each, the creation writes
+the creation's worktree and ends with its record closed. A capability the owner left out at
+the homepage's arguments question (4 or 5, above) is left out of these pages too: that was the
+owner's answer. After each, the creation writes
 into its `run.md`, under „6 — Page: <page>", what the run built, what it chose at each
 stop with the runner-up it passed over, its decision-stop items and its after-captures,
 and saves the step by that name. One line tells the owner which page is done and which
@@ -208,11 +215,14 @@ being made, step 3 has reported:
   command that starts it again (`docs/engine/steps.md` → 7 → „The branch and the preview
   link"); a creation that made only the
   README links the README as `docs/readme/core.md` → 7 does.
+- **What to publish before the branch is merged**, right under the link: each capability a
+  page or the README states that the published version lacks, as the parts named them.
 - **What was made**, page by page: the page, what it argues in one line, and for a page
   built without a question, what the run chose and the runner-up; the README, where one
   was made.
 - **What the owner may want to change**: every decision-stop item, every page left
-  unbuilt with its reason, every finding the parts left open, the setup's open lines
+  unbuilt with its reason, every finding the parts left open, a capability left out of the
+  site that the README states, the setup's open lines
   that a page now shows as a gap (`docs/site/records.md` → „Trust is content").
 - **The branch** and its commits, which the owner merges with the project's own
   workflow; the creation never merges. Then the line: „Once you say the work is done, I

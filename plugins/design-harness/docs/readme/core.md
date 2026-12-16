@@ -170,7 +170,21 @@ links to and the code, and capturing nothing:
   package's `scripts`, a path against the tree, a flag against the code that reads it, a
   version against the package's own — each listed as holds, stale (what the repository
   says instead) or unchecked (what it would take). A stale fact is a finding of its own,
-  P1 where a reader following the README would fail on it.
+  P1 where a reader following the README would fail on it. **What is not published yet
+  holds:** a command or a feature the code has, or „What may be claimed" names, is stated
+  like the rest where the published version is behind the code, and is never left out, or
+  kept small, for that or for another doubt of the run's own. One nobody could reach once
+  it is published (a switch that is off by default, a placeholder in its place) is not
+  stated, unless „What may be claimed" names it, and step 4 says which. The check marks each one that
+  the repository's own words (a changelog's unreleased part among them, read for this alone)
+  say is not released; the orchestrator adds each one that the owner's words or what the run
+  or its creation has already found say so of. Nothing else is looked up for this. Where the
+  project's product facts say early access or a waitlist in their „Stage" line (in a file
+  written earlier, being built or an idea), there is no published version to lack one, and
+  none is marked.
+  Step 4 names each one marked, with what to publish before the README is merged, and the
+  report repeats it right under its first link (7). A sync, which takes neither step, names
+  them in its own report (`docs/readme/sync.md` → „Step 5 — Record and report").
 - **The links**: each local link and where it lands; each section that a file it links
   to already covers (a section the README repeats from a file it could link to).
 
@@ -426,6 +440,8 @@ The engine's report, with these:
   screen, before beside after;
 - **beside the score before → after**, the 30-second reader's two lines before → after,
   and the `doc-rules` findings before → after (none after);
+- **what to publish before the README is merged**, where it states something the published
+  version lacks (2b → „The facts check"), right under the first link and its sheets;
 - **the pictures made**, each with its source, its files and what it shows, and a
   moving one with what its motion shows; each
   section moved to another file, with the file;

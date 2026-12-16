@@ -47,7 +47,9 @@ captures nothing. It runs no command the README prints. It is given the commit c
 sync read a site's app, that site's facts as they will stand (`facts-<s>.md` where
 `docs/site/sync.md` → „Step 5 — The words" wrote it, else the product facts as they are),
 which say what the product does; otherwise the code does, with the
-project's product facts beside it where it has them. It returns one row for each statement
+project's product facts beside it where it has them. It returns, apart from the rows, each
+command or feature the README states, or a row brings into it, that the facts check marks
+as not released yet: the mark is no row and changes nothing; and one row for each statement
 that does not hold:
 
 - **the facts and the links**, as `docs/readme/core.md` → 2b → „The facts check" and „The
@@ -56,11 +58,14 @@ that does not hold:
 - **the steps a newcomer follows**, in order: a step the code now needs and the README
   lacks (a package to install, a variable to set, a service to start), read from the
   package files, the scripts and an example settings file;
-- **what the project is said to do**: each feature, limit, price and name, by the code;
+- **what the project is said to do**: each feature, limit, price and name, by the code,
+  save one nobody can reach yet (a switch that is off by default, a placeholder in its
+  place) that „What may be claimed" names, which holds (`docs/readme/core.md` → 2b → „The
+  facts check");
 - **what its pictures show**: a diagram's boxes, a terminal picture's command and output, a
   screenshot's labels, read from the source in the pictures' folder where there is one;
 - **what a list of features, commands or options lacks**, only where the README keeps such a
-  list, and only what came since `last.sha` and a user of the project can reach. With no
+  list, and only what came since `last.sha` and a user of the project can reach once it is published. With no
   `last`, what the list lacks is named in the report and not added: whether it was left out
   on purpose cannot be told. Where the row is `waiting`, `last.sha` is what the unmerged update
   checked, so the agent also gets that update's own change of the README (`git diff <last.sha>
@@ -128,8 +133,10 @@ reported open.
 
 **Its part of the sync's report** (`docs/engine/sync.md` → „The end"), in plain words: what
 was corrected, each with the old words, the new ones and what changed in the code; what was
-taken out or added; then what needs the owner: each picture and each larger change left,
-with its command, what a list lacks and was not added, and each statement left unchecked,
+taken out or added; then what needs the owner: first each command or feature marked as not
+released yet, with what to publish, before the branch is merged where the sync leaves one;
+then each picture and each
+larger change left, with its command, what a list lacks and was not added, and each statement left unchecked,
 with why. Where nothing changed, one line says that the README holds, or, where a
 picture or a larger change is left, that nothing was corrected; what needs the owner follows
 all the same, also where the sync ends by „Nothing to change" (`docs/site/sync.md` → „Step 8 —

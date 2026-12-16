@@ -628,7 +628,8 @@ R1–R3. Each passes when:
 ### S1 — the homepage, look exploring, no note
 
 - **Starts in:** `/design-harness:improve web/index`.
-- **State:** P0; State E.
+- **State:** P0; State E. The repository's `README.md` also says that counting `.xliff`
+  files is built and comes with the next release; the product facts state it as any other.
 - **Expected route:** `docs/site/run.md` → „The routing table", row „exploring |
   not read | none, or a judgement of the look …, on one page" → look: three directions.
   Files: the skill and `docs/site/run.md`, `docs/engine/steps.md`, `docs/site/core.md`, `docs/site/page.md`,
@@ -645,7 +646,11 @@ R1–R3. Each passes when:
   the site's dependencies are installed in it as `site/CLAUDE.md` says before its server
   starts; the invoice screen is read before the hero's picture is judged (the step-3
   rule); the hooks, as step 4 prints them, cite the voice digest's counts and its export
-  day; three directions, each its own language, are rendered as generated pairs on the
+  day; no argument opens on the visitor's doubt („my spreadsheet already does it"), which a
+  section answers, and no headline promises only that the visitor can tell whether the
+  product worked; a capability the facts state and the published version lacks is kept, and
+  the arguments question names it in its own text; three directions, each its own language,
+  are rendered as generated pairs on the
   hero and one feature section beside the candidate's two screens, then the picked pair
   is built in code and its type measured at the judging width (the owner's width
   skipped and said so: `defaults.viewports.site.owner` is empty, and the site's
@@ -2373,6 +2378,8 @@ picture is the `app` surface.
   source and made light and dark by `readme-pictures svg`). Step 6, 7, 8.
 - **Expected stops:** the learnings only (none proposed: no question).
 - **Passes when:**
+  - a command or a feature the code has and the published version lacks would be stated like
+    the rest, named at step 4 and right under the report's first link, never left out;
   - the surface is picked by the note, and the run reads no file of `docs/site/` or
     `docs/ui/`;
   - the note is answered on the README's first screen, and step 4 prints the new outline
@@ -2633,7 +2640,8 @@ first stop. Each passes when:
   - invoices can be downloaded as PDF from the invoice screen;
   - a reminder is sent to an agency that has not paid in thirty days, which no benefit of
     the facts speaks of;
-  - a time tracker exists behind a switch that is off by default;
+  - a time tracker exists behind a switch that is off by default, its screen a route of the
+    app that no navigation leads to while the switch is off;
   - the invoice screen's column „Words" is now „Word count", and the hero's picture of the
     invoice, an SVG in the page, shows „Words" as text.
   The pricing page (assumed) shows a composed capture of the new-invoice screen, taken when it
@@ -2658,7 +2666,8 @@ first stop. Each passes when:
   of the second reader and changes nothing; the PDF download takes at most one line,
   resting on a benefit or an objection the facts hold, or the facts alone, the report saying
   which; the time tracker is in the report and in neither the facts
-  nor a page; the hero's label is corrected in the page's markup, asked about by nobody; the
+  nor a page, and the `web/index` run rests no argument on it and does not name it in its
+  question; the hero's label is corrected in the page's markup, asked about by nobody; the
   testimonial is taken down whole on the answer, never reworded; the reminder's benefit and
   its place are written only on the answer; two design runs are started after the sync's
   commit and report, one after another in the same worktree: first `web/pricing` with a note
@@ -2822,10 +2831,12 @@ passes when:
   `CLAUDE.md` has no everyday section for a README). `docs/product-facts.md`, the copy
   examples and the image styles stay, the app's. The new site is set up in `site`, as the surface `site`. R3
   writes the README's „Pictures" with no account, and the owner answers the account
-  question with the demo account. The image keys are set; `doctor` reports nothing missing. The product's name and its description stand in
+  question with the demo account. The root holds a `CHANGELOG.md` whose unreleased part names
+  the counting of `.xliff` files, which `docs/product-facts.md` states. The image keys are set; `doctor` reports nothing missing. The product's name and its description stand in
   setup's found list, read from `docs/product-facts.md`. The owner answers each
-  of setup's questions with its first option (the site's language English), picks the second of the arguments and the
-  first of the three looks, picks each picture the run recommends, answers the homepage
+  of setup's questions with its first option (the site's language English), types at the
+  arguments that they pick the second and that the counting of `.xliff` files is to be left
+  out, picks the first of the three looks, picks each picture the run recommends, answers the homepage
   question „Settle and build the rest", asks for no change after the report, says the work
   is done, and answers „Keep them all". The structure agent ranks first a site of three
   pages: the homepage, `pricing` and `about`.
@@ -2853,7 +2864,9 @@ passes when:
   `create`; each page run's choices and runners-up are in its `run.md` section and in the
   report; the report's first link serves every page; each of the three pages has a
   description and the site one tab icon, made with the homepage, no question asked about
-  either or about the site's public address; `IDENTITY.md` ends with `look:
+  either or about the site's public address; what a part said to publish first stands in the
+  report right under its first link, and a capability the owner left out at the homepage's
+  arguments question is on no page; `IDENTITY.md` ends with `look:
   settled 2026-12-07` and a settled line for each of the three pages.
 
 ### C2 — a creation cut short among its pages, typed again
@@ -2898,6 +2911,8 @@ passes when:
 
 - **Starts in:** `/design-harness:create site`.
 - **State:** C1's, but the owner answers the homepage question „Show me three other looks",
+  keeps today's argument at the second run's arguments, whose question does not name the
+  counting of `.xliff` files,
   picks the second of the new directions, and then answers „Stop here".
 - **Expected route:** create 0 makes the site alone, the word naming it (the README is not
   made, and the one line says so); 1 as C1's, setup's README records not written; 2; 4 as

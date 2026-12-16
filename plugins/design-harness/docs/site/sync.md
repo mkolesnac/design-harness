@@ -36,8 +36,8 @@ run, is passed over, as a design run passes over it.
 
 Run `design-harness sync-check --surface <s> --json` and read the site's row. Its `branch`
 is the project's default branch, by the remote's copy (`origin/…`) where the clone's own is
-only behind it, and `commit` that branch's commit: **what is on it is what
-customers have**; work on another branch is not looked at. Its `from` is what the pages on
+only behind it, and `commit` that branch's commit: **what is on it is what the
+site is held to**, released yet or not; work on another branch is not looked at. Its `from` is what the pages on
 that branch were last checked against, and where Step 1 starts reading. By its `status`:
 
 - **`in-step`** — say in one line that nothing in the app changed since `last.date`, and
@@ -117,7 +117,11 @@ facts and `docs/site/facts.md`, and returns a table.
   a screen they reach, on a plan sold today, with no switch that is off by default, no
   account of the company's own staff, and no placeholder in its place. One that fails is
   **not available yet**: it is named in the report and reaches neither the facts nor a
-  page.
+  page. One that is only not released yet is new all the same: the agent marks each row that
+  the repository's own words (a changelog's unreleased part, read for this alone) say is not
+  released, the orchestrator each that the owner's words say so of, and the mark changes
+  nothing but the report (Step 8). While `planned` is true no row is marked: there is no
+  published version to lack one.
 
 Each row: the capability in a visitor's words; **new**, **changed**, **gone** or
 **renamed**; the file and line it rests on; the line of the facts it touches, or none; and
@@ -178,7 +182,7 @@ app's roots to start from and one list: every row marked new, gone, changed or i
 and two capabilities no change touched, whose answer is known to be yes, in no order and
 with no mark. Each is a plain question: „Can a customer of this product <do this> today?",
 or, for a changed row, „<How does this work> today?", naming neither the old way nor the
-new. It searches the repository but for what would tell it the answer expected: the sites'
+new, and saying that „today" is the code as it stands in this tree, released yet or not. It searches the repository but for what would tell it the answer expected: the sites'
 roots, the product facts, the records and the git history. It answers each from the code:
 **yes** (or how it works), with the route and how a customer gets there; **no**, with what
 it searched for and where; or **unclear**, with why. Beside the rules every prompt carries
@@ -388,7 +392,9 @@ still coming.
    added. Each with its page, the old and the new words, and what changed in the app, or that
    the site said what the app, as far as its code shows, never did;
 3. what went into the product facts alone;
-4. **what needs the owner**: while `planned` is true, each capability of the facts the code
+4. **what needs the owner**: first each capability this sync wrote into the facts or a page
+   that is marked as not released yet, with what to publish before the branch is merged;
+   while `planned` is true, each capability of the facts the code
    lacks, asking whether it is still coming; each claim left unclear, with the reason; each dated page, legal
    page or line on who runs the site that a change has made untrue; each claim about the
    plans the facts do not hold; a file of the project that says otherwise than the code; what

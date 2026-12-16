@@ -69,7 +69,9 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   marked „(Recommended)", its description saying why in one line: the real evidence that
   backs it, or how many of the three comparison readers put it first and the words one of
   them gave. The question's text says the page makes no argument today and, where every
-  reader would have closed every argument, says that too.
+  reader would have closed every argument, says that too. **On any page** the question's
+  text also names each capability that is not published yet or that the run doubts, and what
+  the owner can do about it (3 → „The material" → „Nothing is left out without asking").
 - **The compositions** (3 → „C"), in a page rework in the settled look, before any
   composition is drawn in code. One call, one question, „Which composition?": one option
   per dealt composition, named by its structure in a few words, the one the run reads as
@@ -199,8 +201,52 @@ stylesheet as built are what its first screens are drawn in and checked against 
     is on the screen), not how the product gets there; *the passage* it rests on, by file and
     line; and *the frustration, belief or objection it answers*. A point is true by the one
     test of „True, and not hedged" (below), and carries no list of its exceptions. Every objection of the facts is searched for in the source before
-    it is called unanswered. What the source says is planned or gone is no point. Where the
+    it is called unanswered. What the source says is still to be built, or gone, is no point;
+    what it says is built and not released yet is one (below). Where the
     source and the product facts disagree, the facts hold, and the report names both.
+  - **What is not published yet is used like the rest.** A capability the product facts state,
+    or the source says the product has, may be missing from the version a customer gets today
+    (the release is behind the code). It is a point all the same, in its place in the order
+    and with no mark, it may lead an argument, and no agent's prompt, the structure agent's
+    included, says to leave it out or to rest nothing on it, until the owner leaves it out
+    (below). **How the run knows:** beside its
+    list, and never on a point, the material agent returns each capability the source says is
+    built and not released yet, with the passage that says so; the orchestrator adds each one
+    that the product facts, the unreleased part of the product's changelog, the
+    owner's words or what the run, its creation or the sync that started it has already
+    found say is missing from the
+    published version. Nothing else is looked up for this, and where nothing says so, none is
+    named. While the product is not open
+    yet (`docs/site/records.md` → „A product not open yet") there is no published version to
+    lack one, and none is named below for that.
+  - **Built, but switched off, is no point.** A capability no customer could reach once it is
+    published (behind a switch that is off by default, for the company's own staff, a
+    placeholder in its place) stays off the page, as a sync keeps it
+    (`docs/site/sync.md` → „Step 1 — What changed in the app" → „A capability is new only
+    where a customer can reach it"), unless the product facts state it. The material agent
+    returns it with the unreleased ones, marked so, and the question of the next bullet names
+    it as left out: „<Capability> is switched off for your customers, so no message uses it:
+    switch it on and run this again to have it on the page." A run a sync started gives
+    the material agent what that sync called not available yet; the sync's report has named
+    those to the owner, so the question does not name them again.
+  - **Nothing is left out without asking.** A capability of the facts or a point that the run
+    would keep off the page for a doubt of its own (too new, not checked) stays in too, and
+    the owner is asked. The question of „The arguments, as text" („Where a site run stops")
+    names, in its own text, each capability that is not published yet or that the run doubts,
+    and what the owner can do: „<Capability> is not in the published version yet: publish
+    that before the site goes live, or type under Other which argument you pick and that it is
+    to be left out." An answer that only leaves one out, or only asks for one, picks no
+    argument: the lines are changed and the question is asked again, within the stop's three;
+    where it was the third, the argument marked „(Recommended)" is taken with that change. One
+    of these capabilities that no argument
+    carries, because others sell better, is named there as left out for that reason, to be
+    asked for under „Other". A line in the message above the question, or in the report, is
+    not asking. One the owner leaves out is from then on on no page the run builds: the
+    arguments' lines change as a struck point changes them (4, below), the new lines of a page
+    that a structure pick adds, or merges into another, change the same way, and every agent
+    started or resumed after the answer that writes a line, a brief or a picture is told that
+    it is left out. One the owner asks for changes the lines as a changed argument does; one
+    that stays is named again in the report, right under its first link. Under `auto` it stays, as a decision-stop item.
   - **What it looks for first**, since a guide often says it in passing: what the result is
     held to or measured against; what it looks or reads like beside what today's way leaves;
     what the customer chooses between; how they can tell it is better; what it keeps out of
@@ -268,9 +314,12 @@ stylesheet as built are what its first screens are drawn in and checked against 
   candidate"), the argument agent (`docs/site/core.md` → 3 → „Argument and copy") also
   writes three or four arguments that differ from one another and from today's page.
   **Every argument starts from a pain of the visitor's**: a frustration of the product
-  facts, what the visitor settles for today, or the doubt that keeps them where they are.
-  Its headline names that pain or the result of its end, and its page goes from the pain to
-  what the product does about it to the proof. Each leaves a different belief and takes a
+  facts, or what the visitor settles for today. Its headline names that pain or the result
+  of its end, and its page goes from the pain to what the product does about it to the
+  proof. **A doubt about the product is never that pain.** Why a visitor would say no (an
+  objection or a belief of the facts, „my spreadsheet already does it") is answered by a
+  section: a page that opens on it argues with someone who does not want the product yet.
+  Each leaves a different belief and takes a
   different angle — another pain, another visitor's pain, or another result set against the
   same one —, and chooses and orders its own proofs and their carriers. The first argument
   for the first visitor starts from the frustration about the result: a visitor wants a
@@ -324,7 +373,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
     - **The headline, read alone, tells a stranger which problem the product solves or what
       they get.** It holds the concrete thing it is about, in one sentence of three to ten
       words; one that would fit a product of another kind („properly finished", „made to
-      work") says nothing, however well it sounds. An argument's three candidates take three
+      work") says nothing, however well it sounds. It voices no doubt about the product, and
+      it never promises only that the visitor can tell whether the product worked („See if
+      your invoices got better"): that says it may not have. An argument's three candidates take three
       different forms of these (the examples sell invoicing to freelance translators: the
       form is taken, never the words):
       - the problem, to stop or leave behind: „Stop retyping word counts into invoices";
@@ -358,8 +409,13 @@ stylesheet as built are what its first screens are drawn in and checked against 
       their evenings, moods, pride and embarrassment, mocks nothing they made, and does not
       plead („finally", „at last"), joke or chat. A frustration the facts hold in the
       visitor's own spoken words gives the page its fact, never its tone.
-    - **What it rests on.** The problem and the result rest on a frustration, a belief or an
-      objection of the facts and on a benefit or a selling point, which they need not quote. A
+    - **What it rests on.** The problem rests on a frustration of the facts or on what a
+      benefit puts an end to in the visitor's way today; the result on a benefit or a selling
+      point; the section that answers a doubt on the selling point it carries and the objection
+      or the belief it answers. None need quote them. The substance test (`PRODUCT.md` →
+      Voice) is read by this: where it asks for a frustration, a belief, an objection or a
+      benefit of the facts, each line answers for the one its kind rests on here, and a
+      selling point counts as a benefit does. A
       benefit the facts word as a step of
       the product (it reviews, it checks) is read for its result. A result is never left
       out because nothing proves it yet: the missing proof (a real before and after, a
@@ -367,8 +423,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
     - **True, and not hedged.** A line is true where an ordinary customer who reads it and
       then uses the product for what it is for gets what it says. A case it does not cover, a
       setting it needs, a step that can fail or be repeated is no part of the page, as it is
-      none of the pages on the register sheet: the docs say it. So no line carries a
-      qualifier („when there is a real choice to make"), reports what the product may leave
+      none of the pages on the register sheet: the docs say it. Nor is a line untrue because
+      the version that has the capability is not published yet (above, „The material"). So no
+      line carries a qualifier („when there is a real choice to make"), reports what the product may leave
       undone („any that still fail are listed"). Where
       an ordinary customer would feel misled, the line makes another claim that is true and as
       strong, or goes; it is never mended with a condition.
