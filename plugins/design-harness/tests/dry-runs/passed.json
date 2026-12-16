@@ -1,13 +1,13 @@
 {
   "1": {
     "walked": "2026-12-17",
-    "stamp": "922db43c92da7865",
+    "stamp": "90362b357ffac3df",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/create.md": "6920d93aaa5df5e8",
       "docs/engine/saved-run.md": "1cb9edda11e2a98b",
       "docs/engine/setup.md": "d539925c905759bb",
-      "docs/engine/steps.md": "b87477091a863ac2",
+      "docs/engine/steps.md": "59d58f5212550e04",
       "docs/readme/setup.md": "801933e3e1246573",
       "docs/settings.md": "3e9b8ec623057e60",
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
@@ -105,11 +105,11 @@
   },
   "2": {
     "walked": "2026-12-17",
-    "stamp": "ea44ea2158bb5173",
+    "stamp": "f46748083bbf228b",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/saved-run.md": "1cb9edda11e2a98b",
-      "docs/engine/steps.md": "b87477091a863ac2",
+      "docs/engine/steps.md": "59d58f5212550e04",
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "c935e42634efe890",
       "docs/site/facts.md": "3fe894ed870de2e1",
@@ -180,11 +180,11 @@
   },
   "3": {
     "walked": "2026-12-17",
-    "stamp": "d7b14005942cfca0",
+    "stamp": "83df01168a96ad31",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/saved-run.md": "1cb9edda11e2a98b",
-      "docs/engine/steps.md": "b87477091a863ac2",
+      "docs/engine/steps.md": "59d58f5212550e04",
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "c935e42634efe890",
       "docs/site/interactive.md": "54c30a945bf00740",
@@ -262,11 +262,11 @@
   },
   "4": {
     "walked": "2026-12-17",
-    "stamp": "3e27b39cc47c5167",
+    "stamp": "00c42b7771ff8565",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/saved-run.md": "1cb9edda11e2a98b",
-      "docs/engine/steps.md": "b87477091a863ac2",
+      "docs/engine/steps.md": "59d58f5212550e04",
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "c935e42634efe890",
       "docs/site/interactive.md": "54c30a945bf00740",
@@ -347,13 +347,13 @@
   },
   "5": {
     "walked": "2026-12-17",
-    "stamp": "28069fad2b4f36b9",
+    "stamp": "aff037549ecaf841",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/create.md": "6920d93aaa5df5e8",
       "docs/engine/saved-run.md": "1cb9edda11e2a98b",
       "docs/engine/setup.md": "d539925c905759bb",
-      "docs/engine/steps.md": "b87477091a863ac2",
+      "docs/engine/steps.md": "59d58f5212550e04",
       "docs/engine/sync.md": "6f48bb2d449b56cc",
       "docs/readme/run.md": "77bfe91742bf09f3",
       "docs/readme/setup.md": "801933e3e1246573",
@@ -424,13 +424,13 @@
   },
   "6": {
     "walked": "2026-12-17",
-    "stamp": "bb76d970ea8e1b1b",
+    "stamp": "f74370e60dbdd97a",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/create.md": "6920d93aaa5df5e8",
       "docs/engine/saved-run.md": "1cb9edda11e2a98b",
       "docs/engine/setup.md": "d539925c905759bb",
-      "docs/engine/steps.md": "b87477091a863ac2",
+      "docs/engine/steps.md": "59d58f5212550e04",
       "docs/readme/core.md": "67636b4c07747f1d",
       "docs/readme/run.md": "77bfe91742bf09f3",
       "docs/readme/setup.md": "801933e3e1246573",
@@ -487,13 +487,13 @@
   },
   "7": {
     "walked": "2026-12-17",
-    "stamp": "3f328f88ffb63937",
+    "stamp": "868f1bb3d56c3450",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/create.md": "6920d93aaa5df5e8",
       "docs/engine/saved-run.md": "1cb9edda11e2a98b",
       "docs/engine/setup.md": "d539925c905759bb",
-      "docs/engine/steps.md": "b87477091a863ac2",
+      "docs/engine/steps.md": "59d58f5212550e04",
       "docs/engine/sync.md": "6f48bb2d449b56cc",
       "docs/readme/core.md": "67636b4c07747f1d",
       "docs/readme/run.md": "77bfe91742bf09f3",
@@ -511,7 +511,7 @@
       "docs/site/run.md": "dd6e2aa55dd9152c",
       "docs/site/settle.md": "390d26ecb39b7935",
       "docs/site/setup.md": "79d59a3024bce713",
-      "docs/site/sync.md": "933d5826d0aa42a7",
+      "docs/site/sync.md": "9b1ba31598319336",
       "docs/site/verification.md": "2b7442338ce6e815",
       "setup/templates/product-facts.template.md": "49ecf5ee88de646b",
       "setup/templates/readme-everyday.template.md": "295c50550f0bcb16",
@@ -578,13 +578,13 @@
   },
   "8": {
     "walked": "2026-12-17",
-    "stamp": "32d9130895879324",
+    "stamp": "43e8d7ebc94e010a",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/create.md": "6920d93aaa5df5e8",
       "docs/engine/saved-run.md": "1cb9edda11e2a98b",
       "docs/engine/setup.md": "d539925c905759bb",
-      "docs/engine/steps.md": "b87477091a863ac2",
+      "docs/engine/steps.md": "59d58f5212550e04",
       "docs/readme/core.md": "67636b4c07747f1d",
       "docs/readme/run.md": "77bfe91742bf09f3",
       "docs/readme/setup.md": "801933e3e1246573",

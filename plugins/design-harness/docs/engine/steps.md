@@ -401,8 +401,10 @@ The procedure reads the argument and sets the scope. Then:
   one. A run that goes on with an unfinished one has it already. A `--verify` run has none.
 - **Isolation.** A run that may edit **enters a worktree now** (`EnterWorktree`, named
   for the surface and the scope, e.g. `improve-homepage`; `improve-homepage-2`, and so on,
-  where a worktree or a branch of an earlier run has the name, as `git worktree list` and
-  `git branch --list` show: a name already taken can put the run into that run's tree)
+  where a worktree of that name, or a branch named so or `worktree-<that name>`, the branch
+  `EnterWorktree` makes and which stays after an earlier run's worktree is removed, is there
+  already, as `git worktree list` and `git branch --list '<name>' 'worktree-<name>'` show: a
+  name already taken can put the run into that run's tree)
   unless this session already sits in one, in this order:
   1. Before entering, it reads the commit the session sits on (`git rev-parse HEAD`).
   2. It enters. The new worktree starts where Claude Code's `worktree.baseRef` puts it —

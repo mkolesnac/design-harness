@@ -70,9 +70,7 @@ every step from here on, each named with its site or README where the sync cover
 one („3 — web: …", „3 — readme: …").
 
 **Enter a worktree** as `docs/engine/steps.md` → 1 → „Isolation" says, named
-`sync-<s>` (`sync-<s>-2`, and so on, where a worktree of that name, or a branch named so or
-`worktree-<that name>`, the branch `EnterWorktree` makes, is there already, as `git worktree
-list` and `git branch --list '<name>' 'worktree-<name>'` show), with `commit` in place of the commit the session sits on. A session that sat in a
+`sync-<s>` (`sync-<s>-2`, and so on, where that name is taken as that passage tests it), with `commit` in place of the commit the session sits on. A session that sat in a
 worktree before the sync began works there as it is, unless that is an earlier sync's worktree, and
 its `git rev-parse --short HEAD` then stands for `commit`: the report says so. Where that
 tree lacks a commit of `branch` to the facts (`git log --oneline HEAD..<branch> --
