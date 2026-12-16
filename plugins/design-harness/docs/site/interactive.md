@@ -151,8 +151,8 @@ part that matters, large enough to read; no text under 14 px, none faked as bars
 material has an outcome — a fault and its repair, a before and an after — the outcome is shown,
 not only told.** One grid, two sizes of type, three greys, one accent. Its new words go
 through the copy checks as a designed piece's do (`docs/site/core.md` → 3 → „The words inside a
-designed piece are copy"): the maker writes their file and runs the evaluator before its last
-round.
+designed piece are copy"): the maker writes their file, the words of every state in it and those
+only a screen reader says, and runs the evaluator before its last round.
 
 ### 6. Made, and looked at hard
 
@@ -179,7 +179,8 @@ not told that the owner likes such elements, or of a site that has them.
 
 In this order, the maker resumed at most once for the words and once for the rest:
 
-1. **The words.** The argument agent, resumed, checks the copy file as it does a designed
+1. **The words.** The argument agent, resumed (on a run that started none, a fresh one given
+   the argument, the product facts and `PRODUCT.md`), checks the copy file as it does a designed
    piece's; the maker rewords what fails, once. A string still failing is printed in the report
    beside the element.
 2. **Use and calm.** The capture agent, resumed, serves the mock and runs `design-harness
@@ -192,7 +193,8 @@ In this order, the maker resumed at most once for the words and once for the res
    it helps. The readers say whether it is understood, never whether it is worth having.
 
    What 2 missed, why 3 failed and what all three stumbled over go to the maker together, once.
-   Then 2 is run again into a new folder, and 3 by three fresh readers where it had failed. An
+   Then 2 is run again into a new folder, and 3 by three fresh readers where it had failed or the
+   element at rest has changed; words the mend added go through 1. An
    element that misses or fails once more is dropped, and the still stays.
 4. **The orchestrator opens it**, at rest and in two of its states, beside the still. It drops
    an element that is a metaphor, hides its material's shape, or is weaker than the still it
