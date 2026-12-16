@@ -158,7 +158,8 @@ every live page of a dynamic route — not a sample.
 - **It returns every claim about the product**, one row each: the page, the section, the
   words verbatim, the file and line that write them — a shared component or a data module
   once, with the pages that show it — and whether it is a sentence, an item of a list, a
-  picture, a section or a page with no other subject.
+  picture, an interactive element (whichever state says it), a section or a page with no other
+  subject.
 
 **Four kinds of text are read and never reworded**: a customer's words (a testimonial is
 theirs), a dated page (an article, a changelog, a release note: true of its day), a legal
