@@ -400,8 +400,9 @@ list says so.
      telephone number, a contact form, a chat, an issue tracker a page or the README sends
      visitors to, or the issues of the product's repository on GitHub, where `gh repo view
      <its address> --json hasIssuesEnabled` says they are on: the repository the brief
-     was cloned from, or the project's own `origin` where the project's repository
-     describes the product). Each is its slot's content
+     was cloned from, or, for a folder brief that is a git repository, its `origin`
+     remote, or the project's own `origin` where the project's repository describes the
+     product). Each is its slot's content
      in the words it was found in, its line in the found list carrying its mark and what
      was found („a human path: help@wordbill.example (from your site's /)").
    - **Who runs the site** is found only as above. A name read only in a licence, a
