@@ -671,7 +671,8 @@ from the layout component the page imports). A whole-site run's inventory:
    and „Beside the craft bar"). A piece a reader fails — it cannot say what the piece
    shows or why it helps the visitor, it names lettering in it it cannot read, it calls
    it a card of text, or, while the product is not open yet and nothing of it is at hand
-   (3 → „The screen"), it calls it a real app piece — is marked to redraw in the synthesis with the reader's
+   (3 → „The screen"), it calls it a real app piece — is marked (an interactive element aside:
+   `docs/site/interactive.md` → „When it runs") to redraw in the synthesis with the reader's
    words, whatever Assessment A found. A piece's place beside the craft bar (3 → „Beside
    the craft bar") marks nothing by itself: it goes to the report beside the piece, for
    the owner. What a note that names a kind of picture marks: `docs/site/maintain.md` →
@@ -1716,7 +1717,7 @@ from the layout component the page imports). A whole-site run's inventory:
   the report by its line, with a link to the page so the owner can watch it. Under
   reduced motion it reads as its final frame. A part that answers the visitor — the
   pointer moving over it, a press, a drag —, is no ordinary control and was named by no
-  direction's card is none of this: it is an interactive element, made once the screens are
+  direction's or composition's card is none of this: it is an interactive element, made once the screens are
   settled and checked by use, not filmed (5 → „Interactive elements").
 - **Every first screen is checked for how much it asks the visitor to read** before it
   reaches the owner: one idea per section, a short lead, space around it, and a picture,

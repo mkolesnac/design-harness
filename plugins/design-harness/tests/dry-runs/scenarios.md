@@ -1139,7 +1139,7 @@ other than the homepage", which is what S6 tests.
   headings still carries a word of the register reading and one lead an `edit`. The
   interaction maker finds the app's invoices, in four states, and makes the drawn composition's
   section on the rates a list whose chosen row shows how its amount came about; its check first
-  misses a target of 18 px on a phone, which the maker mends.
+  misses a target of 18 px on a phone, which the maker mends; its three glance readers understand it, before and after.
 - **Expected route:** row „settled | exploring | none, or about the page as a whole" →
   the page route, a page rework (`docs/site/page.md`).
 - **Expected stops:** the arguments, as text → the compositions → the

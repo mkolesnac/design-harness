@@ -8,8 +8,8 @@ section as a still.
 
 An **interactive element** is a part of a section that answers what the visitor does with
 it: the pointer moving over it, a press, a drag, a choice. A page's ordinary controls are
-none — a link, a button, a menu, a form, a fold — and neither is motion that plays by
-itself, or that a direction's card named (`docs/site/core.md` → 3 → „Graphics built in the
+none — a link, a button, a menu, a form, a fold, the tabs a drawn screen is laid out in — and
+neither is motion that plays by itself, or that a direction's or a composition's card named (`docs/site/core.md` → 3 → „Graphics built in the
 page, and their motion").
 
 **It is worth what is in it.** An element starts from something the product really has to
@@ -41,6 +41,14 @@ and in a creation. A whole-site run takes each page whose sections it draws in t
   report says with which note the element can be had alone.
 - **A note, or a rule of the site's `PRODUCT.md`, against it** („keep it still", „no
   animation") skips it for what it names.
+- **A page a whole-site run sends to the page queue** (`docs/site/whole-site.md` → 4 → „The
+  page queue") gets none in this run: a note that asks for one there goes into that page's
+  entry, as a run with that note, the report saying so.
+- **An element already on the page,** known by its component's header comment, is the page's
+  one: the maker is told of it, and makes a second only as „The place" (below) allows. It is
+  not marked to redraw for a blind reading alone (`docs/site/core.md` → 2b, item 6), and a run
+  that redraws its section reads that as a note asking for one there, today's element and its
+  material handed to the maker.
 - **A word of the owner's while it runs** that has a screen redone, or today's page or
   section kept, drops what was made from that screen; a redone section may be taken again.
 
@@ -59,7 +67,8 @@ judging and the phone width, with today's page for the sections the mock leaves 
 
 One fresh agent a page, the **interaction maker**. It finds the material, the form and the
 section, and builds the element: the one who knows the material chooses the form. It is given
-this doc; the stills' mock with its captures; the product facts, `PRODUCT.md` and the persona
+this doc; the sections it may take (those the run draws and builds; the one a note names; any,
+where a note names none); the stills' mock with its captures; the product facts, `PRODUCT.md` and the persona
 cards; the page's argument; the briefs of the pictures its sections carry; the look the
 screens were drawn in (the mock's stylesheet, with the picked direction's or composition's
 card where there is one, else with `DESIGN.md` and `IDENTITY.md`); the craft bar's slices of
@@ -78,6 +87,8 @@ it, how many real items it holds and how it looks.
 It keeps the one a buyer would lean in to read. That holds at least five real items, or two
 or more states of one thing with plain differences, and each item tells the buyer something
 about what they would get. If nothing does, the answer is none, with the list as its reason.
+Where a note asks for one, neither the count nor the pull decides: only material that is not
+true, or none at all, makes the answer none.
 
 - **Never a metaphor, never a sample brand.** Nothing stands for something else. A picture
   that has to be worked out is useless, and a made-up shop or a symbol inside it is worked out.
@@ -114,7 +125,7 @@ one thing in use — and it is still the product's things under the product's na
 
 ### 3. The place
 
-The section whose heading the material proves; the element takes the place of its picture. The
+Among the sections it may take, the one whose heading the material proves; the element takes the place of its picture. The
 heading and the lead stay word for word. Nothing else in that section moves by itself. One
 element a page, and a second only where another section has material of its own and of another
 shape; each is then made, checked and named as the first is.
@@ -141,7 +152,8 @@ Limits, which the check measures where it can:
   where it is not next to its mark; it covers no neighbour.
 - **A finger can use it.** On a phone each target is at least 24 px each way: fewer marks a
   row, the marks in groups, or the nearest mark taken with a control to step on. What does not
-  fit a phone is cut down for it, not shrunk.
+  fit a phone is cut down for it, not shrunk, and every state the check plays can be reached
+  there too.
 
 ### 5. The finish
 
@@ -187,7 +199,8 @@ In this order, the maker resumed at most once for the words and once for the res
    interaction-check --surface <s> --url <the mock> --section <its section's selector> --frame
    <its frame's> --states <its states.json> --out <scratchpad>/interactive/<page>-<section>-check`.
    Exit 3 is a miss.
-3. **The glance.** The element at rest, cropped to its frame, is read blind as any piece is
+3. **The glance.** The element at rest, cropped by the capture agent to its frame with some of
+   the page's ground around it, is read blind as any piece is
    (`design-harness blind-read --question piece`; `docs/site/core.md` → 3 → „The built page is
    checked as a whole page, too"), by three readers. It fails where two cannot say what it shows or why
    it helps. The readers say whether it is understood, never whether it is worth having.
@@ -196,14 +209,15 @@ In this order, the maker resumed at most once for the words and once for the res
    Then 2 is run again into a new folder, and 3 by three fresh readers where it had failed or the
    element at rest has changed; words the mend added go through 1. An
    element that misses or fails once more is dropped, and the still stays.
-4. **The orchestrator opens it**, at rest and in two of its states, beside the still. It drops
+4. **The orchestrator opens it**, at rest, in two of its states and without script
+   (`noscript-0-rest.png`, which must stand whole), beside the still. It drops
    an element that is a metaphor, hides its material's shape, or is weaker than the still it
    would replace, and says so in the report.
 
 ## On the page
 
 - **The spec.** An element that stays is its section's target in place of the still: named
-  with its mock, its `states.json` and the two selectors. Its check is an acceptance criterion.
+  with its mock, its `states.json`, the two selectors and the still it replaces. Its check is an acceptance criterion.
   A motion of the picture it replaces leaves the spec's list of motions. Under `--spec` these go
   beside the spec with its other pictures, and with them the check's own pictures, which need
   no server to be looked at later.
@@ -218,7 +232,7 @@ In this order, the maker resumed at most once for the words and once for the res
   first writes that for the built page, from the spec's); a miss is a miss of the fix rounds
   (`docs/engine/steps.md` → 6, item 4; under `--verify`, a line of the fix list). The after-run of Assessment A gets its pictures beside
   the mock's, and what the page lost of the mock is one too. The blind reading of the element as a piece is
-  information where the mock's glance had failed and the owner's note kept it. An element that
+  information: its mock's glance has judged it. An element that
   still misses one of those two, its use or its mock, after the fix rounds does not ship: the implementer builds the still in its place as one
   last step outside the rounds, the surface's checks are run and the section is captured
   again, and what that shows is reported, not fixed.
