@@ -155,12 +155,12 @@ export function sheetSrc(path) {
 }
 
 /**
- * Arguments for `mock-shots` to render `<dir>/<htmlFile>` at SHEET_WIDTH,
+ * Arguments for `mock-shots` to render `<dir>/<htmlFile>` at `width` (SHEET_WIDTH),
  * and the name of the full-page capture it writes into `shotsDir`.
  */
-export function renderCall({ dir, htmlFile, shotsDir, session }) {
+export function renderCall({ dir, htmlFile, shotsDir, session, width = SHEET_WIDTH }) {
   return {
-    args: [dir, '--pages', htmlFile, '--viewports', `${SHEET_WIDTH}x1200`, '--out', shotsDir, '--session', session],
-    capture: captureName(htmlFile, { width: SHEET_WIDTH }, 'full'),
+    args: [dir, '--pages', htmlFile, '--viewports', `${width}x1200`, '--out', shotsDir, '--session', session],
+    capture: captureName(htmlFile, { width }, 'full'),
   };
 }

@@ -114,6 +114,12 @@ export const TOOLS = [
     summary: "put a choice's pictures on one image, one column per option, for the owner",
   },
   {
+    name: 'copy-sheet',
+    run: 'node',
+    path: 'tools/copy-sheet/copy-sheet.mjs',
+    summary: "versions of a page's text side by side on one image, each a wireframe of the whole page, for the owner",
+  },
+  {
     name: 'lightest-pixel',
     run: 'node',
     path: 'tools/lightest-pixel/lightest-pixel.mjs',
