@@ -36,7 +36,8 @@ part of a creation.
   case ignored), or one that **holds nothing yet**: beside its title at most fifty words, and
   no other heading, code block, list, table or picture — the file a code host makes with a new
   repository. Such a file is written anew without a question, its words read as a source
-  (`docs/readme/run.md` → „The scope"). Any other README exists.
+  (`docs/readme/run.md` → „The scope"); where git does not hold it as it stands, the creation ends with the line
+  „Replace it with a new one" (below) gives for what is not committed. Any other README exists.
 - **What exists is made again only on the owner's word** (below, „What exists already").
 
 **One command makes one thing.** What the project lacks beside it is neither made, nor asked

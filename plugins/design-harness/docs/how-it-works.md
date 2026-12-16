@@ -717,8 +717,8 @@ it, but keeps the files setup wrote, which are already committed.
 `/design-harness:create-readme` writes the README at your repository's root where there is none.
 In a repository that holds several projects, that is the README of the whole repository, never
 the one of a single project's folder. A README with only a title and a line or two, like the one
-GitHub adds to a new repository, counts as none: Claude writes a real one without asking. You type
-the command alone. You can add words that describe your project.
+GitHub adds to a new repository, counts as none: Claude writes a real one without asking,
+once that file is committed to git. You type the command alone. You can add words that describe your project.
 
 It works in two steps:
 

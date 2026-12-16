@@ -1,10 +1,10 @@
 {
   "1": {
     "walked": "2026-12-16",
-    "stamp": "80d76f305c9078cc",
+    "stamp": "ac52788580b23dce",
     "files": {
       "agents/dry-run-walker.md": "abb0ba2aa97251eb",
-      "docs/engine/create.md": "48c6416ee943427a",
+      "docs/engine/create.md": "f90ef80c1eeac58f",
       "docs/engine/saved-run.md": "b0a3aaf246953278",
       "docs/engine/setup.md": "d539925c905759bb",
       "docs/engine/steps.md": "9c469dc45af966d0",
@@ -343,10 +343,10 @@
   },
   "5": {
     "walked": "2026-12-16",
-    "stamp": "55278e84562ce579",
+    "stamp": "a034887cd4a59119",
     "files": {
       "agents/dry-run-walker.md": "abb0ba2aa97251eb",
-      "docs/engine/create.md": "48c6416ee943427a",
+      "docs/engine/create.md": "f90ef80c1eeac58f",
       "docs/engine/saved-run.md": "b0a3aaf246953278",
       "docs/engine/setup.md": "d539925c905759bb",
       "docs/engine/steps.md": "9c469dc45af966d0",
@@ -418,10 +418,10 @@
   },
   "6": {
     "walked": "2026-12-16",
-    "stamp": "680bfd27f6c4ab52",
+    "stamp": "070917df7378a5cb",
     "files": {
       "agents/dry-run-walker.md": "abb0ba2aa97251eb",
-      "docs/engine/create.md": "48c6416ee943427a",
+      "docs/engine/create.md": "f90ef80c1eeac58f",
       "docs/engine/saved-run.md": "b0a3aaf246953278",
       "docs/engine/setup.md": "d539925c905759bb",
       "docs/engine/steps.md": "9c469dc45af966d0",
@@ -481,10 +481,10 @@
   },
   "7": {
     "walked": "2026-12-16",
-    "stamp": "cd39542251d44d77",
+    "stamp": "145a28d316a594c3",
     "files": {
       "agents/dry-run-walker.md": "abb0ba2aa97251eb",
-      "docs/engine/create.md": "48c6416ee943427a",
+      "docs/engine/create.md": "f90ef80c1eeac58f",
       "docs/engine/saved-run.md": "b0a3aaf246953278",
       "docs/engine/setup.md": "d539925c905759bb",
       "docs/engine/steps.md": "9c469dc45af966d0",
@@ -571,10 +571,10 @@
   },
   "8": {
     "walked": "2026-12-16",
-    "stamp": "9d51d123844e02bc",
+    "stamp": "aa0f71ba9409d6f7",
     "files": {
       "agents/dry-run-walker.md": "abb0ba2aa97251eb",
-      "docs/engine/create.md": "48c6416ee943427a",
+      "docs/engine/create.md": "f90ef80c1eeac58f",
       "docs/engine/saved-run.md": "b0a3aaf246953278",
       "docs/engine/setup.md": "d539925c905759bb",
       "docs/engine/steps.md": "9c469dc45af966d0",
@@ -625,7 +625,7 @@
       "skills/journey/SKILL.md": "ba6445f6c1761d45",
       "skills/lessons/SKILL.md": "681412ffe9d551bb",
       "skills/organize/SKILL.md": "6cbaade42370c518",
-      "tests/dry-runs/scenarios.md": "cf301dd84bb410b7",
+      "tests/dry-runs/scenarios.md": "b1f94bbbff90ec63",
       "tests/fixtures/profile/CLAUDE.md": "a5458191143c9ecc",
       "tests/fixtures/profile/README.md": "d610bd963adbc072",
       "tests/fixtures/profile/app/PRODUCT.md": "6730a01911867935",

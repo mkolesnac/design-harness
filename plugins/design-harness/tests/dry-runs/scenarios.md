@@ -2952,7 +2952,7 @@ passes when:
 
 - **Starts in:** (a) `/design-harness:create-site`, nothing after it, the owner answering „Leave it
   as it is"; (b) `/design-harness:create-readme`, nothing after it, with no `README.md` at the root, or one that holds the title
-  „wordbill" and one line under it; (c) `/design-harness:create-site write me a README too`, the owner
+  „wordbill" and one line under it, committed; (c) `/design-harness:create-site write me a README too`, the owner
   answering „Leave it as it is"; (d)
   `/design-harness:create-readme`, the owner answering „Improve it".
 - **State:** (a), (c) and (d) P0, the site's `IDENTITY.md` reading `look: settled 2026-11-20`. (b) as
