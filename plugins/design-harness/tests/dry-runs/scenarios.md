@@ -458,8 +458,9 @@ take these):
   page's words, whose certain slips are fixed in new and kept lines alike, but for a
   customer's own words, a wording of the owner's (dictated, or fixed in `PRODUCT.md`), what
   a picture shows as the app has it and a generated picture's lettering, which are reported;
-  and the whole site's links are followed, those the run broke fixed, the older ones and
-  those to other sites reported (`docs/site/core.md` → 6);
+  and the whole site's links are followed, those the run broke fixed, the older ones
+  reported, and those to other sites named as not checked, since the fixture states no
+  address and does not say it has none (`docs/site/core.md` → 6);
 - a run that builds first screens starts one interaction maker for the page it is on, once
   they are settled and before the spec, and asks nothing about its answer; nothing has it
   start from an effect, a metaphor or a form, or treats „none" as a failing; an element takes

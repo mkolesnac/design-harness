@@ -208,7 +208,8 @@ topic 7's options, the first without a mark, „Yes, real and agreed" writing th
 the owner says they stand. Whether the people agreed is never taken from a correction
 alone. For
 a site there is always a list: with nothing else found, it holds topic 7's line of what was
-not found.
+not found. In a setup of another kind (`docs/ui/setup.md` → U2, `docs/readme/setup.md` →
+R2), with nothing found there is no list, and no question asks about one.
 
 **No gap is filled** with a plausible guess, a typical value or an example,
 save a draft (above), which carries its mark from the start: a proposal is a guess only
@@ -223,7 +224,8 @@ list says so.
    folder on this computer or a link) or any file about it under Other, and I'll draft
    the description from it." — „I'll type it under Other" (its description: „Picking
    this answers „Nowhere yet": paste a folder, a file or a repository link under Other
-   instead. I read its README and docs, never its code."),
+   instead. I read its README and docs, and the files at its top a visitor opens, never
+   its code."),
    then „Nowhere yet" (its description: „You describe it in a sentence or two next — or, where this repository
    already says what it is, you check the description I write from it at the end.");
    „Nowhere yet", or the first option, goes on with no brief, and so
@@ -244,7 +246,9 @@ list says so.
    - **a file** is read in full;
    - **a folder** (often the product's own repository) is read for its README and the
      Markdown and text files of its docs folder and of the folders under it, never its
-     code, its data or its pictures;
+     code, its data or its pictures; for who runs the site and the trust slots alone
+     (topic 7), also the files at its root a visitor of it opens and its package's author
+     field;
    - **a link** is cloned into `<scratchpad>/brief-source` (the run's folder, absolute)
      with `GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never git -c credential.helper=
      clone --depth 1 <link> <scratchpad>/brief-source`, so a private repository fails
@@ -395,8 +399,8 @@ list says so.
 7. **Trust.** Who runs the site (`docs/site/records.md` → „`PRODUCT.md`" →
    „Capabilities and Constraints": a fact, not proof) and the four trust slots („Trust is
    content": proof from peers, a public record of expertise, accountability in writing, a
-   human path) are found, not asked: each is read in the brief (a folder's or a
-   repository's licence and its package's author field with it), the project's
+   human path) are found, not asked: each is read in the brief (with a folder's or a
+   repository's root files a visitor opens, as below, and its package's author field), the project's
    repository (its README, the Markdown and text files of its docs folder, and the files
    at its root a visitor of the repository opens: a changelog, a licence, a contributing
    or a security file; never its code, and no surface's records but the product facts)

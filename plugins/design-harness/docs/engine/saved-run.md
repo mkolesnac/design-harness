@@ -157,8 +157,9 @@ arguments are written to a file in the session's scratchpad, then:
 design-harness run start --command <create-site|create-readme|improve|setup|sync> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>] [--scope <the scope, as the owner would name it>] [--auto] [--part-of <the creation's id>]
 ```
 
-`save` and `finish` without an id act on the run this session took up last: a part while it
-runs, its creation again once the part is finished.
+`save` and `finish` without an id act on the run this session took up last: a part, or a
+design run a sync starts, while it runs; once it is finished, the run that started it again
+(its creation, the sync).
 
 **The run's folder** is the one it prints. From then on „the scratchpad", `<scratchpad>`
 and „the run's scratch folder" in every doc mean that folder: what is written beside it is

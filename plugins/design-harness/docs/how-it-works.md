@@ -515,7 +515,7 @@ fourth covers your whole site.
   automatic visits, so a link to one of them may work even though Claude couldn't open it.
   The report lists those separately, for you to try in your browser.
   Claude checks links to other sites only when your site's files or notes say what its own
-  web address is, so that it never mistakes your live site for someone else's. Otherwise
+  web address is, or that it has none yet, so that it never mistakes your live site for someone else's. Otherwise
   the report says those links weren't checked.
 
 **If the report says speed wasn't measured**, nothing is wrong with the page: Claude
@@ -870,7 +870,8 @@ flowchart LR
   product, on a site's pages or in the project's files, its first question asks where it can read about the product. You paste a
   folder on your computer, a file, or a link to the product's repository, or answer
   "Nowhere yet". Setup reads the
-  README and docs it finds there, never the code. A private repository on GitHub can be
+  README and docs it finds there, and the files at its top a visitor opens, such as a
+  licence or a change log, never the code. A private repository on GitHub can be
   read only when GitHub's command-line tool is signed in. From what it read, setup
   writes a short paragraph describing the product, built from the product's own
   description where the README or docs have one. Where it can tell, it also suggests

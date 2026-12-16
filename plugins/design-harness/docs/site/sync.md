@@ -447,7 +447,10 @@ as „8 — Record", its section of `run.md` holding the report's text and the r
 and each that has ended is saved in turn („8 — Design run: <page>"). Only then, or at once
 where there is none, is it saved as „8 — Report", once for all the sites, and its record
 closed as `docs/engine/saved-run.md` → „The end of a run" says: where nothing was changed,
-once the worktree is removed.
+once the worktree is removed. From the first design run on, every `save` and `finish` of
+the sync names its id (`design-harness run save --id <the sync's id> --step …`,
+`design-harness run finish <the sync's id>`), since a design run still open is the run this
+session took up last (`docs/engine/saved-run.md` → „Saving as the run goes").
 
 From there the design run follows its own procedure, with its own stops and report. One that
 ends building nothing never offers to remove the worktree: its branch holds the sync's

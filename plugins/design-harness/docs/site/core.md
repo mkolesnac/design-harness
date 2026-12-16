@@ -2317,8 +2317,8 @@ from the layout component the page imports). A whole-site run's inventory:
   to the site's own address on the dev server, and knows that address from the pages'
   canonical links. Where they state none it says so and asks no other site, and the agent
   runs it again with `--own-host <the site's domain>`, read from the site's configuration or
-  its records, or `--own-host none` where the site has no address yet. Where the site is
-  public and neither states its address, the tool is not run again: the links inside the
+  its records, or `--own-host none` where its configuration or its records say it has no
+  address yet. Where neither states its address nor says it has none, the tool is not run again: the links inside the
   site are followed, and the report says that those to other sites were not, and why. A link broken inside
   the site is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4) where the run
   broke it: the build's diff adds or changes the link, or takes away or renames the page,
