@@ -34,7 +34,7 @@
  * Exit 0 done · 1 bad arguments, or a step run.md does not hold · 2 no such run · 3 the run
  * is open in another Claude window.
  *
- * Tested by `run.test.mjs`.
+ * Tested by `run.test.mjs`, `runTree.test.mjs`, `runTreeKept.test.mjs` and `runServer.test.mjs`.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

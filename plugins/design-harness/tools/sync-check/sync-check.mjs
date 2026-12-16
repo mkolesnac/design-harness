@@ -19,7 +19,7 @@
  * Exit 0 printed or recorded · 1 bad arguments or an invalid settings file · 2 no settings
  * file, or no `site` or `readme` surface.
  *
- * Tested by `sync-check.test.mjs`.
+ * Tested by `sync-check.test.mjs` and `syncRecord.test.mjs`.
  */
 import { resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { projectContext } from '../../lib/projectRoot.mjs';
