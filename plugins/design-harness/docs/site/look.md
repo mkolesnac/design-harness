@@ -83,11 +83,22 @@ pick".
   column, though step 2 captured the page, and its `--note` says so; there is no language to
   keep, so „Keep today's language" is not offered at the language sheet and the run goes
   on to C in the picked direction.
+  - **The directions agent's brief holds what is settled, and no taste of the run's own.**
+    Beside the rules every agent prompt carries and what to return, it names what to read (this file's and `docs/site/core.md`'s passages for this stage, the
+    site's records, the craft bar's captures), and gives the picked argument, the two
+    screens' copy, what each screen's picture claims, and the owner's words about the look
+    where there are any. The run adds nothing on how the looks should come out: no look to
+    avoid, no idea, scene or comparison to look for in the copy, and no reason the site has to
+    stand out, such as that it must not look ordinary, generated or like others of its kind.
+    Such a line pushes all three directions the same way, away from what well-made sites do
+    and towards what nobody understands, and the owner never sees that it was added. A look
+    is ruled out by the owner's words, the site's records or this procedure, and by nothing
+    else.
   - **Each prompt carries** what the product is in one paragraph
     (the product facts → „In one paragraph"), the two screens' copy, the direction's language as 3a
     writes it, and the brief of each screen's picture, where it has one
     (`docs/site/page.md` → 3 → „A picture of the app on a language pair and on a first
-    screen"). **No prompt describes a liked or built page, its modules or its stagings,
+    screen"), and no more of the run's taste than the brief does. **No prompt describes a liked or built page, its modules or its stagings,
     and no gallery picture goes in as a reference**: a direction described from a kept
     arrangement returns that arrangement. A third-party capture never goes to an image
     generator; a reader that only judges pictures may see the gallery's `references/`.

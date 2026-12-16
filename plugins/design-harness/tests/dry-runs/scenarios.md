@@ -683,7 +683,9 @@ R1–R3. Each passes when:
   nothing of the digest, whose export day is within `defaults.voice.maxAgeMonths`; no argument opens on the visitor's doubt („my spreadsheet already does it"), which a
   section answers, and no headline promises only that the visitor can tell whether the
   product worked; a capability the facts state and the published version lacks is kept, and
-  the arguments question names it in its own text; three directions, each its own language,
+  the arguments question names it in its own text; the directions agent's brief names no look
+  to avoid, no idea to look for in the copy and no reason the site must stand out, since
+  neither the owner nor the records gave one; three directions, each its own language,
   are rendered as generated pairs on the
   hero and one feature section beside the candidate's two screens; no card, brief or prompt
   sets the invoice out in a place it never stands in, remakes it in another material or puts
