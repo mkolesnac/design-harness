@@ -328,21 +328,29 @@ export function clearFaintAlpha(data, floor) {
 // camera move or a scene. Both models take the still as the first frame and,
 // for a loop, the same still as the last frame, which is what makes the clip
 // loop without a jump.
+//
+// Two renders of Kling v3, with one request shape: neither locks the camera,
+// so the camera ban rides in the negative prompt and in MOTION_RULE; neither
+// takes a resolution (the aspect follows the still) or a seed. Both take
+// 3–15 whole seconds.
+
+const KLING_DURATIONS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
 export const VIDEO_MODELS = {
-  // Default: locks the camera outright and is the cheaper of the two
-  // (≈ US$0.13 for 5 s at 720p, priced by tokens).
-  seedance: {
-    endpoint: 'fal-ai/bytedance/seedance/v1.5/pro/image-to-video',
-    durations: [4, 5, 6, 7, 8, 9, 10, 11, 12],
-  },
-  // No camera lock, so the camera ban rides in the negative prompt
-  // (US$0.14 per second).
+  // Default: the standard render, good enough for a picture inside a page.
   kling: {
     endpoint: 'fal-ai/kling-video/v3/standard/image-to-video',
-    durations: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    durations: KLING_DURATIONS,
+  },
+  // The better render, for a loop that fills the window, where the standard
+  // render's softness shows.
+  'kling-pro': {
+    endpoint: 'fal-ai/kling-video/v3/pro/image-to-video',
+    durations: KLING_DURATIONS,
   },
 }
+
+export const DEFAULT_VIDEO_MODEL = 'kling'
 
 export const MAX_VIDEOS = 2
 
@@ -372,7 +380,7 @@ export function buildMotionPrompt(motion, style, loop) {
 }
 
 export function resolveAnimateOptions(flags) {
-  const model = flags.model ?? 'seedance'
+  const model = flags.model ?? DEFAULT_VIDEO_MODEL
   if (!VIDEO_MODELS[model]) throw new Error(`--model must be one of ${Object.keys(VIDEO_MODELS).join(', ')}`)
 
   const duration = flags.duration === undefined ? 5 : Number(flags.duration)
@@ -383,13 +391,10 @@ export function resolveAnimateOptions(flags) {
   const n = flags.n === undefined ? 1 : Number(flags.n)
   if (!Number.isInteger(n) || n < 1 || n > MAX_VIDEOS) throw new Error(`--n must be 1–${MAX_VIDEOS}`)
 
-  let seed
-  if (flags.seed !== undefined) {
-    seed = Number(flags.seed)
-    if (!Number.isInteger(seed) || seed < 0) throw new Error('--seed must be a non-negative integer')
-  }
+  // Refused, not ignored: a caller passing it expects clips it could make again.
+  if (flags.seed !== undefined) throw new Error(`--seed is not taken by animate: ${Object.keys(VIDEO_MODELS).join(' and ')} take no seed`)
 
-  return { model, duration, n, seed, loop: flags['no-loop'] !== true, whiten: flags.whiten === true }
+  return { model, duration, n, loop: flags['no-loop'] !== true, whiten: flags.whiten === true }
 }
 
 // A clip is the expensive half of a moving picture, so `animate` runs only
@@ -398,8 +403,10 @@ export function resolveAnimateOptions(flags) {
 // sheets rather than another paid run.
 export const ANIMATE_CLIP_CAP = DEFAULTS.images.clipCap
 
-// fal's prices for the two models: Seedance ≈ US$0.13 per 5 s.
-export const VIDEO_PRICE_PER_SECOND_USD = { seedance: 0.026, kling: 0.14 }
+// fal's prices per second of clip with audio off, as animate asks for it
+// (the model pages on fal.ai, read 2026-12-17): Kling v3 Standard US$0.084,
+// Kling v3 Pro US$0.112.
+export const VIDEO_PRICE_PER_SECOND_USD = { kling: 0.084, 'kling-pro': 0.112 }
 
 export function estimateClipCostUsd({ model, duration, n }) {
   return Math.round(VIDEO_PRICE_PER_SECOND_USD[model] * duration * n * 100) / 100
@@ -427,31 +434,15 @@ export function clipCapStatus(previous, n, { cap = ANIMATE_CLIP_CAP, overCap = f
 export function buildVideoRequests({ motion, style, options, imageDataUri }) {
   const prompt = buildMotionPrompt(motion, style, options.loop)
   const { endpoint } = VIDEO_MODELS[options.model]
-  const end = options.loop ? { end_image_url: imageDataUri } : {}
-  const body =
-    options.model === 'seedance'
-      ? {
-          prompt,
-          image_url: imageDataUri,
-          ...end,
-          camera_fixed: true,
-          generate_audio: false,
-          resolution: '720p',
-          aspect_ratio: 'auto',
-          duration: String(options.duration),
-        }
-      : {
-          prompt,
-          start_image_url: imageDataUri,
-          ...end,
-          negative_prompt: MOTION_NEGATIVE_PROMPT,
-          generate_audio: false,
-          duration: String(options.duration),
-        }
-  return Array.from({ length: options.n }, (_, i) => ({
-    endpoint,
-    body: options.seed === undefined || options.model !== 'seedance' ? body : { ...body, seed: options.seed + i },
-  }))
+  const body = {
+    prompt,
+    start_image_url: imageDataUri,
+    ...(options.loop ? { end_image_url: imageDataUri } : {}),
+    negative_prompt: MOTION_NEGATIVE_PROMPT,
+    generate_audio: false,
+    duration: String(options.duration),
+  }
+  return Array.from({ length: options.n }, () => ({ endpoint, body }))
 }
 
 // Claude cannot watch a video, so a clip is judged from a frame sheet plus

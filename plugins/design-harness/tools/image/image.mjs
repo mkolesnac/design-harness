@@ -7,7 +7,7 @@
 //   design-harness image generate <style> "<subject>" [--engine vector|raster] [--n 1-4] [--aspect 4:3] [--seed N] [--resolution 1K|2K|4K] [--edit <image.png>] [--out DIR]
 //   design-harness image adopt <style> <image.png>
 //   design-harness image train <style>
-//   design-harness image animate <style> <still.png> "<what moves>" --brief <file.json> [--model seedance|kling] [--duration 5] [--n 1-2] [--no-loop] [--whiten] [--seed N] [--out DIR] [--over-cap]
+//   design-harness image animate <style> <still.png> "<what moves>" --brief <file.json> [--model kling|kling-pro] [--duration 5] [--n 1-2] [--no-loop] [--whiten] [--out DIR] [--over-cap]
 //   design-harness image finish <still.png> <NN.raw.mp4> [--whiten] [--no-loop]
 //
 // From the settings (`--surface`, else the first `site` surface): the styles are
@@ -27,6 +27,10 @@
 // prompt, the engine and the fal request ids; it never writes into the
 // repository. The raster model costs US$0.08 per image (fal's pricing,
 // 2026-11-04); read a model's current price from fal before a large run.
+//
+// animate renders with Kling v3 Standard (`kling`, the default) or Kling v3 Pro
+// (`kling-pro`, the better render, for a loop that fills the window); 3–15 s.
+// Neither takes a seed, so animate has no --seed.
 //
 // Exit codes: 0 done · 1 bad arguments, no key, no style, a refused clip ·
 // 2 no styles to list.
@@ -463,7 +467,7 @@ function readBrief(path) {
 
 async function commandAnimate(positional, flags) {
   const usage =
-    'Usage: animate <style> <still.png> "<what moves>" --brief <file.json> [--model seedance|kling] [--duration 5] [--n 1-2] [--no-loop] [--whiten] [--seed N] [--out DIR] [--over-cap]'
+    'Usage: animate <style> <still.png> "<what moves>" --brief <file.json> [--model kling|kling-pro] [--duration 5] [--n 1-2] [--no-loop] [--whiten] [--out DIR] [--over-cap]'
   const [name, still, motion] = positional
   if (!motion) fail(usage)
   const style = loadStyle(name)

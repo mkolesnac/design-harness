@@ -367,29 +367,48 @@ describe('animate', () => {
     expect(buildMotionPrompt('The curtain sways', style, false)).not.toContain(LOOP_RULE)
   })
 
-  test('options default to one looping 5 s seedance clip and validate per model', () => {
-    expect(resolveAnimateOptions({})).toEqual({ model: 'seedance', duration: 5, n: 1, seed: undefined, loop: true, whiten: false })
+  test('options default to one looping 5 s kling clip and validate per model', () => {
+    expect(resolveAnimateOptions({})).toEqual({ model: 'kling', duration: 5, n: 1, loop: true, whiten: false })
     expect(resolveAnimateOptions({ 'no-loop': true, whiten: true }).loop).toBe(false)
-    expect(() => resolveAnimateOptions({ duration: '3' })).toThrow(/seedance/)
-    expect(resolveAnimateOptions({ model: 'kling', duration: '3' }).duration).toBe(3)
+    for (const model of ['kling', 'kling-pro']) {
+      expect(resolveAnimateOptions({ model, duration: '3' }).duration).toBe(3)
+      expect(resolveAnimateOptions({ model, duration: '15' }).duration).toBe(15)
+      expect(() => resolveAnimateOptions({ model, duration: '2' })).toThrow(new RegExp(`--duration for ${model}`))
+      expect(() => resolveAnimateOptions({ model, duration: '16' })).toThrow(/3, 4/)
+    }
     expect(() => resolveAnimateOptions({ model: 'veo' })).toThrow(/--model/)
     expect(() => resolveAnimateOptions({ n: '3' })).toThrow(/--n/)
   })
 
-  test('seedance: camera locked, silent, the still as first and last frame, seeds step per clip', () => {
-    const options = { ...resolveAnimateOptions({ n: '2', seed: '7' }) }
+  test('the removed model is refused, naming the models offered', () => {
+    expect(VIDEO_MODELS).not.toHaveProperty('seedance')
+    expect(() => resolveAnimateOptions({ model: 'seedance' })).toThrow('--model must be one of kling, kling-pro')
+  })
+
+  test('--seed is refused: neither model takes one', () => {
+    expect(() => resolveAnimateOptions({ seed: '7' })).toThrow(/--seed/)
+  })
+
+  test.each(['kling', 'kling-pro'])('%s: silent, the still as first and last frame, one request per clip', (model) => {
+    const options = resolveAnimateOptions({ model, n: '2', duration: '8' })
     const requests = buildVideoRequests({ motion: 'Steam rises', style, options, imageDataUri: uri })
     expect(requests).toHaveLength(2)
-    expect(requests[0].endpoint).toBe(VIDEO_MODELS.seedance.endpoint)
-    expect(requests[0].body).toMatchObject({
-      image_url: uri,
-      end_image_url: uri,
-      camera_fixed: true,
-      generate_audio: false,
-      duration: '5',
-      seed: 7,
-    })
-    expect(requests[1].body.seed).toBe(8)
+    for (const request of requests) {
+      expect(request.endpoint).toBe(VIDEO_MODELS[model].endpoint)
+      expect(request.body).toEqual({
+        prompt: buildMotionPrompt('Steam rises', style, true),
+        start_image_url: uri,
+        end_image_url: uri,
+        negative_prompt: MOTION_NEGATIVE_PROMPT,
+        generate_audio: false,
+        duration: '8',
+      })
+    }
+  })
+
+  test('the two models are the standard and the pro render of Kling v3', () => {
+    expect(VIDEO_MODELS.kling.endpoint).toBe('fal-ai/kling-video/v3/standard/image-to-video')
+    expect(VIDEO_MODELS['kling-pro'].endpoint).toBe('fal-ai/kling-video/v3/pro/image-to-video')
   })
 
   test('kling: start/end image, camera ban in the negative prompt, no end frame without a loop', () => {
@@ -559,8 +578,10 @@ describe('clipCapStatus', () => {
 
 describe('estimateClipCostUsd', () => {
   test('prices by model, length and count', () => {
-    expect(estimateClipCostUsd({ model: 'seedance', duration: 5, n: 1 })).toBe(0.13)
-    expect(estimateClipCostUsd({ model: 'kling', duration: 6, n: 2 })).toBe(1.68)
+    expect(estimateClipCostUsd({ model: 'kling', duration: 5, n: 1 })).toBe(0.42)
+    expect(estimateClipCostUsd({ model: 'kling', duration: 6, n: 2 })).toBe(1.01)
+    expect(estimateClipCostUsd({ model: 'kling-pro', duration: 5, n: 1 })).toBe(0.56)
+    expect(estimateClipCostUsd({ model: 'kling-pro', duration: 10, n: 2 })).toBe(2.24)
   })
 })
 
