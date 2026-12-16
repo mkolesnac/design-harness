@@ -6,5 +6,8 @@
   },
   "worktree": {
     "baseRef": "head"
+  },
+  "modelSettings": {
+    "claude-opus-5-5": { "autoCompactWindow": 650000 }
   }
 }
