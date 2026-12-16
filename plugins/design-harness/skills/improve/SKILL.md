@@ -14,7 +14,8 @@ product instead: **a sync** (below, „A sync, or a design run"). This skill is 
 into both: it reads the arguments, checks the settings, picks the surface, and hands the
 run to the procedure of the surface's kind, which routes it from there (below, „Step 0 —
 the settings, the surface and the route"). A design run asks the owner which surface only where the project has several
-surfaces and no word picks one, and after that only at the stops its procedure lists; the rest
+surfaces and no word picks one, then a setup's questions where that surface is not set up yet (below,
+„A surface not set up yet"), and after that only at the stops its procedure lists; the rest
 it settles on its own recommendation (`docs/engine/steps.md` → 4).
 
 **Where things are.** This skill belongs to the `design-harness` plugin, whose root is
@@ -119,7 +120,7 @@ From the project root:
    „An unfinished run" — where an earlier design run or sync this command is about was cut
    short, or with no argument a setup, the owner is asked whether to go on with it, and a run that goes on with one skips
    items 3 and 4, its surface and its route being the saved run's (a sync goes on in
-   `docs/engine/sync.md`; a setup in `docs/engine/setup.md`, then what its saved request asks, the sync or item 4). A run a creation starts is a
+   `docs/engine/sync.md`; a setup in `docs/engine/setup.md`, then its request on the setup's surface, the sync or item 4, which a setup does not skip: `docs/engine/saved-run.md` → „What each answer does"). A run a creation starts is a
    part of it, and asks nothing here (`docs/engine/saved-run.md` → „An unfinished run" →
    „A part of a creation").
 
@@ -223,14 +224,16 @@ the design its spec holds is judged against the records. A note that asks for th
 nothing else („set the app up for design runs") ends with it: its last line names
 `/design-harness:improve <s>` with what it does.
 
-- **A setup cut short** is asked about here, once the surface is known and before anything else
+- **A setup cut short** is asked about here, but under `auto` and `--verify` (below), once the
+  surface is known and before anything else
   (`docs/engine/saved-run.md` → „An unfinished run" → „An unfinished setup"), but where item 2
   has asked already and the owner chose to go on or to start fresh.
 - **That surface alone**, or, where a plain word stands for several in a sync, each of them in
-  turn. Another one not set up is left as it is, and nothing is said of it but
-  in a sync with no surface named, which covers the surfaces that are set up and names each other
-  site and README in its one line of what it leaves out (`docs/engine/sync.md` → „What a sync
-  covers").
+  turn. Another one not set up is left as it is, and nothing is said of it but in two cases:
+  a setup of it that was cut short is named in the line that names the runs left
+  (`docs/engine/saved-run.md` → „An unfinished run"), and a sync with no surface named, which
+  covers the surfaces that are set up, names each other site and README in its one line of what it
+  leaves out (`docs/engine/sync.md` → „What a sync covers").
 - **Under `auto`** nobody can answer a setup's questions: the run says in one line that the
   surface is not set up, names its own command without `auto`, and ends.
 - **Under `--verify`** there is nothing a build could have been specified against: the run says
@@ -257,8 +260,8 @@ Decided at step 0, once item 2 has the surfaces and no unfinished run goes on:
   - **a surface still to be made alone** — a site that is still its starter page, a README
     that does not exist (`docs/engine/create.md` → „What a creation makes") —: the run that
     makes it, since it holds nothing to bring up to date;
-  - **no argument, in a project with no site that is made and set up and no `readme` surface whose
-    README exists** (a sync with no surface named covers none that is not set up): item 3 picks the
+  - **no argument, in a project with no site that is made and set up and no `readme`
+    surface that is set up and whose README exists** (a sync with no surface named covers none that is not set up): item 3 picks the
     surface.
 
 **The whole surface, asked for in words.** A note that asks for a review or an improvement
@@ -277,9 +280,9 @@ facts", „settle", an export: item 4) are that task's, whatever else they say o
 ## Where a run stops, and how it ends
 
 At the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An
-unfinished run"), where there is one the command is about, at the questions of a setup, where
-its surface is not set up yet (`docs/engine/setup.md`), at the surface question of step 0, item 3, where the project has several surfaces and no word picks one, and after it
-only at the stops its procedure lists: `docs/site/sync.md` → „Step 4 — What each change
+unfinished run"), where there is one the command is about; at the surface question of step 0,
+item 3, where the project has several surfaces and no word picks one; then, where the surface is not
+set up yet, at the questions of its setup (`docs/engine/setup.md`); and after these only at the stops its procedure lists: `docs/site/sync.md` → „Step 4 — What each change
 does to the site", and with no `ui` surface the question of its „Step 1 — What changed in the
 app", for a sync, `docs/site/core.md` → „Where a site run stops"
 for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a product-UI run,

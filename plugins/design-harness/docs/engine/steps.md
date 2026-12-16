@@ -11,7 +11,7 @@ applies as written. „The procedure" below means the
 one running. **A surface's particulars live in its procedure and its records** — which
 account captures, which inventory is written, which reader reads the copy, which stops
 the owner is asked, which build path it takes — so no surface's runs read another's,
-save two passages: before a surface is picked, where a note picks it,
+save three passages: before a surface is picked, where a note picks it,
 `/design-harness:improve` reads, of each `ui` surface's records, only the bullets of its
 „Design-run instructions" that open with the bold words „A second area:" (`**A second area: <its name>**`), to match the note against them, and
 applies nothing of them
@@ -21,7 +21,10 @@ pictures of the product) reads, of that surface's records, only its `PRODUCT.md`
 „Design-run instructions" → `### 2 — Capture`, for the variables that hold the
 credentials of the account it captures as (2 → „Signing in"; the account itself is the
 procedure's: `docs/site/app-pictures.md` → „Which account", and for a README's
-screenshot of the app `docs/readme/core.md` → 5 → „A screenshot of the app"). What a project adds to the
+screenshot of the app `docs/readme/core.md` → 5 → „A screenshot of the app"); and a run that writes another
+surface's everyday section (5 → „The everyday sections") reads, of that surface's records, only
+what `docs/engine/setup.md` → „The everyday section", item 1, fills it from, and applies nothing
+of them. What a project adds to the
 procedure for one surface it writes in that surface's `PRODUCT.md` → „Design-run
 instructions" (step 0).
 
@@ -316,7 +319,11 @@ The procedure reads the argument and sets the scope. Then:
   (so its port is another), and finds or starts `<u>`'s server as step 1 → „The
   surface's dev server" says, for `<u>`; that output is `<u>`'s for the rest of the run. Where
   `<u>` has no records yet, `--surface <u>` is refused: the command is run without it, its
-  `surfaces.<u>.…` lines read, and what the records would say of signing in is asked as 2 →
+  `surfaces.<u>.…` lines read; where the run starts `<u>`'s server, it waits for it with `curl -s
+  -o /dev/null --retry 45 --retry-delay 2 --retry-connrefused <its URL>` (its Bash `timeout`
+  `150000`) in place of `--wait`, which needs `--surface` (with a `urlCommand`, which gives no URL
+  until a server answers, `http://localhost:<that port>` is waited for so, and then the URL is read
+  from `config show --port <that port>`, run once more without `--surface`); and what the records would say of signing in is asked as 2 →
   „Signing in" says.
   A server the run started for another surface is stopped before the report (7), once
   no step left needs it: no preview link points at it.
@@ -427,7 +434,7 @@ The procedure reads the argument and sets the scope. Then:
   installed dependencies are not in it: where they are missing, they are installed in
   this tree before the server starts — as the surface's „Design-run instructions" say
   they are installed, where the run reads them (for another surface a run captures, 0 →
-  „Resolve the settings once", whose records it reads, once its own surface is picked,
+  „Resolve the settings once", whose records it reads, for its captures,
   only under `### 2 — Capture`, as
   that passage says, where it says), else with the package manager `surfaces.<s>.start`
   runs (`npm ci`, `pnpm install --frozen-lockfile` … in the folder of its lockfile). Only where the server
@@ -1079,7 +1086,9 @@ surface's `CLAUDE.md` has no everyday section, or holds it as another version of
 wrote it, the section is written as `docs/engine/setup.md` → „The everyday section" says, for
 each surface warned of that has its records, in one commit of its own, `design-harness: the
 everyday section of <the surfaces' names>`. Nothing is asked; the report names it in one line
-(7). A run that builds nothing, and one under `--spec`, leaves them as they are: the next that
+(7). A section warned of as holding only one of its two marker lines is left as it is, and that
+line of the report names the file and the marker line that is missing, for the owner to put right.
+A run that builds nothing, and one under `--spec`, leaves them as they are: the next that
 builds writes them.
 
 ## 6 — Verify (at most two fix rounds)
@@ -1342,5 +1351,5 @@ proposed.
   naming the fix, or a miss's fix would change the look the owner picked (step 6,
   item 4), or where the procedure allows one. Beside these, only the settings' questions
   at step 0 (the values setup is unsure of, `docs/settings.md` → „Writing the
-  settings"), the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An unfinished run"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the sign-in's (2 → „Signing in"; `docs/site/app-pictures.md` → „The
+  settings"), the questions of a setup, where the surface is not set up yet (`docs/engine/setup.md`), the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An unfinished run"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the sign-in's (2 → „Signing in"; `docs/site/app-pictures.md` → „The
   capture command") are asked, each only where the session lacks the answer.

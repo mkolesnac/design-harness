@@ -72,8 +72,7 @@ owner's word, and the voice digest may overturn it.
 ## Positioning
 
 - **What the product is sold as:** {{positioning.soldAs}}
-- **Today's homepage argument:** none yet — the first `/design-harness:improve` run
-  writes the arguments as text and the owner picks one.
+- **Today's homepage argument:** {{positioning.today}}
 - **What holds for every argument:** it starts from a problem the visitor has today, rests
   on the benefits of the product facts, and promises nothing their „What the product never
   does" rules out.
@@ -83,8 +82,8 @@ owner's word, and the voice digest may overturn it.
 - **Built with:** {{stack}} The mechanics — how the site loads, builds, tests and is
   served — are `{{paths.instructions}}`'s, which „Design-run instructions" (below)
   names.
-- **Parts a visitor works in rather than reads** (a tool, a form): none yet. Once one
-  exists it is walked with `design-harness site-walks` and judged as walked.
+- **Parts a visitor works in rather than reads** (a tool, a form): {{workedIn}} One that
+  exists is walked with `design-harness site-walks` and judged as walked.
 
 ## Capabilities and Constraints
 

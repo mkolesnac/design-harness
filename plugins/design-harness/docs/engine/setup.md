@@ -51,8 +51,10 @@ instructions to the setup. Words that say nothing of the product are no brief.
 ## Step 1 — The machine
 
 **Start saving first**, as `docs/engine/saved-run.md` → „Saving as the run goes" says
-(`--command setup`, the request the command's own words, `--surface` and `--scope` where they
-are known): the interview is the owner's time, and one cut short is gone on with, never asked
+(`--command setup`, the request the command's own words, or, after „Start fresh" to a command
+typed with no argument, the request the old setup was saved with, as `run list` prints it
+(for an `init`, „set <s> up for design runs"),
+`--surface` and `--scope` where they are known, the old setup's after that „Start fresh" too): the interview is the owner's time, and one cut short is gone on with, never asked
 again. Whether to go on with an unfinished setup has been asked before this doc is read
 (`skills/improve/SKILL.md` → „A surface not set up yet", `docs/engine/create.md` → 0, by
 `docs/engine/saved-run.md` → „An unfinished run"). After its „Start fresh", this one starts
@@ -185,9 +187,9 @@ records, when a request is a design run's, and how a correction reaches the reco
      Found: `{{tokens}}` „a token of `` `<the file>` ``" and `{{tokenFile}}` „`` `<the
      file>` ``"; none: `{{tokens}}` „a value the code already defines as a token" and
      `{{tokenFile}}` „the file that defines the code's tokens";
-   - `{{classRule}}` — on a `site` surface, „; a new class goes on its role's line in
-     the role index at the head of the stylesheet's component layer"; on a `ui`
-     surface, nothing;
+   - `{{classRule}}` — on a `site` surface whose stylesheet has a role index, „; a new class
+     goes on its role's line in the role index at the head of the stylesheet's component layer"; on
+     a `site` surface without one, and on a `ui` surface, nothing;
    - `{{check}}` — on a `ui` surface, a line break and then the text of
      `setup/templates/everyday-ui-check.template.md` without its last line break,
      filled as this item says: how a session looks at what it built before it says it is done; on a `site` surface,
@@ -212,7 +214,7 @@ records, when a request is a design run's, and how a correction reaches the reco
    (`<!-- design-harness:everyday begin <s>: …` and `<!-- design-harness:everyday end
    <s> -->`):
    - **no file** — the file is made, holding the section alone;
-   - **a file without the begin line** — the section is appended at its end, after one
+   - **a file with neither line** — the section is appended at its end, after one
      blank line, and nothing else of the file changes;
    - **a file with both lines** — what lies between them, the two lines included, is
      replaced by the section, so a surface set up by an older plugin takes today's text;
@@ -297,7 +299,11 @@ Then the report, short, in this order:
 
 Then the setup's record is closed (`design-harness run finish`), and one line says what goes on
 now: the owner's request, in their words, or the creation. **The command goes on at once**,
-asking nothing between.
+asking nothing between, save where nothing is left to go on with: a note that asked for the setup
+alone and a sync whose setup was committed to another branch than the default one (both:
+`skills/improve/SKILL.md` → „A surface not set up yet"), and a saved `init` with no argument typed
+(`docs/engine/saved-run.md` → „What each answer does"). There the run ends with the line that passage
+gives, in place of this one.
 
 **A correction the owner sends afterwards**, to a line „Drafted for you" or „Drafted from the
 code" lists, is written as those items say and committed in a commit of its own,

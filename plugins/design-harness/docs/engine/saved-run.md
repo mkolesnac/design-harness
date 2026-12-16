@@ -12,13 +12,13 @@ agents, the servers, and any answer that may hold a password or a key.
 
 **The runs that are saved:** every design run, under `--spec` and `auto` too, every setup,
 every sync and every creation. A `--verify` run and a site's record task (`skills/improve/SKILL.md` →
-„Step 0", item 4) are short and are not: they skip this doc, but for an unfinished setup of their surface
-(below).
+„Step 0", item 4) are short and are not: they skip this doc, but a record task for an unfinished
+setup of its surface (below).
 
 ## An unfinished run
 
 Before the run starts anything, `design-harness run list --command <create | improve |
-setup | sync>` prints the unfinished runs of its kind: the request, the steps finished, the
+setup | sync>` prints the unfinished runs of its kind: the surface, the request, the steps finished, the
 owner's answers, and whether each is free, held by this session or still open in another
 window. With none, the run goes on and says nothing of it.
 
@@ -41,13 +41,15 @@ window. With none, the run goes on and says nothing of it.
 - **An unfinished setup** — every `/design-harness:improve` on its surface, whatever it asks
   for, a site's record task and `--spec` included, since that surface cannot be worked on before
   its setup is finished: it is asked about once the surface is known (`skills/improve/SKILL.md` →
-  „A surface not set up yet"). Under `auto` the surface counts as not set up, and the run ends as
-  that section says. A setup of another surface is left as it is, and named in the same line as
+  „A surface not set up yet"). Under `auto` and `--verify` nothing is asked: the surface counts as not
+  set up, and the run ends as that section says. A setup of another surface is left as it is, and named in the same line as
   the runs left.
 - **`/design-harness:create`** — every creation listed.
 
 **The unfinished-run question.** Where the command is about one, one `AskUserQuestion`
-call, one question, asked before any other of the run's but the settings' (step 0). It is
+call, one question, asked before any other of the run's but the settings' (step 0) and, for a setup asked about
+once its surface is known (`skills/improve/SKILL.md` → „A surface not set up yet"), the surface
+question, where one was asked (there, „Step 0", item 3). It is
 written for an owner who may have forgotten the run: „You have unfinished work: <what, in
 plain words>, from <when>. <What is done, and what the owner picked>. <What is left>. Go
 on with it?" — no step numbers, no file names. Its options:
@@ -63,8 +65,9 @@ on with it?" — no step numbers, no file names. Its options:
   and the project has something to sync: „Bring everything up to date" — „This work stays
   saved, and Claude checks what changed in the product instead. To start on something else,
   type it under Other."; otherwise „Something else" — „This work stays saved, and you start
-  on another request." Neither is offered for a setup where the command names its
-  surface, or that surface is the project's only one: there is nothing else to do there first.
+  on another request." Neither is offered for a setup where the command was typed
+  with an argument, which is then about that setup's surface, whether it names it or its note led
+  there, where the owner has just picked that surface at the surface question, or where that surface is the project's only one: there is nothing else to do there first.
 
 Where the command is about several, the options are the three saved last, „Continue:
 <what, in plain words>" each, the first marked „(Recommended)", then, with no argument
@@ -89,7 +92,8 @@ worktree is continued.
 **A part of a creation** — the setup and the design runs `/design-harness:create` starts
 (`docs/engine/create.md`) — asks nothing about unfinished work either. A run is one where
 this session holds an unfinished creation (`design-harness run list --command create`
-names one „held by this session") and that creation started it with the Skill tool. It is started with
+names one „held by this session") and that creation started it: the setup by following
+`docs/engine/setup.md` as its step 1, a design run with the Skill tool. It is saved with
 `--part-of <the creation's id>`, so `run list` names it only beside that id (`run list
 --part-of <id>`) and no other command offers it alone: it is gone on with through the
 creation. Where the creation goes on, an unfinished part of the same request is continued
@@ -107,7 +111,14 @@ it in one line.
 
 - „Continue", „Go on here instead" (with `--take-over`) → „Going on with a run", below.
   A setup gone on with is followed, once it is finished, by the request typed now, or where
-  none was typed by the one it was saved with, a sync or a design run as that request asks.
+  none was typed by the one it was saved with, a sync, a design run or a site's record task, as that
+  request asks; one saved with an empty request goes on as the design run it was started for, on its
+  saved surface and scope, never as a sync. One that `run list` prints as `init` was saved by the
+  setup command 3.x had, whose arguments, a folder or a brief, ask for no work on a surface: with no
+  argument typed now, the run ends with the setup's report, whose last line names
+  `/design-harness:improve <s>` for each surface set up. It was saved with no surface: it is a setup
+  of each surface its `run.md` names, or, where that names none, of the one the command typed now is
+  about, else of the one the surface question picks.
   A sync gone on with takes news the owner typed now as rows more of its Step 1, each taken
   through the steps already finished on its own, what those steps had settled standing as it
   is. Where the command typed now covers a site or a README the saved sync does not, the
@@ -117,7 +128,7 @@ it in one line.
   beginning, its arguments the ones given, or with none the saved run's request; a saved
   design run whose request is empty starts again as a design run on its saved surface and
   scope, never as a sync. For a setup, nothing is discarded first: the command goes on as it was
-  typed, or with no argument with the saved setup's request, and the setup it starts begins with
+  typed, or with no argument with the saved setup's request (an empty one, or an `init`'s, as above), and the setup it starts begins with
   `--replace <id>` (`docs/engine/setup.md` → „Step 1 — The machine").
 - „Bring everything up to date" → the saved run stays, and the command is the sync it asks
   for with no argument (`docs/engine/sync.md`). What the owner types under „Other" is read as
@@ -213,7 +224,9 @@ with it there: the run stops at once, with one line saying so.
    section is gone), the report says so.
 4. Read what the run reads: its skill, its procedure's files in their order, the settings
    resolved once more in the worktree (`docs/engine/steps.md` → 0 → „Resolve the settings
-   once"), then `run.md` whole.
+   once"; a setup has no worktree, and reads them as `docs/engine/setup.md` → „Step 3 — The
+   settings" says, without `--surface`, which refuses a surface that has no `PRODUCT.md` yet),
+   then `run.md` whole.
 5. Start again what did not outlive the session, when a step first needs it: the dev
    server (`docs/engine/steps.md` → 1 → „The surface's dev server"), and the sign-in where
    the saved one has expired.
@@ -243,7 +256,7 @@ it is:
   step 8's skill has too, runs `design-harness run finish`.
 - **A setup** runs `design-harness run finish` right after its report
   (`docs/engine/setup.md` → „Step 5 — Check, report and commit"): the command goes on at once,
-  with a run of its own.
+  with a run of its own, save where that step says it ends.
 - **A part of a creation**, not under `auto`, runs `design-harness run finish` right
   after its report (`docs/engine/create.md` → „A part's start and end"): the creation goes
   on, and holds what the part found in its own notes.

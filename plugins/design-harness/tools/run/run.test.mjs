@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { BIN, addWorktree, cleanup, git, makeRepo, tempDir } from '../../tests/helpers.mjs';
-import { WITHHELD, ago, answersOf, holderOf, isPick, isReported, mayHoldSecret, movePaths, newId, notesHoldStep, parseArgs, withStep } from './runLib.mjs';
+import { WITHHELD, ago, answersOf, formatRun, holderOf, isPick, isReported, mayHoldSecret, movePaths, newId, notesHoldStep, parseArgs, withStep } from './runLib.mjs';
 import { copyFolder, processStart } from './runStore.mjs';
 
 const children = [];
@@ -130,6 +130,13 @@ describe('a pick', () => {
 });
 
 describe('the pure rest', () => {
+  test('a listed run names its surface, so a setup cut short is matched to what it was setting up', () => {
+    const run = { id: 'r1', command: 'setup', surface: 'web', scope: null, words: '', auto: false, created: '2026-12-15T10:00:00Z', steps: [], tree: null };
+    const rest = { holder: 'free', saved: Date.parse(run.created), now: Date.parse(run.created), answers: [] };
+    expect(formatRun(run, rest)).toContain('\n  surface: web\n  request: (none)\n');
+    expect(formatRun({ ...run, surface: null }, rest)).not.toContain('surface:');
+  });
+
   test('paths move, a longer name that starts alike does not', () => {
     expect(movePaths('<img src="/a/r1/x.png"> /a/r1-old/y /a/r1', ['/a/r1'], '/b/r1')).toBe('<img src="/b/r1/x.png"> /a/r1-old/y /b/r1');
     expect(movePaths('/private/t/r1/x /t/r1/x', ['/t/r1', '/private/t/r1'], '/n')).toBe('/n/x /n/x');

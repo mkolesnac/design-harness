@@ -42,7 +42,7 @@ fix would change the picked look (→ 6, item 4), and the learnings (→ 8, aske
 `/design-harness:lessons`; in a part of a creation, asked by the creation at its end:
 `docs/engine/create.md`). Beside these, only the account a screenshot of the app is
 captured as (below, 5 → „A screenshot of the app"), the settings' questions at step 0
-(the values setup is unsure of, `docs/settings.md` → „Writing the settings"), the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An unfinished run"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the
+(the values setup is unsure of, `docs/settings.md` → „Writing the settings"), the questions of a setup, where the surface is not set up yet (`docs/engine/setup.md`), the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An unfinished run"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the
 sign-in's (`docs/engine/steps.md` → 2 → „Signing in") are asked, each only where the
 session lacks the answer, and none under `auto`.
 
@@ -347,7 +347,8 @@ prints:
 - **A terminal session** shows a session as the repository holds it verbatim — the
   README's own example output, a test's expected output, a doc's transcript — or as the
   owner pasted it in the session; a run never starts a command of the project's for it.
-  Where none is at hand, the top picture is another kind „Pictures" allows, and the
+  Where none is at hand, the top picture is another kind „Pictures" allows, or a title picture
+  where it names the terminal session alone, and the
   report names the session that would make it. The session is written to
   `<the pictures' folder>/<name>.txt`, then `design-harness readme-pictures terminal
   <that file> --design … --out … --alt … --title <the project's name> --readme <the
@@ -390,6 +391,8 @@ and step 4's print says so): resolved as `docs/engine/steps.md` → 0 → „Res
 settings once" says of another surface, its server found or started as 1 → „The
 surface's dev server" says for `<u>`, and captured with `design-harness app-shots
 --surface <u>` at the README's judging viewport, signed in as 2 → „Signing in" says.
+Where `surfaces.<u>.signIn` is null, every screen is public: it is captured signed out, and nothing
+below about an account applies, under `auto` neither.
 **The account** is the one „Pictures" names, its credentials the variables `<u>`'s
 „Design-run instructions" name for it under `### 2 — Capture`. Where „Pictures" names
 none, the owner is asked once, right after step 4's print and before the spec is
@@ -398,7 +401,12 @@ show?" — the accounts `<u>`'s instructions name under `### 2 — Capture`, the
 everyday state is captured as first, at most three, each with its e-mail and what it
 holds, the question's text naming any left out, to type under „Other"; then „No
 screenshot: draw the top picture instead"; no option is marked
-„(Recommended)", since which data may be public is the owner's to say). Under `auto`
+„(Recommended)", since which data may be public is the owner's to say). Where `<u>` has no records yet, or its
+instructions name no account, the question's text ends „Type its e-mail under Other.", and its
+options are „No screenshot: draw the top picture instead" and „I'll type the account" (its
+description: „Type its e-mail under Other instead of picking this."; picked all the same, it is
+taken as the first); the account typed is signed in as `docs/engine/steps.md` → 2 → „Signing in"
+says. Under `auto`
 nothing is asked: with no account named, or with its credentials neither in the session
 nor saved for this tree, no screenshot is taken, the top picture is a title picture, and
 the report names the account „Pictures" should name or the variables `<u>`'s

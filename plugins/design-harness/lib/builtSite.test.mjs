@@ -35,6 +35,12 @@ describe('changedSince', () => {
   test('a build newer than its source is current: its own files and the records do not count', () => {
     expect(changedSince(root, join(root, 'dist'), records, files)).toBeNull();
   });
+  test('a single file passed over does not count, as the CLAUDE.md a run writes after the build', () => {
+    const at = site({ 'dist/index.html': 100, 'CLAUDE.md': 300, 'src/a.ts': 50 });
+    const held = [join(at, 'CLAUDE.md'), join(at, 'src/a.ts')];
+    expect(changedSince(at, join(at, 'dist'), [], held)).toBe(join(at, 'CLAUDE.md'));
+    expect(changedSince(at, join(at, 'dist'), [join(at, 'CLAUDE.md')], held)).toBeNull();
+  });
   test('names the source file changed last after the build', () => {
     expect(changedSince(root, join(root, 'dist'), records, [...files, join(root, 'src/b.ts')])).toBe(join(root, 'src/b.ts'));
   });

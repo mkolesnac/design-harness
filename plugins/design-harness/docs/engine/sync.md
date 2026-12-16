@@ -8,7 +8,8 @@ alone, once the app has moved on: what changed, what of it matters to a visitor 
 newcomer and where the site and the README say it are found by the run, in the code and on
 the pages. It asks only what neither can answer, in one call for each site and none for a
 README (an app whose code is in another repository takes one more, for what changed, and a
-sync that was cut short one first, whether to go on with it), and it leaves one branch for
+sync that was cut short one first, whether to go on with it; a site or a README named that is not
+set up yet has its setup's questions first, `docs/engine/setup.md`), and it leaves one branch for
 the owner to merge.
 
 **It is no design run**: it draws nothing and scores nothing, and of `docs/engine/steps.md`
@@ -38,7 +39,7 @@ screens, naming `/design-harness:improve <u>`, the run that judges the whole app
 
 The settings are checked, the surfaces known and an unfinished sync asked about before this
 doc is read (`skills/improve/SKILL.md` → „Step 0", items 1 and 2). A project with no
-site that is made and set up and no `readme` surface whose README exists has nothing to sync: where news of the product
+site that is made and set up and no `readme` surface that is set up and whose README exists has nothing to sync: where news of the product
 brought the run here, it says so in one line and ends.
 
 ## The order

@@ -32,7 +32,7 @@ each with the file it came from; never run the project's own commands.
 One `AskUserQuestion` call. A question the project has a reading for
 (items 1 and 2, and item 2 always has one, but in a repository that holds nothing to read) is not asked: its reading, marked „(from the
 code)", goes into a found list, numbered, printed before the call and confirmed by one
-question of the call, as `docs/site/setup.md` → S1 → „What was found is listed, not asked" says. Item 1 without a reading, and item 3 where it is asked, are the call's other questions. The readings:
+question of the call, as `docs/site/setup.md` → S1 → „What was found is listed, not asked" says. Items 1 and 2 without a reading, and item 3 where it is asked, are the call's other questions. The readings:
 
 1. **Who reads it first.** „Who opens this repository's README first?" — the reading
    (from the README, the package and the site's „Users"), then whichever of „People
@@ -42,7 +42,9 @@ question of the call, as `docs/site/setup.md` → S1 → „What was found is li
 2. **What they must do after reading.** „What must they be able to do once they have
    read it? Type your own under Other." — the reading (for a library or a tool: install
    it and run the first useful command; for an app: run it and see its main screen; for
-   a service: call it once), the one answer the project gives.
+   a service: call it once), the one answer the project gives. Without a reading its options are
+   „I'll type it under Other" and „Leave it open", as `docs/site/setup.md` → S1 → „Typing goes under
+   Other" says.
 3. **The pictures' look**, asked only where no `site` surface's `DESIGN.md` names an
    accent colour (an `accent`, `primary` or `brand` token in its frontmatter). „How
    should the README's pictures look?" — „Quiet: GitHub's own greys, with one accent
@@ -63,7 +65,7 @@ question of the call, as `docs/site/setup.md` → S1 → „What was found is li
   - `{{reader}}` — R2's first answer as a paragraph: who they are, where they come from
     (a search, a link, the site), what they know already and what they do not.
   - `{{outcomes}}` — a numbered list: first, „Say in a sentence what <name> is"; then R2's
-    second answer; then where to look next, where the project has docs beyond the
+    second answer (left open, an `Open — needs the owner` line); then where to look next, where the project has docs beyond the
     README. Where the owner confirmed the project's reading in R2's found list (its line, marked
 „(from the code)", left uncorrected), the paragraph or the outcome it gave is written with
 that mark at its line's end, as `docs/ui/setup.md` → U3 writes `{{users}}`; what the owner typed under „Other" is written

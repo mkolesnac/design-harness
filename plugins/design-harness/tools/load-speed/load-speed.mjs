@@ -58,7 +58,10 @@ function folderToMeasure(opts, found) {
     console.error(`load-speed: no built pages under ${root} (looked for ${BUILT_PAGES.join(', ')})`);
     return null;
   }
-  const newer = changedSince(root, dir, Object.values(records ?? {}).filter((r) => typeof r === 'string'));
+  // No build reads a surface's CLAUDE.md, and a run writes the everyday sections after the build.
+  const instructions = Object.values(found.config.surfaces).map((s) => join(s.root, 'CLAUDE.md'));
+  const passedOver = [...Object.values(records ?? {}).filter((r) => typeof r === 'string'), ...instructions];
+  const newer = changedSince(root, dir, passedOver);
   if (!newer) return dir;
   console.error(`load-speed: the build in ${dir} is older than ${relative(root, newer)}: run the site's build first`);
   return null;

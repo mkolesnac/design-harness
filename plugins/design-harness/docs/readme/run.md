@@ -108,7 +108,9 @@ numbers:
    a file the section names is read where it says. A `PRODUCT.md` without the section
    adds nothing.
 
-A README run reads neither `docs/readme/sync.md` nor any file of `docs/site/` or `docs/ui/`. Where its top picture is a
+A README run reads neither `docs/readme/sync.md` nor any file of `docs/site/` or
+`docs/ui/`, save what `docs/engine/setup.md` → „The everyday section" names where it writes another
+surface's section (`docs/engine/steps.md` → 5 → „The everyday sections"). Where its top picture is a
 screenshot of the project's app, it captures another surface as the engine says
 (`docs/engine/steps.md` → 0 → „Resolve the settings once" and 2 → „Signing in"), and
 `docs/readme/core.md` → 5 → „A screenshot of the app" says which account.

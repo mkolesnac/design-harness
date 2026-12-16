@@ -182,6 +182,7 @@ export function formatRun(run, { holder, saved, now, answers }) {
   return [
     `${run.id}  ${run.command}${run.scope ? ` ${run.scope}` : ''}${run.auto ? ' (auto)' : ''} — ${HOLDER[holder]}`,
     ...(run.partOf ? [`  part of: ${run.partOf}`] : []),
+    ...(run.surface ? [`  surface: ${run.surface}`] : []),
     `  request: ${run.words || '(none)'}`,
     `  started ${ago(now - Date.parse(run.created))}, last saved ${ago(now - saved)}`,
     `  finished: ${run.steps.length ? run.steps.map((s) => s.name).join('; ') : 'nothing yet'}`,

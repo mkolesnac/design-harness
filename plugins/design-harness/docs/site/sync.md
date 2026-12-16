@@ -88,7 +88,7 @@ keeps it.
 ## Step 1 — What changed in the app
 
 One background agent reads the app. It is given `from.sha`, the commit checked, the
-row's `appRoots` (the app's roots, the sites and the facts left out), the site's product
+row's `appRoots` (the app's roots, the sites, the facts and each root's `CLAUDE.md` left out), the site's product
 facts and `docs/site/facts.md`, and returns a table.
 
 - **The commits and the changed files say where to look; the code says what changed.** The

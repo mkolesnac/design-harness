@@ -66,14 +66,15 @@ const inside = (p, root) => root === '.' || p === root || p.startsWith(`${root}/
 
 /**
  * The pathspec of the app's code: every `ui` surface's root, without the sites and the
- * product facts that lie inside one (a sync's own merge is no change of the app). Null
+ * product facts that lie inside one, and without each root's CLAUDE.md, whose everyday
+ * section the plugin's runs write (a sync's own merge is no change of the app). Null
  * where the project has no `ui` surface.
  */
 export function appPathspec(surfaces, factsPath) {
   const roots = Object.values(surfaces).filter((s) => s.kind === 'ui').map((s) => clean(s.root));
   if (roots.length === 0) return null;
   const sites = Object.values(surfaces).filter((s) => s.kind === 'site').map((s) => clean(s.root));
-  const out = [...sites, clean(factsPath)].filter((p) => !roots.includes(p) && roots.some((r) => inside(p, r)));
+  const out = [...sites, clean(factsPath), ...roots.map((r) => posix.join(r, 'CLAUDE.md'))].filter((p) => !roots.includes(p) && roots.some((r) => inside(p, r)));
   return [...new Set(roots), ...new Set(out.map((p) => `:(exclude)${p}`))];
 }
 

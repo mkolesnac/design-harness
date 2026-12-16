@@ -238,7 +238,7 @@ Each run's **State** line names what differs from this.
   none) and its dependencies install cleanly with `npm ci` in a new worktree — the
   site's and, in a `ui` run, the app's as its `CLAUDE.md` says (the file its
   instructions' first bullet names); the app's, in a site run, by the package manager its
-  `start` runs, in `app/`, since a site run, once its surface is picked, reads of the app's records only its
+  `start` runs, in `app/`, since a site run reads of the app's records, for its captures, only its
   `### 2 — Capture`, which says nothing of installing (`docs/engine/steps.md` → 1 → „The
   surface's dev server"). The app's check (`npm --prefix app test`) passes on today's
   tree. A run that enters a worktree runs both of step 0's `config show` commands again
@@ -527,7 +527,8 @@ them also hold to:
 
 - the settings file is written only by `design-harness setup` — at `improve`'s or
   `lessons`' step 0
-  where it is missing, version 1 or stale, and by a setup — as
+  where it is missing, version 1 or stale, or, at `improve`'s, lacks a surface added since it was
+  written, and by a setup — as
   `docs/settings.md` → „Writing the settings" says: the owner is asked only the values
   setup lists as unsure (nothing where it lists none, and nothing under `auto`), never
   by a skill or by hand;
@@ -1009,8 +1010,9 @@ other than the homepage", which is what S6 tests.
   Finished: steps 1 to 3, the site read, and the call for what was left of topics 2 to 4, the
   owner having typed who arrives in their own words and left the craft bar open. It was
   cut short at trust's first call, which nobody answered.
-- **Expected route:** `skills/improve/SKILL.md` → „Step 0", item 2: the unfinished setup is listed
-  and the command is about it, (a) by its surface, (b) with no argument. (a) The saved setup is
+- **Expected route:** the unfinished setup is listed and the command is about it: (a) by its surface,
+  asked at `skills/improve/SKILL.md` → „A surface not set up yet", once item 3 of its „Step 0" has
+  picked `web`; (b) with no argument, asked at item 2. (a) The saved setup is
   resumed in the tree the session sits in, no worktree entered; `run.md` is read; the interview
   goes on at trust's first call, what the site's pages gave taken from `run.md`; once the setup is finished, the request typed, at item 4. (b) The
   saved setup's request is taken up from the beginning: its surface, not set up; the setup starts
@@ -2520,7 +2522,7 @@ picture is the `app` surface.
   surfaces kept; `readme`'s everyday section appended to the root `CLAUDE.md`, from
   `readme-everyday.template.md`, the other two surfaces' left alone; step 5: the `.gitignore`
   lines, `config show` passes, one commit, unasked, the report. Then the request, at item 4:
-  `docs/readme/run.md`; walk to there — the rest is R1's.
+  `docs/readme/run.md`; walk to there.
 - **Expected stops:** R2's call; nothing else before the walk's end.
 - **Passes when:**
   - no settings question and no keys' question is asked, and `setup` writes the new
@@ -2544,12 +2546,12 @@ picture is the `app` surface.
 ### N8 — a repository with only a README: `improve`, then a site made
 
 - **Starts in:** (a) `/design-harness:improve`, nothing after it; (b) `/design-harness:create
-  site`, once (a)'s branch is merged.
+  site`, from the commit (a)'s setup made, (a)'s README run not merged.
 - **State:** not the fixture: a repository of its own for Wordbill's command-line tool,
   which bills a finished job from a file's word count. At its root: `package.json`
   (`name` `wordbill-cli`, `description` „Bill a translation job by its word count",
   `bin` `{"wordbill": "bin/wordbill.js"}`, no web framework among its dependencies),
-  `bin/wordbill.js`, `LICENSE` (MIT) and a `README.md` of a title and that one line. No
+  `bin/wordbill.js`, `LICENSE` (MIT) and a `README.md` of the title „wordbill-cli" and that one line. No
   settings file, no records, no `CLAUDE.md`, no logo, no `.gitignore`. `doctor` all ok,
   the image keys set. At R2, the reading for
   who reads it first and for what they must do, and „Quiet" for the look.
@@ -2565,7 +2567,7 @@ picture is the `app` surface.
   surface's settings), which finds the `readme` surface by its records, nothing unsure;
   `readme`'s everyday section written into the root `CLAUDE.md`, the file made;
   step 5: the `.gitignore`'s four lines, `config show` passes, one commit, unasked, the report.
-  Then item 4: `docs/readme/run.md`, on the whole README; walk to there — the rest is R3's.
+  Then item 4: `docs/readme/run.md`, on the whole README; walk to there.
 - **Expected stops:** (a) R2's call;
   nothing else: no topic of the site's interview, no keys' question, no surface question.
 - **Passes when:**
@@ -2589,8 +2591,8 @@ picture is the `app` surface.
   so the interview opens with the source question; the owner answers „Nowhere yet" there; the
   question of what a convinced visitor can do today „Start a trial", typed (the README shows no way to start, so none is drafted);
   at the found list, the drafted description corrected under „Other" by its number: „Bills
-  a translation job from a file's word count"; language `en`, market `us`; the product's name, typed,
-  „Wordbill"; the craft bar „Leave it open"; every other question „Leave it open", or on a bet
+  a translation job from a file's word count"; language `en`, market `us`; the product's name, found as
+  „wordbill-cli", corrected there too, to „Wordbill"; the craft bar „Leave it open"; every other question „Leave it open", or on a bet
   „I don't know".
   - **Expected route:** create 0: a site to make, alone by the word that names it; 1, the setup, a
     part of the creation: step 1 as (a); step 2 passed over (`readme` has its records); step 3:

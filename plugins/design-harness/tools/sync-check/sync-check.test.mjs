@@ -70,14 +70,14 @@ describe("the app's code", () => {
   const web = (root) => ({ kind: 'site', root });
 
   test("every ui surface's root, without a site or the facts inside one", () => {
-    expect(appPathspec({ web: web('site'), app: ui('app') }, FACTS)).toEqual(['app']);
-    expect(appPathspec({ web: web('site/'), app: ui('.') }, FACTS)).toEqual(['.', ':(exclude)site', `:(exclude)${FACTS}`]);
-    expect(appPathspec({ web: web('site'), a: ui('apps/a'), b: ui('apps/b') }, 'apps/a/product-facts.md')).toEqual(['apps/a', 'apps/b', ':(exclude)apps/a/product-facts.md']);
+    expect(appPathspec({ web: web('site'), app: ui('app') }, FACTS)).toEqual(['app', ':(exclude)app/CLAUDE.md']);
+    expect(appPathspec({ web: web('site/'), app: ui('.') }, FACTS)).toEqual(['.', ':(exclude)site', `:(exclude)${FACTS}`, ':(exclude)CLAUDE.md']);
+    expect(appPathspec({ web: web('site'), a: ui('apps/a'), b: ui('apps/b') }, 'apps/a/product-facts.md')).toEqual(['apps/a', 'apps/b', ':(exclude)apps/a/product-facts.md', ':(exclude)apps/a/CLAUDE.md', ':(exclude)apps/b/CLAUDE.md']);
   });
 
-  test('a site that holds the app, or shares its root, excludes nothing', () => {
-    expect(appPathspec({ web: web('.'), app: ui('app') }, FACTS)).toEqual(['app']);
-    expect(appPathspec({ web: web('.'), app: ui('.') }, 'product-facts.md')).toEqual(['.', ':(exclude)product-facts.md']);
+  test('a site that holds the app, or shares its root, is not excluded', () => {
+    expect(appPathspec({ web: web('.'), app: ui('app') }, FACTS)).toEqual(['app', ':(exclude)app/CLAUDE.md']);
+    expect(appPathspec({ web: web('.'), app: ui('.') }, 'product-facts.md')).toEqual(['.', ':(exclude)product-facts.md', ':(exclude)CLAUDE.md']);
   });
 
   test('null without a ui surface', () => {
@@ -89,6 +89,8 @@ describe("a site's status", () => {
   test('never synced: the commits to the app since the facts were verified', () => {
     const { repo } = project();
     expect(site(repo)).toMatchObject({ site: 'web', branch: 'main', status: 'never', commits: 0, ageDays: 9, planned: false });
+    change(repo, 'app/CLAUDE.md');
+    expect(site(repo)).toMatchObject({ commits: 0 });
     change(repo, 'app/package.json');
     expect(site(repo)).toMatchObject({ status: 'never', commits: 1 });
   });
@@ -321,7 +323,7 @@ describe('the command', () => {
     expect(line.status).toBe(0);
     expect(line.stdout).toMatch(/^web: in-step — nothing changed since 2026-12-01 \([0-9a-f]+\) \[main at [0-9a-f]+\]\n$/);
     expect(run(repo).stdout).toMatch(/\nreadme: never — never checked against the repository in this clone \[main at [0-9a-f]+\]\n$/);
-    expect(JSON.parse(run(repo, '--json').stdout)).toMatchObject([{ site: 'web', status: 'in-step', appRoots: ['app'] }, { readme: 'readme', status: 'never', path: 'README.md' }]);
+    expect(JSON.parse(run(repo, '--json').stdout)).toMatchObject([{ site: 'web', status: 'in-step', appRoots: ['app', ':(exclude)app/CLAUDE.md'] }, { readme: 'readme', status: 'never', path: 'README.md' }]);
     expect(formatSite({ site: 'web', status: 'never', app: true, commits: 2, last: null, branch: 'main', commit: 'aaaa', planned: true })).toBe(
       'web: never — never synced; 2 commits to the app [main at aaaa] (the product is not open yet)',
     );

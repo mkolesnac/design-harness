@@ -13,7 +13,9 @@ a run to do beyond the procedure, it writes in its records (`PRODUCT.md` →
 - **Writing it.** `design-harness setup` detects the project's surfaces and writes the
   file; the owner is asked only about what it could not settle (below, „Writing the
   settings"). Step 0 of `/design-harness:improve` and
-  `/design-harness:lessons`, and a creation's setup, write it when the file is missing, is version 1, or records a path that is gone. Nobody
+  `/design-harness:lessons`, and a setup, write it when the file is missing, is version 1, or
+  records a path that is gone; `/design-harness:improve`'s also adds a surface made since it was
+  written. Nobody
   edits it, reads it or checks it by hand: a correction is an answer to a skill's
   question, and setup rewrites the file.
 - **Reading it.** Every step resolves the settings once, with `design-harness config
@@ -94,8 +96,8 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
   records folder instead: the name the current file gives it, else `readme`.
 - **Read by:** every command that takes `--surface <s>`; a design run of
   `/design-harness:improve` takes the only surface where none is named, else the one the note
-  names or is about (`skills/improve/SKILL.md` → „Step 0", item 3), and a sync every site and
-  README (→ „A sync, or a design run"). Below, `<s>` is a surface's name.
+  names or is about (`skills/improve/SKILL.md` → „Step 0", item 3), and a sync the site or README named, else every site and README that
+  is set up (→ „A sync, or a design run"). Below, `<s>` is a surface's name.
 
 ### `surfaces.<s>.kind`
 
@@ -311,7 +313,8 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
 
 The one way the settings file is written — by a setup (`docs/engine/setup.md`), and by step 0 of
 any skill that finds it missing, version 1 or stale (`config show` fails saying to
-write it again). From the project root:
+write it again), and by step 0 of `/design-harness:improve` where the request is about a surface
+added since the file was written (`skills/improve/SKILL.md` → „Step 0", item 2). From the project root:
 
 1. **Detect.** `design-harness setup --dry-run --json` (with `--surface <s>` where only
    that surface is to be detected, the others kept).
@@ -535,8 +538,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   frustrates a visitor, marked as drafted, the selling points it read in the product's own
   docs, each with its file, and the „Read from" line (`docs/site/page.md` → 5).
 - **Read by:** the facts check (`docs/site/core.md` → 1): a run refreshes nothing and
-  reports staleness, naming `/design-harness:improve <s>` with nothing after it, a sync — when the stamp's commit is older than commits touching any `ui`
-  surface's root, or, with no `ui` surface, when the stamp is older than
+  reports staleness, naming `/design-harness:improve <s>` with nothing after it, a sync — when the stamp's commit is older than commits touching any `ui` surface's root
+  (its `CLAUDE.md` aside), or, with no `ui` surface, when the stamp is older than
   `defaults.facts.maxAgeDays`, unless `design-harness sync-check` says the site is `in-step`
   — and goes on; Assessment A and the writer; the hooks
   agent; the substance test; `design-harness evaluate-copy` (the paragraph). On a `ui`
@@ -685,8 +688,10 @@ names them.
   surface's, and `everyday-ui-lane.template.md` and `everyday-ui-check.template.md` in a
   `ui` surface's (a `readme` surface's from `readme-everyday.template.md`): appended to a `CLAUDE.md` without it,
   the file made where there is none, and the section rewritten between its lines where
-  it is there; then by each run that builds, where `config show` warns of it
-  (`docs/engine/steps.md` → 5 → „The everyday sections").
+  it is there; then by each run that builds and each sync that changed something, where
+  `config show` warns that it is missing or another version's (`docs/engine/steps.md` → 5 → „The
+  everyday sections"; `docs/engine/sync.md` → „The order"); one with a single marker line is left
+  as it is and named in the report.
 - **Read by:** Claude Code, in every session of the project that works on the surface's
   files. A design run and a sync pass over it, and so do the changes the owner asks for in its
   session after its report (`docs/engine/steps.md` → 8): the section says so.

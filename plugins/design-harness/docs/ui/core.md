@@ -84,7 +84,7 @@ reported open), and the learnings (→ 8, asked by
 `/design-harness:lessons`). Beside these, only the area a whole-surface run covers, on a
 surface whose „Design-run instructions" name a second area (`docs/ui/run.md` → „Step 0 —
 the surface's records", item 4), the settings' questions at step 0 (the
-values setup is unsure of, `docs/settings.md` → „Writing the settings"), the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An unfinished run"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the
+values setup is unsure of, `docs/settings.md` → „Writing the settings"), the questions of a setup, where the surface is not set up yet (`docs/engine/setup.md`), the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An unfinished run"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the
 sign-in's (`docs/engine/steps.md` → 2 → „Signing in") are asked, each only where the
 session lacks the answer, and none under `auto` (there the area is the one the note names, under
 `--verify` the spec's head's, else the main one, `docs/ui/run.md` → „Step 0 — the surface's records", item 4). A state the run may not reach — a
@@ -626,7 +626,8 @@ open, and the siblings.
   (`surfaces.<s>.records.facts`), and returns the fact with the passage it rests on.
   Where that source is the product facts, the agent also reads their stamp by
   `defaults.facts.stampPattern` and runs `git log --no-merges --oneline <sha>..HEAD --
-  <root>` for each `ui` surface's root step 0 read (`<sha>` the stamp's `sha` group); a
+  <root> ':(exclude)<root>/CLAUDE.md'` for each `ui` surface's root step 0 read (`<sha>` the stamp's
+  `sha` group; the plugin's runs write that file's everyday section); a
   stamp the pattern does not find, one with commits since, or the owner's word older
   than `defaults.facts.maxAgeDays`, is behind, unless `design-harness sync-check --surface
   <the project's site>` (the site's name, never this surface's) says `in-step`, and goes to the report with what makes it so (`docs/engine/steps.md` → 7). The run starts no refresh

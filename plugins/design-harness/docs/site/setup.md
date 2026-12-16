@@ -157,7 +157,11 @@ From the pages' words the setup notes, each with the page it was read on:
   wording; a way to reach a person (an e-mail address, a telephone number, a contact form, a
   chat) (topic 7).
 
-Nothing is inferred beyond what a page says. Each is a found answer (above, the first bullet),
+It notes besides, for `PRODUCT.md` alone (S2) and never for the found list: the homepage's headline
+and what its lead says, and each tool or form a page holds, with the page's path and what it is for
+(from the page's source where its words do not show it).
+
+Nothing is inferred beyond what a page says. Each item of the list is a found answer (above, the first bullet),
 and goes into the found list or stands first and marked in a question still asked. The brief and
 the repository's own words come before a page's where they say otherwise, the product facts
 before both: the list's line then names the two and what each says. Where the product's own
@@ -487,7 +491,12 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   outcome from topic 1's first answer („a convinced visitor asks for early access");
   Product Purpose's site's job from that answer too (then anything else the owner ranks); Positioning from the brief's own
   statement of what the product is sold as, else topic 4's draft, open where neither
-  is; who runs the site (`{{operator}}`) and the trust slots from topic 7; Evidence on
+  is; today's homepage argument (`{{positioning.today}}`), for a new site „none yet — the first
+  `/design-harness:improve` run writes the arguments as text and the owner picks one.", for a site
+  that exists its homepage's own, „one candidate, as the homepage made it on <today>: „<its
+  headline>" — <what its lead says, in one sentence>."; the parts a visitor works in
+  (`{{workedIn}}`), „none yet.", but for a site that exists each tool or form its pages hold, by its
+  page's path and what it is for; who runs the site (`{{operator}}`) and the trust slots from topic 7; Evidence on
   Hand lists what proof exists and names every absent kind (testimonials, counts, logos,
   press) as absent so no run invents it. Every proposal the owner picked carries its
   mark, „(proposed, picked by the owner, <today>)", and every draft its own, „(drafted by
@@ -658,7 +667,12 @@ one's are written after S3 (Step 3):
    and in a mock: the owner's logo file and its place where the brief or the owner names
    one, else „None fixed yet: the mark is the product's name set in text in the header's
    logo link, which the first build of a look adds to the page frame; a mock sets the
-   same markup." Grep it for `{{` as in S2.
+   same markup." The scaffold's files and paths above are a new site's: for a site that exists,
+   each is read from its code (its routes and layouts, the stylesheet that defines its tokens, the
+   folder its framework serves as it stands, its logo), and a line of the template that does not
+   hold of it — a cleared palette or a role index it does not have, „None exists yet" of a fact's
+   writer it has — is written as its code has it, or left out where it has nothing of the kind.
+   Grep it for `{{` as in S2.
 
 ## S5 — The craft bar's pictures in `references/`
 
