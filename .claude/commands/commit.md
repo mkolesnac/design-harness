@@ -129,21 +129,35 @@ and why none of the eight applies.
    <folder>/blind`, running until the owner has picked) and opened by its address; for `sections`
    and `arguments`, the page `blind` prints last, `<folder>/blind/compare.html`, opened
    with `open`. Never open the text files themselves: they land in whichever editor window
-   is in front. Then ask with `AskUserQuestion`. The question names the change and the
-   stage tried, never which arm is which, says where the two versions are open (the
-   browser, X on the left and Y on the right) and gives the full path of what was opened,
-   so the owner can open it again. Its options are „X is better", „Y is better", „No
-   difference" and „Both swung". Where the owner names a piece turned down for how finished
-   it looks, file it into `~/.cache/design-harness/trial/anchors/`.
-5. Run `trial.mjs reveal <folder> --pick <X|Y|same|swung>`, then `trial.mjs clean
-   <folder>`. Read each sample's `places.md`, and tell the owner the key, the verdict,
-   and each arm's places beside the craft bar, or that the readings gave none. A change
-   that fails is reworked and tried again in a new folder, or dropped.
+   is in front. Then ask two questions in one `AskUserQuestion` call, both worded for
+   someone who knows the product and not the plugin's internals: „version X" and „version
+   Y", and no „arm", „base" or „intent".
+   - The first asks which version is better. It says what was changed and what the two
+     versions show, never which of them is the new one, where they are open (the
+     browser, X on the left and Y on the right) and the full path of what was opened, so the
+     owner can open it again. Its options are „X is better", „Y is better", „No difference"
+     and „Both are bad".
+   - The second asks whether the better one is good enough to use as it is, or only less bad
+     than the other: „X is better" alone passes for „solved" where X is the better of two bad
+     versions. Its options are „Good enough" and „Only less bad". It says that after „No
+     difference" or „Both are bad" either answer will do, since it is then not used.
+
+   Where the owner names a piece turned down for how finished it looks, file it into
+   `~/.cache/design-harness/trial/anchors/`.
+5. Run `trial.mjs reveal <folder> --pick <X|Y> --bar <good|less-bad>`, or after „No
+   difference" or „Both are bad" `trial.mjs reveal <folder> --pick <same|bad>` with no
+   `--bar`, then `trial.mjs clean <folder>`. Read each sample's `places.md`, and tell the
+   owner the key, the verdict, and each arm's places beside the craft bar, or that the
+   readings gave none. A change that fails is reworked and tried again in a new folder, or
+   dropped. So is an `improves` change that won and was called only less bad: the problem it
+   was for is not solved. That one alone may land all the same, as the better text, where the
+   owner says so.
 
 The commit's message carries the line `reveal` printed (the kind, the intent, the samples,
-the pick and the verdict) and, beside it, each arm's places or that none were given. If the
-owner chose to skip at item 1, the message says which trial was not made, on the owner's
-word.
+the owner's answers and the verdict) and, beside it, each arm's places or that none were
+given. Where an `improves` change called only less bad lands on the owner's word, the message
+says that the problem it was for is still open. If the owner chose to skip at item 1, the
+message says which trial was not made, on the owner's word.
 
 ### The dry runs
 

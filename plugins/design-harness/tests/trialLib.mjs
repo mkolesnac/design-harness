@@ -6,13 +6,16 @@
 /** The kinds of change a trial is for (docs/maintaining.md → „A change to what a run draws"). */
 export const KINDS = ['look', 'page', 'picture', 'interactive', 'sections', 'arguments', 'ui', 'readme'];
 export const INTENTS = ['improves', 'no-harm'];
-export const PICKS = ['X', 'Y', 'same', 'swung'];
+export const PICKS = ['X', 'Y', 'same', 'bad'];
+/** Whether the side the owner picked is good enough to use as it is, or only the less bad of the two. */
+export const BARS = ['good', 'less-bad'];
+const BAR_WORDS = { good: 'good enough', 'less-bad': 'only less bad' };
 export const ARMS = ['base', 'change'];
 export const SAMPLES = 2;
 
 export class UsageError extends Error {}
 
-/** `prepare --kind K --base REF --intent I --out DIR [--project PATH] [--samples N]`, `blind DIR`, `reveal DIR --pick P`, `clean DIR`. */
+/** `prepare --kind K --base REF --intent I --out DIR [--project PATH] [--samples N]`, `blind DIR`, `reveal DIR --pick P [--bar B]`, `clean DIR`. */
 export function parseArgs(argv) {
   const [command, ...rest] = argv;
   const opts = { command, samples: SAMPLES };
@@ -31,6 +34,7 @@ export function parseArgs(argv) {
     else if (a === '--project') opts.project = value();
     else if (a === '--samples') opts.samples = Number(value());
     else if (a === '--pick') opts.pick = value();
+    else if (a === '--bar') opts.bar = value();
     else if (a.startsWith('--')) throw new UsageError(`unknown argument ${a}`);
     else positional.push(a);
   }
@@ -44,10 +48,18 @@ export function parseArgs(argv) {
   } else if (['blind', 'reveal', 'clean'].includes(command)) {
     if (positional.length !== 1) throw new UsageError(`${command} takes the trial's folder`);
     opts.out = positional[0];
-    if (command === 'reveal' && !PICKS.includes(opts.pick)) throw new UsageError(`reveal takes --pick ${PICKS.join('|')}`);
+    if (command === 'reveal') {
+      if (!PICKS.includes(opts.pick)) throw new UsageError(`reveal takes --pick ${PICKS.join('|')}`);
+      const sidePicked = opts.pick === 'X' || opts.pick === 'Y';
+      if (!sidePicked && opts.bar !== undefined) throw new UsageError(`--pick ${opts.pick} takes no --bar: the owner picked no side for it to be about`);
+      if (sidePicked && !BARS.includes(opts.bar)) {
+        throw new UsageError(`--pick ${opts.pick} takes --bar ${BARS.join('|')}: whether the owner called that side good enough, or only less bad`);
+      }
+    }
   } else {
     throw new UsageError('the command is prepare, blind, reveal or clean');
   }
+  if (command !== 'reveal' && opts.bar !== undefined) throw new UsageError(`${command} takes no --bar: it goes with reveal`);
   return opts;
 }
 
@@ -101,18 +113,33 @@ export function assignLabels(r) {
   return r < 0.5 ? { X: 'base', Y: 'change' } : { X: 'change', Y: 'base' };
 }
 
-/** The trial's verdict: does the owner's blind pick pass the change for its stated intent? */
-export function verdict(intent, pick, key) {
-  if (pick === 'swung') return { pass: false, why: 'the owner saw both arms swing' };
+/**
+ * The trial's verdict: do the owner's blind answers pass the change for its stated intent?
+ * The better of two bad sides is still bad, so a change meant to improve the output passes
+ * only where the owner also calls it good enough. One meant to do no harm promises no
+ * improvement: it passes on the pick alone, and the reason keeps an „only less bad".
+ */
+export function verdict(intent, pick, key, bar) {
+  if (pick === 'bad') return { pass: false, why: 'the owner called both arms bad' };
   const picked = pick === 'same' ? null : key[pick];
   if (intent === 'improves') {
-    return picked === 'change'
-      ? { pass: true, why: 'the owner picked the change blind' }
-      : { pass: false, why: picked === 'base' ? 'the owner picked the base blind' : 'the owner saw no difference, and the change was meant to improve the output' };
+    if (picked === 'change') return { pass: bar === 'good', why: `the owner picked the change blind, and called it ${BAR_WORDS[bar]}` };
+    return { pass: false, why: picked === 'base' ? 'the owner picked the base blind' : 'the owner saw no difference, and the change was meant to improve the output' };
   }
-  return picked === 'base'
-    ? { pass: false, why: 'the owner picked the base blind: the change did harm' }
-    : { pass: true, why: picked === 'change' ? 'the owner picked the change blind' : 'the owner saw no difference' };
+  const lessBad = bar === 'less-bad' ? ', and called it only less bad' : '';
+  if (picked === 'base') return { pass: false, why: `the owner picked the base blind${lessBad}: the change did harm` };
+  return { pass: true, why: picked === 'change' ? `the owner picked the change blind${lessBad}` : 'the owner saw no difference' };
+}
+
+/** The line the commit message carries: the trial as `trial.json` records it once the owner has answered, the key and the verdict. */
+export function commitLine(trial, key, v) {
+  const samples = Math.max(...trial.samples.map((s) => s.n));
+  const answered = {
+    same: 'judged the two blind and saw no difference',
+    bad: 'judged the two blind and called both bad',
+  }[trial.pick] ?? `picked ${trial.pick} blind and called it ${BAR_WORDS[trial.bar]}`;
+  return `Tried as ${trial.kind}, intent ${trial.intent}, ${samples} sample${samples === 1 ? '' : 's'} per arm against ${trial.base} (${trial.baseSha.slice(0, 9)}): `
+    + `the owner ${answered} (X the ${key.X}, Y the ${key.Y}); ${v.pass ? 'passed' : 'failed'}, because ${v.why}.`;
 }
 
 /** The folder of one sample of one arm, under the trial's folder. */

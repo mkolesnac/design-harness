@@ -8,7 +8,8 @@
  *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|interactive|sections|arguments|ui|readme> \
  *        --base <commit> --intent <improves|no-harm> --out <new folder> [--samples N] [--project <path>]
  *   node plugins/design-harness/tests/trial.mjs blind <folder>
- *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <X|Y|same|swung>
+ *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <X|Y> --bar <good|less-bad>
+ *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <same|bad>
  *   node plugins/design-harness/tests/trial.mjs clean <folder>
  *
  * prepare: checks the base out as a detached git worktree, `<folder>/base-tree` (its plugin
@@ -35,8 +36,10 @@
  * a time with buttons for the version, the sample and the width, and is served
  * (`design-harness static-server <folder>/blind`), never opened as a file.
  *
- * reveal: records the owner's pick, then prints the key, the verdict for the intent stated at
- * prepare, and a line for the commit message. Exit 3 when the change fails the trial.
+ * reveal: records the owner's pick and, where they picked a side, whether they called it good
+ * enough or only less bad (`--bar`): the better of two bad sides is still bad. Then prints the
+ * key, the verdict for the intent stated at prepare, and a line for the commit message. Exit 3
+ * when the change fails the trial.
  *
  * clean: removes the base's worktree; the trial's folder stays.
  *
@@ -48,14 +51,14 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync,
 import { homedir } from 'node:os';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assignLabels, ARMS, comparePage, comparePages, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, sampleDir, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, ARMS, commitLine, comparePage, comparePages, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, sampleDir, UsageError, verdict } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
 /** The pieces the owner turned down in trials: the trials' stand-in for a gallery's anchors, kept out of the repository. */
 const TRIAL_ANCHORS = join(homedir(), '.cache', 'design-harness', 'trial', 'anchors');
 const countFiles = (dir) => (existsSync(dir) ? readdirSync(dir, { recursive: true }).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).length : 0);
-const USAGE = 'usage: trial.mjs prepare --kind K --base COMMIT --intent improves|no-harm --out DIR [--samples N] [--project PATH] | blind DIR | reveal DIR --pick X|Y|same|swung | clean DIR';
+const USAGE = 'usage: trial.mjs prepare --kind K --base COMMIT --intent improves|no-harm --out DIR [--samples N] [--project PATH] | blind DIR | reveal DIR --pick X|Y --bar good|less-bad | reveal DIR --pick same|bad | clean DIR';
 
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const git = (args, cwd) =>
@@ -162,14 +165,15 @@ function reveal(opts) {
   const keyFile = join(out, '.key.json');
   if (!existsSync(keyFile)) throw new UsageError('this trial is not blinded yet: run blind first');
   if (trial.pick && trial.pick !== opts.pick) throw new UsageError(`the owner picked ${trial.pick} already`);
+  if (trial.bar && trial.bar !== opts.bar) throw new UsageError(`the owner called it ${trial.bar} already`);
   trial.pick = opts.pick;
+  trial.bar = opts.bar;
   writeJson(trialFile, trial);
   const key = readJson(keyFile);
-  const v = verdict(trial.intent, opts.pick, key);
-  const samples = Math.max(...trial.samples.map((s) => s.n));
+  const v = verdict(trial.intent, opts.pick, key, opts.bar);
   console.log(`X was the ${key.X}, Y the ${key.Y}.`);
   console.log(`${v.pass ? 'pass' : 'fail'}: ${v.why}.`);
-  console.log(`Commit message: Tried as ${trial.kind}, intent ${trial.intent}, ${samples} sample${samples === 1 ? '' : 's'} per arm against ${trial.base} (${trial.baseSha.slice(0, 9)}): the owner picked ${opts.pick} blind (X the ${key.X}, Y the ${key.Y}); ${v.pass ? 'passed' : 'failed'}, ${v.why}.`);
+  console.log(`Commit message: ${commitLine(trial, key, v)}`);
   if (!v.pass) process.exitCode = 3;
 }
 

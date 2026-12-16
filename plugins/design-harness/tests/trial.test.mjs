@@ -1,11 +1,13 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE } from './helpers.mjs';
-import { assignLabels, comparePage, comparePages, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, textToHtml, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, BARS, commitLine, comparePage, comparePages, fixtureSets, identityFor, parseArgs, PICKS, readmeProductForTrial, restamp, textToHtml, UsageError, verdict } from './trialLib.mjs';
+
+const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'trial.mjs');
 
 describe('parseArgs', () => {
   test('prepare takes the kind, the base, the intent and a folder; two samples by default', () => {
@@ -29,6 +31,25 @@ describe('parseArgs', () => {
     expect(() => parseArgs(['reveal', 'd', '--pick', 'Z'])).toThrow(UsageError);
     expect(() => parseArgs(['clean'])).toThrow(UsageError);
     expect(() => parseArgs(['judge', 'd'])).toThrow(UsageError);
+  });
+  test('reveal takes --bar with a picked side, and only there', () => {
+    expect(parseArgs(['reveal', 'd', '--pick', 'X', '--bar', 'good'])).toMatchObject({ pick: 'X', bar: 'good' });
+    expect(parseArgs(['reveal', 'd', '--pick', 'Y', '--bar', 'less-bad'])).toMatchObject({ pick: 'Y', bar: 'less-bad' });
+    expect(parseArgs(['reveal', 'd', '--pick', 'bad'])).toMatchObject({ pick: 'bad' });
+    for (const pick of ['X', 'Y']) {
+      expect(() => parseArgs(['reveal', 'd', '--pick', pick])).toThrow(UsageError);
+      expect(() => parseArgs(['reveal', 'd', '--pick', pick])).toThrow(/takes --bar good\|less-bad/);
+      expect(() => parseArgs(['reveal', 'd', '--pick', pick, '--bar', 'great'])).toThrow(UsageError);
+    }
+    for (const pick of ['same', 'bad']) {
+      for (const bar of BARS) expect(() => parseArgs(['reveal', 'd', '--pick', pick, '--bar', bar])).toThrow(UsageError);
+      expect(() => parseArgs(['reveal', 'd', '--pick', pick, '--bar', 'good'])).toThrow(/picked no side/);
+    }
+  });
+  test('the other commands refuse --bar', () => {
+    expect(() => parseArgs(['blind', 'd', '--bar', 'good'])).toThrow(/blind takes no --bar/);
+    expect(() => parseArgs(['clean', 'd', '--bar', 'good'])).toThrow(/clean takes no --bar/);
+    expect(() => parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves', '--out', 'd', '--bar', 'good'])).toThrow(/prepare takes no --bar/);
   });
 });
 
@@ -74,19 +95,60 @@ describe('the blind pick', () => {
     expect(assignLabels(0.9)).toEqual({ X: 'change', Y: 'base' });
   });
   const key = { X: 'change', Y: 'base' };
-  test('a change meant to improve passes only when the owner picks it', () => {
-    expect(verdict('improves', 'X', key).pass).toBe(true);
-    expect(verdict('improves', 'Y', key).pass).toBe(false);
+  test('a change meant to improve passes only when the owner picks it and calls it good enough', () => {
+    expect(verdict('improves', 'X', key, 'good').pass).toBe(true);
+    expect(verdict('improves', 'X', key, 'less-bad')).toEqual({ pass: false, why: 'the owner picked the change blind, and called it only less bad' });
+    for (const bar of BARS) expect(verdict('improves', 'Y', key, bar)).toEqual({ pass: false, why: 'the owner picked the base blind' });
     expect(verdict('improves', 'same', key).pass).toBe(false);
   });
-  test('a change meant to do no harm passes unless the owner picks the base', () => {
-    expect(verdict('no-harm', 'X', key).pass).toBe(true);
+  test('a change meant to do no harm passes unless the owner picks the base, however good the better side is called', () => {
+    for (const bar of BARS) {
+      expect(verdict('no-harm', 'X', key, bar).pass).toBe(true);
+      expect(verdict('no-harm', 'Y', key, bar).pass).toBe(false);
+    }
     expect(verdict('no-harm', 'same', key).pass).toBe(true);
-    expect(verdict('no-harm', 'Y', key).pass).toBe(false);
   });
-  test('both arms swung fails either intent', () => {
-    expect(verdict('improves', 'swung', key).pass).toBe(false);
-    expect(verdict('no-harm', 'swung', key).pass).toBe(false);
+  test('a no-harm verdict keeps in its reason that the better side was called only less bad', () => {
+    for (const pick of ['X', 'Y']) {
+      expect(verdict('no-harm', pick, key, 'less-bad').why).toContain('called it only less bad');
+      expect(verdict('no-harm', pick, key, 'good').why).not.toContain('less bad');
+    }
+  });
+  test('both arms called bad fails either intent', () => {
+    for (const intent of ['improves', 'no-harm']) expect(verdict(intent, 'bad', key)).toEqual({ pass: false, why: 'the owner called both arms bad' });
+  });
+  test('the commit message\'s line says in a plain sentence what the owner answered, whatever it was', () => {
+    const line = (pick, bar) => {
+      const trial = { kind: 'look', intent: 'improves', base: 'HEAD', baseSha: 'abcdef1234567890', samples: [{ n: 1 }, { n: 2 }], pick, bar };
+      return commitLine(trial, key, verdict(trial.intent, pick, key, bar));
+    };
+    const start = 'Tried as look, intent improves, 2 samples per arm against HEAD (abcdef123): the owner';
+    expect(line('X', 'good')).toBe(`${start} picked X blind and called it good enough (X the change, Y the base); passed, because the owner picked the change blind, and called it good enough.`);
+    expect(line('Y', 'less-bad')).toBe(`${start} picked Y blind and called it only less bad (X the change, Y the base); failed, because the owner picked the base blind.`);
+    expect(line('same')).toBe(`${start} judged the two blind and saw no difference (X the change, Y the base); failed, because the owner saw no difference, and the change was meant to improve the output.`);
+    expect(line('bad')).toBe(`${start} judged the two blind and called both bad (X the change, Y the base); failed, because the owner called both arms bad.`);
+    expect(PICKS).toEqual(['X', 'Y', 'same', 'bad']);
+  });
+  test('reveal fails a change meant to improve that the owner picked and called only less bad, and keeps the first answer', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'trial-reveal-'));
+    const trialFile = join(dir, 'trial.json');
+    writeFileSync(trialFile, JSON.stringify({ kind: 'look', intent: 'improves', base: 'main', baseSha: 'abcdef1234567890', samples: [{ arm: 'base', n: 1 }, { arm: 'change', n: 1 }] }));
+    writeFileSync(join(dir, '.key.json'), JSON.stringify(key));
+    const reveal = (...args) => spawnSync('node', [SCRIPT, 'reveal', dir, ...args], { encoding: 'utf8' });
+    const first = reveal('--pick', 'X', '--bar', 'less-bad');
+    expect(first.status).toBe(3);
+    expect(first.stdout.trim().split('\n')).toEqual([
+      'X was the change, Y the base.',
+      'fail: the owner picked the change blind, and called it only less bad.',
+      'Commit message: Tried as look, intent improves, 1 sample per arm against main (abcdef123): the owner picked X blind and called it only less bad (X the change, Y the base); failed, because the owner picked the change blind, and called it only less bad.',
+    ]);
+    expect(JSON.parse(readFileSync(trialFile, 'utf8'))).toMatchObject({ pick: 'X', bar: 'less-bad' });
+    expect(reveal('--pick', 'X', '--bar', 'less-bad').status).toBe(3);
+    const changed = reveal('--pick', 'X', '--bar', 'good');
+    expect(changed.status).toBe(1);
+    expect(changed.stderr).toContain('the owner called it less-bad already');
+    expect(JSON.parse(readFileSync(trialFile, 'utf8')).bar).toBe('less-bad');
+    rmSync(dir, { recursive: true });
   });
 });
 
@@ -116,8 +178,7 @@ describe('the page two texts are judged on', () => {
       }
     }
     writeFileSync(join(dir, 'trial.json'), JSON.stringify({ samples }));
-    const script = join(dirname(fileURLToPath(import.meta.url)), 'trial.mjs');
-    const printed = execFileSync('node', [script, 'blind', dir], { encoding: 'utf8' }).trim().split('\n');
+    const printed = execFileSync('node', [SCRIPT, 'blind', dir], { encoding: 'utf8' }).trim().split('\n');
     return { dir, printed };
   };
   test('blind writes the page for texts, prints it last, and it does not say which arm is which', () => {

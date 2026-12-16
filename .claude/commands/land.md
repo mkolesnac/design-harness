@@ -94,7 +94,8 @@ First, the trial. Read the branch's diff (`git diff main...HEAD`) as `/commit` s
 says, with `--base main`, from this worktree's plugin root
 (`<worktree root>/plugins/design-harness`), never the main tree's. The owner judges the
 arms blind before anything is walked. A change that fails is reworked here, in a new commit,
-and tried again. Where the diff needs no trial, say why in the report.
+and tried again, unless the owner lands it as the better text, as that step's item 5 allows.
+Where the diff needs no trial, say why in the report.
 
 Then the dry runs:
 

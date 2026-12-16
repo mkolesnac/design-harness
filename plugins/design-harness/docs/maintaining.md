@@ -60,9 +60,11 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     `setup/templates/PRODUCT.template.md` states them, the project's own words there
     kept, and committed in the scratch project.
   - **The intent** is stated before anything runs. A change meant to improve the output
-    (`improves`) passes only when the owner picks its arm. A change that closes a gap
-    and must do no harm (`no-harm`) passes unless the owner picks the base. Both arms
-    swung fails either.
+    (`improves`) passes only when the owner picks its arm and calls it good enough to use
+    as it is: the better of two bad arms has not solved the problem the change was for. A
+    change that closes a gap and must do no harm (`no-harm`) passes unless the owner picks
+    the base, and where the better arm was called only less bad the verdict says so. Both
+    arms bad fails either.
   - **One input.** What the stage takes from the stages before it is written once into
     the trial's `input.md` and handed whole to every sample: stage B's argument; stage
     C's picked language and argument; a picture's brief; for `interactive`, the homepage's
@@ -89,11 +91,14 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     folders under the labels X and Y in a random order and keeps the key in a file. Texts
     it also sets side by side on one page, `blind/compare.html`, which is what the owner is
     shown; live pages that page shows one at a time, with a button for each version, sample
-    and width, the folder `blind/` served with `design-harness static-server`. The owner sees both and answers „X is better", „Y is better", „No difference"
-    or „Both swung"; `trial.mjs reveal <folder> --pick <X|Y|same|swung>` records the
-    answer, then prints the key, the verdict and the line the commit message carries. A
-    piece the owner turns down in a trial for how finished it looks is filed into the trial
-    anchors, `~/.cache/design-harness/trial/anchors/`, never into the repository.
+    and width, the folder `blind/` served with `design-harness static-server`. The owner sees
+    both and answers two questions: which is better („X is better", „Y is better", „No
+    difference" or „Both are bad"), and whether the better one is „Good enough" or „Only less
+    bad", an answer used only where they picked a side. `trial.mjs reveal <folder> --pick
+    <X|Y> --bar <good|less-bad>`, or `--pick <same|bad>` alone, records the answers, then
+    prints the key, the verdict and the line the commit message carries. A piece the owner
+    turns down in a trial for how finished it looks is filed into the trial anchors,
+    `~/.cache/design-harness/trial/anchors/`, never into the repository.
   - **A score beside the pick**, once the trial anchors hold four pieces: `prepare`
     copies them into each scratch project's gallery `anchors/`, so the stage's own
     craft-bar readings place each arm's pieces (`docs/site/core.md` → 3 → „Beside the
@@ -157,9 +162,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       **Where the change is to what a headline or the hero's lead says, first screens come
       first:** a trial in a folder of its own, prepared the same way, whose samples write only
       each argument's headline, runners-up, lead and button, by their arm's text, with no
-      reader and no check. The owner judges it blind like any other. Only where they pick the
-      change are the whole pages written and tried; the first screens' verdict never stands in
-      for that trial's.
+      reader and no check. The owner judges it blind like any other. Only where the change
+      passes it, by the same rule („The intent" above), are the whole pages written and tried;
+      the first screens' verdict never stands in for that trial's.
     - `ui`, a change to what a product-UI run's directions must be or keep, or to how
       the set is compared before the owner sees it (`docs/ui/core.md` → 3 → „Rework"):
       the fixture's invoice list (`/invoices/`, signed in through `/login/`) alone, as
@@ -183,7 +188,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   - `trial.mjs clean <folder>` removes the base's worktree once the owner has judged.
 
   The commit message carries the line `reveal` prints (the kind, the intent, the
-  samples, the owner's pick and the verdict) and, beside it, each arm's places or that
+  samples, the owner's answers and the verdict) and, beside it, each arm's places or that
   none were given. A change that only deletes a superseded passage, repairs a reference
   or moves text needs no trial.
 - **A change passes the dry run before it is committed.** The dry runs are walked once,
