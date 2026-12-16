@@ -11,7 +11,8 @@ only such a run does: the language. Everything a direction run shares with a pag
 rework — the hooks and the several arguments, stage A, stage C, the build and the
 report — is `docs/site/page.md`'s, and a direction run follows it there. It adds to the
 steps and sections of those files under the same numbers and names, and replaces no
-sentence of any of them.
+sentence of any of them, but what the shared step 4 → „A choice between pictures is made on
+one sheet" says of today's version, where that is a placeholder (3 → „B. The language").
 
 ## Two modes
 
@@ -77,7 +78,9 @@ pick".
   in today's copy, which the sheet says where the picked argument is another. **With no
   candidate recorded** (`IDENTITY.md` → „Built so far" names nothing built in a look, as
   on a new site), the pairs stand beside today's page's first screen alone, or beside
-  nothing where that page is a placeholder, the sheet saying so; there is no language to
+  nothing where that page is a placeholder, or the old homepage of a site being replaced,
+  which is judged as one (`docs/engine/create.md` → 2b): the sheet then has no „Today"
+  column, though step 2 captured the page, and its `--note` says so; there is no language to
   keep, so „Keep today's language" is not offered at the language sheet and the run goes
   on to C in the picked direction.
   - **Each prompt carries** what the product is in one paragraph
@@ -155,7 +158,10 @@ pick".
     after the build's commit"), and the note adds no rule to this procedure.
 
   Then C draws the page's first screens in the picked language and argument
-  (`docs/site/page.md` → 3 → „C").
+  (`docs/site/page.md` → 3 → „C"). Where the pairs stood beside nothing (above, „With no
+  candidate recorded"), so do C's screens: such a page counts as having no section of
+  today's, as none was captured alone (`docs/site/core.md` → 2b, item 6), so neither the
+  sheet of the first screens nor a redone screen's own sheet shows today's page.
 
 ## 3a — A design language per direction
 

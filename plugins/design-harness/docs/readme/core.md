@@ -292,7 +292,12 @@ The engine's print (`docs/engine/steps.md` → 4), with these:
 - where the surface has no `DESIGN.md`, one line: the pictures take GitHub's own greys and
   its blue as the accent (5 → „The pictures").
 
-Where the rework rendered two directions, the direction question is the engine's: one
+Where the rework rendered two directions, the print leaves the new first screen and the top
+picture to the sheet, which shows them, and gives what holds whichever is picked: the new
+outline and every other picture to be made. Once the owner has answered, the picked
+direction's first screen is printed verbatim with its top picture's line, its motion in it
+where it moves, and both go into the spec (5); under `auto` the recommended direction's are
+printed at once. The direction question is the engine's: one
 option per direction, the one 3 → „Rework" recommends first and marked
 „(Recommended)", each option's description saying in its one sentence what its reading's
 FIRST-SCREEN found, then

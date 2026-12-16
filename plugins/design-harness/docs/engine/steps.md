@@ -262,7 +262,7 @@ The agents every run has — the procedure adds its own rows and extends these:
 | Detector (Assessment B) | 3 | step 1 is done | detector and overlay findings |
 | Capture | 2, 3, 6 | step 1 is done (the surface's own states); again with the inventory's states; again after the build | capture paths, one line each |
 | Design review (Assessment A) | 3, 6 | captures and inventories are back | the critique; in step 6, each criterion and the before/after verdict |
-| Directions | 3 | the diagnosis says „rework" | mock files, captures, one comparison sheet |
+| Directions | 3 | the diagnosis says „rework" | mock files, captures (the sheet the owner chooses from: 4 → „A choice between pictures is made on one sheet") |
 | Plan agent (structural only) | 5 | step 4 is printed (and the direction picked, when one is asked) | the phased spec's path and summary |
 | Implementer | 5 | step 4 is printed, or on a structural build the plan agent (then the previous phase's implementer) is back | files changed, check results |
 
@@ -917,16 +917,17 @@ question each say what the other two do not:
   tool refuses an option without one), every column's pictures in the same order and one that
   only some options have last. Today's version is one of them wherever there is a picture of
   it: in its option's place, under that option's name as the owner reads it, where the
-  question offers to keep it, else last, named „Today". `--about` says what kind the option is and what
-  a still cannot show: where it moves, or that it stays still. What the procedure has reach the
-  owner beside a picture — a reader's mark, a place — goes into that picture's caption, in
-  plain words. A call that asks about several things has a sheet for each. A sheet a procedure
-  has made another way is made as it says; the message and the question stay as here. A question
-  `auto` leaves unasked needs no `option-sheet`.
+  question offers to keep it, else last, named „Today". `--about` says what kind the option is
+  and, where its card or its mock settles that by then, what a still cannot show: where it
+  moves, or that it stays still. What the procedure has reach the owner beside a picture — a reader's mark, a place — goes into that picture's caption, in
+  plain words. A call that asks about several things has a sheet for each. The orchestrator
+  makes it, once what its recommendation rests on is back, save where the procedure gives it to
+  another agent. A sheet a procedure has made another way is made as it says; the message and
+  the question stay as here. A question `auto` leaves unasked needs no `option-sheet`.
 - **The message links the sheet,** right before the call, after the rest of this step's print
   where it is printed with it: a markdown link whose target is the sheet's full absolute
-  path. Beside it stands, a line each, only what holds whichever option is picked and is on neither the sheet nor the question: an
-  example that is made up, what is put right in any case. It describes no option and links
+  path. Beside it stands, a line each, only what holds whichever option is picked and is on
+  neither the sheet nor the question: an example that is made up, what is put right in any case. It describes no option and links
   none of the captures and mocks behind the sheet, but for the mock page of an option whose
   motion starts or plays there (above, „What the run decides itself" → „Motion built in
   code"). An owner who asks to see one larger gets its capture's link.
@@ -1160,7 +1161,9 @@ When the build reports:
    where none was named); where there is none, they are not ranked. A variant that
    reading ranks below every reference the owner named, for a reason it names, is
    redrawn once from that reason, keeping the correction's direction. The sheet gives
-   each variant's rank in its picture's caption, before and after any redraw. A miss whose fix
+   each variant's rank in its picture's caption, before and after any redraw, and its last
+   column, in place of today's version, is what the run built, from the after captures, named
+   „As built now". A miss whose fix
    would change the look the owner picked — a picked screen's ground, picture or
    staging — is drawn the same way and asked, never built as a fix. Re-verify on step
    2's whole state list and every viewport in it — a delta made for one width changes

@@ -507,8 +507,10 @@ open, and the siblings.
     before they are printed"). It
     makes no comp: a product UI is built code-led (`docs/engine/steps.md` → „How
     Impeccable is driven here" → „The surface's procedure names its build path"), so the
-    mock pages are the direction. The lead then runs what compares the set — the
-    comparison sheet, the ranking. One agent building every direction carries
+    mock pages are the direction. The lead then runs what compares the set,
+    the ranking, and returns it with every direction's card, mock pages with their lists of
+    labels, captures and motion lines; the sheet the owner chooses from is the orchestrator's
+    (below, „What a direction is set beside"). One agent building every direction carries
     them all in one context and runs out of it long before the last.
   - **One direction is always the current surface, evolved.** It keeps the frame,
     palette, type and components, and improves the surface by local changes only —
@@ -553,9 +555,10 @@ open, and the siblings.
     one direction carries one, an approved picture of the nearest style in the image
     styles (`surfaces.<s>.records.imageStyles`) standing in for it.
   - **What a direction is set beside.** The current surface in the comparison sheet is
-    step 2's capture, passed by its file path to `design-harness option-sheet`, with which the
-    lead makes the sheet the owner chooses from (`docs/engine/steps.md` → 4 → „A choice between
-    pictures is made on one sheet") — never a fresh
+    step 2's capture, passed by its file path to `design-harness option-sheet`, with which
+    the orchestrator makes the sheet the owner chooses from, once the lead has returned and the
+    recommendation is settled (`docs/engine/steps.md` → 4 → „A choice between pictures is made on
+    one sheet") — never a fresh
     screenshot of the screen. What a direction keeps of the current surface is drawn
     from step 2's captures as it renders today, never copied from an earlier run's
     mocks, which predate what was built and corrected after them. A direction that adds

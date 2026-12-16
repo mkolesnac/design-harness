@@ -348,7 +348,7 @@ Each run passes when:
 - every step it takes is backed by a passage; a step the walker has to guess is a fail,
   the silence its passage at fault;
 - every choice between pictures it asks is made on one sheet per question, its columns numbered
-  and named, each with one sentence on what it is and how it moves (a setup's sites and a page
+  and named, each with one sentence on what it is and, where its card or its mock says so, how it moves (a setup's sites and a page
   rework's first screens aside, whose sheets are made as `docs/site/setup.md` → S1 and
   `docs/site/page.md` → 3 → „C" say); the message before it links the sheet, describes no option and
   links no single capture behind it but the mock page of an option that moves; the question is asked

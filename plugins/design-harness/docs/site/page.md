@@ -877,7 +877,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   **The sheet, and the recommendation.** This sheet is made for the page, as here, not with
   `option-sheet`: the orchestrator writes it as an HTML page in the scratchpad, captures it whole
   with `design-harness mock-shots`, and links the capture. Where the question is asked, its two
-  parts are headed with the names of the question's two options. It sets the drawn composition as its
+  parts are headed with the numbers and names of the question's two options. It sets the drawn composition as its
   whole page shrunk to a thumbnail above its screens (and those other frames), each
   section's screen beside the comp it was drawn to (an uncomped section named so; a
   frame drawn as the second frame has none), and beside today's page as its thumbnail

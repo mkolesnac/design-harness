@@ -173,8 +173,9 @@ two combined, a change named, all rejected for a new round.
   report ending as 4 → „Good as it is" says, on the settle line).
   Under `auto` nothing is asked: the recommended option is taken — keeping today's
   picture builds nothing for it — and the print says it was taken on recommendation.
-- **A new set of photographs**, when the run brings one (step 5): the new set, and
-  „Keep the current".
+- **A new set of photographs**, when the run brings one (step 5): the new set — two options,
+  its first and its second renders, where a photograph was rendered twice —, and
+  „Keep the current", the one the run recommends first and marked „(Recommended)".
 - **After the build**, only where a correction judges the look without naming the fix,
   or where a miss's fix would change the look the owner picked — a picked screen's or
   picture's ground, picture or staging (the shared step 6, item 4): its two or three
@@ -335,8 +336,7 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   is settled, no directions: on a page still being explored, the arguments, then three
   compositions of the whole page dealt by Impeccable's `concept-seed` and shown as comps
   in the settled look, the picked one drawn and its first screens picked. Its
-  directions lead compares the set with the craft-bar sheet beside the comparison
-  sheet.
+  directions lead compares the set with the craft bar's captures before it returns.
 
 ### 4 — Print the recommendation
 
@@ -1441,7 +1441,12 @@ from the layout component the page imports). A whole-site run's inventory:
   craft bar").
   A section drawn as two screens, and a screen redone as two alternatives, also has an
   `option-sheet` of its own, for its own question (the shared step 4 → „A choice between
-  pictures is made on one sheet"). One sheet holds them all, labelled by section and composition: the owner names screens to redo (→ „Where
+  pictures is made on one sheet"). All the first screens the run draws stand on one sheet, labelled by
+  section and composition, whether or not the stop is asked. A page rework's is made as
+  `docs/site/page.md` → 3 → „C" → „The sheet, and the recommendation" says; any other run's the
+  same way, an HTML page the orchestrator writes in the scratchpad and captures whole with
+  `design-harness mock-shots`: each screen beside today's section, where there is one, with its
+  readers' marks and places under it. The owner names screens to redo (→ „Where
   a site run stops" → „The first screens": at the stop where it is asked, else in the
   conversation), and a
   redone screen comes back as two alternatives. The picked screens are the build's
@@ -2033,7 +2038,9 @@ from the layout component the page imports). A whole-site run's inventory:
   `docs/settings.md` → „`DESIGN.md` (`design`)").
 - **A new set of photographs is the owner's to pick, whatever the route.** Even in a
   fixes run, photographs are shown on one sheet, beside the current set where the page
-  has one — the new set one column, a row per photograph in its section's scratchpad mock; „Keep
+  has one — the new set one column, a row per photograph in its section's scratchpad mock, and a
+  second column of the second renders where a photograph was rendered twice, one rendered once
+  standing in both; „Keep
   the current" the other, the same sections as they stand or, for a picture already picked at
   „The redrawn pictures", with that pick —, and asked as step 4's question („keep the current" always an option) before
   any of them enters the site; under `auto` the set is returned as a decision-stop item,

@@ -951,7 +951,7 @@ answer or ask for something different.
 
 When the answers are pictures, such as looks, layouts or versions of a screen, Claude gives
 you a link to one picture per question that shows them side by side. Each is a numbered column with its
-name and one sentence that says what it is and how it moves. The question uses the same
+name and one sentence that says what it is and, where that is already decided, how it moves. The question uses the same
 numbers and adds what speaks for and against each. To see one at full size, ask for it.
 
 | Stage | What you are asked | In which runs |
