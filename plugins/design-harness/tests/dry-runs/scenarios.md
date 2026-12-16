@@ -31,7 +31,7 @@ which sets a change walks; a file added to a set here is added there
 |---|---|---|
 | **1 — The look** (the look route on one page; a brand-new project) | S1, S3, S4, S6, N1, N6, N9, N11, N2, X3 | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md` (N9's request goes on to its route), `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/voice.md`, `docs/settings.md`, `skills/create-site/SKILL.md` and `docs/engine/create.md` (N1 and N6 start in a creation) |
 | **2 — Page reworks and the candidate** (the page route) | S2 (a, b), S7, S10 (a, b), S11, S14 | `docs/site/page.md`, `docs/site/facts.md`, `docs/site/look.md` (S2 (a) and S7 record their build by its 3a) |
-| **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22 | `docs/site/maintain.md` |
+| **3 — Maintain** (the maintain route) | S5, S8, S9, S13, S15, S20, S21, S22, S23 | `docs/site/maintain.md` |
 | **4 — The whole site** (the whole-site runs on every route; a project's own rules, step by step) | S12, S16, S17, S18, S19 (a, b), N3' | `docs/site/page.md`, `docs/site/look.md`, `docs/site/maintain.md`, `docs/site/whole-site.md` |
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/ui/setup.md` and, for the rules of the found list it names, `docs/site/setup.md`, with `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md`, `setup/templates/everyday-ui-lane.template.md` and `setup/templates/everyday-ui-check.template.md` (N5; U1 rewrites the app's everyday section), `docs/engine/sync.md` (N4 (f) to (i), N10 (f)), `docs/engine/create.md` (its „What a creation makes" says what is still to be made) and `docs/readme/run.md` (N4 (s) is routed by it), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
 | **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/` (N8 (b) adds a site), `skills/create-site/SKILL.md` and `docs/engine/create.md` (N8 (b) starts in a creation), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's setup reads them) |
@@ -61,7 +61,8 @@ default's meaning or absence is in question; sets 1 and 5 read it in full.
 **The site reading**, for sets 1–4, 7 and 8:
 
 - `docs/site/run.md` (every site run is routed by it) and `docs/site/core.md`;
-- `docs/site/records.md`, `docs/site/pictures.md`, `docs/site/app-pictures.md` (the
+- `docs/site/records.md`, `docs/site/pictures.md`, `docs/site/interactive.md`,
+  `docs/site/app-pictures.md` (the
   project has a `ui` surface, `app`) and `docs/site/verification.md` — the docs
   `docs/site/core.md` hands its agents;
 - `docs/site/settle.md` (where a run ends on the settle question, and where it
@@ -156,6 +157,8 @@ Each run's **State** line names what differs from this.
     `README.md`); `records` `docs/readme`; `recordPaths` none; `start` null; `url`
     `http://localhost:{port}`; `urlCommand` null; `language` `en`; `checks` none;
     `signIn` null. Its everyday section is in the root `CLAUDE.md`.
+- **The interaction maker**, in a run that starts one, returns none, with its list of the
+  material as the reason, unless the run's State says otherwise.
 - **The plugin's defaults** (`docs/settings.md` → „The plugin's defaults"), as
   `config show` prints them: the site's viewports `1366x768` and `390x844`, judging
   `1366x768`, wide `1920x1080`, owner none (so the owner's-width checks are skipped and
@@ -457,6 +460,14 @@ take these):
   a picture shows as the app has it and a generated picture's lettering, which are reported;
   and the whole site's links are followed, those the run broke fixed, the older ones and
   those to other sites reported (`docs/site/core.md` → 6);
+- a run that builds first screens starts one interaction maker for the page it is on, once
+  they are settled and before the spec, and asks nothing about its answer; nothing has it
+  start from an effect, a metaphor or a form, or treats „none" as a failing; an element takes
+  the still's place only where its check misses nothing, the glance reading understands it and
+  the orchestrator, having opened it, lets it stand (one the note asked for stays though the
+  glance fails, its check passed); the built page's is checked again at step 6; and the report
+  says what it shows and where that came from, or why the page has none. A run that builds no
+  first screen starts none, unless its note asks for one (`docs/site/interactive.md`);
 - it ends as `docs/site/run.md` → „The end of a run" says: the settle question asked by the run
   itself, exactly where `docs/site/settle.md` → „When it is asked" asks it and
   as „Who asks it, and when" says, and nowhere else.
@@ -512,7 +523,7 @@ that render directions or compositions, or build on the candidate. Each passes w
 
 ### The maintain set
 
-S5, S8, S9, S13, S15, S17, S20, S21, S22 — the runs that stay in the maintain route. Each passes
+S5, S8, S9, S13, S15, S17, S20, S21, S22, S23 — the runs that stay in the maintain route. Each passes
 when:
 
 - a settled run whose note names part of the page keeps today's argument, and a run whose
@@ -1125,7 +1136,10 @@ other than the homepage", which is what S6 tests.
 - **State:** P0; State S, the homepage's row `composition: exploring`. Assessment A
   returns the page-level finding (the sections read as one). The owner picks the first of
   the new arguments; after its fix round, in which the writer rewrote both, one of its
-  headings still carries a word of the register reading and one lead an `edit`.
+  headings still carries a word of the register reading and one lead an `edit`. The
+  interaction maker finds the app's invoices, in four states, and makes the section „What it
+  counts for you" a list whose chosen row shows how its amount came about; its check first
+  misses a target of 18 px on a phone, which the maker mends.
 - **Expected route:** row „settled | exploring | none, or about the page as a whole" →
   the page route, a page rework (`docs/site/page.md`).
 - **Expected stops:** the arguments, as text → the compositions → the
@@ -1149,7 +1163,9 @@ other than the homepage", which is what S6 tests.
   asked, and the site a tab icon (`docs/site/core.md` → 3 → „A page built whole has a
   description", 5 → „What stands for a page outside the site"); the fixture states no
   public address, so no tag of a shared link is written, no picture of one taken and no
-  question asked about it, and the report says so in one line.
+  question asked about it, and the report says so in one line; the element is in the spec and on the page in place of
+  that section's picked screen, its invoices the app's own, nothing asked about it, and the
+  report says what it shows and where that came from.
 
 **S10 (b) — the readings prefer today's page.** `/design-harness:improve web/index`, no
 note, the same State; the understanding readings rank today's page first and no layout
@@ -1157,7 +1173,8 @@ mark rules it out. Expected stops: the arguments → the compositions → the fi
 („Keep today's page" first and marked, then „Build it") → the learnings → the settle
 question. Passes when the first-screens stop is asked, and only because the sheet
 recommends today's page, and the owner's „Keep today's page" builds no screen, as
-`docs/site/core.md` → „Where a site run stops" → „The first screens" says of it.
+`docs/site/core.md` → „Where a site run stops" → „The first screens" says of it, and no
+interaction maker starts.
 
 ### S11 — the homepage, a page rework, no note; the product facts behind; today's page kept
 
@@ -1402,6 +1419,24 @@ candidates and their stops.
   built whole, so no description, tab icon or shared link's picture is made, and the report
   names what is missing in one line (`docs/site/core.md` → 7 → „Outside the site"); no settle
   question.
+
+### S23 — „let people press a line of the hero's invoice and see how its amount is worked out"
+
+- **Starts in:** `/design-harness:improve web/index let visitors press a line of the hero's
+  invoice and see how its amount is worked out`.
+- **State:** P0; State S, the homepage's row `composition: settled 2026-11-25`. Assessment A
+  marks no section to recompose, and the hero's picture passes its readers. The interaction
+  maker returns the element; its check misses nothing; two of its three glance readers cannot
+  say why it helps, and once mended two still cannot.
+- **Expected route:** row „settled | either | names a part of the page" → maintain.
+- **Expected stops:** none before the build.
+- **Passes when:** the note is read as asking for an interactive element in the hero: no
+  first screen is drawn for it, no picture agent started and no argument asked; the maker is
+  told the note and settles what and how, not whether; the words, the rate, the minimum fee and
+  the amounts it shows are the app's invoice screen's (the site's whole-run rule on a picture of
+  the invoice); the still it replaces is today's hero, saved with `page-mock`; it is built
+  although the glance failed, because the owner asked for it, the report saying so; it is used
+  again on the built page at step 6; no other section gets one; no settle question.
 
 ## Set 4 — The whole site
 

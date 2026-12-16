@@ -34,6 +34,7 @@ const SITE = [
   'docs/site/core.md',
   'docs/site/records.md',
   'docs/site/pictures.md',
+  'docs/site/interactive.md',
   'docs/site/app-pictures.md',
   'docs/site/verification.md',
   'docs/site/settle.md',

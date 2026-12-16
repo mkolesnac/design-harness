@@ -245,7 +245,9 @@ table sends there says so in one line and ends. What the site adds:
   photographs" for a section whose first screen the run does not draw, each with its
   mock file (a photograph's: the scratchpad mock of its section it was judged in, and
   its scratch style where it was made in one), comp and any generated render copied
-  beside it (`docs/site/core.md` → 5 → „The spec"); a render is prepared by the
+  beside it (`docs/site/core.md` → 5 → „The spec"), and an interactive element that stays
+  with its mock's folder, its `states.json` and its check's pictures
+  (`docs/site/interactive.md`, run before the spec is written, as on any run); a render is prepared by the
   build, not by this run. The copy-fit pass (`docs/site/core.md` → 3 → „The copy-fit
   pass") puts lines into the page and takes them out again, so a run that reaches it
   enters a worktree for it (save where `docs/engine/steps.md` → 1 says it enters none). The records a site run commits before step 5 — the copy
@@ -279,7 +281,7 @@ it is never „about the page as a whole".
 | exploring | not read | none, a judgement of the look, or a note about the site as a whole, on a whole-site run | look: three directions on the homepage; the structure pass runs unless the note judges the look alone (`docs/site/whole-site.md` → „The structure pass") | S18 |
 | settled | exploring | none, or about the page as a whole | page: a page rework | S10, S11, S12, S16 |
 | settled | settled | none, or about the page as a whole | maintain: within today's composition and argument | S13, S19 (to the structure stop) |
-| settled | either | names a part of the page: a picture, a section, a line, a kind of picture | maintain | S5, S8, S9, S15, S17, S21 |
+| settled | either | names a part of the page: a picture, a section, a line, a kind of picture | maintain | S5, S8, S9, S15, S17, S21, S23 |
 | settled | either | asks for a new composition in so many words, or the owner's structure pick changes what the page carries | page: a page rework | S14, S19 (from the structure stop) |
 | settled | either | the owner's „new design language" | look: the look's line goes back to `exploring` (above, „The owner's „new design language""), three directions as the look rows above | X3 |
 
@@ -321,8 +323,8 @@ site doc (any of them may replace a sentence of the shared steps, as above).
    says (`docs/engine/steps.md` → 0). A `PRODUCT.md` without the section adds nothing.
 
 The docs `docs/site/core.md` hands to its agents — `docs/site/records.md`,
-`docs/site/pictures.md`, `docs/site/verification.md`, and `docs/site/app-pictures.md`
-only where the project has a `ui` surface — are read where it names them.
+`docs/site/pictures.md`, `docs/site/interactive.md`, `docs/site/verification.md`, and
+`docs/site/app-pictures.md` only where the project has a `ui` surface — are read where it names them.
 
 ## Where a site run stops
 

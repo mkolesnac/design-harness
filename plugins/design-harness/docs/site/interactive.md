@@ -1,0 +1,211 @@
+# The site procedure — interactive elements
+
+Read by a site run at step 5, before the spec is written (`docs/site/core.md` → 5 →
+„Interactive elements"), by the agent this doc starts, and by the implementer of a build
+that places an element („On the page"). It says when a section of a page gets something the
+visitor can use, how it is found and made, and what it must pass to stand in place of the
+section as a still.
+
+An **interactive element** is a part of a section that answers what the visitor does with
+it: the pointer moving over it, a press, a drag, a choice. A page's ordinary controls are
+none — a link, a button, a menu, a form, a fold — and neither is motion that plays by
+itself, or that a direction's card named (`docs/site/core.md` → 3 → „Graphics built in the
+page, and their motion").
+
+**It is worth what is in it.** An element starts from something the product really has to
+show, never from an idea for an effect. Where the product has nothing a buyer would lean in
+to read, the page gets none, and that is an ordinary result; a weak one is the worst.
+
+## When it runs
+
+Once the run's first screens are settled — answered at their stop, or taken on
+recommendation (`docs/site/core.md` → „Where a site run stops" → „The first screens") —
+and before the spec is written, for the sections those screens draw and the run builds, on
+the page the run is on; another page's head, or the homepage's hero, drawn to show the frame
+is none of them. Nothing is asked: the run decides, and the report says what it decided and
+why. The same holds under `auto`, under `--spec` (what is built here is a mock, not the page)
+and in a creation. A whole-site run takes each page whose sections it draws in turn.
+
+- **A run that draws no first screen, or builds none of them,** skips it, save for a note
+  that asks for one.
+- **A note that asks for one** („let people try the two prices", „make it more interactive")
+  is the owner's word for it, on any run. The maker (below) is told the note: whether is
+  settled, what and how are its to find, in the section the note names or, where it names
+  none, in any section of the page. It stays though its glance reading fails, the report
+  saying so; one that still misses the check is not built, the report saying what it could
+  not do, and a run left with nothing to build by that ends as one does after the redrawn
+  pictures (`docs/site/core.md` → „Where a site run stops" → „The redrawn pictures"). „Keep
+  today's page", answered later than the note, holds for it too: nothing is made, and the
+  report says with which note the element can be had alone.
+- **A note, or a rule of the site's `PRODUCT.md`, against it** („keep it still", „no
+  animation") skips it for what it names.
+- **A word of the owner's while it runs** that has a screen redone, or today's page or
+  section kept, drops what was made from that screen; a redone section may be taken again.
+
+## The still
+
+What an element replaces, and stands down for, is **the still**: the section as the run would
+build it without the element. That is its picked screen; else the candidate picked for its
+picture, in its mock (a stop still open for that picture is asked first); else today's
+section, which the capture agent saves with `design-harness page-mock`, the lines the copy
+path changed and the fixes the run builds in that section put in. Before the maker starts,
+the agent that drew the mock makes it hold at the phone width where it does not — every
+section whole, nothing scrolling sideways — and the capture agent takes the page at the
+judging and the phone width, with today's page for the sections the mock leaves out.
+
+## The maker
+
+One fresh agent a page, the **interaction maker**. It finds the material, the form and the
+section, and builds the element: the one who knows the material chooses the form. It is given
+this doc; the stills' mock with its captures; the product facts, `PRODUCT.md` and the persona
+cards; the page's argument; the briefs of the pictures its sections carry; the look the
+screens were drawn in (the mock's stylesheet, with the picked direction's or composition's
+card where there is one, else with `DESIGN.md` and `IDENTITY.md`); the craft bar's slices of
+the run's snapshot; and where the product's material may be: the files the product facts' „Read
+from" line names, this repository's README, docs, examples and saved output, and, with a `ui`
+surface, its routes, its data and the captures the run holds of it.
+
+### 1. The material, before any idea
+
+It lists what the product REALLY has to show: its own screens and what it puts out (a report,
+a message, a file, a result), real inputs, the states of one thing over time, the many things
+it handles. It opens the files and the pictures, and notes of each what a buyer learns from
+it, how many real items it holds and how it looks.
+
+It keeps the one a buyer would lean in to read. That holds at least five real items, or two
+or more states of one thing with plain differences, and each item tells the buyer something
+about what they would get. If nothing does, the answer is none, with the list as its reason.
+
+- **Never a metaphor, never a sample brand.** Nothing stands for something else. A picture
+  that has to be worked out is useless, and a made-up shop or a symbol inside it is worked out.
+- **True:** what it shows rests on the product facts and, where it shows the app, on the app's
+  screen, each state, label and amount checked as a picture's brief is (`docs/site/core.md` → 3
+  → „Every picture of the app starts as a brief"). Sample data follows from what the product
+  does, is consistent with itself, and is called a sample where it could be taken for a claim.
+
+### 2. The form follows the shape of the material
+
+It first says in one sentence what shape the material has and what about it a buyer should
+grasp: that there are so many, that it goes by itself in that order, that this sits there, that
+this much becomes that much, that this spot has this fault. Then the form that shows that. A
+form that hides the shape is wrong, however tidy it is.
+
+| The material is | The buyer should grasp | Forms that show it |
+|---|---|---|
+| many alike things, each with its own state | how many, all looked after, each one real | a field or grid of small marks, all in view at once; the one under the pointer lights and says in a short label who it is and what is happening to it |
+| steps in time, or one thing on its way | what happens when, with nobody touching it | a track or a day laid out; the visitor moves along it and the one scene changes with it |
+| things that have a place | where, and what is next to what | a plan, a map, a cross-section, with its places to point at |
+| an amount that depends on another | how one drives the other | a curve or a bar read off by the pointer |
+| parts that go into something | what comes from where | the thing itself, its parts lit with their source |
+| a few items, each needing its own words | what exactly each one says | a list whose chosen row shows its detail; tabs over one panel |
+
+The last row is the safe one, and the commonest mistake: taken for material of another shape,
+it turns a thousand things into five rows. The table is no closed list. Before it decides, the
+maker sketches **two forms of different kinds** at real size with the real material, and keeps
+the one that makes the buyer grasp its sentence with the words covered. It then reads the
+craft bar's slices for how well-made sites draw such a thing: line, size, dimness, label,
+spacing. A mark in a field is one server, one file, one order, drawn as such, never a dot
+standing for an idea. The drawing may be handsome — depth, an angle, fine lines, light on the
+one thing in use — and it is still the product's things under the product's names.
+
+### 3. The place
+
+The section whose heading the material proves; the element takes the place of its picture. The
+heading and the lead stay word for word. One element a page, and a second only where another
+section has material of its own and of another shape.
+
+### 4. How it behaves
+
+Limits, which the check measures where it can:
+
+- **One frame, inside the page's column,** never the window's full width. Nothing leaves the
+  frame, and nothing grows over a neighbour.
+- **Finished at rest.** One item is already chosen, lit or labelled, so it reads as a whole
+  picture before anyone touches it and shows that it answers. It needs no instruction.
+- **It plays nothing by itself.** It changes only when used; a visitor who meets both cannot
+  tell which is which.
+- **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
+  mark beneath it. What changes the content is a press, or the arrow keys.
+- **What changes is the detail, in place,** in 120 to 220 ms, a fade or a slide of at most 8 px.
+  One use changes a few per cent of the window.
+- **Quiet.** It is never the brightest or most contrasted thing on the page: a light screenshot
+  on a dark page is toned to it or redrawn in its colours. One accent, on the chosen item and
+  what it points at.
+- **A label stands in room kept free for it,** beside or above the marks, joined by a fine line
+  where it is not next to its mark; it covers no neighbour.
+- **A finger can use it.** On a phone each target is at least 24 px each way: fewer marks a
+  row, the marks in groups, or the nearest mark taken with a control to step on. What does not
+  fit a phone is cut down for it, not shrunk.
+
+### 5. The finish
+
+The material is cut down until every word earns its place: the few items a buyer cares about,
+in plain words, a finding reworded only to lose jargon, never to claim more. Of a screen, the
+part that matters, large enough to read; no text under 14 px, none faked as bars. **Where the
+material has an outcome — a fault and its repair, a before and an after — the outcome is shown,
+not only told.** One grid, two sizes of type, three greys, one accent. Its new words go
+through the copy checks as a designed piece's do, the maker writing their file and rewording,
+the argument agent checking (`docs/site/core.md` → 3 → „The words inside a designed piece are
+copy").
+
+### 6. Made, and looked at hard
+
+It copies the still's mock to `<scratchpad>/interactive/<page>/` and builds there, in HTML,
+CSS, SVG, canvas and plain script alone: no new package, no new generated picture. It writes
+`states.json` beside it, the three or four most telling states, each with how a keyboard
+visitor reaches it (`design-harness interaction-check --help`), and serves the folder with
+`design-harness static-server` (in the background, stopped before it returns).
+
+Then at least four rounds: `interaction-check` run, the element opened at rest and in each
+state at the judging, the wide and the phone viewport, and each time the same four questions.
+Does a stranger see in three seconds what it is and what the product does? Would a careful
+studio ship it? Does it hold beside the craft bar's? What is the one weakest thing? That is
+mended. If after that the maker would not put it on its own product's page, it says so, and
+the still stays.
+
+**It returns** the material it listed and the one it kept, the shape in its one sentence, the
+two sketches and why one won, the section, the mock with `states.json`, what the check printed,
+and the weakest thing left, with no praise; or none, with its reason. It is not told that the
+owner likes such elements, or of a site that has them.
+
+## The check
+
+1. **Use and calm.** The capture agent, resumed, serves the mock and runs `design-harness
+   interaction-check --surface <s> --url <the mock> --section <its selector> --frame <the
+   element's> --states <its states.json> --out <scratchpad>/interactive/<page>-check`. Exit 3 is
+   a miss: it goes to the maker once, and the check is run again into a new folder. An element
+   that still misses is dropped, and the still stays.
+2. **The glance.** The element at rest, cropped to its frame, is read blind as any piece is
+   (`design-harness blind-read --question piece`; `docs/site/core.md` → 3 → „The built page is
+   checked as a whole page, too"), by three readers. Where two cannot say what it shows or why
+   it helps, it goes to the maker once, and after that the still stays. What all three stumble
+   over is mended whatever they say. The readers say whether it is understood, never whether it
+   is worth having.
+3. **The orchestrator opens it**, at rest and in two of its states, beside the still. It drops
+   an element that is a metaphor, hides its material's shape, or is weaker than the still it
+   would replace, and says so in the report.
+
+## On the page
+
+- **The spec.** An element that stays is its section's target in place of the still: named
+  with its mock and `states.json`. Its check is an acceptance criterion. Under `--spec` both go
+  beside the spec with its other pictures, and with them the check's own pictures, which need
+  no server to be looked at later.
+- **The build.** The implementer builds it as the mock has it, in the site's own code, with
+  the material's source in the component's header comment as a picture's provenance is
+  (`docs/site/pictures.md` → „Provenance"), and returns a `states.json` whose selectors are
+  the built page's.
+- **Step 6.** Wherever step 6 sets the built page against a section's picked screen, or a
+  piece against its pick, the element's mock stands for both; the piece has no place beside
+  the craft bar from a pick, so the one it gets is information. The capture agent runs
+  `interaction-check` on the built page with the implementer's file (under `--verify` it first
+  writes the file for the built page, from the spec's); a miss is a miss of the fix rounds
+  (`docs/engine/steps.md` → 6, item 4). The after-run of Assessment A gets its pictures beside
+  the mock's, and what the page lost of the mock is one too. An element that still misses
+  after the fix rounds does not ship: the implementer builds the still in its place as one
+  last step outside the rounds, the surface's checks are run and the section is captured
+  again, and what that shows is reported, not fixed.
+- **The report** says in a line or two what the element is, the material it shows and where
+  that came from, with the link to the page where the owner can try it (the check's pictures
+  where the report carries no link) and the weakest thing left; or, in one line, why the page
+  has none.

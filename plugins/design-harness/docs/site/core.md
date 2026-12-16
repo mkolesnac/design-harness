@@ -274,6 +274,7 @@ The site's own agents:
 | Register readers (one per argument) | 3 | on a run that writes several arguments, beside the evaluator and the copy reader; a fresh one after the fix round, and one after the picked argument's round | every line an established company would be embarrassed to publish, with its word, the page read blind among two of the register sheet's (`docs/site/page.md` → 3 → „The register") |
 | Comparison readers (three) | 3 | on a run that writes several arguments, once every argument's lines are final, all three together | each: which first screens it would read on from, every argument ranked by how much it makes the visitor want the product, what decided and what doubt is left (`docs/site/page.md` → 3 → „The arguments, compared") |
 | Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, or whose section reader keeps today's section (`docs/site/maintain.md` → „Where a site run stops" → „The first screens"), where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
+| Interaction maker (one a page) | 5 | once the first screens are settled and the run builds any of them, before the spec, or where the note asks for an interactive element; resumed with what the check or the glance missed | none with its reason, or the element in a copy of the mock with its `states.json`, the material it shows, the form it chose and why, and what is weak (`docs/site/interactive.md` → „The maker") |
 | Proofreader | 6 | the capture agent has written the built pages' words; a fresh one for the pages a fix changed | every certain slip of spelling, grammar or a name, with the line put right (6 → „Every built page is proofread") |
 
 **What runs together.** The argument agent starts beside the design review; on a run that
@@ -297,7 +298,8 @@ picked one is drawn by one builder (`docs/site/page.md` → 3 → „C").
 **What the orchestrator reads itself:** before it recommends at a page rework's
 first-screens stop, it also opens every first screen of the drawn composition and of
 today's page at the judging width, four to a response (`docs/site/page.md` → 3 → „C" →
-„The sheet, and the recommendation").
+„The sheet, and the recommendation"); and before the spec, an interactive element at rest and
+in two of its states, beside the still (`docs/site/interactive.md` → „The check").
 
 ### 0 — Scope and the user's notes
 
@@ -387,10 +389,13 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
 
 ### 5 — Build
 
+- **Before the spec:** the interactive element (5 → „Interactive elements"), which no stop
+  asks about.
 - **A stop:** a new set of photographs (5 → „A new set of photographs").
 - **The spec's target picture** is the picked first screens and the pictures picked at
   the redrawn-pictures stop, and a photograph or a painting picked at „A new set of
-  photographs" for a section whose first screen the run does not draw (5 → „The spec").
+  photographs" for a section whose first screen the run does not draw (5 → „The spec"); an
+  interactive element that stays is its section's in place of any of these.
 - **Named deviations:** a build that replaces the look names none: the picked language
   is its design record (`docs/site/page.md` → 5 → „The implementer").
 - **Records a build rewrites** besides `DESIGN.md`: a component's header comment, and
@@ -1709,7 +1714,10 @@ from the layout component the page imports). A whole-site run's inventory:
   that, or whose reduced-motion film moves or leaves the piece hidden or half drawn, is
   rebuilt once, then dropped; on the built page it is a miss of the fix rounds (6). Each motion built is named in
   the report by its line, with a link to the page so the owner can watch it. Under
-  reduced motion it reads as its final frame.
+  reduced motion it reads as its final frame. A part that answers the visitor — the
+  pointer moving over it, a press, a drag —, is no ordinary control and was named by no
+  direction's card is none of this: it is an interactive element, made once the screens are
+  settled and checked by use, not filmed (5 → „Interactive elements").
 - **Every first screen is checked for how much it asks the visitor to read** before it
   reaches the owner: one idea per section, a short lead, space around it, and a picture,
   a number or a confident display line carrying the section rather than paragraphs
@@ -1996,6 +2004,14 @@ from the layout component the page imports). A whole-site run's inventory:
 
 ## 5 — Build
 
+- **Interactive elements**, before the spec is written, once the first screens are settled:
+  `docs/site/interactive.md`, read here and not earlier. A fresh agent looks for something the
+  product really has that a buyer would lean in to read, and, only where there is such a
+  thing, makes one section of the page something to use, in the form the material's own shape
+  asks for: a field of many things, a track through time, a plan, a curve, a list with its
+  detail. „None" is an ordinary answer. It is used in a browser as a visitor would, held to
+  limits that keep it calm, and read at a glance before it takes the still's place. A run that
+  builds no first screen skips it, save for a note that asks for one (there, „When it runs").
 - **The spec.** The picked first screens are the target, one per section, and the spec
   names each with its mock file — and a picture the owner picked at „The redrawn
   pictures" is the target for its section, named with its candidate's mock file; their
@@ -2003,7 +2019,9 @@ from the layout component the page imports). A whole-site run's inventory:
   several, as its file holds it after its round (3 → „The writer"), unless it was replaced, swapped
   back, worded by the owner, written for a new section or left out since. Each motion those screens carry is listed in the spec by
   the line the agent that built it in the mock returned (3 → „Graphics built in the
-  page, and their motion"), and as standing at its final frame under reduced motion. A
+  page, and their motion"), and as standing at its final frame under reduced motion. An
+  interactive element that stays is its section's target in place of the screen or the
+  candidate it replaces (`docs/site/interactive.md` → „On the page"). A
   region showing the app is built in the form its picked screen or candidate shows — a designed piece drawn in code, a generated picture of the
   app's output, alone or under a designed piece's HTML, or, where the project has a
   `ui` surface, a composed capture (`docs/site/app-pictures.md` → „In the build"), as
@@ -2083,7 +2101,9 @@ from the layout component the page imports). A whole-site run's inventory:
   name for the mechanics and `docs/site/records.md` for
   the rules every site's records and code keep, on every build, and
   `docs/site/pictures.md` on a build that makes or places a picture (with
-  `docs/site/app-pictures.md` where it places a composed capture). On fixes, on a build
+  `docs/site/app-pictures.md` where it places a composed capture), and on a build that places
+  an interactive element `docs/site/interactive.md` → „On the page", which has it return that
+  element's `states.json`. On fixes, on a build
   on the current candidate and on a build in a settled look it also reads `DESIGN.md`
   and `IDENTITY.md` as the surface's implementation skill, except on a build of a picked
   composition (`docs/site/page.md` → 5 → „The implementer"). A picture of the app the
@@ -2111,6 +2131,9 @@ from the layout component the page imports). A whole-site run's inventory:
   the frames show what the line says it tells, and whether under reduced motion the
   piece stands still and whole. One that fails either is a miss of the fix rounds
   (`docs/engine/steps.md` → 6, item 4).
+- **An interactive element is used on the built page** as its mock was, by the mouse, by
+  touch, by the keyboard and with less motion asked for, and what does not answer or is not
+  calm is a miss of the fix rounds (`docs/site/interactive.md` → „On the page").
 - **Each generated picture the build placed or re-prepared has its lettering read
   again** (one it left as it was is read too, against the list in its sources record,
   and a mismatch reported as an open finding) from a crop of the piece in a 2×
@@ -2300,6 +2323,8 @@ from the layout component the page imports). A whole-site run's inventory:
   configuration states it. On a run that
   reached step 6, what is missing on pages it did not build whole (a description, an icon or, where the address is stated, a shared link's picture) is one
   line for them all, naming the pages.
+- **The interactive element:** what it is, the material it shows and where that came from, or
+  why the page has none (`docs/site/interactive.md` → „On the page").
 - **New stagings and missing shots:** each staging a built picture brought that the
   site did not show before, so the owner can keep it as an example (`IDENTITY.md` →
   „Fixed and open"), and, where the project has a `ui` surface, each shot a brief found

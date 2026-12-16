@@ -450,6 +450,21 @@ building would then mean replacing a page that read better. "Pick 1 of 2 version
 layout of a section: Claude draws two and you choose. When Claude itself spots a section
 that needs a new layout, it draws one and builds it if its checks pass, without asking.
 
+**Something to use on the page.** Some products have something real that a visitor would
+like to look through: a report, a night's work, a parcel's journey. Once the sections are
+drawn, a fresh Claude looks for such a thing in your product, your app and your
+repository. If it finds one, it turns one section of the page into something the visitor can
+use. If it finds none, the page gets none, and that is a normal result.
+
+What it looks like depends on what there is to show. Hundreds of databases checked overnight
+become a field of small marks, and pointing at one says which it is and how it did. A journey
+becomes a line the visitor moves along. A few findings become a list with the detail beside
+it. It never plays by itself, it stays in its own frame, and nothing jumps out at a visitor
+who only passes over it. Claude tries it with a mouse, by touch on a phone and with the
+keyboard, and measures how much it changes at a time. You are not asked. The report says what
+was made and where its content came from, or why there is nothing. You can also ask for one
+yourself, or ask for a page to stay still.
+
 "Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
 pick the site's structure, meaning which pages there are and how they link, from 2–3
 proposals. The one exception is a site made by `/design-harness:create-site` where there was none:
@@ -1088,7 +1103,7 @@ them yourself.
 
 | Job | What the tools do | Tools |
 |---|---|---|
-| Screenshots | Pages and mock-ups at set sizes; app screens state by state while signed in; walks through forms and menus; a README as GitHub shows it, in light and dark mode | `mock-shots`, `app-shots`, `site-walks`, `md-preview` |
+| Screenshots | Pages and mock-ups at set sizes; app screens state by state while signed in; walks through forms and menus; a section a visitor can use, tried with the mouse, by touch and with the keyboard; a README as GitHub shows it, in light and dark mode | `mock-shots`, `app-shots`, `site-walks`, `interaction-check`, `md-preview` |
 | Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast; a page as it looks in shades of grey and to colour-blind eyes; how fast a site's finished pages load on a phone with a slow connection | `measure`, `contrast`, `lightest-pixel`, `vision`, `load-speed` |
 | Reading | A page's words in reading order, with its description, tab icon and shared picture; a site's links, followed one by one; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `link-check`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options, and of versions of a page's text | `page-mock`, `option-sheet`, `copy-sheet` |

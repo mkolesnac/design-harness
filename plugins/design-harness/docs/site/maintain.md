@@ -120,3 +120,8 @@ call that one a pictures-only run.
   screens" says: a section drawn as two screens is asked, today's section among the
   answers; one drawn once is built on recommendation; and the rest of the page keeps its
   composition.
+- **A note that asks for an interactive element** — a part of a section that is to answer
+  the visitor: the pointer, a press, a drag — is a note that names that section, not its
+  layout (one that names no section: `docs/site/interactive.md` → „When it runs"). C draws no
+  screen for it and no picture agent starts for it: the element is made at step 5, in place of
+  the section as the run would build it without it (there, „The still").
