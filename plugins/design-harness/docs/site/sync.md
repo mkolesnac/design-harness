@@ -9,8 +9,9 @@ asked of them.
 
 **Its output is a branch** holding the facts and the pages, never merged. **The merge is
 the owner's yes** to both: unlike a refresh of the facts (`docs/site/facts.md`), which
-asks before it writes, a sync shows its changes as a finished result. What no code can decide — whether a new capability gets a place of its own on a page, a page or a customer's quote that goes, a picture to
-draw again — is asked (Step 4).
+asks before it writes, a sync shows its changes as a finished result. What no code can
+decide — whether a new capability gets a place of its own on a page, a page or a customer's
+quote that goes, a picture or an interactive element to make again — is asked (Step 4).
 
 **It is no design run.** It draws nothing, scores nothing and keeps every page's look,
 composition and argument: it changes sentences, takes out what is no longer true, and
@@ -217,7 +218,7 @@ page — before anything is asked or built:
 | **A page with no other subject than what is gone** | Asked (below). |
 | **A customer's quote a change made untrue** | Asked (below): it is never reworded. |
 | **A capability that works differently, or is renamed** | The words that state the old way are rewritten; a price or a plan in its one writer (`docs/site/records.md` → „The code's rules" → „One writer per trust fact"). The facts' paragraph and benefits change only where they would be untrue. |
-| **A picture that shows what is gone or changed** | Where what is wrong is a word or two set as text in the page's own markup (HTML, or an SVG's text), and the rest of the picture is still true, the words are corrected there. Otherwise asked (below). In a section that goes, it goes with it. |
+| **A picture, or an interactive element, that shows what is gone or changed** | Where what is wrong is a word or two set as text in the page's own markup (HTML, or an SVG's text; an element's, in its component), and the rest of it is still true, the words are corrected there. Otherwise asked (below). In a section that goes, it goes with it. |
 | **A new capability a page already claims** | The facts alone: the claim stands. |
 | **A new capability that earns a line** | One line (below). |
 | **A new capability worth more than a line** | Asked (below). |
@@ -252,7 +253,7 @@ none asks nothing. In this order, a question that does not fit going to the repo
 3. **Pictures that show the app as it no longer is** — one question that lists each with
    its page and what is wrong in it: „Redraw them next" first and marked „(Recommended)",
    its description saying that a design run starts after this one and shows candidates to
-   pick from; then „Leave them for now".
+   pick from (an interactive element it makes again by itself, with none to pick); then „Leave them for now".
 4. **A new capability worth more than a line**, a question each — „<Capability, in a
    visitor's words>: redesign <page> to give it a place of its own?", the text giving the benefit line the
    facts would take and its place in the facts' list of benefits (before the first benefit it makes a stronger
@@ -434,7 +435,8 @@ is redesigned has its pictures named in that run's note. `<page>` is the page's 
 `docs/site/run.md` → „The scope" gives it (`defaults.indexPage` the homepage):
 
 - **pictures**: `<s>/<page> the picture of <what> in <section> shows the app as it no
-  longer is (<what changed>): redraw it`;
+  longer is (<what changed>): redraw it`, „the interactive element" in place of „the picture"
+  for one;
 - **a page that gives a capability its place**, the look still exploring (`IDENTITY.md`, line 1):
   `<s>/<page> build on the current look and rework this page so that it carries
   <capability>: <its line in the facts>`; the look settled: `<s>/<page> new composition:

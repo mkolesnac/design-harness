@@ -190,8 +190,8 @@ start fresh.
 
 **A catch-up** is `/design-harness:improve` with nothing after it, or with the name of a
 site or a README alone. News of the product, such as "the yearly price is now $130", starts one too. It asks,
-in one go, only what the code can't answer: whether to take down a page or a customer's quote about a feature that is gone, redraw a picture that
-shows the old app, or redesign a page to give a new feature a place of its own. In the README it corrects what the code no
+in one go, only what the code can't answer: whether to take down a page or a customer's quote about a feature that is gone, redraw a picture,
+or a part of the page visitors can use, that shows the old app, or redesign a page to give a new feature a place of its own. In the README it corrects what the code no
 longer bears out, asking nothing. It takes `auto` too.
 
 A run that builds works in its own git worktree, commits on its branch, and ends with the

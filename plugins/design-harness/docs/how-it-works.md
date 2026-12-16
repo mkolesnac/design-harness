@@ -570,13 +570,13 @@ flowchart TD
 | A new feature is worth more than a line | You are asked whether to redesign the page to give it a place of its own |
 | A page is about nothing but a feature that is gone | You are asked whether to take the page down. Recommended: yes, sending its visitors to the nearest page |
 | A customer's quote praises something that is gone | You are asked whether to take the quote off the page. Recommended: yes |
-| A picture shows the app as it no longer is | A wrong word in a picture drawn in the page's code is corrected. Otherwise you are asked whether to have the picture redrawn. Recommended: yes |
+| A picture, or a part of the page visitors can use, shows the app as it no longer is | A wrong word in one drawn in the page's code is corrected. Otherwise you are asked whether to have it redrawn. Recommended: yes |
 
 The questions come together, before anything is changed, and each marks the answer Claude
 recommends. What doesn't fit into four is listed in the report, and you can answer it in the
-chat before you merge. If you choose to redesign a page or redraw a picture, Claude starts
+chat before you merge. If you choose to redesign a page or have something redrawn, Claude starts
 that design run for you once the catch-up's own updates are done, on the same branch, with the
-request already written. That run then has its own moments where it asks you, like any other.
+request already written. That run may then ask you things of its own, like any other.
 Merge once, when it has finished too.
 
 ### The README
