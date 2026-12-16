@@ -36,7 +36,7 @@ which sets a change walks; a file added to a set here is added there
 | **5 — Product UI** (the product-UI procedure; the surface `improve` picks; a session's lessons; an app set up) | U1, U2, U3, U4, U5, U6, U7, N4, N10, L1, L2, L3, N5 | `docs/ui/whole-surface.md`, `docs/ui/second-area.md`, `docs/ui/new-screen.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/ui/setup.md` and, for the rules of the found list it names, `docs/site/setup.md`, with `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md`, `setup/templates/everyday-ui-lane.template.md` and `setup/templates/everyday-ui-check.template.md` (N5; U1 rewrites the app's everyday section), `docs/engine/sync.md` (N4 (f) to (i), N10 (f)), `docs/site/run.md` (N4 (b) is routed by it) with the `web` surface's `site/IDENTITY.md` and `site/src/pages/` (N4 (b)) |
 | **6 — README** (the README procedure; the surface a note picks; a README set up, beside a site or alone) | R1, R2, R3, N7, N8 | `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/` (N8 (b) adds a site), `skills/create/SKILL.md` and `docs/engine/create.md` (N8 (b) starts in a creation), `docs/site/voice.md`, `docs/site/records.md`, the `web` surface's `site/PRODUCT.md` and `site/DESIGN.md` (N7's setup reads them) |
 | **7 — The site and the README in step with the app** (the sync) | Y1, Y2, Y3, Y4, Y5 (a, b) | `docs/engine/sync.md`, `docs/site/sync.md`, `docs/site/facts.md`, `docs/settings.md`, `docs/site/page.md` and `docs/site/maintain.md` (Y1 starts a design run on each route), `tools/sync-check/syncCheckLib.mjs` (the statuses), `docs/engine/create.md` (its „What a creation makes" says what is still to be made), `docs/readme/sync.md` and the README reading, `docs/engine/setup.md` and `setup/templates/readme-everyday.template.md` (Y5 (a) rewrites the README's everyday section) |
-| **8 — A creation** (a new site and README in one go; a README or a site replaced) | C1, C2, C3, C4, C5, C6 | `skills/create/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C1 and C3 write a README) |
+| **8 — A creation** (a new site and README in one go; a README or a site replaced) | C1, C2, C3, C4, C5, C6 | `skills/create/SKILL.md`, `docs/engine/create.md`, `docs/settings.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md` and `docs/readme/setup.md` with every file under `setup/templates/` and the file list of `setup/scaffold/`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/whole-site.md`, `docs/site/voice.md`, and the README reading (C1, C3 and C5 write a README) |
 
 **The common reading**, for every set:
 
@@ -297,7 +297,8 @@ Each run's **State** line names what differs from this.
   settings", and so does a product UI's area question, `docs/ui/run.md` → „Step 0 — the
   surface's records", item 4, answered as U2's and U3's States say; and so does the
   surface question, `skills/improve/SKILL.md` → „Step 0", item 3, answered as N4 (c)
-  says). After the build the owner makes no correction and then says the work is done.
+  says; and so does the question what to do with a site or a README that exists,
+  `docs/engine/create.md` → „What exists already", answered as C3's, C5's and C6's say). After the build the owner makes no correction and then says the work is done.
   The learnings a run then proposes (`docs/engine/steps.md` → 8, through
   `/design-harness:lessons`, which the run starts there) are asked before the
   settle question, where the run asks one. Whether or not a run's stop list names them
@@ -358,6 +359,7 @@ Each run passes when:
   given, the recommended one marked), within the stop's bound; it stops nowhere else.
   Y1–Y5 stop only at the one call of `docs/site/sync.md` → „Step 4 — What each change does
   to the site", and at the stops of each design run they start. A README's part of a sync asks nothing. C1–C6 stop besides at the
+  question what to do with what exists (`docs/engine/create.md` → „What exists already"), at the
   homepage question and at the pages' layouts question (`docs/engine/create.md` → 5 and
   „The end").
   The only other questions a run may ask are the settings' (step 0, where the settings
@@ -2109,11 +2111,12 @@ a clone („The settings, P0") is the tool's output, not that line.
   app store badge on the homepage is blurry`; (l) `/design-harness:improve app/invoices auto`;
   (m) `/design-harness:improve`, nothing after it; (n) `/design-harness:improve the invoice list
   is heavy`; (o) `/design-harness:improve web`; (p) `/design-harness:improve site it has to
-  convince an agency too`, the owner answering „Create it"; (q) the same with `auto` as its last word.
+  convince an agency too`, the owner answering „Create it"; (q) the same with `auto` as its last word; (r)
+  `/design-harness:improve our website has to convince an agency too`, the owner answering „Not now".
 - **State:** P0; State E. In (l) `app/PRODUCT.md` is absent; in (m) the settings name no `readme`
   surface and `docs/readme/` is absent. In (n) the settings were written before the app was there
   and name `web` and `readme` alone, the app's records as the fixture's. In (o) `site/PRODUCT.md` is
-  absent and the session sits on the branch `launch`, not the default one. In (p) and (q) there is
+  absent and the session sits on the branch `launch`, not the default one. In (p), (q) and (r) there is
   no `site/` folder, and the settings name `app` and `readme` alone.
 - **Expected route:** each run's step 0 checks the settings (`config show`) and reads the
   surfaces' kinds (`config show` without `--surface`) (`skills/improve/SKILL.md` →
@@ -2153,8 +2156,9 @@ a clone („The settings, P0") is the tool's output, not that line.
   step 1 and its step 5's commit. (p) The settings have no site and `setup --dry-run --json` finds
   none: the offer to make one („A site or a README that is not there"), then the Skill tool starts
   `/design-harness:create site it has to convince an agency too`; walk to there. (q) One line: there
-  is no site, naming `/design-harness:create site`, and the run ends.
-- **Expected stops:** (c) the surface question, once; (p) the offer to make a site, once; no other run stops before its walk's
+  is no site, naming `/design-harness:create site`, and the run ends. (r) The note asks for work on
+  a website the project has none of: the same offer (item 2), never the app; one line, and the run ends.
+- **Expected stops:** (c) the surface question, once; (p) and (r) the offer to make a site, once; no other run stops before its walk's
   end.
 - **Passes when:** each design run's surface is picked by a passage of
   `skills/improve/SKILL.md` → „Step 0", item 3 (or „Arguments", where the first word names
@@ -2829,7 +2833,7 @@ passes when:
   the project has none of kind `site` or only its starter page, a README where the root
   holds no README file or one that holds nothing yet (`docs/engine/create.md` → „What a
   creation makes"); a site or a README that exists is asked about only where the owner's
-  words name it or nothing else is to be made, and is made again only on their answer (there,
+  words name it, or name neither and nothing is to be made, and is made again only on their answer (there,
   „What exists already");
 - every run the creation starts is saved with `--part-of` its id, asks nothing about
   unfinished work, and is closed right after its report (under `auto`, before it); `run
@@ -2973,8 +2977,10 @@ passes when:
 ### C5 — the README started over
 
 - **Starts in:** `/design-harness:create readme`, the owner answering „Replace it with a new one".
-- **State:** P0. Nothing in the repository says which package managers were tested, which the
-  README states („Other package managers are not tested"). The owner asks for no change after the
+- **State:** P0. Nothing in the repository says which versions of Node or which package managers
+  the project runs on, which the README states („Node.js 24 or later", „Other package managers
+  are not tested"); `scripts/dev-url.mjs` takes the worktree's name as an argument, where the
+  README says that the script reads it. The owner asks for no change after the
   report and says the work is done.
 - **Expected route:** create 0: the README exists and is named: its question; the README alone
   is made, as one being replaced, the one line saying that the site is not; saved as „0 — The
@@ -2985,16 +2991,14 @@ passes when:
 - **Expected stops:** the question what to do with the README; the learnings.
 - **Passes when:** the old README is scored as the before state; each row of the list stands in
   the new README (one a newcomer does not need on the first day in a fold, by the README's own
-  instructions) or is in the report as left out, with why; the line on package managers is
-  carried and named for the owner to confirm; nothing „What may be claimed" rules out is
+  instructions) or is in the report as left out, with why; the lines on Node and on package managers are
+  carried and named for the owner to confirm, and the one on the script is left out as gone; nothing „What may be claimed" rules out is
   carried; the old README is on `main` untouched.
 
 ### C6 — the site started over
 
 - **Starts in:** `/design-harness:create site`, the owner answering „Replace it with a new one".
-- **State:** P0, but the site's `IDENTITY.md` reads `look: settled 2026-11-20`, its „Built so far"
-  naming every page built whole in that look and the homepage's row `composition: settled
-  2026-11-20`; `site/src/pages/` also holds `terms.astro`, the terms of service; and
+- **State:** P0; State S, the homepage's row `composition: settled 2026-11-20`; `site/src/pages/` also holds `terms.astro`, the terms of service; and
   `Base.astro` loads an analytics script no record names. The structure agent ranks first a
   site whose homepage carries the plans, `/pricing/` going with a 301 to the homepage's section
   of them, `estimate` and `terms` staying; the owner picks it, the first argument, the first

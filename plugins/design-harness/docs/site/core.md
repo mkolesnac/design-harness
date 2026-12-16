@@ -627,7 +627,7 @@ from the layout component the page imports). A whole-site run's inventory:
    stylesheet's component layer>"`, never a hand-written script — the page's slices, its sections and
    its pictures in one call per page, each a named group (`--slices --element
    "sections=…" --element "pictures=…"`). **On a placeholder page** (3 → „Assessment
-   A"), no section and no picture is captured alone — Assessment A returns no section
+   A"), no section and no picture is captured alone or read — Assessment A returns no section
    verdict there, and a new site's scaffold, the usual placeholder, names no section or
    picture class in its role index yet — and the capture list says so in one line; the
    page's slices are taken all the same. **A picture of the app shown only in a walked
@@ -1454,7 +1454,7 @@ from the layout component the page imports). A whole-site run's inventory:
   candidate's own pictures in `liked/` (`IDENTITY.md` names the candidate, and the
   gallery's `README.md` heads each group of pictures with its look), so a direction is
   placed by the page it is, not by its distance from the candidate — and, after the
-  owner's „new design language", neither includes the settled look's pictures in
+  owner's „new design language" or in a creation that replaces the site, neither includes the old look's pictures in `liked/` or
   `approved/` either; in a page rework once settled, neither includes the pictures of
   today's pages in `approved/`, for the same reason. What a reader's answer is printed as — which answers mark a page as misplaced
   or unfinished, and what else of the page is judged on the picture for what the owner
@@ -1489,7 +1489,7 @@ from the layout component the page imports). A whole-site run's inventory:
   (`IDENTITY.md`'s palette). The fixed core (`IDENTITY.md` → „Fixed and open") — less
   what `PRODUCT.md` → „What binds every design direction" fixes in every mode — is open
   while the look is exploring and reopened after it settles only by the owner's „new
-  design language" (`docs/site/run.md` → „Two modes"). How a candidate the owner has built is
+  design language" or by a creation that replaces the site (`docs/site/run.md` → „Two modes"). How a candidate the owner has built is
   recorded: `docs/site/look.md` → 3a → „Recorded when the owner has a candidate built".
 - **Impeccable's passages a project overrides.** A project's „Design-run instructions"
   may override
@@ -2174,7 +2174,8 @@ from the layout component the page imports). A whole-site run's inventory:
   body, the lines of a run whose note names only pictures. The fix mends the slip
   and no other word of the line, where the line is written once, and takes no copy path;
   the report lists each slip mended in a line the run did not write.
-  Four are reported and not fixed: a slip in a customer's own words; in a wording that is
+  Five are reported and not fixed: a slip on a page of record of a site a creation replaces
+  (`docs/engine/create.md` → 4); in a customer's own words; in a wording that is
   the owner's, dictated in the run (3 → „What the owner's words change") or fixed in
   `PRODUCT.md` (the guarantee, a wording a standing rule keeps); in a label or a document's
   text a picture shows as the app has it, which is the app's to mend first; and in a

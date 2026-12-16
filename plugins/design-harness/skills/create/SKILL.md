@@ -23,7 +23,8 @@ of `design-harness config show`. Every tool is called as `design-harness <tool>`
 
 `[site | readme] [note…]` — none is needed. `site` or `readme` as the first word, or words
 that ask for the site alone or the README alone („just the website"), make only that one;
-`app` is none of a creation's; every other word is about the product and goes to setup
+`app` is none of a creation's; words that say what to do with a site or a README that exists
+answer the question about it; every other word is about the product and goes to setup
 as the owner's brief (`docs/engine/create.md` → „What a creation makes").
 
 ## The files a run reads

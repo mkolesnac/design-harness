@@ -69,7 +69,8 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   options are the arguments in their order (3 → „The arguments, compared"), the first
   marked „(Recommended)", its description saying why in one line: the real evidence that
   backs it, or how many of the three comparison readers put it first and the words one of
-  them gave. The question's text says the page makes no argument today and, where every
+  them gave. The question's text says the page makes no argument today (in a creation that replaces the
+  site, that today's is not kept, since the owner asked for a new site) and, where every
   reader would have closed every argument, says that too. **On any page** the question's
   text also names each capability that is not published yet or that the run doubts, and what
   the owner can do about it (3 → „The material" → „Nothing is left out without asking").
@@ -974,7 +975,8 @@ picked argument's lines that rest on it are written again as a changed argument'
 
 On a run whose material holds selling points the product facts lack (3 → „The material"),
 print those too, each with the file it was read in, saying that the arguments rest on them
-and the build adds them to the product facts, and that the owner may strike one under „Other":
+and the build adds them to the product facts (but a carried row marked unchecked, named as the
+owner's to confirm: 5, below), and that the owner may strike one under „Other":
 a struck point leaves the arguments' lines as a correction changes them. Where no
 source could be read, one line says that the arguments rest on the facts alone.
 
@@ -1001,8 +1003,9 @@ each in „What the visitor has today, and what they believe", after what that v
 today, in the form the section's other lines take, with its mark, or without one where the
 owner worded it. **The selling points the facts lacked** (3 → „The material") go in the same
 way, in „What it does", one bullet each: the point, then „(from <its file, as the source's
-name and the path within it>)"; a point the owner struck stays out. So does the „Read from"
-line where the run asked for it, under the „Stage" line. The file's opening is brought in line as `docs/site/facts.md` → „Step 3 —
+name and the path within it>)"; a point the owner struck stays out, and so does a carried row marked
+unchecked (`docs/engine/create.md` → 2b). The „Read from"
+line, where the run asked for it, is written too, under the „Stage" line. The file's opening is brought in line as `docs/site/facts.md` → „Step 3 —
 Re-check what the file already says" → „A visitor with no frustration" says. An Open line for it leaves the facts' „Open" list. The stamp stays, since nothing else was checked, and the
 report names the lines: the merge is the owner's yes to them. A run that builds nothing
 writes none.

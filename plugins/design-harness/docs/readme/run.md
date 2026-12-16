@@ -45,7 +45,10 @@ surface's root, `surfaces.<s>.root`, as GitHub shows it on the repository's page
   a rework, whatever the diagnosis finds; its outline is written from the records and the
   outcomes, never from the old outline; the creation's carry-over list (there, 2b) goes to
   whoever writes the outline and to the builder, each carried row given its place in the README
-  or in a file it links to, and step 4 prints each one left out, with why; and where the
+  or in a file it links to, and step 4 prints each one left out, with why; a carried row marked
+  unchecked stands as it stood, held by none of „Facts come from the repository"
+  (`docs/readme/core.md` → 5), Assessment A's honesty rules (there, 3) and step 6's facts check,
+  whose agents are told which lines these are, and the report names it; and where the
   direction question is asked, neither „Fixes only" nor „Verdict only" is offered. A picture or a
   file only the old README showed stays in the repository and is named in the report.
 

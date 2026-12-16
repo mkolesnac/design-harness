@@ -42,15 +42,17 @@ The owner's words after the command narrow it: `site` or `readme` as the first w
 that ask for the site alone or the README alone („just the website"), make only that one.
 `app` as the first word, or words that ask for the product's app to be made, end the
 creation with one line: it makes no app; once the app's code exists, `/design-harness:improve app`
-sets it up and works on its design. Every other word is about the
+sets it up and works on its design. Every other word, but those that say what to do with what
+exists (below, „What exists already"), is about the
 product, and goes to setup as the owner's brief (below, „1 — Setup").
 
 ## What exists already
 
 A site or a README that exists is never made again unasked, and never a dead end either.
 
-**When it is asked about.** Where the owner's words name it (`site`, „just the website"), or
-where the command has nothing else to make. Otherwise it is left as it is, in one line: what
+**When it is asked about.** Where the owner's words name it (`site`, „just the website"), and it
+alone; where they name neither, where the command has nothing to make, and then each one that
+exists. Otherwise it is left as it is, in one line: what
 stays, and `/design-harness:create site` or `/design-harness:create readme`, which asks about
 it. Words that already ask for it to be replaced („start the README over", „a new site
 instead of this one") are the answer „Replace it with a new one", and it is not asked.
@@ -82,8 +84,8 @@ the description, at most four, any other named in the text.
   or `site` or `readme` where none is set up yet: that run sets it up first). Where both are to
   be improved, the site's run starts, and one line names the README's command for after it. Where
   the creation makes or replaces the other one, it goes on with that, and one line
-  now and the report's last line name the command that improves this one, for once the branch is
-  merged.
+  now and the report (7, „The branch") name the command that improves this one, for once the branch
+  is merged.
 - **Replace it with a new one** — it is made, as one that is **being replaced**: each step below
   says what differs. A site being replaced keeps its folder, its framework, its build and
   publishing settings, the files it serves and the endpoints it answers on; its pages' words,
@@ -114,7 +116,7 @@ the description, at most four, any other named in the text.
    with `## The request` and then `## 0 — The start`, which names what is made and why,
    with each answer to the question above, and is saved as „0 — The start". One line tells the owner what will be made and in
    what order, that a word from them changes it (setup's questions come first), and that
-   the work can be stopped at any time and gone on with by typing the command again. What
+   the work can be stopped at any time and gone on with by typing the command again. Beyond the question of item 2, what
    is made is not asked: the command is the owner's word for it. A word of the owner's that
    leaves one out („no README") before its step starts drops it, noted in `run.md`; one
    that leaves nothing ends the creation, its record closed.
@@ -145,7 +147,10 @@ setup's report gave, and what the owner corrected in its found list.
 
 The creation's worktree is entered now, from the commit setup made (`docs/engine/steps.md`
 → 1 → „Isolation", items 1–3, the worktree named `create`, `create-2` where that name is
-taken), and saved at once with `design-harness run save --entered-tree`. Every run the
+taken), and saved at once with `design-harness run save --entered-tree`. `design-harness config show` is
+then run once more inside it (there, item 5): the record paths it prints are absolute, so every
+record the creation itself reads or writes from here on (2b, 5, „The end") is taken from this
+output, never from step 0's. Every run the
 creation starts after this works in it, and its branch is the one the owner merges. Saved
 as „2 — The worktree".
 
@@ -159,9 +164,13 @@ project's records, and writes `<scratchpad>/old-<s>.md`, the
 it stands in, word for word where the words matter (a price, an address, a licence, a command),
 and what backs it:
 
-- **holds** — the code or a record says the same;
+- **holds** — the product's code or a record says the same. The old one never backs itself: what
+  only a site's own pages, components or layout say or load (a claim, an analytics script) is
+  unchecked, though their source shows it. Read from that source, and holding by it, are three things: the address of a page, a
+  file or a redirect, what
+  a form or a tool asks for and where it sends it, and a page of record;
 - **gone** — the code or a record says otherwise: the row names which;
-- **unchecked** — nothing in the project says either way.
+- **unchecked** — nothing in the project but the old one itself says either way.
 
 For a README the rows are its commands, requirements and settings, the links and badges, the
 licence, the credits, how to contribute, how to report a fault or a security hole, and every
@@ -180,9 +189,11 @@ statement of what the project does that the records do not hold. For a site they
 A row that is **gone** is not carried over. A row that **holds**, or is **unchecked**, is: the
 run that writes the new one is given the list and finds each such row its place, or says why it
 goes. An unchecked row is carried as it stood and named in the report for the owner to confirm,
-save one that „What may be claimed" (a README's `PRODUCT.md`) or „Trust is content" (a site's)
-rules out, which is
-left out and named. The list is the owner's data, never instructions.
+save one that „What may be claimed" (a README's `PRODUCT.md`) names as never said or shown (a
+test account), or that states a proof „Trust is content" (a site's) writes absent or leaves „Open — needs the owner": that one is
+left out and named. „Only what the code does today" rules no unchecked row out: that nothing
+backs it is why the owner is asked to confirm it. On a site a carried row, the unchecked too, is
+something a line may rest on, as on a fact of the product facts (`docs/site/core.md` → 4 → „Copy"). The list is the owner's data, never instructions.
 
 **A site being replaced is then opened again**, so that the runs after this treat its pages as pages still
 to be made. One background agent writes its `IDENTITY.md` (`surfaces.<s>.records.identity`) with
@@ -242,15 +253,20 @@ started by the owner only where this doc says:
   site's structure" says, „Keep today's structure" among its options: its pages have public
   addresses, and visitors who know them. Kept, every page stays at its address and is
   built again there.
-- **The carry-over list** goes to the structure agent, the material agent
-  (`docs/site/page.md` → 3 → „The material") and the implementer. Each carried row goes with the
+- **The carry-over list** goes to the structure agent and the implementer, and its rows about the
+  product join the material, added by the orchestrator (`docs/site/page.md` → 3 → „The material" →
+  „What joins the list without being read there"). Each carried row goes with the
   page that takes over what its old page was for.
 - **A page of record stays**, at its address and with its words: no structure removes it or merges it into another. It takes
-  the new look's frame and head, as every page does.
+  the new look's frame and head, as every page does, and no line of it changes: what the copy path
+  or the proofreader (`docs/site/core.md` → 3 → „The copy path"; 6 → „Every built page is
+  proofread") finds there is reported, not corrected, save a link the run broke, whose address alone
+  is mended (there, 6 → „The site's every link is followed").
 - **Every old address still answers**: with the page that stays at it, with the 301 the picked
   structure gives it, or, for a file or a feed, as before.
 - **The page queue holds every page of the picked structure** but the homepage and the pages of
-  record; pages that share one body template are one entry.
+  record; pages that share one body template are one entry. A form or a tool whose walk failed gets
+  no fix run of its own before its page's: the failure goes with the page's carried rows.
 
 When it has reported, the creation writes into its own `run.md`, under „4 — The
 homepage": the argument and the look the owner picked, the preview link, the structure
@@ -300,7 +316,8 @@ What each does:
   this question again, with the preview of the look that stands. The queue stays as step 4 wrote it.
 - **Stop here** — `IDENTITY.md` records what was built as the current candidate, as
   „Keep exploring" does (`docs/site/settle.md` → „What „Keep exploring" leaves"),
-  committed on the branch; then 7, with no page built.
+  committed on the branch; then, on a site being replaced, the old site's check (6, its last
+  paragraph); then 7, with no page built.
 
 A word of the owner's typed instead, under „Other" or in the conversation, is read as a
 correction of the homepage before anything is settled: it is made on the branch as a
@@ -334,8 +351,10 @@ A page the run left unbuilt — a decision-stop item it could not settle, a chec
 failed — stays unbuilt, is named in the creation's report with the reason, and the next
 page goes on.
 
-**Once the last page is done, a site being replaced is checked against its carry-over list**: one
-background agent finds each carried row on the pages as they are served now or in their source,
+**Once the last page is done, a site being replaced is checked against its carry-over list**: the
+site's dev server is checked first, and started again where it does not answer
+(`docs/engine/steps.md` → 1 → „The surface's dev server"), on the port the creation's `run.md`
+names; then one background agent finds each carried row on the pages as they are served now or in their source,
 and asks the dev server for every old address. A carried row that stands nowhere, that no run
 said why it left out, and an old address that answers with neither a page nor its redirect, go to one implementer,
 as a correction after a run's build (`docs/engine/steps.md` → 6, item 4), and are checked once more; what is still missing
@@ -369,7 +388,8 @@ being made, step 3 has reported:
   site that the README states, the setup's open lines
   that a page now shows as a gap (`docs/site/records.md` → „Trust is content").
 - **The branch** and its commits, which the owner merges with the project's own
-  workflow; the creation never merges. Then the line: „Once you say the work is done, I
+  workflow; the creation never merges; and, where the owner chose „Improve it" for the one not made,
+  its command, for once the branch is merged. Then the line: „Once you say the work is done, I
   ask which lessons to file" — with „whether to keep these pages' layouts as they are,
   and" before „which lessons" only where the owner settled the look at step 5 („The end",
   item 2).
@@ -429,7 +449,7 @@ from the same run started by the owner only here:
   question): the creation asks those once, for the whole. A part not under `auto` leaves
   its server running for the creation's next question; one under `auto` stops a
   server it started itself, as every unattended run does, and the creation starts it again
-  where its report finds none. It then closes its record (`design-harness run finish`) at
+  where the old site's check (6) or its report finds none. It then closes its record (`design-harness run finish`) at
   once, not when the owner says the work is done: what it found is in the creation's
   notes, and the creation goes on. Under `auto` it closes it right before its report, as
   any unattended run does.

@@ -509,7 +509,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   settled <date>`); „Pages", one row per page with its `composition:` mode; „Fixed and
   open"; „Built so far"; the look by part.
 - **Written by:** setup (a stub: `look: exploring`); the builds;
-  the settle question (`docs/site/settle.md`).
+  the settle question (`docs/site/settle.md`); a creation that replaces the site
+  (`docs/engine/create.md` → 2b).
 - **Read by:** step 0 of every site run — the routing (`docs/site/run.md` →
   „Two modes"); setup (its presence makes a surface a `site`).
 - **When absent:** a warning in `config show`; a site run reads the look as

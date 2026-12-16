@@ -442,9 +442,10 @@ fourth covers your whole site.
   and the hidden descriptions of pictures that blind visitors hear. It marks only definite
   mistakes: a misspelling, a missing or doubled word, wrong grammar, or one name spelled
   two ways. Claude corrects these, also in text that was there before the run, and the
-  report lists what it corrected there. Four kinds are only reported: a customer's own
+  report lists what it corrected there. Five kinds are only reported: a customer's own
   words; wording that is yours, such as your guarantee or a line you dictated during the
-  run; text copied from your app; and lettering that is part of a generated picture.
+  run; text copied from your app; lettering that is part of a generated picture; and, when you
+  replace a site, the text of its legal pages and dated articles.
 - **How the page looks elsewhere.** People also meet a page in a search result, in a
   browser tab and as a link in a message. So a page the run designed as a whole gets a
   description, the one or two sentences a search engine can show under its link. Claude
@@ -639,8 +640,8 @@ add `site` or `readme` to make only one of the two. Any other words are read as 
 
 **If you already have one**, nothing is overwritten. When only one of the two is missing,
 the command makes that one and leaves the other alone. When you name something that exists
-(`/design-harness:create site`), or nothing is missing, it asks what you want. With both there,
-it asks about each one separately, so you can replace one and leave the other. If your words
+(`/design-harness:create site`), or nothing is missing, it asks what you want. If you
+name neither and have both, it asks about each one separately, so you can replace one and leave the other. If your words
 already ask for a new one, such as "start my site over", it doesn't ask.
 
 - **Improve it** keeps what is there and makes it better. Claude starts a design run on the
@@ -664,7 +665,8 @@ already ask for a new one, such as "start my site over", it doesn't ask.
 You then pick a new message and a new look, as for a new site. Keeping today's message or look
 is not offered, because you asked to start over. If you stop before every page is built again,
 the remaining pages keep their old text under the new header and footer. They work, but
-the site is half old and half new, so you may want to finish it before you merge.
+the site is half old and half new. If you don't want to publish it like that, let Claude build
+the rest before you merge.
 
 To keep your pages and what they say and change only the look, don't replace the site. Type
 `/design-harness:improve site new design language` instead.
@@ -941,7 +943,7 @@ answer or ask for something different.
 | 2 · Look | Your app's sign-in: an email and password, or "I'll sign in myself" in a browser it opens. A password is never written down | app; also a site run or a README run that shows screenshots of your app |
 | 3 · Diagnose | Where to read about your product, only before a page's message, when it isn't in this repository and you haven't said | site |
 | 3 · Diagnose | A fix that a rule of yours forbids, or a part of a new screen's brief that one forbids: the narrower fix, "allow it this run only", or leave it (at most three per run) | all |
-| 4 · Propose | Which alternative, only when it drew several, with "keep today's" as an answer too, except on a site being replaced | all |
+| 4 · Propose | Which alternative, only when it drew several, with "keep today's" as an answer too, except on a site or a README being replaced | all |
 | 4 · Propose | The site's structure (whole-site runs, but in `/design-harness:create` only when it replaces a site), the page's message, the look or layout, whether to build a new layout when Claude recommends your current page, which of two versions of a section, redrawn pictures and photographs | site |
 | 4 · Propose | Which account's screens the README may show, only when it needs a screenshot of your app and your notes name no account | README |
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |

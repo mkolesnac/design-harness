@@ -100,7 +100,8 @@ From the project root:
    asked; under `auto`, nothing — and run it again. Under `auto`, where the file is missing and
    `design-harness setup --dry-run --json` finds no surface that has its records, nothing is
    written, since nobody can say what each folder is: the run ends as „A surface not set up
-   yet" (below) says. Where setup finds no surface, no
+   yet" (below) says, or, where there is no surface and no README at all, or the arguments or the note ask for a site
+   or a README there is none of and for nothing that is there, as „A site or a README that is not there" does. Where setup finds no surface, no
    settings are written, and the project's README, where it has one, is the one surface a
    run can take (below, „A surface not set up yet"); with no README either, there is
    nothing to design yet: the run offers to make them (below, „A site or a README that is not
@@ -115,7 +116,11 @@ From the project root:
    site, the app, or a page or a screen that none of their surfaces holds, `design-harness setup --dry-run --json` is run,
    and the one surface it finds there that the request is about and the settings do not name is added as `docs/settings.md` →
    „Writing the settings" says, with `--surface <s>`, the others kept; it is then one like any
-   other. Then, but under `--verify` and for a site's record task (item 4), **the unfinished runs**: read
+   other. Where it finds no site and the arguments or the note ask for work on the project's website, or
+   they ask for work on a README, the project root holds none and the settings name no such surface, the run
+   offers to make it (below, „A site or a README that is not there") and takes nothing further of this
+   step; where they ask for something of a surface that is there too, it goes on with that one instead, and
+   names `/design-harness:create site` or `/design-harness:create readme` for the other in one line. Then, but under `--verify` and for a site's record task (item 4), **the unfinished runs**: read
    `docs/engine/saved-run.md`, which every run follows from here to its end, and take its
    „An unfinished run" — where an earlier design run or sync this command is about was cut
    short, or with no argument a setup, the owner is asked whether to go on with it, and a run that goes on with one skips
@@ -130,7 +135,8 @@ From the project root:
    asked: the run goes to item 3's surface question. A surface the owner names there under
    „Other", and nothing more, is item 3's: a run on the whole of it. Any other words they type
    there are read as the arguments, this decision taken on them.
-3. **The surface.** Under `--verify`, the spec's head names it (below); otherwise the
+3. **The surface.** A site or a README that item 2 found missing is none of these, and the words
+   about it pick nothing. Under `--verify`, the spec's head names it (below); otherwise the
    one the first word names (a plain word that stands for several: among those alone, by the
    rest of this item); else the README, where the note is about it, whether it is a surface yet or
    not; else the settings' only surface, or, in a project with no settings, the README (item 1)
@@ -208,10 +214,11 @@ order, where it stops, and how it ends.
 Asked for something that does not exist, the run offers to make it, so the owner has no second
 command to type. One `AskUserQuestion` call, one question, at step 0, before anything is saved:
 
-- **the arguments name a site or a README there is none of** — „You don't have a website yet. Do
+- **the arguments or the note ask for a site or a README there is none of, and for nothing that is
+  there, and no surface of its kind is in the settings** — „You don't have a website yet. Do
   you want me to create one?" („a README"): „Create it (Recommended)" („Asks a few questions about
   your product, then builds it on a branch of its own"), then „Not now" („Nothing is changed");
-- **the project holds no surface and no README** — „There is no website, app or README here yet.
+- **the project holds no surface and no README, and the arguments name neither a site, an app nor a README** — „There is no website, app or README here yet.
   What do you want me to create?": „A website and a README (Recommended)", „Just the website",
   „Just the README", „Nothing for now".
 
