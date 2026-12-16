@@ -159,7 +159,12 @@ pick".
     reads as in its caption (each site its renders are named for, where they name two). The renders made again are read
     once more, alone, copied as `c1.png` … into `<scratchpad>/likeness-2/candidates/` and
     read with `--out-dir <scratchpad>/likeness-2` beside the same references, their key in
-    `<scratchpad>/likeness-2-candidates.md`. A new round's pairs are read the same way before they are
+    `<scratchpad>/likeness-2-candidates.md`. The directions agent returns, beside its
+    renders, what the readings found: each direction still named, with the site or sites
+    `<scratchpad>/likeness-key.md` gives the references its renders are named for, each
+    direction it wrote again, and each reading that failed; the orchestrator takes from
+    that return the likeness part of the sheet's captions, and which directions its
+    recommendation must pass over („One sheet"). A new round's pairs are read the same way before they are
     shown, in folders numbered on from the last. A pair redrawn for the owner's change, or
     two combined, is read so too, but a direction the reader names there is not written
     again, since the owner picked it: it goes on the sheet with the site it reads as in its

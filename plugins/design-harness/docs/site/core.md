@@ -258,7 +258,9 @@ The shared rows extend so:
   mocks (none on a run that builds on the candidate, `docs/site/page.md` → „Build
   paths", or in a settled run that is not a page rework, `docs/site/maintain.md` → 3 →
   „C. The page's first screens"), and the renders and blind transcriptions of any generated picture of the app
-  their screens carry (below, „Build paths"); on a settled page rework, the roll's seed
+  their screens carry (below, „Build paths"), and, on a run that renders directions, what
+  the likeness readings found (`docs/site/look.md` → 3 → „B. The language" → „Then the
+  renders are read for likeness to the craft bar"); on a settled page rework, the roll's seed
   reference and three cards with their comps, then the picked composition's other
   sections comped and the composition drawn by one builder. On the look route the
   directions agent is resumed to build the picked pair in code (`docs/site/look.md` → 3
