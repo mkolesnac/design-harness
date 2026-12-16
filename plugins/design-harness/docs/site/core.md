@@ -76,7 +76,7 @@ the answer into the product facts.
 
 **Every stop is asked with one `AskUserQuestion` call** (a stop of more than four
 questions asks the rest in further calls, each straight after the one before), made
-after the message that prints the arguments or links the sheet (the shared step 4 →
+after the message that links the sheet (the arguments': `docs/site/page.md` → 4; the shared step 4 →
 „The direction choice is asked only after the user can see it"); a run does not end its
 turn on a written request for an answer. „Other" takes what the options cannot hold:
 two combined, a change named, all rejected for a new round.
@@ -322,7 +322,7 @@ today's page at the judging width, four to a response (`docs/site/page.md` → 3
   `surfaces.<s>.records.voice`; without one, from the product facts, the persona cards naming whom each is for), then
   three or four
   arguments built from them, compared side by side by three blind readers, given to the
-  owner as text and picked first, today's
+  owner as text, side by side on one sheet, and picked first, today's
   argument the recommendation unless real evidence backs another; then, while the look
   is exploring, three design directions, each a complete language (type, palette,
   grounds, composition, how the product is shown, components, motion), rendered in the
@@ -1047,7 +1047,7 @@ from the layout component the page imports). A whole-site run's inventory:
   goes back to the writer in one fix round; of several arguments, the one the owner picks
   then gets one more (`docs/site/page.md` → 3 → „The picked argument's round"). A line still
   marked after the first round reaches the owner with that check's words, printed with the
-  lines (step 4), and the build uses it, or the line taken in its place once the owner has
+  lines (step 4) — of several arguments, only the picked one's, after its round —, and the build uses it, or the line taken in its place once the owner has
   picked — save a line the argument agent still finds untrue to the product facts or to the
   trust slot it states, which is
   left out, today's line standing where the page has one and, where it has none, the
@@ -1071,7 +1071,13 @@ from the layout component the page imports). A whole-site run's inventory:
     each section must leave. It writes in the page's language (`surfaces.<s>.language`) from the first
     draft, with no version in another language in between. For several arguments
     its prompt carries `docs/site/page.md` → 3 → „A pain picks the promise, and the page
-    says it plainly" whole and the register sheet (there, „The register"). For the hero headline and
+    says it plainly" whole and the register sheet (there, „The register"), and it writes each
+    argument's page into a file of its own, `<scratchpad>/copy/<argument>.md`, in the form
+    `design-harness copy-sheet --help` gives, which the owner's sheet is drawn from
+    (`docs/site/page.md` → 4): every line a visitor would read, its runners-up under it, and
+    the fix rounds change the lines there. Where the page makes an argument today, it writes
+    one file more, `copy/today.md`, the page's lines in rendered order as „Keep today's
+    argument" would leave them. For the hero headline and
     every changed heading it writes three candidates, each passing Voice, ranks them and
     returns the best first with one line on why it beats the others; leads, captions and
     buttons once. It reads the page through once more in place, every line beside the
@@ -1139,7 +1145,7 @@ from the layout component the page imports). A whole-site run's inventory:
     every sentence that tells how the app behaves where it should say what the visitor
     gets. Whether a sentence is natural in the language is the evaluator's call, since
     this reader shares the writer's ear. Its flags go to the fix round with the rest, and
-    the owner sees any still standing beside the line. In a fixes run it reads every
+    any still standing reaches the owner as every mark does (above). In a fixes run it reads every
     heading and lead of the page, kept and changed alike. On a rework it reads every
     argument's lines before the owner is asked to pick one.
     - **Each argument read whole, for whether it persuades.** On a run that writes
@@ -1166,9 +1172,8 @@ from the layout component the page imports). A whole-site run's inventory:
       the argument agent's check after the round reads it three ways („The argument
       agent's check"). After that round the reader reads the argument whole once more,
       for these two questions, and reads per section only a section whose heading or
-      lead that round wrote from a changed note. Its last answers reach the owner beside each argument at
-      the arguments stop, whatever they say (`docs/site/page.md` → 3 → „A. The argument,
-      as text"), and rank nothing: how a model reading as a visitor answers is not
+      lead that round wrote from a changed note. Its last answers reach the owner in a few words under each argument on the sheet of
+      the arguments stop, whatever they say (`docs/site/page.md` → 4), and rank nothing: how a model reading as a visitor answers is not
       evidence (`docs/site/page.md` → 3 → „Several arguments on a rework"). Today's
       argument is not read whole: its lines go through the copy path as on any run,
       and „Keep today's argument" reaches the owner without these answers.
@@ -1937,9 +1942,10 @@ from the layout component the page imports). A whole-site run's inventory:
   its proofs in order, the current page's beside it, or one line saying the page already
   makes it, or, on a page that makes no argument today (`docs/site/page.md` → „Where a
   site run stops" → „The arguments, as text"), one line saying so. On a run that wrote
-  several arguments, what it prints next:
+  several arguments, the sheet of them stands in place of this print:
   `docs/site/page.md` → 4.
-- **The lines with their runners-up.** Every changed heading and lead is printed as the
+- **The lines with their runners-up.** (On a run that wrote several arguments, when and which:
+  `docs/site/page.md` → 4.) Every changed heading and lead is printed as the
   writer ranked it — the line the run builds unless one taken after the owner's pick replaces it (5 → „The spec"), then its runners-up under it, with any mark
   the copy path left on it („not evaluated" included, which a runner-up carries when the
   line above it passed) and any copy-fit finding still open on its section (3), a newly

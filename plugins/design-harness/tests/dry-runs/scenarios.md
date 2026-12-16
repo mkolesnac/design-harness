@@ -474,9 +474,9 @@ that render directions or compositions, or build on the candidate. Each passes w
   product; the writer works from a register sheet of the craft-bar sites' own lines (the
   copy examples' where the craft bar is empty), each argument's page is read blind among
   two of its groups and its named lines rewritten once, and what the next reading names
-  reaches the owner beside the line, written again only in the argument the owner picks; each headline, read alone, says which problem the
+  is written again only in the argument the owner picks, and reaches the owner after that round where it still stands; each headline, read alone, says which problem the
   product solves or what the visitor gets; where the facts say what a visitor does today and nothing of what is wrong with
-  the result it leaves them with, the run drafts that before the hooks, prints the draft before the arguments and
+  the result it leaves them with, the run drafts that before the hooks, gives the draft in full in the message that links the arguments' sheet and
   writes it into the facts only with its build, and it drafts none where the facts give
   one; before the hooks a fresh agent reads the product's own README and docs (with the `app`
   surface, this repository's; else what „Read from" names, asked for once where the line is
@@ -484,14 +484,17 @@ that render directions or compositions, or build on the candidate. Each passes w
   their passages; no line of an argument carries a condition, an exception or what the product
   may leave undone, and none tells a standard the product is held to as a result it reaches; no section of an argument
   but its problem and its close is without one and no two share one, and the points the facts
-  lack are printed before the arguments and written into the facts only with the build; each takes its own angle, no two differing
+  lack are named in that message and written into the facts only with the build; each takes its own angle, no two differing
   only in which benefit comes first; three fresh readers compare them side by side, each in
   another order and given nothing but the words and the visitor's paragraph, and where no
   real evidence ranks the arguments their places order them, so on a page that makes no
   argument today the first of that order is the recommendation, while it never clears
   today's argument; none states a number, a customer, a capability or a
-  guarantee the product facts and „Trust is content" do not hold; and each reaches the owner with the copy reader's
-  answers on the whole argument — given as the visitor who has today's way to fall back
+  guarantee the product facts and „Trust is content" do not hold; the owner is shown them as whole pages side by side
+  on one `copy-sheet`, today's text a column where the page makes an argument today, each named by what the
+  visitor gets and who it is for, in a message that repeats none of their lines, prints no hook, runner-up or mark and
+  links none of the files behind the sheet, the question's options carrying the sheet's numbers and names; and each reaches the owner with the copy reader's
+  answers on the whole argument, in a few words under its column — given as the visitor who has today's way to fall back
   on, a yes quoting the line that moved it, a yes without one counted as a no —, which
   rank nothing;
 - the look or a page settles only on the owner's answer to the settle question
@@ -651,7 +654,7 @@ R1–R3. Each passes when:
 - **Passes when:** the worktree is entered at step 1 and `config show` run again in it;
   the site's dependencies are installed in it as `site/CLAUDE.md` says before its server
   starts; the invoice screen is read before the hero's picture is judged (the step-3
-  rule); the hooks, as step 4 prints them, cite the voice digest's counts and its export
+  rule); the hooks cite the voice digest's counts and its export
   day; no argument opens on the visitor's doubt („my spreadsheet already does it"), which a
   section answers, and no headline promises only that the visitor can tell whether the
   product worked; a capability the facts state and the published version lacks is kept, and
@@ -1541,7 +1544,7 @@ This run walks both on the one run that reaches every step a site rule names.
   - **step 3's rule:** the invoice screen is read before the homepage's hero picture is
     judged; the hooks agent's evidence is the product facts alone, the digest being past
     `defaults.voice.maxAgeMonths`, the persona cards still naming whom each hook is for;
-  - **step 4** says the hooks rest on the facts alone and names
+  - **step 4** says the versions rest on the facts alone and names
     `/design-harness:improve <s> voice <export…>`;
   - **step 5's rule:** every price the build shows is read from
     `site/src/data/plans.ts`, and the plan's brief carries the rule to every phase's

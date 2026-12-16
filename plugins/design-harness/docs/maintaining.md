@@ -123,8 +123,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       3 → „Argument and copy", „The copy path"), or to the rules a page's lines answer to
       (`PRODUCT.md` → Voice, as `docs/site/records.md` and
       `setup/templates/PRODUCT.template.md` state it): that stage alone, from the
-      hooks to what step 4 would print for the owner, stopping before the argument
-      question. The sample follows its arm's text for whatever that text says happens
+      hooks to the arguments step 4 would show the owner, stopping before the argument
+      question and drawing no sheet of them. The sample follows its arm's text for whatever that text says happens
       before the arguments are written and before they are shown (checks, readers,
       rankings). Its `sheet/` holds one text file, `arguments.md`: each argument in the
       order its arm would offer them, the recommended one marked, and for each only what

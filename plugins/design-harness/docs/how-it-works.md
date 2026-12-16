@@ -298,8 +298,15 @@ whom, in what order. And it lets you choose the site's *look*.
 
 ### The page's message
 
-A run that redesigns a page proposes three or four messages as plain text, and you pick
-one, or keep the message the page has. A small fix never asks.
+A run that redesigns a page writes three or four versions of the page's whole text. Each
+makes a different message. You see them side by side in one picture, and you pick one or keep
+the text the page has. A small fix never asks.
+
+In the picture each version is a column: the whole page from top to bottom as a plain grey
+sketch, with the words a visitor would read and grey boxes where pictures will go. Above
+each column stand its name and who it is for, and below it what the test readers said. The
+sketches all look alike on purpose, because you are choosing only the words. The look and the
+layout come afterwards.
 
 **1. Claude gathers what there is to say.** It reads your product's README and the guides
 written for your customers, and lists what a visitor would tell a colleague about: what
@@ -312,7 +319,7 @@ once and remembers the answer.
 **2. It fills the gaps and shows you.** Two things may be missing from your product facts:
 something your product's own docs say it does, and what bothers your visitors about the
 way they manage today. Claude takes the first from your docs and drafts the second as its
-own guess. You see both above the messages. To refuse or correct one, say so under "Other"
+own guess. You see both next to the link to the picture. To refuse or correct one, say so under "Other"
 when you pick a message. What you leave standing is written into your product facts when
 the page is built, the guesses marked as guesses. Like the page itself it is on the run's
 branch, so your main branch gets it only when you merge.
@@ -334,9 +341,9 @@ product facts or your product's docs.
   would remember, and whether it would take the page's next step, such as asking for
   access, or carry on as it does now. A "yes" must quote the line that convinced it, and
   one that quotes nothing counts as a "no". After a "no", Claude reworks that message
-  once. You see the final answer beside the message.
+  once. You see the final answer below the message's column.
 - **Three more visitors** each compare all the new messages side by side. Their choice
-  decides the order you see them in.
+  decides the order you see them in, and each message shows the places it got.
 
 **5. It recommends one.** If your page has no message yet, the one the three visitors
 preferred is recommended. If your page already has a message, Claude recommends keeping it,
@@ -344,11 +351,11 @@ unless real evidence speaks for another: a count of what your customers and pros
 actually said, or figures you give it, such as sign-ups. Claude playing a visitor is a guess, not
 evidence.
 
-**6. It polishes the one you pick.** Some lines reach you with an objection beside them, such
-as a sentence that still sounds stiff. Once you have picked a message, Claude rewrites those
+**6. It polishes the one you pick.** The readers may still object to some of its lines, such
+as a sentence that sounds stiff. Once you have picked a message, Claude rewrites those
 lines once more and has them read again. A new line is used only if it does better than the
-one you picked. Claude shows you each change beside the old line, and you can ask for the
-old one back. It never rewrites a line you worded yourself or said to keep.
+one you picked. Claude shows you each change beside the old line, any objection that is left,
+and two other headlines it wrote for the page. You can ask for an old line or another headline. It never rewrites a line you worded yourself or said to keep.
 A line that isn't true is left out, unless you worded it: then it is used, and the report
 says so.
 
