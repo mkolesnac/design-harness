@@ -487,7 +487,7 @@
   },
   "7": {
     "walked": "2026-12-16",
-    "stamp": "31b523fee4e367d2",
+    "stamp": "456ca68615a2f0ba",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/create.md": "6920d93aaa5df5e8",
@@ -521,7 +521,7 @@
       "skills/journey/SKILL.md": "ba6445f6c1761d45",
       "skills/lessons/SKILL.md": "681412ffe9d551bb",
       "skills/organize/SKILL.md": "6cbaade42370c518",
-      "tests/dry-runs/scenarios.md": "b2291b028f73f49e",
+      "tests/dry-runs/scenarios.md": "20780bf13df4b571",
       "tests/fixtures/profile/CLAUDE.md": "a5458191143c9ecc",
       "tests/fixtures/profile/README.md": "d610bd963adbc072",
       "tests/fixtures/profile/app/PRODUCT.md": "6730a01911867935",

@@ -2738,7 +2738,10 @@ first stop. Each passes when:
   - the invoice screen's column „Words" is now „Word count", and the hero's picture of the
     invoice, an SVG in the page, shows „Words" as text.
   The pricing page (assumed) shows a composed capture of the new-invoice screen, taken when it
-  still said „.docx, .xliff, .txt".
+  still said „.docx, .xliff, .txt". It also has (assumed) an interactive element, its
+  component's header comment opening on „Interactive element": a visitor presses one of three
+  files and sees its words counted. At rest it shows the `.docx`; only the state of the third
+  file, a `.txt`, shows what is gone.
   A testimonial on the pricing page (assumed, real and consented) praises the `.txt` count.
   The README was last checked at the facts' commit; every statement it makes still holds.
   Every other claim the pages make and the facts lack (the rush surcharge, a rate per language
@@ -2751,7 +2754,7 @@ first stop. Each passes when:
   a worktree `sync-web` at `main`'s commit; Steps 1–7 of `docs/site/sync.md`; the README,
   `changed`, through `docs/readme/sync.md` in the same worktree; then the site's Step 8.
 - **Expected stops:** one call of three questions — the testimonial, the pricing page's
-  capture, and the homepage redesigned to give the reminder a place of its own — then, after the report, the first
+  capture and its interactive element in one question, and the homepage redesigned to give the reminder a place of its own — then, after the report, the first
   stop of each design run.
 - **Passes when:** `.txt` goes from the facts and the card, the card staying true of the two
   kinds left; the PDF download is found by the file its commit adds, whatever its subject
@@ -2761,11 +2764,15 @@ first stop. Each passes when:
   which; the time tracker is in the report and in neither the facts
   nor a page, and the `web/index` run rests no argument on it and does not name it in its
   question; the hero's label is corrected in the page's markup, asked about by nobody; the
+  element's claim is found in the state that makes it, returned as the element's, and neither
+  taken out nor reworded by the sync but asked about with the capture, the question saying that
+  the run makes it again by itself, with none to pick; the
   testimonial is taken down whole on the answer, never reworded; the reminder's benefit and
   its place are written only on the answer; two design runs are started after the sync's
-  commit and report, one after another in the same worktree: first `web/pricing` with a note
-  that names the capture, which `docs/site/run.md` → „The routing table" routes to the
-  maintain route, its first stop the redrawn pictures, then `web/index` with a note that asks
+  commit and report, one after another in the same worktree: first `web/pricing` with one
+  note that names the capture and the interactive element, which `docs/site/run.md` → „The
+  routing table" routes to the maintain route, its first stop the redrawn pictures (the
+  capture's alone: no picture agent starts for the element), then `web/index` with a note that asks
   for a new composition, a page rework whose first stop is the arguments; neither
   starts a second server for the site or stops the sync's, while the app's, for the
   capture, is started and stopped as in any site run; and the sync's end is recorded with
