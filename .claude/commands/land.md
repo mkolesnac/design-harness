@@ -8,8 +8,9 @@ argument-hint: "[commit message for uncommitted work]"
 Sessions that work in parallel each work in a git worktree of their own, so one session's
 edits never reach another's dry-run walkers (`plugins/design-harness/docs/maintaining.md` →
 „Parallel sessions"). In a worktree `/commit` commits without trying or walking; the trial
-and the dry runs are run here, once, on the text that reaches `main`: this branch's change on top of everything
-landed before it. This command never pushes.
+and the dry runs are run here, on the text that reaches `main`: this branch's change on top of everything
+landed before it. `main` is claimed only for the last rebase and the merge (step 5), so
+other sessions walk at the same time. This command never pushes.
 
 **This command is terminal**: it ends with the branch on `main` and the worktree removed.
 Do not run it while follow-up work on this branch is still open.
@@ -48,18 +49,11 @@ be removed. Ask whether to commit them; nothing is discarded unless the owner sa
 
 ## Step 2 — Rebase onto main
 
-First claim `main` for this landing: two sessions walking at once send each other's walks
-back to the start.
-
-```
-node plugins/design-harness/tests/dry-runs/ledger.mjs claim
-```
-
-Where it names another session's landing (exit 3), say so and wait for it with one
-background command, then go on: `until node plugins/design-harness/tests/dry-runs/ledger.mjs
-claim; do sleep 30; done`. A session that is open but has stopped landing keeps its claim:
-ask it (`SendMessage`), or the owner. The claim is released in step 6, and at every stop
-that leaves this landing for later.
+Steps 2 to 4 take no claim on `main`: other sessions may be rebasing, testing and walking
+at the same time, each on its own worktree. A landing that reaches `main` meanwhile costs
+this one only the sets its change touched: the ledger records each set against the text it
+passed on, and step 5's rebase walks again only what that landing changed. `main` is
+claimed in step 5, for the last rebase and the merge.
 
 ```
 git rebase main
@@ -152,9 +146,24 @@ Run the leak check once more: it reads the new message.
 
 ## Step 5 — Onto main
 
-If `main` moved while this ran (`git merge-base --is-ancestor main HEAD` fails), go back to
-step 2: the rebase brings the new landing in, and `status` then names only the sets it
-touched.
+Now claim `main` for this landing: from here to the merge, no other landing may move it.
+
+```
+node plugins/design-harness/tests/dry-runs/ledger.mjs claim
+```
+
+Where it names another session's landing (exit 3), say so and wait for it with one
+background command, then go on: `until node plugins/design-harness/tests/dry-runs/ledger.mjs
+claim; do sleep 30; done`. A session that is open but has stopped landing keeps its claim:
+ask it (`SendMessage`), or the owner. The claim is released in step 6, and at every stop
+that leaves this landing for later.
+
+If `main` moved since step 2 (`git merge-base --is-ancestor main HEAD` fails), bring it in
+while the claim is held: rebase as step 2 says, run step 3, then step 4's dry runs.
+`status` names only the sets the new landings touched, and only those are walked and
+recorded, and the result committed, as step 4 says. The trial is not made again unless a
+conflict's resolution changed what this branch's change draws. Then check again: with the
+claim held, `main` moves only by a commit made outside any landing.
 
 `main` is checked out in the main tree, and a session isolated in a worktree may not run git
 there. So leave the worktree first, keeping it: `ExitWorktree` with `keep`, which takes the
@@ -165,7 +174,8 @@ git merge --ff-only <branch>
 ```
 
 - **Refused because `main` moved** in the moment between the check and the merge: enter the
-  worktree again (`EnterWorktree` with its path) and go back to step 2.
+  worktree again (`EnterWorktree` with its path) and bring it in as above, under the claim
+  this session still holds.
 - **Refused because the main tree holds uncommitted changes to files this branch changed:**
   stop and name the files. They are another session's work, and are never stashed, reset or
   overwritten here; the worktree stays for the owner to land once they are committed.
