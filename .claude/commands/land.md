@@ -132,8 +132,8 @@ with the fixes in it (`git diff --merge-base main`), which `git diff main...HEAD
 out until they are committed; each walker its set's parts, made anew after the fix. Only a
 failure is fixed here, with the contradictions no run met where a run of the round failed;
 those of a round where every run passed, and every note, are follow-ups, judged before the
-report (step 7), but for what is found before the sets walk in parallel, which `/commit` step 4 →
-„The dry runs" items 1 and 2 judge and offer once, before they do. Skip the walk only when the owner says so.
+report (step 7), but for what is found before a parallel round, or in one where a run failed,
+which `/commit` step 4 → „The dry runs" items 1 to 3 judge and offer once, before the next one starts. Skip the walk only when the owner says so.
 
 Then commit what the walk changed, after `/commit`'s steps 2, 3 and 5 (the tests, the leak check, the docs for people):
 

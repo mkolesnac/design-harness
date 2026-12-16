@@ -105,7 +105,9 @@ and why none of the eight applies.
    `interactive`, `sections` and `arguments`), stop and say what is missing. Ask the owner with
    `AskUserQuestion` whether to fix it and run the trial, or skip the trial: this is the
    only place the trial is skipped.
-2. Prepare the arms in the scratchpad, against `HEAD`:
+2. For `arguments`, where the change is to what a headline or the hero's lead says, run the
+   first-screens trial first, as the kind's entry in maintaining.md says. Then prepare the arms
+   in the scratchpad, against `HEAD`:
 
    ```
    node plugins/design-harness/tests/trial.mjs prepare --kind <kind> --base HEAD --intent <intent> --out <scratchpad>/trial-<kind>
@@ -171,9 +173,10 @@ good — wording, a clearer reference, a passage that could say more. A note is 
 fixed in the commit whose walk found it, and never sends a set back to be walked: it is a
 follow-up, judged in step 7, and then done in this session as a commit of its own or
 dropped. A commit that takes such follow-ups is walked like any other, and the notes its
-own walk finds are judged in turn. **One exception:** what is found before the sets walk in
-parallel (items 1 and 2) is judged and offered once, then, and what the owner takes joins this
-change: it costs one set's walk at most, where a landing of its own walks every set again.
+own walk finds are judged in turn. **One exception:** what is found before a parallel
+round (items 1 and 2), or in one where a run failed (item 3), is judged and offered once, before
+the next parallel round starts, and what the owner takes joins this change: it costs one set's
+walk at most, where a landing of its own walks every set again.
 
 1. Find every passage that states a rule the change touches and edit them together, then
    have one fresh `general-purpose` agent, given the staged diff and only those files,
@@ -201,11 +204,12 @@ change: it costs one set's walk at most, where a landing of its own walks every 
    not started afresh: its context is written to the cache once, where a fresh walker
    would read it all again; a fresh one only if it stopped within its first few turns or
    stops again. Once the set passes, where other sets are still to walk, its notes and the
-   contradictions it held are judged and offered as in item 1, this one time. Where any is taken, the set walks again
+   contradictions it held are judged and offered as in item 1, once before each parallel round. Where any is taken, the set walks again
    before the others start; what it finds then, short of a failure, waits for step 7.
 3. Walk every other set `status` names, one fresh walker each, in parallel, with the same
-   prompt. Once all of them have reported, fix and stage the failures together, and have
-   the fix checked as in item 2. Walk the set with the most failures again, alone, until
+   prompt. Once all of them have reported, fix and stage the failures together; where there
+   was one, the round's notes are judged and offered now too, as in item 1, since the fix
+   walks sets again anyway. Have the fix checked as in item 2. Walk the set with the most failures again, alone, until
    it passes. Only then walk the sets `status` still names — the others that failed, and
    any passed set whose reading a fix touched — with fresh walkers, in parallel. Repeat
    until `status` names none.

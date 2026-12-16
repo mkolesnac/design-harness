@@ -154,6 +154,12 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       run: any of them could tell the owner which arm wrote it. The owner judges blind
       which arm's arguments would sell the product better. Nothing is drawn, so the trial
       needs no image key, and its `places.md` says that no readings were given.
+      **Where the change is to what a headline or the hero's lead says, first screens come
+      first:** a trial in a folder of its own, prepared the same way, whose samples write only
+      each argument's headline, runners-up, lead and button, by their arm's text, with no
+      reader and no check. The owner judges it blind like any other. Only where they pick the
+      change are the whole pages written and tried; the first screens' verdict never stands in
+      for that trial's.
     - `ui`, a change to what a product-UI run's directions must be or keep, or to how
       the set is compared before the owner sees it (`docs/ui/core.md` → 3 → „Rework"):
       the fixture's invoice list (`/invoices/`, signed in through `/login/`) alone, as
@@ -208,8 +214,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   notes, and nearly always a contradiction some unwalked run could meet, so a
   change that fixed them and walked again would find a fresh set each time and never
   settle: a note is never fixed in the change whose walk found it, but for those found before
-  the parallel round (1 and 2 below), which are judged and offered to the owner once, before it
-  starts: taken then, they cost one set's walk at most, where a landing of their own walks every
+  a parallel round (1 and 2 below) or in one where a run failed (3), which are judged and
+  offered to the owner once, before the next parallel round starts: taken then, they cost one set's walk at most, where a landing of their own walks every
   set again. Any other is a follow-up, and
   a follow-up is done in the session that found it or not at all: before the change's
   report, one fresh agent judges each against the bar of `.claude/commands/commit.md` →
@@ -236,10 +242,10 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
      set for a change to `docs/ui/`), else the one `status` names with the most changed
      files. Each failure is fixed, and it is walked again by a fresh walker until it
      passes. Then, where other sets are still to walk, its notes and the contradictions it
-     held are judged and offered, once.
+     held are judged and offered, once before each parallel round.
   3. **Then every other set `status` names walks, in parallel, on that text.** The
      failures are fixed in the procedure together, once every walker of the round has
-     reported. Before any set walks on a fix, here or in 2, 1's agent, started afresh on
+     reported, and where there was one the round's notes are judged and offered then. Before any set walks on a fix, here or in 2, 1's agent, started afresh on
      the whole diff, says whether the fix contradicts a passage, and what it finds is
      fixed first: a fix can contradict a passage as the change could, and the agent reads a
      handful of files where a walk reads a set. Then one failing set, the
