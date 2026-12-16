@@ -117,7 +117,7 @@ to its sources record.
 
 ## Clips
 
-One kind of clip reaches a page: a generated picture's own motion loop — made with
+A clip is a generated picture's own motion loop, inside the picture's frame — made with
 `design-harness image animate <style> <still.png> "<what moves>" --brief <brief.json>`
 and finished with `design-harness image finish`, then a masked clip composited back onto
 the picture with `design-harness composite-masked`, so only what moves changes and the
@@ -153,6 +153,129 @@ meaning.
 Motion built in the page's own code (a CSS or SVG animation) is not a clip: it ships with
 the page, reads as its final frame under reduced motion, and is judged from its frames,
 filmed as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion" says.
+
+## Video sections
+
+A video section is a section whose ground is a muted loop of footage, its words laid over
+it or beside it: a hero, or a band further down the page. It is the one moving thing on a
+site that may fill the window's full width; a clip stays in its picture's frame and an
+interactive element in its frame in the page's column (`docs/site/interactive.md`).
+
+- **When a run proposes one.** Where the product has a real place, thing or people a
+  visitor would want to see moving — where it is made, grown, served or used, the
+  thing itself in use, the people who do the work — and footage of it is at hand or can
+  honestly be had (below). A direction may lead with it as with a photograph
+  (`docs/site/look.md` → 3a, „what it leads with"), and a composition's card may give a
+  section it as its ground (`docs/site/page.md` → 3 → „C", „What carries each section's
+  finish is on the card"); no stop asks for it, and it is judged with the rest of the
+  direction or the composition. A product that is software has the app at work as its
+  literal footage, shown as `PRODUCT.md`'s pictures' rules allow it (its pictures or a
+  recording), so a run proposes no scenery loop for it: a landscape or a stock street says
+  nothing of an app.
+- **Where the footage comes from, in this order.**
+  1. **The owner's own** — a file the run's note names, one in the repository (the served
+     folder, the sources record of the site's footage), or one the site's „Design-run
+     instructions" name. It is the real thing and costs nothing, so a run uses it without
+     asking.
+  2. **A stock clip of a general scene** — water, a street, a kitchen, a field — under the
+     stock photograph's rule (below, „Photographs" → „A stock photograph"): a candidate that
+     earned its place on a rendered screenshot, fetched under its licence, its source,
+     author and licence recorded, credited where the licence asks.
+  3. **A generated loop of a general scene** — its still made first, as a photograph in the
+     site's photograph style (below, „Photographs"), and its clip only on the owner's word,
+     as every clip (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A
+     generated moving picture is built as its still"): `design-harness image animate
+     <style> <still.png> "<what moves>" --brief <brief.json> --model kling-pro`, the
+     better render, since the loop fills the window; the clip loops on its still already,
+     so the footage tool cuts it with `--fade 0`.
+
+  A stock or a generated loop shows a general scene and is never presented as the
+  product's own place, things or people: no line, caption or heading beside it says it is
+  theirs. Where the product has a real subject and none of these is at hand, the section
+  is built with a photograph as its ground, and the report's „Content to make"
+  (`docs/site/core.md` → 7) names the footage to film: what it shows, held still and level,
+  in landscape, ten to thirty seconds with nothing cut in it.
+- **Prepared with `design-harness footage <source> <outBase> [--start <s>] [--length <s>]
+  [--fade <s>] [--focus x,y] [--tall-focus x,y]`**: a stretch of eight to twenty seconds
+  with no cut in it, calm enough under the section's words, closed into a loop with no
+  jump, as a wide cut for a desktop window and a tall cut for a phone held upright, each a
+  silent WebM and MP4 under its budget (`defaults.video.wideKB`, `defaults.video.tallKB`),
+  each with its first frame as its poster and reduced-motion still. The run judges each cut
+  by the frame sheet and the numbers the tool prints; a warning is answered with another
+  stretch or a smaller cut, never passed over, and the tool's exit 2 (a file over its
+  budget) with a shorter `--length` or a smaller cut. The files go into the served folder;
+  the source, the stretch, the command and, for stock, the licence go into the sources
+  record of the site's footage, a record of its own kind (below, „Records beside, never in,
+  the served folder"). The source itself is not committed.
+- **Placed with no autoplay attribute**, so a visitor who asked for less motion, or to save
+  data, downloads no more than the poster:
+
+  ```html
+  <section class="video-ground">
+    <video class="video-ground-loop" muted loop playsinline preload="none"
+           poster="…/hero.wide.poster.webp" aria-hidden="true">
+      <source src="…/hero.tall.webm" type="video/webm" media="(orientation: portrait)" />
+      <source src="…/hero.tall.mp4" type="video/mp4" media="(orientation: portrait)" />
+      <source src="…/hero.wide.webm" type="video/webm" />
+      <source src="…/hero.wide.mp4" type="video/mp4" />
+    </video>
+    <picture class="video-ground-still">
+      <source srcset="…/hero.tall.poster.webp" media="(orientation: portrait)" />
+      <img src="…/hero.wide.poster.webp" alt="" />
+    </picture>
+    <button class="video-ground-pause" type="button" aria-pressed="false"
+            data-pause="…" data-play="…">…</button>
+    <!-- the section's words -->
+  </section>
+  ```
+
+  ```css
+  .video-ground { position: relative; overflow: hidden; }
+  .video-ground-loop, .video-ground-still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .video-ground-still, .video-ground-pause { display: none; }
+  .video-ground.is-live .video-ground-pause { display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    .video-ground-loop { display: none; }
+    .video-ground-still { display: block; }
+  }
+  ```
+
+  ```js
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData
+  for (const section of still ? [] : document.querySelectorAll('.video-ground')) {
+    const video = section.querySelector('video')
+    const button = section.querySelector('.video-ground-pause')
+    let held = false
+    section.classList.add('is-live')
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !held) video.play().catch(() => {})
+      else video.pause()
+    }).observe(section)
+    button.addEventListener('click', () => {
+      held = !held
+      if (held) video.pause()
+      else video.play().catch(() => {})
+      button.setAttribute('aria-pressed', String(held))
+      button.textContent = held ? button.dataset.play : button.dataset.pause
+    })
+  }
+  ```
+
+  The script is the site's own, inline or its framework's island, written in its
+  language. It plays the loop only while the section is in view and only for a visitor
+  who has not asked for less motion or to save data; without it the poster stands.
+- **The pause button is always there** while the loop plays, since it moves for longer
+  than five seconds beside the page's words (WCAG 2.2.2): a real `<button>` in a corner
+  the words leave free, its words „pause" and „play" in `surfaces.<s>.language`, at least
+  44 px square, reached by the keyboard with a visible focus, and holding the text floor
+  against the lightest pixel under it.
+- **Words over the loop are measured on every frame**, not on the poster alone: they hold
+  their floor at the lightest pixel under them on each of the eight whole frames the tool
+  writes per cut, as `docs/site/verification.md` → „Grounds and text, measured" says; a
+  frame that breaks it is answered with a darker stretch, a fixed exposure in the
+  stylesheet as for a photograph (below), or a scrim under the words.
+- **The loop is decoration:** `aria-hidden`, no sound, no caption, and the section's words
+  carry its meaning.
 
 ## Photographs
 
@@ -206,4 +329,4 @@ asset — its source render, its prompt, its licence, its lettering's check, a c
 shot and cut — goes in a sources record (`SOURCES.md`) in a folder per kind of asset
 outside the served folder, where the site's „Design-run instructions" say those records
 live (else `sources/<kind>/` in the surface's root), never in a file beside the asset. A record per kind: the generated pictures and
-photographs, the captures, an illustration's own kind.
+photographs, the captures, the footage of video sections, an illustration's own kind.

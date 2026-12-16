@@ -249,6 +249,9 @@ neither. Its sections:
     still and its clip made only on the owner's word (`docs/engine/steps.md` → 4 → „What
     the run decides itself" → „A generated moving picture is built as its still");
     motion built in the page's own code is part of the design.
+  - **Footage shows the real thing:** a video section's loop is the owner's own footage of
+    the product's place, things or people; a stock or a generated loop shows a general
+    scene and is never presented as theirs (`docs/site/pictures.md` → „Video sections").
 - **Evidence on Hand** — what proof exists today, and what is absent (real testimonials,
   counts), so no run invents it.
 - **Product Principles** — the few the site is built on.

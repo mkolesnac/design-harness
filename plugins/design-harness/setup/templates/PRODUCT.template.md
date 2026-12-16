@@ -214,6 +214,9 @@ The rules bind truth, never style.
 - **Moving pictures as stills first:** a generated moving picture is proposed as its
   still, and its clip made only on the owner's word; motion built in the page's own code
   is part of the design.
+- **Footage shows the real thing:** a section whose ground is a looping video shows the
+  owner's own footage of the product's place, things or people; a stock or a generated
+  loop shows a general scene and is never presented as theirs.
 
 ## Evidence on Hand
 

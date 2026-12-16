@@ -744,8 +744,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
 
   **What carries each section's finish is on the card.** A section looks finished
   because of how it is staged far more than because of its order. For each section the
-  card names its ground (a photograph, an art picture, a texture, a light field, a
-  colour field), how its product or graphic stands on that ground (framed, tilted,
+  card names its ground (a photograph, footage — a video section,
+  `docs/site/pictures.md` → „Video sections" —, an art picture, a texture, a light field,
+  a colour field), how its product or graphic stands on that ground (framed, tilted,
   overlapping, at what size against it) and how much each picture holds — in the fixed
   core, or as a new treatment with its one job. An arrangement drawn without what
   carries its finish reads unfinished — three numbers on a grainy art picture drawn as

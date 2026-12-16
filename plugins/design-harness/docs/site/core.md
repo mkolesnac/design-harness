@@ -396,7 +396,10 @@ two of its states and without script, beside the still (`docs/site/interactive.m
 - **Moving pictures.** The site's pictures may move (so the shared step 4 → „What the
   run decides itself" → „A generated moving picture is built as its still" applies,
   its clip paid for only on the owner's word); how the app itself may be shown on the
-  site — by its pictures or by a recording — is its `PRODUCT.md`'s pictures' rules.
+  site — by its pictures or by a recording — is its `PRODUCT.md`'s pictures' rules. A
+  video section of the owner's footage or a stock clip is built like any section, with no
+  question; one whose loop would be generated is built with its still, its loop offered
+  in the report as any clip is (`docs/site/pictures.md` → „Video sections").
 
 ### 5 — Build
 
@@ -546,7 +549,9 @@ illustration inside a piece is built in the page from the tokens (3 → „Every
 the app starts as a brief" → „The staging"); a painting, a photograph or an atmosphere
 it would have made is not made — on a screen the run draws (a language pair, a first
 screen) the ground its direction's card or its brief names stands in its place, drawn in
-CSS, and a section the run does not draw keeps today's picture; and no clip is made.
+CSS, and a section the run does not draw keeps today's picture; and no clip is made. A
+video section of the owner's footage or a stock clip needs no key and is made all the
+same; one whose loop would be generated stands as its still, its ground as above.
 The report says in one line which of these the run met. This is the one statement of
 that fallback; every step that makes a comp or a generated picture follows it.
 
@@ -2184,6 +2189,14 @@ from the layout component the page imports). A whole-site run's inventory:
   the frames show what the line says it tells, and whether under reduced motion the
   piece stands still and whole. One that fails either is a miss of the fix rounds
   (`docs/engine/steps.md` → 6, item 4).
+- **A video section is checked on the built page**, by the capture agent with the after
+  captures (`docs/site/pictures.md` → „Video sections"): at the judging and the phone
+  viewport the loop plays its own cut and the poster shows before it; with less motion
+  asked for (`--reduced-motion`) the still stands and the loop neither plays nor loads; the
+  pause button is reached by the keyboard, stops the loop and starts it again, and its
+  label changes; the words over it hold their floor on each of the eight frames the
+  footage tool wrote per cut. Any of these that fails is a miss of the fix rounds
+  (`docs/engine/steps.md` → 6, item 4).
 - **An interactive element is used on the built page** as its mock was, by the mouse, by
   touch, by the keyboard and with less motion asked for, and what does not answer or is not
   calm is a miss of the fix rounds (`docs/site/interactive.md` → „On the page").
@@ -2259,6 +2272,8 @@ from the layout component the page imports). A whole-site run's inventory:
   (`docs/site/pictures.md`) — but a picture with lettering stays as its check (above) left
   it, and a composed capture keeps its width, from which its scale is read
   (`docs/site/app-pictures.md` → „The scale, measured"), and only its quality is lowered —,
+  a video section's files cut again under their budget with `design-harness footage` and
+  its poster as the first screen's picture,
   its size written in the markup, one below the first screen loaded late and the first
   screen's own loaded first, a typeface cut to the glyphs the page's language needs
   (`docs/site/records.md` → „The glyph subset gates a new typeface"), a script deferred.
@@ -2361,8 +2376,9 @@ from the layout component the page imports). A whole-site run's inventory:
 
 - **Content to make:** each item, what it would prove, where it would go once it
   exists — a list the owner works through, since the page ships without it; every trust
-  item `PRODUCT.md` writes absent among them (2b, item 3), and a sample-proof
-  flag to remove (1 → „The dev server").
+  item `PRODUCT.md` writes absent among them (2b, item 3), a sample-proof
+  flag to remove (1 → „The dev server"), and the footage a section built with a photograph
+  is waiting for (`docs/site/pictures.md` → „Video sections").
 - **Facts the site does not show:** who runs the site, where the site inventory found it
   missing (2b, item 3), as `PRODUCT.md` → „Capabilities and Constraints" gives it, with
   where it would stand (the footer, or a page of its own): a line for the owner to have

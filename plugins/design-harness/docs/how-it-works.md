@@ -473,6 +473,24 @@ keyboard, and measures how much it changes at a time. You are not asked. The rep
 was made and where its content came from, or why there is nothing. You can also ask for one
 yourself, or ask for a page to stay still.
 
+**A video section.** Some products have a real place, thing or people worth seeing in
+motion: where it is made or grown, the thing in use, the people who do the work. For such a
+product, a run may suggest a section that stands on a silent looping video, often as wide as
+the window, with the page's words over it or beside it. It is the only moving thing that may
+fill the window's width. Your own footage comes first, and Claude uses it without asking.
+You name the file in your request or keep it in the site's repository. Without it, a run may
+use a licensed stock clip or a generated loop. Either one shows only a general scene, such as
+water or a street, and never claims to be your own place or people. A generated loop is made
+only on your word, like any video clip. Where nothing suitable exists yet, the section gets a
+photograph, and the report tells you what footage to film. A software product gets no
+scenery video: its real subject is the app.
+
+Claude cuts the footage into a loop with no visible jump, in a wide version for computers and
+a tall one for phones, each small enough to load quickly. The video plays only while the
+section is on screen. Visitors who asked their computer for less motion, or to save data,
+see a still picture instead. Every visitor gets a pause button. Claude checks that the words
+over the video stay readable on every part of the loop.
+
 "Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
 pick the site's structure, meaning which pages there are and how they link, from 2–3
 proposals. The one exception is a site made by `/design-harness:create-site` where there was none:
@@ -1082,8 +1100,8 @@ Claude's own actions in your project (and do nothing in projects without the plu
 - **Measures with proper tools**, not improvised scripts — a guard enforces it.
 - **Keeps your typography**: a guard warns when an edit loses the non-breaking spaces
   your language needs.
-- **Keeps image spending visible**: every OpenAI image is logged; video clips are made
-  only on your word, at most two per picture.
+- **Keeps image spending visible**: every OpenAI image is logged; generated video clips
+  are made only on your word, at most two per picture. Your own footage costs nothing.
 
 ### Which files each stage reads and writes
 
@@ -1123,7 +1141,7 @@ them yourself.
 | Reading | A page's words in reading order, with its description, tab icon and shared picture; a site's links, followed one by one; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `link-check`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options, and of versions of a page's text; a sheet opened on your screen before you are asked about it | `page-mock`, `option-sheet`, `copy-sheet`, `show` |
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |
-| Pictures | Generated pictures in saved styles, cropping, web-ready files; a README's diagrams and terminal pictures in a light and a dark version, still or moving | `image`, `crop`, `prepare-web`, `readme-pictures` |
+| Pictures | Generated pictures in saved styles, cropping, web-ready files; footage cut into a looping video for a page; a README's diagrams and terminal pictures in a light and a dark version, still or moving | `image`, `crop`, `prepare-web`, `footage`, `readme-pictures` |
 | Keeping up | Whether your app changed since the site and the README were last checked against it | `sync-check` |
 | Saving | Saves a run's work as it goes, so you can continue it later | `run` |
 | Setup | Saves an app sign-in; checks your computer; writes and shows the settings | `login`, `doctor`, `setup`, `config` |

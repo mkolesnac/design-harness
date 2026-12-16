@@ -253,8 +253,8 @@ swapped. The directions differ where a design is decided — in composition and 
 leads the page — from one another and from the candidate: two whose hero, or whose
 feature section, shares a layout and a lead and differs in face and colour are one
 direction, and the second is rewritten before anything is rendered. No kind of lead is
-asked for or ruled out: the product, a photograph, an illustration, a gradient under the
-type and type alone all work.
+asked for or ruled out: the product, a photograph, footage, an illustration, a gradient
+under the type and type alone all work.
 
 **The craft bar is the measure of a direction, never its source.** `PRODUCT.md` → „The
 craft bar" says how finished and how committed a direction must be; what it looks like
@@ -294,13 +294,17 @@ sentence per part, and the parts hold together as one system:
   direction's own choice for its content and design — a centred stack, the words beside
   the picture, or another — read as `PRODUCT.md`'s perception checks say a hero reads,
   where they say;
-- **what it leads with** — the product, a photograph, an illustration, a gradient or
+- **what it leads with** — the product, a photograph, footage (a muted loop that may fill
+  the window, where the product has a real place, thing or people and footage of it can be
+  had: `docs/site/pictures.md` → „Video sections"), an illustration, a gradient or
   atmosphere under the type, or type alone — and how that returns down the page; where
   seeing the app is the proof, how the app is shown;
 - **its components** — the few panels, cards, buttons, labels and lists every section is
   built from;
 - **where it moves**, if it does, and what the motion tells the visitor (proved in code
-  on the pair — 3 → „B. The language").
+  on the pair — 3 → „B. The language"); a direction that leads with footage is drawn as
+  its poster frame on the pairs, and the coded pair plays the owner's footage where there
+  is some, its still where there is none.
 
 **A direction's pictures show the thing itself.** Where one shows the product, or what the
 product makes, the thing is there as the person who uses it would see it: a page as a page,

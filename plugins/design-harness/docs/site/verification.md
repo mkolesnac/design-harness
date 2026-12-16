@@ -89,7 +89,11 @@ text): measured, never judged by eye, with `design-harness lightest-pixel --surf
 on it hidden through `design-harness mock-shots --css`, a panel's rounded corners left
 out of the region — and `design-harness contrast` on the colour pairs. A photograph's exposure
 (`docs/site/pictures.md` → „Photographs") is checked so on the built page, and the white
-text laid over it at the lightest pixel under that text.
+text laid over it at the lightest pixel under that text. Words laid over a video section's
+loop are measured so on each of the eight whole frames `design-harness footage` wrote for
+each cut (`<outBase>.<cut>.frames/`), the region under the words taken at the frame's own
+scale, and the lightest of them is the reading (`docs/site/pictures.md` → „Video
+sections").
 
 ## How to take the screenshots
 
