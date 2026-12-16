@@ -27,8 +27,9 @@ import {
 import { tmpdir } from 'node:os';
 import { basename, join, resolve, sep } from 'node:path';
 
+import { PLUGIN_ROOT } from '../../lib/config.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
-import { NOTES_FILE, REPORTED_MAX_DAYS, holderOf, isReported, isTextFile, movePaths, newId, notesHoldStep, withStep } from './runLib.mjs';
+import { NOTES_FILE, REPORTED_MAX_DAYS, holderOf, isReported, isTextFile, movePaths, newId, notesHoldStep, otherPluginRoots, withStep } from './runLib.mjs';
 
 const RUNS = 'runs';
 /** Folders never copied: installed packages and clones are fetched again, not saved. */
@@ -54,8 +55,8 @@ function writeWhole(path, text) {
 
 /**
  * Copies what is new or changed under `from` into `to`; a file gone from `from` stays in
- * `to`. `rewrite(text)` changes a text file on its way. A file that goes while it is read
- * (an agent at work) is passed over.
+ * `to`. `rewrite(text, path)` changes a text file on its way, `path` being where it is
+ * read. A file that goes while it is read (an agent at work) is passed over.
  */
 export function copyFolder(from, to, rewrite = null) {
   let copied = 0;
@@ -79,7 +80,7 @@ export function copyFolder(from, to, rewrite = null) {
         const s = statSync(src);
         const d = existsSync(dst) ? statSync(dst) : null;
         const text = rewrite && isTextFile(e.name) && s.size <= MAX_REWRITE ? readFileSync(src, 'utf8') : null;
-        const moved = text === null ? null : rewrite(text);
+        const moved = text === null ? null : rewrite(text, src);
         if (moved !== null && moved !== text) {
           writeWhole(dst, moved);
           copied += 1;
@@ -472,7 +473,18 @@ export function resumeRun(ctx, { id, scratch, takeOver }, me, now = new Date()) 
     copyFolder(files, folder, (text) => movePaths(text, run.folders, folder));
   }
 
-  const out = { run, aside: null, commits: [], treeNote: null, stopped: [], changed: changedSince(ctx, run) };
+  // Resumed under another version of the plugin: a path the folder's files hold into that
+  // version's folder (an agents' rules file, a brief) points at this one. The notes keep
+  // what they recorded.
+  const repointed = [];
+  copyFolder(folder, folder, (text, path) => {
+    if (path === join(folder, NOTES_FILE)) return text;
+    const moved = movePaths(text, otherPluginRoots(text, PLUGIN_ROOT), PLUGIN_ROOT);
+    if (moved !== text) repointed.push(path.slice(folder.length + 1));
+    return moved;
+  });
+
+  const out = { run, aside: null, commits: [], treeNote: null, stopped: [], changed: changedSince(ctx, run), repointed };
   if (run.tree) {
     const branch = run.tree.branch && branchHead(ctx.mainTree, run.tree.branch);
     if (!existsSync(run.tree.path) && branch) {

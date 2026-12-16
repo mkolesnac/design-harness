@@ -19,8 +19,9 @@
  *       those that are part of another; with --part-of, only that run's parts
  *   design-harness run resume <id> --scratch <the session's scratchpad> [--take-over]
  *       puts the run's folder into this session's scratchpad, its worktree back to what
- *       the last finished step left, stops a server still running from that worktree, and
- *       prints what the run holds
+ *       the last finished step left, stops a server still running from that worktree,
+ *       points the folder's paths into another version of the plugin at the one running
+ *       now (but in run.md), and prints what the run holds
  *   design-harness run finish [<id>]
  *       the run is over: its record goes, and its parts' records with it; its branch stays
  *   design-harness run discard <id>
@@ -50,7 +51,7 @@ const CHANGED_SHOWN = 40;
 
 const answerLines = (answers) => answers.flatMap((a) => [`- ${a.question}`, `  → ${a.answer}${a.note ? ` (${a.note})` : ''}`]);
 
-function printResumed({ run, aside, commits, treeNote, stopped, changed, answers, earlier }) {
+function printResumed({ run, aside, commits, treeNote, stopped, changed, repointed, answers, earlier }) {
   const lines = [
     `run: ${run.id}`,
     `command: ${run.command}${run.auto ? ' auto' : ''}`,
@@ -68,6 +69,7 @@ function printResumed({ run, aside, commits, treeNote, stopped, changed, answers
   for (const s of stopped) lines.push(`stopped the server the earlier session left running: ${s.at}`);
   if (commits.length) lines.push('commits made after the last finished step:', ...commits.map((c) => `- ${c}`));
   if (aside) lines.push(`edits of the interrupted step, put aside: ${aside}`);
+  if (repointed.length) lines.push(`pointed from another version of the plugin to the one running now: ${repointed.join(', ')}`);
   lines.push(`files changed in the project since the run started: ${changed.length}`);
   lines.push(...changed.slice(0, CHANGED_SHOWN).map((f) => `- ${f}`));
   if (changed.length > CHANGED_SHOWN) lines.push(`- … ${changed.length - CHANGED_SHOWN} more (git diff --name-only ${comparedFrom(run)}...HEAD in the main tree)`);

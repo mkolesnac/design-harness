@@ -5,12 +5,13 @@
  * `runTree.test.mjs` and `runTreeKept.test.mjs`, its server in `runServer.test.mjs`.
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { addWorktree, git, makeRepo, tempDir } from '../../tests/helpers.mjs';
-import { WITHHELD, ago, answersOf, formatRun, holderOf, isPick, isReported, mayHoldSecret, movePaths, newId, notesHoldStep, parseArgs, withStep } from './runLib.mjs';
+import { PLUGIN_ROOT } from '../../lib/config.mjs';
+import { WITHHELD, ago, answersOf, formatRun, holderOf, isPick, isReported, mayHoldSecret, movePaths, newId, notesHoldStep, otherPluginRoots, parseArgs, withStep } from './runLib.mjs';
 import { copyFolder, processStart } from './runStore.mjs';
 import { GONE, endAll, folderOf, idOf, note, record, session, start, windowProcess } from './runTestHelpers.mjs';
 
@@ -103,6 +104,16 @@ describe('the pure rest', () => {
     expect(movePaths('/private/t/r1/x /t/r1/x', ['/t/r1', '/private/t/r1'], '/n')).toBe('/n/x /n/x');
   });
 
+  test("a path into another version of the plugin is found; the running one's, a longer name and another folder are not", () => {
+    const c = '/u/.claude/plugins/cache/design-harness/design-harness';
+    const root = `${c}/0b6f737f14f2`;
+    const text = `- The plugin: ${c}/51e0744e77ee; ${c}/51e0744e77ee/docs/a.md ${root}/docs/b.md ${c}/4.0.0. ${c}/51e0744e77ee-x ${c}/notes`;
+    expect(otherPluginRoots(text, root)).toEqual([`${c}/51e0744e77ee`, `${c}/4.0.0`]);
+    expect(movePaths(text, otherPluginRoots(text, root), root))
+      .toBe(`- The plugin: ${root}; ${root}/docs/a.md ${root}/docs/b.md ${root}. ${c}/51e0744e77ee-x ${c}/notes`);
+    expect(otherPluginRoots(`${root}/docs/b.md`, root)).toEqual([]);
+  });
+
   test("a run's id says nothing of the page", () => expect(newId(new Date(2026, 11, 14), '7f3a')).toBe('20261214-7f3a'));
 
   test('a step is recorded once, where it was last finished', () => {
@@ -184,6 +195,24 @@ describe('a run saved by one session and resumed by another', () => {
     const three = session('three');
     const last = three.run(repo, 'resume', id, '--scratch', three.scratch).out;
     expect(readFileSync(join(folderOf(last), 'mocks', 'a.html'), 'utf8')).toBe(`<img src="${folderOf(last)}/shot.png">`);
+  });
+
+  test('resumed under another version of the plugin, its files point at this one, its notes as they were', () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const { id, folder } = start(one, repo);
+    const old = join(dirname(PLUGIN_ROOT), '51e0744e77ee');
+    writeFileSync(join(folder, 'rules.md'), `- The plugin: ${old}; every \`docs/…\` path is under it.\n`);
+    writeFileSync(join(folder, 'run.md'), `## 2 — Capture\n\nThe rules named ${old}.\n`);
+    expect(one.run(repo, 'save', '--step', '2 — Capture').code).toBe(0);
+
+    // The same scratchpad: the folder is not copied again, and is repointed all the same.
+    const r = session('two').run(repo, 'resume', id, '--scratch', one.scratch);
+    expect(r.err).toBe('');
+    expect(r.out).toContain('pointed from another version of the plugin to the one running now: rules.md\n');
+    expect(readFileSync(join(folder, 'rules.md'), 'utf8')).toBe(`- The plugin: ${PLUGIN_ROOT}; every \`docs/…\` path is under it.\n`);
+    expect(readFileSync(join(folder, 'run.md'), 'utf8')).toContain(`The rules named ${old}.`);
+    expect(readFileSync(join(record(repo, id), 'files', 'rules.md'), 'utf8')).toContain(PLUGIN_ROOT);
   });
 
   test('the same scratchpad, emptied meanwhile, is filled again', () => {

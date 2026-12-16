@@ -3,6 +3,7 @@
  * which answers are never saved, and the text it prints. The disk and git are
  * `runStore.mjs`'s.
  */
+import { dirname } from 'node:path';
 
 export const COMMANDS = ['create-site', 'create-readme', 'improve', 'setup', 'sync'];
 
@@ -157,6 +158,22 @@ export function movePaths(text, from, to) {
     out = out.replace(new RegExp(`${escaped}(?![A-Za-z0-9_-])`, 'g'), () => to);
   }
   return out;
+}
+
+/** A folder name the plugin cache gives a version: a commit's first twelve hex digits, or a version number. */
+const VERSION_DIR = '(?:[0-9a-f]{12}|\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z]+)?)';
+
+/**
+ * The paths in `text` into another version of the plugin than the one at `root`: a folder
+ * beside it named as the cache names a version. The cache keeps older versions, so such a
+ * path still reads — and reads that version's docs, in a run resumed after an update.
+ */
+export function otherPluginRoots(text, root) {
+  const parent = dirname(root);
+  if (!parent || parent === root) return [];
+  const escaped = parent.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const found = text.match(new RegExp(`${escaped}[\\\\/]${VERSION_DIR}(?![A-Za-z0-9_-])`, 'g')) ?? [];
+  return [...new Set(found)].filter((p) => p !== root);
 }
 
 // ---- what is printed ---------------------------------------------------------

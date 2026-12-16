@@ -21,7 +21,9 @@
   content out of this public repository. Sessions isolated in a worktree run git as plain,
   separate commands.
 - **Agent naming**: a dry-run walk names its agents `Dry-run walk, set <n>`, one per set.
-  A blind trial names its agents `Trial sample <base|change>-<n>`. Compare walks with
-  walks and samples with samples. The walks and the samples exist by design (see
+  A blind trial's samples are not agents of the session: since 2026-12-16
+  `tests/trial.mjs run` starts each as a clean `claude -p` session named `s<n>` (its
+  folder), so they are absent from this session's transcripts, and their cost is only in
+  the line `run` prints per sample (`s1	done	5 min, $1.32`). Compare walks with walks. The walks and the samples exist by design (see
   `plugins/design-harness/docs/maintaining.md`); each walker reads the shared part of
   `scenarios.md` and its own set.
