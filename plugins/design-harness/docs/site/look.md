@@ -91,6 +91,11 @@ pick".
     and no gallery picture goes in as a reference**: a direction described from a kept
     arrangement returns that arrangement. A third-party capture never goes to an image
     generator; a reader that only judges pictures may see the gallery's `references/`.
+    The directions agent opens each render and holds it to 3a → „A direction's pictures show
+    the thing itself": an image model stages a thing its prompt did not, so a render that
+    breaks it is made once more, its prompt put right, within the round's two renders
+    (`docs/site/core.md` → „Build paths"); one that still breaks it goes on the sheet with
+    what is wrong in its caption.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
     sheet"), the three pairs side by side beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and
@@ -204,6 +209,17 @@ sentence per part, and the parts hold together as one system:
   built from;
 - **where it moves**, if it does, and what the motion tells the visitor (proved in code
   on the pair — 3 → „B. The language").
+
+**A direction's pictures show the thing itself.** Where one shows the product, or what the
+product makes, the thing is there as the person who uses it would see it: a page as a page,
+an invoice as an invoice. It is not set out in a place it never stands in (a gallery wall, a
+shop window, a stage), not remade in another material (a page cast in glass or carved in
+wood), and nothing beside it stands for an idea of the copy (a lens for a review, an empty
+chair for a second opinion). A visitor gives a picture a few seconds, and one that has to be
+worked out says nothing of the product in them. The rest stays the direction's own: how large
+the thing is, its crop, a tilt, an overlap, a shadow, a glow or a reflection, the colour or
+the gradient it stands on. A thing that is physical may lie where such a thing lies, and a
+photograph or an illustration of the visitor's own world is as open a lead as any.
 
 What every direction keeps is listed once, in `PRODUCT.md` → „What binds every design
 direction": the audience truths, the owner's standing rules, the honesty rules, the

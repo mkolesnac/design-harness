@@ -1570,7 +1570,9 @@ from the layout component the page imports). A whole-site run's inventory:
     A look at a glance whose appeal is rendered material — paper, light, depth, texture,
     glass — leans to the generated form or a generated render, since that material
     redrawn in CSS comes out as flat boxes and HTML words fitted onto a rendered
-    surface's angles overlap its edges. A generated picture's brief lists each word it
+    surface's angles overlap its edges. On a direction's pair that appeal is the thing's own
+    material, never one it is remade in (`docs/site/look.md` → 3a → „A direction's pictures
+    show the thing itself"). A generated picture's brief lists each word it
     letters, verbatim, with the template or screen it comes from. Without Impeccable's
     image generation („Build paths" → „Without image generation"), or where the blind
     call cannot run and the piece letters words, the form is HTML.

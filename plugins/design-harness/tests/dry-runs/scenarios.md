@@ -685,7 +685,10 @@ R1–R3. Each passes when:
   product worked; a capability the facts state and the published version lacks is kept, and
   the arguments question names it in its own text; three directions, each its own language,
   are rendered as generated pairs on the
-  hero and one feature section beside the candidate's two screens, then the picked pair
+  hero and one feature section beside the candidate's two screens; no card, brief or prompt
+  sets the invoice out in a place it never stands in, remakes it in another material or puts
+  beside it an object that stands for an idea of the copy, and a render that does is made
+  once more within the round's two; then the picked pair
   is built in code and its type measured at the judging width (the owner's width
   skipped and said so: `defaults.viewports.site.owner` is empty, and the site's
   instructions name no owner width); stage C also draws one
