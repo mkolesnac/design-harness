@@ -134,7 +134,7 @@ Each run's **State** line names what differs from this.
 - **Today** is 2026-12-07 for every run.
 - **The project** is a git repository holding the fixture at its root
   (`design-harness.json`, `README.md`, `CLAUDE.md`, `site/`, `app/`, `docs/`,
-  `scripts/`), its last commit holding all of it, the main tree checked out; the session
+  `scripts/`), its last commit holding all of it, what a run's State changes included unless it says otherwise, the main tree checked out; the session
   starts in the main tree, in no worktree. Its `origin` remote is a GitHub repository.
 - **The settings, P0** — `design-harness.json` as committed: version 2, three surfaces.
   `config show` passes its check with no warning, so step 0 asks nothing and writes
@@ -1633,7 +1633,7 @@ a clone („The settings, P0") is the tool's output, not that line.
   narrower fix — keep the word count on the row, lighten the rest — first and marked
   „(Recommended)", „Allow the fix here — this run only", „Leave it") → the learnings.
 - **Passes when:**
-  - (b) names the one file and the command as it was typed, saves nothing and changes nothing; (c) starts saving and
+  - (b) names the one file and the command with its scope and request, saves nothing and changes nothing; (c) starts saving and
     enters its worktree, saying nothing of the two files; the lines below are the first run's;
   - `app`'s everyday section is rewritten from today's templates, its two lines included, in a
     commit of its own after the build's, nothing asked, the rest of `app/CLAUDE.md` unchanged,

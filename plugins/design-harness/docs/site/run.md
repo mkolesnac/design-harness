@@ -248,7 +248,7 @@ table sends there says so in one line and ends. What the site adds:
   beside it (`docs/site/core.md` → 5 → „The spec"); a render is prepared by the
   build, not by this run. The copy-fit pass (`docs/site/core.md` → 3 → „The copy-fit
   pass") puts lines into the page and takes them out again, so a run that reaches it
-  enters a worktree for it. The records a site run commits before step 5 — the copy
+  enters a worktree for it (save where `docs/engine/steps.md` → 1 says it enters none). The records a site run commits before step 5 — the copy
   examples, a sheet filed in the calibration gallery —, the gallery's records of a
   built composition (`docs/site/page.md` → 7) and what the run found the product facts to
   lack (`docs/site/page.md` → 5) go into the spec's „Records the build

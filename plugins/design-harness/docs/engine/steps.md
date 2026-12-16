@@ -381,17 +381,21 @@ The procedure reads the argument and sets the scope. Then:
   session sits in, `git status --porcelain --untracked-files=all` for the whole project. Where that lists a file the
   scope is drawn from — its page or screen, or the README; a component, layout, stylesheet, data file or picture that one
   uses; for the whole surface, any page's or screen's; for a new one, the frame it takes and the pages or screens
-  that lead to it; whether a listed file is one, the orchestrator tells by following the imports alone — or the surface's record `product`, `identity` or `design`, the run ends, under `auto` too. One
-  line names those files, says that they are to be committed first, and gives the command to type then: the one
-  typed, or, where the run's request is another (an answer gave it, or a saved run), `/design-harness:improve <the scope> <the
-  request>`, with no note for the whole surface `/design-harness:improve <s> review the whole design`.
-  - **Any other file stops nothing:** one only another page uses, a test, a `CLAUDE.md`, the settings file
+  that lead to it (the orchestrator tells by the imports and the paths the markup names, reading
+  nothing more for it) — or the surface's record `product`, `identity` or `design`, the run ends, under `auto` too. One
+  line names those files, and the settings file with them where that list holds it (the next run finds it current, and would
+  not write it in its worktree), says that they are to be committed first, and gives the command to type then, the scope and
+  the request in it whatever the owner had typed: `/design-harness:improve <the scope> <the request>`, `auto` last where
+  it was given; for the whole surface with no request `/design-harness:improve <s> review the whole design`, for a second area
+  `/design-harness:improve <s> <the area's name>`.
+  - **Any other file stops nothing:** one only another page uses, a test, a `CLAUDE.md`, the settings file alone
     („Isolation", item 4), the product facts and the voice digest, which a run reads as committed
     (`docs/site/facts.md`, `docs/site/voice.md`).
   - **Runs it does not check:** one that enters no worktree of its own here, since it sits in one already (a part of a
-    creation, a design run a sync starts, a caller's) or works on the tree as it stands (`--spec`, `--verify`). Where a `--spec` run enters
-    one later („Spec and verify modes"), the list is read before it enters, in the tree it leaves, and ends nothing: what would be judged there on a file it
-    names is named unjudged. A sync reads the default branch, and is not checked either.
+    creation, a design run a sync starts, a caller's) or works on the tree as it stands (`--spec`, `--verify`); a sync, which
+    reads the default branch; and a creation, whose own check is `docs/engine/create.md` → „What exists already". Where a
+    `--spec` run would enter one later („Spec and verify modes"), it reads the list first: where that names a file that would end
+    another run, it enters none, and what the step would have judged there is named unjudged.
 - **The saved run starts here**, before the worktree: `docs/engine/saved-run.md` → „Saving
   as the run goes" starts it and says what the run saves after this step and every later
   one. A run that goes on with an unfinished one has it already. A `--verify` run has none.

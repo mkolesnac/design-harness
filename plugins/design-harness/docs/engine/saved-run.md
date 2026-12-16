@@ -149,7 +149,7 @@ it in one line.
 ## Saving as the run goes
 
 **Where a run starts saving:** a design run at step 1, before it enters a worktree, so one
-that ends at step 0, or at step 1's first check, leaves nothing; a setup where `docs/engine/setup.md` → „Step 1 — The machine" says, a sync where
+that ends at step 0, or at step 1's first check, leaves nothing (one gone on with keeps its record); a setup where `docs/engine/setup.md` → „Step 1 — The machine" says, a sync where
 `docs/site/sync.md` → „Step 0 — Is there anything to do, and where" does. The owner's
 arguments are written to a file in the session's scratchpad, then:
 
