@@ -487,7 +487,11 @@ open, and the siblings.
     and every list at the length the capture account produces — a step of per-row
     choices drawn with as many rows as a real run leaves, never a tidy handful —
     captured with `design-harness mock-shots --surface <s>` at the judging and the phone
-    viewport.
+    viewport. A direction draws the screen in its everyday state; another state (the zero
+    state, an overlay, a step of a flow) only where the diagnosis or the owner's note is
+    about that state, where the direction's motion starts there (below, „Where it
+    moves"), or where its picture stands there (below, „A picture"). The states it leaves undrawn are designed at step 5, by the direction the
+    owner picks.
   - **One builder per direction.** Once the roll is done and every direction's card
     (composition, modules and what carries each, palette, faces, how the screen's data
     is drawn, where it moves) is written to one file in the scratchpad, the lead spawns one background
@@ -554,8 +558,11 @@ open, and the siblings.
     give the screen a picture (a completion, an introduction, an empty state), at least
     one direction carries one, an approved picture of the nearest style in the image
     styles (`surfaces.<s>.records.imageStyles`) standing in for it.
-  - **What a direction is set beside.** The current surface in the comparison sheet is
-    step 2's capture, passed by its file path to `design-harness option-sheet`, with which
+  - **What a direction is set beside.** The comparison sheet shows each direction's
+    first screens (`-first`): the everyday state at the judging viewport, then at the phone
+    viewport, then each other state the directions draw, at the judging viewport; no
+    full-page capture and no other state. The current surface in the comparison sheet is
+    step 2's capture of the same states, passed by its file path to `design-harness option-sheet`, with which
     the orchestrator makes the sheet the owner chooses from, once the lead has returned and the
     recommendation is settled (`docs/engine/steps.md` → 4 → „A choice between pictures is made on
     one sheet") — never a fresh
