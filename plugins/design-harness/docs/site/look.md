@@ -84,26 +84,37 @@ pick".
   keep, so „Keep today's language" is not offered at the language sheet and the run goes
   on to C in the picked direction.
   - **The directions agent's brief holds what is settled, and no taste of the run's own.**
-    Beside the rules every agent prompt carries, what to return and what another passage has
-    this agent told — a component's rulings, as history (`docs/engine/steps.md` → 3 →
-    „Assessment A"), a capability the owner left out (`docs/site/page.md` → 3 → „Nothing is
-    left out without asking"), that the site has no recorded look (`docs/engine/steps.md` →
-    „How Impeccable is driven here") — it names what to read (this file's,
-    `docs/site/core.md`'s and `docs/site/page.md`'s passages for this stage, the site's
-    records, the craft bar's captures and, where the project has a `ui` surface, its
-    server's URL: `docs/site/app-pictures.md` → „Its server"), and gives the picked argument, the two
-    screens' copy, what each screen's picture claims, and the owner's words about the look
-    where there are any. The run adds nothing on how the looks should come out: no look to
-    avoid, no idea, scene or comparison to look for in the copy, and no reason the site has to
-    stand out, such as that it must not look ordinary, generated or like others of its kind.
-    Such a line pushes all three directions the same way, away from what well-made sites do
-    and towards what nobody understands, and the owner never sees that it was added. A look
-    is ruled out by the owner's words, the site's records or this procedure, and by nothing
-    else. Impeccable's passages are read where they stand, as `docs/site/core.md` → 3 →
-    „Impeccable's passages a project overrides" says: the brief names them and adds no words
-    of its own to them.
+    It names what to read: this file's, `docs/site/core.md`'s and `docs/site/page.md`'s
+    passages for this stage, the site's records, the calibration gallery as
+    `docs/site/core.md` → 3 → „Judged against the calibration gallery, not counted" has it
+    read, the craft bar's captures and, where the
+    project has a `ui` surface, its server's URL (`docs/site/app-pictures.md` → „Its
+    server"). It gives what the run has settled, each where the run has it:
+    - the picked argument, the two screens' copy, and what each screen's picture claims;
+    - the header's items: after a structure pass, those of the structure picked or taken
+      (`docs/site/whole-site.md` → „The structure pass"), with what it has the homepage
+      carry; without one, today's, or, where the page has no header yet, as on a new site, the
+      product's mark and the hero's button alone, with no link to a page the site does not have;
+    - the owner's words about the look, and their note where it is about the page or the site
+      as a whole.
+
+    With them go the rules every agent prompt carries, what to return, and each fact
+    another passage has this agent told, such as a component's rulings, as history
+    (`docs/engine/steps.md` → 3 → „Assessment A"), a capability the owner left out
+    (`docs/site/page.md` → 3 → „Nothing is left out without asking"), or that the site has no
+    recorded look (`docs/engine/steps.md` → „How Impeccable is driven here"). A fact the
+    agent needs is never held back; what stays out is the run's own view of how the looks
+    should come out: no look to avoid, no idea, scene or comparison to look for in the copy,
+    and no reason the site has to stand out, such as that it must not look ordinary, generated
+    or like others of its kind. Such a line pushes all three directions the same way, away
+    from what well-made sites do and towards what nobody understands, and the owner never
+    sees that it was added. A look is ruled out by the owner's words, the site's records or
+    this procedure, and by nothing else. Impeccable's passages are read where they stand, as
+    `docs/site/core.md` → 3 → „Impeccable's passages a project overrides" says: the brief
+    names them and adds no words of its own to them.
   - **Each prompt carries** what the product is in one paragraph
-    (the product facts → „In one paragraph"), the two screens' copy, the direction's language as 3a
+    (the product facts → „In one paragraph"), the two screens' copy, on the hero the header's
+    items, the direction's language as 3a
     writes it, and the brief of each screen's picture, where it has one
     (`docs/site/page.md` → 3 → „A picture of the app on a language pair and on a first
     screen"), and no more of the run's taste than the brief does. **No prompt describes a liked or built page, its modules or its stagings,

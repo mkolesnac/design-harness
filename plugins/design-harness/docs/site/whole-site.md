@@ -221,7 +221,8 @@ line the run asked for still is —, and the report says so in one line.
 - **The owner picks** at „The site's structure" (above, „Where a site run stops"),
   before the argument agent writes its several arguments. The pick is the structural
   tier (4 → „Verdict, three tiers"); it goes to the argument agent, to the homepage's
-  compositions as what the homepage carries, and to the build. A pick changes what the
+  directions or compositions as what the homepage carries and the header's items, and to the
+  build. A pick changes what the
   homepage carries where its site map's homepage line differs from today's structure's;
   what such a pick makes of the homepage in this run is `docs/site/run.md` →
   „Two modes" → „On a whole-site run" → „The owner's structure pick". From the pick on, the homepage is argued
