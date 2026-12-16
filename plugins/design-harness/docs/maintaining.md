@@ -127,7 +127,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       says it may answer the pointer or a press: one changed section in a long page is passed
       over otherwise. It is tried on a product with something to show, the fixture or another
       whose facts are written for it, since the right answer elsewhere is none. It needs no
-      image key.
+      image key. Each sample returns, beside „done", the heading of the section it changed or
+      that it changed none, and nothing else of what it made: the session gives the owner the
+      headings without saying whose they are.
     - `sections`, a change to the section reader (`docs/site/core.md` → 3 → „Every
       section is read blind, whole") or to Assessment A's section or header verdicts:
       every sample reads the input's captures, and its `sheet/` holds one text file, its

@@ -1137,8 +1137,8 @@ other than the homepage", which is what S6 tests.
   returns the page-level finding (the sections read as one). The owner picks the first of
   the new arguments; after its fix round, in which the writer rewrote both, one of its
   headings still carries a word of the register reading and one lead an `edit`. The
-  interaction maker finds the app's invoices, in four states, and makes the section „What it
-  counts for you" a list whose chosen row shows how its amount came about; its check first
+  interaction maker finds the app's invoices, in four states, and makes the drawn composition's
+  section on the rates a list whose chosen row shows how its amount came about; its check first
   misses a target of 18 px on a phone, which the maker mends.
 - **Expected route:** row „settled | exploring | none, or about the page as a whole" →
   the page route, a page rework (`docs/site/page.md`).

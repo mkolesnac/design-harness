@@ -31,9 +31,11 @@ and in a creation. A whole-site run takes each page whose sections it draws in t
 - **A note that asks for one** („let people try the two prices", „make it more interactive")
   is the owner's word for it, on any run. The maker (below) is told the note: whether is
   settled, what and how are its to find, in the section the note names or, where it names
-  none, in any section of the page. It stays though its glance reading fails, the report
-  saying so; one that still misses the check is not built, the report saying what it could
-  not do, and a run left with nothing to build by that ends as one does after the redrawn
+  none, in any section of the page (on a whole-site run that names no page, of the
+  homepage). It stays though its glance reading fails, though its maker would not ship it and
+  though the orchestrator finds it weaker than the still, the report saying so. Three things
+  still end it, the report naming which: no true material for it, a metaphor, a miss of the
+  check that its maker could not mend; and a run left with nothing to build by that ends as one does after the redrawn
   pictures (`docs/site/core.md` → „Where a site run stops" → „The redrawn pictures"). „Keep
   today's page", answered later than the note, holds for it too: nothing is made, and the
   report says with which note the element can be had alone.
@@ -62,7 +64,8 @@ cards; the page's argument; the briefs of the pictures its sections carry; the l
 screens were drawn in (the mock's stylesheet, with the picked direction's or composition's
 card where there is one, else with `DESIGN.md` and `IDENTITY.md`); the craft bar's slices of
 the run's snapshot; and where the product's material may be: the files the product facts' „Read
-from" line names, this repository's README, docs, examples and saved output, and, with a `ui`
+from" line names, this repository's README, docs, examples and saved output where they are of the
+product, and, with a `ui`
 surface, its routes, its data and the captures the run holds of it.
 
 ### 1. The material, before any idea
@@ -78,6 +81,7 @@ about what they would get. If nothing does, the answer is none, with the list as
 
 - **Never a metaphor, never a sample brand.** Nothing stands for something else. A picture
   that has to be worked out is useless, and a made-up shop or a symbol inside it is worked out.
+  (The invented clients of a demo account are the app's own data, not a brand.)
 - **True:** what it shows rests on the product facts and, where it shows the app, on the app's
   screen, each state, label and amount checked as a picture's brief is (`docs/site/core.md` → 3
   → „Every picture of the app starts as a brief"). Sample data follows from what the product
@@ -111,8 +115,9 @@ one thing in use — and it is still the product's things under the product's na
 ### 3. The place
 
 The section whose heading the material proves; the element takes the place of its picture. The
-heading and the lead stay word for word. One element a page, and a second only where another
-section has material of its own and of another shape.
+heading and the lead stay word for word. Nothing else in that section moves by itself. One
+element a page, and a second only where another section has material of its own and of another
+shape; each is then made, checked and named as the first is.
 
 ### 4. How it behaves
 
@@ -125,7 +130,8 @@ Limits, which the check measures where it can:
 - **It plays nothing by itself.** It changes only when used; a visitor who meets both cannot
   tell which is which.
 - **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
-  mark beneath it. What changes the content is a press, or the arrow keys.
+  mark beneath it, or reads off the point beside it. What changes the content is a press, a
+  drag, or the arrow keys.
 - **What changes is the detail, in place,** in 120 to 220 ms, a fade or a slide of at most 8 px.
   One use changes a few per cent of the window.
 - **Quiet.** It is never the brightest or most contrasted thing on the page: a light screenshot
@@ -144,13 +150,13 @@ in plain words, a finding reworded only to lose jargon, never to claim more. Of 
 part that matters, large enough to read; no text under 14 px, none faked as bars. **Where the
 material has an outcome — a fault and its repair, a before and an after — the outcome is shown,
 not only told.** One grid, two sizes of type, three greys, one accent. Its new words go
-through the copy checks as a designed piece's do, the maker writing their file and rewording,
-the argument agent checking (`docs/site/core.md` → 3 → „The words inside a designed piece are
-copy").
+through the copy checks as a designed piece's do (`docs/site/core.md` → 3 → „The words inside a
+designed piece are copy"): the maker writes their file and runs the evaluator before its last
+round.
 
 ### 6. Made, and looked at hard
 
-It copies the still's mock to `<scratchpad>/interactive/<page>/` and builds there, in HTML,
+It copies the still's mock to `<scratchpad>/interactive/<page>-<section>/` and builds there, in HTML,
 CSS, SVG, canvas and plain script alone: no new package, no new generated picture. It writes
 `states.json` beside it, the three or four most telling states, each with how a keyboard
 visitor reaches it (`design-harness interaction-check --help`), and serves the folder with
@@ -164,45 +170,54 @@ mended. If after that the maker would not put it on its own product's page, it s
 the still stays.
 
 **It returns** the material it listed and the one it kept, the shape in its one sentence, the
-two sketches and why one won, the section, the mock with `states.json`, what the check printed,
-and the weakest thing left, with no praise; or none, with its reason. It is not told that the
-owner likes such elements, or of a site that has them.
+two sketches and why one won, the mock with `states.json`, **the section's and the frame's CSS
+selectors**, the copy file with the evaluator's answer, what the check printed, and the weakest
+thing left, with no praise; or none, with its reason. Beyond a note that asks for one, it is
+not told that the owner likes such elements, or of a site that has them.
 
 ## The check
 
-1. **Use and calm.** The capture agent, resumed, serves the mock and runs `design-harness
-   interaction-check --surface <s> --url <the mock> --section <its selector> --frame <the
-   element's> --states <its states.json> --out <scratchpad>/interactive/<page>-check`. Exit 3 is
-   a miss: it goes to the maker once, and the check is run again into a new folder. An element
-   that still misses is dropped, and the still stays.
-2. **The glance.** The element at rest, cropped to its frame, is read blind as any piece is
+In this order, the maker resumed at most once for the words and once for the rest:
+
+1. **The words.** The argument agent, resumed, checks the copy file as it does a designed
+   piece's; the maker rewords what fails, once. A string still failing is printed in the report
+   beside the element.
+2. **Use and calm.** The capture agent, resumed, serves the mock and runs `design-harness
+   interaction-check --surface <s> --url <the mock> --section <its section's selector> --frame
+   <its frame's> --states <its states.json> --out <scratchpad>/interactive/<page>-<section>-check`.
+   Exit 3 is a miss.
+3. **The glance.** The element at rest, cropped to its frame, is read blind as any piece is
    (`design-harness blind-read --question piece`; `docs/site/core.md` → 3 → „The built page is
-   checked as a whole page, too"), by three readers. Where two cannot say what it shows or why
-   it helps, it goes to the maker once, and after that the still stays. What all three stumble
-   over is mended whatever they say. The readers say whether it is understood, never whether it
-   is worth having.
-3. **The orchestrator opens it**, at rest and in two of its states, beside the still. It drops
+   checked as a whole page, too"), by three readers. It fails where two cannot say what it shows or why
+   it helps. The readers say whether it is understood, never whether it is worth having.
+
+   What 2 missed, why 3 failed and what all three stumbled over go to the maker together, once.
+   Then 2 is run again into a new folder, and 3 by three fresh readers where it had failed. An
+   element that misses or fails once more is dropped, and the still stays.
+4. **The orchestrator opens it**, at rest and in two of its states, beside the still. It drops
    an element that is a metaphor, hides its material's shape, or is weaker than the still it
    would replace, and says so in the report.
 
 ## On the page
 
 - **The spec.** An element that stays is its section's target in place of the still: named
-  with its mock and `states.json`. Its check is an acceptance criterion. Under `--spec` both go
+  with its mock, its `states.json` and the two selectors. Its check is an acceptance criterion.
+  A motion of the picture it replaces leaves the spec's list of motions. Under `--spec` these go
   beside the spec with its other pictures, and with them the check's own pictures, which need
   no server to be looked at later.
 - **The build.** The implementer builds it as the mock has it, in the site's own code, with
   the material's source in the component's header comment as a picture's provenance is
-  (`docs/site/pictures.md` → „Provenance"), and returns a `states.json` whose selectors are
-  the built page's.
+  (`docs/site/pictures.md` → „Provenance"), and returns a `states.json` and the section's
+  and the frame's selectors, all three the built page's.
 - **Step 6.** Wherever step 6 sets the built page against a section's picked screen, or a
   piece against its pick, the element's mock stands for both; the piece has no place beside
   the craft bar from a pick, so the one it gets is information. The capture agent runs
-  `interaction-check` on the built page with the implementer's file (under `--verify` it first
-  writes the file for the built page, from the spec's); a miss is a miss of the fix rounds
-  (`docs/engine/steps.md` → 6, item 4). The after-run of Assessment A gets its pictures beside
-  the mock's, and what the page lost of the mock is one too. An element that still misses
-  after the fix rounds does not ship: the implementer builds the still in its place as one
+  `interaction-check` on the built page with what the implementer returned (under `--verify` it
+  first writes that for the built page, from the spec's); a miss is a miss of the fix rounds
+  (`docs/engine/steps.md` → 6, item 4; under `--verify`, a line of the fix list). The after-run of Assessment A gets its pictures beside
+  the mock's, and what the page lost of the mock is one too. The blind reading of the element as a piece is
+  information where the mock's glance had failed and the owner's note kept it. An element that
+  still misses one of those two, its use or its mock, after the fix rounds does not ship: the implementer builds the still in its place as one
   last step outside the rounds, the surface's checks are run and the section is captured
   again, and what that shows is reported, not fixed.
 - **The report** says in a line or two what the element is, the material it shows and where

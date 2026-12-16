@@ -267,6 +267,11 @@ table sends there says so in one line and ends. What the site adds:
 
 Read at step 0. A whole-site run is routed by the homepage's line, „the site as a whole"
 standing for „the page as a whole" and „a part of the site" for „a part of the page". A
+note that asks only for something to use on the page („make it more interactive", „let people
+press the rows") names a part of the page, or while the look is exploring a change on the current
+page, whether or not it names a section: it is never about the page as a whole, and on a
+whole-site run that names no page it means the homepage (`docs/site/interactive.md` → „When it
+runs"). A
 note on a whole-site run that judges a page as a whole — the homepage or another — is a
 note about the site as a whole; „a part of the site" is a picture, a section, a line or a
 kind of picture, never a page. The last column names the dry runs (`docs/maintaining.md` → „Changing the procedure") that
