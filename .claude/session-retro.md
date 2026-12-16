@@ -1,0 +1,27 @@
+# Retro instructions
+
+## Harness
+
+- **Hooks**: the plugin's own hooks, which guard a consuming project's tool use, are in
+  `plugins/design-harness/hooks/`. This repository's settings are in
+  `.claude/settings.json`.
+- **Checkers**: the plugin-wide tests in `plugins/design-harness/tests/`, plus one test
+  next to each tool (`plugins/design-harness/tools/<tool>/<tool>.test.mjs`).
+- **Gate runners**: `npm test` in `plugins/design-harness/` and the leak check
+  `.git/hooks/pre-push`, which is untracked and runs `tests/no-project-content.test.mjs`.
+  `/commit` and `/land` run both.
+- **Example check**: `plugins/design-harness/tests/reader-docs.test.mjs`.
+- **Commit**: `/commit`. It runs the tests and the leak check first. In the main tree it
+  also runs the blind trial and the dry runs.
+- **Landing**: `/land`, which brings a worktree's branch onto `main`. It runs the tests,
+  the leak check, the trial and the dry runs on the combined text first. `/implement`
+  builds lanes and lands each through `/land`.
+- **Safety guards**: Claude in Chrome is denied in `.claude/settings.json`; the
+  `refuse-chrome` hook does the same in consuming projects. The leak check keeps project
+  content out of this public repository. Sessions isolated in a worktree run git as plain,
+  separate commands.
+- **Agent naming**: a dry-run walk names its agents `Dry-run walk, set <n>`, one per set.
+  A blind trial names its agents `Trial sample <base|change>-<n>`. Compare walks with
+  walks and samples with samples. The walks and the samples exist by design (see
+  `plugins/design-harness/docs/maintaining.md`); each walker reads the shared part of
+  `scenarios.md` and its own set.
