@@ -347,6 +347,11 @@ Each run passes when:
   unapplied where its step runs;
 - every step it takes is backed by a passage; a step the walker has to guess is a fail,
   the silence its passage at fault;
+- every choice between pictures it asks is made on one sheet per question, its columns numbered
+  and named, each with one sentence on what it is and how it moves; the message before it links
+  the sheet, describes no option and links no single capture behind it; the question is asked
+  in the owner's words, its options carrying the sheet's numbers and names and one sentence for and against
+  each (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet");
 - every stop it reaches is one its procedure lists — `docs/site/core.md` → „Where a site
   run stops" for a site run, `docs/ui/core.md` → „Where a product-UI run stops" for a
   product-UI run, `docs/readme/core.md` → „Where a README run stops" for a README run

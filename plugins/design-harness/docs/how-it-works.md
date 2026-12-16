@@ -949,6 +949,11 @@ A run stops and waits for your answer only at the moments below. Each time, it o
 to four ready-made answers to pick from, plus "Other", where you can type your own
 answer or ask for something different.
 
+When the answers are pictures, such as looks, layouts or versions of a screen, Claude gives
+you a link to one picture that shows them side by side. Each is a numbered column with its
+name and one sentence that says what it is and how it moves. The question uses the same
+numbers and adds what speaks for and against each. To see one at full size, ask for it.
+
 | Stage | What you are asked | In which runs |
 |---|---|---|
 | 1 · Understand | Settings it can't work out, only if `design-harness.json` is missing or out of date | all |

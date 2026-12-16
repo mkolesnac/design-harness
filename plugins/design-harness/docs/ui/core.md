@@ -545,14 +545,17 @@ open, and the siblings.
     reduced-motion run counts as moving, is rebuilt once, then dropped from the card. It returns each
     motion in one line — what moves, on which press, what it tells the user, its
     duration as its film's `films` line gave it (`durationMs`) — with its filmstrip's
-    folder. Step 4's print gives each rendered direction's motion in those
-    lines, with a link to its mock page where the owner can make the press.
+    folder. The sheet gives each rendered direction's motion in its one sentence,
+    and the message links its mock page, where the owner can make the press (`docs/engine/steps.md`
+    → 4 → „A choice between pictures is made on one sheet").
   - **A picture.** Where `PRODUCT.md`'s pictures' rules or „Design-run instructions"
     give the screen a picture (a completion, an introduction, an empty state), at least
     one direction carries one, an approved picture of the nearest style in the image
     styles (`surfaces.<s>.records.imageStyles`) standing in for it.
   - **What a direction is set beside.** The current surface in the comparison sheet is
-    step 2's capture, passed to `mock-shots --compare` by its file path — never a fresh
+    step 2's capture, passed by its file path to `design-harness option-sheet`, with which the
+    lead makes the sheet the owner chooses from (`docs/engine/steps.md` → 4 → „A choice between
+    pictures is made on one sheet") — never a fresh
     screenshot of the screen. What a direction keeps of the current surface is drawn
     from step 2's captures as it renders today, never copied from an earlier run's
     mocks, which predate what was built and corrected after them. A direction that adds

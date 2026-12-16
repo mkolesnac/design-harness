@@ -294,7 +294,8 @@ The engine's print (`docs/engine/steps.md` → 4), with these:
 
 Where the rework rendered two directions, the direction question is the engine's: one
 option per direction, the one 3 → „Rework" recommends first and marked
-„(Recommended)", each option's description giving its reading's FIRST-SCREEN, then
+„(Recommended)", each option's description saying in its one sentence what its reading's
+FIRST-SCREEN found, then
 „Fixes only — keep the current outline" where fixes were found too, and „Verdict only —
 build nothing" (neither on a README being replaced: `docs/readme/run.md` → „The scope"); the sheet is `design-harness option-sheet` of the two first screens at
 the judging viewport, light and dark.

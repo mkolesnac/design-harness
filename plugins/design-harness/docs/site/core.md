@@ -76,8 +76,8 @@ the answer into the product facts.
 
 **Every stop is asked with one `AskUserQuestion` call** (a stop of more than four
 questions asks the rest in further calls, each straight after the one before), made
-after the message that links the sheet (the arguments': `docs/site/page.md` → 4; the shared step 4 →
-„The direction choice is asked only after the user can see it"); a run does not end its
+after the message that links the sheet (the arguments': `docs/site/page.md` → 4; every other: the shared step 4 →
+„A choice between pictures is made on one sheet", which also says what the message and the question hold); a run does not end its
 turn on a written request for an answer. „Other" takes what the options cannot hold:
 two combined, a change named, all rejected for a new round.
 
@@ -145,7 +145,7 @@ two combined, a change named, all rejected for a new round.
   picture, the words alone" where it is not the recommendation — „Keep today's picture"
   and „no picture, the words alone" each only where 2b, item 6 does not rule it out for
   that picture; each option's
-  description carries its readers' marks. Where that makes more than four options, the
+  description carries its readers' marks in its one sentence, in plain words. Where that makes more than four options, the
   lowest-ranked drawn candidates are named in the question's text, to be asked for
   under „Other", where the owner also names a change; „Keep today's picture" stays an
   option. Four questions to a call. A change the owner names comes back as the same
@@ -827,13 +827,14 @@ from the layout component the page imports). A whole-site run's inventory:
    on that file as 3 → „Judged against the calibration gallery, not counted" says. The
    reader's place — too quiet, right, too loud — and its reason reach the owner beside
    the section, and nothing is restaged for them: the owner names a change at the stop.
-   The orchestrator then sets them on one sheet with `design-harness mock-shots
-   --compare` from the picture agents' captures, one `--compare` per call: first each
-   such section whole at the judging width beside today's section, so the
-   recommendations are seen together, with the reader's place — too quiet, right, too
-   loud — and reason printed beside it; then each picture's candidates in their section
-   at the judging width beside today's piece in it, each candidate with its comp beside
-   it, named by page, section, what the picture shows and candidate; the owner picks one
+   The orchestrator then makes the sheets with `design-harness option-sheet` from the picture
+   agents' captures (the shared step 4 → „A choice between pictures is made on one sheet"):
+   one of the recommendations together, unnumbered, its two columns „As recommended" and
+   „Today", a row per such section whole at the judging width, the reader's place — too quiet,
+   right, too loud — and reason in its caption; then one per picture, its title that picture's
+   question, a column per candidate, the piece in its section at the judging width and its comp
+   under it, today's piece in its section the column of „Keep today's picture". The message
+   links them all, a line each; the owner picks one
    per picture („Where a site run stops" → „The redrawn pictures"); a change the owner
    names goes back through (1)–(6) for that picture and comes back as the same question.
    A photograph is picked at its own stop („A new set of photographs") and is not asked
@@ -1976,7 +1977,8 @@ from the layout component the page imports). A whole-site run's inventory:
   bar") — above or below the craft bar's median, with each reading's own and the single
   change each named — and the page's line, or the one line that says why no place is
   given. They are information, printed and never asked.
-- **The sheets** — the language pairs, the compositions and the page's screens — label
+- **The sheets** (the shared step 4 → „A choice between pictures is made on one sheet") —
+  the language pairs, the compositions and the page's screens — label
   each picture with its direction, its composition or its section; the page's sheet
   lists what carries each section and its parts, beside the same list for each reference
   site (3 → „The page's sections, read as a sequence").

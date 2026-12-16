@@ -79,7 +79,7 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   text also names each capability that is not published yet or that the run doubts, and what
   the owner can do about it (3 → „The material" → „Nothing is left out without asking").
 - **The compositions** (3 → „C"), in a page rework in the settled look, before any
-  composition is drawn in code. One call, one question, „Which composition?": one option
+  composition is drawn in code. One call, one question, „Which layout should your <page> have?": one option
   per dealt composition, named by its structure in a few words, the one the run reads as
   strongest first and marked „(Recommended)", then „Keep today's page — build nothing",
   whose description says that no composition is built, which changed lines still go
@@ -762,10 +762,12 @@ stylesheet as built are what its first screens are drawn in and checked against 
   (`design-harness mock-shots --css` on its root element), so the comp draws the card's
   bar and not today's. At most two renders per comp; a comp that shrinks the app to a
   small floating card is rendered again within them. Lettering in a comp is not read as
-  copy (image models garble lettering). **One sheet:** the three cards side by side, each
-  its two comps, its section list beside the craft bar's lists and today's page's
-  (`docs/site/core.md` → 3 → „The page's sections, read as a sequence"), the run's read
-  of each in a line and the one it reads as strongest with its reason; no label carries
+  copy (image models garble lettering). **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
+  sheet"): the three cards side by side beside today's page, each
+  its two comps — today's page its same two screens —, its section list in the second one's caption (the craft bar's lists stand in step
+  4's print, `docs/site/core.md` → 3 → „The page's sections, read as a sequence"), the run's read
+  of each as its one sentence, the one it reads as strongest marked recommended, the reason in
+  that option's description; no label carries
   the roll's own metadata. The owner picks one, combines two, names a change or asks for
   a new hand („Where a site run stops" → „The compositions"): a change or a combination
   is redrawn as its card's comps; a new hand re-runs `concept-seed` with `--from <the
@@ -870,7 +872,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   ones on the sheet (`docs/site/core.md` → 3 → „Each section beside the craft bar" →
   „The pictures").
 
-  **The sheet, and the recommendation.** The sheet sets the drawn composition as its
+  **The sheet, and the recommendation.** This sheet is made for the page, as here, not with
+  `option-sheet`. It sets the drawn composition as its
   whole page shrunk to a thumbnail above its screens (and those other frames), each
   section's screen beside the comp it was drawn to (an uncomped section named so; a
   frame drawn as the second frame has none), and beside today's page as its thumbnail

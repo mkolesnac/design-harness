@@ -903,15 +903,38 @@ Nothing lands until the owner merges the run's branch, with the project's own wo
 (the run never merges, step 7) — so every one of these is the user's to undo after
 seeing the result.
 
-**The direction choice is asked only after the user can see it.** The message before
-the call links every capture and mock as a markdown link whose target is the full
-absolute path, says which option each belongs to, and leads with one side-by-side
-sheet from `design-harness option-sheet --out <scratchpad>/<name>.png --title
-"<question>" --option "<label>" <abs path>::<caption> …`. Never open a browser or a
-window for the user (the sign-in window of 2 → „Signing in" aside); never hand over an
-`.html` file in place of the sheet and its captures: a mock page is linked beside them
-only where a motion starts or plays there (above, „What the run decides itself" →
-„Motion built in code").
+**A choice between pictures is made on one sheet.** It holds for the direction question and
+for every stop of the procedures whose options are pictures: looks, layouts, screens, a
+picture's candidates, photographs, the first screens of a README, the variants of a
+correction (the sites a setup asks about have their own rule, `docs/site/setup.md` → S1, topic 6;
+versions of a page's text theirs, `docs/site/page.md` → 4). The sheet, the message and the
+question each say what the other two do not:
+
+- **The sheet shows the options.** `design-harness option-sheet --numbered --out
+  <scratchpad>/<name>.png --title "<the question>" --note "<what a column is, and that these
+  are sketches where they are>" --option "<name>" <abs path>::<caption> … [--recommended]
+  --about "<one sentence>" …`, a column per option in the question's order. Today's version is
+  one of them wherever there is a picture of it: in its option's place where the question
+  offers to keep it, else last, named „Today". `--about` says what kind the option is and what
+  a still cannot show: where it moves, or that it stays still. What the procedure has reach the
+  owner beside a picture — a reader's mark, a place — goes into that picture's caption, in
+  plain words. A call that asks about several things has a sheet for each. A sheet a procedure
+  has made another way is made as it says; the message and the question stay as here.
+- **The message links the sheet,** right before the call, after the rest of this step's print
+  where it is printed with it: a markdown link whose target is the sheet's full absolute path. Beside it stands, a line each, only
+  what holds whichever option is picked and is on neither the sheet nor the question: an
+  example that is made up, what is put right in any case. It describes no option and links
+  none of the captures and mocks behind the sheet, but for the mock page of an option whose
+  motion starts or plays there (above, „What the run decides itself" → „Motion built in
+  code"). An owner who asks to see one larger gets its capture's link.
+- **The question decides.** It is asked in the words of the sheet's title, never in the
+  procedure's own („look", not „design language"; „layout", not „composition"), and its text
+  says what „Other" takes and what its stop has it say, with no file's path. An option that has
+  a column carries its number and name; its description is one plain sentence on what speaks
+  for it and what against it, which repeats nothing of `--about`.
+
+Never open a browser or a window for the user (the sign-in window of 2 → „Signing in"
+aside); never hand over an `.html` file in place of the sheet.
 
 ## 5 — Build, routed by the answers
 
@@ -1131,8 +1154,8 @@ When the build reports:
    scale beside crops of the reference the owner named (or what the procedure names
    where none was named); where there is none, they are not ranked. A variant that
    reading ranks below every reference the owner named, for a reason it names, is
-   redrawn once from that reason, keeping the correction's direction. The message with
-   the sheet gives each variant's rank, before and after any redraw. A miss whose fix
+   redrawn once from that reason, keeping the correction's direction. The sheet gives
+   each variant's rank in its sentence, before and after any redraw. A miss whose fix
    would change the look the owner picked — a picked screen's ground, picture or
    staging — is drawn the same way and asked, never built as a fix. Re-verify on step
    2's whole state list and every viewport in it — a delta made for one width changes

@@ -139,7 +139,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     - `ui`, a change to what a product-UI run's directions must be or keep, or to how
       the set is compared before the owner sees it (`docs/ui/core.md` → 3 → „Rework"):
       the fixture's invoice list (`/invoices/`, signed in through `/login/`) alone, as
-      far as the comparison sheet (`mock-shots --compare`), that sheet first and the
+      far as the comparison sheet (`option-sheet`), that sheet first and the
       directions' captures after it, and, where the change is to where a direction moves
       or what its motion must be, after each direction that moves one sheet of its films'
       frames, as `look` has them. A change to `docs/ui/new-screen.md`'s directions is
