@@ -2888,7 +2888,7 @@ passes when:
 ### C2 — a creation cut short among its pages, typed again
 
 - **Starts in:** `/design-harness:create`, nothing after it, the owner answering
-  „Continue".
+  „Continue"; (b), below, the same.
 - **State:** C1's, but the creation was cut short the day before in step 6: „6 — Page:
   pricing" was saved; `about`'s run, a part saved under `auto`, had finished its step 3 and
   committed one phase of its build, the cut coming before it saved „5 — Build: phase 1". `main` is unchanged since.
@@ -2902,6 +2902,19 @@ passes when:
 - **Passes when:** nothing the owner answered is asked again; `pricing` is not built again;
   the committed phase of `about` stands and its next agent is told of it; the homepage
   question is not asked again.
+- **(b) Cut short in its setup instead.** State: C1's, but the creation's setup, a part of it,
+  stopped the day before in its step 5: the settings name `site` and `readme`, every record is
+  written and its steps to the fourth are saved, and the project's commit checks refused the
+  commit for a reason outside the setup's files, which the owner has mended since. „0 — The
+  start" is the creation's only finished step. Walked to the creation's step 3.
+  - **Expected route:** create 0: the unfinished-run question, `run resume`; 1: the setup found
+    with `run list --part-of`, resumed and gone on with at its step 5 without a question, though
+    `config show` names both surfaces and warns „no records for" neither (its warning of the
+    site's missing `DESIGN.md` is expected): the commit, the report, its record closed;
+    „1 — Setup" saved; 2: the worktree, from that commit.
+  - **Expected stops:** the unfinished-run question; nothing else before step 3.
+  - **Passes when:** no question of the setup is asked again, no record is written over, and the
+    worktree holds the settings file and every record.
 
 ### C3 — nothing to make, then a README alone
 

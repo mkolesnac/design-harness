@@ -78,14 +78,19 @@ session: `docs/engine/setup.md`, from its start to its end, the owner's words it
 they say anything of the product. What it covers, and what differs in a creation's:
 there, „What a setup covers".
 
+**A setup this creation started and did not finish** (`design-harness run list --part-of <the
+creation's id>` names it) is gone on with first, whatever `config show` names
+(`docs/engine/saved-run.md` → „Going on with a run"): to its end, its commit included, since the
+next step's worktree starts from that commit.
+
 A correction the owner sends, at any point of the creation, to a line setup's report lists
 as „Drafted for you" or „Drafted from the code" is written as `docs/engine/setup.md` → „Step 5 — Check,
 report and commit" says, in the creation's worktree once it exists, and committed on its branch, so the
 runs after it read the corrected records.
 
-Where everything being made is set up already, setup does not run. The step is saved as
-„1 — Setup", its section naming the surfaces set up, the open lines setup's report gave,
-and what the owner corrected in its found list.
+Where everything being made is set up already and no such setup is left, setup does not run.
+The step is saved as „1 — Setup", its section naming the surfaces set up, the open lines
+setup's report gave, and what the owner corrected in its found list.
 
 ## 2 — The worktree
 
