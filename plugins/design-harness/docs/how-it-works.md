@@ -320,7 +320,7 @@ you want instead, such as two versions combined or a new set. A small fix never 
 
 In the picture each version is a column: the whole page from top to bottom as a plain grey
 sketch, with the words a visitor would read and grey boxes where pictures will go. Above
-each column stand its name and who it is for. Below it stands what the *test readers*
+each column stand its name and what it promises. Below it stands what the *test readers*
 said: other Claudes who read the versions as your visitor would (step 4). The sketches all
 look alike on purpose, because you are choosing only the words. You choose the look or the
 layout next, from designs drawn with the words you picked.
@@ -336,15 +336,18 @@ asks once and remembers the answer.
 **2. It fills the gaps and shows you.** Two things may be missing from your product facts:
 something your product's own docs say it does, and what bothers your visitors about the
 way they manage today. Claude takes the first from your docs and drafts the second as its
-own guess. You see both next to the link to the picture. To refuse or correct one, choose
+own guess. You see both next to the link to the picture. If a version answers something Claude guessed earlier, such as at setup, you see that guess there too. To refuse or correct one, choose
 "Other" in the question and type it beside your pick. Claude then rewrites the lines that
 rested on it. What you leave standing is written into your product facts when the page is
 built, the guesses marked as guesses. Like the page itself it is on the run's branch, so
 your main branch gets it only when you merge.
 
-**3. It writes the versions.** Each starts from a different thing that bothers your
-visitors. Its headline names that problem, or what the visitor gets, so that someone who
-reads nothing else knows what the product is for. Each section then makes one of the
+**3. It writes the versions.** Each promises your visitors the main thing your product gives them (or, on a page about one
+part of it, that part),
+from a different side: how good it is, for example, or that it is done for them. The headline
+names that one thing in a few words, so it also speaks to someone who has nothing of the kind yet. What bothers
+your visitors today comes right below, in the first section. The text under the headline is kept to
+about 25 words, because most visitors give a page only a few seconds. Each section then makes one of the
 points Claude gathered, never a step of how the product works. The tone follows the sites
 you want yours to measure up to, which you named at setup: Claude reads how they word
 their homepages and writes yours as short and as direct. Whatever a visitor could check,

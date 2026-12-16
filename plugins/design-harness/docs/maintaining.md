@@ -149,7 +149,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       a visitor would read — the headline ranked first, its two runners-up, the hero's
       lead, then every section's heading and lead in order, and the button's words.
       „Keep today's argument", where the arm would offer it, stands in its place as that
-      one line, marked where it is the recommended one. No argument's name or who it is for, no hook,
+      one line, marked where it is the recommended one. No argument's name or what it promises, no hook,
       no evidence, no reader's answer, no reason for the ranking and no line about the
       run: any of them could tell the owner which arm wrote it. The owner judges blind
       which arm's arguments would sell the product better. Nothing is drawn, so the trial

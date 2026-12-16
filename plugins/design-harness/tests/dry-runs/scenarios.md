@@ -490,16 +490,19 @@ that render directions or compositions, or build on the candidate. Each passes w
   while another page's card names the built one;
 - no direction or composition takes a craft-bar site's section list as its own;
 - every run that writes several arguments writes them from hooks and recommends today's
-  argument unless real evidence backs another; each starts from a pain of the visitor's,
-  its headline naming that pain or the result of its end and never a step of using the
-  product; the writer works from a register sheet of the craft-bar sites' own lines (the
+  argument unless real evidence backs another; each promises the finished thing the product is mainly for
+  (on a page that is not the homepage, the one thing that page is about), from an angle of its own, so that
+  a visitor who has none yet wants it too; its headline names that one thing in three to eight
+  words and never a problem, what does not work, every part of the product or a step of using
+  it, and what bothers the visitors comes in the first section; the writer works from a register sheet of the craft-bar sites' own lines (the
   copy examples' where the craft bar is empty), each argument's page is read blind among
   two of its groups and its named lines rewritten once, and what the next reading names
-  is written again only in the argument the owner picks, and reaches the owner after that round where it still stands; each headline, read alone, says which problem the
-  product solves or what the visitor gets; where the facts say what a visitor does today and nothing of what is wrong with
-  the result it leaves them with, the run drafts that before the hooks, gives the draft in full in the message that links the arguments' sheet and
+  is written again only in the argument the owner picks, and reaches the owner after that round where it still stands; each headline, read alone, says what the visitor gets; where the facts say what a visitor does today and hold no complaint about it, of the
+  result or of the effort, the run drafts one before the hooks and
   writes it into the facts only with its build, and it drafts none where the facts give
-  one; before the hooks a fresh agent reads the product's own README and docs (with the `app`
+  one; each frustration the run drafted, and
+  each a version answers that the facts mark as drafted, is given in full, as a guess, in the message that links the arguments' sheet; no new argument's hero lead is longer
+  than twenty-five words; before the hooks a fresh agent reads the product's own README and docs (with the `app`
   surface, this repository's; else what „Read from" names, asked for once where the line is
   missing), only what is written for the product's customers, and returns selling points with
   their passages; no line of an argument carries a condition, an exception or what the product
@@ -512,8 +515,8 @@ that render directions or compositions, or build on the candidate. Each passes w
   argument today the first of that order is the recommendation, while it never clears
   today's argument; none states a number, a customer, a capability or a
   guarantee the product facts and „Trust is content" do not hold; the owner is shown them as whole pages side by side
-  on one `copy-sheet`, today's text a column where the page makes an argument today, each named by what the
-  visitor gets and who it is for, in a message that repeats none of their lines, prints no hook, runner-up or mark and
+  on one `copy-sheet`, today's text a column where the page makes an argument today, each under its name and what
+  it promises, in a message that repeats none of their lines, prints no hook, runner-up or mark and
   links none of the files behind the sheet, the question's options carrying the sheet's numbers and names; and under each argument's column, today's aside, stand in a few words
   its places with the comparison readers and whether the copy reader would take the door, with what held it back — answers given as the visitor who has today's way to fall back
   on, a yes quoting the line that moved it, a yes without one counted as a no —, which
@@ -920,7 +923,7 @@ other than the homepage", which is what S6 tests.
     today, why they say no and how they arrive, drafted for the picked visitor, the
     product facts' „What the visitor has today, and what they believe" what they do
     today, what frustrates them about it — what is wrong with the result it leaves them with
-    and what that costs them, as they would say it, judging no other product — and why they say no, and `PRODUCT.md` → „Positioning" what it is sold as, each
+    and what that costs them, then the effort where today's way plainly costs it, as they would say it, judging no other product — and why they say no, and `PRODUCT.md` → „Positioning" what it is sold as, each
     ending „(drafted by Claude, 2026-12-07)", none stating a number, price or customer,
     and each listed under the report's „Drafted for you";
   - the who-arrives question's first option is the freelance translator the typed

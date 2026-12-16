@@ -73,8 +73,8 @@ owner's word, and the voice digest may overturn it.
 
 - **What the product is sold as:** {{positioning.soldAs}}
 - **Today's homepage argument:** {{positioning.today}}
-- **What holds for every argument:** it starts from a problem the visitor has today, rests
-  on the benefits of the product facts, and promises nothing their „What the product never
+- **What holds for every argument:** it promises the one finished thing the visitor comes for,
+  answers what bothers them today after it, rests on the benefits of the product facts, and promises nothing their „What the product never
   does" rules out.
 
 ## Operating Context
@@ -143,8 +143,8 @@ proof that exists and keeps no section, place or sample for what does not.
 
 The interface's copy rules the site adopts, and on top of them its discipline: active
 voice, things named by what the visitor controls; the hero's headline, read alone, tells a
-stranger which problem the product solves or what they get, in one sentence of three to ten
-everyday words that names the concrete thing it is about; a section's heading is one claim
+stranger in a few seconds what they get, in three to eight everyday words that name the
+concrete thing, and never opens on a problem or on what does not work; a section's heading is one claim
 of two to eight words: a thing the visitor gets or, where the section is about the problem,
 the problem, which may take two short sentences; a lead says what the visitor gets in one or two short sentences, the how only
 where it is the proof; the page speaks to the visitor directly and may name the problem
@@ -171,7 +171,8 @@ proposed — a line fails if it is:
 
 **A line that names the visitor's problem or the result they get** is not vague for naming
 no part of the product, nor unbacked for saying it more plainly and more confidently than
-the product facts do, nor nothing new for being what the visitor already knows. It fails
+the product facts do, nor nothing new for being what the visitor already knows, nor swappable for being true of a
+competitor's product too. It fails
 where it rests on no frustration, belief, objection or benefit of the facts, where it is
 not true of this visitor's product or work or not what they want, or where it would open the site of another kind of product
 unchanged; and the line beside it names what the product does about it.

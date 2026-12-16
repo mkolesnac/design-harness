@@ -13,7 +13,7 @@ or alone by `/design-harness:improve {{surface}} refresh the facts`, line by lin
 owner's yes; no other session edits it, save the „Ranking" of the homepage, which
 settling the homepage writes where none is set, and what a design run found missing here
 before it wrote a page's arguments: what frustrates a visitor, and what the product's own docs
-say it does. A line marked „Open — needs the
+say it does, with the owner's own words where they corrected a draft there, and without one they struck. A line marked „Open — needs the
 owner" is a slot no page fills with a stand-in. A line marked „(proposed, picked by the
 owner, <date>)" is a guess the owner chose from the proposals design-harness's setup
 made: a page treats it as the owner's word, and a refresh asks whether it still holds.

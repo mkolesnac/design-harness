@@ -9,12 +9,12 @@
  *   design-harness copy-sheet --out <scratch>/messages.png \
  *        [--title "What should your homepage say?"] [--session NAME] \
  *        [--note "Colours, pictures and layout are chosen in the next step."] \
- *        --option "Bills clients can check" copy/a.md --recommended \
- *             --for "For someone whose invoices get disputed." \
+ *        --option "From job to invoice" copy/a.md --recommended \
+ *             --for "A finished job becomes a sent invoice." \
  *             --readers "Ranked 1st, 1st and 3rd" --weak "No customer's word for it yet" \
  *        --option "Today's text" copy/today.md
  *
- * --recommended, --for (who the version is for), --readers (what the readers who
+ * --recommended, --for (what the version promises), --readers (what the readers who
  * compared the versions said) and --weak (what speaks against it) belong to the
  * --option before them, each optional. --note is added to the line under the title
  * that says how to read the sheet.
@@ -23,7 +23,7 @@
  * the page's order, the hero first:
  *
  *   ## Hero
- *   **Headline:** Stop retyping word counts into invoices
+ *   **Headline:** From finished job to sent invoice
  *   - 2: a runner-up, left off the sheet
  *   **Lead:** Wordbill counts your files and sends an invoice the client can check.
  *   **Button:** Try it on your last job

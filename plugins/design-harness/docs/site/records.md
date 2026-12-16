@@ -178,8 +178,9 @@ neither. Its sections:
   of these slots („Capabilities and Constraints", above).
 - **Voice** — the interface's copy rules the site adopts, and on top of them its
   discipline: active voice, things named by what the visitor controls; the hero's
-  headline, read alone, tells a stranger which problem the product solves or what they get,
-  in one sentence of three to ten everyday words that names the concrete thing it is about; a
+  headline, read alone, tells a stranger in a few seconds what they get, in three to eight
+  everyday words that name the concrete thing, and never opens on a problem or on what does
+  not work; a
   section's heading is one claim of two to eight words: a
   thing the visitor gets or, where the section is about the problem, the problem, which may
   take two short sentences; a lead
@@ -207,7 +208,8 @@ neither. Its sections:
   **A line that names the visitor's problem or the result they get** is not vague for
   naming no part of the product, nor unbacked for saying it more plainly and more
   confidently than the product
-  facts do, nor nothing new for being what the visitor already knows. It fails where it
+  facts do, nor nothing new for being what the visitor already knows, nor swappable for being true of a
+  competitor's product too. It fails where it
   rests on no frustration, belief, objection or benefit of the facts, where it is not true
   of this visitor's product or work or not what they want, or where it would open the site of another
   kind of product unchanged; and the line beside it names what the product does about it.
@@ -278,10 +280,12 @@ hands the file to:
   does", and a picture's „while the product facts' „Stage" line says an idea or being
   built" — as „A product not open yet" (above, „Capabilities and Constraints");
 - in Voice, „the hero's headline names what the visitor gets …, in one plain clause", „a
-  section's heading says one thing the visitor gets" and „no sentence threatens", with the
-  substance test's six items standing alone — as „Voice" and the substance test above;
-- in Positioning, „it rests on the benefits of the product facts in their ranking" — as: it
-  starts from a problem the visitor has today and rests on the facts' benefits;
+  section's heading says one thing the visitor gets" and „no sentence threatens", „tells a stranger
+  which problem the product solves or what they get, in one sentence of three to ten everyday
+  words", with the substance test's six items standing alone — as „Voice" and the substance test above;
+- in Positioning, „it rests on the benefits of the product facts in their ranking" and „it starts
+  from a problem the visitor has today" — as: it promises the one finished thing the visitor
+  comes for, answers what bothers them today after it, and rests on the facts' benefits;
 - in Capabilities and Constraints, „no other number" after the checkable numbers — as: and
   none the product's own docs do not state.
 

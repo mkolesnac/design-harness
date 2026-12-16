@@ -151,8 +151,8 @@ benefit the page never states is left out, and is no difference.
   writes it in that order, `- index: B<n>, B<n>, … (from the homepage the owner
   settled, <today>)` on „Settle this page", or `(from the homepage built in the look
   the owner settled, <today>)` on „Settle on this look", any „None yet" sentence
-  removed. Beside what a run found the facts to lack before its arguments (`docs/site/page.md` →
-  5), this is the one edit a design run makes to the facts: the settle answer is the
+  removed. Beside what a run found the facts to lack before its arguments, and a drafted
+  frustration the owner corrected or struck there (`docs/site/page.md` → 5), this is the one edit a design run makes to the facts: the settle answer is the
   owner's yes to that order, or to the homepage built in the look it settles, and the
   stamp does not move.
 - **Set, and the settled homepage orders the benefits differently:** the answer writes

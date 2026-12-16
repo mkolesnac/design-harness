@@ -324,7 +324,8 @@ list says so.
    ticked or typed, four drafts (above), not asked: what they do today instead of the
    product; what frustrates them about it, as they would say it to a colleague — what is
    wrong with the result today's way leaves them with, as the people it is for see it, and
-   what that costs them, before the effort it takes (the hours, the rounds) —, never a
+   what that costs them, then, where today's way plainly costs it, the effort it takes (the
+   hours, the rounds, not knowing what is wrong) —, never a
    judgement of another product's quality; why they say no (their
    objection, as they would say it); and how they arrive (search, a sales call, a
    colleague's link, an ad) with what each arrival already knows. A visitor the brief describes takes the brief's words for each, unmarked.

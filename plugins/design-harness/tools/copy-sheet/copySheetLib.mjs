@@ -161,7 +161,7 @@ function sectionHtml(s, i, last) {
 }
 
 /**
- * The sheet: a column per option, its name and who it is for above the page, what the
+ * The sheet: a column per option, its name and what it promises above the page, what the
  * readers said under it. The n-th sections of all the columns share a row, so the
  * first screens stand level and the pages are compared straight across.
  */

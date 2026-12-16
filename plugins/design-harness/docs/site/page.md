@@ -162,13 +162,13 @@ stylesheet as built are what its first screens are drawn in and checked against 
     out of the compositions' cards (3 → „C").
 - **A visitor with no frustration in the facts is given one first.** On every run that
   starts a hooks agent (below, „Hooks"), before that agent starts, the orchestrator reads the product facts' „What the visitor has today, and what
-  they believe". For each visitor it gives a line of today's way and none of what is wrong
-  with the result that way leaves them with (the rounds, the settling and the hours are
-  today's way), the orchestrator drafts that line as `docs/site/facts.md` →
+  they believe". For each visitor it gives a line of today's way and no complaint about it,
+  neither of the result it leaves them with nor of the effort it takes (the rounds, the
+  hours, not knowing what is wrong), the orchestrator drafts that line as `docs/site/facts.md` →
   „Step 3 — Re-check what the file already says" → „A visitor with no frustration" drafts
   it; where the facts give no line of today's way either, from `PRODUCT.md` → Users and that
   visitor's persona card; and where these say nothing of it, or no visitor is known, none:
-  the arguments then start from what the facts' benefits put an end to. The drafts go into
+  the arguments then answer, in their first section, what the facts' benefits put an end to. The drafts go into
   `<scratchpad>/frustrations.md`, one per visitor, each marked „(drafted by Claude,
   <date>)". The hooks agent, the argument agent and the writer are given them beside the
   facts and read them as lines of the facts. Nothing stops for them: step 4 gives them
@@ -294,12 +294,13 @@ stylesheet as built are what its first screens are drawn in and checked against 
   hooks that differ from one another, each numbered and:
   - the pain it opens on, one plain sentence in the site's language
     (`surfaces.<s>.language`): what today's way does to the product or the work of the
-    site's visitor (`PRODUCT.md` → Users), as a fact about it and not as how they feel;
+    site's visitor (`PRODUCT.md` → Users), or what it takes from them to get there (the
+    rounds, the hours, working out alone what is wrong), as a fact and not as how they feel;
   - the promise, one sentence in the same language: what that product or work is once the
     pain is gone — the result, never a step of using
     the product (what they type, what it reviews, where it puts the change);
   - the benefit it rests on, by its number in the product facts, or the selling point, by
-    its number in the material, and nothing the facts forbid, said as „A pain picks the promise, and the page says it plainly" (below)
+    its number in the material, and nothing the facts forbid, said as „The promise first, said plainly" (below)
     says, which the prompt carries;
   - the frustration, belief or objection it answers, with its evidence: a theme of the
     digest with its count, or one the product facts name (their „What the visitor has
@@ -321,24 +322,35 @@ stylesheet as built are what its first screens are drawn in and checked against 
   candidate and was asked for new content (3 → „B, on a run that builds on the
   candidate"), the argument agent (`docs/site/core.md` → 3 → „Argument and copy") also
   writes three or four arguments that differ from one another and from today's page.
-  **Every argument starts from a pain of the visitor's**: a frustration of the product
-  facts, or what the visitor settles for today. Its headline names that pain or the result
-  of its end, and its page goes from the pain to what the product does about it to the
-  proof. **A doubt about the product is never that pain.** Why a visitor would say no (an
+  **Every argument promises one result, wide enough for everyone who comes for it.** On the
+  homepage it is about the one thing the product is mainly for: what the first visitor of
+  `PRODUCT.md` → Users comes for, and what the first benefit gives or,
+  where that benefit is a saving or a quality, the thing it is about. On another page it is
+  the one thing that page is about, from the same angles where they fit. Everyone who wants that thing
+  wants the promise, whoever has none yet and wants a first one included, where the product
+  gives them one, and not only who has a trouble with the one they have. The headline names
+  that one thing; the page goes on to what is in the way of it today, what the product does
+  about it and the proof. What else the product does, for another visitor or with another
+  thing, is a section further down or the argument of the page that is about it: a headline
+  and a lead that list every part of the product, or take a word wide enough to cover them all
+  („your pages", „your product"), name nothing. **What bothers the visitors comes after the promise, never before it**: each
+  argument answers a frustration of the product facts, of the result they have or of the
+  effort it takes them, or what they settle for today, in its first section; a visitor who has
+  not met that trouble still wants what the headline gives. A doubt about the product (an
   objection or a belief of the facts, „my spreadsheet already does it") is answered by a
-  section: a page that opens on it argues with someone who does not want the product yet.
+  section further down.
   Each leaves a different belief and takes a
-  different angle — another pain, another visitor's pain, or another result set against the
-  same one —, and chooses and orders its own proofs and their carriers. The first argument
-  for the first visitor starts from the frustration about the result: a visitor wants a
-  better result before a better way to it, and a page that improves their process makes them
-  understand the product and not want it.
+  different angle on the one finished thing (the angles below), or gives
+  another reason to believe in it, and chooses and orders its own proofs and their carriers.
+  The promise is the finished thing, never a better way to get there: a page that improves
+  their process makes visitors understand the product and not want it. How soon or how easily
+  they have it may be part of it, where the facts say so.
   Two arguments may lead with the same benefit where their angles
   differ; two whose only difference is which benefit comes first, or which part of the
   product they show, are one argument, and
   the second is rewritten from another angle. An argument whose headline says how the
   product is used (what the visitor asks it, how many screens at a time, that it reviews
-  its work) has no angle yet: it is rewritten from the pain that use ends, and the use is
+  its work) has no angle yet: it is rewritten from the result that use gives, and the use is
   a proof further down. Each has its own notes, from which the writer writes
   its headline (three ranked candidates, `docs/site/core.md` → 3 → „The writer"), hero
   lead and section headings and leads, each through the copy path (`docs/site/core.md`
@@ -349,19 +361,20 @@ stylesheet as built are what its first screens are drawn in and checked against 
   nothing. On a whole-site run whose structure pass ran, that resume also carries the
   structure the owner picked (`docs/site/whole-site.md` → „Where a site run stops" →
   „The site's structure"): which proofs the homepage carries whole and which have a page
-  of their own to send the visitor to. Each argument leads with one hook, named, and
-  answers in its proofs the frustration, belief or objection that hook answers. Each also starts from
+  of their own to send the visitor to. Each argument takes one hook, named: its
+  frustration is answered in the first section, its belief or objection in a section further
+  down. Each also starts from
   the audience (`PRODUCT.md` → Users, and what the product facts say the visitor has
   today and believes) and from everything the product facts and the material say the product does, never
-  from the current page's copy. **The owner meets it by its name**, so it is named by what
-  the visitor gets, in two to six plain words that need nothing of the run to be understood
-  — for example „Bills clients can check", „Paid without the chasing" —, with one sentence on
-  who it is for, by what bothers them („For someone whose invoices get disputed."). Both are
+  from the current page's copy. **The owner meets it by its name**, so it is named by its angle, in two
+  to six plain words that need nothing of the run to be understood — for example „From job to
+  invoice", „Professional invoices" —, with one sentence on what it promises („A finished job
+  becomes a sent invoice."). Both are
   in the language the run speaks with the owner, and neither is a line for the page.
   - **The one test of an argument is how well it sells the product (named in the
     product facts' title) to this audience.** The product facts' ranking for the page —
-    the homepage's order, or its area's lead benefit — is one candidate among them; an
-    argument that leads with something else says so in one line.
+    the homepage's order, or its area's lead benefit — is one candidate for the order of
+    its proofs; an argument that proves something else first says so in one line.
   - **Today's argument is the recommendation unless real evidence says another sells
     better.** Real evidence is what real visitors and customers did or said — a count
     from the voice digest — or a figure the owner gives (a free tool's runs, sign-ups);
@@ -378,27 +391,31 @@ stylesheet as built are what its first screens are drawn in and checked against 
     comes only from the product
     facts and the proof `PRODUCT.md` → „Trust is content" holds, a guarantee only in its own words, no invented testimonial, count or number,
     no promise the product facts or `PRODUCT.md` rule out, and no threat.
-  - **A pain picks the promise, and the page says it plainly.** The pain decides what an
-    argument promises and which selling points it needs.
-    - **The headline, read alone, tells a stranger which problem the product solves or what
-      they get.** It holds the concrete thing it is about, in one sentence of three to ten
-      words; one that would fit a product of another kind („properly finished", „made to
+  - **The promise first, said plainly.** The promise is the one finished
+    thing (above); what bothers the visitors decides the first section and which selling points
+    the argument needs.
+    - **The headline, read alone, tells a stranger in a few seconds what they get.** It is
+      positive: it names the good thing the visitor ends up with, never the trouble („Stop
+      …"), what does not work („… won't …") or what they are doing wrong. It holds the concrete
+      thing it is about, in three to eight everyday words, a sentence or a phrase, and may
+      praise that thing in a plain word („professional", „polished"); one that would fit a product of another kind („properly finished", „made to
       work") says nothing, however well it sounds. It voices no doubt about the product, and
       it never promises only that the visitor can tell whether the product worked („See if
-      your invoices got better"): that says it may not have. An argument's three candidates take three
-      different forms of these (the examples sell invoicing to freelance translators: the
-      form is taken, never the words):
-      - the problem, to stop or leave behind: „Stop retyping word counts into invoices";
-      - why today's way does not work: „A better spreadsheet won't get you paid";
-      - the result: „Get invoices your clients can check";
-      - from the problem to the result: „Turn a finished job into a sent invoice";
-      - what the product is to them: „The bookkeeper you never hired";
-      - where the problem has left them: „Your business has outgrown its spreadsheet".
-    - **The hero's lead** answers the headline in one or two sentences: what the product is
-      and the two or three strongest things it does about that problem, named, so
-      a visitor who reads the first screen alone knows both.
+      your invoices got better"): that says it may not have. **It promises the finished thing itself**, whole: not
+      one quality of it, not how it compares with someone else's, and not what the product is
+      („a bookkeeper in your browser"); those are a lead's or a section's. The angles a
+      homepage's argument takes on it (the examples sell invoicing to freelance translators:
+      the angle is taken, never the words), one each, its three candidates wording the same one:
+      - from what they have to the finished thing: „From finished job to sent invoice";
+      - how good it is: „Get professional invoices for your translations";
+      - made for them: „Invoices made for translation work";
+      - done for them: „Your invoices, counted and written for you".
+    - **The hero's lead** answers the headline in one or two short sentences, twenty-five
+      words at most: what the product is and the one or two strongest things it does to
+      give that result, named, so a visitor who gives the first screen a few seconds knows both.
+      What does not fit is a section's.
     - **The first section is the problem**, in things the visitor can see in what today's way
-      gives them, and what it costs their product or their work. It may name the tool they
+      gives them, or in what they go through to get it, and what it costs their product or their work. It may name the tool they
       use today and what comes out of it, as they see it themselves. Its heading may run to
       two short sentences.
     - **Every section after it carries one selling point of the material** (above, „The
@@ -453,9 +470,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     **A page that does this**, for the invented product of the examples. Its build is taken,
     never its words:
 
-    > **Stop retyping word counts into invoices**
-    > Wordbill counts your source files, applies each client's rate and sends an invoice the
-    > client can check.
+    > **From finished job to sent invoice**
+    > Wordbill counts your source files and sends an invoice the client can check.
     >
     > **A spreadsheet can't settle a dispute over words**
     > You count one way, the agency counts another, and the invoice waits while you both look
@@ -503,8 +519,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     - *chatty*: a friend talking, a joke, a shrug;
     - *sentimental*: about the visitor's evenings, moods, pride or embarrassment;
     - *pushy*: pleading, or a salesman's urging;
-    - *vague*: the headline read alone, or a heading read with its lead, does not tell which
-      problem is solved or what the visitor gets, and would fit a product of another kind.
+    - *vague*: the headline read alone, or a heading read with its lead, does not tell
+      what the visitor gets (a heading: or which problem is solved), and would fit a product of another kind.
 
     A reading that names lines in both groups of the sheet is taken once more by another agent.
   - **What it changes.** The lines it names in the argument go to the writer's fix round
@@ -635,7 +651,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   **A. The argument, as text.** The argument agent's three or four arguments (above)
   reach the owner as text, with the diagnosis (step 4), before any direction or
   composition is drawn: on one sheet, each as the whole page a visitor would read, in grey
-  wireframe, under its name and who it is for, with what the copy reader (`docs/site/core.md`
+  wireframe, under its name and what it promises, with what the copy reader (`docs/site/core.md`
   → 3 → „The copy reader") and the comparison readers („The arguments, compared", above)
   said of it. The wireframe is the same for every argument and says nothing of the design;
   no argument is rendered in a look. Its hook, the belief it leaves, its proofs' carriers,
@@ -998,7 +1014,7 @@ what the sheet cannot:
   the recommended one with `--recommended`: each argument by its name and its file
   (`docs/site/core.md` → 3 → „The writer"), and, where the question offers „Keep today's
   argument", „Today's text" and `copy/today.md`. An argument also takes `--for`, its sentence
-  on who it is for; `--readers`, its three places with the comparison readers and whether
+  on what it promises; `--readers`, its three places with the comparison readers and whether
   the copy reader would take the door („Ranked 1st, 1st and 3rd; a fourth would try it"); and
   `--weak`, in a few plain words, what held the copy reader back; where nothing did, the
   doubt left with a comparison reader who ranked it first; where none did, what made one
@@ -1017,8 +1033,9 @@ what the sheet cannot:
      „Today's text" shows them already improved, and how many;
   2. the sheet, as a markdown link with its full absolute path;
   3. what the owner may have to correct, only where there is any: each frustration the run
-     drafted (3 → „A visitor with no frustration in the facts is given one first"), in full,
-     as a guess the product facts did not give; in one sentence, the selling points of the
+     drafted (3 → „A visitor with no frustration in the facts is given one first"), and each one
+     a version answers that the product facts mark „(drafted by Claude, <date>)", in full
+     and called a guess; in one sentence, the selling points of the
      material the product facts lack, used by an argument or not (3 → „The material"), each in a few words, with
      the doc they were read in and that the build adds them to the facts; and, by its number, each
      version that still holds a line the argument agent finds untrue, saying that the line is
@@ -1039,11 +1056,12 @@ what the sheet cannot:
   the homepage carries, which sets them aside („Where a site run stops" → „The arguments, as
   text").
 - **What the owner corrects or strikes** comes beside their pick, under „Other". A corrected
-  frustration replaces the draft, and the picked argument's lines that rest on it are written
+  frustration replaces the draft, the run's own or the facts'; a struck one is dropped, and the
+  argument then rests on what a benefit puts an end to. Either way the picked argument's lines that rest on it are written
   again as a changed argument's are (3 → „What the owner's words change"); a struck point
   leaves the arguments' lines as a correction changes them.
 - **Under `auto`** no sheet is made and nothing is asked. Once the taken argument's round is
-  done, step 4 prints that argument's name and who it is for, why it is the recommended one,
+  done, step 4 prints that argument's name and what it promises, why it is the recommended one,
   its lines with the marks that stand, the names of those passed over, and items 3 and 4 of
   the message, without item 3's versions that hold an untrue line; where today's argument is taken, its changed lines as `docs/site/core.md` → 4
   → „The lines with their runners-up" says.
@@ -1059,7 +1077,9 @@ or changed argument, once its lines have passed the copy path).
 given one first") go into the product facts in the build's commit, as the owner left them:
 each in „What the visitor has today, and what they believe", after what that visitor does
 today, in the form the section's other lines take, with its mark, or without one where the
-owner worded it. **The selling points the facts lacked** (3 → „The material") go in the same
+owner worded it. A line the facts already held as a draft, which the owner corrected at the
+arguments' question, is replaced there by the owner's words, without the mark;
+one they struck is taken out. **The selling points the facts lacked** (3 → „The material") go in the same
 way, in „What it does", one bullet each: the point, then „(from <its file, as the source's
 name and the path within it>)"; a point the owner struck stays out, and so does a carried row marked
 unchecked (`docs/engine/create.md` → 2b). The „Read from"

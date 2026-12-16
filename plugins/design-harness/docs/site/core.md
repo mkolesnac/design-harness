@@ -400,7 +400,8 @@ two of its states and without script, beside the still (`docs/site/interactive.m
   is its design record (`docs/site/page.md` → 5 → „The implementer").
 - **Records a build rewrites** besides `DESIGN.md`: a component's header comment, and
   the product facts, for what the run found them to lack before its arguments (a visitor's
-  frustration, the material's selling points, the „Read from" line) and nothing else
+  frustration, the material's selling points, the „Read from" line), a drafted frustration
+  the owner corrected or struck at the arguments' question, and nothing else
   (`docs/site/page.md` → 5), and
   every record the site's „Design-run instructions" name as describing what is built (a
   pictures README, its own screenshot checks), as descriptions of what now ships.
@@ -1019,7 +1020,8 @@ from the layout component the page imports). A whole-site run's inventory:
     rule of `PRODUCT.md` for its kind, the cold read below, a FAIL of the copy evaluator
     (below; today's lines are run through it first), a flag of the copy reader, or a
     proof of the argument it should carry and does not — and its note names the
-    failure. „Flat" or „could be stronger" is not a failure. A kept line needs no
+    failure. „Flat" or „could be stronger" is not a failure, and nor is a headline the owner
+    picked or dictated naming the problem. A kept line needs no
     reason.
   - **The cold read.** It reads each section as each visitor source would, with only
     what that arrival already knows (2b, item 1), and names every term, step or
@@ -1041,7 +1043,8 @@ from the layout component the page imports). A whole-site run's inventory:
   compositions — in a later return, once resumed with the hooks and once their own copy
   path is done — the three or four arguments, ranked by real evidence where there is any
   (what it does not rank, the comparison readers order: `docs/site/page.md` → 3 → „The
-  arguments, compared"), each with its name and its sentence on who it is for
+  arguments, compared"), each with its name and its sentence on
+  what it promises
   (`docs/site/page.md` → 3 → „Several arguments on a rework"), its
   lines and whether that evidence clears today's argument.
 - **The copy path — from notes to lines.** It runs in every site run: a run whose
@@ -1082,8 +1085,7 @@ from the layout component the page imports). A whole-site run's inventory:
     who has not opened the app, the facts and the trust slots the notes name telling it what is true and the notes what
     each section must leave. It writes in the page's language (`surfaces.<s>.language`) from the first
     draft, with no version in another language in between. For several arguments
-    its prompt carries `docs/site/page.md` → 3 → „A pain picks the promise, and the page
-    says it plainly" whole and the register sheet (there, „The register"), and it writes each
+    its prompt carries `docs/site/page.md` → 3 → „The promise first, said plainly" whole and the register sheet (there, „The register"), and it writes each
     argument's page into a file of its own, `<scratchpad>/copy/<argument>.md` (the argument's
     name in lower case, hyphens for spaces), in the form
     `design-harness copy-sheet --help` gives, which the owner's sheet is drawn from

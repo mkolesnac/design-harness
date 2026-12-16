@@ -537,7 +537,9 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   writes its „Ranking" line where none is set (`docs/site/settle.md` → „The product facts' ranking"),
   and a run that writes several arguments adds, with its build, what the facts lacked: what
   frustrates a visitor, marked as drafted, the selling points it read in the product's own
-  docs, each with its file, and the „Read from" line (`docs/site/page.md` → 5).
+  docs, each with its file, and the „Read from" line, and puts the owner's words in place of
+  a drafted frustration they corrected at the arguments' question, or takes out one they
+  struck (`docs/site/page.md` → 5).
 - **Read by:** the facts check (`docs/site/core.md` → 1): a run refreshes nothing and
   reports staleness, naming `/design-harness:improve <s>` with nothing after it, a sync — when the stamp's commit is older than commits touching any `ui` surface's root
   (its `CLAUDE.md` aside), or, with no `ui` surface, when the stamp is older than

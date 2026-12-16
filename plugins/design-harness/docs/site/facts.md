@@ -34,7 +34,9 @@ differently from the facts' ranking — the owner passes the difference as the n
 it becomes an item of its own (step 4). No design run starts it: a run reads the facts
 as they stand and reports their staleness. What a run adds to them by itself, with its
 build, is what it found them to lack before its arguments: a visitor's frustration, and the
-selling points the product's own docs hold (`docs/site/page.md` → 3 → „The material").
+selling points the product's own docs hold (`docs/site/page.md` → 3 → „The material"); and a
+drafted frustration the owner corrected where that run asked for the argument is replaced by
+their words, and one they struck is taken out.
 
 ## What the owner's note names
 
@@ -190,13 +192,15 @@ proposal says so.
   proposal as unverified, never kept silently. The run runs no command of the
   project's to count them.
 - **A visitor with no frustration.** Where „What the visitor has today, and what they
-  believe" says what a visitor does today and nothing of what frustrates them about it,
+  believe" says what a visitor does today and holds no complaint of theirs about it,
   an **add** item (step 4) drafts the line, from that visitor's own lines and the file's
   paragraph, as setup drafts it for a new site: **what is wrong with the
   result today's way leaves them with, as the people it is for see it, and what that costs
   them** (the client queries the invoice and pays late), before the effort it takes (the
-  hours, the rounds). What the visitor does, however tiresome, is today's way and no
-  frustration: a file that says they go round after round and settle has none yet. It is said
+  hours, the rounds, not knowing what is wrong), given after it where today's way plainly
+  costs it. What the visitor does, told without a complaint, is today's way and no
+  frustration: a file that says only that they go round after round and settle has none yet,
+  and one that says they are tired of the rounds has one. It is said
   as they would say it to a colleague, never a judgement of another product's quality
   and no number the file does not hold, ending „(drafted by Claude, <date>)". It goes
   after what the visitor does today, in the form the section's other lines take. It
