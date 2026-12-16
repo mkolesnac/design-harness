@@ -83,7 +83,8 @@ not one of the four. The options:
 - **A fact** — the product's name, its plans and price, what it never
   does, who runs the site, every trust slot's content — is never proposed. Its answer is the
   text the owner types under „Other", or the answer the brief, the repository, a page of
-  the existing site or an earlier answer gives, marked as above; never a
+  the existing site or an earlier answer gives (who runs the site and a trust slot's
+  content only as topic 7 finds them), marked as above; never a
   proposal the run wrote. After
   that answer, its options are its answer for none, where the fact has one, then „Leave
   it open". An answer for none is the owner's own, and writes the fact absent, not open:
@@ -182,9 +183,10 @@ list** is asked once, in the interview's last call: beside the craft bar's sheet
 they leave a place among the call's four questions, else in a call of its own straight
 after the interview's last topic. The message before it lists every found answer,
 numbered, each with its question in a few plain words and its mark, and for topic 1's
-drafts what each rests on (topic 1), with topic 7's lines (who runs the site, each trust slot
-found save quotes its question already answered, and one line naming the slots not found);
-then one question,
+drafts what each rests on (topic 1), and, in a site's setup, topic 7's lines (who runs the
+site where something named it, each trust slot found save quotes its question already
+answered, and one line naming the slots not found, who runs the site among them where
+nothing named it); then one question,
 „Is what I found right? To correct one, type its number and the right answer under
 Other.", the numbered list repeated in the question's text, since while it is open the
 owner may see only the question — „All correct (Recommended)", then „I'll correct some under Other" (its
@@ -198,9 +200,12 @@ a trust slot or who runs the site real without saying what it is („we do have 
 has its question asked in that call, „What is <it>, in your own words? Type it under
 Other.", with the options „A fact" gives it (above: „Not ready yet", then „Leave it open").
 A correction that says what it is (the address, the guarantee's wording) is its answer. A
-correction that makes proof from peers real has topic 7's question of the quotes asked in
-that call too, its first option without a mark: whether the people agreed is never
-taken from a correction alone. For
+correction that makes proof from peers real has topic 7's question of the quotes asked once
+the quotes are known (the correction's words, else its „What is <it>" answer's), in a call
+straight after: „Are the people you quoted real, and did they agree to be quoted?", with
+topic 7's options, the first without a mark, „Yes, real and agreed" writing the quotes as the owner gave them, or where
+the owner says they stand. Whether the people agreed is never taken from a correction
+alone. For
 a site there is always a list: with nothing else found, it holds topic 7's line of what was
 not found.
 
@@ -388,29 +393,37 @@ list says so.
 7. **Trust.** Who runs the site (`docs/site/records.md` → „`PRODUCT.md`" →
    „Capabilities and Constraints": a fact, not proof) and the four trust slots („Trust is
    content": proof from peers, a public record of expertise, accountability in writing, a
-   human path) are found, not asked: each is read in the brief, the repository and the
+   human path) are found, not asked: each is read in the brief (a folder's or a
+   repository's licence and its package's author field with it), the repository and the
    existing site's pages, and what was found goes into the found list, where the owner
    corrects it („What was found is listed, not asked"). Nothing is inferred beyond what a
    file or a page says.
-   - **Found** is what a visitor could check: the operator's details a page of the site
-     states, or the brief states as the site's operator; quotes with a person's name;
-     dated entries of things done that a visitor can open (a changelog, release notes, a
-     list of work with dates, on a page or in a public repository a page or the brief
-     links to); a guarantee's wording; a way to reach a person (an e-mail address, a
-     telephone number, a contact form, a chat, an issue tracker a page or the README sends
-     visitors to, or the issues of the product's repository on GitHub, where `gh repo view
-     <its address> --json hasIssuesEnabled` says they are on: the repository the brief
-     was cloned from, or, for a folder brief that is a git repository, its `origin`
-     remote, or the project's own `origin` where the project's repository describes the
-     product). Each is its slot's content
+   - **Found** is what a visitor could check: the operator's details a page of the site,
+     the brief or an earlier answer states as the site's operator; quotes with a person's
+     name; dated entries of things done that a visitor can open (a changelog, release
+     notes, a list of work with dates) on a page or in a public repository; a guarantee's
+     wording; a way to reach a person (an e-mail address, a telephone number, a contact
+     form, a chat, an issue tracker a page or the README sends visitors to, or the issues
+     of a public repository where `gh repo view <its address> --json hasIssuesEnabled` says
+     they are on, written as their address, `https://github.com/<owner>/<repo>/issues`, and
+     marked by the repository's name as a file of it is: „(from wordbill's issues on
+     GitHub)", „(from this repository's issues on GitHub)"). A **public repository** is
+     the product's on GitHub that `gh repo view <its address> --json visibility` says is
+     `PUBLIC`: the repository the brief was cloned from, or, for a folder brief that is a
+     git repository, its `origin` remote, or the project's own `origin` where the
+     project's repository says what the product is; where `gh` cannot say, none is public. An
+     answer an earlier setup printed („(your earlier answer)", Step 1) is found as it was
+     given, a slot it gave as absent written absent and named in the line of what was not
+     found. Each is its slot's content
      in the words it was found in, its line in the found list carrying its mark and what
      was found („a human path: help@wordbill.example (from your site's /)").
-   - **Who runs the site** is found only as above. A name read only in a licence, a
-     package's author field or the commit history is not put on the site: who runs the
+   - **Who runs the site** is found only as above. A name read only in a licence or a
+     package's author field is not put on the site (the commit history is not read for it): who runs the
      site is written „Not named on the site.", and its line in the found list says what
      was read where and that the site leaves it off („who runs the site: not named on the
      site; wordbill's LICENSE names Wordbill Ltd: to name it, correct this line").
-   - **Not found** is written absent, not open, and never asked: one line of the found
+   - **Not found** is written absent, not open, and never asked, save after a correction
+     („What was found is listed, not asked"): one line of the found
      list names every slot not found, and who runs the site where nothing named it, in
      plain words: „Not found, so the site won't show them: quotes from people who use it,
      a guarantee in writing". A run names an absent slot as an item to collect, and
@@ -421,7 +434,8 @@ list says so.
      to be quoted?" — „Yes, real and agreed" (first, with the quotes' mark, its
      description naming what was found: „3 named quotes"), „No, leave them off" (its
      description: „Written down as missing: the site won't show them"), then „Leave it
-     open". Yes writes proof from peers as the quotes where they stand, named by page; no
+     open". Yes writes proof from peers as the quotes where they stand, named by the page or
+     the file its mark names; no
      writes it absent, and the found list does not list it again. With no quotes found,
      topic 7 makes no call.
 

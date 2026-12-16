@@ -2633,7 +2633,8 @@ picture is the `app` surface.
   which bills a finished job from a file's word count. At its root: `package.json`
   (`name` `wordbill-cli`, `description` „Bill a translation job by its word count",
   `bin` `{"wordbill": "bin/wordbill.js"}`, no web framework among its dependencies),
-  `bin/wordbill.js`, `LICENSE` (MIT) and a `README.md` of the title „wordbill-cli" and that one line. No
+  `bin/wordbill.js`, `LICENSE` (MIT, „Copyright (c) 2026 Wordbill Ltd") and a `README.md` of the title „wordbill-cli" and that one line. Its
+  `origin` is a GitHub repository that `gh repo view` says is public, its issues on. No
   settings file, no records, no `CLAUDE.md`, no logo, no `.gitignore`. `doctor` all ok,
   the image keys set. At R2, the reading for
   who reads it first and for what they must do, and „Quiet" for the look.
@@ -2689,7 +2690,12 @@ picture is the `app` surface.
     one), the owner's correction then written as their words and the who-arrives question
     asked again from it, drawn from the README, never from
     `docs/readme/`; the settings keep `readme` as (a) wrote
-    it and add `site`, kind `site`, root `site`; nothing under `docs/readme/` changes; the site's records and
+    it and add `site`, kind `site`, root `site`; topic 7 makes no call, and the found list
+    holds its three lines: who runs the site, not named on the site, this repository's
+    LICENSE naming Wordbill Ltd; a human path, the repository's issues by their address,
+    marked „(from this repository's issues on GitHub)"; and the line of what was not found
+    (quotes, a dated record, a guarantee), so `site/PRODUCT.md` → „Who runs the site" reads
+    „Not named on the site." and those three slots are absent, not open; nothing under `docs/readme/` changes; the site's records and
     the starter site are written as `docs/site/setup.md` says; and the
     commit holds what this setup wrote.
 
@@ -2939,7 +2945,7 @@ passes when:
   there, nor the site's records under `docs/design/` (the audience folder, the gallery), and
   the settings file names the `app` surface alone (the root
   `CLAUDE.md` has no everyday section for a README). `docs/product-facts.md`, the copy
-  examples and the image styles stay, the app's. The new site is set up in `site`, as the surface `site`. The root holds a `CHANGELOG.md` whose unreleased part names
+  examples and the image styles stay, the app's. The new site is set up in `site`, as the surface `site`. The `origin` repository is private (`gh repo view` says so). The root holds a `CHANGELOG.md` whose unreleased part names
   the counting of `.xliff` files, which `docs/product-facts.md` states. The image keys are set; `doctor` reports nothing missing. The product's name and its description stand in
   setup's found list, read from `docs/product-facts.md`. The owner answers each
   of setup's questions with its first option (the site's language English), types at the
