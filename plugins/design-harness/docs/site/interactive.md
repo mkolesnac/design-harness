@@ -212,7 +212,10 @@ In this order, the maker resumed at most once for the words and once for the res
    the page's ground around it, is read blind as any piece is
    (`design-harness blind-read --question piece`; `docs/site/core.md` → 3 → „The built page is
    checked as a whole page, too"), by three readers. It fails where two cannot say what it shows or why it
-   helps, or, while the product is not open yet, where one calls it a real app piece. The readers say whether it is understood, never whether it is worth having.
+   helps, or, while the product is not open yet and nothing of it is at hand
+   (`docs/site/core.md` → 3 → „Every picture of the app starts as a brief" → „The screen"), where
+   one calls it a real app piece. The readers say whether it is understood, never whether it is
+   worth having.
 
    What 2 missed, why 3 failed and what all three stumbled over go to the maker together, once.
    Then 2 is run again into a new folder, and 3 by three fresh readers where it had failed or the
