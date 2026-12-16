@@ -186,7 +186,8 @@ numbered, each with its question in a few plain words and its mark, and for topi
 drafts what each rests on (topic 1), and, in a site's setup, topic 7's lines (who runs the
 site where something named it, each trust slot found save quotes its question already
 answered, and one line naming the slots not found, who runs the site among them where
-nothing named it); then one question,
+nothing named it), numbered with the found answers, the line of what was not found among
+them, so each can be corrected by its number; then one question,
 „Is what I found right? To correct one, type its number and the right answer under
 Other.", the numbered list repeated in the question's text, since while it is open the
 owner may see only the question — „All correct (Recommended)", then „I'll correct some under Other" (its
@@ -394,8 +395,11 @@ list says so.
    „Capabilities and Constraints": a fact, not proof) and the four trust slots („Trust is
    content": proof from peers, a public record of expertise, accountability in writing, a
    human path) are found, not asked: each is read in the brief (a folder's or a
-   repository's licence and its package's author field with it), the repository and the
-   existing site's pages, and what was found goes into the found list, where the owner
+   repository's licence and its package's author field with it), the project's
+   repository (its README, the Markdown and text files of its docs folder, and the files
+   at its root a visitor of the repository opens: a changelog, a licence, a contributing
+   or a security file; never its code, and no surface's records but the product facts)
+   and the existing site's pages, and what was found goes into the found list, where the owner
    corrects it („What was found is listed, not asked"). Nothing is inferred beyond what a
    file or a page says.
    - **Found** is what a visitor could check: the operator's details a page of the site,
