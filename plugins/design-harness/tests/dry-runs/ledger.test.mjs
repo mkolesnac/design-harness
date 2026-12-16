@@ -297,6 +297,17 @@ describe('a set’s files not staged', () => {
   });
 });
 
+/** The runs with a heading in the scenarios that the walker's list of run IDs („S1 … S23, X3") leaves out. */
+function runsNotNamed(scenarios, walker) {
+  const named = new Set();
+  for (const part of walker.match(/of run IDs \(([^)]*)\)/)[1].split(',').map((p) => p.trim())) {
+    const range = part.match(/^([A-Z])(\d+) … \1(\d+)$/);
+    if (!range) named.add(part);
+    else for (let n = Number(range[2]); n <= Number(range[3]); n += 1) named.add(range[1] + n);
+  }
+  return [...scenarios.matchAll(/^### ([A-Z]\d+'?)/gm)].map((m) => m[1]).filter((id) => !named.has(id));
+}
+
 /** The paths „The sets" names for each set, as paths under the plugin root. */
 function namedReading() {
   const text = readFileSync(join(PLUGIN_ROOT, SCENARIOS), 'utf8');
@@ -414,6 +425,13 @@ describe('the sets’ reading, against „The sets"', () => {
   test('the sets are the scenarios’ sets, each with its heading', () => {
     const headings = [...text.matchAll(/^## Set (\d) /gm)].map((m) => m[1]);
     expect(Object.keys(SETS)).toEqual(headings);
+  });
+
+  test('the walker names every run the scenarios hold', () => {
+    const walker = readFileSync(join(PLUGIN_ROOT, 'agents/dry-run-walker.md'), 'utf8');
+    expect(runsNotNamed(text, walker), 'add these to the run IDs in agents/dry-run-walker.md → „What you are given"').toEqual([]);
+    expect(runsNotNamed('### S1 — a\n### S2 — b\n### N3\' — c\n### C1 — d', 'a list\nof run IDs (S1 … S2, N3\').')).toEqual(['C1']);
+    expect(runsNotNamed('### S2 — a\n### S3 — b', 'a list of run IDs (S1 … S2).')).toEqual(['S3']);
   });
 
   test('every file a set reads exists', () => {
