@@ -360,7 +360,8 @@ records these, whatever its look:
 - **One measure.** One measure on every page: the header's edges, every block's content
   and the footer share its two edges. The root size is fixed at every width, so the page
   does not scale with the window: on a wide window the content stays on the measure and
-  the canvas shows at each side.
+  the canvas, or a video section's ground (`docs/site/pictures.md` → „Video sections"),
+  shows at each side.
 - **Outer gaps larger than inner ones.** The gap between two blocks is clearly larger
   than any gap inside one, so the sections can be counted on the thumbnail (the
   perception check, above).

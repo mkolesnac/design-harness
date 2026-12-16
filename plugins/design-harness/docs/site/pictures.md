@@ -185,9 +185,10 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
      site's photograph style (below, „Photographs"), and its clip only on the owner's word,
      as every clip (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A
      generated moving picture is built as its still"): `design-harness image animate
-     <style> <still.png> "<what moves>" --brief <brief.json> --model kling-pro`, the
-     better render, since the loop fills the window; the clip loops on its still already,
-     so the footage tool cuts it with `--fade 0`.
+     <style> <still.png> "<what moves>" --brief <brief.json> --model kling-pro --duration
+     10`, the better render, since the loop fills the window, at a length the stretch below
+     asks for; the clip `animate` wrote (its `NN.mp4`) loops on its still already, so the
+     footage tool cuts it whole with `--fade 0`.
 
   A stock or a generated loop shows a general scene and is never presented as the
   product's own place, things or people: no line, caption or heading beside it says it is
@@ -276,6 +277,10 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   stylesheet as for a photograph (below), or a scrim under the words.
 - **The loop is decoration:** `aria-hidden`, no sound, no caption, and the section's words
   carry its meaning.
+- **It is no motion of the spec's list** (`docs/site/core.md` → 5 → „The spec"): its still
+  under reduced motion is its poster, the loop's first frame, not a final frame, and it is
+  checked on the built page as `docs/site/core.md` → 6 → „A video section is checked on
+  the built page" says, not filmed.
 
 ## Photographs
 

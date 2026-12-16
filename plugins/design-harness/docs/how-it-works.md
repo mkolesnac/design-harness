@@ -488,7 +488,7 @@ scenery video: its real subject is the app.
 Claude cuts the footage into a loop with no visible jump, in a wide version for computers and
 a tall one for phones, each small enough to load quickly. The video plays only while the
 section is on screen. Visitors who asked their computer for less motion, or to save data,
-see a still picture instead. Every visitor gets a pause button. Claude checks that the words
+see a still picture instead. Every visitor who sees it move gets a pause button. Claude checks that the words
 over the video stay readable on every part of the loop.
 
 "Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
