@@ -160,8 +160,10 @@ Name the sets, then walk them in that section's order. **Only a failure is fixed
 commit, and only a failure walks a set again.** A failure names the run, the step and
 what a run following the text would do wrong there: stop, guess, contradict a passage,
 or do something the scenario's criteria rule out. Two passages that say different things,
-one of them the change's, are a failure too where no run of the set meets the difference.
-Every other finding is a note, however
+one of them the change's, which no run of the set meets, are held until every set still to
+walk in the round has reported: where a run failed, they are fixed with the failures, since
+the fix walks the sets again anyway; where every run passed, they are follow-ups like a note,
+and no set walks again for them. Every other finding is a note, however
 good — wording, a clearer reference, a passage that could say more. A note is never
 fixed in the commit whose walk found it, and never sends a set back to be walked: it is a
 follow-up, judged in step 7, and then done in this session as a commit of its own or
@@ -280,7 +282,8 @@ An item is kept only if it passes every test:
    run of a kind the procedure serves), the step, and what it would do wrong there — stop,
    guess, contradict a passage, break a rule; or what a tool, a test or one of these
    commands lets through. A walk's note names nothing of the kind by definition: it
-   passes only where the agent finds the failure the walk missed.
+   passes only where the agent finds the failure the walk missed. A contradiction no run met
+   (step 4) passes where a run the procedure serves would meet it.
 3. **Someone would notice.** A project's owner gets a different result — a better design,
    a question fewer or fairer, one wrong stop less — or the maintainer gets a check that
    catches what slipped through. A tidier passage is not enough.
@@ -299,7 +302,10 @@ a normal outcome.
 
 Step 8 offers the kept items, to do now, and names each dropped one in a line with its
 reason, for the owner to bring back. A kept item the owner takes is its own commit (or,
-several at once, `/implement`); its follow-ups are judged here in turn. Few of a walk's
+several at once, `/implement`); its follow-ups are judged here in turn. Where the session's
+plan already names a next change that walks the same sets (`ledger.mjs reads <file>…`), the
+offer recommends taking the item in that change's worktree, as a commit of its own: `/land`
+then walks both once. Where that change is put off, the item lands alone. Few of a walk's
 notes pass test 2, so the rounds end.
 
 ## Step 8 — Report

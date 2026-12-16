@@ -129,9 +129,10 @@ in the order `/commit` step 4 → „The dry runs" items 2 and 3 give — one ag
 fix for contradictions, one failing set walks alone until it passes, then the others
 `status` names — until none is left. The agent is given the branch's diff
 with the fixes in it (`git diff --merge-base main`), which `git diff main...HEAD` leaves
-out until they are committed; each walker its set's parts, made anew after the fix. Only a failure is fixed here; a note is a
-follow-up, judged before the report (step 7). Skip the walk
-only when the owner says so.
+out until they are committed; each walker its set's parts, made anew after the fix. Only a
+failure is fixed here, with the contradictions no run met where a run of the round failed;
+those of a round where every run passed, and every note, are follow-ups, judged before the
+report (step 7). Skip the walk only when the owner says so.
 
 Then commit what the walk changed, after `/commit`'s steps 2, 3 and 5 (the tests, the leak check, the docs for people):
 
@@ -200,7 +201,9 @@ resolved, the tests' result, whether the leak check ran, the trial: its line fro
 were brought in by the rebase) with their results, or skipped, whether the worktree was
 removed. `main` is not pushed.
 
-Then the follow-ups: the walk's notes and anything else this session would propose doing
+Then the follow-ups: the walk's notes, the contradictions it left (step 4) and anything else
+this session would propose doing
 next, judged first by `/commit`'s step 7 (one fresh agent, its bar) — the kept ones offered
-to do now, on `main` or in a new worktree, and the dropped ones one line each with the
+to do now, on `main`, in a new worktree, or in the next planned change's where that step says
+so, and the dropped ones one line each with the
 reason.

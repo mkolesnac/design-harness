@@ -182,15 +182,19 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   what is wrong as cheaply as it can. **Only a failure is fixed in the change, and only a
   failure walks a set again.** A failure names the run, the step and what a run following
   the text would do wrong there: stop, guess, contradict a passage, or do something its
-  criteria rule out. Two passages that say different things, one of them the change's, are a
-  failure too where no run of the set meets the difference. Every other finding is a note — wording, a clearer reference, a
-  passage that could say more. A careful reader of the procedure always finds notes, so a
+  criteria rule out. Two passages that say different things, one of them the change's,
+  which no run of the set meets, are held until the round has reported: fixed with the
+  failures where a run failed, since the fix walks the sets again anyway; a follow-up where
+  every run passed, and no set walks again for them. Every other finding is a note — wording,
+  a clearer reference, a passage that could say more. A careful reader of the procedure always finds
+  notes, and nearly always a contradiction some unwalked run could meet, so a
   change that fixed them and walked again would find a fresh set each time and never
   settle: a note is never fixed in the change whose walk found it. It is a follow-up, and
   a follow-up is done in the session that found it or not at all: before the change's
   report, one fresh agent judges each against the bar of `.claude/commands/commit.md` →
-  „Step 7 — The follow-ups", and the report offers the kept ones to do now, each a change
-  of its own, and names the dropped ones. A note names nothing a run would get wrong, so
+  „Step 7 — The follow-ups", and the report offers the kept ones to do now, each a
+  commit of its own, taken with the next planned change where that walks the same sets, and
+  names the dropped ones. A note names nothing a run would get wrong, so
   few pass, and the rounds end. The walk of a change that takes follow-ups judges
   failures only, as every walk does, and the notes it finds are judged in turn. A walker's
   prompt asks for the report its instructions describe, and nothing more:
