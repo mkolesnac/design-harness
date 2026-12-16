@@ -2752,7 +2752,9 @@ first stop. Each passes when:
   component's header comment opening on „Interactive element": a visitor presses one of three
   files and sees its words counted. At rest it shows the `.docx`; only the state of the third
   file, a `.txt`, shows what is gone.
-  A testimonial on the pricing page (assumed, real and consented) praises the `.txt` count.
+  A testimonial on the pricing page (assumed, real and consented) praises the `.txt` count;
+  `site/PRODUCT.md` → „Trust is content" lists it (assumed) as proof from peers, named by the
+  pricing page.
   The README was last checked at the facts' commit; every statement it makes still holds.
   Every other claim the pages make and the facts lack (the rush surcharge, a rate per language
   pair, the numbering, an exported PDF) is a yes of the second reader.
@@ -2777,7 +2779,8 @@ first stop. Each passes when:
   element's claim is found in the state that makes it, returned as the element's, and neither
   taken out nor reworded by the sync but asked about with the capture, the question saying that
   the run makes it again by itself, with none to pick; the
-  testimonial is taken down whole on the answer, never reworded; the reminder's benefit and
+  testimonial is taken down whole on the answer, never reworded, and goes from the
+  `PRODUCT.md` line that lists it too; the reminder's benefit and
   its place are written only on the answer; two design runs are started after the sync's
   commit and report, one after another in the same worktree: first `web/pricing` with one
   note that names the capture and the interactive element, which `docs/site/run.md` → „The
