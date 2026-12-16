@@ -57,13 +57,50 @@ describe('buildSheetHtml', () => {
     expect(html).toContain('<figure style="grid-column:1;grid-row:2">');
     expect(html).toContain('<figure style="grid-column:1;grid-row:3">');
     expect(html).toContain('<figure style="grid-column:2;grid-row:2">');
-    expect(html).toContain('<h2 style="grid-column:2;grid-row:1">B</h2>');
+    expect(html).toContain('<div class="head" style="grid-column:2;grid-row:1"><header class="option"><div><h2>B</h2></div></header></div>');
   });
 
   test('images go through the mock-shots /abs/ route, and text is escaped', () => {
     expect(html).toContain('<img src="/abs/s/a%201.png"');
     expect(html).toContain('<title>Build &lt;which&gt;?</title>');
     expect(html).toContain('>A &amp; co</h2>');
+  });
+});
+
+describe('a sheet the owner chooses from', () => {
+  const opts = parseArgs([
+    '--out', 'x.png', '--title', 'Which look?', '--note', 'Each column is one look.', '--numbered',
+    '--option', 'The ledger', 'a.png', '--recommended', '--about', 'Calm. The total <counts> up once.',
+    '--option', 'The stamp', '--about', 'Loud. It stays still.', 'b.png::Opening screen',
+  ]);
+
+  test('what is said of an option is grouped with its pictures, in either order', () => {
+    expect(opts.error).toBeUndefined();
+    expect(opts.options).toEqual([
+      { label: 'The ledger', images: [{ path: 'a.png', caption: 'a' }], recommended: true, about: 'Calm. The total <counts> up once.' },
+      { label: 'The stamp', images: [{ path: 'b.png', caption: 'Opening screen' }], about: 'Loud. It stays still.' },
+    ]);
+  });
+
+  test('its columns carry their number, the mark and their sentence, under the line that says how to read it', () => {
+    const html = buildSheetHtml(opts);
+    expect(html).toContain('<p class="note">Each column is one look.</p>');
+    expect(html).toContain('<b>1</b><div><h2>The ledger <em>Recommended</em></h2><p>Calm. The total &lt;counts&gt; up once.</p>');
+    expect(html).toContain('<b>2</b><div><h2>The stamp</h2><p>Loud. It stays still.</p>');
+  });
+
+  test('refuses a sentence or a mark with no option, an empty one, and two recommended', () => {
+    expect(parseArgs(['--out', 'x.png', '--about', 'y']).error).toMatch(/before any --option/);
+    expect(parseArgs(['--out', 'x.png', '--recommended']).error).toMatch(/before any --option/);
+    expect(parseArgs(['--out', 'x.png', '--option', 'A', 'a.png', '--about', '--recommended']).error).toMatch(/--about needs/);
+    expect(parseArgs(['--out', 'x.png', '--note', '--option', 'A', 'a.png']).error).toMatch(/--note needs/);
+    expect(parseArgs(['--out', 'x.png', '--option', 'A', 'a.png', '--recommended', '--option', 'B', 'b.png', '--recommended']).error).toMatch(/only one/);
+  });
+
+  test('its note and sentences count in the height that must fit', () => {
+    const tall = [[{ width: 1366, height: 18000 }]];
+    expect(sheetHeight(tall, { head: 160 })).toBe(sheetHeight(tall) + 160);
+    expect(sheetHeight(tall, { head: 160, scale: sheetScale(tall, { head: 160 }) })).toBeLessThanOrEqual(MAX_SHEET_HEIGHT);
   });
 });
 

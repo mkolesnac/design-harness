@@ -11,6 +11,7 @@
  */
 
 import { escapeHtml } from '../mock-shots/mockShotsLib.mjs';
+import { HEAD_CSS, columnHead } from '../option-sheet/optionSheetLib.mjs';
 
 /** One column's width, the gap between two, and the sheet's margin. */
 export const COLUMN = 552;
@@ -166,7 +167,7 @@ function sectionHtml(s, i, last) {
  */
 export function buildSheetHtml({ title, note = '', options }) {
   const columns = options.map((o, i) => {
-    const head = `<header><b>${i + 1}</b><div><h2>${escapeHtml(o.name)}${o.recommended ? ' <em>Recommended</em>' : ''}</h2>${o.audience ? `<p>${escapeHtml(o.audience)}</p>` : ''}</div></header>`;
+    const head = columnHead({ number: i + 1, name: o.name, recommended: o.recommended, about: o.audience });
     const said = [['Test readers', o.readers], ['Weak spot', o.weak]]
       .filter(([, text]) => text)
       .map(([label, text]) => `<p><strong>${label}:</strong> ${escapeHtml(text)}</p>`);
@@ -179,14 +180,11 @@ export function buildSheetHtml({ title, note = '', options }) {
 body{margin:0;padding:${MARGIN}px;background:#e9ebee;color:#1b2027;font:19px/1.45 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
 h1,h2,h3,h4,p{margin:0}
 h1{font-size:38px;line-height:1.2}
-.note{margin:8px 0 32px;color:#48515c;font-size:22px}
+${HEAD_CSS}
+.note{margin-bottom:32px}
 main{display:grid;grid-template-columns:repeat(${options.length},minmax(0,1fr));gap:0 ${GAP}px}
 article{display:grid;grid-template-rows:subgrid}
-header{display:flex;gap:14px;padding:0 4px 20px}
-header>b{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#1b2027;color:#fff;font-size:22px}
-h2{font-size:25px;line-height:1.25}
-em{padding:3px 10px;border-radius:99px;background:#1d6b45;color:#fff;font:600 15px system-ui,sans-serif;vertical-align:3px;white-space:nowrap}
-header p{color:#48515c}
+.option{padding:0 4px 20px}
 section{display:flex;flex-direction:column;gap:12px;padding:30px;border-top:1px solid #e1e4e8;background:#fff}
 section p{color:#3b434d}
 .hero{gap:16px;border:0;border-radius:10px 10px 0 0}

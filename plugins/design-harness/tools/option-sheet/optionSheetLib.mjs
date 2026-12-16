@@ -31,13 +31,14 @@ export const MAX_SHEET_HEIGHT = 16000;
  * The sheet's estimated height at grid scale `scale` (the grid's share of the
  * sheet's width), from each option's picture sizes (`sizes[option][row]` =
  * `{ width, height }`): the header, the label row, and per row the tallest
- * picture at its column's width plus its caption and the gaps.
+ * picture at its column's width plus its caption and the gaps. `head` is what the
+ * note and the sentences under the names add.
  */
-export function sheetHeight(sizes, { scale = 1, width = SHEET_WIDTH } = {}) {
+export function sheetHeight(sizes, { scale = 1, width = SHEET_WIDTH, head = 0 } = {}) {
   const columns = sizes.length;
   const column = (scale * width - 64 - 32 * (columns - 1)) / columns - 20;
   const rows = Math.max(...sizes.map((o) => o.length));
-  let height = 90 + 60 + 40;
+  let height = 90 + 60 + 40 + head;
   for (let r = 0; r < rows; r += 1) {
     const tallest = Math.max(0, ...sizes.map((o) => (o[r] ? (column * o[r].height) / o[r].width : 0)));
     height += tallest + 20 + 40 + 24;
@@ -46,21 +47,21 @@ export function sheetHeight(sizes, { scale = 1, width = SHEET_WIDTH } = {}) {
 }
 
 /** The largest grid scale (1, or down in steps of 0.02 to 0.2) whose sheet fits `MAX_SHEET_HEIGHT`. */
-export function sheetScale(sizes, { width = SHEET_WIDTH, maxHeight = MAX_SHEET_HEIGHT } = {}) {
+export function sheetScale(sizes, { width = SHEET_WIDTH, maxHeight = MAX_SHEET_HEIGHT, head = 0 } = {}) {
   for (let scale = 1; scale > 0.2; scale = Math.round((scale - 0.02) * 100) / 100) {
-    if (sheetHeight(sizes, { scale, width }) <= maxHeight) return scale;
+    if (sheetHeight(sizes, { scale, width, head }) <= maxHeight) return scale;
   }
   return 0.2;
 }
 
 /**
  * Parse `argv` (without node and the script) into
- * `{ out, title, options: [{ label, images: [{ path, caption }] }] }`.
+ * `{ out, title, note, numbered, options: [{ label, about, recommended, images: [{ path, caption }] }] }`.
  * Every argument after `--option LABEL` up to the next `--option` is one of
- * that option's images. Returns `{ error }` for anything the CLI should refuse.
+ * that option's images, or its `--about TEXT` or `--recommended`. Returns `{ error }` for anything the CLI should refuse.
  */
 export function parseArgs(argv) {
-  const opts = { out: null, title: 'Design options', options: [] };
+  const opts = { out: null, title: 'Design options', note: '', numbered: false, options: [] };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     const next = () => {
@@ -75,6 +76,22 @@ export function parseArgs(argv) {
       const v = next();
       if (!v) return { error: '--title needs the question text' };
       opts.title = v;
+    } else if (arg === '--note') {
+      const v = next();
+      if (!v || v.startsWith('--')) return { error: '--note needs a text' };
+      opts.note = v;
+    } else if (arg === '--numbered') {
+      opts.numbered = true;
+    } else if (arg === '--about' || arg === '--recommended') {
+      const current = opts.options[opts.options.length - 1];
+      if (!current) return { error: `${arg} comes before any --option` };
+      if (arg === '--recommended') {
+        current.recommended = true;
+      } else {
+        const v = next();
+        if (!v || v.startsWith('--')) return { error: '--about needs a text' };
+        current.about = v;
+      }
     } else if (arg === '--option') {
       const v = next();
       if (!v || v.startsWith('--')) return { error: '--option needs a label, e.g. --option "A: section on the page"' };
@@ -92,6 +109,7 @@ export function parseArgs(argv) {
   if (opts.options.length === 0) return { error: 'at least one --option with images is required' };
   const empty = opts.options.find((o) => o.images.length === 0);
   if (empty) return { error: `option "${empty.label}" has no images` };
+  if (opts.options.filter((o) => o.recommended).length > 1) return { error: 'only one --option can be --recommended' };
   return opts;
 }
 
@@ -111,17 +129,38 @@ export function fileCaption(path) {
 }
 
 /**
+ * The head of one column of a sheet the owner chooses from: its number, as the question
+ * names it, its name, whether it is the recommended one, and one sentence on it. Shared
+ * with `copy-sheet`, so every sheet the owner is shown reads the same.
+ */
+export function columnHead({ number, name, recommended, about }) {
+  return (
+    `<header class="option">${number ? `<b>${number}</b>` : ''}<div><h2>${escapeHtml(name)}${recommended ? ' <em>Recommended</em>' : ''}</h2>` +
+    `${about ? `<p>${escapeHtml(about)}</p>` : ''}</div></header>`
+  );
+}
+
+/** The styles of `columnHead` and of the line under a sheet's title. */
+export const HEAD_CSS = `.note{margin:8px 0 0;color:#48515c;font-size:22px}
+.option{display:flex;gap:14px;align-items:flex-start}
+.option>b{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#1b2027;color:#fff;font-size:22px}
+.option h2{margin:0;font-size:25px;line-height:1.25;font-weight:700}
+.option p{margin:0;color:#48515c;font-size:19px}
+.option em{padding:3px 10px;border-radius:99px;background:#1d6b45;color:#fff;font:600 15px system-ui,sans-serif;vertical-align:3px;white-space:nowrap}`;
+
+/**
  * The sheet: one column per option, its label on top, the n-th image of every
  * option on the same row. Image paths must be absolute; they are served by
  * `mock-shots`, whose static server answers `/abs/<path>` from anywhere on
  * disk (`playwright-cli` refuses `file:` URLs).
  */
-export function buildSheetHtml({ title, options, scale = 1 }) {
+export function buildSheetHtml({ title, note = '', numbered = false, options, scale = 1 }) {
   const columns = options.length;
   const rows = Math.max(...options.map((o) => o.images.length));
   const cells = [];
   options.forEach((o, col) => {
-    cells.push(`<h2 style="grid-column:${col + 1};grid-row:1">${escapeHtml(o.label)}</h2>`);
+    const head = columnHead({ number: numbered ? col + 1 : 0, name: o.label, recommended: o.recommended, about: o.about });
+    cells.push(`<div class="head" style="grid-column:${col + 1};grid-row:1">${head}</div>`);
     o.images.forEach((img, row) => {
       cells.push(
         `<figure style="grid-column:${col + 1};grid-row:${row + 2}">` +
@@ -134,15 +173,16 @@ export function buildSheetHtml({ title, options, scale = 1 }) {
 <title>${escapeHtml(title)}</title><style>
 *{box-sizing:border-box}
 body{margin:0;background:#eceef1;color:#1d232b;font:18px/1.45 system-ui,-apple-system,sans-serif}
-header{padding:28px 32px 4px}
-h1{margin:0;font-size:26px;font-weight:650}
+body>header{padding:28px 32px 4px}
+h1{margin:0;font-size:38px;line-height:1.2;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(${columns},minmax(0,1fr));gap:24px 32px;padding:20px 32px 40px;align-items:start${scale < 1 ? `;width:${Math.round(scale * 1000) / 10}%` : ''}}
-h2{margin:0;padding-bottom:10px;border-bottom:2px solid #d5d9df;font-size:21px;font-weight:650}
+${HEAD_CSS}
+.head{align-self:stretch;padding-bottom:12px;border-bottom:2px solid #d5d9df}
 figure{margin:0;background:#fff;border-radius:8px;padding:10px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 figure img{display:block;width:100%;height:auto;border-radius:4px}
 figcaption{margin-top:8px;color:#5b6470;font-size:17px}
 </style></head><body>
-<header><h1>${escapeHtml(title)}</h1></header>
+<header><h1>${escapeHtml(title)}</h1>${note ? `<p class="note">${escapeHtml(note)}</p>` : ''}</header>
 <main class="grid" style="grid-template-rows:auto repeat(${rows},auto)">
 ${cells.join('\n')}
 </main></body></html>

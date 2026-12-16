@@ -5,9 +5,16 @@
  *
  * Usage:
  *   design-harness option-sheet --out <scratch>/options.png \
- *        [--title "Build which design for …?"] [--session NAME] \
- *        --option "A: section on the page (Recommended)" /abs/a-today-1366.png::Today /abs/a-week.png::This week \
- *        --option "B: drawer from header button" /abs/b-button-1366.png::The button /abs/b-drawer-1366.png::The drawer
+ *        [--title "Which design should the jobs list have?"] [--session NAME] \
+ *        [--note "Each column is one design, drawn on the same two screens."] [--numbered] \
+ *        --option "Section on the page" /abs/a-today-1366.png::Today /abs/a-week.png::This week \
+ *             --recommended --about "Calm: everything on one page. New rows slide in." \
+ *        --option "Drawer" /abs/b-button-1366.png::The button /abs/b-drawer-1366.png::The drawer
+ *
+ * --note is the line under the title that says how to read the sheet. --numbered numbers
+ * the columns, for a sheet the owner chooses from, so the question can name an option by
+ * its column. --recommended and --about (one sentence on the option: what kind it is, and
+ * what a still cannot show, such as where it moves) belong to the --option before them.
  *
  * Every argument after `--option LABEL` up to the next `--option` is one of its
  * pictures, `path::caption` or a bare path (captioned by its file name). The
@@ -33,7 +40,7 @@ import { loadSharp } from '../../lib/deps.mjs';
 import { buildSheetHtml, parseArgs, sheetScale } from './optionSheetLib.mjs';
 import { renderSheet } from './renderSheet.mjs';
 
-const USAGE = `usage: design-harness option-sheet --out FILE.png [--title TEXT] [--session NAME] --option LABEL img[::caption] … [--option LABEL img …]`;
+const USAGE = `usage: design-harness option-sheet --out FILE.png [--title TEXT] [--note TEXT] [--numbered] [--session NAME] --option LABEL img[::caption] … [--recommended] [--about TEXT] [--option LABEL img …]`;
 
 const argv = process.argv.slice(2);
 // Per process: playwright-cli session names are machine-wide, so parallel sheets
@@ -78,5 +85,6 @@ const sizes = await Promise.all(
     return { width, height };
   }))),
 );
-const html = buildSheetHtml({ title: opts.title, options, scale: sheetScale(sizes) });
+const head = (opts.note ? 60 : 0) + (options.some((o) => o.about) ? 100 : 0);
+const html = buildSheetHtml({ ...opts, options, scale: sheetScale(sizes, { head }) });
 process.exit(renderSheet({ tool: 'option-sheet', html, out: opts.out, session }));
