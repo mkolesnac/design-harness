@@ -116,7 +116,11 @@ pick".
     asked. A render that breaks either where the owner's words did not ask for it is made once
     more, its prompt put right. No screen is rendered more than twice before a sheet, one
     whose app came out as a small card included, and one that still breaks a rule goes on
-    the sheet with what is wrong in its caption.
+    the sheet with what is wrong in its caption, and that the built page puts it right: the
+    owner picks the look, not its fault. Where that pair is picked, it is put right when the
+    pair is built in code, and what the render shows wrong is from then on neither the
+    reference a picture is made from (`--ref`) nor the target a screen is checked against,
+    unless the owner's words ask to keep it.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
     sheet"), the three pairs side by side beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and

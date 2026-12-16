@@ -1573,7 +1573,7 @@ from the layout component the page imports). A whole-site run's inventory:
     redrawn in CSS comes out as flat boxes and HTML words fitted onto a rendered
     surface's angles overlap its edges. In a picture drawn for a
     direction, on its pair and on its first screens alike, that appeal is the thing's own
-    material, never one it is remade in, save where the owner's words or pick ask for it
+    material, never one it is remade in, save where the owner's words ask for it
     (`docs/site/look.md` → 3a → „A direction's pictures show the thing itself"). A generated picture's brief lists each word it
     letters, verbatim, with the template or screen it comes from. Without Impeccable's
     image generation („Build paths" → „Without image generation"), or where the blind
