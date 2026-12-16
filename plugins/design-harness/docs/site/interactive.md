@@ -253,4 +253,5 @@ In this order, the maker resumed at most once for the words and once for the res
 - **The report** says in a line or two what the element is, the material it shows and where
   that came from, with the link to the page where the owner can try it (the check's pictures
   where the report carries no link) and the weakest thing left; or, in one line, why the page
-  has none.
+  has none — where the run was to remake one that shows what is gone and today's stays, first
+  that the page still shows it, and what is untrue in it.

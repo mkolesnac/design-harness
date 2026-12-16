@@ -1,7 +1,7 @@
 {
   "1": {
     "walked": "2026-12-16",
-    "stamp": "69ba6f3467b79e56",
+    "stamp": "439d225780a9f925",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/create.md": "74a40bcb5ff22c7f",
@@ -12,7 +12,7 @@
       "docs/settings.md": "b444a13db5570bad",
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "2229589c11a08c72",
-      "docs/site/interactive.md": "d0f56e1d4213cb5e",
+      "docs/site/interactive.md": "54c30a945bf00740",
       "docs/site/look.md": "990908a755c13d1c",
       "docs/site/maintain.md": "6561a53a9c428a24",
       "docs/site/page.md": "16db6ffae9a7eba3",
@@ -105,7 +105,7 @@
   },
   "2": {
     "walked": "2026-12-16",
-    "stamp": "ce5f079d2d600c45",
+    "stamp": "52ad14253be0bda5",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/saved-run.md": "1cb9edda11e2a98b",
@@ -113,7 +113,7 @@
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "2229589c11a08c72",
       "docs/site/facts.md": "3fe894ed870de2e1",
-      "docs/site/interactive.md": "d0f56e1d4213cb5e",
+      "docs/site/interactive.md": "54c30a945bf00740",
       "docs/site/look.md": "990908a755c13d1c",
       "docs/site/page.md": "16db6ffae9a7eba3",
       "docs/site/pictures.md": "37d54af35bc249b8",
@@ -180,14 +180,14 @@
   },
   "3": {
     "walked": "2026-12-16",
-    "stamp": "2ef000283e22eaae",
+    "stamp": "cdc3360592c806f3",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/saved-run.md": "1cb9edda11e2a98b",
       "docs/engine/steps.md": "9d1cf9a60d9e31ac",
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "2229589c11a08c72",
-      "docs/site/interactive.md": "d0f56e1d4213cb5e",
+      "docs/site/interactive.md": "54c30a945bf00740",
       "docs/site/maintain.md": "6561a53a9c428a24",
       "docs/site/pictures.md": "37d54af35bc249b8",
       "docs/site/records.md": "f87a1d378e91bf89",
@@ -262,14 +262,14 @@
   },
   "4": {
     "walked": "2026-12-16",
-    "stamp": "34532407eb8f2365",
+    "stamp": "1f83db0eb7930c59",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/saved-run.md": "1cb9edda11e2a98b",
       "docs/engine/steps.md": "9d1cf9a60d9e31ac",
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "2229589c11a08c72",
-      "docs/site/interactive.md": "d0f56e1d4213cb5e",
+      "docs/site/interactive.md": "54c30a945bf00740",
       "docs/site/look.md": "990908a755c13d1c",
       "docs/site/maintain.md": "6561a53a9c428a24",
       "docs/site/page.md": "16db6ffae9a7eba3",
@@ -485,7 +485,7 @@
   },
   "7": {
     "walked": "2026-12-16",
-    "stamp": "3221c39a8dc465ca",
+    "stamp": "427d4c75e2655b52",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/create.md": "74a40bcb5ff22c7f",
@@ -501,7 +501,7 @@
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "2229589c11a08c72",
       "docs/site/facts.md": "3fe894ed870de2e1",
-      "docs/site/interactive.md": "d0f56e1d4213cb5e",
+      "docs/site/interactive.md": "54c30a945bf00740",
       "docs/site/maintain.md": "6561a53a9c428a24",
       "docs/site/page.md": "16db6ffae9a7eba3",
       "docs/site/pictures.md": "37d54af35bc249b8",
@@ -509,7 +509,7 @@
       "docs/site/run.md": "dd6e2aa55dd9152c",
       "docs/site/settle.md": "282456067244df41",
       "docs/site/setup.md": "b5b1048f6b2000f8",
-      "docs/site/sync.md": "bfd54d506ec531c4",
+      "docs/site/sync.md": "a81531476c2e36a4",
       "docs/site/verification.md": "2b7442338ce6e815",
       "setup/templates/product-facts.template.md": "49ecf5ee88de646b",
       "setup/templates/readme-everyday.template.md": "295c50550f0bcb16",
@@ -576,7 +576,7 @@
   },
   "8": {
     "walked": "2026-12-16",
-    "stamp": "36eb87c89c7f84d3",
+    "stamp": "a9a72db34d3bd17c",
     "files": {
       "agents/dry-run-walker.md": "054537b7edf4058a",
       "docs/engine/create.md": "74a40bcb5ff22c7f",
@@ -590,7 +590,7 @@
       "docs/settings.md": "b444a13db5570bad",
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "2229589c11a08c72",
-      "docs/site/interactive.md": "d0f56e1d4213cb5e",
+      "docs/site/interactive.md": "54c30a945bf00740",
       "docs/site/look.md": "990908a755c13d1c",
       "docs/site/page.md": "16db6ffae9a7eba3",
       "docs/site/pictures.md": "37d54af35bc249b8",
