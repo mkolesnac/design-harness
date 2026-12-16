@@ -201,13 +201,16 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   failure walks a set again.** A failure names the run, the step and what a run following
   the text would do wrong there: stop, guess, contradict a passage, or do something its
   criteria rule out. Two passages that say different things, one of them the change's,
-  which no run of the set meets, are held until the round has reported: fixed with the
+  which no run of the set meets, are held until the round has reported (the first set's: 2 below): fixed with the
   failures where a run failed, since the fix walks the sets again anyway; a follow-up where
   every run passed, and no set walks again for them. Every other finding is a note — wording,
   a clearer reference, a passage that could say more. A careful reader of the procedure always finds
   notes, and nearly always a contradiction some unwalked run could meet, so a
   change that fixed them and walked again would find a fresh set each time and never
-  settle: a note is never fixed in the change whose walk found it. It is a follow-up, and
+  settle: a note is never fixed in the change whose walk found it, but for those found before
+  the parallel round (1 and 2 below), which are judged and offered to the owner once, before it
+  starts: taken then, they cost one set's walk at most, where a landing of their own walks every
+  set again. Any other is a follow-up, and
   a follow-up is done in the session that found it or not at all: before the change's
   report, one fresh agent judges each against the bar of `.claude/commands/commit.md` →
   „Step 7 — The follow-ups", and the report offers the kept ones to do now, each a
@@ -226,12 +229,14 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
      pass. Then one fresh `general-purpose` agent is given the diff and only the files
      those searches found, and asked one thing: does any passage now contradict another,
      or still name what the change removed? The contradictions and stale names it finds
-     are fixed before the first walker starts; anything else it suggests is a note. It
+     are fixed before the first walker starts; anything else it suggests is a note, judged
+     and offered before that walker starts too. It
      reads a handful of files where a walk reads a set.
   2. **One set walks first, alone:** the set whose runs the change is for (the product-UI
      set for a change to `docs/ui/`), else the one `status` names with the most changed
      files. Each failure is fixed, and it is walked again by a fresh walker until it
-     passes.
+     passes. Then, where other sets are still to walk, its notes and the contradictions it
+     held are judged and offered, once.
   3. **Then every other set `status` names walks, in parallel, on that text.** The
      failures are fixed in the procedure together, once every walker of the round has
      reported. Before any set walks on a fix, here or in 2, 1's agent, started afresh on

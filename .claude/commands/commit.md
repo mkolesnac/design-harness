@@ -171,13 +171,18 @@ good — wording, a clearer reference, a passage that could say more. A note is 
 fixed in the commit whose walk found it, and never sends a set back to be walked: it is a
 follow-up, judged in step 7, and then done in this session as a commit of its own or
 dropped. A commit that takes such follow-ups is walked like any other, and the notes its
-own walk finds are judged in turn.
+own walk finds are judged in turn. **One exception:** what is found before the sets walk in
+parallel (items 1 and 2) is judged and offered once, then, and what the owner takes joins this
+change: it costs one set's walk at most, where a landing of its own walks every set again.
 
 1. Find every passage that states a rule the change touches and edit them together, then
    have one fresh `general-purpose` agent, given the staged diff and only those files,
    say whether any passage contradicts another or still names what the change removed.
    Fix and stage the contradictions and stale names it finds; what else it suggests is a
-   note.
+   note. The notes are judged now, before any set walks, by step 7's agent and bar, and the
+   owner is asked once which of the kept ones this change takes, each as a commit of its own.
+   What is taken is checked as the change was, by this item's agent, before the first walker
+   starts.
 2. Walk the first set alone — the one the change is for, else the one `status` names with
    the most changed files — with one fresh walker, given the plugin root and the parts
    `ledger.mjs reading <set> --out <scratchpad>/set-<set> --base <HEAD, or main in a
@@ -195,7 +200,9 @@ own walk finds are judged in turn.
    (`SendMessage`: „continue your walk from where you stopped, by the same instructions"),
    not started afresh: its context is written to the cache once, where a fresh walker
    would read it all again; a fresh one only if it stopped within its first few turns or
-   stops again.
+   stops again. Once the set passes, where other sets are still to walk, its notes and the
+   contradictions it held are judged and offered as in item 1, this one time. Where any is taken, the set walks again
+   before the others start; what it finds then, short of a failure, waits for step 7.
 3. Walk every other set `status` names, one fresh walker each, in parallel, with the same
    prompt. Once all of them have reported, fix and stage the failures together, and have
    the fix checked as in item 2. Walk the set with the most failures again, alone, until
