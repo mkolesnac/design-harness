@@ -351,9 +351,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   section of the procedure, so the walkers never read it; its Mermaid diagrams are
   checked by rendering them before the commit.
 
-## Updating Impeccable and Intent
+## The vendored Impeccable
 
-The plugin carries two third-party skill sets, pinned, so every session and every
+The plugin carries one third-party skill, pinned, so every session and every
 consuming project runs the same version, and a new release never changes how a run
 behaves halfway through a project. A run never reads a global install
 (`~/.claude/skills/impeccable/`): it calls the vendored launcher as
@@ -370,7 +370,6 @@ report and carries on with the pinned copy.
 |---|---|---|---|
 | `skills/impeccable/` | github.com/pbakaus/impeccable, the `.claude/skills/impeccable/` folder of the tag | skill 4.8.0 (tag `skill-v4.8.0`), engine 0.1.18 (`scripts/VERSION`) | Apache-2.0: `skills/impeccable/LICENSE` and `NOTICE` |
 | `agents/impeccable-finish-reviewer.md`, `agents/impeccable-asset-producer.md` | the same tag's `.claude/agents/` | 4.8.0 | Apache-2.0 (the same `NOTICE` names the change to the asset producer) |
-| `skills/evaluate/`, `skills/fortify/`, `skills/journey/`, `skills/organize/` | github.com/ghaida/intent, `skills/<name>/SKILL.md` | 1.7.4 (tag `v1.7.4`) | CC0-1.0: `LICENSE` and `NOTICE` in each folder |
 
 **Impeccable is modified in one place:** its `SKILL.md`'s frontmatter has `user-invocable:
 false` where upstream has `true`, under a comment line saying so, so it is no command in the
@@ -392,38 +391,12 @@ was modified; `impeccable-finish-reviewer.md` names no such path and is upstream
 unchanged. The procedure cites them as `design-harness:impeccable-finish-reviewer` (the
 comp-led build's review) and `design-harness:impeccable-asset-producer` (plates).
 
-**Intent: vendored, because its license allows it.** Decided 2026-12-07 by reading the
-upstream repository's license (`gh api repos/ghaida/intent/license`, and the `LICENSE`
-file at tag `v1.7.4`): CC0 1.0 Universal, a public-domain dedication that permits
-copying, modifying and redistributing without conditions. (The skill files themselves
-carry no license line, which is why the license was first reported missing; the
-repository's `LICENSE` covers them.) The four `SKILL.md` files are upstream's at
-`v1.7.4` with two lines of each frontmatter changed: `user-invocable: false` for upstream's
-`true`, and `disable-model-invocation: true` added under it. They are no command of the owner's,
-never trigger on their own and are read by path, section by
-section. `doctor` does not look for them under `~/.claude/skills/`; they ship in the
-plugin.
-
-Only these sections of Intent are used:
-
-- `skills/fortify/SKILL.md` → "1. State inventory" and "4. Stress testing prompts"
-  (Time stress, User behavior stress): the checklist for the states a design run
-  captures;
-- `skills/evaluate/SKILL.md` → "2. Cognitive walkthrough": run by Assessment A on a
-  surface that is a sequence;
-- `skills/journey/SKILL.md` → "1. End-to-end flow mapping" and "10. Journey state
-  management", and `skills/organize/SKILL.md` → "3. Labeling systems" and
-  "5. Wayfinding design": read by Assessment A when a task crosses surfaces or the
-  problem is finding something. A whole-site run's structure pass uses organize's two
-  sections across its sample, and gives fortify's catalog and evaluate's walkthrough to
-  the surfaces it walks.
-
-The other Intent skills were left out on purpose: they overlap Impeccable's critique,
-`clarify`, `harden`, `onboard` and `audit`, or fall outside a design run (research,
-metrics, decks, handoff packages, localization, platform ports), and their wide trigger
-descriptions would take requests meant for the design procedure. The kept skills still
-point at the absent ones (`/articulate`, `/include` …); an agent reading only its named
-section never follows those.
+**Intent is no longer vendored.** Its four skills (`evaluate`, `fortify`, `journey`,
+`organize`, github.com/ghaida/intent at `v1.7.4`, CC0-1.0) were copied into the plugin
+until 2026-12-17, when the sections the runs used were rewritten as the plugin's own
+text, `docs/engine/methods.md`, and the copies removed. CC0 asks for nothing; that doc
+and the README name the source all the same. The methods are the plugin's to change
+like any other procedure text; a new Intent release is not followed.
 
 ### Updating Impeccable
 
@@ -491,22 +464,3 @@ section never follows those.
    `DESIGN.md` or `PRODUCT.md` against the new version; let it repair only what it
    marks mechanical, and read the result.
 7. Land the update as one commit that names the old and the new version.
-
-### Updating Intent
-
-1. Fetch the new release **outside this repository** (clone github.com/ghaida/intent at
-   its tag, or `npx skills add ghaida/intent` in an empty folder). Read its license
-   again (`gh api repos/ghaida/intent/license` and `LICENSE` at the tag): if it no
-   longer permits redistribution, do not copy the new release; record that here and
-   keep the pinned copy, or remove the four folders and have `design-harness doctor`
-   check for them under `~/.claude/skills/` with install instructions in this section.
-2. Copy `skills/{evaluate,fortify,journey,organize}/SKILL.md` over the pinned copies and
-   the release's `LICENSE` into each folder, then set `user-invocable: false` and put
-   `disable-model-invocation: true` back under it in each `SKILL.md`, and update the version in each
-   folder's `NOTICE`. Leave an installer's `.agents/`, `agent/` and `skills-lock.json`
-   out of the plugin.
-3. Check that every section named above still exists under the same heading and still
-   means the same thing, and fix the plugin's docs that cite it and this file where one
-   moved.
-4. Run `npm test` in `plugins/design-harness/`, and land the update as one commit that
-   names the old and the new version.

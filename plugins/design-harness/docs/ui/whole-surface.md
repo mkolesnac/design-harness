@@ -45,8 +45,8 @@ the incumbent design.
   mark's selector>{visibility:hidden!important}"` (the selector read from the
   navigation's code). A sampled overlay is not taken again.
 - **Steps 2b–2d are skipped** — no screen's content is being judged. So are the
-  screen-level Intent methods: each sampled screen is captured in the one state named here,
-  not checked against fortify's state catalogue, and the flow's step is captured as a
+  screen-level methods (`docs/engine/methods.md`): each sampled screen is captured in the one
+  state named here, not checked against the state catalogue, and the flow's step is captured as a
   state, not walked, and gets no cognitive walkthrough, and Assessment A returns no
   change of state a press makes without showing it (`docs/ui/core.md` → 3 →
   „Assessment A's reading"; on a second area, but on the jobs' captured steps) and, from
@@ -84,8 +84,8 @@ the incumbent design.
     expresses today, and which it does not;
   - which single surface-wide change — a token, a surface rule, a colour system, the
     shape a verdict or a status takes everywhere — gives the most lift per screen;
-  - the way around the surface, by `skills/organize/SKILL.md` → "3. Labeling systems"
-    and "5. Wayfinding design": does each navigation entry and tab name what the user
+  - the way around the surface, by `docs/engine/methods.md` → „The way around" →
+    „Labels" and „Wayfinding": does each navigation entry and tab name what the user
     finds under it (judged where what lies under it is in the sample; an entry or tab
     whose screen is not is named not judged at step 7, for a run of its screen), do the sample's screen titles, breadcrumbs and labels name one thing
     one way, and does every sampled screen say where the user is. A finding here joins

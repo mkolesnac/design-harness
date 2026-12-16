@@ -38,17 +38,15 @@ the run's surface; step 0 resolves them.
 The design judgement comes from **Impeccable** (`skills/impeccable/`, vendored and
 pinned in the plugin): its critique diagnoses, its new-work flow renders directions,
 its sub-command references (`clarify`, `layout`, `typeset`, `distill`, `polish` …)
-are the playbooks the builder follows. Three methods Impeccable lacks come from four
-pinned **Intent** skills — `skills/evaluate/`, `skills/fortify/`, `skills/journey/`
-and `skills/organize/` (`docs/maintaining.md` → „Updating Impeccable and Intent") —
-each read by the section named where it is used: fortify's state catalog for the
-capture list, evaluate's cognitive walkthrough for a surface that is a sequence, and
-journey's and organize's flow and wayfinding sections for a finding that crosses pages
-or is about finding something. The procedures and the records add only what those
+are the playbooks the builder follows. The methods Impeccable lacks are the plugin's
+own, in `docs/engine/methods.md`, each read by the section named where it is used: the
+state catalogue for the capture list, the cognitive walkthrough for a surface that is a
+sequence, and „A task across surfaces" and „The way around" for a finding that crosses
+pages or is about finding something. The procedures and the records add only what those
 cannot know about the project — which states to capture and on which account, the
 inventories that find duplicates across pages, the owner's stops, the worktree, the
 build routes, the checks. **Keep it that way when editing these files:** judging rules
-live in Impeccable, the Intent sections named here and the surface's `PRODUCT.md`
+live in Impeccable, `docs/engine/methods.md` and the surface's `PRODUCT.md`
 (`surfaces.<s>.records.product`), never here.
 
 ## Unattended runs (`auto`)
@@ -163,14 +161,7 @@ files to their agents and override their interactive steps:
 - **Impeccable's `hooks`, `live`, `pin` and `extract` are not used**, and `document`
   only as the reference a look-changing build follows when it rewrites DESIGN.md
   (above), never as a command.
-- **The Intent skills lend methods, never their workflow.** An agent reads only the
-  section these steps name. Intent's context protocol, the files it writes into the
-  project (a context file, an evaluation, a decision log), its routing to other
-  skills, its anti-pattern catalog and its severity words are not used: findings go
-  into the agent's return in critique's format, the critique score stays the before →
-  after measure, and `PRODUCT.md` and the standing decisions it records outrank any
-  Intent heuristic they contradict.
-- **The browser is `playwright-cli`.** Where an Impeccable or Intent reference prefers
+- **The browser is `playwright-cli`.** Where an Impeccable reference prefers
   „the harness's native/browser-canvas screenshot path" to a script, opens „a new tab",
   inspects „the live page" or loads „the live site" when browser automation is
   available, or drives a browser in any other step, the browser is `playwright-cli` or
@@ -182,7 +173,7 @@ files to their agents and override their interactive steps:
   said to be open for the owner.
 - **The pinned copy is the one that runs.** An `UPDATE_AVAILABLE` line in the context
   output is noted in the report and never acted on; updating the pinned copy is its
-  own change (`docs/maintaining.md` → „Updating Impeccable and Intent").
+  own change (`docs/maintaining.md` → „Updating Impeccable").
 - **The surface's procedure names its build path.** Where it names none, builds are
   code-led — no comp round, no `build-phase`, no plates: Impeccable builds Operate
   surfaces in code. The procedure decides the path; Impeccable's `buildPath` setting is
@@ -639,9 +630,9 @@ The rules:
   state seen a few times a year is not what makes it heavy.
 - **Every state the surface genuinely has** — empty vs. populated, collapsed vs.
   expanded, mid-setup vs. terminal. A sticky or fixed element has two states: at rest,
-  and with content scrolled under it. Check the list against fortify's state catalog
-  (`skills/fortify/SKILL.md` → "1. State inventory") and its **Time stress** and
-  **User behavior stress** prompts (→ "4. Stress testing prompts"): partial, disabled
+  and with content scrolled under it. Check the list against the state catalogue
+  (`docs/engine/methods.md` → „The state catalogue", with its questions of time and the
+  user's behaviour): partial, disabled
   with its reason, success and what comes after it, overflow, a flow left and resumed.
   Each one the surface can reach is on the list; offline and network states are not
   captured.
@@ -747,14 +738,13 @@ the captures and the inventories are back.**
   naming it. It also reads every string in rendered order and judges the copy as
   prose, separately from the layout. **On a surface that is a sequence** — a wizard, a
   drawer with stages, a create flow with what follows its submit — it also runs the
-  cognitive walkthrough of `skills/evaluate/SKILL.md` → "2. Cognitive walkthrough" on
-  the primary task over the captured steps, and nothing else of that skill; every step
+  cognitive walkthrough (`docs/engine/methods.md` → „The cognitive walkthrough") on
+  the primary task over the captured steps; every step
   that hesitates or fails is a finding. **When the task starts on one surface and ends
   on another, or the problem is finding something** (a sidebar entry, a tab, a label
   the user does not look under), it walks the task across the surfaces the inventory
-  found by `skills/journey/SKILL.md` → "1. End-to-end flow mapping" and "10. Journey
-  state management", and judges the labels and the way there by
-  `skills/organize/SKILL.md` → "3. Labeling systems" and "5. Wayfinding design"; what
+  found by `docs/engine/methods.md` → „A task across surfaces", and judges the labels
+  and the way there by → „The way around" → „Labels" and „Wayfinding"; what
   it finds goes to the structural tier. **On a page read top to bottom as sections** —
   a marketing page, a product's public landing page — it also reads the page whole,
   from the full-page capture, since a section judged alone says nothing about the ones

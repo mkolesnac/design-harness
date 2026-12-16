@@ -101,9 +101,9 @@ Joins step 2 of every whole-site run, on both routes.
   set and no page line. The print and the report name the walked part as not placed,
   and a page with nothing else to place is named so in that same line. What the walker could not get through is named not walked, with its reason, as
   `docs/site/core.md` → 2 says. Each walked surface also gets the shared steps'
-  page-level Intent methods: its states are checked against fortify's state catalog (the
-  shared step 2), and Assessment A runs evaluate's cognitive walkthrough (the shared step
-  3) on its job over the walked screens. The static pages in the sample get neither.
+  page-level methods (`docs/engine/methods.md`): its states are checked against the state
+  catalogue (the shared step 2), and Assessment A runs the cognitive walkthrough (the
+  shared step 3) on its job over the walked screens. The static pages in the sample get neither.
 
 ## 2b — The site inventory
 
@@ -182,8 +182,8 @@ line the run asked for still is —, and the report says so in one line.
   and Constraints" → „Who runs the site"), the product facts
   (`surfaces.<s>.records.facts`: the benefits and their ranking, what the visitor has today and
   believes), the site map with each URL's outside arrivals, the craft-bar sites' page
-  sets, and `skills/organize/SKILL.md` → „1. Navigation pattern design", „2. Taxonomy
-  design", „3. Labeling systems" and „5. Wayfinding design". Today's pages are one
+  sets, and `docs/engine/methods.md` → „The way around" (its navigation patterns,
+  taxonomy, labels and wayfinding). Today's pages are one
   structure among those it weighs, not a starting point to adjust. It asks of every
   page: does a visitor arrive at it on their own — from a search, an e-mail, a shared
   link, or a navigation label naming a question they have; does it carry something the

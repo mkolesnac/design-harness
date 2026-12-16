@@ -78,7 +78,7 @@ describe('docs/settings.md → „What a project may rely on"', () => {
     const named = sorted(ticked(bullets['The skills']).flatMap((t) => /^\/design-harness:([a-z-]+)$/.exec(t)?.[1] ?? []));
     const folders = sorted(readdirSync(join(PLUGIN_ROOT, 'skills'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name));
     // A vendored skill is the runs' own: hidden from the owner's `/` list, and no name of the interface.
-    const vendored = ['evaluate', 'fortify', 'impeccable', 'journey', 'organize'];
+    const vendored = ['impeccable'];
     expect(named).toEqual(folders.filter((name) => !vendored.includes(name)));
     for (const name of folders) {
       expect(/^user-invocable: false$/m.test(read(`skills/${name}/SKILL.md`)), name).toBe(vendored.includes(name));

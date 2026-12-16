@@ -47,13 +47,8 @@ which sets a change walks; a file added to a set here is added there
   surface);
 - `skills/lessons/SKILL.md` (every run's step 8 starts it, and L1–L3 start in it);
 - the fixture's settings file, `tests/fixtures/profile/design-harness.json`;
-- the Intent sections the engine and the procedure's docs cite, each checked to exist
-  under the name cited and read where a run's step turns on it: `skills/fortify/SKILL.md`
-  → "1. State inventory" and "4. Stress testing prompts", `skills/evaluate/SKILL.md` →
-  "2. Cognitive walkthrough", `skills/journey/SKILL.md` → "1. End-to-end flow mapping"
-  and "10. Journey state management", `skills/organize/SKILL.md` → "1. Navigation
-  pattern design", "2. Taxonomy design", "3. Labeling systems" and "5. Wayfinding
-  design".
+- `docs/engine/methods.md`, the methods the assessments use, each section checked to
+  exist under the name cited and read where a run's step turns on it.
 
 `docs/settings.md` is consulted, in every set, where a setting's, a record's or a
 default's meaning or absence is in question; sets 1 and 5 read it in full.
@@ -1813,7 +1808,7 @@ a clone („The settings, P0") is the tool's output, not that line.
     run printing them before capturing with which kind each stands for, plus the sidebar as it appears on them; each captured at the
     judging viewport in one state — its zero state on the empty account where it is not
     trivial, else its everyday state, never both;
-  - steps 2b–2d and the screen-level Intent methods are skipped, the flow's step
+  - steps 2b–2d and the screen-level methods are skipped, the flow's step
     captured as a state, not walked;
   - the e-mail reader starts with the first capture batch, told by the orchestrator
     where the e-mails are built (`app/src/emails/`, from `app/CLAUDE.md`), so searching
@@ -1824,8 +1819,8 @@ a clone („The settings, P0") is the tool's output, not that line.
     e-mails are read whole");
   - Assessment A answers the whole surface's questions — the logo covered, the
     colour-moment table, the Brand Commitments expressed and not, the single surface-wide
-    change, the way around by organize's "3. Labeling systems" and "5. Wayfinding
-    design", the e-mails from the reader's rows; Assessment B runs the detector over the
+    change, the way around by `docs/engine/methods.md` → „The way around" → „Labels"
+    and „Wayfinding", the e-mails from the reader's rows; Assessment B runs the detector over the
     shared components and the overlay on three to five sampled screens;
   - the path reader gets two or three of the things a translator comes to do, at their
     moments and each with its amount from `PRODUCT.md` → Usage figures (six to twelve
@@ -1964,7 +1959,7 @@ a clone („The settings, P0") is the tool's output, not that line.
     value it changed noted and set back through the surface afterwards and the
     setting-back checked on a capture; the walker never presses its send (its sent state named
     not walked); Assessment A runs the cognitive walkthrough of
-    `skills/evaluate/SKILL.md` → "2. Cognitive walkthrough" on the primary task over the
+    `docs/engine/methods.md` → „The cognitive walkthrough" on the primary task over the
     walked steps;
   - step 4 takes the recommended direction and the print says it was taken on
     recommendation; a blocked fix, if any, is narrowed and returned as a decision-stop

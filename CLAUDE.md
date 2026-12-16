@@ -34,9 +34,9 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   skills/lessons/                   files a session's design lessons by step 8's routing
   skills/create-site/, skills/create-readme/   make a new site, a new README, in one go (both: docs/engine/create.md)
   setup/templates/, setup/scaffold/ what a setup writes: the records' templates, the starter site
-  skills/impeccable/, skills/{evaluate,fortify,journey,organize}/   the vendored skills
+  skills/impeccable/                the vendored skill
   agents/                           the vendored Impeccable agents; the dry-run walker
-  docs/engine/steps.md              the steps every design run takes; saved-run.md, create.md; sync.md, what exists brought back in step with the product
+  docs/engine/steps.md              the steps every design run takes; methods.md, the methods its assessments use; saved-run.md, create.md; sync.md, what exists brought back in step with the product
   docs/engine/setup.md              a surface made ready, by improve or a create skill; its parts in docs/{site,ui,readme}/setup.md
   docs/site/, docs/ui/              the marketing-site procedure; the product-UI procedure
   docs/readme/                      the README procedure; sync.md, the README's part of a sync

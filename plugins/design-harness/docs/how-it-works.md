@@ -1127,7 +1127,7 @@ them yourself.
 | Keeping up | Whether your app changed since the site and the README were last checked against it | `sync-check` |
 | Saving | Saves a run's work as it goes, so you can continue it later | `run` |
 | Setup | Saves an app sign-in; checks your computer; writes and shows the settings | `login`, `doctor`, `setup`, `config` |
-| Design judgement | The bundled Impeccable design skill — its critique, playbooks and polish — plus four smaller skills for flows, states and navigation | `impeccable` |
+| Design judgement | The bundled Impeccable design skill — its critique, playbooks and polish — plus the plugin's own checks of flows, states and navigation | `impeccable` |
 
 For those working on the plugin: the procedure behind each stage is
 `docs/engine/steps.md`, with `docs/site/`, `docs/ui/` and `docs/readme/` adding what is

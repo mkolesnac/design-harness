@@ -22,11 +22,8 @@ const COMMON = [
   'skills/improve/SKILL.md',
   'skills/lessons/SKILL.md',
   'tests/fixtures/profile/design-harness.json',
-  // The Intent sections the engine and the procedure's docs cite.
-  'skills/fortify/SKILL.md',
-  'skills/evaluate/SKILL.md',
-  'skills/journey/SKILL.md',
-  'skills/organize/SKILL.md',
+  // The methods the engine and the procedure's docs cite.
+  'docs/engine/methods.md',
 ];
 
 const SITE = [

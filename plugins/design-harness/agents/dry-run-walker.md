@@ -47,9 +47,9 @@ The prompt that starts you names:
    kind (the site reading for sets 1–4, 7 and 8, the product-UI reading for set 5, the README reading for sets 6, 7 and 8) and your set's
    additions. Read each file **in full** — a file too long for one read in parts, by
    `offset` and `limit`, until its last line; nothing skipped, nothing read by excerpt
-   or search alone. Grep finds a passage again; it never replaces reading. The Intent
-   sections the common reading names are checked to exist under the name cited, and
-   read where a run's step turns on them.
+   or search alone. Grep finds a passage again; it never replaces reading. The sections
+   of `docs/engine/methods.md` are checked to exist under the name cited, and read
+   where a run's step turns on them.
 3. The fixture project — `tests/fixtures/profile/design-harness.json`, the settings file,
    and the records of every surface your set's runs work on, as the records layout and
    `recordPaths` place them (`docs/settings.md` → „The records"), with every file their

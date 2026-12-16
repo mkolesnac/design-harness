@@ -13,8 +13,7 @@ Modified in one place: in SKILL.md's frontmatter `user-invocable: true` is
 Every other file in this folder except LICENSE and this NOTICE is
 byte-for-byte the upstream `.claude/skills/impeccable/` folder at tag
 skill-v4.8.0 (57 files, compared by git blob hash). Do not edit these files;
-an update replaces the folder (docs/maintaining.md -> "Updating Impeccable and
-Intent").
+an update replaces the folder (docs/maintaining.md -> "Updating Impeccable").
 
 Left out: `scripts/bin/`, the engine binary. The launcher (`scripts/impeccable`,
 run as `design-harness impeccable <verb>`) downloads the binary for this

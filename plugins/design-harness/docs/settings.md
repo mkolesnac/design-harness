@@ -1015,8 +1015,8 @@ plugin disagree.
     given, a sync or a design run: → „A sync, or a design run"
   - `/design-harness:lessons` `[<surface>] [auto]`
 
-  These four are all the commands there are. The vendored skills beside them (`impeccable`,
-  `evaluate`, `fortify`, `journey`, `organize`: `docs/maintaining.md` → „Updating Impeccable and Intent") are the runs' own, read by path; no project's text names them.
+  These four are all the commands there are. The vendored skill beside them (`impeccable`:
+  `docs/maintaining.md` → „The vendored Impeccable") is the runs' own, read by path; no project's text names it.
 - **What a run gives back.** A run that built ends with its work committed on its
   worktree's branch, never merged, and a report naming the branch: with the preview
   link, or under `auto` with the branch's commits and no preview link. Under `--spec` it
@@ -1035,7 +1035,7 @@ plugin disagree.
   `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
-  whole: `engine/create`, `engine/saved-run`, `engine/setup`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`, `readme/setup`, `readme/sync`,
+  whole: `engine/create`, `engine/methods`, `engine/saved-run`, `engine/setup`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`, `readme/setup`, `readme/sync`,
   `settings`, `site/app-pictures`,
   `site/core`, `site/facts`, `site/interactive`, `site/look`, `site/maintain`, `site/page`, `site/pictures`,
   `site/records`, `site/run`, `site/settle`, `site/setup`, `site/sync`, `site/verification`, `site/voice`,

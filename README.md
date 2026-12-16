@@ -234,7 +234,7 @@ To upgrade:
 | `/design-harness:init` | nothing to run first: `/design-harness:improve <what you want>` for a site, an app or a README that is there, `/design-harness:create-site` or `/design-harness:create-readme` for one that isn't |
 | `/design-harness:init <folder> <brief file>` | `/design-harness:create-site`, followed by the folder and the file in your own words |
 | `/design-harness:init auto` | none: setup asks you questions |
-| `/design-harness:impeccable`, `evaluate`, `fortify`, `journey`, `organize` | no longer commands: design runs use them, so ask `/design-harness:improve` |
+| `/design-harness:impeccable`, `evaluate`, `fortify`, `journey`, `organize` | no longer commands: ask `/design-harness:improve` |
 
 A single page or screen (`/design-harness:improve <site>/pricing`), a request in words, the
 whole app (`/design-harness:improve <app>`), `--spec` and `--verify` work as before.
@@ -421,6 +421,7 @@ claude plugin validate .
 
 ## License
 
-MIT (`LICENSE`). The vendored skills keep their own licenses, each with a `NOTICE`
-beside it: Impeccable under Apache-2.0 (`plugins/design-harness/skills/impeccable/`), the
-four Intent skills under CC0-1.0 (`plugins/design-harness/skills/{evaluate,fortify,journey,organize}/`).
+MIT (`LICENSE`). The vendored Impeccable skill keeps its own license, Apache-2.0, with a
+`NOTICE` beside it (`plugins/design-harness/skills/impeccable/`). The methods in
+`plugins/design-harness/docs/engine/methods.md` are adapted from Intent
+(github.com/ghaida/intent, CC0-1.0).
