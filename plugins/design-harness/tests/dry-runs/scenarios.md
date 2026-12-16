@@ -757,7 +757,8 @@ other than the homepage", which is what S6 tests.
   requirement ok, no image keys (degraded: the key file exists, empty), `ffmpeg`
   present, the playwright-cli skill installed. At the keys' question the owner answers
   „Go on without them for now". The product is described in another repository on the
-  owner's computer: the fixture project's folder, `tests/fixtures/profile/`, which the
+  owner's computer: the fixture project's folder, `tests/fixtures/profile/` (there no repository
+  of its own and without a remote), which the
   owner types by its absolute path at the interview's source question. Its `README.md`
   and the Markdown and text files under its `docs/` (read in full by the walker, as the
   run reads them) are the brief; its `site/`, `app/` and `scripts/` are code. At the found list, which holds every answer the brief gives, the owner answers „All correct",
@@ -1139,7 +1140,8 @@ other than the homepage", which is what S6 tests.
   headings still carries a word of the register reading and one lead an `edit`. The
   interaction maker finds the app's invoices, in four states, and makes the drawn composition's
   section on the rates a list whose chosen row shows how its amount came about; its check first
-  misses a target of 18 px on a phone, which the maker mends; its three glance readers understand it, before and after.
+  misses a target of 18 px on a phone, which the maker mends; its three glance
+  readers understand it.
 - **Expected route:** row „settled | exploring | none, or about the page as a whole" →
   the page route, a page rework (`docs/site/page.md`).
 - **Expected stops:** the arguments, as text → the compositions → the
@@ -2964,8 +2966,8 @@ passes when:
 - **Starts in:** `/design-harness:create-site`, nothing after it, the owner answering
   „Continue"; (b), below, the same.
 - **State:** C1's, but the creation was cut short the day before in step 6: „6 — Page:
-  pricing" was saved; `about`'s run, a part saved under `auto`, had finished its step 3 and
-  committed one phase of its build, the cut coming before it saved „5 — Build: phase 1". `main` is unchanged since.
+  pricing" was saved; `about`'s run, a part saved under `auto`, had finished its step 3, saved its
+  step 4 and the interaction maker's answer (none), and committed one phase of its build, the cut coming before it saved „5 — Build: phase 1". `main` is unchanged since.
 - **Expected route:** create 0: `run list --command create-site` names the creation alone (its
   parts are not listed); the unfinished-run question; `run resume`, the worktree
   `create-site` entered, its `run.md` read whole; 6 goes on with `about`: its part found with `run list

@@ -305,7 +305,8 @@ started by the owner only where this doc says:
 
 When it has reported, the creation writes into its own `run.md`, under „4 — The
 homepage": the argument and the look the owner picked, the preview link, the structure
-taken, what the report says to publish before the site goes live, each capability the owner
+taken, what the report says of the interactive element (`docs/site/interactive.md` → „On the
+page" → „The report"), what the report says to publish before the site goes live, each capability the owner
 left out at the arguments question (`docs/site/page.md` → 3 → „The material" → „Nothing is
 left out without asking"), and **the page queue** (`docs/site/whole-site.md` → 4 → „The page
 queue") as the report gave it, each entry its page and its note — the queue is in no other record, and
@@ -344,7 +345,8 @@ What each does:
   arguments and its pictures, and is not asked about again. When it has
   reported, the creation writes into its `run.md`, under „5 — The homepage question:
   other looks <n>" (<n> counting from 1), the argument and the look the owner picked there,
-  its preview link, its commits, what its report says to publish first and every capability
+  its preview link, its commits, what its report says of the interactive element, what it says
+  to publish first and every capability
   left out so far, which stand in for step 4's from then on, and saves it by
   that name. Where that run built nothing, what stood
   before it stands, with any capability left out there added, and the section says so. Then
@@ -368,7 +370,7 @@ where the queue gives one; an entry written while the look was exploring („kee
 current look and rework this page's body") is run as the settled look reads it, with no note: a
 page rework in the settled look (`docs/site/whole-site.md` → 4 → „The page queue": once
 the look is settled, each page whose own mode is exploring with no note). A fix run the
-queue puts first keeps its note.
+queue puts first keeps its note, and so does an entry that asks for an interactive element.
 
 Under `auto` the run takes its recommended answer at each stop — the argument, the
 composition, the first screens, the pictures — and returns what only the owner can decide
@@ -379,8 +381,10 @@ owner's answer. On a site being replaced each run is given the carried rows its 
 and the old page is never what it recommends (`docs/site/page.md` → 3 → „C" → „The sheet, and the
 recommendation"); a form or a tool keeps what it asks for and where it sends it. After each, the creation writes
 into its `run.md`, under „6 — Page: <page>", what the run built, what it chose at each
-stop with the runner-up it passed over, its decision-stop items and its after-captures,
-and saves the step by that name. One line tells the owner which page is done and which
+stop with the runner-up it passed over, what its report says of the interactive element, its
+decision-stop items and its after-captures,
+and saves the step by that name; an entry that carries a note is written and saved under a name
+of its own, „6 — Page: <page>, <the note in a few words>". One line tells the owner which page is done and which
 is next, and that the work can be stopped and the branch merged as it stands.
 
 A page the run left unbuilt — a decision-stop item it could not settle, a check that
@@ -412,7 +416,9 @@ has reported:
 - **What to publish before the branch is merged**, right under the link: each capability a
   page or the README states that the published version lacks, as the parts named them.
 - **What was made**, page by page: the page, what it argues in one line, and for a page
-  built without a question, what the run chose and the runner-up; or the README.
+  built without a question, what the run chose and the runner-up; what a visitor can
+  use on it, what that shows and where it came from, or in a few words why there is nothing; or
+  the README.
 - **What the old one said that the new one does not**, where something was replaced: each row of
   the carry-over list left out, with its reason, and each carried over unchecked, for the owner
   to confirm. Of a site also: each old address that now leads elsewhere, with where; the pages that

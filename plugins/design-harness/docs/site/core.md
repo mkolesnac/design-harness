@@ -298,8 +298,8 @@ picked one is drawn by one builder (`docs/site/page.md` → 3 → „C").
 **What the orchestrator reads itself:** before it recommends at a page rework's
 first-screens stop, it also opens every first screen of the drawn composition and of
 today's page at the judging width, four to a response (`docs/site/page.md` → 3 → „C" →
-„The sheet, and the recommendation"); and before the spec, an interactive element at rest and
-in two of its states, beside the still (`docs/site/interactive.md` → „The check").
+„The sheet, and the recommendation"); and before the spec, an interactive element at rest, in
+two of its states and without script, beside the still (`docs/site/interactive.md` → „The check").
 
 ### 0 — Scope and the user's notes
 
@@ -1599,7 +1599,8 @@ from the layout component the page imports). A whole-site run's inventory:
     at step 6 is a miss — but for a generated picture the owner already picked, which is
     handled as 3 → „The built page is checked as a whole page, too" says (prepared again
     from its picked render, and one still so read reported as an open finding, never
-    redrawn). Where a picture of the product would claim more than the facts
+    redrawn), and for an interactive element, whose glance has asked this
+    (`docs/site/interactive.md` → „The check"). Where a picture of the product would claim more than the facts
     say, the brief's look at a glance is the visitor's world or the outcome instead — a
     photograph, an illustration, an abstract shape — and says so. Such a picture is no
     picture of the app from then on: a photograph or a painting is made and judged as 3
@@ -1716,8 +1717,8 @@ from the layout component the page imports). A whole-site run's inventory:
   rebuilt once, then dropped; on the built page it is a miss of the fix rounds (6). Each motion built is named in
   the report by its line, with a link to the page so the owner can watch it. Under
   reduced motion it reads as its final frame. A part that answers the visitor — the
-  pointer moving over it, a press, a drag —, is no ordinary control and was named by no
-  direction's or composition's card is none of this: it is an interactive element, made once the screens are
+  pointer moving over it, a press, a drag —, is no ordinary control, no tool worked through to a
+  result, and was named by no direction's or composition's card is none of this: it is an interactive element, made once the screens are
   settled and checked by use, not filmed (5 → „Interactive elements").
 - **Every first screen is checked for how much it asks the visitor to read** before it
   reaches the owner: one idea per section, a short lead, space around it, and a picture,
@@ -1744,7 +1745,8 @@ from the layout component the page imports). A whole-site run's inventory:
   at hand („The screen", above), that calls it a real app piece fails the piece, and it is redrawn before the owner sees
   it — but for a generated picture the owner already picked, which is resized or
   prepared again from its picked render, and one still failing is reported as an open
-  finding. This reading judges whether a piece is understood, not how much it holds; how
+  finding; and for an interactive element, whose reading here is information
+  (`docs/site/interactive.md` → „On the page"). This reading judges whether a piece is understood, not how much it holds; how
   much a piece holds is judged beside the craft bar's pictures (below), so a redraw that
   adds to a piece to answer this reading is put beside them again before the owner sees
   it.
@@ -1869,7 +1871,7 @@ from the layout component the page imports). A whole-site run's inventory:
   headline's claim happening or, where the headline names the visitor's problem, that
   problem or what ends it; a piece that reads on its own but shows another claim (a
   list of clients beside a headline about getting paid) fails, and is redrawn before the
-  owner sees it. A hero led by a photograph, an illustration or an atmosphere claims
+  owner sees it, an interactive element aside (`docs/site/interactive.md` → „On the page"). A hero led by a photograph, an illustration or an atmosphere claims
   nothing about the product; the reader says, in its own words, whether it suits the
   headline and the site's visitor (`PRODUCT.md`'s Users).
 - **Each section beside the craft bar.** A picture ranked alone says nothing of what lies
@@ -2006,7 +2008,8 @@ from the layout component the page imports). A whole-site run's inventory:
 ## 5 — Build
 
 - **Interactive elements**, before the spec is written, once the first screens are settled:
-  `docs/site/interactive.md`, read here and not earlier. A fresh agent looks for something the
+  `docs/site/interactive.md`, read whole here; a step before this one that names its „When it
+  runs" reads its opening and that section, and nothing more of it. A fresh agent looks for something the
   product really has that a buyer would lean in to read, and, only where there is such a
   thing, makes one section of the page something to use, in the form the material's own shape
   asks for: a field of many things, a track through time, a plan, a curve, a list with its

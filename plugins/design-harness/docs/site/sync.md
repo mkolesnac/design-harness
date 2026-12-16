@@ -149,7 +149,9 @@ every live page of a dynamic route — not a sample.
 - **The words** with `design-harness page-text --surface <s> --base <url> --pages <all>
   --out <scratchpad>/pages`: titles, descriptions, headings, text, image descriptions. The
   later screens of an interactive part with `design-harness site-walks`
-  (`docs/site/core.md` → 2 → „The interactive parts are sequences").
+  (`docs/site/core.md` → 2 → „The interactive parts are sequences"). An interactive element, known
+  by its component's header comment, which opens on „Interactive element", is read in its
+  component: the words of every state, and the material its comment names.
 - **The pictures of the app**, each by its markup, its image description, its provenance
   comment and its sources record (`docs/site/pictures.md` → „Provenance"), with every
   label and state it shows; a picture whose file alone holds them is opened.
@@ -348,7 +350,9 @@ It commits the facts and the pages as one commit on the branch, then runs
 - **The pages**: the changed sections captured again at the same viewports, each beside its
   before on one sheet (`design-harness option-sheet`); a fresh agent names what the change
   left broken: a gap, an orphaned card, a heading over nothing, a line that wraps badly. The
-  orchestrator looks at the sheet itself.
+  orchestrator looks at the sheet itself. An interactive element the sync changed is used once
+  more with `design-harness interaction-check`, its states and selectors written from the
+  component; what the change broke is a miss of this step.
 - **A page taken down** answers with its redirect.
 - **The links**: the capture agent runs `design-harness link-check --surface <s> --base
   <url> --start /,<every page of Step 2 still standing>` on the sync's dev server, with

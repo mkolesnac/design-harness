@@ -339,7 +339,10 @@ structural tiers are built at step 5.
   composition's frame (today's frame where the owner kept today's page), and each
   settled page only with a note naming what the run found there. An interactive surface
   whose walk failed its job heads the queue as a fix run with a note naming the failure,
-  followed, where its own mode is exploring, by its no-note page rework. A structure
+  followed, where its own mode is exploring, by its no-note page rework. A note that asks for something to use on
+  a queued page that builds nothing in this run but the frame is an entry of its own, right
+  after that page's; on any other page the run reaches it is made in this run
+  (`docs/site/interactive.md` → „When it runs"). A structure
   pick that makes a settled homepage a page rework (`docs/site/run.md` →
   „Two modes" → „On a whole-site run" → „The owner's structure pick") makes the run a homepage page rework from
   the pick on, so its other sampled pages go to this queue by their own mode, as

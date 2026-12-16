@@ -124,4 +124,5 @@ call that one a pictures-only run.
   the visitor: the pointer, a press, a drag — is a note that names that section, not its
   layout (one that names no section: `docs/site/interactive.md` → „When it runs"). C draws no
   screen for it and no picture agent starts for it: the element is made at step 5, in place of
-  the section as the run would build it without it (there, „The still").
+  the section as the run would build it without it (there, „The still"). A note that has today's
+  interactive element redrawn is such a note too.

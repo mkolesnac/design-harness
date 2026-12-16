@@ -8,8 +8,10 @@ section as a still.
 
 An **interactive element** is a part of a section that answers what the visitor does with
 it: the pointer moving over it, a press, a drag, a choice. A page's ordinary controls are
-none — a link, a button, a menu, a form, a fold, the tabs a drawn screen is laid out in — and
-neither is motion that plays by itself, or that a direction's or a composition's card named (`docs/site/core.md` → 3 → „Graphics built in the
+none — a link, a button, a menu, a form, a fold, the tabs a drawn screen is laid out in;
+nor is a tool the visitor works through to a result of their own (a question flow, an
+estimate), which is walked as a sequence and whose pictures are marked and redrawn as any other
+(`docs/site/core.md` → 2 → „The interactive parts are sequences") — and neither is motion that plays by itself, or that a direction's or a composition's card named (`docs/site/core.md` → 3 → „Graphics built in the
 page, and their motion").
 
 **It is worth what is in it.** An element starts from something the product really has to
@@ -41,12 +43,13 @@ and in a creation. A whole-site run takes each page whose sections it draws in t
   report says with which note the element can be had alone.
 - **A note, or a rule of the site's `PRODUCT.md`, against it** („keep it still", „no
   animation") skips it for what it names.
-- **A page a whole-site run sends to the page queue** (`docs/site/whole-site.md` → 4 → „The
-  page queue") gets none in this run: a note that asks for one there goes into that page's
-  entry, as a run with that note, the report saying so.
-- **An element already on the page,** known by its component's header comment, is the page's
-  one: the maker is told of it, and makes a second only as „The place" (below) allows. It is
-  not marked to redraw for a blind reading alone (`docs/site/core.md` → 2b, item 6), and a run
+- **A queued page that builds nothing in this run but the frame**
+  (`docs/site/whole-site.md` → 4 → „The page queue") gets none in this run: a note that asks for one there is
+  an entry of its own, right after that page's, a run with that note, the report saying so.
+- **An element already on the page,** known by its component's header comment, which opens on
+  „Interactive element" („On the page" → „The build"), is the page's one: the maker is told of it, and makes a second only as „The place" (below) allows, or where a note
+  asks for one in another section: that limit does not hold a note, and the earlier element
+  stays. It is not marked to redraw for a blind reading alone (`docs/site/core.md` → 2b, item 6), and a run
   that redraws its section reads that as a note asking for one there, today's element and its
   material handed to the maker.
 - **A word of the owner's while it runs** that has a screen redone, or today's page or
@@ -72,8 +75,14 @@ where a note names none); the stills' mock with its captures; the product facts,
 cards; the page's argument; the briefs of the pictures its sections carry; the look the
 screens were drawn in (the mock's stylesheet, with the picked direction's or composition's
 card where there is one, else with `DESIGN.md` and `IDENTITY.md`); the craft bar's slices of
-the run's snapshot; and where the product's material may be: the files the product facts' „Read
-from" line names, this repository's README, docs, examples and saved output where they are of the
+the run's snapshot (where „The craft bar" names no site, none: it judges its drawing without
+them and says so in its return); and where the product's material may be: what the product
+facts' „Read from" line names, or the owner's answer where this run asked for it and the build
+has yet to write it (`docs/site/page.md` → 3 → „The material") — a file, a folder, or a link, cloned as `docs/site/setup.md` →
+S1 → topic 1 clones one where the run has not yet —, of it the README, the docs and
+what these show or link (a picture, an example, a sample of what the product puts out), never
+its code; this
+repository's README, docs, examples and saved output where they are of the
 product, and, with a `ui`
 surface, its routes, its data and the captures the run holds of it.
 
@@ -177,7 +186,7 @@ visitor reaches it (`design-harness interaction-check --help`), and serves the f
 Then at least four rounds: `interaction-check` run, the element opened at rest and in each
 state at the judging, the wide and the phone viewport, and each time the same four questions.
 Does a stranger see in three seconds what it is and what the product does? Would a careful
-studio ship it? Does it hold beside the craft bar's? What is the one weakest thing? That is
+studio ship it? Does it hold beside the craft bar's, where there are any? What is the one weakest thing? That is
 mended. If after that the maker would not put it on its own product's page, it says so, and
 the still stays.
 
@@ -202,8 +211,8 @@ In this order, the maker resumed at most once for the words and once for the res
 3. **The glance.** The element at rest, cropped by the capture agent to its frame with some of
    the page's ground around it, is read blind as any piece is
    (`design-harness blind-read --question piece`; `docs/site/core.md` → 3 → „The built page is
-   checked as a whole page, too"), by three readers. It fails where two cannot say what it shows or why
-   it helps. The readers say whether it is understood, never whether it is worth having.
+   checked as a whole page, too"), by three readers. It fails where two cannot say what it shows or why it
+   helps, or, while the product is not open yet, where one calls it a real app piece. The readers say whether it is understood, never whether it is worth having.
 
    What 2 missed, why 3 failed and what all three stumbled over go to the maker together, once.
    Then 2 is run again into a new folder, and 3 by three fresh readers where it had failed or the
@@ -211,7 +220,7 @@ In this order, the maker resumed at most once for the words and once for the res
    element that misses or fails once more is dropped, and the still stays.
 4. **The orchestrator opens it**, at rest, in two of its states and without script
    (`noscript-0-rest.png`, which must stand whole), beside the still. It drops
-   an element that is a metaphor, hides its material's shape, or is weaker than the still it
+   an element that is a metaphor, is not whole without script, hides its material's shape, or is weaker than the still it
    would replace, and says so in the report.
 
 ## On the page
@@ -221,9 +230,9 @@ In this order, the maker resumed at most once for the words and once for the res
   A motion of the picture it replaces leaves the spec's list of motions. Under `--spec` these go
   beside the spec with its other pictures, and with them the check's own pictures, which need
   no server to be looked at later.
-- **The build.** The implementer builds it as the mock has it, in the site's own code, with
-  the material's source in the component's header comment as a picture's provenance is
-  (`docs/site/pictures.md` → „Provenance"), and returns a `states.json` and the section's
+- **The build.** The implementer builds it as the mock has it, in the site's own code, its
+  component's header comment opening on the words „Interactive element", then the material's
+  source as a picture's provenance is (`docs/site/pictures.md` → „Provenance"), and returns a `states.json` and the section's
   and the frame's selectors, all three the built page's.
 - **Step 6.** Wherever step 6 sets the built page against a section's picked screen, or a
   piece against its pick, the element's mock stands for both; the piece has no place beside
@@ -231,8 +240,10 @@ In this order, the maker resumed at most once for the words and once for the res
   `interaction-check` on the built page with what the implementer returned (under `--verify` it
   first writes that for the built page, from the spec's); a miss is a miss of the fix rounds
   (`docs/engine/steps.md` → 6, item 4; under `--verify`, a line of the fix list). The after-run of Assessment A gets its pictures beside
-  the mock's, and what the page lost of the mock is one too. The blind reading of the element as a piece is
-  information: its mock's glance has judged it. An element that
+  the mock's, and what the page lost of the mock is one too. The blind readings of the
+  element, as a piece and, in the hero, with its headline (`docs/site/core.md` → 3 → „Beside the
+  craft bar"), are information, printed in the report, and redraw nothing: its mock's glance has
+  judged it. An element that
   still misses one of those two, its use or its mock, after the fix rounds does not ship: the implementer builds the still in its place as one
   last step outside the rounds, the surface's checks are run and the section is captured
   again, and what that shows is reported, not fixed.
