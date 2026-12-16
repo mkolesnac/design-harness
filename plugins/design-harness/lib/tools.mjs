@@ -216,6 +216,12 @@ export const TOOLS = [
     summary: "an approved picture as the WebP a page serves, its paper stretched to white for mix-blend-mode: multiply",
   },
   {
+    name: 'footage',
+    run: 'node',
+    path: 'tools/footage/footage.mjs',
+    summary: "a video section's loop from footage: one stretch closed with no jump, a wide and a tall cut under their budgets, posters and frames (needs ffmpeg)",
+  },
+  {
     name: 'composite-masked',
     run: 'node',
     path: 'tools/composite-masked/composite-masked.mjs',

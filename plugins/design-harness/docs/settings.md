@@ -772,6 +772,10 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   evaluate-copy`.
 - **`defaults.images.clipCap`** — `2` clips per brief (was `images.clipCap`). Read by
   `design-harness image animate` and the engine's step 4.
+- **`defaults.video.wideKB`** — `3000` and **`defaults.video.tallKB`** — `1500`, the
+  largest file, in kilobytes, of a video section's wide and tall cut, each of its WebM and
+  its MP4 alone, since a visitor's browser downloads one of them (new). Read by
+  `design-harness footage`.
 - **`defaults.instructionsSection`** — `Design-run instructions`, the heading of
   `PRODUCT.md` the engine reads at step 0 (was `surfaces.<s>.records.siteRules`, a file).
 - **`defaults.checkScripts`** — `check`, `typecheck`, `lint`, `test`, `build`: the
@@ -1033,7 +1037,7 @@ plugin disagree.
   `app-shots`, `interaction-check`, `measure`, `load-speed`, `crop`, `page-mock`, `page-text`, `link-check`, `page-set`, `option-sheet`, `copy-sheet`, `show`,
   `lightest-pixel`, `contrast`, `vision`, `detect-overlay`, `site-walks`, `pw-walk`, `blind-read`,
   `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
-  `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
+  `footage`, `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
   whole: `engine/create`, `engine/methods`, `engine/saved-run`, `engine/setup`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`, `readme/setup`, `readme/sync`,
   `settings`, `site/app-pictures`,

@@ -86,6 +86,8 @@ export const DEFAULTS = {
     voiceSection: '### Voice',
   },
   images: { clipCap: 2 },
+  /** A video section's files (`design-harness footage`): each of a cut's WebM and MP4, in kilobytes. */
+  video: { wideKB: 3000, tallKB: 1500 },
   /** PRODUCT.md's section of project-specific rules every run of the surface follows. */
   instructionsSection: 'Design-run instructions',
   readme: {
