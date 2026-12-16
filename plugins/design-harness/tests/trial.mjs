@@ -58,7 +58,7 @@ import { constants, copyFileSync, cpSync, existsSync, mkdirSync, openSync, readd
 import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assignLabels, ARMS, commitLine, comparePage, comparePages, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, ARMS, commitLine, comparePage, comparePages, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
@@ -191,7 +191,7 @@ async function runSamples(opts) {
     writeFileSync(at('prompt.md'), samplePrompt({ ...s, label: basename(out), input: inputFile(out), entry }));
     const child = spawn('claude', sessionArgs({ ...s, inputDir: join(out, 'input'), model: opts.model }), {
       cwd: s.project,
-      env: { ...process.env, CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' },
+      env: sessionEnv(process.env, { onFixture: trial.project === 'the fixture' }),
       stdio: [openSync(at('prompt.md'), 'r'), openSync(at('session.json'), 'w'), openSync(at('session.err'), 'w')],
     });
     sessions.push(child);

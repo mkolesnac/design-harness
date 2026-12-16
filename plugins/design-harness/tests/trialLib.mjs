@@ -202,6 +202,28 @@ Then say „done", with nothing about what you made but what the entry says to r
  * would carry this repository's `CLAUDE.md` and the maintainer's saved notes, the owner's
  * taste among them, into both arms.
  */
+/**
+ * The fixture app's sign-in, as its `app/PRODUCT.md` → „Design-run instructions" names the
+ * variables: its stub sign-in page (`tests/fixtures/site/login/`) takes the password `demo`.
+ */
+export const FIXTURE_PASSWORDS = Object.fromEntries(
+  ['DEMO', 'EMPTY', 'OWNER', 'INVITED', 'WALK_BEFORE', 'WALK_AFTER'].map((who) => [`WORDBILL_${who}_PASSWORD`, 'demo']),
+);
+
+/**
+ * A sample session's environment: no saved notes of the maintainer's; no stop of a helper
+ * agent it still waits on after ten minutes (README → the unattended runs started with
+ * `claude -p`); on the fixture, the app's sign-in its records name.
+ */
+export function sessionEnv(base, { onFixture }) {
+  return {
+    ...base,
+    CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1',
+    CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS: '0',
+    ...(onFixture ? FIXTURE_PASSWORDS : {}),
+  };
+}
+
 export function sessionArgs({ dir, pluginRoot, inputDir, model }) {
   return ['-p', '--model', model, '--setting-sources', '', '--strict-mcp-config', '--permission-mode', 'auto',
     '--output-format', 'json', '--add-dir', dir, pluginRoot, inputDir];

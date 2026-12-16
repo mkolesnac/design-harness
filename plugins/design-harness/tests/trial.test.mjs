@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE } from './helpers.mjs';
-import { assignLabels, BARS, commitLine, comparePage, comparePages, copyName, fixtureSets, identityFor, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, textToHtml, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, BARS, commitLine, comparePage, comparePages, copyName, fixtureSets, identityFor, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, textToHtml, UsageError, verdict } from './trialLib.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'trial.mjs');
 
@@ -179,6 +179,26 @@ console.log(JSON.stringify({ is_error: false, result: fails ? 'failed: the hooks
     writeFileSync(join(out, 's2', 'session.json'), '');
     expect(trial('run', out, '--model', 'm').stderr).toContain('s2 failed twice');
     rmSync(dir, { recursive: true });
+  });
+});
+
+describe("a sample session's environment", () => {
+  test('waits on its helper agents however long they take, and never loads the saved notes', () => {
+    const env = sessionEnv({ PATH: '/bin' }, { onFixture: false });
+    expect(env).toMatchObject({ PATH: '/bin', CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1', CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS: '0' });
+  });
+
+  test("on the fixture, holds every password variable the app's records name, and on a project none", () => {
+    const named = new Set(readFileSync(join(FIXTURE_PROFILE, 'app', 'PRODUCT.md'), 'utf8').match(/WORDBILL_[A-Z_]+_PASSWORD/g));
+    expect(named.size).toBeGreaterThan(0);
+    const env = sessionEnv({}, { onFixture: true });
+    for (const name of named) expect(env[name], name).toBe('demo');
+    expect(Object.keys(sessionEnv({}, { onFixture: false })).some((k) => k.startsWith('WORDBILL_'))).toBe(false);
+  });
+
+  test("the password is the one the fixture's sign-in page takes", () => {
+    const page = readFileSync(join(FIXTURE_PROFILE, '..', 'site', 'login', 'index.html'), 'utf8');
+    expect(page).toContain("password !== 'demo'");
   });
 });
 
