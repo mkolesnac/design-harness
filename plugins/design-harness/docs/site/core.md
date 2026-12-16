@@ -1864,7 +1864,9 @@ from the layout component the page imports). A whole-site run's inventory:
   (below) — is copied under a neutral name in a shuffled order, the key kept in the
   scratchpad, and all of them go to one reading as one label of `design-harness
   blind-read`. The agent that cut the crops makes the copies — the capture agent at the
-  diagnosis, at C and at step 6, the picture agent on its candidates — one folder per
+  diagnosis, on the coded pair's pieces at B (cut by the agent that built the pair, which
+  opens no craft-bar picture: `docs/site/look.md` → 3a), at C and at step 6, the picture
+  agent on its candidates — one folder per
   reading whose path names no site and no side, the anchors drawn into each, the key kept
   outside them, all in one call of `design-harness blind-set` once it has opened every
   crop, which copies, shuffles and names every reading's pictures at once — and the

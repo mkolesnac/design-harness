@@ -189,8 +189,8 @@ pick".
     is empty, the owner's width named skipped) beside theirs, where the craft bar has any (with
     `PRODUCT.md` → „The craft bar" empty, alone): a wide capture shrunk onto a sheet
     hides how large the page is. A generated comp promises a finish; the coded pair proves it,
-    and its pieces' places beside the craft bar's captures (the blind reader,
-    `docs/site/core.md` → 3 → „Beside the craft bar"; a picture of the visitor's world
+    and its pieces' places beside the craft bar's captures (the blind reader, its copies
+    made by the capture agent, `docs/site/core.md` → 3 → „Beside the craft bar"; a picture of the visitor's world
     aside, `docs/site/core.md` → 3 → „The screen") are printed on the coded pair's
     sheet before the language goes on to C. While the product is not open yet and nothing
     of it is at hand (`docs/site/core.md` → 3 → „The screen"), each picture
