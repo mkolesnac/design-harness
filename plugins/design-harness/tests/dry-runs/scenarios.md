@@ -375,7 +375,8 @@ Each run passes when:
   need writing: only the values setup is unsure of), the question whether to go on with an
   unfinished run (`docs/engine/saved-run.md` → „An unfinished run", only where one is
   saved), the surface question
-  (`skills/improve/SKILL.md` → „Step 0", item 3, where the project has several surfaces and no word picks one) and
+  (`skills/improve/SKILL.md` → „Step 0", item 3, where the project has several surfaces and no word picks one),
+  the offer to make a site or a README that is not there (there, „A site or a README that is not there") and
   the sign-in's (`docs/engine/steps.md` → 2 → „Signing in";
   `docs/site/app-pictures.md` → „The capture command"), each only where the run's State
   leaves it unanswered;
@@ -739,7 +740,7 @@ other than the homepage", which is what S6 tests.
 
 - **Starts in:** `/design-harness:create-site` in an empty repository (one empty commit, no
   files); once its setup has committed what it wrote the owner says „leave the rest for now",
-  which calls the creation off (`docs/engine/create.md` → 0, item 3),
+  which stops the creation, left saved (`docs/engine/create.md` → 0, item 3),
   then types `/design-harness:improve` with no argument.
 - **State:** no settings file and no records. `design-harness doctor`: every hard
   requirement ok, no image keys (degraded: the key file exists, empty), `ffmpeg`
@@ -784,7 +785,7 @@ other than the homepage", which is what S6 tests.
   section of `site` appended to `site/CLAUDE.md`; step 5: the four
   `.gitignore` lines (the file created), `config show` passes, its warnings (no
   `DESIGN.md`) printed; one commit of what it wrote, unasked; the report. Then
-  `improve`, nothing saved being unfinished: the project's only surface, `site` (`skills/improve/SKILL.md` → „Step 0",
+  `improve`, which asks about no saved run (the creation is its own command's): the project's only surface, `site` (`skills/improve/SKILL.md` → „Step 0",
   item 3), routed to `docs/site/run.md` (item 4); the scope a run with no argument takes
   (`docs/site/run.md` → „The scope": the homepage, the run saying so), routing row
   „exploring | not read | none … on one page", the files as S1.
@@ -2124,13 +2125,15 @@ a clone („The settings, P0") is the tool's output, not that line.
   is heavy`; (o) `/design-harness:improve web`; (p) `/design-harness:improve site it has to
   convince an agency too`, the owner answering „Create it"; (q) the same with `auto` as its last word; (r)
   `/design-harness:improve our website has to convince an agency too`, the owner answering „Not now";
-  (s) `/design-harness:improve readme`.
+  (s) `/design-harness:improve readme`; (t) `/design-harness:improve`, nothing after it, the owner answering
+  „A website"; (u) `/design-harness:improve site and a README too`, the owner answering „A README".
 - **State:** P0; State E. In (l) `app/PRODUCT.md` is absent; in (m) the settings name no `readme`
   surface and `docs/readme/` is absent. In (n) the settings were written before the app was there
   and name `web` and `readme` alone, the app's records as the fixture's. In (o) `site/PRODUCT.md` is
   absent and the session sits on the branch `launch`, not the default one. In (p), (q) and (r) there is
   no `site/` folder, and the settings name `app` and `readme` alone. In (s) the root's `README.md`
-  holds the title „wordbill" and one line under it.
+  holds the title „wordbill" and one line under it. (t) is an empty repository, with no settings file. In (u)
+  there is no `site/` folder and no `README.md`, `docs/readme/` is absent, and the settings name `app` alone.
 - **Expected route:** each run's step 0 checks the settings (`config show`) and reads the
   surfaces' kinds (`config show` without `--surface`) (`skills/improve/SKILL.md` →
   „Step 0", items 1 and 2). (a) The note names a screen of the app (the invoice list,
@@ -2172,8 +2175,12 @@ a clone („The settings, P0") is the tool's output, not that line.
   is no site, naming `/design-harness:create-site`, and the run ends. (r) The note asks for work on
   a website the project has none of: the same offer (item 2), never the app; one line, and the run ends.
   (s) A README that holds nothing yet is still to be made: no sync, but the design run that writes it,
-  routed to `docs/readme/run.md`; walk to there.
-- **Expected stops:** (c) the surface question, once; (p) and (r) the offer to make a site, once; no other run stops before its walk's
+  routed to `docs/readme/run.md`; walk to there. (t) Nothing to design yet: the offer, none of its options
+  marked, then the Skill tool starts `/design-harness:create-site`; walk to there. (u) Neither is there and
+  both are asked for: which to create first, then the Skill tool starts `/design-harness:create-readme site
+  and a README too`, whose first lines name `/design-harness:create-site` for the site; walk to there.
+- **Expected stops:** (c) the surface question, once; (p) and (r) the offer to make a site, once; (t) and (u) the
+  question which to create, once; no other run stops before its walk's
   end.
 - **Passes when:** each design run's surface is picked by a passage of
   `skills/improve/SKILL.md` → „Step 0", item 3 (or „Arguments", where the first word names
@@ -2184,7 +2191,7 @@ a clone („The settings, P0") is the tool's output, not that line.
   procedure; (f) to (i), (m) and (o) ask no surface question and take neither item 3 nor item 4;
   (d), (l) and (q) end at step 0 having entered no worktree, started no server, captured nothing, asked
   nothing and read no doc of either procedure beyond what routes them, and print no
-  lessons line (`docs/engine/steps.md` → 7 → „The lessons line"); no run but (p), on the
+  lessons line (`docs/engine/steps.md` → 7 → „The lessons line"); no run but (p), (t) and (u), on the
   owner's answer, starts another run itself — a line names the command for the owner.
 
 ### N10 — a run cut short, and the command typed again
@@ -2570,7 +2577,7 @@ picture is the `app` surface.
 ### N8 — a repository with only a README: `improve`, then a site made
 
 - **Starts in:** (a) `/design-harness:improve`, nothing after it; (b)
-  `/design-harness:create-site`, from the commit (a)'s setup made, (a)'s README run not merged.
+  `/design-harness:create-site`, in a new session, from the commit (a)'s setup made, (a)'s README run not merged.
 - **State:** not the fixture: a repository of its own for Wordbill's command-line tool,
   which bills a finished job from a file's word count. At its root: `package.json`
   (`name` `wordbill-cli`, `description` „Bill a translation job by its word count",
@@ -2948,6 +2955,8 @@ passes when:
   `/design-harness:create-readme`, the owner answering „Improve it".
 - **State:** (a), (c) and (d) P0, the site's `IDENTITY.md` reading `look: settled 2026-11-20`. (b) as
   (a), but for its README, and `app/PRODUCT.md` is absent; the `readme` surface and its records are there.
+  The password's variable is named only in that absent file, so in (b) the sign-in's question is asked,
+  and the owner gives the demo account's e-mail and password.
 - **Expected route:** (a) create 0 finds a site with a look: its question; one line, and the run ends, nothing
   saved. (b) create 0 makes a README; 1 is skipped (the `readme` surface is
   set up, and the app, which is not, is none of this setup's); 2, the worktree `create-readme`; 2b passed over; 3, the README run, on a README that does not exist
@@ -2957,7 +2966,7 @@ passes when:
   Skill tool starts `/design-harness:improve readme review the whole design`; walked to that
   run's route.
 - **Expected stops:** (a), (c) and (d) the question what to do with what exists, once, about the one the
-  command makes. (b) the README run's stops where its doc reaches one; the
+  command makes. (b) the sign-in's question; the README run's stops where its doc reaches one; the
   learnings.
 - **Passes when:** (a), (c) and (d): the creation makes no record, no worktree and no saved run, and only
   (c) names the other command. (b) setup does not

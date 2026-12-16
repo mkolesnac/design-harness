@@ -84,7 +84,8 @@ window must not go on with it. With no argument to `/design-harness:improve`, th
 above stands third.
 
 **A run this session holds** whose work is in the conversation is not asked about and not
-resumed: the session goes on with it. Where the conversation no longer holds it (it was
+resumed: the session goes on with it, in its worktree, entered again by its path (`EnterWorktree`)
+where the session has left it. Where the conversation no longer holds it (it was
 cleared or summarised), it is asked about and resumed as any other.
 
 **A design run a sync starts** (`docs/site/sync.md` → „Step 8 — Record, report, and what

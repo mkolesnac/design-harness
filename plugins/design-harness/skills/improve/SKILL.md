@@ -44,7 +44,7 @@ which is built directly within the surface's records, as the everyday section of
 `CLAUDE.md`"; on a site, a new page and new copy stay a design run's); filing a session's lessons
 outside a run, which is `/design-harness:lessons`'s; making a site that is still its
 starter page, in one go, or a new one in place of the site that is there, which is
-`/design-harness:create-site`'s; making a README that does not exist or holds nothing yet, or a new
+`/design-harness:create-site`'s; making a README where there is none and the settings name no surface for it, or a new
 one in place of the README that is there, which is `/design-harness:create-readme`'s (each starts this skill for each of its runs).
 
 ## Arguments
@@ -121,7 +121,7 @@ From the project root:
    they ask for work on a README, the project root holds none and the settings name no such surface, the run
    offers to make it (below, „A site or a README that is not there") and takes nothing further of this
    step; where they ask for something of a surface that is there too, it goes on with that one instead, and
-   names `/design-harness:create-site` or `/design-harness:create-readme` for the other in one line. Then, but under `--verify` and for a site's record task (item 4), **the unfinished runs**: read
+   names in one line the command that makes each one missing, `/design-harness:create-site`, `/design-harness:create-readme`. Then, but under `--verify` and for a site's record task (item 4), **the unfinished runs**: read
    `docs/engine/saved-run.md`, which every run follows from here to its end, and take its
    „An unfinished run" — where an earlier design run or sync this command is about was cut
    short, or with no argument a setup, the owner is asked whether to go on with it, and a run that goes on with one skips
@@ -222,14 +222,15 @@ command to type. One `AskUserQuestion` call, one question, at step 0, before any
 - **the project holds no surface and no README, and the arguments name neither a site, an app nor a README** — „There is no website, app or README here yet.
   What do you want me to create?": „A website", „A README", „Nothing for now", none marked
   „(Recommended)": which is wanted is the owner's to say;
-- **the words ask for a site and a README, and there is neither** — „You have neither a website nor a
-  README yet. Which do you want me to create first?", with the same options; the creation names the
-  other's command for after, from the owner's own words.
+- **the words ask for a site and a README, there is neither, and they ask for nothing that is there** — „You have neither a website nor a
+  README yet. Which do you want me to create first?", with the same options; the creation, given
+  all the owner's words, names the other's command for after.
 
 On a yes the Skill tool starts `design-harness:create-site` or `design-harness:create-readme` with
-the owner's words after the scope, and this run is over: the creation asks, saves and reports for
+the owner's words after the scope (where they ask for both, all of them, the first word included), and this run is over: the creation asks, saves and reports for
 itself (`docs/engine/create.md`). On a no, one line says that nothing was changed. Words typed
-under „Other" are read as the answer they come nearest to. Under `auto`, `--spec` and `--verify`
+under „Other" are read as the answer they come nearest to; „both" is „A website", the creation given that
+word too, so that it names the README's command for after. Under `auto`, `--spec` and `--verify`
 nothing is asked: one line says what is missing and names `/design-harness:create-site`,
 `/design-harness:create-readme` or both, and the run ends.
 
@@ -237,7 +238,10 @@ nothing is asked: one line says what is missing and names `/design-harness:creat
 
 A surface is set up once its setup is finished. One that has no `PRODUCT.md` is not
 (`design-harness config show` warns „no records for <s>"), and neither is one whose setup was
-cut short, whatever it had written (`design-harness run list --command setup` names it). A README that is there (`defaults.readme.file` at the
+cut short, whatever it had written (`design-harness run list --command setup` names it). A setup a
+creation started is named only beside that creation (`design-harness run list --part-of <its id>`, for each one `run list
+--command create-site` and `--command create-readme` name): where that one is cut short, the run says in one line that
+typing the creation's command again goes on with it, and ends. A README that is there (`defaults.readme.file` at the
 project root, its case ignored) is not set up either where the settings name no surface of kind
 `readme`: it counts as one, named `readme`, wherever this skill picks a surface by its name or
 by a note that names the README.

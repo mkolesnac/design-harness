@@ -44,8 +44,9 @@ about, nor named. Words after the command that ask for something it does not mak
 `create-site` a README, under `create-readme` a site, under either the product's app) change
 nothing of what it makes: one line names the command for it, `/design-harness:create-readme`,
 `/design-harness:create-site`, or for an app `/design-harness:improve app`, which sets up an app
-whose code exists and works on its design. Where the words ask for that alone, the creation ends
-with the line, nothing saved. Every other word, but those that say what to do with what exists
+whose code exists and works on its design. Where the words ask for that in place of
+what the command makes („a README, please"), the creation ends with the line, nothing saved; where they ask
+for it beside that („write me a README too"), it goes on. Every other word, but those that say what to do with what exists
 (below, „What exists already"), is about the product, and goes to setup as the owner's brief
 (below, „1 — Setup").
 
@@ -93,9 +94,12 @@ the description, at most four, any other named in the text.
 
 ## 0 — An unfinished creation, and the start
 
-Where the session still sits in a worktree another run of it made (a site's creation, where a README
-is asked for next), it leaves that one first (`ExitWorktree` with `keep`): what exists is read, setup
-commits and this creation's worktree starts from the project's own branch, never from another run's.
+Where the session still sits in a worktree another run made (a site's creation, where a README is
+asked for next), and that run is not the creation this command goes on with (item 1): one that has
+reported and is not ended yet is ended there first, since the new command is the owner's word that its work is done — a
+creation by „The end" (below), any other run by its own procedure's end —, and one that has not stays
+saved as it is. Then the session leaves that worktree (`ExitWorktree` with `keep`): what exists is read,
+setup commits and this creation's worktree starts from the project's own branch, never from another run's.
 
 1. **An unfinished creation.** `docs/engine/saved-run.md` → „An unfinished run", with the
    command's own name (`--command create-site` or `--command create-readme`): every unfinished
@@ -116,10 +120,12 @@ commits and this creation's worktree starts from the project's own branch, never
    scratchpad> --words-file <the owner's words, written to a file>`. Its `run.md` opens
    with `## The request` and then `## 0 — The start`, which names what is made and why,
    with the answer to the question above, and is saved as „0 — The start". One line tells the owner what will be made and in
-   what order, setup's questions first, and that
+   what order, setup's questions first where step 1 runs, and that
    the work can be stopped at any time and gone on with by typing the command again. Beyond the question of item 2, what
    is made is not asked: the command is the owner's word for it. A word of the owner's that
-   calls it off („leave the rest for now") ends the creation, its record closed.
+   stops it, for now or for good („leave the rest for now"), stops it where it is, at any step, and deletes
+   nothing: its record stays saved, and one line says what is done, its branch where it has one, and
+   that typing the command again goes on with it.
 
 ## 1 — Setup
 
@@ -318,7 +324,8 @@ What each does:
   committed on the branch; then, on a site being replaced, the old site's check (6, its last
   paragraph); then 7, with no page built.
 
-A word of the owner's typed instead, under „Other" or in the conversation, is read as a
+A word of the owner's typed instead, under „Other" or in the conversation, save one that stops the
+creation (0, item 3), is read as a
 correction of the homepage before anything is settled: it is made on the branch as a
 correction after a run's build is (`docs/engine/steps.md` → 6, item 4), and the question
 is asked again.

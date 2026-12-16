@@ -254,8 +254,9 @@ Then run `design-harness config show` from the project root. An error is fixed �
 written, a value or path setup recorded that is gone corrected by writing the settings
 again (`docs/settings.md` → „Writing the settings"), never by editing the file — and the
 check run again until it passes; its warnings (no `DESIGN.md` yet on a new site, empty
-gallery folders, another surface with no records) are expected and printed as they stand, but that
-a creation prints none about a surface its setup does not cover.
+gallery folders) are expected and printed as they stand, but for those about a surface this setup
+does not cover, which are not printed (`skills/improve/SKILL.md` → „A surface not set up yet" →
+„That surface alone").
 
 **Commit what the setup wrote**, unasked: a design run works in a worktree started from a
 commit, which would not hold these files otherwise. One commit, `design-harness: set up <the
