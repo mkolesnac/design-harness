@@ -66,6 +66,12 @@ export const TOOLS = [
     summary: 'capture routes state by state at the surface\'s judging viewport, the dev chrome hidden',
   },
   {
+    name: 'interaction-check',
+    run: 'node',
+    path: 'tools/interaction-check/interaction-check.mjs',
+    summary: 'use an interactive element of a page with the mouse, a finger, the keyboard and less motion asked for, and say what did not answer and what is not calm about it',
+  },
+  {
     name: 'measure',
     run: 'node',
     path: 'tools/measure/measure.mjs',
