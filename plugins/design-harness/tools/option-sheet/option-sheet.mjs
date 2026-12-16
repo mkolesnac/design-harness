@@ -1,33 +1,41 @@
 #!/usr/bin/env node
 /**
- * option-sheet — put a choice's pictures on one image, each option in its own
- * column, for the owner to open from a link before the question is asked.
+ * option-sheet — put a choice's pictures on one image, each option under its own
+ * head, for the owner to open from a link before the question is asked.
  *
  * Usage:
  *   design-harness option-sheet --out <scratch>/options.png \
  *        [--title "Which design should the jobs list have?"] [--session NAME] \
- *        [--note "Each column is one design, drawn on the same two screens."] [--numbered] \
+ *        [--note "Each option is one design, drawn on the same two screens."] [--numbered] \
  *        --option "Section on the page" /abs/a-today-1366.png::Today /abs/a-week.png::This week \
  *             --recommended --about "Calm: everything on one page. New rows slide in." \
  *        --option "Drawer" /abs/b-button-1366.png::The button /abs/b-drawer-1366.png::The drawer
  *
- * --note is the line under the title that says how to read the sheet. --numbered numbers
- * the columns, for a sheet the owner chooses from, so the question can name an option by
- * its column, and notes it for the session: the `require-sheet-link` hook refuses the
+ * --note is the line under the title that says how to read the sheet, without naming
+ * columns or rows: the tool picks which. --numbered numbers the options, for a sheet the
+ * owner chooses from, so the question can name an option by its number, and notes it for the session: the `require-sheet-link` hook refuses the
  * question that carries the sheet's title until `design-harness show` has opened it. --recommended and --about (one sentence on the option: what kind it is, and
  * what a still cannot show, such as where it moves) belong to the --option before them.
  *
  * Every argument after `--option LABEL` up to the next `--option` is one of its
  * pictures, `path::caption` or a bare path (captioned by its file name). The
- * n-th picture of every option lands on the same row, so list matching states
+ * n-th picture of every option lands in the same place, so list matching states
  * in the same order. Relative paths are resolved against the current directory.
+ *
+ * Every picture is drawn at one scale, its pixels against the others', so a phone
+ * screen stays as narrow beside a desktop screen as it is (captures at one pixel
+ * density, as `mock-shots` and `app-shots` take them). The options stand side by side,
+ * a column each, the widest picture filling its column; where that would draw the
+ * pictures less than two thirds as large as one option to a row does, each option
+ * takes a row, its pictures left to right at most at their own size, wrapping onto
+ * lines every option shares.
  *
  * Writes the sheet's HTML beside --out as `_<name>.html`, renders it with
  * `mock-shots` (its own server and named playwright session; no browser window
  * is shown), saves the full-page capture as --out and prints that absolute
  * path, ready to be linked to the owner as a markdown link. A sheet whose
  * pictures would make it taller than a browser captures whole (about 16000 px)
- * is drawn with a narrower grid until it fits.
+ * is drawn at a smaller scale until it fits.
  *
  * Exit codes: 0 written · 1 bad arguments or a missing picture · 2 the render failed.
  *
@@ -38,7 +46,7 @@ import { statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { loadSharp } from '../../lib/deps.mjs';
-import { buildSheetHtml, parseArgs, sheetScale } from './optionSheetLib.mjs';
+import { buildSheetHtml, parseArgs, sheetLayout } from './optionSheetLib.mjs';
 import { renderSheet } from './renderSheet.mjs';
 
 const USAGE = `usage: design-harness option-sheet --out FILE.png [--title TEXT] [--note TEXT] [--numbered] [--session NAME] --option LABEL img[::caption] … [--recommended] [--about TEXT] [--option LABEL img …]`;
@@ -78,7 +86,8 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
-// A sheet too tall to capture whole is narrowed until it fits (MAX_SHEET_HEIGHT).
+// Every picture at one scale; the options in columns, or in rows where that draws them
+// larger; narrowed until the sheet captures whole (sheetLayout, MAX_SHEET_HEIGHT).
 const sharp = loadSharp();
 const sizes = await Promise.all(
   options.map((o) => Promise.all(o.images.map(async (img) => {
@@ -86,6 +95,7 @@ const sizes = await Promise.all(
     return { width, height };
   }))),
 );
-const head = (opts.note ? 60 : 0) + (options.some((o) => o.about) ? 100 : 0);
-const html = buildSheetHtml({ ...opts, options, scale: sheetScale(sizes, { head }) });
+const layout = sheetLayout(sizes, { note: Boolean(opts.note), about: options.map((o) => Boolean(o.about)) });
+const sized = options.map((o, i) => ({ ...o, images: o.images.map((img, r) => ({ ...img, ...sizes[i][r] })) }));
+const html = buildSheetHtml({ ...opts, options: sized, layout });
 process.exit(renderSheet({ tool: 'option-sheet', html, out: opts.out, session, forOwner: Boolean(opts.numbered), title: opts.title }));

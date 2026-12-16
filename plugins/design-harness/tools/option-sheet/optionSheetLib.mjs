@@ -5,9 +5,10 @@
  *
  * The sheet exists because a design checkpoint that asks the owner to choose
  * between options whose pictures are a list of paths makes each be opened on
- * its own, and A is never seen beside B. The sheet puts every option in its own
- * column, the n-th picture of each option on one row, so "today at 1366" of A
- * sits beside "today at 1366" of B. It is rendered to a PNG rather than handed
+ * its own, and A is never seen beside B. The sheet puts every option under its
+ * head, the n-th picture of each option in the same place, so "today at 1366" of
+ * A sits beside or above "today at 1366" of B, every picture at one scale, so a
+ * phone screen is as narrow beside a desktop screen as it is. It is rendered to a PNG rather than handed
  * over as a page, because an editor tab shows an image but only the source of
  * an .html file.
  */
@@ -28,30 +29,105 @@ export const SHEET_WIDTH = 2400;
 export const MAX_SHEET_HEIGHT = 16000;
 
 /**
- * The sheet's estimated height at grid scale `scale` (the grid's share of the
- * sheet's width), from each option's picture sizes (`sizes[option][row]` =
- * `{ width, height }`): the header, the label row, and per row the tallest
- * picture at its column's width plus its caption and the gaps. `head` is what the
- * note and the sentences under the names add.
+ * How much smaller a sheet's pictures may be drawn in columns than in rows before the
+ * options are set one under the other: at 1.5 or more, rows. Two desktop screens side by
+ * side stay columns; three or more, or a desktop screen beside a phone's, go to rows.
  */
-export function sheetHeight(sizes, { scale = 1, width = SHEET_WIDTH, head = 0 } = {}) {
-  const columns = sizes.length;
-  const column = (scale * width - 64 - 32 * (columns - 1)) / columns - 20;
-  const rows = Math.max(...sizes.map((o) => o.length));
-  let height = 90 + 60 + 40 + head;
-  for (let r = 0; r < rows; r += 1) {
-    const tallest = Math.max(0, ...sizes.map((o) => (o[r] ? (column * o[r].height) / o[r].width : 0)));
-    height += tallest + 20 + 40 + 24;
+export const ROWS_GAIN = 1.5;
+
+// The sheet's measures, as `buildSheetHtml`'s styles set them.
+const PAD = 32; // the sheet's side padding
+const GAP = 32; // between columns
+const FIG = 20; // a figure's padding, both sides together
+const CAPTION = 40; // a caption under its picture
+const ROW_GAP = 24; // between the rows of a grid, and between the figures of a line
+const TOP = 90 + 40; // the title, and the grid's padding
+const HEAD = 60; // an option's name
+const ABOUT = 40; // its sentence
+
+/** The widest picture of the sheet, in its own pixels. */
+const widest = (sizes) => Math.max(1, ...sizes.flat().map((s) => s.width));
+
+/**
+ * The widths of the sheet's slots, in the pictures' own pixels: slot r is as wide as the
+ * widest r-th picture of any option, so the n-th pictures of every option line up.
+ */
+export function slotWidths(sizes) {
+  const rows = Math.max(0, ...sizes.map((o) => o.length));
+  return Array.from({ length: rows }, (_, r) => Math.max(1, ...sizes.map((o) => (o[r] ? o[r].width : 0))));
+}
+
+/**
+ * The slots packed into lines at scale `scale`, each line no wider than `inner` px: the
+ * indices of the slots of each line, left to right.
+ */
+export function packLines(slots, scale, inner) {
+  const lines = [];
+  let line = [];
+  let used = 0;
+  slots.forEach((w, i) => {
+    const need = w * scale + FIG + (line.length ? ROW_GAP : 0);
+    if (line.length && used + need > inner) {
+      lines.push(line);
+      line = [];
+      used = 0;
+    }
+    used += line.length ? need : w * scale + FIG;
+    line.push(i);
+  });
+  if (line.length) lines.push(line);
+  return lines;
+}
+
+/**
+ * The sheet's estimated height, the options set as `layout` ('columns' or 'rows') and every
+ * picture drawn at `scale` (sheet pixels per picture pixel). `note`: whether a line stands
+ * under the title; `about`: whether each option carries a sentence.
+ */
+export function sheetHeight(sizes, { layout = 'columns', scale = 1, width = SHEET_WIDTH, note = false, about = [] } = {}) {
+  let height = TOP + (note ? 60 : 0);
+  const head = HEAD + (about.some(Boolean) ? ABOUT : 0);
+  if (layout === 'columns') {
+    height += head + 40;
+    const rows = Math.max(0, ...sizes.map((o) => o.length));
+    for (let r = 0; r < rows; r += 1) {
+      height += Math.max(0, ...sizes.map((o) => (o[r] ? o[r].height * scale : 0))) + FIG + CAPTION + ROW_GAP;
+    }
+    return Math.ceil(height);
   }
+  const lines = packLines(slotWidths(sizes), scale, width - 2 * PAD);
+  sizes.forEach((o, i) => {
+    height += HEAD + (about[i] ? ABOUT : 0) + 16 + 40;
+    for (const line of lines) {
+      height += Math.max(0, ...line.map((r) => (o[r] ? o[r].height * scale : 0))) + FIG + CAPTION + ROW_GAP;
+    }
+  });
   return Math.ceil(height);
 }
 
-/** The largest grid scale (1, or down in steps of 0.02 to 0.2) whose sheet fits `MAX_SHEET_HEIGHT`. */
-export function sheetScale(sizes, { width = SHEET_WIDTH, maxHeight = MAX_SHEET_HEIGHT, head = 0 } = {}) {
-  for (let scale = 1; scale > 0.2; scale = Math.round((scale - 0.02) * 100) / 100) {
-    if (sheetHeight(sizes, { scale, width, head }) <= maxHeight) return scale;
-  }
-  return 0.2;
+/**
+ * How the sheet is laid out, from each option's picture sizes (`sizes[option][row]` =
+ * `{ width, height }`). Every picture is drawn at one scale, so a phone screen stays as
+ * narrow beside a desktop screen as it is. In columns, an option a column, the widest picture
+ * fills its column; in rows, an option a row with its pictures left to right (wrapping onto
+ * lines that every option shares), pictures are drawn at most at their own size. Rows are
+ * chosen where they draw the pictures `ROWS_GAIN` times larger. Either way the scale steps
+ * down until the sheet fits `MAX_SHEET_HEIGHT`. Returns `{ layout, scale, lines, slots }`
+ * (`lines` and `slots` for rows; `slots` in the pictures' pixels).
+ */
+export function sheetLayout(sizes, { width = SHEET_WIDTH, maxHeight = MAX_SHEET_HEIGHT, note = false, about = [] } = {}) {
+  const fit = (layout, scale) => {
+    let s = scale;
+    while (s > 0.05 && sheetHeight(sizes, { layout, scale: s, width, note, about }) > maxHeight) s *= 0.97;
+    return Math.round(s * 1000) / 1000;
+  };
+  const columns = sizes.length;
+  const content = (width - 2 * PAD - GAP * (columns - 1)) / columns - FIG;
+  const cols = fit('columns', content / widest(sizes));
+  const slots = slotWidths(sizes);
+  const rows = fit('rows', Math.min(1, (width - 2 * PAD - FIG) / Math.max(...slots)));
+  if (columns > 1 && rows >= cols * ROWS_GAIN) return { layout: 'rows', scale: rows, slots, lines: packLines(slots, rows, width - 2 * PAD) };
+  return { layout: 'columns', scale: cols };
 }
 
 /**
@@ -149,43 +225,63 @@ export const HEAD_CSS = `.note{margin:8px 0 0;color:#48515c;font-size:22px}
 .option em{padding:3px 10px;border-radius:99px;background:#1d6b45;color:#fff;font:600 15px system-ui,sans-serif;vertical-align:3px;white-space:nowrap}`;
 
 /**
- * The sheet: one column per option, its label on top, the n-th image of every
- * option on the same row. Image paths must be absolute; they are served by
- * `mock-shots`, whose static server answers `/abs/<path>` from anywhere on
- * disk (`playwright-cli` refuses `file:` URLs).
+ * The sheet: every option under its head, the n-th image of every option in the same
+ * place, as `layout` (from `sheetLayout`) sets them — in columns, an option a column and
+ * the n-th images on one row; in rows, an option a row and the n-th images in one slot.
+ * Each image carries its `width` and `height`, drawn at `layout.scale`; without a layout an
+ * image fills its column. Image paths must be absolute; they are served by `mock-shots`,
+ * whose static server answers `/abs/<path>` from anywhere on disk (`playwright-cli`
+ * refuses `file:` URLs).
  */
-export function buildSheetHtml({ title, note = '', numbered = false, options, scale = 1 }) {
-  const columns = options.length;
-  const rows = Math.max(...options.map((o) => o.images.length));
-  const cells = [];
-  options.forEach((o, col) => {
-    const head = columnHead({ number: numbered ? col + 1 : 0, name: o.label, recommended: o.recommended, about: o.about });
-    cells.push(`<div class="head" style="grid-column:${col + 1};grid-row:1">${head}</div>`);
-    o.images.forEach((img, row) => {
-      cells.push(
-        `<figure style="grid-column:${col + 1};grid-row:${row + 2}">` +
-          `<img src="${escapeAttr(sheetSrc(img.path))}" alt="${escapeAttr(img.caption)}">` +
-          `<figcaption>${escapeHtml(img.caption)}</figcaption></figure>`,
-      );
+export function buildSheetHtml({ title, note = '', numbered = false, options, layout = { layout: 'columns', scale: 0 } }) {
+  const px = (n) => `${Math.round(n)}px`;
+  const figure = (img, style) =>
+    `<figure${style ? ` style="${style}"` : ''}><img src="${escapeAttr(sheetSrc(img.path))}" alt="${escapeAttr(img.caption)}"` +
+    `${layout.scale && img.width ? ` style="width:${px(img.width * layout.scale)}"` : ''}>` +
+    `<figcaption>${escapeHtml(img.caption)}</figcaption></figure>`;
+  const head = (o, i) => columnHead({ number: numbered ? i + 1 : 0, name: o.label, recommended: o.recommended, about: o.about });
+  let body;
+  if (layout.layout === 'rows') {
+    body = `<main class="rows">\n${options.map((o, i) => {
+      const lines = layout.lines.map((line) => `<div class="line">${line.map((r) => {
+        const style = `width:${px(layout.slots[r] * layout.scale + FIG)}`;
+        return o.images[r] ? figure(o.images[r], style) : `<div style="${style}"></div>`;
+      }).join('')}</div>`);
+      return `<section><div class="head">${head(o, i)}</div>${lines.join('')}</section>`;
+    }).join('\n')}\n</main>`;
+  } else {
+    const columns = options.length;
+    const rows = Math.max(...options.map((o) => o.images.length));
+    const cells = [];
+    options.forEach((o, col) => {
+      cells.push(`<div class="head" style="grid-column:${col + 1};grid-row:1">${head(o, col)}</div>`);
+      o.images.forEach((img, row) => cells.push(figure(img, `grid-column:${col + 1};grid-row:${row + 2}`)));
     });
-  });
+    body =
+      `<main class="grid" style="grid-template-columns:repeat(${columns},minmax(0,1fr));grid-template-rows:auto repeat(${rows},auto)">\n` +
+      `${cells.join('\n')}\n</main>`;
+  }
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>${escapeHtml(title)}</title><style>
 *{box-sizing:border-box}
 body{margin:0;background:#eceef1;color:#1d232b;font:18px/1.45 system-ui,-apple-system,sans-serif}
-body>header{padding:28px 32px 4px}
+body>header{padding:28px ${PAD}px 4px}
 h1{margin:0;font-size:38px;line-height:1.2;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(${columns},minmax(0,1fr));gap:24px 32px;padding:20px 32px 40px;align-items:start${scale < 1 ? `;width:${Math.round(scale * 1000) / 10}%` : ''}}
+.grid{display:grid;gap:${ROW_GAP}px ${GAP}px;padding:20px ${PAD}px 40px;align-items:start;justify-items:start}
+.rows{padding:20px ${PAD}px 40px}
+.rows section{margin-bottom:40px}
+.rows .head{margin-bottom:16px}
+.line{display:flex;gap:${ROW_GAP}px;align-items:flex-start;margin-bottom:${ROW_GAP}px}
 ${HEAD_CSS}
-.head{align-self:stretch;padding-bottom:12px;border-bottom:2px solid #d5d9df}
-figure{margin:0;background:#fff;border-radius:8px;padding:10px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-figure img{display:block;width:100%;height:auto;border-radius:4px}
+.head{align-self:stretch;justify-self:stretch;padding-bottom:12px;border-bottom:2px solid #d5d9df}
+figure{margin:0;max-width:100%;background:#fff;border-radius:8px;padding:${FIG / 2}px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+figure img{display:block;width:100%;max-width:100%;height:auto;border-radius:4px}
+.line figure{flex:none}
 figcaption{margin-top:8px;color:#5b6470;font-size:17px}
 </style></head><body>
 <header><h1>${escapeHtml(title)}</h1>${note ? `<p class="note">${escapeHtml(note)}</p>` : ''}</header>
-<main class="grid" style="grid-template-rows:auto repeat(${rows},auto)">
-${cells.join('\n')}
-</main></body></html>
+${body}
+</body></html>
 `;
 }
 

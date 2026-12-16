@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { MAX_SHEET_HEIGHT, SHEET_WIDTH, buildSheetHtml, fileCaption, parseArgs, parseImage, renderCall, sheetHeight, sheetScale, sheetSrc } from './optionSheetLib.mjs';
+import { MAX_SHEET_HEIGHT, ROWS_GAIN, SHEET_WIDTH, buildSheetHtml, fileCaption, packLines, parseArgs, parseImage, renderCall, sheetHeight, sheetLayout, sheetSrc, slotWidths } from './optionSheetLib.mjs';
 
 describe('parseArgs', () => {
   test('groups the images under the option before them', () => {
@@ -53,7 +53,7 @@ describe('buildSheetHtml', () => {
   });
 
   test('one column per option, the n-th image of each on the same row', () => {
-    expect(html).toContain('grid-template-columns:repeat(2,minmax(0,1fr))');
+    expect(html).toContain('grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(2,auto)');
     expect(html).toContain('<figure style="grid-column:1;grid-row:2">');
     expect(html).toContain('<figure style="grid-column:1;grid-row:3">');
     expect(html).toContain('<figure style="grid-column:2;grid-row:2">');
@@ -99,8 +99,9 @@ describe('a sheet the owner chooses from', () => {
 
   test('its note and sentences count in the height that must fit', () => {
     const tall = [[{ width: 1366, height: 18000 }]];
-    expect(sheetHeight(tall, { head: 160 })).toBe(sheetHeight(tall) + 160);
-    expect(sheetHeight(tall, { head: 160, scale: sheetScale(tall, { head: 160 }) })).toBeLessThanOrEqual(MAX_SHEET_HEIGHT);
+    expect(sheetHeight(tall, { note: true, about: [true] })).toBe(sheetHeight(tall) + 100);
+    const { scale } = sheetLayout(tall, { note: true, about: [true] });
+    expect(sheetHeight(tall, { scale, note: true, about: [true] })).toBeLessThanOrEqual(MAX_SHEET_HEIGHT);
   });
 });
 
@@ -116,23 +117,67 @@ describe('render', () => {
   });
 });
 
-describe('a sheet too tall to capture whole', () => {
-  const page = (h) => ({ width: 1366, height: h });
-  test('short sheets keep the full grid and no width rule', () => {
-    const sizes = [[page(768), page(768)], [page(768), page(768)]];
-    expect(sheetScale(sizes)).toBe(1);
-    const html = buildSheetHtml({ title: 'x', options: [{ label: 'A', images: [{ path: '/a.png', caption: 'a' }] }] });
-    expect(html).not.toMatch(/align-items:start;width:/);
+describe('every picture at one scale', () => {
+  const desk = { width: 1440, height: 900 };
+  const phone = { width: 390, height: 844 };
+  const img = (size, name) => ({ path: `/s/${name}.png`, caption: name, ...size });
+
+  test('a phone screen in a column is as narrow beside a desktop screen as it is', () => {
+    const layout = sheetLayout([[desk, phone], [desk, phone]]);
+    expect(layout.layout).toBe('columns');
+    const html = buildSheetHtml({ title: 'x', options: [{ label: 'A', images: [img(desk, 'a'), img(phone, 'ap')] }, { label: 'B', images: [img(desk, 'b'), img(phone, 'bp')] }], layout });
+    const width = (name) => Number(html.match(new RegExp(`alt="${name}" style="width:(\\d+)px"`))[1]);
+    expect(width('a') / width('ap')).toBeCloseTo(1440 / 390, 1);
+    expect(width('a')).toBe(width('b'));
   });
 
-  test('two full pages side by side narrow the grid until the sheet fits', () => {
-    const sizes = [[page(768), { width: 390, height: 5472 }], [page(4797), { width: 390, height: 5472 }]];
-    expect(sheetHeight(sizes)).toBeGreaterThan(MAX_SHEET_HEIGHT);
-    const scale = sheetScale(sizes);
-    expect(scale).toBeLessThan(1);
-    expect(sheetHeight(sizes, { scale })).toBeLessThanOrEqual(MAX_SHEET_HEIGHT);
-    const html = buildSheetHtml({ title: 'x', options: [{ label: 'A', images: [{ path: '/a.png', caption: 'a' }] }], scale });
-    expect(html).toContain(`align-items:start;width:${Math.round(scale * 1000) / 10}%`);
+  test('pictures of one size fill their columns, as a photo or a film frame always did', () => {
+    const layout = sheetLayout([[phone], [phone], [phone]]);
+    expect(layout.layout).toBe('columns');
+    expect(layout.scale).toBeGreaterThan(1);
+  });
+
+  test('two desktop screens stay side by side; three, or a desktop screen with a phone one, go to rows', () => {
+    expect(sheetLayout([[desk], [desk]]).layout).toBe('columns');
+    expect(sheetLayout([[desk], [desk], [desk]]).layout).toBe('rows');
+    const rows = sheetLayout([[desk, phone], [desk, phone], [desk, phone], [desk, phone]]);
+    expect(rows).toMatchObject({ layout: 'rows', scale: 1, slots: [1440, 390], lines: [[0, 1]] });
+  });
+
+  test('in rows, every option shares the slots and lines, so the n-th pictures line up', () => {
+    expect(slotWidths([[desk, phone], [{ width: 1366, height: 768 }]])).toEqual([1440, 390]);
+    expect(packLines([1440, 390, 1440, 1440], 1, SHEET_WIDTH - 64)).toEqual([[0, 1], [2], [3]]);
+    const layout = sheetLayout([[desk, phone], [desk], [desk, phone]]);
+    const html = buildSheetHtml({
+      title: 'x', numbered: true, layout,
+      options: [{ label: 'A', images: [img(desk, 'a'), img(phone, 'ap')] }, { label: 'B', images: [img(desk, 'b')] }, { label: 'C', images: [img(desk, 'c'), img(phone, 'cp')] }],
+    });
+    expect(html).toContain('<main class="rows">');
+    expect(html.match(/<section>/g)).toHaveLength(3);
+    expect(html).toContain('<b>2</b><div><h2>B</h2>');
+    expect(html).toContain('<figure style="width:1460px">');
+    expect(html).toContain('<div style="width:410px"></div>');
+  });
+
+  test('rows never draw a picture larger than it is', () => {
+    expect(sheetLayout([[{ width: 800, height: 600 }], [{ width: 800, height: 600 }], [{ width: 800, height: 600 }], [{ width: 800, height: 600 }]]).layout).toBe('columns');
+    expect(ROWS_GAIN).toBe(1.5);
+  });
+});
+
+describe('a sheet too tall to capture whole', () => {
+  test('short sheets keep their scale', () => {
+    const page = { width: 1366, height: 768 };
+    expect(sheetLayout([[page, page], [page, page]])).toMatchObject({ layout: 'columns' });
+    expect(sheetLayout([[page, page], [page, page]]).scale).toBeCloseTo((SHEET_WIDTH - 64 - 32) / 2 / 1366 - 20 / 1366, 2);
+  });
+
+  test('full pages are drawn smaller until the sheet fits', () => {
+    const sizes = [[{ width: 1366, height: 9000 }, { width: 390, height: 5472 }], [{ width: 1366, height: 14000 }, { width: 390, height: 5472 }]];
+    const layout = sheetLayout(sizes);
+    expect(sheetHeight(sizes, { layout: layout.layout, scale: (SHEET_WIDTH - 96) / 2 / 1366 })).toBeGreaterThan(MAX_SHEET_HEIGHT);
+    expect(layout.scale).toBeLessThan((SHEET_WIDTH - 96) / 2 / 1366);
+    expect(sheetHeight(sizes, layout)).toBeLessThanOrEqual(MAX_SHEET_HEIGHT);
     expect(SHEET_WIDTH).toBe(2400);
   });
 });
