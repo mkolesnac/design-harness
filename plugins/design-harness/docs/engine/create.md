@@ -82,7 +82,7 @@ the description, at most four, any other named in the text.
 - **Improve it** — the creation ends here, nothing
   saved, and the Skill tool starts `design-harness:improve <s> <the owner's words>`, or with no
   words about it `design-harness:improve <s> review the whole design` (`<s>` the surface's name,
-  or `site` or `readme` where it is not set up yet: that run sets it up first).
+  or `site` or `readme` where the settings do not name it or it is not set up yet: that run adds it and sets it up first).
 - **Replace it with a new one** — it is made, as one that is **being replaced**: each step below
   says what differs. A site being replaced keeps its folder, its framework, its build and
   publishing settings, the files it serves and the endpoints it answers on; its pages' words,
@@ -111,11 +111,32 @@ setup commits and this creation's worktree starts from the project's own branch,
    show` where it passes; where it fails (no settings file, a version-1 one, one out of
    date), from the project root and the surfaces
    `design-harness setup --dry-run --json` would write, a folder it finds for a site read
-   by its pages as above. One that exists is asked about now (above,
-   „What exists already"). It is read again once setup has run (1), from the settings
+   by its pages. Under `create-site` that command is run too where `config show` passes and names no
+   site, since one may have been added after the settings were written. Under this command a folder the settings do not name is a
+   site that exists where its pages sell the product to visitors, whatever `kind` it is given, since without
+   records setup guesses an app; where they do not settle it, the `kind` question of `docs/settings.md` →
+   „Writing the settings" is asked, and it is one only on „A marketing site". What is settled so is not asked
+   again: whoever writes that folder into the settings gives `--set <s>.kind=site` and `--set <s>.signIn=null` with
+   it. That is `improve`, at its own step 0, after „Improve it"; for one to be replaced, setup where `config show` fails,
+   else this command before step 1, with `--surface <s>`, as that section says.
+   One that exists is asked about now (above,
+   „What exists already"); where none does, „One made and not merged yet" (below) is checked. It is read again once setup has run (1), from the settings
    setup wrote: a site setup found that holds pages of its own, which nobody was asked about, is
    no new site to make, and is treated as that section says, then; an answer that leaves nothing to
    make closes the creation's record (`design-harness run finish`) before what it names starts.
+
+   **One made and not merged yet.** An earlier creation may have made it on a branch the project's own
+   does not hold. `git branch --sort=-committerdate --no-merged <the commit the main tree sits on> --list` is run with the names step 2 gives a
+   worktree's branch: `'create-site' 'create-site-[0-9]*' 'worktree-create-site' 'worktree-create-site-[0-9]*'`,
+   or the same with `create-readme`. A branch of a creation still saved as unfinished is passed over:
+   item 1 has dealt with it. Where one is left, the first, one `AskUserQuestion` call, one question, before anything is saved: „You
+   already have a new website that isn't merged yet, on the branch `<branch>`. What do you want to do?"
+   („a new README"), its options „Keep that one (Recommended)" — „Merge the branch to have it. Nothing new is made." —
+   and „Make another one" — „Starts from the beginning. That branch stays as it is." Words that already ask
+   for another, or for it to be started over, are that second answer, and it is not asked. „Keep that one" ends the
+   command with one line naming the branch, nothing saved. Words typed under „Other" are read as the answer
+   they come nearest to: a change to the one made is „Keep that one", the line adding that
+   `/design-harness:improve` makes it once the branch is merged.
 3. **Start saving**: `design-harness run start --command <create-site | create-readme> --scratch <the session's
    scratchpad> --words-file <the owner's words, written to a file>`. Its `run.md` opens
    with `## The request` and then `## 0 — The start`, which names what is made and why,
@@ -153,7 +174,7 @@ setup's report gave, and what the owner corrected in its found list.
 ## 2 — The worktree
 
 The creation's worktree is entered now, from the commit setup made (`docs/engine/steps.md`
-→ 1 → „Isolation", items 1–3, the worktree named as the command, `create-site` or `create-readme`,
+→ 1 → „Isolation", items 1–4, the worktree named as the command, `create-site` or `create-readme`,
 with `-2` after it where that name is taken), and saved at once with `design-harness run save --entered-tree`. `design-harness config show` is
 then run once more inside it (there, item 5): the record paths it prints are absolute, so every
 record the creation itself reads or writes from here on (2b, 5, „The end") is taken from this
@@ -392,7 +413,7 @@ has reported:
   unbuilt with its reason, every finding the parts left open, the setup's open lines
   that a page now shows as a gap (`docs/site/records.md` → „Trust is content").
 - **The branch** and its commits, which the owner merges with the project's own
-  workflow; the creation never merges. Then the line: „Once you say the work is done, I
+  workflow, with what the main tree's settings file needs before it where „Isolation", item 4, applied; the creation never merges. Then the line: „Once you say the work is done, I
   ask which lessons to file" — with „whether to keep these pages' layouts as they are,
   and" before „which lessons" only where the owner settled the look at step 5 („The end",
   item 2).

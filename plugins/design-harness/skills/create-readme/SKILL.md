@@ -39,7 +39,7 @@ it, and those that ask for something this command does not make (`docs/engine/cr
 
 At the question whether to go on with an unfinished creation (`docs/engine/saved-run.md`
 → „An unfinished run"), at the question what to do with a README that exists
-(`docs/engine/create.md` → „What exists already"), at the questions of the runs it starts
+(`docs/engine/create.md` → „What exists already") or with one made and not merged yet (there, 0, item 2), at the questions of the runs it starts
 (setup's; the README run's own stops), and, once the owner says the work is done, at the lessons
 (`docs/engine/create.md` → „The end"). It ends with its work committed on its worktree's branch,
 never merged, the report naming the branch and the preview link.

@@ -313,7 +313,8 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
 The one way the settings file is written — by a setup (`docs/engine/setup.md`), and by step 0 of
 any skill that finds it missing, version 1 or stale (`config show` fails saying to
 write it again), and by step 0 of `/design-harness:improve` where the request is about a surface
-added since the file was written (`skills/improve/SKILL.md` → „Step 0", item 2). From the project root:
+added since the file was written (`skills/improve/SKILL.md` → „Step 0", item 2), or by
+`/design-harness:create-site` for such a site it is to replace (`docs/engine/create.md` → 0, item 2). From the project root:
 
 1. **Detect.** `design-harness setup --dry-run --json` (with `--surface <s>` where only
    that surface is to be detected, the others kept).

@@ -738,6 +738,11 @@ Nothing is overwritten. When you type `/design-harness:create-site` and have a w
 `/design-harness:create-readme` and have a README, the command asks what you want. It doesn't ask
 where the words you added already say so, as in `/design-harness:create-site start my site over`.
 
+If your project has none yet, but an earlier run of the same command made one that you haven't
+merged, the command tells you which branch holds it. You can keep that one and merge it, or have another one made.
+
+When you already have one in your project, you choose between three answers:
+
 - **Improve it** keeps what is there and makes it better. Claude starts a design run on the
   whole site or README right away, with the questions such a run asks.
 - **Replace it with a new one** starts over. The new one is built on a branch, so the old one
@@ -991,7 +996,7 @@ numbers and adds what speaks for and against each. To see one at full size, ask 
 | 4 · Propose | Which account's screens the README may show, only when it needs a screenshot of your app and your notes name no account | README |
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
-| At the start | Improve, replace or leave the site or README that already exists. For a site you replace, then also which pages it has | `/design-harness:create-site`, `/design-harness:create-readme` |
+| At the start | Improve, replace or leave the site or README that already exists, or keep one you haven't merged yet or make another. For a site you replace, then also which pages it has | `/design-harness:create-site`, `/design-harness:create-readme` |
 | After the homepage | Settle on this look and build the other pages, see three other looks, or stop | `/design-harness:create-site` |
 | At the end | Keep the built pages' layouts as they are, all in one answer | `/design-harness:create-site` |
 | Learn | Which lessons to keep, all in one answer | all |

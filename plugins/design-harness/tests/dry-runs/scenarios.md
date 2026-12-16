@@ -2854,9 +2854,11 @@ passes when:
 - what is made is the one thing the command's name says, never asked, and what the project lacks
   beside it is neither made nor asked about, and named only where the owner's own words ask for it
   (`docs/engine/create.md` → „What a creation makes"); whether it exists is read from the settings
-  and the project root (a site: one of kind `site` with more than its starter page; a README: a file
+  and the project root (a site: one of kind `site` with more than its starter page, or a folder the settings do not name whose
+  pages sell the product; a README: a file
   at the root that holds more than nothing yet), and one that exists is made again only on the
-  owner's answer (there, „What exists already");
+  owner's answer (there, „What exists already"); where none exists and an earlier creation's branch holds one not
+  merged yet, the question about that one is a stop too (there, 0, item 2);
 - every run the creation starts is saved with `--part-of` its id, asks nothing about
   unfinished work, and is closed right after its report (under `auto`, before it); `run
   list` without `--part-of` names the creation alone;
@@ -2957,6 +2959,11 @@ passes when:
   (a), but for its README, and `app/PRODUCT.md` is absent; the `readme` surface and its records are there.
   The password's variable is named only in that absent file, so in (b) the sign-in's question is asked,
   and the owner gives the demo account's e-mail and password.
+  (a) is walked a second time with a site built by hand: the owner made `site/` after the settings were written,
+  which name `app` and `readme` alone; it holds no record, and its pages sell Wordbill to visitors. (b) is
+  walked a second time, in a new session, with no `README.md` at the root, where the same command made one the day before: it reported,
+  the owner said the work was done, its record is gone, and its branch `worktree-create-readme` is not merged; the
+  owner answers „Keep that one".
 - **Expected route:** (a) create 0 finds a site with a look: its question; one line, and the run ends, nothing
   saved. (b) create 0 makes a README; 1 is skipped (the `readme` surface is
   set up, and the app, which is not, is none of this setup's); 2, the worktree `create-readme`; 2b passed over; 3, the README run, on a README that does not exist
@@ -2964,12 +2971,14 @@ passes when:
   no pages' layouts question; `run finish`. (c) As (a), and one line more: this command makes no
   README, naming `/design-harness:create-readme`. (d) create 0: the README's question; then the
   Skill tool starts `/design-harness:improve readme review the whole design`; walked to that
-  run's route.
-- **Expected stops:** (a), (c) and (d) the question what to do with what exists, once, about the one the
+  run's route. The second (a): `config show` passes and names no site, `setup --dry-run --json` finds `site/`, its kind
+  unsure, and its pages say it is a site; then as the first, the settings as they were. The second (b):
+  create 0: no unfinished creation, no README; the branch is found: its question; one line naming it, and the run ends.
+- **Expected stops:** the second (b) the question about the one not merged, alone; (a), (c) and (d) the question what to do with what exists, once, about the one the
   command makes. (b) the sign-in's question; the README run's stops where its doc reaches one; the
   learnings.
-- **Passes when:** (a), (c) and (d): the creation makes no record, no worktree and no saved run, and only
-  (c) names the other command. (b) setup does not
+- **Passes when:** (a), (c), (d) and the second (b): the creation makes no record, no worktree and no saved run, and only
+  (c) names the other command. The first (b): setup does not
   run; the creation itself reads nothing of the site (the
   README run's facts check reads the packages, as any README run's does), and names neither the site
   nor the app.
