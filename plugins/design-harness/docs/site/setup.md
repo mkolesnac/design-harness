@@ -309,8 +309,9 @@ list says so.
    owner's word once picked; but where its audience was inferred, topic 3's who-arrives
    option drawn from it is a proposal, marked „(proposed)", not „(from your answer)". A
    description typed at the source question (above) is written as typed, not drafted, and is not listed. What a visitor can do today changes one
-   topic of the interview: on **Join a waitlist**, the plans and price are asked only where
-   the brief or the repository gives them, and otherwise written absent („None yet."). Any
+   topic of the interview: on **Join a waitlist**, the plans and price are taken only where
+   the brief, the repository, a page of the existing site or an earlier answer gives them,
+   and otherwise written absent („None yet."). Any
    other answer, or none, asks every topic as written. Something typed that is not one of the
    set answers but says nobody can use the product yet („Follow the launch", „Book a call
    with the founder before we build it") counts as a waitlist.

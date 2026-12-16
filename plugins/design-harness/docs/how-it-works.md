@@ -892,8 +892,8 @@ flowchart LR
   proposed: you type them, confirm what the files you pointed to say, say there is none
   yet (no price yet, for example), or leave them open. You type an answer under
   "Other", which every question offers; where a question expects you to type, it says
-  so. Where visitors can only join a waitlist, setup skips the price unless your files give
-  one.
+  so. Where visitors can only join a waitlist, setup skips the price unless your files, your
+  existing site or an earlier answer of yours gives one.
 - **A product that isn't open yet gets a normal site.** The pages describe your product in
   the present tense, like any other product's site, and never say that it is still being
   built. The button tells visitors where things stand: it asks them to request early
