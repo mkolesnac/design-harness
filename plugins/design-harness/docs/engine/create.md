@@ -113,14 +113,16 @@ setup commits and this creation's worktree starts from the project's own branch,
    `design-harness setup --dry-run --json` would write, a folder it finds for a site read
    by its pages. Under `create-site` that command is run too where `config show` passes and names no
    site, since one may have been added after the settings were written. Under this command a folder the settings do not name is a
-   site that exists where its pages sell the product to visitors, whatever `kind` it is given, since without
+   site that exists where its pages, setup's starter page aside („What a creation makes"), sell the product to visitors, whatever `kind` it is given, since without
    records setup guesses an app; where they do not settle it, the `kind` question of `docs/settings.md` →
    „Writing the settings" is asked, and it is one only on „A marketing site". What is settled so is not asked
-   again: whoever writes that folder into the settings gives `--set <s>.kind=site` and `--set <s>.signIn=null` with
-   it. That is `improve`, at its own step 0, after „Improve it"; for one to be replaced, setup where `config show` fails,
-   else this command before step 1, with `--surface <s>`, as that section says.
+   again: whoever writes that folder into the settings gives, for a site, `--set <s>.kind=site` and
+   `--set <s>.signIn=null` with it, and for one the owner says is none, their answer (`--set <s>.kind=ui`, or
+   `--drop <s>`). A site is written by `improve`, at its own step 0, after „Improve it"; one to be replaced, by setup where
+   `config show` fails, else by this command once item 3 has started the record and before „0 — The start" is
+   saved, with `--surface <s>`, as that section says.
    One that exists is asked about now (above,
-   „What exists already"); where none does, „One made and not merged yet" (below) is checked. It is read again once setup has run (1), from the settings
+   „What exists already"); where none does, „One made and not merged yet" (below) is checked. Whether it exists is read again once setup has run (1), from the settings
    setup wrote: a site setup found that holds pages of its own, which nobody was asked about, is
    no new site to make, and is treated as that section says, then; an answer that leaves nothing to
    make closes the creation's record (`design-harness run finish`) before what it names starts.
@@ -140,7 +142,7 @@ setup commits and this creation's worktree starts from the project's own branch,
 3. **Start saving**: `design-harness run start --command <create-site | create-readme> --scratch <the session's
    scratchpad> --words-file <the owner's words, written to a file>`. Its `run.md` opens
    with `## The request` and then `## 0 — The start`, which names what is made and why,
-   with the answer to the question above, and is saved as „0 — The start". One line tells the owner what will be made and in
+   with the answer to the question above and what was settled about a folder, and is saved as „0 — The start". One line tells the owner what will be made and in
    what order, setup's questions first where step 1 runs, and that
    the work can be stopped at any time and gone on with by typing the command again. Beyond the question of item 2, what
    is made is not asked: the command is the owner's word for it. A word of the owner's that

@@ -15,7 +15,7 @@ a run to do beyond the procedure, it writes in its records (`PRODUCT.md` →
   settings"). Step 0 of `/design-harness:improve` and
   `/design-harness:lessons`, and a setup, write it when the file is missing, is version 1, or
   records a path that is gone; `/design-harness:improve`'s also adds a surface made since it was
-  written. Nobody
+  written, and `/design-harness:create-site` adds such a site it is to replace. Nobody
   edits it, reads it or checks it by hand: a correction is an answer to a skill's
   question, and setup rewrites the file.
 - **Reading it.** Every step resolves the settings once, with `design-harness config

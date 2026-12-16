@@ -40,7 +40,8 @@ and `docs/readme/setup.md`. Every tool is called as `design-harness <tool>`, wit
     end"): it starts saving with `--part-of <the creation's id>`;
   - a site it makes where there was none is **a new site** (one it replaces is set up as the site
     that exists it is: its pages read first, no starter page), in the folder `site` unless the owner's words name
-    another, and its starter page is made, not asked (`docs/site/setup.md` → „S3 — The
+    another, or, where that one holds anything but what a setup wrote, the first free one of `website`, `website-2` and so on:
+    the owner's files are never written over; and its starter page is made, not asked (`docs/site/setup.md` → „S3 — The
     scaffold").
 
 **The brief** is what the owner's words say of the product: a creation's words about it, or
