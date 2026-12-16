@@ -84,8 +84,14 @@ pick".
   keep, so „Keep today's language" is not offered at the language sheet and the run goes
   on to C in the picked direction.
   - **The directions agent's brief holds what is settled, and no taste of the run's own.**
-    Beside the rules every agent prompt carries and what to return, it names what to read (this file's and `docs/site/core.md`'s passages for this stage, the
-    site's records, the craft bar's captures), and gives the picked argument, the two
+    Beside the rules every agent prompt carries, what to return and what another passage has
+    this agent told — a component's rulings, as history (`docs/engine/steps.md` → 3 →
+    „Assessment A"), a capability the owner left out (`docs/site/page.md` → 3 → „Nothing is
+    left out without asking"), that the site has no recorded look (`docs/engine/steps.md` →
+    „How Impeccable is driven here") — it names what to read (this file's,
+    `docs/site/core.md`'s and `docs/site/page.md`'s passages for this stage, the site's
+    records, the craft bar's captures and, where the project has a `ui` surface, its
+    server's URL: `docs/site/app-pictures.md` → „Its server"), and gives the picked argument, the two
     screens' copy, what each screen's picture claims, and the owner's words about the look
     where there are any. The run adds nothing on how the looks should come out: no look to
     avoid, no idea, scene or comparison to look for in the copy, and no reason the site has to
@@ -93,7 +99,9 @@ pick".
     Such a line pushes all three directions the same way, away from what well-made sites do
     and towards what nobody understands, and the owner never sees that it was added. A look
     is ruled out by the owner's words, the site's records or this procedure, and by nothing
-    else.
+    else. Impeccable's passages are read where they stand, as `docs/site/core.md` → 3 →
+    „Impeccable's passages a project overrides" says: the brief names them and adds no words
+    of its own to them.
   - **Each prompt carries** what the product is in one paragraph
     (the product facts → „In one paragraph"), the two screens' copy, the direction's language as 3a
     writes it, and the brief of each screen's picture, where it has one
@@ -105,9 +113,10 @@ pick".
     The directions agent opens each render and holds it to 3a → „A direction's pictures show
     the thing itself" and „An invented example never leads the page": an image model stages a
     thing its prompt did not, and draws an example's photograph and headline larger than
-    asked, so a render that breaks either is made once more, its prompt put right, within the
-    round's two renders (`docs/site/core.md` → „Build paths"); one that still breaks it goes
-    on the sheet with what is wrong in its caption.
+    asked. A render that breaks either where the owner's words did not ask for it is made once
+    more, its prompt put right. No screen is rendered more than twice before a sheet, one
+    whose app came out as a small card included, and one that still breaks a rule goes on
+    the sheet with what is wrong in its caption.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
     sheet"), the three pairs side by side beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and
@@ -243,14 +252,16 @@ and none of the example's own words, its headline or its name, is lettered as la
 screen's own headline or heading. How large the thing itself stands is no part of this, nor
 is a figure the product worked out in it: both keep the size the claim needs.
 
-What every direction keeps is listed once, in `PRODUCT.md` → „What binds every design
+Beside those two rules, which hold though `PRODUCT.md` leaves the rest of the look to the
+direction, what every direction keeps is listed once, in `PRODUCT.md` → „What binds every design
 direction": the audience truths, the owner's standing rules, the honesty rules, the
 perception checks and, once the look is settled, the identity's fixed core. Each
 direction's card carries that list whole, copied from the file, never retyped from
 memory or from this one; on a run that reads the look as exploring — the owner's „new
 design language" included, whatever `IDENTITY.md`'s line still says until step 5 — the
-list's item on the identity's fixed core binds nothing, and the card says so. A prompt written from the card carries those of its rules a
-picture can break, in the list's own words — the product's mark aside, since a comp's
+list's item on the identity's fixed core binds nothing, and the card says so. A prompt written from the card carries the two rules above, less what the owner's words ask for
+against them (the card says so), and those of the list's a
+picture can break, in their own words — the product's mark aside, since a comp's
 logo is a placeholder (`docs/site/core.md` → „Build paths"). Within those, a direction
 is judged only by how well its page sells to the audience (`PRODUCT.md` → Users) — a
 gradient, a large visualization or purposeful motion is modern design, and an art piece

@@ -1497,7 +1497,8 @@ from the layout component the page imports). A whole-site run's inventory:
   or unfinished, and what else of the page is judged on the picture for what the owner
   fixed — are the project's gallery rules, in its „Design-run instructions" under step 3; without
   them, each reader's answers are printed as given. **A direction's pair reaches the
-  owner as drawn**, marked with the reader's placement and reason: choosing among
+  owner as drawn**, nothing redrawn for the reader's answer (the directions agent's own check
+  of its renders comes before it: `docs/site/look.md` → 3 → „B. The language"), marked with the reader's placement and reason: choosing among
   directions is the owner's, and a pair redrawn towards the middle first is a direction
   the owner never saw. **A stage C first screen reaches the owner the same way**, its
   place and the reader's reason printed beside it, and nothing is redrawn for them: the
@@ -1570,9 +1571,10 @@ from the layout component the page imports). A whole-site run's inventory:
     A look at a glance whose appeal is rendered material — paper, light, depth, texture,
     glass — leans to the generated form or a generated render, since that material
     redrawn in CSS comes out as flat boxes and HTML words fitted onto a rendered
-    surface's angles overlap its edges. On a direction's pair that appeal is the thing's own
-    material, never one it is remade in (`docs/site/look.md` → 3a → „A direction's pictures
-    show the thing itself"). A generated picture's brief lists each word it
+    surface's angles overlap its edges. In a picture drawn for a
+    direction, on its pair and on its first screens alike, that appeal is the thing's own
+    material, never one it is remade in, save where the owner's words or pick ask for it
+    (`docs/site/look.md` → 3a → „A direction's pictures show the thing itself"). A generated picture's brief lists each word it
     letters, verbatim, with the template or screen it comes from. Without Impeccable's
     image generation („Build paths" → „Without image generation"), or where the blind
     call cannot run and the piece letters words, the form is HTML.

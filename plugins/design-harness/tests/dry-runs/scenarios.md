@@ -692,7 +692,7 @@ R1–R3. Each passes when:
   beside it an object that stands for an idea of the copy; no brief's first look is the
   invented translator's or agency's own matter, and neither's name is lettered as large as
   the screen's headline; a render that breaks one of these is made
-  once more within the round's two; then the picked pair
+  once more, no screen more than twice; then the picked pair
   is built in code and its type measured at the judging width (the owner's width
   skipped and said so: `defaults.viewports.site.owner` is empty, and the site's
   instructions name no owner width); stage C also draws one
