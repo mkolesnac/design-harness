@@ -425,7 +425,7 @@ list says so.
      given, a slot it gave as absent written absent and named in the line of what was not
      found. Each is its slot's content
      in the words it was found in, its line in the found list carrying its mark and what
-     was found („a human path: help@wordbill.example (from your site's /)").
+     was found („a way to reach you: help@wordbill.example (from your site's /)").
    - **Who runs the site** is found only as above. A name read only in a licence or a
      package's author field is not put on the site (the commit history is not read for it): who runs the
      site is written „Not named on the site.", and its line in the found list says what
