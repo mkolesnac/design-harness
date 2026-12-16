@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE } from './helpers.mjs';
-import { assignLabels, comparePage, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, textToHtml, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, comparePage, comparePages, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, textToHtml, UsageError, verdict } from './trialLib.mjs';
 
 describe('parseArgs', () => {
   test('prepare takes the kind, the base, the intent and a folder; two samples by default', () => {
@@ -126,6 +126,17 @@ describe('the page two texts are judged on', () => {
     expect(printed).toHaveLength(5);
     expect(printed.at(-1)).toBe(page);
     expect(readFileSync(page, 'utf8')).not.toMatch(/base|change/);
+    rmSync(dir, { recursive: true });
+  });
+  test('blind writes a page that switches between live pages, and it does not say which arm is which', () => {
+    const { dir, printed } = blindTrial('page.html');
+    const page = join(dir, 'blind', 'compare.html');
+    expect(printed.at(-1)).toBe(page);
+    expect(existsSync(join(dir, 'blind', 'X-2', '01.html'))).toBe(true);
+    const html = readFileSync(page, 'utf8');
+    expect(html).toBe(comparePages(2));
+    expect(html).not.toMatch(/base|change|still|interactive/);
+    expect(html.match(/data-n=/g)).toHaveLength(2);
     rmSync(dir, { recursive: true });
   });
   test('blind writes no page where the sheets hold pictures', () => {

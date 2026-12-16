@@ -5,7 +5,7 @@
  * `/commit` step 4 → „The trial"). A maintainer's script, not a `design-harness` tool: the
  * plugin's runs never try the plugin.
  *
- *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|sections|arguments|ui|readme> \
+ *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|interactive|sections|arguments|ui|readme> \
  *        --base <commit> --intent <improves|no-harm> --out <new folder> [--samples N] [--project <path>]
  *   node plugins/design-harness/tests/trial.mjs blind <folder>
  *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <X|Y|same|swung>
@@ -31,7 +31,9 @@
  * to `<folder>/.key.json`, which nobody reads before the owner has picked. Prints the folders.
  * Where the sheets hold text files only, it also writes `<folder>/blind/compare.html`, X
  * and Y side by side with a row per sample, and prints its path last: the page the owner
- * judges on.
+ * judges on. Where each sheet holds one live page (`interactive`), that page shows them one at
+ * a time with buttons for the version, the sample and the width, and is served
+ * (`design-harness static-server <folder>/blind`), never opened as a file.
  *
  * reveal: records the owner's pick, then prints the key, the verdict for the intent stated at
  * prepare, and a line for the commit message. Exit 3 when the change fails the trial.
@@ -46,7 +48,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync,
 import { homedir } from 'node:os';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assignLabels, ARMS, comparePage, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, sampleDir, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, ARMS, comparePage, comparePages, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, sampleDir, UsageError, verdict } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
@@ -129,6 +131,7 @@ function blind(opts) {
   const folders = [];
   const texts = { X: [], Y: [] };
   let textOnly = true;
+  let pagesOnly = true;
   for (const label of ['X', 'Y']) {
     for (let i = 1; i <= n; i++) {
       const src = join(out, sampleDir(key[label], i), 'sheet');
@@ -140,13 +143,14 @@ function blind(opts) {
       folders.push(dest);
       if (files.every((f) => /\.(md|txt)$/i.test(f))) texts[label].push(files.map((f) => readFileSync(join(src, f), 'utf8')).join('\n\n'));
       else textOnly = false;
+      if (files.length !== 1 || !/\.html$/i.test(files[0])) pagesOnly = false;
     }
   }
   writeJson(keyFile, key);
   for (const f of folders) console.log(f);
-  if (textOnly) {
+  if (textOnly || pagesOnly) {
     const page = join(out, 'blind', 'compare.html');
-    writeFileSync(page, comparePage(texts));
+    writeFileSync(page, textOnly ? comparePage(texts) : comparePages(n));
     console.log(page);
   }
 }

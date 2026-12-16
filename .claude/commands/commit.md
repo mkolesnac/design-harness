@@ -76,10 +76,11 @@ the owner judges the two blind before the change is committed:
 before it is called done" says how. It is tried before the dry runs: a trial the change
 fails changes the text, and a walk made before it would have to be walked again.
 
-**Which changes need a trial.** Read the staged diff against that passage's seven kinds:
+**Which changes need a trial.** Read the staged diff against that passage's eight kinds:
 `look` (what a direction must be or keep, or how a sheet is judged or filtered), `page`
 (what a page rework's compositions must be or keep, or how the picked one is comped or
-drawn), `picture` (what a picture agent's candidates must be or keep), `sections` (the
+drawn), `picture` (what a picture agent's candidates must be or keep), `interactive` (what
+makes a page get an interactive element, or how it is found, made or checked), `sections` (the
 section reader, Assessment A's section or header verdicts), `arguments` (how a site
 run's several arguments are written, checked, ranked or compared before the owner picks
 one, or the Voice rules a page's lines answer to), `ui` (what a product-UI
@@ -89,11 +90,11 @@ the recommended direction is picked). Read every hunk against them where the dif
 touches `docs/site/`, `docs/ui/`, `docs/readme/`, `docs/engine/steps.md`,
 `tools/questions/`, `setup/templates/PRODUCT.template.md` (its Voice binds a page's
 lines), or a tool a run draws or reads with (`blind-read`, `blind-set`, `image`,
-`page-mock`, `mock-shots`, `option-sheet`, `copy-sheet`, `evaluate-copy`, `md-preview`,
+`interaction-check`, `page-mock`, `mock-shots`, `option-sheet`, `copy-sheet`, `evaluate-copy`, `md-preview`,
 `readme-pictures`, `doc-rules`). A change that only
 deletes a superseded passage, repairs a reference or moves text needs no trial. Name in the
 report which kinds the change is. Where it is none, name the files of that list it touches
-and why none of the seven applies.
+and why none of the eight applies.
 
 **For each kind the change is:**
 
@@ -101,7 +102,7 @@ and why none of the seven applies.
    `no-harm` where it closes a gap and must not make the output worse. Then check the
    machine, `plugins/design-harness/bin/design-harness doctor`. Where it reports a
    missing tool, or a missing image key for a kind that draws (every kind but
-   `sections` and `arguments`), stop and say what is missing. Ask the owner with
+   `interactive`, `sections` and `arguments`), stop and say what is missing. Ask the owner with
    `AskUserQuestion` whether to fix it and run the trial, or skip the trial: this is the
    only place the trial is skipped.
 2. Prepare the arms in the scratchpad, against `HEAD`:
@@ -121,7 +122,9 @@ and why none of the seven applies.
 4. Once every sample has written its sheet, run `trial.mjs blind <folder>`. Show the owner
    the two labels side by side: for a kind that draws, one sheet per label
    (`plugins/design-harness/bin/design-harness option-sheet`, one option per sample, its
-   files in their numbered order), both opened with one `open <png> <png>`; for `sections`
+   files in their numbered order), both opened with one `open <png> <png>`; for
+   `interactive`, the same page `compare.html`, served (`design-harness static-server
+   <folder>/blind`, running until the owner has picked) and opened by its address; for `sections`
    and `arguments`, the page `blind` prints last, `<folder>/blind/compare.html`, opened
    with `open`. Never open the text files themselves: they land in whichever editor window
    is in front. Then ask with `AskUserQuestion`. The question names the change and the

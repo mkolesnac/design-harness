@@ -4,7 +4,7 @@
  */
 
 /** The kinds of change a trial is for (docs/maintaining.md → „A change to what a run draws"). */
-export const KINDS = ['look', 'page', 'picture', 'sections', 'arguments', 'ui', 'readme'];
+export const KINDS = ['look', 'page', 'picture', 'interactive', 'sections', 'arguments', 'ui', 'readme'];
 export const INTENTS = ['improves', 'no-harm'];
 export const PICKS = ['X', 'Y', 'same', 'swung'];
 export const ARMS = ['base', 'change'];
@@ -165,6 +165,65 @@ export function textToHtml(text) {
   }
   flush();
   return out.join('\n');
+}
+
+/**
+ * The page the owner judges a trial of live pages on (`interactive`): one page at a time,
+ * whole, at laptop or phone width, with buttons for the sample, the version and the width.
+ * `samples` is the number of samples a version has; each one's page is `<X|Y>-<n>/01.html`
+ * beside this file. It names the labels and nothing else. Both versions of a sample open at
+ * the same place on the page, so a switch shows the same section twice.
+ */
+export function comparePages(samples) {
+  const buttons = (name, values) => values.map(([v, l]) => `<button data-${name}="${v}">${l}</button>`).join('');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version X and version Y</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: #1a1a1f; color: #f4f4f6; font: 15px/1.4 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 10px 18px; background: #24242b; }
+  header div { display: flex; gap: 6px; align-items: center; }
+  button { font: inherit; font-weight: 600; padding: 7px 14px; border: 1px solid #4a4a56; border-radius: 8px; background: #34343d; color: #f4f4f6; cursor: pointer; }
+  button[aria-pressed=true] { background: #f4f4f6; color: #111; }
+  button:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+  main { flex: 1; min-height: 0; display: flex; justify-content: center; }
+  iframe { border: 0; width: 100%; height: 100%; background: #fff; }
+  main.phone iframe { width: 390px; }
+</style>
+</head>
+<body>
+<header>
+  <div>Version ${buttons('v', [['X', 'X'], ['Y', 'Y']])}</div>
+  <div>Sample ${buttons('n', Array.from({ length: samples }, (_, i) => [i + 1, i + 1]))}</div>
+  <div>Screen ${buttons('w', [['', 'Laptop'], ['phone', 'Phone']])}</div>
+</header>
+<main><iframe title="The page being compared"></iframe></main>
+<script>
+  const now = { v: 'X', n: '1', w: '' };
+  const frame = document.querySelector('iframe');
+  let keep = 0;
+  function show() {
+    for (const b of document.querySelectorAll('button')) b.setAttribute('aria-pressed', String(Object.entries(b.dataset).every(([k, v]) => now[k] === v)));
+    document.querySelector('main').className = now.w;
+    frame.src = now.v + '-' + now.n + '/01.html';
+  }
+  frame.addEventListener('load', () => { try { frame.contentWindow.scrollTo({ top: keep * frame.contentDocument.documentElement.scrollHeight, behavior: 'instant' }); } catch {} });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    try { keep = 'v' in b.dataset ? frame.contentWindow.scrollY / frame.contentDocument.documentElement.scrollHeight : 0; } catch { keep = 0; }
+    Object.assign(now, b.dataset);
+    show();
+  });
+  show();
+</script>
+</body>
+</html>
+`;
 }
 
 /**

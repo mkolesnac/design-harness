@@ -65,7 +65,10 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     swung fails either.
   - **One input.** What the stage takes from the stages before it is written once into
     the trial's `input.md` and handed whole to every sample: stage B's argument; stage
-    C's picked language and argument; a picture's brief; for `sections`, the homepage's
+    C's picked language and argument; a picture's brief; for `interactive`, the homepage's
+    settled screens as one HTML mock, drawn once by a fresh agent as the base's text has C
+    draw a page, with the picked direction's card, the argument they make and where the
+    product's material may be; for `sections`, the homepage's
     captures, taken once and named by their paths; for `arguments`, the homepage's site
     inventory and captures, taken once and named by their paths, the page's strings in
     rendered order, and the run's note or that there is none; for `ui`, the rework's
@@ -85,7 +88,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   - **The owner judges blind.** `trial.mjs blind <folder>` copies the arms' `sheet/`
     folders under the labels X and Y in a random order and keeps the key in a file. Texts
     it also sets side by side on one page, `blind/compare.html`, which is what the owner is
-    shown. The owner sees both and answers „X is better", „Y is better", „No difference"
+    shown; live pages that page shows one at a time, with a button for each version, sample
+    and width, the folder `blind/` served with `design-harness static-server`. The owner sees both and answers „X is better", „Y is better", „No difference"
     or „Both swung"; `trial.mjs reveal <folder> --pick <X|Y|same|swung>` records the
     answer, then prints the key, the verdict and the line the commit message carries. A
     piece the owner turns down in a trial for how finished it looks is filed into the trial
@@ -112,6 +116,18 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     - `picture`, a change to what a picture agent's candidates must be or keep: one
       picture of the homepage, its candidates with their comps (`docs/site/core.md` →
       2b, item 6).
+    - `interactive`, a change to what makes a page get an interactive element, or to how it
+      is found, made or checked (`docs/site/interactive.md`, `design-harness
+      interaction-check`): that step alone, on the input's screens, from the still to the
+      orchestrator's look. Its `sheet/` holds one file, `page.html`, the whole page with its
+      styles, scripts and pictures inside it: the element in its section, every other as the
+      input has it, and the input's page unchanged where there is none or the arm's text has no
+      such step. Its `places.md` holds the material listed, the form and why, and what the check
+      printed. The owner uses the pages live, and the question names the section that differs and
+      says it may answer the pointer or a press: one changed section in a long page is passed
+      over otherwise. It is tried on a product with something to show, the fixture or another
+      whose facts are written for it, since the right answer elsewhere is none. It needs no
+      image key.
     - `sections`, a change to the section reader (`docs/site/core.md` → 3 → „Every
       section is read blind, whole") or to Assessment A's section or header verdicts:
       every sample reads the input's captures, and its `sheet/` holds one text file, its
