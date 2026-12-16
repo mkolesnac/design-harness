@@ -1,50 +1,45 @@
 import { describe, expect, test } from 'vitest';
 
-import { SHEET_QUESTION, missingSheetLinks, refusal } from './sheetLinkLib.mjs';
+import { refusal, unshownSheets } from './sheetLinkLib.mjs';
 
-const DIR = '/private/tmp/scratch/craft-bar-candidates';
-const files = new Set([`${DIR}/sheet-1.png`, `${DIR}/sheet-2.png`]);
-const exists = (p) => files.has(p);
-
-const ask = (...questions) => ({
-  questions: questions.map((question) => ({ question, header: 'Sheet', multiSelect: true, options: [] })),
+const SHEET = '/private/tmp/scratch/looks.png';
+const TITLE = 'Which look should your site have?';
+const notesOf = (bySession) => (id) => bySession[id] ?? [];
+const mtime = (p) => (p === SHEET ? 1000 : null);
+const ask = (session_id, ...questions) => ({
+  session_id,
+  tool_input: { questions: questions.map((question) => ({ question, header: 'Q', multiSelect: false, options: [] })) },
 });
-const q = (n, tail = '') => `Which of the sites on sheet ${n} look well made to you? Tick any.${tail}`;
 
 describe('require-sheet-link, the pure half', () => {
-  test('recognises the craft-bar sheet question, and nothing else', () => {
-    expect(SHEET_QUESTION.exec(q(2))[1]).toBe('2');
-    expect(SHEET_QUESTION.test('Which direction should the homepage take?')).toBe(false);
+  test('the question that carries an unshown sheet\'s title is refused', () => {
+    const notes = notesOf({ s1: [{ path: SHEET, title: TITLE, shown: null }] });
+    expect(unshownSheets(ask('s1', `${TITLE} Under Other you can combine two.`), { notes, mtime })).toEqual([SHEET]);
   });
 
-  test('each sheet question names its own existing sheet by absolute path', () => {
-    expect(missingSheetLinks(ask(q(1, ` The sheet: ${DIR}/sheet-1.png`), q(2, ` The sheet: ${DIR}/sheet-2.png`)), { exists })).toEqual([]);
+  test("another question passes while the sheet waits: a background agent's sheet holds up nothing asked before it", () => {
+    const notes = notesOf({ s1: [{ path: SHEET, title: TITLE, shown: null }] });
+    expect(unshownSheets(ask('s1', 'Which of these proofs are real today?'), { notes, mtime })).toEqual([]);
   });
 
-  test('a question without the path, with another sheet\'s path, or with a path to no file is refused', () => {
-    expect(missingSheetLinks(ask(q(1)), { exists })).toEqual(['sheet 1: the question names no path to sheet-1.png']);
-    expect(missingSheetLinks(ask(q(2, ` The sheet: ${DIR}/sheet-1.png`)), { exists })).toEqual(['sheet 2: the question names no path to sheet-2.png']);
-    expect(missingSheetLinks(ask(q(3, ` The sheet: ${DIR}/sheet-3.png`)), { exists })).toEqual([`sheet 3: no file at ${DIR}/sheet-3.png`]);
-    expect(missingSheetLinks(ask(q(1, ' The sheet: sheet-1.png')), { exists })).toHaveLength(1);
+  test('a sheet shown as it is now passes; one drawn again since is unshown again', () => {
+    const q = ask('s1', TITLE);
+    expect(unshownSheets(q, { notes: notesOf({ s1: [{ path: SHEET, title: TITLE, shown: 1000 }] }), mtime })).toEqual([]);
+    expect(unshownSheets(q, { notes: notesOf({ s1: [{ path: SHEET, title: TITLE, shown: 900 }] }), mtime })).toEqual([SHEET]);
   });
 
-  test('a path with a space in it is found, and sheet-11 is not sheet-1', () => {
-    const spaced = '/Users/a b/scratch/sheet-1.png';
-    expect(missingSheetLinks(ask(q(1, ` The sheet: ${spaced}`)), { exists: (p) => p === spaced })).toEqual([]);
-    expect(missingSheetLinks(ask(q(1, ` The sheet: ${DIR}/sheet-11.png`)), { exists })).toEqual(['sheet 1: the question names no path to sheet-1.png']);
-    expect(missingSheetLinks(ask(q(1, ` The sheet: /x/y/sheet-1.png`)), { exists })).toEqual(['sheet 1: no file at /x/y/sheet-1.png']);
+  test("another session's sheets, a payload with no session, and a sheet whose file is gone pass", () => {
+    const notes = notesOf({ s1: [{ path: SHEET, title: TITLE, shown: null }], s2: [{ path: '/gone.png', title: TITLE, shown: null }] });
+    expect(unshownSheets(ask('s3', TITLE), { notes, mtime })).toEqual([]);
+    expect(unshownSheets({ tool_input: ask('s1', TITLE).tool_input }, { notes, mtime })).toEqual([]);
+    expect(unshownSheets(null, { notes, mtime })).toEqual([]);
+    expect(unshownSheets(ask('s2', TITLE), { notes, mtime })).toEqual([]);
   });
 
-  test('a call with no sheet question, or no questions, passes', () => {
-    expect(missingSheetLinks(ask('Do you know sites you\'d like yours to be as well made as?'), { exists })).toEqual([]);
-    expect(missingSheetLinks({}, { exists })).toEqual([]);
-    expect(missingSheetLinks(undefined, { exists })).toEqual([]);
-  });
-
-  test('the refusal names what is missing and the form of the question', () => {
-    const r = refusal(['sheet 1: the question names no path to sheet-1.png']);
-    expect(r).toContain('sheet 1: the question names no path');
-    expect(r).toContain('The sheet: <the sheet\'s full absolute path>');
+  test('the refusal names the sheet, the command that shows it, where the link goes, and the way out', () => {
+    const r = refusal([SHEET]);
+    expect(r).toContain(`design-harness show ${SHEET}`);
     expect(r).toContain('not in your reasoning');
+    expect(r).toContain('design-harness show --drop');
   });
 });

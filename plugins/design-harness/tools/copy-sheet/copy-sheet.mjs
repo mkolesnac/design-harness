@@ -7,7 +7,7 @@
  *
  * Usage:
  *   design-harness copy-sheet --out <scratch>/messages.png \
- *        [--title "What should your homepage say?"] [--session NAME] \
+ *        [--title "Which version should your homepage use?"] [--session NAME] \
  *        [--note "Colours, pictures and layout are chosen in the next step."] \
  *        --option "From job to invoice" copy/a.md --recommended \
  *             --for "A finished job becomes a sent invoice." \
@@ -42,7 +42,9 @@
  * own notes and are left off.
  *
  * Writes the sheet's HTML beside --out as `_<name>.html`, saves its capture as --out
- * and prints that absolute path, ready to be linked to the owner as a markdown link.
+ * and prints that absolute path. The sheet is noted for the session: the
+ * `require-sheet-link` hook refuses the question that carries the sheet's title until
+ * `design-harness show` has opened it and printed its link line.
  *
  * Exit codes: 0 written · 1 bad arguments, or a file missing or not in this form ·
  * 2 the render failed.
@@ -87,4 +89,4 @@ const options = opts.options.map((o) => {
 });
 
 const html = buildSheetHtml({ title: opts.title, note: opts.note, options });
-process.exit(renderSheet({ tool: 'copy-sheet', html, out: opts.out, session, width: sheetWidth(options.length) }));
+process.exit(renderSheet({ tool: 'copy-sheet', html, out: opts.out, session, width: sheetWidth(options.length), forOwner: true, title: opts.title }));

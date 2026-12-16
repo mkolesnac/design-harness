@@ -23,6 +23,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   lib/keys.mjs                      the user's image-key file, read by the dispatcher, made by doctor
   lib/builtSite.mjs                 where a site's build leaves its pages, and whether it is older than the source
   lib/browser/                      what the browser tools share; signIn.mjs: the saved sign-in a tool loads
+  lib/sheets.mjs                    which sheets a session made for the owner, and which it showed (`show`, `require-sheet-link`)
   lib/frameworks/<name>.mjs         framework presets (dev-toolbar CSS, dev-only strips, island tag)
   lib/languages/<code>.mjs          language presets (diacritics, non-breaking-space rules, glyph subset, the walker's words)
   schema/design-harness.schema.json the settings file's schema (version 2)
@@ -110,7 +111,9 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   (`tests/config.test.mjs`) and is given in the fixture. The fixture's `PRODUCT.md`
   files keep „The craft bar" and „Design-run instructions" (`tests/config.test.mjs`).
 - **Project state** a tool writes goes under `<main tree>/.design-harness/` (from
-  `lib/projectRoot.mjs`), user state under `~/.cache/design-harness/<project-slug>/`.
+  `lib/projectRoot.mjs`), user state under `~/.cache/design-harness/<project-slug>/`, a
+  session's record of the sheets it made and showed the owner under
+  `~/.cache/design-harness/sessions/<session id>/` (`lib/sheets.mjs`).
 - **Pages are looked at with `playwright-cli`.** Checking the fixture site, a tool's
   output or an app while working on the plugin goes through `playwright-cli` in a named
   session, or a `design-harness` capture tool — never Claude in Chrome: it drives the

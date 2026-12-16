@@ -13,7 +13,8 @@
  *
  * --note is the line under the title that says how to read the sheet. --numbered numbers
  * the columns, for a sheet the owner chooses from, so the question can name an option by
- * its column. --recommended and --about (one sentence on the option: what kind it is, and
+ * its column, and notes it for the session: the `require-sheet-link` hook refuses the
+ * question that carries the sheet's title until `design-harness show` has opened it. --recommended and --about (one sentence on the option: what kind it is, and
  * what a still cannot show, such as where it moves) belong to the --option before them.
  *
  * Every argument after `--option LABEL` up to the next `--option` is one of its
@@ -87,4 +88,4 @@ const sizes = await Promise.all(
 );
 const head = (opts.note ? 60 : 0) + (options.some((o) => o.about) ? 100 : 0);
 const html = buildSheetHtml({ ...opts, options, scale: sheetScale(sizes, { head }) });
-process.exit(renderSheet({ tool: 'option-sheet', html, out: opts.out, session }));
+process.exit(renderSheet({ tool: 'option-sheet', html, out: opts.out, session, forOwner: Boolean(opts.numbered), title: opts.title }));

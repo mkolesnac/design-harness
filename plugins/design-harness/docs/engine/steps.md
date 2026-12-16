@@ -931,7 +931,7 @@ versions of a page's text theirs, `docs/site/page.md` → 4). The sheet, the mes
 question each say what the other two do not:
 
 - **The sheet shows the options.** `design-harness option-sheet --numbered --out
-  <scratchpad>/<name>.png --title "<the question>" --note "<what a column is, and that these
+  <scratchpad>/<name>.png --title "<the question's first sentence>" --note "<what a column is, and that these
   are sketches where they are>" --option "<name>" <abs path>::<caption> … [--recommended]
   --about "<one sentence>" …`, a column per option that has a picture, in the question's order (the
   tool refuses an option without one), every column's pictures in the same order and one that
@@ -945,13 +945,21 @@ question each say what the other two do not:
   another agent. A sheet a procedure has made another way is made as it says; the message and
   the question stay as here. A question `auto` leaves unasked needs no `option-sheet`.
 - **The message links the sheet,** right before the call, after the rest of this step's print
-  where it is printed with it: a markdown link whose target is the sheet's full absolute
-  path. Beside it stands, a line each, only what holds whichever option is picked and is on
+  where it is printed with it: first `design-harness show <the sheet's absolute path>`, which
+  opens the sheet on the owner's screen and prints its link line, then that line pasted as the
+  reply's own text, a markdown link whose target is the sheet's full absolute path. A link
+  written in the session's reasoning, or a sheet named without its link, is not shown: while
+  the question is open the owner may see only the question, whose text can be neither
+  clicked nor copied. The `require-sheet-link` hook refuses the question about a sheet
+  `option-sheet --numbered` or `copy-sheet` made, the one that carries its title, until the
+  sheet has been through `show`; a sheet a redraw under another name replaced is forgotten
+  with `design-harness show --drop <path>`. Beside it stands, a line each, only what holds whichever option is picked and is on
   neither the sheet nor the question: an example that is made up, what is put right in any case. It describes no option and links
   none of the captures and mocks behind the sheet, but for the mock page of an option whose
   motion starts or plays there (above, „What the run decides itself" → „Motion built in
   code"). An owner who asks to see one larger gets its capture's link.
-- **The question decides.** It is asked in the words of the sheet's title, never in the
+- **The question decides.** Its first sentence is the sheet's title, word for word (the
+  hook knows the question's sheet by it), and it is worded as the owner reads it, never in the
   procedure's own („look", not „design language"; „layout", not „composition"), and its text
   says what „Other" takes and what its stop has it say, with no file's path. An option that has
   a column carries its number and name; its description is one plain sentence on what speaks
@@ -959,8 +967,9 @@ question each say what the other two do not:
   gives the description something to say (what keeping today's version still builds, what a
   reading found), it says that too, in plain words.
 
-Never open a browser or a window for the user (the sign-in window of 2 → „Signing in"
-aside); never hand over an `.html` file in place of the sheet.
+Never open a browser or a window for the user, but for the sheet or picture `design-harness
+show` opens in the system's picture viewer (above, „The message links the sheet") and the
+sign-in window of 2 → „Signing in"; never hand over an `.html` file in place of the sheet.
 
 ## 5 — Build, routed by the answers
 
@@ -1391,7 +1400,10 @@ proposed.
   `--spec`"); a `--verify` run makes none.
 - **Every picture or page handed to the user is a link, one click from open** — a
   markdown link whose target is the full absolute path written in one piece, or a
-  served page's full URL. A directory is not a link to its files.
+  served page's full URL. A directory is not a link to its files. A sheet or picture the
+  owner is asked about is also opened for them: `design-harness show <path>…` opens it in
+  the system's viewer (none in an unattended or a cloud session) and prints the link line
+  to paste (4 → „A choice between pictures is made on one sheet").
 - **The user is asked only which direction to take**, and only when step 4 rendered
   more than one (step 4 → „Then exactly one of three things"), beside the stops the
   procedure names and the learnings step 8 proposes. Everything else is printed with

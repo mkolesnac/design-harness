@@ -313,8 +313,8 @@ whom, in what order. And it lets you choose the site's *look*.
 ### The page's message
 
 A run that redesigns a page writes three or four versions of the page's whole text, each
-built on a different message. Claude gives you a link to one picture that shows them side
-by side, and you pick one. If your page already has a text of its own, it stands beside
+built on a different message. Claude opens one picture that shows them side by side, links
+it above the question, and you pick one. If your page already has a text of its own, it stands beside
 them and you can keep it. If you like none, choose "Other" in the question and type what
 you want instead, such as two versions combined or a new set. A small fix never asks.
 
@@ -1004,8 +1004,9 @@ A run stops and waits for your answer only at the moments below. Each time, it o
 to four ready-made answers to pick from, plus "Other", where you can type your own
 answer or ask for something different.
 
-When the answers are pictures, such as looks, layouts or versions of a screen, Claude gives
-you a link to one picture per question that shows them side by side. Each is a numbered column with its
+When the answers are pictures, such as looks, layouts or versions of a screen, Claude opens
+one picture per question that shows them side by side in your computer's image viewer, and
+puts a link to it in the message just above the question. Each is a numbered column with its
 name and one sentence that says what it is and, where that is already decided, how it moves. The question uses the same
 numbers and adds what speaks for and against each. To see one at full size, ask for it.
 
@@ -1111,7 +1112,7 @@ them yourself.
 | Screenshots | Pages and mock-ups at set sizes; app screens state by state while signed in; walks through forms and menus; a section a visitor can use, tried with the mouse, by touch and with the keyboard; a README as GitHub shows it, in light and dark mode | `mock-shots`, `app-shots`, `site-walks`, `interaction-check`, `md-preview` |
 | Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast; a page as it looks in shades of grey and to colour-blind eyes; how fast a site's finished pages load on a phone with a slow connection | `measure`, `contrast`, `lightest-pixel`, `vision`, `load-speed` |
 | Reading | A page's words in reading order, with its description, tab icon and shared picture; a site's links, followed one by one; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `link-check`, `nbsp-diff`, `doc-rules` |
-| Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options, and of versions of a page's text | `page-mock`, `option-sheet`, `copy-sheet` |
+| Comparing | A copy of a live page with sections swapped for alternatives; side-by-side sheets of options, and of versions of a page's text; a sheet opened on your screen before you are asked about it | `page-mock`, `option-sheet`, `copy-sheet`, `show` |
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |
 | Pictures | Generated pictures in saved styles, cropping, web-ready files; a README's diagrams and terminal pictures in a light and a dark version, still or moving | `image`, `crop`, `prepare-web`, `readme-pictures` |
 | Keeping up | Whether your app changed since the site and the README were last checked against it | `sync-check` |

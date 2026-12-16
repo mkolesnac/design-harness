@@ -136,7 +136,8 @@ the branch and that commit, for the owner to merge:
   for „explor" and „candidate", and reword any sentence that says the look is still
   being chosen as a fact of today.
 - **„Settle this page":** set that row's mode in `IDENTITY.md` → „Pages" to
-  `composition: settled <today>` and add the owner's answer as the owner's words in the
+  `composition: settled <today>` (a page with no row there, `composition: exploring` until
+  now, is given one, its page and its path as „Pages" lays a row out) and add the owner's answer as the owner's words in the
   row (plus any note they typed); move (`git mv`) the built composition's pictures from the
   gallery's `liked/` into its `approved/` folder, with their rows in its `README.md`.
   Pages that share one row settle together.

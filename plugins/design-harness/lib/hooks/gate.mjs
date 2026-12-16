@@ -13,8 +13,8 @@
  *     `CLAUDE_PROJECT_DIR` outside a git repository.
  *
  * Two hooks ask only the first, since a setup runs before the settings file
- * is written: `require-sheet-link` acts on its craft-bar sheet question, whose own wording
- * is its gate (`sheetLinkLib.mjs`), and `keep-run` in a session that is on a saved run
+ * is written: `require-sheet-link`, on the question about a sheet the session made for
+ * the owner and has not shown (`sheetLinkLib.mjs`), and `keep-run` in a session that is on a saved run
  * (`keepRunLib.mjs`).
  *
  * A hook must never block on its own error, so nothing here throws.

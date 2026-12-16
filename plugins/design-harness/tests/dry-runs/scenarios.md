@@ -2276,7 +2276,7 @@ a clone („The settings, P0") is the tool's output, not that line.
   findings on it checked against them, the direction picked kept with the owner's words;
   then step 5 from its beginning, on a spec written for what the new captures
   show. Walk from there to the end. (b) The arguments name the saved run's screen: the
-  question, two options; „Start fresh" discards the run with its worktree and branch, and
+  question, three options, „Something else" third; „Start fresh" discards the run with its worktree and branch, and
   a new run starts as U1's does; walk to step 1's worktree. (c) Another scope: no
   question, one line naming the saved run; walk to the routing. (d) The question with its
   two options for a run open elsewhere; on the first, the run ends with one line. (e)

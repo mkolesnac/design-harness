@@ -1,68 +1,47 @@
-// Pure half of the `require-sheet-link` hook (`hooks/require-sheet-link.mjs`): recognises
-// a site setup's craft-bar sheet question (`docs/site/setup.md` → S1 → topic 6 →
-// „The sheets") and says what it lacks.
+// Pure half of the `require-sheet-link` hook (`hooks/require-sheet-link.mjs`): which sheets
+// made for the owner this session has not shown, and the refusal that says so.
 //
-// Why a refusal: the owner picks sites from pictures they must open, and the session twice asked
-// the question with no link the owner could see — once with the message that should have held
-// the links written into its own reasoning, once with no message at all. And a message that is
-// written can still be hidden: while a question is open, the owner may see only the question.
-// So each sheet's question carries its sheet's absolute path itself, and this hook refuses one
-// that does not name an existing `sheet-<n>.png` of the same number.
+// Why a refusal: the owner chooses from a sheet they must see, and runs asked without it
+// more than once. A setup asked which sites look well made with the links written into the
+// session's reasoning, and once with no message at all. A site run asked which look to
+// take after a message that named the sheet without its link. Both times the owner dug
+// the path out of the transcript. A question's own text can be neither clicked nor copied,
+// so a path inside it does not help. So `option-sheet --numbered` and `copy-sheet` note
+// each sheet they make for the session with its title (`lib/sheets.mjs`), `design-harness
+// show` opens a sheet on the owner's screen and prints its link line, and the hook refuses
+// a question while a sheet whose title it carries has not been shown.
 //
-// The question is recognised by its own wording, not by the settings file: on a new project the
-// interview runs before `design-harness.json` is written (`docs/engine/setup.md` → step 3).
+// The question is tied to its sheet by the title, which is the question's first sentence
+// (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet"), not by
+// the session alone: a setup's background agent draws its sheets while the interview asks
+// other questions, and those must not wait on sheets that are asked about last. The check
+// holds for every stop, and in a project whose settings a setup has not written yet.
 
-/** The craft-bar sheet question, with the sheet's number as its one group. */
-export const SHEET_QUESTION = /Which of the sites on sheet (\d+) look well made to you\?/;
+import { asksAbout, pendingSheets, readNotes } from '../sheets.mjs';
 
 /**
- * Every absolute path in `text` that ends in `/sheet-<n>.png`, longest first. A path may hold
- * spaces, so each `/` before the file name starts a candidate; `exists` tells the real one.
+ * The paths of the payload session's unshown sheets that one of its questions asks about;
+ * `notes` and `mtime` are injectable for tests.
  */
-function sheetPaths(text, n) {
-  const name = `/sheet-${n}.png`;
-  const paths = [];
-  for (let end = text.indexOf(name); end !== -1; end = text.indexOf(name, end + 1)) {
-    const stop = end + name.length;
-    for (let start = text.lastIndexOf('/', end); start !== -1; start = start === 0 ? -1 : text.lastIndexOf('/', start - 1)) {
-      paths.push(text.slice(start, stop));
-    }
-  }
-  return paths.sort((a, b) => b.length - a.length);
+export function unshownSheets(payload, { notes = readNotes, mtime } = {}) {
+  const sessionId = payload?.session_id;
+  if (typeof sessionId !== 'string' || !sessionId) return [];
+  const questions = Array.isArray(payload?.tool_input?.questions) ? payload.tool_input.questions : [];
+  const texts = questions.map((q) => (typeof q?.question === 'string' ? q.question : ''));
+  return pendingSheets(notes(sessionId), mtime ? { mtime } : {})
+    .filter((n) => texts.some((t) => asksAbout(t, n.title)))
+    .map((n) => n.path);
 }
 
-/**
- * The craft-bar sheet questions in an AskUserQuestion input that lack their sheet's link:
- * one line each, naming the sheet. Empty when every sheet question names an existing
- * `sheet-<n>.png` of its own number by absolute path, or when the call holds no sheet question.
- * `exists` is injectable for tests.
- */
-export function missingSheetLinks(toolInput, { exists }) {
-  const questions = Array.isArray(toolInput?.questions) ? toolInput.questions : [];
-  const missing = [];
-  for (const q of questions) {
-    const text = typeof q?.question === 'string' ? q.question : '';
-    const m = SHEET_QUESTION.exec(text);
-    if (!m) continue;
-    const n = m[1];
-    const paths = sheetPaths(text, n);
-    if (paths.length === 0) missing.push(`sheet ${n}: the question names no path to sheet-${n}.png`);
-    else if (!paths.some((p) => exists(p))) {
-      const shown = paths.filter((p) => !/\s/.test(p))[0] ?? paths[paths.length - 1];
-      missing.push(`sheet ${n}: no file at ${shown}`);
-    }
-  }
-  return missing;
-}
-
-/** The reason given to the session, from `missingSheetLinks`'s lines. */
-export function refusal(missing) {
+/** The reason given to the session, from `unshownSheets`'s paths. */
+export function refusal(paths) {
+  const list = paths.join(' ');
   return (
-    'The craft-bar sheet question must carry each sheet\'s link: the owner may see only the question while it is open, ' +
-    'and the sheets are what they answer from. Missing: ' +
-    missing.join('; ') +
-    '. Ask each question as „Which of the sites on sheet <n> look well made to you? Tick any. The sheet: <the sheet\'s full absolute path>", ' +
-    'the path the candidates\' agent reported, in one piece (`docs/site/setup.md` → S1 → topic 6 → „The sheets"). ' +
-    'Write the sheets\' link lines as the text of your reply right before the call too, not in your reasoning.'
+    `A sheet made for the owner has not been shown: ${list}. ` +
+    `Run \`design-harness show ${list}\`: it opens the sheet on the owner's screen and prints its link line. ` +
+    'Then write that link line as the text of your reply right before the question, not in your reasoning: ' +
+    "while a question is open the owner may see only the question, whose text can be neither clicked nor copied. " +
+    'A sheet that is not going to the owner, one a redraw under another name replaced, is forgotten with ' +
+    '`design-harness show --drop <path>` (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet").'
   );
 }

@@ -126,6 +126,12 @@ export const TOOLS = [
     summary: "versions of a page's text side by side on one image, each a wireframe of the whole page, for the owner",
   },
   {
+    name: 'show',
+    run: 'node',
+    path: 'tools/show/show.mjs',
+    summary: "open a sheet or a picture on the owner's screen, and print its link line to paste before the question",
+  },
+  {
     name: 'lightest-pixel',
     run: 'node',
     path: 'tools/lightest-pixel/lightest-pixel.mjs',

@@ -2,7 +2,7 @@
  * The hooks' settings gate and the nbsp scoping: the pure halves, then each hook
  * script run as Claude Code runs it (a JSON payload on stdin) in a throwaway git
  * repository with and without design-harness.json — `require-sheet-link` aside,
- * which acts without it (`gate.mjs`).
+ * which acts without it on the session's record of sheets (`gate.mjs`).
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -14,6 +14,7 @@ import { PLUGIN_ROOT, cleanup, git, makeRepo, tempDir } from '../../tests/helper
 import en from '../languages/en.mjs';
 import { activeRoot, isCloudSession, parsePayload, sessionRoot } from './gate.mjs';
 import { approves } from './allowPlaywrightLib.mjs';
+import { markShown, noteSheet } from '../sheets.mjs';
 import { nbspWarning, relativeTo, surfaceForFile } from './nbspScope.mjs';
 
 afterAll(cleanup);
@@ -103,23 +104,32 @@ describe('the settings gate', () => {
 });
 
 describe('require-sheet-link', () => {
-  test("refuses a setup's sheet question without its sheet's path, in a project with no settings yet; silent otherwise", () => {
+  test("refuses the question about a sheet made for the owner this session while it is unshown, in a project with no settings yet; silent otherwise", () => {
     const bare = makeRepo();
-    const sheet = join(bare, 'sheet-1.png');
+    const home = tempDir();
+    const sheet = join(bare, 'looks.png');
     writeFileSync(sheet, '');
-    const question = (tail) => ({
+    const env = { HOME: home, CLAUDE_CODE_SESSION_ID: 'sess-hook' };
+    const question = (session_id = 'sess-hook', text = 'Which look should your site have? Under Other you can combine two.') => ({
       hook_event_name: 'PreToolUse',
       cwd: bare,
+      session_id,
       tool_name: 'AskUserQuestion',
-      tool_input: { questions: [{ question: `Which of the sites on sheet 1 look well made to you? Tick any.${tail}`, header: 'Sheet 1', multiSelect: true, options: [] }] },
+      tool_input: { questions: [{ question: text, header: 'Look', multiSelect: false, options: [] }] },
     });
-    const refused = runHook('require-sheet-link.mjs', question(''));
+    const silent = { code: 0, stdout: '', stderr: '' };
+    expect(runHook('require-sheet-link.mjs', question(), { env })).toEqual(silent);
+
+    noteSheet(sheet, { title: 'Which look should your site have?', env, home });
+    expect(runHook('require-sheet-link.mjs', question('sess-hook', 'Which of these proofs are real today?'), { env })).toEqual(silent);
+    const refused = runHook('require-sheet-link.mjs', question(), { env });
     expect(refused.code).toBe(2);
-    expect(refused.stderr).toContain('sheet 1: the question names no path to sheet-1.png');
-    expect(runHook('require-sheet-link.mjs', question(` The sheet: ${sheet}`))).toEqual({ code: 0, stdout: '', stderr: '' });
-    expect(runHook('require-sheet-link.mjs', question(''), { env: { CLAUDE_CODE_REMOTE: 'true' } })).toEqual({ code: 0, stdout: '', stderr: '' });
-    const other = { ...question(''), tool_input: { questions: [{ question: 'Which direction?', header: 'D', multiSelect: false, options: [] }] } };
-    expect(runHook('require-sheet-link.mjs', other)).toEqual({ code: 0, stdout: '', stderr: '' });
+    expect(refused.stderr).toContain(`design-harness show ${sheet}`);
+    expect(runHook('require-sheet-link.mjs', question('another-session'), { env })).toEqual(silent);
+    expect(runHook('require-sheet-link.mjs', question(), { env: { ...env, CLAUDE_CODE_REMOTE: 'true' } })).toEqual(silent);
+
+    markShown(sheet, { env, home });
+    expect(runHook('require-sheet-link.mjs', question(), { env })).toEqual(silent);
   });
 });
 

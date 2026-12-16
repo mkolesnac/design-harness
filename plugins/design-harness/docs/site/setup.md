@@ -363,19 +363,21 @@ list says so.
      „Find some for me", start the candidates' agent („The craft-bar candidates",
      below) in the background, and go on with topic 7.
    - **The sheets**, the interview's last call, once the agent has returned. The owner
-     sees nothing of an agent's report, so the message right before the call shows the
-     sheets: one line saying to open them and tick the sites whose finish they like,
-     then the agent's link lines pasted as given, one per sheet, each a markdown link
-     whose target is the sheet's full absolute path in one piece. That message is the
-     reply's own text: one written in the session's reasoning is not shown. A sheet named without
-     its link, or a path only in the agent's report, is not shown; the call waits until
-     the message holds every link. Then one call, one multi-select question per sheet,
-     „Which of the sites on sheet <n> look well made to you? Tick any. The sheet: <the
-     sheet's full absolute path, in one piece>" (the sheet's number as the agent's report
-     numbers it, so no two questions of the call read alike) — its sites' addresses as
-     options, then „None of these". The path is in the question because while it is
-     open the owner may see only the question; the plugin's `require-sheet-link` hook
-     refuses a sheet question that does not name its sheet's file.
+     sees nothing of an agent's report, so the sheets are opened for them and the message
+     right before the call links them: `design-harness show` with every sheet's path,
+     each labelled as the agent's link line labels it (`<path>::Sheet <n>: <site>, …`),
+     which opens them on the owner's screen and prints their link lines; then one line
+     saying to look at them and tick the sites whose finish they like, and the printed
+     link lines pasted as given. That message is the reply's own text: one written in the
+     session's reasoning is not shown. A sheet named without its link, or a path only in
+     the agent's report, is not shown; the call waits until the message holds every
+     link, and the plugin's `require-sheet-link` hook refuses it while a sheet has not
+     been through `show`. Then one call, one multi-select question per sheet, „Which of
+     the sites on sheet <n> look well made to you? Tick any." (its first sentence the
+     sheet's title, the sheet's number as the agent's report numbers it, so no two
+     questions of the call read alike) — its sites'
+     addresses as options, then „None of these". The question names no path: its text
+     can be neither clicked nor copied.
      The ticked sites, and any address typed under „Other", are the craft bar. A site not
      ticked is filed nowhere. Where the agent made no sheet (no site passed), there is
      no sheet call, and the report says the craft bar is empty.
@@ -444,12 +446,13 @@ these steps:
 4. Make the option sheets, at most three sites to a sheet, in the order kept: with
    four to six sites, two sheets, the first holding three and the second the rest; with
    one to three, one sheet; with none, no sheet. Each sheet:
-   `design-harness option-sheet --out <folder>/sheet-<n>.png --title "Which of these
-   look well made to you?" --option "<site>" "<its s01 slice>::First screen" "<its s02
+   `design-harness option-sheet --numbered --out <folder>/sheet-<n>.png --title "Which of the
+   sites on sheet <n> look well made to you?" --option "<site>" "<its s01 slice>::First screen" "<its s02
    slice>::Scrolled" …`, one `--option` per site, the slices by absolute path.
-5. Report: first, each sheet as one markdown link line, ready to paste,
+5. Report: first, each sheet as one markdown link line, whose label the session gives
+   `design-harness show`,
    `[Sheet <n>: <site>, <site>, <site>](<the sheet's absolute path, in one piece>)` —
-   these link lines, not a list of bare paths —, or that no site passed; then the sites dropped, each with a line on why. Nothing else
+   these link lines, not a list of bare paths, and nothing opened —, or that no site passed; then the sites dropped, each with a line on why. Nothing else
    goes into the folder.
 
 The sites the owner ticks are moved, folder and all, from `<folder>` into

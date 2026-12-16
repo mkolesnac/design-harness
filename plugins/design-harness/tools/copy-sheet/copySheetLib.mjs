@@ -47,7 +47,7 @@ export function sheetWidth(columns) {
  * or `{ error }` for anything the CLI should refuse.
  */
 export function parseArgs(argv) {
-  const opts = { out: null, title: 'What should the page say?', note: '', options: [] };
+  const opts = { out: null, title: 'Which version should the page use?', note: '', options: [] };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     const next = () => {

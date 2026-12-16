@@ -944,6 +944,11 @@ terminal. The ones every procedure uses:
 - `design-harness docs path <name>` — a plugin doc's absolute path, to hand an agent
   (`engine/steps`, `site/core`, `ui/core` …).
 - `design-harness login <s>` — a `ui` surface's saved sign-in („The saved sign-ins").
+- `design-harness show <file>[::<label>]…` — opens a sheet or a picture in the system's
+  picture viewer, where a person is there to see it (a page it never opens), and prints its markdown link line to paste
+  before the question; `--drop` forgets a sheet made for the owner that will not be shown.
+  Which sheets this session made and showed is noted in
+  `~/.cache/design-harness/sessions/<session id>/`, which the `require-sheet-link` hook reads.
 - `design-harness help` — every tool, with the plugin root on its last line;
   `design-harness <tool> --help` — one tool's usage.
 
@@ -1021,7 +1026,7 @@ plugin disagree.
 - **The commands**, `design-harness <command>`, each with the options its `--help`
   prints: `setup`, `config`, `docs`, `doctor`, `help`; and the tools `impeccable`,
   `static-server`, `md-preview`, `doc-rules`, `readme-pictures`, `mock-shots`, `login`,
-  `app-shots`, `interaction-check`, `measure`, `load-speed`, `crop`, `page-mock`, `page-text`, `link-check`, `page-set`, `option-sheet`, `copy-sheet`,
+  `app-shots`, `interaction-check`, `measure`, `load-speed`, `crop`, `page-mock`, `page-text`, `link-check`, `page-set`, `option-sheet`, `copy-sheet`, `show`,
   `lightest-pixel`, `contrast`, `vision`, `detect-overlay`, `site-walks`, `pw-walk`, `blind-read`,
   `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.

@@ -4,15 +4,21 @@
  * `mock-shots` (its own server and named playwright session; no browser window is
  * shown), saves the capture as `out` and prints that absolute path. Returns the exit
  * code: 0, or 2 where the render failed.
+ *
+ * `forOwner` marks a sheet the owner chooses from (`option-sheet --numbered`, every
+ * `copy-sheet`): it is noted for the session with its `title` (`lib/sheets.mjs`), and the
+ * `require-sheet-link` hook refuses the question that carries that title until
+ * `design-harness show` has opened it.
  */
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { noteSheet } from '../../lib/sheets.mjs';
 import { renderCall } from './optionSheetLib.mjs';
 
-export function renderSheet({ tool, html, out: target, session, width }) {
+export function renderSheet({ tool, html, out: target, session, width, forOwner = false, title = '' }) {
   const out = resolve(target);
   const dir = dirname(out);
   const htmlFile = `_${basename(out).replace(/\.png$/i, '')}.html`;
@@ -38,5 +44,9 @@ export function renderSheet({ tool, html, out: target, session, width }) {
     return 2;
   }
   console.log(out);
+  if (forOwner) {
+    noteSheet(out, { title });
+    console.error(`${tool}: noted as a sheet for the owner's question; the session that asks that question shows it right before asking (design-harness show ${out}), an agent that only makes it opens nothing`);
+  }
   return 0;
 }

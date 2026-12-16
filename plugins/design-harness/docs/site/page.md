@@ -911,8 +911,11 @@ stylesheet as built are what its first screens are drawn in and checked against 
 
   **The sheet, and the recommendation.** This sheet is made for the page, as here, not with
   `option-sheet`: the orchestrator writes it as an HTML page in the scratchpad, captures it whole
-  with `design-harness mock-shots`, and links the capture. Where the question is asked, its two
-  parts are headed with the numbers and names of the question's two options. It sets the drawn composition as its
+  with `design-harness mock-shots`, and links the capture. Where the question is asked, the
+  page is written with that question's first sentence, „Build the page from these screens?", as
+  its title, the heading at its top, and its two parts headed with the numbers and names of the
+  question's two options; the capture is then opened with `design-harness show` first and its
+  link line pasted (`docs/engine/steps.md` → 4 → „The message links the sheet"). It sets the drawn composition as its
   whole page shrunk to a thumbnail above its screens (and those other frames), each
   section's screen beside the comp it was drawn to (an uncomped section named so; a
   frame drawn as the second frame has none), and beside today's page as its thumbnail
@@ -1027,8 +1030,8 @@ doing it for the first time. So the pages are drawn side by side, and the messag
 what the sheet cannot:
 
 - **The sheet.** Once the arguments are in their order (3 → „The arguments, compared"), run
-  `design-harness copy-sheet --out <scratchpad>/messages.png --title "What should your
-  <page> say?" --note "<what is chosen after this>"`, the note in one sentence: while the look
+  `design-harness copy-sheet --out <scratchpad>/messages.png --title "Which version should
+  your <page> use?" --note "<what is chosen after this>"`, the note in one sentence: while the look
   is exploring, „Colours, pictures and layout are chosen in the next step."; in a page rework
   in the settled look, „The layout is chosen in the next step."; on a run that builds on the
   candidate, „The design follows your pick." One `--option` per version, in
@@ -1046,14 +1049,17 @@ what the sheet cannot:
   the copy path has passed it. Each time the question is asked again,
   for a new round or because a line changed, the sheet is drawn again from the files as they
   then stand, as `messages-2.png`, then `messages-3.png`, and linked in a short message before
-  the question; a new round's arguments get files of new names.
+  the question by the link line `design-harness show` printed when it opened the new sheet, as
+  item 2 below links the first; a new round's arguments get files of new names.
 - **The message**, after the diagnosis and right before the question. It holds, in a line or
   two each and in this order:
   1. what the owner is choosing: what the page says, each column a version of its whole text,
      and what is chosen later; where `copy/today.md` holds lines the copy path changed (after a
      structure pick that changed what the homepage carries it holds none), also that
      „Today's text" shows them already improved, and how many;
-  2. the sheet, as a markdown link with its full absolute path;
+  2. the sheet, as the markdown link line `design-harness show <the sheet>` printed when it
+     opened the sheet for the owner (`docs/engine/steps.md` → 4 → „A choice between pictures is
+     made on one sheet");
   3. what the owner may have to correct, only where there is any: each frustration the run
      drafted (3 → „A visitor with no frustration in the facts is given one first"), and each one
      a version answers that the product facts mark „(drafted by Claude, <date>)", in full

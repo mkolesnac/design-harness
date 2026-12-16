@@ -845,7 +845,7 @@ from the layout component the page imports). A whole-site run's inventory:
    one of the recommendations together, unnumbered, its two columns „As recommended" and
    „Today", a row per such section whole at the judging width, the reader's place — too quiet,
    right, too loud — and reason in its caption; then one per picture, its title that picture's
-   question, a column per candidate in the question's order, one named only in the question's text
+   question's first sentence, a column per candidate in the question's order, one named only in the question's text
    after the options: the piece in its section at the judging width with its marks and place in the
    caption, and its comp under it; „no picture, the words alone" its section mocked without the
    picture; today's piece in its section the column of „Keep today's picture". The message

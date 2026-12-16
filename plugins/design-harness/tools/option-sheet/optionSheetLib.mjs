@@ -74,7 +74,7 @@ export function parseArgs(argv) {
       opts.out = v;
     } else if (arg === '--title') {
       const v = next();
-      if (!v) return { error: '--title needs the question text' };
+      if (!v) return { error: "--title needs the question's first sentence" };
       opts.title = v;
     } else if (arg === '--note') {
       const v = next();
