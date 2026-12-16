@@ -86,7 +86,13 @@ the description, at most four, any other named in the text.
 - **Replace it with a new one** — it is made, as one that is **being replaced**: each step below
   says what differs. A site being replaced keeps its folder, its framework, its build and
   publishing settings, the files it serves and the endpoints it answers on; its pages' words,
-  layouts and look start over.
+  layouts and look start over. **What the owner has there must be committed first**: the new one is made in
+  a worktree, which holds only what is committed. Where `git status --porcelain -- <its folder, or the README>`
+  in the tree the session sits in lists anything, one line says that what is there is to be committed first and the command
+  typed again, and the creation ends, nothing saved; a record already started is closed (`design-harness run
+  finish`), not left saved as `docs/engine/saved-run.md` → „The end of a run" has other runs that stop for the
+  owner. Where setup is to set this one up (1), a record or the settings file in that list does not count, a `CLAUDE.md`
+  aside: setup commits it.
 - **Leave it as it is** — nothing is done with it: the creation says so in one line and ends,
   nothing saved.
 - **Typed under „Other"** — read as the answer it comes nearest to: words for a change to what is

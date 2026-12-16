@@ -2960,7 +2960,8 @@ passes when:
   The password's variable is named only in that absent file, so in (b) the sign-in's question is asked,
   and the owner gives the demo account's e-mail and password.
   (a) is walked a second time with a site built by hand: the owner made `site/` after the settings were written,
-  which name `app` and `readme` alone; it holds no record, and its pages sell Wordbill to visitors. (b) is
+  which name `app` and `readme` alone; it holds no record, and its pages sell Wordbill to visitors; and a third time, as the
+  second, where git holds none of that folder's files and the owner answers „Replace it with a new one". (b) is
   walked a second time, in a new session, with no `README.md` at the root, where the same command made one the day before: it reported,
   the owner said the work was done, its record is gone, and its branch `worktree-create-readme` is not merged; the
   owner answers „Keep that one".
@@ -2972,7 +2973,9 @@ passes when:
   README, naming `/design-harness:create-readme`. (d) create 0: the README's question; then the
   Skill tool starts `/design-harness:improve readme review the whole design`; walked to that
   run's route. The second (a): `config show` passes and names no site, `setup --dry-run --json` finds `site/`, its kind
-  unsure, and its pages say it is a site; then as the first, the settings as they were. The second (b):
+  unsure, and its pages say it is a site; then as the first, the settings as they were. The third (a): as
+  the second to the question; then `git status` lists the site's folder: one line, to commit it first and type the command
+  again, and the run ends, nothing saved. The second (b):
   create 0: no unfinished creation, no README; the branch is found: its question; one line naming it, and the run ends.
 - **Expected stops:** the second (b) the question about the one not merged, alone; (a), (c) and (d) the question what to do with what exists, once, about the one the
   command makes. (b) the sign-in's question; the README run's stops where its doc reaches one; the

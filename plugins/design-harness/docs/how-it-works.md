@@ -749,7 +749,9 @@ When you already have one in your project, you choose between three answers:
   stays as it is until you merge, and git keeps it after that. Claude first lists what the old
   one says, such as a price, a licence, a contact address or where a form sends its answers.
   What is still true goes into the new one. The report lists what was left out and what Claude
-  could not check. A new README asks you as little as any README run.
+  could not check. A new README asks you as little as any README run. If you
+  have never committed the old one to git, or have changed it since, Claude asks you to commit it
+  and type the command again, because the new branch holds only what is committed.
 - **Leave it as it is** changes nothing.
 
 **Replacing a site** changes its text, its layouts and its look. These things stay:
