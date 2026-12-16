@@ -5,7 +5,7 @@ import { afterAll, describe, expect, test } from 'vitest';
 
 import { processStart } from '../../tools/run/runStore.mjs';
 import { addWorktree, cleanup, git, makeRepo, tempDir } from '../helpers.mjs';
-import { behindMain, claim, conflictSides, expand, lanes, pass, PLUGIN_ROOT, readers, reading, readingChange, readingParts, reconcile, release, scenariosFor, status, unstaged } from './ledger.mjs';
+import { behindMain, claim, conflictSides, expand, lanes, pass, PLUGIN_ROOT, readers, reading, readingChange, readingParts, reconcile, release, scenariosFor, status, unstaged, walkerBody, walkerBrief } from './ledger.mjs';
 import { SCENARIOS, SETS } from './sets.mjs';
 
 afterAll(cleanup);
@@ -379,6 +379,26 @@ describe('a set’s reading in parts', () => {
     expect(change).toContain('+one, changed');
     expect(change).not.toContain('two, changed');
     expect(change).not.toContain('other.md');
+  });
+
+  test('the walker’s brief is the tree’s walker instructions, then the set, the root and every file in order', () => {
+    const body = walkerBody('---\nname: dry-run-walker\ntools: Read\n---\n# Dry-run walker\n\nYou walk dry runs.\n');
+    expect(body).toBe('# Dry-run walker\n\nYou walk dry runs.\n');
+    const paths = ['/s/set-7/part-01.md', '/s/set-7/part-02.md', '/s/set-7/change.diff'];
+    const brief = walkerBrief({ body, set: '7', pluginRoot: '/w/plugins/design-harness', paths, change: 'a quote taken down' });
+    expect(brief.startsWith('# Dry-run walker\n\nYou walk dry runs.\n')).toBe(true);
+    expect(brief).toContain('- **The set:** 7');
+    expect(brief).toContain('- **The plugin root:** /w/plugins/design-harness');
+    expect(brief.indexOf('/s/set-7/part-01.md')).toBeLessThan(brief.indexOf('/s/set-7/part-02.md'));
+    expect(brief.indexOf('/s/set-7/part-02.md')).toBeLessThan(brief.indexOf('/s/set-7/change.diff (the change under check)'));
+    expect(brief).toContain('- **The change under check:** a quote taken down');
+    expect(walkerBrief({ body, set: '1', pluginRoot: '/r', paths: paths.slice(0, 2) })).not.toContain('change under check');
+  });
+
+  test('the real walker’s instructions come without their front matter', () => {
+    const body = walkerBody(readFileSync(join(PLUGIN_ROOT, 'agents/dry-run-walker.md'), 'utf8'));
+    expect(body.startsWith('# Dry-run walker\n')).toBe(true);
+    expect(body).not.toMatch(/^name: dry-run-walker/m);
   });
 
   test('the real sets fit in a few parts', () => {

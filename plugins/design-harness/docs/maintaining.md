@@ -208,8 +208,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   the procedure is reported done without them, its report naming the sets the commit
   will walk. The dry runs of `tests/dry-runs/scenarios.md` are walked in its sets,
   one fresh walker per set, in the order below: the `design-harness:dry-run-walker` agent,
-  or a general-purpose agent given `agents/dry-run-walker.md`'s body as its prompt, with
-  the plugin root, which does the same. In this repository it is always the latter, the
+  or a general-purpose agent told to read the `brief.md` that `tests/dry-runs/ledger.mjs
+  reading` writes (`agents/dry-run-walker.md`'s body, then the set, the plugin root and the
+  reading's parts), which does the same. In this repository it is always the latter, the
   body read from the tree being checked: the installed plugin is a pinned release, and its
   walker's instructions lag the tree a change is made in. Each walker reads in full the skills and docs its set's runs follow and the
   fixture project's settings file with every record its set's runs read, walks each run

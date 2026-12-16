@@ -7,7 +7,7 @@
  *   node tests/dry-runs/ledger.mjs reconcile
  *   node tests/dry-runs/ledger.mjs reads <file>...
  *   node tests/dry-runs/ledger.mjs lanes <items.json> [--json]
- *   node tests/dry-runs/ledger.mjs reading <set> --out <dir> [--base <commit>]
+ *   node tests/dry-runs/ledger.mjs reading <set> --out <dir> [--base <commit>] [--change "<line>"]
  *   node tests/dry-runs/ledger.mjs claim | release
  *
  * `status` prints, for each set, `passed` where every file it reads
@@ -40,7 +40,11 @@
  * walker reads it, and prints the set's stamp and the parts. A walker then reads a set in
  * five to eight calls instead of one per file: every call reads its whole context again.
  * With --base, it adds `change.diff`: what changed in those files since the branch left
- * that commit, the working tree included.
+ * that commit, the working tree included. Beside them it writes `brief.md`, the walker's
+ * whole brief: `agents/dry-run-walker.md` of this tree below its front matter, then the
+ * set, the plugin root and those files in order (`--change "<line>"` adds what the change
+ * is). The session's prompt to the walker only tells it to read that file first, so the
+ * session does not write the instructions out, and carry them, once per walk.
  *
  * `claim` takes `main` for one landing: it writes the branch, the time and the session's
  * process into the shared git folder, and exits 3, naming the holder, where another
@@ -335,6 +339,38 @@ export function readingParts(root, set, { max = PART_CHARS, sets = SETS } = {}) 
   return { parts, files: files.map((f) => f.rel), binary };
 }
 
+/** The walker's instructions: `agents/dry-run-walker.md` below its front matter. */
+export function walkerBody(text) {
+  const match = text.match(/^---\n[\s\S]*?\n---\n/);
+  return (match ? text.slice(match[0].length) : text).replace(/^\n+/, '').replace(/\n*$/, '\n');
+}
+
+/**
+ * A walker's whole brief: the walker's instructions as they are in the tree being checked,
+ * then the walk — the set, the plugin root, its reading's files in order, and the change.
+ */
+export function walkerBrief({ body, set, pluginRoot, paths, change = null }) {
+  const parts = paths.filter((p) => !p.endsWith('change.diff'));
+  const diff = paths.find((p) => p.endsWith('change.diff'));
+  return [
+    body.replace(/\n*$/, ''),
+    '',
+    '---',
+    '',
+    '## Your walk',
+    '',
+    `- **The set:** ${set}`,
+    `- **The plugin root:** ${pluginRoot}`,
+    '- **Your reading:** these files are your whole reading and the change to it. Read every one in full, one Read call each, with `allow_large: true`, in place of opening the files; open a file only to find a passage again.',
+    ...parts.map((p) => `  - ${p}`),
+    ...(diff ? [`  - ${diff} (the change under check)`] : []),
+    ...(change ? [`- **The change under check:** ${change}`] : []),
+    '',
+    'Return the report your instructions describe, and nothing else: no list of improvements.',
+    '',
+  ].join('\n');
+}
+
 /** What changed in the set's files since the branch left `base`, the working tree included: no context lines, a new file only named. */
 export function readingChange(root, set, base, files) {
   const from = git(root, ['merge-base', base, 'HEAD']).trim();
@@ -421,15 +457,19 @@ function main(argv) {
     const { parts, files } = readingParts(PLUGIN_ROOT, set);
     const change = opt('--base') ? readingChange(PLUGIN_ROOT, set, opt('--base'), files) : null;
     mkdirSync(out, { recursive: true });
-    for (const name of readdirSync(out)) if (/^part-\d+\.md$|^change\.diff$/.test(name)) rmSync(join(out, name));
+    for (const name of readdirSync(out)) if (/^part-\d+\.md$|^change\.diff$|^brief\.md$/.test(name)) rmSync(join(out, name));
     const paths = parts.map((_, i) => join(out, `part-${String(i + 1).padStart(2, '0')}.md`));
     paths.forEach((path, i) => writeFileSync(path, parts[i]));
     if (change !== null) {
       paths.push(join(out, 'change.diff'));
       writeFileSync(paths.at(-1), change);
     }
+    const body = walkerBody(readFileSync(join(PLUGIN_ROOT, 'agents/dry-run-walker.md'), 'utf8'));
+    const brief = join(out, 'brief.md');
+    writeFileSync(brief, walkerBrief({ body, set, pluginRoot: PLUGIN_ROOT, paths, change: opt('--change') }));
     console.log(`set ${set} — stamp ${reading(PLUGIN_ROOT, set).stamp} — ${files.length} files in ${parts.length} parts${change === null ? '' : ', then the change'}:`);
     console.log(paths.join('\n'));
+    console.log(`the walker's brief: ${brief}`);
     return 0;
   }
   if (command === 'claim' && rest.length === 0) {
@@ -507,7 +547,7 @@ function main(argv) {
     console.log(`set ${set} passed on stamp ${stamp}: recorded in ${relative(process.cwd(), LEDGER)}`);
     return 0;
   }
-  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> | reconcile | reads <file>... | lanes <items.json> [--json] | reading <set> --out <dir> [--base <commit>] | claim | release');
+  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> | reconcile | reads <file>... | lanes <items.json> [--json] | reading <set> --out <dir> [--base <commit>] [--change "<line>"] | claim | release');
   return 2;
 }
 

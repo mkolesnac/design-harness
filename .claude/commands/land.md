@@ -110,9 +110,9 @@ the first set alone until it passes, then the others in parallel — one
 fresh walker per set, each given this worktree's plugin root
 (`<worktree root>/plugins/design-harness`, never the main tree's) and the parts `ledger.mjs reading <set>
 --base main` prints, as `/commit` step 4 → „The dry runs" item 2 says. The
-walker is a `general-purpose` agent whose prompt opens with the body of
-`plugins/design-harness/agents/dry-run-walker.md` from this worktree, as `/commit` step 4 →
-„The dry runs" item 2 says, never the installed plugin's agent. Each set
+walker is a `general-purpose` agent told to read first the `brief.md` that `ledger.mjs
+reading` writes from this worktree (the body of `plugins/design-harness/agents/dry-run-walker.md`,
+then the walk), as `/commit` step 4 → „The dry runs" item 2 says, never the installed plugin's agent. Each set
 that reports every run passing is recorded with the stamp `status` gave before its walk:
 
 ```

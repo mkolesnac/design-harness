@@ -208,12 +208,16 @@ walk at most, where a landing of its own walks every set again.
    the most changed files — with one fresh walker, given the plugin root and the parts
    `ledger.mjs reading <set> --out <scratchpad>/set-<set> --base <HEAD, or main in a
    worktree>` prints, made anew for every walk. They are its whole reading and the change to
-   it: its prompt says to read every part in full, one Read call each (`allow_large`),
-   in place of opening the files, and to open a file only to find a passage again. A walker is a `general-purpose` agent whose prompt opens with the body of
+   it: its brief says to read every part in full, one Read call each (`allow_large`),
+   in place of opening the files, and to open a file only to find a passage again. A walker is a `general-purpose` agent whose prompt only tells it to read first, in full,
+   the `brief.md` that `ledger.mjs reading` writes beside the parts (given `--change "<what
+   the change is, in one line>"`), and to follow it as its instructions: the body of
    `plugins/design-harness/agents/dry-run-walker.md` as it is in this tree (all below its
-   front matter), never the installed plugin's `design-harness:dry-run-walker`: the
-   installed copy is the pinned release's, and its instructions lag this tree's. Its prompt asks for the
-   report its instructions describe, and for nothing else: no list of improvements. Where a
+   front matter), then the set, the plugin root and the parts in order. Never the installed
+   plugin's `design-harness:dry-run-walker`: the installed copy is the pinned release's,
+   and its instructions lag this tree's. The brief asks for the report its instructions
+   describe, and for nothing else: no list of improvements; the session never writes it
+   out again in the prompt, which it would carry for the rest of the session. Where a
    fix needs the steps around a failure, ask the walker for them (`SendMessage`). Fix and stage each failure, have the fix checked as item 1 checks the
    change (one fresh agent, the whole staged diff; what it finds is fixed and staged
    before any set walks on it), and walk the set again with a fresh walker until it
