@@ -779,8 +779,8 @@ other than the homepage", which is what S6 tests.
   `us`; one visitor (the freelance translator of the fixture's persona card, whose objection,
   „my spreadsheet already does it", and arrival, a colleague's mention, the brief states:
   `docs/design/audience/reader.md`); the offer: Wordbill,
-  its plans, never translates anything; the craft bar „Leave it open"; trust: who runs the site named (its name and
-  address), every trust slot not real today. Each answer in the owner's own words that the brief does not give is
+  its plans, never translates anything; the craft bar „Leave it open"; trust: the brief names
+  no one who runs the site and no proof, so nothing of it is asked. Each answer in the owner's own words that the brief does not give is
   typed under „Other". Every other question of the interview: „Leave it open", or on a bet „I don't know". The repository holds no app of the product.
 - **Expected route:** create 0 (no unfinished creation; a site to make; saved as „0 — The start"); 1, setup in the same session, a part of the creation:
   `docs/engine/setup.md` step 1 (`doctor`, nothing to fix), step 2 (the keys' question), step 3
@@ -816,7 +816,7 @@ other than the homepage", which is what S6 tests.
   the interview's calls (for this State: the source question; topic 1's second call only
   for what the brief does not answer; the language's call, with the visitor's question;
   the offer's call, holding the craft bar's first question and only what the brief does
-  not answer of the name, the plans and what it never does; trust's two;
+  not answer of the name, the plans and what it never does; no call for trust;
   and the found list, alone in the interview's last call, the craft bar left open bringing
   no sheets — the benefits are not asked) — neither the starter site nor the commit is asked,
   and no settings question, setup being unsure of nothing; in `improve`, the arguments →
@@ -901,9 +901,9 @@ other than the homepage", which is what S6 tests.
   app that turns a freelance translator's finished job into an invoice"; language `en`,
   market `us`; the visitor: the who-arrives question's first option; the offer's call: the name „Wordbill"
   typed, what it never does „Leave it open"; the craft bar „Find some for
-  me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; trust: a human path real, who
-  runs the site not ticked, and the contact path typed („hello@" the product's own domain,
-  as the owner types it).
+  me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; at the found list,
+  its line of what was not found corrected under Other with the contact path typed („hello@" the
+  product's own domain, as the owner types it), nothing else corrected.
   The repository holds no app of the product.
 - **Expected route:** create 0 and the setup's steps 1–3 as N1; step 4 → `docs/site/setup.md`: S1 with the source question
   first, answered „Nowhere yet", then what a visitor can do today with the description, the candidates' agent started in the background at the offer's call and the
@@ -913,12 +913,15 @@ other than the homepage", which is what S6 tests.
   section and step 5 as N1. Then `improve` as N1's second half: the project's only surface, `site`,
   routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
   page", with the image keys as N1's (none).
-- **Expected stops:** in the setup, the keys' question, the interview's calls (seven for this
+- **Expected stops:** in the setup, the keys' question, the interview's calls (five for this
   State: the source question, what a visitor can do today with the description, the language with the visitor, and the offer one each;
-  trust two, its first a single question; the sheets one); in `improve`, as N1's.
+  the sheets one, the found list beside them; no call for trust, and none after the
+  correction, which says what the human path is); in `improve`, as N1's.
 - **Passes when:**
-  - no question asks the price, proof from peers, a public record or accountability in
-    writing: the price is written „None yet.", and those three slots absent, not open;
+  - no question asks the price or of trust: the price is written „None yet."; proof from
+    peers, a public record and accountability in writing absent, not open; who runs the
+    site „Not named on the site."; the human path the address as typed, unmarked; the found
+    list held one line naming every slot not found, and who runs the site, in plain words;
   - no question asks what the product does a second time: `site/product-facts.md` → „In
     one paragraph" holds the description as the owner typed it;
   - the who-arrives question, asked in the language's call, is the interview's only
@@ -978,12 +981,10 @@ other than the homepage", which is what S6 tests.
 - **Starts in:** `/design-harness:improve the price card's text is too small`.
 - **State:** P0, State E, but `site/PRODUCT.md` is absent: every other record of `web` is as
   committed. `design-harness doctor`: every hard requirement ok, both image keys set in
-  the key file, `ffmpeg` present, the playwright-cli skill installed. The site's dependencies are installed in
+  the key file, `ffmpeg` present, the playwright-cli skill installed. The `origin`
+  repository's issues are off (`gh repo view` says so). The site's dependencies are installed in
   the main tree, and its dev server, once started, serves the fixture site's pages. The
-  owner confirms the found list (the two drafts among it); who arrives, the first option; the craft bar „Leave it open"; at
-  trust's first call, the options found on the site, a human path and accountability in
-  writing, ticked, and in the question of who runs the site and proof from peers „Not
-  real today"; at the found list, „All correct". Every other question: „Leave it open", or on a bet „I don't know".
+  owner confirms the found list (the two drafts among it); who arrives, the first option; the craft bar „Leave it open"; at the found list, „All correct". Every other question: „Leave it open", or on a bet „I don't know".
 - **Expected route:** `improve`'s step 0: `config show` succeeds but warns „no records for web",
   so the settings stand; the note's problem is found on the site's `pricing` page, so the
   surface is `web` (item 3), which is not set up: one line says so and what follows, then
@@ -1009,25 +1010,21 @@ other than the homepage", which is what S6 tests.
   there — the rest is the maintain route's, which set 3 walks.
 - **Expected stops:** the interview's calls (one for what is left of topics 2 to 4: who arrives,
   the craft bar's first question, and the market and what the product never does only where
-  neither the repository nor a page says; trust's first call, its second not made since the site read both
-  real ones' words; the found list, alone in the interview's last call); nothing else, the request going on
+  neither the repository nor a page says; no call for trust, the site holding no named quote;
+  the found list, alone in the interview's last call); nothing else, the request going on
   unasked.
 - **Passes when:**
   - the site is read before the first question, through `page-text` on the dev server of
     this tree, never the deployed site, and a server the run started is stopped once
     read; no question asks the language, the name, the price, what the product is or what a
     visitor can do today: each is in the found list, marked with the file or the page it was read
-    in, and the owner is asked in three calls before the request goes on, the found list's
+    in, and the owner is asked in two calls before the request goes on, the found list's
     among them;
-  - trust's first call holds three questions; a human path is first in its question,
-    marked „(from your site's /)", its description naming the e-mail address;
-    accountability in writing is first in its question, marked „(from your site's
-    /pricing/)", its description naming the price and the cancel-any-month line; who runs
-    the site, proof from peers and a public record carry no mark, and no option proposes
-    a fact;
-  - no second call is made: the contact path and the guarantee's wording stand in the
-    found list, each in the site's words with their mark, and nothing is asked of proof
-    from peers;
+  - nothing is asked of trust: the found list holds a human path, the e-mail address
+    marked „(from your site's /)", accountability in writing, the price and the
+    cancel-any-month line marked „(from your site's /pricing/)", each in the site's words,
+    and one line naming what was not found (who runs the site, quotes from people who use
+    it, a dated record); no line proposes a fact;
   - `site/PRODUCT.md` → „Capabilities and Constraints" → „Who runs the site" reads „Not
     named on the site."; „Trust is content" holds four slots, proof from peers and a
     public record written absent, not open, accountability and the human path in the
@@ -1046,20 +1043,19 @@ other than the homepage", which is what S6 tests.
 - **State:** N9's. One unfinished setup is saved, from the day before, for the request of (a).
   Finished: steps 1 to 3, the site read, and the call for what was left of topics 2 to 4, the
   owner having typed who arrives in their own words and left the craft bar open. It was
-  cut short at trust's first call, which nobody answered.
+  cut short at the found list, which nobody answered.
 - **Expected route:** the unfinished setup is listed and the command is about it: (a) by its surface,
   asked at `skills/improve/SKILL.md` → „A surface not set up yet", once item 3 of its „Step 0" has
   picked `web`; (b) with no argument, asked at item 2. (a) The saved setup is
   resumed in the tree the session sits in, no worktree entered; `run.md` is read; the interview
-  goes on at trust's first call, what the site's pages gave taken from `run.md`; once the setup is finished, the request typed, at item 4. (b) The
+  goes on at the found list, what the site's pages gave taken from `run.md`; once the setup is finished, the request typed, at item 4. (b) The
   saved setup's request is taken up from the beginning: its surface, not set up; the setup starts
   with `run start --command setup --replace`, which prints the old answers; its steps run as in any
   setup; each question an earlier answer fits is left out, its answer in the found list; then the
   saved request. Walk both to the end of the interview.
 - **Expected stops:** the unfinished-run question, before any other, its options in (a) the first
   two alone and in (b) with „Bring everything up to date" third, since the README is set up and
-  can be brought up to date; then (a) the interview's
-  calls from trust's first on; (b) the interview's calls for what is left unanswered, then the
+  can be brought up to date; then (a) the found list; (b) the interview's calls for what is left unanswered, then the
   found list.
 - **Passes when:** (a) asks nothing the owner answered the day before; (b) lists each earlier
   answer to the interview in the found list, marked „(your earlier answer)", and writes none the

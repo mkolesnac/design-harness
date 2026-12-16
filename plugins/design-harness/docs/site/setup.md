@@ -91,9 +91,9 @@ not one of the four. The options:
     yet: no page shows one"), written „None yet.";
   - what it never does: „Nothing yet" (its description: „Written down as nothing named
     yet: no page promises a limit"), written „None named by the owner yet.";
-  - a trust slot's content or who runs the site (topic 7): „Not ready yet" (its
-    description: „Written down as missing, as a slot you didn't tick"), the slot written
-    absent, who runs the site „Not named on the site.".
+  - a trust slot's content or who runs the site (topic 7, asked only after a correction):
+    „Not ready yet" (its description: „Written down as missing: the site won't show it"),
+    the slot written absent, who runs the site „Not named on the site.".
 
   The name has none: nothing is written for a product with no name (S2).
 - **Typing goes under Other.** A question whose answer may be typed says so at the
@@ -152,10 +152,9 @@ From the pages' words the setup notes, each with the page it was read on:
 - the language it is written in, and the country it sells to where a page names one (topic 2);
 - whom its words address (topic 3);
 - the product's name, its plans and price, and what it says the product never does (topic 4);
-- the operator's details (a legal name, a registration, an address); quotes with a person's
-  name; dated entries of things done (a changelog, a list of work with dates); a guarantee's
-  wording; a way to reach a person (an e-mail address, a telephone number, a contact form, a
-  chat) (topic 7).
+- the operator's details, quotes with a person's name, dated entries of things done, a
+  guarantee's wording and a way to reach a person, each as topic 7's „Found" counts it
+  (topic 7).
 
 It notes besides, for `PRODUCT.md` alone (S2) and never for the found list: the homepage's headline
 and what its lead says, and each tool or form a page holds, with the page's path and what it is for
@@ -174,16 +173,18 @@ source of topic 1's two drafts, and its source question is not asked.
 **What was found is listed, not asked.** A question whose whole answer
 was found as the first bullet above says, or drafted from what was found (topic 1's two
 drafts), is left out of its topic's call: its answer, with its mark, goes into the found
-list, and the topics after it go on from it. A bet (topic 3) and every question of trust's first call (topic 7) are asked as written,
-even one whose options were all found, since whether a proof is real today is the owner's
-to tick, the found options first and marked — save the answer
+list, and the topics after it go on from it. A bet (topic 3) and the question of the quotes found (topic 7) are asked as written,
+even one whose options were all found, since whether the people quoted agreed is the owner's
+to say, the found options first and marked — save the answer
 an earlier setup printed for it („(your earlier answer)", Step 1), which is the owner's
 whole answer and goes into the found list like any other; a call left with no question is not made. **The found
 list** is asked once, in the interview's last call: beside the craft bar's sheets where
 they leave a place among the call's four questions, else in a call of its own straight
 after the interview's last topic. The message before it lists every found answer,
 numbered, each with its question in a few plain words and its mark, and for topic 1's
-drafts what each rests on (topic 1); then one question,
+drafts what each rests on (topic 1), with topic 7's lines (who runs the site, each trust slot
+found save quotes its question already answered, and one line naming the slots not found);
+then one question,
 „Is what I found right? To correct one, type its number and the right answer under
 Other.", the numbered list repeated in the question's text, since while it is open the
 owner may see only the question — „All correct (Recommended)", then „I'll correct some under Other" (its
@@ -192,8 +193,16 @@ A corrected answer is the owner's own words, written unmarked, as if typed at it
 question. A correction to what a convinced visitor can do today that changes what the
 interview asks (topic 1's list of what it changes) has the questions it now calls for
 asked straight after, in one call; a corrected description has the who-arrives question
-(topic 3) asked again in that call, its proposals drawn from it. With nothing found, there
-is no list.
+(topic 3) asked again in that call, its proposals drawn from it; and a correction that makes
+a trust slot or who runs the site real without saying what it is („we do have a guarantee")
+has its question asked in that call, „What is <it>, in your own words? Type it under
+Other.", with the options „A fact" gives it (above: „Not ready yet", then „Leave it open").
+A correction that says what it is (the address, the guarantee's wording) is its answer. A
+correction that makes proof from peers real has topic 7's question of the quotes asked in
+that call too, its first option without a mark: whether the people agreed is never
+taken from a correction alone. For
+a site there is always a list: with nothing else found, it holds topic 7's line of what was
+not found.
 
 **No gap is filled** with a plausible guess, a typical value or an example,
 save a draft (above), which carries its mark from the start: a proposal is a guess only
@@ -293,17 +302,12 @@ list says so.
    A drafted answer picked is written unmarked, a drafted description too: the
    owner's word once picked; but where its audience was inferred, topic 3's who-arrives
    option drawn from it is a proposal, marked „(proposed)", not „(from your answer)". A
-   description typed at the source question (above) is written as typed, not drafted, and is not listed. What a visitor can do today changes two
-   topics of the interview:
-   - **Join a waitlist:** the plans and price are asked only where the brief or the
-     repository gives them, and otherwise written absent („None yet."); trust as for early
-     access.
-   - **Ask for early access:** trust asks only who runs the site and a human path, or,
-     where its existing site shows proof from peers, a public record or accountability in
-     writing, every slot (topic 7).
-   - **Any other answer**, or none: every topic as written. Something typed that is
-     neither of those two but says nobody can use the product yet („Follow the launch",
-     „Book a call with the founder before we build it") counts as a waitlist.
+   description typed at the source question (above) is written as typed, not drafted, and is not listed. What a visitor can do today changes one
+   topic of the interview: on **Join a waitlist**, the plans and price are asked only where
+   the brief or the repository gives them, and otherwise written absent („None yet."). Any
+   other answer, or none, asks every topic as written. Something typed that is not one of the
+   set answers but says nobody can use the product yet („Follow the launch", „Book a call
+   with the founder before we build it") counts as a waitlist.
 2. **Language and market.** One call, two questions, and topic 3's question with them.
    The site's language: one option
    per language preset (the files of `lib/languages/`, without `.test`), at most three,
@@ -382,33 +386,43 @@ list says so.
      ticked is filed nowhere. Where the agent made no sheet (no site passed), there is
      no sheet call, and the report says the craft bar is empty.
 7. **Trust.** Who runs the site (`docs/site/records.md` → „`PRODUCT.md`" →
-   „Capabilities and Constraints": a fact, not proof) and which of the four trust slots
-   („Trust is content": proof from peers, a public record of expertise, accountability
-   in writing, a human path) are real today, and, for each real one, what it is. A
-   product a visitor can only ask early access to, or join a waitlist for (topic 1), has
-   no proof yet: proof from peers, a public
-   record and accountability in writing are written absent without a question, unless
-   its existing site shows one of those three (a human path alone is not one),
-   when every slot is asked. An absent slot is written absent,
-   not open: a run names it as an item to collect, and designs no place for it.
-   - **The first call:** three multi-select questions — who runs the
-     site, named on it, and proof from peers; a public record of expertise and
-     accountability in writing; a human path — each offering its options, then „Not real
-     today", then „Leave it open". For early access or a waitlist where the site
-     shows no proof from peers, public record or accountability in writing, or that has
-     no site, one question, who runs the site and a human path. An option
-     found on the site is first in its question and carries its mark („(from your site's /about/)"), its description saying what was
-     found („3 named quotes"), and for proof from peers that ticking it says the people
-     quoted are real and agreed. An option the owner does not tick is absent, unless
-     „Leave it open" is ticked in its question, which leaves that question's unticked
-     options open. Who runs the site, absent, is written „Not named on the site."; left open, it is an
-     `Open — needs the owner` line like any other.
-   - **The second, straight after:** what each real one is (the operator's legal name
-     and address, the guarantee's wording, the contact path), one question per real
-     one, each the owner's own words, four to a call (a fifth takes one more call); one the
-     site's pages gave is not asked but goes into the found list, with its mark. A real proof from
-     peers found on the site needs no second question: its quotes are where the site
-     shows them, named by page. With none to ask, there is no second call.
+   „Capabilities and Constraints": a fact, not proof) and the four trust slots („Trust is
+   content": proof from peers, a public record of expertise, accountability in writing, a
+   human path) are found, not asked: each is read in the brief, the repository and the
+   existing site's pages, and what was found goes into the found list, where the owner
+   corrects it („What was found is listed, not asked"). Nothing is inferred beyond what a
+   file or a page says.
+   - **Found** is what a visitor could check: the operator's details a page of the site
+     states, or the brief states as the site's operator; quotes with a person's name;
+     dated entries of things done that a visitor can open (a changelog, release notes, a
+     list of work with dates, on a page or in a public repository a page or the brief
+     links to); a guarantee's wording; a way to reach a person (an e-mail address, a
+     telephone number, a contact form, a chat, an issue tracker a page or the README sends
+     visitors to, or the issues of the product's repository on GitHub, where `gh repo view
+     <its address> --json hasIssuesEnabled` says they are on: the repository the brief
+     was cloned from, or the project's own `origin` where the project's repository
+     describes the product). Each is its slot's content
+     in the words it was found in, its line in the found list carrying its mark and what
+     was found („a human path: help@wordbill.example (from your site's /)").
+   - **Who runs the site** is found only as above. A name read only in a licence, a
+     package's author field or the commit history is not put on the site: who runs the
+     site is written „Not named on the site.", and its line in the found list says what
+     was read where and that the site leaves it off („who runs the site: not named on the
+     site; wordbill's LICENSE names Wordbill Ltd: to name it, correct this line").
+   - **Not found** is written absent, not open, and never asked: one line of the found
+     list names every slot not found, and who runs the site where nothing named it, in
+     plain words: „Not found, so the site won't show them: quotes from people who use it,
+     a guarantee in writing". A run names an absent slot as an item to collect, and
+     designs no place for it.
+   - **The one question, where quotes were found:** whether the people quoted are real
+     and agreed is the owner's alone to say. One call, one question, before the found
+     list: „Are the people quoted on <where, as the mark names it> real, and did they agree
+     to be quoted?" — „Yes, real and agreed" (first, with the quotes' mark, its
+     description naming what was found: „3 named quotes"), „No, leave them off" (its
+     description: „Written down as missing: the site won't show them"), then „Leave it
+     open". Yes writes proof from peers as the quotes where they stand, named by page; no
+     writes it absent, and the found list does not list it again. With no quotes found,
+     topic 7 makes no call.
 
 How the site is started and checked, and where the product's own app lives (a `ui` surface),
 are not asked: setup detects them (Step 3).

@@ -842,23 +842,29 @@ flowchart LR
 - **For a site that exists**, setup reads its pages before it asks you anything. It takes the
   language, the product's name, price and description, and any contact details from there, and
   shows you what it found in one numbered list to confirm. It asks only what your pages can't
-  say: who your visitors are, which customers' quotes or guarantees are real, and which sites
-  you'd like yours to match. So a small request isn't held up by a long interview. The points
+  say: who your visitors are, which sites you'd like yours to match, and, where it finds
+  customers' quotes, whether the people quoted agreed. So a small request isn't held up by a long interview. The points
   below on answers, drafts and sites to match hold for an existing site and a new one alike.
-- **For a new site**, setup interviews you on seven topics. It starts with what a convinced
+- **For a new site**, setup interviews you. It starts with what a convinced
   visitor can do today (start using the product, ask for early access, join a waitlist or
   book a demo) and a short description of the product: what
   it is, what it does and who it is for. This is the only time it asks what the product
   does. If it finds no description, it first asks where it can read about the product
   (see below).
   Then it asks the site's language and the country you sell to, or whether you sell
-  worldwide; who visits; the offer and its price; sites as well made as you want yours
-  to be; who runs the site, if it names anyone; and which proof a visitor can check is real
-  today, such as customers' quotes, a dated track record, a guarantee in writing or a
-  way to reach a person. Proof you don't have
-  yet is never invented or given an empty place on the page: a design run lists it in
-  its report as something to collect. The questions use plain words, with no design or marketing
-  terms.
+  worldwide; who visits; the offer and its price; and sites as well made as you want yours
+  to be. The questions use plain words, with no design or marketing terms.
+- **Proof is looked up, not asked.** Proof is what a visitor can check for themselves:
+  customers' quotes, a dated track record, a guarantee in writing or a way to reach a person.
+  Setup looks for it in your files and on your pages, and also notes who runs the site.
+  What it finds goes into the numbered list at the end, with where it was found. What it
+  doesn't find gets one line in that list, such as "Not found, so the site won't show them:
+  quotes from people who use it". If you do have one, you type it there. Setup asks one
+  question only when it finds customers' quotes, on your pages or in your files, or you add
+  some: whether those people are real and agreed to be quoted. A name found only in a licence or a package file stays off
+  the site unless you say otherwise in the list. Proof you don't have yet is never invented
+  or given an empty place on the page: a design run lists it in its report as something to
+  collect.
 - **Setup can read about your product elsewhere.** A site often lives in its own
   repository, apart from the product it sells. When setup finds no description of the
   product, on a site's pages or in the project's files, its first question asks where it can read about the product. You paste a
@@ -886,9 +892,8 @@ flowchart LR
   proposed: you type them, confirm what the files you pointed to say, say there is none
   yet (no price yet, for example), or leave them open. You type an answer under
   "Other", which every question offers; where a question expects you to type, it says
-  so. Where visitors can only ask for early access or join a waitlist, setup doesn't ask about
-  customers' quotes, a track record or a guarantee, unless your site already shows them:
-  it writes them down as not there yet. For a waitlist, setup also skips the price.
+  so. Where visitors can only join a waitlist, setup skips the price unless your files give
+  one.
 - **A product that isn't open yet gets a normal site.** The pages describe your product in
   the present tense, like any other product's site, and never say that it is still being
   built. The button tells visitors where things stand: it asks them to request early
