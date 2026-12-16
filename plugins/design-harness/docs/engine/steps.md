@@ -913,16 +913,19 @@ question each say what the other two do not:
 - **The sheet shows the options.** `design-harness option-sheet --numbered --out
   <scratchpad>/<name>.png --title "<the question>" --note "<what a column is, and that these
   are sketches where they are>" --option "<name>" <abs path>::<caption> … [--recommended]
-  --about "<one sentence>" …`, a column per option in the question's order. Today's version is
-  one of them wherever there is a picture of it: in its option's place where the question
-  offers to keep it, else last, named „Today". `--about` says what kind the option is and what
+  --about "<one sentence>" …`, a column per option that has a picture, in the question's order (the
+  tool refuses an option without one), every column's pictures in the same order and one that
+  only some options have last. Today's version is one of them wherever there is a picture of
+  it: in its option's place, under that option's name as the owner reads it, where the
+  question offers to keep it, else last, named „Today". `--about` says what kind the option is and what
   a still cannot show: where it moves, or that it stays still. What the procedure has reach the
   owner beside a picture — a reader's mark, a place — goes into that picture's caption, in
   plain words. A call that asks about several things has a sheet for each. A sheet a procedure
-  has made another way is made as it says; the message and the question stay as here.
+  has made another way is made as it says; the message and the question stay as here. A question
+  `auto` leaves unasked needs no `option-sheet`.
 - **The message links the sheet,** right before the call, after the rest of this step's print
-  where it is printed with it: a markdown link whose target is the sheet's full absolute path. Beside it stands, a line each, only
-  what holds whichever option is picked and is on neither the sheet nor the question: an
+  where it is printed with it: a markdown link whose target is the sheet's full absolute
+  path. Beside it stands, a line each, only what holds whichever option is picked and is on neither the sheet nor the question: an
   example that is made up, what is put right in any case. It describes no option and links
   none of the captures and mocks behind the sheet, but for the mock page of an option whose
   motion starts or plays there (above, „What the run decides itself" → „Motion built in
@@ -931,7 +934,9 @@ question each say what the other two do not:
   procedure's own („look", not „design language"; „layout", not „composition"), and its text
   says what „Other" takes and what its stop has it say, with no file's path. An option that has
   a column carries its number and name; its description is one plain sentence on what speaks
-  for it and what against it, which repeats nothing of `--about`.
+  for it and what against it, which repeats nothing of `--about`. Where its stop
+  gives the description something to say (what keeping today's version still builds, what a
+  reading found), it says that too, in plain words.
 
 Never open a browser or a window for the user (the sign-in window of 2 → „Signing in"
 aside); never hand over an `.html` file in place of the sheet.
@@ -1155,7 +1160,7 @@ When the build reports:
    where none was named); where there is none, they are not ranked. A variant that
    reading ranks below every reference the owner named, for a reason it names, is
    redrawn once from that reason, keeping the correction's direction. The sheet gives
-   each variant's rank in its sentence, before and after any redraw. A miss whose fix
+   each variant's rank in its picture's caption, before and after any redraw. A miss whose fix
    would change the look the owner picked — a picked screen's ground, picture or
    staging — is drawn the same way and asked, never built as a fix. Re-verify on step
    2's whole state list and every viewport in it — a delta made for one width changes

@@ -76,8 +76,9 @@ the answer into the product facts.
 
 **Every stop is asked with one `AskUserQuestion` call** (a stop of more than four
 questions asks the rest in further calls, each straight after the one before), made
-after the message that links the sheet (the arguments': `docs/site/page.md` → 4; every other: the shared step 4 →
-„A choice between pictures is made on one sheet", which also says what the message and the question hold); a run does not end its
+after its message: the arguments' as `docs/site/page.md` → 4 says; one whose options are
+pictures as the shared step 4 → „A choice between pictures is made on one sheet" says, which
+also says what the question holds; any other's as its own stop says; a run does not end its
 turn on a written request for an answer. „Other" takes what the options cannot hold:
 two combined, a change named, all rejected for a new round.
 
@@ -130,7 +131,7 @@ two combined, a change named, all rejected for a new round.
   agent or to its section's screen at C as a named deviation for this run, and no
   record changes.
 - **The redrawn pictures** (2b item 6 → (7)), once every picture of the app the picture
-  agents redraw has its finished candidates, after the message that links their sheet:
+  agents redraw has its finished candidates, after the message that links their sheets:
   one question per such picture — a piece shown on several pages is one picture, asked
   once and built wherever it stands — „Which picture for <its section> — <what it
   shows>?" („… on <its page>" after the section where the run reads more than one
@@ -144,8 +145,9 @@ two combined, a change named, all rejected for a new round.
   naming it as asked next —, then „no
   picture, the words alone" where it is not the recommendation — „Keep today's picture"
   and „no picture, the words alone" each only where 2b, item 6 does not rule it out for
-  that picture; each option's
-  description carries its readers' marks in its one sentence, in plain words. Where that makes more than four options, the
+  that picture; each
+  candidate's readers' marks and its place stand in its picture's caption on the sheet, in plain
+  words, and not in the option's description. Where that makes more than four options, the
   lowest-ranked drawn candidates are named in the question's text, to be asked for
   under „Other", where the owner also names a change; „Keep today's picture" stays an
   option. Four questions to a call. A change the owner names comes back as the same
@@ -832,8 +834,10 @@ from the layout component the page imports). A whole-site run's inventory:
    one of the recommendations together, unnumbered, its two columns „As recommended" and
    „Today", a row per such section whole at the judging width, the reader's place — too quiet,
    right, too loud — and reason in its caption; then one per picture, its title that picture's
-   question, a column per candidate, the piece in its section at the judging width and its comp
-   under it, today's piece in its section the column of „Keep today's picture". The message
+   question, a column per candidate in the question's order, one named only in the question's text
+   after the options: the piece in its section at the judging width with its marks and place in the
+   caption, and its comp under it; „no picture, the words alone" its section mocked without the
+   picture; today's piece in its section the column of „Keep today's picture". The message
    links them all, a line each; the owner picks one
    per picture („Where a site run stops" → „The redrawn pictures"); a change the owner
    names goes back through (1)–(6) for that picture and comes back as the same question.
@@ -1435,7 +1439,9 @@ from the layout component the page imports). A whole-site run's inventory:
   sheet, each page's screens are put beside the craft bar's sections, and their
   places and the page's line are printed on the sheet (below, „Each section beside the
   craft bar").
-  One sheet, labelled by section and composition: the owner names screens to redo (→ „Where
+  A section drawn as two screens, and a screen redone as two alternatives, also has an
+  `option-sheet` of its own, for its own question (the shared step 4 → „A choice between
+  pictures is made on one sheet"). One sheet holds them all, labelled by section and composition: the owner names screens to redo (→ „Where
   a site run stops" → „The first screens": at the stop where it is asked, else in the
   conversation), and a
   redone screen comes back as two alternatives. The picked screens are the build's
@@ -1977,9 +1983,9 @@ from the layout component the page imports). A whole-site run's inventory:
   bar") — above or below the craft bar's median, with each reading's own and the single
   change each named — and the page's line, or the one line that says why no place is
   given. They are information, printed and never asked.
-- **The sheets** (the shared step 4 → „A choice between pictures is made on one sheet") —
-  the language pairs, the compositions and the page's screens — label
-  each picture with its direction, its composition or its section; the page's sheet
+- **The sheets.** The language pairs and the compositions are set out as the shared step 4 →
+  „A choice between pictures is made on one sheet" says. The page's sheet (3 → „C") labels
+  each picture with its section, and
   lists what carries each section and its parts, beside the same list for each reference
   site (3 → „The page's sections, read as a sequence").
 
@@ -2027,7 +2033,9 @@ from the layout component the page imports). A whole-site run's inventory:
   `docs/settings.md` → „`DESIGN.md` (`design`)").
 - **A new set of photographs is the owner's to pick, whatever the route.** Even in a
   fixes run, photographs are shown on one sheet, beside the current set where the page
-  has one, and asked as step 4's question („keep the current" always an option) before
+  has one — the new set one column, a row per photograph in its section's scratchpad mock; „Keep
+  the current" the other, the same sections as they stand or, for a picture already picked at
+  „The redrawn pictures", with that pick —, and asked as step 4's question („keep the current" always an option) before
   any of them enters the site; under `auto` the set is returned as a decision-stop item,
   since a photograph is public and the pick is the owner's. A photograph that breaks a
   picture rule is replaced from the settled words of its section and the room they need,

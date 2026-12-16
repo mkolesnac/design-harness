@@ -184,7 +184,9 @@ inventory.
   - **What every direction but the one onto an existing screen is set beside** in the
     comparison sheet is step 2's capture of the screen the card of the direction built
     as the nearest screen names, in place of the current surface, or nothing where the
-    surface has none.
+    surface has none. These captures are the sheet's last columns, each named by the screen it
+    shows („Today's invoice list") and never „Today"; its `--about` says it is there to compare
+    with, not to pick.
 
 ## 4 — Print the recommendation
 

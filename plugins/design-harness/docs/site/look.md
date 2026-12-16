@@ -218,8 +218,8 @@ fails that test, not a rule.
   (crops/frames, `docs/site/core.md` → 3 → „Before the directions or the
   compositions"); each is a source of directions, and a direction's own motion (its
   card's „where it moves") needs neither.
-- **The run names the direction it reads as strongest**, with the reason, on the
-  language sheet.
+- **The run marks the direction it reads as strongest** as recommended on the language
+  sheet, and gives the reason in that option's description.
 - **Measured before it is built:** every text-on-ground pair of the picked direction with
   `design-harness contrast '#fg' '#bg' …`. A ground under 1.3 : 1 against what it sits
   on is darkened or given an edge, and a colour that carries small text only below

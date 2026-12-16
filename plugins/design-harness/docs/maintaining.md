@@ -152,7 +152,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       `design-harness readme-pictures`): the fixture's README, its `PRODUCT.md` →
       „Pictures" naming no top picture (`prepare` drops that bullet, so the rework
       renders two directions), as far as the direction question, that question's sheet
-      first (the two first screens at the judging viewport, light and dark) and each
+      first (the two first screens and today's at the judging viewport, light and dark) and each
       direction's top picture, light then dark, after it. The README's built text is
       checked by `doc-rules`, the facts check and the 30-second reader at the run's step
       6, so it takes no trial.

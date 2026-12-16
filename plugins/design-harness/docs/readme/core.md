@@ -297,8 +297,9 @@ option per direction, the one 3 → „Rework" recommends first and marked
 „(Recommended)", each option's description saying in its one sentence what its reading's
 FIRST-SCREEN found, then
 „Fixes only — keep the current outline" where fixes were found too, and „Verdict only —
-build nothing" (neither on a README being replaced: `docs/readme/run.md` → „The scope"); the sheet is `design-harness option-sheet` of the two first screens at
-the judging viewport, light and dark.
+build nothing" (neither on a README being replaced: `docs/readme/run.md` → „The scope"); the sheet's columns are the two first screens and, where the README exists already,
+today's (step 2's capture), each at the judging viewport, light above dark (`docs/engine/steps.md`
+→ 4 → „A choice between pictures is made on one sheet").
 
 ## 5 — Build
 

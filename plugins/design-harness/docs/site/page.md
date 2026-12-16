@@ -764,7 +764,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   small floating card is rendered again within them. Lettering in a comp is not read as
   copy (image models garble lettering). **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
   sheet"): the three cards side by side beside today's page, each
-  its two comps — today's page its same two screens —, its section list in the second one's caption (the craft bar's lists stand in step
+  its two comps — today's page its hero and the section that carries what the
+  recommended card's signature section carries, or, where none does, its first section after the
+  hero, both from step 2's captures —, its section list in the second one's caption (the craft bar's lists stand in step
   4's print, `docs/site/core.md` → 3 → „The page's sections, read as a sequence"), the run's read
   of each as its one sentence, the one it reads as strongest marked recommended, the reason in
   that option's description; no label carries
@@ -873,7 +875,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   „The pictures").
 
   **The sheet, and the recommendation.** This sheet is made for the page, as here, not with
-  `option-sheet`. It sets the drawn composition as its
+  `option-sheet`: the orchestrator writes it as an HTML page in the scratchpad, captures it whole
+  with `design-harness mock-shots`, and links the capture. Where the question is asked, its two
+  parts are headed with the names of the question's two options. It sets the drawn composition as its
   whole page shrunk to a thumbnail above its screens (and those other frames), each
   section's screen beside the comp it was drawn to (an uncomped section named so; a
   frame drawn as the second frame has none), and beside today's page as its thumbnail

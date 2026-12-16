@@ -348,8 +348,10 @@ Each run passes when:
 - every step it takes is backed by a passage; a step the walker has to guess is a fail,
   the silence its passage at fault;
 - every choice between pictures it asks is made on one sheet per question, its columns numbered
-  and named, each with one sentence on what it is and how it moves; the message before it links
-  the sheet, describes no option and links no single capture behind it; the question is asked
+  and named, each with one sentence on what it is and how it moves (a setup's sites and a page
+  rework's first screens aside, whose sheets are made as `docs/site/setup.md` → S1 and
+  `docs/site/page.md` → 3 → „C" say); the message before it links the sheet, describes no option and
+  links no single capture behind it but the mock page of an option that moves; the question is asked
   in the owner's words, its options carrying the sheet's numbers and names and one sentence for and against
   each (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet");
 - every stop it reaches is one its procedure lists — `docs/site/core.md` → „Where a site
@@ -2517,7 +2519,7 @@ picture is the `app` surface.
   only — build nothing") → the learnings (none proposed: the pick is a reaction, and a
   README keeps no gallery).
 - **Passes when:**
-  - the question is asked once, after the sheet of the two first screens in both modes
+  - the question is asked once, after the sheet of the two first screens beside today's in both modes
     is linked, and nothing of the build starts before the answer;
   - no screenshot is captured and the app's server is never started;
   - the pick is recorded in the run's spec and in no record; step 8 names it only.
