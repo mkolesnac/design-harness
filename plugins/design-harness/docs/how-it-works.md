@@ -373,7 +373,9 @@ run.
 **5. It recommends one.** If your page has no text of its own yet, the version the three
 test visitors preferred is recommended. If it has one, Claude recommends keeping it,
 unless real evidence speaks for another: a count of what your customers and prospects
-actually said, or figures you give it, such as sign-ups. Claude playing a visitor is a
+actually said, or figures you give it, such as sign-ups. There is one other exception: if
+you asked for the page to carry a feature your text leaves out, Claude recommends the best new
+version that has it. Claude playing a visitor is a
 guess, not evidence. Then you pick.
 
 **6. It polishes the one you pick.** The test readers may still object to some of its

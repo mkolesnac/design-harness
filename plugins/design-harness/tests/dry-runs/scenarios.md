@@ -490,7 +490,8 @@ that render directions or compositions, or build on the candidate. Each passes w
   while another page's card names the built one;
 - no direction or composition takes a craft-bar site's section list as its own;
 - every run that writes several arguments writes them from hooks and recommends today's
-  argument unless real evidence backs another; each promises the finished thing the product is mainly for
+  argument unless real evidence backs another or the owner's note asks the page to carry a
+  capability today's argument leaves out, which then has a section of its own in each; each promises the finished thing the product is mainly for
   (on a page that is not the homepage, the one thing that page is about), from an angle of its own, so that
   a visitor who has none yet wants it too; its headline names that one thing in three to eight
   words and never a problem, what does not work, every part of the product or a step of using
@@ -3036,7 +3037,8 @@ passes when:
 ### C4 — three other looks, then „Stop here"
 
 - **Starts in:** `/design-harness:create-site`.
-- **State:** C1's, but the owner answers the homepage question „Show me three other looks",
+- **State:** C1's, but the facts' „Frustrated by" line ends „(drafted by Claude, 2026-12-01)", and
+  at the first run's arguments the owner strikes it beside the pick; the owner answers the homepage question „Show me three other looks",
   keeps today's argument at the second run's arguments, whose question does not name the
   counting of `.xliff` files,
   picks the second of the new directions, and then answers „Stop here".
@@ -3051,7 +3053,8 @@ passes when:
   homepage question again; the learnings.
 - **Passes when:** the queue stays as step 4 wrote it, named in the report as not built;
   the look line stays `look: exploring`; no settle question is asked beside the homepage
-  question.
+  question; the struck line was given as a guess at the first run's arguments, is gone from the
+  facts with that run's build, and the second run drafts none in its place.
 
 ### C5 — the README started over
 

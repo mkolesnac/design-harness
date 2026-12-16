@@ -308,7 +308,8 @@ homepage": the argument and the look the owner picked, the preview link, the str
 taken, what the report says of the interactive element (`docs/site/interactive.md` → „On the
 page" → „The report"), what the report says to publish before the site goes live, each capability the owner
 left out at the arguments question (`docs/site/page.md` → 3 → „The material" → „Nothing is
-left out without asking"), and **the page queue** (`docs/site/whole-site.md` → 4 → „The page
+left out without asking"), each visitor whose frustration they struck there (the same, 4 →
+„What the owner corrects or strikes"), and **the page queue** (`docs/site/whole-site.md` → 4 → „The page
 queue") as the report gave it, each entry its page and its note — the queue is in no other record, and
 step 6 builds from it. Saved as „4 — The homepage".
 
@@ -342,14 +343,16 @@ What each does:
   three new directions drawn beside the built candidate (`docs/site/run.md` → „Two
   modes" → `look: exploring`). Its stops are asked; its end is a part's. A capability the
   owner left out at an earlier arguments question of this creation stays out of its
-  arguments and its pictures, and is not asked about again. When it has
+  arguments and its pictures, and is not asked about again; for a visitor whose frustration they
+  struck there, none is drafted in its place. When it has
   reported, the creation writes into its `run.md`, under „5 — The homepage question:
   other looks <n>" (<n> counting from 1), the argument and the look the owner picked there,
   its preview link, its commits, what its report says of the interactive element, what it says
-  to publish first and every capability
-  left out so far, which stand in for step 4's from then on, and saves it by
+  to publish first, every capability
+  left out and every visitor whose frustration was struck so far, which stand in for step 4's from then on, and saves it by
   that name. Where that run built nothing, what stood
-  before it stands, with any capability left out there added, and the section says so. Then
+  before it stands, with any capability left out and any visitor whose frustration was struck there added (the
+  creation takes a struck line the facts still hold out of them, in a commit of its own), and the section says so. Then
   this question again, with the preview of the look that stands. The queue stays as step 4 wrote it.
 - **Stop here** — `IDENTITY.md` records what was built as the current candidate, as
   „Keep exploring" does (`docs/site/settle.md` → „What „Keep exploring" leaves"),
@@ -376,8 +379,8 @@ Under `auto` the run takes its recommended answer at each stop — the argument,
 composition, the first screens, the pictures — and returns what only the owner can decide
 as decision-stop items (`docs/engine/steps.md` → „Unattended runs (`auto`)"); it works in
 the creation's worktree and ends with its record closed. A capability the owner left out at
-the homepage's arguments question (4 or 5, above) is left out of these pages too: that was the
-owner's answer. On a site being replaced each run is given the carried rows its page takes over,
+the homepage's arguments question (4 or 5, above) is left out of these pages too, and for a visitor whose frustration they
+struck there none is drafted in its place: that was the owner's answer, and each run is told it. On a site being replaced each run is given the carried rows its page takes over,
 and the old page is never what it recommends (`docs/site/page.md` → 3 → „C" → „The sheet, and the
 recommendation"); a form or a tool keeps what it asks for and where it sends it. After each, the creation writes
 into its `run.md`, under „6 — Page: <page>", what the run built, what it chose at each

@@ -328,7 +328,8 @@ two of its states and without script, beside the still (`docs/site/interactive.m
   three or four
   arguments built from them, compared side by side by three blind readers, given to the
   owner as text, side by side on one sheet, and picked first, today's
-  argument the recommendation unless real evidence backs another; then, while the look
+  argument the recommendation unless real evidence backs another or the owner's note asks the
+  page to carry a capability it leaves out; then, while the look
   is exploring, three design directions, each a complete language (type, palette,
   grounds, composition, how the product is shown, components, motion), rendered in the
   picked argument on the hero and one feature section at full size, written without a

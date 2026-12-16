@@ -54,7 +54,10 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   no line of the page and no place the readers gave it.
   Where the argument agent names real evidence that an argument sells better than
   today's (3 → „Several arguments on a rework"), that one comes first instead and carries
-  the mark, the evidence in its description, and „Keep today's argument" follows it. The
+  the mark, the evidence in its description, and „Keep today's argument" follows it. So too
+  where the owner's note asks the page to carry a capability that today's argument leaves out
+  (3 → „Several arguments on a rework"): the first of the new arguments in their order comes
+  first and carries the mark, its description saying that the page then carries the capability. The
   tool holds four options: where four arguments were written beside „Keep today's
   argument", the question's text names the lowest-ranked as the one to ask for under
   „Other". A combined or changed argument is taken as the pick and asked no more (3 →
@@ -168,7 +171,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   „Step 3 — Re-check what the file already says" → „A visitor with no frustration" drafts
   it; where the facts give no line of today's way either, from `PRODUCT.md` → Users and that
   visitor's persona card; and where these say nothing of it, or no visitor is known, none:
-  the arguments then answer, in their first section, what the facts' benefits put an end to. The drafts go into
+  the arguments then answer, in their first section, what the facts' benefits put an end to. So
+  too for a visitor whose frustration the owner struck at an arguments' question of the creation
+  this run is a part of (`docs/engine/create.md` → 4 to 6): none is drafted in its place. The drafts go into
   `<scratchpad>/frustrations.md`, one per visitor, each marked „(drafted by Claude,
   <date>)". The hooks agent, the argument agent and the writer are given them beside the
   facts and read them as lines of the facts. Nothing stops for them: step 4 gives them
@@ -269,7 +274,12 @@ stylesheet as built are what its first screens are drawn in and checked against 
     thing the pick brings to the homepage from another page (its prices, its questions); and, in a
     creation that replaces the site, each carried row of its list that says something of the product
     and goes with this page (`docs/engine/create.md` → 2b), resting on its row. The
-    orchestrator adds them. Of these, what a pick brings has a section of its own on the
+    orchestrator adds them. A capability the owner's note asks the page to carry (below, „Several
+    arguments on a rework") is a point too, never marked „expected": where the agent did not
+    return it, the orchestrator adds it, resting on its line of the facts or
+    on the passage of the source that states it. Where neither states it, or it is switched off
+    (above, „Built, but switched off, is no point"), it is no point: the question names it as left
+    out, with why, and the recommendation is as without the note. Of these, what a pick brings has a section of its own on the
     homepage, where a link to the page that went can land. On a page that is there to give
     one thing, the price on a pricing page, that thing is not marked: it stands in the hero
     of every argument, under the lead.
@@ -388,7 +398,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
     argument is the recommendation. The agent ranks its arguments by that evidence,
     leaving two that it backs alike, or that it does not back, unranked between them
     („The arguments, compared", below, orders those), and says, in one line for the strongest, whether it clears today's argument and on which
-    count; where none does, „Keep today's argument" is the recommendation („Where a site
+    count; where none does, „Keep today's argument" is the recommendation, save where the
+    owner's note asks the page to carry a capability it leaves out: the note outranks
+    (`docs/engine/steps.md` → 0 → „The user's notes are findings already made, read last"), and the
+    first of the new arguments in their order is, under `auto` too („Where a site
     run stops" → „The arguments, as text"; on a page that makes no argument today, that
     stop says which is).
   - **Honesty binds every argument as it binds the page:** whatever a visitor could check
@@ -927,8 +940,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     an established company at a glance. A page with a P0 layout mark standing is not the
     recommendation. Today's page is read under a neutral name like the other —
     candidates are ranked by that outcome, not by closeness to the current site
-    (`PRODUCT.md` → Product Purpose). A note that asks for a new composition, or names a
-    fault today's page holds, outranks the reading as the shared step 0 says: today's
+    (`PRODUCT.md` → Product Purpose). A note that asks for a new composition, asks
+    the page to carry a capability that the composition carries and today's page leaves out, or names a fault today's page holds, outranks the reading as the shared step 0 says: today's
     page is then not the recommendation, and the sheet prints where it ranked. After a
     structure pick that changed what the homepage carries, today's page is read beside
     the composition but is not the recommendation either, since keeping it undoes the
@@ -980,7 +993,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   card names each proof it leaves off the page and where it goes instead. It never carries a proof
   it gives no form of its own just to keep the list complete. On a whole-site run whose
   structure pass ran, the proofs the picked structure gives the homepage stay on it, and
-  a cut moves a proof only to a page that structure keeps. On a whole-site run, where the
+  a cut moves a proof only to a page that structure keeps. A capability the owner's note asks
+  the page to carry keeps its section, where the argument taken carries it: „One proof per thing shown" and a
+  picture that repeats another's (`docs/site/core.md` → 3) neither merge nor cut it; the other
+  proof gives way, or the picture is redrawn. On a whole-site run, where the
   directions are drawn and in which order a rework's stages run is „Three stages"
   (above) and `docs/site/whole-site.md` → 3.
 - **A picture of the app on a language pair and on a first screen.** On a generated
@@ -1094,7 +1110,8 @@ unchecked (`docs/engine/create.md` → 2b). The „Read from"
 line, where the run asked for it, is written too, under the „Stage" line. The file's opening is brought in line as `docs/site/facts.md` → „Step 3 —
 Re-check what the file already says" → „A visitor with no frustration" says. An Open line for it leaves the facts' „Open" list. The stamp stays, since nothing else was checked, and the
 report names the lines: the merge is the owner's yes to them. A run that builds nothing
-writes none, save a correction of a line the setup listed (above).
+writes none, save a correction of a line the setup listed (above); in a
+creation, the creation itself takes out a line struck there (`docs/engine/create.md` → 5).
 
 A rework that replaces the look rewrites `DESIGN.md` from the built site; a built
 composition rewrites its compositions, and every passage of `IDENTITY.md` that describes

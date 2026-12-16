@@ -153,6 +153,9 @@ export const SETS = {
       'docs/site/run.md',
       'tests/fixtures/profile/site/IDENTITY.md',
       'tests/fixtures/profile/site/src/pages/',
+      // N5's setup reads the project's README and CLAUDE.md, the product's name from the first.
+      'tests/fixtures/profile/README.md',
+      'tests/fixtures/profile/CLAUDE.md',
     ],
   },
   6: {
