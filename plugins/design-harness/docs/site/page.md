@@ -48,11 +48,11 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   page (4, below). One call, one question, „Which version should your <page> use?": „Keep today's argument" first,
   which the owner reads as „Keep today's text",
   and marked „(Recommended)", then the arguments in their order (3 → „The
-  arguments, compared"), each option by the number and the name its column has on the sheet,
-  its description one plain sentence on what speaks for it and what against it, which repeats
-  no line of the page and no place the readers gave it —
-  save where the argument agent names real evidence that an argument sells better than
-  today's (3 → „Several arguments on a rework"): that one then comes first and carries
+  arguments, compared"). Every option, today's included, carries the number and the name its column has on the sheet;
+  its description is one plain sentence on what speaks for it and what against it, which repeats
+  no line of the page and no place the readers gave it.
+  Where the argument agent names real evidence that an argument sells better than
+  today's (3 → „Several arguments on a rework"), that one comes first instead and carries
   the mark, the evidence in its description, and „Keep today's argument" follows it. The
   tool holds four options: where four arguments were written beside „Keep today's
   argument", the question's text names the lowest-ranked as the one to ask for under
@@ -170,8 +170,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   the arguments then start from what the facts' benefits put an end to. The drafts go into
   `<scratchpad>/frustrations.md`, one per visitor, each marked „(drafted by Claude,
   <date>)". The hooks agent, the argument agent and the writer are given them beside the
-  facts and read them as lines of the facts. Nothing stops for them: step 4 prints them
-  before the arguments, and the build writes them into the facts (5, below).
+  facts and read them as lines of the facts. Nothing stops for them: step 4 gives them
+  in the message that links the arguments' sheet, and the build writes them into the facts (5, below).
 - **The material — what the product does that a visitor would tell a colleague about.** An
   argument written from a few bare capabilities retells them, whatever its angle. So on every
   run that starts a hooks agent, once the site inventory is back and before that agent and
@@ -540,8 +540,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   tie by the first places, then by how many would read on, then by the argument agent's
   own reading. The product facts' ranking and the benefits' order decide nothing here. The order
   is a model's reading and no real evidence: it orders the new arguments and never clears
-  today's. Nothing is rewritten for it: the readers' places and the first one's doubt
-  stand under each argument on the sheet (4, below).
+  today's. Nothing is rewritten for it: the readers' places
+  stand under each argument on the sheet, with its weak spot (4, below).
 - **The picked argument's round — one more, on the lines that will ship.** Every argument
   gets one fix round, since all but one are dropped. Once the owner has picked one (under
   `auto`, once the run has taken the recommended one), and before anything is drawn, each of
@@ -550,7 +550,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   the argument agent's check, a word of the register reading. A line is a heading, a lead or a
   caption, written and taken whole; a mark counts where it stands on the line as the owner read it,
   not where the first round answered it.
-  - **What is not sent:** a line the owner worded, chose from its runners-up or said to keep;
+  - **What is not sent:** a line the owner worded or said to keep;
     a line the writer kept with its reason; and a mark no wording can answer — a doubt that
     asks for proof nobody has made yet, which is an item of the content to make (step 4), or
     an `edit` the product facts or the facts' „Stage" line rule out. With nothing left to
@@ -571,10 +571,15 @@ stylesheet as built are what its first screens are drawn in and checked against 
     (`docs/site/core.md` → 3 → „The copy path"). A wording the owner dictated is the
     exception: it is used as given, its mark in the report (there, „What the owner's words
     change").
+  - **The argument's file changes only then.** The writer returns its new lines, and the
+    orchestrator puts each one taken into the argument's file (`docs/site/core.md` → 3 → „The
+    writer"), the line it replaced first among its runners-up, and takes out one left out as
+    untrue. A combined or changed argument gets a file of its own in the same form. What is
+    drawn and built next takes its lines from there.
   - **The owner sees it and is not asked.** One message prints each line taken, the line it
     replaced first among its runners-up, each mark that stands, each line left out as
     untrue, and the headline's two other candidates, which no earlier print gave; with no
-    round, those two alone. The run goes on. A line
+    round, the marks that stand, each line left out as untrue and those two. The run goes on. A line
     the owner then asks to have back is a runner-up swapped in afterwards (below).
   - „Keep today's argument" has no such round. A combined or changed argument has its own
     (below).
@@ -987,19 +992,26 @@ what the sheet cannot:
   argument", „Today's text" and `copy/today.md`. An argument also takes `--for`, its sentence
   on who it is for; `--readers`, its three places with the comparison readers and whether
   the copy reader would take the door („Ranked 1st, 1st and 3rd; a fourth would try it"); and
-  `--weak`, in a few plain words, what held the copy reader back or, where nothing did, the
-  first comparison reader's doubt. Look at the picture before it is linked: a line cut off or
-  a word of the run's own in it is mended in its file. Under `auto` no sheet is made.
+  `--weak`, in a few plain words, what held the copy reader back; where nothing did, the
+  doubt left with a comparison reader who ranked it first; where none did, what made one
+  close it; with none of these, the flag is left out. Look at the picture before it is linked: a line cut off or
+  a word of the run's own in it is mended in its file. Each time the question is asked again,
+  for a new round or because a line changed, the sheet is drawn again from the files as they
+  then stand, as `messages-2.png`, then `messages-3.png`, and linked in a short message before
+  the question; a new round's arguments get files of new names.
 - **The message**, after the diagnosis and right before the question. It holds, in a line or
   two each and in this order:
   1. what the owner is choosing: what the page says, each column a version of its whole text,
-     and what is chosen later;
+     and what is chosen later; where the copy path changed lines of today's page, also that
+     „Today's text" shows them already improved, and how many;
   2. the sheet, as a markdown link with its full absolute path;
   3. what the owner may have to correct, only where there is any: each frustration the run
      drafted (3 → „A visitor with no frustration in the facts is given one first"), in full,
-     as a guess the product facts did not give; and, in one sentence, the selling points the
-     arguments use and the product facts lack (3 → „The material"), each in a few words, with
-     the doc they were read in and that the build adds them to the facts. Where no source
+     as a guess the product facts did not give; in one sentence, the selling points of the
+     material the product facts lack, used by an argument or not (3 → „The material"), each in a few words, with
+     the doc they were read in and that the build adds them to the facts; and, by its number, each
+     version that still holds a line the argument agent finds untrue, saying that the line is
+     written again or left out if that version is picked. Where no source
      could be read, that the versions rest on the facts alone. A carried row marked unchecked is
      no part of what the build adds: it is named as the owner's to confirm (5, below);
   4. where there was no voice digest, or its export day is more than
@@ -1011,11 +1023,17 @@ what the sheet cannot:
   hook, note or runner-up and no mark on a line: what still stands on the picked argument's lines is printed after its
   round (3 → „The picked argument's round"), and today's changed lines with their runners-up
   (`docs/site/core.md` → 4 → „The lines with their runners-up") once the owner has kept
-  today's argument.
+  today's argument, here or through a later „Keep today's page" that builds them
+  (`docs/site/core.md` → 3 → „The copy-fit pass").
 - **What the owner corrects or strikes** comes beside their pick, under „Other". A corrected
   frustration replaces the draft, and the picked argument's lines that rest on it are written
   again as a changed argument's are (3 → „What the owner's words change"); a struck point
   leaves the arguments' lines as a correction changes them.
+- **Under `auto`** no sheet is made and nothing is asked. Once the taken argument's round is
+  done, step 4 prints that argument's name and who it is for, why it is the recommended one,
+  its lines with the marks that stand, the names of those passed over, and items 3 and 4 of
+  the message; where today's argument is taken, its changed lines as `docs/site/core.md` → 4
+  → „The lines with their runners-up" says.
 
 On a run that will render directions or compositions the question is asked before
 any is drawn; the directions agent starts

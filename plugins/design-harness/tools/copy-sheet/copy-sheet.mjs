@@ -20,7 +20,7 @@
  * that says how to read the sheet.
  *
  * An option's file holds one page's words in Markdown, a "## " heading per section in
- * the page's order, the hero first, each text on one line:
+ * the page's order, the hero first:
  *
  *   ## Hero
  *   **Headline:** Stop retyping word counts into invoices
@@ -34,11 +34,12 @@
  *   **Picture:** an invoice with its list of files
  *   - **Word files**: an entry of a list on the page, such as a question and its answer
  *
- * The fields are Headline or Heading, Lead, Text (any other line a visitor reads, as
- * many as there are), Button, and Caption or Picture, which draw the grey box and
+ * The fields are Headline or Heading, Lead, Text (any other line a visitor reads, a
+ * second button included, as many as there are), Button, and Caption or Picture, which draw the grey box and
  * whose words stay off the sheet. Another field is refused, so no line goes missing
- * unseen. Section names, runners-up and any other line are the run's own notes and
- * are left off.
+ * unseen. A text may run on over the next lines, up to an empty one. Section names,
+ * runners-up (a list entry that opens on its number) and any other line are the run's
+ * own notes and are left off.
  *
  * Writes the sheet's HTML beside --out as `_<name>.html`, saves its capture as --out
  * and prints that absolute path, ready to be linked to the owner as a markdown link.

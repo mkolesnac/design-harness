@@ -89,7 +89,7 @@ the recommended direction is picked). Read every hunk against them where the dif
 touches `docs/site/`, `docs/ui/`, `docs/readme/`, `docs/engine/steps.md`,
 `tools/questions/`, `setup/templates/PRODUCT.template.md` (its Voice binds a page's
 lines), or a tool a run draws or reads with (`blind-read`, `blind-set`, `image`,
-`page-mock`, `mock-shots`, `option-sheet`, `evaluate-copy`, `md-preview`,
+`page-mock`, `mock-shots`, `option-sheet`, `copy-sheet`, `evaluate-copy`, `md-preview`,
 `readme-pictures`, `doc-rules`). A change that only
 deletes a superseded passage, repairs a reference or moves text needs no trial. Name in the
 report which kinds the change is. Where it is none, name the files of that list it touches

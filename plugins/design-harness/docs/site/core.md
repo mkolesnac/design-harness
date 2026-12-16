@@ -1030,7 +1030,8 @@ from the layout component the page imports). A whole-site run's inventory:
   compositions — in a later return, once resumed with the hooks and once their own copy
   path is done — the three or four arguments, ranked by real evidence where there is any
   (what it does not rank, the comparison readers order: `docs/site/page.md` → 3 → „The
-  arguments, compared"), each with its
+  arguments, compared"), each with its name and its sentence on who it is for
+  (`docs/site/page.md` → 3 → „Several arguments on a rework"), its
   lines and whether that evidence clears today's argument.
 - **The copy path — from notes to lines.** It runs in every site run: a run whose
   argument agent changes no line starts no writer (save for the description of a page
@@ -1072,12 +1073,17 @@ from the layout component the page imports). A whole-site run's inventory:
     draft, with no version in another language in between. For several arguments
     its prompt carries `docs/site/page.md` → 3 → „A pain picks the promise, and the page
     says it plainly" whole and the register sheet (there, „The register"), and it writes each
-    argument's page into a file of its own, `<scratchpad>/copy/<argument>.md`, in the form
+    argument's page into a file of its own, `<scratchpad>/copy/<argument>.md` (the argument's
+    name in lower case, hyphens for spaces), in the form
     `design-harness copy-sheet --help` gives, which the owner's sheet is drawn from
-    (`docs/site/page.md` → 4): every line a visitor would read, its runners-up under it, and
-    the fix rounds change the lines there. Where the page makes an argument today, it writes
-    one file more, `copy/today.md`, the page's lines in rendered order as „Keep today's
-    argument" would leave them. For the hero headline and
+    (`docs/site/page.md` → 4): every line a visitor would read, its runners-up under it. The
+    first fix round changes the lines there; after the owner's pick the orchestrator does
+    (there, 3 → „The picked argument's round"). It is not the evaluator's copy file (below),
+    which has a form of its own. Where the question will offer „Keep today's argument", the writer adds
+    `copy/today.md` once today's changed lines are final, from the page's strings in rendered
+    order (`design-harness page-text`) and the names of the sections that hold a picture, both given to it
+    for this: every line as „Keep today's argument" would leave it, the changed ones in place or,
+    after a structure pick that changed what the homepage carries, today's served lines. For the hero headline and
     every changed heading it writes three candidates, each passing Voice, ranks them and
     returns the best first with one line on why it beats the others; leads, captions and
     buttons once. It reads the page through once more in place, every line beside the
@@ -1172,8 +1178,8 @@ from the layout component the page imports). A whole-site run's inventory:
       the argument agent's check after the round reads it three ways („The argument
       agent's check"). After that round the reader reads the argument whole once more,
       for these two questions, and reads per section only a section whose heading or
-      lead that round wrote from a changed note. Its last answers reach the owner in a few words under each argument on the sheet of
-      the arguments stop, whatever they say (`docs/site/page.md` → 4), and rank nothing: how a model reading as a visitor answers is not
+      lead that round wrote from a changed note. Whether it would take the door, and what held it back, reach the owner in a few words under each argument on the sheet of
+      the arguments stop, whatever the answer (`docs/site/page.md` → 4), and rank nothing: how a model reading as a visitor answers is not
       evidence (`docs/site/page.md` → 3 → „Several arguments on a rework"). Today's
       argument is not read whole: its lines go through the copy path as on any run,
       and „Keep today's argument" reaches the owner without these answers.
@@ -1944,8 +1950,9 @@ from the layout component the page imports). A whole-site run's inventory:
   site run stops" → „The arguments, as text"), one line saying so. On a run that wrote
   several arguments, the sheet of them stands in place of this print:
   `docs/site/page.md` → 4.
-- **The lines with their runners-up.** (On a run that wrote several arguments, when and which:
-  `docs/site/page.md` → 4.) Every changed heading and lead is printed as the
+- **The lines with their runners-up.** (Of a page the run wrote several arguments for, when and which: `docs/site/page.md` → 4,
+  which stands there in place of the shared step 4's „every new line of copy verbatim". The lines of every
+  other page, and those a picked structure adds, are printed as here, after the arguments' answer.) Every changed heading and lead is printed as the
   writer ranked it — the line the run builds unless one taken after the owner's pick replaces it (5 → „The spec"), then its runners-up under it, with any mark
   the copy path left on it („not evaluated" included, which a runner-up carries when the
   line above it passed) and any copy-fit finding still open on its section (3), a newly
@@ -1976,7 +1983,8 @@ from the layout component the page imports). A whole-site run's inventory:
 - **The spec.** The picked first screens are the target, one per section, and the spec
   names each with its mock file — and a picture the owner picked at „The redrawn
   pictures" is the target for its section, named with its candidate's mock file; their
-  copy is each line as it last stood: step 4's, as printed, unless it was replaced, swapped
+  copy is each line as it last stood: step 4's, as printed, or, of an argument picked from
+  several, as its file holds it after its round (3 → „The writer"), unless it was replaced, swapped
   back, worded by the owner, written for a new section or left out since. Each motion those screens carry is listed in the spec by
   the line the agent that built it in the mock returned (3 → „Graphics built in the
   page, and their motion"), and as standing at its final frame under reduced motion. A

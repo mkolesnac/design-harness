@@ -92,35 +92,51 @@ export function parseArgs(argv) {
  * A page's words from its file: `{ sections: [{ name, heading, lead, text, button,
  * picture, items: [{ name, text }] }] }`, the first section the hero, or `{ error }`.
  * A field the sheet does not know is refused, so no line of the page goes missing
- * from it unseen; a runner-up (`- 2 …`) and any other line are the run's own notes.
+ * from it unseen; a text runs on over the lines right under it; a runner-up (`- 2 …`)
+ * and any other line are the run's own notes.
  */
 export function parsePage(markdown) {
   const sections = [];
   let section = null;
+  let more = null; // adds a line to the text it runs on from
   for (const raw of markdown.split(/\r?\n/)) {
     const line = raw.trim();
     const title = line.match(/^##\s+(.+)$/);
     if (title) {
       section = { name: title[1], items: [] };
       sections.push(section);
+      more = null;
       continue;
     }
     const item = line.match(/^[-*]\s+\*\*(.+?)\*\*\s*(.*)$/);
     const field = line.match(/^\*\*([^*]+?):\*\*\s*(.*)$/);
-    if (!item && !field) continue;
+    if (!item && !field) {
+      if (line === '' || /^([-*]|\d+\.)\s/.test(line)) more = null;
+      else if (more) more(line);
+      continue;
+    }
+    more = null;
     if (!section) return { error: `„${line}" comes before the first "## " section` };
     if (item) {
-      section.items.push({ name: item[1].replace(/:$/, ''), text: item[2].replace(/^\([^)]*\)/, '').replace(/^\s*:/, '').trim() });
+      if (/^\d+\b[^\p{L}]*$/u.test(item[1])) continue;
+      const entry = { name: item[1].replace(/:$/, ''), text: item[2].replace(/^\([^)]*\)/, '').replace(/^\s*:/, '').trim() };
+      section.items.push(entry);
+      more = (l) => { entry.text = `${entry.text} ${l}`.trim(); };
       continue;
     }
     const name = field[1].replace(/\s*\(.*$/, '').toLowerCase();
     const key = Object.hasOwn(FIELDS, name) ? FIELDS[name] : null;
     if (!key) return { error: `section „${section.name}" holds a field the sheet does not know, „${field[1]}" (known: Headline, Heading, Lead, Text, Button, Caption, Picture)` };
     if (!field[2]) return { error: `section „${section.name}": „${field[1]}" has no words on its line` };
-    if (key === 'picture') section.picture = true;
-    else if (key === 'text' && section.text) section.text += `\n${field[2]}`;
+    if (key === 'picture') {
+      section.picture = true;
+      continue;
+    }
+    if (key === 'text' && section.text) section.text += `\n${field[2]}`;
     else if (section[key]) return { error: `section „${section.name}" holds two of „${field[1]}"` };
     else section[key] = field[2];
+    const into = section;
+    more = (l) => { into[key] += ` ${l}`; };
   }
   if (sections.length === 0) return { error: 'no "## " section in it' };
   if (!sections[0].heading) return { error: `its first section, „${sections[0].name}", has no **Headline:**` };

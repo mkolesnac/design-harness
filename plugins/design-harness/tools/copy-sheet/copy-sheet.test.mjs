@@ -84,6 +84,13 @@ describe('parsePage', () => {
     ]);
   });
 
+  test('a text runs on over the next lines, and a runner-up is left off however it is marked', () => {
+    const { sections } = parsePage('## Hero\n**Headline:** Stop retyping\nword counts\n- **2:** Get paid sooner\n- 3: Bill faster\nand better\n\nWhy the first: it is plain.\n**Picture:** an invoice\nwith its files\n- **Word files**: counted as\nthe agency counts');
+    expect(sections).toEqual([
+      { name: 'Hero', heading: 'Stop retyping word counts', picture: true, items: [{ name: 'Word files', text: 'counted as the agency counts' }] },
+    ]);
+  });
+
   test('refuses a page whose words would go missing from the sheet', () => {
     expect(parsePage('').error).toMatch(/no "## " section/);
     expect(parsePage('**Lead:** x').error).toMatch(/before the first/);

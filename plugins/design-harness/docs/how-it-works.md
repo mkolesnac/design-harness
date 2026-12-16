@@ -298,77 +298,86 @@ whom, in what order. And it lets you choose the site's *look*.
 
 ### The page's message
 
-A run that redesigns a page writes three or four versions of the page's whole text. Each
-makes a different message. You see them side by side in one picture, and you pick one or keep
-the text the page has. A small fix never asks.
+A run that redesigns a page writes three or four versions of the page's whole text, each
+built on a different message. Claude gives you a link to one picture that shows them side
+by side, and you pick one. If your page already has a text of its own, it stands beside
+them and you can keep it. If you like none, choose "Other" in the question and type what
+you want instead, such as two versions combined or a new set. A small fix never asks.
 
 In the picture each version is a column: the whole page from top to bottom as a plain grey
 sketch, with the words a visitor would read and grey boxes where pictures will go. Above
-each column stand its name and who it is for, and below it what the test readers said. The
-sketches all look alike on purpose, because you are choosing only the words. The look and the
-layout come afterwards.
+each column stand its name and who it is for. Below it stands what the *test readers*
+said: other Claudes who read the versions as your visitor would (step 4). The sketches all
+look alike on purpose, because you are choosing only the words. You choose the look or the
+layout next, from designs drawn with the words you picked.
 
 **1. Claude gathers what there is to say.** It reads your product's README and the guides
 written for your customers, and lists what a visitor would tell a colleague about: what
-they get, what they choose, how they can tell it beats what they do today. It sets this beside your
-**product facts**, the file that says what your product does, costs and never does
-(`product-facts.md`). If your site lives in another repository than your product, Claude
-asks where it can read about the product, unless you already said so at setup. It asks
-once and remembers the answer.
+they get, what they choose, how they can tell it beats what they do today. It sets this
+beside your **product facts**, the file that says what your product does, costs and never
+does (`product-facts.md`). If your site lives in another repository than your product,
+Claude asks where it can read about the product, unless you already said so at setup. It
+asks once and remembers the answer.
 
 **2. It fills the gaps and shows you.** Two things may be missing from your product facts:
 something your product's own docs say it does, and what bothers your visitors about the
 way they manage today. Claude takes the first from your docs and drafts the second as its
-own guess. You see both next to the link to the picture. To refuse or correct one, say so under "Other"
-when you pick a message. What you leave standing is written into your product facts when
-the page is built, the guesses marked as guesses. Like the page itself it is on the run's
-branch, so your main branch gets it only when you merge.
+own guess. You see both next to the link to the picture. To refuse or correct one, choose
+"Other" in the question and type it beside your pick. Claude then rewrites the lines that
+rested on it. What you leave standing is written into your product facts when the page is
+built, the guesses marked as guesses. Like the page itself it is on the run's branch, so
+your main branch gets it only when you merge.
 
-**3. It writes the messages.** Each starts from a different thing that bothers your visitors.
-Its headline names that problem, or what the visitor gets, so that someone who reads
-nothing else knows what the product is for. Each section then makes one of the points Claude
-gathered, never a step of how the product works. The tone follows the sites you picked to
-match: Claude reads how they word their homepages and writes yours as short and as direct.
-Whatever a visitor could check, such as a feature, a number or a guarantee, comes from your
-product facts or your product's docs.
+**3. It writes the versions.** Each starts from a different thing that bothers your
+visitors. Its headline names that problem, or what the visitor gets, so that someone who
+reads nothing else knows what the product is for. Each section then makes one of the
+points Claude gathered, never a step of how the product works. The tone follows the sites
+you want yours to measure up to, which you named at setup: Claude reads how they word
+their homepages and writes yours as short and as direct. Whatever a visitor could check,
+such as a feature, a number or a guarantee, comes from your product facts or your
+product's docs.
 
-**4. Other Claudes read them.** None of them has seen the run.
+**4. The test readers read them.** They are other Claudes, and none of them has seen the
+run.
 
-- An **editor** gets the words of each message mixed in with the words of two of the sites
-  you picked, not knowing which are yours. It marks every line an established company would be embarrassed to publish,
-  because it is chatty, pushy, sentimental or vague. Claude rewrites those lines once before you see them.
-- A **visitor** reads each message alone, knowing how it manages today. It says what it
-  would remember, and whether it would take the page's next step, such as asking for
+- An **editor** gets the words of each version mixed in with the words of two of the sites
+  you named, not knowing which are yours. It marks every line an established company would
+  be embarrassed to publish, because it is chatty, pushy, sentimental or vague. Claude
+  rewrites those lines once before you see them.
+- A **test visitor** reads each version alone, knowing how it manages today. It says what
+  it would remember, and whether it would take the page's next step, such as asking for
   access, or carry on as it does now. A "yes" must quote the line that convinced it, and
-  one that quotes nothing counts as a "no". After a "no", Claude reworks that message
-  once. You see the final answer below the message's column.
-- **Three more visitors** each compare all the new messages side by side. Their choice
-  decides the order you see them in, and each message shows the places it got.
+  one that quotes nothing counts as a "no". After a "no", Claude reworks that version
+  once. You see the final answer below its column.
+- **Three more test visitors** each rank all the new versions side by side. Their ranking
+  decides the order you see them in, and below each column you see the three places it
+  got.
 
-**5. It recommends one.** If your page has no message yet, the one the three visitors
-preferred is recommended. If your page already has a message, Claude recommends keeping it,
+**5. It recommends one.** If your page has no text of its own yet, the version the three
+test visitors preferred is recommended. If it has one, Claude recommends keeping it,
 unless real evidence speaks for another: a count of what your customers and prospects
-actually said, or figures you give it, such as sign-ups. Claude playing a visitor is a guess, not
-evidence.
+actually said, or figures you give it, such as sign-ups. Claude playing a visitor is a
+guess, not evidence. Then you pick.
 
-**6. It polishes the one you pick.** The readers may still object to some of its lines, such
-as a sentence that sounds stiff. Once you have picked a message, Claude rewrites those
-lines once more and has them read again. A new line is used only if it does better than the
-one you picked. Claude shows you each change beside the old line, any objection that is left,
-and two other headlines it wrote for the page. You can ask for an old line or another headline. It never rewrites a line you worded yourself or said to keep.
-A line that isn't true is left out, unless you worded it: then it is used, and the report
-says so.
+**6. It polishes the one you pick.** The test readers may still object to some of its
+lines after the first rewrite, such as a sentence that sounds stiff. Claude rewrites those
+lines once more and has them read again. A new line is used only if it does better than
+the one you picked. Claude then shows you each change beside the old line, any objection
+that is left, and two other headlines it wrote for the page. It goes on without waiting
+for an answer, and you can ask for an old line or another headline whenever you like. It
+never rewrites a line you dictated or said to keep. A line that doesn't match your product
+facts is left out. If you dictated that line, Claude uses it as you wrote it and warns you
+in the report.
 
-**To give Claude real evidence**, export your conversations from wherever they live: calls,
-demos, interviews, support messages or sales notes, as a CSV file or as text. Leave out
-the columns with names, e-mails and phone numbers. Then run
-`/design-harness:improve web voice <the files>`. Claude shows you how it will read the
-export, and after your yes it writes a summary to `audience/voice.md`: what bothers people
-about the way they manage today, the reasons they gave for saying no, and what made others
-buy, each with counts. Each export replaces the whole
-summary, so export the whole period you want counted, not only what is new. After two
-months a run's report says the summary is too old, and you make it again from a fresh
-export.
+**To give Claude real evidence**, export your conversations from wherever they live:
+calls, demos, interviews, support messages or sales notes, as a CSV file or as text. Leave
+out the columns with names, e-mails and phone numbers. Then run
+`/design-harness:improve web voice <the files>`. Claude shows you how it will read the export, and after your yes
+it writes a summary to `audience/voice.md`: what bothers people about the way they manage
+today, the reasons they gave for saying no, and what made others buy, each with counts.
+Each export replaces the whole summary, so export the whole period you want counted, not
+only what is new. After two months a run's report says the summary is too old, and you
+make it again from a fresh export.
 
 ### The site's look: still being chosen, or settled
 
