@@ -1076,9 +1076,12 @@ from the layout component the page imports). A whole-site run's inventory:
     argument's page into a file of its own, `<scratchpad>/copy/<argument>.md` (the argument's
     name in lower case, hyphens for spaces), in the form
     `design-harness copy-sheet --help` gives, which the owner's sheet is drawn from
-    (`docs/site/page.md` → 4): every line a visitor would read, its runners-up under it. The
-    first fix round changes the lines there; after the owner's pick the orchestrator does
-    (there, 3 → „The picked argument's round"). It is not the evaluator's copy file (below),
+    (`docs/site/page.md` → 4): every line a visitor would read, its runners-up under it, and a
+    `Picture` line in each section whose proof the argument agent gave a picture as its carrier,
+    the names of those sections given to it with the notes and nothing else of the pictures. The
+    first fix round changes the lines there; every later change, before the owner's pick or
+    after it, is put there by the orchestrator (there, 3 → „The picked argument's round"; 4 →
+    „The sheet"). It is not the evaluator's copy file (below),
     which has a form of its own. Where the question will offer „Keep today's argument", the writer adds
     `copy/today.md` once today's changed lines are final, from the page's strings in rendered
     order (`design-harness page-text`) and the names of the sections that hold a picture, both given to it

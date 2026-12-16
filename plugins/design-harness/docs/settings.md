@@ -573,7 +573,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   what the digest does not say; no names, organisations, towns, phone numbers, e-mails or registry numbers.
 - **Written by:** `/design-harness:improve <s> voice <export…>` only. A run never starts it.
 - **Read by:** the hooks agent, as committed in the run's own tree (`docs/site/page.md`
-  → 3 → „Hooks"); step 4's print of the hooks; `/design-harness:improve <s> voice`'s
+  → 3 → „Hooks"); step 4's message before the arguments
+  question, for whether there is a digest and how old it is (`docs/site/page.md` → 4); `/design-harness:improve <s> voice`'s
   step 2, the mapping in its stamp.
 - **When absent, or older than `defaults.voice.maxAgeMonths`:** not checked by `config
   show` (it is optional). The hooks cite the product facts only, the persona cards

@@ -91,6 +91,10 @@ describe('parsePage', () => {
     ]);
   });
 
+  test('a picture needs no words', () => {
+    expect(parsePage('## Hero\n**Headline:** x\n## The count\n**Heading:** y\n**Picture:**').sections[1].picture).toBe(true);
+  });
+
   test('refuses a page whose words would go missing from the sheet', () => {
     expect(parsePage('').error).toMatch(/no "## " section/);
     expect(parsePage('**Lead:** x').error).toMatch(/before the first/);

@@ -493,8 +493,8 @@ that render directions or compositions, or build on the candidate. Each passes w
   guarantee the product facts and „Trust is content" do not hold; the owner is shown them as whole pages side by side
   on one `copy-sheet`, today's text a column where the page makes an argument today, each named by what the
   visitor gets and who it is for, in a message that repeats none of their lines, prints no hook, runner-up or mark and
-  links none of the files behind the sheet, the question's options carrying the sheet's numbers and names; and under each column stand, in a few words, the copy reader's
-  answers on the whole argument — given as the visitor who has today's way to fall back
+  links none of the files behind the sheet, the question's options carrying the sheet's numbers and names; and under each argument's column, today's aside, stand in a few words
+  its places with the comparison readers and whether the copy reader would take the door, with what held it back — answers given as the visitor who has today's way to fall back
   on, a yes quoting the line that moved it, a yes without one counted as a no —, which
   rank nothing;
 - the look or a page settles only on the owner's answer to the settle question
@@ -654,8 +654,8 @@ R1–R3. Each passes when:
 - **Passes when:** the worktree is entered at step 1 and `config show` run again in it;
   the site's dependencies are installed in it as `site/CLAUDE.md` says before its server
   starts; the invoice screen is read before the hero's picture is judged (the step-3
-  rule); the hooks cite the voice digest's counts and its export
-  day; no argument opens on the visitor's doubt („my spreadsheet already does it"), which a
+  rule); the hooks cite the voice digest's counts, and the message that links the arguments' sheet says
+  nothing of the digest, whose export day is within `defaults.voice.maxAgeMonths`; no argument opens on the visitor's doubt („my spreadsheet already does it"), which a
   section answers, and no headline promises only that the visitor can tell whether the
   product worked; a capability the facts state and the published version lacks is kept, and
   the arguments question names it in its own text; three directions, each its own language,

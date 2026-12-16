@@ -17,7 +17,8 @@ line gives, since its structure stop may make the homepage a page rework, and fo
 for the homepage from the structure stop where the pick changes what the homepage
 carries (`docs/site/run.md` → „The files a run reads"). It adds to the steps
 and sections of those two files under the same numbers and names, and replaces no
-sentence of either.
+sentence of either, but the shared step 4's „every new line of copy verbatim", which 4
+(below) stands in place of on a run that wrote several arguments.
 
 ## Two modes
 
@@ -571,7 +572,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
     (`docs/site/core.md` → 3 → „The copy path"). A wording the owner dictated is the
     exception: it is used as given, its mark in the report (there, „What the owner's words
     change").
-  - **The argument's file changes only then.** The writer returns its new lines, and the
+  - **The argument's file changes once a new line is taken.** The writer returns its new lines, and the
     orchestrator puts each one taken into the argument's file (`docs/site/core.md` → 3 → „The
     writer"), the line it replaced first among its runners-up, and takes out one left out as
     untrue. A combined or changed argument gets a file of its own in the same form. What is
@@ -995,14 +996,17 @@ what the sheet cannot:
   `--weak`, in a few plain words, what held the copy reader back; where nothing did, the
   doubt left with a comparison reader who ranked it first; where none did, what made one
   close it; with none of these, the flag is left out. Look at the picture before it is linked: a line cut off or
-  a word of the run's own in it is mended in its file. Each time the question is asked again,
+  a word of the run's own in it is mended in its file. Where an answer changes lines and picks no argument (3 → „Nothing is
+  left out without asking"), the orchestrator puts each new line into its argument's file once
+  the copy path has passed it. Each time the question is asked again,
   for a new round or because a line changed, the sheet is drawn again from the files as they
   then stand, as `messages-2.png`, then `messages-3.png`, and linked in a short message before
   the question; a new round's arguments get files of new names.
 - **The message**, after the diagnosis and right before the question. It holds, in a line or
   two each and in this order:
   1. what the owner is choosing: what the page says, each column a version of its whole text,
-     and what is chosen later; where the copy path changed lines of today's page, also that
+     and what is chosen later; where `copy/today.md` holds lines the copy path changed (after a
+     structure pick that changed what the homepage carries it holds none), also that
      „Today's text" shows them already improved, and how many;
   2. the sheet, as a markdown link with its full absolute path;
   3. what the owner may have to correct, only where there is any: each frustration the run
@@ -1024,7 +1028,9 @@ what the sheet cannot:
   round (3 → „The picked argument's round"), and today's changed lines with their runners-up
   (`docs/site/core.md` → 4 → „The lines with their runners-up") once the owner has kept
   today's argument, here or through a later „Keep today's page" that builds them
-  (`docs/site/core.md` → 3 → „The copy-fit pass").
+  (`docs/site/core.md` → 3 → „The copy-fit pass") — not after a structure pick that changed what
+  the homepage carries, which sets them aside („Where a site run stops" → „The arguments, as
+  text").
 - **What the owner corrects or strikes** comes beside their pick, under „Other". A corrected
   frustration replaces the draft, and the picked argument's lines that rest on it are written
   again as a changed argument's are (3 → „What the owner's words change"); a struck point
@@ -1032,7 +1038,7 @@ what the sheet cannot:
 - **Under `auto`** no sheet is made and nothing is asked. Once the taken argument's round is
   done, step 4 prints that argument's name and who it is for, why it is the recommended one,
   its lines with the marks that stand, the names of those passed over, and items 3 and 4 of
-  the message; where today's argument is taken, its changed lines as `docs/site/core.md` → 4
+  the message, without item 3's versions that hold an untrue line; where today's argument is taken, its changed lines as `docs/site/core.md` → 4
   → „The lines with their runners-up" says.
 
 On a run that will render directions or compositions the question is asked before

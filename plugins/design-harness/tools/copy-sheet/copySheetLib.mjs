@@ -127,11 +127,11 @@ export function parsePage(markdown) {
     const name = field[1].replace(/\s*\(.*$/, '').toLowerCase();
     const key = Object.hasOwn(FIELDS, name) ? FIELDS[name] : null;
     if (!key) return { error: `section „${section.name}" holds a field the sheet does not know, „${field[1]}" (known: Headline, Heading, Lead, Text, Button, Caption, Picture)` };
-    if (!field[2]) return { error: `section „${section.name}": „${field[1]}" has no words on its line` };
     if (key === 'picture') {
       section.picture = true;
       continue;
     }
+    if (!field[2]) return { error: `section „${section.name}": „${field[1]}" has no words on its line` };
     if (key === 'text' && section.text) section.text += `\n${field[2]}`;
     else if (section[key]) return { error: `section „${section.name}" holds two of „${field[1]}"` };
     else section[key] = field[2];
