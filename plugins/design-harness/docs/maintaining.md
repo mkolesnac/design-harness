@@ -180,10 +180,11 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     - `ui`, a change to what a product-UI run's directions must be or keep, or to how
       the set is compared before the owner sees it (`docs/ui/core.md` → 3 → „Rework"):
       the fixture's invoice list (`/invoices/`, signed in through `/login/`) alone, as
-      far as the comparison sheet (`option-sheet`), that sheet first and the
-      directions' captures after it, and, where the change is to where a direction moves
-      or what its motion must be, after each direction that moves one sheet of its films'
-      frames, as `look` has them. A change to `docs/ui/new-screen.md`'s directions is
+      far as the comparison sheet (`option-sheet`), that sheet alone, as a run's owner
+      is shown it, and, where the change is to where a direction moves or what its motion
+      must be, after it one sheet of each moving direction's films' frames, as `look` has
+      them. The directions' captures and mock pages stay in the sample's `work/`, for a
+      maintainer to open where the owner asks. A change to `docs/ui/new-screen.md`'s directions is
       tried the same way, on one new screen briefed beside the invoice list. A run's
       built screens are code, which the build's checks and the finish reviewer already
       judge, so they take no trial.
