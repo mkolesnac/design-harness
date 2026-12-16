@@ -113,15 +113,20 @@ and why none of the eight applies.
    node plugins/design-harness/tests/trial.mjs prepare --kind <kind> --base HEAD --intent <intent> --out <scratchpad>/trial-<kind>
    ```
 
-   Write the stage's input into the trial's `input.md` (maintaining.md's bullet „One
-   input" says what it holds for each kind), once, before any sample runs. For a change to
-   the Voice rules, write each arm's rules into its samples first („The arms").
-3. Start one fresh background `general-purpose` agent per sample, all at once. Each is
-   given only the line `prepare` printed for its sample, the trial's `input.md`, and from
-   maintaining.md the bullet „One fresh background agent per sample" and its kind's entry
-   under „What each kind runs and judges", as its rules. Read none of their output while
-   they run. A sample that fails is run again as that bullet says.
-4. Once every sample has written its sheet, run `trial.mjs blind <folder>`. Show the owner
+   Write the stage's input into the trial's `input/input.md`, the files it names beside it
+   (maintaining.md's bullet „One input" says what it holds for each kind), once, before any
+   sample runs. For a change to the Voice rules, write each arm's rules into its samples
+   first („The arms").
+3. Run the samples, never as agents of this session, which would hand them the maintainer's
+   saved notes (maintaining.md → „One clean session per sample"). In one background command:
+
+   ```
+   node plugins/design-harness/tests/trial.mjs run <folder> --model <the model this session runs on>
+   ```
+
+   It ends when every sample has, with a line for each. Read none of their output. Where a
+   sample failed, run the same command once more: it starts only that one, afresh.
+4. Once every sample is done, run `trial.mjs blind <folder>`. Show the owner
    the two labels side by side: for a kind that draws, one sheet per label
    (`plugins/design-harness/bin/design-harness option-sheet`, one option per sample, its
    files in their numbered order), both opened with one `open <png> <png>`; for
@@ -146,12 +151,11 @@ and why none of the eight applies.
    `~/.cache/design-harness/trial/anchors/`.
 5. Run `trial.mjs reveal <folder> --pick <X|Y> --bar <good|less-bad>`, or after „No
    difference" or „Both are bad" `trial.mjs reveal <folder> --pick <same|bad>` with no
-   `--bar`, then `trial.mjs clean <folder>`. Read each sample's `places.md`, and tell the
-   owner the key, the verdict, and each arm's places beside the craft bar, or that the
-   readings gave none. A change that fails is reworked and tried again in a new folder, or
-   dropped. So is an `improves` change that won and was called only less bad: the problem it
-   was for is not solved. That one alone may land all the same, as the better text, where the
-   owner says so.
+   `--bar`. Read each sample's `places.md`, and tell the owner the key, the
+   verdict, and each arm's places beside the craft bar, or that the readings gave none. A
+   change that fails is reworked and tried again in a new folder, or dropped. So is an
+   `improves` change that won and was called only less bad: the problem it was for is not
+   solved. That one alone may land all the same, as the better text, where the owner says so.
 
 The commit's message carries the line `reveal` printed (the kind, the intent, the samples,
 the owner's answers and the verdict) and, beside it, each arm's places or that none were

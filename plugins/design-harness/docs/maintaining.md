@@ -45,11 +45,13 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   plugin's own, made because of what a run wrote or drew for one real project, may be
   tried the same way.
   - **The arms.** `node tests/trial.mjs prepare --kind <kind> --base <commit> --intent
-    <intent> --out <folder>` checks the base out (`HEAD` for a staged change, `main` for
-    a branch) as a detached worktree and makes two samples of each arm, the base and the
-    change. The change's arm is the plugin root's working tree, unstaged edits included.
-    Each sample is a scratch git repository holding a copy of `tests/fixtures/profile/`,
-    set up by its arm's own `bin/design-harness setup`, with the web and the app surface
+    <intent> --out <folder>` copies the plugin twice, as the base has it (`HEAD` for a
+    staged change, `main` for a branch) and as the working tree has it at that moment,
+    unstaged edits included, and makes two samples of each arm, the base and the change. An
+    edit made after that reaches no sample: the trial is prepared again, in a new folder.
+    Copies and samples have numbers for names, and no history beside them: the name of a
+    worktree or a folder can tell a sample the rule under trial. Each sample is a scratch
+    git repository holding a copy of `tests/fixtures/profile/`, set up by its arm's own `bin/design-harness setup`, with the web and the app surface
     served by its arm's `static-server` over `tests/fixtures/site/`, `IDENTITY.md` in the
     mode the stage needs (`look: exploring` for stage B and the arguments;
     `look: settled <date>` with the homepage's line `composition: exploring` for a page
@@ -66,7 +68,10 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     the base, and where the better arm was called only less bad the verdict says so. Both
     arms bad fails either.
   - **One input.** What the stage takes from the stages before it is written once into
-    the trial's `input.md` and handed whole to every sample: stage B's argument; stage
+    the trial's `input/input.md` and handed whole to every sample, the files it names
+    (captures, a mock, a snapshot of a reference site) put beside it in `input/`, which is
+    where a sample may read, and what the kind's entry leaves to this trial (the first
+    screens alone, the number of files) said in it too: stage B's argument; stage
     C's picked language and argument; a picture's brief; for `interactive`, the homepage's
     settled screens as one HTML mock, drawn once by a fresh agent as the base's text has C
     draw a page, with the picked direction's card, the argument they make and where the
@@ -76,17 +81,24 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     rendered order, and the run's note or that there is none; for `ui`, the rework's
     request; for `readme`, the README rework's new outline and its first screen's words
     as step 4 would print them.
-  - **One fresh background agent per sample**, given only its plugin root, its scratch
-    project, its kind's entry below, and the input. It follows that root's text for the
-    stage, calls every `design-harness` command through that root's `bin/design-harness`,
-    and takes the recommended option wherever the stage would ask the owner (as `auto`
+  - **One clean session per sample**, never an agent of the session that made the change:
+    an agent started from this repository is given its `CLAUDE.md` and the maintainer's
+    saved notes, the owner's taste among them, so both arms would follow the rule under
+    trial, where a run in a consuming project knows neither. `trial.mjs run <folder> --model
+    <the session's model>` starts them all at once, each a `claude` session in its scratch
+    project with no settings, notes, plugins or MCP servers, given its copy of the plugin,
+    the input and its kind's entry below, with the rules every sample keeps
+    (`tests/trialLib.mjs` → `samplePrompt`). It follows that copy's text for the stage, and
+    takes the recommended option wherever the stage would ask the owner (as `auto`
     does). It writes what the owner is to judge into the sample's `sheet/` folder, its
     files named so that their sorted order is the order of its kind's entry, and the
     craft-bar places the stage's readings gave, or that they gave none, into the
     sample's `places.md`, beside `sheet/`. It returns „done" and nothing about what it
     made. The session that made the change reads no sample's output before the owner has
-    judged. A sample that fails is run again by a fresh agent; one that fails twice ends
-    the trial, and the owner is told why.
+    judged: `run` prints how each one ended, its minutes and its cost. Run again, it starts
+    only those that did not finish, each in a fresh session and a cleared folder, what the
+    first left kept under `failed/`; one that fails twice ends the trial, and the owner is
+    told why.
   - **The owner judges blind.** `trial.mjs blind <folder>` copies the arms' `sheet/`
     folders under the labels X and Y in a random order and keeps the key in a file. Texts
     it also sets side by side on one page, `blind/compare.html`, which is what the owner is
@@ -185,7 +197,6 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       direction's top picture, light then dark, after it. The README's built text is
       checked by `doc-rules`, the facts check and the 30-second reader at the run's step
       6, so it takes no trial.
-  - `trial.mjs clean <folder>` removes the base's worktree once the owner has judged.
 
   The commit message carries the line `reveal` prints (the kind, the intent, the
   samples, the owner's answers and the verdict) and, beside it, each arm's places or that

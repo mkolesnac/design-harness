@@ -1,11 +1,11 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE } from './helpers.mjs';
-import { assignLabels, BARS, commitLine, comparePage, comparePages, fixtureSets, identityFor, parseArgs, PICKS, readmeProductForTrial, restamp, textToHtml, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, BARS, commitLine, comparePage, comparePages, copyName, fixtureSets, identityFor, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, textToHtml, UsageError, verdict } from './trialLib.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'trial.mjs');
 
@@ -25,11 +25,14 @@ describe('parseArgs', () => {
     expect(() => parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves'])).toThrow(/--out/);
     expect(() => parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves', '--out', 'd', '--samples', '0'])).toThrow(/--samples/);
   });
-  test('blind, reveal and clean take the folder; reveal takes the pick', () => {
+  test('run, blind and reveal take the folder; run takes the model, reveal the pick', () => {
+    expect(parseArgs(['run', 'd', '--model', 'm'])).toMatchObject({ command: 'run', out: 'd', model: 'm' });
+    expect(() => parseArgs(['run', 'd'])).toThrow(/run takes --model/);
+    expect(() => parseArgs(['blind', 'd', '--model', 'm'])).toThrow(/blind takes no --model/);
     expect(parseArgs(['blind', 'd'])).toMatchObject({ command: 'blind', out: 'd' });
     expect(parseArgs(['reveal', 'd', '--pick', 'same'])).toMatchObject({ command: 'reveal', pick: 'same' });
     expect(() => parseArgs(['reveal', 'd', '--pick', 'Z'])).toThrow(UsageError);
-    expect(() => parseArgs(['clean'])).toThrow(UsageError);
+    expect(() => parseArgs(['run', '--model', 'm'])).toThrow(UsageError);
     expect(() => parseArgs(['judge', 'd'])).toThrow(UsageError);
   });
   test('reveal takes --bar with a picked side, and only there', () => {
@@ -48,7 +51,7 @@ describe('parseArgs', () => {
   });
   test('the other commands refuse --bar', () => {
     expect(() => parseArgs(['blind', 'd', '--bar', 'good'])).toThrow(/blind takes no --bar/);
-    expect(() => parseArgs(['clean', 'd', '--bar', 'good'])).toThrow(/clean takes no --bar/);
+    expect(() => parseArgs(['run', 'd', '--model', 'm', '--bar', 'good'])).toThrow(/run takes no --bar/);
     expect(() => parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves', '--out', 'd', '--bar', 'good'])).toThrow(/prepare takes no --bar/);
   });
 });
@@ -86,6 +89,96 @@ describe('the scratch project', () => {
     expect(sets).toContain('web.start=/r/bin/design-harness static-server /r/tests/fixtures/site --port {port}');
     expect(sets).toContain('app.start=/r/bin/design-harness static-server /r/tests/fixtures/site --port {port}');
     expect(sets).toContain('app.urlCommand=null');
+  });
+});
+
+describe('a sample\'s session', () => {
+  const maintaining = readFileSync(join(dirname(SCRIPT), '..', 'docs', 'maintaining.md'), 'utf8');
+  test('no folder a sample sees is named for its arm', () => {
+    const names = ['base', 'change'].flatMap((arm) => [copyName(arm), sampleName(arm, 1), sampleName(arm, 2)]);
+    expect(new Set(names).size).toBe(6);
+    expect(names.join(' ')).not.toMatch(/base|change/);
+  });
+  test('every kind has its entry in docs/maintaining.md, and takes no other kind\'s', () => {
+    for (const kind of KINDS) {
+      const entry = kindEntry(maintaining, kind);
+      expect(entry.startsWith(`\`${kind}\`,`)).toBe(true);
+      expect(entry.split('\n').filter((l) => /^(- )?`\w+`, a change/.test(l))).toHaveLength(1);
+      expect(entry).not.toContain('The commit message carries');
+    }
+    expect(() => kindEntry(maintaining, 'hero')).toThrow(/no entry for hero/);
+  });
+  test('the prompt names the sample\'s own paths, the input and its kind\'s entry', () => {
+    const prompt = samplePrompt({ name: 's3', label: 'trial-look', dir: '/t/s3', project: '/t/s3/project', pluginRoot: '/t/plugin-1', input: '/t/input/input.md', entry: 'THE ENTRY' });
+    for (const part of ['/t/s3/project', '/t/plugin-1/bin/design-harness', '/t/input/input.md', 'THE ENTRY', 'trial-look-s3']) expect(prompt).toContain(part);
+    expect(prompt).not.toContain('undefined');
+  });
+  test('the session loads no settings and no MCP server, and reaches its own folders', () => {
+    const args = sessionArgs({ dir: '/t/s1', pluginRoot: '/t/plugin-1', inputDir: '/t/input', model: 'm' });
+    expect(args[args.indexOf('--setting-sources') + 1]).toBe('');
+    expect(args).toContain('--strict-mcp-config');
+    expect(args.slice(args.indexOf('--add-dir'))).toEqual(['--add-dir', '/t/s1', '/t/plugin-1', '/t/input']);
+  });
+  test('sessionEnd takes „done" with a filled sheet, and nothing else, for a finished sample', () => {
+    const json = (v) => JSON.stringify({ is_error: false, total_cost_usd: 1.5, permission_denials: [], ...v });
+    expect(sessionEnd(json({ result: 'done' }), 2)).toEqual({ done: true, say: '', cost: 1.5, denials: 0 });
+    expect(sessionEnd(json({ result: '„Done." Ask for less' }), 1)).toMatchObject({ done: true, say: 'Ask for less' });
+    expect(sessionEnd(json({ result: 'done' }), 0)).toMatchObject({ done: false, say: 'it said done, and its sheet is empty' });
+    expect(sessionEnd(json({ result: 'failed: the render' }), 3)).toMatchObject({ done: false, say: 'failed: the render' });
+    expect(sessionEnd(json({ result: 'done', is_error: true }), 3).done).toBe(false);
+    expect(sessionEnd('', 3).done).toBe(false);
+  });
+
+  test('prepare, run and blind: every sample in a clean session of its own, a failed one again from a clean folder, and no more than twice', () => {
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'trial-run-')));
+    const bin = join(dir, 'bin');
+    const out = join(dir, 't');
+    mkdirSync(bin);
+    writeFileSync(join(bin, 'claude'), `#!/usr/bin/env node
+const fs = require('node:fs');
+const prompt = fs.readFileSync(0, 'utf8');
+const s = process.cwd() + '/..';
+fs.writeFileSync(s + '/seen.json', JSON.stringify({ args: process.argv.slice(2), prompt, memory: process.env.CLAUDE_CODE_DISABLE_AUTO_MEMORY, work: fs.readdirSync(s + '/work'), left: fs.existsSync('left.txt') }));
+fs.writeFileSync(s + '/work/notes.txt', 'x');
+fs.writeFileSync('left.txt', 'x');
+const fails = /s2\\/project$/.test(process.cwd()) && fs.existsSync(${JSON.stringify(join(dir, 'fail'))});
+fs.writeFileSync(s + '/sheet/arguments.md', 'words');
+console.log(JSON.stringify({ is_error: false, result: fails ? 'failed: the hooks' : 'done', total_cost_usd: 1 }));
+`);
+    chmodSync(join(bin, 'claude'), 0o755);
+    const trial = (...args) => spawnSync('node', [SCRIPT, ...args], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
+    const prepared = trial('prepare', '--kind', 'arguments', '--base', 'HEAD', '--intent', 'no-harm', '--samples', '1', '--out', out);
+    expect(prepared.stderr).toBe('');
+    for (const copy of ['plugin-1', 'plugin-2']) {
+      expect(existsSync(join(out, copy, 'bin', 'design-harness'))).toBe(true);
+      expect(existsSync(join(out, copy, '.git'))).toBe(false);
+    }
+    expect(readFileSync(join(out, 'plugin-2', 'tests', 'trial.mjs'), 'utf8')).toBe(readFileSync(SCRIPT, 'utf8'));
+
+    expect(trial('run', out, '--model', 'm').stderr).toContain('holds no input yet');
+    writeFileSync(join(out, 'input', 'input.md'), 'The homepage.');
+    expect(trial('blind', out).stderr).toContain('s1, s2 did not finish');
+    writeFileSync(join(dir, 'fail'), '');
+    const first = trial('run', out, '--model', 'm');
+    expect(first.status).toBe(1);
+    expect(first.stdout.trim().split('\n')).toEqual(['s1\tdone\t0 min, $1.00', 's2\tfailed\t0 min, $1.00\tfailed: the hooks']);
+    const seen = JSON.parse(readFileSync(join(out, 's1', 'seen.json'), 'utf8'));
+    expect(seen.memory).toBe('1');
+    expect(seen.args).toEqual(sessionArgs({ dir: join(out, 's1'), pluginRoot: join(out, 'plugin-1'), inputDir: join(out, 'input'), model: 'm' }));
+    expect(seen.prompt).toContain(kindEntry(maintaining, 'arguments'));
+    expect(trial('blind', out).stderr).toContain('s2 did not finish');
+
+    rmSync(join(out, 's1', 'seen.json'));
+    rmSync(join(dir, 'fail'));
+    const second = trial('run', out, '--model', 'm');
+    expect(second.stdout.trim().split('\n')[1]).toBe('s2\tdone\t0 min, $1.00');
+    expect(existsSync(join(out, 's1', 'seen.json'))).toBe(false);
+    expect(JSON.parse(readFileSync(join(out, 's2', 'seen.json'), 'utf8'))).toMatchObject({ work: [], left: false });
+    expect(readdirSync(join(out, 'failed', 's2'))).toContain('sheet');
+
+    writeFileSync(join(out, 's2', 'session.json'), '');
+    expect(trial('run', out, '--model', 'm').stderr).toContain('s2 failed twice');
+    rmSync(dir, { recursive: true });
   });
 });
 
@@ -172,9 +265,11 @@ describe('the page two texts are judged on', () => {
     const samples = [];
     for (const arm of ['base', 'change']) {
       for (const n of [1, 2]) {
-        mkdirSync(join(dir, `${arm}-${n}`, 'sheet'), { recursive: true });
-        writeFileSync(join(dir, `${arm}-${n}`, 'sheet', file), `words of ${n}`);
-        samples.push({ arm, n });
+        const name = sampleName(arm, n);
+        mkdirSync(join(dir, name, 'sheet'), { recursive: true });
+        writeFileSync(join(dir, name, 'sheet', file), `words of ${n}`);
+        writeFileSync(join(dir, name, 'session.json'), JSON.stringify({ is_error: false, result: 'done' }));
+        samples.push({ arm, n, name, dir: join(dir, name) });
       }
     }
     writeFileSync(join(dir, 'trial.json'), JSON.stringify({ samples }));

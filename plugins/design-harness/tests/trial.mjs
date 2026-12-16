@@ -7,15 +7,17 @@
  *
  *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|interactive|sections|arguments|ui|readme> \
  *        --base <commit> --intent <improves|no-harm> --out <new folder> [--samples N] [--project <path>]
+ *   node plugins/design-harness/tests/trial.mjs run <folder> --model <the model this session runs on>
  *   node plugins/design-harness/tests/trial.mjs blind <folder>
  *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <X|Y> --bar <good|less-bad>
  *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <same|bad>
- *   node plugins/design-harness/tests/trial.mjs clean <folder>
  *
- * prepare: checks the base out as a detached git worktree, `<folder>/base-tree` (its plugin
- * root takes this tree's `node_modules` where the lockfiles match, else `npm ci`), and makes
- * one scratch project per arm (`base`, `change`) and sample (2 by default), each in
- * `<folder>/<arm>-<n>/project` with an empty `<folder>/<arm>-<n>/sheet/` beside it. A
+ * prepare: copies the plugin twice, as the base commit has it to `<folder>/plugin-1` and as
+ * this tree has it now, unstaged and untracked edits included, to `<folder>/plugin-2` (each
+ * with this tree's `node_modules` where the lockfiles match, else `npm ci`), and makes one
+ * scratch project per arm (`base`, `change`) and sample (2 by default), each in
+ * `<folder>/s<number>/project` with an empty `sheet/` and `work/` beside it. The names are
+ * numbers, and neither copy holds its history: a sample must not learn which arm it is. A
  * scratch project is a git repository holding a copy of `tests/fixtures/profile/`, set up
  * by its arm's own `bin/design-harness setup --yes` with the web and the app surface served
  * by its arm's `static-server` over `tests/fixtures/site/`, `site/IDENTITY.md` in the mode
@@ -24,8 +26,15 @@
  * pieces the owner turned down in trials) copied into its gallery's `anchors/`, and the
  * product facts' stamp at the project's commit. With
  * `--project`, it is a clone of that project as committed, and nothing in it is changed.
- * Writes `<folder>/trial.json` and an empty `<folder>/input.md`, and prints each sample's
- * plugin root and project.
+ * Writes `<folder>/trial.json` and an empty `<folder>/input/input.md`, whose folder also takes
+ * the files the input names, and prints each sample's arm, plugin root and project.
+ *
+ * run: one clean `claude` session per sample, all at once, each started in its scratch project
+ * with no settings, plugin, MCP server or saved notes (`sessionArgs`), and told its paths, the
+ * rules and its kind's entry of docs/maintaining.md (`samplePrompt`). Prints how each ended,
+ * its minutes and cost, never what it made. Run again, it starts only the samples that did not
+ * finish, each afresh, what the first attempt left moved to `<folder>/failed/`; a sample that
+ * failed twice is refused. Exit 1 while a sample is unfinished. `claude` comes from PATH.
  *
  * blind: copies each sample's `sheet/` to `<folder>/blind/<X|Y>-<n>/`, the arms given the
  * labels in a random order, the files renamed 01, 02 … in their sorted order; the key goes
@@ -41,54 +50,69 @@
  * key, the verdict for the intent stated at prepare, and a line for the commit message. Exit 3
  * when the change fails the trial.
  *
- * clean: removes the base's worktree; the trial's folder stays.
- *
  * Exit codes: 0 done · 1 bad arguments or a failed step · 3 the change failed the trial.
  * The pure half is `trialLib.mjs`, tested by `trial.test.mjs`.
  */
-import { execFileSync } from 'node:child_process';
-import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawn } from 'node:child_process';
+import { constants, copyFileSync, cpSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, extname, join, relative, resolve } from 'node:path';
+import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assignLabels, ARMS, commitLine, comparePage, comparePages, fixtureSets, identityFor, parseArgs, readmeProductForTrial, restamp, sampleDir, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, ARMS, commitLine, comparePage, comparePages, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, UsageError, verdict } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
 /** The pieces the owner turned down in trials: the trials' stand-in for a gallery's anchors, kept out of the repository. */
 const TRIAL_ANCHORS = join(homedir(), '.cache', 'design-harness', 'trial', 'anchors');
 const countFiles = (dir) => (existsSync(dir) ? readdirSync(dir, { recursive: true }).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).length : 0);
-const USAGE = 'usage: trial.mjs prepare --kind K --base COMMIT --intent improves|no-harm --out DIR [--samples N] [--project PATH] | blind DIR | reveal DIR --pick X|Y --bar good|less-bad | reveal DIR --pick same|bad | clean DIR';
+const USAGE = 'usage: trial.mjs prepare --kind K --base COMMIT --intent improves|no-harm --out DIR [--samples N] [--project PATH] | run DIR --model ID | blind DIR | reveal DIR --pick X|Y --bar good|less-bad | reveal DIR --pick same|bad';
 
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const git = (args, cwd) =>
   run('git', ['-c', 'user.name=Trial', '-c', 'user.email=trial@example.com', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', ...args], cwd);
 const today = () => new Date().toISOString().slice(0, 10);
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
+const inputFile = (out) => join(out, 'input', 'input.md');
+const INPUT_HEAD = '# The trial\'s input\n\nWritten once, before any sample runs, and handed to every sample whole. What it names lies beside it.\n';
+const visible = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => !f.startsWith('.')).sort() : []);
 const writeJson = (p, v) => writeFileSync(p, `${JSON.stringify(v, null, 2)}\n`);
+
+/** The plugin as `sha` has it, or as this tree has it now where `sha` is null, copied to `dest` without its history. */
+function copyPlugin(sha, dest) {
+  mkdirSync(dest);
+  if (sha) {
+    const tar = `${dest}.tar`;
+    const path = git(['rev-parse', '--show-prefix'], PLUGIN_ROOT).replace(/\/$/, '');
+    git(['archive', '--format=tar', '-o', tar, `${sha}:${path}`], git(['rev-parse', '--show-toplevel'], PLUGIN_ROOT));
+    run('tar', ['-xf', tar, '-C', dest]);
+    rmSync(tar);
+  } else {
+    const files = git(['ls-files', '-z', '--cached', '--others', '--exclude-standard'], PLUGIN_ROOT).split('\0');
+    for (const f of files) if (f && existsSync(join(PLUGIN_ROOT, f))) cpSync(join(PLUGIN_ROOT, f), join(dest, f), { verbatimSymlinks: true });
+  }
+  const modules = join(PLUGIN_ROOT, 'node_modules');
+  const lock = (root) => readFileSync(join(root, 'package-lock.json'), 'utf8');
+  if (existsSync(modules) && lock(dest) === lock(PLUGIN_ROOT)) {
+    cpSync(modules, join(dest, 'node_modules'), { recursive: true, verbatimSymlinks: true, mode: constants.COPYFILE_FICLONE });
+  } else {
+    run('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], dest);
+  }
+  return dest;
+}
 
 function prepare(opts) {
   const out = resolve(opts.out);
   if (existsSync(out) && readdirSync(out).length) throw new UsageError(`${out} is not empty: a trial starts in a new folder`);
   mkdirSync(out, { recursive: true });
-  const repoRoot = git(['rev-parse', '--show-toplevel'], PLUGIN_ROOT);
-  const baseSha = git(['rev-parse', '--verify', `${opts.base}^{commit}`], repoRoot);
-  const baseTree = join(out, 'base-tree');
-  git(['worktree', 'add', '--detach', '--quiet', baseTree, baseSha], repoRoot);
-  const baseRoot = join(baseTree, relative(repoRoot, PLUGIN_ROOT));
-  const lock = (root) => readFileSync(join(root, 'package-lock.json'), 'utf8');
-  if (existsSync(join(PLUGIN_ROOT, 'node_modules')) && lock(baseRoot) === lock(PLUGIN_ROOT)) {
-    symlinkSync(join(PLUGIN_ROOT, 'node_modules'), join(baseRoot, 'node_modules'), 'dir');
-  } else {
-    run('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], baseRoot);
-  }
-  const roots = { base: baseRoot, change: PLUGIN_ROOT };
+  const baseSha = git(['rev-parse', '--verify', `${opts.base}^{commit}`], PLUGIN_ROOT);
+  const roots = { base: copyPlugin(baseSha, join(out, copyName('base'))), change: copyPlugin(null, join(out, copyName('change'))) };
   const samples = [];
   for (const arm of ARMS) {
     for (let n = 1; n <= opts.samples; n++) {
-      const dir = join(out, sampleDir(arm, n));
+      const name = sampleName(arm, n);
+      const dir = join(out, name);
       const project = join(dir, 'project');
-      mkdirSync(join(dir, 'sheet'), { recursive: true });
+      for (const d of ['sheet', 'work']) mkdirSync(join(dir, d), { recursive: true });
       if (opts.project) {
         git(['clone', '--quiet', resolve(opts.project), project], out);
       } else {
@@ -109,19 +133,80 @@ function prepare(opts) {
         writeFileSync(facts, restamp(readFileSync(facts, 'utf8'), today(), git(['rev-parse', '--short=9', 'HEAD'], project)));
         git(['commit', '-q', '-am', 'The product facts, stamped at the project commit'], project);
       }
-      samples.push({ arm, n, dir, project, pluginRoot: roots[arm] });
+      samples.push({ arm, n, name, dir, project, pluginRoot: roots[arm] });
     }
   }
   writeJson(join(out, 'trial.json'), {
     kind: opts.kind, intent: opts.intent, base: opts.base, baseSha, created: today(),
-    project: opts.project ? resolve(opts.project) : 'the fixture', repoRoot, baseTree, samples,
+    project: opts.project ? resolve(opts.project) : 'the fixture', samples,
   });
-  writeFileSync(join(out, 'input.md'), '# The trial\'s input\n\nWritten once, before any sample runs, and handed to every sample whole.\n');
+  mkdirSync(join(out, 'input'));
+  writeFileSync(inputFile(out), INPUT_HEAD);
   console.log(`trial: ${opts.kind}, intent ${opts.intent}, base ${opts.base} (${baseSha.slice(0, 9)}), ${opts.samples} per arm`);
-  for (const s of samples) console.log(`${sampleDir(s.arm, s.n)}\tplugin root ${s.pluginRoot}\tproject ${s.project}\tsheet ${join(s.dir, 'sheet')}`);
-  console.log(`input: ${join(out, 'input.md')}`);
+  for (const s of samples) console.log(`${s.name}\t${s.arm} ${s.n}\tplugin root ${s.pluginRoot}\tproject ${s.project}`);
+  console.log(`input: ${inputFile(out)}`);
   const anchors = opts.project ? null : countFiles(TRIAL_ANCHORS);
   if (anchors !== null) console.log(`trial anchors: ${anchors} in ${TRIAL_ANCHORS}${anchors < 4 ? ' — fewer than four: the craft-bar readings give no score' : ', copied into each project\'s gallery anchors/'}`);
+}
+
+/** How a sample's last session ended, or null where none was started. */
+function endOf(sample) {
+  const file = join(sample.dir, 'session.json');
+  if (!existsSync(file)) return null;
+  const started = statSync(join(sample.dir, 'prompt.md'), { throwIfNoEntry: false })?.mtimeMs;
+  return {
+    ...sessionEnd(readFileSync(file, 'utf8'), visible(join(sample.dir, 'sheet')).length),
+    minutes: started === undefined ? 0 : Math.round((statSync(file).mtimeMs - started) / 60000),
+  };
+}
+
+/** Moves what a failed attempt left out of the sample's folder, and puts its project back as committed. */
+function setAside(out, sample) {
+  const failed = join(out, 'failed', sample.name);
+  if (existsSync(failed)) throw new UsageError(`${sample.name} failed twice: the trial ends here, and the owner is told why`);
+  mkdirSync(failed, { recursive: true });
+  for (const f of readdirSync(sample.dir)) if (f !== 'project') renameSync(join(sample.dir, f), join(failed, f));
+  for (const d of ['sheet', 'work']) mkdirSync(join(sample.dir, d));
+  git(['reset', '--quiet', '--hard'], sample.project);
+  git(['clean', '-fdxq', '-e', 'node_modules'], sample.project);
+}
+
+async function runSamples(opts) {
+  const out = resolve(opts.out);
+  const trial = readJson(join(out, 'trial.json'));
+  if (existsSync(join(out, '.key.json'))) throw new UsageError('this trial is blinded already: its samples are judged as they are');
+  if (readFileSync(inputFile(out), 'utf8').trim() === INPUT_HEAD.trim()) throw new UsageError(`${inputFile(out)} holds no input yet`);
+  const entry = kindEntry(readFileSync(join(PLUGIN_ROOT, 'docs', 'maintaining.md'), 'utf8'), trial.kind);
+  const waiting = trial.samples.filter((s) => !endOf(s)?.done);
+  for (const s of waiting) if (endOf(s)) setAside(out, s);
+  const sessions = [];
+  for (const signal of ['SIGINT', 'SIGTERM']) {
+    process.on(signal, () => {
+      for (const c of sessions) c.kill();
+      process.exit(1);
+    });
+  }
+  await Promise.all(waiting.map((s) => new Promise((ended, broken) => {
+    const at = (f) => join(s.dir, f);
+    writeFileSync(at('prompt.md'), samplePrompt({ ...s, label: basename(out), input: inputFile(out), entry }));
+    const child = spawn('claude', sessionArgs({ ...s, inputDir: join(out, 'input'), model: opts.model }), {
+      cwd: s.project,
+      env: { ...process.env, CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' },
+      stdio: [openSync(at('prompt.md'), 'r'), openSync(at('session.json'), 'w'), openSync(at('session.err'), 'w')],
+    });
+    sessions.push(child);
+    child.on('error', (e) => {
+      rmSync(at('session.json'));
+      broken(e);
+    });
+    child.on('close', ended);
+  })));
+  for (const s of trial.samples) {
+    const e = endOf(s);
+    const cost = e.cost === undefined ? '' : `\t${e.minutes} min, $${e.cost.toFixed(2)}${e.denials ? `, ${e.denials} calls denied` : ''}`;
+    console.log(`${s.name}\t${e.done ? 'done' : 'failed'}${cost}${e.say ? `\t${e.say}` : ''}`);
+    if (!e.done) process.exitCode = 1;
+  }
 }
 
 function blind(opts) {
@@ -129,7 +214,10 @@ function blind(opts) {
   const trial = readJson(join(out, 'trial.json'));
   const keyFile = join(out, '.key.json');
   if (existsSync(keyFile)) throw new UsageError('this trial is blinded already: its sheets went to the owner under that key');
+  const unfinished = trial.samples.filter((s) => !endOf(s)?.done).map((s) => s.name);
+  if (unfinished.length) throw new UsageError(`${unfinished.join(', ')} did not finish: every sample does before the trial is blinded (run)`);
   const key = assignLabels(Math.random());
+  const sampleOf = (arm, i) => trial.samples.find((s) => s.arm === arm && s.n === i);
   const n = Math.max(...trial.samples.map((s) => s.n));
   const folders = [];
   const texts = { X: [], Y: [] };
@@ -137,9 +225,8 @@ function blind(opts) {
   let pagesOnly = true;
   for (const label of ['X', 'Y']) {
     for (let i = 1; i <= n; i++) {
-      const src = join(out, sampleDir(key[label], i), 'sheet');
-      const files = existsSync(src) ? readdirSync(src).filter((f) => !f.startsWith('.')).sort() : [];
-      if (!files.length) throw new UsageError(`${src} holds nothing: every sample writes its sheet before the trial is blinded; run a failed one again`);
+      const src = join(sampleOf(key[label], i).dir, 'sheet');
+      const files = visible(src);
       const dest = join(out, 'blind', `${label}-${i}`);
       mkdirSync(dest, { recursive: true });
       files.forEach((f, j) => copyFileSync(join(src, f), join(dest, `${String(j + 1).padStart(2, '0')}${extname(f)}`)));
@@ -177,20 +264,13 @@ function reveal(opts) {
   if (!v.pass) process.exitCode = 3;
 }
 
-function clean(opts) {
-  const trial = readJson(join(resolve(opts.out), 'trial.json'));
-  if (existsSync(trial.baseTree)) git(['worktree', 'remove', '--force', trial.baseTree], trial.repoRoot);
-  git(['worktree', 'prune'], trial.repoRoot);
-  console.log(`removed ${trial.baseTree}`);
-}
-
 try {
   const argv = process.argv.slice(2);
   if (argv.includes('--help') || argv.includes('-h') || !argv.length) {
     console.log(USAGE);
   } else {
     const opts = parseArgs(argv);
-    ({ prepare, blind, reveal, clean })[opts.command](opts);
+    await ({ prepare, run: runSamples, blind, reveal })[opts.command](opts);
   }
 } catch (e) {
   console.error(e instanceof UsageError ? `trial: ${e.message}\n${USAGE}` : `trial: ${e.stderr?.toString().trim() || e.message}`);
