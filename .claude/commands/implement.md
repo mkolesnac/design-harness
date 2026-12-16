@@ -180,7 +180,7 @@ After each landing, while this session's own lane is not finished, enter its wor
 A short table: each lane, its items, who built it, its trial's verdict (or none needed), the sets walked with their results, its
 commits on `main`. Then the items held back as waiting, each with what it waits on and the
 `/implement` that builds it once that is in; anything an agent found that the brief did not
-foresee; and that `main` is not pushed.
+foresee; and that `main` is not pushed. The report's last line is `/land`'s, on `/compact`.
 
 Then the follow-ups: each landing's kept ones, and whatever the agents found that would be
 done next, judged here, together, by `/commit`'s step 7 (one fresh agent, its bar) — the

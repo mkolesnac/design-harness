@@ -201,8 +201,9 @@ own walk finds are judged in turn.
    until `status` names none.
 
 Run `status` before every walk, a repeated one included: a fix changes the stamp of every
-set that reads it. Each set that reports every run passing is recorded at once, with the
-stamp `status` gave before its walk:
+set that reads it. Each set that reports every run passing is recorded with the stamp
+`status` gave before its walk; sets walked in parallel are recorded in one call, once the
+whole round has reported and before anything is fixed:
 
 ```
 node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp>

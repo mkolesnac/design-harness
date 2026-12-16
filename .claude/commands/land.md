@@ -199,7 +199,9 @@ A few lines: the commits landed (hashes and subjects), any conflict and how it w
 resolved, the tests' result, whether the leak check ran, the trial: its line from
 `reveal`, or why none was needed, the dry-run sets walked (and which
 were brought in by the rebase) with their results, or skipped, whether the worktree was
-removed. `main` is not pushed.
+removed. `main` is not pushed. Where the owner may go on with another change in this
+session, the report's last line suggests typing `/compact` first: every turn after a
+landing otherwise carries the landed change's whole context.
 
 Then the follow-ups: the walk's notes, the contradictions it left (step 4) and anything else
 this session would propose doing

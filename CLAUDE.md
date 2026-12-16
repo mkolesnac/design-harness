@@ -118,6 +118,9 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   `.claude/settings.json` denies its tools in this repository; in a consuming project the
   plugin's `refuse-chrome` hook refuses them (`DESIGN_HARNESS_ALLOW_CHROME=1` lets them
   through for the owner's own work outside a design run).
+- **Bash calls sent in one message run from one folder.** Where one of them changes folder,
+  auto mode refuses a later one that names the folder the session was in. A call that needs
+  another folder goes in a message of its own, or uses absolute paths.
 - **Dependencies** stay `sharp` and `@resvg/resvg-js` (plus `vitest` for tests). No
   dependency may need an install script: a plugin install runs none. `ffmpeg` and
   `playwright-cli` come from `PATH`; `design-harness doctor` checks them.
