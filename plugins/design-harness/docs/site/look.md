@@ -92,10 +92,11 @@ pick".
     arrangement returns that arrangement. A third-party capture never goes to an image
     generator; a reader that only judges pictures may see the gallery's `references/`.
     The directions agent opens each render and holds it to 3a → „A direction's pictures show
-    the thing itself": an image model stages a thing its prompt did not, so a render that
-    breaks it is made once more, its prompt put right, within the round's two renders
-    (`docs/site/core.md` → „Build paths"); one that still breaks it goes on the sheet with
-    what is wrong in its caption.
+    the thing itself" and „An invented example never leads the page": an image model stages a
+    thing its prompt did not, and draws an example's photograph and headline larger than
+    asked, so a render that breaks either is made once more, its prompt put right, within the
+    round's two renders (`docs/site/core.md` → „Build paths"); one that still breaks it goes
+    on the sheet with what is wrong in its caption.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
     sheet"), the three pairs side by side beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and
@@ -220,6 +221,16 @@ worked out says nothing of the product in them. The rest stays the direction's o
 the thing is, its crop, a tilt, an overlap, a shadow, a glow or a reflection, the colour or
 the gradient it stands on. A thing that is physical may lie where such a thing lies, and a
 photograph or an illustration of the visitor's own world is as open a lead as any.
+
+**An invented example never leads the page.** What the product makes often belongs to its
+customer (a site, a shop's page, a newsletter, an invoice), so a picture of it needs a
+customer, and an invented one is a second company on the screen. At first sight the page is
+still the product's own: the brief's first look (`docs/site/core.md` → 3 → „Every picture of
+the app starts as a brief") is never what the example sells or shows — its animal, its
+goods, its people — nor the example's own headline, but what the product did or made there;
+and none of the example's own words, its headline or its name, is lettered as large as the
+screen's own headline or heading. How large the thing itself stands is no part of this, nor
+is a figure the product worked out in it: both keep the size the claim needs.
 
 What every direction keeps is listed once, in `PRODUCT.md` → „What binds every design
 direction": the audience truths, the owner's standing rules, the honesty rules, the
