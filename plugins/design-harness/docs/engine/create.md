@@ -155,7 +155,10 @@ setup commits and this creation's worktree starts from the project's own branch,
    is made is not asked: the command is the owner's word for it. A word of the owner's that
    stops it, for now or for good („leave the rest for now"), stops it where it is, at any step, and deletes
    nothing: its record stays saved, and one line says what is done, its branch where it has one, and
-   that typing the command again goes on with it.
+   that typing the command again goes on with it. The session then leaves the creation's worktree,
+   where it sits in one (`ExitWorktree` with `keep`): a command typed next starts from the project's
+   own branch, and this command typed again enters the worktree once more
+   (`docs/engine/saved-run.md` → „Going on with a run").
 
 ## 1 — Setup
 
