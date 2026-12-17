@@ -128,8 +128,9 @@ approved first, then the clip, made only on the owner's word, since a clip is pa
 picture is built as its still"; `defaults.images.clipCap` clips per brief at most).
 
 It is placed as a video section's loop is (below, „Video sections" → „Placed with no
-autoplay attribute"), inside the picture's own frame: the same markup with the frame as
-its wrapper in place of the section, one cut and no `<source media>`, the same script, so
+autoplay attribute"), inside the picture's own frame: the same markup, the frame as its
+wrapper in place of the section and carrying its class `video-ground` (the script finds
+the loops by it), one cut and no `<source media>`, the same script, so
 it plays only while in view and never for a visitor who asked for less motion or to save
 data, and the same pause button, since it loops beside the page's words for longer than
 five seconds (below, „The pause button is always there").
@@ -182,7 +183,8 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   A stock or a generated loop shows a general scene and is never presented as the
   product's own place, things or people: no line, caption or heading beside it says it is
   theirs. Where the product has a real subject and none of these is at hand, the section
-  is built with a photograph as its ground, and the report's „Content to make"
+  is built with a photograph as its ground (without the image key, on the ground
+  `docs/site/core.md` → „Build paths" names), and the report's „Content to make"
   (`docs/site/core.md` → 7) names the footage to film: what it shows, held still and level,
   in landscape, ten to thirty seconds with nothing cut in it.
 - **Prepared with `design-harness footage <source> <outBase> [--start <s>] [--length <s>]
@@ -198,7 +200,7 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   record of the site's footage, a record of its own kind (below, „Records beside, never in,
   the served folder"). The source itself is not committed.
 - **Placed with no autoplay attribute**, so a visitor who asked for less motion, or to save
-  data, downloads no more than the poster:
+  data, downloads no more than its posters:
 
   ```html
   <section class="video-ground">
@@ -224,6 +226,8 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   .video-ground-loop, .video-ground-still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .video-ground-still, .video-ground-pause { display: none; }
   .video-ground.is-live .video-ground-pause { display: block; }
+  .video-ground.is-still .video-ground-loop { display: none; }
+  .video-ground.is-still .video-ground-still { display: block; }
   @media (prefers-reduced-motion: reduce) {
     .video-ground-loop { display: none; }
     .video-ground-still { display: block; }
@@ -232,7 +236,8 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
 
   ```js
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData
-  for (const section of still ? [] : document.querySelectorAll('.video-ground')) {
+  for (const section of document.querySelectorAll('.video-ground')) {
+    if (still) { section.classList.add('is-still'); continue }
     const video = section.querySelector('video')
     const button = section.querySelector('.video-ground-pause')
     let held = false
@@ -253,7 +258,8 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
 
   The script is the site's own, inline or its framework's island, written in its
   language. It plays the loop only while the section is in view and only for a visitor
-  who has not asked for less motion or to save data; without it the poster stands.
+  who has not asked for less motion or to save data; one who asked sees the still (in its
+  tall cut on a phone held upright). Without the script the poster stands.
 - **The pause button is always there** while the loop plays, since it moves for longer
   than five seconds beside the page's words (WCAG 2.2.2): a real `<button>` in a corner
   the words leave free, its words „pause" and „play" in `surfaces.<s>.language`, at least

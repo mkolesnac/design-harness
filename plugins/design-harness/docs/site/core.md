@@ -551,7 +551,8 @@ it would have made is not made — on a screen the run draws (a language pair, a
 screen) the ground its direction's card or its brief names stands in its place, drawn in
 CSS, and a section the run does not draw keeps today's picture; and no clip is made. A
 video section of the owner's footage or a stock clip needs no key and is made all the
-same; one whose loop would be generated stands as its still, its ground as above.
+same; one whose loop would be generated stands still on the ground above, and the report's
+„Content to make" names the footage to film.
 The report says in one line which of these the run met. This is the one statement of
 that fallback; every step that makes a comp or a generated picture follows it.
 
@@ -2377,8 +2378,9 @@ from the layout component the page imports). A whole-site run's inventory:
 - **Content to make:** each item, what it would prove, where it would go once it
   exists — a list the owner works through, since the page ships without it; every trust
   item `PRODUCT.md` writes absent among them (2b, item 3), a sample-proof
-  flag to remove (1 → „The dev server"), and the footage a section built with a photograph
-  is waiting for (`docs/site/pictures.md` → „Video sections").
+  flag to remove (1 → „The dev server"), and the footage a section built with a photograph,
+  or standing on its ground without the image key, is waiting for (`docs/site/pictures.md`
+  → „Video sections"; „Build paths").
 - **Facts the site does not show:** who runs the site, where the site inventory found it
   missing (2b, item 3), as `PRODUCT.md` → „Capabilities and Constraints" gives it, with
   where it would stand (the footer, or a page of its own): a line for the owner to have
