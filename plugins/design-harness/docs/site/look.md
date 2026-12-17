@@ -219,7 +219,13 @@ pick".
     filmed as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"
     says (`--pages /<section>/index.html` for a filmstrip of motion on load or in view),
     beside a link the owner can open, named in one line: what moves, what starts it and
-    what it tells the visitor.
+    what it tells the visitor. A direction that leads with footage has its loop placed in
+    the pair as `docs/site/pictures.md` → „Video sections" says, that passage and
+    „Photographs" → „A stock photograph" given to the directions agent for it: the owner's
+    footage, else a stock clip found, fetched and cut there with `design-harness footage`,
+    its poster standing in the screen, else its still; C's first screens carry the same
+    files, and the message that links either sheet links the mock page where the loop
+    plays.
   - A note that the last set was dull, loud or busy goes into the directions' brief, and
     a sheet the owner supplies or names goes, filed by the capture agent, into the
     calibration gallery
@@ -253,7 +259,8 @@ swapped. The directions differ where a design is decided — in composition and 
 leads the page — from one another and from the candidate: two whose hero, or whose
 feature section, shares a layout and a lead and differs in face and colour are one
 direction, and the second is rewritten before anything is rendered. No kind of lead is
-asked for or ruled out: the product, a photograph, footage, an illustration, a gradient
+asked for, and none is ruled out but footage for a product that is software („what it
+leads with", below): the product, a photograph, footage, an illustration, a gradient
 under the type and type alone all work.
 
 **The craft bar is the measure of a direction, never its source.** `PRODUCT.md` → „The
