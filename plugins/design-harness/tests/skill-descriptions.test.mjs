@@ -3,7 +3,7 @@
 // refused. Reads the quoted one-line form (`description: "…"`), the folded or literal block
 // form (`description: >` or `|`, its indented lines below) and the plain one-line form.
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, test } from 'vitest';
@@ -32,8 +32,9 @@ export function frontmatterDescription(text) {
 }
 
 const skillsDir = join(PLUGIN_ROOT, 'skills');
+// `skills/impeccable/` holds the vendored guides the runs read by path; it has no SKILL.md.
 const skills = readdirSync(skillsDir, { withFileTypes: true })
-  .filter((d) => d.isDirectory())
+  .filter((d) => d.isDirectory() && existsSync(join(skillsDir, d.name, 'SKILL.md')))
   .map((d) => d.name);
 
 describe('skill descriptions', () => {

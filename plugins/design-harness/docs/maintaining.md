@@ -186,8 +186,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       them. The directions' captures and mock pages stay in the sample's `work/`, for a
       maintainer to open where the owner asks. A change to `docs/ui/new-screen.md`'s directions is
       tried the same way, on one new screen briefed beside the invoice list. A run's
-      built screens are code, which the build's checks and the finish reviewer already
-      judge, so they take no trial.
+      built screens are code, which the build's checks and the run's own assessment of
+      them already judge, so they take no trial.
     - `readme`, a change to what a README run draws: the rework's directions of the
       first screen and how the recommended one is picked (`docs/readme/core.md` → 3 →
       „Rework"), or what its pictures must be or keep (→ 5 → „The pictures";
@@ -354,9 +354,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
 
 ## The vendored Impeccable
 
-The plugin carries one third-party skill, pinned, so every session and every
-consuming project runs the same version, and a new release never changes how a run
-behaves halfway through a project. A run never reads a global install
+The plugin carries the part of one third-party skill its runs use, pinned, so every
+session and every consuming project runs the same version, and a new release never
+changes how a run behaves halfway through a project. A run never reads a global install
 (`~/.claude/skills/impeccable/`): it calls the vendored launcher as
 `design-harness impeccable <verb>` and cites reference files as
 `skills/impeccable/reference/<file>`.
@@ -369,28 +369,28 @@ report and carries on with the pinned copy.
 
 | Folder | Upstream | Version | License |
 |---|---|---|---|
-| `skills/impeccable/` | github.com/pbakaus/impeccable, the `.claude/skills/impeccable/` folder of the tag | skill 4.8.0 (tag `skill-v4.8.0`), engine 0.1.18 (`scripts/VERSION`) | Apache-2.0: `skills/impeccable/LICENSE` and `NOTICE` |
-| `agents/impeccable-finish-reviewer.md`, `agents/impeccable-asset-producer.md` | the same tag's `.claude/agents/` | 4.8.0 | Apache-2.0 (the same `NOTICE` names the change to the asset producer) |
+| `skills/impeccable/` | github.com/pbakaus/impeccable, the `.claude/skills/impeccable/` folder of the tag, trimmed | skill 4.8.0 (tag `skill-v4.8.0`), engine 0.1.18 (`scripts/VERSION`) | Apache-2.0: `skills/impeccable/LICENSE` and `NOTICE` |
 
-**Impeccable is modified in one place:** its `SKILL.md`'s frontmatter has `user-invocable:
-false` where upstream has `true`, under a comment line saying so, so it is no command in the
-owner's `/` list: they ask through `/design-harness:improve`. Every other file of
-`skills/impeccable/` except `LICENSE` and
-`NOTICE` is byte-for-byte upstream's; never edit one. The engine binary is not in the
-plugin: the launcher downloads it on first run into `~/.impeccable/bin/<engine version>/`
-(or under `IMPECCABLE_HOME`) and refuses it unless its SHA-256 matches
-`scripts/engine-checksums.txt`; `design-harness doctor` probes it. Two of its files
-carry no license header of their own — `scripts/modern-screenshot.umd.js` (the npm
-package modern-screenshot, MIT) and `scripts/live-browser.js` (upstream's own code);
-`NOTICE` records what was found for each.
-
-**The two agents are modified in one way only:** where upstream runs the launcher by its
-path inside the skill folder (`.claude/skills/impeccable/scripts/impeccable <verb>`), the
-plugin's copy runs `design-harness impeccable <verb>`. That touches four commands in
-`impeccable-asset-producer.md`, which also carries a frontmatter comment line saying it
-was modified; `impeccable-finish-reviewer.md` names no such path and is upstream's file
-unchanged. The procedure cites them as `design-harness:impeccable-finish-reviewer` (the
-comp-led build's review) and `design-harness:impeccable-asset-producer` (plates).
+**The copy is trimmed, never edited.** It holds what a run reads or runs: the guides in
+`reference/` the procedure cites or a cited guide's passage sends an agent to, the three
+`mode-*.md` files `concept-seed` prints as its MODE RULES, and in `scripts/` the launcher
+and what the engine reads beside it (`command-metadata.json`, `VERSION`,
+`engine-checksums.txt`). Each of those files is byte-for-byte upstream's; never edit one.
+Left out on purpose: `SKILL.md` (runs are handed guides by path, so the folder is no
+skill and no command of the owner's), the guides no run reaches (live mode, audits,
+`overdrive`, iOS, Android, Impeccable's own setup, doctor and routing, the comp-led
+build's region map and component review, the fallbacks of its agents), its two agents
+(the finish reviewer and the asset producer, which no step starts), the live mode's
+browser scripts and the font index the comp-led build's `font-match` reads. A link in a
+kept guide to a left-out one leads nowhere; each sits in a passage the procedure does
+not take (native platforms, live mode, Impeccable's `init`, the comp-led build and its
+finish review). The engine binary is not in the plugin either: the launcher downloads it
+on first run into `~/.impeccable/bin/<engine version>/` (or under `IMPECCABLE_HOME`) and
+refuses it unless its SHA-256 matches `scripts/engine-checksums.txt`; `design-harness
+doctor` probes it. The jobs the procedure uses run without the left-out files: `context`,
+`detect`, `concept-seed` in each mode, `critique-storage`, `doctor` and `live-server`
+(through `design-harness detect-overlay`) were run when the copy was trimmed;
+`generate-image`, which needs a paid key, was not.
 
 **Intent is no longer vendored.** Its four skills (`evaluate`, `fortify`, `journey`,
 `organize`, github.com/ghaida/intent at `v1.7.4`, CC0-1.0) were copied into the plugin
@@ -406,29 +406,23 @@ like any other procedure text; a new Intent release is not followed.
    `.claude/skills/impeccable/` and `.claude/agents/` folders), or update a global
    install with `npx impeccable update` so `~/.claude/skills/impeccable/` and
    `~/.claude/agents/` hold the new release.
-2. Copy the skill over the pinned copy, without the binary and keeping the plugin's two
-   notice files:
+2. Copy the new release's version of each file the pinned copy holds, and nothing else,
+   keeping the plugin's two notice files (from `plugins/design-harness/skills/impeccable/`):
 
    ```
-   rsync -a --delete --exclude scripts/bin/ --exclude LICENSE --exclude NOTICE \
-     <new release>/.claude/skills/impeccable/ plugins/design-harness/skills/impeccable/
+   for f in $(git ls-files -- reference scripts); do
+     cp "<new release>/.claude/skills/impeccable/$f" "$f" || echo "gone upstream: $f"
+   done
    ```
 
-   Put `user-invocable: false` and its comment line back into its `SKILL.md`. Then copy `impeccable-finish-reviewer.md` and `impeccable-asset-producer.md` from the
-   release's agents folder into `plugins/design-harness/agents/`, and redo the one
-   change: every `.claude/skills/impeccable/scripts/impeccable <verb>` becomes
-   `design-harness impeccable <verb>`
-   (`grep -n 'skills/impeccable/scripts' plugins/design-harness/agents/*.md` must then
-   print nothing), and the frontmatter comment line goes back into each agent that
-   changed. Leave every other file as upstream wrote it.
+   A file upstream removed or renamed is found in step 4's reading. A guide the release
+   adds, or one a kept guide now sends an agent to, is copied only where a passage the
+   procedure takes reaches it; the engine's own files the launcher or a verb now reads
+   (its `--help`, its errors) are copied too. Leave every file as upstream wrote it.
 3. Update `skills/impeccable/NOTICE`: the skill and engine versions; upstream's own
-   `NOTICE.md` at the new tag (copy any new section that covers a file of the skill);
-   `LICENSE`, if upstream's changed; and the two files without a license header —
-   check that `scripts/modern-screenshot.umd.js` is still byte-for-byte some release's
-   `dist/index.js` of the npm package modern-screenshot (compare SHA-256 against
-   `https://cdn.jsdelivr.net/npm/modern-screenshot@<version>/dist/index.js`) and record
-   that version and its license, and that `scripts/live-browser.js` still carries no
-   third-party code or license marker. A new file without a header gets the same check.
+   `NOTICE.md` at the new tag (copy any new section that covers a kept file);
+   `LICENSE`, if upstream's changed; and a kept file without a license header of its
+   own: check whether it is third-party code and record what was found.
 4. Read the diff of `skills/impeccable/reference/` for everything the procedure relies
    on by name, and fix the plugin's docs and skills (`docs/engine/`, `docs/site/`,
    `docs/ui/`) where one moved or changed meaning: critique's Assessments A and B
