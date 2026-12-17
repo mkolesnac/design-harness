@@ -83,7 +83,10 @@ before anything lands. Then run the leak check (step 0); a hit is fixed and comm
 
 ## Step 4 — The trial and the dry runs, on the combined text
 
-First, the trial. Read the branch's diff (`git diff main...HEAD`) as `/commit` step 4 →
+First, the rules check: `/commit` step 4 → „The dry runs" item 1, given `git diff
+main...HEAD`, its fixes committed. Its fixes change the text, so it runs before the trial,
+and the trial tries the text it settled; where the trial's rework changes the text, it
+runs again before the walks. Then the trial. Read the branch's diff (`git diff main...HEAD`) as `/commit` step 4 →
 „The trial" says. Where the diff is a change to what a run draws, try it as that step
 says, with `--base main`, from this worktree's plugin root
 (`<worktree root>/plugins/design-harness`), never the main tree's. The owner judges the
@@ -105,8 +108,8 @@ ran, go to step 5. If there is nothing to walk but a trial ran, record its verdi
 commit below says, then go to step 5.
 
 Name the sets, then walk them in the order `maintaining.md` → „A change passes the dry run
-before it is committed" gives — the rules the change touches checked first by one agent, then
-the first set alone until it passes, then the others in parallel — one
+before it is committed" gives — the rules the change touches checked first by one agent (done
+above, before the trial), then the first set alone until it passes, then the others in parallel — one
 fresh walker per set, each given this worktree's plugin root
 (`<worktree root>/plugins/design-harness`, never the main tree's) and the parts `ledger.mjs reading <set>
 --base main` prints, as `/commit` step 4 → „The dry runs" item 2 says. The

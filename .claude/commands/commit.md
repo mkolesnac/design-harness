@@ -73,8 +73,10 @@ go on to the paragraph on tools at the end of this step.
 A change to what a run draws is run against the text it replaces, on the same input, and
 the owner judges the two blind before the change is committed:
 `plugins/design-harness/docs/maintaining.md` → „A change to what a run draws is tried
-before it is called done" says how. It is tried before the dry runs: a trial the change
-fails changes the text, and a walk made before it would have to be walked again.
+before it is called done" says how. It is tried after „The dry runs" item 1, the rules
+check, whose fixes change the text, and before the walks: a trial the change fails changes
+the text, and a walk made before it would have to be walked again. Where the trial's rework
+changes the text, item 1 checks it again before the first walk.
 
 **Which changes need a trial.** Read the staged diff against that passage's eight kinds:
 `look` (what a direction must be or keep, or how a sheet is judged or filtered), `page`

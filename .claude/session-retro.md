@@ -24,6 +24,9 @@
   A blind trial's samples are not agents of the session: since 2026-12-16
   `tests/trial.mjs run` starts each as a clean `claude -p` session named `s<n>` (its
   folder), so they are absent from this session's transcripts, and their cost is only in
-  the line `run` prints per sample (`s1	done	5 min, $1.32`). Compare walks with walks. The walks and the samples exist by design (see
+  the line `run` prints per sample (`s1	done	5 min, $1.32`). `run` is started in the background, so
+  those lines land in the background task's output file, not in a call's result, and the
+  profile's „Model calls outside the transcripts" lists nothing for them: add them up from
+  that file, or from the result of the call that read it. Compare walks with walks. The walks and the samples exist by design (see
   `plugins/design-harness/docs/maintaining.md`); each walker reads the shared part of
   `scenarios.md` and its own set.
