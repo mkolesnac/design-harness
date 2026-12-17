@@ -102,8 +102,14 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   - **The owner judges blind.** `trial.mjs blind <folder>` copies the arms' `sheet/`
     folders under the labels X and Y in a random order and keeps the key in a file. Texts
     it also sets side by side on one page, `blind/compare.html`, which is what the owner is
-    shown; live pages that page shows one at a time, with a button for each version, sample
-    and width, the folder `blind/` served with `design-harness static-server`. The owner sees
+    shown. A piece that moves (a motion built in the page, a clip, a video section's loop),
+    in any kind, is judged playing, never from pictures of its frames: the sample puts it in
+    its `sheet/` as a live page, a folder holding the `index.html` that plays it and every file
+    that page loads, in its place in the entry's order (`tests/trialLib.mjs` →
+    `samplePrompt`). Where any sheet holds a live page, an `interactive` page included,
+    `compare.html` shows each sheet's entries one at a time, pages live and pictures as
+    pictures, with a button for each version, sample, entry and width, the folder `blind/`
+    served with `design-harness static-server`. The owner sees
     both and answers two questions: which is better („X is better", „Y is better", „No
     difference" or „Both are bad"), and whether the better one is „Good enough" or „Only less
     bad", an answer used only where they picked a side. `trial.mjs reveal <folder> --pick
@@ -123,9 +129,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       first, its three generated pairs after it. The coded pairs are what the owner
       judges; the generated pairs stand beside them. Where the change is to where a
       direction moves or what its motion must be, the coded pair's motion is judged too:
-      after each pair that moves stands one sheet of its films' frames, a film a column
-      in the order they play, the reduced-motion ones left out (`design-harness
-      option-sheet`), and the question tells the owner that those sheets show motion.
+      after each pair that moves stands that pair as a live page, playing as the page will
+      („The owner judges blind" below), and the question tells the owner which items move.
     - `page`, a change to what a settled page rework's compositions must be or keep:
       that stage alone, the roll's three comps of the homepage (`docs/site/page.md` → 3
       → „C"). A change to how the picked composition is comped or drawn is tried on one
@@ -182,8 +187,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       the fixture's invoice list (`/invoices/`, signed in through `/login/`) alone, as
       far as the comparison sheet (`option-sheet`), that sheet alone, as a run's owner
       is shown it, and, where the change is to where a direction moves or what its motion
-      must be, after it one sheet of each moving direction's films' frames, as `look` has
-      them. The directions' captures and mock pages stay in the sample's `work/`, for a
+      must be, after it each moving direction's mock as a live page, as `look` has it. The directions' captures and mock pages stay in the sample's `work/`, for a
       maintainer to open where the owner asks. A change to `docs/ui/new-screen.md`'s directions is
       tried the same way, on one new screen briefed beside the invoice list. A run's
       built screens are code, which the build's checks and the run's own assessment of

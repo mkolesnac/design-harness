@@ -129,11 +129,12 @@ and why none of the eight applies.
    It ends when every sample has, with a line for each. Read none of their output. Where a
    sample failed, run the same command once more: it starts only that one, afresh.
 4. Once every sample is done, run `trial.mjs blind <folder>`. Show the owner
-   the two labels side by side: for a kind that draws, one sheet per label
-   (`plugins/design-harness/bin/design-harness option-sheet`, one option per sample, its
-   files in their numbered order), both opened with one `open <png> <png>`; for
-   `interactive`, the same page `compare.html`, served (`design-harness static-server
-   <folder>/blind`, running until the owner has picked) and opened by its address; for `sections`
+   the two labels side by side: where any sheet holds a live page (`interactive`, or a
+   piece that moves in any kind), the page `compare.html`, served (`design-harness static-server
+   <folder>/blind`, running until the owner has picked) and opened by its address; else, for a
+   kind that draws, one sheet per label (`plugins/design-harness/bin/design-harness
+   option-sheet`, one option per sample, its files in their numbered order), both opened with
+   one `open <png> <png>`; for `sections`
    and `arguments`, the page `blind` prints last, `<folder>/blind/compare.html`, opened
    with `open`. Never open the text files themselves: they land in whichever editor window
    is in front. Then ask two questions in one `AskUserQuestion` call, both worded for

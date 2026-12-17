@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE } from './helpers.mjs';
-import { assignLabels, BARS, commitLine, comparePage, comparePages, copyName, fixtureSets, identityFor, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, textToHtml, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, BARS, commitLine, comparePage, compareSheets, copyName, fixtureSets, identityFor, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, textToHtml, UsageError, verdict } from './trialLib.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'trial.mjs');
 
@@ -280,14 +280,18 @@ describe('the page two texts are judged on', () => {
     expect(at).toEqual([...at].sort((a, b) => a - b));
   });
 
-  const blindTrial = (file) => {
+  /** A trial of two samples per arm, each sheet holding `files` (a path with a folder makes that folder). */
+  const blindTrial = (...files) => {
     const dir = mkdtempSync(join(tmpdir(), 'trial-blind-'));
     const samples = [];
     for (const arm of ['base', 'change']) {
       for (const n of [1, 2]) {
         const name = sampleName(arm, n);
         mkdirSync(join(dir, name, 'sheet'), { recursive: true });
-        writeFileSync(join(dir, name, 'sheet', file), `words of ${n}`);
+        for (const file of files) {
+          mkdirSync(dirname(join(dir, name, 'sheet', file)), { recursive: true });
+          writeFileSync(join(dir, name, 'sheet', file), `words of ${n}`);
+        }
         writeFileSync(join(dir, name, 'session.json'), JSON.stringify({ is_error: false, result: 'done' }));
         samples.push({ arm, n, name, dir: join(dir, name) });
       }
@@ -296,6 +300,7 @@ describe('the page two texts are judged on', () => {
     const printed = execFileSync('node', [SCRIPT, 'blind', dir], { encoding: 'utf8' }).trim().split('\n');
     return { dir, printed };
   };
+  const shownIn = (html) => JSON.parse(/const shown = (.*);/.exec(html)[1]);
   test('blind writes the page for texts, prints it last, and it does not say which arm is which', () => {
     const { dir, printed } = blindTrial('arguments.md');
     const page = join(dir, 'blind', 'compare.html');
@@ -310,10 +315,31 @@ describe('the page two texts are judged on', () => {
     expect(printed.at(-1)).toBe(page);
     expect(existsSync(join(dir, 'blind', 'X-2', '01.html'))).toBe(true);
     const html = readFileSync(page, 'utf8');
-    expect(html).toBe(comparePages(2));
+    expect(shownIn(html)).toEqual({ 'X-1': ['01.html'], 'X-2': ['01.html'], 'Y-1': ['01.html'], 'Y-2': ['01.html'] });
     expect(html).not.toMatch(/base|change|still|interactive/);
     expect(html.match(/data-n=/g)).toHaveLength(2);
+    expect(html).toMatch(/<div hidden>Item/);
     rmSync(dir, { recursive: true });
+  });
+  test('blind shows pictures and a moving piece\'s live page together, the page\'s folder copied whole', () => {
+    const { dir, printed } = blindTrial('1-hero.png', '2-section.png', '3-motion/index.html', '3-motion/loop.mp4');
+    const page = join(dir, 'blind', 'compare.html');
+    expect(printed.at(-1)).toBe(page);
+    expect(existsSync(join(dir, 'blind', 'Y-1', '03', 'loop.mp4'))).toBe(true);
+    const html = readFileSync(page, 'utf8');
+    expect(shownIn(html)['Y-1']).toEqual(['01.png', '02.png', '03/index.html']);
+    expect(html.match(/data-i=/g)).toHaveLength(3);
+    expect(html).not.toMatch(/base|change|motion|hero/);
+    rmSync(dir, { recursive: true });
+  });
+  test('blind refuses a folder in a sheet that holds no page', () => {
+    expect(() => blindTrial('1-hero.png', 'frames/01.png')).toThrow(/folder with no index.html/);
+  });
+  test('compareSheets parses, and offers each sample and entry once', () => {
+    const html = compareSheets({ 'X-1': ['01.png', '02/index.html'], 'Y-1': ['01.png'] });
+    expect(() => new Function(/<script>([\s\S]*)<\/script>/.exec(html)[1])).not.toThrow();
+    expect(html.match(/data-n=/g)).toHaveLength(1);
+    expect(html.match(/data-i=/g)).toHaveLength(2);
   });
   test('blind writes no page where the sheets hold pictures', () => {
     const { dir, printed } = blindTrial('hero.png');

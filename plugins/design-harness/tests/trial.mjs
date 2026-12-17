@@ -37,13 +37,16 @@
  * failed twice is refused. Exit 1 while a sample is unfinished. `claude` comes from PATH.
  *
  * blind: copies each sample's `sheet/` to `<folder>/blind/<X|Y>-<n>/`, the arms given the
- * labels in a random order, the files renamed 01, 02 … in their sorted order; the key goes
+ * labels in a random order, the entries renamed 01, 02 … in their sorted order; the key goes
  * to `<folder>/.key.json`, which nobody reads before the owner has picked. Prints the folders.
- * Where the sheets hold text files only, it also writes `<folder>/blind/compare.html`, X
+ * An entry is a file, or a live page's folder: its `index.html` and the files it loads, copied
+ * whole. Where the sheets hold text files only, it also writes `<folder>/blind/compare.html`, X
  * and Y side by side with a row per sample, and prints its path last: the page the owner
- * judges on. Where each sheet holds one live page (`interactive`), that page shows them one at
- * a time with buttons for the version, the sample and the width, and is served
- * (`design-harness static-server <folder>/blind`), never opened as a file.
+ * judges on. Where any sheet holds a live page (an `.html` file or a page's folder: an
+ * `interactive` page, a piece that moves), `compare.html` shows every entry of a sheet one at a
+ * time, pages live and pictures as pictures, with buttons for the version, the sample, the
+ * entry and the width, and is served (`design-harness static-server <folder>/blind`), never
+ * opened as a file.
  *
  * reveal: records the owner's pick and, where they picked a side, whether they called it good
  * enough or only less bad (`--bar`): the better of two bad sides is still bad. Then prints the
@@ -58,7 +61,7 @@ import { constants, copyFileSync, cpSync, existsSync, mkdirSync, openSync, readd
 import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assignLabels, ARMS, commitLine, comparePage, comparePages, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, ARMS, commitLine, comparePage, compareSheets, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
@@ -221,26 +224,36 @@ function blind(opts) {
   const n = Math.max(...trial.samples.map((s) => s.n));
   const folders = [];
   const texts = { X: [], Y: [] };
+  const shown = {};
   let textOnly = true;
-  let pagesOnly = true;
   for (const label of ['X', 'Y']) {
     for (let i = 1; i <= n; i++) {
-      const src = join(sampleOf(key[label], i).dir, 'sheet');
+      const sample = sampleOf(key[label], i);
+      const src = join(sample.dir, 'sheet');
       const files = visible(src);
       const dest = join(out, 'blind', `${label}-${i}`);
       mkdirSync(dest, { recursive: true });
-      files.forEach((f, j) => copyFileSync(join(src, f), join(dest, `${String(j + 1).padStart(2, '0')}${extname(f)}`)));
+      shown[`${label}-${i}`] = files.map((f, j) => {
+        const number = String(j + 1).padStart(2, '0');
+        if (!statSync(join(src, f)).isDirectory()) {
+          copyFileSync(join(src, f), join(dest, `${number}${extname(f)}`));
+          return `${number}${extname(f)}`;
+        }
+        if (!existsSync(join(src, f, 'index.html'))) throw new UsageError(`${sample.name}/sheet/${f} is a folder with no index.html: a folder in a sheet is a live page`);
+        cpSync(join(src, f), join(dest, number), { recursive: true });
+        return `${number}/index.html`;
+      });
       folders.push(dest);
       if (files.every((f) => /\.(md|txt)$/i.test(f))) texts[label].push(files.map((f) => readFileSync(join(src, f), 'utf8')).join('\n\n'));
       else textOnly = false;
-      if (files.length !== 1 || !/\.html$/i.test(files[0])) pagesOnly = false;
     }
   }
   writeJson(keyFile, key);
   for (const f of folders) console.log(f);
-  if (textOnly || pagesOnly) {
+  const live = Object.values(shown).some((entries) => entries.some((e) => e.endsWith('.html')));
+  if (textOnly || live) {
     const page = join(out, 'blind', 'compare.html');
-    writeFileSync(page, textOnly ? comparePage(texts) : comparePages(n));
+    writeFileSync(page, textOnly ? comparePage(texts) : compareSheets(shown));
     console.log(page);
   }
 }

@@ -190,7 +190,7 @@ ${entry}
 - Every agent you start is told these rules too.
 - Stay until everything you started has ended: your last message ends this session.
 
-When the stage is done, write into S/sheet only what the entry above and the input ask for, the files named so that their sorted order is the entry's order, with nothing on them that says how they were made. Write S/places.md: the craft-bar places the stage's readings gave, or that they gave none. Open each file of S/sheet once, to be sure that it is the right one and whole.
+When the stage is done, write into S/sheet only what the entry above and the input ask for, the files named so that their sorted order is the entry's order, with nothing on them that says how they were made. A piece that moves (a motion built in the page, a clip, a video loop) goes in as a live page, never as pictures of its frames: a folder, named for its place in that order, holding an \`index.html\` that plays it as the page will and every file that page loads, by paths relative to it. Write S/places.md: the craft-bar places the stage's readings gave, or that they gave none. Open each file and page of S/sheet once, to be sure that it is the right one and whole, and that a page plays.
 
 Then say „done", with nothing about what you made but what the entry says to return beside it. If you could not finish, say „failed", which step failed and why.
 `;
@@ -300,14 +300,19 @@ export function textToHtml(text) {
 }
 
 /**
- * The page the owner judges a trial of live pages on (`interactive`): one page at a time,
- * whole, at laptop or phone width, with buttons for the sample, the version and the width.
- * `samples` is the number of samples a version has; each one's page is `<X|Y>-<n>/01.html`
- * beside this file. It names the labels and nothing else. Both versions of a sample open at
- * the same place on the page, so a switch shows the same section twice.
+ * The page the owner judges a trial of live pages on (an `interactive` page, a piece that
+ * moves): one entry of a sheet at a time, a page live at laptop or phone width, a picture as
+ * it is, with buttons for the version, the sample, the entry and the width. `shown` maps each
+ * `<X|Y>-<n>` folder beside this file to its entries in order, a picture's file or a page's
+ * (`01.png`, `02.html`, `03/index.html`). It names the labels and nothing else. Both versions
+ * of a sample open an entry at the same place, so a switch shows the same part twice.
  */
-export function comparePages(samples) {
+export function compareSheets(shown) {
+  const folders = Object.keys(shown);
+  const samples = Math.max(...folders.map((f) => Number(f.split('-')[1])));
+  const entries = Math.max(...Object.values(shown).map((e) => e.length));
   const buttons = (name, values) => values.map(([v, l]) => `<button data-${name}="${v}">${l}</button>`).join('');
+  const count = (n) => Array.from({ length: n }, (_, i) => [i + 1, i + 1]);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -319,35 +324,59 @@ export function comparePages(samples) {
   body { display: flex; flex-direction: column; background: #1a1a1f; color: #f4f4f6; font: 15px/1.4 system-ui, sans-serif; }
   header { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 10px 18px; background: #24242b; }
   header div { display: flex; gap: 6px; align-items: center; }
+  header div[hidden] { display: none; }
   button { font: inherit; font-weight: 600; padding: 7px 14px; border: 1px solid #4a4a56; border-radius: 8px; background: #34343d; color: #f4f4f6; cursor: pointer; }
   button[aria-pressed=true] { background: #f4f4f6; color: #111; }
+  button:disabled { opacity: 0.35; cursor: default; }
   button:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
-  main { flex: 1; min-height: 0; display: flex; justify-content: center; }
+  main { flex: 1; min-height: 0; display: flex; justify-content: center; overflow: auto; }
   iframe { border: 0; width: 100%; height: 100%; background: #fff; }
   main.phone iframe { width: 390px; }
+  img { display: block; max-width: 100%; height: auto; align-self: flex-start; }
+  [hidden] { display: none; }
 </style>
 </head>
 <body>
 <header>
   <div>Version ${buttons('v', [['X', 'X'], ['Y', 'Y']])}</div>
-  <div>Sample ${buttons('n', Array.from({ length: samples }, (_, i) => [i + 1, i + 1]))}</div>
+  <div>Sample ${buttons('n', count(samples))}</div>
+  <div${entries > 1 ? '' : ' hidden'}>Item ${buttons('i', count(entries))}</div>
   <div>Screen ${buttons('w', [['', 'Laptop'], ['phone', 'Phone']])}</div>
 </header>
-<main><iframe title="The page being compared"></iframe></main>
+<main><iframe title="The page being compared"></iframe><img alt="The picture being compared" hidden></main>
 <script>
-  const now = { v: 'X', n: '1', w: '' };
+  const shown = ${JSON.stringify(shown)};
+  const now = { v: 'X', n: '1', i: '1', w: '' };
+  const main = document.querySelector('main');
   const frame = document.querySelector('iframe');
+  const img = document.querySelector('img');
   let keep = 0;
+  const fraction = () => {
+    try {
+      if (!frame.hidden) return frame.contentWindow.scrollY / frame.contentDocument.documentElement.scrollHeight;
+    } catch { return 0; }
+    return main.scrollTop / Math.max(1, main.scrollHeight);
+  };
   function show() {
-    for (const b of document.querySelectorAll('button')) b.setAttribute('aria-pressed', String(Object.entries(b.dataset).every(([k, v]) => now[k] === v)));
-    document.querySelector('main').className = now.w;
-    frame.src = now.v + '-' + now.n + '/01.html';
+    const list = shown[now.v + '-' + now.n] ?? [];
+    for (const b of document.querySelectorAll('button')) {
+      b.setAttribute('aria-pressed', String(Object.entries(b.dataset).every(([k, v]) => now[k] === v)));
+      if ('i' in b.dataset) b.disabled = Number(b.dataset.i) > list.length;
+    }
+    main.className = now.w;
+    const entry = list[Number(now.i) - 1];
+    const page = Boolean(entry && entry.endsWith('.html'));
+    frame.hidden = !page;
+    img.hidden = page || !entry;
+    const src = entry ? now.v + '-' + now.n + '/' + entry : '';
+    if (page) frame.src = src; else { frame.removeAttribute('src'); if (entry) img.src = src; }
   }
   frame.addEventListener('load', () => { try { frame.contentWindow.scrollTo({ top: keep * frame.contentDocument.documentElement.scrollHeight, behavior: 'instant' }); } catch {} });
+  img.addEventListener('load', () => { main.scrollTop = keep * main.scrollHeight; });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button');
-    if (!b) return;
-    try { keep = 'v' in b.dataset ? frame.contentWindow.scrollY / frame.contentDocument.documentElement.scrollHeight : 0; } catch { keep = 0; }
+    if (!b || b.disabled) return;
+    keep = 'v' in b.dataset ? fraction() : 0;
     Object.assign(now, b.dataset);
     show();
   });
