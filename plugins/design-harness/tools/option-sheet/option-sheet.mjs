@@ -24,12 +24,13 @@
  * has no picture of, its caption saying why. Relative paths are resolved against the
  * current directory.
  *
- * Every picture is drawn at one scale, its pixels against the others', so a phone
- * screen stays as narrow beside a desktop screen as it is (captures at one pixel
- * density, as `mock-shots` and `app-shots` take them). The options stand side by side,
+ * The n-th pictures of every option are drawn at one width, so a render made at
+ * 1536 px stands as wide as the 1366 px capture of the same screen; each such row of
+ * pictures is as wide against the others as its widest picture is, so a phone screen
+ * stays as narrow beside a desktop screen as it is. The options stand side by side,
  * a column each, the widest picture filling its column; where that would draw the
  * pictures less than two thirds as large as one option to a row does, each option
- * takes a row, its pictures left to right at most at their own size, wrapping onto
+ * takes a row, its pictures left to right at most at their place's width, wrapping onto
  * lines every option shares.
  *
  * Writes the sheet's HTML beside --out as `_<name>.html`, renders it with
@@ -48,7 +49,7 @@ import { statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { loadSharp } from '../../lib/deps.mjs';
-import { buildSheetHtml, parseArgs, sheetLayout } from './optionSheetLib.mjs';
+import { buildSheetHtml, levelRows, parseArgs, sheetLayout } from './optionSheetLib.mjs';
 import { renderSheet } from './renderSheet.mjs';
 
 const USAGE = `usage: design-harness option-sheet --out FILE.png [--title TEXT] [--note TEXT] [--numbered] [--session NAME] --option LABEL img[::caption] … [--recommended] [--about TEXT] [--option LABEL img …]`;
@@ -88,7 +89,7 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
-// Every picture at one scale; the options in columns, or in rows where that draws them
+// The n-th pictures at one width, each place in proportion; the options in columns, or in rows where that draws them
 // larger; narrowed until the sheet captures whole (sheetLayout, MAX_SHEET_HEIGHT).
 const sharp = loadSharp();
 const sizes = await Promise.all(
@@ -98,7 +99,8 @@ const sizes = await Promise.all(
     return { width, height };
   }))),
 );
-const layout = sheetLayout(sizes, { note: Boolean(opts.note), about: options.map((o) => Boolean(o.about)) });
-const sized = options.map((o, i) => ({ ...o, images: o.images.map((img, r) => ({ ...img, ...sizes[i][r] })) }));
+const drawn = levelRows(sizes);
+const layout = sheetLayout(drawn, { note: Boolean(opts.note), about: options.map((o) => Boolean(o.about)) });
+const sized = options.map((o, i) => ({ ...o, images: o.images.map((img, r) => ({ ...img, ...drawn[i][r] })) }));
 const html = buildSheetHtml({ ...opts, options: sized, layout });
 process.exit(renderSheet({ tool: 'option-sheet', html, out: opts.out, session, forOwner: Boolean(opts.numbered), title: opts.title }));

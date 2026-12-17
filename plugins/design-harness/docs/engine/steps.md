@@ -268,7 +268,7 @@ says so: the directions need the diagnosis and are dealt as one set by one agent
 (which then hands each direction's mock to a builder of its own, as the procedure's
 step 3 → „Rework" says), and two builders in one tree would edit the same shared files.
 
-**What the orchestrator reads itself:** the agents' returns, one sheet
+**What the orchestrator reads itself:** the agents' returns, one side-by-side sheet
 per decision, and only the single screenshots a finding or a miss points at — at most
 four per response.
 
@@ -935,11 +935,11 @@ versions of a page's text theirs, `docs/site/page.md` → 4). The sheet, the mes
 question each say what the other two do not:
 
 - **The sheet shows the options.** `design-harness option-sheet --numbered --out
-  <scratchpad>/<name>.png --title "<the question's first sentence>" --note "<what each option shows, and that these
+  <scratchpad>/<name>.png --title "<the question's first sentence>" --note "<what a column is, and that these
   are sketches where they are>" --option "<name>" <abs path>::<caption> … [--recommended]
-  --about "<one sentence>" …`, a place per option that has a picture (the procedures call it the option's column), in the question's order (the
-  tool refuses an option without one), every option's pictures in the same order and one that
-  only some options have last; where a procedure fixes the order, or several are missing, an option without a picture the others have takes a blank (`-::<why>`, its caption saying why) where that picture would stand, so each picture stands level with its like. The tool draws every picture at one scale, so a phone screen is as narrow beside a desktop screen as it is, and sets the options side by side, a column each, or one under the other where that draws them larger; the note names neither columns nor rows. Today's version is one of them wherever there is a picture of
+  --about "<one sentence>" …`, a column per option that has a picture, in the question's order (the
+  tool refuses an option without one), every column's pictures in the same order and one that
+  only some options have last. Today's version is one of them wherever there is a picture of
   it: in its option's place, under that option's name as the owner reads it, where the
   question offers to keep it, else last, named „Today". `--about` says what kind the option is
   and, where its card or its mock settles that by then, what a still cannot show: where it
@@ -966,7 +966,7 @@ question each say what the other two do not:
   hook knows the question's sheet by it), and it is worded as the owner reads it, never in the
   procedure's own („look", not „design language"; „layout", not „composition"), and its text
   says what „Other" takes and what its stop has it say, with no file's path. An option that has
-  a place on the sheet carries its number and name; its description is one plain sentence on what speaks
+  a column carries its number and name; its description is one plain sentence on what speaks
   for it and what against it, which repeats nothing of `--about`. Where its stop
   gives the description something to say (what keeping today's version still builds, what a
   reading found), it says that too, in plain words.
@@ -1158,8 +1158,8 @@ builds writes them.
 When the build reports:
 
 1. Resume the capture agent with the same state list on the same tree: the after
-   state, the same states and viewports as the before, plus one before-and-after sheet
-   per surface (`design-harness option-sheet`, before beside or above after).
+   state, the same states and viewports as the before, plus one side-by-side sheet
+   per surface (`design-harness option-sheet`, before beside after).
 2. Run step 3's two assessments again on the after state, both at once (fresh agents,
    same prompts). Assessment A also gets the before captures, the after captures, the
    sheets and the spec's acceptance criteria, and returns each criterion pass or miss
@@ -1177,7 +1177,7 @@ When the build reports:
    its section reads „keep", the report prints „open" instead. Record the score with
    `design-harness impeccable critique-storage write`; the trend shows before → after.
    Beside them run the blind readers the procedure names.
-3. Confirm the verdict yourself from the before-and-after sheets and from each picture a
+3. Confirm the verdict yourself from the side-by-side sheets and from each picture a
    miss points at — never every after-screenshot. Where you disagree with A, your
    reading wins and the report says so.
 4. For each miss, give the builder concrete deltas — resume it with `SendMessage` only
@@ -1228,7 +1228,7 @@ For a structural build each phase's implementer ran the surface's checks; still 
 for steps 2–5, and the build is someone else's:
 
 1. The capture agent takes the spec's state list on the build, at the same viewports,
-   and makes the before-and-after sheets with the spec's before captures. A state the build
+   and makes the side-by-side sheets with the spec's before captures. A state the build
    removed is named so; a state the list can no longer reach is named not captured,
    with why.
 2. Item 2 as written, Assessment A given the spec's before captures and acceptance

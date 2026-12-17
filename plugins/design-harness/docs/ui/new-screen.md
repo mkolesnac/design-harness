@@ -211,7 +211,7 @@ inventory.
   job needs one. Where it is the recommendation, step 4 prints that screen in place of
   the route; where the owner picks it instead, the spec and the report name it in place
   of the route step 4 printed. Step 6 captures that screen's states from step 2's list,
-  before beside or above after, and checks the brief's items on it; step 7's score line reads
+  before beside after, and checks the brief's items on it; step 7's score line reads
   „<the screen's route>, the new job added → <n>/40 <band>".
 - **Data the surface lacks is never faked:** no invented column, sample figure or
   placeholder. The screen is built without it, and whether the product starts storing
@@ -234,8 +234,8 @@ inventory.
   kind standing, as there, for every screen that draws the navigation); the sheets set
   each state beside the picked direction's mock of it — a state the mocks do not draw
   (the zero state, an overlay) beside step 2's capture of the nearest screen of its kind
-  in that state, or alone where the surface has none — and each of those screens on a
-  before-and-after sheet, before beside or above after.
+  in that state, or alone where the surface has none — and each of those screens before
+  beside after.
 - **Item 2:** both assessments run for the first time on the new screen, Assessment A
   with the critique's deliverables and the score, and with the nearest screen of its
   kind beside the build in place of the before: is it a screen of this surface, and is

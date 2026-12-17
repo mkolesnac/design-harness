@@ -117,7 +117,7 @@ export const TOOLS = [
     name: 'option-sheet',
     run: 'node',
     path: 'tools/option-sheet/option-sheet.mjs',
-    summary: "put a choice's pictures on one image, each option under its own head, every picture at one scale, for the owner",
+    summary: "put a choice's pictures on one image, each option under its own head, each screen in proportion to the others, for the owner",
   },
   {
     name: 'copy-sheet',

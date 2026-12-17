@@ -303,7 +303,7 @@ option per direction, the one 3 → „Rework" recommends first and marked
 FIRST-SCREEN found, then
 „Fixes only — keep the current outline" where fixes were found too, and „Verdict only —
 build nothing" (neither on a README being replaced: `docs/readme/run.md` → „The scope"); the sheet's columns are the two first screens and, where the README exists already,
-today's (step 2's capture), in the place of „Verdict only — build nothing", which leaves it as the sheet shows it (on a README being replaced, where neither is offered, last and named „Today"), each at the judging viewport, light then dark (`docs/engine/steps.md`
+today's (step 2's capture), each at the judging viewport, light above dark (`docs/engine/steps.md`
 → 4 → „A choice between pictures is made on one sheet").
 
 ## 5 — Build
@@ -430,8 +430,8 @@ The engine's step 6, with these:
 
 1. **The after captures** are `design-harness md-preview <the README> --out
    <scratchpad>/readme-after`, the same list as the before, and with `--open-folds` where the
-   new README holds a fold, whether or not the old one did; the before-and-after sheets are
-   the first screen and the full page, before beside or above after, in each mode at the judging
+   new README holds a fold, whether or not the old one did; the side-by-side sheets are
+   the first screen and the full page, before beside after, in each mode at the judging
    viewport (`design-harness option-sheet`).
 2. **Assessment A** again as the engine says; **in place of Assessment B**, `doc-rules`
    again (it must report nothing) and the facts check again on the new README (every
@@ -453,7 +453,7 @@ The engine's report, with these:
 
 - **the first link** is the preview `md-preview --serve` gives (1), labelled „The README
   as GitHub will show it", and below it the two sheets (light and dark) of the first
-  screen, before beside or above after;
+  screen, before beside after;
 - **beside the score before → after**, the 30-second reader's two lines before → after,
   and the `doc-rules` findings before → after (none after);
 - **what to publish before the README is merged**, where it states something the published

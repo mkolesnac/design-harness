@@ -800,7 +800,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   bar and not today's. At most two renders per comp; a comp that shrinks the app to a
   small floating card is rendered again within them. Lettering in a comp is not read as
   copy (image models garble lettering). **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
-  sheet"): the three cards set beside today's page, each
+  sheet"): the three cards side by side beside today's page, each
   its two comps — today's page its hero and the section that carries what the
   recommended card's signature section carries, or, where none does, its first section after the
   hero, both from step 2's captures —, its section list in the second one's caption (the craft bar's lists stand in step

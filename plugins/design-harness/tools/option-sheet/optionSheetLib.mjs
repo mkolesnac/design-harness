@@ -7,8 +7,9 @@
  * between options whose pictures are a list of paths makes each be opened on
  * its own, and A is never seen beside B. The sheet puts every option under its
  * head, the n-th picture of each option in the same place, so "today at 1366" of
- * A sits beside or above "today at 1366" of B, every picture at one scale, so a
- * phone screen is as narrow beside a desktop screen as it is. It is rendered to a PNG rather than handed
+ * A sits beside or above "today at 1366" of B, drawn as wide, and each such place
+ * as wide against the others as its pictures are, so a phone screen is as narrow
+ * beside a desktop screen as it is. It is rendered to a PNG rather than handed
  * over as a page, because an editor tab shows an image but only the source of
  * an .html file.
  */
@@ -44,6 +45,18 @@ const ROW_GAP = 24; // between the rows of a grid, and between the figures of a 
 const TOP = 90 + 40; // the title, and the grid's padding
 const HEAD = 60; // an option's name
 const ABOUT = 40; // its sentence
+
+/**
+ * Each picture's size as the sheet draws it, in picture pixels: the n-th pictures of every
+ * option drawn at one width, the widest of them, their heights in their own proportion. So a
+ * render made at 1536 px stands as wide as the 1366 px capture of the same screen beside it,
+ * while a phone screen's row stays as much narrower than a desktop screen's as it is.
+ * Blank places (width 0) stay blank.
+ */
+export function levelRows(sizes) {
+  const slots = slotWidths(sizes);
+  return sizes.map((o) => o.map((s, r) => (s.width ? { width: slots[r], height: Math.round((s.height * slots[r]) / s.width) } : s)));
+}
 
 /** The widest picture of the sheet, in its own pixels. */
 const widest = (sizes) => Math.max(1, ...sizes.flat().map((s) => s.width));
@@ -107,10 +120,10 @@ export function sheetHeight(sizes, { layout = 'columns', scale = 1, width = SHEE
 
 /**
  * How the sheet is laid out, from each option's picture sizes (`sizes[option][row]` =
- * `{ width, height }`). Every picture is drawn at one scale, so a phone screen stays as
- * narrow beside a desktop screen as it is. In columns, an option a column, the widest picture
+ * `{ width, height }`, as `levelRows` gives them). Every picture is drawn at one scale of
+ * those sizes, so a phone screen stays as narrow beside a desktop screen as it is. In columns, an option a column, the widest picture
  * fills its column; in rows, an option a row with its pictures left to right (wrapping onto
- * lines that every option shares), pictures are drawn at most at their own size. Rows are
+ * lines that every option shares), pictures are drawn at most at those sizes. Rows are
  * chosen where they draw the pictures `ROWS_GAIN` times larger. Either way the scale steps
  * down until the sheet fits `MAX_SHEET_HEIGHT`. Returns `{ layout, scale, lines, slots }`
  * (`lines` and `slots` for rows; `slots` in the pictures' pixels).

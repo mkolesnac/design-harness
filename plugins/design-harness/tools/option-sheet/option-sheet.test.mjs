@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { MAX_SHEET_HEIGHT, ROWS_GAIN, SHEET_WIDTH, buildSheetHtml, fileCaption, packLines, parseArgs, parseImage, renderCall, sheetHeight, sheetLayout, sheetSrc, slotWidths } from './optionSheetLib.mjs';
+import { MAX_SHEET_HEIGHT, ROWS_GAIN, SHEET_WIDTH, buildSheetHtml, fileCaption, levelRows, packLines, parseArgs, parseImage, renderCall, sheetHeight, sheetLayout, sheetSrc, slotWidths } from './optionSheetLib.mjs';
 
 describe('parseArgs', () => {
   test('groups the images under the option before them', () => {
@@ -132,7 +132,7 @@ describe('render', () => {
   });
 });
 
-describe('every picture at one scale', () => {
+describe('each place in proportion, the n-th pictures at one width', () => {
   const desk = { width: 1440, height: 900 };
   const phone = { width: 390, height: 844 };
   const img = (size, name) => ({ path: `/s/${name}.png`, caption: name, ...size });
@@ -144,6 +144,16 @@ describe('every picture at one scale', () => {
     const width = (name) => Number(html.match(new RegExp(`alt="${name}" style="width:(\\d+)px"`))[1]);
     expect(width('a') / width('ap')).toBeCloseTo(1440 / 390, 1);
     expect(width('a')).toBe(width('b'));
+  });
+
+  test('the n-th pictures of every option are drawn at one width: a 1536 px render as wide as the 1366 px capture beside it', () => {
+    const render = { width: 1536, height: 864 };
+    const capture = { width: 1366, height: 768 };
+    expect(levelRows([[render, phone], [capture, phone], [capture, { width: 0, height: 0 }]])).toEqual([
+      [{ width: 1536, height: 864 }, phone],
+      [{ width: 1536, height: 864 }, phone],
+      [{ width: 1536, height: 864 }, { width: 0, height: 0 }],
+    ]);
   });
 
   test('pictures of one size fill their columns, as a photo or a film frame always did', () => {
