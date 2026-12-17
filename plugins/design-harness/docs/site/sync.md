@@ -62,7 +62,7 @@ one the code lacks, that no commit took out, stays in the facts and on the pages
 and the report asks the owner whether it is still coming (Step 8); one found in the
 code is written as the file writes the others. The report then says that once a visitor
 can start using the product, `/design-harness:improve <s> refresh the facts` brings the „Stage"
-line up to date.
+line up to date, unless this sync wrote it from the owner's news (Step 4).
 
 **Start saving** as `docs/engine/saved-run.md` → „Saving as the run goes" says, before the
 worktree (`--command sync`, the scope every site and README the sync covers, by name), and save after
@@ -109,7 +109,10 @@ facts and `docs/site/facts.md`, and returns a table.
 - **Only what a visitor would notice is kept**, by the test of `docs/site/facts.md` →
   „Step 2 — Keep only what a visitor would notice", with the why of a new capability read
   from its plan as that step says; a renamed label passes where the facts, a page or a
-  picture of the app shows it.
+  picture of the app shows it. A change of what a visitor can do today passes in either
+  direction; a „Stage" line the facts do not state yet is no row of a sync's, which writes
+  it only from the owner's news (Step 4): a refresh of the facts writes it
+  (`docs/site/facts.md`).
 - **Where a record or a doc of the project says otherwise than the code, the code is what is
   true**, and the report names the file.
 - **A capability is new only where a customer can reach it:** from the app's navigation or
@@ -218,6 +221,7 @@ page — before anything is asked or built:
 | **A page with no other subject than what is gone** | Asked (below). |
 | **A customer's quote a change made untrue** | Asked (below): it is never reworded. |
 | **A capability that works differently, or is renamed** | The words that state the old way are rewritten; a price or a plan in its one writer (`docs/site/records.md` → „The code's rules" → „One writer per trust fact"). The facts' paragraph and benefits change only where they would be untrue. |
+| **A change of what a visitor can do today** (the facts' „Stage" line: they can now start alone, or can no longer) | Where the owner's news says it in so many words — that a visitor can now start alone, or now only asks for access or joins a waitlist —, the facts take the line as `docs/site/facts.md` → „Step 4 — Propose the edit" words it, resting on their word; where the facts' own change (Step 1) already holds it, it stands as written; where only the code shows it, the line is not written. Where the line is written or already held, every sentence or door of a page that says otherwise is corrected as a claim no longer true, and `PRODUCT.md` → Users' outcome with them (Step 6); where it is not, the pages are left too, and the report names the change with `/design-harness:improve <s> refresh the facts`. News that changes only the terms of a door (a trial that now needs an invitation, a plan withdrawn) and says neither is a capability that works differently: its words are corrected as that row says, no „Stage" line is written, and the report names the stage it may change with `/design-harness:improve <s> refresh the facts`. |
 | **A picture, or an interactive element, that shows what is gone or changed** | Where what is wrong is a word or two set as text in the page's own markup (HTML, or an SVG's text; an element's, in its component), and the rest of it is still true, the words are corrected there. Otherwise asked (below). In a section that goes, it goes with it. |
 | **A new capability a page already claims** | The facts alone: the claim stands. |
 | **A new capability that earns a line** | One line (below). |
@@ -339,7 +343,11 @@ for the Impeccable references, since nothing is designed:
   where it lists it), so that no later run puts it back as proof the page omits; a slot it
   was the only proof of is then written absent, in the form setup writes one („absent: no
   testimonial yet"), and „Evidence on Hand", where the file has that section, then names
-  testimonials as absent; a file without it is given none.
+  testimonials as absent; a file without it is given none;
+- **a stage the sync wrote, or found the facts already hold** (Step 4, „A change of what a
+  visitor can do today"): `PRODUCT.md`
+  → Users' outcome, the one the button asks for, and Product Purpose's site's job where it
+  states that outcome, each worded for the new stage.
 
 It commits the facts, the pages and these records as one commit on the branch, then runs
 `surfaces.<s>.checks` and fixes what its change broke. No record changes beyond these.
@@ -351,7 +359,8 @@ It commits the facts, the pages and these records as one commit on the branch, t
   what the app does that the facts contradict or do not hold. One Step 2 marked as never
   reworded, one Step 3 left unclear, and one Step 4 does not change in this sync, whatever
   the reason (an answer „for now", a picture or a page a design run takes next, a question
-  that did not fit, a decision-stop item under `auto`), is no miss; any other is.
+  that did not fit, a decision-stop item under `auto`, a change of what a visitor can do
+today that only the code shows), is no miss; any other is.
 - **The pages**: the changed sections captured again at the same viewports, each beside its
   before on one sheet (`design-harness option-sheet`); a fresh agent names what the change
   left broken: a gap, an orphaned card, a heading over nothing, a line that wraps badly. The
@@ -390,20 +399,27 @@ for any site or README (`docs/engine/sync.md` → „The order"), it stops its s
 over commits while `git status --porcelain` prints nothing and `git rev-parse --short HEAD`
 is still the commit checked, again with `discard_changes`, asking nobody: those commits are
 the default branch's own, none the sync's), then says in two or three lines that the site is in step, which changes it looked at, anything left
-unclear and, while `planned` is true, each capability the code lacks, asking whether it is
-still coming.
+unclear, each change of what a visitor can do today that only the code shows, with
+`/design-harness:improve <s> refresh the facts`, and, while `planned` is true, each
+capability the code lacks, asking whether it is still coming.
 
 **The report**, for an owner who has not followed the app's changes, in plain words:
 
 1. the preview link, then one sentence on what the sync did;
 2. **what changed on the site and why**: what was taken out or corrected, first, with the
    price, a benefit and a page that went at its top, and a customer's quote taken down with
-   the lines of `PRODUCT.md` that listed it, and a slot of „Trust is content" it left absent; then what was reworded; then what was
+   the lines of `PRODUCT.md` that listed it, and a slot of „Trust is content" it left absent;
+   a change of what a visitor can do today it wrote, or found the facts already hold (Step 4),
+   with the facts' „Stage" line and
+   `PRODUCT.md` → Users' outcome as each now reads; then what was reworded; then what was
    added. Each with its page, the old and the new words, and what changed in the app, or that
    the site said what the app, as far as its code shows, never did;
 3. what went into the product facts alone;
 4. **what needs the owner**: first each capability this sync wrote into the facts or a page
    that is marked as not released yet, with what to publish before the branch is merged;
+   each change of what a visitor can do today that only the code shows (Step 4), and each
+   change of a door's terms that may change the stage, with
+   `/design-harness:improve <s> refresh the facts`;
    while `planned` is true, each capability of the facts the code
    lacks, asking whether it is still coming; each claim left unclear, with the reason; each dated page, legal
    page or line on who runs the site that a change has made untrue; each claim about the

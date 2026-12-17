@@ -10,7 +10,7 @@ with the owner's approval. A sync, which `/design-harness:improve` with no reque
 (`docs/site/sync.md`), brings the facts up
 to date too, and the site's pages with them, by this file's test and its rules for a line;
 this procedure is for the facts alone, and for what only the owner can say: the „Stage"
-line, a draft to confirm, a benefit or a ranking in their words.
+line, where the owner has not told it to a sync, a draft to confirm, a benefit or a ranking in their words.
 
 **Its output is a proposal, then edits to the facts file.** It never edits a page, never
 commits, and writes nothing to the file before the owner's yes.
