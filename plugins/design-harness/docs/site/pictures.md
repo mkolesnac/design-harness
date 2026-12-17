@@ -130,7 +130,9 @@ picture is built as its still"; `defaults.images.clipCap` clips per brief at mos
 It is placed as a video section's loop is (below, „Video sections" → „Placed with no
 autoplay attribute"), inside the picture's own frame: the same markup, the frame as its
 wrapper in place of the section and carrying its class `video-ground` (the script finds
-the loops by it), one cut and no `<source media>`, the same script, so
+the loops by it) and keeping the picture's size, its still's `aspect-ratio` set on it,
+since the loop and the still stand absolute inside it; one cut and no `<source media>`; the
+same script, so
 it plays only while in view and never for a visitor who asked for less motion or to save
 data, and the same pause button, since it loops beside the page's words for longer than
 five seconds (below, „The pause button is always there").
