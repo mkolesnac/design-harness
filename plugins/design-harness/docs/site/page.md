@@ -860,7 +860,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   comps are its target: each comped section is drawn to match its comp, and a section left
   uncomped in the comps' finish. A builder that meets a section without lines returns it
   to the orchestrator for the copy path and resumes on the lines (a fresh builder past
-  ~250k `subagent_tokens`, handed the card, the comps, what was drawn and the passages the
+  ~250k `subagent_tokens`, handed its first prompt, the card, the comps, what was drawn and the passages the
   first builder was given). A composition
   that changes the header, the heads or the close also draws one other page's head in it
   at the judging width and, on a run outside the homepage, the homepage's hero. Every
