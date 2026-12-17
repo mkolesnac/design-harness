@@ -11,8 +11,8 @@
  *             --recommended --about "Calm: everything on one page. New rows slide in." \
  *        --option "Drawer" /abs/b-button-1366.png::The button /abs/b-drawer-1366.png::The drawer
  *
- * --note is the line under the title that says how to read the sheet, without naming
- * columns or rows: the tool picks which. --numbered numbers the options, for a sheet the
+ * --note is the line under the title that says how to read the sheet. Where the tool
+ * sets the options in rows, its words „column" and „columns" are drawn as „row" and „rows". --numbered numbers the options, for a sheet the
  * owner chooses from, so the question can name an option by its number, and notes it for the session: the `require-sheet-link` hook refuses the
  * question that carries the sheet's title until `design-harness show` has opened it. --recommended and --about (one sentence on the option: what kind it is, and
  * what a still cannot show, such as where it moves) belong to the --option before them.
@@ -49,7 +49,7 @@ import { statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { loadSharp } from '../../lib/deps.mjs';
-import { buildSheetHtml, levelRows, parseArgs, sheetLayout } from './optionSheetLib.mjs';
+import { buildSheetHtml, levelRows, noteFor, parseArgs, sheetLayout } from './optionSheetLib.mjs';
 import { renderSheet } from './renderSheet.mjs';
 
 const USAGE = `usage: design-harness option-sheet --out FILE.png [--title TEXT] [--note TEXT] [--numbered] [--session NAME] --option LABEL img[::caption] … [--recommended] [--about TEXT] [--option LABEL img …]`;
@@ -102,5 +102,5 @@ const sizes = await Promise.all(
 const drawn = levelRows(sizes);
 const layout = sheetLayout(drawn, { note: Boolean(opts.note), about: options.map((o) => Boolean(o.about)) });
 const sized = options.map((o, i) => ({ ...o, images: o.images.map((img, r) => ({ ...img, ...drawn[i][r] })) }));
-const html = buildSheetHtml({ ...opts, options: sized, layout });
+const html = buildSheetHtml({ ...opts, note: noteFor(opts.note, layout), options: sized, layout });
 process.exit(renderSheet({ tool: 'option-sheet', html, out: opts.out, session, forOwner: Boolean(opts.numbered), title: opts.title }));

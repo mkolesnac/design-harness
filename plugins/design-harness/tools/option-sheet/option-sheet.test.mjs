@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { MAX_SHEET_HEIGHT, ROWS_GAIN, SHEET_WIDTH, buildSheetHtml, fileCaption, levelRows, packLines, parseArgs, parseImage, renderCall, sheetHeight, sheetLayout, sheetSrc, slotWidths } from './optionSheetLib.mjs';
+import { MAX_SHEET_HEIGHT, ROWS_GAIN, SHEET_WIDTH, buildSheetHtml, fileCaption, levelRows, noteFor, packLines, parseArgs, parseImage, renderCall, sheetHeight, sheetLayout, sheetSrc, slotWidths } from './optionSheetLib.mjs';
 
 describe('parseArgs', () => {
   test('groups the images under the option before them', () => {
@@ -187,6 +187,16 @@ describe('each place in proportion, the n-th pictures at one width', () => {
   test('rows never draw a picture larger than it is', () => {
     expect(sheetLayout([[{ width: 800, height: 600 }], [{ width: 800, height: 600 }], [{ width: 800, height: 600 }], [{ width: 800, height: 600 }]]).layout).toBe('columns');
     expect(ROWS_GAIN).toBe(1.5);
+  });
+});
+
+describe('the line under the title', () => {
+  test('says rows where the options stand in rows, and is left as written in columns', () => {
+    const note = 'Each column is one layout; the last columns are today\'s. Column order is the question\'s.';
+    expect(noteFor(note, { layout: 'rows' })).toBe('Each row is one layout; the last rows are today\'s. Row order is the question\'s.');
+    expect(noteFor(note, { layout: 'columns' })).toBe(note);
+    expect(noteFor('', { layout: 'rows' })).toBe('');
+    expect(noteFor('Columnist quotes', { layout: 'rows' })).toBe('Columnist quotes');
   });
 });
 

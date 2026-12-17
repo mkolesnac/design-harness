@@ -310,6 +310,16 @@ ${body}
 `;
 }
 
+/**
+ * The line under a sheet's title as the sheet is laid out. The procedures write it of
+ * columns („Each column is one layout"); where the options stand in rows, its „column" and
+ * „columns" read „row" and „rows", so the line says what the owner sees.
+ */
+export function noteFor(note, layout) {
+  if (!note || layout?.layout !== 'rows') return note;
+  return note.replace(/\b([Cc])olumn(s?)\b/g, (_, c, s) => `${c === 'C' ? 'R' : 'r'}ow${s}`);
+}
+
 /** An absolute path as the `mock-shots` server serves it: `/abs/<path>`, URI-encoded. */
 export function sheetSrc(path) {
   return `/abs${encodeURI(path)}`;
