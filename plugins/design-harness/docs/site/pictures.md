@@ -170,7 +170,11 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   2. **A stock clip of a general scene** — water, a street, a kitchen, a field — under the
      stock photograph's rule (below, „Photographs" → „A stock photograph"): a candidate that
      earned its place on a rendered screenshot, fetched under its licence, its source,
-     author and licence recorded, credited where the licence asks.
+     author and licence recorded, credited where the licence asks. It is found, fetched and
+     cut with the footage tool when the coded pair or the first screen that carries it is
+     built, its poster standing in that screen, so the owner picks the clip with the screen;
+     a section the run does not draw brings it to the owner as a photograph is
+     brought (`docs/site/core.md` → 5 → „A new set of photographs").
   3. **A generated loop of a general scene** — its still made first, as a photograph in the
      site's photograph style (below, „Photographs"), and its clip only on the owner's word,
      as every clip (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A

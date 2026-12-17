@@ -305,7 +305,8 @@ sentence per part, and the parts hold together as one system:
 - **where it moves**, if it does, and what the motion tells the visitor (proved in code
   on the pair — 3 → „B. The language"); a direction that leads with footage is drawn as
   its poster frame on the pairs, and the coded pair plays the owner's footage where there
-  is some, its still where there is none.
+  is some, a stock clip where `docs/site/pictures.md` → „Video sections" takes one, its
+  still where there is neither.
 
 **A direction's pictures show the thing itself.** Where one shows the product, or what the
 product makes, the thing is there as the person who uses it would see it: a page as a page,
