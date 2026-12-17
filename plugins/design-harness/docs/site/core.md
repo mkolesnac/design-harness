@@ -398,7 +398,7 @@ two of its states and without script, beside the still (`docs/site/interactive.m
   its clip paid for only on the owner's word); how the app itself may be shown on the
   site — by its pictures or by a recording — is its `PRODUCT.md`'s pictures' rules. A
   video section of the owner's footage or a stock clip is built like any section, with no
-  question of its own (a stock clip is picked with the screen that carries it,
+  question of its own (a stock clip is seen and picked with the screen that carries it,
   `docs/site/pictures.md` → „Video sections"); one whose loop would be generated is built with its still, its loop offered
   in the report as any clip is (`docs/site/pictures.md` → „Video sections").
 

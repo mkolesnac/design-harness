@@ -174,7 +174,9 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
      earned its place on a rendered screenshot, fetched under its licence, its source,
      author and licence recorded, credited where the licence asks. It is found, fetched and
      cut with the footage tool when the coded pair or the first screen that carries it is
-     built, its poster standing in that screen, so the owner picks the clip with the screen;
+     built, its poster standing in that screen, so the owner sees the clip on that screen's
+     sheet and it is picked with the first screen that carries it, as a photograph a first
+     screen carries is (`docs/site/core.md` → 5 → „A new set of photographs");
      a section the run does not draw brings it to the owner as a photograph is
      brought (`docs/site/core.md` → 5 → „A new set of photographs").
   3. **A generated loop of a general scene** — its still made first, as a photograph in the
