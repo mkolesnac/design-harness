@@ -172,8 +172,8 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   2. **A stock clip of a general scene** — water, a street, a kitchen, a field — under the
      stock photograph's rule (below, „Photographs" → „A stock photograph"): a candidate that
      earned its place on a rendered screenshot, fetched under its licence, its source,
-     author and licence recorded, credited where the licence asks. It is found, fetched and
-     cut with the footage tool when the coded pair or the first screen that carries it is
+     author and licence recorded, credited where the licence asks. It is found and
+     fetched so, and cut with the footage tool, when the coded pair or the first screen that carries it is
      built, its poster standing in that screen, so the owner sees the clip on that screen's
      sheet and it is picked with the first screen that carries it, as a photograph a first
      screen carries is (`docs/site/core.md` → 5 → „A new set of photographs");

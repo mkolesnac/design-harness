@@ -266,8 +266,9 @@ The shared rows extend so:
   directions agent is resumed to build the picked pair in code (`docs/site/look.md` → 3
   → „B. The language"), and then to draw C's first screens and their redraws while its
   last completion notification reports under ~250k `subagent_tokens`; past that, a fresh
-  directions agent takes over with its first prompt, the picked card, the pair's folder and
-  the owner's words at the pick, and is the one resumed from then on.
+  directions agent takes over with its first prompt, the picked card, the pair's folder, the
+  owner's words at the pick and the passages it was given for the pair, and is the one
+  resumed from then on.
 
 The site's own agents:
 

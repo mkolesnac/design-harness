@@ -222,7 +222,8 @@ pick".
     what it tells the visitor. A direction that leads with footage has its loop placed in
     the pair as `docs/site/pictures.md` → „Video sections" says, that passage and
     „Photographs" → „A stock photograph" given to the directions agent for it: the owner's
-    footage, else a stock clip found, fetched and cut there with `design-harness footage`,
+    footage, else a stock clip found and fetched there as „A stock photograph" says and cut
+    with `design-harness footage`,
     its poster standing in the screen, else its still; C's first screens carry the same
     files, and the message that links either sheet links the mock page where the loop
     plays.
