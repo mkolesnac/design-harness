@@ -1,7 +1,7 @@
 {
   "1": {
     "walked": "2026-12-17",
-    "stamp": "91067f0962edd4cf",
+    "stamp": "f857fe99656cef90",
     "files": {
       "agents/dry-run-walker.md": "bf40ad13e08cf22d",
       "docs/engine/create.md": "4f58d827c1011347",
@@ -13,10 +13,10 @@
       "docs/settings.md": "1c0678c29dd2e7ba",
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "ddc4467bd9fe6ec2",
-      "docs/site/interactive.md": "54c30a945bf00740",
+      "docs/site/interactive.md": "0f66befed350be31",
       "docs/site/look.md": "a8677e204879fa20",
       "docs/site/maintain.md": "6561a53a9c428a24",
-      "docs/site/page.md": "88d8a8afe8441338",
+      "docs/site/page.md": "3437f68c79b14eed",
       "docs/site/pictures.md": "d21150b8448af70e",
       "docs/site/records.md": "b40256b0d931d14f",
       "docs/site/run.md": "9432b8b61b662e3c",
@@ -102,7 +102,7 @@
   },
   "2": {
     "walked": "2026-12-17",
-    "stamp": "03d7ddb35ae218d8",
+    "stamp": "11fe2e0c38ca4640",
     "files": {
       "agents/dry-run-walker.md": "bf40ad13e08cf22d",
       "docs/engine/methods.md": "87638887844b13b3",
@@ -111,7 +111,7 @@
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "ddc4467bd9fe6ec2",
       "docs/site/facts.md": "f7037d432449ff5c",
-      "docs/site/interactive.md": "54c30a945bf00740",
+      "docs/site/interactive.md": "0f66befed350be31",
       "docs/site/look.md": "a8677e204879fa20",
       "docs/site/page.md": "3437f68c79b14eed",
       "docs/site/pictures.md": "d21150b8448af70e",
@@ -174,7 +174,7 @@
   },
   "3": {
     "walked": "2026-12-17",
-    "stamp": "9a6f396857e47997",
+    "stamp": "328547cebe3797ef",
     "files": {
       "agents/dry-run-walker.md": "bf40ad13e08cf22d",
       "docs/engine/methods.md": "87638887844b13b3",
@@ -182,7 +182,7 @@
       "docs/engine/steps.md": "cfd924a3f72f4675",
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "ddc4467bd9fe6ec2",
-      "docs/site/interactive.md": "54c30a945bf00740",
+      "docs/site/interactive.md": "0f66befed350be31",
       "docs/site/maintain.md": "6561a53a9c428a24",
       "docs/site/pictures.md": "d21150b8448af70e",
       "docs/site/records.md": "b40256b0d931d14f",
@@ -253,7 +253,7 @@
   },
   "4": {
     "walked": "2026-12-17",
-    "stamp": "275dbd59fe6bcff9",
+    "stamp": "fc8362c613e3caca",
     "files": {
       "agents/dry-run-walker.md": "bf40ad13e08cf22d",
       "docs/engine/methods.md": "87638887844b13b3",
@@ -261,10 +261,10 @@
       "docs/engine/steps.md": "cfd924a3f72f4675",
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "ddc4467bd9fe6ec2",
-      "docs/site/interactive.md": "54c30a945bf00740",
+      "docs/site/interactive.md": "0f66befed350be31",
       "docs/site/look.md": "a8677e204879fa20",
       "docs/site/maintain.md": "6561a53a9c428a24",
-      "docs/site/page.md": "88d8a8afe8441338",
+      "docs/site/page.md": "3437f68c79b14eed",
       "docs/site/pictures.md": "d21150b8448af70e",
       "docs/site/records.md": "b40256b0d931d14f",
       "docs/site/run.md": "9432b8b61b662e3c",
@@ -469,7 +469,7 @@
   },
   "7": {
     "walked": "2026-12-17",
-    "stamp": "df1d58e5a27b9c59",
+    "stamp": "aaa8fa6ffe139195",
     "files": {
       "agents/dry-run-walker.md": "bf40ad13e08cf22d",
       "docs/engine/create.md": "4f58d827c1011347",
@@ -486,15 +486,15 @@
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "ddc4467bd9fe6ec2",
       "docs/site/facts.md": "f7037d432449ff5c",
-      "docs/site/interactive.md": "54c30a945bf00740",
+      "docs/site/interactive.md": "0f66befed350be31",
       "docs/site/maintain.md": "6561a53a9c428a24",
-      "docs/site/page.md": "88d8a8afe8441338",
+      "docs/site/page.md": "3437f68c79b14eed",
       "docs/site/pictures.md": "d21150b8448af70e",
       "docs/site/records.md": "b40256b0d931d14f",
       "docs/site/run.md": "9432b8b61b662e3c",
       "docs/site/settle.md": "390d26ecb39b7935",
       "docs/site/setup.md": "e28c58ec074a12e1",
-      "docs/site/sync.md": "89ec6cc69648f42e",
+      "docs/site/sync.md": "8681bbedfd148832",
       "docs/site/verification.md": "36a8434cd3cbb9fb",
       "setup/templates/product-facts.template.md": "49ecf5ee88de646b",
       "setup/templates/readme-everyday.template.md": "295c50550f0bcb16",
@@ -557,7 +557,7 @@
   },
   "8": {
     "walked": "2026-12-17",
-    "stamp": "68f7c09b0cf1ba7a",
+    "stamp": "0244e006549eb52a",
     "files": {
       "agents/dry-run-walker.md": "bf40ad13e08cf22d",
       "docs/engine/create.md": "4f58d827c1011347",
@@ -572,9 +572,9 @@
       "docs/settings.md": "1c0678c29dd2e7ba",
       "docs/site/app-pictures.md": "fb83e4b954d0f358",
       "docs/site/core.md": "ddc4467bd9fe6ec2",
-      "docs/site/interactive.md": "54c30a945bf00740",
+      "docs/site/interactive.md": "0f66befed350be31",
       "docs/site/look.md": "a8677e204879fa20",
-      "docs/site/page.md": "88d8a8afe8441338",
+      "docs/site/page.md": "3437f68c79b14eed",
       "docs/site/pictures.md": "d21150b8448af70e",
       "docs/site/records.md": "b40256b0d931d14f",
       "docs/site/run.md": "9432b8b61b662e3c",

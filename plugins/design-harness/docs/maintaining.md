@@ -104,8 +104,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     it also sets side by side on one page, `blind/compare.html`, which is what the owner is
     shown. A piece that moves (a motion built in the page, a clip, a video section's loop),
     in any kind, is judged playing, never from pictures of its frames: the sample puts it in
-    its `sheet/` as a live page, a folder holding the `index.html` that plays it and every file
-    that page loads, in its place in the entry's order (`tests/trialLib.mjs` →
+    its `sheet/` as a live page: the page its kind's entry names, where it names one, else a
+    folder holding the `index.html` that plays it and every file that page loads, in its place in the entry's order (`tests/trialLib.mjs` →
     `samplePrompt`). Where any sheet holds a live page, an `interactive` page included,
     `compare.html` shows each sheet's entries one at a time, pages live and pictures as
     pictures, with a button for each version, sample, entry and width, the folder `blind/`

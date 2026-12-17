@@ -368,7 +368,7 @@ today that only the code shows), is no miss; any other is.
   left broken: a gap, an orphaned card, a heading over nothing, a line that wraps badly. The
   orchestrator looks at the sheet itself. An interactive element the sync changed is used once
   more with `design-harness interaction-check`, its states and selectors written from the
-  component; what the change broke is a miss of this step.
+  component, with `--pause <its pause control's>` where it plays; what the change broke is a miss of this step.
 - **A page taken down** answers with its redirect.
 - **The links**: the capture agent runs `design-harness link-check --surface <s> --base
   <url> --start /,<every page of Step 2 still standing>` on the sync's dev server, with
