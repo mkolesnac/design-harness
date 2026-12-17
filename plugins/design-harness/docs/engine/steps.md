@@ -39,7 +39,10 @@ The design judgement comes from **Impeccable** (`skills/impeccable/`, vendored a
 pinned in the plugin): its critique diagnoses, its new-work flow renders directions,
 its sub-command references (`clarify`, `layout`, `typeset`, `distill`, `polish` …)
 are the playbooks the builder follows. The methods Impeccable lacks are the plugin's
-own, in `docs/engine/methods.md`, each read by the section named where it is used: the
+own, in `docs/engine/methods.md`, each read by the section named where it is used, with
+the three rules that open that file (what a method finds goes into the return the
+passage that hands it asks for, `PRODUCT.md` outranks a method, a page is looked at only
+as „Who does what" says): the
 state catalogue for the capture list, the cognitive walkthrough for a surface that is a
 sequence, and „A task across surfaces" and „The way around" for a finding that crosses
 pages or is about finding something. The procedures and the records add only what those
@@ -642,7 +645,13 @@ The rules:
   get through is named not walked in the capture list, with its reason, never guessed
   at: a form's sent state (it never sends), a flow whose primary button changes
   nothing, a press that leaves the page, a branch neither the first nor the last option
-  opens. Such a state is reached with `app-shots` steps only where no step sends. A
+  opens. Such a state is reached with `app-shots` steps only where no step sends: a
+  form's error lines with steps that leave a required field empty and press its send
+  control, only where the form's code, read by the capture agent, shows it checks its
+  fields before it sends (a `required` field in a form that neither `novalidate` nor its send control's
+  `formnovalidate` switches off, a script that stops before the request), as
+  6 → „An owner's request to check more" reaches them; where it does not show it, the
+  state is named not walked, with why. A
   step that asks for what neither the walker nor `app-shots` fills — a file to attach —
   is no wall the flow puts up: `app-shots --session <name> --keep-open` goes up to it,
   then `playwright-cli` in that session attaches a file the agent writes to the
@@ -1197,11 +1206,17 @@ after state with the tool that reaches it, and it is judged as 1–4 judge the r
 miss it shows being a miss of the current round, within the two. A form's error lines
 are reached with `app-shots` steps that leave a required field empty and press its send
 control only where the form's code shows it checks its fields before it sends (a
-`required` field, a script that stops before the request), so no step sends; where the
+`required` field in a form that neither `novalidate` nor its send control's
+`formnovalidate` switches off, a script that stops before the request), so no step sends; where the
 code does not show it, the state is named not walked, with why. Where the run has
 already reported, it answers the request with a short report of its own — the state
 checked, pass or miss with its picture, any fix committed — ending as step 7's report
-ends. The request is also a step-8 candidate (8 → „Where each learning goes").
+ends. Where the list already holds what the request names, at the width it names, nothing
+joins it: the run answers with that state's after capture, pass or miss with its picture,
+a miss being one of the current round, within the two, or, for a state the list names not
+walked, with the reason it gives, or, where it has already
+reported, with that short report. Either way the request is a step-8 candidate (8 →
+„Where each learning goes").
 
 For a structural build each phase's implementer ran the surface's checks; still run
 1–4 on the surfaces the build touched.

@@ -3,15 +3,23 @@
 Four methods the design judgement takes beyond Impeccable's critique: the state
 catalogue, the cognitive walkthrough, a task across surfaces, and the way around. Each is
 read by the section the step that uses it names (`docs/engine/steps.md`, `docs/site/`,
-`docs/ui/`), and only there; nothing here is a step of its own.
+`docs/ui/`), and only there, together with the three rules below, which hold for every
+section: whoever is handed a section is handed them with it. Nothing here is a step of
+its own.
 
-- **What a method finds goes into the agent's return in critique's format**, a finding
-  like any other; the critique score stays the before → after measure. No method here
-  writes a file into the project or gives a severity of its own.
+- **What a method finds goes into the return the passage that hands it asks for**:
+  Assessment A's in critique's format, a finding like any other; the structure agent's as
+  its site maps and ranked structures (`docs/site/whole-site.md` → „The structure pass");
+  the state catalogue's as states the orchestrator writes onto the capture list
+  (`docs/engine/steps.md` → 2). The critique score stays the before → after measure. No method here
+  writes a file into the project or gives a severity of its own: the walkthrough's
+  „passes", „hesitates" and „fails" say which steps are findings, and how much each
+  matters is critique's priority.
 - **`PRODUCT.md` and the standing decisions it records outrank every rule here** they
   contradict.
-- **The browser is `playwright-cli`**, on the dev server the agent was given
-  (`docs/engine/steps.md` → „Who does what").
+- **A page is looked at only as the rules every agent prompt carries say**: through the
+  `design-harness` tool that does the job, or `playwright-cli` (`docs/engine/steps.md` →
+  „Who does what").
 
 The methods are adapted from Intent (github.com/ghaida/intent, v1.7.4, CC0-1.0): its
 fortify, evaluate, journey and organize skills, cut to what a design run can do and
@@ -45,10 +53,15 @@ the ones the capture list lacks; a state already on it needs nothing more.
   hundred characters, five hundred unread notifications, a table of forty columns.
   Paging, truncation, progressive disclosure, a virtualised list.
 
-Offline and network states are not captured.
+Offline and network states are not captured: a state reached only by slowing, cutting or
+failing the network, an answer that comes late or never among them, is named not captured
+in the capture list, with its reason. A wait the product makes by itself (a long task, a
+count still running) is reached as it is.
 
-For each state the catalogue adds to the list, three questions: what the user sees, what they can do, and how
-they recover or go on. For a new invoice made from a job's source files:
+Each state the catalogue adds goes onto the capture list with how it is reached, as every
+state does (`docs/engine/steps.md` → 2), and its capture is judged as every capture is.
+Its capture shows what the user sees in it, what they can do, and how they recover or go
+on. For a new invoice made from a job's source files, some states and what each shows:
 
 | State | What the user sees | What they can do | How they go on |
 |---|---|---|---|
@@ -57,8 +70,11 @@ they recover or go on. For a new invoice made from a job's source files:
 | Error | The file's name, „This file type has no word count", retry | Retry, remove it, choose another | The invoice goes on with the other files |
 | Disabled | „Send" greyed, „Add a client's rate to send" | Open the client's rate | Sending opens once the rate is set |
 
-**Time and the user's behaviour.** Ask the ones the request calls for; a question the
-surface passes gets no row:
+**Time and the user's behaviour.** They are part of the catalogue, so a page a procedure doc
+leaves out of the catalogue gets none of them. Ask each of them of every flow on the
+capture list that stands on a page the catalogue applies to; each
+state one of them leads to goes onto the list where the surface can reach it, and one it
+cannot reach is named not captured, with its reason:
 
 - the answer comes in a fifth of a second, in five seconds, in thirty, or never;
 - the user leaves mid-flow and comes back tomorrow, or next month;
@@ -84,9 +100,9 @@ step it takes, and ask four questions of each:
    say what will happen, or could it reasonably be taken for something else?
 4. **Once they act, will they see that it worked?** Does the screen confirm what happened?
 
-A „no" is a finding, located at its step. A „no" to the first question is the worst: the
-user will not even try. A „no" to the fourth means they will act without knowing whether
-it worked. Each step is rated: **passes** (four „yes"), **hesitates** (one „no", likely
+A „no" is a finding, located at its step. A „no" to the first question means the
+user will not even try; a „no" to the fourth, that they act without knowing whether it
+worked: what each costs the user is what critique's priority weighs. Each step is rated: **passes** (four „yes"), **hesitates** (one „no", likely
 recovered from) or **fails** (two or more, the user likely gives up or errs). Every step
 that hesitates or fails is a finding.
 

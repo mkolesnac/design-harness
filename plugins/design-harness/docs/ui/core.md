@@ -284,8 +284,8 @@ open, and the siblings.
   replaces `docs/engine/steps.md` → 2 → „Never judge from source"); and each structural
   proposal names the duplicate it removes and what it costs: the users' spatial memory,
   what they learned to find where it stood. The methods the engine names (`docs/engine/methods.md`) — the
-  cognitive walkthrough of a sequence, the journey and wayfinding of a task that
-  crosses screens or a problem of finding something — apply as it says.
+  cognitive walkthrough of a sequence, „A task across surfaces" and „The way around" for a
+  task that crosses screens or a problem of finding something — apply as it says.
 - **The e-mails' rows** (2b) are in Assessment A's prompt. It judges each e-mail as the
   step after the press that sends it (on a sequence, in the cognitive walkthrough, the
   step after its last) and each of its links as a way back onto the surface: does the
