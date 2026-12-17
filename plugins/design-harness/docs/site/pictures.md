@@ -127,23 +127,12 @@ approved first, then the clip, made only on the owner's word, since a clip is pa
 (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
 picture is built as its still"; `defaults.images.clipCap` clips per brief at most).
 
-No script is needed to place one:
-
-```html
-<video class="loop" autoplay muted loop playsinline preload="metadata" poster="…/x.webp" aria-hidden="true">
-  <source src="…/x.webm" type="video/webm" />
-  <source src="…/x.mp4" type="video/mp4" />
-</video>
-<img class="loop-still" src="…/x.webp" alt="" />
-```
-
-```css
-.loop-still { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .loop { display: none; }
-  .loop-still { display: block; }
-}
-```
+It is placed as a video section's loop is (below, „Video sections" → „Placed with no
+autoplay attribute"), inside the picture's own frame: the same markup with the frame as
+its wrapper in place of the section, one cut and no `<source media>`, the same script, so
+it plays only while in view and never for a visitor who asked for less motion or to save
+data, and the same pause button, since it loops beside the page's words for longer than
+five seconds (below, „The pause button is always there").
 
 The poster and the reduced-motion still are the same picture prepared with
 `design-harness prepare-web`. A clip's two video files stay together under about
@@ -279,8 +268,8 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   carry its meaning.
 - **It is no motion of the spec's list** (`docs/site/core.md` → 5 → „The spec"): its still
   under reduced motion is its poster, the loop's first frame, not a final frame, and it is
-  checked on the built page as `docs/site/core.md` → 6 → „A video section is checked on
-  the built page" says, not filmed.
+  checked on the built page as `docs/site/core.md` → 6 → „A video section, or a clip, is
+  checked on the built page" says, not filmed.
 
 ## Photographs
 

@@ -2189,13 +2189,13 @@ from the layout component the page imports). A whole-site run's inventory:
   the frames show what the line says it tells, and whether under reduced motion the
   piece stands still and whole. One that fails either is a miss of the fix rounds
   (`docs/engine/steps.md` → 6, item 4).
-- **A video section is checked on the built page**, by the capture agent with the after
-  captures (`docs/site/pictures.md` → „Video sections"): at the judging and the phone
-  viewport the loop plays its own cut and the poster shows before it; with less motion
-  asked for (`--reduced-motion`) the still stands and the loop neither plays nor loads; the
-  pause button is reached by the keyboard, stops the loop and starts it again, and its
-  label changes; the words over it hold their floor on each of the eight frames the
-  footage tool wrote per cut. Any of these that fails is a miss of the fix rounds
+- **A video section, or a clip, is checked on the built page**, by the capture agent with
+  the after captures (`docs/site/pictures.md` → „Video sections", „Clips"): at the judging
+  and the phone viewport the loop plays (a video section its own cut) and the poster shows
+  before it; with less motion asked for (`--reduced-motion`) the still stands and the loop
+  neither plays nor loads; the pause button is reached by the keyboard, stops the loop and
+  starts it again, and its label changes; the words over a video section hold their floor
+  on each of the eight frames the footage tool wrote per cut. Any of these that fails is a miss of the fix rounds
   (`docs/engine/steps.md` → 6, item 4).
 - **An interactive element is used on the built page** as its mock was, by the mouse, by
   touch, by the keyboard and with less motion asked for, and what does not answer or is not
