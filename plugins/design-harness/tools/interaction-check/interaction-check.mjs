@@ -27,7 +27,8 @@
  * Five passes, each on a page loaded afresh: the mouse at the judging viewport, then a
  * pointer that crosses the section fast and leaves; a finger at the phone viewport, a tap
  * for every hover and click, then a swipe begun on the element; Tab and the keys; the mouse
- * with `prefers-reduced-motion: reduce`; and the section with no script.
+ * with `prefers-reduced-motion: reduce`, pictured at rest twice 2.5 s apart, as the mouse is;
+ * and the section with no script.
  *
  * An element may play by itself (`docs/site/interactive.md` → „How it behaves"): two
  * pictures at rest, 2.5 s apart, differ. Then it must stop while it is used and hold what

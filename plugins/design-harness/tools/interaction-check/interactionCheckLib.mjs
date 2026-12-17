@@ -37,6 +37,12 @@ export const DEFAULT_WAIT_MS = 1200;
 export const HOLD_MS = 2000;
 export const RESUME_MS = 3000;
 
+/**
+ * How far apart the two pictures at rest are taken, with the mouse and with less motion asked
+ * for: long enough for a loop that steps at a pace a visitor can follow to take a step.
+ */
+export const REST_APART_MS = 2500;
+
 /** The room kept over and under the section in the window its pictures are taken in. */
 export const SECTION_MARGIN = 60;
 
@@ -212,7 +218,7 @@ export async function interactionRun(page, plan) {
     const run = await open('mouse', plan.url, plan.judging);
     run.pass.rest = await shoot(run, 'rest');
     const restBuffer = run.pass.buffer;
-    await run.p.waitForTimeout(2500);
+    await run.p.waitForTimeout(plan.restApart);
     run.pass.restAgain = await shoot(run, 'rest-again');
     plays = !restBuffer.equals(run.pass.buffer);
     if (plays) { // The pointer comes to rest just inside the frame's corner, and it stops there.
@@ -304,7 +310,7 @@ export async function interactionRun(page, plan) {
   { // Less motion asked for: it stands still at rest, and answers at once.
     const run = await open('reduced', plan.url, plan.judging, { reducedMotion: 'reduce' });
     run.pass.rest = await shoot(run, 'rest');
-    await run.p.waitForTimeout(700);
+    await run.p.waitForTimeout(plan.restApart);
     run.pass.restAgain = await shoot(run, 'rest-again');
     await play(run, byMouse, async ({ p }) => {
       await p.waitForTimeout(80);
@@ -341,6 +347,7 @@ export function buildRunCode({ opts, states, out, hideCss = '' }) {
     pause: opts.pause ?? null,
     hold: HOLD_MS,
     resume: RESUME_MS,
+    restApart: REST_APART_MS,
   };
   return `async page => {\n  const run = ${interactionRun.toString()};\n  return JSON.stringify(await run(page, ${JSON.stringify(plan)}));\n}`;
 }

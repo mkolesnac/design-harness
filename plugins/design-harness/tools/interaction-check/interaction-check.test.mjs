@@ -58,7 +58,7 @@ test('the run code is one function the browser can parse, its plan inside', () =
   expect(() => new Function(`return (${code})`)).not.toThrow();
   expect(code).toContain('astro-dev-toolbar');
   expect(code).toContain('"phone":{"width":390,"height":844');
-  expect(code).toContain('"pause":null,"hold":2000,"resume":3000');
+  expect(code).toContain('"pause":null,"hold":2000,"resume":3000,"restApart":2500');
 });
 
 describe('compare', () => {
