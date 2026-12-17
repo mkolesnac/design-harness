@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,6 +37,31 @@ describe('the router', () => {
     const env = { DESIGN_HARNESS_PLUGIN_ROOT: mkdtempSync(join(tmpdir(), 'no-plugin-')) };
     expect(await main(['detect', '--json', 'x.html'], { cwd: tmpdir(), env, out: c.out, err: c.err })).toBe(127);
     expect(c.io.e).toMatch(/vendored Impeccable launcher is missing/);
+  });
+});
+
+describe('what the plugin names', () => {
+  /** Every .mjs and .md file under a folder of the plugin, test files and node_modules left out. */
+  const walk = (rel) =>
+    readdirSync(join(PLUGIN_ROOT, rel), { recursive: true })
+      .filter((f) => /\.(mjs|md)$/.test(f) && !f.endsWith('.test.mjs') && !f.includes('node_modules'))
+      .map((f) => join(PLUGIN_ROOT, rel, f));
+
+  test('every verb the tools print or the docs name is one the router routes', () => {
+    // The layout deal's closing text names serve-question, Impeccable's decision page;
+    // the procedure says never to start it (docs/site/page.md, docs/ui/core.md).
+    const EXEMPT = new Set(['serve-question']);
+    const named = new Map();
+    for (const f of [...walk('tools'), ...walk('docs'), ...walk('skills/improve')]) {
+      for (const m of readFileSync(f, 'utf8').matchAll(/verbCmd\('([a-z-]+)'\)|design-harness impeccable ([a-z][a-z-]*)/g)) {
+        const verb = m[1] ?? m[2];
+        if (!named.has(verb)) named.set(verb, f.slice(PLUGIN_ROOT.length + 1));
+      }
+    }
+    expect(named.size).toBeGreaterThan(3);
+    for (const [verb, where] of named) {
+      if (!EXEMPT.has(verb)) expect(routeVerb([verb]).kind, `${where} names "design-harness impeccable ${verb}", which the router refuses`).not.toBe('refused');
+    }
   });
 });
 
