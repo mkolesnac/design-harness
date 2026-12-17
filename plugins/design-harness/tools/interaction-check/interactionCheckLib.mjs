@@ -27,6 +27,15 @@ export const FULL_STEP = 64;
 /** How long an action's change is given before its picture is taken. */
 export const DEFAULT_WAIT_MS = 1200;
 
+/**
+ * An element that plays by itself stops while the pointer or the focus is on it, and holds
+ * what it shows for at least this long after they leave (`docs/site/interactive.md` → „How it
+ * behaves"): a held state is pictured twice this far apart, and a pause is pictured this long
+ * after the focus has left its control.
+ */
+export const HOLD_MS = 2000;
+export const RESUME_MS = 3000;
+
 /** The room kept over and under the section in the window its pictures are taken in. */
 export const SECTION_MARGIN = 60;
 
@@ -37,9 +46,9 @@ export const CHANGED_PIXELS = 40;
 const ACTIONS = ['hover', 'click', 'drag'];
 const STATE_KEYS = ['label', ...ACTIONS, 'by', 'at', 'wait', 'keyboard'];
 
-/** `--url U --section CSS --frame CSS --states FILE --out DIR [--viewport WxH] [--phone WxH] [--session NAME]`. */
+/** `--url U --section CSS --frame CSS --states FILE --out DIR [--pause CSS] [--viewport WxH] [--phone WxH] [--session NAME]`. */
 export function parseArgs(argv, { judging = DEFAULT_JUDGING, phone = DEFAULT_PHONE, pid = process.pid } = {}) {
-  const opts = { url: null, section: null, frame: null, states: null, out: null, viewport: judging, phone, session: `interaction-check-${pid}` };
+  const opts = { url: null, section: null, frame: null, states: null, out: null, pause: null, viewport: judging, phone, session: `interaction-check-${pid}` };
   for (let i = 0; i < argv.length; i += 1) {
     const name = /^--([a-z]+)$/.exec(argv[i])?.[1];
     if (!name || !(name in opts)) return { error: `unknown argument ${argv[i]}` };
@@ -144,7 +153,7 @@ export async function interactionRun(page, plan) {
       return { top, height: Math.min(innerHeight, Math.ceil(r.bottom)) - top, width: document.documentElement.clientWidth, page: document.documentElement.scrollHeight, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth };
     }, plan.section);
     const file = `${plan.out}/${name}-${pass.shots.length}-${label}.png`;
-    await p.screenshot({ path: file, clip: { x: 0, y: box.top, width: box.width, height: box.height } });
+    pass.buffer = await p.screenshot({ path: file, clip: { x: 0, y: box.top, width: box.width, height: box.height } });
     const frame = await p.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }, plan.frame);
     pass.shots.push({ label, file, pageHeight: box.page, sideways: box.sideways, frame: { ...frame, y: frame.y - box.top }, window: box.width });
     return file;
@@ -163,7 +172,7 @@ export async function interactionRun(page, plan) {
     if (s.click) { await p.mouse.down(); await p.mouse.up(); }
     if (s.drag) { await p.mouse.down(); await p.mouse.move(x + s.by[0], y + s.by[1], { steps: 12 }); await p.mouse.up(); }
   };
-  const play = async (run, act, after) => {
+  const play = async (run, act, after, then) => {
     for (const s of plan.states) {
       const state = { label: s.label };
       run.pass.states.push(state);
@@ -174,18 +183,46 @@ export async function interactionRun(page, plan) {
         if (after) Object.assign(state, await after(run, s));
         await run.p.waitForTimeout(s.wait);
         state.file = await shoot(run, s.label);
+        if (then) Object.assign(state, await then(run, s));
       } catch (e) {
         state.error = String(e.message ?? e).split('\n')[0].slice(0, 200);
       }
     }
   };
 
+  // Whether it plays by itself, as the browser sees it: two pictures at rest not byte for byte
+  // alike. Only a hint, for which pictures to take: the verdicts read the pictures.
+  let plays = false;
+  // After a state is pictured, an element that plays is given time to play on, and pictured again.
+  const holds = async (run, s) => {
+    await run.p.waitForTimeout(plan.hold);
+    return { held: await shoot(run, `${s.label}-held`) };
+  };
+  const focusName = (p) => p.evaluate(() => { const a = document.activeElement; return (a.getAttribute('aria-label') || a.labels?.[0]?.innerText || a.labels?.[0]?.getAttribute('aria-label') || a.innerText || a.getAttribute('title') || (a.getAttribute('aria-labelledby') ?? '').split(/\s+/).map((id) => document.getElementById(id)?.innerText ?? '').join(' ')).replace(/\s+/g, ' ').trim().slice(0, 80); });
+  const tabTo = async (p, sel) => {
+    const on = () => p.evaluate((x) => Boolean(document.activeElement?.closest(x) ?? null), sel);
+    if (await on()) return true;
+    await p.evaluate(() => { document.activeElement?.blur(); getSelection()?.removeAllRanges(); });
+    for (let tabs = 0; tabs < 200 && !(await on()); tabs += 1) await p.keyboard.press('Tab');
+    return on();
+  };
+
   { // The mouse, then a pointer that crosses the section fast and leaves it.
     const run = await open('mouse', plan.url, plan.judging);
     run.pass.rest = await shoot(run, 'rest');
+    const restBuffer = run.pass.buffer;
     await run.p.waitForTimeout(2500);
     run.pass.restAgain = await shoot(run, 'rest-again');
-    await play(run, byMouse);
+    plays = !restBuffer.equals(run.pass.buffer);
+    if (plays) { // The pointer comes to rest just inside the frame's corner, and it stops there.
+      const f = await run.p.locator(plan.frame).first().boundingBox();
+      await run.p.mouse.move(f.x + Math.min(12, f.width / 2), f.y + Math.min(12, f.height / 2), { steps: 8 });
+      await run.p.waitForTimeout(600);
+      run.pass.held = await shoot(run, 'held');
+      await run.p.waitForTimeout(plan.hold);
+      run.pass.heldAgain = await shoot(run, 'held-again');
+    }
+    await play(run, byMouse, null, plays ? holds : null);
     const box = await run.p.locator(plan.section).first().boundingBox();
     for (let i = 0; i < 40; i += 1) {
       const f = (n) => ((i * n) % 17) / 17;
@@ -194,6 +231,12 @@ export async function interactionRun(page, plan) {
     await run.p.mouse.move(1, 1);
     await run.p.waitForTimeout(2000);
     run.pass.left = await shoot(run, 'left');
+    if (plays) { // Some while after the pointer left, it plays again.
+      await run.p.waitForTimeout(plan.resume);
+      run.pass.resumed = await shoot(run, 'resumed');
+      await run.p.waitForTimeout(1500);
+      run.pass.resumedAgain = await shoot(run, 'resumed-again');
+    }
     await run.c.close();
   }
   { // A finger on a phone: a tap does what the pointer does, and a swipe begun on the element scrolls the page.
@@ -208,7 +251,7 @@ export async function interactionRun(page, plan) {
       for (let i = 1; i <= 12; i += 1) { await touch('touchMove', x + (s.by[0] * i) / 12, y + (s.by[1] * i) / 12); await p.waitForTimeout(16); }
       await touch('touchEnd');
       return { target: { width, height } };
-    });
+    }, null, plays ? holds : null);
     const { x, y } = await point(run.p, plan.states[0]);
     const before = await run.p.evaluate(() => scrollY);
     const up = (await run.p.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY)) > 120 ? -1 : 1;
@@ -224,23 +267,37 @@ export async function interactionRun(page, plan) {
     run.pass.rest = await shoot(run, 'rest');
     await play(run, async (p, s) => {
       if (typeof s.keyboard === 'string') return { skipped: s.keyboard };
-      const on = () => p.evaluate((sel) => Boolean(document.activeElement?.closest(sel) ?? null), s.keyboard.tabTo);
-      let tabs = 0;
-      if (!(await on())) {
-        await p.evaluate(() => { document.activeElement?.blur(); getSelection()?.removeAllRanges(); });
-        while (tabs < 200 && !(await on())) { await p.keyboard.press('Tab'); tabs += 1; }
-        if (!(await on())) return { unreachable: s.keyboard.tabTo, skipped: 'not reached' };
-      }
-      const name = await p.evaluate(() => { const a = document.activeElement; return (a.getAttribute('aria-label') || a.labels?.[0]?.innerText || a.labels?.[0]?.getAttribute('aria-label') || a.innerText || a.getAttribute('title') || (a.getAttribute('aria-labelledby') ?? '').split(/\s+/).map((id) => document.getElementById(id)?.innerText ?? '').join(' ')).replace(/\s+/g, ' ').trim().slice(0, 80); });
+      if (!(await tabTo(p, s.keyboard.tabTo))) return { unreachable: s.keyboard.tabTo, skipped: 'not reached' };
+      const name = await focusName(p);
       await p.waitForTimeout(400);
       const focused = await shoot(run, `${s.label}-focus`);
+      let focusedAgain; // An element that plays stops while the focus is in it.
+      if (plays) {
+        await p.waitForTimeout(plan.hold);
+        focusedAgain = await shoot(run, `${s.label}-focus-again`);
+      }
       await p.evaluate(() => { const a = document.activeElement; a.dataset.dhFocus = '1'; a.blur(); });
       await p.waitForTimeout(400);
       const unfocused = await shoot(run, `${s.label}-nofocus`);
       await p.evaluate(() => { const a = document.querySelector('[data-dh-focus]'); delete a.dataset.dhFocus; a.focus({ focusVisible: true, preventScroll: true }); });
       for (const key of s.keyboard.press ?? []) await p.keyboard.press(key);
-      return { name, focused, unfocused };
+      return { name, focused, focusedAgain, unfocused };
     });
+    await run.c.close();
+  }
+  if (plays && plan.pause) { // Its pause control, from the keyboard: pressed, and the focus gone, it stays still.
+    const run = await open('pause', plan.url, plan.judging);
+    if (!(await tabTo(run.p, plan.pause))) run.pass.unreachable = plan.pause;
+    else {
+      run.pass.name = await focusName(run.p);
+      await run.p.keyboard.press('Enter');
+      await run.p.evaluate(() => document.activeElement?.blur());
+      await run.p.mouse.move(1, 1);
+      await run.p.waitForTimeout(plan.resume + 1500);
+      run.pass.paused = await shoot(run, 'paused');
+      await run.p.waitForTimeout(plan.hold);
+      run.pass.pausedAgain = await shoot(run, 'paused-again');
+    }
     await run.c.close();
   }
   { // Less motion asked for: it stands still at rest, and answers at once.
@@ -280,6 +337,9 @@ export function buildRunCode({ opts, states, out, hideCss = '' }) {
     phone: parseViewport(opts.phone),
     css: `${INSTANT_SCROLL_CSS}\n${hideCss}`,
     instant: MOTION_INSTANT_MS,
+    pause: opts.pause ?? null,
+    hold: HOLD_MS,
+    resume: RESUME_MS,
   };
   return `async page => {\n  const run = ${interactionRun.toString()};\n  return JSON.stringify(await run(page, ${JSON.stringify(plan)}));\n}`;
 }
@@ -328,8 +388,18 @@ export function comparisons(passes) {
     }
   };
   for (const name of ['mouse', 'touch', 'keyboard', 'reduced']) chain(passes[name]);
-  pairs.push([passes.reduced.rest, passes.reduced.restAgain], [passes.mouse.rest, passes.mouse.restAgain]);
-  for (const s of passes.mouse.states) if (s.file) pairs.push([passes.mouse.rest, s.file]);
+  const { mouse, pause } = passes;
+  pairs.push([passes.reduced.rest, passes.reduced.restAgain], [mouse.rest, mouse.restAgain]);
+  for (const s of mouse.states) if (s.file) pairs.push([mouse.rest, s.file]);
+  // What an element that plays by itself is judged on as well.
+  if (mouse.held) {
+    pairs.push([mouse.held, mouse.heldAgain]);
+    for (const s of mouse.states) if (s.file) pairs.push([mouse.held, s.file]);
+  }
+  if (mouse.resumed) pairs.push([mouse.resumed, mouse.resumedAgain]);
+  for (const name of ['mouse', 'touch']) for (const s of passes[name].states) if (s.file && s.held) pairs.push([s.file, s.held]);
+  for (const s of passes.keyboard.states) if (s.focused && s.focusedAgain) pairs.push([s.focused, s.focusedAgain]);
+  if (pause?.paused) pairs.push([pause.paused, pause.pausedAgain]);
   return pairs;
 }
 
@@ -342,10 +412,29 @@ export function judge(passes, between, area) {
   const misses = [];
   const notes = [];
   const passed = [];
+  const { mouse } = passes;
+  // It plays by itself: two pictures at rest differ. It may (docs/site/interactive.md → „How it
+  // behaves"), but then it stops while it is used, and its uses are read from it held.
+  const plays = changed(mouse.rest, mouse.restAgain);
+  const firstFrame = mouse.shots[0].frame;
+  /** What one change does past the calm limits, `say` putting its share of the window in words. */
+  const calm = (c, say) => {
+    const share = (100 * c.weight) / area;
+    const said = say(share.toFixed(1));
+    const found = [];
+    if (c.resized) found.push('the section changes its height');
+    else {
+      if (share > MAX_SHARE) found.push(`${said}, over ${MAX_SHARE}`);
+      if (c.step > MAX_LIGHTNESS_STEP) found.push(`the section's lightness jumps by ${c.step.toFixed(0)} of 255, over ${MAX_LIGHTNESS_STEP}`);
+      const f = firstFrame;
+      if (c.box && (c.box.x0 < f.x - 2 || c.box.y0 < f.y - 2 || c.box.x1 > f.x + f.width + 2 || c.box.y1 > f.y + f.height + 2)) found.push('something changes outside its frame');
+    }
+    return { found, share, said };
+  };
   const names = { mouse: 'mouse', touch: 'touch', keyboard: 'keyboard', reduced: 'less motion' };
   for (const [key, name] of Object.entries(names)) {
     const pass = passes[key];
-    let before = pass.rest;
+    let before = key === 'mouse' && plays && pass.held ? pass.held : pass.rest;
     for (const s of pass.states) {
       const at = `${name} · ${s.label}`;
       if (s.unreachable) {
@@ -365,6 +454,8 @@ export function judge(passes, between, area) {
       if (s.focused && !changed(s.focused, s.unfocused)) found.push('the focus cannot be seen');
       if (s.focused && !s.name) found.push('the focused control has no name for a screen reader');
       if (key === 'reduced' && (s.moving > 0 || changed(s.atOnce, s.file))) found.push('it still moves');
+      if (plays && s.held && changed(s.file, s.held)) found.push('it went on playing after it answered');
+      if (plays && s.focusedAgain && changed(s.focused, s.focusedAgain)) found.push('it went on playing with the focus in it');
       before = s.file;
       if (found.length) misses.push(`${at}: ${found.join('; ')}`);
       else passed.push(at);
@@ -376,23 +467,30 @@ export function judge(passes, between, area) {
     if (grown) notes.push(`${name} · ${grown.label}: the page's height changes by ${grown.pageHeight - pass.shots[0].pageHeight} px, moving what stands below`);
   }
   if (changed(passes.reduced.rest, passes.reduced.restAgain)) misses.push('less motion · at rest: it moves by itself');
-  if (changed(passes.mouse.rest, passes.mouse.restAgain)) misses.push('calm · at rest: it plays by itself, and it answers too: a visitor cannot tell which');
-  const first = passes.mouse.shots[0];
-  if (first.frame.x <= 1 && first.frame.x + first.frame.width >= first.window - 1) misses.push("calm · the frame: it runs the window's full width, so a pointer meets it by accident");
-  for (const s of passes.mouse.states) {
-    if (!s.file) continue;
-    const c = between(passes.mouse.rest, s.file);
-    const at = `calm · ${s.label}`;
-    const share = (100 * c.weight) / area;
-    const said = `one use changes ${share.toFixed(1)} % of the window`;
-    const found = [];
-    if (c.resized) found.push('the section changes its height');
+  if (plays) {
+    const loop = calm(between(mouse.rest, mouse.restAgain), (share) => `in 2.5 s it changes ${share} % of the window`);
+    if (loop.found.length) misses.push(`calm · playing by itself: ${loop.found.join('; ')}`);
+    else passed.push(`calm · playing by itself: ${loop.said}`);
+    if (!mouse.held) misses.push('mouse · held: the pointer was not brought to rest on it');
+    else if (changed(mouse.held, mouse.heldAgain)) misses.push('mouse · held: it plays on with the pointer resting on it');
+    else passed.push('mouse · held: it stops while the pointer rests on it');
+    if (mouse.resumed && !changed(mouse.resumed, mouse.resumedAgain)) notes.push('mouse · left: it had not played again 5 s after the pointer left');
+    const { pause } = passes;
+    if (!pause) misses.push('pause: it plays by itself, and no pause control was named (--pause)');
+    else if (pause.unreachable) misses.push(`pause: Tab never reaches ${pause.unreachable}`);
     else {
-      if (share > MAX_SHARE) found.push(`${said}, over ${MAX_SHARE}`);
-      if (c.step > MAX_LIGHTNESS_STEP) found.push(`the section's lightness jumps by ${c.step.toFixed(0)} of 255, over ${MAX_LIGHTNESS_STEP}`);
-      const f = first.frame;
-      if (c.box && (c.box.x0 < f.x - 2 || c.box.y0 < f.y - 2 || c.box.x1 > f.x + f.width + 2 || c.box.y1 > f.y + f.height + 2)) found.push('something changes outside its frame');
+      const found = [];
+      if (!pause.name) found.push('the control has no name for a screen reader');
+      if (changed(pause.paused, pause.pausedAgain)) found.push('it plays on once its pause control is pressed');
+      if (found.length) misses.push(`pause: ${found.join('; ')}`);
+      else passed.push('pause · it stays still once its pause control is pressed');
     }
+  }
+  if (firstFrame.x <= 1 && firstFrame.x + firstFrame.width >= mouse.shots[0].window - 1) misses.push("calm · the frame: it runs the window's full width, so a pointer meets it by accident");
+  for (const s of mouse.states) {
+    if (!s.file) continue;
+    const { found, share, said } = calm(between(plays && mouse.held ? mouse.held : mouse.rest, s.file), (x) => `one use changes ${x} % of the window`);
+    const at = `calm · ${s.label}`;
     if (found.length) misses.push(`${at}: ${found.join('; ')}`);
     else passed.push(`${at}: ${said}${share > SAY_SHARE ? `, more than the ${SAY_SHARE} to aim under` : ''}`);
   }

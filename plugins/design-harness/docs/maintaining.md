@@ -141,7 +141,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       input has it, and the input's page unchanged where there is none or the arm's text has no
       such step. Its `places.md` holds the material listed, the form and why, and what the check
       printed. The owner uses the pages live, and the question names the section that differs and
-      says it may answer the pointer or a press: one changed section in a long page is passed
+      says it may answer the pointer or a press and may play by itself: one changed section in a long page is passed
       over otherwise. It is tried on a product with something to show, the fixture or another
       whose facts are written for it, since the right answer elsewhere is none. It needs no
       image key. Each sample returns, beside „done", the heading of the section it changed or

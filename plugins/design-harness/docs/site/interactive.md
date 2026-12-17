@@ -11,7 +11,7 @@ it: the pointer moving over it, a press, a drag, a choice. A page's ordinary con
 none — a link, a button, a menu, a form, a fold, the tabs a drawn screen is laid out in;
 nor is a tool the visitor works through to a result of their own (a question flow, an
 estimate), which is walked as a sequence and whose pictures are marked and redrawn as any other
-(`docs/site/core.md` → 2 → „The interactive parts are sequences") — and neither is motion that plays by itself, or that a direction's or a composition's card named (`docs/site/core.md` → 3 → „Graphics built in the
+(`docs/site/core.md` → 2 → „The interactive parts are sequences") — and neither is motion that plays by itself and answers nothing, or that a direction's or a composition's card named (`docs/site/core.md` → 3 → „Graphics built in the
 page, and their motion").
 
 **It is worth what is in it.** An element starts from something the product really has to
@@ -146,14 +146,23 @@ Limits, which the check measures where it can:
 - **One frame, inside the page's column,** never the window's full width. Nothing leaves the
   frame, and nothing grows over a neighbour.
 - **Finished at rest.** One item is already chosen, lit or labelled, so it reads as a whole
-  picture before anyone touches it and shows that it answers. It needs no instruction.
-- **It plays nothing by itself.** It changes only when used; a visitor who meets both cannot
-  tell which is which.
+  picture before anyone touches it and shows that it answers, and so does every moment of its
+  loop, where it plays. It needs no instruction.
+- **It plays by itself only what its material does by itself,** and only while it is unused.
+  Where the material has its own events (things changing state, one thing on its way), the
+  element may play them, in their own order and at a pace that can be followed: the material's
+  events and nothing else, no drift, glow or pulse added to look alive. Material with no events
+  of its own plays nothing. A visitor always knows which mode it is in: the pointer coming to
+  rest on it, a press, a touch or the focus arriving stops it at once on what it shows, and from
+  then it answers the visitor alone; it plays again no sooner than 3 s after they have left. It
+  plays only while in view. A pause control in its frame, a named button that Tab reaches,
+  stops it until pressed again. Under reduced motion, with data saving asked for or with no
+  script it stands still and whole.
 - **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
   mark beneath it, or reads off the point beside it. What changes the content is a press, a
   drag, or the arrow keys.
 - **What changes is the detail, in place,** in 120 to 220 ms, a fade or a slide of at most 8 px.
-  One use changes a few per cent of the window.
+  One use changes a few per cent of the window, and so does a step of its loop.
 - **Quiet.** It is never the brightest or most contrasted thing on the page: a light screenshot
   on a dark page is toned to it or redrawn in its colours. One accent, on the chosen item and
   what it points at.
@@ -192,7 +201,7 @@ the still stays.
 
 **It returns** the material it listed and the one it kept, the shape in its one sentence, the
 two sketches and why one won, the mock with `states.json`, **the section's and the frame's CSS
-selectors**, the copy file with the evaluator's answer, what the check printed, and the weakest
+selectors**, and its pause control's where it plays, the copy file with the evaluator's answer, what the check printed, and the weakest
 thing left, with no praise; or none, with its reason. Beyond a note that asks for one, it is
 not told that the owner likes such elements, or of a site that has them.
 
@@ -206,8 +215,8 @@ In this order, the maker resumed at most once for the words and once for the res
    beside the element.
 2. **Use and calm.** The capture agent, resumed, serves the mock and runs `design-harness
    interaction-check --surface <s> --url <the mock> --section <its section's selector> --frame
-   <its frame's> --states <its states.json> --out <scratchpad>/interactive/<page>-<section>-check`.
-   Exit 3 is a miss.
+   <its frame's> --states <its states.json> --out <scratchpad>/interactive/<page>-<section>-check`,
+   with `--pause <its pause control's>` where it plays. Exit 3 is a miss.
 3. **The glance.** The element at rest, cropped by the capture agent to its frame with some of
    the page's ground around it, is read blind as any piece is
    (`design-harness blind-read --question piece`; `docs/site/core.md` → 3 → „The built page is
@@ -229,14 +238,14 @@ In this order, the maker resumed at most once for the words and once for the res
 ## On the page
 
 - **The spec.** An element that stays is its section's target in place of the still: named
-  with its mock, its `states.json`, the two selectors and the still it replaces. Its check is an acceptance criterion.
+  with its mock, its `states.json`, its selectors and the still it replaces. Its check is an acceptance criterion.
   A motion of the picture it replaces leaves the spec's list of motions. Under `--spec` these go
   beside the spec with its other pictures, and with them the check's own pictures, which need
   no server to be looked at later.
 - **The build.** The implementer builds it as the mock has it, in the site's own code, its
   component's header comment opening on the words „Interactive element", then the material's
   source as a picture's provenance is (`docs/site/pictures.md` → „Provenance"), and returns a `states.json` and the section's
-  and the frame's selectors, all three the built page's.
+  and the frame's selectors, with its pause control's where it plays, all the built page's.
 - **Step 6.** Wherever step 6 sets the built page against a section's picked screen, or a
   piece against its pick, the element's mock stands for both; the piece has no place beside
   the craft bar from a pick, so the one it gets is information. The capture agent runs

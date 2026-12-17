@@ -16,6 +16,8 @@ describe('parseArgs', () => {
   test('a check, with the viewports it is given as defaults', () => {
     expect(parseArgs(ARGS, { judging: '1440x900', phone: '375x812', pid: 7 })).toMatchObject({ url: 'http://localhost:4100/', section: '#pick', viewport: '1440x900', phone: '375x812', session: 'interaction-check-7', frame: '#pick .piece' });
     expect(parseArgs([...ARGS, '--viewport', '1280x720'])).toMatchObject({ viewport: '1280x720' });
+    expect(parseArgs(ARGS).pause).toBe(null);
+    expect(parseArgs([...ARGS, '--pause', '#pick .pause']).pause).toBe('#pick .pause');
   });
   test('refuses a missing option, an address that is none, a bad viewport and an unknown option', () => {
     expect(parseArgs(ARGS.slice(2)).error).toMatch(/--url is required/);
@@ -56,6 +58,7 @@ test('the run code is one function the browser can parse, its plan inside', () =
   expect(() => new Function(`return (${code})`)).not.toThrow();
   expect(code).toContain('astro-dev-toolbar');
   expect(code).toContain('"phone":{"width":390,"height":844');
+  expect(code).toContain('"pause":null,"hold":2000,"resume":3000');
 });
 
 describe('compare', () => {
@@ -133,8 +136,7 @@ describe('judge', () => {
       return CHANGE;
     }, 100000);
   });
-  test('calm: it plays nothing by itself, stays in a frame of its own and changes little', () => {
-    expect(judged(facts(), ['ra|reduced-1', 'reduced-0|reduced-0b']).misses).toEqual(['calm · at rest: it plays by itself, and it answers too: a visitor cannot tell which']);
+  test('calm: it stays in a frame of its own and changes little', () => {
     const wide = facts();
     Object.assign(wide.mouse.shots[0].frame, { x: 0, width: 1000 });
     expect(judged(wide).misses).toEqual(["calm · the frame: it runs the window's full width, so a pointer meets it by accident"]);
@@ -147,6 +149,61 @@ describe('judge', () => {
     const passes = facts();
     passes.touch.states[0].target = { width: 11, height: 40 };
     expect(judged(passes).misses).toEqual(['touch · picked: its target is 11 × 40 px on a phone, under 24']);
+  });
+});
+
+/** A run of an element that plays by itself, stops when held and when focused, and has a pause control. */
+function playing() {
+  const passes = facts();
+  Object.assign(passes.mouse, { held: 'mh', heldAgain: 'mh2', resumed: 'mr', resumedAgain: 'mr2' });
+  passes.mouse.states[0].held = 'mouse-1h';
+  passes.touch.states[0].held = 'touch-1h';
+  passes.keyboard.states[0].focusedAgain = 'kf2';
+  passes.pause = { errors: [], shots: [], states: [], name: 'Pause', paused: 'p1', pausedAgain: 'p2' };
+  return passes;
+}
+/** Alike: what is held stays put; the reduced-motion pictures as ever. Not alike: the two pictures at rest, so it plays. */
+const HELD = ['ra|reduced-1', 'reduced-0|reduced-0b', 'mh|mh2', 'mouse-1|mouse-1h', 'touch-1|touch-1h', 'kf|kf2', 'p1|p2'];
+
+describe('judge, an element that plays by itself', () => {
+  test('passes one that stops while used, holds its answer, pauses, and plays calmly', () => {
+    const r = judged(playing(), HELD);
+    expect(r.misses).toEqual([]);
+    expect(r.passed).toEqual(expect.arrayContaining(['calm · playing by itself: in 2.5 s it changes 1.0 % of the window', 'mouse · held: it stops while the pointer rests on it', 'pause · it stays still once its pause control is pressed']));
+    expect(r.notes).toEqual([]);
+  });
+  test('its uses are read from it held, not from a moment of its loop', () => {
+    const r = judged(playing(), [...HELD, 'mh|mouse-1']);
+    expect(r.misses).toEqual(['mouse · picked: nothing changed']);
+  });
+  test('one that plays on while held, after a use, with the focus in it, or once paused', () => {
+    expect(judged(playing(), HELD.filter((p) => p !== 'mh|mh2')).misses).toEqual(['mouse · held: it plays on with the pointer resting on it']);
+    expect(judged(playing(), HELD.filter((p) => p !== 'touch-1|touch-1h')).misses).toEqual(['touch · picked: it went on playing after it answered']);
+    expect(judged(playing(), HELD.filter((p) => p !== 'kf|kf2')).misses).toEqual(['keyboard · picked: it went on playing with the focus in it']);
+    expect(judged(playing(), HELD.filter((p) => p !== 'p1|p2')).misses).toEqual(['pause: it plays on once its pause control is pressed']);
+  });
+  test('a pause control missing, out of Tab\'s reach or without a name', () => {
+    const none = playing();
+    delete none.pause;
+    expect(judged(none, HELD).misses).toEqual(['pause: it plays by itself, and no pause control was named (--pause)']);
+    const far = playing();
+    far.pause = { unreachable: '.pause' };
+    expect(judged(far, HELD).misses).toEqual(['pause: Tab never reaches .pause']);
+    const nameless = playing();
+    nameless.pause.name = '';
+    expect(judged(nameless, HELD).misses).toEqual(['pause: the control has no name for a screen reader']);
+  });
+  test('a loop past the calm limits misses; one that never plays again is a note', () => {
+    expect(judged(playing(), HELD, { weight: 9000 }).misses).toContain('calm · playing by itself: in 2.5 s it changes 9.0 % of the window, over 8');
+    expect(judged(playing(), [...HELD, 'mr|mr2']).notes).toEqual(['mouse · left: it had not played again 5 s after the pointer left']);
+  });
+  test('compares every pair the verdicts ask about', () => {
+    const passes = playing();
+    const pairs = comparisons(passes).map((p) => p.join('|'));
+    judge(passes, (a, b) => {
+      expect(pairs).toContain(`${a}|${b}`);
+      return CHANGE;
+    }, 100000);
   });
 });
 

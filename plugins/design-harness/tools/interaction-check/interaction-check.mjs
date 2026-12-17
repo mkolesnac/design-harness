@@ -2,13 +2,13 @@
 /**
  * interaction-check — use an interactive element of a page as its visitors will: with the
  * mouse, a finger, the keyboard, less motion asked for, and no script. It says what
- * answered and what did not, and whether the element is calm: in its frame, playing nothing
- * by itself, changing little at a time.
+ * answered and what did not, and whether the element is calm: in its frame, changing little
+ * at a time, and, where it plays by itself, still while it is used.
  *
  * Usage:
  *   design-harness interaction-check --url http://localhost:4321/ --section "#pick" \
  *     --frame "#pick .piece" --states <states.json> --out <scratch>/pick \
- *     [--surface NAME] [--viewport 1366x768] [--phone 390x844] [--session NAME]
+ *     [--pause "#pick .pause"] [--surface NAME] [--viewport 1366x768] [--phone 390x844] [--session NAME]
  *
  * The states file is a JSON array, each state one thing the visitor does, after the one
  * before it:
@@ -29,17 +29,28 @@
  * for every hover and click, then a swipe begun on the element; Tab and the keys; the mouse
  * with `prefers-reduced-motion: reduce`; and the section with no script.
  *
+ * An element may play by itself (`docs/site/interactive.md` → „How it behaves"): two
+ * pictures at rest, 2.5 s apart, differ. Then it must stop while it is used and hold what
+ * it shows for a while after: the pointer is brought to rest in the frame's corner and it is
+ * pictured twice 2 s apart, every use is pictured again 2 s later (mouse and finger), and so is
+ * every control the focus reaches; those pictures must be alike. Its loop keeps the calm limits
+ * of a use. `--pause` names its pause control: a sixth pass reaches it with Tab, presses
+ * Enter, takes the focus and the pointer away and pictures it twice after 4.5 s; it must stand
+ * still. Without `--pause`, an element that plays misses. Whether it plays again once left is a
+ * note.
+ *
  * A miss of use: a state that changes nothing, a control Tab never reaches, a focus that
  * cannot be seen or has no name, a swipe that does not scroll the page, a target under 24 px
  * on a phone, movement where less was asked for, a script error, a page that scrolls
- * sideways. A miss of calm, read off the mouse's pictures against the section at rest: it
- * plays by itself although it answers, its frame (`--frame`) runs the window's full width,
+ * sideways. A miss of calm, read off the mouse's pictures against the section at rest (held,
+ * where it plays): its frame (`--frame`) runs the window's full width,
  * something changes outside the frame or the section changes its height, one use changes more
  * than 8 % of the window, a faint tint counted by its strength (aim under 4), or moves the
  * section's mean lightness by more than 6 of 255.
  *
  * Every picture is the whole section, what floats over the page hidden:
- * `<out>/<pass>-<n>-<state>.png`, `mouse-…-left.png` after the pointer left,
+ * `<out>/<pass>-<n>-<state>.png`, `mouse-…-left.png` after the pointer left, `-held` and
+ * `-focus-again` the second pictures of an element that plays,
  * `noscript-0-rest.png`. The tool never says whether an element is worth having or
  * beautiful: whoever runs it opens the pictures.
  *
@@ -61,7 +72,7 @@ import { parseViewport } from '../mock-shots/mockShotsLib.mjs';
 import { buildRunCode, compare, comparisons, DEFAULT_JUDGING, DEFAULT_PHONE, judge, parseArgs, validateStates } from './interactionCheckLib.mjs';
 
 const USAGE = `usage: design-harness interaction-check --url URL --section CSS --frame CSS --states FILE --out DIR
-         [--surface NAME] [--viewport 1366x768] [--phone 390x844] [--session NAME]
+         [--pause CSS] [--surface NAME] [--viewport 1366x768] [--phone 390x844] [--session NAME]
 states file: [{ "label", hover | click | drag: CSS, "by"? [x, y] (drag), "at"? [0-1, 0-1], "wait"? ms,
                 "keyboard": { "tabTo": CSS, "press"? [keys] } | "why none is needed" }]`;
 
