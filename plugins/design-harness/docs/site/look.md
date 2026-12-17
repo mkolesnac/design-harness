@@ -296,7 +296,8 @@ sentence per part, and the parts hold together as one system:
   where they say;
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill
   the window, where the product has a real place, thing or people and footage of it can be
-  had: `docs/site/pictures.md` → „Video sections"), an illustration, a gradient or
+  had — never for a product that is software, whose footage is its app at work:
+  `docs/site/pictures.md` → „Video sections"), an illustration, a gradient or
   atmosphere under the type, or type alone — and how that returns down the page; where
   seeing the app is the proof, how the app is shown;
 - **its components** — the few panels, cards, buttons, labels and lists every section is
