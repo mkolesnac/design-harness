@@ -16,12 +16,12 @@ const capture = () => {
 };
 
 describe('the router', () => {
-  test('the four jobs are the plugin\'s own; detection goes to the engine; anything else is refused', () => {
+  test('the five jobs are the plugin\'s own; detection goes to the engine; anything else is refused', () => {
     for (const v of Object.keys(OWN_VERBS)) expect(routeVerb([v, '--x'])).toEqual({ kind: 'own', verb: v, args: ['--x'] });
-    expect(Object.keys(OWN_VERBS).sort()).toEqual(['concept-seed', 'context', 'critique-storage', 'generate-image']);
+    expect(Object.keys(OWN_VERBS).sort()).toEqual(['concept-seed', 'context', 'critique-storage', 'generate-image', 'surface-brief']);
     for (const v of ['detect', 'live-server', 'live-poll', 'engine-probe']) expect(isEngineVerb(v)).toBe(true);
     expect(routeVerb(['detect', '--json', 'a.html'])).toEqual({ kind: 'engine', verb: 'detect', args: ['detect', '--json', 'a.html'] });
-    for (const v of ['doctor', 'update', 'telemetry', 'serve-question', 'surface-brief', 'pin', 'hook']) expect(routeVerb([v]).kind).toBe('refused');
+    for (const v of ['doctor', 'update', 'telemetry', 'serve-question', 'pin', 'hook']) expect(routeVerb([v]).kind).toBe('refused');
     expect(routeVerb([]).kind).toBe('help');
   });
 
@@ -29,7 +29,7 @@ describe('the router', () => {
     const c = capture();
     expect(await main(['update'], { cwd: tmpdir(), env: {}, out: c.out, err: c.err })).toBe(2);
     expect(c.io.e).toMatch(/"update" is not a verb this plugin uses/);
-    expect(c.io.e).toMatch(/context, concept-seed, critique-storage, generate-image/);
+    expect(c.io.e).toMatch(/context, concept-seed, critique-storage, generate-image, surface-brief/);
   });
 
   test('a missing launcher fails a detection with 127, and nothing else needs it', async () => {

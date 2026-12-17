@@ -389,13 +389,14 @@ changes how a run behaves halfway through a project. A run never reads a global 
 `skills/impeccable/reference/<file>`.
 
 **The jobs are the plugin's own.** `design-harness impeccable` is the plugin's router
-(`tools/impeccable/`): `context`, `concept-seed`, `critique-storage` and
-`generate-image` run in the plugin's Node code, ported from the engine 0.1.18's source
+(`tools/impeccable/`): `context`, `concept-seed`, `critique-storage`,
+`generate-image` and `surface-brief` (read only) run in the plugin's Node code, ported from the engine 0.1.18's source
 (Apache-2.0; each file's header names its source and what changed), and print what the
 engine printed for them, but for the commands they name (`design-harness impeccable
 <verb>`), `context`'s daily update check (gone, with its `UPDATE_AVAILABLE` line) and the
 layout deal's challengers (gone: `concept-seed` deals from the agent's own candidates
-alone, and says so). Only detection goes to the downloaded engine: `detect`,
+alone, and says so; its safer and bolder registers steer the agent's own list, at
+surface scope too). Only detection goes to the downloaded engine: `detect`,
 `live-server` (through `design-harness detect-overlay`) and the `engine-probe` doctor
 sends; any other verb is refused. Nothing contacts impeccable.style. The seed ledger and
 salt stay where Impeccable kept them (`.impeccable/questions/seeds/`,
@@ -471,8 +472,9 @@ like any other procedure text; a new Intent release is not followed.
    `window.impeccableDetectAsync`). The plugin's own jobs (`tools/impeccable/`) follow
    no new release: read the release's changes to them for anything worth taking by
    hand, as for any other reference.
-5. **The `IMAGE:` line contract.** The plugin's `generate-image` (`tools/impeccable/generateImage.mjs`) prints one line per image
-   it made, of the form
+5. **The `IMAGE:` line contract** is the plugin's own now, and a release does not move
+   it. The plugin's `generate-image` (`tools/impeccable/generateImage.mjs`) prints one
+   line per image it made, of the form
 
    ```
    IMAGE: <path> (<size>, <quality>, <model>, …)
@@ -483,11 +485,10 @@ like any other procedure text; a new Intent release is not followed.
    `parseImageLines` in `tools/openai-usage/openaiUsageLib.mjs` reads it, and the
    `record-image-generation` hook (`hooks/record-image-generation.mjs`) writes one
    ledger row per line, matching the image to its call's `--out` and `--ref` arguments
-   (`readGenerateImageArgs`). A changed format silently stops the count. Generate one
-   image with the new binary and check that the line still parses and the hook writes
-   its row; a change to that line is made in the plugin's own code, with the hook.
+   (`readGenerateImageArgs`). A changed format silently stops the count, so a change to
+   that line is made with the hook, and `tools/impeccable/generateImage.test.mjs` pins it.
 6. Check the new copy runs: from `tests/fixtures/site/`, `design-harness impeccable
-   detect --json site/src` (with `IMPECCABLE_HOME` set to an empty folder, it downloads
+   detect --json index.html` (with `IMPECCABLE_HOME` set to an empty folder, it downloads
    the new engine and verifies it against the new `engine-checksums.txt`);
    `design-harness doctor` shows `impeccable` ok; `design-harness detect-overlay` writes
    its overlays for a fixture page served by `design-harness static-server

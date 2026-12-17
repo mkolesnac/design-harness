@@ -17,7 +17,8 @@
  * reference and the PRESENTATION block are the engine's, word for word. Changed
  * from the engine: the deal carries no challengers (Impeccable fetched them from
  * impeccable.style with usage data); its text says so and drops the challenger
- * steps; nothing is sent anywhere, so a `--kind`/`--chosen`/`--option` choice ping
+ * steps; the safer and bolder registers steer the agent's own list, at surface
+ * scope too (the engine refused a register there); nothing is sent anywhere, so a `--kind`/`--chosen`/`--option` choice ping
  * prints `choice ping skipped`; no roll record for Impeccable's decision page is
  * written (the plugin never serves that page).
  */
@@ -265,7 +266,9 @@ const REROLL_DERIVE_TEXT = ' Derive\n  genuinely new grounded candidates from un
 
 const SAFER_BLOCK = 'SAFER REGISTER (user-requested): the assigned index is suspended this\n  round; the user picks, and no candidate is mandated. Present the familiar\n  register: your remaining grounded candidates from the conventional end, at\n  most three, as full cards with an honest risk line each, plus the canon\n  executed against two or three named competitors. This is the one sanctioned\n  lineup of your own ranked candidates; it exists only by this explicit\n  request. When the user voices a standing preference for it, record a brand\n  commitment in PRODUCT.md.';
 
-const BOLDER_BLOCK = 'BOLDER REGISTER (user-requested): this deal carries no foreign forms, so the\n  bolder hand comes from your own list: derive new grounded candidates from its\n  least conventional end, each committed all the way, rank them, and the\n  assignment below applies to that list.\n';
+const BOLDER_BLOCK = 'BOLDER REGISTER (user-requested): this deal carries no foreign forms, so the\n  bolder hand comes from your own list: derive new grounded candidates from its\n  least conventional end, each committed all the way, rank them, and the\n  @@WHAT@@ below applies to that list.\n';
+
+const SURFACE_SAFER_BLOCK = 'SAFER REGISTER (user-requested): derive this round\'s structural candidates\n  from the familiar end of your own list: the plainest structures that carry the\n  task, each with an honest risk line, rank them, and the deal below applies to\n  that list.\n';
 
 const ASSIGNED_BLOCK = '@@ASSIGNED_OR_DEALT@@\n  @@PROMOTEDINSTRUCTION@@\n  The assignment exists to refuse the model\'s ranking rut, never to outrank\n  the user or the brief. Never expose assignment metadata in user-facing labels.';
 
@@ -281,8 +284,8 @@ const PRESENTATION_HEADER = 'PRESENTATION (the decision round, condensed from ne
 const PRESENT_FIRST = '- Present this hand on the decision page: write the options payload (`@@SQ@@ --schema` prints its shape), run `@@SQ@@ --start --payload <file>`, and open the URL it prints for the user.';
 const PRESENT_REROLL = '- Re-roll round: while the page is open on a key, deliver this hand to it with `@@SQ@@ --update --key <same key> --payload <file>` and never --start a second server. A re-roll made before any page opened starts one with `@@SQ@@ --start --payload <file>`; a round already on the structured-tool fallback stays there.';
 const PRESENT_WAIT = '- @@WHEN@@ hold `@@SQ@@ --wait --key <key>`. If your shell hands back a session before --wait exits, keep polling that session until it exits; rerun --wait only after it exits 3 with no answer.';
-const COMPS_DIRECTION = '- With image generation, every card declares a comp under .impeccable/mocks/decision/, canon included, declined challengers excepted. Serve first, then generate each comp in reading order (assigned, pick, full-card hand, canon), writing its prompt sidecar as it lands (a.png gets a.png.json).';
-const COMPS_DIRECTION_CODE = '- Code-led round: every card but the declined challengers carries an HTML sketch: one self-contained file of the first viewport only (1440 x 900 for a desktop surface; a phone or native surface sketches the device\'s first screen and declares it as htmlFrame, e.g. "390x844"; fixed height, overflow hidden) at .impeccable/mocks/decision/<card id>.html, declared as the card\'s html, with real content from the product, inline CSS, no JavaScript, nothing fetched but Google Fonts, under 200 lines. Serve first, then write the sketches, in parallel subagents where your harness has them; the page draws each as a skeleton as it lands. With image generation, every card still declares a comp path under .impeccable/mocks/decision/ as a flip reserve, canon included, declined challengers excepted. Generate those comps only when --wait prints BUILD PATH FLIPPED, in reading order, each with its prompt sidecar (a.png gets a.png.json).';
+const COMPS_DIRECTION = '- With image generation, every card declares a comp under .impeccable/mocks/decision/, canon included. Serve first, then generate each comp in reading order (assigned, pick, canon), writing its prompt sidecar as it lands (a.png gets a.png.json).';
+const COMPS_DIRECTION_CODE = '- Code-led round: every card carries an HTML sketch: one self-contained file of the first viewport only (1440 x 900 for a desktop surface; a phone or native surface sketches the device\'s first screen and declares it as htmlFrame, e.g. "390x844"; fixed height, overflow hidden) at .impeccable/mocks/decision/<card id>.html, declared as the card\'s html, with real content from the product, inline CSS, no JavaScript, nothing fetched but Google Fonts, under 200 lines. Serve first, then write the sketches, in parallel subagents where your harness has them; the page draws each as a skeleton as it lands. With image generation, every card still declares a comp path under .impeccable/mocks/decision/ as a flip reserve, canon included. Generate those comps only when --wait prints BUILD PATH FLIPPED, in reading order, each with its prompt sidecar (a.png gets a.png.json).';
 const COMPS_SURFACE = '- With image generation, each dealt card declares a comp under .impeccable/mocks/decision/; serve first, then generate them in reading order, lead first, each with its prompt sidecar (a.png gets a.png.json). Without image generation, each card carries an HTML sketch: one self-contained file of the first viewport only (1440 x 900 for a desktop surface; a phone or native surface sketches the device\'s first screen and declares it as htmlFrame, e.g. "390x844"; fixed height, overflow hidden) at .impeccable/mocks/decision/<card id>.html, declared as the card\'s html, with real content from the product, inline CSS, no JavaScript, nothing fetched but Google Fonts, under 200 lines. Serve first, then write the sketches, in parallel subagents where your harness has them; the page draws each as a skeleton as it lands; a card without one falls back to a wireframe (shape in --schema). Surface rounds have no pick card and no canon card.';
 const COMPS_SURFACE_CODE = '- Code-led round: each dealt card carries an HTML sketch: one self-contained file of the first viewport only (1440 x 900 for a desktop surface; a phone or native surface sketches the device\'s first screen and declares it as htmlFrame, e.g. "390x844"; fixed height, overflow hidden) at .impeccable/mocks/decision/<card id>.html, declared as the card\'s html, with real content from the product, inline CSS, no JavaScript, nothing fetched but Google Fonts, under 200 lines. Serve first, then write the sketches, in parallel subagents where your harness has them; the page draws each as a skeleton as it lands; a card without one falls back to a wireframe (shape in --schema). With image generation, each card also declares a comp path under .impeccable/mocks/decision/ as a flip reserve; generate those comps only when --wait prints BUILD PATH FLIPPED, lead first, each with its prompt sidecar (a.png gets a.png.json). Surface rounds have no pick card and no canon card.';
 const BUILD_PATH_RECORDED = '- Build path: recorded default @@VALUE@@ (from @@SOURCE@@). With image generation, put "buildPath": {"value": "@@VALUE@@", "toggle": true} in the payload; without it there is no toggle and the build is code-led. Never ask the user about the build path.';
@@ -375,7 +378,6 @@ export function renderRoll(a, skillDir) {
     else return { error: 'concept-seed: --register must be safer or bolder' };
   }
   if (register && reroll < 1) return { error: 'concept-seed: --register steers a re-roll round; pass --reroll <n> with it' };
-  if (register && scope !== 'direction') return { error: 'concept-seed: --register applies to direction rounds only' };
   let mode = null;
   if (a.mode !== undefined) {
     if (SEED_MODES.includes(a.mode)) mode = a.mode;
@@ -415,7 +417,7 @@ export function renderRoll(a, skillDir) {
     NOCHALLENGERS: NO_CHALLENGERS,
     AUTHORITYINSTRUCTION: authority,
   };
-  if (register === 'safer') {
+  if (register === 'safer' && scope === 'direction') {
     return { scope, reroll, mode, text: fill(SAFER_MAIN, { ...pairs, REGISTERBLOCK: SAFER_BLOCK, RESTATED: fill(RESTATED_REGISTER, { REGISTER: register, KEY: key }) }) };
   }
   return {
@@ -424,9 +426,9 @@ export function renderRoll(a, skillDir) {
     mode,
     text: fill(MAIN, {
       ...pairs,
-      REGISTERBLOCK: register === 'bolder' ? BOLDER_BLOCK : '',
+      REGISTERBLOCK: register === 'bolder' ? fill(BOLDER_BLOCK, { WHAT: scope === 'direction' ? 'assignment' : 'deal' }) : register === 'safer' ? SURFACE_SAFER_BLOCK : '',
       ASSIGNEDBLOCK: fill(ASSIGNED_BLOCK, { ASSIGNED_OR_DEALT: assignedOrDealt, PROMOTEDINSTRUCTION: promoted }),
-      RESTATED: register ? fill(RESTATED_REGISTER, { REGISTER: register, KEY: key }) : restatedAssigned,
+      RESTATED: register && scope === 'direction' ? fill(RESTATED_REGISTER, { REGISTER: register, KEY: key }) : restatedAssigned,
     }),
   };
 }
@@ -510,7 +512,7 @@ export async function runConceptSeed(args, io) {
   }
   const ctx = loadContext(cwd, { targetPath: null }, env);
   if (!ctx.hasProduct) {
-    io.out('NO_PRODUCT_MD: the dice stay in the cup until product truth exists. Complete the init ask round and write PRODUCT.md first (reference/init.md), then re-run this exact command. Challengers fuse their form with facts from PRODUCT.md; without it every direction is ungrounded.\n');
+    io.out('NO_PRODUCT_MD: the dice stay in the cup until product truth exists. Complete the init ask round and write PRODUCT.md first (reference/init.md), then re-run this exact command. The candidates the dice choose among are grounded in PRODUCT.md; without it every direction is ungrounded.\n');
     return 1;
   }
   const from = val('--from');

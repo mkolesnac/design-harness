@@ -73,12 +73,22 @@ describe('a roll', () => {
     expect(bolder.out).toContain('REGISTER (restated for truncated readers): bolder');
   });
 
+  test('at surface scope a register steers the agent\'s own structures and the dealt three still apply', async () => {
+    for (const register of ['safer', 'bolder']) {
+      const r = await seed(proj(), ['--scope', 'surface', '--mode', 'persuade', '--from', 'k1', '--reroll', '1', '--register', register]);
+      expect(r.code).toBe(0);
+      expect(r.out).toContain(`RE-ROLL ROUND 1 (${register.toUpperCase()} REGISTER, user-requested)`);
+      expect(r.out).toContain(register === 'safer' ? 'SAFER REGISTER (user-requested): derive this round' : 'and the\n  deal below applies to that list.');
+      expect(r.out).toContain('DEALT INDICES: 7, 5, 3 (index 7 leads)');
+      expect(r.out).toContain('DEALT INDICES (restated for truncated readers): 7, 5, 3');
+    }
+  });
+
   test('the engine\'s errors, word for word', async () => {
     const cases = [
       [['--scope', 'world'], 'concept-seed: --scope must be direction or surface\n'],
       [['--reroll', '-1'], 'concept-seed: --reroll must be a non-negative integer\n'],
       [['--register', 'safer'], 'concept-seed: --register steers a re-roll round; pass --reroll <n> with it\n'],
-      [['--register', 'bolder', '--reroll', '1'], 'concept-seed: --register applies to direction rounds only\n'],
       [['--mode', 'loud'], 'concept-seed: --mode must be persuade, operate, read, or experience\n'],
       [['--grain', 'x'], 'concept-seed: --grain must be one of product, flow, view, region\n'],
       [['--candidate-count', '9'], 'concept-seed: --candidate-count must be an integer from 5 to 7\n'],

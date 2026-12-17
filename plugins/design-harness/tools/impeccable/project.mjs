@@ -986,7 +986,7 @@ function parseSurfaceBrief(text, filePath) {
   return { path: filePath, text, slug, primaryTarget, relatedTargets, targets };
 }
 
-function listSurfaceBriefs(projectRoot) {
+export function listSurfaceBriefs(projectRoot) {
   const dir = getSurfaceBriefDir(projectRoot);
   let names;
   try {
@@ -1024,3 +1024,6 @@ export function resolveSurfaceBrief(projectRoot, target) {
   const n = mapped.length;
   return { brief: n === 1 ? mapped[0] : null, candidates: n > 1 ? mapped : briefs, reason: n === 1 ? 'mapping' : n > 1 ? 'ambiguous-target' : 'not-found' };
 }
+
+/** Where the surface brief for a target lives, or null when the target is not concrete. */
+export const surfaceBriefPathForTarget = (target, projectRoot) => briefPathForTarget(target, projectRoot, kebab);

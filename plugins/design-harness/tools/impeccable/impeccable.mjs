@@ -6,9 +6,10 @@
  *   design-harness impeccable concept-seed [--scope surface|direction] [--mode <mode>] [--from <key or seed reference>] [--reroll <n>] …
  *   design-harness impeccable critique-storage <subcommand> …
  *   design-harness impeccable generate-image --prompt "…" | --prompt-file <file> --out <file> …
+ *   design-harness impeccable surface-brief <path|list|read> [target]
  *   design-harness impeccable detect … · live-server … · engine-probe
  *
- * context, concept-seed, critique-storage and generate-image run here, in the
+ * context, concept-seed, critique-storage, generate-image and surface-brief (read only) run here, in the
  * plugin's own code, and print what Impeccable's engine 0.1.18 printed for them
  * (their files say what changed). Detection (`detect`, the `live-server` overlay
  * and the `engine-probe` handshake doctor uses) still goes to the vendored
@@ -30,6 +31,7 @@ export const OWN_VERBS = {
   'concept-seed': ['./conceptSeed.mjs', 'runConceptSeed'],
   'critique-storage': ['./critiqueStorage.mjs', 'runCritiqueStorage'],
   'generate-image': ['./generateImage.mjs', 'runGenerateImage'],
+  'surface-brief': ['./surfaceBrief.mjs', 'runSurfaceBrief'],
 };
 
 /** Whether a verb goes to the downloaded engine: detection only. */
