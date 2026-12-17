@@ -100,8 +100,8 @@ Then the dry runs:
 node plugins/design-harness/tests/dry-runs/ledger.mjs status
 ```
 
-It names each set whose reading differs from the text it last passed on, whether this
-branch changed it or the rebase brought it in. Where the branch's diff (`git diff
+It names each set, or the runs of a set, whose reading or cited passages moved since it
+last passed, whether this branch changed it or the rebase brought it in. Where the branch's diff (`git diff
 main...HEAD`) changes what `docs/settings.md` says a setting, a record's absence or a default
 means, add the sets of 2–4 whose runs have it so. If there is nothing to walk and no trial
 ran, go to step 5. If there is nothing to walk but a trial ran, record its verdict as the

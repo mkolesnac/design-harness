@@ -427,7 +427,7 @@ export function walkerBrief({ body, set, pluginRoot, paths, change = null, runs 
     ...(diff ? [`  - ${diff} (the change under check)`] : []),
     ...(change ? [`- **The change under check:** ${change}`] : []),
     '',
-    'Return the report your instructions describe, and nothing else: no list of improvements.',
+    'Return the report your instructions describe and, below it, the block that follows, and nothing else: no list of improvements.',
     '',
     'Below the report, list for the ledger the passages each run you walked rests on: a fenced block opened with ```cited, one line a passage, `<run> | <file> → <heading>` — the file by its path under the plugin root, the heading as the file writes it (its `##` heading, or a deeper one under it) — each passage its walk cites once, a passed run\'s and a failed run\'s alike. A run is walked again only where a passage it lists changes, so a passage a run followed that the block leaves out is one a later change can break unwalked.',
     '',

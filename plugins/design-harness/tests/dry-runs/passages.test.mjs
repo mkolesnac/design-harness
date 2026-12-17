@@ -214,6 +214,13 @@ describe('the ledger, run by run', () => {
     }
   });
 
+  test('a citation of the scenarios adds nothing to the run’s own pieces of them', () => {
+    const root = project(files);
+    const { keys } = runKeys(root, '1', cited(['S1 | tests/dry-runs/scenarios.md → Pass criteria', 'S1 | docs/engine/steps.md → 0']));
+    expect(keys.get('S1')).not.toContain(SCENARIOS);
+    expect(keys.get('S1').filter((k) => k.startsWith(SCENARIOS))).toEqual([`${SCENARIOS}#run-S1`, `${SCENARIOS}#set-1`, `${SCENARIOS}#shared`]);
+  });
+
   test('a run’s own scenario walks it, and the runs that name it', () => {
     const { root, ledger } = passed();
     edit(root, SCENARIOS, 'one', 'one, changed');

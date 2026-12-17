@@ -20,7 +20,8 @@
  *
  * Of `scenarios.md`, a run rests on the shared part (all before „## Set 1"), its set's own
  * text (above the set's first run, and every `###` section of the set that is no run), its
- * own run, and every run of its set its text names.
+ * own run, and every run of its set its text names; a citation of `scenarios.md` adds nothing to
+ * these („Pass criteria" is in the shared part), so an edit to one set's runs walks no other set.
  *
  * A key names one such piece: `<file>` whole, `<file>#(opening)`, `<file>#(outline)`,
  * `<file>#<## heading>`, and `tests/dry-runs/scenarios.md#shared`, `#set-<n>`, `#run-<id>`.
@@ -119,6 +120,7 @@ export function citedPath(text) {
 export function citationKeys(citation, text) {
   const [first, ...parts] = citation.split(/\s*(?:→|->)\s*/);
   const file = citedPath(first);
+  if (file === SCENARIOS) return { file, keys: [], whole: false };
   if (text === null || !SECTIONED.test(file)) return { file, keys: [file], whole: false };
   const cut = sections(text);
   const around = [`${file}#(opening)`, `${file}#(outline)`];

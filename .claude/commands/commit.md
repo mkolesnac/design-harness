@@ -218,7 +218,7 @@ walk at most, where a landing of its own walks every set again.
    front matter), then the set, the plugin root and the parts in order. Never the installed
    plugin's `design-harness:dry-run-walker`: the installed copy is the pinned release's,
    and its instructions lag this tree's. The brief asks for the report its instructions
-   describe, and for nothing else: no list of improvements; the session never writes it
+   describe and, below it, the block marked `cited`, and for nothing else: no list of improvements; the session never writes it
    out again in the prompt, which it would carry for the rest of the session. Where a
    fix needs the steps around a failure, ask the walker for them (`SendMessage`). Fix and stage each failure, have the fix checked as item 1 checks the
    change (one fresh agent, the whole staged diff; what it finds is fixed and staged

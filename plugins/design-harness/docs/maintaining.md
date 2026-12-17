@@ -211,7 +211,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   one fresh walker per set, in the order below: the `design-harness:dry-run-walker` agent,
   or a general-purpose agent told to read the `brief.md` that `tests/dry-runs/ledger.mjs
   reading` writes (`agents/dry-run-walker.md`'s body, then the set, the plugin root and the
-  reading's parts), which does the same. In this repository it is always the latter, the
+  reading's parts), which does the same and asks besides for the block of passages the
+  ledger records (below). In this repository it is always the latter, the
   body read from the tree being checked: the installed plugin is a pinned release, and its
   walker's instructions lag the tree a change is made in. Each walker reads in full the skills and docs its set's runs follow and the
   fixture project's settings file with every record its set's runs read, walks each run
@@ -242,7 +243,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   names the dropped ones. A note names nothing a run would get wrong, so
   few pass, and the rounds end. The walk of a change that takes follow-ups judges
   failures only, as every walk does, and the notes it finds are judged in turn. A walker's
-  prompt asks for the report its instructions describe, and nothing more:
+  prompt asks for the report its instructions describe and the block of passages below it,
+  and nothing more:
 
   1. **The rules the change touches are found before anything is walked.** Name each rule
      of the procedure the change adds to or alters — where a run may stop, what it reads
@@ -268,15 +270,17 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
      fixed first: a fix can contradict a passage as the change could, and the agent reads a
      handful of files where a walk reads a set. Then one failing set, the
      one with the most failures, walks again alone until it passes, and only then every
-     other set whose reading the fixes changed — another that failed, and any that reads
-     a file a fix touched — walks again, in parallel, each by a fresh walker, until every
+     other set `status` then names — another that failed, and any whose runs rest on a
+     passage a fix touched — walks again, in parallel, each by a fresh walker, until every
      run passes.
 
   The change's report names the sets walked, in their order, their results, and the
   follow-ups as judged: the kept ones, and the dropped ones with their reasons.
 
-  **Which sets a change walks is computed, not looked up.** A set walks when any file it
-  reads differs from the text it last passed on: the same text gives the same walk. What
+  **Which sets a change walks is computed, not looked up.** A set walks when what it
+  rests on differs from the text it last passed on: every file it reads, or, once it has
+  passed with its passages, only the passages its runs rest on (below). The same text
+  gives the same walk. What
   each set reads is `tests/dry-runs/sets.mjs` — „The sets" of `scenarios.md` as
   paths, of `scenarios.md` itself only the shared part and the set's own runs, so a
   change to one set's runs walks that set alone; `tests/dry-runs/ledger.test.mjs` fails
