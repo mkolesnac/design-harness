@@ -247,7 +247,10 @@ table sends there says so in one line and ends. What the site adds:
   its scratch style where it was made in one), comp and any generated render copied
   beside it (`docs/site/core.md` → 5 → „The spec"), and an interactive element that stays
   with its mock's folder, its `states.json` and its check's pictures
-  (`docs/site/interactive.md`, run before the spec is written, as on any run); a render is prepared by the
+  (`docs/site/interactive.md`, run before the spec is written, as on any run), and a video section
+  with its cuts' WebM, MP4 and poster, the frame sheet, the frames and the footage tool's JSON, from
+  its `<outBase>` (`docs/site/pictures.md` → „Video sections"), which the scratchpad does not keep
+  for the build; a render is prepared by the
   build, not by this run. The copy-fit pass (`docs/site/core.md` → 3 → „The copy-fit
   pass") puts lines into the page and takes them out again, so a run that reaches it
   enters a worktree for it (save where `docs/engine/steps.md` → 1 says it enters none). The records a site run commits before step 5 — the copy
