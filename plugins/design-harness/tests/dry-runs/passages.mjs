@@ -219,26 +219,38 @@ export function keyHashes(root, keys) {
 
 /**
  * The keys each cited run of a set rests on: Map run → [key], with the citations that named
- * no heading their file has (each then stands for the whole file), those whose file is not
- * there, and the block's lines that are no citation.
+ * no heading their file has (each then stands for the whole file), those that name no file
+ * (`unresolved`: a path that is not there, and no file of the set's reading `reads` ends in
+ * it, or several do, as `setup.md` would), and the block's lines that are no citation. A
+ * path that is not there is taken as the one file of the reading that ends in it: a walker
+ * may cite `steps.md` for `docs/engine/steps.md`, and that passage would never move.
  */
-export function runKeys(root, set, report) {
+export function runKeys(root, set, report, reads = []) {
   const scenarios = scenarioParts(readFileSync(join(root, SCENARIOS), 'utf8'));
   const { runs, bad } = parseCited(report);
   const keys = new Map();
   const whole = [];
-  const missing = [];
-  for (const [run, citations] of runs) {
+  const unresolved = [];
+  for (const [run, given] of runs) {
     const all = new Set(scenarios.runs[set]?.includes(run) ? scenarioKeys(scenarios, set, run) : []);
-    for (const citation of citations) {
-      const file = citedPath(citation.split(/\s*(?:→|->)\s*/)[0]);
-      const text = file && existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf8') : null;
-      if (text === null) missing.push(`${run} | ${citation}`);
+    for (const original of given) {
+      const [first, ...rest] = original.split(/\s*(?:→|->)\s*/);
+      let file = citedPath(first);
+      if (!file || !existsSync(join(root, file))) {
+        const found = reads.filter((r) => r === file || r.endsWith(`/${file}`));
+        if (!file || found.length !== 1) {
+          unresolved.push(`${run} | ${original}`);
+          continue;
+        }
+        file = found[0];
+      }
+      const citation = [file, ...rest].join(' → ');
+      const text = readFileSync(join(root, file), 'utf8');
       const found = citationKeys(citation, text);
-      if (found.whole) whole.push(`${run} | ${citation}`);
+      if (found.whole) whole.push(`${run} | ${original}`);
       for (const key of found.keys) if (key) all.add(key);
     }
     keys.set(run, [...all].sort());
   }
-  return { keys, runs: scenarios.runs[set] ?? [], whole, missing, bad };
+  return { keys, runs: scenarios.runs[set] ?? [], whole, unresolved, bad };
 }

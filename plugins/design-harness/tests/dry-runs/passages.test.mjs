@@ -267,11 +267,27 @@ describe('the ledger, run by run', () => {
     expect(status(root, ledger, sets)[0]).toMatchObject({ state: 'walk', runs: null });
   });
 
-  test('a citation naming no heading its file has is listed, standing for the whole file', () => {
+  test('a citation naming no heading its file has is listed, standing for the whole file; one naming no file is unresolved', () => {
     const root = project(files);
-    const { whole, missing } = runKeys(root, '1', cited(['S1 | docs/engine/steps.md → 9 — Nothing', 'S1 | docs/gone.md → 1']));
+    const { whole, unresolved } = runKeys(root, '1', cited(['S1 | docs/engine/steps.md → 9 — Nothing', 'S1 | docs/gone.md → 1']));
     expect(whole).toEqual(['S1 | docs/engine/steps.md → 9 — Nothing']);
-    expect(missing).toEqual(['S1 | docs/gone.md → 1']);
+    expect(unresolved).toEqual(['S1 | docs/gone.md → 1']);
+  });
+
+  test('a bare file name stands for the one file of the reading whose path ends in it', () => {
+    const root = project(files);
+    const { keys, unresolved } = runKeys(root, '1', cited(['S1 | steps.md → 6', 'S1 | look.md → 3']), sets[1].reads);
+    expect(unresolved).toEqual([]);
+    expect(keys.get('S1')).toContain('docs/engine/steps.md#6 — Verify');
+    expect(keys.get('S1')).toContain('docs/site/look.md#3 — Diagnose');
+  });
+
+  test('a pass is refused where a citation names no file, or a name two files of the reading share', () => {
+    const shared = { 1: { name: 'one', reads: [...sets[1].reads, 'docs/ui/steps.md'] } };
+    const root = project({ ...files, 'docs/ui/steps.md': STEPS });
+    const [s] = status(root, {}, shared);
+    expect(() => pass(root, {}, '1', s.stamp, '2026-12-17', shared, cited(['S1 | steps.md → 0', 'S3 | docs/engine/steps.md → 6', 'L1 | docs/engine/steps.md → 0']))).toThrow(/S1 \| steps\.md → 0: ask the walker/);
+    expect(() => pass(root, {}, '1', s.stamp, '2026-12-17', shared, cited(['S1 | docs/gone.md → 0', 'S3 | docs/engine/steps.md → 6', 'L1 | docs/engine/steps.md → 0']))).toThrow(/docs\/gone\.md/);
   });
 
   test('a moved piece hashes differently, a gone one as gone', () => {

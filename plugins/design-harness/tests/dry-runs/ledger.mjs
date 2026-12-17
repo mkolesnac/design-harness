@@ -28,7 +28,8 @@
  * a fix made while it walked — it refuses (exit 1) and the set is walked again. With
  * `--cites`, the walker's report (a file, or `-` for stdin) gives the passages each run it
  * walked rests on, from the block marked `cited` below it; the runs it did not walk keep
- * theirs. It refuses where a run `status` named lists no passage of the procedure.
+ * theirs. It refuses where a run `status` named lists no passage of the procedure, or a
+ * citation names no file (a bare name stands for the one file of the reading whose path ends in it).
  *
  * `reconcile` settles a conflict on the ledger, where a rebase or merge stopped on it
  * once every other conflict is resolved: for each set it keeps the side whose stamp is
@@ -167,7 +168,10 @@ export function pass(root, ledger, set, stamp, today, sets = SETS, report = null
     throw new Error(`set ${set}'s reading changed since its walk started (stamp ${stamp}, now ${now.stamp}): walk it again`);
   }
   if (report === null) return { ...ledger, [set]: { walked: today, stamp, files: now.files } };
-  const cited = runKeys(root, set, report);
+  const cited = runKeys(root, set, report, Object.keys(now.files));
+  if (cited.unresolved.length) {
+    throw new Error(`the cited block names files that are not there, or a name several files of set ${set}'s reading share: ${cited.unresolved.join(' / ')}: ask the walker for them by their path under the plugin root`);
+  }
   if (cited.bad.length) throw new Error(`the cited block holds lines that are no „<run> | <file> → <heading>": ${cited.bad.join(' / ')}`);
   const strange = [...cited.keys.keys()].filter((run) => !cited.runs.includes(run));
   if (strange.length) throw new Error(`the cited block names runs set ${set} does not hold: ${strange.join(', ')}`);
@@ -621,10 +625,9 @@ function main(argv) {
     writeFileSync(LEDGER, `${JSON.stringify(pass(PLUGIN_ROOT, ledger, set, stamp, today, SETS, report), null, 2)}\n`);
     console.log(`set ${set} passed on stamp ${stamp}: recorded in ${relative(process.cwd(), LEDGER)}`);
     if (report !== null) {
-      const { keys, whole, missing } = runKeys(PLUGIN_ROOT, set, report);
+      const { keys, whole } = runKeys(PLUGIN_ROOT, set, report, Object.keys(reading(PLUGIN_ROOT, set).files));
       console.log(`the passages of ${keys.size} run${keys.size === 1 ? '' : 's'} recorded`);
       if (whole.length) console.log(`named no heading their file has, so each stands for the whole file:\n  ${whole.join('\n  ')}`);
-      if (missing.length) console.log(`name a file that is not there:\n  ${missing.join('\n  ')}`);
     }
     return 0;
   }
