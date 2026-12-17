@@ -27,6 +27,10 @@
   the line `run` prints per sample (`s1	done	5 min, $1.32`). `run` is started in the background, so
   those lines land in the background task's output file, not in a call's result, and the
   profile's „Model calls outside the transcripts" lists nothing for them: add them up from
-  that file, or from the result of the call that read it. Compare walks with walks. The walks and the samples exist by design (see
-  `plugins/design-harness/docs/maintaining.md`); each walker reads the shared part of
-  `scenarios.md` and its own set.
+  that file, or from the result of the call that read it. Compare walks with walks. The walks
+  and the samples exist by design (see `plugins/design-harness/docs/maintaining.md`). Each
+  walker reads, in full, its set's reading (the common reading, its kind's reading and the
+  set's additions, as `tests/dry-runs/sets.mjs` lists them), given as the parts
+  `ledger.mjs reading` writes, about 300k tokens. It also reads the shared part of
+  `scenarios.md` and its own set's section. That the walks exist is by design. How much
+  each walker reads is a cost like any other.
