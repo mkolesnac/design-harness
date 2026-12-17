@@ -155,7 +155,15 @@ setup commits and this creation's worktree starts from the project's own branch,
    is made is not asked: the command is the owner's word for it. A word of the owner's that
    stops it, for now or for good („leave the rest for now"), stops it where it is, at any step, and deletes
    nothing: its record stays saved, and one line says what is done, its branch where it has one, and
-   that typing the command again goes on with it. The session then leaves the creation's worktree,
+   that typing the command again goes on with it. First the session stops everything the creation
+   still has running in the background, so that no notice of it reaches the command typed next: each
+   agent that has not returned (`TaskStop`) and each background command, the site's server among
+   them. The creation gone on with, whether this session still holds it or it is resumed, runs a
+   step whose agents or commands were stopped again from its beginning; where its `run.md` names
+   a preview link's port, it starts the site's server again on that port before the first step
+   that shows or checks the site (`docs/engine/steps.md` → 1 → „The surface's dev server"), and
+   where it names none yet, the part that goes on starts its own, as any run does. Where a preview
+   link was given, the stop's one line says it answers again once the creation goes on. The session then leaves the creation's worktree,
    where it sits in one (`ExitWorktree` with `keep`): a command typed next starts from the project's
    own branch, and this command typed again enters the worktree once more
    (`docs/engine/saved-run.md` → „An unfinished run").
@@ -478,7 +486,8 @@ from the same run started by the owner only here:
 - **Its worktree** is the creation's (`docs/engine/steps.md` → 1 → „Isolation": the
   session already sits in one); setup, which enters none, runs before it exists. A part
   never removes it and never offers to.
-- **Its dev server.** Where an earlier part left the site's server running, the part works
+- **Its dev server.** Where the site's server is running (an earlier part left it, or the
+  creation started it again: „0 — An unfinished creation, and the start", item 3), the part works
   on that one: a framework's dev server can refuse a second start in one folder (Astro's
   does). Each `design-harness config show --surface <s> --port auto` of the part is then
   run with `--port <the port of the preview link the creation's run.md names>` in its
