@@ -234,8 +234,8 @@ inventory.
   kind standing, as there, for every screen that draws the navigation); the sheets set
   each state beside the picked direction's mock of it — a state the mocks do not draw
   (the zero state, an overlay) beside step 2's capture of the nearest screen of its kind
-  in that state, or alone where the surface has none — and each of those screens before
-  beside after.
+  in that state, or alone where the surface has none — and each of those screens on a
+  before-and-after sheet, before beside or above after.
 - **Item 2:** both assessments run for the first time on the new screen, Assessment A
   with the critique's deliverables and the score, and with the nearest screen of its
   kind beside the build in place of the before: is it a screen of this surface, and is

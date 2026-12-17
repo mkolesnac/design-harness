@@ -493,8 +493,8 @@ open, and the siblings.
     moves"), where its picture stands there (below, „A picture"), or where its mechanic
     is a gesture, whose moments during and after it are drawn (below, „The mechanics
     differ too"). A state one direction draws is drawn by every direction that has it,
-    so the sheet compares like with like; one without it (no such gesture, no such
-    picture) takes a blank place there, as today's column does. The states no direction
+    so the sheet compares like with like; one without it (the moments of a gesture it does not
+    have, say) takes a blank place there, as today's column does. The states no direction
     draws take the picked direction's design at step 5; their new lines are written by
     the orchestrator at step 4 and read there (4 → „New lines are read before they are
     printed").
@@ -503,7 +503,11 @@ open, and the siblings.
     is drawn, where it moves) is written to one file in the scratchpad, the lead spawns one background
     builder per direction — at once, since each writes only its own folder of the
     scratchpad — each given the brief, every card (so it knows what its direction must
-    differ from), its own direction's slot, the interface examples' path (above, „A
+    differ from), the states every direction draws (above, „Two or three directions": the
+    everyday state, then each other state the diagnosis, the owner's note or any card's
+    motion, picture or gesture puts there), which the lead writes into the cards' file
+    before it spawns them, each builder drawing those its direction has and naming the
+    others it lacks, its own direction's slot, the interface examples' path (above, „A
     language without interface examples", which says when the lead starts where the
     file is being filled), and, verbatim as the lead's own prompt
     carries them, the rules of `docs/engine/steps.md` → „Who does what" (in a worktree,
@@ -625,10 +629,10 @@ open, and the siblings.
   and the evaluator run on the recommended direction's lines; the lines of a direction
   the owner picks instead go through them once after the answer, before the spec is
   written. The lines of a state no direction drew (3 → „Rework") are the recommended
-  direction's: they are read on step 2's before capture of that state (where it holds none, of the
-  everyday state), the question listing them beside the words they replace, its other labels
-  from Assessment A's lists (none, where they hold no list of that state), and rewritten for a direction the owner picks instead, with
-  its lines.
+  direction's: the copy reader reads them on its capture of the everyday state, the
+  question listing them under the state they belong to, beside the words they replace
+  where there are any, and `--labels` reads them with no `~` lines, no mock showing
+  that state; a direction the owner picks instead has them rewritten with its lines.
 - **The path reader's tasks** are printed with the diagnosis, one line each: the task,
   whether it was finished or only found, how it ended, and its findings, findings that
   say the same thing once (3 → „The path reader").
@@ -728,7 +732,7 @@ open, and the siblings.
   judging viewport of every state the screen readers read (on a generated surface,
   which has none, the states they would have read, on each account it is captured on:
   2 → „A generated surface is captured on two accounts' data"), in lightness alone and
-  as the two red–green deficiencies see it, and sets each state's capture beside its views
+  as the two red–green deficiencies see it, and sets each state's capture with its views
   on one sheet (`design-harness option-sheet`, one per state); it also runs
   `design-harness contrast` on every colour pair the build added or set on a new ground,
   read from the build's diff of the token source and of the changed markup and styles
@@ -837,7 +841,7 @@ open, and the siblings.
   names the two throwaway accounts and how a run reaches them, for the owner to fill in.
 - **Motion:** each motion the build added or changed, one line — what moves, on which
   press, what it tells the user — with a link, by its full absolute path, to its frames
-  on one sheet (`design-harness option-sheet`, the film's frames beside the
+  on one sheet (`design-harness option-sheet`, the film's frames with the
   reduced-motion film's last); a motion a script draws
   frame by frame in the „not judged" list, with why.
 - **A surface-wide proposal** a screen run found (4): the whole-surface run that would

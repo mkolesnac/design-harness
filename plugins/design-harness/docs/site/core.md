@@ -857,12 +857,12 @@ from the layout component the page imports). A whole-site run's inventory:
    the section, and nothing is restaged for them: the owner names a change at the stop.
    The orchestrator then makes the sheets with `design-harness option-sheet` from the picture
    agents' captures (the shared step 4 → „A choice between pictures is made on one sheet"):
-   one of the recommendations together, unnumbered, its two columns „As recommended" and
-   „Today", a row per such section whole at the judging width, the reader's place — too quiet,
+   one of the recommendations together, unnumbered, its two options „As recommended" and
+   „Today", each holding every such section whole at the judging width, in the page's order, the reader's place — too quiet,
    right, too loud — and reason in its caption; then one per picture, its title that picture's
    question's first sentence, a column per candidate in the question's order, one named only in the question's text
    after the options: the piece in its section at the judging width with its marks and place in the
-   caption, and its comp under it; „no picture, the words alone" its section mocked without the
+   caption, and its comp after it; „no picture, the words alone" its section mocked without the
    picture; today's piece in its section the column of „Keep today's picture". The message
    links them all, a line each; the owner picks one
    per picture („Where a site run stops" → „The redrawn pictures"); a change the owner
@@ -2120,9 +2120,9 @@ from the layout component the page imports). A whole-site run's inventory:
   measure grounds against the canvas the page has (`surfaces.<s>.canvasHex`;
   `docs/settings.md` → „`DESIGN.md` (`design`)").
 - **A new set of photographs is the owner's to pick, whatever the route.** Even in a
-  fixes run, photographs are shown on one sheet, beside the current set where the page
-  has one — the new set one column, a row per photograph in its section's scratchpad mock, and a
-  second column of the second renders where a photograph was rendered twice, one rendered once
+  fixes run, photographs are shown on one sheet, with the current set where the page
+  has one — the new set one option, each photograph in its section's scratchpad mock in the page's order, and a
+  second option of the second renders where a photograph was rendered twice, one rendered once
   standing in both; „Keep
   the current" the other, the same sections as they stand or, for a picture already picked at
   „The redrawn pictures", with that pick —, and asked as step 4's question („keep the current" always an option) before
@@ -2253,7 +2253,7 @@ from the layout component the page imports). A whole-site run's inventory:
   measured** (`docs/site/verification.md` → „Lightness and colour vision" and „Strong
   colours"). The capture agent, once the after captures are back (the shared step 6,
   item 1), runs `design-harness vision <png>...` on each after capture at the judging
-  viewport that item took and sets each beside its views on one sheet (`design-harness
+  viewport that item took and sets each with its views on one sheet (`design-harness
   option-sheet`, one per capture); it also runs `design-harness contrast` on every colour
   pair the build added or set on a new ground, read from the build's diff of the
   stylesheet — its token block and its component layer, each custom property resolved

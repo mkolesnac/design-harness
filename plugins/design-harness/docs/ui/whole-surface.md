@@ -35,7 +35,7 @@ the incumbent design.
   is captured at the judging viewport only (this replaces `docs/engine/steps.md` → 2 →
   „Viewports" for the sample: no phone or wide capture) in one state: its zero state where that is not
   trivial (`docs/ui/core.md` → 2 → „Prefer the zero state"), else its everyday state —
-  not both.
+  not both (a screen a rework's directions are drawn on aside: 3).
 - **The sample with the logo covered.** For Assessment A's first question (3), each
   sampled route's first screen is captured once more at the judging viewport with the
   product's mark hidden, in a folder of its own, on the account and in the window its
@@ -121,9 +121,17 @@ the incumbent design.
   for it. The directions are rendered on the sampled screens that differ, and step 4's
   print says which stands for which. Which states each such screen is drawn in, and
   which the comparison sheet shows, follow `docs/ui/core.md` → 3 → „Rework" („Two or
-  three directions", „What a direction is set beside"), its everyday state read as the
-  one state step 2 captured the screen in (2 → „A sample instead of a screen"), with no
-  phone screen; the sheet holds the screens in the print's order. The lines core writes
+  three directions", „What a direction is set beside"), its everyday state the one the
+  account the everyday state is captured on shows; where step 2 captured the screen in
+  its zero state, the capture agent takes it once more in its everyday state at the
+  judging viewport once the diagnosis says rework, before the directions lead starts;
+  that capture counts as step 2's (in place of core's „never a fresh screenshot"), goes
+  to the lead with step 2's captures, and stands in today's place; it joins the state
+  list step 6 takes again (`docs/engine/steps.md` → 6, item 1), and that screen's screen
+  reader, with its views in lightness and colour vision, reads the state step 2 first
+  took it in, the one Assessment A named its one thing for (above, „Assessment A judges
+  the sample as one picture"); with no phone screen; the sheet holds each screen's pictures together, the
+  screens in the print's order. The lines core writes
   at step 4 for a state no direction drew are not written for these screens, whose
   bodies this run does not build (4). The directions differ in the
   product's organisation as well as its look — the navigation model, how the screen

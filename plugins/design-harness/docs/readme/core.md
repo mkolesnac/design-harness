@@ -303,7 +303,7 @@ option per direction, the one 3 → „Rework" recommends first and marked
 FIRST-SCREEN found, then
 „Fixes only — keep the current outline" where fixes were found too, and „Verdict only —
 build nothing" (neither on a README being replaced: `docs/readme/run.md` → „The scope"); the sheet's columns are the two first screens and, where the README exists already,
-today's (step 2's capture), each at the judging viewport, light then dark (`docs/engine/steps.md`
+today's (step 2's capture), in the place of „Verdict only — build nothing", which leaves it as the sheet shows it (on a README being replaced, where neither is offered, last and named „Today"), each at the judging viewport, light then dark (`docs/engine/steps.md`
 → 4 → „A choice between pictures is made on one sheet").
 
 ## 5 — Build

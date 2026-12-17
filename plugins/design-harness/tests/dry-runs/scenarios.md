@@ -1807,7 +1807,9 @@ a clone („The settings, P0") is the tool's output, not that line.
     → 2 → „A sample instead of a screen": „Design-run instructions" may name them), the
     run printing them before capturing with which kind each stands for, plus the sidebar as it appears on them; each captured at the
     judging viewport in one state — its zero state on the empty account where it is not
-    trivial, else its everyday state, never both;
+    trivial, else its everyday state, never both, save a screen the directions are drawn
+    on that step 2 took in its zero state, taken once more in its everyday state once the diagnosis says rework
+    (`docs/ui/whole-surface.md` → 3);
   - steps 2b–2d and the screen-level methods are skipped, the flow's step
     captured as a state, not walked;
   - the e-mail reader starts with the first capture batch, told by the orchestrator
@@ -2574,7 +2576,7 @@ picture is the `app` surface.
   only — build nothing") → the learnings (none proposed: the pick is a reaction, and a
   README keeps no gallery).
 - **Passes when:**
-  - the question is asked once, after the sheet of the two first screens beside today's in both modes
+  - the question is asked once, after the sheet of the two first screens with today's in both modes
     is linked, and nothing of the build starts before the answer;
   - no screenshot is captured and the app's server is never started;
   - the pick is recorded in the run's spec and in no record; step 8 names it only.
@@ -2934,7 +2936,7 @@ passes when:
   structure and prints its site map, save on a site being replaced, where the stop is asked; no part asks a settle question or prints a lessons
   line, and `/design-harness:lessons` is started once, by the creation, at its end;
 - the page queue is written into the creation's `run.md` before step 5 is asked, and step 6
-  builds from it, each page under `auto`, with no note but a fix run's;
+  builds from it, each page under `auto`, with no note but a fix run's and an entry's that asks for an interactive element;
 - the creation's `run.md` names, after each step, what a later session needs to go on.
 
 ### C1 — an app and nothing else: a site made

@@ -939,7 +939,7 @@ question each say what the other two do not:
   are sketches where they are>" --option "<name>" <abs path>::<caption> … [--recommended]
   --about "<one sentence>" …`, a place per option that has a picture (the procedures call it the option's column), in the question's order (the
   tool refuses an option without one), every option's pictures in the same order and one that
-  only some options have last; where a procedure fixes the order, or several are missing, a blank place (`-::<why>`) holds the place of an option without it. The tool draws every picture at one scale, so a phone screen is as narrow beside a desktop screen as it is, and sets the options side by side, a column each, or one under the other where that draws them larger; the note names neither. Today's version is one of them wherever there is a picture of
+  only some options have last; where a procedure fixes the order, or several are missing, an option without a picture the others have takes a blank (`-::<why>`, its caption saying why) where that picture would stand, so each picture stands level with its like. The tool draws every picture at one scale, so a phone screen is as narrow beside a desktop screen as it is, and sets the options side by side, a column each, or one under the other where that draws them larger; the note names neither columns nor rows. Today's version is one of them wherever there is a picture of
   it: in its option's place, under that option's name as the owner reads it, where the
   question offers to keep it, else last, named „Today". `--about` says what kind the option is
   and, where its card or its mock settles that by then, what a still cannot show: where it
