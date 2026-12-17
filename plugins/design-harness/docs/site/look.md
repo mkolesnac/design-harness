@@ -81,7 +81,8 @@ pick".
   on a new site), the pairs stand beside today's page's first screen alone, or beside
   nothing where that page is a placeholder, or the old homepage of a site being replaced,
   which is judged as one (`docs/engine/create.md` → 2b): the sheet then has no „Today"
-  column, though step 2 captured the page, and its `--note` says so; there is no language to
+  option, though step 2 captured the page, and its `--note` says that today's page is not
+  among the options; there is no language to
   keep, so „Keep today's language" is not offered at the language sheet and the run goes
   on to C in the picked direction.
   - **The directions agent's brief holds what is settled, and no taste of the run's own.**
@@ -173,7 +174,7 @@ pick".
     site it reads as in its caption. A reading that fails is printed so on the sheet, and
     nothing is rendered for it. With „The craft bar" empty there is no reading.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
-    sheet"), the three pairs side by side beside the current candidate's same two
+    sheet"), the three pairs set beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and
     where it moves (3a, „where it moves"), or
     that it stays still, since the comps are stills and the motion is first built on the

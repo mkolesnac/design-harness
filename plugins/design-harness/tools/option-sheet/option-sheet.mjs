@@ -20,7 +20,9 @@
  * Every argument after `--option LABEL` up to the next `--option` is one of its
  * pictures, `path::caption` or a bare path (captioned by its file name). The
  * n-th picture of every option lands in the same place, so list matching states
- * in the same order. Relative paths are resolved against the current directory.
+ * in the same order; `-::caption` (or a bare `-`) holds the place of a state an option
+ * has no picture of, its caption saying why. Relative paths are resolved against the
+ * current directory.
  *
  * Every picture is drawn at one scale, its pixels against the others', so a phone
  * screen stays as narrow beside a desktop screen as it is (captures at one pixel
@@ -72,9 +74,9 @@ if (opts.error) {
 
 const options = opts.options.map((o) => ({
   ...o,
-  images: o.images.map((img) => ({ ...img, path: resolve(img.path) })),
+  images: o.images.map((img) => (img.blank ? img : { ...img, path: resolve(img.path) })),
 }));
-const missing = options.flatMap((o) => o.images).filter((img) => {
+const missing = options.flatMap((o) => o.images).filter((img) => !img.blank).filter((img) => {
   try {
     return !statSync(img.path).isFile();
   } catch {
@@ -91,6 +93,7 @@ if (missing.length > 0) {
 const sharp = loadSharp();
 const sizes = await Promise.all(
   options.map((o) => Promise.all(o.images.map(async (img) => {
+    if (img.blank) return { width: 0, height: 0 };
     const { width, height } = await sharp(img.path).metadata();
     return { width, height };
   }))),

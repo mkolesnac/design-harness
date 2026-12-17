@@ -490,8 +490,14 @@ open, and the siblings.
     viewport. A direction draws the screen in its everyday state; another state (the zero
     state, an overlay, a step of a flow) only where the diagnosis or the owner's note is
     about that state, where the direction's motion starts there (below, „Where it
-    moves"), or where its picture stands there (below, „A picture"). The states it leaves undrawn are designed at step 5, by the direction the
-    owner picks.
+    moves"), where its picture stands there (below, „A picture"), or where its mechanic
+    is a gesture, whose moments during and after it are drawn (below, „The mechanics
+    differ too"). A state one direction draws is drawn by every direction that has it,
+    so the sheet compares like with like; one without it (no such gesture, no such
+    picture) takes a blank place there, as today's column does. The states no direction
+    draws take the picked direction's design at step 5; their new lines are written by
+    the orchestrator at step 4 and read there (4 → „New lines are read before they are
+    printed").
   - **One builder per direction.** Once the roll is done and every direction's card
     (composition, modules and what carries each, palette, faces, how the screen's data
     is drawn, where it moves) is written to one file in the scratchpad, the lead spawns one background
@@ -561,8 +567,10 @@ open, and the siblings.
   - **What a direction is set beside.** The comparison sheet shows each direction's
     first screens (`-first`): the everyday state at the judging viewport, then at the phone
     viewport, then each other state the directions draw, at the judging viewport; no
-    full-page capture and no other state. The current surface in the comparison sheet is
-    step 2's capture of the same states, passed by its file path to `design-harness option-sheet`, with which
+    full-page capture and no other state (a whole-surface run's sheet: `docs/ui/whole-surface.md`
+    → 3). The current surface in the comparison sheet is
+    step 2's capture of the same states, each in its place, a state step 2 holds no capture
+    of given a blank place (`-::<why>` names why), passed by its file path to `design-harness option-sheet`, with which
     the orchestrator makes the sheet the owner chooses from, once the lead has returned and the
     recommendation is settled (`docs/engine/steps.md` → 4 → „A choice between pictures is made on
     one sheet") — never a fresh
@@ -616,7 +624,11 @@ open, and the siblings.
   sentences and labels are printed unread and the print says so. In a rework, the reader
   and the evaluator run on the recommended direction's lines; the lines of a direction
   the owner picks instead go through them once after the answer, before the spec is
-  written.
+  written. The lines of a state no direction drew (3 → „Rework") are the recommended
+  direction's: they are read on step 2's before capture of that state (where it holds none, of the
+  everyday state), the question listing them beside the words they replace, its other labels
+  from Assessment A's lists (none, where they hold no list of that state), and rewritten for a direction the owner picks instead, with
+  its lines.
 - **The path reader's tasks** are printed with the diagnosis, one line each: the task,
   whether it was finished or only found, how it ended, and its findings, findings that
   say the same thing once (3 → „The path reader").

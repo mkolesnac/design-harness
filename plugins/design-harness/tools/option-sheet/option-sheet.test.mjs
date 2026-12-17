@@ -32,6 +32,21 @@ describe('parseArgs', () => {
   });
 });
 
+describe('a blank place', () => {
+  test('holds an option\'s place for a state it has no picture of, its caption saying why', () => {
+    expect(parseImage('-::Not captured today')).toEqual({ blank: true, caption: 'Not captured today' });
+    expect(parseImage('-')).toEqual({ blank: true, caption: '' });
+    const o = parseArgs(['--out', 'x.png', '--option', 'A', 'a.png', 'a2.png', '--option', 'Today', 't.png', '-::Not captured', 't3.png']);
+    expect(o.options[1].images[1]).toEqual({ blank: true, caption: 'Not captured' });
+    expect(parseArgs(['--out', 'x.png', '--option', 'A', '-::none']).error).toMatch(/"A" has no images/);
+  });
+
+  test('is drawn as its caption alone, in its place', () => {
+    const html = buildSheetHtml({ title: 'x', options: [{ label: 'A', images: [{ path: '/a.png', caption: 'a' }, { blank: true, caption: 'Not <captured>' }] }] });
+    expect(html).toContain('<div class="blank" style="grid-column:1;grid-row:3">Not &lt;captured&gt;</div>');
+  });
+});
+
 describe('captions', () => {
   test('a bare path is captioned by its file name without the extension', () => {
     expect(fileCaption('/x/final2-A-today-1366.png')).toBe('final2-A-today-1366');

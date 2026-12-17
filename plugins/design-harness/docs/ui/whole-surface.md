@@ -119,7 +119,13 @@ the incumbent design.
   these kinds (the list is where the user lands), it stands for both; where the record's
   detail the sample holds is a page though the surface also has drawers, the page stands
   for it. The directions are rendered on the sampled screens that differ, and step 4's
-  print says which stands for which. The directions differ in the
+  print says which stands for which. Which states each such screen is drawn in, and
+  which the comparison sheet shows, follow `docs/ui/core.md` → 3 → „Rework" („Two or
+  three directions", „What a direction is set beside"), its everyday state read as the
+  one state step 2 captured the screen in (2 → „A sample instead of a screen"), with no
+  phone screen; the sheet holds the screens in the print's order. The lines core writes
+  at step 4 for a state no direction drew are not written for these screens, whose
+  bodies this run does not build (4). The directions differ in the
   product's organisation as well as its look — the navigation model, how the screen
   divides into work areas, which data leads, the density — plus type, palette and one
   signature move (Impeccable's Operate mode, `docs/ui/core.md` → 3 → „Rework"). What

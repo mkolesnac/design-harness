@@ -211,7 +211,7 @@ inventory.
   job needs one. Where it is the recommendation, step 4 prints that screen in place of
   the route; where the owner picks it instead, the spec and the report name it in place
   of the route step 4 printed. Step 6 captures that screen's states from step 2's list,
-  before beside after, and checks the brief's items on it; step 7's score line reads
+  before beside or above after, and checks the brief's items on it; step 7's score line reads
   „<the screen's route>, the new job added → <n>/40 <band>".
 - **Data the surface lacks is never faked:** no invented column, sample figure or
   placeholder. The screen is built without it, and whether the product starts storing

@@ -268,7 +268,7 @@ says so: the directions need the diagnosis and are dealt as one set by one agent
 (which then hands each direction's mock to a builder of its own, as the procedure's
 step 3 → „Rework" says), and two builders in one tree would edit the same shared files.
 
-**What the orchestrator reads itself:** the agents' returns, one side-by-side sheet
+**What the orchestrator reads itself:** the agents' returns, one sheet
 per decision, and only the single screenshots a finding or a miss points at — at most
 four per response.
 
@@ -939,7 +939,7 @@ question each say what the other two do not:
   are sketches where they are>" --option "<name>" <abs path>::<caption> … [--recommended]
   --about "<one sentence>" …`, a place per option that has a picture (the procedures call it the option's column), in the question's order (the
   tool refuses an option without one), every option's pictures in the same order and one that
-  only some options have last. The tool draws every picture at one scale, so a phone screen is as narrow beside a desktop screen as it is, and sets the options side by side, a column each, or one under the other where that draws them larger; the note names neither. Today's version is one of them wherever there is a picture of
+  only some options have last; where a procedure fixes the order, or several are missing, a blank place (`-::<why>`) holds the place of an option without it. The tool draws every picture at one scale, so a phone screen is as narrow beside a desktop screen as it is, and sets the options side by side, a column each, or one under the other where that draws them larger; the note names neither. Today's version is one of them wherever there is a picture of
   it: in its option's place, under that option's name as the owner reads it, where the
   question offers to keep it, else last, named „Today". `--about` says what kind the option is
   and, where its card or its mock settles that by then, what a still cannot show: where it
@@ -1158,8 +1158,8 @@ builds writes them.
 When the build reports:
 
 1. Resume the capture agent with the same state list on the same tree: the after
-   state, the same states and viewports as the before, plus one side-by-side sheet
-   per surface (`design-harness option-sheet`, before beside after).
+   state, the same states and viewports as the before, plus one before-and-after sheet
+   per surface (`design-harness option-sheet`, before beside or above after).
 2. Run step 3's two assessments again on the after state, both at once (fresh agents,
    same prompts). Assessment A also gets the before captures, the after captures, the
    sheets and the spec's acceptance criteria, and returns each criterion pass or miss
@@ -1177,7 +1177,7 @@ When the build reports:
    its section reads „keep", the report prints „open" instead. Record the score with
    `design-harness impeccable critique-storage write`; the trend shows before → after.
    Beside them run the blind readers the procedure names.
-3. Confirm the verdict yourself from the side-by-side sheets and from each picture a
+3. Confirm the verdict yourself from the before-and-after sheets and from each picture a
    miss points at — never every after-screenshot. Where you disagree with A, your
    reading wins and the report says so.
 4. For each miss, give the builder concrete deltas — resume it with `SendMessage` only
@@ -1228,7 +1228,7 @@ For a structural build each phase's implementer ran the surface's checks; still 
 for steps 2–5, and the build is someone else's:
 
 1. The capture agent takes the spec's state list on the build, at the same viewports,
-   and makes the side-by-side sheets with the spec's before captures. A state the build
+   and makes the before-and-after sheets with the spec's before captures. A state the build
    removed is named so; a state the list can no longer reach is named not captured,
    with why.
 2. Item 2 as written, Assessment A given the spec's before captures and acceptance

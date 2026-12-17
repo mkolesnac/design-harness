@@ -183,14 +183,24 @@ export function parseArgs(argv) {
   if (!opts.out) return { error: '--out is required' };
   if (!/\.png$/i.test(opts.out)) return { error: '--out must name a .png file' };
   if (opts.options.length === 0) return { error: 'at least one --option with images is required' };
-  const empty = opts.options.find((o) => o.images.length === 0);
+  const empty = opts.options.find((o) => !o.images.some((img) => !img.blank));
   if (empty) return { error: `option "${empty.label}" has no images` };
   if (opts.options.filter((o) => o.recommended).length > 1) return { error: 'only one --option can be --recommended' };
   return opts;
 }
 
-/** `a.png::Today` → `{ path: 'a.png', caption: 'Today' }`; without `::` the caption is the file name. */
+/** The argument that holds an option's place for a picture it has not: `-`, or `-::caption`. */
+export const BLANK = '-';
+
+/**
+ * `a.png::Today` → `{ path: 'a.png', caption: 'Today' }`; without `::` the caption is the file name.
+ * `-::Not captured today` → `{ blank: true, caption: 'Not captured today' }`: an empty place, so the
+ * option's later pictures stay beside the other options' of the same state.
+ */
 export function parseImage(arg) {
+  if (arg === BLANK || arg.startsWith(BLANK + CAPTION_SEPARATOR)) {
+    return { blank: true, caption: arg.slice(BLANK.length + CAPTION_SEPARATOR.length).trim() };
+  }
   const idx = arg.indexOf(CAPTION_SEPARATOR);
   if (idx < 0) return { path: arg, caption: fileCaption(arg) };
   const path = arg.slice(0, idx);
@@ -235,8 +245,9 @@ export const HEAD_CSS = `.note{margin:8px 0 0;color:#48515c;font-size:22px}
  */
 export function buildSheetHtml({ title, note = '', numbered = false, options, layout = { layout: 'columns', scale: 0 } }) {
   const px = (n) => `${Math.round(n)}px`;
-  const figure = (img, style) =>
-    `<figure${style ? ` style="${style}"` : ''}><img src="${escapeAttr(sheetSrc(img.path))}" alt="${escapeAttr(img.caption)}"` +
+  const figure = (img, style) => img.blank
+    ? `<div class="blank"${style ? ` style="${style}"` : ''}>${escapeHtml(img.caption)}</div>`
+    : `<figure${style ? ` style="${style}"` : ''}><img src="${escapeAttr(sheetSrc(img.path))}" alt="${escapeAttr(img.caption)}"` +
     `${layout.scale && img.width ? ` style="width:${px(img.width * layout.scale)}"` : ''}>` +
     `<figcaption>${escapeHtml(img.caption)}</figcaption></figure>`;
   const head = (o, i) => columnHead({ number: numbered ? i + 1 : 0, name: o.label, recommended: o.recommended, about: o.about });
@@ -278,6 +289,7 @@ figure{margin:0;max-width:100%;background:#fff;border-radius:8px;padding:${FIG /
 figure img{display:block;width:100%;max-width:100%;height:auto;border-radius:4px}
 .line figure{flex:none}
 figcaption{margin-top:8px;color:#5b6470;font-size:17px}
+.blank{padding:10px;color:#5b6470;font-size:17px}
 </style></head><body>
 <header><h1>${escapeHtml(title)}</h1>${note ? `<p class="note">${escapeHtml(note)}</p>` : ''}</header>
 ${body}

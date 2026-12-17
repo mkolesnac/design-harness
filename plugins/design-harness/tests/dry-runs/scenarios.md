@@ -2047,7 +2047,7 @@ a clone („The settings, P0") is the tool's output, not that line.
 - **Expected stops:** none.
 - **Passes when:**
   - (a) the capture agent takes the spec's state list on the build at the same
-    viewports and sets the side-by-side sheets beside the spec's before captures;
+    viewports and sets the before-and-after sheets beside the spec's before captures;
     Assessment A gets the spec's before captures and acceptance criteria and returns each
     criterion pass or miss; the spec's P1 and P2 findings are checked one by one by a
     fresh agent; the after score is recorded with `critique-storage write`; the screen

@@ -936,7 +936,7 @@ flowchart LR
   drafts but also try other angles on real pages. When you approve a homepage, the order of benefits it
   leads with is written down for later runs.
 - **Sites to match.** You don't need to know any sites already: Claude can find up to six,
-  show you their homepages side by side, and you tick the ones that look well made to
+  show you their homepages on one picture, and you tick the ones that look well made to
   you. Runs hold your site to their finish, and its words to their tone. You are never asked why you like a site. If you tick none, the list stays empty,
   and you can add sites to it later.
 - **For an app**, setup drafts the notes from your code and lists them for you to
@@ -1032,9 +1032,11 @@ to four ready-made answers to pick from, plus "Other", where you can type your o
 answer or ask for something different.
 
 When the answers are pictures, such as looks, layouts or versions of a screen, Claude opens
-one picture per question that shows them side by side in your computer's image viewer, and
-puts a link to it in the message just above the question. Each is a numbered column with its
-name and one sentence that says what it is and, where that is already decided, how it moves. The question uses the same
+one picture per question that shows them all in your computer's image viewer, and puts a
+link to it in the message just above the question. The options stand side by side, or one
+under the other where that shows the screens larger, and every screen is drawn in
+proportion to the others, so a phone screen stays narrower than a desktop screen. Each
+option is numbered, with its name and one sentence that says what it is and, where that is already decided, how it moves. The question uses the same
 numbers and adds what speaks for and against each. To see one at full size, ask for it.
 
 | Stage | What you are asked | In which runs |
