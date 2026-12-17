@@ -158,7 +158,7 @@ setup commits and this creation's worktree starts from the project's own branch,
    that typing the command again goes on with it. The session then leaves the creation's worktree,
    where it sits in one (`ExitWorktree` with `keep`): a command typed next starts from the project's
    own branch, and this command typed again enters the worktree once more
-   (`docs/engine/saved-run.md` → „Going on with a run").
+   (`docs/engine/saved-run.md` → „An unfinished run").
 
 ## 1 — Setup
 
