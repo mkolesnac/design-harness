@@ -209,7 +209,7 @@ export async function runDoctor({
 
   const launcher = join(pluginRoot, 'skills', 'impeccable', 'scripts', 'impeccable');
   if (!probe.exists(launcher)) {
-    add('impeccable', 'missing', `the vendored Impeccable skill is not in this copy of the plugin (no ${launcher})`, 'no `design-harness impeccable` verbs: no context load, detection or live mode');
+    add('impeccable', 'missing', `the vendored Impeccable skill is not in this copy of the plugin (no ${launcher})`, 'no detection: `design-harness impeccable detect` and `design-harness detect-overlay` fail (context, concept-seed, critique-storage and generate-image are the plugin\'s own and still run)');
   } else {
     const r = probe.run(launcher, ['engine-probe'], { env: { ...env, IMPECCABLE_LAUNCHER_PROBE: '1' } });
     const line = firstLine(r.stdout);
@@ -218,8 +218,8 @@ export async function runDoctor({
       add(
         'impeccable',
         'degraded',
-        `engine not available yet (${firstLine(r.stderr) || r.error || `exit ${r.status}`}); the first \`design-harness impeccable\` run downloads and verifies it`,
-        'until it is downloaded, every `design-harness impeccable` verb starts with the download',
+        `engine not available yet (${firstLine(r.stderr) || r.error || `exit ${r.status}`}); the first detection (\`design-harness impeccable detect\`, \`detect-overlay\`) downloads and verifies it`,
+        'until it is downloaded, the first detection starts with the download',
       );
     }
   }

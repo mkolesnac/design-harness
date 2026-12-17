@@ -18,10 +18,9 @@
 export const TOOLS = [
   {
     name: 'impeccable',
-    run: 'exec',
-    path: 'skills/impeccable/scripts/impeccable',
-    summary: 'pass a verb through to the vendored Impeccable launcher (IMPECCABLE_BIN is left to the launcher)',
-    missing: 'the vendored Impeccable skill is missing from this copy of the plugin (expected skills/impeccable/scripts/impeccable); reinstall the plugin',
+    run: 'node',
+    path: 'tools/impeccable/impeccable.mjs',
+    summary: "the jobs Impeccable's guides call: context, concept-seed, critique-storage and generate-image in the plugin's own code; detect and live-server through the vendored engine",
   },
   {
     name: 'static-server',

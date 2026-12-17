@@ -1,0 +1,81 @@
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, test } from 'vitest';
+
+import { isEngineVerb, main, OWN_VERBS, routeVerb } from './impeccable.mjs';
+
+const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const BIN = join(PLUGIN_ROOT, 'bin', 'design-harness');
+
+const capture = () => {
+  const io = { o: '', e: '' };
+  return { io, out: (t) => (io.o += t), err: (t) => (io.e += t) };
+};
+
+describe('the router', () => {
+  test('the four jobs are the plugin\'s own; detection goes to the engine; anything else is refused', () => {
+    for (const v of Object.keys(OWN_VERBS)) expect(routeVerb([v, '--x'])).toEqual({ kind: 'own', verb: v, args: ['--x'] });
+    expect(Object.keys(OWN_VERBS).sort()).toEqual(['concept-seed', 'context', 'critique-storage', 'generate-image']);
+    for (const v of ['detect', 'live-server', 'live-poll', 'engine-probe']) expect(isEngineVerb(v)).toBe(true);
+    expect(routeVerb(['detect', '--json', 'a.html'])).toEqual({ kind: 'engine', verb: 'detect', args: ['detect', '--json', 'a.html'] });
+    for (const v of ['doctor', 'update', 'telemetry', 'serve-question', 'surface-brief', 'pin', 'hook']) expect(routeVerb([v]).kind).toBe('refused');
+    expect(routeVerb([]).kind).toBe('help');
+  });
+
+  test('a refused verb exits 2 and names what is routed', async () => {
+    const c = capture();
+    expect(await main(['update'], { cwd: tmpdir(), env: {}, out: c.out, err: c.err })).toBe(2);
+    expect(c.io.e).toMatch(/"update" is not a verb this plugin uses/);
+    expect(c.io.e).toMatch(/context, concept-seed, critique-storage, generate-image/);
+  });
+
+  test('a missing launcher fails a detection with 127, and nothing else needs it', async () => {
+    const c = capture();
+    const env = { DESIGN_HARNESS_PLUGIN_ROOT: mkdtempSync(join(tmpdir(), 'no-plugin-')) };
+    expect(await main(['detect', '--json', 'x.html'], { cwd: tmpdir(), env, out: c.out, err: c.err })).toBe(127);
+    expect(c.io.e).toMatch(/vendored Impeccable launcher is missing/);
+  });
+});
+
+describe('through the dispatcher, on the fixture', () => {
+  const env = { ...process.env, IMPECCABLE_NO_STALENESS_CHECK: '1', OPENAI_API_KEY: '' };
+
+  test('context, from the fixture site, prints its records and names the plugin\'s commands', () => {
+    const r = spawnSync(process.execPath, [BIN, 'impeccable', 'context', '--target', 'src'], { cwd: join(PLUGIN_ROOT, 'tests/fixtures/profile/site'), env, encoding: 'utf8' });
+    expect(r.status).toBe(0);
+    expect(r.stdout.startsWith('# PRODUCT.md\n\n')).toBe(true);
+    expect(r.stdout).toContain('# DESIGN.md');
+    expect(r.stdout).toContain('"targetPath": "src"');
+    expect(r.stdout).toContain('`design-harness impeccable detect --json <changed targets>`');
+    expect(r.stdout).not.toMatch(/UPDATE_AVAILABLE|impeccable\.style|scripts\/impeccable/);
+  });
+
+  test('concept-seed, on a copy of the fixture site, deals and leaves its ledger in the copy', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-fixture-'));
+    cpSync(join(PLUGIN_ROOT, 'tests/fixtures/profile/site'), dir, { recursive: true });
+    const home = mkdtempSync(join(tmpdir(), 'seed-home-'));
+    const r = spawnSync(process.execPath, [BIN, 'impeccable', 'concept-seed', '--scope', 'surface', '--mode', 'persuade', '--from', 'k1'], { cwd: dir, env: { ...env, HOME: home }, encoding: 'utf8' });
+    expect(r.status).toBe(0);
+    expect(r.stdout).toMatch(/^SURFACE CONCEPT SEED \(key: k1; mode: persuade; rerun with/);
+    expect(r.stdout).toContain('NO CHALLENGERS:');
+    expect(r.stdout).toMatch(/SEED REFERENCE: seed:[0-9a-f]{16}\./);
+    expect(r.stdout).toContain(`MODE RULES (persuade, from ${join(PLUGIN_ROOT, 'skills/impeccable/reference/mode-persuade.md')})`);
+  });
+
+  test('critique-storage slug runs in the plugin', () => {
+    const r = spawnSync(process.execPath, [BIN, 'impeccable', 'critique-storage', 'slug', 'src/pages/index.astro'], { cwd: join(PLUGIN_ROOT, 'tests/fixtures/profile/site'), env, encoding: 'utf8' });
+    expect(r.status).toBe(0);
+    expect(r.stdout).toBe('src-pages-index-astro\n');
+  });
+
+  test('generate-image in fake mode prints its IMAGE line without a call', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'gi-'));
+    writeFileSync(join(dir, 'p.txt'), 'a calm invoice list');
+    const r = spawnSync(process.execPath, [BIN, 'impeccable', 'generate-image', '--prompt-file', 'p.txt', '--out', 'a.png', '--size', '1024x1024'], { cwd: dir, env: { ...env, OPENAI_API_KEY: 'sk-test', IMPECCABLE_IMAGE_GEN_FAKE: '1' }, encoding: 'utf8' });
+    expect(r.status).toBe(0);
+    expect(r.stdout).toMatch(/^IMAGE: a\.png \(1024x1024, fake synthetic comp, \$0\.00, no API call\)$/m);
+  });
+});

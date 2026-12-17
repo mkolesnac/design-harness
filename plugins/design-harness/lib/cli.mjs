@@ -13,7 +13,7 @@
  *   design-harness docs path <name>
  *   design-harness doctor               (makes the empty key file where there is none)
  *   design-harness <tool> [args]        one row of lib/tools.mjs each
- *   design-harness <tool> --help        the tool's header comment (not impeccable)
+ *   design-harness <tool> --help        the tool's header comment
  *   design-harness help
  *
  * Exit codes: 0 done · 1 the command failed (a missing, version-1 or invalid settings file, a missing
@@ -66,7 +66,7 @@ export function route(argv, tools = TOOLS) {
   if (name === 'help' || name === '--help' || name === '-h') return { kind: 'help', exitCode: 0 };
   if (BUILTINS.includes(name)) return { kind: 'builtin', command: name, args };
   const tool = tools.find((t) => t.name === name);
-  if (tool && tool.name !== 'impeccable' && args.length === 1 && (args[0] === '--help' || args[0] === '-h')) {
+  if (tool && args.length === 1 && (args[0] === '--help' || args[0] === '-h')) {
     return { kind: 'toolHelp', tool };
   }
   if (tool) return { kind: 'tool', tool, args };

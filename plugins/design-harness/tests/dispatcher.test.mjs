@@ -77,11 +77,9 @@ describe('route', () => {
     expect(route(['crops'], tools)).toEqual({ kind: 'unknown', name: 'crops' });
   });
 
-  test('a tool with --help or -h alone is its help; with other arguments, or impeccable, it runs', () => {
+  test('a tool with --help or -h alone is its help; with other arguments it runs', () => {
     for (const h of ['--help', '-h']) expect(route(['crop', h], tools)).toEqual({ kind: 'toolHelp', tool: tools[0] });
     expect(route(['crop', 'in.png', '--help'], tools).kind).toBe('tool');
-    const imp = [{ name: 'impeccable', run: 'exec', path: 'x', summary: 'x' }];
-    expect(route(['impeccable', '--help'], imp).kind).toBe('tool');
   });
 });
 
@@ -92,8 +90,8 @@ describe('a tool\'s help', () => {
     expect(toolHeader('#!/bin/sh\n# pw-walk — drive.\n#\n# Usage: x\nset -e\n')).toBe('pw-walk — drive.\n\nUsage: x');
   });
 
-  test('every shipped tool but impeccable prints a header naming it, exit 0', async () => {
-    for (const t of TOOLS.filter((x) => x.name !== 'impeccable')) {
+  test('every shipped tool prints a header naming it, exit 0', async () => {
+    for (const t of TOOLS) {
       const r = await run([t.name, '--help']);
       expect(r.code, t.name).toBe(0);
       expect(r.out, t.name).toContain(t.name);
@@ -114,9 +112,10 @@ describe('the tool table', () => {
     }
   });
 
-  test('impeccable passes through to the vendored launcher', () => {
+  test("impeccable is the plugin's own router, and the vendored launcher it sends detection to is there", () => {
     const row = TOOLS.find((t) => t.name === 'impeccable');
-    expect(row).toMatchObject({ run: 'exec', path: 'skills/impeccable/scripts/impeccable' });
+    expect(row).toMatchObject({ run: 'node', path: 'tools/impeccable/impeccable.mjs' });
+    expect(existsSync(join(PLUGIN_ROOT, 'skills/impeccable/scripts/impeccable'))).toBe(true);
   });
 
   test('toolCommand builds the command line of each run kind', () => {
@@ -313,9 +312,4 @@ describe('bin/design-harness', () => {
     expect(r.err).toContain('write it as docs/settings.md → „Writing the settings" says');
   });
 
-  test.runIf(!existsSync(join(PLUGIN_ROOT, 'skills/impeccable/scripts/impeccable')))('impeccable says the skill is not vendored yet (until it is)', () => {
-    const r = runBin(['impeccable', 'context']);
-    expect(r.code).toBe(127);
-    expect(r.err).toMatch(/vendored Impeccable skill is not in this copy of the plugin/);
-  });
 });

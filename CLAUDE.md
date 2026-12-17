@@ -29,6 +29,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   schema/design-harness.schema.json the settings file's schema (version 2)
   tools/<tool>/                     one folder per tool: the CLI, its pure Lib half, its test (login, site-walks …)
   tools/questions/                  blind-reader question bodies (persona-free)
+  tools/impeccable/                 `design-harness impeccable`: context, concept-seed, critique-storage, generate-image in the plugin's own code (ported from Impeccable's engine 0.1.18); detect and live-server go to the vendored launcher
   hooks/                            the hooks that guard Claude's own tool use
   skills/improve/                   the one way into a sync and a design run: picks the surface, routes by its kind
   skills/lessons/                   files a session's design lessons by step 8's routing

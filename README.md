@@ -422,6 +422,8 @@ claude plugin validate .
 ## License
 
 MIT (`LICENSE`). The vendored Impeccable skill keeps its own license, Apache-2.0, with a
-`NOTICE` beside it (`plugins/design-harness/skills/impeccable/`). The methods in
+`NOTICE` beside it (`plugins/design-harness/skills/impeccable/`). The code in
+`plugins/design-harness/tools/impeccable/` is ported from Impeccable's engine and is under
+the same Apache-2.0 license; each file says what it was derived from and what changed. The methods in
 `plugins/design-harness/docs/engine/methods.md` are adapted from Intent
 (github.com/ghaida/intent, CC0-1.0).
