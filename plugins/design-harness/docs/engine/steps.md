@@ -910,9 +910,10 @@ step.
   the still does not tell; a clip is paid for, so it is made only when the owner says
   so — a generated picture's with `design-harness image animate --brief`
   (`defaults.images.clipCap` clips per brief at most; a miss at the cap goes back to
-  the owner). Footage the owner supplied, or a clip a procedure lets a run fetch, is no
-  paid clip: it is built in the run as its procedure says (`docs/site/pictures.md` →
-  „Video sections"). **Motion built in code** — a CSS or SVG animation in the page, a dot
+  the owner). On a site, footage the owner supplied, or a clip the site's procedure lets a
+  run fetch, is no paid clip: it is built in the run as `docs/site/pictures.md` → „Video
+  sections" says; the product-UI and README procedures name no video section, and there
+  footage is no picture a run builds: the report names it, with the place it would stand. **Motion built in code** — a CSS or SVG animation in the page, a dot
   travelling a loop — is not a clip: it is part of the design, built in the mock and
   the page, shown to the owner by a link to the mock page where there is one, and judged
   from a filmstrip:

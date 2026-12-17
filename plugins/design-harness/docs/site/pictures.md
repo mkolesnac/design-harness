@@ -176,9 +176,10 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
      fetched so, and cut with the footage tool, when the coded pair or the first screen that carries it is
      built, its poster standing in that screen, so the owner sees the clip on that screen's
      sheet and it is picked with the first screen that carries it, as a photograph a first
-     screen carries is (`docs/site/core.md` → 5 → „A new set of photographs");
-     a section the run does not draw brings it to the owner as a photograph is
-     brought (`docs/site/core.md` → 5 → „A new set of photographs").
+     screen carries is (`docs/site/core.md` → 5 → „A new set of photographs"). A video
+     section is proposed only on a screen the run draws, so a section the run does not draw
+     keeps the ground it has: what it stands on is layout, left to a run that draws it
+     (`docs/site/core.md` → 2b, item 6).
   3. **A generated loop of a general scene** — its still made first, as a photograph in the
      site's photograph style (below, „Photographs"), and its clip only on the owner's word,
      as every clip (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A
@@ -203,8 +204,12 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   each with its first frame as its poster and reduced-motion still. The run judges each cut
   by the frame sheet and the numbers the tool prints; a warning is answered with another
   stretch or a smaller cut, never passed over, and the tool's exit 2 (a file over its
-  budget) with a shorter `--length` or a smaller cut. The files go into the served folder;
-  the source, the stretch, the command and, for stock, the licence go into the sources
+  budget) with a shorter `--length` or a smaller cut. `<outBase>` lies in the run's
+  folder in the scratchpad (the one `design-harness run resume` restores), where the cut is made when the coded pair or the first screen that carries it
+  is built, and where the frame sheet, the frames and the tool's JSON stay for step 6
+  (`docs/site/core.md` → 6); the build copies each cut's WebM, MP4 and poster into the
+  served folder with `cp`, both paths written out (`docs/engine/steps.md` → „Who does
+  what"), and nothing else of it. The source, the stretch, the command and, for stock, the licence go into the sources
   record of the site's footage, a record of its own kind (below, „Records beside, never in,
   the served folder"). The source itself is not committed.
 - **Placed with no autoplay attribute**, so a visitor who asked for less motion, or to save

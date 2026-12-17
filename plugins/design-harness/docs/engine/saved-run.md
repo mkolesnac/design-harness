@@ -207,7 +207,9 @@ with it there: the run stops at once, with one line saying so.
 ## Going on with a run
 
 1. `design-harness run resume <id> --scratch <the session's scratchpad>`, from the main
-   tree. It puts the run's folder into this session's scratchpad and its own worktree back
+   tree, or, where the run works in a worktree the session already sits in (a part of a
+   creation, a design run a sync starts), from that worktree, which the session does not
+   leave: the saved runs are the main tree's wherever it is called from. It puts the run's folder into this session's scratchpad and its own worktree back
    to what the last finished step left, and prints the request, the finished steps, the
    owner's answers, the worktree and what changed in the project meanwhile. Edits the
    interrupted step had made are put aside under the ref it prints, which the run tells

@@ -744,8 +744,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
 
   **What carries each section's finish is on the card.** A section looks finished
   because of how it is staged far more than because of its order. For each section the
-  card names its ground (a photograph, footage — a video section,
-  `docs/site/pictures.md` → „Video sections" —, an art picture, a texture, a light field,
+  card names its ground (a photograph, footage — a video section, only where
+  `docs/site/pictures.md` → „Video sections" → „When a run proposes one" lets a run
+  propose one, never for a product that is software —, an art picture, a texture, a light field,
   a colour field), how its product or graphic stands on that ground (framed, tilted,
   overlapping, at what size against it) and how much each picture holds — in the fixed
   core, or as a new treatment with its one job. An arrangement drawn without what
@@ -849,8 +850,14 @@ stylesheet as built are what its first screens are drawn in and checked against 
   screen at the judging viewport per section in its own order, its real copy in the
   site's language and its pictures from their briefs, the whole page also at the phone
   width — in a scratchpad mock whose CSS is the site's own design tokens, without
-  today's component layer, with the card's new treatments written in the mock. Its comps
-  are its target: each comped section is drawn to match its comp, and a section left
+  today's component layer, with the card's new treatments written in the mock. A section
+  whose card gives it footage has its loop placed as `docs/site/pictures.md` → „Video
+  sections" says, that passage and „Photographs" → „A stock photograph" given to the
+  directions agent with the cards and to this builder: its comps draw the loop's poster
+  frame; the builder places the owner's footage, else a stock clip found and fetched as „A
+  stock photograph" says and cut with `design-harness footage`, else its still; and the
+  message that links the first screens' sheet links the mock page where the loop plays. Its
+  comps are its target: each comped section is drawn to match its comp, and a section left
   uncomped in the comps' finish. A builder that meets a section without lines returns it
   to the orchestrator for the copy path and resumes on the lines (a fresh builder past
   ~250k `subagent_tokens`, handed the card, the comps and what was drawn). A composition

@@ -2096,7 +2096,11 @@ from the layout component the page imports). A whole-site run's inventory:
   `aria-label` says its lettered words. Every picture of the app carries its brief (3)
   into the spec, and the piece's provenance comment (`docs/site/pictures.md` →
   „Provenance") starts from it — for a generated picture, on the component that places
-  it, beside its sources record. Every other picture (a painting, an atmosphere, a photograph) is
+  it, beside its sources record. A video section is named with the cuts the mock of its
+  screen carries, copied into the served folder as the footage tool made them and recorded
+  in the sources record of the site's footage, never prepared again with `prepare-web` or given a style
+  (`docs/site/pictures.md` → „Video sections"); a generated loop's still is the photograph
+  it was made as. Every other picture (a painting, an atmosphere, a photograph) is
   the one its first screen carries, or, in a section whose first screen the run does not
   draw, the render the owner picked at „A new set of photographs", named with the
   scratchpad mock of its section it was judged in, which is its section's target (3 →
@@ -2193,7 +2197,13 @@ from the layout component the page imports). A whole-site run's inventory:
   piece stands still and whole. One that fails either is a miss of the fix rounds
   (`docs/engine/steps.md` → 6, item 4).
 - **A video section, or a clip, is checked on the built page**, by the capture agent with
-  the after captures (`docs/site/pictures.md` → „Video sections", „Clips"): at the judging
+  the after captures (`docs/site/pictures.md` → „Video sections", „Clips"), with
+  `design-harness app-shots --surface <s> --signed-out --base <url> --states <file>
+  --viewports <the judging viewport>,<the phone viewport>`: two `shot` steps on the section
+  a `{ "wait": 1500 }` apart (the loop plays where they differ), the same states run again with `--reduced-motion`, and steps
+  that reach the pause button by the keyboard and press it twice, a `report` step after each
+  for its label; whether the loop loaded under less motion is read in a named
+  `playwright-cli` session of its own: at the judging
   and the phone viewport the loop plays (a video section its own cut) and the poster shows
   before it; with less motion asked for (`--reduced-motion`) the still stands and the loop
   neither plays nor loads; the pause button is reached by the keyboard, stops the loop and
@@ -2275,10 +2285,10 @@ from the layout component the page imports). A whole-site run's inventory:
   (`docs/site/pictures.md`) — but a picture with lettering stays as its check (above) left
   it, and a composed capture keeps its width, from which its scale is read
   (`docs/site/app-pictures.md` → „The scale, measured"), and only its quality is lowered —,
-  a video section's files cut again under their budget with `design-harness footage` and
-  its poster as the first screen's picture,
   its size written in the markup, one below the first screen loaded late and the first
-  screen's own loaded first, a typeface cut to the glyphs the page's language needs
+  screen's own loaded first, a video section's files cut again under their budget with
+  `design-harness footage` and its poster loaded first where the section is the first
+  screen, a typeface cut to the glyphs the page's language needs
   (`docs/site/records.md` → „The glyph subset gates a new typeface"), a script deferred.
   The round ends with the surface's checks run again, so the new build is what is measured
   again. Any other ✗, and any file the tool names as not found that the build's diff did
@@ -2380,9 +2390,10 @@ from the layout component the page imports). A whole-site run's inventory:
 - **Content to make:** each item, what it would prove, where it would go once it
   exists — a list the owner works through, since the page ships without it; every trust
   item `PRODUCT.md` writes absent among them (2b, item 3), a sample-proof
-  flag to remove (1 → „The dev server"), and the footage a section built with a photograph,
-  or standing on its ground without the image key, is waiting for (`docs/site/pictures.md`
-  → „Video sections"; „Build paths").
+  flag to remove (1 → „The dev server"), and the footage a video section is waiting for
+  where none of its sources was at hand: built with a photograph as its ground, or standing
+  on its ground without the image key (`docs/site/pictures.md` → „Video sections" →
+  „Where the footage comes from"; „Build paths").
 - **Facts the site does not show:** who runs the site, where the site inventory found it
   missing (2b, item 3), as `PRODUCT.md` → „Capabilities and Constraints" gives it, with
   where it would stand (the footer, or a page of its own): a line for the owner to have

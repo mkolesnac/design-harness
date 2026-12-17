@@ -132,7 +132,9 @@ screen or file and does the same is no row.
 
 **What the owner typed**, news of the product, is a row of its own, whatever the code shows. One
 the code cannot show (a price set at a payment provider, a feature switched on from a
-dashboard) rests on their word, and Step 3 does not ask about it.
+dashboard) rests on their word, and Step 3 does not ask about it. News that says in so many
+words that a visitor can now start alone (Step 4, „A change of what a visitor can do
+today") makes `planned` false for this sync from Step 3 on.
 
 **With no `ui` surface** there is no code to read: the step is the question of
 `docs/site/facts.md` → „Step 1 — What changed" → „With no `ui` surface", its claims
@@ -399,7 +401,8 @@ for any site or README (`docs/engine/sync.md` → „The order"), it stops its s
 over commits while `git status --porcelain` prints nothing and `git rev-parse --short HEAD`
 is still the commit checked, again with `discard_changes`, asking nobody: those commits are
 the default branch's own, none the sync's), then says in two or three lines that the site is in step, which changes it looked at, anything left
-unclear, each change of what a visitor can do today that only the code shows, with
+unclear, each change of what a visitor can do today that only the code shows and each
+change of a door's terms that may change the stage (Step 4), with
 `/design-harness:improve <s> refresh the facts`, and, while `planned` is true, each
 capability the code lacks, asking whether it is still coming.
 

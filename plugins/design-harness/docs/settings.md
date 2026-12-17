@@ -470,8 +470,9 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   customer's quote comes off the page, takes out the lines that list it („Trust is content", and
   „Evidence on Hand" where it lists it) and writes a slot it was the only proof of absent,
   with testimonials named absent in „Evidence on Hand" where the file has that section, and
-  which, where it writes the facts' „Stage" line or finds it changed, words Users' outcome
-  and Product Purpose's site's job for that stage (`docs/site/sync.md` → „Step 6 — Build"), the merge the
+  which, where it writes the facts' „Stage" line or finds the facts already hold a changed
+  one, words Users' outcome for that stage, and Product Purpose's site's job where it states
+  that outcome (`docs/site/sync.md` → „Step 6 — Build"), the merge the
   owner's yes.
 - **Read by:** every run of the surface (the user or visitor, the honesty rules, the
   craft bar, the instructions). On a `site` surface: the trust list, Assessment A and the

@@ -142,7 +142,8 @@ product, or what a page may say?** A change passes when it is one of these:
 - a changed count among the checkable numbers;
 - a change to the plans or the price;
 - a change of what a visitor can do today (the „Stage" line under the stamp): they can
-  start using the product, where they could only ask for access or join a waitlist; or that
+  start using the product, where they could only ask for access or join a waitlist, or the
+  reverse; or that
   line itself, where the
   file does not state it yet (no „Stage" line, or an open one) or the owner's note gives
   another;
