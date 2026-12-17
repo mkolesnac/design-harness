@@ -142,7 +142,8 @@ and why none of the eight applies.
    Y", and no „arm", „base" or „intent".
    - The first asks which version is better. It says what was changed and what the two
      versions show, never which of them is the new one, where they are open (the
-     browser, X on the left and Y on the right) and the full path of what was opened, so the
+     browser: X on the left and Y on the right, or, on `compare.html`'s live pages, one at a
+     time with a button for each version) and the full path of what was opened, so the
      owner can open it again. Its options are „X is better", „Y is better", „No difference"
      and „Both are bad".
    - The second asks whether the better one is good enough to use as it is, or only less bad

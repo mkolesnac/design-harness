@@ -190,7 +190,7 @@ ${entry}
 - Every agent you start is told these rules too.
 - Stay until everything you started has ended: your last message ends this session.
 
-When the stage is done, write into S/sheet only what the entry above and the input ask for, the files named so that their sorted order is the entry's order, with nothing on them that says how they were made. A piece that moves (a motion built in the page, a clip, a video loop) goes in as a live page, never as pictures of its frames: a folder, named for its place in that order, holding an \`index.html\` that plays it as the page will and every file that page loads, by paths relative to it. Write S/places.md: the craft-bar places the stage's readings gave, or that they gave none. Open each file and page of S/sheet once, to be sure that it is the right one and whole, and that a page plays.
+When the stage is done, write into S/sheet only what the entry above and the input ask for, the files named so that their sorted order is the entry's order, with nothing on them that says how they were made. A piece that moves (a motion built in the page, a clip, a video loop) goes in as a live page, never as pictures of its frames: the page the entry names for it, where it names one; else a folder, named for its place in that order, holding an \`index.html\` that plays it as the page will and every file that page loads, by paths relative to it. Write S/places.md: the craft-bar places the stage's readings gave, or that they gave none. Open each file and page of S/sheet once, to be sure that it is the right one and whole, and that a page plays.
 
 Then say „done", with nothing about what you made but what the entry says to return beside it. If you could not finish, say „failed", which step failed and why.
 `;
@@ -365,7 +365,7 @@ export function compareSheets(shown) {
     }
     main.className = now.w;
     const entry = list[Number(now.i) - 1];
-    const page = Boolean(entry && entry.endsWith('.html'));
+    const page = Boolean(entry && !/\\.(png|jpe?g|webp|gif|svg)$/i.test(entry));
     frame.hidden = !page;
     img.hidden = page || !entry;
     const src = entry ? now.v + '-' + now.n + '/' + entry : '';

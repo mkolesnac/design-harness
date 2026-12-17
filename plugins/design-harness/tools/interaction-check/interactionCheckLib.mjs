@@ -28,10 +28,11 @@ export const FULL_STEP = 64;
 export const DEFAULT_WAIT_MS = 1200;
 
 /**
- * An element that plays by itself stops while the pointer or the focus is on it, and holds
- * what it shows for at least this long after they leave (`docs/site/interactive.md` → „How it
- * behaves"): a held state is pictured twice this far apart, and a pause is pictured this long
- * after the focus has left its control.
+ * An element that plays by itself stops while the pointer or the focus is on it, and plays
+ * again no sooner than `RESUME_MS` after they leave (`docs/site/interactive.md` → „How it
+ * behaves"). `HOLD_MS` is how far apart the two pictures of a held state are taken, shorter
+ * than that, so a stop that holds shows them alike; a pause is pictured `RESUME_MS` and more
+ * after the focus has left its control, so the element would have played again by then.
  */
 export const HOLD_MS = 2000;
 export const RESUME_MS = 3000;

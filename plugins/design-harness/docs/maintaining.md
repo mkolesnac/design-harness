@@ -130,7 +130,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       judges; the generated pairs stand beside them. Where the change is to where a
       direction moves or what its motion must be, the coded pair's motion is judged too:
       after each pair that moves stands that pair as a live page, playing as the page will
-      („The owner judges blind" below), and the question tells the owner which items move.
+      („The owner judges blind" above), and the question tells the owner which items move.
     - `page`, a change to what a settled page rework's compositions must be or keep:
       that stage alone, the roll's three comps of the homepage (`docs/site/page.md` → 3
       → „C"). A change to how the picked composition is comped or drawn is tried on one
@@ -142,7 +142,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       is found, made or checked (`docs/site/interactive.md`, `design-harness
       interaction-check`): that step alone, on the input's screens, from the still to the
       orchestrator's look. Its `sheet/` holds one file, `page.html`, the whole page with its
-      styles, scripts and pictures inside it: the element in its section, every other as the
+      styles, scripts and pictures inside it, its live page where the element moves too: the element in its section, every other as the
       input has it, and the input's page unchanged where there is none or the arm's text has no
       such step. Its `places.md` holds the material listed, the form and why, and what the check
       printed. The owner uses the pages live, and the question names the section that differs and
