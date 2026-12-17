@@ -334,8 +334,8 @@ Each run passes when:
   reads that doc's „The files a run reads" in their order (a setup reads the docs its steps name);
 - step 0 checks the settings with `design-harness config show` and resolves them once
   with `design-harness config show --surface <s> --port auto` (in a design run a
-  sync starts, and in a creation's part where an earlier part left the site's server
-  running, `--port <that server's port>`), run again
+  sync starts, and in a creation's part where the site's server is running, left by an
+  earlier part or started again by the creation, `--port <that server's port>`), run again
   inside the worktree where step 1 enters one; every value it uses — a record's path, a viewport, a
   command, the dev server's URL — comes from that output, the settings file is never
   edited by hand, and nothing in the procedure names a project, its paths or its content

@@ -155,17 +155,23 @@ setup commits and this creation's worktree starts from the project's own branch,
    is made is not asked: the command is the owner's word for it. A word of the owner's that
    stops it, for now or for good („leave the rest for now"), stops it where it is, at any step, and deletes
    nothing: its record stays saved, and one line says what is done, its branch where it has one, and
-   that typing the command again goes on with it. First the session stops everything the creation
-   still has running in the background, so that no notice of it reaches the command typed next: each
-   agent that has not returned (`TaskStop`) and each background command, the site's server among
-   them. The creation gone on with, whether this session still holds it or it is resumed, runs a
-   step whose agents or commands were stopped again from its beginning; where its `run.md` names
-   a preview link's port, it starts the site's server again on that port before the first step
-   that shows or checks the site (`docs/engine/steps.md` → 1 → „The surface's dev server"), and
-   where it names none yet, the part that goes on starts its own, as any run does. Where a preview
-   link was given, the stop's one line says it answers again once the creation goes on. The session then leaves the creation's worktree,
-   where it sits in one (`ExitWorktree` with `keep`): a command typed next starts from the project's
-   own branch, and this command typed again enters the worktree once more
+   that typing the command again goes on with it. First the session stops, so that no notice
+   of theirs reaches the command typed next, each agent that has not returned (`TaskStop`) and,
+   before „7 — Report" is saved, each background command, the site's server or the README's
+   preview among them. Once it is saved, the report and its preview stand, the session stays in the
+   creation's worktree, and the one line says, in place of going on, that the branch stands and
+   the work ends when the owner says it is done („The end"). The creation gone on with is resumed (`docs/engine/saved-run.md` → „Going on with
+   a run"), even by this session, which still holds it: the worktree is put back to what its last
+   finished step left, and a step whose agents or commands were stopped runs again from its
+   beginning. Before the first of its own steps that shows or checks the site or the README, the
+   creation starts its server or its preview again, on the port of the preview link its `run.md`
+   names, as `docs/engine/steps.md` → 1 → „The surface's dev server" or `docs/readme/core.md` → 1
+   starts it; a
+   part that goes on finds it or starts its own, as „Its dev server" (below) says. Where a preview
+   link's server was stopped, the stop's one line says the link stops answering until the
+   creation goes on. Before „7 — Report" is saved, the session then leaves the creation's
+   worktree, where it sits in one (`ExitWorktree` with `keep`): a command typed next starts from
+   the project's own branch, and this command typed again enters the worktree once more
    (`docs/engine/saved-run.md` → „An unfinished run").
 
 ## 1 — Setup
@@ -271,7 +277,7 @@ end"), asking only at its own stops (`docs/readme/core.md` → „Where a README
 **A README being replaced** is written anew, whatever its diagnosis finds (`docs/readme/run.md`
 → „The scope" → „A README being replaced"), from the records and the carry-over list (2b).
 
-Saved as „3 — The README", its section naming the commits, what the
+Saved as „3 — The README", its section naming the commits, the preview link, what the
 report says to publish first, the report's open items and, for one being replaced, where each
 carried row now stands and each row left out, with why.
 
