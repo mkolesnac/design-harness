@@ -377,11 +377,11 @@ report and carries on with the pinned copy.
 and what the engine reads beside it (`command-metadata.json`, `VERSION`,
 `engine-checksums.txt`). Each of those files is byte-for-byte upstream's; never edit one.
 Left out on purpose: `SKILL.md` (runs are handed guides by path, so the folder is no
-skill and no command of the owner's), the guides no run reaches (live mode, audits,
-`overdrive`, iOS, Android, Impeccable's own setup, doctor and routing, the comp-led
-build's region map and component review, the fallbacks of its agents), its two agents
-(the finish reviewer and the asset producer, which no step starts), the live mode's
-browser scripts and the font index the comp-led build's `font-match` reads. A link in a
+skill and no command of the owner's), the guides no run reaches (among them live mode,
+audits, `overdrive`, iOS, Android, Impeccable's own setup, doctor and routing, the
+comp-led build's region map and component review, the fallbacks of its agents), its
+two agents (the finish reviewer and the asset producer, which no step starts), the live
+mode's browser scripts and the font index the comp-led build's `font-match` reads. A link in a
 kept guide to a left-out one leads nowhere; each sits in a passage the procedure does
 not take (native platforms, live mode, Impeccable's `init`, the comp-led build and its
 finish review). The engine binary is not in the plugin either: the launcher downloads it
@@ -403,11 +403,11 @@ like any other procedure text; a new Intent release is not followed.
 
 1. Fetch the new release **outside this repository**: clone
    github.com/pbakaus/impeccable at the new `skill-v<version>` tag (its
-   `.claude/skills/impeccable/` and `.claude/agents/` folders), or update a global
-   install with `npx impeccable update` so `~/.claude/skills/impeccable/` and
-   `~/.claude/agents/` hold the new release.
+   `.claude/skills/impeccable/` folder), or update a global install with
+   `npx impeccable update` so `~/.claude/skills/impeccable/` holds the new release.
 2. Copy the new release's version of each file the pinned copy holds, and nothing else,
-   keeping the plugin's two notice files (from `plugins/design-harness/skills/impeccable/`):
+   keeping the plugin's two notice files (run from
+   `plugins/design-harness/skills/impeccable/`):
 
    ```
    for f in $(git ls-files -- reference scripts); do
@@ -428,9 +428,10 @@ like any other procedure text; a new Intent release is not followed.
    `docs/ui/`) where one moved or changed meaning: critique's Assessments A and B
    and `critique-storage`; new-work's directions, "Comp-led: the comp is a measured
    contract" and "Inspect and finish"; `visualize.md`'s comp rules and plates;
-   `craft-floor.md`; the DESIGN.md format in `document.md`; and the launcher verbs
-   `context`, `detect`, `generate-image`, `build-phase`, `comp-spec`, `embed-prompt`,
-   `doctor` and `live-server` (`design-harness detect-overlay` parses the JSON line
+   `craft-floor.md`; the DESIGN.md format in `document.md`; the three `mode-*.md` files;
+   and the launcher verbs `context`, `detect`, `concept-seed`, `critique-storage`,
+   `generate-image`, `embed-prompt` (never run on a served file), `doctor` and
+   `live-server` (`design-harness detect-overlay` parses the JSON line
    `live-server --background` prints, stops it with `live-server stop --keep-inject`,
    and calls the injected `detect.js`'s `window.impeccableDetectAsync`).
 5. **The `IMAGE:` line contract.** `generate-image` must still print one line per image
@@ -456,6 +457,6 @@ like any other procedure text; a new Intent release is not followed.
    `npm test` in `plugins/design-harness/` passes — its no-project-content test reads
    the vendored files too. In a consuming project, run Impeccable's own
    `design-harness impeccable doctor` from a surface's root: it reports drift in
-   `DESIGN.md` or `PRODUCT.md` against the new version; let it repair only what it
-   marks mechanical, and read the result.
+   `DESIGN.md` or `PRODUCT.md` against the new version; read what it reports and fix
+   by hand what the new version needs.
 7. Land the update as one commit that names the old and the new version.

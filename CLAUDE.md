@@ -34,14 +34,14 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   skills/lessons/                   files a session's design lessons by step 8's routing
   skills/create-site/, skills/create-readme/   make a new site, a new README, in one go (both: docs/engine/create.md)
   setup/templates/, setup/scaffold/ what a setup writes: the records' templates, the starter site
-  skills/impeccable/                the vendored skill
-  agents/                           the vendored Impeccable agents; the dry-run walker
+  skills/impeccable/                the vendored Impeccable, trimmed to what runs read: its guides, read by path, and its launcher
+  agents/                           the dry-run walker
   docs/engine/steps.md              the steps every design run takes; methods.md, the methods its assessments use; saved-run.md, create.md; sync.md, what exists brought back in step with the product
   docs/engine/setup.md              a surface made ready, by improve or a create skill; its parts in docs/{site,ui,readme}/setup.md
   docs/site/, docs/ui/              the marketing-site procedure; the product-UI procedure
   docs/readme/                      the README procedure; sync.md, the README's part of a sync
   docs/settings.md                  the settings file, the records layout, the plugin's defaults
-  docs/maintaining.md               changing the procedure, the dry runs, updating the vendored skills
+  docs/maintaining.md               changing the procedure, the dry runs, updating the vendored Impeccable
   docs/how-it-works.md              the plain-language guide for a project's owner (CLAUDE.md → "Writing docs for people")
   tests/                            plugin-wide tests; tests/dry-runs/scenarios.md, the dry runs
   tests/dry-runs/ledger.mjs         which sets a change walks (sets.mjs: each set's reading; passed.json: the ledger)
@@ -194,7 +194,7 @@ the runs and for maintainers reading the history.
 ## Changing the procedure
 
 Changing a step, a stop or a fallback of the procedure (`docs/engine/`, `docs/site/`,
-`docs/ui/`, the skills), running the dry runs, and updating a vendored skill follow
+`docs/ui/`, the skills), running the dry runs, and updating the vendored Impeccable follow
 `plugins/design-harness/docs/maintaining.md`.
 
 Sessions that change the plugin at the same time each work in a worktree of their own and
