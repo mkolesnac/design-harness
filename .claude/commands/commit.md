@@ -239,13 +239,19 @@ walk at most, where a landing of its own walks every set again.
    until `status` names none.
 
 Run `status` before every walk, a repeated one included: a fix changes the stamp of every
-set that reads it. Each set that reports every run passing is recorded with the stamp
-`status` gave before its walk; sets walked in parallel are recorded in one call, once the
+set that reads it. Where it names runs of a set (`walk runs S5, S21`), the set's walker is
+given them, `ledger.mjs reading <set> … --runs S5,S21`, and walks those alone. Each set
+that reports every run passing is recorded with the stamp `status` gave before its walk and
+the walker's report, its block marked `cited` included, saved to a file in the scratchpad
+or given on stdin (`--cites -`); sets walked in parallel are recorded in one call, once the
 whole round has reported and before anything is fixed:
 
 ```
-node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp>
+node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp> --cites <report>
 ```
+
+Where `pass` says a run that was to walk lists no passage, ask its walker for them
+(`SendMessage`) and record again; never write a run's passages for it.
 
 Stage `plugins/design-harness/tests/dry-runs/passed.json` with the commit. Skip the walk
 only when the owner says so; the ledger then records nothing, and the message says which

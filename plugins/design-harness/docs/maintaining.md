@@ -285,8 +285,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   file it read — and is committed with the change it checked:
 
   ```
-  node tests/dry-runs/ledger.mjs status          # each set: walk or passed, the files changed, its stamp
-  node tests/dry-runs/ledger.mjs pass <set> <stamp>
+  node tests/dry-runs/ledger.mjs status          # each set: walk (or the runs to walk) or passed, what changed, its stamp
+  node tests/dry-runs/ledger.mjs pass <set> <stamp> --cites <report>   # the walker's report, or - for stdin
   node tests/dry-runs/ledger.mjs reads <file>...   # the sets a change to these files walks
   node tests/dry-runs/ledger.mjs reconcile         # a conflict on the ledger, after a rebase
   node tests/dry-runs/ledger.mjs lanes <items.json> # /implement's lanes: who builds what, the landing order
@@ -297,7 +297,26 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   since, and the set is walked again. One judgement stays the walker's caller's: sets 2–4
   consult `docs/settings.md` without reading it whole, so a change to what a setting, a
   record's absence or a default means also walks those of them whose runs have it so
-  (each run's state says which), though `status` does not name them.
+  (each run's state says which), though `status` does not name them until those runs have
+  passed with the passages they cite.
+
+  **Which runs of a set walk is computed too, once the set has passed with its passages.**
+  A walker lists below its report the passages each run rests on, in the block marked
+  `cited` that its brief asks for, and `pass <set> <stamp> --cites <report>` records them
+  (`tests/dry-runs/passages.mjs`): of the procedure's markdown, the `##` section that holds
+  each heading or bold label cited, with the file's opening and its list of sections; of
+  `scenarios.md`, the shared part, the set's own text, the run and the runs it names;
+  every other file whole. Of a set whose files changed, `status` then names only the runs
+  that rest on a passage that moved, and none where no run does. Every run walks where a
+  file the set reads came or went, a file counted whole changed (the fixture, a tool), or
+  the shared part or the set's own text did. The runs named are walked by one fresh
+  walker, given the set's whole reading and the runs (`reading <set> --runs <ids>`), and
+  recorded as a pass of the set, the other runs keeping their passages; `pass` refuses a
+  run that was to walk and lists no passage of the procedure. A change to a passage no run
+  cites walks nothing: what it contradicts is item 1's agent's to find, which reads the
+  diff and every passage stating the rules it touches before anything walks. A set the
+  ledger holds without passages walks whole, as every set did before, until a pass
+  records them.
 
   A consuming project that changes, outside a run, the lines its records give the
   routing — `IDENTITY.md`'s look and page lines and „Fixed and open", the look in

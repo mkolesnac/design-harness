@@ -3,11 +3,11 @@
  * The dry runs' ledger: which sets a change walks, and which passed on what text.
  *
  *   node tests/dry-runs/ledger.mjs status [--json]
- *   node tests/dry-runs/ledger.mjs pass <set> <stamp>
+ *   node tests/dry-runs/ledger.mjs pass <set> <stamp> [--cites <report> | --cites -]
  *   node tests/dry-runs/ledger.mjs reconcile
  *   node tests/dry-runs/ledger.mjs reads <file>...
  *   node tests/dry-runs/ledger.mjs lanes <items.json> [--json]
- *   node tests/dry-runs/ledger.mjs reading <set> --out <dir> [--base <commit>] [--change "<line>"]
+ *   node tests/dry-runs/ledger.mjs reading <set> --out <dir> [--base <commit>] [--change "<line>"] [--runs <id>,...]
  *   node tests/dry-runs/ledger.mjs claim | release
  *
  * `status` prints, for each set, `passed` where every file it reads
@@ -17,10 +17,18 @@
  * and names the set's files whose working copy differs from the staged one (what the
  * walker reads is then not what the commit holds). Where `main` has commits this branch
  * lacks, it says so first: a walk on this text would be walked again after the rebase.
+ * Where the set's last pass recorded the passages its runs rest on (`pass --cites`), a set
+ * whose files changed walks only the runs that rest on a passage that moved
+ * (`passages.mjs`), and is `passed` where none does; every run walks where a file the set
+ * reads came or went, a file counted whole changed, or the scenarios' shared part or the
+ * set's own text did.
  *
  * `pass` records a set as passed, once its walker reports every run passing, with the
  * stamp `status` gave when the walker started: where the set's reading changed since —
- * a fix made while it walked — it refuses (exit 1) and the set is walked again.
+ * a fix made while it walked — it refuses (exit 1) and the set is walked again. With
+ * `--cites`, the walker's report (a file, or `-` for stdin) gives the passages each run it
+ * walked rests on, from the block marked `cited` below it; the runs it did not walk keep
+ * theirs. It refuses where a run `status` named lists no passage of the procedure.
  *
  * `reconcile` settles a conflict on the ledger, where a rebase or merge stopped on it
  * once every other conflict is resolved: for each set it keeps the side whose stamp is
@@ -43,7 +51,8 @@
  * that commit, the working tree included. Beside them it writes `brief.md`, the walker's
  * whole brief: `agents/dry-run-walker.md` of this tree below its front matter, then the
  * set, the plugin root and those files in order (`--change "<line>"` adds what the change
- * is). The session's prompt to the walker only tells it to read that file first, so the
+ * is; `--runs` the runs `status` named, where it named some), and asks for the `cited`
+ * block below the report. The session's prompt to the walker only tells it to read that file first, so the
  * session does not write the instructions out, and carry them, once per walk.
  *
  * `claim` takes `main` for one landing: it writes the branch, the time and the session's
@@ -60,6 +69,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { processStart, sessionOf } from '../../tools/run/runStore.mjs';
+import { keyHashes, runKeys, scenarioParts, SECTIONED } from './passages.mjs';
 import { SCENARIOS, SETS } from './sets.mjs';
 
 export const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -102,28 +112,77 @@ export function reading(root, set, sets = SETS) {
   return { files, stamp };
 }
 
-/** Each set's state against the ledger: `walk` or `passed`, the files changed since, its stamp. */
+/**
+ * Each set's state against the ledger: `walk` or `passed`, the files changed since, its stamp,
+ * and, where its last pass recorded the passages its runs rest on (`cites`), the runs to walk
+ * (`runs`; null for every run) and the passages that moved (`passages`).
+ */
 export function status(root, ledger, sets = SETS) {
   return Object.keys(sets).map((set) => {
     const { files, stamp } = reading(root, set, sets);
     const last = ledger[set];
-    if (!last) return { set, name: sets[set].name, state: 'walk', stamp, changed: null, files };
+    if (!last) return { set, name: sets[set].name, state: 'walk', stamp, changed: null, files, runs: null, passages: [] };
     const changed = [...new Set([...Object.keys(files), ...Object.keys(last.files)])]
       .filter((f) => files[f] !== last.files[f])
       .sort();
-    const state = last.stamp === stamp ? 'passed' : 'walk';
-    return { set, name: sets[set].name, state, stamp, changed, files, walked: last.walked };
+    if (!last.cites) {
+      const state = last.stamp === stamp ? 'passed' : 'walk';
+      return { set, name: sets[set].name, state, stamp, changed, files, walked: last.walked, runs: null, passages: [] };
+    }
+    const due = runsDue(root, set, last, files, changed);
+    const state = due.runs.length ? 'walk' : 'passed';
+    return { set, name: sets[set].name, state, stamp, changed, files, walked: last.walked, runs: due.every ? null : due.runs, passages: due.passages };
   });
 }
 
-/** The ledger with `set` recorded as passed on `stamp`; throws where its reading changed since. */
-export function pass(root, ledger, set, stamp, today, sets = SETS) {
+/**
+ * The runs of a set whose passages moved since its last pass (`passages.mjs`): every run where
+ * a file the set reads came or went, a file counted whole changed (a fixture, the settings, a
+ * tool), or the scenarios' shared part or the set's own text did; else each run that rests on
+ * a passage that moved, and each run the set did not hold then.
+ */
+export function runsDue(root, set, last, files, changed) {
+  const { runs } = scenarioParts(readFileSync(join(root, SCENARIOS), 'utf8'));
+  const all = runs[set] ?? [];
+  const whole = changed.filter((f) => !(f in files) || !(f in last.files) || (f !== SCENARIOS && !SECTIONED.test(f)));
+  const now = keyHashes(root, Object.keys(last.cites.sections));
+  const moved = Object.keys(now).filter((key) => now[key] !== last.cites.sections[key]).sort();
+  const setWide = moved.filter((key) => key === `${SCENARIOS}#shared` || key === `${SCENARIOS}#set-${set}`);
+  if (whole.length || setWide.length) return { every: true, runs: all, passages: [...whole, ...setWide] };
+  const due = all.filter((run) => !last.cites.runs[run] || last.cites.runs[run].some((key) => moved.includes(key)));
+  return { every: due.length === all.length && all.length > 0, runs: due, passages: moved };
+}
+
+/**
+ * The ledger with `set` recorded as passed on `stamp`; throws where its reading changed since.
+ * Given the walker's report (`report`), it also records the passages each run rests on, from
+ * its `cited` block (`passages.mjs`): the runs it walked anew, the others as they were. It
+ * throws where a run that was to walk lists no passage of the procedure, or where the block
+ * names a run the set does not hold.
+ */
+export function pass(root, ledger, set, stamp, today, sets = SETS, report = null) {
   if (!sets[set]) throw new Error(`no set ${set}: the sets are ${Object.keys(sets).join(', ')}`);
   const now = reading(root, set, sets);
   if (now.stamp !== stamp) {
     throw new Error(`set ${set}'s reading changed since its walk started (stamp ${stamp}, now ${now.stamp}): walk it again`);
   }
-  return { ...ledger, [set]: { walked: today, stamp, files: now.files } };
+  if (report === null) return { ...ledger, [set]: { walked: today, stamp, files: now.files } };
+  const cited = runKeys(root, set, report);
+  if (cited.bad.length) throw new Error(`the cited block holds lines that are no „<run> | <file> → <heading>": ${cited.bad.join(' / ')}`);
+  const strange = [...cited.keys.keys()].filter((run) => !cited.runs.includes(run));
+  if (strange.length) throw new Error(`the cited block names runs set ${set} does not hold: ${strange.join(', ')}`);
+  const [before] = status(root, { [set]: ledger[set] }, { [set]: sets[set] }).filter(Boolean);
+  const due = before.state === 'walk' ? (before.runs ?? cited.runs) : [];
+  const procedure = (keys) => keys.some((key) => SECTIONED.test(key.split('#')[0]));
+  const thin = due.filter((run) => !cited.keys.has(run) || !procedure(cited.keys.get(run)));
+  if (thin.length) throw new Error(`runs ${thin.join(', ')} were to walk, and the cited block lists no passage of the procedure for them: ask the walker for them`);
+  const runs = {};
+  for (const run of cited.runs) {
+    runs[run] = cited.keys.get(run) ?? ledger[set]?.cites?.runs[run];
+    if (!runs[run]) throw new Error(`run ${run} has no passages recorded and the cited block lists none: walk it`);
+  }
+  const keys = [...new Set(Object.values(runs).flat())].sort();
+  return { ...ledger, [set]: { walked: today, stamp, files: now.files, cites: { sections: keyHashes(root, keys), runs } } };
 }
 
 /** A path as the sets name it: relative to the plugin root, from an absolute, repository-relative or plugin-relative path. */
@@ -349,7 +408,7 @@ export function walkerBody(text) {
  * A walker's whole brief: the walker's instructions as they are in the tree being checked,
  * then the walk — the set, the plugin root, its reading's files in order, and the change.
  */
-export function walkerBrief({ body, set, pluginRoot, paths, change = null }) {
+export function walkerBrief({ body, set, pluginRoot, paths, change = null, runs = null }) {
   const parts = paths.filter((p) => !p.endsWith('change.diff'));
   const diff = paths.find((p) => p.endsWith('change.diff'));
   return [
@@ -359,7 +418,9 @@ export function walkerBrief({ body, set, pluginRoot, paths, change = null }) {
     '',
     '## Your walk',
     '',
-    `- **The set:** ${set}`,
+    runs?.length
+      ? `- **The set:** ${set}, its runs ${runs.join(', ')} alone: the set's other runs rest on no passage that changed since they passed. Your reading is the set's, whole, all the same.`
+      : `- **The set:** ${set}`,
     `- **The plugin root:** ${pluginRoot}`,
     '- **Your reading:** these files are your whole reading and the change to it. Read every one in full, one Read call each, with `allow_large: true`, in place of opening the files; open a file only to find a passage again.',
     ...parts.map((p) => `  - ${p}`),
@@ -367,6 +428,8 @@ export function walkerBrief({ body, set, pluginRoot, paths, change = null }) {
     ...(change ? [`- **The change under check:** ${change}`] : []),
     '',
     'Return the report your instructions describe, and nothing else: no list of improvements.',
+    '',
+    'Below the report, list for the ledger the passages each run you walked rests on: a fenced block opened with ```cited, one line a passage, `<run> | <file> → <heading>` — the file by its path under the plugin root, the heading as the file writes it (its `##` heading, or a deeper one under it) — each passage its walk cites once, a passed run\'s and a failed run\'s alike. A run is walked again only where a passage it lists changes, so a passage a run followed that the block leaves out is one a later change can break unwalked.',
     '',
   ].join('\n');
 }
@@ -466,7 +529,8 @@ function main(argv) {
     }
     const body = walkerBody(readFileSync(join(PLUGIN_ROOT, 'agents/dry-run-walker.md'), 'utf8'));
     const brief = join(out, 'brief.md');
-    writeFileSync(brief, walkerBrief({ body, set, pluginRoot: PLUGIN_ROOT, paths, change: opt('--change') }));
+    const runs = opt('--runs') ? opt('--runs').split(',').map((r) => r.trim()).filter(Boolean) : null;
+    writeFileSync(brief, walkerBrief({ body, set, pluginRoot: PLUGIN_ROOT, paths, change: opt('--change'), runs }));
     console.log(`set ${set} — stamp ${reading(PLUGIN_ROOT, set).stamp} — ${files.length} files in ${parts.length} parts${change === null ? '' : ', then the change'}:`);
     console.log(paths.join('\n'));
     console.log(`the walker's brief: ${brief}`);
@@ -532,22 +596,39 @@ function main(argv) {
     const behind = behindMain(PLUGIN_ROOT);
     if (behind) console.log(`main has ${behind} commit${behind === 1 ? '' : 's'} this branch lacks: rebase before walking, or the walks are walked again`);
     for (const s of sets) {
-      const why = s.state === 'passed' ? `passed ${s.walked}, unchanged since` : s.changed ? `changed: ${s.changed.join(', ')}` : 'never walked';
-      console.log(`set ${s.set} (${s.name}): ${s.state} — stamp ${s.stamp} — ${why}`);
+      const why =
+        s.state === 'passed'
+          ? s.changed?.length
+            ? `passed ${s.walked}; changed since, in no passage its runs rest on: ${s.changed.join(', ')}`
+            : `passed ${s.walked}, unchanged since`
+          : s.passages.length
+            ? `passages moved: ${s.passages.join(', ')}`
+            : s.changed
+              ? `changed: ${s.changed.join(', ')}`
+              : 'never walked';
+      const what = s.state === 'walk' && s.runs ? `walk runs ${s.runs.join(', ')}` : s.state;
+      console.log(`set ${s.set} (${s.name}): ${what} — stamp ${s.stamp} — ${why}`);
       if (s.unstaged.length) console.log(`  not staged, walked as in the working tree: ${s.unstaged.join(', ')}`);
     }
-    const walk = sets.filter((s) => s.state === 'walk').map((s) => s.set);
+    const walk = sets.filter((s) => s.state === 'walk').map((s) => (s.runs ? `${s.set} (${s.runs.join(', ')})` : s.set));
     console.log(walk.length ? `walk: ${walk.join(', ')}` : 'walk: none');
     return 0;
   }
-  if (command === 'pass' && rest.length === 2) {
-    const [set, stamp] = rest;
+  if (command === 'pass' && (rest.length === 2 || (rest.length === 4 && rest[2] === '--cites'))) {
+    const [set, stamp, , from] = rest;
     const today = new Date().toISOString().slice(0, 10);
-    writeFileSync(LEDGER, `${JSON.stringify(pass(PLUGIN_ROOT, ledger, set, stamp, today), null, 2)}\n`);
+    const report = from === undefined ? null : readFileSync(from === '-' ? 0 : resolve(process.cwd(), from), 'utf8');
+    writeFileSync(LEDGER, `${JSON.stringify(pass(PLUGIN_ROOT, ledger, set, stamp, today, SETS, report), null, 2)}\n`);
     console.log(`set ${set} passed on stamp ${stamp}: recorded in ${relative(process.cwd(), LEDGER)}`);
+    if (report !== null) {
+      const { keys, whole, missing } = runKeys(PLUGIN_ROOT, set, report);
+      console.log(`the passages of ${keys.size} run${keys.size === 1 ? '' : 's'} recorded`);
+      if (whole.length) console.log(`named no heading their file has, so each stands for the whole file:\n  ${whole.join('\n  ')}`);
+      if (missing.length) console.log(`name a file that is not there:\n  ${missing.join('\n  ')}`);
+    }
     return 0;
   }
-  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> | reconcile | reads <file>... | lanes <items.json> [--json] | reading <set> --out <dir> [--base <commit>] [--change "<line>"] | claim | release');
+  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> [--cites <report>|-] | reconcile | reads <file>... | lanes <items.json> [--json] | reading <set> --out <dir> [--base <commit>] [--change "<line>"] [--runs <id>,...] | claim | release');
   return 2;
 }
 
