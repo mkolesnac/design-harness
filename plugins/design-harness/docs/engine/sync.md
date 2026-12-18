@@ -86,7 +86,9 @@ it had begun is closed (`design-harness run finish`).
    before its Step 1.
 4. **`docs/site/core.md`** → 1 → „The dev server", before its Step 2; **`docs/site/run.md`** →
    „The scope", for a design run's page, **`docs/site/core.md`** → 3 → „The copy path", and
-   **`docs/site/records.md`** → „The code's rules", before its Step 5; core's 6 → „What stands
+   **`docs/site/records.md`** → „The code's rules", before its Step 5; core's 3 → „The
+   „Refuse" list on this site" and the site's `IDENTITY.md`, before its Step 6, for the
+   detector findings the site's procedure exempts; core's 6 → „What stands
    for each page outside the site is checked", before its Step 7, where a page's tags name a
    `share/` picture; **the site's
    „Design-run instructions"** once that procedure's Step 0 has entered the worktree.

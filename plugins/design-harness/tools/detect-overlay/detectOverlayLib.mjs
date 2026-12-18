@@ -26,9 +26,9 @@ function splitList(value) {
     .filter(Boolean);
 }
 
-/** The detector rules switched off by default on a surface of this kind (`defaults.detector.offOnUi` for `ui`). */
+/** The detector rules switched off by default on a surface of this kind: `defaults.detector.off`, and `offOnUi` besides for `ui`. */
 export function defaultRulesOff(kind) {
-  return kind === 'ui' ? [...DEFAULTS.detector.offOnUi] : [];
+  return [...DEFAULTS.detector.off, ...(kind === 'ui' ? DEFAULTS.detector.offOnUi : [])];
 }
 
 /**
@@ -151,8 +151,12 @@ export function buildRunCode({ base, pages, viewports, out, detectPath, disabled
       }
       window.scrollTo(0, 0);
     });
+    // detect.js's core drops the disabledRules only in its extension mode, set
+    // by this attribute; the findings are otherwise the same, and the mode adds
+    // only its messages to a panel that is not there.
     await page.evaluate((disabledRules) => {
       window.__IMPECCABLE_CONFIG__ = { autoScan: false, disabledRules };
+      document.documentElement.dataset.impeccableExtension = 'true';
     }, ${JSON.stringify(disabledRules)});
     await page.addScriptTag({ path: ${JSON.stringify(detectPath)} });
     // detect.js exposes its findings and its contrast reads on window; the

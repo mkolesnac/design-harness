@@ -103,11 +103,13 @@ export const DEFAULTS = {
     columnWidth: 830,
   },
   /**
-   * The detector's rules switched off on a `ui` surface's pages (`design-harness
-   * detect-overlay`): taste checks for marketing pages that called an app's
-   * plain, consistent screens defects.
+   * The detector's rules switched off (`design-harness detect-overlay`): `off` on
+   * every surface's pages, a taste check that calls a page's colours AI-made
+   * (purple, violet or cyan gradients and accents, neon on a dark ground), which
+   * a picked look may well hold; `offOnUi` besides on a `ui` surface's pages, taste
+   * checks for marketing pages that called an app's plain, consistent screens defects.
    */
-  detector: { offOnUi: ['overused-font', 'ai-color-palette', 'monotonous-spacing'] },
+  detector: { off: ['ai-color-palette'], offOnUi: ['overused-font', 'monotonous-spacing'] },
   /** The package.json scripts `setup` takes as a surface's checks, in this order. */
   checkScripts: ['check', 'typecheck', 'lint', 'test', 'build'],
 };

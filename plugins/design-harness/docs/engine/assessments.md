@@ -79,8 +79,8 @@ softened.
   plugin's copy of Impeccable's in-page detector into each rendered page and reads its
   findings, then draws them as an overlay for its screenshots. Its screenshots are the
   evidence, linked by path; nothing is presented in a browser, and no tab is said to be
-  open for the owner. On a `ui` surface the rules `defaults.detector.offOnUi` names are
-  off (`docs/settings.md`). A detector that fails to load is reported as „detector
+  open for the owner. The rules `defaults.detector.off` names are off, and on a `ui`
+  surface those `defaults.detector.offOnUi` names too (`docs/settings.md`). A detector that fails to load is reported as „detector
   unavailable".
 - **Its return:** the findings with their counts, rule names and the elements they sit
   on (page and viewport); the contrast reads that did not pass; the false positives it

@@ -411,7 +411,10 @@ or read: no skill, guide, launcher or engine, no `~/.claude/skills/impeccable/` 
 
 **The file is carried unchanged.** `design-harness detect-overlay` loads it into each
 page with `window.__IMPECCABLE_CONFIG__` set first (`autoScan: false`, `disabledRules`:
-on a `ui` surface `defaults.detector.offOnUi`, or the list `--rules-off` gives), reads
+`defaults.detector.off`, on a `ui` surface with `defaults.detector.offOnUi`, or the list
+`--rules-off` gives) and the page's `data-impeccable-extension="true"`, since the
+engine's core drops `disabledRules` only in its extension mode (the attribute
+was missing until 2026-12-18, so no rule was switched off before then), reads
 `window.impeccableDetectAsync()` and `window.impeccableGetLastVisualContrastAnalyses()`
 on the page as it is, and only then draws the overlay with `window.impeccableScan()`
 for its screenshot, so the overlay's labels are never judged as the page's text. Never
@@ -464,11 +467,13 @@ their source.
    plugin.
 2. Replace `tools/detect-overlay/detect.js` with it, byte for byte.
 3. Read the release's changes for what the tool relies on by name: the config keys
-   (`autoScan`, `disabledRules`), the functions on `window` (`impeccableDetectAsync`,
+   (`autoScan`, `disabledRules`, the extension mode that makes the core honour them), the functions on `window` (`impeccableDetectAsync`,
    `impeccableGetLastVisualContrastAnalyses`, `impeccableScan`), the shape of a finding
    (`selector`, `findings[].type`, `severity`, `advisory`, `detail`) and the rule ids
-   `defaults.detector.offOnUi` names; fix `tools/detect-overlay/` and the docs where one
-   moved, and read the rule list for a new rule that is as noisy on an app's screens.
+   `defaults.detector.off` and `offOnUi` name; fix `tools/detect-overlay/` and the docs
+   where one moved, and read the rule list for a new rule that, like `ai-color-palette`,
+   calls a look AI-made by its colours or treatments rather than a defect, or that is as
+   noisy on an app's screens.
 4. Update `NOTICE`: the engine version; upstream's own `NOTICE.md` at the new tag (copy
    any new section that covers the file); `LICENSE-APACHE`, if upstream's changed.
 5. **The `IMAGE:` line contract** is the plugin's own, and no release moves it. The

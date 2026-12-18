@@ -779,11 +779,14 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   largest file, in kilobytes, of a video section's wide and tall cut, each of its WebM and
   its MP4 alone, since a visitor's browser downloads one of them (new). Read by
   `design-harness footage`.
-- **`defaults.detector.offOnUi`** — `overused-font`, `ai-color-palette`,
-  `monotonous-spacing`: the detector's rules switched off on a `ui` surface's pages (new
-  in 5.0), taste checks for marketing pages that call an app's plain, consistent screens
-  defects. Read by `design-harness detect-overlay` (`--rules-off` passes a whole list in its
-  place).
+- **`defaults.detector.off`** — `ai-color-palette`: the detector's rules switched off on
+  every surface's pages (new), a taste check that calls a page's colours AI-made (purple,
+  violet or cyan gradients and accents, neon on a dark ground), where the look the owner
+  picked decides them; and **`defaults.detector.offOnUi`** — `overused-font`,
+  `monotonous-spacing`: those switched off besides on a `ui` surface's pages (new in 5.0;
+  `ai-color-palette` moved to `off`), taste checks for marketing pages that call an app's
+  plain, consistent screens defects. Read by `design-harness detect-overlay` (`--rules-off`
+  passes a whole list in place of both).
 - **`defaults.instructionsSection`** — `Design-run instructions`, the heading of
   `PRODUCT.md` the engine reads at step 0 (was `surfaces.<s>.records.siteRules`, a file).
 - **`defaults.checkScripts`** — `check`, `typecheck`, `lint`, `test`, `build`: the

@@ -212,9 +212,10 @@ plugin downloaded parts of it and ran them. In 5.0.0, the plugin no longer downl
 starts or reads anything of Impeccable. The design guidance it took from Impeccable was
 already the plugin's own text; now the last tools are too. The automated page check (the detector) is a script
 the plugin carries: it runs in the browser on your pages, and nothing is downloaded the
-first time. On an app's screens it skips three checks that are meant for marketing pages:
-fonts that are too common, colour palettes typical of AI-made pages, and spacing that
-never varies. The source-file scan that ran beside it is gone. A `.impeccable/config.json`
+first time. On every page it skips the check that calls some colour palettes typical of
+AI-made pages, since the look you pick decides your colours. On an app's screens it also
+skips two checks that are meant for marketing pages: fonts that are too common, and
+spacing that never varies. The source-file scan that ran beside it is gone. A `.impeccable/config.json`
 that switched some of the detector's checks off is no longer read: to switch checks off
 now, name them in the "Design-run instructions" of your project's `PRODUCT.md`.
 
