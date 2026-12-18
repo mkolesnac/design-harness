@@ -13,16 +13,18 @@ in its other checks and its closing line, rewritten as the plugin's own text; th
 list's items are kept word for word, save the kicker or eyebrow: Impeccable bans it, and
 this list holds it as a default like the rest („Earning an item"). A project's
 „Design-run instructions" that cite the „Refuse" list of Impeccable's `craft-floor.md`
-mean this list, item for item; ones that ban the eyebrow say so in their own words (on a
-site, as the item `PRODUCT.md` → „What binds every design direction" holds).
+mean this list, item for item; ones that ban the eyebrow say so in their own words
+(„Earning an item").
 
 ## Earning an item
 
 These are the category's defaults, not bans: the brief's own words (the spec, its picked
 direction, its named deviations) and the committed look the build keeps (its incumbent,
-`docs/engine/assessments.md` → „Polish") earn any of them. On a `site` surface
-`docs/site/core.md` → 3 → „The „Refuse" list on this site" also says how an item is
-earned: there the one item no brief earns is the one `PRODUCT.md` holds. Reaching for one where the axis is free means the builder was not
+`docs/engine/assessments.md` → „Polish") earn any of them, save an item the project
+bans: one its „Design-run instructions" ban in so many words, and on a site the item
+`PRODUCT.md` → „What binds every design direction" holds. No brief earns such an item. On
+a `site` surface `docs/site/core.md` → 3 → „The „Refuse" list on this site" also says how
+an item is earned. Reaching for one where the axis is free means the builder was not
 deciding; seeing that means rewriting the element, not softening it.
 
 ## Page scaffolds

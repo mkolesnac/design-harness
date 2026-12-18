@@ -689,7 +689,9 @@ open, and the siblings.
   the screens show as built, where the build does not replace it. A look the build
   replaces (the palette and faces a whole-surface direction's tier takes the place of) is
   neither, though `DESIGN.md` may still describe it: a finding on what is left of it is
-  read as any other. Such a finding is not counted as a defect at step 3, is left unfixed
+  read as any other. No finding on an item of the „Refuse" list the project bans
+  (`docs/engine/refuse.md` → „Earning an item") is the look as picked: that one is a
+  defect. Such a finding is not counted as a defect at step 3, is left unfixed
   and named in the report (`docs/engine/steps.md` → 7), and is never drawn or asked as a
   miss: it is a finding this procedure reads as the look as picked, which
   `docs/engine/steps.md` → 3 → „Assessment B" counts as one on an item the surface's

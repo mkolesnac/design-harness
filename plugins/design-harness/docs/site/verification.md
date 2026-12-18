@@ -14,7 +14,9 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
 - **The standing rules:** every item of the site's `PRODUCT.md` → „What binds every
   design direction" that a picture can show, read on the picture — what the owner fixed
   about the look, the item of the „Refuse" list that „What binds every design direction" carries as no
-  brief's to earn, where it carries one (`docs/engine/refuse.md` → „Earning an item"), the identity's fixed core once the look is settled.
+  brief's to earn, where it carries one (`docs/engine/refuse.md` → „Earning an item"), the identity's fixed core once the look is settled;
+  and every item of the „Refuse" list the site's „Design-run instructions" ban, which no
+  brief earns either (the same passage).
 - **Sections and text:** the sections countable on the whole page shrunk to a
   thumbnail, the count matching the page's header comment — checked in the state
   `docs/site/core.md` → 1 → „The dev server" names; every ground and every text at its floor, measured (below, „Grounds and text,
