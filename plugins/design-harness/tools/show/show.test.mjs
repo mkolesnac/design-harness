@@ -112,7 +112,12 @@ describe('which question asks about a sheet', () => {
 });
 
 describe('design-harness show', () => {
-  const run = (args, env) => spawnSync(BIN, ['show', ...args], { encoding: 'utf8', env: { ...process.env, ...env } });
+  // Whether `show` opens anything is the test's own to say: the session the suite runs in
+  // (a cloud one sets CLAUDE_CODE_REMOTE) must not decide it.
+  const run = (args, env) => {
+    const { CLAUDE_CODE_REMOTE, CLAUDE_CODE_SESSION_ATTENDED, DESIGN_HARNESS_NO_OPEN, ...inherited } = process.env;
+    return spawnSync(BIN, ['show', ...args], { encoding: 'utf8', env: { ...inherited, ...env } });
+  };
 
   test('prints the link lines, opens nothing unattended, and marks the sheets shown', () => {
     const home = tempDir();
