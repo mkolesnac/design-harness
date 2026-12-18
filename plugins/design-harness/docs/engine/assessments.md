@@ -136,8 +136,9 @@ Under a maximum below 40 the band is read from the share: 24/32 is 75 %, Good.
 
 ### Its record
 
-The orchestrator stores the before score at step 3 and the after score at step 6, under
-one target string at both: the scoped page's path on the dev server (`/pricing/`; the
+The orchestrator stores the before score at step 3 and the after score at step 6 (under
+`--verify` the after score alone: the before is the spec's, `docs/engine/steps.md` → 6 →
+„Under `--verify`"), under one target string at both: the scoped page's path on the dev server (`/pricing/`; the
 homepage as `index`); where the run scoped the whole surface, or a part with no path of its own
 (a drawer, a modal), the surface's name (`surfaces.<s>`: `web`, `app`); on a product UI's
 second area, its start route (`/team`); for a README, its
@@ -161,8 +162,9 @@ path. A slug is never written by hand.
    is one line in the report.
 
 A failure here never stops the run: the error is noted and the run goes on, and the
-helper's JSON is never shown to the owner. The records live in the run's worktree, so
-the before → after a report prints comes from this run's own two scores, never from
+helper's JSON is never shown to the owner. The records live in the tree the run works in (its worktree, where it entered one), so
+the before → after a report prints comes from this run's own two scores (under
+`--verify`, the spec's before beside this run's after), never from
 `critique-storage trend`. Where `trend "<target>" 5` is read, a record without
 `max_score` counts as 40. No step reads a record back into a build or closes one.
 
@@ -516,8 +518,8 @@ No corner is perfected while the rest stays below the same bar.
 - **Layout and type** — align to the project's grid and spacing scale, optically as well
   as mathematically; group related content tightly and separate distinct groups
   generously; keep type of one role consistent; test measure, wrapping, longer
-  translations, zoom and font loading; check every supported width, not only the
-  current screenshot.
+  translations, zoom and font loading; check every viewport of
+  `surfaces.<s>.viewports`, not only the current screenshot.
 - **Colour, imagery and icons** — semantic tokens and stable colour meanings across
   themes; text, control and focus contrast in every state; one icon family, stroke,
   weight, size and optical alignment; no image layout shift: correct aspect ratios,
@@ -525,8 +527,10 @@ No corner is perfected while the rest stays below the same bar.
 - **Interaction and state** — every control has its default, hover, focus, active,
   disabled, loading, error and success behaviour; visible keyboard focus, a logical tab
   order, labels, fitting touch targets; motion coherent, interruptible and smooth, never
-  added to make polish visible; long, missing, translated, offline, slow and
-  permission-limited content checked where the product meets it.
+  added to make polish visible; long, missing, translated and
+  permission-limited content checked where the product meets it; an offline or slow state
+  is read from the code, never reached by cutting or slowing the network
+  (`docs/engine/methods.md` → „The state catalogue").
 - **Content and code** — terms, capitals, punctuation and facts consistent; debug
   output, dead code, unused imports, obsolete styles and polish-made duplication removed;
   a custom implementation replaced by the shared component where the system owns the
@@ -536,7 +540,9 @@ No corner is perfected while the rest stays below the same bar.
 ### Verify and finish
 
 Walk the whole path again, with mouse, keyboard and touch where they apply, and check:
-phone, intermediate and wide widths; loading, empty, error, success, disabled, long and
+the surface's viewports (`surfaces.<s>.viewports`: the judging and the phone viewport, and
+`wide` and `owner` where they hold any), and every width between them for sideways scroll
+(`design-harness measure --surface <s> --overflow --sweep 320-1920:8`); loading, empty, error, success, disabled, long and
 missing content; zoom, contrast, focus, semantics and screen-reader names; console
 errors, layout shift, interaction latency and image loading, in the browser the run's capture tools drive;
 agreement with the
