@@ -25,8 +25,7 @@ in the docs it names is under that root: read `docs/site/run.md` as
 `design-harness docs path <name>` prints (`design-harness docs path site/run`;
 `design-harness help` prints the root on its last line). Every tool is called as
 `design-harness <tool>` — the plugin's `bin/` is on the Bash PATH — with `--surface <s>`
-where it takes one (`docs/engine/steps.md` → 2), and Impeccable's launcher as
-`design-harness impeccable <verb>`, never by a path into the plugin.
+where it takes one (`docs/engine/steps.md` → 2), never by a path into the plugin.
 
 **Use it for:** any question about how a page of the site or a screen of the product
 looks, reads or works — how intuitive or easy to use a screen is included —, a rework,

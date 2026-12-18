@@ -1,5 +1,6 @@
+#!/usr/bin/env node
 /**
- * `design-harness impeccable concept-seed --scope surface --mode persuade|operate|read|experience
+ * `design-harness concept-seed --scope surface --mode persuade|operate|read|experience
  *   [--from <key or seed reference>] [--reroll <n>] [--register safer|bolder] [--candidate-count 5-7]`
  *
  * The deal (`docs/engine/directions.md` → „The deal"): dice that decide which three of
@@ -9,23 +10,29 @@
  * RULES) from the plugin's file for the mode: `docs/ui/operate.md`,
  * `docs/site/persuade.md` (experience too) or `docs/readme/read.md`. The deal is
  * reproducible from its key (`--from`), and a seed reference (`seed:` and 16 hex)
- * stands for the key on the machine that dealt it, through the same ledger and salt
- * Impeccable used (`.impeccable/questions/seeds/`, `~/.impeccable/seed-salt`), so a
- * reference made before this command was the plugin's still resolves.
+ * stands for the key on the machine that dealt it, through its ledger
+ * (`.design-harness/questions/seeds/` in the folder it runs in) and the machine's
+ * salt (`~/.cache/design-harness/seed-salt`). A reference Impeccable or a plugin
+ * before 5.0 made (kept under `.impeccable/`) is not read: its key, passed with
+ * `--from`, deals the same hand.
  *
  * Derived from Impeccable 0.1.18 (github.com/pbakaus/impeccable, Apache-2.0):
  * crates/context/src/concept_seed.rs and crates/common/src/seed.rs. The dice, the
  * keys, the salts, the seed references and the ledger are the engine's; the printed
  * text is the plugin's own. Changed from the engine: no direction scope, no
  * challengers, no pick or canon card, no decision page, no build path, no telemetry;
- * the safer and bolder registers steer the agent's own list.
+ * the safer and bolder registers steer the agent's own list; the ledger and salt live
+ * in the plugin's own folders, and no notice about git tracking Impeccable's files.
+ *
+ * Environment: DESIGN_HARNESS_CONCEPT_SEED (a key or reference, as `--from`),
+ * DESIGN_HARNESS_SEED_SALT (the salt, in place of the kept one).
  */
-import { spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync, openSync, closeSync, writeSync } from 'node:fs';
-import { join, dirname, basename } from 'node:path';
+import { join, dirname, basename, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import { homedir, loadContext, safeRead } from './project.mjs';
+import { homedir, loadContext, safeRead } from '../../lib/target/project.mjs';
 
 export const SEED_MODES = ['persuade', 'operate', 'read', 'experience'];
 
@@ -38,9 +45,9 @@ export const tag = (salt, key) => sha256(`impeccable-seed:${salt}:${key}`).subar
 export const reference = (salt, key) => `seed:${tag(salt, key)}`;
 export const parseReference = (v) => (typeof v === 'string' && v.startsWith('seed:') && isHex(v.slice(5), 16) ? v.slice(5) : null);
 const NO_SALT = 'no-salt:local-ledger-name';
-const RUNTIME_IGNORE_HEADER = '# Written by Impeccable: local runtime state, never committed.';
+const RUNTIME_IGNORE_HEADER = '# Written by design-harness: local runtime state, never committed.';
 
-/** Makes `<dir>/.gitignore` ignore each pattern, as Impeccable's runtime folders do. */
+/** Makes `<dir>/.gitignore` ignore each pattern. */
 export function ensureDirIgnored(dir, patterns) {
   const file = join(dir, '.gitignore');
   const current = safeRead(file) ?? '';
@@ -59,7 +66,7 @@ export function ensureDirIgnored(dir, patterns) {
   }
 }
 
-const saltPlaces = (home, project) => [...(home ? [join(home, '.impeccable', 'seed-salt')] : []), ...(project ? [join(project, '.impeccable', 'questions', 'seed-salt')] : [])];
+const saltPlaces = (home, project) => [...(home ? [join(home, '.cache', 'design-harness', 'seed-salt')] : []), ...(project ? [join(project, '.design-harness', 'questions', 'seed-salt')] : [])];
 
 function kept(file) {
   let text;
@@ -131,7 +138,7 @@ function primarySalt(home, project, override) {
   return null;
 }
 
-const seedsDir = (project) => join(project, '.impeccable', 'questions', 'seeds');
+const seedsDir = (project) => join(project, '.design-harness', 'questions', 'seeds');
 
 function ledgerKey(path) {
   const v = (() => {
@@ -145,12 +152,12 @@ function ledgerKey(path) {
   return { key: v.key, unsalted: v.unsalted === true };
 }
 
-/** One project folder's seed ledger, as Impeccable keeps it. */
+/** One project folder's seed ledger. */
 export class Ledger {
   constructor(env, cwd) {
     this.cwd = cwd;
     const home = homedir(env);
-    const override = env.IMPECCABLE_SEED_SALT || null;
+    const override = env.DESIGN_HARNESS_SEED_SALT || null;
     this.salt = primarySalt(home, cwd, override);
     this.salts = this.salt ? [this.salt] : [];
     for (const s of existingSalts(home, cwd, override)) if (!this.salts.includes(s)) this.salts.push(s);
@@ -211,7 +218,7 @@ export class Ledger {
     } catch {
       return;
     }
-    ensureDirIgnored(join(this.cwd, '.impeccable', 'questions'), ['*']);
+    ensureDirIgnored(join(this.cwd, '.design-harness', 'questions'), ['*']);
     const located = this.locate(key);
     let ledger = {};
     try {
@@ -256,7 +263,7 @@ const RULES_UNAVAILABLE = 'SURFACE RULES unavailable: read @@PATH@@ before writi
 const RESTATED = 'DEALT INDICES (restated for a reader whose output came back cut): @@DEALT_INDICES@@; index @@LEAD@@ leads; seed key @@KEY@@.';
 
 const SEED_REFERENCE = 'SEED REFERENCE: @@REFERENCE@@. Return it with the cards, never the key; on this machine --from accepts it in place of the key.\n';
-const SEED_REFERENCE_UNAVAILABLE = 'SEED REFERENCE: unavailable on this machine (no seed salt could be kept in ~/.impeccable/ or .impeccable/questions/). Return `seed: none (unavailable)` with the cards, never the key.\n';
+const SEED_REFERENCE_UNAVAILABLE = 'SEED REFERENCE: unavailable on this machine (no seed salt could be kept in ~/.cache/design-harness/ or .design-harness/questions/). Return `seed: none (unavailable)` with the cards, never the key.\n';
 
 const NO_PRODUCT = "NO_PRODUCT_MD: the deal needs the surface's PRODUCT.md, which grounds every candidate: run it from the surface's root (`surfaces.<s>.root`), where the surface's setup wrote PRODUCT.md.\n";
 
@@ -353,41 +360,6 @@ export function renderDeal(a, pluginRoot) {
   return { reroll, mode, text: `${text}\n` };
 }
 
-// ─── the one-time notice when git tracks Impeccable's runtime files ──────────
-
-const RUNTIME_PATHS = ['.impeccable/questions', '.impeccable/mocks/worlds', '.impeccable/build/state.json'];
-
-function gitTracked(cwd, paths) {
-  let d = cwd;
-  for (;;) {
-    if (existsSync(join(d, '.git'))) break;
-    const p = dirname(d);
-    if (p === d) return [];
-    d = p;
-  }
-  const r = spawnSync('git', ['-C', cwd, 'ls-files', '-z', '--', ...paths], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-  return r.status === 0 ? r.stdout.split('\0').filter(Boolean) : [];
-}
-
-function trackedRuntimeNotice(cwd) {
-  const tracked = gitTracked(cwd, RUNTIME_PATHS);
-  if (tracked.length === 0) return null;
-  const digest = sha256(tracked.join('\n')).subarray(0, 8).toString('hex');
-  const qdir = join(cwd, '.impeccable', 'questions');
-  const marker = join(qdir, '.tracked-notice');
-  if ((safeRead(marker) ?? '').trim() === digest) return null;
-  try {
-    mkdirSync(qdir, { recursive: true });
-    ensureDirIgnored(qdir, ['*']);
-    writeFileSync(marker, `${digest}\n`);
-  } catch {
-    // best effort
-  }
-  const roots = RUNTIME_PATHS.filter((r) => tracked.some((t) => t === r || t.startsWith(`${r}/`)));
-  const shown = tracked.slice(0, 5);
-  return `TRACKED RUNTIME FILES: git already tracks ${tracked.length} file(s) under .impeccable/ that hold local runtime state (seed keys, dealt hands, choices): ${shown.join(', ')}${tracked.length > shown.length ? ', ...' : ''}. A .gitignore does not untrack files already committed, so the next commit can still publish them. Tell the user once, and suggest they run \`git rm -r --cached ${roots.join(' ')}\` and commit; it keeps the files on disk.\n`;
-}
-
 // ─── the job ─────────────────────────────────────────────────────────────────
 
 /** The plugin root, whose docs carry the SURFACE RULES. */
@@ -408,13 +380,13 @@ export async function runConceptSeed(args, io) {
     return 1;
   }
   const from = val('--from');
-  const supplied = from !== undefined ? (from ?? 'undefined') : env.IMPECCABLE_CONCEPT_SEED || null;
+  const supplied = from !== undefined ? (from ?? 'undefined') : env.DESIGN_HARNESS_CONCEPT_SEED || null;
   const fresh = supplied === null;
   const given = supplied ?? newKey();
   const ledger = new Ledger(env, cwd).forFreshKey(given, fresh);
   const resolved = ledger.resolve(given);
   if (resolved.unknown !== undefined) {
-    io.err(`concept-seed: ${resolved.unknown} is a seed reference this machine has no record of. A reference resolves only where its deal was made (in .impeccable/questions/seeds/, which is never committed). To reproduce that deal here, pass the original key with --from; otherwise deal anew without --from.\n`);
+    io.err(`concept-seed: ${resolved.unknown} is a seed reference this machine has no record of. A reference resolves only where its deal was made (in .design-harness/questions/seeds/, which is never committed). To reproduce that deal here, pass the original key with --from; otherwise deal anew without --from.\n`);
     return 1;
   }
   const key = resolved.key;
@@ -439,10 +411,17 @@ export async function runConceptSeed(args, io) {
   const ref = ledger.reference(key);
   const text = result.text + (ref ? fill(SEED_REFERENCE, { REFERENCE: ref }) : SEED_REFERENCE_UNAVAILABLE);
   ledger.recordKey(key);
-  const notice = trackedRuntimeNotice(cwd);
-  if (notice) io.out(notice);
   io.out(text);
   return 0;
 }
 
 export { statSync };
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = await runConceptSeed(process.argv.slice(2), {
+    cwd: process.cwd(),
+    env: process.env,
+    out: (t) => process.stdout.write(t),
+    err: (t) => process.stderr.write(t),
+  });
+}

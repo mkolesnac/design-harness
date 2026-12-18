@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { legacySlugFromTarget, slugFromTarget } from './project.mjs';
+import { legacySlugFromTarget, slugFromTarget } from '../../lib/target/project.mjs';
 import {
   insertClosedFlag,
   isReadySlug,
@@ -14,7 +14,7 @@ import {
   parseSerdeJson,
   resolveTargetIdentity,
   runCritiqueStorage,
-} from './critiqueStorage.mjs';
+} from './critique-storage.mjs';
 
 const CLOCK = Date.UTC(2026, 4, 12, 18, 30, 0, 123); // 2026-05-12T18:30:00.123Z
 const roots = [];
@@ -32,7 +32,7 @@ function project(files = {}) {
   }
   return root;
 }
-const critiqueDir = (root) => join(root, '.impeccable', 'critique');
+const critiqueDir = (root) => join(root, '.design-harness', 'critique');
 const snapshot = (root, name, body) => {
   mkdirSync(critiqueDir(root), { recursive: true });
   writeFileSync(join(critiqueDir(root), name), body);
@@ -120,7 +120,7 @@ describe('write', () => {
   it('writes the frontmatter, the trimmed body and prints the path', async () => {
     const root = project();
     const meta = '{"score":31,"note":"a: b","tag":"#x","ok":true,"none":null,"list":[1,"a",null],"obj":{"a":1},"target_path":"/forged","timestamp":"first"}';
-    const r = await run(root, ['write', 'src/App.tsx', 'body.md'], { env: { IMPECCABLE_CRITIQUE_META: meta } });
+    const r = await run(root, ['write', 'src/App.tsx', 'body.md'], { env: { DESIGN_HARNESS_CRITIQUE_META: meta } });
     const file = join(critiqueDir(root), '2026-05-12T18-30-00Z__src-app-tsx.md');
     expect(r).toEqual({ code: 0, out: `${file}\n`, err: '' });
     const hash = 'sha256:' + (await import('node:crypto')).createHash('sha256').update('x\n').digest('hex');
@@ -155,7 +155,7 @@ describe('write', () => {
 
   it('ignores metadata that is not a JSON object', async () => {
     const root = project();
-    await run(root, ['write', 'home', 'body.md'], { env: { IMPECCABLE_CRITIQUE_META: '[1,2]' } });
+    await run(root, ['write', 'home', 'body.md'], { env: { DESIGN_HARNESS_CRITIQUE_META: '[1,2]' } });
     expect(readFileSync(join(critiqueDir(root), '2026-05-12T18-30-00Z__home.md'), 'utf8')).toBe(`---\ntarget_identity: "file:${join(root, 'home')}"\ntimestamp: 2026-05-12T18-30-00Z\nslug: home\n---\n# Critique\n`);
   });
 
@@ -172,7 +172,7 @@ describe('write', () => {
   it('writes under the workspace in a monorepo', async () => {
     const root = project({ 'package.json': '{"workspaces":["apps/*"]}', 'apps/portal/package.json': '{}', 'apps/portal/src/App.tsx': 'x' });
     const r = await run(join(root, 'apps/portal/src'), ['write', 'App.tsx', '../../../body.md']);
-    expect(r.out).toBe(`${join(root, 'apps/portal/.impeccable/critique/2026-05-12T18-30-00Z__app-tsx.md')}\n`);
+    expect(r.out).toBe(`${join(root, 'apps/portal/.design-harness/critique/2026-05-12T18-30-00Z__app-tsx.md')}\n`);
   });
 });
 
@@ -305,7 +305,7 @@ describe('long targets and their pre-hash slugs', () => {
 });
 
 it('prints its usage for no or an unknown subcommand', async () => {
-  const usage = { code: 1, out: '', err: 'usage: design-harness impeccable critique-storage <slug|write|latest|trend|close> [args]\n' };
+  const usage = { code: 1, out: '', err: 'usage: design-harness critique-storage <slug|write|latest|trend|close> [args]\n' };
   expect(await run(project(), [])).toEqual(usage);
   expect(await run(project(), ['nope'])).toEqual(usage);
 });

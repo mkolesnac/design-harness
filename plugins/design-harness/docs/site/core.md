@@ -202,7 +202,7 @@ The site inventory").
   recommended one returned, which also answers a note about structure
   (`docs/site/whole-site.md` → „Where a site run stops" → „The site's structure").
 
-### How Impeccable is driven here
+### The records and the context
 
 - **The design record** is the site's `DESIGN.md`, rewritten by a look-changing rework
   under its rule that it names no code. The site reads no implementation skill of
@@ -210,7 +210,7 @@ The site inventory").
   adopts a section of one, its „Design-run instructions" name that section under the
   step that reads it, and only that section is read.
 - **Context root:** `surfaces.<s>.root`. A record too long to inline is named in the
-  context output and read from its path, as the shared „How Impeccable is driven here"
+  context output and read from its path, as the shared „The records and the context"
   says.
 - **Builds.** Plates are made only for the site's generated pictures of the app (below,
   „Build paths"). The site builds from its picked first screens („Build paths"), which
@@ -323,7 +323,7 @@ two of its states and without script, beside the still (`docs/site/interactive.m
 ### 3 — Diagnose
 
 - **Assessment A** loads no implementation skill beyond a section the site's
-  „Design-run instructions" name under step 3 (above, „How Impeccable is driven here"). What follows
+  „Design-run instructions" name under step 3 (above, „The records and the context"). What follows
   from a page-level finding is 3 → „The page's sections, read as a sequence"; each
   structural proposal names what the visitor gains and what it costs, as 3 → Assessment
   A, „A structural proposal" says.
@@ -483,12 +483,11 @@ The content to make (7 → „Content to make").
 
 A site rework is built **from its picked first screens** (3 → „C. The page's first
 screens"): each screen is the reference for its section and the build is code-led.
-Impeccable's `build-phase` state machine is not used, so every `design-harness
-impeccable generate-image` call names its `--out` in the scratchpad (its comp folder,
-`.impeccable/mocks/`, belongs to that state machine). A plate is, for a picture
+Every `design-harness generate-image` call names its `--out` in the scratchpad; no comp
+folder or build-phase state is kept in the project. A plate is, for a picture
 of the app in the generated form or on a generated render (`PRODUCT.md`'s pictures'
 rules): the comp's region regenerated as a picture with
-`design-harness impeccable generate-image --ref <crop>` (where no comp covers the
+`design-harness generate-image --ref <crop>` (where no comp covers the
 section, the mock of the screen it stands in, with the piece hidden, is the reference),
 always as a cutout with `--background transparent` — the object with what it hangs or
 lies on, where that is part of it (a sign with the wall it hangs on) — so it stands on
@@ -533,15 +532,15 @@ drawn — a build through the site's logo component, a scratchpad mock as they s
 draws it; where they say nothing, as the site's layout sets it today, its markup copied. Fixes are
 code-led as on any surface.
 
-**Without image generation.** Two generators make the site's pictures: Impeccable's
-(`design-harness impeccable generate-image`), which needs `IMAGE_GEN_AVAILABLE` in
-Impeccable's context output (an `OPENAI_API_KEY`), and the image tool (`design-harness
+**Without image generation.** Two generators make the site's pictures: the picture maker
+(`design-harness generate-image`), which needs `IMAGE_GEN_AVAILABLE` in
+the context output (`design-harness context`; an `OPENAI_API_KEY`), and the image tool (`design-harness
 image`), which needs its own key (`FAL_KEY`) — each from the environment or the user's
 key file (`docs/settings.md` → „The image keys"). Step 0's `config show` says which is
 set (`imageKeys.OPENAI_API_KEY`, `imageKeys.FAL_KEY`): a run reads it there, before any
 step that would make a picture, and never calls `design-harness image generate`,
 `train` or `animate` where `imageKeys.FAL_KEY` is `false` (`styles` and `adopt`, which
-send nothing to fal, still run). Without Impeccable's, a
+send nothing to fal, still run). Without the picture maker, a
 picture agent's comps are skipped (2b, item 6), the language pairs and the roll's comps
 are HTML sketches (`docs/site/page.md` → „Build paths"), a piece whose brief would pick
 the generated form or a generated render is drawn in HTML, and a painting, a photograph
@@ -765,7 +764,7 @@ from the layout component the page imports). A whole-site run's inventory:
    painting of the visitor's world, is drawn to a comp, and
    made in its brief's form:** a generated image of the piece standing in its section at
    the judging viewport, made from its brief's look at a glance and its records with
-   `design-harness impeccable generate-image --size 1536x864 --quality high --background
+   `design-harness generate-image --size 1536x864 --quality high --background
    opaque --out <scratchpad>/<the comp's name>.png` under `docs/engine/directions.md` → „Drawing a direction", a capture
    of the section with today's piece hidden (`design-harness mock-shots --css`) as
    `--ref` — where the section runs taller than one screen, a judging-viewport slice of
@@ -1624,8 +1623,8 @@ from the layout component the page imports). A whole-site run's inventory:
     direction, on its pair and on its first screens alike, that appeal is the thing's own
     material, never one it is remade in, save where the owner's words ask for it
     (`docs/site/look.md` → 3a → „A direction's pictures show the thing itself"). A generated picture's brief lists each word it
-    letters, verbatim, with the template or screen it comes from. Without Impeccable's
-    image generation („Build paths" → „Without image generation"), or where the blind
+    letters, verbatim, with the template or screen it comes from. Without the picture
+    maker („Build paths" → „Without image generation"), or where the blind
     call cannot run and the piece letters words, the form is HTML.
   - **The claim** it proves: the section's proof from the argument (above) and the
     moment in the product facts (`surfaces.<s>.records.facts`) it stages.
@@ -2000,7 +1999,7 @@ from the layout component the page imports). A whole-site run's inventory:
   not the app (a generated picture of the app's output, a document or a phone, is a
   picture of the app: its brief is 3's, its render made as „Build paths" says) — is made
   for its first screen and judged there: rendered at the size the page shows it with
-  `design-harness impeccable generate-image`, `--background opaque`, its `--out` in the
+  `design-harness generate-image`, `--background opaque`, its `--out` in the
   scratchpad („Build paths"), and a prompt naming
   the subject and the calm stretch the page lays its content on, with no sheet, card,
   screen or word in it. Where the picture first appeared on a generated language pair,

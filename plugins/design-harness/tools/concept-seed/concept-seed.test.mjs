@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 
-import { deal, extractSection, Ledger, reference, rulesFile, runConceptSeed, tag, unit } from './conceptSeed.mjs';
+import { deal, extractSection, Ledger, reference, rulesFile, runConceptSeed, tag, unit } from './concept-seed.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -96,16 +96,16 @@ describe('a deal', () => {
   });
 });
 
-describe('the seed ledger, Impeccable\'s own', () => {
+describe('the seed ledger', () => {
   test('a reference is the engine\'s: sha256 of the salt and key, in the ledger named by it, which resolves it', async () => {
     const p = proj();
-    mkdirSync(join(p.home, '.impeccable'));
-    writeFileSync(join(p.home, '.impeccable', 'seed-salt'), `${'ab'.repeat(16)}\n`);
+    mkdirSync(join(p.home, '.cache', 'design-harness'), { recursive: true });
+    writeFileSync(join(p.home, '.cache', 'design-harness', 'seed-salt'), `${'ab'.repeat(16)}\n`);
     const r = await seed(p, ['--mode', 'operate', '--from', 'mykey']);
     const ref = reference('ab'.repeat(16), 'mykey');
     expect(r.out).toContain(`SEED REFERENCE: ${ref}.`);
-    expect(JSON.parse(readFileSync(join(p.root, '.impeccable/questions/seeds', `${tag('ab'.repeat(16), 'mykey')}.json`), 'utf8'))).toEqual({ key: 'mykey' });
-    expect(readFileSync(join(p.root, '.impeccable/questions/.gitignore'), 'utf8')).toBe('# Written by Impeccable: local runtime state, never committed.\n*\n');
+    expect(JSON.parse(readFileSync(join(p.root, '.design-harness/questions/seeds', `${tag('ab'.repeat(16), 'mykey')}.json`), 'utf8'))).toEqual({ key: 'mykey' });
+    expect(readFileSync(join(p.root, '.design-harness/questions/.gitignore'), 'utf8')).toBe('# Written by design-harness: local runtime state, never committed.\n*\n');
     const again = await seed(p, ['--mode', 'operate', '--from', ref]);
     expect(again.out).toBe(r.out);
     const unknown = await seed(p, ['--mode', 'operate', '--from', 'seed:0123456789abcdef']);
@@ -113,25 +113,36 @@ describe('the seed ledger, Impeccable\'s own', () => {
     expect(unknown.err).toMatch(/is a seed reference this machine has no record of/);
   });
 
+  test("Impeccable's old ledger and salt are not read", async () => {
+    const p = proj();
+    mkdirSync(join(p.home, '.impeccable'));
+    writeFileSync(join(p.home, '.impeccable', 'seed-salt'), `${'cd'.repeat(16)}\n`);
+    mkdirSync(join(p.root, '.impeccable/questions/seeds'), { recursive: true });
+    writeFileSync(join(p.root, '.impeccable/questions/seeds', `${tag('cd'.repeat(16), 'old')}.json`), '{"key":"old"}');
+    const r = await seed(p, ['--mode', 'operate', '--from', reference('cd'.repeat(16), 'old')]);
+    expect(r.code).toBe(1);
+    expect(existsSync(join(p.home, '.cache', 'design-harness', 'seed-salt'))).toBe(true);
+  });
+
   test('with no salt in the home, one is made there once; a fresh key gets a 32-hex key', async () => {
     const p = proj();
     const r = await seed(p, ['--mode', 'operate']);
-    const salt = readFileSync(join(p.home, '.impeccable', 'seed-salt'), 'utf8').trim();
+    const salt = readFileSync(join(p.home, '.cache', 'design-harness', 'seed-salt'), 'utf8').trim();
     expect(salt).toMatch(/^[0-9a-f]{32}$/);
     const key = r.out.match(/key: ([0-9a-f]{32});/)[1];
     expect(r.out).toContain(`SEED REFERENCE: ${reference(salt, key)}.`);
     expect(new Ledger({ HOME: p.home }, p.root).resolve(reference(salt, key))).toEqual({ key });
-    expect(readdirSync(join(p.root, '.impeccable/questions/seeds'))).toEqual([`${tag(salt, key)}.json`]);
+    expect(readdirSync(join(p.root, '.design-harness/questions/seeds'))).toEqual([`${tag(salt, key)}.json`]);
   });
 
   test('with no salt anywhere it can be kept, no reference is offered', async () => {
     const p = proj();
-    writeFileSync(join(p.home, '.impeccable'), 'not a folder');
-    mkdirSync(join(p.root, '.impeccable', 'questions'), { recursive: true });
-    writeFileSync(join(p.root, '.impeccable', 'questions', 'seed-salt'), 'corrupt\n');
+    writeFileSync(join(p.home, '.cache'), 'not a folder');
+    mkdirSync(join(p.root, '.design-harness', 'questions'), { recursive: true });
+    writeFileSync(join(p.root, '.design-harness', 'questions', 'seed-salt'), 'corrupt\n');
     const r = await seed(p, ['--mode', 'operate', '--from', 'k1']);
     expect(r.out).toContain('SEED REFERENCE: unavailable on this machine');
-    expect(existsSync(join(p.root, '.impeccable/questions/seeds'))).toBe(true);
+    expect(existsSync(join(p.root, '.design-harness/questions/seeds'))).toBe(true);
   });
 });
 

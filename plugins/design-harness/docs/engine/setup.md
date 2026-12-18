@@ -289,8 +289,8 @@ under these exact headings, each left out where the surface has nothing to say:
   and its behaviour, a navigation's on narrow screens too; only components that exist (the
   buttons, chips, cards, inputs, navigation, list items, tooltips it has), a signature
   component where the surface has one. On an app whose instructions name no implementation
-  skill, the product behaviour a run records here (`docs/ui/core.md` → „How Impeccable is
-  driven here") is told with the component it governs.
+  skill, the product behaviour a run records here (`docs/ui/core.md` → „The records and the
+  context") is told with the component it governs.
 - **Motion** has no section of its own: it is told with the look in the Overview, or with
   the component it belongs to.
 - **Named rules** (`**The <name> Rule.** …`, one to three a section where they help) and
@@ -329,15 +329,14 @@ Where the craft bar's agent is still running (`docs/site/setup.md` → S5), wait
 finish S5.
 
 Then add to the root `.gitignore` (create it where there is none) each of
-`.design-harness/`, `.playwright-cli/`, `.claude/worktrees/` and `.impeccable/` it does
-not name yet, whatever the project's surfaces — setup and `design-harness config show`
-have git ignore them in this clone only (its `.git/info/exclude`); the `.gitignore` does
-so for every clone: the tools'
-state lives in the first, `playwright-cli` leaves its page snapshots and console logs in
-the second, a design run's worktrees (`EnterWorktree`) are made in the third, and
-Impeccable keeps its run state in the fourth, in a surface's folder
-(`docs/engine/steps.md` → „How Impeccable is driven here"). A `.gitignore` that names
-all four is left as it is.
+`.design-harness/`, `.playwright-cli/` and `.claude/worktrees/` it does not name yet,
+whatever the project's surfaces — setup and `design-harness config show` have git ignore
+them in this clone only (its `.git/info/exclude`); the `.gitignore` does so for every
+clone: the tools' state lives in the first (at the root, and in a surface's folder for
+the deal and the critiques: `docs/engine/steps.md` → „The records and the context"),
+`playwright-cli` leaves its page snapshots and console logs in the second, and a design
+run's worktrees (`EnterWorktree`) are made in the third. A `.gitignore` that names all
+three is left as it is; an `.impeccable/` line a 4.x setup added may stay or go.
 
 Then run `design-harness config show` from the project root. An error is fixed — a missing record
 written, a value or path setup recorded that is gone corrected by writing the settings

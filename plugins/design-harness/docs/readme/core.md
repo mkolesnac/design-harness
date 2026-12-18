@@ -46,7 +46,7 @@ captured as (below, 5 → „A screenshot of the app"), the settings' questions 
 sign-in's (`docs/engine/steps.md` → 2 → „Signing in") are asked, each only where the
 session lacks the answer, and none under `auto`.
 
-## How Impeccable is driven here
+## The records and the context
 
 - **The design record** is the surface's `DESIGN.md` (`surfaces.<s>.records.design`),
   the look of the README's pictures; the README's words and order are judged against
@@ -54,9 +54,9 @@ session lacks the answer, and none under `auto`.
   description of it as the engine says (`docs/engine/steps.md` → 5 → „Named
   deviations").
 - **Context root:** the surface's records folder (`surfaces.<s>.records.folder`), so
-  Impeccable's context resolves the README's `PRODUCT.md` and `DESIGN.md`, never a
-  site's at the project root. This replaces `docs/engine/steps.md` → „How Impeccable is
-  driven here" → „Context"'s „from the surface's project root (`surfaces.<s>.root`)".
+  `design-harness context` resolves the README's `PRODUCT.md` and `DESIGN.md`, never a
+  site's at the project root. This replaces `docs/engine/steps.md` → „The records and the
+  context" → „Context"'s „from the surface's project root (`surfaces.<s>.root`)".
 - **Assessment B is not run** (below, 3): a README has no page of the project's own
   for the detector, and GitHub's page is not the README's to judge; `design-harness
   doc-rules` and the facts check take its place.
@@ -118,8 +118,7 @@ structural route (3 → „What a README run changes").
   same port. A README that does
   not exist yet is previewed once the builder has written it: until then the run has
   no server, and step 2's before state is the empty page.
-- **Impeccable's context** from the records folder (above, „How Impeccable is driven
-  here").
+- **The context** from the records folder (above, „The records and the context").
 
 ## 2 — Capture
 

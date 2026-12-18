@@ -1,0 +1,63 @@
+design-harness: parts taken from Impeccable
+===========================================
+
+Upstream:  Impeccable, https://github.com/pbakaus/impeccable
+           Copyright 2025 Paul Bakaus
+License:   Apache License 2.0 (LICENSE-APACHE beside this file, copied from the
+           upstream repository at the tag below). The rest of the plugin is MIT
+           (LICENSE).
+Taken at:  skill 4.8.0 (upstream tag skill-v4.8.0), engine 0.1.18 (upstream tag
+           engine-v0.1.18)
+
+The plugin downloads, runs and reads nothing of Impeccable. What it carries:
+
+Carried unchanged: tools/detect-overlay/detect.js, Impeccable's in-page detector
+(its "Anti-Pattern Browser Detector", the file engine 0.1.18's live server
+serves as /detect.js), byte for byte. design-harness detect-overlay loads it
+into a page with its own settings (its automatic scan off, rules switched off
+on an app's pages) and reads its findings; the file itself is not edited
+(docs/maintaining.md -> "Impeccable's detector" says how it is replaced).
+
+Derived works, changed: the guides the plugin's runs used were rewritten as the
+plugin's own text, under the same license, each naming the guides it was
+derived from and what it left out: docs/engine/assessments.md and
+docs/engine/refuse.md (critique, polish, craft floor), docs/engine/directions.md
+with docs/ui/operate.md, docs/site/persuade.md and docs/readme/read.md
+(new-work, shape, visualize, the three mode guides), docs/engine/fixes.md (the
+fix playbooks clarify, layout, typeset, distill, quieter, bolder, colorize,
+adapt, harden, onboard, animate, delight, optimize) and docs/engine/setup.md ->
+"DESIGN.md" (document). The code of tools/context/, tools/concept-seed/,
+tools/critique-storage/, tools/generate-image/ and lib/target/ is ported from
+the engine's source; each file's header says what it was derived from and what
+changed.
+
+Not carried: Impeccable's skill (SKILL.md and its reference guides), its
+launcher and engine binary, its live mode, its browser extension and its
+agents. Up to 4.x the plugin carried the launcher, which downloaded the engine
+into ~/.impeccable/; 5.0.0 removed it.
+
+
+Upstream's own notices
+----------------------
+
+Upstream's NOTICE.md at tag skill-v4.8.0 reads, in full:
+
+    # Third-Party Notices
+
+    This project includes content derived from third-party work, used under
+    the terms of its original license.
+
+    ## Platform Design Skills
+
+    The `skill/reference/ios.md` and `skill/reference/android.md` platform
+    reference files are distilled from ehmo's `platform-design-skills` (Apple
+    Human Interface Guidelines and Material Design 3 rules), rewritten in
+    Impeccable's voice.
+
+    **Original work:** https://github.com/ehmo/platform-design-skills
+    **Original license:** MIT
+    **Author:** ehmo
+
+(This plugin does not carry those two files.)
+Upstream's later NOTICE.md adds sections about its browser extension, which is
+not part of this plugin.

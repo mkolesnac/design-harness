@@ -70,7 +70,7 @@ derived from the content, the task and how the surface's users behave, ordered b
 well each carries the task, its favourite first. The dice then pick which three of them
 reach the owner. The run still decides what is on the list, and the owner still chooses.
 
-**Running it.** From `surfaces.<s>.root`, the lead runs `design-harness impeccable
+**Running it.** From `surfaces.<s>.root`, the lead runs `design-harness
 concept-seed --scope surface --mode <operate|persuade|read>`, with the mode the
 surface's procedure names, and follows what it prints: the three dealt places in its own
 ordered list, the lead drawn first; the line that `PRODUCT.md` and `DESIGN.md` bind
@@ -121,8 +121,7 @@ The surface's procedure names it, and a surface whose procedure names none is bu
 code. An app and a README are built in code: the picked HTML mock is the direction, and
 no comp is made of it. A site's comps are the target its drawn first screens are checked
 against before they are built (`docs/site/page.md` → „Build paths"). There is no
-build-path setting and no toggle: Impeccable's `buildPath`, its `build-phase` and its
-plates gate are never run, written or read.
+build-path setting and no toggle, and no build-phase state or plates gate is kept.
 
 **The comp check.** Where a comp precedes the build, whoever the procedure names puts
 the drawn screen or the build beside it and names, section by section, what the comp
@@ -135,7 +134,7 @@ arrangement is a second direction.
 
 ## Drawing a direction
 
-A direction drawn as a picture (a comp, made with `design-harness impeccable
+A direction drawn as a picture (a comp, made with `design-harness
 generate-image`) is drawn this way, with the surface's „Drawing" rules, which win where
 they differ. It is drawn at the surface's own viewport, with real content, in the look
 the run keeps: a drawing adds no type voice, palette or motif its direction did not

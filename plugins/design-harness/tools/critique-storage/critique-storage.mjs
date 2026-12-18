@@ -1,18 +1,21 @@
+#!/usr/bin/env node
 /**
  * critique-storage — the dated critique snapshots a project keeps under
- * `<project root>/.impeccable/critique/`, answered by the plugin itself.
+ * `<project root>/.design-harness/critique/`.
  *
  * Derived from Impeccable 0.1.18 (github.com/pbakaus/impeccable, Apache-2.0):
  * crates/context/src/critique_storage.rs and the parts of url.rs and util.rs it
- * calls; the project root and the slugs come from ./project.mjs (context.rs and
- * target_slug.rs). Its output, exit codes and the files it writes are the
- * engine's, byte for byte, but one line: the usage line names
- * `design-harness impeccable critique-storage`, the command that runs this.
+ * calls; the project root and the slugs come from lib/target/project.mjs
+ * (context.rs and target_slug.rs). Its output, exit codes and the files it writes
+ * are the engine's, byte for byte, except that the usage line names
+ * `design-harness critique-storage`, the command that runs this, the folder is the
+ * plugin's own (`.design-harness/critique/`, not Impeccable's `.impeccable/critique/`)
+ * and the metadata variable is DESIGN_HARNESS_CRITIQUE_META.
  *
- * Usage (as `design-harness impeccable critique-storage <sub> …`):
+ * Usage (as `design-harness critique-storage <sub> …`):
  *   slug   <target>                       print the target's stable slug
  *   write  <slug-or-target> <body-file>   store a snapshot, print its path
- *                                         (IMPECCABLE_CRITIQUE_META: a JSON object
+ *                                         (DESIGN_HARNESS_CRITIQUE_META: a JSON object
  *                                         written into its frontmatter)
  *   latest <slug-or-target> [--json]      print the newest open snapshot
  *   trend  [<slug-or-target>] [<limit>]   the last <limit> (5) snapshots' frontmatter as JSON
@@ -26,11 +29,12 @@
 import { createHash } from 'node:crypto';
 import { closeSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, statSync, writeFileSync, writeSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import { parseEngineUrl } from './engineUrl.mjs';
-import { exists, legacySlugFromTarget, resolveProjectRoot, slugFromTarget } from './project.mjs';
+import { parseEngineUrl } from '../../lib/target/engineUrl.mjs';
+import { exists, legacySlugFromTarget, resolveProjectRoot, slugFromTarget } from '../../lib/target/project.mjs';
 
-const USAGE = 'usage: design-harness impeccable critique-storage <slug|write|latest|trend|close> [args]\n';
+const USAGE = 'usage: design-harness critique-storage <slug|write|latest|trend|close> [args]\n';
 
 // ─── util.rs: JS-flavoured strings and numbers ───────────────────────────────
 
@@ -251,7 +255,7 @@ function jsonPretty(v, indent = '') {
 
 // ─── critique_storage.rs ─────────────────────────────────────────────────────
 
-const getCritiqueDir = (cwd, env) => join(resolveProjectRoot(cwd, {}, env), '.impeccable', 'critique');
+const getCritiqueDir = (cwd, env) => join(resolveProjectRoot(cwd, {}, env), '.design-harness', 'critique');
 
 /** `new Date().toISOString()` with ':' and '.' made '-' and the milliseconds dropped. */
 export function nowFilenameStamp(ms) {
@@ -508,7 +512,7 @@ function write(rest, io) {
     return 1;
   }
   let parsed = new Map();
-  const metaEnv = env.IMPECCABLE_CRITIQUE_META;
+  const metaEnv = env.DESIGN_HARNESS_CRITIQUE_META;
   if (metaEnv) {
     try {
       const v = parseSerdeJson(metaEnv);
@@ -689,4 +693,13 @@ export async function runCritiqueStorage(args, io) {
       io.err(USAGE);
       return 1;
   }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = await runCritiqueStorage(process.argv.slice(2), {
+    cwd: process.cwd(),
+    env: process.env,
+    out: (t) => process.stdout.write(t),
+    err: (t) => process.stderr.write(t),
+  });
 }

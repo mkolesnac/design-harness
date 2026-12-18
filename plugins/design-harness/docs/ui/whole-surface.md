@@ -13,7 +13,7 @@ Not a crawl. Running the screen procedure on every route would yield dozens of s
 verdicts, and on a monotonous product each would prescribe „add colour" in its own
 vocabulary — livelier and less consistent. A whole-surface run sets the vocabulary once;
 the screen runs it queues then spend within it. The judging context is the surface's
-`PRODUCT.md`, with its `DESIGN.md` — named by Impeccable's context and read by path — as
+`PRODUCT.md`, with its `DESIGN.md` — named by the context (`design-harness context`) and read by path — as
 the incumbent design.
 
 ## 2 — Capture

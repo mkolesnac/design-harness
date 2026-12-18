@@ -1,31 +1,33 @@
-// generateImage.mjs — the job behind `design-harness impeccable generate-image`: one
+#!/usr/bin/env node
+// generate-image — `design-harness generate-image`: one
 // picture from OpenAI's image API, billed to the user's own key, written to --out with
 // its prompt embedded in the file (a PNG tEXt chunk or a JPEG comment) and a prompt
 // sidecar beside it (<out>.json). With reference images (--ref, a file or an http(s)
 // URL) it asks for an edit of them; without, a fresh generation. With
-// IMPECCABLE_IMAGE_GEN_FAKE set it calls nothing and draws a synthetic placeholder
+// DESIGN_HARNESS_IMAGE_FAKE set it calls nothing and draws a synthetic placeholder
 // (gradient bands; an SVG for a .svg --out) for tests and dry runs.
 //
 // Derived from Impeccable 0.1.18 (Copyright 2025 Paul Bakaus, Apache License 2.0):
 // crates/context/src/generate_image.rs, with the parts it calls of embed_prompt.rs,
-// serve_question.rs (record_generated: the decision page's "generated" marker),
-// util.rs and impeccable_common's git.rs. Its output, exit codes, the files it writes
-// and the request it sends are the engine's, byte for byte where Node allows.
+// util.rs. Its output, exit codes and the request it sends are the engine's, byte for
+// byte where Node allows. Changed from the engine: the prompt's key in the file is
+// `design-harness:prompt` and the sidecar's tool `design-harness generate-image`; no
+// decision page's "generated" marker is written (the plugin keeps no decision page).
 //
-//   design-harness impeccable generate-image (--prompt "<text>" | --prompt-file <file>)
+//   design-harness generate-image (--prompt "<text>" | --prompt-file <file>)
 //     --out <file> [--ref <image file or URL>]... [--size 1536x1024]
 //     [--quality medium] [--model gpt-image-2.5-flare]
 //     [--background transparent|opaque|auto]
 //
 // --background needs a .png --out and also asks for PNG output. Reads OPENAI_API_KEY
-// and IMPECCABLE_IMAGE_GEN_FAKE from io.env. Prints one success line on stdout:
+// and DESIGN_HARNESS_IMAGE_FAKE from io.env. Prints one success line on stdout:
 //   IMAGE: <out> (<size>, <quality>, <model>, billed to your OpenAI key); prompt embedded + sidecar at <out>.json
 //   IMAGE: <out> (<W>x<H>, fake synthetic comp, $0.00, no API call)
 // Exit 0 on success, 1 on any failure (its reason on stderr).
 
-import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { deflateSync, inflateSync, constants as zlibConstants } from 'node:zlib';
 
 export const DEFAULT_MODEL = 'gpt-image-2.5-flare';
@@ -36,7 +38,7 @@ const REF_DOWNLOAD_TIMEOUT_MS = 30_000;
 const MAX_IMAGE_BYTES = 30 * 1024 * 1024;
 /** The engine's HTTP client reads a response body as text up to this size, else as empty. */
 const INTO_STRING_LIMIT = 10 * 1024 * 1024;
-const PROMPT_KEYWORD = 'impeccable:prompt';
+const PROMPT_KEYWORD = 'design-harness:prompt';
 
 // --- string and number helpers with the engine's (Rust's) semantics -------------------
 
@@ -101,7 +103,7 @@ function nodeReadError(p, e) {
   return rustIoError(e);
 }
 
-// --- the synthetic placeholder (IMPECCABLE_IMAGE_GEN_FAKE) -----------------------------
+// --- the synthetic placeholder (DESIGN_HARNESS_IMAGE_FAKE) -----------------------------
 
 /** FNV-1a over the UTF-16 code units. */
 export function hash32(s) {
@@ -363,7 +365,7 @@ function parsePngChunks(b) {
   return { chunks, existing };
 }
 
-/** `impeccable embed-prompt <file> --prompt <prompt>`: the exit code; its output is not shown. */
+/** Embeds the prompt in the file (the engine's embed-prompt): the exit code; its output is not shown. */
 function embedPrompt(cwd, file, prompt) {
   const fileAbs = resolve(cwd, file);
   if (!existsSync(fileAbs)) return 1;
@@ -411,107 +413,6 @@ function embedPrompt(cwd, file, prompt) {
   }
   write(`${fileAbs}.json`, JSON.stringify({ prompt, createdAt: new Date().toISOString() }, null, 2));
   return 0;
-}
-
-// --- the decision page's "generated" marker (serve_question.rs record_generated) -------
-
-const handDigest = (value) => createHash('sha256').update(JSON.stringify(value)).digest().subarray(0, 8).toString('hex');
-const markerTag = (id) => (id !== '' && id.length <= 64 && /^[a-z0-9_]+$/.test(id) ? id : handDigest(id));
-const rustLines = (s) => {
-  const lines = s.split('\n');
-  if (lines.at(-1) === '') lines.pop();
-  return lines.map((l) => (l.endsWith('\r') ? l.slice(0, -1) : l));
-};
-
-/** Keeps `<dir>/.gitignore` ignoring `patterns` (impeccable_common::git::ensure_dir_ignored). */
-function ensureDirIgnored(dir, patterns) {
-  const file = join(dir, '.gitignore');
-  let current = '';
-  try {
-    current = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(readFileSync(file));
-  } catch {
-    current = '';
-  }
-  const have = rustLines(current).map(jsTrim);
-  const missing = patterns.filter((p) => !have.includes(p));
-  if (missing.length === 0) return;
-  let next = current;
-  if (next === '') next += '# Written by Impeccable: local runtime state, never committed.\n';
-  else if (!next.endsWith('\n')) next += '\n';
-  for (const p of missing) next += `${p}\n`;
-  try {
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(file, next);
-  } catch {
-    // best effort
-  }
-}
-
-const samePath = (a, b) => {
-  const norm = (p) => {
-    const s = p.replaceAll('\\', '/');
-    return process.platform === 'win32' ? s.toLowerCase() : s;
-  };
-  return norm(a) === norm(b);
-};
-
-/**
- * When `out` is a declared comp slot of a decision page's recorded hand
- * (<cwd>/.impeccable/questions/<key>.hand.json), marks it generated during that hand.
- * Returns null, or the first write error as the engine words it.
- */
-function recordGenerated(cwd, out) {
-  const qdir = join(cwd, '.impeccable', 'questions');
-  const outAbs = resolve(cwd, out);
-  let names;
-  try {
-    names = readdirSync(qdir);
-  } catch {
-    return null;
-  }
-  const keys = names
-    .filter((n) => n.endsWith('.hand.json'))
-    .map((n) => n.slice(0, -'.hand.json'.length))
-    .sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)));
-  for (const key of keys) {
-    let hand;
-    try {
-      hand = JSON.parse(utf8Lossy(readFileSync(join(qdir, `${key}.hand.json`))));
-    } catch {
-      continue;
-    }
-    if (!hand || typeof hand !== 'object' || Array.isArray(hand)) continue;
-    const idValue = Object.hasOwn(hand, 'id') ? hand.id : hand.digest;
-    const id = typeof idValue === 'string' ? idValue : '';
-    const comps = Array.isArray(hand.comps) ? hand.comps.filter((c) => typeof c === 'string') : [];
-    for (const slot of comps) {
-      if (!samePath(resolve(cwd, slot), outAbs)) continue;
-      const dir = join(qdir, `${key}.generated`);
-      ensureDirIgnored(qdir, ['*']);
-      const marker = join(dir, `${handDigest(slot)}-${markerTag(id)}.json`);
-      try {
-        mkdirSync(dir, { recursive: true });
-        const temp = `${marker}.tmp-${process.pid}`;
-        writeFileSync(temp, JSON.stringify({ slot, hand: id }));
-        try {
-          renameSync(temp, marker);
-        } catch (e) {
-          rmSync(temp, { force: true });
-          throw e;
-        }
-      } catch (e) {
-        return `${marker}: ${rustIoError(e)}`;
-      }
-    }
-  }
-  return null;
-}
-
-function noteGeneratedSlot(io, out) {
-  const error = recordGenerated(io.cwd, out);
-  if (error !== null) {
-    io.err(`generate-image: could not mark ${out} as generated for its decision page (${error}); a --wait may report it stale\n`);
-  }
 }
 
 // --- the response ----------------------------------------------------------------------
@@ -584,7 +485,7 @@ export async function runGenerateImage(args, io) {
     }
   };
 
-  if (env.IMPECCABLE_IMAGE_GEN_FAKE) {
+  if (env.DESIGN_HARNESS_IMAGE_FAKE) {
     const prompt = readPrompt();
     if (prompt?.code) return prompt.code;
     const out = arg(args, 'out');
@@ -601,7 +502,6 @@ export async function runGenerateImage(args, io) {
       return 1;
     }
     io.out(`IMAGE: ${out} (${w}x${h}, fake synthetic comp, $0.00, no API call)\n`);
-    noteGeneratedSlot(io, out);
     return 0;
   }
 
@@ -628,7 +528,7 @@ export async function runGenerateImage(args, io) {
 
   let request;
   if (refs.length > 0) {
-    const boundary = `----impeccable${Date.now().toString(16)}`;
+    const boundary = `----design-harness${Date.now().toString(16)}`;
     const parts = [];
     const field = (name, value) =>
       parts.push(Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="${name}"\r\n\r\n${value}\r\n`, 'utf8'));
@@ -721,7 +621,7 @@ export async function runGenerateImage(args, io) {
   }
   const embedded = embedPrompt(cwd, out, prompt) === 0;
   if (!embedded) io.err('generate-image: failed to embed prompt in the image\n');
-  const sidecar = { prompt, createdAt: new Date().toISOString(), tool: 'impeccable generate-image', model };
+  const sidecar = { prompt, createdAt: new Date().toISOString(), tool: 'design-harness generate-image', model };
   if (background !== null) {
     sidecar.background = background;
     sidecar.outputFormat = 'png';
@@ -732,9 +632,17 @@ export async function runGenerateImage(args, io) {
   } catch {
     // as the engine: best effort
   }
-  noteGeneratedSlot(io, out);
   io.out(
     `IMAGE: ${out} (${size}, ${quality}, ${model}, billed to your OpenAI key); ${embedded ? 'prompt embedded + sidecar' : 'sidecar'} at ${out}.json\n`,
   );
   return 0;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = await runGenerateImage(process.argv.slice(2), {
+    cwd: process.cwd(),
+    env: process.env,
+    out: (t) => process.stdout.write(t),
+    err: (t) => process.stderr.write(t),
+  });
 }

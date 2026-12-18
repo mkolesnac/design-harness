@@ -704,7 +704,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   The directions agent (the agent table) starts once the owner has picked the argument and
   its round is done („The picked argument's round", above; a combined or changed one once
   its lines have passed the copy path) and runs
-  `design-harness impeccable concept-seed --scope surface --mode persuade` from the
+  `design-harness concept-seed --scope surface --mode persuade` from the
   site's root (`surfaces.<s>.root`; in a worktree, `cd <that root> && …`, as
   `docs/engine/steps.md` → „Who does what" allows), following what it prints and
   `docs/engine/directions.md` → „The deal" up to the choice, which is the owner's at „The
@@ -776,7 +776,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
 
   **The comps.** Each card is shown as two comps — its hero and the body section the
   card names as its signature — each one screen at the judging viewport at full
-  fidelity, made with `design-harness impeccable generate-image --size 1536x864
+  fidelity, made with `design-harness generate-image --size 1536x864
   --quality high` into the scratchpad under `docs/engine/directions.md` → „Drawing a
   direction" and the DRAWING rules the roll printed for this mode, the three cards'
   comps together. Each prompt carries what the product is in one paragraph
@@ -811,7 +811,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   set one, its card then comped as worded, hero and signature with the rest — the
   directions agent comps every section of the composition that its two comps do not
   show, the same way: one screen at the judging viewport each, `design-harness
-  impeccable generate-image --size 1536x864 --quality high`, the same page head as
+generate-image --size 1536x864 --quality high`, the same page head as
   `--ref` with the same sentence on what it gives, the prompt carrying what the product
   is, the section's lines, the card's structure and finish for that section („What
   carries each section's finish is on the card", above), each picture of the app

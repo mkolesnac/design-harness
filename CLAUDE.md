@@ -11,6 +11,7 @@ marketplace. `README.md` says how it is installed, pinned, updated and developed
 .github/workflows/test.yml          runs `npm test` on every pull request to main; main's ruleset requires it, and auto-merge waits for it
 .github/workflows/conflicts.yml     after each push to main, comments on every open pull request that no longer merges, naming `/land`
 plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at install)
+  LICENSE, LICENSE-APACHE, NOTICE   MIT for the plugin; Apache-2.0 and the notice for what was taken from Impeccable
   .claude-plugin/plugin.json        name only — no "version": the commit is the version; a project follows main or pins a tag or a commit
   package.json, package-lock.json   "type": "module"; deps sharp and @resvg/resvg-js; vitest; lockfileVersion 3
   bin/design-harness                the dispatcher, the one executable on the Bash PATH
@@ -31,13 +32,13 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   schema/design-harness.schema.json the settings file's schema (version 2)
   tools/<tool>/                     one folder per tool: the CLI, its pure Lib half, its test (login, site-walks …)
   tools/questions/                  blind-reader question bodies (persona-free)
-  tools/impeccable/                 `design-harness impeccable`: context, concept-seed, critique-storage, generate-image, surface-brief in the plugin's own code (ported from Impeccable's engine 0.1.18); detect and live-server go to the vendored launcher
+  tools/context/ … tools/generate-image/   context, concept-seed, critique-storage, generate-image: ported from Impeccable's engine 0.1.18 (each header says what changed); lib/target/ the project resolution they share
+  tools/detect-overlay/detect.js    Impeccable's in-page detector, carried unchanged (docs/maintaining.md → „Impeccable's detector")
   hooks/                            the hooks that guard Claude's own tool use
   skills/improve/                   the one way into a sync and a design run: picks the surface, routes by its kind
   skills/lessons/                   files a session's design lessons by step 8's routing
   skills/create-site/, skills/create-readme/   make a new site, a new README, in one go (both: docs/engine/create.md)
   setup/templates/, setup/scaffold/ what a setup writes: the records' templates, the starter site
-  skills/impeccable/                the vendored Impeccable, trimmed to what runs run: the launcher of its detector
   agents/                           the dry-run walker
   docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; directions.md, how a run proposes directions (each surface's principles: docs/ui/operate.md, docs/site/persuade.md, docs/readme/read.md); fixes.md, how a builder makes each kind of fix; methods.md, the methods its assessments use; saved-run.md, create.md; sync.md, what exists brought back in step with the product
   docs/engine/setup.md              a surface made ready, by improve or a create skill, and the DESIGN.md format; its parts in docs/{site,ui,readme}/setup.md

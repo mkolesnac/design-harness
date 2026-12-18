@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * openai-usage — what the project's OpenAI calls have spent, from the ledger they append
- * to (`<main tree>/.design-harness/openai-usage.jsonl`): every image `impeccable
+ * to (`<main tree>/.design-harness/openai-usage.jsonl`): every image `design-harness
  * generate-image` made, as images by size, quality and reference count — the units OpenAI
- * prices an image by, since Impeccable does not pass the image tokens on. Prices are not
+ * prices an image by, since generate-image does not pass the image tokens on. Prices are not
  * applied. A ledger begun before the copy evaluator moved to `claude -p` also holds its
  * runs, shown as runs, requests and tokens; nothing writes such lines any more.
  *
