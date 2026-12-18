@@ -36,10 +36,11 @@ path in the output of `design-harness config show` (`surfaces.<s>.records.produc
 the run's surface; step 0 resolves them.
 
 The design judgement is the plugin's own assessments (`docs/engine/assessments.md`: the
-diagnosis, the score, the craft floor and polish, with `docs/engine/refuse.md`), and
-**Impeccable** (`skills/impeccable/`, vendored and pinned in the plugin): its new-work
-flow renders directions, its sub-command references (`clarify`, `layout`, `typeset`,
-`distill` …) are the playbooks the builder follows. Further methods are the plugin's
+diagnosis, the score, the craft floor and polish, with `docs/engine/refuse.md`), its
+way of proposing directions (`docs/engine/directions.md`, with each surface's
+principles), and **Impeccable** (`skills/impeccable/`, vendored and pinned in the
+plugin): its sub-command references (`clarify`, `layout`, `typeset`, `distill` …) are
+the playbooks the builder follows. Further methods are the plugin's
 own, in `docs/engine/methods.md`, each read by the section named where it is used, with
 the three rules that open that file (what a method finds goes into the return the
 passage that hands it asks for, `PRODUCT.md` outranks a method, a page is looked at only
@@ -140,13 +141,16 @@ Impeccable's sub-commands are instruction files under
 `skills/impeccable/reference/<command>.md`, not programs. The procedures hand those
 files to their agents and override their interactive steps:
 
-- **Impeccable's questions are answered by the run, except the direction.**
-  New-work's „Ask what will change the work" and shape's interview are answered by the
-  agents from the user's request and `PRODUCT.md`, and every assumption is listed so step 4 can print it. Only new-work's direction choice
-  reaches the user, at step 4, beside the stops the surface's procedure names.
+- **Impeccable's questions are answered by the run, except the direction.** Every
+  question an Impeccable playbook asks and waits on (`bolder`'s, `harden`'s,
+  `delight`'s or any other's) is answered by the agents from the user's request and
+  `PRODUCT.md`, and every assumption is listed so step 4 can print it. Only the
+  direction choice (`docs/engine/directions.md`) reaches the user, at step 4, beside the
+  stops the surface's procedure names.
 - **The design record is Impeccable's own DESIGN.md** — the surface's,
   `surfaces.<s>.records.design`. A rework that changes the look rewrites DESIGN.md the
-  way Impeccable's new-work and `document` reference say; a change to product
+  way `docs/engine/directions.md` → „What a run starts from" and Impeccable's `document`
+  reference say; a change to product
   behaviour goes where the procedure says. No Impeccable design.json and no direction
   contract is left in the repo. A surface brief Impeccable writes into its own
   run-state folder stays untracked (`design-harness config show`, which step 0 runs,
@@ -170,10 +174,6 @@ files to their agents and override their interactive steps:
   the browser is `playwright-cli` or the `design-harness` tool that does the job, on the
   dev server the agent was given, never a deployed site — the third rule every agent
   prompt carries („Who does what"; 2 → „The browser").
-- **The surface's procedure names its build path.** Where it names none, builds are
-  code-led — no comp round, no `build-phase`, no plates: Impeccable builds Operate
-  surfaces in code. The procedure decides the path; Impeccable's `buildPath` setting is
-  never written or read.
 
 ## Who does what
 
@@ -1076,8 +1076,8 @@ without seeing any screenshot:
   builder starts; a builder that reports a check failing hands that output to the next
   one (or a fresh agent) before any new slice is built.
 - **Any structural proposal ticked** (Route B) → one plan for everything, so there is
-  one build, made in this run: write the design as a brief in Impeccable `shape`'s
-  Phase 3 format (`skills/impeccable/reference/shape.md` → „Phase 3: Write the brief": job and
+  one build, made in this run: write the design as a brief in the format of
+  `docs/engine/directions.md` → „The brief" (job and
   audience, outcome and proof, the selected direction, scope and boundaries, states,
   interaction and layout, constraints) to the scratchpad as
   `improve-brief-<surface>.md`, with the spec above appended. Then spawn background
@@ -1119,8 +1119,8 @@ not kept once this one is over, so the file stands alone:
   whole-surface run covers, `docs/ui/run.md` → „Step 0 — the surface's records"), the surface, the commit the run designed against
   (`git rev-parse HEAD`) and the date.
 - **The spec** as „Write the spec" lists it, the copy verbatim, the named deviations
-  and the acceptance criteria; for a structural change, Route B's brief above it (shape's
-  Phase 3 format), for the project's own planning to phase — no plan agent runs.
+  and the acceptance criteria; for a structural change, Route B's brief above it
+  (`docs/engine/directions.md` → „The brief"), for the project's own planning to phase — no plan agent runs.
 - **What verification needs:** the before score with each heuristic's score; every P1
   and P2 finding of the diagnosis in Assessment A's words, each marked open where step
   3 narrowed or left it; step 2's state list as the capture agent took it (surface,

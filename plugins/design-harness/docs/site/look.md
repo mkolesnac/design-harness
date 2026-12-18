@@ -115,8 +115,8 @@ pick".
     or like others of its kind. Such a line pushes all three directions the same way, away
     from what well-made sites do and towards what nobody understands, and the owner never
     sees that it was added. A look is ruled out by the owner's words, the site's records or
-    this procedure, and by nothing else. Impeccable's passages are read where they stand, as
-    `docs/site/core.md` → 3 → „Impeccable's passages a project overrides" says: the brief
+    this procedure, and by nothing else. The plugin's passages are read where they stand, as
+    `docs/site/core.md` → 3 → „Passages a project overrides" says: the brief
     names them and adds no words of its own to them.
   - **Each prompt carries** what the product is in one paragraph
     (the product facts → „In one paragraph"), the two screens' copy, on the hero the header's

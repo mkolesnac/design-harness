@@ -468,7 +468,9 @@ MIT (`LICENSE`). The vendored Impeccable skill keeps its own license, Apache-2.0
 `NOTICE` beside it (`plugins/design-harness/skills/impeccable/`). The code in
 `plugins/design-harness/tools/impeccable/` is ported from Impeccable's engine and is under
 the same Apache-2.0 license; each file says what it was derived from and what changed. So
-are `plugins/design-harness/docs/engine/assessments.md` and `refuse.md`, rewritten from
-Impeccable's guides; each says what it was derived from. The methods in
+are `plugins/design-harness/docs/engine/assessments.md`, `refuse.md` and `directions.md`,
+with the design principles of apps, sites and documents (`docs/ui/operate.md`,
+`docs/site/persuade.md`, `docs/readme/read.md`), rewritten from Impeccable's guides; the
+first three say what they were derived from. The methods in
 `plugins/design-harness/docs/engine/methods.md` are adapted from Intent
 (github.com/ghaida/intent, CC0-1.0).

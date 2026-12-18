@@ -346,7 +346,8 @@ two of its states and without script, beside the still (`docs/site/interactive.m
   screens in the picked argument and language, judged against the calibration gallery
   (`surfaces.<s>.records.calibration`), and the page built from the picked screens; once the site's look
   is settled, no directions: on a page still being explored, the arguments, then three
-  compositions of the whole page dealt by Impeccable's `concept-seed` and shown as comps
+  compositions of the whole page dealt by `concept-seed` (`docs/engine/directions.md` →
+  „The deal") and shown as comps
   in the settled look, the picked one drawn and its first screens picked. The
   directions agent has its renders read for likeness to the craft bar before the sheet, and the
   compositions compared with the craft bar's captures (`docs/site/look.md` → 3 → „B. The
@@ -765,7 +766,7 @@ from the layout component the page imports). A whole-site run's inventory:
    made in its brief's form:** a generated image of the piece standing in its section at
    the judging viewport, made from its brief's look at a glance and its records with
    `design-harness impeccable generate-image --size 1536x864 --quality high --background
-   opaque --out <scratchpad>/<the comp's name>.png` under `skills/impeccable/reference/visualize.md`'s comp discipline, a capture
+   opaque --out <scratchpad>/<the comp's name>.png` under `docs/engine/directions.md` → „Drawing a direction", a capture
    of the section with today's piece hidden (`design-harness mock-shots --css`) as
    `--ref` — where the section runs taller than one screen, a judging-viewport slice of
    it that holds the piece whole, named in the brief — the prompt saying the reference
@@ -796,7 +797,7 @@ from the layout component the page imports). A whole-site run's inventory:
    captures it at the judging and the phone viewport with `design-harness mock-shots`, so
    nothing enters the repo before step 5; sets each candidate that has a comp beside it,
    names what the comp dared that the drawn piece did not and closes it once
-   (Impeccable's comp contract), any new render within the round's two; measures each
+   (`docs/engine/directions.md` → „The build path" → „The comp check"), any new render within the round's two; measures each
    composed capture's scale and recuts one outside the band once, dropping one still
    outside it with its reason printed beside the picture's candidates
    (`docs/site/app-pictures.md`, where the project has a `ui` surface); crops them; copies
@@ -1579,14 +1580,12 @@ from the layout component the page imports). A whole-site run's inventory:
   while the look is exploring and reopened after it settles only by the owner's „new
   design language" or by a creation that replaces the site (`docs/site/run.md` → „Two modes"). How a candidate the owner has built is
   recorded: `docs/site/look.md` → 3a → „Recorded when the owner has a candidate built".
-- **Impeccable's passages a project overrides.** A project's „Design-run instructions"
-  may override
-  named Impeccable passages — rules that push a page away from its category or each
-  render further than the last, and the like — and items of the „Refuse" list
+- **Passages a project overrides.** A project's „Design-run instructions" may override
+  named passages of the plugin's direction and principle docs
+  (`docs/engine/directions.md`, `docs/site/persuade.md`) and items of the „Refuse" list
   (`docs/engine/refuse.md`) its brief earns, each named with the file it stands in and
   what replaces it; read them at this step.
-  An override holds on every site run, in whatever file (an Impeccable guide,
-  `docs/engine/refuse.md`) the run reads the passage, the roll's own output and the COMPS rules it prints included, and the agents
+  An override holds on every site run, wherever the run reads the passage, the roll's own output and the SURFACE RULES it prints included, and the agents
   that read the passage get the override with it. Without a rule of „Design-run
   instructions" for the step, the passages hold as written. What a direction and a dealt composition
   are new in: `docs/site/look.md` → 3a and `docs/site/page.md` → 3 → „C".
@@ -1748,9 +1747,9 @@ from the layout component the page imports). A whole-site run's inventory:
   checked against the app (`PRODUCT.md`'s pictures' rules).
 - **Graphics built in the page, and their motion.** A direction may carry pictures made
   in the page's own code — a diagram, a composition of chips, icons and labels, a loop
-  that moves — the way Impeccable builds a diagram or anything that must move as a
-  semantic region rather than a generated image
-  (`skills/impeccable/reference/visualize.md`). Each shows a fact the page states (`PRODUCT.md` → Voice: a picture
+  that moves — the way a comp's diagram or anything that must move is drawn in code
+  rather than as a generated image
+  (`docs/engine/directions.md` → „Drawing a direction" → „Code or picture"). Each shows a fact the page states (`PRODUCT.md` → Voice: a picture
   that claims something shows a fact) and is true in its words: the visitor's own
   material and questions, or a data source the product really reads, named in text.
   Motion built this way is built in the page, not deferred as a paid clip is
@@ -2005,8 +2004,9 @@ from the layout component the page imports). A whole-site run's inventory:
   scratchpad („Build paths"), and a prompt naming
   the subject and the calm stretch the page lays its content on, with no sheet, card,
   screen or word in it. Where the picture first appeared on a generated language pair,
-  that region of the pair goes in as `--ref`, the way Impeccable turns a comp region into
-  an asset (`skills/impeccable/reference/visualize.md`, plates). At most two renders per
+  that region of the pair goes in as `--ref`, the way a comp's picture region is made
+  into a picture (`docs/engine/directions.md` → „Drawing a direction" → „Code or
+  picture"). At most two renders per
   picture, each judged on a screenshot of the screen it stands in, never as a bare file.
   In a section whose first screen the run does not draw (a fixes run), the picture agent
   makes it after the synthesis with `design-harness image generate`, in the style the
@@ -2381,7 +2381,7 @@ from the layout component the page imports). A whole-site run's inventory:
   before and after, beside the gallery reader's place (3 → „Each section beside the
   craft bar" → „The place, printed"). A place is no miss, whatever it moved.
 - **Where the run drew first screens, Assessment A also says what they dared that the
-  build did not** (Impeccable's code-led finish check), section by section.
+  build did not** (`docs/engine/directions.md` → „The build path" → „The comp check"), section by section.
 - **The built page's sections are listed again** by Assessment A as at the diagnosis (3
   → „The page's sections, read as a sequence"), and the report prints the list beside
   the before list and the craft bar's. A body the run drew that still comes back as one

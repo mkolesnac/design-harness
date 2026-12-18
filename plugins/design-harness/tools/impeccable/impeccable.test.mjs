@@ -48,9 +48,7 @@ describe('what the plugin names', () => {
       .map((f) => join(PLUGIN_ROOT, rel, f));
 
   test('every verb the tools print or the docs name is one the router routes', () => {
-    // The layout deal's closing text names serve-question, Impeccable's decision page;
-    // the procedure says never to start it (docs/site/page.md, docs/ui/core.md).
-    const EXEMPT = new Set(['serve-question']);
+    const EXEMPT = new Set();
     const named = new Map();
     for (const f of [...walk('tools'), ...walk('docs'), ...walk('skills/improve')]) {
       for (const m of readFileSync(f, 'utf8').matchAll(/verbCmd\('([a-z-]+)'\)|design-harness impeccable ([a-z][a-z-]*)/g)) {
@@ -64,31 +62,42 @@ describe('what the plugin names', () => {
     }
   });
 
-  test('no tracked file names the guides the plugin rewrote as its own (critique, craft floor, polish)', () => {
-    // Rewritten as docs/engine/assessments.md and docs/engine/refuse.md; only their source
-    // notes (refuse.md's sentence on a project's old citation among them) name the originals.
-    const GONE = /\b(critique|craft-floor|polish)\.md\b/;
-    const SOURCE_NOTE = new Set(['plugins/design-harness/docs/engine/assessments.md', 'plugins/design-harness/docs/engine/refuse.md']);
-    const SELF = 'plugins/design-harness/tools/impeccable/impeccable.test.mjs';
+  /** Each paragraph of a tracked file that names a guide `gone` matches, but where `allowed(rel, paragraph)`. */
+  function namingGone(gone, allowed) {
     let root;
     try {
       root = execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: PLUGIN_ROOT, encoding: 'utf8' }).trim();
     } catch {
-      return; // an installed copy, outside git: nothing tracked to read
+      return []; // an installed copy, outside git: nothing tracked to read
     }
+    const SELF = 'plugins/design-harness/tools/impeccable/impeccable.test.mjs';
     const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
     const offenders = [];
     for (const rel of tracked) {
       if (rel === SELF || !existsSync(join(root, rel))) continue;
       const text = readFileSync(join(root, rel), 'utf8');
-      if (text.includes('\0') || !GONE.test(text)) continue;
+      if (text.includes('\0') || !gone.test(text)) continue;
       for (const para of text.split(/\n\s*\n/)) {
-        if (!GONE.test(para)) continue;
-        if (SOURCE_NOTE.has(rel) && para.includes('github.com/pbakaus/impeccable')) continue;
-        offenders.push(`${rel}: ${para.match(GONE)[0]}`);
+        if (gone.test(para) && !allowed(rel, para)) offenders.push(`${rel}: ${para.match(gone)[0]}`);
       }
     }
-    expect(offenders).toEqual([]);
+    return offenders;
+  }
+
+  test('no tracked file names the guides the plugin rewrote as its own (critique, craft floor, polish)', () => {
+    // Rewritten as docs/engine/assessments.md and docs/engine/refuse.md; only their source
+    // notes (refuse.md's sentence on a project's old citation among them) name the originals.
+    const SOURCE_NOTE = new Set(['plugins/design-harness/docs/engine/assessments.md', 'plugins/design-harness/docs/engine/refuse.md']);
+    expect(namingGone(/\b(critique|craft-floor|polish)\.md\b/, (rel, para) => SOURCE_NOTE.has(rel) && para.includes('github.com/pbakaus/impeccable'))).toEqual([]);
+  });
+
+  test('no tracked file names the direction guides the plugin rewrote as its own (new-work, shape, visualize, the three mode guides)', () => {
+    // Rewritten as docs/engine/directions.md and the surfaces' principles (docs/ui/operate.md,
+    // docs/site/persuade.md, docs/readme/read.md). Only the source notes name the originals, and
+    // the vendored playbooks, left byte for byte until they are rewritten in turn.
+    const SOURCE_NOTE = new Set(['plugins/design-harness/docs/engine/directions.md', 'plugins/design-harness/docs/maintaining.md']);
+    const allowed = (rel, para) => rel.startsWith('plugins/design-harness/skills/impeccable/') || (SOURCE_NOTE.has(rel) && /github\.com\/pbakaus\/impeccable|no longer vendored/.test(para));
+    expect(namingGone(/\b(new-work|shape|visualize|mode-operate|mode-persuade|mode-read)\.md\b/, allowed)).toEqual([]);
   });
 });
 
@@ -111,10 +120,9 @@ describe('through the dispatcher, on the fixture', () => {
     const home = mkdtempSync(join(tmpdir(), 'seed-home-'));
     const r = spawnSync(process.execPath, [BIN, 'impeccable', 'concept-seed', '--scope', 'surface', '--mode', 'persuade', '--from', 'k1'], { cwd: dir, env: { ...env, HOME: home }, encoding: 'utf8' });
     expect(r.status).toBe(0);
-    expect(r.stdout).toMatch(/^SURFACE CONCEPT SEED \(key: k1; mode: persuade; rerun with/);
-    expect(r.stdout).toContain('NO CHALLENGERS:');
+    expect(r.stdout).toMatch(/^DEAL \(key: k1; mode: persuade; rerun with/);
     expect(r.stdout).toMatch(/SEED REFERENCE: seed:[0-9a-f]{16}\./);
-    expect(r.stdout).toContain(`MODE RULES (persuade, from ${join(PLUGIN_ROOT, 'skills/impeccable/reference/mode-persuade.md')})`);
+    expect(r.stdout).toContain(`SURFACE RULES (persuade, from ${join(PLUGIN_ROOT, 'docs/site/persuade.md')})`);
   });
 
   test('critique-storage slug runs in the plugin', () => {

@@ -121,8 +121,8 @@ the incumbent design.
   detail the sample holds is a page though the surface also has drawers, the page stands
   for it. The directions are rendered on the sampled screens that differ, and step 4's
   print says which stands for which. Which states each such screen is drawn in, and
-  which the comparison sheet shows, follow `docs/ui/core.md` → 3 → „Rework" („Two or
-  three directions", „What a direction is set beside"), its everyday state the one the
+  which the comparison sheet shows, follow `docs/ui/core.md` → 3 → „Rework" („Three
+  directions", „What a direction is set beside"), its everyday state the one the
   account the everyday state is captured on shows; where step 2 captured the screen in
   its zero state, the capture agent takes it once more in its everyday state at the
   judging viewport once the diagnosis says rework, before the directions lead starts;
@@ -135,9 +135,11 @@ the incumbent design.
   screens in the print's order. The lines core writes
   at step 4 for a state no direction drew are not written for these screens, whose
   bodies this run does not build (4). The directions differ in the
-  product's organisation as well as its look — the navigation model, how the screen
-  divides into work areas, which data leads, the density — plus type, palette and one
-  signature move (Impeccable's Operate mode, `docs/ui/core.md` → 3 → „Rework"). What
+  product's organisation — the navigation model, how the screen divides into work
+  areas, which data leads, the density — and, since the surface-wide tier sets the app's
+  tokens, each may also propose a new palette and type for the whole app, in place of
+  core's `DESIGN.md` colours and faces: still calm, with a signature move optional
+  (`docs/ui/operate.md` → „Directions"; `docs/ui/core.md` → 3 → „Rework"). What
   stays is the controls' kind: every control is a standard one this audience already
   knows (as `DESIGN.md` states the surface's controls), and no direction dresses a
   screen up as some other object.

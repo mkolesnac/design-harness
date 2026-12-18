@@ -105,9 +105,8 @@ unjudged, never asked.
   Product Principles, or a file „Design-run instructions" name) bind a design as
   audience truths. A section of a project's file that describes how a current screen is
   built is the current design: a proposal may challenge it by naming what it overrides.
-- **Builds are code-led** (`docs/engine/steps.md` → „How Impeccable is driven here" →
-  „The surface's procedure names its build path"): Impeccable builds working screens in
-  code, and the directions are HTML mocks (3 → „Rework").
+- **Builds are code-led** (`docs/engine/directions.md` → „The build path"): working
+  screens are built in code, and the directions are HTML mocks (3 → „Rework").
 
 ## Who does what
 
@@ -465,24 +464,25 @@ open, and the siblings.
   whichever screen the run happens to be judging.
 - **Rework** — how a product UI renders the engine's rework (`docs/engine/steps.md` → 3
   → „Decide what the change needs"):
-  - **One background agent, the directions lead,** runs new-work
-    (`skills/impeccable/reference/new-work.md`) through its sections 1, 3 and 4 — the
-    direction roll and „Commit the world" included — stopping before „Record the
-    decision", with the diagnosis as its input and the engine's overrides
-    (`docs/engine/steps.md` → „How Impeccable is driven here"). A working screen is an
-    Operate surface (`skills/impeccable/reference/mode-operate.md`), unless `PRODUCT.md`
-    says the surface is read or persuades: the directions may reorganise the screen but
-    keep standard controls.
-  - **The roll is not optional.** The lead runs `design-harness impeccable concept-seed`
-    with the scope and mode new-work names, from `surfaces.<s>.root` (in a worktree,
-    `cd <that root> && …`, as `docs/engine/steps.md` → „Who does what" allows), follows what it
-    prints, and returns the seed reference with the directions; a set with no seed
-    reference was written by hand and is redone. It never starts `serve-question`: the
-    hand that page would show is rendered here, and the choice is step 4's question.
-    Each direction's colour strategy, faces and the calibration against the
-    generated-design defaults come from „Commit the world", read before the first mock is
-    written.
-  - **Two or three directions,** each a standalone page in the scratchpad with real copy
+  - **One background agent, the directions lead,** proposes the directions by
+    `docs/engine/directions.md`, with the diagnosis as its input and the engine's
+    overrides (`docs/engine/steps.md` → „How Impeccable is driven here"). A working
+    screen is an Operate surface (`docs/ui/operate.md`), unless `PRODUCT.md` says the
+    surface is read (`docs/readme/read.md`) or persuades (`docs/site/persuade.md`): the
+    directions may reorganise the screen but keep standard controls. The colours, faces
+    and components are `DESIGN.md`'s and the token source's; a card names the surface's
+    look once and spends its words on the composition.
+  - **The roll is not optional.** The lead runs `design-harness impeccable concept-seed
+    --scope surface --mode operate` (`read` or `persuade` where `PRODUCT.md` says so)
+    from `surfaces.<s>.root` (in a worktree, `cd <that root> && …`, as
+    `docs/engine/steps.md` → „Who does what" allows), follows what it prints
+    (`docs/engine/directions.md` → „The deal"), and returns the seed reference with the
+    directions; a set with no seed reference was written by hand and is redone. The
+    choice is step 4's question. The set is three: the dealt lead, the second dealt
+    structure, and the current surface, evolved (below), in place of the third; where the
+    user asks for a new layout in so many words, the current surface is left out and the
+    three dealt are drawn.
+  - **Three directions,** each a standalone page in the scratchpad with real copy
     in the surface's language and real pictures (never grey bars or placeholder text),
     and every list at the length the capture account produces — a step of per-row
     choices drawn with as many rows as a real run leaves, never a tidy handful —
@@ -503,7 +503,7 @@ open, and the siblings.
     is drawn, where it moves) is written to one file in the scratchpad, the lead spawns one background
     builder per direction — at once, since each writes only its own folder of the
     scratchpad — each given the brief, every card (so it knows what its direction must
-    differ from), the states every direction draws (above, „Two or three directions": the
+    differ from), the states every direction draws (above, „Three directions": the
     everyday state, then each other state the diagnosis, the owner's note or any card's
     motion, picture or gesture puts there), which the lead writes into the cards' file
     before it spawns them, each builder drawing those its direction has and naming the
@@ -519,9 +519,8 @@ open, and the siblings.
     screen reader per state"), and its type table, and returns paths and results, with
     each mock page's labels as rendered, one list per page (4 → „New lines are read
     before they are printed"). It
-    makes no comp: a product UI is built code-led (`docs/engine/steps.md` → „How
-    Impeccable is driven here" → „The surface's procedure names its build path"), so the
-    mock pages are the direction. The lead then runs what compares the set,
+    makes no comp: a product UI is built code-led (`docs/engine/directions.md` → „The
+    build path"), so the mock pages are the direction. The lead then runs what compares the set,
     the ranking, and returns it with every direction's card, mock pages with their lists of
     labels, captures and motion lines; the sheet the owner chooses from is the orchestrator's
     (below, „What a direction is set beside"). One agent building every direction carries
@@ -540,9 +539,9 @@ open, and the siblings.
     structure), and a set whose other members all keep that frame and only rearrange
     its body is redone before it is offered. How the current surface is composed is
     never a constraint on a direction (`docs/engine/steps.md` → 3 → „Assessment A —
-    design review": the incumbent's records are its history); only audience truths,
-    honesty rules and the standing decisions the owner made as rules bind every
-    direction, and, on a screen run queued by a whole-surface run, the surface-wide tier
+    design review": the incumbent's records are its history); only the surface's look
+    (`DESIGN.md` and the token source, above), audience truths, honesty rules and the
+    standing decisions the owner made as rules bind every direction, and, on a screen run queued by a whole-surface run, the surface-wide tier
     its note names.
   - **Where it moves.** Each card says where its direction moves and what each motion
     tells the user — that a thing was saved, where a new row went, what a press opened,
