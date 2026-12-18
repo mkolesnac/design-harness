@@ -1045,7 +1045,10 @@ without seeing any screenshot:
     them back;
   - read the references the spec names, `docs/engine/assessments.md` → „The craft
     floor" and `docs/engine/refuse.md`, and the surface's implementation
-    skill in full, as the procedure names it — never the `frontend-design` skill;
+    skill in full, as the procedure names it — never the `frontend-design` skill; a
+    playbook's closing „hand off to `/impeccable polish`" is the spec's last reference,
+    `docs/engine/assessments.md` → „Polish", run once when every change of its own is built — never
+    a command or a skill of that name;
   - the three rules of „Who does what" and, in a worktree, its two worktree rules;
   - the dev server's URL (step 1), every capture tool's `--base`;
   - captures and measurements go through the dispatcher's tools, each that takes it

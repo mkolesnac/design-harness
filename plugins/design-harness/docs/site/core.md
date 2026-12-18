@@ -818,7 +818,10 @@ from the layout component the page imports). A whole-site run's inventory:
    (`docs/engine/assessments.md` → „Polish") once, on each piece and its
    scratchpad mock only, on the HTML of a piece alone (a generated render is finished
    as rendered), changing no word of a designed piece and nothing of the look the page
-   is built in (the settled look, or while exploring today's candidate's), and naming
+   is built in (the settled look, or while exploring today's candidate's), its brief and
+   comp being the design record the pass keeps, in place of what `DESIGN.md` says of
+   today's pieces, and running no detector (the implementer runs it on the piece it
+   builds, `docs/engine/steps.md` → 5), and naming
    what it changed in one line per candidate in the report, and captures, crops and
    copies the finished candidates as in (3); they then go once more to a fresh picture
    reader each, through a new pair of craft-bar readings per picture and, for the hero's
@@ -1322,7 +1325,8 @@ from the layout component the page imports). A whole-site run's inventory:
     finding, printed beside it in step 4. A line rewritten because of the pass does not
     go through it again: step 4 prints it as rewritten after the copy-fit pass (after a
     keep, the report prints it), and step 6 judges it on the built page. The pass changes the findings the synthesis works
-    from, not the score: the snapshot the synthesis persists holds the scores and counts
+    from, not the score: the before score's record (`docs/engine/assessments.md` → „The
+    score" → „Its record"), written after the synthesis, holds the scores and counts
     of Assessment A's first judgement, of today's page, and a finding newly caused by the
     new lines is not counted in them.
 - **Synthesis:** a change to the argument — a proof missing, or the wrong thing leading

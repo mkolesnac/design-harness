@@ -322,7 +322,8 @@ rest opened with `--css "details::details-content{content-visibility:visible}"` 
 class the site's own fold uses). Then one implementer, given
 the list below word for word, the site's „Design-run instructions" and the files they
 name, as `docs/engine/steps.md` → 5 → „Then route:" has its Route A builder prompted, but
-for the Impeccable references, since nothing is designed:
+for the references a design build reads (the playbooks, `docs/engine/assessments.md` →
+„The craft floor" and „Polish", `docs/engine/refuse.md`), since nothing is designed:
 
 - **the facts**: Step 5's copy put in place; the stamp moved as
   `docs/site/facts.md` → „Step 5 — Apply and stamp" says, to the commit checked; and under

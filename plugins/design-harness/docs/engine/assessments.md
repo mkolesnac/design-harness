@@ -22,7 +22,8 @@ ignore file) is left out. Its „Refuse" list is `docs/engine/refuse.md`.
 
 - **Both run, each an isolated background agent.** Neither sees the other's output or
   the owner's notes; B may start first, and A never sees what B found. No finding
-  reaches the owner before the synthesis.
+  reaches the owner before the synthesis, save at a stop the procedure asks before it (a
+  whole-site run's structure stop, `docs/site/whole-site.md` → „Where a site run stops").
 - **A skipped detector fails the diagnosis**, unless the detector is missing or crashes
   after a real attempt: then B reports the scan unavailable and the run goes on.
 
@@ -100,7 +101,8 @@ reliable overlay is available and uses the fallback signal B reported. Then the 
 notes are taken (step 0) and the before score is recorded („The score" → „Its record").
 
 The owner is asked nothing the run can settle itself. Findings are ranked by the outcome
-`PRODUCT.md` names; the scope is the owner's note (step 0); a constraint is a binding
+`PRODUCT.md` names; how much is taken on is the run's recommendation (`docs/engine/steps.md`
+→ 4), within the scope step 0 set, every note answered as step 0 says; a constraint is a binding
 rule, and a fix one blocks is asked as `docs/engine/steps.md` → 3 → „A P1 or P2 finding
 whose recommended fix a binding rule blocks" says; an assumption made in place of a
 question is listed for step 4's print. Each finding is mapped to its fix by
@@ -137,7 +139,8 @@ Under a maximum below 40 the band is read from the share: 24/32 is 75 %, Good.
 The orchestrator stores the before score at step 3 and the after score at step 6, under
 one target string at both: the scoped page's path on the dev server (`/pricing/`; the
 homepage as `index`); where the run scoped the whole surface, or a part with no path of its own
-(a drawer, a modal), the surface's name (`surfaces.<s>`: `web`, `app`); for a README, its
+(a drawer, a modal), the surface's name (`surfaces.<s>`: `web`, `app`); on a product UI's
+second area, its start route (`/team`); for a README, its
 path. A slug is never written by hand.
 
 1. `design-harness impeccable critique-storage slug "<target>"` checks the target; where
@@ -148,7 +151,7 @@ path. A slug is never written by hand.
 3. The write, its metadata as JSON:
 
    ```
-   IMPECCABLE_CRITIQUE_META='{"target":"<the scope as the owner put it>","total_score":<n>,"max_score":<n>,"na_heuristics":"<comma-separated numbers, or empty>","p0_count":<n>,"p1_count":<n>}' \
+   IMPECCABLE_CRITIQUE_META='{"target":"<the target>","total_score":<n>,"max_score":<n>,"na_heuristics":"<comma-separated numbers, or empty>","p0_count":<n>,"p1_count":<n>}' \
      design-harness impeccable critique-storage write "<target>" <body file>
    ```
 
@@ -350,7 +353,9 @@ filter, sort and tag controls at once.
 ## Personas
 
 Five archetypes, each exposing failures one reviewer's eye misses. Two or three are
-chosen by the table below; each walks the primary action, and their red flags are
+chosen by the table below; for a surface it has no row for (a README, a settings screen),
+the two or three whose failures its reader and its primary action meet most, each named
+with why. Each walks the primary action, and their red flags are
 reported specifically, never as general concerns.
 
 | The surface | Personas | Why |
@@ -447,7 +452,8 @@ its named deviations outrank a check; the builder's own habit does not.
 
 The spec's last playbook (`docs/engine/steps.md` → 5): the builder's closing pass over
 what it built. Where a procedure narrows it (a piece alone, a README), the procedure's
-words hold.
+words hold; on a piece alone (`docs/site/core.md` → 2b, item 6 (5)) its brief, with the
+readers' words on that candidate, stands for the spec wherever this section names the spec.
 
 - **Refinement, never a hidden redesign.** It keeps the incumbent look, content,
   behaviour and everything outside the spec's scope. The incumbent is the surface's
@@ -484,7 +490,10 @@ The cause is fixed at the narrowest correct level.
 The builder uses the feature itself at the surface's viewports, through the capture
 tools its prompt names, and settles whether the path is functionally complete, the known
 constraints or deliberately unfinished work, and which states, content lengths, roles
-and input methods its users will meet.
+and input methods its users will meet. It presses nothing a capture of its procedure may
+not press (on a product UI, `docs/ui/core.md` → 2 → „Reaching a state"; a form's send
+control only as `docs/engine/steps.md` → 2 lets a capture press it); a control it may not
+press has its states read from the code and named in its return as read, not pressed.
 
 ### Triage
 
@@ -529,7 +538,7 @@ No corner is perfected while the rest stays below the same bar.
 Walk the whole path again, with mouse, keyboard and touch where they apply, and check:
 phone, intermediate and wide widths; loading, empty, error, success, disabled, long and
 missing content; zoom, contrast, focus, semantics and screen-reader names; console
-errors, layout shift, interaction latency and image loading; the supported browsers;
+errors, layout shift, interaction latency and image loading, in the browser the run's capture tools drive;
 agreement with the
 incumbent record, neighbouring features and the spec's scope. The detector runs once,
 over the changed markup, as the builder's prompt says, never as a second pass. Real

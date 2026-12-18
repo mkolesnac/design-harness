@@ -311,9 +311,9 @@ today's (step 2's capture), each at the judging viewport, light above dark (`doc
 
 **The spec** is the engine's, with the new outline and the first screen verbatim in
 place of the copy, each picture to be made with its kind and, where it moves, the line
-step 4 printed of what its motion shows, and the Impeccable references
-`skills/impeccable/reference/clarify.md` (the words), `distill.md` (what goes) and, last,
-`docs/engine/assessments.md` → „Polish", as the engine says. Its acceptance criteria include at least: the first
+step 4 printed of what its motion shows, the Impeccable references
+`skills/impeccable/reference/clarify.md` (the words) and `distill.md` (what goes), and,
+last, `docs/engine/assessments.md` → „Polish", as the engine says. Its acceptance criteria include at least: the first
 screen answers what, who, why and how to start; every fact the facts check found stale
 holds; `doc-rules` reports nothing; and each picture reads in both modes at the column's
 width.
@@ -323,7 +323,15 @@ engine's prompt save what this replaces: it reads the spec, `PRODUCT.md` and `DE
 writes the README in Markdown (and each file a section moves to), never
 `docs/engine/assessments.md` → „The craft floor", `docs/engine/refuse.md` or an
 implementation skill (a README has none), and runs no
-`impeccable detect`. Then:
+`impeccable detect`. Its closing polish pass (`docs/engine/assessments.md` → „Polish") is
+a README's words: its incumbent is the spec's outline and first screen (the pictures are
+the next agent's, and keep their marker lines here); its evidence is the README as
+`design-harness md-preview <the README> --out <scratchpad>/readme-polish` shows it, in
+both of GitHub's modes at the judging and the phone viewport, in place of the engine's
+capture tools; of „Polish the whole path" it applies „Layout and type" and „Content and
+code", and of „Verify and finish" those two viewports, the modes and the diff; no state,
+interaction or detector check runs: `doc-rules`, run where „The checks" below says, takes
+their place. Then:
 
 - **Facts come from the repository**: a command the README tells the reader to run is one
   the facts check found holds, or one the builder read in the code; a claim is one

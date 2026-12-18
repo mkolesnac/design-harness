@@ -1,6 +1,7 @@
 # The „Refuse" list
 
-The category's defaults a builder does not reach for unless the brief earns them, the
+The category's defaults a builder does not reach for unless the brief, or the look the
+build keeps, earns them, the
 craft habits that go with them, and two rules of direction. The builder of a `site` or
 `ui` surface reads this doc whole, with `docs/engine/assessments.md` → „The craft floor"
 (`docs/engine/steps.md` → 5); a README's builder reads neither. How a site earns an item
@@ -16,10 +17,11 @@ item.
 ## Earning an item
 
 These are the category's defaults, not bans: the brief's own words (the spec, its picked
-direction, its named deviations) earn any of them, save the kicker or eyebrow, which no
-brief earns back. On a `site` surface `docs/site/core.md` → 3 → „The „Refuse" list on
-this site" says instead how an item is earned, the eyebrow included, and which one item,
-held in `PRODUCT.md`, no brief earns. Reaching for one where the axis is free means the builder was not
+direction, its named deviations) and the committed look the build keeps (its incumbent,
+`docs/engine/assessments.md` → „Polish") earn any of them, save the kicker or eyebrow,
+which no brief earns back. On a `site` surface `docs/site/core.md` → 3 → „The „Refuse"
+list on this site" also says how an item is earned, the eyebrow included: there the one
+item no brief earns is the one `PRODUCT.md` holds. Reaching for one where the axis is free means the builder was not
 deciding; seeing that means rewriting the element, not softening it.
 
 ## Page scaffolds

@@ -48,7 +48,10 @@ which sets a change walks; a file added to a set here is added there
 - `skills/lessons/SKILL.md` (every run's step 8 starts it, and L1–L3 start in it);
 - the fixture's settings file, `tests/fixtures/profile/design-harness.json`;
 - `docs/engine/methods.md`, the methods the assessments use, each section checked to
-  exist under the name cited and read where a run's step turns on it.
+  exist under the name cited and read where a run's step turns on it;
+- `docs/engine/assessments.md` and `docs/engine/refuse.md`: the assessments, the score
+  and its record, severity, the craft floor, polish and the „Refuse" list, read the same
+  way.
 
 `docs/settings.md` is consulted, in every set, where a setting's, a record's or a
 default's meaning or absence is in question; sets 1 and 5 read it in full.
