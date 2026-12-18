@@ -109,7 +109,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     `samplePrompt`). Where any sheet holds a live page, an `interactive` page included,
     `compare.html` shows each sheet's entries one at a time, pages live and pictures as
     pictures, with a button for each version, sample, entry and width, the folder `blind/`
-    served with `design-harness static-server`. The owner sees
+    served with `design-harness static-server`. In a cloud session, where neither a path nor a
+    served address reaches the owner, the page is published as a private page and the sheets are attached to the
+    message that asks (`.claude/commands/commit.md` → „The trial", item 4). The owner sees
     both and answers two questions: which is better („X is better", „Y is better", „No
     difference" or „Both are bad"), and whether the better one is „Good enough" or „Only less
     bad", an answer used only where they picked a side. `trial.mjs reveal <folder> --pick

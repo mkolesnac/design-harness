@@ -135,6 +135,30 @@ describe('design-harness show', () => {
     expect(pending(readNotes('sess-cli', { home }))).toEqual([]);
   });
 
+  test('in a cloud session someone is there to answer, it says how to hand the files over', () => {
+    const home = tempDir();
+    const sheet = join(home, 'looks.png');
+    const page = join(home, 'compare.html');
+    writeFileSync(sheet, 'a');
+    writeFileSync(page, '<!doctype html>');
+    const r = run([`${sheet}::The three looks`, page], { HOME: home, CLAUDE_CODE_REMOTE: 'true', CLAUDE_CODE_SESSION_ATTENDED: '1' });
+    expect(r.status).toBe(0);
+    expect(r.stdout).toBe(`[The three looks](${sheet})\n[compare.html](${page})\n`);
+    expect(r.stderr).toMatch(/nothing opened \(a cloud session\)/);
+    expect(r.stderr).toMatch(/show: a cloud session: these paths are on the cloud machine/);
+    expect(r.stderr).toMatch(/Attach the picture to the message that asks about it/);
+    expect(r.stderr).toMatch(/Publish the page as a private page/);
+  });
+
+  test('an unattended cloud session gets no note: nobody is there to hand anything to', () => {
+    const home = tempDir();
+    const sheet = join(home, 'looks.png');
+    writeFileSync(sheet, 'a');
+    const r = run([sheet], { HOME: home, CLAUDE_CODE_REMOTE: 'true', CLAUDE_CODE_SESSION_ATTENDED: '0' });
+    expect(r.status).toBe(0);
+    expect(r.stderr).not.toMatch(/Attach/);
+  });
+
   test('a missing file fails before anything is opened', () => {
     const r = run(['/no/such/sheet.png'], { CLAUDE_CODE_SESSION_ATTENDED: '0' });
     expect(r.status).toBe(1);

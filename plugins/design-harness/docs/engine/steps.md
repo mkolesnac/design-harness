@@ -944,7 +944,8 @@ question each say what the other two do not:
 - **The message links the sheet,** right before the call, after the rest of this step's print
   where it is printed with it: first `design-harness show <the sheet's absolute path>`, which
   opens the sheet on the owner's screen and prints its link line, then that line pasted as the
-  reply's own text, a markdown link whose target is the sheet's full absolute path. A link
+  reply's own text, a markdown link whose target is the sheet's full absolute path (in a
+  cloud session, the sheet attached to that message instead, as `show` says there). A link
   written in the session's reasoning, or a sheet named without its link, is not shown: while
   the question is open the owner may see only the question, whose text can be neither
   clicked nor copied. The `require-sheet-link` hook refuses the question about a sheet
@@ -1405,7 +1406,10 @@ proposed.
   served page's full URL. A directory is not a link to its files. A sheet or picture the
   owner is asked about is also opened for them: `design-harness show <path>…` opens it in
   the system's viewer (none in an unattended or a cloud session) and prints the link line
-  to paste (4 → „A choice between pictures is made on one sheet").
+  to paste (4 → „A choice between pictures is made on one sheet"). In a cloud session the
+  owner can open neither a path nor a served address on its machine: the picture is
+  attached to the message, and the page is published as a private page whose address is
+  the link, as `show` and `static-server` say when they run there.
 - **The user is asked only which direction to take**, and only when step 4 rendered
   more than one (step 4 → „Then exactly one of three things"), beside the stops the
   procedure names and the learnings step 8 proposes. Everything else is printed with
