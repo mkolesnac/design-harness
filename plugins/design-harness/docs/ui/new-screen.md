@@ -21,9 +21,8 @@ that asks for a screen the surface does not have, the run proposing its route. A
 overlay or tab on a screen that exists (a modal, a drawer) is not a new screen: it is a
 screen run on its host screen, which adds it.
 
-**The look is the surface's.** The screen is a surface inside an established world
-(`skills/impeccable/reference/new-work.md` → 3 → „Create a whole surface inside an
-established world"). It takes the surface's colours, type and components, and the frame
+**The look is the surface's.** The screen is a whole screen inside a settled look
+(`docs/engine/directions.md` → „How much is open"). It takes the surface's colours, type and components, and the frame
 the screens of its kind share: the navigation, the screen's title and its primary action,
 the order of filters and content. Until the build, that frame is read from how those
 screens are built (step 2's captures, the frame Assessment A returns at 3); at step 5 the
@@ -154,19 +153,18 @@ inventory.
 - **The change is a rework** (`docs/engine/steps.md` → 3 → „Decide what the change
   needs"), rendered as below and built through the structural route (5).
 - **The directions** are `docs/ui/core.md` → 3 → „Rework"'s, with these changes:
-  - **The roll is the surface scope's.** The lead runs new-work's sections 1 and 3, with
-    `design-harness impeccable concept-seed --scope surface --mode <mode>`, and not
-    „Commit the world": the colours, faces and components are `DESIGN.md`'s and the token
-    source's, as the lead finds it by new-work's section 1 (a file „Design-run
+  - **The roll is the surface scope's.** The lead runs `docs/engine/directions.md`, with
+    `design-harness impeccable concept-seed --scope surface --mode <mode>`: the colours,
+    faces and components are `DESIGN.md`'s and the token source's, as the lead finds it
+    by `docs/engine/directions.md` → „What a run starts from" (a file „Design-run
     instructions" name for the token source binds step 5, not this step), and every mock
     is drawn from them and anchored on step 2's captures of the screens of its kind. A
     card names the surface's look once and spends its words on the composition: which
     data leads, how it is drawn, the density, the mechanics, where it moves. The
     directions the bullets below require — one built as the nearest screen of its kind is (the card names
-    which), one onto an existing screen where 2b found one — are among the two or three
+    which), one onto an existing screen where 2b found one — are among the three
     rendered, each in place of a dealt structure, the dealt lead kept, its card saying
-    which structure it replaced; where the bullets below require two, three are
-    rendered.
+    which structure it replaced.
   - **One direction is built as the nearest screen of its kind is**, its anatomy and
     patterns holding the brief's data, in place of „the current surface, evolved",
     which a new screen does not have. It is left out where the surface has no screen of
@@ -202,7 +200,7 @@ inventory.
 ## 5 — Build
 
 - **Always the structural route** (Route B, `docs/engine/steps.md` → 5 → „Then route").
-  The brief in shape's Phase 3 format carries the owner's items, each under its heading.
+  The brief (`docs/engine/directions.md` → „The brief") carries the owner's items, each under its heading.
   The plan's first phase adds the route — its file under `surfaces.<s>.pagesDir`, the
   path written out — and its entries, in every file that draws the navigation or the
   screen they stand in, each path written out; the next phases build the body.
@@ -226,7 +224,7 @@ inventory.
   place it is done and the way there.
 - **`DESIGN.md`** gains only the description of a component the screen adds that the
   surface did not have, as „Named deviations" says: an ordinary extension does not
-  rewrite it (`skills/impeccable/reference/new-work.md` → 5).
+  rewrite it (`docs/engine/directions.md` → „What a run starts from").
 
 ## 6 — Verify
 

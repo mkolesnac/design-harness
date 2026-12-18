@@ -1644,7 +1644,7 @@ a clone („The settings, P0") is the tool's output, not that line.
   to a draft, and whose review ends on „Send invoice". The empty account holds no client:
   the run adds one through the surface for the walk, noted and removed afterwards; the
   source-files step takes a `.txt` file the run writes to the scratchpad. Assessment A returns a rework; the
-  directions lead renders two directions, the evidence favouring one.
+  directions lead renders three directions, the evidence favouring one.
   **(b)** As above, but the session's environment carries no password for any account,
   and no sign-in is saved.
 - **Expected route:** `docs/ui/run.md` → „The scope": one screen with a note,
@@ -1822,7 +1822,7 @@ a clone („The settings, P0") is the tool's output, not that line.
   - the rate item is asked once, before anything is drawn, with „One record, one place"
     by name; the narrower item is built and reported;
   - the directions lead runs `design-harness impeccable concept-seed --scope surface
-    --mode operate` and not „Commit the world"; every mock takes `app/src/tokens.css`
+    --mode operate`; every mock takes `app/src/tokens.css`
     and `DESIGN.md` as they are and keeps the main navigation and the title with one
     primary action; one direction is built as the invoice list is, one takes the job
     onto `/invoices` → „Sent" (grouped by agency), set beside its capture; no direction
@@ -1832,7 +1832,7 @@ a clone („The settings, P0") is the tool's output, not that line.
     app lacks (the date an invoice was paid would have to be stored), and the finding
     on `/invoices` with its command; the new lines pass the copy reader and
     `evaluate-copy` as the product-UI set says;
-  - Route B: the brief in shape's Phase 3 format; the plan's first phase adds
+  - Route B: the brief (`docs/engine/directions.md` → „The brief"); the plan's first phase adds
     `app/src/routes/earnings.html` and the entry in the main navigation of every route
     that draws it, each path written out; the implementer reads
     `app/docs/components.md` in full and `DESIGN.md`; nothing is invented for the

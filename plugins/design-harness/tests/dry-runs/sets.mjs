@@ -26,6 +26,8 @@ const COMMON = [
   'docs/engine/methods.md',
   'docs/engine/assessments.md',
   'docs/engine/refuse.md',
+  // How a run proposes directions and draws them.
+  'docs/engine/directions.md',
 ];
 
 const SITE = [
@@ -37,6 +39,8 @@ const SITE = [
   'docs/site/app-pictures.md',
   'docs/site/verification.md',
   'docs/site/settle.md',
+  // The site's principles, which the deal prints.
+  'docs/site/persuade.md',
   'tests/fixtures/profile/site/',
   'tests/fixtures/profile/docs/',
   // What a run's material agent reads of the product's own words: the README, docs/ above
@@ -58,6 +62,8 @@ const SITE = [
 
 const UI = [
   'docs/ui/',
+  // The Read principles, which a run reaches where an app's PRODUCT.md says it is read.
+  'docs/readme/read.md',
   'tests/fixtures/profile/app/',
   'tests/fixtures/profile/docs/product-facts.md',
   'tests/fixtures/profile/docs/support-replies.md',
@@ -68,7 +74,11 @@ const UI = [
 ];
 
 const README = [
-  'docs/readme/',
+  // Every file under docs/readme/ but read.md, which no README run reads (UI, above).
+  'docs/readme/core.md',
+  'docs/readme/run.md',
+  'docs/readme/setup.md',
+  'docs/readme/sync.md',
   'tests/fixtures/profile/docs/readme/',
   'tests/fixtures/profile/README.md',
   'tests/fixtures/profile/CLAUDE.md',

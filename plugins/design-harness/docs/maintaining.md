@@ -413,10 +413,11 @@ changes how a run behaves halfway through a project. A run never reads a global 
 `generate-image` and `surface-brief` (read only) run in the plugin's Node code, ported from the engine 0.1.18's source
 (Apache-2.0; each file's header names its source and what changed), and print what the
 engine printed for them, but for the commands they name (`design-harness impeccable
-<verb>`), `context`'s daily update check (gone, with its `UPDATE_AVAILABLE` line) and the
-layout deal's challengers (gone: `concept-seed` deals from the agent's own candidates
-alone, and says so; its safer and bolder registers steer the agent's own list, at
-surface scope too). Only detection goes to the downloaded engine: `detect`,
+<verb>`), `context`'s daily update check (gone, with its `UPDATE_AVAILABLE` line) and
+what `concept-seed` printed for Impeccable's own flow (gone: its decision page, its
+challengers, pick and canon cards, its build path and its direction scope; it deals at
+surface scope only, from the agent's own candidates, and its safer and bolder registers
+steer the agent's own list). Only detection goes to the downloaded engine: `detect`,
 `live-server` (through `design-harness detect-overlay`) and the `engine-probe` doctor
 sends; any other verb is refused. Nothing contacts impeccable.style. The seed ledger and
 salt stay where Impeccable kept them (`.impeccable/questions/seeds/`,
@@ -431,8 +432,8 @@ An update is its own change, never part of a design run.
 | `skills/impeccable/` | github.com/pbakaus/impeccable, the `.claude/skills/impeccable/` folder of the tag, trimmed | skill 4.8.0 (tag `skill-v4.8.0`), engine 0.1.18 (`scripts/VERSION`) | Apache-2.0: `skills/impeccable/LICENSE` and `NOTICE` |
 
 **The copy is trimmed, never edited.** It holds what a run reads or runs: the guides in
-`reference/` the procedure cites or a cited guide's passage sends an agent to, the three
-`mode-*.md` files `concept-seed` prints as its MODE RULES, and in `scripts/` the launcher
+`reference/` the procedure cites or a cited guide's passage sends an agent to, and in
+`scripts/` the launcher
 and what the engine reads beside it (`command-metadata.json`, `VERSION`,
 `engine-checksums.txt`). Each of those files is byte-for-byte upstream's; never edit one.
 Left out on purpose: `SKILL.md` (runs are handed guides by path, so the folder is no
@@ -443,13 +444,16 @@ two agents (the finish reviewer and the asset producer, which no step starts), t
 mode's browser scripts and the font index the comp-led build's `font-match` reads. A link in a
 kept guide to a left-out one leads nowhere; each sits in a passage the procedure does
 not take (native platforms, live mode, Impeccable's `init`, the comp-led build and its
-finish review). The fix playbooks' closing „hand off to `/impeccable polish`" names no
+finish review, and, in the links to the left-out new-work guide, a new look, which a run makes only
+where `docs/engine/directions.md` → „What a run starts from" says). The fix playbooks'
+closing „hand off to `/impeccable polish`" names no
 command a run has: the builder's spec ends with `docs/engine/assessments.md` → „Polish"
 (`docs/engine/steps.md` → 5). The engine binary is not in the plugin either: the launcher downloads it
 on the first detection into `~/.impeccable/bin/<engine version>/` (or under
 `IMPECCABLE_HOME`) and refuses it unless its SHA-256 matches
-`scripts/engine-checksums.txt`; `design-harness doctor` probes it. `concept-seed` reads
-the three `mode-*.md` files from this folder for its MODE RULES.
+`scripts/engine-checksums.txt`; `design-harness doctor` probes it. `concept-seed` prints
+as its SURFACE RULES the two sections of the surface's principles, `docs/ui/operate.md`,
+`docs/site/persuade.md` or `docs/readme/read.md`.
 
 **Intent is no longer vendored.** Its four skills (`evaluate`, `fortify`, `journey`,
 `organize`, github.com/ghaida/intent at `v1.7.4`, CC0-1.0) were copied into the plugin
@@ -462,6 +466,12 @@ like any other procedure text; a new Intent release is not followed.
 those three guides were rewritten as the plugin's own text, `docs/engine/assessments.md`
 and `docs/engine/refuse.md` (each names its source), and the copies removed. They are
 the plugin's to change like any other procedure text.
+
+**Impeccable's new-work, shape, visualize and the three mode guides are no longer
+vendored.** On 2026-12-18 the parts the runs read were rewritten as the plugin's own
+text, `docs/engine/directions.md` and the surfaces' principles (`docs/ui/operate.md`,
+`docs/site/persuade.md`, `docs/readme/read.md`), the rest left out, and the copies
+removed. `directions.md` names its source.
 
 ### Updating Impeccable
 
@@ -489,14 +499,14 @@ the plugin's to change like any other procedure text.
    own: check whether it is third-party code and record what was found.
 4. Read the diff of `skills/impeccable/reference/` for everything the procedure relies
    on by name, and fix the plugin's docs and skills (`docs/engine/`, `docs/site/`,
-   `docs/ui/`) where one moved or changed meaning: new-work's directions, "Comp-led:
-   the comp is a measured contract" and "Inspect and finish"; `visualize.md`'s comp
-   rules and plates; the DESIGN.md format in `document.md`; the three `mode-*.md` files;
-   and the engine's verbs `detect` and `live-server` (`design-harness detect-overlay`
+   `docs/ui/`) where one moved or changed meaning: the playbooks the builder follows;
+   the DESIGN.md format in `document.md`; and the engine's verbs `detect` and
+   `live-server` (`design-harness detect-overlay`
    parses the JSON line `live-server --background` prints, stops it with `live-server
    stop --keep-inject`, and calls the injected `detect.js`'s
-   `window.impeccableDetectAsync`). The plugin's own jobs (`tools/impeccable/`) and
-   assessments (`docs/engine/assessments.md`, `docs/engine/refuse.md`) follow no new
+   `window.impeccableDetectAsync`). The plugin's own jobs (`tools/impeccable/`),
+   assessments (`docs/engine/assessments.md`, `docs/engine/refuse.md`) and directions
+   (`docs/engine/directions.md` and the surfaces' principles) follow no new
    release: read the release's changes to them for anything worth taking by hand, as
    for any other reference.
 5. **The `IMAGE:` line contract** is the plugin's own now, and a release does not move

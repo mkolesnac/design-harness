@@ -52,14 +52,15 @@ describe('the records and the directives', () => {
     const root = project({ '.git/': '', 'PRODUCT.md': `# P\n\n${STAMP}\n` });
     const r = await context(root, [], { OPENAI_API_KEY: 'sk-test' });
     expect(r.out).toContain('`design-harness impeccable generate-image --prompt "..." --out <file>` (gpt-image-2.5-flare');
-    expect(r.out).toContain('WORLD_DISCOVERY_REQUIRED');
+    expect(r.out).toContain('NO_LOOK_YET: PRODUCT.md exists, but there is no DESIGN.md and no look in code yet');
+    expect(r.out).not.toMatch(/reference\/|BUILD_PATH|buildPath/);
     expect(r.out).not.toContain('UPDATE_AVAILABLE');
   });
 
-  test('no PRODUCT.md: the init lines first', async () => {
+  test('no PRODUCT.md: the plugin\'s line first, pointing at the setup, not at Impeccable\'s init', async () => {
     const r = await context(project({ '.git/': '' }));
-    expect(r.out.startsWith('NO_PRODUCT_MD: This project has no PRODUCT.md yet. For `init`')).toBe(true);
-    expect(r.out).toContain('PRODUCT_INIT_REQUIRED');
+    expect(r.out.startsWith('NO_PRODUCT_MD: This folder has no PRODUCT.md, so there is no product truth to judge against.')).toBe(true);
+    expect(r.out).not.toMatch(/reference\/|INIT_REQUIRED/);
   });
 
   test('a native platform drops the detector line', async () => {

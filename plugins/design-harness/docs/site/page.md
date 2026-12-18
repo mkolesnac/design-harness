@@ -120,7 +120,7 @@ where it is a decision-stop item; in a creation, by the creation:
 A site rework's comp round is — the language pairs while the look is exploring
 (`docs/site/look.md` → 3 → „B. The language"), the roll's comps of a page rework once the
 look is settled, then, after the owner's pick, the picked composition's section comps (3
-→ „C") — and the comps are the target the drawn first screens are checked against before they are built, as Impeccable's comp contract checks a build. Without image
+→ „C") — and the comps are the target the drawn first screens are checked against before they are built (`docs/engine/directions.md` → „The build path" → „The comp check"). Without image
 generation (`docs/site/core.md` → „Build paths" → „Without image generation"), the
 language pairs and the roll's comps are HTML sketches of the same screens, the picked
 composition's section comps are skipped and the builder draws from the card. A run that
@@ -636,8 +636,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   design language (`docs/site/look.md` → 3a), judged on the hero and one feature section
   at full size before any page is drawn; once settled, the run works inside the fixed
   core and a page rework deals the page three compositions and draws the one the owner
-  picks (C). **While the look is exploring there is no `concept-seed` roll:** at
-  direction scope a roll deals worlds from Impeccable's catalogue, and here the
+  picks (C). **While the look is exploring there is no `concept-seed` roll:** the
   directions (`docs/site/look.md` → 3 → „B. The language") are the exploration, written
   from the argument, the site's records and the craft bar's ambition (what the agent that writes them is
   given: there, „The directions agent's brief holds what is settled, and no taste of the
@@ -707,24 +706,18 @@ stylesheet as built are what its first screens are drawn in and checked against 
   its lines have passed the copy path) and runs
   `design-harness impeccable concept-seed --scope surface --mode persuade` from the
   site's root (`surfaces.<s>.root`; in a worktree, `cd <that root> && …`, as
-  `docs/engine/steps.md` → „Who does what" allows), following what it prints and new-work's surface
-  round (`skills/impeccable/reference/new-work.md`) up to the choice, which is the
-  owner's at „The compositions" („Where a site run stops") rather than on a
-  `serve-question` page. It orders its own grounded candidates for the page by resonance
-  — structures that tell the picked argument, each a grouping of the proofs into
+  `docs/engine/steps.md` → „Who does what" allows), following what it prints and
+  `docs/engine/directions.md` → „The deal" up to the choice, which is the owner's at „The
+  compositions" („Where a site run stops"). It orders its own candidates for the page —
+  structures that tell the picked argument, each a grouping of the proofs into
   sections, what carries each section, the rhythm of grounds down the page and how the
-  app is staged — and the dice deal three of them. It fuses each challenger the roll
-  deals and weighs it against the dealt three on audience identification and product
-  clarity; a challenger lends a form and its discipline, not its clothes, so its palette
-  and materials are carried into the fixed core or into new treatments the card names
-  (`docs/site/core.md` → 3 → „The identity's open layer"), and a declined one still
-  raises the dealt structure it beats in one discipline, named on that card. The agent
+  app is staged — and the dice deal three of them. The agent
   returns the seed reference with the cards; a set without one was written by hand and
   is redone. A dealt structure whose sections share their carriers and order with
   today's page, or with another dealt one, is replaced by the next of the agent's own
-  ranked candidates, named so on the sheet. A project's overrides of Impeccable's
-  passages (`docs/site/core.md` → 3 → „Impeccable's passages a project overrides") hold
-  for what the roll deals and prints too.
+  ranked candidates, named so on the sheet. A project's overrides of the plugin's
+  passages (`docs/site/core.md` → 3 → „Passages a project overrides") hold for what the
+  roll deals and prints too.
 
   **The argument and the structure split the page.** The argument fixes the belief, the
   proofs and their ranking, and the lines; where today's argument is kept, the card
@@ -784,8 +777,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   **The comps.** Each card is shown as two comps — its hero and the body section the
   card names as its signature — each one screen at the judging viewport at full
   fidelity, made with `design-harness impeccable generate-image --size 1536x864
-  --quality high` into the scratchpad under `skills/impeccable/reference/visualize.md`'s
-  comp discipline and the COMPS rules the roll printed for this mode, the three cards'
+  --quality high` into the scratchpad under `docs/engine/directions.md` → „Drawing a
+  direction" and the DRAWING rules the roll printed for this mode, the three cards'
   comps together. Each prompt carries what the product is in one paragraph
   (the product facts → „In one paragraph"), the two screens' copy from the picked
   argument, the card's structure and finish for those sections and, on the hero, its
@@ -810,7 +803,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   the roll's own metadata. The owner picks one, combines two, names a change or asks for
   a new hand („Where a site run stops" → „The compositions"): a change or a combination
   is redrawn as its card's comps; a new hand re-runs `concept-seed` with `--from <the
-  seed key> --reroll <n>` (counting up from 1) and, where the owner asked for one,
+  seed reference> --reroll <n>` (counting up from 1) and, where the owner asked for one,
   `--register safer` or `--register bolder`, and is drawn as three new cards.
 
   **The picked composition's other sections are comped before any is drawn.** Once the
@@ -822,7 +815,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   `--ref` with the same sentence on what it gives, the prompt carrying what the product
   is, the section's lines, the card's structure and finish for that section („What
   carries each section's finish is on the card", above), each picture of the app
-  described from its brief, and the fixed core's values and the roll's COMPS rules as
+  described from its brief, and the fixed core's values and the roll's DRAWING rules as
   the first two comps carry them. Before any is rendered, every section of the
   composition whose heading or lead the argument does not hold, an uncomped one
   included, goes through the copy path once, together (above); the builder's return
@@ -874,7 +867,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   inside a generated picture, whose legibility the picture reader judges, each capture's
   scale, no horizontal scroll at the phone width, the sections countable on the
   thumbnail), and the directions agent beside the comps, naming for each comped section
-  what its comp dared that the drawn screen did not (Impeccable's comp contract). The
+  what its comp dared that the drawn screen did not (`docs/engine/directions.md` → „The
+  build path" → „The comp check"). The
   builder answers all of it in one redraw; what a reader still names after it reaches
   the sheet marked with its words. Then the craft-bar readings put its pieces and
   graphics beside the craft bar's and the anchors (`docs/site/core.md` → 3 → „Beside the
@@ -1016,8 +1010,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
 - **A picture of the app on a language pair and on a first screen.** On a generated
   language pair (`docs/site/look.md` → 3 → „B. The language") it is described in its
   prompt from its brief — the screen, its records, the names, numbers and states the
-  model is to draw — as Impeccable's comps carry real content
-  (`skills/impeccable/reference/visualize.md`); where the project has a `ui` surface, the
+  model is to draw — as a comp carries real content
+  (`docs/engine/directions.md` → „Drawing a direction"); where the project has a `ui` surface, the
   brief's capture may go in as a reference image (`--ref`), the prompt saying it gives
   the screen's content and structure, not the look (`docs/site/app-pictures.md`). The
   pair sets where the app stands, how large, and the ambition of its treatment — its

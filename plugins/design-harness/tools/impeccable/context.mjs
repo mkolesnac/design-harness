@@ -8,7 +8,9 @@
  * artifact_schema.rs, ported to Node. Changed from the engine: no daily update
  * check (nothing here contacts impeccable.style, so UPDATE_AVAILABLE is never
  * printed); no iOS or Android reference is inlined (the plugin does not carry
- * them); the commands it prints are `design-harness impeccable <verb>`.
+ * them); the commands it prints are `design-harness impeccable <verb>`; no build-path
+ * line or offer (the surface's procedure names the path); its lines for a folder without
+ * PRODUCT.md or DESIGN.md are the plugin's own and point at its docs, not Impeccable's guides.
  */
 import { existsSync, mkdirSync, statSync, writeFileSync, accessSync, constants } from 'node:fs';
 import { delimiter, dirname, isAbsolute, join, relative, resolve } from 'node:path';
@@ -19,8 +21,6 @@ import {
 
 /** How a printed directive names a sibling job. */
 export const verbCmd = (verb) => `design-harness impeccable ${verb}`;
-/** Impeccable's own slash command, as its NO_PRODUCT_MD lines name it. */
-const SKILL_COMMAND = '/impeccable';
 /** The model the fallback picture generator calls (generate_image.rs DEFAULT_MODEL). */
 export const IMAGE_MODEL = 'gpt-image-2.5-flare';
 // Claude Code cuts Bash output at 30,000 characters; the headroom keeps the trailing directives visible.
@@ -65,36 +65,6 @@ export class Parts {
 }
 
 // ─── directives ──────────────────────────────────────────────────────────────
-
-function recordedBuildPathAt(root) {
-  let found = null;
-  for (const name of ['config.json', 'config.local.json']) {
-    const raw = readJson(join(root, '.impeccable', name));
-    const bp = raw && typeof raw === 'object' ? raw.buildPath : undefined;
-    if (bp === 'comp' || bp === 'code') found = { value: bp, source: `.impeccable/${name}` };
-  }
-  return found;
-}
-
-/** The build-path default a project recorded, and the file it came from, or null. */
-export function recordedBuildPath(ctx, cwd) {
-  const roots = [];
-  for (const r of [ctx.projectRoot || cwd, ctx.repoRoot]) {
-    if (!r) continue;
-    const a = resolve(r);
-    if (!roots.includes(a)) roots.push(a);
-  }
-  for (const root of roots) {
-    const f = recordedBuildPathAt(root);
-    if (f) return f;
-  }
-  return null;
-}
-
-function appendBuildPath(parts, ctx, cwd) {
-  const bp = recordedBuildPath(ctx, cwd);
-  if (bp) parts.push(`BUILD_PATH_DEFAULT: ${bp.value} (from ${bp.source}). Author Persuade and Experience direction and surface rounds with this as buildPath.value and toggle: true; Operate and Read surfaces are code-led whatever is recorded here, and concept-seed prints the path for each surface. A flip on the page binds that session only and is never written back, because a default is already recorded here. New-work's one-time offer to record a flipped value applies only where no default exists, which is why you are not seeing this line on those projects.`);
-}
 
 function appendImageGen(parts, env) {
   if (!env.OPENAI_API_KEY) return;
@@ -224,8 +194,6 @@ const DESIGN_SIDECAR_SCHEMA_VERSION = 2;
 const PRODUCT_V4_SECTIONS = ['Positioning', 'Operating Context', 'Evidence on Hand', 'Product Principles'];
 const PRODUCT_DEPRECATED_SECTIONS = [['Register', 'v4 replaced the brand/product register axis with the four visitor modes (Persuade, Operate, Read, Experience), which are chosen per surface and persisted in that surface\'s brief. Nothing reads `## Register` any more.']];
 const KNOWN_CONFIG_KEYS = ['hook', 'detector', 'updateCheck', 'stalenessCheck', 'projectRoots', 'buildPath', 'browser', 'telemetry', '$schema', 'version'];
-const BUILD_PATH_VALUES = ['comp', 'code'];
-const DIRECTION_WORK_PATHS = ['.impeccable/surfaces', '.impeccable/mocks/decision'];
 const KNOWN_DETECTOR_KEYS = ['ignoreRules', 'ignoreFiles', 'ignoreValues', 'designSystem', 'extensions'];
 const NATIVE_EVIDENCE_PATHS = [
   ['pubspec.yaml', 'adaptive', 'a Flutter pubspec.yaml'],
@@ -369,11 +337,6 @@ function checkConfig(projectRoot, repoRoot) {
           `${rel} has top-level key(s) nothing reads: ${wrapTicks(unknown)}. Recognized keys are ${wrapTicks(KNOWN_CONFIG_KEYS)}.`,
           'Report the exact keys to the user. A near-miss of a real key is a setting that has never applied.'));
       }
-      if (Object.hasOwn(raw, 'buildPath') && !BUILD_PATH_VALUES.includes(raw.buildPath)) {
-        out.push(finding('config-invalid-build-path', 'config.json', rel, 'mention',
-          `${rel} sets \`buildPath\` to ${JSON.stringify(raw.buildPath)}, which nothing reads. The values are ${BUILD_PATH_VALUES.map((v) => `\`${v}\``).join(' and ')}.`,
-          'Report the value. An unread `buildPath` does not fall back to the other path; it falls back to the default, so a project meaning `code` has been building comp-led.'));
-      }
       const det = raw.detector;
       if (det && typeof det === 'object' && !Array.isArray(det)) {
         const unknownD = Object.keys(det).filter((k) => !KNOWN_DETECTOR_KEYS.includes(k));
@@ -386,20 +349,6 @@ function checkConfig(projectRoot, repoRoot) {
     }
   }
   return out;
-}
-
-function checkBuildPathUnset(projectRoot, repoRoot, product) {
-  if (!projectRoot || !product) return [];
-  for (const root of uniqueRoots(projectRoot, repoRoot)) {
-    for (const name of ['config.json', 'config.local.json']) {
-      const raw = readJson(join(root, '.impeccable', name));
-      if (raw !== null && jsTruthy(raw) && typeof raw === 'object' && !Array.isArray(raw) && Object.hasOwn(raw, 'buildPath')) return [];
-    }
-  }
-  if (!DIRECTION_WORK_PATHS.some((rel) => exists(join(projectRoot, rel)))) return [];
-  return [finding('config-build-path-unset', 'config.json', '.impeccable/config.json', 'mention',
-    'This project has run visual direction work but records no `buildPath`, so Persuade and Experience rounds take the comp-first default without anyone having chosen it.',
-    'Only when image generation exists in your tool surface, offer the choice once, saying it covers landing pages and showcase surfaces (app screens and documents build code-first either way): **comp-first** (an image sets the bar before any code; bolder composition, slower) or **code-first** (build directly; ambition carried by the direction contract; leaner, faster). Write the answer to `.impeccable/config.json` as `"buildPath": "comp"` or `"buildPath": "code"`, merging with the keys already there. Without image generation there is no choice to record: stay silent.')];
 }
 
 function checkSurfaceBriefs(candidates, projectRoot) {
@@ -517,7 +466,6 @@ function appendStaleness(parts, ctx, options, cwd, env, now) {
     ...(ctx.product ? checkNativePlatformEvidence(projectRoot, ctx.platform, ctx.product, ctx.productPath) : []),
     ...checkDesignSidecar(absDesignPath, designSidecarCandidates(projectRoot, ctx.contextDir), projectRoot),
     ...checkConfig(projectRoot, ctx.repoRoot),
-    ...checkBuildPathUnset(projectRoot, ctx.repoRoot, ctx.product),
     ...checkSurfaceBriefs(ctx.surfaceBriefCandidates, projectRoot),
     ...(patterns ? checkProjectRoots(patterns, candidates.length) : []),
   ];
@@ -555,14 +503,11 @@ export async function runContext(args, io) {
   if (!ctx.hasProduct) {
     const lines = ctx.hasVisualImplementation
       ? [
-          `NO_PRODUCT_MD: This project has no PRODUCT.md yet, but it does have an incumbent visual implementation. For \`init\`, \`teach\`, \`shape\`, or any request to create a new surface or replacement visual world, load reference/init.md and create PRODUCT.md with the user first. After init writes PRODUCT.md, reference/new-work.md preserves and documents the incumbent system for an extension or replaces it with the user for a redesign/rebrand. Other narrow refinement commands may read the CSS, tokens, components, and assets and proceed without blocking, then offer \`${SKILL_COMMAND} init\` as a follow-up.`,
-          'BUILD_INIT_REQUIRED: Before shape or any new-surface/redesign flow, init must capture PRODUCT.md with the human or structured simulated user. Init writes product truth only; reference/new-work.md owns every visual decision.',
-          'SCOPED_EXISTING_ALLOWED: Narrow refinement commands may use the incumbent implementation as authority without blocking on context setup; they must preserve it and offer init afterward.',
-          'EXISTING_VISUAL_SYSTEM: For refinement or extension, code and assets are incumbent design authority and missing DESIGN.md is a documentation gap. For a redesign/rebrand, keep product truth, content, functions, native affordances, and technical constraints, but treat the old look only as evidence and anti-reference.',
+          'NO_PRODUCT_MD: This folder has no PRODUCT.md, so there is no product truth to judge against. The surface\'s setup writes it (docs/engine/setup.md); run this from the surface\'s root (`surfaces.<s>.root`).',
+          'EXISTING_VISUAL_SYSTEM: The code and assets here are the look as built; a missing DESIGN.md is a documentation gap, not a missing look (docs/engine/directions.md).',
         ]
       : [
-          `NO_PRODUCT_MD: This project has no PRODUCT.md yet. For \`init\`, \`teach\`, \`shape\`, or wording that clearly maps to a from-scratch build/shape flow, load reference/init.md, complete its human or structured simulated-user interview, and write PRODUCT.md before designing. If no answer mechanism truly exists, init may infer only from the explicit brief and must label its assumptions. It never writes DESIGN.md. For any other (scoped) command against existing code, proceed using the code as context and offer \`${SKILL_COMMAND} init\` as a suggestion (do not block).`,
-          'PRODUCT_INIT_REQUIRED: No product context or visual authority was found. New builds and redesigns must finish reference/init.md for PRODUCT.md, then reference/new-work.md establishes the world and surface. Scoped fixes to existing code do not need the new-surface flow.',
+          'NO_PRODUCT_MD: This folder has no PRODUCT.md, so there is no product truth to judge against. The surface\'s setup writes it (docs/engine/setup.md); run this from the surface\'s root (`surfaces.<s>.root`).',
         ];
     const parts = new Parts(lines.map((text) => ({ text })));
     if (ctx.hasDesign) parts.doc('# DESIGN.md', ctx.designPath ?? '', ctx.design ?? '');
@@ -570,7 +515,6 @@ export async function runContext(args, io) {
     appendResolvedContext(parts, ctx, options, targetExists);
     appendDetectorFallback(parts, ctx);
     appendImageGen(parts, env);
-    appendBuildPath(parts, ctx, cwd);
     appendAutonomy(parts);
     appendSubagentAuthorization(parts);
     if (shouldWarnMissingTarget(ctx, targetProvided, targetExists)) parts.push(missingTargetDirective());
@@ -587,14 +531,13 @@ export async function runContext(args, io) {
   appendResolvedContext(parts, ctx, options, targetExists);
   appendDetectorFallback(parts, ctx);
   appendImageGen(parts, env);
-  appendBuildPath(parts, ctx, cwd);
   appendAutonomy(parts);
   appendSubagentAuthorization(parts);
   if (shouldWarnMissingTarget(ctx, targetProvided, targetExists)) parts.push(missingTargetDirective());
   if (!ctx.hasDesign) {
     parts.push(ctx.hasVisualImplementation
-      ? 'INCUMBENT_WORLD_UNDOCUMENTED: PRODUCT.md exists and DESIGN.md is missing, but code contains incumbent visual decisions. An in-world change to an existing surface (new states, a layout change, an added section) extends it: inherit its world and composition, resolve only the new purpose, content, hierarchy, states, and interaction, and skip reference/new-work.md. Load reference/new-work.md only for shape, a whole new surface, or a redesign that replaces the world: a new surface documents and preserves the code-defined world; a redesign replaces it with the user and uses the old look only as evidence and anti-reference. Narrow refinement commands may proceed using the implementation directly.'
-      : 'WORLD_DISCOVERY_REQUIRED: PRODUCT.md exists but no DESIGN.md or incumbent visual implementation was found. For a new build or redesign, load reference/new-work.md and establish the visual world with the human or structured simulated user before developing the task concept. Scoped fixes to existing code do not need this flow.');
+      ? 'LOOK_UNDOCUMENTED: PRODUCT.md exists and DESIGN.md is missing, but the code holds the look as built: a change inherits it, and the missing DESIGN.md is a documentation gap (docs/engine/directions.md).'
+      : 'NO_LOOK_YET: PRODUCT.md exists, but there is no DESIGN.md and no look in code yet: a look is made only where the surface\'s procedure opens one (docs/engine/directions.md).');
   }
   appendImageTools(parts, env, probe);
   appendStaleness(parts, ctx, options, cwd, env, now);
