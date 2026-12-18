@@ -9,8 +9,8 @@ Every change reaches `main` through a pull request on GitHub, from a cloud sessi
 maintainer's own clone alike (`CLAUDE.md` → „Changing the procedure"). This command makes
 a branch ready to merge: it rebases it onto GitHub's `main` (`origin/main`), runs the
 tests, the trial and the dry runs on the combined text, pushes the branch and opens its
-pull request. The owner merges it on GitHub with „Rebase and merge" once the tests check
-passes; this command does not merge. Sessions that work in parallel on one machine each
+pull request, and turns on auto-merge: GitHub rebases it onto `main` once the tests check
+passes, with nobody clicking merge. Sessions that work in parallel on one machine each
 work in a git worktree of their own, so one session's edits never reach another's
 dry-run walkers (`plugins/design-harness/docs/maintaining.md` → „Parallel sessions"). In a
 worktree `/commit` commits without trying or walking; the trial and the dry runs are run
@@ -98,6 +98,11 @@ cd plugins/design-harness && npm test
 
 Every test passes, as in `/commit` step 2: a failure is fixed here, on the combined text,
 before anything lands.
+
+Then read the branch's whole diff (`git diff <main>...HEAD`) and its commit messages
+(`git log --format=%B <main>..HEAD`) for project content, as `/commit` step 3 says: the
+pull request merges itself, and no one reads it before it does. A hit is fixed here, in a
+new commit, or with a reworded message where it is in one.
 
 ## Step 4 — The trial and the dry runs, on the combined text
 
@@ -194,10 +199,23 @@ the tests' result, the trial's line from `reveal` or why none was needed, and th
 sets walked with their results. Where `gh` is not signed in, give the owner the link that
 opens it: `https://github.com/<owner>/<repo>/compare/main...<branch>?expand=1`.
 
-The tests run on GitHub on every push to the pull request (`.github/workflows/test.yml`).
-The owner merges it with „Rebase and merge" once they pass. Where GitHub says the branch
-is out of date with `main` (another pull request merged first), `/land` is run again: it
-rebases and walks only what that merge changed. After the merge, `/land` on this branch
+Then turn on auto-merge, by rebase: `gh pr merge <number> --auto --rebase`, or where the
+session's own instructions give another way to turn it on (a cloud session's
+`gh api repos/<owner>/<repo>/pulls/<number>/ccr/auto_merge -X PUT -f merge_method=rebase`),
+that way. GitHub merges the pull request itself as soon as the tests pass
+(`.github/workflows/test.yml`, run on every push to it); nobody clicks merge. Where
+auto-merge is refused (the repository does not allow it, or `gh` is not signed in), say so
+in the report: the owner merges it with „Rebase and merge" once the tests pass.
+
+A pull request that merged before this one is no reason to come back: GitHub rebases this
+one onto it at the merge. Two pull requests that changed the same lines conflict, and the
+second one then stops. Two that walked the same set conflict too, on its entry in
+`passed.json`, so neither lands that set as passed on a combined text no walk read. GitHub
+cannot merge such a pull request, and `.github/workflows/conflicts.yml` comments on it, naming `/land`. `/land` run again
+on the branch rebases it (step 2), resolves the conflict, runs the tests, walks only what
+the merge before it changed, and pushes; auto-merge then finishes it. The owner is asked
+only where two changes truly disagree (step 2: where the right merge is not clear). After
+the merge, `/land` on this branch
 goes from step 0 to step 6.
 
 **With `--into <branch>`: fast-forward it.** `<branch>` is checked out in the main tree,
@@ -253,8 +271,8 @@ A few lines: the pull request's link (or, with `--into`, the commits landed, has
 subjects), any conflict and how it was resolved, the tests' result, the trial: its line from
 `reveal`, or why none was needed, the dry-run sets walked (and which
 were brought in by the rebase) with their results, or skipped, and what the owner does
-next: merge the pull request once its tests pass. After step 6, whether the branch and
-worktree were removed. Where the owner may go on with another change in this
+next: nothing where auto-merge is on (it merges once the tests pass), else merge the pull
+request once they do. After step 6, whether the branch and worktree were removed. Where the owner may go on with another change in this
 session, the report's last line suggests typing `/compact` first: every turn after a
 landing otherwise carries the landed change's whole context.
 

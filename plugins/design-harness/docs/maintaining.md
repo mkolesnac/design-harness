@@ -354,14 +354,17 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   rebases onto GitHub's `main` (`origin/main`), runs the tests and the trial of a change
   to what a run draws, walks the sets `ledger.mjs status` names on the combined text
   (this branch's change and every merge before it), records them, pushes the branch and
-  opens its pull request. The tests run again on GitHub (`.github/workflows/test.yml`), and
-  `main`'s branch protection merges a pull request only when they pass and the branch is
-  up to date with `main`, so two pull requests never merge on text nobody walked: the
-  second is rebased by `/land` again, and `status` names only the sets the first one's
-  merge touched. A change that touches no set's reading walks nothing; two changes to a
-  file every set reads walk every set once each, and the second walks again the sets the
-  first one touched, where the first merged while the second walked. Where two branches'
-  ledgers meet in a conflict, `ledger.mjs reconcile` keeps for each set the side that
+  opens its pull request with auto-merge on. The tests run again on GitHub
+  (`.github/workflows/test.yml`), and GitHub rebases the pull request onto `main` once
+  they pass, after whatever merged meanwhile. Two pull requests that walked the same set
+  conflict on its entry in `passed.json`, as do two that changed the same lines, so
+  neither lands a set as passed on a combined text no walk read: the second stops,
+  `.github/workflows/conflicts.yml` comments on it, and `/land` run again rebases it,
+  resolves the conflict and walks only the sets the first one's merge touched. A change
+  that touches no set's reading walks nothing; two changes to a file every set reads walk
+  every set once each, and the second walks again the sets the first one touched, where
+  the first merged while the second walked. Where two branches' ledgers meet in a
+  conflict, `ledger.mjs reconcile` keeps for each set the side that
   passed on its text now, and `status` names the rest. Once the pull request has merged,
   `/land` run again removes the branch and its worktree.
 

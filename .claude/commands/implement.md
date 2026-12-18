@@ -8,7 +8,8 @@ argument-hint: "[item numbers from this session, or a description of the change]
 This command builds changes to the plugin, lands them into this session's branch (the
 landing branch) and opens one pull request for them to `main`. The owner answers
 questions, approves once at the checkpoint (step 3), judges blind the trial of any lane that
-changes what a run draws (`/land` step 4), merges the pull request, and types nothing else.
+changes what a run draws (`/land` step 4), and types nothing else: the pull request merges
+itself once its tests pass.
 `$ARGUMENTS` says what to build:
 
 - **nothing:** every item this session proposed and the owner agreed to;
@@ -190,7 +191,7 @@ the main tree. It rebases onto GitHub's `main`, walks again only what merged the
 meanwhile, pushes the branch and opens one pull request; its description lists the lanes.
 
 A short table: each lane, its items, who built it, its trial's verdict (or none needed), the sets walked with their results, its
-commits. Then the pull request's link, for the owner to merge once its tests pass; the
+commits. Then the pull request's link, and whether auto-merge is on; the
 items held back as waiting, each with what it waits on and the `/implement` that builds it
 once that is in; and anything an agent found that the brief did not foresee. The report's
 last line is `/land`'s, on `/compact`.

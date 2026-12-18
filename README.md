@@ -307,8 +307,8 @@ became" and "What 1.0.0's extension points became".
 
 Every change to the plugin lands on the `main` branch. Each push to `main` gets a version
 tag, such as `3.1.0`, on the newest commit it brings. Nobody makes these tags by hand: a
-GitHub workflow (`.github/workflows/tag-version.yml`) adds one to every push, and no tag
-is ever moved once made. The versions are listed on the repository's GitHub page, under
+GitHub workflow (`.github/workflows/tag-version.yml`) runs the plugin's tests on every
+push and adds the tag once they pass, and no tag is ever moved once made. The versions are listed on the repository's GitHub page, under
 "Tags".
 
 The numbers work like this:
@@ -400,8 +400,8 @@ gate.
 You can work on the plugin in a Claude Code cloud session or in your own clone, in the
 terminal or in an editor's Claude Code extension, with any Claude account. Either way,
 every change reaches `main` through a pull request on GitHub. Nobody pushes `main`
-directly: when the owner merges a pull request, GitHub adds its commits to `main`, and
-that counts as the push that gets a version tag.
+directly, and nobody merges by hand: GitHub merges each pull request by itself once its
+tests pass, and that merge counts as the push that gets a version tag.
 
 ### What you need
 
@@ -447,11 +447,16 @@ installed copy.
    ```
 
 4. Type `/land`. It brings your branch up to date with `main`, runs the checks again,
-   pushes the branch and opens the pull request.
-5. GitHub runs the tests on the pull request. The owner reviews it and merges it with
-   "Rebase and merge" once they pass. If GitHub says the branch is out of date, type
-   `/land` again.
-6. After the merge, type `/land` once more. It deletes your branch and its working folder.
+   pushes the branch, opens the pull request and turns on GitHub's automatic merging
+   ("auto-merge") for it.
+5. GitHub runs the tests on the pull request and merges it once they pass. It adds your
+   commits on top of whatever reached `main` in the meantime ("Rebase and merge").
+6. If someone else's change reached `main` first and touched the same lines, your pull
+   request can't merge. GitHub shows a conflict, and a comment on the pull request asks
+   you to type `/land` again. Claude then combines the two changes, runs the checks again
+   and pushes, and the pull request merges by itself. Claude asks you only when the two
+   changes truly disagree.
+7. After the merge, type `/land` once more. It deletes your branch and its working folder.
 
 `/commit` and `/land` are this repository's own commands, kept in `.claude/commands/`.
 They work in the terminal and in an editor's extension alike. `CLAUDE.md` holds the rules
