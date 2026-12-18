@@ -17,17 +17,16 @@ list's items are kept word for word. A project's „Design-run instructions" tha
 
 These are the category's defaults, not bans: the brief's own words (the spec, its picked
 direction, its named deviations) and the committed look the build keeps (its incumbent,
-`docs/engine/assessments.md` → „Polish") earn any of them, save the kicker or eyebrow,
-which no brief earns back. On a `site` surface `docs/site/core.md` → 3 → „The „Refuse"
-list on this site" also says how an item is earned, the eyebrow included: there the one
-item no brief earns is the one `PRODUCT.md` holds. Reaching for one where the axis is free means the builder was not
+`docs/engine/assessments.md` → „Polish") earn any of them. On a `site` surface
+`docs/site/core.md` → 3 → „The „Refuse" list on this site" also says how an item is
+earned: there the one item no brief earns is the one `PRODUCT.md` holds. Reaching for one where the axis is free means the builder was not
 deciding; seeing that means rewriting the element, not softening it.
 
 ## Page scaffolds
 
 - Same-size cards of icon plus heading plus text as the page structure. Cards are the lazy container; nested cards are always wrong.
 - The hero-metric template: big number, small label, supporting stats, accent.
-- A kicker or eyebrow above a heading. This one is a ban, not a default: no brief earns it back. The heading carries its own weight; delete the label and let the heading speak.
+- A kicker or eyebrow above a heading. The heading carries its own weight; without a reason for the label, delete it and let the heading speak.
 - Section numbers (01 / 02 / 03) unless the sequence itself carries information the reader needs.
 - A modal for a task that needs neither interruption nor protected focus.
 

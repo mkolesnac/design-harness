@@ -679,6 +679,22 @@ open, and the siblings.
   implementation skill and files „Design-run instructions" name under step 5, in full;
   with none named, `DESIGN.md` is its skill.
 - **Its checks** are `surfaces.<s>.checks`, as the engine runs them.
+- **The look as picked.** A detector finding (step 3's Assessment B, the implementer's
+  run, step 6's) is the look as picked where it is on a treatment of the look being built
+  or kept (a colour, a gradient, a glow, a blur, a face, a ground) and what it faults is
+  that treatment being there, not a reading it fails (contrast, size, overflow, a state
+  told apart). The look being built is the picked direction's: its card, its mock pages
+  and its motion lines (3 → „Rework"), on a whole-surface run the surface-wide tier built
+  from them (`docs/ui/whole-surface.md` → 4); the look kept is what `DESIGN.md` states and
+  the screens show as built, where the build does not replace it. A look the build
+  replaces (the palette and faces a whole-surface direction's tier takes the place of) is
+  neither, though `DESIGN.md` may still describe it: a finding on what is left of it is
+  read as any other. Such a finding is not counted as a defect at step 3, is left unfixed
+  and named in the report (`docs/engine/steps.md` → 7), and is never drawn or asked as a
+  miss: it is a finding this procedure reads as the look as picked, which
+  `docs/engine/steps.md` → 3 → „Assessment B" counts as one on an item the surface's
+  procedure exempts. The implementer's prompt carries this bullet whole on every build,
+  and, where a direction was picked, the paths of its card and mock pages.
 - **An e-mail the spec changes** is edited where its row says the code builds it: the
   spec names the file, the e-mail's lines verbatim, each as it last stood
   (`docs/engine/steps.md` → 5 → „Write the spec"), and the route each link opens, and the builder never sends it to check it. A change that removes,
