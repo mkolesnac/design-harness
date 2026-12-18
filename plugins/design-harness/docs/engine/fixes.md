@@ -282,8 +282,8 @@ surface has confirmed: never a new look under the name of colour.
   and the dose, from the brief and the look, never a fixed percentage. Roles, not swatches:
   canvas and raised surfaces, primary and secondary text, action, focus and selection,
   borders, success, warning, error and information, and data series where needed. The
-  project's own colour space; OKLCH for a new web ramp. A hue chosen from the product's
-  meaning, never a category's default.
+  project's own colour format where it has one, else OKLCH for a new web ramp. A hue
+  chosen from the product's meaning, never a category's default.
 - **Apply:** the strongest colour owns a deliberate region or role, not scattered accents;
   the primary action's colour is never spent on decoration; neutrals tinted only where the
   brand's hue makes the surface cohere (neutral grey is valid); secondary text on a colour
@@ -475,7 +475,8 @@ surface has earned. Motion that only decorates is left out.
   entrances; a natural deceleration such as `cubic-bezier(0.16, 1, 0.3, 1)`, never bounce or
   elastic by reflex. Long feedback reads as lag.
 - **Build:** CSS transitions and keyframes for state and bounded sequences; the Web
-  Animations API or the project's motion library for interruption and sequencing; view
+  Animations API (or the project's motion library where it runs on CSS or the Web
+  Animations API) for interruption and sequencing; view
   transitions where continuity is the point; scroll-driven motion only where the scroll
   relationship means something, with a fallback; no new dependency for what the stack can
   do. Content is visible in its default state, so a failed script hides nothing; layout
