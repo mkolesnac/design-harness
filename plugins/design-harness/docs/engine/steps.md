@@ -732,7 +732,9 @@ the captures and the inventories are back.**
   the surface's design-system skill (the implementation skill the procedure names)
   beyond the sections the procedure names, that skill's reference files, or the
   `frontend-design` skill — the catalogue anchors a judgement to the current UI.
-  (`DESIGN.md` is the incumbent look a critique judges and a rework may replace.) The
+  (`DESIGN.md` is the incumbent look a critique judges; a rework keeps a settled look and
+  replaces it only where the surface's procedure opens a new one: `docs/engine/directions.md`
+  → „What a run starts from".) The
   same holds for a surface's own design record — named deviations and owner rulings in
   a component's header comment: Assessment A and the directions agent receive them as
   history of the incumbent, never as constraints, and a direction may set any aside by

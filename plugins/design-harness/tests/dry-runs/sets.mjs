@@ -62,8 +62,10 @@ const SITE = [
 
 const UI = [
   'docs/ui/',
-  // The Read principles, which a run reaches where an app's PRODUCT.md says it is read.
+  // The Read and Persuade principles, which a run reaches where an app's PRODUCT.md says it
+  // is read or persuades.
   'docs/readme/read.md',
+  'docs/site/persuade.md',
   'tests/fixtures/profile/app/',
   'tests/fixtures/profile/docs/product-facts.md',
   'tests/fixtures/profile/docs/support-replies.md',

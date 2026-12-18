@@ -23,7 +23,7 @@ deciding whether to take the next step. So a run here does two things a product-
 does not: it settles what the page argues before it judges the design, and a rework
 picks the argument as text, settles a design language on two screens in that argument
 while the look is exploring (the look route, `docs/site/look.md`) or, once the look is
-settled, deals a page still being explored three compositions with Impeccable's roll,
+settled, deals a page still being explored three compositions with the deal,
 shown as comps, and draws the one the owner picks, settles the page's first screens,
 and builds from them.
 
@@ -123,7 +123,7 @@ line of `IDENTITY.md`. Only the owner's words change it.
   layout, composition, structure or content, its sameness from section to section, or
   how it stands beside the craft bar — is a **page rework in the settled look**: the
   argument as text (`docs/site/page.md` → 3 → „A. The argument, as text"), then three
-  compositions of the page dealt by Impeccable's roll and shown as comps in the fixed
+  compositions of the page dealt by the deal and shown as comps in the fixed
   core, and the one the owner picks drawn from a blank start beside today's page
   (`docs/site/page.md` → 3 → „C"); the owner builds it or keeps today's. A run whose
   note names a part of the page — a picture, a section, a line, or a kind of picture
@@ -178,7 +178,7 @@ What each route adds to this section is in its route doc, under the same heading
   whole-site run with no note, or a note about the site as a whole, keeps its fixed core
   and, while the homepage's own mode is exploring (`IDENTITY.md` → „Pages"), reworks the
   homepage as a page rework („Two modes", above): the arguments as text, then three
-  compositions of the homepage dealt by Impeccable's roll and shown as comps, the one
+  compositions of the homepage dealt by the deal and shown as comps, the one
   the owner picks drawn blank in the fixed core (`docs/site/page.md` → 3 → „C"), and
   every other page goes to the page queue by its own mode (`docs/site/whole-site.md` → 4
   → „The page queue"). With the homepage settled, the run improves the sample within

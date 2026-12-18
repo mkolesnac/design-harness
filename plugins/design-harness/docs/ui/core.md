@@ -499,7 +499,8 @@ open, and the siblings.
     the orchestrator at step 4 and read there (4 → „New lines are read before they are
     printed").
   - **One builder per direction.** Once the roll is done and every direction's card
-    (composition, modules and what carries each, palette, faces, how the screen's data
+    (composition, modules and what carries each, the palette and faces where a whole-surface
+    run proposes them, how the screen's data
     is drawn, where it moves) is written to one file in the scratchpad, the lead spawns one background
     builder per direction — at once, since each writes only its own folder of the
     scratchpad — each given the brief, every card (so it knows what its direction must

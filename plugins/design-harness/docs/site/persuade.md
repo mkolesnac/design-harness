@@ -11,7 +11,7 @@ For Persuade, the opening makes the offer intelligible and desirable, exposes a 
 action, and demonstrates something only this product can prove. The action is the one
 the category's visitors came to take, in its working form: an airline's route-and-dates
 search, a clinic's open appointment slots, a store's add to cart. A decorative link to
-it elsewhere does not count. The composition converts in the site's own look: a hook
+it elsewhere does not count. The composition converts in the surface's own look: a hook
 that lands in one line, a visible primary action, a legible reading order. A composition
 that hides the offer or the action is not finished. For Experience, the work itself
 leads from the first screen.

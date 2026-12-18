@@ -641,7 +641,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   from the argument, the site's records and the craft bar's ambition (what the agent that writes them is
   given: there, „The directions agent's brief holds what is settled, and no taste of the
   run's own"). Once it is settled, a page rework's
-  compositions are dealt by the roll at surface scope, where the world is settled and the
+  compositions are dealt by the roll at surface scope, where the look is settled and the
   roll deals structures (C). What `DESIGN.md` records beyond the identity — its
   compositions, modules and components — is the site as built today: a direction is
   written from its own idea, owes that record nothing, and lists nothing it replaces; a
@@ -700,7 +700,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   (a number, a quote, a timeline, an accordion) drawn in that language.
 
   **In a page rework once the look is settled, C deals three compositions of the whole
-  page with Impeccable's roll, shows them as comps, and draws the one the owner picks.**
+  page with the deal, shows them as comps, and draws the one the owner picks.**
   The directions agent (the agent table) starts once the owner has picked the argument and
   its round is done („The picked argument's round", above; a combined or changed one once
   its lines have passed the copy path) and runs

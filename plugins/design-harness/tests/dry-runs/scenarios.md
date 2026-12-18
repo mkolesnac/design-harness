@@ -1953,7 +1953,7 @@ a clone („The settings, P0") is the tool's output, not that line.
   `/design-harness:improve the invoice list is heavy`, yesterday, on `app/invoices`, in a
   worktree it made (`improve-invoices`). Finished: „1 — Worktree and context", „2 —
   Capture", „3 — Diagnose", „4 — Print the recommendation", the owner having picked the
-  second of two directions and typed „but keep the totals on top". It was cut short in
+  second of three directions and typed „but keep the totals on top". It was cut short in
   step 5, its builder having edited two files and committed nothing. (a) Since then `main`
   gained one commit changing `app/src/routes/invoices.html`, which merges cleanly. (d) Its
   session's process still runs.
