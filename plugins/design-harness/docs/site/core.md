@@ -201,6 +201,10 @@ The site inventory").
   other choice returned as a decision-stop item: today's structure is kept and the
   recommended one returned, which also answers a note about structure
   (`docs/site/whole-site.md` → „Where a site run stops" → „The site's structure").
+- A miss whose fix would change the look the owner picked, which step 6 draws and asks
+  („Where a site run stops" → „After the build"; 5 → „The implementer"), is neither drawn
+  nor asked: it is returned as a decision-stop item with its delta and the picture that
+  shows it (`docs/engine/steps.md` → „Unattended runs (`auto`)").
 
 ### The records and the context
 

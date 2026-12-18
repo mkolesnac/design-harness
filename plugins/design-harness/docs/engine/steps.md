@@ -83,6 +83,10 @@ Then:
   the evidence leaves exactly balanced — is returned as a decision-stop item, beside
   any the procedure adds.
 - **Step 5** asks nothing anyway: a structural build's phases are built in the run.
+- **Step 6 asks nothing.** A miss whose fix would change the look the owner picked
+  (6, item 4), a detector finding the surface's procedure has step 6 draw and ask
+  included (6, item 2), is neither drawn nor built: it is returned as a decision-stop item with its delta
+  and the picture that shows it, as under `--verify` with `auto`.
 - **Step 7 reports to the caller**, not the owner: the verdict, what was built, every
   finding open and 7's detector lines (the pieces not overlaid, the findings left
   unfixed, those on an exempt item, each with its rule and page), the branch and its
