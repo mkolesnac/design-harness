@@ -1608,7 +1608,7 @@ from the layout component the page imports). A whole-site run's inventory:
   `docs/engine/create.md` → 2b, none: its old look is not kept), and what that look's
   stylesheet as built does is earned as the incumbent's
   (`docs/engine/refuse.md` → „Earning an item"), save the item „What binds every design
-  direction" keeps from every brief. Every other item on the list, the eyebrow too, that the project's „Design-run
+  direction" keeps from every brief. Every other item on the list that the project's „Design-run
   instructions" do not name as earned stays open to a direction that names it in its card,
   with why it uses it, or shows it in its coded pair (a composition: in its comps or drawn
   screens),
