@@ -485,7 +485,11 @@ coherent conventions. Each drift is classed before it is fixed:
   from comparable areas of the product;
 - **a local defect** — simply incomplete or inconsistent.
 
-The cause is fixed at the narrowest correct level.
+The cause is fixed at the narrowest correct level the spec's scope reaches. Where the
+procedure keeps what every screen or page shares out of the run (the token source, a rule
+every screen follows: a product UI's screen run and new screen, `docs/ui/core.md` → 4 →
+„A surface-wide change found on a screen run"), a fix that would change it is built neither there nor locally: the builder names it
+in its return as a proposal, which the orchestrator reports as that passage says.
 
 ### Gather the evidence
 
@@ -534,7 +538,8 @@ No corner is perfected while the rest stays below the same bar.
 - **Content and code** — terms, capitals, punctuation and facts consistent; debug
   output, dead code, unused imports, obsolete styles and polish-made duplication removed;
   a custom implementation replaced by the shared component where the system owns the
-  pattern; a genuinely reusable value promoted to a token, never an abstraction made for
+  pattern; a genuinely reusable value promoted to a token where the spec's scope reaches the token
+  source (else named, as „Establish the system" says), never an abstraction made for
   one exception.
 
 ### Verify and finish
@@ -544,7 +549,10 @@ the surface's viewports (`surfaces.<s>.viewports`: the judging and the phone vie
 `wide` and `owner` where they hold any), and every width between them for sideways scroll
 (`design-harness measure --surface <s> --overflow --sweep 320-1920:8`); loading, empty, error, success, disabled, long and
 missing content; zoom, contrast, focus, semantics and screen-reader names; console
-errors, layout shift, interaction latency and image loading, in the browser the run's capture tools drive;
+errors, read in its own named `playwright-cli` session (on a signed-in screen, the one
+`app-shots` left open, as `docs/engine/steps.md` → 2 says), and image loading and what shifts as
+a page loads, seen on its captures (measured only where the procedure measures them, never
+by a script of the builder's own);
 agreement with the
 incumbent record, neighbouring features and the spec's scope. The detector runs once,
 over the changed markup, as the builder's prompt says, never as a second pass. Real
