@@ -61,13 +61,15 @@
  * report too: the set, `pass` or `fail`, the runs it walked (`--runs`, as `reading` was
  * given them; the set's every run without it), and what the `Agent` tool reported the walker
  * cost — its tokens, its tool calls and, with `--ms`, its time — beside the size of the set's
- * reading. The log is `dry-run-walks.jsonl` in the shared git folder, so every worktree's
- * walks land in one log and none is committed. `usage` sums it per set and per day (`--since`
- * from a date on), so what the dry runs cost is measured, not guessed.
+ * reading and its stamp. Each walk is a file of its own under `tests/dry-runs/walks/`,
+ * staged and committed with `passed.json`, so the walks of every machine and cloud session
+ * reach `main` with their pull requests and two branches' walks never conflict. `usage` sums
+ * them per set and per day (`--since` from a date on), so what the dry runs cost is measured,
+ * not guessed.
  *
  * The ledger is `tests/dry-runs/passed.json`, committed with the change it checked.
  */
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -491,8 +493,17 @@ export function behindMain(root) {
 
 // ---- what each walk cost -------------------------------------------------------
 
-/** The log of every walk, in the shared git folder: every worktree's walks in one place, never committed. */
-export const walksFile = (root) => join(git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim(), 'dry-run-walks.jsonl');
+/**
+ * The log of every walk: a file a walk, under the plugin root, committed with the change it
+ * checked, so the walks of every machine and every cloud session reach `main` with their pull
+ * requests, and two branches' walks never touch the same file.
+ */
+export const WALKS_DIR = 'tests/dry-runs/walks';
+
+/** A walk's file name: its time, its set and a few random letters, so two walks never share one. */
+export function walkName(line, random = randomBytes(3).toString('hex')) {
+  return `${line.at.replace(/[:.]/g, '-')}-set-${line.set}-${random}.json`;
+}
 
 const count = (name, value, optional = false) => {
   if (optional && (value === null || value === undefined)) return null;
@@ -507,28 +518,34 @@ const count = (name, value, optional = false) => {
  * the size of the set's reading in characters. Throws on a set that is not one, or a figure
  * that is no whole number.
  */
-export function walkLine({ set, result, runs, tokens, tools, ms = null, chars, branch = null, at }, sets = SETS) {
+export function walkLine({ set, result, runs, tokens, tools, ms = null, chars, stamp = null, at }, sets = SETS) {
   if (!sets[set]) throw new Error(`no set ${set}: the sets are ${Object.keys(sets).join(', ')}`);
   if (result !== 'pass' && result !== 'fail') throw new Error(`--result is pass or fail, not ${result}`);
-  return { at, branch, set: String(set), result, runs: count('runs', runs), tokens: count('tokens', tokens), tools: count('tools', tools), ms: count('ms', ms, true), chars: count('chars', chars) };
+  return { at, set: String(set), stamp, result, runs: count('runs', runs), tokens: count('tokens', tokens), tools: count('tools', tools), ms: count('ms', ms, true), chars: count('chars', chars) };
 }
 
-/** Appends a walk to the log. */
-export function logWalk(root, line) {
-  writeFileSync(walksFile(root), `${JSON.stringify(line)}\n`, { flag: 'a' });
+/** Writes a walk's file into the log; returns its path relative to the root. */
+export function logWalk(root, line, random) {
+  mkdirSync(join(root, WALKS_DIR), { recursive: true });
+  const rel = join(WALKS_DIR, walkName(line, random));
+  writeFileSync(join(root, rel), `${JSON.stringify(line, null, 2)}\n`, { flag: 'wx' });
+  return rel;
 }
 
-/** The log's walks, oldest first; none where there is no log. A line that is no JSON is skipped. */
+/** The log's walks, oldest first; none where there is no log. A file that is no JSON is skipped. */
 export function readWalks(root) {
-  const file = walksFile(root);
-  if (!existsSync(file)) return [];
-  return readFileSync(file, 'utf8').split('\n').filter(Boolean).flatMap((l) => {
-    try {
-      return [JSON.parse(l)];
-    } catch {
-      return [];
-    }
-  });
+  const dir = join(root, WALKS_DIR);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((name) => name.endsWith('.json'))
+    .flatMap((name) => {
+      try {
+        return [JSON.parse(readFileSync(join(dir, name), 'utf8'))];
+      } catch {
+        return [];
+      }
+    })
+    .sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
 }
 
 /**
@@ -569,16 +586,11 @@ function main(argv) {
     const [set] = rest;
     const { runs: all } = scenarioParts(readFileSync(join(PLUGIN_ROOT, SCENARIOS), 'utf8'));
     const runs = opt('--runs') ? opt('--runs').split(',').filter((r) => r.trim()).length : (all[set] ?? []).length;
-    let branch = null;
-    try {
-      branch = git(PLUGIN_ROOT, ['rev-parse', '--abbrev-ref', 'HEAD']).trim();
-    } catch {
-      // outside a repository: no branch to name
-    }
     const chars = SETS[set] ? readingParts(PLUGIN_ROOT, set).parts.reduce((n, p) => n + p.length, 0) : 0;
-    const line = walkLine({ set, result: opt('--result'), runs, tokens: opt('--tokens'), tools: opt('--tools'), ms: opt('--ms'), chars, branch, at: new Date().toISOString() });
-    logWalk(PLUGIN_ROOT, line);
-    console.log(`set ${set}'s walk logged: ${line.result}, ${line.runs} runs, ${line.tokens} tokens, ${line.tools} tool calls`);
+    const stamp = SETS[set] ? reading(PLUGIN_ROOT, set).stamp : null;
+    const line = walkLine({ set, result: opt('--result'), runs, tokens: opt('--tokens'), tools: opt('--tools'), ms: opt('--ms'), chars, stamp, at: new Date().toISOString() });
+    const rel = logWalk(PLUGIN_ROOT, line);
+    console.log(`set ${set}'s walk logged: ${line.result}, ${line.runs} runs, ${line.tokens} tokens, ${line.tools} tool calls — stage ${rel} with passed.json`);
     return 0;
   }
   if (command === 'usage') {
@@ -588,7 +600,7 @@ function main(argv) {
       return 0;
     }
     if (!summary.total.walks) {
-      console.log(`no walk logged${opt('--since') ? ` since ${opt('--since')}` : ''} (${walksFile(PLUGIN_ROOT)})`);
+      console.log(`no walk logged${opt('--since') ? ` since ${opt('--since')}` : ''} (${join(PLUGIN_ROOT, WALKS_DIR)})`);
       return 0;
     }
     const n = (x) => Math.round(x).toLocaleString('en');

@@ -252,10 +252,12 @@ it was given, if `status` named some:
 node plugins/design-harness/tests/dry-runs/ledger.mjs walked <set> --tokens <n> --tools <n> --ms <n> [--runs <ids>] --result pass|fail
 ```
 
-The log is kept in the shared git folder, never committed; `ledger.mjs usage` sums it, so
-what the dry runs cost is measured (`maintaining.md` → „What the walks cost").
+Each walk is a file of its own under `plugins/design-harness/tests/dry-runs/walks/`, which
+`walked` names; `ledger.mjs usage` sums them, so what the dry runs cost is measured
+(`maintaining.md` → „What the walks cost is logged, walk by walk").
 
-Stage `plugins/design-harness/tests/dry-runs/passed.json` with the commit. Skip the walk
+Stage `plugins/design-harness/tests/dry-runs/passed.json` and every walk's file under
+`tests/dry-runs/walks/` with the commit, a failed walk's too. Skip the walk
 only when the owner says so; the ledger then records nothing, and the message says which
 sets were not walked.
 
