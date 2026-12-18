@@ -207,17 +207,23 @@ settings, the machine check, and the capture, measuring, blind-reading and image
 
 ## Upgrading from 4.x
 
-In 5.0.0, the plugin no longer downloads, starts or reads anything of the Impeccable
-design skill. The design guidance it took from Impeccable was already the plugin's own
-text; now the last tools are too. The automated page check (the detector) is a script
+Impeccable is an open-source design skill for Claude Code. Earlier versions of this
+plugin downloaded parts of it and ran them. In 5.0.0, the plugin no longer downloads,
+starts or reads anything of Impeccable. The design guidance it took from Impeccable was
+already the plugin's own text; now the last tools are too. The automated page check (the detector) is a script
 the plugin carries: it runs in the browser on your pages, and nothing is downloaded the
 first time. On an app's screens it skips three checks that are meant for marketing pages:
 fonts that are too common, colour palettes typical of AI-made pages, and spacing that
-never varies. The source-file scan that ran beside it is gone.
+never varies. The source-file scan that ran beside it is gone. A `.impeccable/config.json`
+that switched some of the detector's checks off is no longer read: to switch checks off
+now, name them in the "Design-run instructions" of your project's `PRODUCT.md`.
 
-Your settings file and your project's notes are unchanged. A design run made before
-5.0.0 left its saved critiques and dealt hands in a `.impeccable/` folder: nothing reads
-them any more, and the folder can be deleted, as can `~/.impeccable/` in your home folder.
+Your settings file and your project's notes are unchanged. A design run before 5.0.0
+left two kinds of working files in a `.impeccable/` folder: its saved critiques (the
+judgements a run made of your pages) and its dealt hands (the record of which layouts a
+run drew at random to show you). Nothing reads them any more, and the folder can be
+deleted, as can `~/.impeccable/` in your home folder. The new ones go in a
+`.design-harness/` folder.
 
 To upgrade:
 
@@ -233,12 +239,13 @@ To upgrade:
 | `design-harness impeccable critique-storage` | `design-harness critique-storage` |
 | `design-harness impeccable generate-image` | `design-harness generate-image` |
 | `design-harness impeccable detect`, `live-server` | `design-harness detect-overlay`, which checks the pages of a running site |
-| `design-harness impeccable surface-brief`, `engine-probe` | none: gone |
+| `design-harness impeccable surface-brief`, `engine-probe` | none: removed, with no replacement |
 | `IMPECCABLE_CRITIQUE_META` | `DESIGN_HARNESS_CRITIQUE_META` |
 | a `.impeccable/` line in `.gitignore` | not needed; it may stay |
 
-A seed reference from a design run before 5.0.0 (`seed:` and 16 letters and digits) no
-longer replays its deal; the key it stood for still does.
+A design run notes each random draw of layouts by a short code (`seed:` and 16 letters
+and digits), so that a later run can draw again from the same starting point. A code
+noted before 5.0.0 no longer works, so a run that resumes such a draw starts a new one.
 
 ## Upgrading from 3.x
 
@@ -501,14 +508,19 @@ for changing the plugin.
 
 MIT (`LICENSE`). The parts taken from the Impeccable design skill keep its license,
 Apache-2.0, with a `NOTICE` that says what was taken and what changed
-(`plugins/design-harness/LICENSE-APACHE` and `plugins/design-harness/NOTICE`). The page
-checker, `plugins/design-harness/tools/detect-overlay/detect.js`, is Impeccable's own
-file, unchanged. The tools `context`, `concept-seed`, `critique-storage` and
-`generate-image` are ported from Impeccable's engine; each file says what it was derived
-from and what changed. So are `plugins/design-harness/docs/engine/assessments.md`,
-`refuse.md`, `directions.md` and `fixes.md`, the "`DESIGN.md`" section of
-`docs/engine/setup.md`, and the design principles of apps, sites and documents
-(`docs/ui/operate.md`, `docs/site/persuade.md`, `docs/readme/read.md`), rewritten from
-Impeccable's guides; the docs and the section say what they were derived from. The methods in
-`plugins/design-harness/docs/engine/methods.md` are adapted from Intent
+(`plugins/design-harness/LICENSE-APACHE` and `plugins/design-harness/NOTICE`). They are:
+
+- the page checker, `plugins/design-harness/tools/detect-overlay/detect.js`, Impeccable's
+  own file, unchanged;
+- the tools `context`, `concept-seed`, `critique-storage` and `generate-image`, and the
+  project resolution they share (`plugins/design-harness/lib/target/project.mjs`),
+  ported from Impeccable's engine; each file says what it was derived from and what
+  changed;
+- the docs rewritten from Impeccable's guides, each saying what it was derived from:
+  `plugins/design-harness/docs/engine/assessments.md`, `refuse.md`, `directions.md` and
+  `fixes.md`, the "`DESIGN.md`" section of `docs/engine/setup.md`, and the design
+  principles of apps, sites and documents (`docs/ui/operate.md`, `docs/site/persuade.md`,
+  `docs/readme/read.md`).
+
+The methods in `plugins/design-harness/docs/engine/methods.md` are adapted from Intent
 (github.com/ghaida/intent, CC0-1.0).

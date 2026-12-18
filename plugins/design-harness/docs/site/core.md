@@ -820,8 +820,8 @@ from the layout component the page imports). A whole-site run's inventory:
    as rendered), changing no word of a designed piece and nothing of the look the page
    is built in (the settled look, or while exploring today's candidate's), its brief and
    comp being the design record the pass keeps, in place of what `DESIGN.md` says of
-   today's pieces, and running no detector (the implementer runs it on the piece it
-   builds, `docs/engine/steps.md` → 5), and naming
+   today's pieces, and running no detector (the implementer runs it on the page that
+   holds the piece, `docs/engine/steps.md` → 5), and naming
    what it changed in one line per candidate in the report, and captures, crops and
    copies the finished candidates as in (3); they then go once more to a fresh picture
    reader each, through a new pair of craft-bar readings per picture and, for the hero's

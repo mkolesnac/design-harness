@@ -1132,8 +1132,9 @@ reads and may write.
 | Your code | | R | | | W | | | |
 
 Your code changes only on the run's own branch. Run state lives in a `.design-harness/`
-folder that git ignores: saved sign-ins, unfinished runs, a picture cache and the spending
-log. The folder is in your project and only on your computer. An unfinished run can take a few
+folder that git ignores: saved sign-ins, unfinished runs, a picture cache, the spending
+log, and a run's saved critiques and random draws of layouts.
+The folder is in your project and only on your computer. An unfinished run can take a few
 hundred megabytes there. It goes when you say the work is done or choose Start fresh, and a
 run that gave you its report goes once its branch is merged, or after two weeks.
 

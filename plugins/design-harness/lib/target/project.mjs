@@ -826,20 +826,17 @@ export function hasVisualImplementation(projectRoot) {
   return state.styled >= 3;
 }
 
-// ─── surface briefs (read only) ──────────────────────────────────────────────
+// ─── slugs ───────────────────────────────────────────────────────────────────
 
 const SLUG_MAX = 50;
 const SLUG_HASH_LEN = 8;
-
-
-
 
 function normalizedKebab(value) {
   const n = value.toLowerCase().split(/[^a-z0-9]/).filter(Boolean).join('-');
   return n || null;
 }
 
-/** A target's slug, as critique-storage and surface briefs name their files. */
+/** A target's slug, as critique-storage names its files. */
 export function kebab(value) {
   const u = normalizedKebab(value);
   if (u === null || u.length <= SLUG_MAX) return u;

@@ -811,7 +811,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   set one, its card then comped as worded, hero and signature with the rest — the
   directions agent comps every section of the composition that its two comps do not
   show, the same way: one screen at the judging viewport each, `design-harness
-generate-image --size 1536x864 --quality high`, the same page head as
+  generate-image --size 1536x864 --quality high`, the same page head as
   `--ref` with the same sentence on what it gives, the prompt carrying what the product
   is, the section's lines, the card's structure and finish for that section („What
   carries each section's finish is on the card", above), each picture of the app
