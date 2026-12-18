@@ -161,7 +161,7 @@ the run's branch, so they reach your main branch when you merge.
 |---|---|---|
 | **1 · Understand** | Reads your request and your product's notes. Repeats each point of your request back, saying how it reads it. Creates a separate copy of your project (a git worktree) on a new branch and starts your site or app on your computer. | Type the request. It doesn't wait for you: if it read you wrong, say so in the chat. |
 | **2 · Look** | Screenshots every state of the page (full, empty, with an error, with a menu open) at fixed screen sizes, in its own browser, never yours. Finds related screens and pop-ups. | Sign in to your app, once, if it can't sign in by itself. |
-| **3 · Diagnose** | Two reviewers work separately: one judges the design and scores the page out of 40 (the higher, the better, with a band such as Acceptable or Good), and an automatic checker looks for common faults. When the page needs a redesign rather than fixes, it draws three complete alternative designs. | Nothing, unless a fix would break a rule you wrote down: then you decide. |
+| **3 · Diagnose** | Two reviewers work separately: one judges the design and scores the page out of 40 (the higher, the better, with a band such as Acceptable or Good), and an automatic checker looks for common faults. When the page needs a redesign rather than fixes, it draws complete alternative designs: two for a README, three on an app or a site. | Nothing, unless a fix would break a rule you wrote down: then you decide. |
 | **4 · Propose** | Prints the score, what it will change and why, every new line of text, and any assumptions it made. | Pick an alternative, only if it drew several. On a site there are more decisions here (see below). |
 | **5 · Build** | Writes a plan with 3–7 measurable goals, then builds it, commits it to its branch and runs your project's tests. | Nothing. |
 | **6 · Check** | Takes the same screenshots again; fresh reviewers compare before and after; every earlier problem is checked one by one. On a site it also checks speed, spelling, links and how a page looks elsewhere, such as in a search result. A missed goal goes back to the builder, at most twice. | Nothing. |
@@ -287,7 +287,7 @@ is the screen's brief. You can also leave the route out and ask for "a screen wh
 Claude then proposes the route. Claude first checks the code for each part of the brief.
 It finds where the data comes from and which screens already show it. If existing
 screens already do the whole job, Claude tells you where instead of building a second
-one. It then draws two or three alternatives in your app's existing colours, type and
+one. It then draws three alternatives in your app's existing colours, type and
 menu. One of them is laid out like the app's nearest similar screen. If a screen already
 shows the main thing you asked for, another alternative adds the job to that screen
 instead of making a new one. You pick one, and Claude

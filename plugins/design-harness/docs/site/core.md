@@ -485,7 +485,7 @@ A site rework is built **from its picked first screens** (3 → „C. The page's
 screens"): each screen is the reference for its section and the build is code-led.
 Impeccable's `build-phase` state machine is not used, so every `design-harness
 impeccable generate-image` call names its `--out` in the scratchpad (its comp folder,
-`.impeccable/mocks/`, belongs to that state machine). Its plates step is, for a picture
+`.impeccable/mocks/`, belongs to that state machine). A plate is, for a picture
 of the app in the generated form or on a generated render (`PRODUCT.md`'s pictures'
 rules): the comp's region regenerated as a picture with
 `design-harness impeccable generate-image --ref <crop>` (where no comp covers the
