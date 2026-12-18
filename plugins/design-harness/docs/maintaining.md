@@ -331,9 +331,11 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   **What the walks cost is logged, walk by walk.** Every walker's report, a failing one
   and a resumed one's included, is logged by `walked` with what the `Agent` tool reported
   with it: its tokens, its tool calls and its time, beside the runs it walked and the size
-  of the set's reading. The log is `dry-run-walks.jsonl` in the shared git folder: every
-  worktree's walks land in it, and it is never committed. `usage` sums it per set and per
-  day. A change meant to make the walks cheaper (a set's reading cut, runs moved between
+  of the set's reading and its stamp. Each walk is a file of its own under
+  `tests/dry-runs/walks/`, committed with `passed.json` in the change it checked, so the
+  walks of every machine and every cloud session reach `main` with their pull requests, and
+  two pull requests' walks never conflict. No set reads the folder: a walk's file walks
+  nothing. `usage` sums the files per set and per day. A change meant to make the walks cheaper (a set's reading cut, runs moved between
   sets, finer passages) is judged by these figures, before and after, not by estimate.
 
   A consuming project that changes, outside a run, the lines its records give the

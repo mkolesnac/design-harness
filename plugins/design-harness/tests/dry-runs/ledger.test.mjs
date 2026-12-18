@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { addWorktree, cleanup, git, makeRepo, tempDir } from '../helpers.mjs';
-import { behindMain, conflictSides, expand, lanes, logWalk, pass, PLUGIN_ROOT, readers, reading, readingChange, readingParts, readWalks, reconcile, mainRef, scenariosFor, status, unstaged, usage, walkerBody, walkerBrief, walkLine, walksFile } from './ledger.mjs';
+import { behindMain, conflictSides, expand, lanes, logWalk, pass, PLUGIN_ROOT, readers, reading, readingChange, readingParts, readWalks, reconcile, mainRef, scenariosFor, status, unstaged, usage, walkerBody, walkerBrief, walkLine, walkName, WALKS_DIR } from './ledger.mjs';
 import { SCENARIOS, SETS } from './sets.mjs';
 
 afterAll(cleanup);
@@ -433,8 +433,8 @@ describe('what each walk cost', () => {
   const at = '2026-12-18T09:00:00.000Z';
   const walk = (over = {}) => walkLine({ set: '1', result: 'pass', runs: 10, tokens: '300000', tools: '40', chars: 1000, at, ...over });
 
-  test('a walk’s line holds its set, its result, its runs, its cost and its reading’s size, as numbers', () => {
-    expect(walk({ ms: '61000', branch: 'wt-x' })).toEqual({ at, branch: 'wt-x', set: '1', result: 'pass', runs: 10, tokens: 300000, tools: 40, ms: 61000, chars: 1000 });
+  test('a walk’s line holds its set, its stamp, its result, its runs, its cost and its reading’s size, as numbers', () => {
+    expect(walk({ ms: '61000', stamp: 'abc' })).toEqual({ at, set: '1', stamp: 'abc', result: 'pass', runs: 10, tokens: 300000, tools: 40, ms: 61000, chars: 1000 });
     expect(walk().ms).toBeNull();
   });
 
@@ -460,16 +460,31 @@ describe('what each walk cost', () => {
     expect(usage(walks, '2026-12-18').sets.map((s) => [s.set, s.walks])).toEqual([['1', 2], ['5', 1]]);
   });
 
-  test('the log is one for every worktree, outside the tree, and a broken line is skipped', () => {
+  test('each walk is a file of its own under the plugin root, named by its time, its set and random letters', () => {
+    const root = tempDir('dh-walks-');
+    expect(readWalks(root)).toEqual([]);
+    expect(walkName(walk(), 'a1b2c3')).toBe('2026-12-18T09-00-00-000Z-set-1-a1b2c3.json');
+    const first = logWalk(root, walk({ at: '2026-12-18T10:00:00.000Z' }), 'aaaaaa');
+    const second = logWalk(root, walk({ set: '2' }), 'bbbbbb');
+    expect(first.startsWith(`${WALKS_DIR}/`)).toBe(true);
+    expect(() => logWalk(root, walk({ set: '2' }), 'bbbbbb')).toThrow(/EEXIST/);
+    expect(JSON.parse(readFileSync(join(root, second), 'utf8')).set).toBe('2');
+    writeFileSync(join(root, WALKS_DIR, 'broken.json'), 'not json');
+    expect(readWalks(root).map((w) => w.set)).toEqual(['2', '1']);
+  });
+
+  test('two branches’ walks are two sets of files: merged, they meet without a conflict', () => {
     const repo = makeRepo();
     const tree = addWorktree(repo, 'walks');
-    expect(readWalks(repo)).toEqual([]);
-    logWalk(tree, walk());
-    logWalk(repo, walk({ set: '2' }));
-    writeFileSync(walksFile(repo), 'not json\n', { flag: 'a' });
-    expect(readWalks(tree).map((w) => w.set)).toEqual(['1', '2']);
-    expect(walksFile(tree)).toBe(walksFile(repo));
-    expect(git(['status', '--porcelain'], repo)).toBe('');
+    git(['add', '-A'], tree);
+    logWalk(tree, walk(), 'aaaaaa');
+    git(['add', '-A'], tree);
+    git(['commit', '-q', '-m', 'one walk'], tree);
+    logWalk(repo, walk({ set: '2' }), 'bbbbbb');
+    git(['add', '-A'], repo);
+    git(['commit', '-q', '-m', 'another walk'], repo);
+    git(['merge', '-q', '--no-edit', 'wt-walks'], repo);
+    expect(readWalks(repo).map((w) => w.set).sort()).toEqual(['1', '2']);
   });
 });
 

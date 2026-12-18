@@ -149,7 +149,8 @@ node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp> --cites
 
 Every walker's report, failing or passing, is logged as it comes in, as `/commit` step 4 →
 „The dry runs" says (`ledger.mjs walked <set> --tokens <n> --tools <n> --ms <n> [--runs
-<ids>] --result pass|fail`).
+<ids>] --result pass|fail`), each into a file of its own under `tests/dry-runs/walks/`,
+staged with `passed.json` below.
 
 A failure is fixed in the procedure here. The fix is checked and the sets are walked again
 in the order `/commit` step 4 → „The dry runs" items 2 and 3 give — one agent checks the
@@ -165,10 +166,10 @@ which `/commit` step 4 → „The dry runs" items 1 to 3 judge and offer once, b
 Then commit what the walk changed, after `/commit`'s steps 2, 3 and 5 (the tests, the read for project content, the docs for people):
 
 - **No fix, only the ledger or the trial's verdict:** stage `passed.json`, if the walk
-  changed it, and amend the branch's last commit
+  changed it, and the walks' files under `tests/dry-runs/walks/`, and amend the branch's last commit
   (`git commit --amend -F <file in the scratchpad>`). Its message gets a closing paragraph
   that carries the trial's line (`reveal`), and names the sets walked with their results.
-- **Fixes:** stage them with `passed.json` as one commit whose message says what the walk
+- **Fixes:** stage them with `passed.json` and the walks' files as one commit whose message says what the walk
   found and fixed, carries the trial's line (`reveal`), and names the sets walked with their
   results. A fix that alters what a run draws goes back to the trial first.
 - **Skipped on the owner's word:** nothing is recorded; the last commit's message says which
