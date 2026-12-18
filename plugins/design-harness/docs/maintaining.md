@@ -46,7 +46,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   tried the same way.
   - **The arms.** `node tests/trial.mjs prepare --kind <kind> --base <commit> --intent
     <intent> --out <folder>` copies the plugin twice, as the base has it (`HEAD` for a
-    staged change, `main` for a branch) and as the working tree has it at that moment,
+    staged change, `/land`'s `<main>` for a branch) and as the working tree has it at that moment,
     unstaged edits included, and makes two samples of each arm, the base and the change. An
     edit made after that reaches no sample: the trial is prepared again, in a new folder.
     Copies and samples have numbers for names, and no history beside them: the name of a
@@ -342,26 +342,28 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   (1–4 and 7 for a `site` surface, 5 for a `ui` surface, 6 for a `readme` surface) against its own settings and
   records: the walker is given the project root in place of the fixture's, and reads
   each scenario's pages and screens as that project's of the same kind.
-- **Parallel sessions.** Sessions that change the plugin at the same time each work in a
-  git worktree of their own, and the main tree only receives what lands. A session started
-  in the main tree enters one with `EnterWorktree` (asked to work in a worktree):
-  `.claude/settings.json` sets `worktree.baseRef` to `head`, so it branches from the local
-  `main`, not from `origin`, and `/land` can leave it again to fast-forward `main`. In
-  the shared tree one session's edits are read by another's walkers, and every edit sends
-  that walk back to the start. In a worktree `/commit` commits without walking, and `.claude/commands/land.md` lands the
-  branch: it rebases onto `main`, runs the tests and the trial of a change to what a run
-  draws, walks the sets `ledger.mjs status` names
-  on the combined text (this branch's change and every landing before it), records them,
-  fast-forwards `main` and removes the worktree. Sessions rebase, test and walk at the
-  same time; one session lands at a time: `ledger.mjs claim` takes `main` only once the
-  walk has passed, for a last rebase onto what landed meanwhile and the merge, and another
-  session's landing waits for its `release`. Under the claim, `status` names only the sets
-  the landings brought in by that rebase touched, and only those are walked again. A
-  change that touches no set's reading walks nothing; two changes to a file every set
-  reads walk every set once each, and the second walks again under the claim the sets the
-  first one touched, where the first landed while the second walked. Where two branches' ledgers meet in a conflict,
-  `ledger.mjs reconcile` keeps for each set the side that passed on its text now, and
-  `status` names the rest.
+- **Parallel sessions.** Every change reaches `main` through a pull request on GitHub,
+  from a cloud session or a maintainer's own clone alike, and nobody pushes `main`: the
+  sessions of one machine and the sessions of another meet only there. Sessions that
+  change the plugin at the same time on one machine each work in a git worktree of their
+  own. A session started in the main tree enters one with `EnterWorktree` (asked to work
+  in a worktree): `.claude/settings.json` sets `worktree.baseRef` to `head`, so it
+  branches from the session's own commit. In the shared tree one session's edits are read
+  by another's walkers, and every edit sends that walk back to the start. In a worktree
+  `/commit` commits without walking, and `.claude/commands/land.md` lands the branch: it
+  rebases onto GitHub's `main` (`origin/main`), runs the tests and the trial of a change
+  to what a run draws, walks the sets `ledger.mjs status` names on the combined text
+  (this branch's change and every merge before it), records them, pushes the branch and
+  opens its pull request. The tests run again on GitHub (`.github/workflows/test.yml`), and
+  `main`'s branch protection merges a pull request only when they pass and the branch is
+  up to date with `main`, so two pull requests never merge on text nobody walked: the
+  second is rebased by `/land` again, and `status` names only the sets the first one's
+  merge touched. A change that touches no set's reading walks nothing; two changes to a
+  file every set reads walk every set once each, and the second walks again the sets the
+  first one touched, where the first merged while the second walked. Where two branches'
+  ledgers meet in a conflict, `ledger.mjs reconcile` keeps for each set the side that
+  passed on its text now, and `status` names the rest. Once the pull request has merged,
+  `/land` run again removes the branch and its worktree.
 
   A session's agreed proposals, or a change described to it, are built with
   `.claude/commands/implement.md`, which plans a described change as items first and
@@ -369,9 +371,10 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   them run side by side is fixed by `ledger.mjs lanes`, not judged: items that change the
   same file share a lane, an item goes after the one it builds on, every other item has a
   lane of its own; the session builds the lane with the most files a set reads, agents in
-  worktrees build the rest from self-contained briefs; and the lanes land one at a time,
-  those walking no set first, then by the fewest sets — two landings at once would send
-  each other's walks back to the start.
+  worktrees build the rest from self-contained briefs; and the lanes land one at a time
+  into the session's own branch (`/land --into`), those walking no set first, then by the
+  fewest sets — two landings at once would send each other's walks back to the start —
+  and the branch is opened as one pull request.
 - **A change replaces text; it does not pile up beside it.** A rule that a new one
   supersedes is deleted in the same edit.
 - **What a project may rely on changes only in a major release.** Consuming projects
@@ -509,6 +512,6 @@ the plugin's to change like any other procedure text.
    the new engine and verifies it against the new `engine-checksums.txt`);
    `design-harness doctor` shows `impeccable` ok; `design-harness detect-overlay` writes
    its overlays for a fixture page served by `design-harness static-server
-   tests/fixtures/site`; and `npm test` in `plugins/design-harness/` passes — its
-   no-project-content test reads the vendored files too.
+   tests/fixtures/site`; and `npm test` in `plugins/design-harness/` passes. The new
+   files are read for project content as `/commit` step 3 says.
 7. Land the update as one commit that names the old and the new version.

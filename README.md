@@ -397,27 +397,65 @@ gate.
 
 ## Develop
 
+You can work on the plugin in a Claude Code cloud session or in your own clone, in the
+terminal or in an editor's Claude Code extension, with any Claude account. Either way,
+every change reaches `main` through a pull request on GitHub. Nobody pushes `main`
+directly: when the owner merges a pull request, GitHub adds its commits to `main`, and
+that counts as the push that gets a version tag.
+
+### What you need
+
+To work in your own clone, you need write access to this repository on GitHub, and what
+an installed plugin needs (see "Install" above): Node 24 or later, `git`, `playwright-cli`
+and the `claude` CLI signed in. The tests also need `ffmpeg`. The GitHub CLI, `gh`, signed
+in, lets Claude open your pull requests; without it, Claude gives you a link that opens
+one. A cloud session has the repository, Node and `ffmpeg` already.
+
+### Run the tests
+
+From the repository's root:
+
 ```sh
 cd plugins/design-harness
 npm ci                      # dependencies, from the lockfile
-npm test                    # vitest: every lib, tool and the no-project-content rule
+npm test                    # vitest: every lib and tool
 ```
 
-Try the working copy in a project without installing it, from that project's folder:
+### Try your copy in a project
+
+Run this from the folder of any project you want to try the plugin in. It loads the
+plugin from your clone instead of an installed copy:
 
 ```sh
-claude --plugin-dir ~/repos/design-harness/plugins/design-harness
+claude --plugin-dir <path to your clone>/plugins/design-harness
 ```
 
-`bin/design-harness` is on the session's Bash `PATH` there, as it is for an installed
-copy. Validate the manifests before pushing:
+The `design-harness` command is then available to Claude in that session, as it is with an
+installed copy.
 
-```sh
-claude plugin validate ./plugins/design-harness
-claude plugin validate .
-```
+### Get a change onto `main`
 
-`CLAUDE.md` holds the rules for changing the plugin.
+1. Make the change on a branch of its own.
+2. In a Claude Code session in this repository, type `/commit`. It runs the tests and the
+   other checks `CLAUDE.md` asks for, then commits.
+3. From the repository's root, check the plugin's two manifest files (the files that
+   describe the plugin and its marketplace to Claude Code):
+
+   ```sh
+   claude plugin validate ./plugins/design-harness
+   claude plugin validate .
+   ```
+
+4. Type `/land`. It brings your branch up to date with `main`, runs the checks again,
+   pushes the branch and opens the pull request.
+5. GitHub runs the tests on the pull request. The owner reviews it and merges it with
+   "Rebase and merge" once they pass. If GitHub says the branch is out of date, type
+   `/land` again.
+6. After the merge, type `/land` once more. It deletes your branch and its working folder.
+
+`/commit` and `/land` are this repository's own commands, kept in `.claude/commands/`.
+They work in the terminal and in an editor's extension alike. `CLAUDE.md` holds the rules
+for changing the plugin.
 
 ## License
 

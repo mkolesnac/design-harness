@@ -3,9 +3,8 @@ import { join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
 
-import { processStart } from '../../tools/run/runStore.mjs';
 import { addWorktree, cleanup, git, makeRepo, tempDir } from '../helpers.mjs';
-import { behindMain, claim, conflictSides, expand, lanes, logWalk, pass, PLUGIN_ROOT, readers, reading, readingChange, readingParts, readWalks, reconcile, release, scenariosFor, status, unstaged, usage, walkerBody, walkerBrief, walkLine, walksFile } from './ledger.mjs';
+import { behindMain, conflictSides, expand, lanes, logWalk, pass, PLUGIN_ROOT, readers, reading, readingChange, readingParts, readWalks, reconcile, mainRef, scenariosFor, status, unstaged, usage, walkerBody, walkerBrief, walkLine, walksFile } from './ledger.mjs';
 import { SCENARIOS, SETS } from './sets.mjs';
 
 afterAll(cleanup);
@@ -406,29 +405,7 @@ describe('a set’s reading in parts', () => {
   });
 });
 
-describe('one landing at a time', () => {
-  const running = { session: 'one', pid: process.pid, pidStart: processStart(process.pid) };
-  const other = { session: 'two', pid: 2 ** 22 + 1, pidStart: null };
-
-  test('a running session’s claim holds in every worktree, until it releases it', () => {
-    const repo = makeRepo();
-    const tree = addWorktree(repo, 'feature');
-    expect(claim(tree, running)).toEqual({ held: null });
-    expect(claim(repo, running)).toEqual({ held: null });
-    expect(claim(repo, other).held).toMatchObject({ session: 'one' });
-    expect(release(repo, other)).toBe(false);
-    expect(release(repo, running)).toBe(true);
-    expect(claim(repo, other)).toEqual({ held: null });
-    expect(git(['status', '--porcelain'], repo)).toBe('');
-  });
-
-  test('the claim of a session that ended counts for nothing', () => {
-    const repo = makeRepo();
-    expect(claim(repo, other)).toEqual({ held: null });
-    expect(claim(repo, running)).toEqual({ held: null });
-    expect(() => claim(repo, { session: 'x', pid: null, pidStart: null })).toThrow(/CLAUDE_PID/);
-  });
-
+describe('the main a branch lands on', () => {
   test('a branch main has moved past is told so', () => {
     const repo = makeRepo();
     const tree = addWorktree(repo, 'late');
@@ -436,6 +413,19 @@ describe('one landing at a time', () => {
     git(['commit', '-q', '--allow-empty', '-m', 'another landing'], repo);
     expect(behindMain(tree)).toBe(1);
     expect(behindMain(tempDir())).toBe(0);
+  });
+
+  test('is GitHub’s main as last fetched, where the clone has it', () => {
+    const origin = makeRepo();
+    const clone = tempDir();
+    git(['clone', '-q', origin, clone], tempDir());
+    expect(mainRef(clone)).toBe('origin/main');
+    expect(behindMain(clone)).toBe(0);
+    git(['commit', '-q', '--allow-empty', '-m', 'merged on GitHub'], origin);
+    expect(behindMain(clone)).toBe(0);
+    git(['fetch', '-q', 'origin'], clone);
+    expect(behindMain(clone)).toBe(1);
+    expect(mainRef(origin)).toBe('main');
   });
 });
 
