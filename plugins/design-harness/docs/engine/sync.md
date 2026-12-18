@@ -81,7 +81,8 @@ it had begun is closed (`design-harness run finish`).
    start.
 2. **`docs/site/sync.md`** — the procedure, followed from its Step 0 to its Step 7 for each
    site, its Step 8 once, at the end.
-3. **`docs/engine/steps.md`** → „Who does what", 0, 1, 5 and 7, and **`docs/site/facts.md`**,
+3. **`docs/engine/steps.md`** → „Who does what", 0, 1, 3 → „Assessment B —
+   detector and browser evidence" (for the detector's `--rules-off` list), 5 and 7, and **`docs/site/facts.md`**,
    before its Step 1.
 4. **`docs/site/core.md`** → 1 → „The dev server", before its Step 2; **`docs/site/run.md`** →
    „The scope", for a design run's page, **`docs/site/core.md`** → 3 → „The copy path", and

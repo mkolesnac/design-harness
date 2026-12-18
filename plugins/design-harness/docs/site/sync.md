@@ -27,7 +27,8 @@ project's `ui` surfaces (`surfaces.<u>.root`, from `config show` run without
 rules every prompt carries, the two worktree rules, the short return, the wait on their
 notices — holds here, and so does its 0 → „The surface's own rules": the site's
 „Design-run instructions" bind the whole sync, a rule under `### 2 — Capture` at Steps 2
-and 7, under `### 5 — Build` at Step 6, under `### 6 — Verify` at Step 7 where the part it
+and 7, under `### 5 — Build` at Step 6, under `### 3 — Diagnose` only the detector checks
+it switches off, at Step 6's two detector runs, under `### 6 — Verify` at Step 7 where the part it
 names was touched, under `### 7 — Report` at Step 8; a rule under any other step binds no
 step here. The everyday section of the site's `CLAUDE.md`, which sends new copy to a design
 run, is passed over, as a design run passes over it.
@@ -219,8 +220,8 @@ page — before anything is asked or built:
 
 | The change | What the sync does |
 |---|---|
-| **A claim no longer true** | It goes or is corrected, on every page that makes it: the smallest true sentence where the rest still holds, else the sentence, the list item or the section out. A heading that rested on it takes the true claim nearest to it. |
-| **A page with no other subject than what is gone** | Asked (below). |
+| **A claim no longer true** | It goes or is corrected, on every page that makes it (save a page whose subject is gone, a door to it and a section about nothing but it, all of which the next row decides): the smallest true sentence where the rest still holds, else the sentence, the list item or the section out. A heading that rested on it takes the true claim nearest to it. |
+| **A page with no other subject than what is gone** | Asked (below). Its doors on other pages (a button, a navigation entry, a link whose words name what is gone): where it is taken down, each is taken out with its link (on a page Step 2 never rewords, only its link is led), and any other link to it is led as Step 7 → „The links" says; while it stays, they stay as they are, and so does a section about nothing but the page (a band or a card that leads to it, its heading and lead with it), and the report names them beside the page; where it is taken down, such a section goes whole (on a page Step 2 never rewords, only its link is led). |
 | **A customer's quote a change made untrue** | Asked (below): it is never reworded. |
 | **A capability that works differently, or is renamed** | The words that state the old way are rewritten; a price or a plan in its one writer (`docs/site/records.md` → „The code's rules" → „One writer per trust fact"). The facts' paragraph and benefits change only where they would be untrue. |
 | **A change of what a visitor can do today** (the facts' „Stage" line: they can now start alone, or can no longer) | Where the owner's news says it in so many words — that a visitor can now start alone, or now only asks for access or joins a waitlist —, the facts take the line as `docs/site/facts.md` → „Step 4 — Propose the edit" words it, resting on their word; where the facts' own change (Step 1) already holds it, it stands as written; where only the code shows it, the line is not written. Where the line is written or already held, every sentence or door of a page that says otherwise is corrected as a claim no longer true, and `PRODUCT.md` → Users' outcome with them (Step 6); where it is not, the pages are left too, and the report names the change with `/design-harness:improve <s> refresh the facts`. News that changes only the terms of a door (a trial that now needs an invitation, a plan withdrawn) and says neither is a capability that works differently: its words are corrected as that row says, no „Stage" line is written, and the report names the stage it may change with `/design-harness:improve <s> refresh the facts`. |
@@ -319,8 +320,12 @@ path", with these agents in place of its own:
 The capture agent first takes every section that will change, at the judging and the phone
 viewport (`design-harness mock-shots --surface <s> --element`, an answer that is closed at
 rest opened with `--css "details::details-content{content-visibility:visible}"` or the
-class the site's own fold uses). Then one implementer, given
-the list below word for word, the site's „Design-run instructions" and the files they
+class the site's own fold uses), and runs the detector over the pages that will change, as
+the implementer runs it below, into a folder of its own: its findings are the before the
+implementer reads its own against. Then one implementer, given
+the list below word for word, the paragraph „Before it commits" below it, which takes the place of
+the Route A prompt's rule on which detector findings it fixes and which it leaves, and the
+folder the capture agent's detector run wrote, the site's „Design-run instructions" and the files they
 name, as `docs/engine/steps.md` → 5 → „Then route:" has its Route A builder prompted, but
 for the references a design build reads (the fixes, `docs/engine/assessments.md` →
 „The craft floor" and „Polish", `docs/engine/refuse.md`), since nothing is designed:
@@ -339,7 +344,10 @@ for the references a design build reads (the fixes, `docs/engine/assessments.md`
   arrangement for that many;
 - **a page taken down**: its file removed with `git rm`, its redirect as the site's
   „Design-run instructions" say redirects are made (else as the site's framework makes
-  them), the site's links to it rewritten, the page gone from `IDENTITY.md` → „Pages" and
+  them), a door to it whose words name what is gone taken out with its link (on a page Step 2
+  never rewords, only its link led), a section about nothing but it (Step 4: a band or a
+  card that leads to it, its heading and lead with it) taken out whole (on a page Step 2 never
+  rewords, only its link led), and the site's other links to it rewritten, the page gone from `IDENTITY.md` → „Pages" and
   „Built so far" (a row it shares with other pages stays, for them);
 - **a quote taken down**: it goes from its one writer and from `PRODUCT.md`'s lines that list
   it (`surfaces.<s>.records.product`: its „Trust is content" slot, and „Evidence on Hand"
@@ -352,6 +360,15 @@ for the references a design build reads (the fixes, `docs/engine/assessments.md`
   → Users' outcome, the one the button asks for, and Product Purpose's site's job where it
   states that outcome, each worded for the new stage.
 
+Before it commits, it runs the detector over the pages it changed, as `docs/engine/steps.md`
+→ 5 has the Route A builder run it, with the `--rules-off` list built as `docs/engine/steps.md` → 3 → „Assessment
+B — detector and browser evidence" builds it. It fixes only a finding on what its change
+wrote (a line, an item, a link, a word in a picture) that the detector's run before the change
+did not report on that section, save one the site's procedure exempts or it reads as a false positive, with why; a finding that run reported too is of the look the section
+already had, and is left as it is, since
+nothing is designed, and is named for the report with every other one it leaves, each with
+its page and rule.
+
 It commits the facts, the pages and these records as one commit on the branch, then runs
 `surfaces.<s>.checks` and fixes what its change broke. No record changes beyond these.
 
@@ -361,9 +378,10 @@ It commits the facts, the pages and these records as one commit on the branch, t
   too, and a fresh agent, given only the new facts and those words, names every claim about
   what the app does that the facts contradict or do not hold. One Step 2 marked as never
   reworded, one Step 3 left unclear, and one Step 4 does not change in this sync, whatever
-  the reason (an answer „for now", a picture or a page a design run takes next, a question
-  that did not fit, a decision-stop item under `auto`, a change of what a visitor can do
-today that only the code shows), is no miss; any other is.
+  the reason (an answer „for now", a picture or a page a design run takes next, a door to a
+  page Step 4 leaves standing or a section Step 4 keeps with it, a question that did not
+  fit, a decision-stop item under `auto`, a change of what a visitor can do today that only
+  the code shows), is no miss; any other is.
 - **The pages**: the changed sections captured again at the same viewports, each beside its
   before on one sheet (`design-harness option-sheet`); a fresh agent names what the change
   left broken: a gap, an orphaned card, a heading over nothing, a line that wraps badly. The
@@ -429,7 +447,7 @@ capability the code lacks, asking whether it is still coming.
    page or line on who runs the site that a change has made untrue; each claim about the
    plans the facts do not hold; a file of the project that says otherwise than the code; what
    was asked and answered „for now", what was not asked for want of room; what the checks left
-   open;
+   open, and the detector's findings Step 6 left, each with its page and rule, and the pieces it did not overlay, each with its page;
 5. new capabilities found that customers cannot reach yet, for the next sync;
 6. that merging the branch accepts the facts, the pages and the records they changed together, the branch's name,
    and the server's stop as `docs/engine/steps.md` → 7 → „The branch and the preview link"
@@ -439,8 +457,8 @@ What the owner answers to the report in the session — a line to word different
 that had found no room — is made on the branch in a further commit, each changed line through
 Step 5's facts check, before the merge.
 
-Under `auto` the report goes to the caller, with the branch, its commits and the
-decision-stop items, and no preview link; the server is stopped.
+Under `auto` the report goes to the caller, with the branch, its commits, the
+decision-stop items, the detector's findings Step 6 left, each with its page and rule, and the pieces it did not overlay, each with its page, and no preview link; the server is stopped.
 
 **Then the design runs the owner asked for**, one after another, each on this worktree and
 branch, so one merge brings everything. The sync's server is left running for its preview

@@ -35,7 +35,7 @@ playbooks `clarify.md`, `layout.md`, `typeset.md`, `distill.md`, `quieter.md`,
 `delight.md` and `optimize.md`, rewritten as the plugin's own text, one section each under
 the same name. Left out: their questions to the user, their own diagnosis passes and
 detector runs (the run's step 3 diagnosed, and the builder runs the detector once over
-the pages it changed where its procedure has it run: step 5), native platforms, live mode, the hand-over to a polish command, and
+the pages the build changed where its procedure has it run, the last one alone where builders follow each other: step 5), native platforms, live mode, the hand-over to a polish command, and
 tutorial code a builder already knows. A project's „Design-run instructions" that cite one
 of those files mean the section here of the same name.
 
@@ -124,8 +124,8 @@ or deliberately disruptive where the page's direction earns it.
 is clear at every size; related things group and unrelated ones do not blur together;
 spacing has rhythm; density fits how often and how hard the task is; long text, empty
 states, translations, zoom and dynamic content keep the structure; keyboard, touch and
-screen-reader order match the visual order; the detector's run over the changed pages has
-nothing unexplained.
+screen-reader order match the visual order; the detector's run over the changed pages, where
+this builder runs it, has nothing unexplained.
 
 ## Typeset
 
@@ -173,7 +173,7 @@ scale that responds to the space where the composition gains from it.
 **Check:** the roles are recognisable without reading the words; long text stays
 comfortable at every width and language; the type belongs to the product's look; loading
 causes no reflow or invisible text; zoom, text scaling, focus and contrast still work; the
-detector's run over the changed pages has nothing unexplained.
+detector's run over the changed pages, where this builder runs it, has nothing unexplained.
 
 ## Distill
 

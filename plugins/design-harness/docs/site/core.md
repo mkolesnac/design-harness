@@ -360,7 +360,8 @@ two of its states and without script, beside the still (`docs/site/interactive.m
   stops" → „The site's structure").
 - The page's argument follows the before score (4 → „Print the page's argument").
 - **„Good as it is"**, while the look is exploring, is reached only when the note's
-  request is already met; once settled, a run that is a page rework reaches it only
+  request is found already met past step 0 (one met at step 0 ends the run there with one
+  line, `docs/site/run.md` → „Two modes", and starts no lessons, `docs/site/run.md` → „The end of a run"); once settled, a run that is a page rework reaches it only
   through the owner's „Keep today's page" at the compositions stop or the first-screens
   stop, with no picture marked to redraw and no changed line the keep builds into
   today's layout (3 → „The copy-fit pass" names them) (`docs/site/run.md` → „Two modes").
@@ -820,8 +821,9 @@ from the layout component the page imports). A whole-site run's inventory:
    as rendered), changing no word of a designed piece and nothing of the look the page
    is built in (the settled look, or while exploring today's candidate's), its brief and
    comp being the design record the pass keeps, in place of what `DESIGN.md` says of
-   today's pieces, and running no detector (the implementer runs it on the page that
-   holds the piece, `docs/engine/steps.md` → 5), and naming
+   today's pieces, and running no detector (the build's one detector run, `docs/engine/steps.md` → 5,
+   takes the page that holds the piece among the changed pages, and names a piece shown
+   only in a walked state not overlaid), and naming
    what it changed in one line per candidate in the report, and captures, crops and
    copies the finished candidates as in (3); they then go once more to a fresh picture
    reader each, through a new pair of craft-bar readings per picture and, for the hero's
@@ -994,10 +996,10 @@ from the layout component the page imports). A whole-site run's inventory:
     this recompose is part of the draw, before its readers (`docs/site/page.md` → 3 →
     „C").
 - **Assessment B:** a picture of the app shows the app's screen, so a „card inside a
-  card" on one is expected. A detector finding on an item of the „Refuse" list
-  (`docs/engine/refuse.md`) that the site's brief earns —
-  as its „Design-run instructions" say under step 3 — or a direction named is reported, not
-  counted as a defect.
+  card" on one is expected; that finding, and a detector finding on an item of the „Refuse"
+  list (`docs/engine/refuse.md`) that is earned or named on this site (below, „The „Refuse"
+  list on this site"), is not counted as a defect: it is left unfixed and named in the report
+  (`docs/engine/steps.md` → 7).
 - **Hooks**, on a run that writes several arguments: `docs/site/page.md` → 3 →
   „Hooks".
 - **Argument and copy — the page's case and its words.** A third isolated agent,
@@ -1592,11 +1594,19 @@ from the layout component the page imports). A whole-site run's inventory:
   **The „Refuse" list on this site.** Once the look is settled, every
   treatment `IDENTITY.md` records is earned as recorded and needs no card line, though
   the list names some of them (soft rounded cards, icon-heading-text cards)
-  among its defaults. Every other item on the list, the eyebrow too, that the project's „Design-run
+  among its defaults. While it is exploring, a run that builds no new language (one that
+  renders no direction: a fixes run, a pictures-only run, a build on the current candidate;
+  or one whose owner keeps today's language at the language sheet or today's page at the
+  first screens, `docs/site/look.md` → „Where a site run stops") keeps the candidate's
+  look, today's look as built where no candidate is recorded, and what that look's stylesheet as built does is earned as the incumbent's
+  (`docs/engine/refuse.md` → „Earning an item"), save the item „What binds every design
+  direction" keeps from every brief. Every other item on the list, the eyebrow too, that the project's „Design-run
   instructions" do not name as earned stays open to a direction that names in its card why it uses it,
   save an item `PRODUCT.md` → „What binds every design direction" carries as no brief's
-  to earn. A detector finding (Assessment B) on an earned or named item is reported in
-  step 6, not fixed.
+  to earn. A detector finding (Assessment B, or the implementer's run) on an earned item, or
+  on one the card of the direction or composition being built names, is left unfixed and
+  named in the report (`docs/engine/steps.md` → 7); one on the item „What binds every
+  design direction" keeps from every brief is a defect.
 - **Every picture of the app starts as a brief**, written before its first screen or
   its candidate is drawn, so its picture and its content are settled together, the
   picture first: a visual idea opens the brief and the records fill it, and a screen
@@ -2184,8 +2194,23 @@ from the layout component the page imports). A whole-site run's inventory:
   wherever this bullet, or `docs/site/page.md` → 5 → „The implementer", makes the picked
   language, composition or piece the design record, that record is the incumbent visual
   world polish preserves and the system it reads for agreement, in place of what
-  `DESIGN.md` says of the look, composition or pieces being replaced. The implementer
-  runs the surface's checks, `surfaces.<s>.checks`, in order, before it reports. It measures a ground's or a gradient's
+  `DESIGN.md` says of the look, composition or pieces being replaced. So does its detector
+  run (`docs/engine/steps.md` → 5): a „card inside a card" on a picked piece of the app,
+  which a picture of the app is expected to show (3 → „Assessment B"), or a finding on a
+  „Refuse" item that is earned or named (3 → „The „Refuse" list on this site"), is left
+  unfixed and named in the report (`docs/engine/steps.md` → 7); any other finding on a
+  picked piece is fixed as `docs/engine/steps.md` → 5 says, save one whose fix would change
+  the ground, picture or staging the owner picked: that one is left unfixed and named, and
+  step 6 draws and asks it as a miss that would change the look (`docs/engine/steps.md` →
+  6, item 4). On a build of a picked composition, which reads no `IDENTITY.md`, the prompt
+  names the treatments `IDENTITY.md` records and the items the „Design-run instructions"
+  name as earned, so the builder knows what that list earns; on a run that builds no new
+  language while the look is exploring (fixes, pictures only, a build on the current
+  candidate, today's language or page kept at the language sheet or the first screens) it says that what the candidate's stylesheet as built does (today's, where no candidate is
+  recorded) is earned, save the
+  item „What binds every design direction" keeps from every brief (3 → „The „Refuse" list
+  on this site"). The implementer runs the
+  surface's checks, `surfaces.<s>.checks`, in order, before it reports. It measures a ground's or a gradient's
   strength with `design-harness lightest-pixel … --stats --grid N`, never a hand-written
   pixel probe.
 

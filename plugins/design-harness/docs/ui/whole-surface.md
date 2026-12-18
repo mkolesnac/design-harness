@@ -151,7 +151,9 @@ the incumbent design.
   ratios, `design-harness contrast`, never „looks better"), the token source (as
   step 5 will take it, named here only as what that step changes) and `DESIGN.md`
   changing together, and its blast radius; built through step 5
-  (`docs/ui/core.md` → 5 → „A surface-wide change") and verified on the sample. A
+  (`docs/ui/core.md` → 5 → „A surface-wide change") and verified on the sample: the builder's
+  detector run (`docs/engine/steps.md` → 5) takes the sampled screens as the pages the build
+  changed, and the blast radius names the rest. A
   screen run never builds such a change: it reports it as a proposal for this run
   (`docs/ui/core.md` → 4). Then a **screen queue**: the screens that still need their
   own run once the surface-wide change lands, ranked, each with one line on why —

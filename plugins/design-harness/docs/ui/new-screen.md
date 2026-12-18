@@ -131,7 +131,7 @@ inventory.
   is built: each goes to the report with the command that would fix it.
 - **Assessment B, the before score, the copy reader and the path reader do not run
   here**: there is no screen to detect, score, read or find, and nothing is persisted with `critique-storage`
-  (this replaces the Detector row of `docs/engine/steps.md` → „Who does what" and that
+  (this replaces the Detector row's step-3 run in `docs/engine/steps.md` → „Who does what" and that
   file's 3 → „Assessment B starts right after step 1", and, for step 3, the copy reader's
   and the path reader's rows and „The design review starts with the copy reader beside it" of
   `docs/ui/core.md` → „Who does what", and core's 3 → „The copy reader" and „The path
