@@ -304,7 +304,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
 
   A set's stamp is taken from `status` when its walker starts and given to `pass` when it
   reports every run passing; `pass` refuses a stamp the set's reading has moved from
-  since, and the set is walked again. One judgement stays the walker's caller's: sets 2–4
+  since, and the set is walked again. One judgement stays the walker's caller's: sets 1–4 and 6
   consult `docs/settings.md` without reading it whole, so a change to what a setting, a
   record's absence or a default means also walks those of them whose runs have it so
   (each run's state says which), though `status` does not name them until those runs have

@@ -181,7 +181,7 @@ It names each set to walk, the files changed since it last passed, and its stamp
 marked `passed` is not walked. Where it says a set's file is not staged, the walker would
 read text the commit does not hold: stage it or leave the change out before walking. Where
 the staged diff changes what `docs/settings.md` says a setting, a record's absence or a
-default means, add the sets of 2–4 whose runs have it so.
+default means, add the sets of 1–4 and 6 whose runs have it so.
 
 Name the sets, then walk them in that section's order. **Only a failure is fixed in this
 commit, and only a failure walks a set again.** A failure names the run, the step and
