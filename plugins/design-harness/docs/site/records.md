@@ -66,8 +66,9 @@ owner's words.
 
 ## `PRODUCT.md`
 
-The product schema (marker `<!-- impeccable:product-schema 1 -->`, kept from Impeccable's
-format it was derived from): the product
+The product schema (marker `<!-- design-harness:product-schema 1 -->`; a `PRODUCT.md` set up
+by an earlier version carries `<!-- impeccable:product-schema 1 -->`, from Impeccable's format
+the schema was derived from, and is read the same): the product
 truth a design run on the site is judged against. It points to the product facts for
 what the product does and to `DESIGN.md` for the look, and copies the detail of
 neither. Its sections:
