@@ -173,10 +173,24 @@ export function parseCited(report) {
         continue;
       }
       if (!runs.has(id)) runs.set(id, []);
-      runs.get(id).push(...m[2].split(/\s*;\s*/).filter(Boolean));
+      runs.get(id).push(...splitCitations(m[2]));
     }
   }
   return { runs, bad };
+}
+
+/**
+ * The citations on one line: it splits at „;" only where the next piece names a file (an
+ * arrow, or a path first), so a heading with a „;" in it stays one citation.
+ */
+function splitCitations(text) {
+  const out = [];
+  for (const piece of text.split(/\s*;\s*/).filter(Boolean)) {
+    const namesFile = /→|->/.test(piece) || /\/|\.[a-z]+$/i.test(citedPath(piece.split(/\s+/)[0]));
+    if (out.length && !namesFile) out[out.length - 1] += `; ${piece}`;
+    else out.push(piece);
+  }
+  return out;
 }
 
 /** What a set's run rests on of `scenarios.md`: its set's text, its own run, and the runs of the set it names. */

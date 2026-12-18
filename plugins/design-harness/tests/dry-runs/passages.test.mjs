@@ -144,6 +144,21 @@ describe('the cited block', () => {
     expect(bad).toEqual(['not a citation']);
   });
 
+  test('a „;" splits a line only where the next piece names a file', () => {
+    const { runs } = parseCited(
+      cited([
+        'S1 | docs/engine/steps.md → 4 — Print the recommendation; ask only for the direction',
+        'S1 | docs/engine/steps.md → 4 — Print the recommendation; ask only for the direction; docs/site/look.md → 3; tests/fixtures/x.json',
+      ]),
+    );
+    expect(runs.get('S1')).toEqual([
+      'docs/engine/steps.md → 4 — Print the recommendation; ask only for the direction',
+      'docs/engine/steps.md → 4 — Print the recommendation; ask only for the direction',
+      'docs/site/look.md → 3',
+      'tests/fixtures/x.json',
+    ]);
+  });
+
   test('a report without one names no run', () => {
     expect(parseCited('## Set 1 report\nAll pass.').runs.size).toBe(0);
   });
