@@ -80,7 +80,8 @@ of its brief one rules out, `docs/ui/new-screen.md` → 3), the direction when t
 or more were rendered (→ 4 → „Then exactly one of three things"), a correction after the
 build that judges the look without naming the fix, or a miss whose fix would change the
 picked look (→ 6, item 4; not a miss of 6 → „Lightness and colour vision", which is
-reported open), and the learnings (→ 8, asked by
+reported open; under `auto` not asked but returned as a decision-stop item, → „Unattended
+runs (`auto`)"), and the learnings (→ 8, asked by
 `/design-harness:lessons`). Beside these, only the area a whole-surface run covers, on a
 surface whose „Design-run instructions" name a second area (`docs/ui/run.md` → „Step 0 —
 the surface's records", item 4), the settings' questions at step 0 (the
@@ -751,7 +752,8 @@ open, and the siblings.
   and is otherwise left as picked and reported open, with the view that shows it (under
   `--verify`, in the fix list as open, not as a question): for such a miss this replaces
   `docs/engine/steps.md` → 6, item 4's „is drawn the same way and asked" and → „Under
-  `--verify`", item 4's „listed as a question for the owner".
+  `--verify`", item 4's „listed as a question for the owner" and → „Unattended runs
+  (`auto`)"'s decision-stop item.
 - **The path reader walks again** beside step 6's assessments, where it walked before the
   build: the same tasks, start and reader, into a folder of its own, one walk per task. A
   task finished before the build whose findings the build was to answer is finished
