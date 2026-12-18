@@ -76,7 +76,7 @@ const README = [
   'tests/fixtures/profile/app/PRODUCT.md',
   'tests/fixtures/profile/app/package.json',
   'tests/fixtures/profile/scripts/dev-url.mjs',
-  // The README's facts check, and N7's setup, which reads the product facts' first lines.
+  // The README's facts check, and N7's setup (set 8), which reads the product facts' first lines.
   'tests/fixtures/profile/site/package.json',
   'tests/fixtures/profile/docs/product-facts.md',
   'tests/fixtures/site/login/',
@@ -86,26 +86,7 @@ const README = [
 export const SETS = {
   1: {
     name: 'The look',
-    reads: [
-      ...COMMON,
-      ...SITE,
-      'docs/site/page.md',
-      'docs/site/look.md',
-      // N9's request goes on to the maintain route once its site is set up.
-      'docs/site/maintain.md',
-      'docs/site/voice.md',
-      'docs/settings.md',
-      'docs/engine/setup.md',
-      'docs/site/setup.md',
-      'docs/ui/setup.md',
-      'docs/readme/setup.md',
-      'setup/',
-      // N1 and N6 start in a creation.
-      'skills/create-site/SKILL.md',
-      'docs/engine/create.md',
-      // N1's owner names the fixture project's folder as the brief: its README and docs/.
-      'tests/fixtures/profile/README.md',
-    ],
+    reads: [...COMMON, ...SITE, 'docs/site/page.md', 'docs/site/look.md'],
   },
   2: {
     name: 'Page reworks and the candidate',
@@ -159,26 +140,7 @@ export const SETS = {
   },
   6: {
     name: 'README',
-    // N7 sets the README up, reading the site's records for its voice and look;
-    // N8 (b) adds a site to a README set up alone, through the site's interview and
-    // its starter site, which may reach the voice digest's doc.
-    reads: [
-      ...COMMON,
-      ...README,
-      'docs/settings.md',
-      'docs/engine/setup.md',
-      'docs/site/setup.md',
-      'docs/ui/setup.md',
-      'docs/readme/setup.md',
-      'setup/',
-      'docs/site/voice.md',
-      'docs/site/records.md',
-      'tests/fixtures/profile/site/PRODUCT.md',
-      'tests/fixtures/profile/site/DESIGN.md',
-      // N8 (b) starts in a creation.
-      'skills/create-site/SKILL.md',
-      'docs/engine/create.md',
-    ],
+    reads: [...COMMON, ...README],
   },
   7: {
     name: 'The site and the README in step with the app',
@@ -206,9 +168,13 @@ export const SETS = {
     ],
   },
   8: {
-    name: 'A creation',
+    name: 'A creation, and a surface set up',
     // A creation starts setup, a README run and the site's runs on both the look and the
-    // page route, so it reads the site reading and the README reading both.
+    // page route, so it reads the site reading and the README reading both. N1, N6, N9 and
+    // N11 set a site up, N7 and N8 a README: N1 and N6 start in a creation, N1's owner
+    // naming the fixture project's folder as the brief (its README and docs/, in the site
+    // reading); N7's setup reads the site's records for its voice and look; N8 (b) adds a
+    // site to a README set up alone, through the site's interview and its starter site.
     reads: [
       ...COMMON,
       ...SITE,
@@ -225,6 +191,8 @@ export const SETS = {
       'docs/site/page.md',
       'docs/site/look.md',
       'docs/site/whole-site.md',
+      // N9's request goes on to the maintain route once its site is set up.
+      'docs/site/maintain.md',
       'docs/site/voice.md',
     ],
   },
