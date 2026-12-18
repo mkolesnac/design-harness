@@ -10,8 +10,11 @@ is its own rule, `docs/site/core.md` → 3 → „The „Refuse" list on this si
 Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): the
 „Refuse" section of its `craft-floor.md`, with that guide's „Motion" check, the taste
 in its other checks and its closing line, rewritten as the plugin's own text; the
-list's items are kept word for word. A project's „Design-run instructions" that cite the
-„Refuse" list of Impeccable's `craft-floor.md` mean this list, item for item.
+list's items are kept word for word, save the kicker or eyebrow: Impeccable bans it, and
+this list holds it as a default like the rest („Earning an item"). A project's
+„Design-run instructions" that cite the „Refuse" list of Impeccable's `craft-floor.md`
+mean this list, item for item; ones that ban the eyebrow say so in their own words (on a
+site, as the item `PRODUCT.md` → „What binds every design direction" holds).
 
 ## Earning an item
 
