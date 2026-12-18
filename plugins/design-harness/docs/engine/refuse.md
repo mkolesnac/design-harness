@@ -17,7 +17,9 @@ item.
 
 These are the category's defaults, not bans: the brief's own words (the spec, its picked
 direction, its named deviations) earn any of them, save the kicker or eyebrow, which no
-brief earns back. Reaching for one where the axis is free means the builder was not
+brief earns back. On a `site` surface `docs/site/core.md` → 3 → „The „Refuse" list on
+this site" says instead how an item is earned, the eyebrow included, and which one item,
+held in `PRODUCT.md`, no brief earns. Reaching for one where the axis is free means the builder was not
 deciding; seeing that means rewriting the element, not softening it.
 
 ## Page scaffolds

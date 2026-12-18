@@ -1581,10 +1581,10 @@ from the layout component the page imports). A whole-site run's inventory:
   render further than the last, and the like — and items of the „Refuse" list
   (`docs/engine/refuse.md`) its brief earns, each named with the file it stands in and
   what replaces it; read them at this step.
-  An override holds on every site run, in whatever Impeccable file the run reads the
-  passage, the roll's own output and the COMPS rules it prints included, and the agents
+  An override holds on every site run, in whatever file (an Impeccable guide,
+  `docs/engine/refuse.md`) the run reads the passage, the roll's own output and the COMPS rules it prints included, and the agents
   that read the passage get the override with it. Without a rule of „Design-run
-  instructions" for the step, Impeccable's passages hold as written. What a direction and a dealt composition
+  instructions" for the step, the passages hold as written. What a direction and a dealt composition
   are new in: `docs/site/look.md` → 3a and `docs/site/page.md` → 3 → „C".
 
   **The „Refuse" list on this site.** Once the look is settled, every

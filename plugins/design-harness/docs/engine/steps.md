@@ -50,8 +50,8 @@ pages or is about finding something. The procedures and the records add only wha
 cannot know about the project — which states to capture and on which account, the
 inventories that find duplicates across pages, the owner's stops, the worktree, the
 build routes, the checks. **Keep it that way when editing these files:** judging rules
-live in `docs/engine/assessments.md`, Impeccable, `docs/engine/methods.md` and the
-surface's `PRODUCT.md`
+live in `docs/engine/assessments.md`, `docs/engine/refuse.md`, Impeccable,
+`docs/engine/methods.md` and the surface's `PRODUCT.md`
 (`surfaces.<s>.records.product`), never here.
 
 ## Unattended runs (`auto`)
@@ -247,7 +247,7 @@ The agents every run has — the procedure adds its own rows and extends these:
 | Inventory | 2b–2d | step 1 is done | the written inventories |
 | Detector (Assessment B) | 3 | step 1 is done | detector and overlay findings |
 | Capture | 2, 3, 6 | step 1 is done (the surface's own states); again with the inventory's states; again after the build | capture paths, one line each |
-| Design review (Assessment A) | 3, 6 | captures and inventories are back | the critique; in step 6, each criterion and the before/after verdict |
+| Design review (Assessment A) | 3, 6 | captures and inventories are back | its return (`docs/engine/assessments.md`); in step 6, each criterion and the before/after verdict |
 | Directions | 3 | the diagnosis says „rework" | mock files, captures (the sheet the owner chooses from: 4 → „A choice between pictures is made on one sheet") |
 | Plan agent (structural only) | 5 | step 4 is printed (and the direction picked, when one is asked) | the phased spec's path and summary |
 | Implementer | 5 | step 4 is printed, or on a structural build the plan agent (then the previous phase's implementer) is back | files changed, check results |
@@ -985,7 +985,7 @@ without seeing any screenshot:
 
 - Per surface: the one thing the user should do there, the structure (the zero state
   included), and the copy verbatim, each line as it last stood: as printed in step 4, unless it changed since.
-- The Impeccable reference(s) to follow for each change, by path — always ending with
+- The references to follow for each change, by path (Impeccable's playbooks) — always ending with
   `docs/engine/assessments.md` → „Polish" — and, for a rework, the chosen direction's
   mock files
   and screenshots as the target picture (or what the procedure names in their place).
@@ -1223,9 +1223,8 @@ for steps 2–5, and the build is someone else's:
    with why.
 2. Item 2 as written, Assessment A given the spec's before captures and acceptance
    criteria; the before findings checked one by one are the spec's P1 and P2 findings,
-   and the before score is the spec's (the stored snapshot too, where `critique-storage`
-   still holds it); the after score is recorded with `design-harness impeccable
-   critique-storage write`. The blind readers the procedure names, and every other
+   and the before score is the spec's; the after score is recorded as
+   `docs/engine/assessments.md` → „The score" → „Its record" says. The blind readers the procedure names, and every other
    check its step 6 adds, run as written, their misses joining the list below.
 3. Item 3 as written.
 4. In place of item 4, the **fix list** — every miss, every failing reader, every
@@ -1394,7 +1393,7 @@ proposed.
 ## Constraints
 
 - **No code and no repo edits before step 5.** Until then, the only artifacts are
-  captures, the critique snapshot and the direction mocks — all in the scratchpad or
+  captures, the score's record and the direction mocks — all in the scratchpad or
   in Impeccable's untracked run-state folder — and the exceptions the procedure names.
   A `--spec` run's one edit is its spec file and the folder beside it (5 → „Under
   `--spec`"); a `--verify` run makes none.

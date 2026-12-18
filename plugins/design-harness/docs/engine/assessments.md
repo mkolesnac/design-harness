@@ -96,8 +96,8 @@ The orchestrator weaves A and B into one diagnosis, never one after the other: w
 review and the detector agree, what only the detector caught, which detector findings are
 false positives, the scan summed up with its counts and file locations. It summarises
 what the overlay's console output reported; where the injection failed, it says no
-reliable overlay is available and uses the fallback signal B reported. Then it records
-the before score („The score" → „Its record").
+reliable overlay is available and uses the fallback signal B reported. Then the owner's
+notes are taken (step 0) and the before score is recorded („The score" → „Its record").
 
 The owner is asked nothing the run can settle itself. Findings are ranked by the outcome
 `PRODUCT.md` names; the scope is the owner's note (step 0); a constraint is a binding
@@ -108,7 +108,7 @@ question is listed for step 4's print. Each finding is mapped to its fix by
 
 ## The score
 
-**The heuristic table** carries the ten heuristics of „Heuristics", each scored 0–4 with
+The score is the design health score, Assessment A's alone. **The heuristic table** carries the ten heuristics of „Heuristics", each scored 0–4 with
 its key issue, and the total over the applicable maximum: four times the number of
 heuristics scored, /40 when all ten apply, /32 when two are n/a; never /40 over a partial
 set. A 4 means genuinely excellent; most real interfaces score 20–32 of 40.
@@ -134,9 +134,9 @@ Under a maximum below 40 the band is read from the share: 24/32 is 75 %, Good.
 
 ### Its record
 
-The orchestrator stores the before score after the synthesis and the after score at
-step 6, under one target string at both: the scoped page's path on the dev server
-(`/pricing/`); where the run scoped the whole surface, or a part with no path of its own
+The orchestrator stores the before score at step 3 and the after score at step 6, under
+one target string at both: the scoped page's path on the dev server (`/pricing/`; the
+homepage as `index`); where the run scoped the whole surface, or a part with no path of its own
 (a drawer, a modal), the surface's name (`surfaces.<s>`: `web`, `app`); for a README, its
 path. A slug is never written by hand.
 

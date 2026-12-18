@@ -242,8 +242,8 @@ inventory.
   it the direction picked? The before findings checked one by one are the brief's items:
   the fresh agent gets each item's words and the after captures, and says of each
   whether the screen answers it, with the picture that shows it. An item the build was
-  to answer and does not is a miss. The score is persisted with `design-harness
-  impeccable critique-storage write`.
+  to answer and does not is a miss. The score is recorded as
+  `docs/engine/assessments.md` → „The score" → „Its record" says.
 - **The path reader** (`docs/ui/core.md` → 3) walks here for the first time, since before
   the build there was nothing to find: one task, the brief's one thing in the user's
   everyday words, with the amount the usage figures give it (`docs/ui/core.md` → 3 →

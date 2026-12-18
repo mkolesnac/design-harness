@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * detect-overlay — Impeccable's detector overlay on the pages of a running
- * site: the browser half of a critique's Assessment B, without a hand-written
+ * site: the browser half of Assessment B (docs/engine/assessments.md), without a hand-written
  * injection script.
  *
  * Usage:

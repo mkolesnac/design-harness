@@ -20,7 +20,7 @@ export const TOOLS = [
     name: 'impeccable',
     run: 'node',
     path: 'tools/impeccable/impeccable.mjs',
-    summary: "the jobs Impeccable's guides call: context, concept-seed, critique-storage and generate-image in the plugin's own code; detect and live-server through the vendored engine",
+    summary: "the jobs the runs call: context, concept-seed, critique-storage and generate-image in the plugin's own code; detect and live-server through the vendored engine",
   },
   {
     name: 'static-server',

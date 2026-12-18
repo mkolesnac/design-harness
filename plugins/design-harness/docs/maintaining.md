@@ -423,7 +423,9 @@ two agents (the finish reviewer and the asset producer, which no step starts), t
 mode's browser scripts and the font index the comp-led build's `font-match` reads. A link in a
 kept guide to a left-out one leads nowhere; each sits in a passage the procedure does
 not take (native platforms, live mode, Impeccable's `init`, the comp-led build and its
-finish review). The engine binary is not in the plugin either: the launcher downloads it
+finish review). The fix playbooks' closing „hand off to `/impeccable polish`" names no
+command a run has: the builder's spec ends with `docs/engine/assessments.md` → „Polish"
+(`docs/engine/steps.md` → 5). The engine binary is not in the plugin either: the launcher downloads it
 on the first detection into `~/.impeccable/bin/<engine version>/` (or under
 `IMPECCABLE_HOME`) and refuses it unless its SHA-256 matches
 `scripts/engine-checksums.txt`; `design-harness doctor` probes it. `concept-seed` reads

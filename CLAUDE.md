@@ -37,7 +37,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   setup/templates/, setup/scaffold/ what a setup writes: the records' templates, the starter site
   skills/impeccable/                the vendored Impeccable, trimmed to what runs read: its guides, read by path, and its launcher
   agents/                           the dry-run walker
-  docs/engine/steps.md              the steps every design run takes; methods.md, the methods its assessments use; saved-run.md, create.md; sync.md, what exists brought back in step with the product
+  docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; methods.md, the methods its assessments use; saved-run.md, create.md; sync.md, what exists brought back in step with the product
   docs/engine/setup.md              a surface made ready, by improve or a create skill; its parts in docs/{site,ui,readme}/setup.md
   docs/site/, docs/ui/              the marketing-site procedure; the product-UI procedure
   docs/readme/                      the README procedure; sync.md, the README's part of a sync
