@@ -1,6 +1,6 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
+<!-- design-harness:product-schema 1 -->
 
 The product truth every design run on {{productName}}'s {{surfaceNoun}} (`{{root}}/`) is
 judged against. `DESIGN.md` beside it holds the look and the design rules as built; this

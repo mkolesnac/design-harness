@@ -135,8 +135,9 @@ describe('docs/settings.md → „What a project may rely on"', () => {
     }
     expect(records).toContain('`look: …`');
     expect(read('tests/fixtures/profile/site/IDENTITY.md')).toMatch(/^look: /);
+    expect(records).toContain('<!-- design-harness:product-schema 1 -->');
     expect(records).toContain('<!-- impeccable:product-schema 1 -->');
-    expect(product).toContain('<!-- impeccable:product-schema 1 -->');
+    expect(product).toContain('<!-- design-harness:product-schema 1 -->');
     expect(records).toContain('`**A second area: <name>**`');
     expect(read('docs/ui/second-area.md')).toContain('„A second area:"');
     expect(records).toContain('`defaults.facts.stampPattern`');

@@ -1,6 +1,6 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
+<!-- design-harness:product-schema 1 -->
 
 ## Users
 

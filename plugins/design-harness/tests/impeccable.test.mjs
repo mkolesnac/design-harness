@@ -36,6 +36,19 @@ describe('what the plugin names', () => {
     expect(namingGone(gone, allowed)).toEqual([]);
   });
 
+  test("PRODUCT.md's marker is the plugin's: Impeccable's older one is named only as what an earlier setup wrote", () => {
+    // A template or the fixture writing the old marker would hand it to new projects; the two
+    // record docs name it beside the new one, so a run reading an older file takes it the same.
+    const old = /impeccable:product-schema/;
+    const allowed = (rel, para) =>
+      rel.endsWith('.test.mjs') ||
+      /^plugins\/design-harness\/tests\/dry-runs\/(passed\.json|walks\/)/.test(rel) ||
+      (['plugins/design-harness/docs/settings.md', 'plugins/design-harness/docs/site/records.md'].includes(rel) &&
+        para.includes('<!-- design-harness:product-schema 1 -->') &&
+        /earlier\s+version/.test(para));
+    expect(namingGone(old, allowed)).toEqual([]);
+  });
+
   /** Each paragraph of a tracked file that names a guide `gone` matches, but where `allowed(rel, paragraph)`. */
   function namingGone(gone, allowed) {
     let root;

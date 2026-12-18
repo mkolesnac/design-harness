@@ -33,7 +33,7 @@ async function context(cwd, args = [], env = {}) {
   return { code, out, err, home };
 }
 
-const STAMP = '<!-- impeccable:product-schema 1 -->';
+const STAMP = '<!-- design-harness:product-schema 1 -->';
 
 describe('the records and the blocks', () => {
   test('a project with PRODUCT.md and DESIGN.md: both inlined, then the resolved context and the image converters, in order', async () => {

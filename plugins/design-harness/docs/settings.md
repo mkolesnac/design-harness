@@ -415,7 +415,7 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 
 ### `PRODUCT.md` (`product`)
 
-- **Holds:** the product schema (marker `<!-- impeccable:product-schema 1 -->`):
+- **Holds:** the product schema (marker `<!-- design-harness:product-schema 1 -->`):
   Platform, Stack, what the file binds, „What binds every design direction", Users,
   Product Purpose, Positioning, Operating Context, Capabilities and Constraints, Brand
   Commitments (Perception checks, Trust is content, Voice, Pictures), Evidence on Hand,
@@ -1072,7 +1072,8 @@ plugin disagree.
     „The craft bar", „Design-run instructions" and „Who reads the README" among them;
   - in a `readme` surface's `DESIGN.md`, the frontmatter's `colors:` and `typography:`
     tokens by name, each colour's dark-mode twin by its name and `-dark`;
-  - in `PRODUCT.md`, the marker `<!-- impeccable:product-schema 1 -->` and, in
+  - in `PRODUCT.md`, the marker `<!-- design-harness:product-schema 1 -->` (an earlier
+    version wrote `<!-- impeccable:product-schema 1 -->`, read the same) and, in
     „Design-run instructions", the bullets that open `**A second area: <name>**`;
   - in `IDENTITY.md`, the first line `look: …` and, in each „Pages" row, its
     `composition: …`;

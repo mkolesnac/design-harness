@@ -1,6 +1,6 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
+<!-- design-harness:product-schema 1 -->
 
 The product truth every design run on {{productName}}'s site is judged against. It
 points to the product facts (`{{paths.factsFile}}`) for what the product does and to
