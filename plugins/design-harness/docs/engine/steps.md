@@ -35,10 +35,11 @@ path in the output of `design-harness config show` (`surfaces.<s>.records.produc
 `surfaces.<s>.checks`, `defaults.images.clipCap` …; `docs/settings.md`), `<s>` being
 the run's surface; step 0 resolves them.
 
-The design judgement comes from **Impeccable** (`skills/impeccable/`, vendored and
-pinned in the plugin): its critique diagnoses, its new-work flow renders directions,
-its sub-command references (`clarify`, `layout`, `typeset`, `distill`, `polish` …)
-are the playbooks the builder follows. The methods Impeccable lacks are the plugin's
+The design judgement is the plugin's own assessments (`docs/engine/assessments.md`: the
+diagnosis, the score, the craft floor and polish, with `docs/engine/refuse.md`), and
+**Impeccable** (`skills/impeccable/`, vendored and pinned in the plugin): its new-work
+flow renders directions, its sub-command references (`clarify`, `layout`, `typeset`,
+`distill` …) are the playbooks the builder follows. Further methods are the plugin's
 own, in `docs/engine/methods.md`, each read by the section named where it is used, with
 the three rules that open that file (what a method finds goes into the return the
 passage that hands it asks for, `PRODUCT.md` outranks a method, a page is looked at only
@@ -49,7 +50,8 @@ pages or is about finding something. The procedures and the records add only wha
 cannot know about the project — which states to capture and on which account, the
 inventories that find duplicates across pages, the owner's stops, the worktree, the
 build routes, the checks. **Keep it that way when editing these files:** judging rules
-live in Impeccable, `docs/engine/methods.md` and the surface's `PRODUCT.md`
+live in `docs/engine/assessments.md`, Impeccable, `docs/engine/methods.md` and the
+surface's `PRODUCT.md`
 (`surfaces.<s>.records.product`), never here.
 
 ## Unattended runs (`auto`)
@@ -139,9 +141,8 @@ Impeccable's sub-commands are instruction files under
 files to their agents and override their interactive steps:
 
 - **Impeccable's questions are answered by the run, except the direction.**
-  Critique's „Ask the User", new-work's „Ask what will change the work" and shape's
-  interview are answered by the agents from the user's request and `PRODUCT.md`, and
-  every assumption is listed so step 4 can print it. Only new-work's direction choice
+  New-work's „Ask what will change the work" and shape's interview are answered by the
+  agents from the user's request and `PRODUCT.md`, and every assumption is listed so step 4 can print it. Only new-work's direction choice
   reaches the user, at step 4, beside the stops the surface's procedure names.
 - **The design record is Impeccable's own DESIGN.md** — the surface's,
   `surfaces.<s>.records.design`. A rework that changes the look rewrites DESIGN.md the
@@ -164,19 +165,11 @@ files to their agents and override their interactive steps:
 - **Impeccable's `hooks`, `live`, `pin` and `extract` are not used**, and `document`
   only as the reference a look-changing build follows when it rewrites DESIGN.md
   (above), never as a command.
-- **The browser is `playwright-cli`.** Where an Impeccable reference prefers
-  „the harness's native/browser-canvas screenshot path" to a script, opens „a new tab",
-  inspects „the live page" or loads „the live site" when browser automation is
-  available, or drives a browser in any other step, the browser is `playwright-cli` or
-  the `design-harness` tool that does the job, on the dev server the agent was given,
-  never a deployed site — the third rule every agent prompt carries („Who does what";
-  2 → „The browser"). Critique's „present the browser"
-  and its „[Human]" tab are not used: `design-harness detect-overlay` takes the overlay
-  in its own session, its screenshots are the evidence, linked by path, and no tab is
-  said to be open for the owner.
-- **The pinned copy is the one that runs.** An `UPDATE_AVAILABLE` line in the context
-  output is noted in the report and never acted on; updating the pinned copy is its
-  own change (`docs/maintaining.md` → „Updating Impeccable").
+- **The browser is `playwright-cli`.** Where an Impeccable reference loads „the live
+  site" when browser automation is available, or drives a browser in any other step,
+  the browser is `playwright-cli` or the `design-harness` tool that does the job, on the
+  dev server the agent was given, never a deployed site — the third rule every agent
+  prompt carries („Who does what"; 2 → „The browser").
 - **The surface's procedure names its build path.** Where it names none, builds are
   code-led — no comp round, no `build-phase`, no plates: Impeccable builds Operate
   surfaces in code. The procedure decides the path; Impeccable's `buildPath` setting is
@@ -224,8 +217,7 @@ the agent judges:
   (`playwright-cli --help` lists its commands). Reading a status or a served file that
   is not a page (a redirect, a stylesheet) is not bound by this rule. Never Claude
   in Chrome or another tool that drives the owner's own browser, whatever a reference
-  you were handed says of „the harness's native/browser-canvas screenshot path", „a new
-  tab", „the live page", „the live site" or „browser automation".
+  you were handed says of „the live site" or „browser automation".
 
 Once the run sits in a worktree (step 1), every agent prompt — a blind agent's too, a
 `blind-read` question aside — also carries these two rules verbatim:
@@ -719,20 +711,20 @@ its fields join 2b's field table and its states the capture list.
 
 ## 3 — Diagnose (isolated agents)
 
-Run Impeccable's critique (`skills/impeccable/reference/critique.md`) as its two
-isolated assessments, as background `general-purpose` agents. Neither sees the
-other's output or the user's notes. **Assessment B starts right after step 1**, beside
+Run the two assessments (`docs/engine/assessments.md` → „The two assessments") as
+background `general-purpose` agents. **Assessment B starts right after step 1**, beside
 the inventory and capture agents, since it needs only the markup and the live page;
 **Assessment A — and beside it any agent the procedure starts with it — starts when
 the captures and the inventories are back.**
 
-- **Assessment A — design review.** Prompt: the critique reference's Assessment A,
-  the surface's `PRODUCT.md` and `DESIGN.md` by path (`surfaces.<s>.records.product`,
+- **Assessment A — design review.** Prompt: `docs/engine/assessments.md` → „Assessment
+  A — design review" with the sections it names, the surface's `PRODUCT.md` and
+  `DESIGN.md` by path (`surfaces.<s>.records.product`,
   `surfaces.<s>.records.design`; a surface with no `DESIGN.md` yet is said to have
   none) plus what the procedure adds to its reading, the absolute paths of every
-  capture from steps 2–2d with what each shows, and the inventories in writing. **The
-  captures replace the critique reference's own live inspection**: it reads the files
-  and never re-captures a state on the list. If a state it needs is missing, it may
+  capture from steps 2–2d with what each shows, and the inventories in writing. It
+  reads the files and never re-captures a state on the list. If a state it needs is
+  missing, it may
   capture that one state — on this tree's dev server and account, with the capture
   tool that takes it or in a named `playwright-cli` session of its own (2 → „The
   browser"; on a signed-in screen, the one `app-shots --session <name> --keep-open`
@@ -775,13 +767,15 @@ the captures and the inventories are back.**
   even when nothing on the current surface is broken, ranked by the outcome the
   surface's `PRODUCT.md` names. Return: first the surface's one thing and where it
   read it (`PRODUCT.md`, `DESIGN.md`, a component's header comment) or „inferred"; then
-  the critique's Assessment A deliverables, findings grouped per surface (the page,
+  Assessment A's return (`docs/engine/assessments.md`), findings grouped per surface
+  (the page,
   each in-scope overlay and tab), and two tiers: **page-local** changes and
   **structural** proposals (merging, removing, adding, renaming or moving between
   pages — each naming what it gains and what it costs, in the terms the procedure
   gives).
-- **Assessment B — detector and browser evidence.** The critique reference's
-  Assessment B against this tree's dev server: `design-harness impeccable detect
+- **Assessment B — detector and browser evidence.** `docs/engine/assessments.md` →
+  „Assessment B — detector and browser evidence" against this tree's dev server:
+  `design-harness impeccable detect
   --json` over the surface's markup files, and the browser overlay at the viewports of
   `surfaces.<s>.viewports.default` — its screenshots are of the overlay only, never
   plain captures of states step 2 already holds — run with
@@ -793,10 +787,9 @@ the captures and the inventories are back.**
   live-server stop --keep-inject` itself.
 
 When they return (and whatever the procedure runs before the synthesis is done),
-synthesize as the critique reference says (agreements, what only the detector caught,
-false positives). Then take the user's notes (step 0). Persist the snapshot
-(`design-harness impeccable critique-storage write`) — it is the before score step 4
-prints and step 6 compares against.
+synthesize them (`docs/engine/assessments.md` → „The synthesis"). Then take the user's
+notes (step 0). Record the before score (`docs/engine/assessments.md` → „The score" →
+„Its record"): step 4 prints it and step 6 compares against it.
 
 **A P1 or P2 finding whose recommended fix a binding rule blocks is the owner's
 call.** Where, inside the note's scope (the surface or section the note names; the
@@ -845,7 +838,7 @@ that a design review ran and what it found, then what the run will build — as 
 message in the session that the user reads when they like, not a question the run
 waits on:
 
-- **the before score**, first: the critique's design health total over its applicable
+- **the before score**, first: the design health total over its applicable
   maximum with its band („24/40 · Acceptable"), the count of P0 and P1 issues, and
   each heuristic scored 0 or 1 with its key issue;
 - the recommended changes, and each finding left out with one line on why;
@@ -856,7 +849,7 @@ waits on:
   each as a cost the owner reads before choosing;
 - **every new line of copy verbatim**, in the surface's language
   (`surfaces.<s>.language`) (heading, lead, label, empty state), after the checks the procedure runs on them;
-- the assumptions the agents made in place of Impeccable's own questions, one line
+- the assumptions the agents made in place of questions to the owner, one line
   each — an inferred purpose of the surface first, so the owner can correct it before
   choosing a direction.
 
@@ -993,11 +986,8 @@ without seeing any screenshot:
 - Per surface: the one thing the user should do there, the structure (the zero state
   included), and the copy verbatim, each line as it last stood: as printed in step 4, unless it changed since.
 - The Impeccable reference(s) to follow for each change, by path — always ending with
-  `skills/impeccable/reference/polish.md`, which the builder runs with no
-  `critique-storage` call and answering the playbook's questions itself: its backlog
-  is this spec, the findings as step 4 and the user's answers left them, never the
-  stored snapshot of the whole diagnosis, which still holds the findings the user
-  declined or the run narrowed — and, for a rework, the chosen direction's mock files
+  `docs/engine/assessments.md` → „Polish" — and, for a rework, the chosen direction's
+  mock files
   and screenshots as the target picture (or what the procedure names in their place).
 - **Named deviations:** every house-style rule the approved design overrides, each
   mapped to the skill entry it overrides (opening the reference files is safe now: the
@@ -1053,8 +1043,8 @@ without seeing any screenshot:
   and fills its context long before the end. Its prompt:
   - the spec's path; its named deviations are licensed — implement them, never lint
     them back;
-  - read the Impeccable references the spec names and
-    `skills/impeccable/reference/craft-floor.md`, and the surface's implementation
+  - read the references the spec names, `docs/engine/assessments.md` → „The craft
+    floor" and `docs/engine/refuse.md`, and the surface's implementation
     skill in full, as the procedure names it — never the `frontend-design` skill;
   - the three rules of „Who does what" and, in a worktree, its two worktree rules;
   - the dev server's URL (step 1), every capture tool's `--base`;
@@ -1174,8 +1164,8 @@ When the build reports:
    still standing that the spec's acceptance criteria covered in full is a miss, fixed
    in the rounds below; a finding narrowed or left at step 3 is never a miss and stays
    open; any other is reported open with A's words, and where A's step-6 verdict on
-   its section reads „keep", the report prints „open" instead. Record the score with
-   `design-harness impeccable critique-storage write`; the trend shows before → after.
+   its section reads „keep", the report prints „open" instead. Record the after score
+   (`docs/engine/assessments.md` → „The score" → „Its record").
    Beside them run the blind readers the procedure names.
 3. Confirm the verdict yourself from the side-by-side sheets and from each picture a
    miss points at — never every after-screenshot. Where you disagree with A, your

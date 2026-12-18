@@ -8,8 +8,7 @@
 // pixels carry the user's zoom, extensions and colour scheme, it is an image in the agent's context
 // rather than a file — and driving it takes over the browser the user is working in. When the
 // extension is connected, every session (and every subagent) is offered its tools with instructions
-// to use them, and the vendored Impeccable critique prefers „the harness's native browser tool" over
-// a script; without this hook an agent reaches for it although `docs/engine/steps.md` names
+// to use them; without this hook an agent reaches for it although `docs/engine/steps.md` names
 // `playwright-cli`.
 //
 // The escape hatch is the environment variable `DESIGN_HARNESS_ALLOW_CHROME=1` in the session's

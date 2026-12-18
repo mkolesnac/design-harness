@@ -1042,7 +1042,7 @@ plugin disagree.
   `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `footage`, `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
-  whole: `engine/create`, `engine/methods`, `engine/saved-run`, `engine/setup`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`, `readme/setup`, `readme/sync`,
+  whole: `engine/assessments`, `engine/create`, `engine/methods`, `engine/refuse`, `engine/saved-run`, `engine/setup`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`, `readme/setup`, `readme/sync`,
   `settings`, `site/app-pictures`,
   `site/core`, `site/facts`, `site/interactive`, `site/look`, `site/maintain`, `site/page`, `site/pictures`,
   `site/records`, `site/run`, `site/settle`, `site/setup`, `site/sync`, `site/verification`, `site/voice`,

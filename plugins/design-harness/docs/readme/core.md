@@ -220,7 +220,8 @@ beside the engine's:
   or a fact the code shows.
 
 It reads no file of `docs/site/` or `docs/ui/`. This adds to the engine's Assessment A;
-the critique's heuristics apply to the README as the page GitHub shows.
+the heuristics apply to the README as the page GitHub shows (`docs/engine/assessments.md`
+→ „The score" → „What may be n/a").
 
 **In place of Assessment B**, the orchestrator runs `design-harness doc-rules <the
 README> --language <surfaces.<s>.language>` (`--max-kb` from `defaults.readme.maxPictureKB`
@@ -312,15 +313,16 @@ today's (step 2's capture), each at the judging viewport, light above dark (`doc
 place of the copy, each picture to be made with its kind and, where it moves, the line
 step 4 printed of what its motion shows, and the Impeccable references
 `skills/impeccable/reference/clarify.md` (the words), `distill.md` (what goes) and, last,
-`polish.md`, as the engine says. Its acceptance criteria include at least: the first
+`docs/engine/assessments.md` → „Polish", as the engine says. Its acceptance criteria include at least: the first
 screen answers what, who, why and how to start; every fact the facts check found stale
 holds; `doc-rules` reports nothing; and each picture reads in both modes at the column's
 width.
 
 **The README's builder** — the engine's implementer (Route A), one agent, with the
 engine's prompt save what this replaces: it reads the spec, `PRODUCT.md` and `DESIGN.md`,
-writes the README in Markdown (and each file a section moves to), never the surface's
-`craft-floor.md` or an implementation skill (a README has none), and runs no
+writes the README in Markdown (and each file a section moves to), never
+`docs/engine/assessments.md` → „The craft floor", `docs/engine/refuse.md` or an
+implementation skill (a README has none), and runs no
 `impeccable detect`. Then:
 
 - **Facts come from the repository**: a command the README tells the reader to run is one

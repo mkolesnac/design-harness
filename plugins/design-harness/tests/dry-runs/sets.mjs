@@ -22,8 +22,10 @@ const COMMON = [
   'skills/improve/SKILL.md',
   'skills/lessons/SKILL.md',
   'tests/fixtures/profile/design-harness.json',
-  // The methods the engine and the procedure's docs cite.
+  // The methods and the assessments the engine and the procedure's docs cite.
   'docs/engine/methods.md',
+  'docs/engine/assessments.md',
+  'docs/engine/refuse.md',
 ];
 
 const SITE = [

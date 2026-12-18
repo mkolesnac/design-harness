@@ -814,10 +814,9 @@ from the layout component the page imports). A whole-site run's inventory:
    and one that fails again stays among the candidates marked failing with the reader's
    words. The craft-bar readings place every candidate and send none back.
 
-   (5) The picture agent, resumed, finishes every drawn candidate with Impeccable's
-   polish pass (`skills/impeccable/reference/polish.md`) once, on each piece and its
-   scratchpad mock only, answering the playbook's questions itself, with no
-   `critique-storage` call, on the HTML of a piece alone (a generated render is finished
+   (5) The picture agent, resumed, finishes every drawn candidate with the polish pass
+   (`docs/engine/assessments.md` → „Polish") once, on each piece and its
+   scratchpad mock only, on the HTML of a piece alone (a generated render is finished
    as rendered), changing no word of a designed piece and nothing of the look the page
    is built in (the settled look, or while exploring today's candidate's), and naming
    what it changed in one line per candidate in the report, and captures, crops and
@@ -927,7 +926,7 @@ from the layout component the page imports). A whole-site run's inventory:
   never propose two versions of one line. It gets the section crops (2b, item 6) beside
   the full-page captures and judges each section's composition from its crop, at the
   size a visitor reads it: a full-page capture shrinks a section to a strip in which a
-  block standing apart looks tidy. Beside the critique's deliverables it returns one
+  block standing apart looks tidy. Beside its return (`docs/engine/assessments.md`) it returns one
   line per section — keep, fix or recompose, with why — so a section's verdict stands
   outside the page's priority issues and their slots, and one line for the header, the
   frame every page shares, judged the same way from its own crop at the judging and the
@@ -992,8 +991,8 @@ from the layout component the page imports). A whole-site run's inventory:
     this recompose is part of the draw, before its readers (`docs/site/page.md` → 3 →
     „C").
 - **Assessment B:** a picture of the app shows the app's screen, so a „card inside a
-  card" on one is expected. A detector finding on an item of Impeccable's „Refuse" list
-  (`skills/impeccable/reference/craft-floor.md` → Refuse) that the site's brief earns —
+  card" on one is expected. A detector finding on an item of the „Refuse" list
+  (`docs/engine/refuse.md`) that the site's brief earns —
   as its „Design-run instructions" say under step 3 — or a direction named is reported, not
   counted as a defect.
 - **Hooks**, on a run that writes several arguments: `docs/site/page.md` → 3 →
@@ -1579,19 +1578,19 @@ from the layout component the page imports). A whole-site run's inventory:
 - **Impeccable's passages a project overrides.** A project's „Design-run instructions"
   may override
   named Impeccable passages — rules that push a page away from its category or each
-  render further than the last, items of Impeccable's „Refuse" list
-  (`skills/impeccable/reference/craft-floor.md` → Refuse) its brief earns, and the like
-  — each named with the file it stands in and what replaces it; read them at this step.
+  render further than the last, and the like — and items of the „Refuse" list
+  (`docs/engine/refuse.md`) its brief earns, each named with the file it stands in and
+  what replaces it; read them at this step.
   An override holds on every site run, in whatever Impeccable file the run reads the
   passage, the roll's own output and the COMPS rules it prints included, and the agents
   that read the passage get the override with it. Without a rule of „Design-run
   instructions" for the step, Impeccable's passages hold as written. What a direction and a dealt composition
   are new in: `docs/site/look.md` → 3a and `docs/site/page.md` → 3 → „C".
 
-  **Impeccable's „Refuse" list on this site.** Once the look is settled, every
+  **The „Refuse" list on this site.** Once the look is settled, every
   treatment `IDENTITY.md` records is earned as recorded and needs no card line, though
-  Impeccable's list names some of them (soft rounded cards, icon-heading-text cards)
-  among its defaults. Every other item on the list that the project's „Design-run
+  the list names some of them (soft rounded cards, icon-heading-text cards)
+  among its defaults. Every other item on the list, the eyebrow too, that the project's „Design-run
   instructions" do not name as earned stays open to a direction that names in its card why it uses it,
   save an item `PRODUCT.md` → „What binds every design direction" carries as no brief's
   to earn. A detector finding (Assessment B) on an earned or named item is reported in
@@ -2178,7 +2177,7 @@ from the layout component the page imports). A whole-site run's inventory:
   corners, colours, that none is turned) and its named rules describe the pieces it
   replaces and bind it nothing. Its form is the one it was picked in (3 → the brief's
   form): the build does not move a picked piece between HTML and a generated picture.
-  Its closing polish pass (`skills/impeccable/reference/polish.md`) holds the same:
+  Its closing polish pass (`docs/engine/assessments.md` → „Polish") holds the same:
   wherever this bullet, or `docs/site/page.md` → 5 → „The implementer", makes the picked
   language, composition or piece the design record, that record is the incumbent visual
   world polish preserves and the system it reads for agreement, in place of what

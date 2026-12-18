@@ -81,7 +81,7 @@ neither. Its sections:
   - the honesty rules (Capabilities and Constraints, Voice, the pictures' rules, and
     what the product facts say a page may not promise);
   - the perception checks (below);
-  - the item of Impeccable's „Refuse" list no brief earns back, where the owner holds
+  - the item of the „Refuse" list no brief earns back, where the owner holds
     one, carried here so every brief, comp prompt and design review meets it;
   - the identity's fixed core, once the look is settled (`IDENTITY.md` → „Fixed and
     open"; while the look is explored it binds nothing).

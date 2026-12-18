@@ -901,8 +901,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   so no note of the card's or the builder's reaches it. It walks no interactive part and
   proposes no change across pages. It is told that the argument is the owner's pick:
   what it would change in the argument (its belief, its lead, which proof leads) it
-  lists apart, printed on the sheet, marking nothing. Beside the critique's
-  deliverables, its section verdicts and its header verdict it says, with the logo
+  lists apart, printed on the sheet, marking nothing. Beside its return
+  (`docs/engine/assessments.md`), its section verdicts and its header verdict it says, with the logo
   covered, whether the page reads as an established company, and whether, held beside
   the craft bar, it looks as finished as those sites, naming exactly what makes it less
   so (the ground, the object, the type, the spacing, the amount of text, how the pieces

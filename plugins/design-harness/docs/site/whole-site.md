@@ -272,8 +272,8 @@ Joins step 3 → Assessment A of every whole-site run, on both routes.
   wayfinding or labelling finding of its own that would change pages (the shared step
   3) is printed at the structure stop beside the structures, for the owner to name under
   „Other".
-- **Assessment A judges the set as one picture**, besides the critique's own
-  deliverables: with the logo covered, would a visitor take it for an established
+- **Assessment A judges the set as one picture**, besides its own return
+  (`docs/engine/assessments.md`): with the logo covered, would a visitor take it for an established
   company or for one of the many look-alike products in its category? A table, one row per sampled
   page: what the eye lands on first, the ground, the picture and whether it reads in one
   glance, whether the page would stop a visitor and make them want to look further, and

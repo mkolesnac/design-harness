@@ -74,8 +74,8 @@ the incumbent design.
 
 ## 3 — Diagnose
 
-- **Assessment A judges the sample as one picture**, besides the critique's own
-  deliverables, and answers:
+- **Assessment A judges the sample as one picture**, besides its own return
+  (`docs/engine/assessments.md`), and answers:
   - with the logo covered, would the surface's user (`PRODUCT.md` → Users) recognise a
     screen of this product?
   - a colour-moment count per sampled screen, as a small table — icon tiles, tinted

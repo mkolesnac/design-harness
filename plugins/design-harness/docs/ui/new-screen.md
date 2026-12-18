@@ -237,7 +237,7 @@ inventory.
   in that state, or alone where the surface has none — and each of those screens before
   beside after.
 - **Item 2:** both assessments run for the first time on the new screen, Assessment A
-  with the critique's deliverables and the score, and with the nearest screen of its
+  with its whole return (`docs/engine/assessments.md`) and the score, and with the nearest screen of its
   kind beside the build in place of the before: is it a screen of this surface, and is
   it the direction picked? The before findings checked one by one are the brief's items:
   the fresh agent gets each item's words and the after captures, and says of each

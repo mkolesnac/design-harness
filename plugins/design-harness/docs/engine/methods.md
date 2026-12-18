@@ -1,6 +1,7 @@
 # The methods the assessments use
 
-Four methods the design judgement takes beyond Impeccable's critique: the state
+Four methods the design judgement takes beyond the assessments
+(`docs/engine/assessments.md`): the state
 catalogue, the cognitive walkthrough, a task across surfaces, and the way around. Each is
 read by the section the step that uses it names (`docs/engine/steps.md`, `docs/site/`,
 `docs/ui/`), and only there, together with the three rules below, which hold for every
@@ -8,13 +9,13 @@ section: whoever is handed a section is handed them with it. Nothing here is a s
 its own.
 
 - **What a method finds goes into the return the passage that hands it asks for**:
-  Assessment A's in critique's format, a finding like any other; the structure agent's as
+  Assessment A's as a finding in its return like any other; the structure agent's as
   its site maps and ranked structures (`docs/site/whole-site.md` → „The structure pass");
   the state catalogue's as states the orchestrator writes onto the capture list
-  (`docs/engine/steps.md` → 2). The critique score stays the before → after measure. No method here
+  (`docs/engine/steps.md` → 2). The design health score stays the before → after measure. No method here
   writes a file into the project or gives a severity of its own: the walkthrough's
   „passes", „hesitates" and „fails" say which steps are findings, and how much each
-  matters is critique's priority.
+  matters is its severity (`docs/engine/assessments.md` → „Severity").
 - **`PRODUCT.md` and the standing decisions it records outrank every rule here** they
   contradict.
 - **A page is looked at only as the rules every agent prompt carries say**: through the
@@ -102,7 +103,7 @@ step it takes, and ask four questions of each:
 
 A „no" is a finding, located at its step. A „no" to the first question means the
 user will not even try; a „no" to the fourth, that they act without knowing whether it
-worked: what each costs the user is what critique's priority weighs. Each step is rated: **passes** (four „yes"), **hesitates** (one „no", likely
+worked: what each costs the user is what severity weighs. Each step is rated: **passes** (four „yes"), **hesitates** (one „no", likely
 recovered from) or **fails** (two or more, the user likely gives up or errs). Every step
 that hesitates or fails is a finding.
 

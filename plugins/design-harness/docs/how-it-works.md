@@ -161,7 +161,7 @@ the run's branch, so they reach your main branch when you merge.
 |---|---|---|
 | **1 · Understand** | Reads your request and your product's notes. Repeats each point of your request back, saying how it reads it. Creates a separate copy of your project (a git worktree) on a new branch and starts your site or app on your computer. | Type the request. It doesn't wait for you: if it read you wrong, say so in the chat. |
 | **2 · Look** | Screenshots every state of the page (full, empty, with an error, with a menu open) at fixed screen sizes, in its own browser, never yours. Finds related screens and pop-ups. | Sign in to your app, once, if it can't sign in by itself. |
-| **3 · Diagnose** | Two reviewers work separately and score the page out of 40: the higher, the better, with a band such as Acceptable or Good. When the page needs a redesign rather than fixes, it draws complete alternative designs: 2–3 on an app, three on a site. | Nothing, unless a fix would break a rule you wrote down: then you decide. |
+| **3 · Diagnose** | Two reviewers work separately: one judges the design and scores the page out of 40 (the higher, the better, with a band such as Acceptable or Good), and an automatic checker looks for common faults. When the page needs a redesign rather than fixes, it draws complete alternative designs: 2–3 on an app, three on a site. | Nothing, unless a fix would break a rule you wrote down: then you decide. |
 | **4 · Propose** | Prints the score, what it will change and why, every new line of text, and any assumptions it made. | Pick an alternative, only if it drew several. On a site there are more decisions here (see below). |
 | **5 · Build** | Writes a plan with 3–7 measurable goals, then builds it, commits it to its branch and runs your project's tests. | Nothing. |
 | **6 · Check** | Takes the same screenshots again; fresh reviewers compare before and after; every earlier problem is checked one by one. On a site it also checks speed, spelling, links and how a page looks elsewhere, such as in a search result. A missed goal goes back to the builder, at most twice. | Nothing. |
@@ -177,7 +177,7 @@ transcript):
 |---|---|
 | **1 · Understand** | Claude says how it reads your note, "too much on each row, hard to scan", so you can correct it. It reads what your notes say about who uses the app. |
 | **2 · Look** | It signs in to your app (running on your computer) and screenshots the invoice list full, empty, with a filter open, and on a phone-sized screen. It also finds the pop-ups and similar screens the list shares a design with. |
-| **3 · Diagnose** | Reviewer A judges the design from the screenshots; Reviewer B is an automatic checker for common faults. Neither sees the other's work or your note. Their findings add up to a score: 24/40. |
+| **3 · Diagnose** | Reviewer A judges the design from the screenshots; Reviewer B is an automatic checker for common faults. Neither sees the other's work or your note. Their findings are combined, and Reviewer A scores the screen: 24/40. |
 | **4 · Propose** | It prints what it will change, with every new line of text word for word: move four columns into the detail panel, and a clearer empty state. There is one obvious fix, so nothing is asked. |
 | **5 · Build** | It writes the change on a new branch, `improve-invoices`, and runs your project's own tests. |
 | **6 · Check** | It takes the same screenshots again. Fresh reviewers compare before and after: 33/40. One goal was missed, so the builder fixes it (at most two such rounds). |
@@ -1150,7 +1150,7 @@ them yourself.
 | Keeping up | Whether your app changed since the site and the README were last checked against it | `sync-check` |
 | Saving | Saves a run's work as it goes, so you can continue it later | `run` |
 | Setup | Saves an app sign-in; checks your computer; writes and shows the settings | `login`, `doctor`, `setup`, `config` |
-| Design judgement | The bundled Impeccable design skill — its critique, playbooks and polish — plus the plugin's own checks of flows, states and navigation | `impeccable` |
+| Design judgement | The plugin's own design review, score and final polish, and its checks of flows, states and navigation, plus the bundled Impeccable design skill's playbooks for fixes and new designs | `impeccable` |
 
 For those working on the plugin: the procedure behind each stage is
 `docs/engine/steps.md`, with `docs/site/`, `docs/ui/` and `docs/readme/` adding what is

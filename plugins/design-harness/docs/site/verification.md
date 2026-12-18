@@ -13,7 +13,7 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
 
 - **The standing rules:** every item of the site's `PRODUCT.md` → „What binds every
   design direction" that a picture can show, read on the picture — what the owner fixed
-  about the look, the item of Impeccable's „Refuse" list no brief earns where the list
+  about the look, the item of the „Refuse" list no brief earns where the list
   carries one, the identity's fixed core once the look is settled.
 - **Sections and text:** the sections countable on the whole page shrunk to a
   thumbnail, the count matching the page's header comment — checked in the state

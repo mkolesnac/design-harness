@@ -1,5 +1,5 @@
-import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -62,6 +62,33 @@ describe('what the plugin names', () => {
     for (const [verb, where] of named) {
       if (!EXEMPT.has(verb)) expect(routeVerb([verb]).kind, `${where} names "design-harness impeccable ${verb}", which the router refuses`).not.toBe('refused');
     }
+  });
+
+  test('no tracked file names the guides the plugin rewrote as its own (critique, craft floor, polish)', () => {
+    // Rewritten as docs/engine/assessments.md and docs/engine/refuse.md; only their source
+    // notes (refuse.md's sentence on a project's old citation among them) name the originals.
+    const GONE = /\b(critique|craft-floor|polish)\.md\b/;
+    const SOURCE_NOTE = new Set(['plugins/design-harness/docs/engine/assessments.md', 'plugins/design-harness/docs/engine/refuse.md']);
+    const SELF = 'plugins/design-harness/tools/impeccable/impeccable.test.mjs';
+    let root;
+    try {
+      root = execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: PLUGIN_ROOT, encoding: 'utf8' }).trim();
+    } catch {
+      return; // an installed copy, outside git: nothing tracked to read
+    }
+    const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
+    const offenders = [];
+    for (const rel of tracked) {
+      if (rel === SELF || !existsSync(join(root, rel))) continue;
+      const text = readFileSync(join(root, rel), 'utf8');
+      if (text.includes('\0') || !GONE.test(text)) continue;
+      for (const para of text.split(/\n\s*\n/)) {
+        if (!GONE.test(para)) continue;
+        if (SOURCE_NOTE.has(rel) && para.includes('github.com/pbakaus/impeccable')) continue;
+        offenders.push(`${rel}: ${para.match(GONE)[0]}`);
+      }
+    }
+    expect(offenders).toEqual([]);
   });
 });
 

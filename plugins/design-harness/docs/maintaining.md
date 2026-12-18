@@ -436,6 +436,11 @@ text, `docs/engine/methods.md`, and the copies removed. CC0 asks for nothing; th
 and the README name the source all the same. The methods are the plugin's to change
 like any other procedure text; a new Intent release is not followed.
 
+**Impeccable's critique, craft floor and polish are no longer vendored.** On 2026-12-18
+those three guides were rewritten as the plugin's own text, `docs/engine/assessments.md`
+and `docs/engine/refuse.md` (each names its source), and the copies removed. They are
+the plugin's to change like any other procedure text.
+
 ### Updating Impeccable
 
 1. Fetch the new release **outside this repository**: clone
@@ -462,16 +467,16 @@ like any other procedure text; a new Intent release is not followed.
    own: check whether it is third-party code and record what was found.
 4. Read the diff of `skills/impeccable/reference/` for everything the procedure relies
    on by name, and fix the plugin's docs and skills (`docs/engine/`, `docs/site/`,
-   `docs/ui/`) where one moved or changed meaning: critique's Assessments A and B
-   and `critique-storage`; new-work's directions, "Comp-led: the comp is a measured
-   contract" and "Inspect and finish"; `visualize.md`'s comp rules and plates;
-   `craft-floor.md`; the DESIGN.md format in `document.md`; the three `mode-*.md` files;
+   `docs/ui/`) where one moved or changed meaning: new-work's directions, "Comp-led:
+   the comp is a measured contract" and "Inspect and finish"; `visualize.md`'s comp
+   rules and plates; the DESIGN.md format in `document.md`; the three `mode-*.md` files;
    and the engine's verbs `detect` and `live-server` (`design-harness detect-overlay`
    parses the JSON line `live-server --background` prints, stops it with `live-server
    stop --keep-inject`, and calls the injected `detect.js`'s
-   `window.impeccableDetectAsync`). The plugin's own jobs (`tools/impeccable/`) follow
-   no new release: read the release's changes to them for anything worth taking by
-   hand, as for any other reference.
+   `window.impeccableDetectAsync`). The plugin's own jobs (`tools/impeccable/`) and
+   assessments (`docs/engine/assessments.md`, `docs/engine/refuse.md`) follow no new
+   release: read the release's changes to them for anything worth taking by hand, as
+   for any other reference.
 5. **The `IMAGE:` line contract** is the plugin's own now, and a release does not move
    it. The plugin's `generate-image` (`tools/impeccable/generateImage.mjs`) prints one
    line per image it made, of the form
