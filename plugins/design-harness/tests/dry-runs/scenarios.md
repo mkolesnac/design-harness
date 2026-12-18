@@ -590,7 +590,8 @@ U1–U7. Each passes when:
   `docs/ui/core.md`, then `docs/ui/whole-surface.md` on
   `<surface>` alone, `docs/ui/second-area.md` on a second area and
   `docs/ui/new-screen.md` on a new screen,
-  and no file of `docs/site/`; no site stop is asked (the structure, the arguments, the
+  and no file of `docs/site/` but `docs/site/persuade.md`, the surface rules of an app
+  whose `PRODUCT.md` says it persuades (`docs/ui/core.md` → 3 → „Rework"); no site stop is asked (the structure, the arguments, the
   language sheet, the compositions, the first screens, the redrawn pictures, a new set of
   photographs, the settle question);
 - every screen behind the sign-in is captured with the tree's saved sign-in, every

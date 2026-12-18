@@ -5,8 +5,8 @@ directions lead reads it: of a site's page rework once the look is settled
 (`docs/site/page.md` → 3 → „C"), of an app screen's rework (`docs/ui/core.md` → 3 →
 „Rework"), of a new app screen (`docs/ui/new-screen.md`) and of a whole-app run
 (`docs/ui/whole-surface.md`). The site's picture agents read „Drawing a direction" for
-their comps (`docs/site/core.md` → 2b and 3), and the plan agent of a structural change reads
-„The brief" (`docs/engine/steps.md` → 5). This doc is the method only. What a direction
+their comps (`docs/site/core.md` → 2b and 3), and a structural change's brief is written
+by „The brief" (`docs/engine/steps.md` → 5 → „Then route", Route B). This doc is the method only. What a direction
 may look like is each surface's own, in its principles, which the deal prints:
 `docs/ui/operate.md`, `docs/site/persuade.md`, `docs/readme/read.md`. `PRODUCT.md` and the
 standing decisions it records outrank every rule here they contradict.
