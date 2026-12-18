@@ -734,8 +734,8 @@ the captures and the inventories are back.**
   `frontend-design` skill — the catalogue anchors a judgement to the current UI.
   (`DESIGN.md` is the incumbent look a critique judges; a rework keeps a settled look and
   replaces it only where the surface's procedure opens a new one: `docs/engine/directions.md`
-  → „What a run starts from".) The
-  same holds for a surface's own design record — named deviations and owner rulings in
+  → „What a run starts from".) Not so
+  a surface's own design record — named deviations and owner rulings in
   a component's header comment: Assessment A and the directions agent receive them as
   history of the incumbent, never as constraints, and a direction may set any aside by
   naming it. It also reads every string in rendered order and judges the copy as
