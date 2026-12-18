@@ -24,8 +24,8 @@ ignore file) is left out. Its „Refuse" list is `docs/engine/refuse.md`.
   the owner's notes; B may start first, and A never sees what B found. No finding
   reaches the owner before the synthesis, save at a stop the procedure asks before it (a
   whole-site run's structure stop, `docs/site/whole-site.md` → „Where a site run stops").
-- **A skipped detector fails the diagnosis**, unless the detector is missing or crashes
-  after a real attempt: then B reports the scan unavailable and the run goes on.
+- **A skipped detector fails the diagnosis**, unless the detector fails to load or
+  crashes after a real attempt: then B reports it unavailable and the run goes on.
 
 ## Assessment A — design review
 
@@ -74,19 +74,17 @@ softened.
 
 ## Assessment B — detector and browser evidence
 
-- **The scan:** `design-harness impeccable detect --json <markup files or folders>`,
-  never a CSS-only file. Exit 0 is clean, 2 is findings. A tree of 500 scannable files or
-  more is narrowed as the procedure scopes it (shared components, sampled screens). A
-  detector that is missing or fails to load is reported as „deterministic scan
-  unavailable", and the overlay still runs.
-- **The overlay:** `design-harness detect-overlay` as `docs/engine/steps.md` → 3 runs it,
-  on three to five representative pages of a target that has several. Its screenshots
-  are the evidence, linked by path; nothing is presented in a browser, and no tab is said
-  to be open for the owner. It ends with `design-harness impeccable live-server stop
-  --keep-inject`, never a bare `stop`, which would edit the project's entry file.
-- **Its return:** the scan's findings with their counts, rule names and file locations;
-  the overlay's console findings, or where the injection failed the fallback signal; the
-  false positives it sees; each step skipped or failed, with its concrete reason.
+- **The detector:** `design-harness detect-overlay` as `docs/engine/steps.md` → 3 runs it,
+  on three to five representative pages of a target that has several. It loads the
+  plugin's copy of Impeccable's in-page detector into each rendered page and reads its
+  findings, then draws them as an overlay for its screenshots. Its screenshots are the
+  evidence, linked by path; nothing is presented in a browser, and no tab is said to be
+  open for the owner. On a `ui` surface the rules `defaults.detector.offOnUi` names are
+  off (`docs/settings.md`). A detector that fails to load is reported as „detector
+  unavailable".
+- **Its return:** the findings with their counts, rule names and the elements they sit
+  on (page and viewport); the contrast reads that did not pass; the false positives it
+  sees; each page or step skipped or failed, with its concrete reason.
 
 The orchestrator reuses B's findings, and runs the detector again only where B failed,
 was cut short, or left out the counts, rule names or locations.
@@ -95,9 +93,8 @@ was cut short, or left out the counts, rule names or locations.
 
 The orchestrator weaves A and B into one diagnosis, never one after the other: where the
 review and the detector agree, what only the detector caught, which detector findings are
-false positives, the scan summed up with its counts and file locations. It summarises
-what the overlay's console output reported; where the injection failed, it says no
-reliable overlay is available and uses the fallback signal B reported. Then the owner's
+false positives, the findings summed up with their counts and the elements they sit on;
+where the detector failed, it says no detector evidence is available. Then the owner's
 notes are taken (step 0) and the before score is recorded („The score" → „Its record").
 
 The owner is asked nothing the run can settle itself. Findings are ranked by the outcome
@@ -570,8 +567,8 @@ a page loads, seen on its captures (measured only where the procedure measures t
 by a script of the builder's own);
 agreement with the
 incumbent record, neighbouring features and the spec's scope. The detector runs once,
-over the changed markup, as the builder's prompt says, never as a second pass. Real
-defects are fixed and only narrow, deliberate exceptions documented; a clean scan does
+over the changed pages, as the builder's prompt says, never as a second pass. Real
+defects are fixed and only narrow, deliberate exceptions documented; a clean run does
 not replace looking. The diff is read last, and accidental churn, orphaned code,
 redundant values and temporary files go. The work is done when the path is functionally
 complete and finished to one standard throughout.

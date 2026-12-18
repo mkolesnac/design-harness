@@ -207,23 +207,6 @@ export async function runDoctor({
     else add(pkg, 'missing', `${r.error}; run \`npm ci\` in ${pluginRoot}`, 'no image processing (crop, contrast, lightest-pixel, option-sheet, prepare-web, composites, SVG previews)');
   }
 
-  const launcher = join(pluginRoot, 'skills', 'impeccable', 'scripts', 'impeccable');
-  if (!probe.exists(launcher)) {
-    add('impeccable', 'missing', `the vendored Impeccable skill is not in this copy of the plugin (no ${launcher})`, 'no detection: `design-harness impeccable detect` and `design-harness detect-overlay` fail (context, concept-seed, critique-storage and generate-image are the plugin\'s own and still run)');
-  } else {
-    const r = probe.run(launcher, ['engine-probe'], { env: { ...env, IMPECCABLE_LAUNCHER_PROBE: '1' } });
-    const line = firstLine(r.stdout);
-    if (r.status === 0 && line.startsWith('impeccable-engine')) add('impeccable', 'ok', `${line} (${launcher})`);
-    else {
-      add(
-        'impeccable',
-        'degraded',
-        `engine not available yet (${firstLine(r.stderr) || r.error || `exit ${r.status}`}); the first detection (\`design-harness impeccable detect\`, \`detect-overlay\`) downloads and verifies it`,
-        'until it is downloaded, the first detection starts with the download',
-      );
-    }
-  }
-
   // The keys: from the environment, or from the user's key file (lib/keys.mjs),
   // which the dispatcher has already added to `env`; `keysFrom` says which.
   const where = (name) => (keysFrom[name] === 'keys file' ? `set in ${keysPath}` : 'set in the environment');

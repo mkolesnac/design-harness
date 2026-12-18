@@ -89,7 +89,7 @@ Joins step 2 of every whole-site run, on both routes.
   rest is not a judgement of the tool behind it (`PRODUCT.md` → Operating Context). Such
   a page is captured by its walk alone: its walk's first screen stands for its first
   screen in the sample and in the site map (below, „The structure pass" → „The site
-  map"); Assessment B's overlay run over the sample (`design-harness detect-overlay`,
+  map"); Assessment B's detector run over the sample (`design-harness detect-overlay`,
   the shared step 3) is no capture and may take it at rest. Its section crops for
   Assessment A (`docs/site/core.md` → 2b, item 6) are its walk's screens at the judging
   viewport, each the part in one of its states, never a `mock-shots` capture at rest;

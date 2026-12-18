@@ -1,7 +1,7 @@
 /**
- * Pure halves of `detect-overlay`: argument parsing, reading the live server's
- * connection line, file names, the Playwright code `playwright-cli run-code`
- * runs, and reading its result back. Tested by `detect-overlay.test.mjs`.
+ * Pure halves of `detect-overlay`: argument parsing, file names, the
+ * Playwright code `playwright-cli run-code` runs, and reading its result back.
+ * Tested by `detect-overlay.test.mjs`.
  *
  * The dev chrome hidden on every page comes from the surface's framework
  * preset; the CLI passes it in.
@@ -9,6 +9,7 @@
 import { createHash } from 'node:crypto';
 
 import { hideCssLines } from '../../lib/browser/devStrip.mjs';
+import { DEFAULTS } from '../../lib/defaults.mjs';
 import { INSTANT_SCROLL_CSS, pageStem, pageUrl, parseViewport } from '../mock-shots/mockShotsLib.mjs';
 
 /** Viewports overlaid when neither the run nor the surface names any. */
@@ -25,12 +26,19 @@ function splitList(value) {
     .filter(Boolean);
 }
 
+/** The detector rules switched off by default on a surface of this kind (`defaults.detector.offOnUi` for `ui`). */
+export function defaultRulesOff(kind) {
+  return kind === 'ui' ? [...DEFAULTS.detector.offOnUi] : [];
+}
+
 /**
- * argv → `{ base, pages, viewports, out, session, waitMs }`, or `{ error }`.
- * `viewports` is the default when `--viewports` is absent.
+ * argv → `{ base, pages, viewports, out, session, waitMs, rulesOff }`, or `{ error }`.
+ * `viewports` and `rulesOff` are the defaults when `--viewports` and `--rules-off`
+ * are absent; `--rules-off ''` switches none off.
  */
-export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
+export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS, rulesOff = [] } = {}) {
   const opts = {
+    rulesOff: [...rulesOff],
     base: null,
     pages: [],
     viewports: [...viewports],
@@ -41,7 +49,7 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     const value = argv[i + 1];
-    if (['--base', '--pages', '--viewports', '--out', '--session', '--wait'].includes(arg)) {
+    if (['--base', '--pages', '--viewports', '--out', '--session', '--wait', '--rules-off'].includes(arg)) {
       if (value === undefined) return { error: `${arg} needs a value` };
       i += 1;
     }
@@ -51,6 +59,7 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     else if (arg === '--out') opts.out = value;
     else if (arg === '--session') opts.session = value;
     else if (arg === '--wait') opts.waitMs = Number(value);
+    else if (arg === '--rules-off') opts.rulesOff = splitList(value);
     else return { error: `unknown argument ${arg}` };
   }
   if (!opts.base) return { error: '--base is required (the running site, e.g. http://localhost:4321)' };
@@ -61,24 +70,6 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   if (bad) return { error: `bad viewport ${bad} (expected WIDTHxHEIGHT)` };
   if (!Number.isFinite(opts.waitMs) || opts.waitMs < 0) return { error: '--wait must be a number of milliseconds' };
   return opts;
-}
-
-/**
- * `impeccable live-server --background` prints one JSON line,
- * `{"pid":…,"port":…,"token":"…"}`. Returns `{ pid, port }`, or null.
- */
-export function parseLiveServerOutput(stdout) {
-  for (const line of String(stdout).split('\n')) {
-    const trimmed = line.trim();
-    if (!trimmed.startsWith('{')) continue;
-    try {
-      const parsed = JSON.parse(trimmed);
-      if (Number.isInteger(parsed.port)) return { pid: parsed.pid ?? null, port: parsed.port };
-    } catch {
-      // not the connection line
-    }
-  }
-  return null;
 }
 
 const MAX_STEM_SUFFIX = 60;
@@ -118,11 +109,16 @@ export function resultKey(page, viewport) {
 /**
  * The Playwright code `playwright-cli run-code` runs: for every viewport and
  * page, load the page, scroll through it (so anything that plays on entry has
- * played) and back to the top, inject the detector from the live server, wait,
- * save a full-page screenshot of the overlay and keep the `impeccable` console
- * lines. It returns them as one marked JSON string, read by `parseRunResult`.
+ * played) and back to the top, load the detector (`detectPath`, the plugin's
+ * copy of Impeccable's in-page script) with its automatic scan off and
+ * `disabledRules` switched off, read its findings and its contrast reads on
+ * the page as it is, and only then draw the overlay (`impeccableScan`), wait,
+ * and save a full-page screenshot of it, keeping the `impeccable` console
+ * lines. Findings are read before the overlay is drawn, so its labels are
+ * never judged as the page's own text. It returns them as one marked JSON
+ * string, read by `parseRunResult`.
  */
-export function buildRunCode({ base, pages, viewports, out, detectUrl, waitMs, hideCss = '' }) {
+export function buildRunCode({ base, pages, viewports, out, detectPath, disabledRules = [], waitMs, hideCss = '' }) {
   const jobs = [];
   for (const v of viewports) {
     const vp = parseViewport(v);
@@ -155,16 +151,20 @@ export function buildRunCode({ base, pages, viewports, out, detectUrl, waitMs, h
       }
       window.scrollTo(0, 0);
     });
-    await page.addScriptTag({ url: ${JSON.stringify(detectUrl)} });
-    await page.waitForTimeout(${Number(waitMs)});
-    await page.screenshot({ path: job.path, fullPage: true });
+    await page.evaluate((disabledRules) => {
+      window.__IMPECCABLE_CONFIG__ = { autoScan: false, disabledRules };
+    }, ${JSON.stringify(disabledRules)});
+    await page.addScriptTag({ path: ${JSON.stringify(detectPath)} });
     // detect.js exposes its findings and its contrast reads on window; the
-    // console lines alone carry only a count.
+    // console lines alone carry only a count. Read before the overlay is drawn.
     const read = await page.evaluate(async () => {
       const findings = window.impeccableDetectAsync ? await window.impeccableDetectAsync() : null;
       const contrast = window.impeccableGetLastVisualContrastAnalyses ? window.impeccableGetLastVisualContrastAnalyses() : null;
       return JSON.parse(JSON.stringify({ findings, contrast }));
     }).catch((e) => ({ findings: null, contrast: null, error: String(e && e.message || e) }));
+    await page.evaluate(() => { if (window.impeccableScan) window.impeccableScan(); }).catch(() => {});
+    await page.waitForTimeout(${Number(waitMs)});
+    await page.screenshot({ path: job.path, fullPage: true });
     results[job.key] = { console: [...new Set(lines)], ...read };
   }
   return ${JSON.stringify(RESULT_START)} + JSON.stringify(results) + ${JSON.stringify(RESULT_END)};

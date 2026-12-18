@@ -4,12 +4,12 @@ import {
   DEFAULT_VIEWPORTS,
   DEFAULT_WAIT_MS,
   buildRunCode,
+  defaultRulesOff,
   failingContrast,
   flattenFindings,
   formatFindings,
   overlayName,
   parseArgs,
-  parseLiveServerOutput,
   parseRunResult,
   resultKey,
 } from './detectOverlayLib.mjs';
@@ -23,6 +23,16 @@ describe('parseArgs', () => {
     expect(o.out).toBe('/tmp/b');
     expect(o.session).toBe(`detect-overlay-${process.pid}`);
     expect(o.waitMs).toBe(DEFAULT_WAIT_MS);
+    expect(o.rulesOff).toEqual([]);
+  });
+
+  test("an app surface's default rules off, replaced by --rules-off, and none with an empty list", () => {
+    expect(defaultRulesOff('ui')).toEqual(['overused-font', 'ai-color-palette', 'monotonous-spacing']);
+    expect(defaultRulesOff('site')).toEqual([]);
+    const base = ['--base', 'http://h:1', '--pages', '/', '--out', '/o'];
+    expect(parseArgs(base, { rulesOff: defaultRulesOff('ui') }).rulesOff).toEqual(['overused-font', 'ai-color-palette', 'monotonous-spacing']);
+    expect(parseArgs([...base, '--rules-off', 'side-tab, straggler'], { rulesOff: defaultRulesOff('ui') }).rulesOff).toEqual(['side-tab', 'straggler']);
+    expect(parseArgs([...base, '--rules-off', ''], { rulesOff: defaultRulesOff('ui') }).rulesOff).toEqual([]);
   });
 
   test("the surface's viewports stand in for the built-in default", () => {
@@ -51,21 +61,6 @@ describe('parseArgs', () => {
     [['--base', 'http://localhost:5205', '--pages', '/', '--out', '/tmp/b', '--account', 'demo@wordbill.example'], /unknown argument --account/],
   ])('rejects %j', (argv, message) => {
     expect(parseArgs(argv).error).toMatch(message);
-  });
-});
-
-describe('parseLiveServerOutput', () => {
-  test('reads the connection line', () => {
-    expect(parseLiveServerOutput('{"pid":64954,"port":8400,"token":"1aad"}\n')).toEqual({ pid: 64954, port: 8400 });
-  });
-
-  test('skips other output before it', () => {
-    expect(parseLiveServerOutput('starting…\n{"pid":1,"port":8401,"token":"x"}')).toEqual({ pid: 1, port: 8401 });
-  });
-
-  test('null when there is no port', () => {
-    expect(parseLiveServerOutput('Error: something failed')).toBeNull();
-    expect(parseLiveServerOutput('{"pid":1}')).toBeNull();
   });
 });
 
@@ -104,7 +99,8 @@ describe('buildRunCode', () => {
     pages: ['/', '/pricing/'],
     viewports: ['1366x768', '390x844'],
     out: '/tmp/b/',
-    detectUrl: 'http://localhost:8400/detect.js',
+    detectPath: '/plugin/tools/detect-overlay/detect.js',
+    disabledRules: ['overused-font'],
     waitMs: 2500,
   });
 
@@ -120,14 +116,23 @@ describe('buildRunCode', () => {
     });
   });
 
-  test('injects the detector from the live server and waits', () => {
-    expect(code).toContain('addScriptTag({ url: "http://localhost:8400/detect.js" })');
-    expect(code).toContain('waitForTimeout(2500)');
+  test("loads the plugin's detector with its automatic scan off and the rules switched off, reads, then draws and waits", () => {
+    expect(code).toContain('addScriptTag({ path: "/plugin/tools/detect-overlay/detect.js" })');
+    expect(code).toContain('autoScan: false, disabledRules');
+    expect(code).toContain('}, ["overused-font"]);');
+    const read = code.indexOf('impeccableDetectAsync()');
+    const draw = code.indexOf('window.impeccableScan()');
+    const shot = code.indexOf('page.screenshot');
+    expect(code.indexOf('__IMPECCABLE_CONFIG__')).toBeLessThan(code.indexOf('addScriptTag'));
+    expect(read).toBeLessThan(draw);
+    expect(draw).toBeLessThan(code.indexOf('waitForTimeout(2500)'));
+    expect(code.indexOf('waitForTimeout(2500)')).toBeLessThan(shot);
+    expect(code).not.toContain('url: "http');
   });
 
   test("hides the framework's dev chrome after each load only when it has any", () => {
     expect(code.split('addStyleTag').length - 1).toBe(1);
-    const dev = buildRunCode({ base: 'http://h:1', pages: ['/'], viewports: ['1366x768'], out: '/o', detectUrl: 'http://h:2/detect.js', waitMs: 1, hideCss: 'x-bar{display:none}' });
+    const dev = buildRunCode({ base: 'http://h:1', pages: ['/'], viewports: ['1366x768'], out: '/o', detectPath: '/p/detect.js', waitMs: 1, hideCss: 'x-bar{display:none}' });
     expect(dev.indexOf('"x-bar{display:none}"')).toBeGreaterThan(dev.indexOf('page.goto(job.url'));
     expect(() => new Function(`return (${dev});`)).not.toThrow();
   });

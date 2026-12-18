@@ -231,7 +231,7 @@ The agents every run has — the procedure adds its own rows and extends these:
 | Agent | Step | Starts when | Returns |
 |---|---|---|---|
 | Inventory | 2b–2d | step 1 is done | the written inventories |
-| Detector (Assessment B) | 3 | step 1 is done | detector and overlay findings |
+| Detector (Assessment B) | 3 | step 1 is done | the detector's findings and overlay screenshots |
 | Capture | 2, 3, 6 | step 1 is done (the surface's own states); again with the inventory's states; again after the build | capture paths, one line each |
 | Design review (Assessment A) | 3, 6 | captures and inventories are back | its return (`docs/engine/assessments.md`); in step 6, each criterion and the before/after verdict |
 | Directions | 3 | the diagnosis says „rework" | mock files, captures (the sheet the owner chooses from: 4 → „A choice between pictures is made on one sheet") |
@@ -762,17 +762,15 @@ the captures and the inventories are back.**
   pages — each naming what it gains and what it costs, in the terms the procedure
   gives).
 - **Assessment B — detector and browser evidence.** `docs/engine/assessments.md` →
-  „Assessment B — detector and browser evidence" against this tree's dev server:
-  `design-harness impeccable detect
-  --json` over the surface's markup files, and the browser overlay at the viewports of
-  `surfaces.<s>.viewports.default` — its screenshots are of the overlay only, never
-  plain captures of states step 2 already holds — run with
+  „Assessment B — detector and browser evidence" against this tree's dev server: the
+  detector on the rendered pages at the viewports of `surfaces.<s>.viewports.default` —
+  its screenshots are of the overlay only, never plain captures of states step 2 already
+  holds — run with
   `design-harness detect-overlay --surface <s> --base <dev server URL> --pages <paths>
   --out <dir>` (its viewports default to `surfaces.<s>.viewports.default`; a `ui`
   surface's routes are overlaid with its saved sign-in, as step 2 → „Signing in"
   captures them, and an exit 3 is handled as there),
-  never a hand-written injection script; it ends with `design-harness impeccable
-  live-server stop --keep-inject` itself.
+  never a hand-written injection script.
 
 When they return (and whatever the procedure runs before the synthesis is done),
 synthesize them (`docs/engine/assessments.md` → „The synthesis"). Then take the user's
@@ -1046,7 +1044,8 @@ without seeing any screenshot:
     --overflow`, `design-harness site-walks --surface <s>` for open menus and the other
     interactive parts — what it could not get through is named not walked, with its
     reason — `design-harness crop`), never a `run-code` script;
-  - run `design-harness impeccable detect --json` over the changed markup and fix what
+  - run `design-harness detect-overlay --surface <s> --base <dev server URL> --pages
+    <the changed pages> --out <dir>` once over the pages the build changed and fix what
     is real;
   - commit the build on the run's branch (one sentence in the project's style; nothing
     reaches the integration branch: the owner merges), then run the surface's checks —

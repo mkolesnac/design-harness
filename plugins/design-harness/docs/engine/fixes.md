@@ -34,8 +34,8 @@ playbooks `clarify.md`, `layout.md`, `typeset.md`, `distill.md`, `quieter.md`,
 `bolder.md`, `colorize.md`, `adapt.md`, `harden.md`, `onboard.md`, `animate.md`,
 `delight.md` and `optimize.md`, rewritten as the plugin's own text, one section each under
 the same name. Left out: their questions to the user, their own diagnosis passes and
-detector scans (the run's step 3 diagnosed, and the builder runs the detector once over
-what it changed where its procedure has it run: step 5), native platforms, live mode, the hand-over to a polish command, and
+detector runs (the run's step 3 diagnosed, and the builder runs the detector once over
+the pages it changed where its procedure has it run: step 5), native platforms, live mode, the hand-over to a polish command, and
 tutorial code a builder already knows. A project's „Design-run instructions" that cite one
 of those files mean the section here of the same name.
 
@@ -113,7 +113,7 @@ inside the look the surface has.
   without making every group a component of its own; depth only where it clarifies state
   or hierarchy; optical corrections only after looking at the render. Repetition serves
   recognition and breaks only where content or priority changes. Spacing, overflow,
-  stacking and container behaviour the detector cannot judge are looked at: a clean scan
+  stacking and container behaviour the detector cannot judge are looked at: a clean run
   proves no hierarchy or rhythm.
 
 **On app screens:** a predictable structure, stable density and a navigable order are
@@ -124,7 +124,7 @@ or deliberately disruptive where the page's direction earns it.
 is clear at every size; related things group and unrelated ones do not blur together;
 spacing has rhythm; density fits how often and how hard the task is; long text, empty
 states, translations, zoom and dynamic content keep the structure; keyboard, touch and
-screen-reader order match the visual order; the detector's scan of the changed markup has
+screen-reader order match the visual order; the detector's run over the changed pages has
 nothing unexplained.
 
 ## Typeset
@@ -151,7 +151,7 @@ the faces `DESIGN.md` confirms are kept and used better.
   wants them; only used fonts and weights loaded, with metric-compatible fallbacks and no
   invisible text; browser zoom and the user's text settings respected; paragraphs marked by
   space or by an indent, rarely both, which double-marks the boundary. Dynamic or arbitrary
-  font values the detector cannot read are looked at: a clean scan is a floor, not good
+  font values the detector cannot read are looked at: a clean run is a floor, not good
   typography. No type decorative at the cost of reading, and no second
   family without a job only it can do.
 - **Line breaks** (after Matthew Butterick's *Practical Typography*; where his numbers
@@ -173,7 +173,7 @@ scale that responds to the space where the composition gains from it.
 **Check:** the roles are recognisable without reading the words; long text stays
 comfortable at every width and language; the type belongs to the product's look; loading
 causes no reflow or invisible text; zoom, text scaling, focus and contrast still work; the
-detector's scan of the changed markup has nothing unexplained.
+detector's run over the changed pages has nothing unexplained.
 
 ## Distill
 

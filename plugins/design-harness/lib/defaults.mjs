@@ -102,6 +102,12 @@ export const DEFAULTS = {
     /** The width of GitHub's README column on a repository's page at the judging viewport, in CSS pixels. */
     columnWidth: 830,
   },
+  /**
+   * The detector's rules switched off on a `ui` surface's pages (`design-harness
+   * detect-overlay`): taste checks for marketing pages that called an app's
+   * plain, consistent screens defects.
+   */
+  detector: { offOnUi: ['overused-font', 'ai-color-palette', 'monotonous-spacing'] },
   /** The package.json scripts `setup` takes as a surface's checks, in this order. */
   checkScripts: ['check', 'typecheck', 'lint', 'test', 'build'],
 };
