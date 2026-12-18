@@ -118,8 +118,9 @@ inventory.
 
 ## 3 — Diagnose
 
-- **Assessment A judges where the screen will stand**, in place of a critique of the
-  scope's screen: from the screen's one thing and its role (0 → „The brief"), the
+- **Assessment A judges where the screen will stand**, in place of its return on the
+  scope's screen (`docs/engine/steps.md` → 3; `docs/engine/assessments.md` → „Assessment
+  A — design review": no heuristic table and no score): from the screen's one thing and its role (0 → „The brief"), the
   captures and 2b's table without its items — the data each
   needs and the screens that already show or edit it, never the brief's words (0 → „The
   brief") — it returns the frame the screens of its kind share, which the new screen

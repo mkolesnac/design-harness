@@ -426,7 +426,9 @@ attention and patience, types as little as possible and prefers taps and selecti
 
 - Asks: are primary actions in the thumb zone (the lower half)? Is state kept when the
   user leaves and returns? Does it work on a slow connection? Do forms use autocomplete
-  and smart defaults? Are touch targets at least 44 × 44 points?
+  and smart defaults? Are touch targets at least 44 × 44 points, or
+  the floor the surface's procedure sets for a part of its own (`docs/site/interactive.md` →
+  „The maker" → „4. How it behaves")?
 - Red flags: important actions at the top of the screen; progress lost on a tab switch
   or an interruption; typing where a selection would do; heavy assets loaded on every
   page; tiny or crowded touch targets.
@@ -493,8 +495,8 @@ change found on a screen run"), a fix that would change it is built neither ther
 locally: the builder names it in its return as a proposal, which the orchestrator reports
 as that passage says, or, where the procedure names none, among the findings left open in
 the report (`docs/engine/steps.md` → 7), with the command of the run that would build it.
-A shared value the spec itself changes on its token (a site page's, `docs/site/core.md` →
-„The identity's open layer") is the spec's and is built; a drift polish finds in one is
+A shared value the spec itself changes on its token (a site page's, `docs/site/core.md` → 3
+→ „The identity's open layer") is the spec's and is built; a drift polish finds in one is
 not.
 
 ### Gather the evidence
@@ -506,6 +508,13 @@ and input methods its users will meet. It presses nothing a capture of its proce
 not press (on a product UI, `docs/ui/core.md` → 2 → „Reaching a state"; a form's send
 control only as `docs/engine/steps.md` → 2 lets a capture press it); a control it may not
 press has its states read from the code and named in its return as read, not pressed.
+It looks as the account the tree's saved sign-in holds and signs in as no other: on a
+product UI, a capture as another account is the orchestrator's (`docs/ui/core.md` → 2 →
+„Where and as whom"). A state only another account or role shows (the zero state on the
+empty account, a screen another role reaches) is read from the code and named in its
+return as read, not seen; step 6 captures it as its account where the run's state list
+holds it (`docs/engine/steps.md` → 6, item 1), and the report names it read, not seen,
+where the list does not.
 
 ### Triage
 
