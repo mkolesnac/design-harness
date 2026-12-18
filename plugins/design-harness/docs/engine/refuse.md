@@ -57,8 +57,8 @@ Checked with the craft floor, in the same look at the render:
 - **Browser surfaces:** what the page did not draw still carries the design. Text
   selection, the caret, custom scrollbars, focus rings, underline offset and the
   numerals of tabular data are themed from the palette, never left at the browser's
-  defaults; where the procedure keeps what every screen shares out of the run, one left at
-  the default is named, as `docs/engine/assessments.md` → „Polish" → „Establish the system"
+  defaults; where the spec's scope does not reach what every screen or page shares, or the
+  procedure keeps it out of the run, one left at the default is named, as `docs/engine/assessments.md` → „Polish" → „Establish the system"
   says, not themed. It is the cheapest sign that a page was built rather than assembled, and the
   one most often skipped.
 

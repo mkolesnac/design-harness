@@ -486,10 +486,16 @@ coherent conventions. Each drift is classed before it is fixed:
 - **a local defect** — simply incomplete or inconsistent.
 
 The cause is fixed at the narrowest correct level the spec's scope reaches. Where the
-procedure keeps what every screen or page shares out of the run (the token source, a rule
-every screen follows: a product UI's screen run and new screen, `docs/ui/core.md` → 4 →
-„A surface-wide change found on a screen run"), a fix that would change it is built neither there nor locally: the builder names it
-in its return as a proposal, which the orchestrator reports as that passage says.
+spec's scope does not reach what every screen or page shares (the token source, a rule
+every screen follows, the stylesheet's base rules), or the procedure keeps it out of the
+run (a product UI's screen run and new screen, `docs/ui/core.md` → 4 → „A surface-wide
+change found on a screen run"), a fix that would change it is built neither there nor
+locally: the builder names it in its return as a proposal, which the orchestrator reports
+as that passage says, or, where the procedure names none, among the findings left open in
+the report (`docs/engine/steps.md` → 7), with the command of the run that would build it.
+A shared value the spec itself changes on its token (a site page's, `docs/site/core.md` →
+„The identity's open layer") is the spec's and is built; a drift polish finds in one is
+not.
 
 ### Gather the evidence
 
