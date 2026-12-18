@@ -24,7 +24,9 @@
  * (the served page opens them at `?folds=open`). The captures ask for reduced motion,
  * so a moving picture shows the still its `<picture>` gives for it. --serve: prints
  * the preview's URL and serves until stopped, the file rendered again whenever it has
- * changed: the preview link of a README run's report.
+ * changed: the preview link of a README run's report. In a cloud session someone is there
+ * to answer, that address opens nothing for the owner: --serve says so on stderr, and to
+ * attach the captures --out makes instead (`lib/handover.mjs`).
  *
  * Exit codes: 0 done (or stopped, with --serve) · 1 bad arguments or no such file ·
  * 2 the port could not be taken · 3 GitHub could not render the file (gh missing or
@@ -36,6 +38,7 @@ import { createServer } from 'node:http';
 import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path';
 
 import { pwAsync as pw } from '../../lib/browser/playwright.mjs';
+import { isAttendedCloud, servedNote } from '../../lib/handover.mjs';
 import { contentTypeFor, listen, resolveRequest, servedFile } from '../static-server/staticServerLib.mjs';
 import { buildPage, buildRunCode, githubRepo, parseArgs, planCaptures, renderRequest, routeOf } from './mdPreviewLib.mjs';
 
@@ -131,6 +134,7 @@ async function main() {
   if (opts.serve) {
     console.log(url);
     console.error(`md-preview: showing ${file} as GitHub does; stop with Ctrl-C`);
+    if (isAttendedCloud(process.env)) console.error(`md-preview: ${servedNote('to show the owner the file, capture it with --out and attach the captures to your message.')}`);
     await new Promise((stopped) => {
       const stop = () => server.close(() => stopped());
       process.on('SIGINT', stop);

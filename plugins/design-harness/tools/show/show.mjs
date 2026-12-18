@@ -13,7 +13,10 @@
  * reply's own text right before the question: a question's text can be neither clicked
  * nor copied. The label is the file's name where none is given. Nothing is opened in a
  * cloud session, in an unattended one (`claude -p`: a trial, a dry run) or with
- * `DESIGN_HARNESS_NO_OPEN=1`; the link lines are printed all the same.
+ * `DESIGN_HARNESS_NO_OPEN=1`; the link lines are printed all the same. In a cloud session
+ * someone is there to answer, the paths open nothing for the owner, so it also says on stderr
+ * how to hand the files over: the pictures attached to the message that asks, the pages
+ * published as private pages (`lib/handover.mjs`).
  *
  * Marks each file shown for this session (`lib/sheets.mjs`): the `require-sheet-link`
  * hook refuses the question about a sheet `option-sheet --numbered` or `copy-sheet` made for
@@ -28,6 +31,7 @@
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 
+import { handoverNote, isAttendedCloud } from '../../lib/handover.mjs';
 import { dropSheet, markShown, mtimeOf } from '../../lib/sheets.mjs';
 import { isPicture, linkLine, openerCommand, parseShowArgs, whyNotOpened } from './showLib.mjs';
 
@@ -62,3 +66,4 @@ for (const f of files) {
   console.log(linkLine(f.path, f.label));
 }
 if (why) console.error(`show: nothing opened (${why}); the link lines stand`);
+if (isAttendedCloud(process.env)) console.error(`show: ${handoverNote(files.map((f) => f.path), isPicture)}`);

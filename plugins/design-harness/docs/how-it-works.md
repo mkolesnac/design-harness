@@ -1036,7 +1036,10 @@ answer or ask for something different.
 
 When the answers are pictures, such as looks, layouts or versions of a screen, Claude opens
 one picture per question that shows them all in your computer's image viewer, and puts a
-link to it in the message just above the question. The options stand side by side, or one
+link to it in the message just above the question. When Claude works in a cloud session,
+on a machine in the cloud instead of your computer, it attaches the picture to that message
+instead, and it gives you a page to look at as a private page that only you can open, by its
+link. The options stand side by side, or one
 under the other where that shows the screens larger, and every screen is drawn in
 proportion to the others, so a phone screen stays narrower than a desktop screen. Each
 option is numbered, with its name and one sentence that says what it is and, where that is already decided, how it moves. The question uses the same

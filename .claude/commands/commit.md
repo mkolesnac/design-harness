@@ -126,14 +126,32 @@ and why none of the eight applies.
    one `open <png> <png>`; for `sections`
    and `arguments`, the page `blind` prints last, `<folder>/blind/compare.html`, opened
    with `open`. Never open the text files themselves: they land in whichever editor window
-   is in front. Then ask two questions in one `AskUserQuestion` call, both worded for
+   is in front.
+
+   **In a cloud session** (`CLAUDE_CODE_REMOTE=true`) nothing opens on the owner's screen,
+   and neither a path nor a `localhost` address reaches them. Hand them the same things
+   another way: a page (`compare.html`, live or of texts) is published as one private page
+   with every file under `<folder>/blind/` it loads, `compare.html` as the page's
+   `index.html` and every other file at its path relative to `blind/` (where the publishing
+   tool refuses the folder the scratchpad is in, `/tmp` say, copy `blind/` into the working
+   folder first and publish the copy), and the question gives that page's address; the two
+   sheets are attached to the message that asks, or, where the session cannot attach a
+   file, published on one private page, X's above Y's.
+   Where the publishing tool has the session read a file first, it reads it and says
+   nothing about it; the key stays unread, so the session still cannot tell which version
+   is the new one. A live page that loads from a host the private page refuses (its
+   rules name the hosts) shows that part blank: say so in the question.
+
+   Then ask two questions in one `AskUserQuestion` call, both worded for
    someone who knows the product and not the plugin's internals: „version X" and „version
-   Y", and no „arm", „base" or „intent".
+   Y", and no „arm", „base" or „intent". A cloud session without `AskUserQuestion` asks
+   them with its own way of putting a choice to the owner, the same questions and options.
    - The first asks which version is better. It says what was changed and what the two
      versions show, never which of them is the new one, where they are open (the
-     browser: X on the left and Y on the right, or, on `compare.html`'s live pages, one at a
-     time with a button for each version) and the full path of what was opened, so the
-     owner can open it again. Its options are „X is better", „Y is better", „No difference"
+     browser or the private page: X on the left and Y on the right, or, on `compare.html`'s
+     live pages, one at a time with a button for each version) and the full path of what was opened, so the
+     owner can open it again: in a cloud session, the private page's address, or that the
+     sheets are attached above. Its options are „X is better", „Y is better", „No difference"
      and „Both are bad".
    - The second asks whether the better one is good enough to use as it is, or only less bad
      than the other: „X is better" alone passes for „solved" where X is the better of two bad
