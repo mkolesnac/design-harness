@@ -152,7 +152,7 @@ export const TOOLS = [
     name: 'detect-overlay',
     run: 'node',
     path: 'tools/detect-overlay/detect-overlay.mjs',
-    summary: "Impeccable's detector overlay on the pages of a running site: screenshots and findings",
+    summary: "the detector (Impeccable's in-page script, carried in the plugin) on the pages of a running site: findings and overlay screenshots",
   },
   {
     name: 'site-walks',

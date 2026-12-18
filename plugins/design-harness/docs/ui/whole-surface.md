@@ -109,9 +109,9 @@ the incumbent design.
   A finding that changes a rule every screen follows (the navigation's grouping, how its
   entries are named, what its search finds) joins the surface-wide tier; every other
   joins the screen queue, under the screen where the reader went wrong.
-- **Assessment B** runs the detector over the surface's shared components (the folder
-  its screens take their common parts from) and the sampled screens' components, and
-  puts the browser overlay on three to five of the sampled screens.
+- **Assessment B** runs the detector on three to five of the sampled screens, among them
+  the ones that show most of the surface's shared components (the parts its screens take
+  from one folder).
 - **A rework's directions are rendered on three sampled screens, not one** — the home
   screen, the list and one record's detail (a drawer where the surface has them), each
   at the judging viewport only (this replaces `docs/ui/core.md` → 3 → „Rework"'s

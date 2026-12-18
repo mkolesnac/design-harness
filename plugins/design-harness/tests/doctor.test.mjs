@@ -10,19 +10,15 @@ import { cleanup, makeRepo, PLUGIN_ROOT, tempDir } from './helpers.mjs';
 const ALL = ['git', 'playwright-cli', 'claude', 'gh', 'ffmpeg', 'python3', 'jq'];
 
 /** A probe for a machine with `onPath` installed, claude signed in or not, and the plugin's packages loading. */
-function fakeProbe({ onPath = ALL, signedIn = true, packages = true, launcher = true, engine = true, skillIn = ['/h'], files = {} } = {}) {
+function fakeProbe({ onPath = ALL, signedIn = true, packages = true, skillIn = ['/h'], files = {} } = {}) {
   return {
     which: (name) => (onPath.includes(name) ? `/usr/local/bin/${name}` : null),
     run: (cmd, args) => {
       if (cmd.endsWith('/claude')) return { status: 0, stdout: JSON.stringify({ loggedIn: signedIn, authMethod: 'claude.ai', email: 'secret@example.com' }), stderr: '' };
-      if (cmd.endsWith('/impeccable')) {
-        return engine ? { status: 0, stdout: 'impeccable-engine 0.1.18\n', stderr: '' } : { status: 1, stdout: '', stderr: 'engine not cached\n' };
-      }
       return { status: 0, stdout: `${cmd.split('/').pop()} 1.0\n`, stderr: '' };
     },
     loadFromPlugin: async (_root, pkg) => (packages ? { ok: true, version: '9.9.9' } : { ok: false, error: `${pkg} not installed` }),
     exists: (p) => {
-      if (p.endsWith('/scripts/impeccable')) return launcher;
       if (p.endsWith('/.claude/skills/playwright-cli/SKILL.md')) return skillIn.some((dir) => p === `${dir}/.claude/skills/playwright-cli/SKILL.md`);
       return p in files;
     },
@@ -41,13 +37,13 @@ describe('doctor', () => {
   test('a complete machine: every check ok, exit 0', async () => {
     const checks = await runDoctor({ pluginRoot: '/p', env: { OPENAI_API_KEY: 'sk-x', FAL_KEY: 'k' }, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe() });
     expect(checks.map((c) => c.name)).toEqual([
-      'node', 'git', 'playwright-cli', 'playwright-cli skill', 'claude', 'gh', 'ffmpeg', 'python3', 'jq', 'sharp', '@resvg/resvg-js', 'impeccable', 'OPENAI_API_KEY', 'FAL_KEY',
+      'node', 'git', 'playwright-cli', 'playwright-cli skill', 'claude', 'gh', 'ffmpeg', 'python3', 'jq', 'sharp', '@resvg/resvg-js', 'OPENAI_API_KEY', 'FAL_KEY',
     ]);
     expect(checks.filter((c) => c.name !== 'jq').every((c) => c.status === 'ok')).toBe(true);
     expect(byName(checks).jq).toMatchObject({ status: 'info' });
     const { lines, exitCode } = formatDoctor(checks);
     expect(exitCode).toBe(0);
-    expect(lines.at(-1)).toBe('doctor: 13 ok, 0 degraded, 0 missing');
+    expect(lines.at(-1)).toBe('doctor: 12 ok, 0 degraded, 0 missing');
     expect(lines.join('\n')).not.toContain('secret@example.com');
     expect(lines.join('\n')).not.toContain('sk-x');
   });
@@ -121,14 +117,6 @@ describe('doctor', () => {
     expect(c.claude.detail).toMatch(/claude auth login/);
     expect(c.sharp.detail).toMatch(/npm ci/);
     expect(formatDoctor(checks).exitCode).toBe(1);
-  });
-
-  test('the Impeccable launcher absent is missing; present without its engine is degraded', async () => {
-    const absent = byName(await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', probe: fakeProbe({ launcher: false }) }));
-    expect(absent.impeccable.status).toBe('missing');
-    const noEngine = byName(await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', probe: fakeProbe({ engine: false }) }));
-    expect(noEngine.impeccable.status).toBe('degraded');
-    expect(noEngine.impeccable.detail).toMatch(/engine not cached/);
   });
 
   test('jq is information only: nothing in the plugin needs it, present or not', async () => {

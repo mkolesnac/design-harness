@@ -57,8 +57,8 @@ session lacks the answer, and none under `auto`.
   Impeccable's context resolves the README's `PRODUCT.md` and `DESIGN.md`, never a
   site's at the project root. This replaces `docs/engine/steps.md` → „How Impeccable is
   driven here" → „Context"'s „from the surface's project root (`surfaces.<s>.root`)".
-- **Assessment B is not run** (below, 3): a README has no markup of the project's own
-  for the detector, and GitHub's page has no overlay to inject; `design-harness
+- **Assessment B is not run** (below, 3): a README has no page of the project's own
+  for the detector, and GitHub's page is not the README's to judge; `design-harness
   doc-rules` and the facts check take its place.
 - **Builds are written, not coded**: the builder writes the README in Markdown and draws
   its pictures as SVG sources filled from `DESIGN.md` (below, 5); no comp round, no
@@ -227,7 +227,7 @@ the heuristics apply to the README as the page GitHub shows (`docs/engine/assess
 README> --language <surfaces.<s>.language>` (`--max-kb` from `defaults.readme.maxPictureKB`
 unless the instructions state another) and holds each finding as a P2 finding (a
 `missing-file` or an `anchor` finding P1: the reader lands nowhere), and the inventory's
-facts check beside it. The detector, the overlay and `impeccable live-server` are not run.
+facts check beside it. The detector (`design-harness detect-overlay`) is not run.
 
 **The 30-second reader** — beside Assessment A, a blind reading: `design-harness
 blind-read --surface <s> --question readme "readme=<the first screen, light, judging
@@ -323,7 +323,7 @@ engine's prompt save what this replaces: it reads the spec, `PRODUCT.md` and `DE
 writes the README in Markdown (and each file a section moves to), never
 `docs/engine/assessments.md` → „The craft floor", `docs/engine/refuse.md` or an
 implementation skill (a README has none), and runs no
-`impeccable detect`. Its closing polish pass (`docs/engine/assessments.md` → „Polish") is
+detector. Its closing polish pass (`docs/engine/assessments.md` → „Polish") is
 a README's words: its incumbent is the spec's outline and first screen (the pictures are
 the next agent's, and keep their marker lines here); its evidence is the README as
 `design-harness md-preview <the README> --out <scratchpad>/readme-polish` shows it, in

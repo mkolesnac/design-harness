@@ -1,115 +1,88 @@
 #!/usr/bin/env node
 /**
- * detect-overlay — Impeccable's detector overlay on the pages of a running
- * site: the browser half of Assessment B (docs/engine/assessments.md), without a hand-written
- * injection script.
+ * detect-overlay — Impeccable's in-page detector, carried in the plugin
+ * (`detect.js` beside this file), on the pages of a running site: the detector
+ * of Assessment B (docs/engine/assessments.md) and of the builder's check
+ * (docs/engine/steps.md → 5), without a hand-written injection script.
  *
  * Usage:
  *   design-harness detect-overlay --base http://localhost:4321 \
  *        --pages /,/pricing/,/features/invoices/ --out <scratch>/assessment-b \
- *        [--viewports 1366x768,390x844] [--session NAME] [--wait 3000] [--surface NAME] [--signed-out]
+ *        [--viewports 1366x768,390x844] [--rules-off id,id] [--session NAME] [--wait 3000]
+ *        [--surface NAME] [--signed-out]
  *
  * Defaults from the settings (`--surface`, else the first `site` surface): the viewports are `surfaces.<s>.viewports.default`,
- * and the dev chrome of the surface's framework preset is hidden. A `ui`
- * surface's pages are overlaid with its saved sign-in for this tree
+ * the dev chrome of the surface's framework preset is hidden, and on a `ui`
+ * surface the rules of `defaults.detector.offOnUi` are switched off
+ * (`--rules-off` names the list instead; `--rules-off ''` switches none off).
+ * A `ui` surface's pages are overlaid with its saved sign-in for this tree
  * (`design-harness login <surface>`); where the surface records a sign-in page
  * and none is saved, or a page lands on the sign-in page (the state expired),
  * it stops with exit 3 naming `design-harness login <surface>`. `--signed-out`
  * loads none.
  *
  * What it does, in one process:
- *   1. starts `design-harness impeccable live-server --background` (the vendored
- *      launcher, through the dispatcher, in the project root) and reads its port;
- *   2. opens its OWN named playwright-cli session (--session), and loads the
+ *   1. opens its OWN named playwright-cli session (--session), and loads the
  *      surface's saved sign-in into it where it has one;
- *   3. for every viewport × page: loads the page, scrolls through it and back to
- *      the top, injects `http://localhost:<port>/detect.js`, waits (--wait ms),
- *      saves a full-page screenshot of the overlay as
- *      <out>/overlay-<page>-<width>.png and keeps the page's `impeccable`
+ *   2. for every viewport × page: loads the page, scrolls through it and back to
+ *      the top, loads the plugin's `detect.js` with its automatic scan off,
+ *      reads its findings and contrast reads on the page as it is, then draws
+ *      the overlay, waits (--wait ms) and saves a full-page screenshot of it as
+ *      <out>/overlay-<page>-<width>.png, keeping the page's `impeccable`
  *      console lines;
- *   4. writes every page's console lines to <out>/overlay-findings.json and
- *      prints them, then every file it wrote as an absolute path;
- *   5. always closes the session and runs `design-harness impeccable live-server
- *      stop --keep-inject` (the overlay went in through the browser, so the
- *      project's HTML has no tag to strip).
+ *   3. writes every page's findings to <out>/overlay-findings.json and prints
+ *      them, then every file it wrote as an absolute path;
+ *   4. always closes the session.
  *
- * The CLI scan (`design-harness impeccable detect --json <markup files>`) is a
- * separate call; this tool does only the browser overlay.
+ * Nothing is downloaded or started besides the browser session, and nothing is
+ * written into the project's pages.
  *
  * Exit codes: 0 every overlay written · 1 bad arguments or an invalid settings
- * file · 2 the live server, the browser or a capture failed (the
- * output is printed) · 3 the surface needs a sign-in it does not have (none
- * saved for this tree, or expired).
+ * file · 2 the browser or a capture failed (the output is printed) · 3 the
+ * surface needs a sign-in it does not have (none saved for this tree, or
+ * expired).
  *
  * The pure halves are in `detectOverlayLib.mjs`, tested by `detect-overlay.test.mjs`.
  */
-import { spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
 import { pwAsync as pw } from '../../lib/browser/playwright.mjs';
 import { checkSignedIn, loadSignIn, savedSignIn, takeSignedOutOption, wrapForSignIn } from '../../lib/browser/signIn.mjs';
 import { defaultViewports, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
-import { PLUGIN_ROOT } from '../../lib/config.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
-import { projectRoot } from '../../lib/projectRoot.mjs';
 import {
   buildRunCode,
   DEFAULT_VIEWPORTS,
+  defaultRulesOff,
   formatFindings,
   overlayName,
   parseArgs,
-  parseLiveServerOutput,
   parseRunResult,
 } from './detectOverlayLib.mjs';
 
 const USAGE =
-  'usage: design-harness detect-overlay --base http://host:port --pages /,/a/ --out DIR [--viewports 1366x768,390x844] [--session NAME] [--wait MS] [--surface NAME] [--signed-out]';
+  'usage: design-harness detect-overlay --base http://host:port --pages /,/a/ --out DIR [--viewports 1366x768,390x844] [--rules-off id,id] [--session NAME] [--wait MS] [--surface NAME] [--signed-out]';
 
-const pluginRoot = process.env.DESIGN_HARNESS_PLUGIN_ROOT || PLUGIN_ROOT;
-const DISPATCHER = join(pluginRoot, 'bin', 'design-harness');
-
-/** The folder the live server runs in: the project root, or the working directory outside a repository. */
-function launcherCwd() {
-  try {
-    return projectRoot(process.cwd());
-  } catch {
-    return process.cwd();
-  }
-}
-
-/** `design-harness impeccable <args…>`, run with this process's Node. */
-function impeccable(args) {
-  return spawnSync(process.execPath, [DISPATCHER, 'impeccable', ...args], { cwd: launcherCwd(), encoding: 'utf8' });
-}
-
-function stopLiveServer() {
-  const stop = impeccable(['live-server', 'stop', '--keep-inject']);
-  if (stop.status !== 0) console.error(`detect-overlay: live-server stop failed:\n${stop.stdout}${stop.stderr}`);
-}
+/** Impeccable's in-page detector, as the plugin carries it. */
+const DETECT_JS = join(dirname(fileURLToPath(import.meta.url)), 'detect.js');
 
 async function main() {
   const { surface, rest: afterSurface } = takeSurfaceOption(process.argv.slice(2));
   const { signedOut, rest } = takeSignedOutOption(afterSurface);
   const found = await resolveSurface({ surface });
-  const opts = parseArgs(rest, { viewports: defaultViewports(found, DEFAULT_VIEWPORTS) });
+  const opts = parseArgs(rest, { viewports: defaultViewports(found, DEFAULT_VIEWPORTS), rulesOff: defaultRulesOff(found?.surface?.kind) });
   if (opts.error) {
     console.error(`detect-overlay: ${opts.error}\n${USAGE}`);
     return 1;
   }
   const { hideCss } = devStripForSurface(found?.surface);
-  // Before the live server starts: a ui surface with no saved sign-in stops here.
+  // Before the browser opens: a ui surface with no saved sign-in stops here.
   const signIn = savedSignIn(found, { base: opts.base, signedOut });
   const out = resolve(opts.out);
   mkdirSync(out, { recursive: true });
-
-  const started = impeccable(['live-server', '--background']);
-  const server = started.status === 0 ? parseLiveServerOutput(started.stdout) : null;
-  if (!server) {
-    console.error(`detect-overlay: could not start the Impeccable live server (design-harness impeccable live-server --background):\n${started.stdout}${started.stderr}`);
-    return 2;
-  }
 
   let failed = false;
   let results = null;
@@ -125,7 +98,8 @@ async function main() {
       pages: opts.pages,
       viewports: opts.viewports,
       out,
-      detectUrl: `http://localhost:${server.port}/detect.js`,
+      detectPath: DETECT_JS,
+      disabledRules: opts.rulesOff,
       waitMs: opts.waitMs,
       hideCss,
     });
@@ -152,7 +126,6 @@ async function main() {
   } finally {
     signIn?.cleanup();
     await pw(opts.session, ['close']);
-    stopLiveServer();
   }
 
   const written = [];
