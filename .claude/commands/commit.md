@@ -255,6 +255,17 @@ node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp> --cites
 Where `pass` says a run that was to walk lists no passage, ask its walker for them
 (`SendMessage`) and record again; never write a run's passages for it.
 
+Every walker's report is logged as it comes in, a failing one and a resumed one's too, with
+the figures the `Agent` tool gave with it (its tokens, its tool calls, its time) and the runs
+it was given, if `status` named some:
+
+```
+node plugins/design-harness/tests/dry-runs/ledger.mjs walked <set> --tokens <n> --tools <n> --ms <n> [--runs <ids>] --result pass|fail
+```
+
+The log is kept in the shared git folder, never committed; `ledger.mjs usage` sums it, so
+what the dry runs cost is measured (`maintaining.md` → „What the walks cost").
+
 Stage `plugins/design-harness/tests/dry-runs/passed.json` with the commit. Skip the walk
 only when the owner says so; the ledger then records nothing, and the message says which
 sets were not walked.
