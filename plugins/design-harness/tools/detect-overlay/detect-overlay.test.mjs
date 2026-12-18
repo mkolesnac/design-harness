@@ -26,11 +26,12 @@ describe('parseArgs', () => {
     expect(o.rulesOff).toEqual([]);
   });
 
-  test("an app surface's default rules off, replaced by --rules-off, and none with an empty list", () => {
-    expect(defaultRulesOff('ui')).toEqual(['overused-font', 'ai-color-palette', 'monotonous-spacing']);
-    expect(defaultRulesOff('site')).toEqual([]);
+  test("the default rules off, an app surface's besides, replaced by --rules-off, and none with an empty list", () => {
+    expect(defaultRulesOff('ui')).toEqual(['ai-color-palette', 'overused-font', 'monotonous-spacing']);
+    expect(defaultRulesOff('site')).toEqual(['ai-color-palette']);
+    expect(defaultRulesOff(undefined)).toEqual(['ai-color-palette']);
     const base = ['--base', 'http://h:1', '--pages', '/', '--out', '/o'];
-    expect(parseArgs(base, { rulesOff: defaultRulesOff('ui') }).rulesOff).toEqual(['overused-font', 'ai-color-palette', 'monotonous-spacing']);
+    expect(parseArgs(base, { rulesOff: defaultRulesOff('ui') }).rulesOff).toEqual(['ai-color-palette', 'overused-font', 'monotonous-spacing']);
     expect(parseArgs([...base, '--rules-off', 'side-tab, straggler'], { rulesOff: defaultRulesOff('ui') }).rulesOff).toEqual(['side-tab', 'straggler']);
     expect(parseArgs([...base, '--rules-off', ''], { rulesOff: defaultRulesOff('ui') }).rulesOff).toEqual([]);
   });
@@ -124,6 +125,9 @@ describe('buildRunCode', () => {
     const draw = code.indexOf('window.impeccableScan()');
     const shot = code.indexOf('page.screenshot');
     expect(code.indexOf('__IMPECCABLE_CONFIG__')).toBeLessThan(code.indexOf('addScriptTag'));
+    // the core drops disabledRules only in its extension mode
+    expect(code.indexOf("dataset.impeccableExtension = 'true'")).toBeGreaterThan(-1);
+    expect(code.indexOf("dataset.impeccableExtension = 'true'")).toBeLessThan(code.indexOf('addScriptTag({ path'));
     expect(read).toBeLessThan(draw);
     expect(draw).toBeLessThan(code.indexOf('waitForTimeout(2500)'));
     expect(code.indexOf('waitForTimeout(2500)')).toBeLessThan(shot);

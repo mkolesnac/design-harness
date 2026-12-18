@@ -326,7 +326,8 @@ implementer reads its own against. Then one implementer, given
 the list below word for word, the paragraph „Before it commits" below it, which takes the place of
 the Route A prompt's rule on which detector findings it fixes and which it leaves, and the
 folder the capture agent's detector run wrote, the site's „Design-run instructions" and the files they
-name, as `docs/engine/steps.md` → 5 → „Then route:" has its Route A builder prompted, but
+name, `docs/site/core.md` → 3 → „The „Refuse" list on this site" with the site's `IDENTITY.md`
+(the findings the site's procedure exempts, the look as picked among them), as `docs/engine/steps.md` → 5 → „Then route:" has its Route A builder prompted, but
 for the references a design build reads (the fixes, `docs/engine/assessments.md` →
 „The craft floor" and „Polish", `docs/engine/refuse.md`), since nothing is designed:
 

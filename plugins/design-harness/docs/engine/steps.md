@@ -783,18 +783,22 @@ the captures and the inventories are back.**
   --out <dir>` (its viewports default to `surfaces.<s>.viewports.default`; a `ui`
   surface's routes are overlaid with its saved sign-in, as step 2 → „Signing in"
   captures them, and an exit 3 is handled as there; where the surface's
-  „Design-run instructions" name checks to switch off, `--rules-off <ids>` with the
-  whole list, since it replaces the default one: those the instructions name and, on a
-  `ui` surface, `defaults.detector.offOnUi`'s, which the checks the instructions name add to; a
-  value they give for that default itself replaces it, as 0 → „The surface's own rules"
-  says), never a hand-written
+  „Design-run instructions" name checks to switch off, or give a value for
+  `defaults.detector.off` or, on a `ui` surface, `defaults.detector.offOnUi`,
+  `--rules-off <ids>` with the whole list (`--rules-off ''` where it is empty), since it
+  replaces the default one: those the instructions name and `defaults.detector.off`'s, on a
+  `ui` surface with `defaults.detector.offOnUi`'s, which the checks the instructions name
+  add to; a value they give for one of those defaults itself replaces it, as 0 → „The
+  surface's own rules" says), never a hand-written
   injection script.
   A „Refuse" item that is earned (by the instructions, or as `docs/engine/refuse.md` →
-  „Earning an item" says) is no check to switch off: its rule stays on, and
+  „Earning an item" says, on a site with `docs/site/core.md` → 3 → „The „Refuse" list on
+  this site") is no check to switch off: its rule stays on, and
   its findings are read as the surface's procedure says (on a site, `docs/site/core.md` → 3 → „The „Refuse" list
   on this site"; elsewhere a finding on an item so earned is left unfixed and named in the
-  report, 7). Such an item, and one the surface's procedure names, is what steps 5 to 7
-  call an item the surface's procedure exempts.
+  report, 7). Such an item, one the surface's procedure names, and a finding it reads as
+  the look as picked (on a site, the same passage), is what steps 5 to 7 call an item the
+  surface's procedure exempts, and a finding it so reads counts as one on such an item.
 
 When they return (and whatever the procedure runs before the synthesis is done),
 synthesize them (`docs/engine/assessments.md` → „The synthesis"). Then take the user's

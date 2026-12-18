@@ -12,9 +12,10 @@
  *        [--surface NAME] [--signed-out]
  *
  * Defaults from the settings (`--surface`, else the first `site` surface): the viewports are `surfaces.<s>.viewports.default`,
- * the dev chrome of the surface's framework preset is hidden, and on a `ui`
- * surface the rules of `defaults.detector.offOnUi` are switched off
- * (`--rules-off` names the list instead; `--rules-off ''` switches none off).
+ * the dev chrome of the surface's framework preset is hidden, and the rules of
+ * `defaults.detector.off` are switched off, on a `ui` surface with those of
+ * `defaults.detector.offOnUi` (`--rules-off` names the list instead;
+ * `--rules-off ''` switches none off).
  * A `ui` surface's pages are overlaid with its saved sign-in for this tree
  * (`design-harness login <surface>`); where the surface records a sign-in page
  * and none is saved, or a page lands on the sign-in page (the state expired),
@@ -25,8 +26,9 @@
  *   1. opens its OWN named playwright-cli session (--session), and loads the
  *      surface's saved sign-in into it where it has one;
  *   2. for every viewport × page: loads the page, scrolls through it and back to
- *      the top, loads the plugin's `detect.js` with its automatic scan off,
- *      reads its findings and contrast reads on the page as it is, then draws
+ *      the top, loads the plugin's `detect.js` with its automatic scan off and
+ *      in its extension mode (the only mode whose core drops the rules switched
+ *      off), reads its findings and contrast reads on the page as it is, then draws
  *      the overlay, waits (--wait ms) and saves a full-page screenshot of it as
  *      <out>/overlay-<page>-<width>.png, keeping the page's `impeccable`
  *      console lines;

@@ -1000,9 +1000,11 @@ from the layout component the page imports). A whole-site run's inventory:
     this recompose is part of the draw, before its readers (`docs/site/page.md` → 3 →
     „C").
 - **Assessment B:** a picture of the app shows the app's screen, so a „card inside a
-  card" on one is expected; that finding, and a detector finding on an item of the „Refuse"
-  list (`docs/engine/refuse.md`) that is earned or named on this site (below, „The „Refuse"
-  list on this site"), is not counted as a defect: it is left unfixed and named in the report
+  card" on one is expected; that finding, and a detector finding that is the look as picked
+  (below, „The „Refuse" list on this site": on an item of the „Refuse" list,
+  `docs/engine/refuse.md`, that is earned, named or shown, or on a treatment of the look
+  being built or kept),
+  is not counted as a defect: it is left unfixed and named in the report
   (`docs/engine/steps.md` → 7).
 - **Hooks**, on a run that writes several arguments: `docs/site/page.md` → 3 →
   „Hooks".
@@ -1602,15 +1604,32 @@ from the layout component the page imports). A whole-site run's inventory:
   renders no direction: a fixes run, a pictures-only run, a build on the current candidate;
   or one whose owner keeps today's language at the language sheet or today's page at the
   first screens, `docs/site/look.md` → „Where a site run stops") keeps the candidate's
-  look, today's look as built where no candidate is recorded, and what that look's stylesheet as built does is earned as the incumbent's
+  look, today's look as built where no candidate is recorded (on a site being replaced,
+  `docs/engine/create.md` → 2b, none: its old look is not kept), and what that look's
+  stylesheet as built does is earned as the incumbent's
   (`docs/engine/refuse.md` → „Earning an item"), save the item „What binds every design
   direction" keeps from every brief. Every other item on the list, the eyebrow too, that the project's „Design-run
-  instructions" do not name as earned stays open to a direction that names in its card why it uses it,
+  instructions" do not name as earned stays open to a direction that names it in its card,
+  with why it uses it, or shows it in its coded pair (a composition: in its comps or drawn
+  screens),
   save an item `PRODUCT.md` → „What binds every design direction" carries as no brief's
-  to earn. A detector finding (Assessment B, or the implementer's run) on an earned item, or
-  on one the card of the direction or composition being built names, is left unfixed and
-  named in the report (`docs/engine/steps.md` → 7); one on the item „What binds every
-  design direction" keeps from every brief is a defect.
+  to earn. A detector finding (Assessment B, or the implementer's run) is the look as
+  picked where it is on an earned item, or on one the direction or composition being built
+  so names or shows; and so is one on a treatment of the look being built or kept, where
+  what it faults is that treatment being there and not a reading it fails (contrast, size,
+  overflow). That look's treatments (a colour, a gradient, a glow, a blur, a face, a
+  ground) are those of the build's design record (5 → „The implementer"; `docs/site/page.md`
+  → 5 → „The implementer") and of what it was drawn from: a picked direction's card
+  and coded pair, a picked composition's card and drawn screens with the comps they were
+  drawn from, a picked piece's brief, comp and mock; and
+  those of the look the run keeps: the settled look or the candidate `IDENTITY.md` records,
+  or, on a run that builds no new language with no candidate recorded, today's stylesheet
+  as built. A look the build replaces is neither, the old look of a site being replaced
+  (`docs/engine/create.md` → 2b) included, though `IDENTITY.md` may still describe it: a
+  finding on what is left of it is read as any other. No finding on the item „What binds every design direction" keeps from every
+  brief is the look as picked: that one is a defect. A finding that is the look as picked
+  is left unfixed and named in the report (`docs/engine/steps.md` → 7), and never drawn or
+  asked as a miss.
 - **Every picture of the app starts as a brief**, written before its first screen or
   its candidate is drawn, so its picture and its content are settled together, the
   picture first: a visual idea opens the brief and the records fill it, and a screen
@@ -2200,18 +2219,21 @@ from the layout component the page imports). A whole-site run's inventory:
   world polish preserves and the system it reads for agreement, in place of what
   `DESIGN.md` says of the look, composition or pieces being replaced. So does its detector
   run (`docs/engine/steps.md` → 5): a „card inside a card" on a picked piece of the app,
-  which a picture of the app is expected to show (3 → „Assessment B"), or a finding on a
-  „Refuse" item that is earned or named (3 → „The „Refuse" list on this site"), is left
-  unfixed and named in the report (`docs/engine/steps.md` → 7); any other finding on a
+  which a picture of the app is expected to show (3 → „Assessment B"), or a finding that
+  is the look as picked (3 → „The „Refuse" list on this site"), is left unfixed and named in the report
+  (`docs/engine/steps.md` → 7), and not asked; any other finding on a
   picked piece is fixed as `docs/engine/steps.md` → 5 says, save one whose fix would change
   the ground, picture or staging the owner picked: that one is left unfixed and named, and
   step 6 draws and asks it as a miss that would change the look (`docs/engine/steps.md` →
   6, item 4). On a build of a picked composition, which reads no `IDENTITY.md`, the prompt
   names the treatments `IDENTITY.md` records and the items the „Design-run instructions"
-  name as earned, so the builder knows what that list earns; on a run that builds no new
+  name as earned, and gives the composition's card, comps and drawn screens and the picked
+  pieces' briefs, comps and mocks it reads the look as picked by, as a build that replaces
+  the look gives the picked direction's card and coded pair, so the builder knows what
+  that list earns; on a run that builds no new
   language while the look is exploring (fixes, pictures only, a build on the current
   candidate, today's language or page kept at the language sheet or the first screens) it says that what the candidate's stylesheet as built does (today's, where no candidate is
-  recorded) is earned, save the
+  recorded, save on a site being replaced) is earned, save the
   item „What binds every design direction" keeps from every brief (3 → „The „Refuse" list
   on this site"). The implementer runs the
   surface's checks, `surfaces.<s>.checks`, in order, before it reports. It measures a ground's or a gradient's
