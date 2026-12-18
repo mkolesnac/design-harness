@@ -1,5 +1,5 @@
 ---
-description: Run the repository's checks — the tests, the leak check, the trial and the dry runs a procedure change needs — then commit
+description: Run the repository's checks — the tests, the read for project content, the trial and the dry runs a procedure change needs — then commit
 argument-hint: "[commit message]"
 ---
 
@@ -7,15 +7,12 @@ argument-hint: "[commit message]"
 
 Commit the work of this session on the branch that is checked out, after the checks
 `CLAUDE.md` and `plugins/design-harness/docs/maintaining.md` ask of every commit. This
-command never pushes: the pre-push hook guards the push. `$ARGUMENTS`, if present, is
+command never pushes: `/land` pushes the branch and opens its pull request. `$ARGUMENTS`, if present, is
 the commit message.
 
 In a git worktree (`git rev-parse --git-dir` differs from `git rev-parse --git-common-dir`)
 this commits on the worktree's branch, and the trial and the dry runs of step 4 wait for
-`/land`, which runs them once on the text that reaches `main`. The leak check is the main tree's hook,
-`"$(git rev-parse --git-common-dir)/hooks/pre-push"`, in the main tree and in a worktree
-alike; below it is called `<hook>`. In a worktree, resolve it once and call it by its
-absolute path, and run git as plain, separate commands: an isolated session refuses a chain,
+`/land`, which runs them once on the text that reaches `main`. In a worktree, run git as plain, separate commands: an isolated session refuses a chain,
 a heredoc or a command substitution around a git command.
 
 ## Step 1 — What is being committed
@@ -42,23 +39,15 @@ the test's name; one that repeats is fixed, or named as another session's
 (`git status --porcelain <path>`, `git log -3 -- <path>`) and the owner asked before
 committing past it. Never commit past a red test because it "looks unrelated".
 
-## Step 3 — The leak check
+## Step 3 — Project content
 
-The repository is public. With the files staged, run the maintainer's leak check:
-
-```
-"$(git rev-parse --git-common-dir)/hooks/pre-push"
-```
-
-It runs `tests/no-project-content.test.mjs` with the word list it names, over every tracked
-file (staged files included) and every commit message. A hit is removed from the file and
-the check run again. If the hook is not there (a clone without it), say in the report that
-the leak check did not run.
-
-The word list cannot know words that are generic in English but are a served project's
-subject. Read the staged diff (`git diff --cached`) for them: an example, a fixture, a
-comment or a test that describes a real project's domain instead of the fixture's invented
-product (`tests/fixtures/profile/`, Wordbill). Rewrite any in the fixture's terms.
+The repository is public, and no test knows the words that would name a project the plugin
+serves (`CLAUDE.md` → „No project content in the plugin"). Read the staged diff
+(`git diff --cached`) for them: a project's name, its domain or its paths, and words
+generic in English but a served project's subject — an example, a fixture, a comment or a
+test that describes a real project's domain instead of the fixture's invented product
+(`tests/fixtures/profile/`, Wordbill). Rewrite any in the fixture's terms. The commit
+message is read the same way in step 6.
 
 ## Step 4 — A procedure change is tried against its base and walks its dry runs
 
@@ -312,13 +301,14 @@ The message, unless `$ARGUMENTS` gives one, follows this repository's history
 - for anything beyond a small fix, a body of short paragraphs: why the change was needed
   (what went wrong, what a run found), what changed, the trial's line with the
   owner's blind pick and verdict (step 4), and the dry-run sets walked with their results;
-- no `Co-Authored-By` or other trailer.
+- no trailer of its own; a trailer the session's own instructions add (an attribution
+  line, a session link) is kept.
 
 Pass the message through a file (`git commit -F <file in the scratchpad>`) so its quotes
 and line breaks survive.
 
-Then run `<hook>` again: it now reads the new message. A hit is fixed with
-`git commit --amend` — the commit is not pushed yet.
+Read the message for project content as step 3 says. A hit is fixed with
+`git commit --amend`: the commit is not pushed yet.
 
 ## Step 7 — The follow-ups
 
@@ -369,7 +359,7 @@ notes pass test 2, so the rounds end.
 ## Step 8 — Report
 
 A few lines: the commit (hash and subject), what was left out as another session's, the
-tests' result (and any flaky test, by name), whether the leak check ran, the trial: its
+tests' result (and any flaky test, by name), the trial: its
 kind, intent, the owner's blind pick and verdict, or why no trial was needed (in a worktree:
 whether `/land` will run one), the dry-run sets walked or skipped (in a worktree: the
 sets `/land` will walk), and step 5's outcome:

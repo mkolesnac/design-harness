@@ -7,18 +7,21 @@
   `.claude/settings.json`.
 - **Checkers**: the plugin-wide tests in `plugins/design-harness/tests/`, plus one test
   next to each tool (`plugins/design-harness/tools/<tool>/<tool>.test.mjs`).
-- **Gate runners**: `npm test` in `plugins/design-harness/` and the leak check
-  `.git/hooks/pre-push`, which is untracked and runs `tests/no-project-content.test.mjs`.
-  `/commit` and `/land` run both.
+- **Gate runners**: `npm test` in `plugins/design-harness/`, run by `/commit` and `/land`,
+  and again on GitHub for every pull request and every push to `main`
+  (`.github/workflows/test.yml`); `main`'s ruleset requires it before a merge, and a
+  commit on `main` is tagged only once it passes.
 - **Example check**: `plugins/design-harness/tests/reader-docs.test.mjs`.
-- **Commit**: `/commit`. It runs the tests and the leak check first. In the main tree it
-  also runs the blind trial and the dry runs.
-- **Landing**: `/land`, which brings a worktree's branch onto `main`. It runs the tests,
-  the leak check, the trial and the dry runs on the combined text first. `/implement`
-  builds lanes and lands each through `/land`.
+- **Commit**: `/commit`. It runs the tests and reads the staged diff for project content
+  first. In the main tree it also runs the blind trial and the dry runs.
+- **Landing**: `/land`, which rebases a branch onto GitHub's `main`, runs the tests, the
+  trial and the dry runs on the combined text, pushes the branch and opens its pull
+  request with auto-merge on, which merges it once the tests pass;
+  `.github/workflows/conflicts.yml` flags one that conflicts. `/implement` builds lanes, lands each into its own branch
+  through `/land --into`, and opens one pull request.
 - **Safety guards**: Claude in Chrome is denied in `.claude/settings.json`; the
-  `refuse-chrome` hook does the same in consuming projects. The leak check keeps project
-  content out of this public repository. Sessions isolated in a worktree run git as plain,
+  `refuse-chrome` hook does the same in consuming projects. `/commit` and `/land` read each
+  diff for project content, to keep it out of this public repository. Sessions isolated in a worktree run git as plain,
   separate commands.
 - **Agent naming**: a dry-run walk names its agents `Dry-run walk, set <n>`, one per set.
   A blind trial's samples are not agents of the session: since 2026-12-16

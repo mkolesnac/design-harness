@@ -1,0 +1,48 @@
+# After every push to main, comments on each open pull request that no longer merges into
+# it, so the person or the Claude session that owns it knows to run /land on its branch.
+# Auto-merge merges a pull request once its tests pass; a conflict is the one thing that
+# stops it (.claude/commands/land.md → step 5). One comment per conflict and head commit.
+name: Flag conflicts with main
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: conflicts
+  cancel-in-progress: true
+
+jobs:
+  flag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment on each open pull request that conflicts with main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cat > body.md <<'EOF'
+          This pull request no longer merges into `main`: a change that reached `main` after it was opened conflicts with it, so auto-merge cannot finish it.
+
+          In a Claude Code session on this branch, type `/land`. It brings the branch up to date with `main`, resolves the conflict, runs the checks again and pushes. Auto-merge then merges it once the tests pass. The session asks only where the two changes truly disagree.
+          EOF
+          for n in $(gh api "repos/$REPO/pulls?state=open&base=main&per_page=100" --jq '.[].number'); do
+            # GitHub works out whether a pull request still merges in the background: wait for it.
+            state=null
+            for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
+              state=$(gh api "repos/$REPO/pulls/$n" --jq '"\(.mergeable) \(.rebaseable) \(.head.sha)"')
+              case "$state" in null*|"true null"*) sleep 10 ;; *) break ;; esac
+            done
+            set -- $state
+            if [ "$1" != false ] && [ "$2" != false ]; then continue; fi
+            marker="<!-- conflicts-with-main $3 -->"
+            comments=$(gh api "repos/$REPO/issues/$n/comments?per_page=100" --jq '.[].body')
+            case "$comments" in *"$marker"*) continue ;; esac
+            printf '%s\n\n' "$marker" | cat - body.md > comment.md
+            gh api "repos/$REPO/issues/$n/comments" -F body=@comment.md > /dev/null
+            echo "Flagged #$n ($3)."
+          done

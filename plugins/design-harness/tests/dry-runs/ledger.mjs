@@ -10,15 +10,14 @@
  *   node tests/dry-runs/ledger.mjs reading <set> --out <dir> [--base <commit>] [--change "<line>"] [--runs <id>,...]
  *   node tests/dry-runs/ledger.mjs walked <set> --tokens <n> --tools <n> [--ms <n>] [--runs <id>,...] --result pass|fail
  *   node tests/dry-runs/ledger.mjs usage [--since <YYYY-MM-DD>] [--json]
- *   node tests/dry-runs/ledger.mjs claim | release
  *
  * `status` prints, for each set, `passed` where every file it reads
  * (`tests/dry-runs/sets.mjs`) is as it was when the set last passed, or `walk` with the
  * files changed since, and the set's stamp: the hash of its reading now. Started from
  * the plugin root or the repository's; it reads the working tree, as the walkers do,
  * and names the set's files whose working copy differs from the staged one (what the
- * walker reads is then not what the commit holds). Where `main` has commits this branch
- * lacks, it says so first: a walk on this text would be walked again after the rebase.
+ * walker reads is then not what the commit holds). Where `main` (`origin/main` where the
+ * clone has it) has commits this branch lacks, it says so first: a walk on this text would be walked again after the rebase.
  * Where the set's last pass recorded the passages its runs rest on (`pass --cites`), a set
  * whose files changed walks only the runs that rest on a passage that moved
  * (`passages.mjs`), and is `passed` where none does; every run walks where a file the set
@@ -66,11 +65,6 @@
  * walks land in one log and none is committed. `usage` sums it per set and per day (`--since`
  * from a date on), so what the dry runs cost is measured, not guessed.
  *
- * `claim` takes `main` for one landing: it writes the branch, the time and the session's
- * process into the shared git folder, and exits 3, naming the holder, where another
- * Claude session still running holds it. A claim whose session ended counts for nothing.
- * `release` gives up this session's claim.
- *
  * The ledger is `tests/dry-runs/passed.json`, committed with the change it checked.
  */
 import { createHash } from 'node:crypto';
@@ -79,7 +73,6 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { processStart, sessionOf } from '../../tools/run/runStore.mjs';
 import { keyHashes, runKeys, scenarioParts, SECTIONED } from './passages.mjs';
 import { SCENARIOS, SETS } from './sets.mjs';
 
@@ -474,54 +467,26 @@ export function readingChange(root, set, base, files) {
 
 // ---- one landing at a time -----------------------------------------------------
 
-/** How many commits `main` has that this branch lacks; 0 where there is no `main` or no repository. */
+/**
+ * The `main` a branch lands on: `origin/main`, GitHub's as last fetched, where the clone
+ * has it; the local `main` otherwise (a lane landing into a branch, a clone with no remote).
+ */
+export function mainRef(root) {
+  try {
+    git(root, ['rev-parse', '--verify', '--quiet', 'refs/remotes/origin/main']);
+    return 'origin/main';
+  } catch {
+    return 'main';
+  }
+}
+
+/** How many commits `main` (`mainRef`) has that this branch lacks; 0 where there is none or no repository. */
 export function behindMain(root) {
   try {
-    return Number(git(root, ['rev-list', '--count', 'HEAD..main']).trim());
+    return Number(git(root, ['rev-list', '--count', `HEAD..${mainRef(root)}`]).trim());
   } catch {
     return 0;
   }
-}
-
-const claimFile = (root) => join(git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim(), 'dry-run-landing.json');
-
-function readClaim(file) {
-  try {
-    return JSON.parse(readFileSync(file, 'utf8'));
-  } catch {
-    return null;
-  }
-}
-
-const isMine = (claim, me) => (claim.session && claim.session === me.session) || (claim.pid === me.pid && claim.pidStart === me.pidStart);
-
-/** Takes `main` for this session's landing: `{ held: null }`, or `{ held }`, the claim of another session still running. */
-export function claim(root, me, now = new Date()) {
-  if (!me.pid) throw new Error('claim is for a Claude session: CLAUDE_PID is not set');
-  const file = claimFile(root);
-  const mine = { branch: git(root, ['rev-parse', '--abbrev-ref', 'HEAD']).trim(), since: now.toISOString(), session: me.session, pid: me.pid, pidStart: me.pidStart };
-  const there = readClaim(file);
-  if (there && !isMine(there, me)) {
-    const start = processStart(there.pid);
-    if (start && start === there.pidStart) return { held: there };
-  }
-  if (existsSync(file)) rmSync(file);
-  try {
-    writeFileSync(file, `${JSON.stringify(mine, null, 2)}\n`, { flag: 'wx' });
-  } catch (error) {
-    if (error.code !== 'EEXIST') throw error;
-    return { held: readClaim(file) ?? mine };
-  }
-  return { held: null };
-}
-
-/** Gives up this session's claim; false where it holds none. */
-export function release(root, me) {
-  const file = claimFile(root);
-  const there = readClaim(file);
-  if (!there || !isMine(there, me)) return false;
-  rmSync(file);
-  return true;
 }
 
 // ---- what each walk cost -------------------------------------------------------
@@ -659,19 +624,6 @@ function main(argv) {
     console.log(`the walker's brief: ${brief}`);
     return 0;
   }
-  if (command === 'claim' && rest.length === 0) {
-    const { held } = claim(PLUGIN_ROOT, sessionOf());
-    if (held) {
-      console.log(`main is taken: the session ${held.session ?? `of process ${held.pid}`} is landing ${held.branch} since ${held.since}`);
-      return 3;
-    }
-    console.log('main is claimed for this landing: release it once landed, or when this landing is left for later');
-    return 0;
-  }
-  if (command === 'release' && rest.length === 0) {
-    console.log(release(PLUGIN_ROOT, sessionOf()) ? 'main is released' : 'this session holds no claim on main');
-    return 0;
-  }
   if (command === 'reads' && rest.length) {
     const found = readers(PLUGIN_ROOT, rest.map((f) => (f.startsWith('/') ? f : resolve(process.cwd(), f))));
     for (const [i, { file, sets }] of found.entries()) {
@@ -717,7 +669,7 @@ function main(argv) {
       return 0;
     }
     const behind = behindMain(PLUGIN_ROOT);
-    if (behind) console.log(`main has ${behind} commit${behind === 1 ? '' : 's'} this branch lacks: rebase before walking, or the walks are walked again`);
+    if (behind) console.log(`${mainRef(PLUGIN_ROOT)} has ${behind} commit${behind === 1 ? '' : 's'} this branch lacks: rebase before walking, or the walks are walked again`);
     for (const s of sets) {
       const why =
         s.state === 'passed'
@@ -750,7 +702,7 @@ function main(argv) {
     }
     return 0;
   }
-  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> [--cites <report>|-] | reconcile | reads <file>... | lanes <items.json> [--json] | reading <set> --out <dir> [--base <commit>] [--change "<line>"] [--runs <id>,...] | walked <set> --tokens <n> --tools <n> [--ms <n>] [--runs <id>,...] --result pass|fail | usage [--since <date>] [--json] | claim | release');
+  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> [--cites <report>|-] | reconcile | reads <file>... | lanes <items.json> [--json] | reading <set> --out <dir> [--base <commit>] [--change "<line>"] [--runs <id>,...] | walked <set> --tokens <n> --tools <n> [--ms <n>] [--runs <id>,...] --result pass|fail | usage [--since <date>] [--json]');
   return 2;
 }
 

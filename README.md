@@ -307,8 +307,8 @@ became" and "What 1.0.0's extension points became".
 
 Every change to the plugin lands on the `main` branch. Each push to `main` gets a version
 tag, such as `3.1.0`, on the newest commit it brings. Nobody makes these tags by hand: a
-GitHub workflow (`.github/workflows/tag-version.yml`) adds one to every push, and no tag
-is ever moved once made. The versions are listed on the repository's GitHub page, under
+GitHub workflow (`.github/workflows/tag-version.yml`) runs the plugin's tests on every
+push and adds the tag once they pass, and no tag is ever moved once made. The versions are listed on the repository's GitHub page, under
 "Tags".
 
 The numbers work like this:
@@ -397,27 +397,70 @@ gate.
 
 ## Develop
 
+You can work on the plugin in a Claude Code cloud session or in your own clone, in the
+terminal or in an editor's Claude Code extension, with any Claude account. Either way,
+every change reaches `main` through a pull request on GitHub. Nobody pushes `main`
+directly, and nobody merges by hand: GitHub merges each pull request by itself once its
+tests pass, and that merge counts as the push that gets a version tag.
+
+### What you need
+
+To work in your own clone, you need write access to this repository on GitHub, and what
+an installed plugin needs (see "Install" above): Node 24 or later, `git`, `playwright-cli`
+and the `claude` CLI signed in. The tests also need `ffmpeg`. The GitHub CLI, `gh`, signed
+in, lets Claude open your pull requests; without it, Claude gives you a link that opens
+one. A cloud session has the repository, Node and `ffmpeg` already.
+
+### Run the tests
+
+From the repository's root:
+
 ```sh
 cd plugins/design-harness
 npm ci                      # dependencies, from the lockfile
-npm test                    # vitest: every lib, tool and the no-project-content rule
+npm test                    # vitest: every lib and tool
 ```
 
-Try the working copy in a project without installing it, from that project's folder:
+### Try your copy in a project
+
+Run this from the folder of any project you want to try the plugin in. It loads the
+plugin from your clone instead of an installed copy:
 
 ```sh
-claude --plugin-dir ~/repos/design-harness/plugins/design-harness
+claude --plugin-dir <path to your clone>/plugins/design-harness
 ```
 
-`bin/design-harness` is on the session's Bash `PATH` there, as it is for an installed
-copy. Validate the manifests before pushing:
+The `design-harness` command is then available to Claude in that session, as it is with an
+installed copy.
 
-```sh
-claude plugin validate ./plugins/design-harness
-claude plugin validate .
-```
+### Get a change onto `main`
 
-`CLAUDE.md` holds the rules for changing the plugin.
+1. Make the change on a branch of its own.
+2. In a Claude Code session in this repository, type `/commit`. It runs the tests and the
+   other checks `CLAUDE.md` asks for, then commits.
+3. From the repository's root, check the plugin's two manifest files (the files that
+   describe the plugin and its marketplace to Claude Code):
+
+   ```sh
+   claude plugin validate ./plugins/design-harness
+   claude plugin validate .
+   ```
+
+4. Type `/land`. It brings your branch up to date with `main`, runs the checks again,
+   pushes the branch, opens the pull request and turns on GitHub's automatic merging
+   ("auto-merge") for it.
+5. GitHub runs the tests on the pull request and merges it once they pass. It adds your
+   commits on top of whatever reached `main` in the meantime ("Rebase and merge").
+6. If someone else's change reached `main` first and touched the same lines, your pull
+   request can't merge. GitHub shows a conflict, and a comment on the pull request asks
+   you to type `/land` again. Claude then combines the two changes, runs the checks again
+   and pushes, and the pull request merges by itself. Claude asks you only when the two
+   changes truly disagree.
+7. After the merge, type `/land` once more. It deletes your branch and its working folder.
+
+`/commit` and `/land` are this repository's own commands, kept in `.claude/commands/`.
+They work in the terminal and in an editor's extension alike. `CLAUDE.md` holds the rules
+for changing the plugin.
 
 ## License
 

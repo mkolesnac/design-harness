@@ -7,7 +7,9 @@ marketplace. `README.md` says how it is installed, pinned, updated and developed
 
 ```
 .claude-plugin/marketplace.json     the marketplace; one plugin, source ./plugins/design-harness
-.github/workflows/tag-version.yml   tags every push to main with the next version (.github/next-version.sh picks it)
+.github/workflows/tag-version.yml   tags every push to main whose tests pass with the next version (.github/next-version.sh picks it)
+.github/workflows/test.yml          runs `npm test` on every pull request to main; main's ruleset requires it, and auto-merge waits for it
+.github/workflows/conflicts.yml     after each push to main, comments on every open pull request that no longer merges, naming `/land`
 plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at install)
   .claude-plugin/plugin.json        name only — no "version": the commit is the version; a project follows main or pins a tag or a commit
   package.json, package-lock.json   "type": "module"; deps sharp and @resvg/resvg-js; vitest; lockfileVersion 3
@@ -64,12 +66,9 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   `tests/interface.test.mjs` fails otherwise.
 - **No project content in the plugin.** The repository is public and generic: no tracked
   file, file name or commit message names a project the plugin serves, its domain or its
-  paths. `tests/no-project-content.test.mjs` checks every tracked file and every commit
-  message against the words in the file `DESIGN_HARNESS_FORBIDDEN_TERMS` names — a list
-  the maintainer keeps outside this repository; without the variable those checks are
-  skipped. A maintainer's clone sets it in a pre-push hook (`.git/hooks/pre-push`, not
-  tracked) that runs the test, so nothing is pushed unchecked. Words generic in English
-  but specific to a served project's domain are checked by the reviewing session. Czech
+  paths. No test can know those words: the session that commits reads its staged diff
+  and its commit message for them (`/commit` step 3), and `/land` reads the branch's
+  whole diff again before its pull request is opened to merge itself. Czech
   appears only in `lib/languages/cs.mjs` and that preset's test. Examples and fixtures
   use the invented English product in `tests/fixtures/profile/` (Wordbill, invoicing for
   freelance translators). Project content belongs in the consuming project's records —
@@ -198,9 +197,16 @@ Changing a step, a stop or a fallback of the procedure (`docs/engine/`, `docs/si
 `docs/ui/`, the skills), running the dry runs, and updating the vendored Impeccable follow
 `plugins/design-harness/docs/maintaining.md`.
 
-Sessions that change the plugin at the same time each work in a worktree of their own and
-bring it onto `main` with `/land`; a session's agreed proposals are built, side by side
-where the rules allow, with `/implement` (`maintaining.md` → „Parallel sessions").
+Every change reaches `main` through a pull request on GitHub, whoever makes it and from
+wherever: a cloud session, or a maintainer's own clone in a local editor. Nobody pushes
+`main`, and nobody merges by hand. `/land` brings a branch up to date with GitHub's
+`main`, runs the checks on the combined text, pushes the branch, opens its pull request
+and turns on auto-merge, which rebases it onto `main` once the tests pass. A pull request
+that conflicts with what merged before it is flagged on GitHub, and `/land` run again
+resolves it. Sessions that change the plugin at the same time
+on one machine each work in a worktree of their own; a session's agreed proposals are
+built, side by side where the rules allow, with `/implement`, which lands its lanes into
+its own branch and opens one pull request (`maintaining.md` → „Parallel sessions").
 
 ## Follow-ups
 

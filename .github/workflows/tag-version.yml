@@ -1,5 +1,6 @@
-# Tags every push to main with the next version, so a project can pin one (README →
-# "Choose how your project gets new versions"). .github/next-version.sh says which number moves.
+# Tags every push to main with the next version, once its tests pass, so a project can pin
+# one (README → "Choose how your project gets new versions"). .github/next-version.sh says
+# which number moves.
 name: Tag a version
 
 on:
@@ -15,7 +16,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A merge can still break what each pull request passed alone; such a commit is not tagged.
+  test:
+    uses: ./.github/workflows/test.yml
+
   tag:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
