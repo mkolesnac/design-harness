@@ -124,6 +124,10 @@ walk and the walker's report, its block marked `cited` included:
 node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp> --cites <report>
 ```
 
+Every walker's report, failing or passing, is logged as it comes in, as `/commit` step 4 →
+„The dry runs" says (`ledger.mjs walked <set> --tokens <n> --tools <n> --ms <n> [--runs
+<ids>] --result pass|fail`).
+
 A failure is fixed in the procedure here. The fix is checked and the sets are walked again
 in the order `/commit` step 4 → „The dry runs" items 2 and 3 give — one agent checks the
 fix for contradictions, one failing set walks alone until it passes, then the others

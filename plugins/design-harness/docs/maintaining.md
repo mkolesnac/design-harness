@@ -298,6 +298,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   node tests/dry-runs/ledger.mjs reads <file>...   # the sets a change to these files walks
   node tests/dry-runs/ledger.mjs reconcile         # a conflict on the ledger, after a rebase
   node tests/dry-runs/ledger.mjs lanes <items.json> # /implement's lanes: who builds what, the landing order
+  node tests/dry-runs/ledger.mjs walked <set> --tokens <n> --tools <n> --ms <n> [--runs <ids>] --result pass|fail   # a walk's cost, logged
+  node tests/dry-runs/ledger.mjs usage [--since <date>]   # the walks' cost, per set and per day
   ```
 
   A set's stamp is taken from `status` when its walker starts and given to `pass` when it
@@ -325,6 +327,14 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   diff and every passage stating the rules it touches before anything walks. A set the
   ledger holds without passages walks whole, as every set did before, until a pass
   records them.
+
+  **What the walks cost is logged, walk by walk.** Every walker's report, a failing one
+  and a resumed one's included, is logged by `walked` with what the `Agent` tool reported
+  with it: its tokens, its tool calls and its time, beside the runs it walked and the size
+  of the set's reading. The log is `dry-run-walks.jsonl` in the shared git folder: every
+  worktree's walks land in it, and it is never committed. `usage` sums it per set and per
+  day. A change meant to make the walks cheaper (a set's reading cut, runs moved between
+  sets, finer passages) is judged by these figures, before and after, not by estimate.
 
   A consuming project that changes, outside a run, the lines its records give the
   routing — `IDENTITY.md`'s look and page lines and „Fixed and open", the look in

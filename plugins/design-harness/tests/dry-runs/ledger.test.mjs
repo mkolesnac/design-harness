@@ -5,7 +5,7 @@ import { afterAll, describe, expect, test } from 'vitest';
 
 import { processStart } from '../../tools/run/runStore.mjs';
 import { addWorktree, cleanup, git, makeRepo, tempDir } from '../helpers.mjs';
-import { behindMain, claim, conflictSides, expand, lanes, pass, PLUGIN_ROOT, readers, reading, readingChange, readingParts, reconcile, release, scenariosFor, status, unstaged, walkerBody, walkerBrief } from './ledger.mjs';
+import { behindMain, claim, conflictSides, expand, lanes, logWalk, pass, PLUGIN_ROOT, readers, reading, readingChange, readingParts, readWalks, reconcile, release, scenariosFor, status, unstaged, usage, walkerBody, walkerBrief, walkLine, walksFile } from './ledger.mjs';
 import { SCENARIOS, SETS } from './sets.mjs';
 
 afterAll(cleanup);
@@ -436,6 +436,50 @@ describe('one landing at a time', () => {
     git(['commit', '-q', '--allow-empty', '-m', 'another landing'], repo);
     expect(behindMain(tree)).toBe(1);
     expect(behindMain(tempDir())).toBe(0);
+  });
+});
+
+describe('what each walk cost', () => {
+  const at = '2026-12-18T09:00:00.000Z';
+  const walk = (over = {}) => walkLine({ set: '1', result: 'pass', runs: 10, tokens: '300000', tools: '40', chars: 1000, at, ...over });
+
+  test('a walk’s line holds its set, its result, its runs, its cost and its reading’s size, as numbers', () => {
+    expect(walk({ ms: '61000', branch: 'wt-x' })).toEqual({ at, branch: 'wt-x', set: '1', result: 'pass', runs: 10, tokens: 300000, tools: 40, ms: 61000, chars: 1000 });
+    expect(walk().ms).toBeNull();
+  });
+
+  test('a set that is not one, a result that is neither, and a figure that is no whole number are refused', () => {
+    expect(() => walk({ set: '9' })).toThrow(/no set 9/);
+    expect(() => walk({ result: 'ok' })).toThrow(/pass or fail/);
+    expect(() => walk({ tokens: '12k' })).toThrow(/--tokens/);
+    expect(() => walk({ tools: null })).toThrow(/--tools/);
+    expect(() => walk({ ms: '-1' })).toThrow(/--ms/);
+  });
+
+  test('the walks are summed per set and per day, from a date on', () => {
+    const walks = [
+      walk({ at: '2026-12-17T10:00:00.000Z', tokens: 100 }),
+      walk({ tokens: 200, tools: 10 }),
+      walk({ result: 'fail', tokens: 300, tools: 30, chars: 1200 }),
+      walk({ set: '5', runs: 2, tokens: 50, tools: 5 }),
+    ];
+    const all = usage(walks);
+    expect(all.total).toEqual({ walks: 4, tokens: 650, tools: 85 });
+    expect(all.sets[0]).toEqual({ set: '1', walks: 3, passed: 2, failed: 1, tokens: 600, tools: 80, runs: 30, chars: 1200 });
+    expect(all.days).toEqual([{ day: '2026-12-17', walks: 1, tokens: 100 }, { day: '2026-12-18', walks: 3, tokens: 550 }]);
+    expect(usage(walks, '2026-12-18').sets.map((s) => [s.set, s.walks])).toEqual([['1', 2], ['5', 1]]);
+  });
+
+  test('the log is one for every worktree, outside the tree, and a broken line is skipped', () => {
+    const repo = makeRepo();
+    const tree = addWorktree(repo, 'walks');
+    expect(readWalks(repo)).toEqual([]);
+    logWalk(tree, walk());
+    logWalk(repo, walk({ set: '2' }));
+    writeFileSync(walksFile(repo), 'not json\n', { flag: 'a' });
+    expect(readWalks(tree).map((w) => w.set)).toEqual(['1', '2']);
+    expect(walksFile(tree)).toBe(walksFile(repo));
+    expect(git(['status', '--porcelain'], repo)).toBe('');
   });
 });
 

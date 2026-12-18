@@ -8,6 +8,8 @@
  *   node tests/dry-runs/ledger.mjs reads <file>...
  *   node tests/dry-runs/ledger.mjs lanes <items.json> [--json]
  *   node tests/dry-runs/ledger.mjs reading <set> --out <dir> [--base <commit>] [--change "<line>"] [--runs <id>,...]
+ *   node tests/dry-runs/ledger.mjs walked <set> --tokens <n> --tools <n> [--ms <n>] [--runs <id>,...] --result pass|fail
+ *   node tests/dry-runs/ledger.mjs usage [--since <YYYY-MM-DD>] [--json]
  *   node tests/dry-runs/ledger.mjs claim | release
  *
  * `status` prints, for each set, `passed` where every file it reads
@@ -55,6 +57,14 @@
  * is; `--runs` the runs `status` named, where it named some), and asks for the `cited`
  * block below the report. The session's prompt to the walker only tells it to read that file first, so the
  * session does not write the instructions out, and carry them, once per walk.
+ *
+ * `walked` logs one walker's walk once it has reported, passing or failing, a resumed one's
+ * report too: the set, `pass` or `fail`, the runs it walked (`--runs`, as `reading` was
+ * given them; the set's every run without it), and what the `Agent` tool reported the walker
+ * cost — its tokens, its tool calls and, with `--ms`, its time — beside the size of the set's
+ * reading. The log is `dry-run-walks.jsonl` in the shared git folder, so every worktree's
+ * walks land in one log and none is committed. `usage` sums it per set and per day (`--since`
+ * from a date on), so what the dry runs cost is measured, not guessed.
  *
  * `claim` takes `main` for one landing: it writes the branch, the time and the session's
  * process into the shared git folder, and exits 3, naming the holder, where another
@@ -514,10 +524,119 @@ export function release(root, me) {
   return true;
 }
 
+// ---- what each walk cost -------------------------------------------------------
+
+/** The log of every walk, in the shared git folder: every worktree's walks in one place, never committed. */
+export const walksFile = (root) => join(git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim(), 'dry-run-walks.jsonl');
+
+const count = (name, value, optional = false) => {
+  if (optional && (value === null || value === undefined)) return null;
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < 0 || value === '' || value === null) throw new Error(`--${name} takes a whole number, not ${value}`);
+  return n;
+};
+
+/**
+ * One walk's line for the log: the set, whether every run it walked passed, how many runs it
+ * walked, what the walker's agent reported it cost (its tokens, its tool calls, its time), and
+ * the size of the set's reading in characters. Throws on a set that is not one, or a figure
+ * that is no whole number.
+ */
+export function walkLine({ set, result, runs, tokens, tools, ms = null, chars, branch = null, at }, sets = SETS) {
+  if (!sets[set]) throw new Error(`no set ${set}: the sets are ${Object.keys(sets).join(', ')}`);
+  if (result !== 'pass' && result !== 'fail') throw new Error(`--result is pass or fail, not ${result}`);
+  return { at, branch, set: String(set), result, runs: count('runs', runs), tokens: count('tokens', tokens), tools: count('tools', tools), ms: count('ms', ms, true), chars: count('chars', chars) };
+}
+
+/** Appends a walk to the log. */
+export function logWalk(root, line) {
+  writeFileSync(walksFile(root), `${JSON.stringify(line)}\n`, { flag: 'a' });
+}
+
+/** The log's walks, oldest first; none where there is no log. A line that is no JSON is skipped. */
+export function readWalks(root) {
+  const file = walksFile(root);
+  if (!existsSync(file)) return [];
+  return readFileSync(file, 'utf8').split('\n').filter(Boolean).flatMap((l) => {
+    try {
+      return [JSON.parse(l)];
+    } catch {
+      return [];
+    }
+  });
+}
+
+/**
+ * The walks summed: per set (walks, passes, fails, tokens, tool calls, runs, the reading's
+ * size at its last walk) and per day (walks, tokens), from `since` (a date, `YYYY-MM-DD`) on.
+ */
+export function usage(walks, since = null) {
+  const kept = walks.filter((w) => !since || w.at.slice(0, 10) >= since);
+  const sets = new Map();
+  const days = new Map();
+  for (const w of kept) {
+    const s = sets.get(w.set) ?? { set: w.set, walks: 0, passed: 0, failed: 0, tokens: 0, tools: 0, runs: 0, chars: 0 };
+    s.walks += 1;
+    s[w.result === 'pass' ? 'passed' : 'failed'] += 1;
+    s.tokens += w.tokens;
+    s.tools += w.tools;
+    s.runs += w.runs;
+    s.chars = w.chars;
+    sets.set(w.set, s);
+    const day = w.at.slice(0, 10);
+    const d = days.get(day) ?? { day, walks: 0, tokens: 0 };
+    d.walks += 1;
+    d.tokens += w.tokens;
+    days.set(day, d);
+  }
+  const bySet = [...sets.values()].sort((a, b) => Number(a.set) - Number(b.set));
+  return {
+    sets: bySet,
+    days: [...days.values()].sort((a, b) => (a.day < b.day ? -1 : 1)),
+    total: { walks: kept.length, tokens: kept.reduce((n, w) => n + w.tokens, 0), tools: kept.reduce((n, w) => n + w.tools, 0) },
+  };
+}
+
 function main(argv) {
   const [command, ...rest] = argv;
+  const opt = (name) => (rest.includes(name) ? rest[rest.indexOf(name) + 1] : null);
+  if (command === 'walked' && rest.length >= 1) {
+    const [set] = rest;
+    const { runs: all } = scenarioParts(readFileSync(join(PLUGIN_ROOT, SCENARIOS), 'utf8'));
+    const runs = opt('--runs') ? opt('--runs').split(',').filter((r) => r.trim()).length : (all[set] ?? []).length;
+    let branch = null;
+    try {
+      branch = git(PLUGIN_ROOT, ['rev-parse', '--abbrev-ref', 'HEAD']).trim();
+    } catch {
+      // outside a repository: no branch to name
+    }
+    const chars = SETS[set] ? readingParts(PLUGIN_ROOT, set).parts.reduce((n, p) => n + p.length, 0) : 0;
+    const line = walkLine({ set, result: opt('--result'), runs, tokens: opt('--tokens'), tools: opt('--tools'), ms: opt('--ms'), chars, branch, at: new Date().toISOString() });
+    logWalk(PLUGIN_ROOT, line);
+    console.log(`set ${set}'s walk logged: ${line.result}, ${line.runs} runs, ${line.tokens} tokens, ${line.tools} tool calls`);
+    return 0;
+  }
+  if (command === 'usage') {
+    const summary = usage(readWalks(PLUGIN_ROOT), opt('--since'));
+    if (rest.includes('--json')) {
+      console.log(JSON.stringify(summary, null, 2));
+      return 0;
+    }
+    if (!summary.total.walks) {
+      console.log(`no walk logged${opt('--since') ? ` since ${opt('--since')}` : ''} (${walksFile(PLUGIN_ROOT)})`);
+      return 0;
+    }
+    const n = (x) => Math.round(x).toLocaleString('en');
+    for (const s of summary.sets) {
+      console.log(
+        `set ${s.set} (${SETS[s.set]?.name ?? 'no longer a set'}): ${s.walks} walk${s.walks === 1 ? '' : 's'} (${s.passed} passed, ${s.failed} failed), ${n(s.tokens)} tokens, ${n(s.tokens / s.walks)} a walk, ${n(s.tools / s.walks)} tool calls a walk, ${n(s.runs / s.walks)} runs a walk, a reading of ${n(s.chars)} characters`,
+      );
+    }
+    for (const d of summary.days) console.log(`${d.day}: ${d.walks} walk${d.walks === 1 ? '' : 's'}, ${n(d.tokens)} tokens`);
+    console.log(`all: ${summary.total.walks} walks, ${n(summary.total.tokens)} tokens, ${n(summary.total.tools)} tool calls`);
+    return 0;
+  }
   if (command === 'reading' && rest.length >= 3) {
-    const opt = (name) => (rest.includes(name) ? rest[rest.indexOf(name) + 1] : null);
     const [set] = rest;
     if (!opt('--out')) throw new Error('reading needs --out <dir>');
     const out = resolve(process.cwd(), opt('--out'));
@@ -631,7 +750,7 @@ function main(argv) {
     }
     return 0;
   }
-  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> [--cites <report>|-] | reconcile | reads <file>... | lanes <items.json> [--json] | reading <set> --out <dir> [--base <commit>] [--change "<line>"] [--runs <id>,...] | claim | release');
+  console.error('usage: node tests/dry-runs/ledger.mjs status [--json] | pass <set> <stamp> [--cites <report>|-] | reconcile | reads <file>... | lanes <items.json> [--json] | reading <set> --out <dir> [--base <commit>] [--change "<line>"] [--runs <id>,...] | walked <set> --tokens <n> --tools <n> [--ms <n>] [--runs <id>,...] --result pass|fail | usage [--since <date>] [--json] | claim | release');
   return 2;
 }
 
