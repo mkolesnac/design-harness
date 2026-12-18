@@ -21,7 +21,8 @@ plugin root.
   inside the look stays consistent and every description stays true when the site is
   recomposed. It binds no design direction and no redrawn picture. It names no route,
   path, class, custom property or component. Its tokens stand in its frontmatter in
-  Impeccable's design schema and change with the stylesheet's token block.
+  the DESIGN.md format (`docs/engine/setup.md` → „`DESIGN.md`") and change with the
+  stylesheet's token block.
 - **The composition is read from the code.** What is on a page, in which order, on which
   measure and with which copy is the page's header comment (or its layout's, for pages
   built on one layout); how a shared component is used is that component's header
@@ -351,7 +352,8 @@ band"), and its graphic language and pictures. On a brand-new site it is a stub:
 
 ## `DESIGN.md`
 
-The look as built, by kind, in Impeccable's design schema — optional on a brand-new
+The look as built, by kind, in the DESIGN.md format (`docs/engine/setup.md` →
+„`DESIGN.md`") — optional on a brand-new
 site, written by the first build that builds a look. Each named rule says how today's
 look does it; a picture of the app, a composition or a treatment the owner picks is
 built as picked, and the rule is rewritten from it once built. Every site's `DESIGN.md`

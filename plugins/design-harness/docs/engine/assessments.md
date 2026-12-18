@@ -454,7 +454,7 @@ its named deviations outrank a check; the builder's own habit does not.
 
 ## Polish
 
-The spec's last playbook (`docs/engine/steps.md` → 5): the builder's closing pass over
+The spec's last reference (`docs/engine/steps.md` → 5): the builder's closing pass over
 what it built. Where a procedure narrows it (a piece alone, a README), the procedure's
 words hold; on a piece alone (`docs/site/core.md` → 2b, item 6 (5)) its brief, with the
 readers' words on that candidate, stands for the spec wherever this section names the spec.

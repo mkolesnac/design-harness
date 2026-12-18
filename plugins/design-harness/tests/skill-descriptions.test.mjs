@@ -32,7 +32,7 @@ export function frontmatterDescription(text) {
 }
 
 const skillsDir = join(PLUGIN_ROOT, 'skills');
-// `skills/impeccable/` holds the vendored guides the runs read by path; it has no SKILL.md.
+// `skills/impeccable/` holds the vendored detector's launcher; it has no SKILL.md.
 const skills = readdirSync(skillsDir, { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(join(skillsDir, d.name, 'SKILL.md')))
   .map((d) => d.name);

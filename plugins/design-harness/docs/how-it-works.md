@@ -1153,7 +1153,7 @@ them yourself.
 | Keeping up | Whether your app changed since the site and the README were last checked against it | `sync-check` |
 | Saving | Saves a run's work as it goes, so you can continue it later | `run` |
 | Setup | Saves an app sign-in; checks your computer; writes and shows the settings | `login`, `doctor`, `setup`, `config` |
-| Design judgement | The plugin's own design review, score and final polish, and its checks of flows, states and navigation, its own way of proposing new designs, plus the bundled Impeccable design skill's playbooks for fixes | `impeccable` |
+| Design judgement | The plugin's own design review, score and final polish, its checks of flows, states and navigation, and its own ways of proposing new designs and of making each kind of fix, with the tools ported from the Impeccable design skill: the project's context, the dealt directions and the automated page check | `impeccable` |
 
 For those working on the plugin: the procedure behind each stage is
 `docs/engine/steps.md`, with `docs/site/`, `docs/ui/` and `docs/readme/` adding what is

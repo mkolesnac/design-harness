@@ -102,16 +102,11 @@ reading and no other option offers „I'll type it under Other" before „Leave 
     „Open — needs the owner: the account a run signs in as." (a run asks for it when it
     signs in); with no sign-in page, „Every screen is public: runs capture signed out."
 - **`DESIGN.md`**, at `surfaces.<u>.records.design`, where the app has a look built (tokens, a
-  stylesheet, components): one `general-purpose` agent writes it, given the absolute
-  path of `skills/impeccable/reference/document.md`, `<root>`, the path to write
-  (`surfaces.<u>.records.design`), U1's
-  notes on the token source, the stylesheet and the components, and these rules: scan
-  mode only, from the code alone — no browser, no live mode, no seed mode; Step 3's
-  questions are answered by the agent from the code and the brief and every assumption
-  listed, never asked; the frontmatter holds only tokens the code defines, a `canvas`
-  colour among them where the code has a page ground; the body names no code (no path,
-  class, custom property or component name); it writes `DESIGN.md` and nothing else and
-  returns the assumptions. The setup waits for it: a surface's everyday section is filled once
+  stylesheet, components): one `general-purpose` agent writes it by
+  `docs/engine/setup.md` → „`DESIGN.md`" (the absolute path of the doc and that section
+  named), given `<root>`, the path to write (`surfaces.<u>.records.design`) and U1's
+  notes on the token source, the stylesheet and the components; it writes `DESIGN.md`
+  and nothing else and returns its assumptions. The setup waits for it: a surface's everyday section is filled once
   its `DESIGN.md` is written, so `{{designAbsent}}` finds it, and the report's „Drafted from
   the code" lists the assumptions it returned. Where the app has no look built yet, no
   `DESIGN.md`: the first run's build writes it.

@@ -93,11 +93,19 @@ describe('what the plugin names', () => {
 
   test('no tracked file names the direction guides the plugin rewrote as its own (new-work, shape, visualize, the three mode guides)', () => {
     // Rewritten as docs/engine/directions.md and the surfaces' principles (docs/ui/operate.md,
-    // docs/site/persuade.md, docs/readme/read.md). Only the source notes name the originals, and
-    // the vendored playbooks, left byte for byte until they are rewritten in turn.
+    // docs/site/persuade.md, docs/readme/read.md). Only the source notes name the originals.
     const SOURCE_NOTE = new Set(['plugins/design-harness/docs/engine/directions.md', 'plugins/design-harness/docs/maintaining.md']);
-    const allowed = (rel, para) => rel.startsWith('plugins/design-harness/skills/impeccable/') || (SOURCE_NOTE.has(rel) && /github\.com\/pbakaus\/impeccable|no longer vendored/.test(para));
+    const allowed = (rel, para) => SOURCE_NOTE.has(rel) && /github\.com\/pbakaus\/impeccable|no longer vendored/.test(para);
     expect(namingGone(/\b(new-work|shape|visualize|mode-operate|mode-persuade|mode-read)\.md\b/, allowed)).toEqual([]);
+  });
+
+  test('no tracked file names the fix playbooks or the DESIGN.md guide the plugin rewrote as its own', () => {
+    // Rewritten as docs/engine/fixes.md and docs/engine/setup.md → „DESIGN.md"; only their
+    // source notes and the vendored folder's NOTICE name the originals.
+    const SOURCE_NOTE = new Set(['plugins/design-harness/docs/engine/fixes.md', 'plugins/design-harness/docs/engine/setup.md', 'plugins/design-harness/docs/maintaining.md']);
+    const allowed = (rel, para) => rel === 'plugins/design-harness/skills/impeccable/NOTICE' || (SOURCE_NOTE.has(rel) && /github\.com\/pbakaus\/impeccable|no longer vendored/.test(para));
+    const gone = /\b(clarify|layout|typeset|distill|quieter|bolder|colorize|adapt|harden|onboard|animate|delight|optimize|document)\.md\b/;
+    expect(namingGone(gone, allowed)).toEqual([]);
   });
 });
 

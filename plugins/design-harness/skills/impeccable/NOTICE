@@ -8,17 +8,27 @@ License:   Apache License 2.0 (LICENSE in this folder, copied from the upstream
 Pinned:    skill 4.8.0 (upstream tag skill-v4.8.0)
            engine 0.1.18 (scripts/VERSION; upstream ENGINE_VERSION at that tag)
 
-Trimmed, not modified: this folder holds only the files the plugin's runs read
-or run: the guides in `reference/` the procedure reaches, and in `scripts/` the
-launcher and the files the engine reads beside it. Each of them, except LICENSE
-and this NOTICE, is byte-for-byte the file of the same path in the upstream
-`.claude/skills/impeccable/` folder at tag skill-v4.8.0. Left out: SKILL.md, the
-guides no run reaches (among them `reference/ios.md` and `reference/android.md`,
-named below), `reference/degraded/`, the live mode's browser scripts (with the
-bundled `modern-screenshot`) and `scripts/data/`. Upstream's two agents,
+Trimmed, not modified: this folder holds only the files the plugin's runs
+run: in `scripts/` the launcher and the files the engine reads beside it. Each
+of them, except LICENSE and this NOTICE, is byte-for-byte the file of the same
+path in the upstream `.claude/skills/impeccable/` folder at tag skill-v4.8.0.
+Left out: SKILL.md, every guide in `reference/` (among them `reference/ios.md`
+and `reference/android.md`, named below), the live mode's browser scripts (with
+the bundled `modern-screenshot`) and `scripts/data/`. Upstream's two agents,
 `impeccable-finish-reviewer` and `impeccable-asset-producer`, are not carried
 either. Do not edit these files; an update replaces them
 (docs/maintaining.md -> "Updating Impeccable").
+
+Derived works, changed: the guides the plugin's runs used were rewritten as the
+plugin's own text, under the same license, each naming the guides it was
+derived from and what it left out: docs/engine/assessments.md and
+docs/engine/refuse.md (critique, polish, craft floor), docs/engine/directions.md
+with docs/ui/operate.md, docs/site/persuade.md and docs/readme/read.md
+(new-work, shape, visualize, the three mode guides), docs/engine/fixes.md (the
+fix playbooks clarify, layout, typeset, distill, quieter, bolder, colorize,
+adapt, harden, onboard, animate, delight, optimize) and docs/engine/setup.md ->
+"DESIGN.md" (document). The code in tools/impeccable/ is ported from the
+engine's source; each file's header says what changed.
 
 Left out: `scripts/bin/`, the engine binary. The launcher (`scripts/impeccable`,
 run as `design-harness impeccable <verb>`) downloads the binary for this

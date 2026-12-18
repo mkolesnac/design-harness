@@ -76,7 +76,7 @@ describe('docs/settings.md → „What a project may rely on"', () => {
 
   test('names every skill, and no skill that is gone', () => {
     const named = sorted(ticked(bullets['The skills']).flatMap((t) => /^\/design-harness:([a-z-]+)$/.exec(t)?.[1] ?? []));
-    // `skills/impeccable/` holds the vendored guides the runs read by path; it has no SKILL.md, so it is no skill.
+    // `skills/impeccable/` holds the vendored detector's launcher; it has no SKILL.md, so it is no skill.
     const folders = sorted(readdirSync(join(PLUGIN_ROOT, 'skills'), { withFileTypes: true }).filter((e) => e.isDirectory() && existsSync(join(PLUGIN_ROOT, 'skills', e.name, 'SKILL.md'))).map((e) => e.name));
     expect(named).toEqual(folders);
     for (const name of folders) expect(/^user-invocable: false$/m.test(read(`skills/${name}/SKILL.md`)), name).toBe(false);

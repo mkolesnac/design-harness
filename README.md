@@ -97,7 +97,7 @@ date:
 PRODUCT.md              who it is for, what may be claimed, Voice, the trust list,
                         "What binds every design direction", "The craft bar",
                         "Design-run instructions"
-DESIGN.md               the look as built (or the app's design rules), Impeccable's format
+DESIGN.md               the look as built (or the app's design rules), in the DESIGN.md format
 IDENTITY.md             marketing sites only: the look's mode, the pages, fixed and open
 product-facts.md        the stamp line, what the product does, may claim, never does
 audience/personas.md    persona cards
@@ -464,13 +464,15 @@ for changing the plugin.
 
 ## License
 
-MIT (`LICENSE`). The vendored Impeccable skill keeps its own license, Apache-2.0, with a
-`NOTICE` beside it (`plugins/design-harness/skills/impeccable/`). The code in
+MIT (`LICENSE`). The vendored part of the Impeccable skill, the launcher of its page
+checker, keeps its own license, Apache-2.0, with a `NOTICE` beside it
+(`plugins/design-harness/skills/impeccable/`). The code in
 `plugins/design-harness/tools/impeccable/` is ported from Impeccable's engine and is under
 the same Apache-2.0 license; each file says what it was derived from and what changed. So
-are `plugins/design-harness/docs/engine/assessments.md`, `refuse.md` and `directions.md`,
-with the design principles of apps, sites and documents (`docs/ui/operate.md`,
-`docs/site/persuade.md`, `docs/readme/read.md`), rewritten from Impeccable's guides; the
-first three say what they were derived from. The methods in
+are `plugins/design-harness/docs/engine/assessments.md`, `refuse.md`, `directions.md` and
+`fixes.md`, the "`DESIGN.md`" section of `docs/engine/setup.md`, and the design
+principles of apps, sites and documents (`docs/ui/operate.md`, `docs/site/persuade.md`,
+`docs/readme/read.md`), rewritten from Impeccable's guides; the docs and the section say
+what they were derived from. The methods in
 `plugins/design-harness/docs/engine/methods.md` are adapted from Intent
 (github.com/ghaida/intent, CC0-1.0).

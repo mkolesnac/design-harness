@@ -37,10 +37,10 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   skills/lessons/                   files a session's design lessons by step 8's routing
   skills/create-site/, skills/create-readme/   make a new site, a new README, in one go (both: docs/engine/create.md)
   setup/templates/, setup/scaffold/ what a setup writes: the records' templates, the starter site
-  skills/impeccable/                the vendored Impeccable, trimmed to what runs read: its fix playbooks and DESIGN.md guide, read by path, and its launcher
+  skills/impeccable/                the vendored Impeccable, trimmed to what runs run: the launcher of its detector
   agents/                           the dry-run walker
-  docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; directions.md, how a run proposes directions (each surface's principles: docs/ui/operate.md, docs/site/persuade.md, docs/readme/read.md); methods.md, the methods its assessments use; saved-run.md, create.md; sync.md, what exists brought back in step with the product
-  docs/engine/setup.md              a surface made ready, by improve or a create skill; its parts in docs/{site,ui,readme}/setup.md
+  docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; directions.md, how a run proposes directions (each surface's principles: docs/ui/operate.md, docs/site/persuade.md, docs/readme/read.md); fixes.md, how a builder makes each kind of fix; methods.md, the methods its assessments use; saved-run.md, create.md; sync.md, what exists brought back in step with the product
+  docs/engine/setup.md              a surface made ready, by improve or a create skill, and the DESIGN.md format; its parts in docs/{site,ui,readme}/setup.md
   docs/site/, docs/ui/              the marketing-site procedure; the product-UI procedure
   docs/readme/                      the README procedure; sync.md, the README's part of a sync
   docs/settings.md                  the settings file, the records layout, the plugin's defaults

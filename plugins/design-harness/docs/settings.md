@@ -379,7 +379,7 @@ may live elsewhere, named in `surfaces.<s>.recordPaths`:
 <records>/PRODUCT.md              who it is for, what may be claimed, Voice, the trust list,
                                   „What binds every design direction", „The craft bar",
                                   „Design-run instructions"
-<records>/DESIGN.md               the look as built (or the app's design rules), Impeccable's format
+<records>/DESIGN.md               the look as built (or the app's design rules), in the DESIGN.md format
 <records>/IDENTITY.md             site surfaces only: line 1 `look: …`, „Pages", „Fixed and open"
 <records>/product-facts.md        the stamp line, what the product does, may claim, never does
 <records>/audience/personas.md    persona cards
@@ -493,7 +493,7 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 
 ### `DESIGN.md` (`design`)
 
-- **Holds:** Impeccable's design schema: optional YAML frontmatter of tokens, then the
+- **Holds:** the DESIGN.md format (`docs/engine/setup.md` → „`DESIGN.md`"): YAML frontmatter of tokens, then the
   look as built (a site) or the app's design rules (a `ui` surface), naming no code. The
   frontmatter colour `canvas` (else `background`, `surface`, `paper` or `ground`,
   `defaults.canvasTokens`) is the page's ground, `surfaces.<s>.canvasHex`.
@@ -1024,8 +1024,8 @@ plugin disagree.
     given, a sync or a design run: → „A sync, or a design run"
   - `/design-harness:lessons` `[<surface>] [auto]`
 
-  These four are all the commands there are. The vendored skill beside them (`impeccable`:
-  `docs/maintaining.md` → „The vendored Impeccable") is the runs' own, read by path; no project's text names it.
+  These four are all the commands there are. The vendored folder beside them (`impeccable`,
+  the detector's launcher: `docs/maintaining.md` → „The vendored Impeccable") is no skill; no project's text names it.
 - **What a run gives back.** A run that built ends with its work committed on its
   worktree's branch, never merged, and a report naming the branch: with the preview
   link, or under `auto` with the branch's commits and no preview link. Under `--spec` it
@@ -1044,7 +1044,7 @@ plugin disagree.
   `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `footage`, `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
-  whole: `engine/assessments`, `engine/create`, `engine/directions`, `engine/methods`, `engine/refuse`, `engine/saved-run`, `engine/setup`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/read`, `readme/run`, `readme/setup`, `readme/sync`,
+  whole: `engine/assessments`, `engine/create`, `engine/directions`, `engine/fixes`, `engine/methods`, `engine/refuse`, `engine/saved-run`, `engine/setup`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/read`, `readme/run`, `readme/setup`, `readme/sync`,
   `settings`, `site/app-pictures`,
   `site/core`, `site/facts`, `site/interactive`, `site/look`, `site/maintain`, `site/page`, `site/persuade`, `site/pictures`,
   `site/records`, `site/run`, `site/settle`, `site/setup`, `site/sync`, `site/verification`, `site/voice`,
