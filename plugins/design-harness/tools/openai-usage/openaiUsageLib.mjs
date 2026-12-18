@@ -7,9 +7,9 @@
  *   from the `usage` block the API returns. Only a ledger begun before the copy evaluator
  *   moved to `claude -p` holds these: nothing writes them any more, and they are still
  *   read so such a ledger's totals stay whole;
- * - one generated image (`impeccable generate-image`, Impeccable's OpenAI fallback for
+ * - one generated image (`design-harness generate-image`, the OpenAI picture maker for
  *   comps, plates and paintings): the model, size and quality it printed on success, and
- *   how many reference images its call sent. Impeccable's binary discards the tokens the
+ *   how many reference images its call sent. generate-image discards the tokens the
  *   Images API reports and keeps no log, so an image line counts the image and its kind,
  *   never its tokens. It is written by the plugin's hook after every Bash call that
  *   printed one (`parseImageLines` reads the line, unchanged).
@@ -94,7 +94,7 @@ export function readGenerateImageArgs(args) {
 }
 
 /**
- * The images a run of `impeccable generate-image` reports it made, one per line it
+ * The images a run of `design-harness generate-image` reports it made, one per line it
  * prints on success:
  * `IMAGE: <path> (<size>, <quality>, <model>, billed to your OpenAI key); prompt embedded …`
  * — a refused or failed call prints none, so these lines are what OpenAI billed.

@@ -54,7 +54,7 @@ reading and no other option offers „I'll type it under Other" before „Leave 
 ## U3 — Write the records
 
 - **`PRODUCT.md`**, at `surfaces.<u>.records.product`, from `setup/templates/ui-PRODUCT.template.md`
-  (Impeccable's product schema, the sections `docs/ui/core.md` reads), every `{{…}}`
+  (the product schema, the sections `docs/ui/core.md` reads), every `{{…}}`
   replaced; grep it for `{{` — none may remain. Every path it writes is relative to the
   project root, whatever root the file U1 read it in uses (`<root>/docs/components.md`
   for the `docs/components.md` that `<root>/CLAUDE.md` names, `<root>/src/emails/` for its

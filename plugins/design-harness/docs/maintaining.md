@@ -399,48 +399,35 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   section of the procedure, so the walkers never read it; its Mermaid diagrams are
   checked by rendering them before the commit.
 
-## The vendored Impeccable
+## Impeccable's detector
 
-The plugin carries the part of one third-party skill its runs use, pinned, so every
-session and every consuming project runs the same version, and a new release never
-changes how a run behaves halfway through a project: the launcher of Impeccable's
-detector. A run never reads a global install (`~/.claude/skills/impeccable/`) and reads
-no Impeccable guide: it calls the jobs as `design-harness impeccable <verb>`.
+The plugin carries one third-party file its runs use, pinned, so every session and every
+consuming project runs the same version, and a new release never changes how a run
+behaves halfway through a project: Impeccable's in-page detector,
+`tools/detect-overlay/detect.js` (engine 0.1.18, Apache-2.0: `LICENSE-APACHE` and
+`NOTICE` at the plugin's root). Nothing else of Impeccable is carried, run, downloaded
+or read: no skill, guide, launcher or engine, no `~/.claude/skills/impeccable/` and no
+`.impeccable/` folder.
 
-**The jobs are the plugin's own.** `design-harness impeccable` is the plugin's router
-(`tools/impeccable/`): `context`, `concept-seed`, `critique-storage`,
-`generate-image` and `surface-brief` (read only) run in the plugin's Node code, ported from the engine 0.1.18's source
-(Apache-2.0; each file's header names its source and what changed), and print what the
-engine printed for them, but for the commands they name (`design-harness impeccable
-<verb>`), `context`'s daily update check (gone, with its `UPDATE_AVAILABLE` line) and
-what `concept-seed` printed for Impeccable's own flow (gone: its decision page, its
-challengers, pick and canon cards, its build path and its direction scope; it deals at
-surface scope only, from the agent's own candidates, and its safer and bolder registers
-steer the agent's own list). Only detection goes to the downloaded engine: `detect`,
-`live-server` (through `design-harness detect-overlay`) and the `engine-probe` doctor
-sends; any other verb is refused. Nothing contacts impeccable.style. The seed ledger and
-salt stay where Impeccable kept them (`.impeccable/questions/seeds/`,
-`~/.impeccable/seed-salt`), so a seed reference made before still resolves.
+**The file is carried unchanged.** `design-harness detect-overlay` loads it into each
+page with `window.__IMPECCABLE_CONFIG__` set first (`autoScan: false`, `disabledRules`:
+on a `ui` surface `defaults.detector.offOnUi`, or the list `--rules-off` gives), reads
+`window.impeccableDetectAsync()` and `window.impeccableGetLastVisualContrastAnalyses()`
+on the page as it is, and only then draws the overlay with `window.impeccableScan()`
+for its screenshot, so the overlay's labels are never judged as the page's text. Never
+edit the file: what the plugin changes, it changes in that config or in the tool.
 
-An update is its own change, never part of a design run.
+**The jobs are the plugin's own.** `design-harness context`, `concept-seed`,
+`critique-storage` and `generate-image` run in the plugin's Node code, ported from the
+engine 0.1.18's source (Apache-2.0; each file's header names its source and what
+changed, with the shared project resolution in `lib/target/`). They follow no new
+release. Their state is the plugin's: the deal's ledger in `.design-harness/questions/`
+and the critiques in `.design-harness/critique/` of the folder each runs in, the seed
+salt in `~/.cache/design-harness/seed-salt`. Up to 4.x the plugin carried Impeccable's
+launcher, which downloaded the engine for detection (`detect`, `live-server`), and the
+jobs kept Impeccable's folders; 5.0.0 removed both.
 
-### What is pinned
-
-| Folder | Upstream | Version | License |
-|---|---|---|---|
-| `skills/impeccable/` | github.com/pbakaus/impeccable, the `.claude/skills/impeccable/` folder of the tag, trimmed | skill 4.8.0 (tag `skill-v4.8.0`), engine 0.1.18 (`scripts/VERSION`) | Apache-2.0: `skills/impeccable/LICENSE` and `NOTICE` |
-
-**The copy is trimmed, never edited.** It holds what a run runs: in `scripts/` the
-launcher and what the engine reads beside it (`command-metadata.json`, `VERSION`,
-`engine-checksums.txt`). Each of those files is byte-for-byte upstream's; never edit one.
-Left out on purpose: `SKILL.md` (the folder is no skill and no command of the owner's),
-every guide (the ones runs used are the plugin's own text now, below), its agents, the
-live mode's browser scripts and the font index. The engine binary is not in the plugin either: the launcher downloads it
-on the first detection into `~/.impeccable/bin/<engine version>/` (or under
-`IMPECCABLE_HOME`) and refuses it unless its SHA-256 matches
-`scripts/engine-checksums.txt`; `design-harness doctor` probes it. `concept-seed` prints
-as its SURFACE RULES the two sections of the surface's principles, `docs/ui/operate.md`,
-`docs/site/persuade.md` or `docs/readme/read.md`.
+An update of the detector is its own change, never part of a design run.
 
 **Intent is no longer vendored.** Its four skills (`evaluate`, `fortify`, `journey`,
 `organize`, github.com/ghaida/intent at `v1.7.4`, CC0-1.0) were copied into the plugin
@@ -468,44 +455,25 @@ section each, and `document.md` as `docs/engine/setup.md` → „`DESIGN.md`"; t
 diagnosis passes, native and live-mode parts left out, and the copies removed. Both name
 their source.
 
-### Updating Impeccable
+### Updating the detector
 
-1. Fetch the new release **outside this repository**: clone
-   github.com/pbakaus/impeccable at the new `skill-v<version>` tag (its
-   `.claude/skills/impeccable/` folder), or update a global install with
-   `npx impeccable update` so `~/.claude/skills/impeccable/` holds the new release.
-2. Copy the new release's version of each file the pinned copy holds, and nothing else,
-   keeping the plugin's two notice files (run from
-   `plugins/design-harness/skills/impeccable/`):
-
-   ```
-   for f in $(git ls-files -- scripts); do
-     cp "<new release>/.claude/skills/impeccable/$f" "$f" || echo "gone upstream: $f"
-   done
-   ```
-
-   A file upstream removed or renamed is found in step 4's reading. No guide is copied;
-   the engine's own files the launcher or a verb now reads (its `--help`, its errors) are
-   copied. Leave every file as upstream wrote it.
-3. Update `skills/impeccable/NOTICE`: the skill and engine versions; upstream's own
-   `NOTICE.md` at the new tag (copy any new section that covers a kept file);
-   `LICENSE`, if upstream's changed; and a kept file without a license header of its
-   own: check whether it is third-party code and record what was found.
-4. Read the release's changes for everything the procedure relies on by name, and fix
-   the plugin's docs and skills (`docs/engine/`, `docs/site/`, `docs/ui/`) where one moved
-   or changed meaning: the engine's verbs `detect` and
-   `live-server` (`design-harness detect-overlay`
-   parses the JSON line `live-server --background` prints, stops it with `live-server
-   stop --keep-inject`, and calls the injected `detect.js`'s
-   `window.impeccableDetectAsync`). The plugin's own jobs (`tools/impeccable/`),
-   assessments (`docs/engine/assessments.md`, `docs/engine/refuse.md`), directions
-   (`docs/engine/directions.md` and the surfaces' principles), fixes
-   (`docs/engine/fixes.md`) and DESIGN.md format (`docs/engine/setup.md`) follow no new
-   release: read the release's changes to them for anything worth taking by hand, as
-   for any other reference.
-5. **The `IMAGE:` line contract** is the plugin's own now, and a release does not move
-   it. The plugin's `generate-image` (`tools/impeccable/generateImage.mjs`) prints one
-   line per image it made, of the form
+1. Get the new release's `detect.js` **outside this repository**: from
+   github.com/pbakaus/impeccable at the new `engine-v<version>` tag, the file the
+   engine's live server serves as `/detect.js` (its header reads „Anti-Pattern Browser
+   Detector for Impeccable" and „GENERATED"). Run the engine there, never through the
+   plugin.
+2. Replace `tools/detect-overlay/detect.js` with it, byte for byte.
+3. Read the release's changes for what the tool relies on by name: the config keys
+   (`autoScan`, `disabledRules`), the functions on `window` (`impeccableDetectAsync`,
+   `impeccableGetLastVisualContrastAnalyses`, `impeccableScan`), the shape of a finding
+   (`selector`, `findings[].type`, `severity`, `advisory`, `detail`) and the rule ids
+   `defaults.detector.offOnUi` names; fix `tools/detect-overlay/` and the docs where one
+   moved, and read the rule list for a new rule that is as noisy on an app's screens.
+4. Update `NOTICE`: the engine version; upstream's own `NOTICE.md` at the new tag (copy
+   any new section that covers the file); `LICENSE-APACHE`, if upstream's changed.
+5. **The `IMAGE:` line contract** is the plugin's own, and no release moves it. The
+   plugin's `generate-image` (`tools/generate-image/generate-image.mjs`) prints one line
+   per image it made, of the form
 
    ```
    IMAGE: <path> (<size>, <quality>, <model>, …)
@@ -517,12 +485,10 @@ their source.
    `record-image-generation` hook (`hooks/record-image-generation.mjs`) writes one
    ledger row per line, matching the image to its call's `--out` and `--ref` arguments
    (`readGenerateImageArgs`). A changed format silently stops the count, so a change to
-   that line is made with the hook, and `tools/impeccable/generateImage.test.mjs` pins it.
-6. Check the new copy runs: from `tests/fixtures/site/`, `design-harness impeccable
-   detect --json index.html` (with `IMPECCABLE_HOME` set to an empty folder, it downloads
-   the new engine and verifies it against the new `engine-checksums.txt`);
-   `design-harness doctor` shows `impeccable` ok; `design-harness detect-overlay` writes
-   its overlays for a fixture page served by `design-harness static-server
-   tests/fixtures/site`; and `npm test` in `plugins/design-harness/` passes. The new
-   files are read for project content as `/commit` step 3 says.
+   that line is made with the hook, and `tools/generate-image/generate-image.test.mjs`
+   pins it.
+6. Check the new file runs: `design-harness detect-overlay` writes its findings and
+   overlays for the fixture's pages served by `design-harness static-server
+   tests/fixtures/site`, and `npm test` in `plugins/design-harness/` passes. The new file
+   is read for project content as `/commit` step 3 says.
 7. Land the update as one commit that names the old and the new version.

@@ -133,21 +133,20 @@ neither (`docs/site/run.md` → „Spec and verify modes").
   case; a miss whose fix would change the look the owner picked (6, item 4) is returned
   as a decision-stop item beside the fix list.
 
-## How Impeccable is driven here
+## The records and the context
 
-What a run still takes from Impeccable it runs as `design-harness impeccable <verb>`: the
-context below, the deal (`docs/engine/directions.md`), the critique's record
-(`docs/engine/assessments.md`), the picture maker (the site's procedure) and the detector.
-The design judgement and the builder's methods are the plugin's own docs (above).
+The design judgement and the builder's methods are the plugin's own docs (above); the
+deal (`docs/engine/directions.md`), the critique's record (`docs/engine/assessments.md`),
+the picture maker (the site's procedure) and the detector (step 3) are its own commands.
 
 - **The design record is the surface's `DESIGN.md`**, `surfaces.<s>.records.design`, in
   the format `docs/engine/setup.md` → „`DESIGN.md`" gives. A rework that changes the look
   rewrites it the way `docs/engine/directions.md` → „What a run starts from" and that
   section say; a change to product behaviour goes where the procedure says. No
-  Impeccable design.json and no direction contract is left in the repo. A surface brief
-  Impeccable writes into its own run-state folder stays untracked (`design-harness config
-  show`, which step 0 runs, has git ignore that folder, `.impeccable/`).
-- **Context:** run `design-harness impeccable context --target <path>` once, from the
+  design.json and no direction contract is left in the repo. The deal's ledger and the
+  critiques' records are kept in the surface's `.design-harness/` folder, which stays
+  untracked (`design-harness config show`, which step 0 runs, has git ignore it).
+- **Context:** run `design-harness context --target <path>` once, from the
   surface's project root (`surfaces.<s>.root`), then `cd` back to the project root
   before the next agent starts (subagents start in the session's current directory,
   and a run left in a sub-project sends every project-relative command of theirs to
@@ -158,8 +157,8 @@ The design judgement and the builder's methods are the plugin's own docs (above)
   their paths in its prompt and reads them itself. A surface with no `DESIGN.md` yet
   (a brand-new site) has no recorded look: the agents are told so, and judge the
   build as it stands; step 4's print says so in one line.
-- **Impeccable's own commands (`hooks`, `live`, `pin`, `extract`, `document`) are not
-  used.**
+- **Nothing of Impeccable's own is run**: no skill, command or engine of it, and no
+  file it keeps is read.
 
 ## Who does what
 
@@ -467,7 +466,8 @@ The procedure reads the argument and sets the scope. Then:
   stopped in every case: the report to the caller carries no preview link, and in an
   unattended session (`claude -p`) a server left running keeps the session open until
   its timeout runs out.
-- Run Impeccable's context command (above) and note its directives.
+- Run the context command (above, „The records and the context") and note what it
+  reports.
 
 ## 2 — Capture
 
@@ -1385,7 +1385,8 @@ proposed.
 
 - **No code and no repo edits before step 5.** Until then, the only artifacts are
   captures, the score's record and the direction mocks — all in the scratchpad or
-  in Impeccable's untracked run-state folder — and the exceptions the procedure names.
+  in the plugin's untracked state folder (`.design-harness/`) — and the exceptions the
+  procedure names.
   A `--spec` run's one edit is its spec file and the folder beside it (5 → „Under
   `--spec`"); a `--verify` run makes none.
 - **Every picture or page handed to the user is a link, one click from open** — a

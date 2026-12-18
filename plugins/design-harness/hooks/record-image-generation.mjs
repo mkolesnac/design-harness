@@ -1,18 +1,18 @@
 /**
  * record-image-generation.mjs — writes one OpenAI spend-ledger line per image that
- * `design-harness impeccable generate-image` made, invoked by record-image-generation.sh
+ * `design-harness generate-image` made, invoked by record-image-generation.sh
  * with a hook payload on stdin (PostToolUse of a Bash call, Stop, or SessionEnd).
  *
- * What was billed comes from the binary's own success lines
+ * What was billed comes from the command's own success lines
  * (`IMAGE: <path> (<size>, <quality>, <model>, billed to your OpenAI key)`,
  * `parseImageLines`): a refused or failed call prints none, and a command that only
  * mentions generate-image (a grep, a heredoc, a commit message) prints none either, while
  * a loop or a variable `--out` is counted as it ran. How many reference images each call
  * sent is read from the command (shell_invocations.py beside this file), matched to the
  * image by its `--out` path, or taken from the command when every call in it sent the same
- * number; otherwise the image records `refs: null`. A call counts whether it runs the
- * launcher through the dispatcher (`design-harness impeccable generate-image`) or by its
- * own name (`impeccable generate-image`, any path).
+ * number; otherwise the image records `refs: null`. A call counts as the dispatcher's
+ * (`design-harness generate-image`); a 4.x call's form (`design-harness impeccable
+ * generate-image`, `impeccable generate-image`) is no longer a command and counts nothing.
  *
  * A call started with `run_in_background` has no output when PostToolUse fires. Its task
  * id is queued in the pending file (<main tree>/.design-harness/image-gen-pending.json)
@@ -52,11 +52,9 @@ function responseText(response) {
     .join('\n');
 }
 
-/** The launcher's arguments of an invocation (from the verb on), or null when it is not the launcher. */
+/** The arguments of a `design-harness <command>` invocation (from the command on), or null when it is not one. */
 function launcherArgs(inv) {
-  if (inv.program === 'impeccable') return inv.args;
-  if (inv.program === 'design-harness' && inv.args[0] === 'impeccable') return inv.args.slice(1);
-  return null;
+  return inv.program === 'design-harness' ? inv.args : null;
 }
 
 /**

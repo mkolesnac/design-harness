@@ -93,7 +93,7 @@ describe('the settings gate', () => {
     const image = {
       hook_event_name: 'PostToolUse',
       tool_name: 'Bash',
-      tool_input: { command: 'design-harness impeccable generate-image --prompt x --out a.png' },
+      tool_input: { command: 'design-harness generate-image --prompt x --out a.png' },
       tool_response: { stdout: 'IMAGE: a.png (1024x1024, high, gpt-image-2, billed to your OpenAI key)\n' },
     };
     expect(runHook('record-image-generation.sh', { ...image, cwd: bare }).code).toBe(0);
@@ -243,7 +243,7 @@ describe('record-image-generation', () => {
       hook_event_name: 'PostToolUse',
       cwd: repo,
       tool_name: 'Bash',
-      tool_input: { command: 'design-harness impeccable generate-image --ref crop.png --prompt-file p.txt --out plates/hero.png --size 1536x1024' },
+      tool_input: { command: 'design-harness generate-image --ref crop.png --prompt-file p.txt --out plates/hero.png --size 1536x1024' },
       tool_response: { stdout: 'IMAGE: plates/hero.png (1536x1024, high, gpt-image-2, billed to your OpenAI key); prompt embedded\n', stderr: '' },
     };
     expect(runHook('record-image-generation.sh', payload)).toEqual({ code: 0, stdout: '', stderr: '' });
@@ -270,7 +270,7 @@ describe('record-image-generation', () => {
       tool_input: { command, run_in_background: true },
       tool_response: { backgroundTaskId: taskId },
     });
-    const call = 'design-harness impeccable generate-image --prompt-file p.txt --out plates/hero.png';
+    const call = 'design-harness generate-image --prompt-file p.txt --out plates/hero.png';
 
     runHook('record-image-generation.mjs', background('call', call));
     runHook('record-image-generation.mjs', background('grep', 'grep -rn generate-image docs'));

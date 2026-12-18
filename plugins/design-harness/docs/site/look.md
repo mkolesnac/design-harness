@@ -71,7 +71,7 @@ pick".
   none: `docs/site/page.md` → 3 → „B, on a run that builds on the candidate".) Three
   design directions, each a complete language (3a), rendered as the same two screens at
   full size: the hero and one representative feature section, each one screen at the
-  judging viewport (`design-harness impeccable generate-image --size 1536x864 --quality
+  judging viewport (`design-harness generate-image --size 1536x864 --quality
   high`, into the scratchpad). All three carry the same copy in the site's language
   (`surfaces.<s>.language`) — the hero and that section of the argument the owner picked
   (`docs/site/page.md` → 3 → „A. The argument, as text") — so among the three the
@@ -108,7 +108,7 @@ pick".
     another passage has this agent told, such as a component's rulings, as history
     (`docs/engine/steps.md` → 3 → „Assessment A"), a capability the owner left out
     (`docs/site/page.md` → 3 → „Nothing is left out without asking"), or that the site has no
-    recorded look (`docs/engine/steps.md` → „How Impeccable is driven here"). A fact the
+    recorded look (`docs/engine/steps.md` → „The records and the context"). A fact the
     agent needs is never held back; what stays out is the run's own view of how the looks
     should come out: no look to avoid, no idea, scene or comparison to look for in the copy,
     and no reason the site has to stand out, such as that it must not look ordinary, generated

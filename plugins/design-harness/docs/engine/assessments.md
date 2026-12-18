@@ -141,7 +141,7 @@ homepage as `index`); where the run scoped the whole surface, or a part with no 
 second area, its start route (`/team`); for a README, its
 path. A slug is never written by hand.
 
-1. `design-harness impeccable critique-storage slug "<target>"` checks the target; where
+1. `design-harness critique-storage slug "<target>"` checks the target; where
    it exits non-zero, nothing is stored or read this run, and the run goes on.
 2. The body goes to a temporary file: the synthesised critique — the heuristic table,
    the specificity verdict, the priority issues, the persona red flags, the minor
@@ -149,8 +149,8 @@ path. A slug is never written by hand.
 3. The write, its metadata as JSON:
 
    ```
-   IMPECCABLE_CRITIQUE_META='{"target":"<the target>","total_score":<n>,"max_score":<n>,"na_heuristics":"<comma-separated numbers, or empty>","p0_count":<n>,"p1_count":<n>}' \
-     design-harness impeccable critique-storage write "<target>" <body file>
+   DESIGN_HARNESS_CRITIQUE_META='{"target":"<the target>","total_score":<n>,"max_score":<n>,"na_heuristics":"<comma-separated numbers, or empty>","p0_count":<n>,"p1_count":<n>}' \
+     design-harness critique-storage write "<target>" <body file>
    ```
 
    `max_score` is the applicable maximum, so a later reading tells a renormalised total

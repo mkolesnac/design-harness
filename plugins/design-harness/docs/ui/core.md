@@ -91,7 +91,7 @@ session lacks the answer, and none under `auto` (there the area is the one the n
 press that would write what cannot be undone, a role no account holds — is named
 unjudged, never asked.
 
-## How Impeccable is driven here
+## The records and the context
 
 - **The design record** is the surface's `DESIGN.md` (`surfaces.<s>.records.design`),
   the app's design rules. Beside it the implementation skill holds the product
@@ -472,7 +472,7 @@ open, and the siblings.
     directions may reorganise the screen but keep standard controls. The colours, faces
     and components are `DESIGN.md`'s and the token source's; a card names the surface's
     look once and spends its words on the composition.
-  - **The roll is not optional.** The lead runs `design-harness impeccable concept-seed
+  - **The roll is not optional.** The lead runs `design-harness concept-seed
     --scope surface --mode operate` (`read` or `persuade` where `PRODUCT.md` says so)
     from `surfaces.<s>.root` (in a worktree, `cd <that root> && …`, as
     `docs/engine/steps.md` → „Who does what" allows), follows what it prints

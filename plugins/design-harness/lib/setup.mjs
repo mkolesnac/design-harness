@@ -13,7 +13,7 @@
  * the README" is the README's surface (kind `readme`), rooted at the folder of the
  * README file. With --yes it writes the file (version 2) and
  * prints it, and has git ignore the folders runs write into a tree (.design-harness/,
- * .impeccable/, .playwright-cli/, .claude/worktrees/) through the clone's
+ * .playwright-cli/, .claude/worktrees/) through the clone's
  * .git/info/exclude where the project does not already. docs/settings.md → „How
  * setup detects" says how each value is found.
  *
@@ -875,11 +875,11 @@ export async function runSetup(args, io) {
 
 /**
  * The folders runs write into a tree that git must not track: the plugin's state
- * folder, Impeccable's run-state folder (`.impeccable/`, in a surface's root),
- * playwright-cli's (`.playwright-cli/`, in the folder a browser tool runs from) and
+ * folder (`.design-harness/`, at the root and in a surface's root, where the deal and
+ * the critiques keep theirs), playwright-cli's (`.playwright-cli/`, in the folder a browser tool runs from) and
  * Claude Code's worktrees (`.claude/worktrees/`, where EnterWorktree makes a run's tree).
  */
-export const UNTRACKED_FOLDERS = ['.design-harness/', '.impeccable/', '.playwright-cli/', '.claude/worktrees/'];
+export const UNTRACKED_FOLDERS = ['.design-harness/', '.playwright-cli/', '.claude/worktrees/'];
 
 /**
  * Adds each of UNTRACKED_FOLDERS that git does not ignore yet to the repository's

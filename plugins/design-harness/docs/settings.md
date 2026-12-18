@@ -301,8 +301,8 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
    surface left out, and prints it, then any warning of the check `config show` makes.
    A surface with a problem stops it, naming the key, and nothing is written. It also
    has git ignore the folders design runs write into a tree — the state folder
-   `.design-harness/`, Impeccable's `.impeccable/`, playwright-cli's `.playwright-cli/`
-   and the runs' worktrees, `.claude/worktrees/` — where the project does not already:
+   `.design-harness/`, playwright-cli's `.playwright-cli/` and the runs' worktrees,
+   `.claude/worktrees/` — where the project does not already:
    it adds them to the clone's own `.git/info/exclude` (every worktree of the clone
    reads it; no tracked file changes) and says so; `design-harness config show`, which
    every run's step 0 runs, does the same, so a clone that received a current settings
@@ -415,7 +415,7 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 
 ### `PRODUCT.md` (`product`)
 
-- **Holds:** Impeccable's product schema (marker `<!-- impeccable:product-schema 1 -->`):
+- **Holds:** the product schema (marker `<!-- impeccable:product-schema 1 -->`):
   Platform, Stack, what the file binds, „What binds every design direction", Users,
   Product Purpose, Positioning, Operating Context, Capabilities and Constraints, Brand
   Commitments (Perception checks, Trust is content, Voice, Pictures), Evidence on Hand,
@@ -929,8 +929,8 @@ project, tree and worktree on the machine, outside every repository —
 `~/.config/design-harness/keys.env` (`$XDG_CONFIG_HOME/design-harness/keys.env` where
 that is set), `NAME=value` lines:
 
-- `OPENAI_API_KEY` — Impeccable's image generation (`design-harness impeccable
-  generate-image`; its context output says `IMAGE_GEN_AVAILABLE`).
+- `OPENAI_API_KEY` — the picture maker (`design-harness generate-image`; `design-harness
+  context` then says `IMAGE_GEN_AVAILABLE`).
 - `FAL_KEY` — `design-harness image` (generate, adopt, train, animate). fal's own key
   file, `~/.config/fal/key`, still counts after it.
 
@@ -1029,8 +1029,7 @@ plugin disagree.
     given, a sync or a design run: → „A sync, or a design run"
   - `/design-harness:lessons` `[<surface>] [auto]`
 
-  These four are all the commands there are. The vendored folder beside them (`impeccable`,
-  the detector's launcher: `docs/maintaining.md` → „The vendored Impeccable") is no skill; no project's text names it.
+  These four are all the commands there are.
 - **What a run gives back.** A run that built ends with its work committed on its
   worktree's branch, never merged, and a report naming the branch: with the preview
   link, or under `auto` with the branch's commits and no preview link. Under `--spec` it
@@ -1042,8 +1041,8 @@ plugin disagree.
   list and changes none of the project's files. Under `auto` it asks nothing, and
   returns what it could not settle as decision-stop items.
 - **The commands**, `design-harness <command>`, each with the options its `--help`
-  prints: `setup`, `config`, `docs`, `doctor`, `help`; and the tools `impeccable`,
-  `static-server`, `md-preview`, `doc-rules`, `readme-pictures`, `mock-shots`, `login`,
+  prints: `setup`, `config`, `docs`, `doctor`, `help`; and the tools `context`,
+  `concept-seed`, `critique-storage`, `generate-image`, `static-server`, `md-preview`, `doc-rules`, `readme-pictures`, `mock-shots`, `login`,
   `app-shots`, `interaction-check`, `measure`, `load-speed`, `crop`, `page-mock`, `page-text`, `link-check`, `page-set`, `option-sheet`, `copy-sheet`, `show`,
   `lightest-pixel`, `contrast`, `vision`, `detect-overlay`, `site-walks`, `pw-walk`, `blind-read`,
   `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,

@@ -112,10 +112,12 @@ describe('the tool table', () => {
     }
   });
 
-  test("impeccable is the plugin's own router, and the vendored launcher it sends detection to is there", () => {
-    const row = TOOLS.find((t) => t.name === 'impeccable');
-    expect(row).toMatchObject({ run: 'node', path: 'tools/impeccable/impeccable.mjs' });
-    expect(existsSync(join(PLUGIN_ROOT, 'skills/impeccable/scripts/impeccable'))).toBe(true);
+  test('no tool is Impeccable\'s: no `impeccable` command and no vendored folder', () => {
+    expect(TOOLS.find((t) => t.name === 'impeccable')).toBeUndefined();
+    expect(existsSync(join(PLUGIN_ROOT, 'skills/impeccable'))).toBe(false);
+    for (const name of ['context', 'concept-seed', 'critique-storage', 'generate-image']) {
+      expect(TOOLS.find((t) => t.name === name)).toMatchObject({ run: 'node', path: `tools/${name}/${name}.mjs` });
+    }
   });
 
   test('toolCommand builds the command line of each run kind', () => {
@@ -209,7 +211,7 @@ describe('main', () => {
     const repo = makeRepo({ fixture: true });
     const first = await run(['config', 'show'], { cwd: repo });
     expect(first.code).toBe(0);
-    expect(first.err).toContain('git now ignores .design-harness/, .impeccable/, .playwright-cli/, .claude/worktrees/ in this clone');
+    expect(first.err).toContain('git now ignores .design-harness/, .playwright-cli/, .claude/worktrees/ in this clone');
     const again = await run(['config', 'show', '--surface', 'web'], { cwd: repo });
     expect(again.err).not.toContain('git now ignores');
     expect(again.code).toBe(0);

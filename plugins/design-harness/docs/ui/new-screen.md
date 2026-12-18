@@ -154,7 +154,7 @@ inventory.
   needs"), rendered as below and built through the structural route (5).
 - **The directions** are `docs/ui/core.md` → 3 → „Rework"'s, with these changes:
   - **The roll is the surface scope's.** The lead runs `docs/engine/directions.md`, with
-    `design-harness impeccable concept-seed --scope surface --mode <mode>`: the colours,
+    `design-harness concept-seed --scope surface --mode <mode>`: the colours,
     faces and components are `DESIGN.md`'s and the token source's, as the lead finds it
     by `docs/engine/directions.md` → „What a run starts from" (a file „Design-run
     instructions" name for the token source binds step 5, not this step), and every mock

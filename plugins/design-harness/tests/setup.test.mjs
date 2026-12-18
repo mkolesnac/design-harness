@@ -264,9 +264,10 @@ describe('setup writes the settings file', () => {
     const repo = singleSite();
     writeFileSync(join(repo, '.gitignore'), '.design-harness/\n');
     const first = await setup(repo, ['--yes']);
-    expect(first.out).toContain('git now ignores .impeccable/, .playwright-cli/, .claude/worktrees/');
+    expect(first.out).toContain('git now ignores .playwright-cli/, .claude/worktrees/');
     const exclude = readFileSync(join(repo, '.git', 'info', 'exclude'), 'utf8');
-    expect(exclude).toContain('.impeccable/\n.playwright-cli/\n.claude/worktrees/\n');
+    expect(exclude).toContain('.playwright-cli/\n.claude/worktrees/\n');
+    expect(exclude).not.toContain('.impeccable/');
     expect(exclude).not.toContain('.design-harness/');
     const again = await setup(repo, ['--yes']);
     expect(again.out).not.toContain('git now ignores');

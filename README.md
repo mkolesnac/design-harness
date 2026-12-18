@@ -205,6 +205,41 @@ Behind the skills is one command, `design-harness`, which only Claude calls. It 
 settings, the machine check, and the capture, measuring, blind-reading and image tools:
 `plugins/design-harness/docs/settings.md` → "The commands the skills call".
 
+## Upgrading from 4.x
+
+In 5.0.0, the plugin no longer downloads, starts or reads anything of the Impeccable
+design skill. The design guidance it took from Impeccable was already the plugin's own
+text; now the last tools are too. The automated page check (the detector) is a script
+the plugin carries: it runs in the browser on your pages, and nothing is downloaded the
+first time. On an app's screens it skips three checks that are meant for marketing pages:
+fonts that are too common, colour palettes typical of AI-made pages, and spacing that
+never varies. The source-file scan that ran beside it is gone.
+
+Your settings file and your project's notes are unchanged. A design run made before
+5.0.0 left its saved critiques and dealt hands in a `.impeccable/` folder: nothing reads
+them any more, and the folder can be deleted, as can `~/.impeccable/` in your home folder.
+
+To upgrade:
+
+1. **Move the pin**, if your project has one ("Pin a version", below), and fetch the new
+   version ("Update", below).
+2. **Rename what your own files call**, if your project's own commands, notes or scripts
+   call the plugin's tools by name:
+
+| 4.x | 5.0.0 |
+|---|---|
+| `design-harness impeccable context` | `design-harness context` |
+| `design-harness impeccable concept-seed` | `design-harness concept-seed` |
+| `design-harness impeccable critique-storage` | `design-harness critique-storage` |
+| `design-harness impeccable generate-image` | `design-harness generate-image` |
+| `design-harness impeccable detect`, `live-server` | `design-harness detect-overlay`, which checks the pages of a running site |
+| `design-harness impeccable surface-brief`, `engine-probe` | none: gone |
+| `IMPECCABLE_CRITIQUE_META` | `DESIGN_HARNESS_CRITIQUE_META` |
+| a `.impeccable/` line in `.gitignore` | not needed; it may stay |
+
+A seed reference from a design run before 5.0.0 (`seed:` and 16 letters and digits) no
+longer replays its deal; the key it stood for still does.
+
 ## Upgrading from 3.x
 
 In 4.0.0, `/design-harness:improve` with no request brings your site and your README up to
@@ -464,15 +499,16 @@ for changing the plugin.
 
 ## License
 
-MIT (`LICENSE`). The vendored part of the Impeccable skill, the launcher of its page
-checker, keeps its own license, Apache-2.0, with a `NOTICE` beside it
-(`plugins/design-harness/skills/impeccable/`). The code in
-`plugins/design-harness/tools/impeccable/` is ported from Impeccable's engine and is under
-the same Apache-2.0 license; each file says what it was derived from and what changed. So
-are `plugins/design-harness/docs/engine/assessments.md`, `refuse.md`, `directions.md` and
-`fixes.md`, the "`DESIGN.md`" section of `docs/engine/setup.md`, and the design
-principles of apps, sites and documents (`docs/ui/operate.md`, `docs/site/persuade.md`,
-`docs/readme/read.md`), rewritten from Impeccable's guides; the docs and the section say
-what they were derived from. The methods in
+MIT (`LICENSE`). The parts taken from the Impeccable design skill keep its license,
+Apache-2.0, with a `NOTICE` that says what was taken and what changed
+(`plugins/design-harness/LICENSE-APACHE` and `plugins/design-harness/NOTICE`). The page
+checker, `plugins/design-harness/tools/detect-overlay/detect.js`, is Impeccable's own
+file, unchanged. The tools `context`, `concept-seed`, `critique-storage` and
+`generate-image` are ported from Impeccable's engine; each file says what it was derived
+from and what changed. So are `plugins/design-harness/docs/engine/assessments.md`,
+`refuse.md`, `directions.md` and `fixes.md`, the "`DESIGN.md`" section of
+`docs/engine/setup.md`, and the design principles of apps, sites and documents
+(`docs/ui/operate.md`, `docs/site/persuade.md`, `docs/readme/read.md`), rewritten from
+Impeccable's guides; the docs and the section say what they were derived from. The methods in
 `plugins/design-harness/docs/engine/methods.md` are adapted from Intent
 (github.com/ghaida/intent, CC0-1.0).

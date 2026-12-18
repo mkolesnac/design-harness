@@ -528,7 +528,7 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
 (`lib/languages/<code>.mjs`), with the market („English (`en`), market `us`."; for
 `worldwide`, „English (`en`), sold worldwide.", which names no market); `{{date}}` today.
 
-- **`<folder>/PRODUCT.md`** from `PRODUCT.template.md`: Impeccable's product schema with
+- **`<folder>/PRODUCT.md`** from `PRODUCT.template.md`: the product schema with
   the sections `docs/site/records.md` → „`PRODUCT.md`" lists. Users from topic 3, and its
   outcome from topic 1's first answer („a convinced visitor asks for early access");
   Product Purpose's site's job from that answer too (then anything else the owner ranks); Positioning from the brief's own

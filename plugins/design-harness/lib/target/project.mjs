@@ -1,14 +1,14 @@
 /**
- * Where a product's records are, as Impeccable resolves them: the project root a
- * command run from `cwd` (and an optional `--target`) works on, the repository or
- * monorepo root above it, and the PRODUCT.md, DESIGN.md and surface brief that
- * apply. Shared by the plugin's own `impeccable` jobs (context, concept-seed,
- * critique-storage).
+ * Where a product's records are: the project root a command run from `cwd` (and
+ * an optional `--target`) works on, the repository or monorepo root above it,
+ * the PRODUCT.md and DESIGN.md that apply, and a target's stable slug. Shared by
+ * `design-harness context`, `concept-seed` and `critique-storage`.
  *
  * Derived from Impeccable 0.1.18 (github.com/pbakaus/impeccable, Apache-2.0):
- * crates/context/src/context.rs, surface_briefs.rs, target_slug.rs and
- * target_args.rs, ported to Node so the plugin answers these jobs itself. The
- * behaviour is the engine's, branch for branch, so a run reads what it read before.
+ * crates/context/src/context.rs, target_slug.rs and target_args.rs, ported to
+ * Node. The behaviour is the engine's, branch for branch, but that it reads no
+ * Impeccable settings (`.impeccable/config.json`'s `projectRoots`, the
+ * IMPECCABLE_CONTEXT_DIR variable) and no surface briefs.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -161,13 +161,6 @@ function resolveLocalContextDir(root) {
   return null;
 }
 
-function resolveEnvContextDir(cwd, env) {
-  const v = env.IMPECCABLE_CONTEXT_DIR;
-  if (v === undefined) return null;
-  const t = v.trim();
-  if (!t) return null;
-  return isAbsolute(t) ? t : resolve(cwd, t);
-}
 
 /** A target as given, made absolute; a bare workspace name that does not exist resolves to the one workspace of that name. */
 export function resolveTargetPath(cwd, targetPath, env) {
@@ -268,29 +261,18 @@ export function resolveContext(cwd, options, env) {
   const project = resolveProject(absCwd, options, env);
   const projectContextDir = resolveLocalContextDir(project.projectRoot);
   const rootContextDir = project.repoRoot !== project.projectRoot ? resolveLocalContextDir(project.repoRoot) : null;
-  let productPath = (projectContextDir && firstExisting(projectContextDir, PRODUCT_NAMES)) || (rootContextDir && firstExisting(rootContextDir, PRODUCT_NAMES)) || null;
-  let designPath = (projectContextDir && firstExisting(projectContextDir, DESIGN_NAMES)) || (rootContextDir && firstExisting(rootContextDir, DESIGN_NAMES)) || null;
-  let envContextDir = null;
-  if (productPath === null && designPath === null) {
-    envContextDir = resolveEnvContextDir(absCwd, env);
-    if (envContextDir) {
-      productPath = firstExisting(envContextDir, PRODUCT_NAMES);
-      designPath = firstExisting(envContextDir, DESIGN_NAMES);
-    }
-  }
-  const contextDir = productPath ? dirname(productPath) : designPath ? dirname(designPath) : envContextDir ?? project.projectRoot;
+  const productPath = (projectContextDir && firstExisting(projectContextDir, PRODUCT_NAMES)) || (rootContextDir && firstExisting(rootContextDir, PRODUCT_NAMES)) || null;
+  const designPath = (projectContextDir && firstExisting(projectContextDir, DESIGN_NAMES)) || (rootContextDir && firstExisting(rootContextDir, DESIGN_NAMES)) || null;
+  const contextDir = productPath ? dirname(productPath) : designPath ? dirname(designPath) : project.projectRoot;
   return { contextDir, productPath, designPath, projectRoot: project.projectRoot, repoRoot: project.repoRoot, isMonorepo: project.isMonorepo, targetDir: project.targetDir };
 }
 
-/** Everything the context job reads: the records' text, the surface brief, the platform, whether the project already has a look. */
+/** Everything the context job reads: the records' text, the platform, whether the project already has a look. */
 export function loadContext(cwd, options, env) {
   const resolved = resolveContext(cwd, options, env);
   const absCwd = resolve(cwd);
   const product = resolved.productPath ? safeRead(resolved.productPath) : null;
   const design = resolved.designPath ? safeRead(resolved.designPath) : null;
-  const target = hasTargetOption(options) ? options.targetPath : null;
-  const sr = resolveSurfaceBrief(resolved.projectRoot, target);
-  const brief = sr.brief;
   return {
     hasProduct: product !== null && product !== '',
     product,
@@ -299,11 +281,6 @@ export function loadContext(cwd, options, env) {
     design,
     designPath: resolved.designPath ? relative(absCwd, resolved.designPath) : null,
     contextDir: resolved.contextDir,
-    hasSurfaceBrief: brief !== null,
-    surfaceBrief: brief ? brief.text : null,
-    surfaceBriefPath: brief && brief.path ? relative(absCwd, brief.path) : null,
-    surfaceBriefReason: sr.reason,
-    surfaceBriefCandidates: sr.candidates.map((b) => ({ slug: b.slug, path: relative(absCwd, b.path ?? ''), primaryTarget: b.primaryTarget, relatedTargets: b.relatedTargets })),
     hasVisualImplementation: hasVisualImplementation(resolved.projectRoot),
     platform: extractPlatform(product),
     projectRoot: resolved.projectRoot,
@@ -526,9 +503,9 @@ function resolveWorkspaceProjectRoot(repoRoot, targetDir) {
 
 function isSelectableCandidate(repoRoot, rel, groups) {
   const relSegments = rel.split('/').filter(Boolean);
-  const [impeccable, pkg] = groups;
-  if (isExcludedByWorkspacePattern(relSegments, impeccable)) return false;
-  for (const pattern of impeccable) {
+  const [explicit, pkg] = groups;
+  if (isExcludedByWorkspacePattern(relSegments, explicit)) return false;
+  for (const pattern of explicit) {
     const boundary = projectRootFromWorkspacePattern(repoRoot, relSegments, pattern);
     if (boundary !== null) return resolve(boundary) === resolve(join(repoRoot, ...relSegments));
   }
@@ -596,28 +573,18 @@ function workspacePatternMatchesRel(pattern, relSegments) {
   return segs.every((p, i) => segmentMatches(p, relSegments[i]));
 }
 
-/** [the `.impeccable/config.json` projectRoots patterns, the package manager's workspace patterns]. */
+/**
+ * [explicit project roots, the package manager's workspace patterns]. The engine
+ * read the first group from Impeccable's own settings (`projectRoots`); the plugin
+ * reads none, so it is always empty and the workspaces decide.
+ */
 export function readProjectPatternGroups(repoRoot) {
   const pkg = [...readPackageWorkspaces(repoRoot), ...readPnpmWorkspaces(repoRoot), ...readLernaWorkspaces(repoRoot)].filter((p) => p !== '');
-  return [readImpeccableProjectRoots(repoRoot), pkg];
+  return [[], pkg];
 }
 
 const readProjectPatterns = (repoRoot) => readProjectPatternGroups(repoRoot).flat();
 
-export function readImpeccableProjectRoots(repoRoot) {
-  const patterns = [];
-  for (const name of ['config.json', 'config.local.json']) {
-    const cfg = readJson(join(repoRoot, '.impeccable', name));
-    const arr = cfg && typeof cfg === 'object' ? cfg.projectRoots : undefined;
-    if (!Array.isArray(arr)) continue;
-    for (const entry of arr) {
-      if (typeof entry !== 'string') continue;
-      const t = entry.trim();
-      if (t) patterns.push(t);
-    }
-  }
-  return patterns;
-}
 
 function valueStrings(v) {
   if (!Array.isArray(v)) return [];
@@ -864,46 +831,8 @@ export function hasVisualImplementation(projectRoot) {
 const SLUG_MAX = 50;
 const SLUG_HASH_LEN = 8;
 
-const getSurfaceBriefDir = (projectRoot) => join(projectRoot, '.impeccable', 'surfaces');
 
-function normalizeRouteTarget(route) {
-  if (!route.startsWith('/') || route.includes('..')) return null;
-  const cut = route.split(/[?#]/)[0];
-  const collapsed = cut.replace(/\/+/g, '/');
-  const stripped = collapsed.endsWith('/') ? collapsed.slice(0, -1) : collapsed;
-  return `route:${stripped === '' ? '/' : stripped}`;
-}
 
-function normalizeSurfaceTarget(target, projectRoot) {
-  if (target === null || target === undefined) return null;
-  const trimmed = target.trim();
-  if (!trimmed) return null;
-  const lower = trimmed.toLowerCase();
-  if (lower.startsWith('http://') || lower.startsWith('https://')) {
-    let u;
-    try {
-      u = new URL(trimmed);
-    } catch {
-      return null;
-    }
-    u.hash = '';
-    u.search = '';
-    const s = u.toString().replace(/\/$/, '');
-    return s === '' ? u.origin : s;
-  }
-  if (lower.startsWith('route:')) return normalizeRouteTarget(trimmed.slice(trimmed.indexOf(':') + 1).trim());
-  if (trimmed === '/') return normalizeRouteTarget(trimmed);
-  if (trimmed.startsWith('/')) {
-    const absolute = resolve(projectRoot, trimmed);
-    const rel = relative(projectRoot, absolute);
-    const isProjectFile = rel !== '' && !rel.startsWith('..') && !isAbsolute(rel);
-    if (!isProjectFile && !exists(absolute)) return normalizeRouteTarget(trimmed);
-  }
-  const abs = isAbsolute(trimmed) ? trimmed : resolve(projectRoot, trimmed);
-  const rel = relative(projectRoot, abs);
-  if (rel === '' || rel === '.' || rel.startsWith('..') || isAbsolute(rel)) return null;
-  return rel;
-}
 
 function normalizedKebab(value) {
   const n = value.toLowerCase().split(/[^a-z0-9]/).filter(Boolean).join('-');
@@ -943,87 +872,3 @@ function slugFromTargetUsing(resolved, cwd, slugger) {
 
 export const slugFromTarget = (resolved, cwd) => slugFromTargetUsing(resolved, cwd, kebab);
 export const legacySlugFromTarget = (resolved, cwd) => slugFromTargetUsing(resolved, cwd, legacyKebab);
-
-function briefPathForTarget(target, projectRoot, slugger) {
-  const normalized = normalizeSurfaceTarget(target, projectRoot);
-  if (normalized === null) return null;
-  const input = normalized.startsWith('route:') ? `route${normalized.slice('route:'.length)}` : normalized;
-  const slug = slugFromTargetUsing(input, projectRoot, slugger);
-  return slug === null ? null : join(getSurfaceBriefDir(projectRoot), `${slug}.md`);
-}
-
-function splitFrontmatter(text) {
-  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-  return m ? { inner: m[1], length: m[0].length } : null;
-}
-
-function parseSurfaceBrief(text, filePath) {
-  const meta = {};
-  const fm = splitFrontmatter(text);
-  if (fm) {
-    for (let line of fm.inner.split('\n')) {
-      if (line.endsWith('\r')) line = line.slice(0, -1);
-      const colon = line.indexOf(':');
-      if (colon === -1) continue;
-      const key = line.slice(0, colon).trim();
-      const raw = line.slice(colon + 1).trim();
-      if (!key) continue;
-      if (/^[[{"]/.test(raw) || /^(true|false|null|-?\d+(\.\d+)?)$/.test(raw)) {
-        try {
-          meta[key] = JSON.parse(raw);
-          continue;
-        } catch {
-          // falls through to the string value
-        }
-      }
-      meta[key] = stripOneQuoteEachEnd(raw);
-    }
-  }
-  const primaryTarget = typeof meta.primary_target === 'string' ? meta.primary_target : null;
-  const relatedTargets = Array.isArray(meta.related_targets) ? meta.related_targets.filter((v) => typeof v === 'string') : [];
-  const slug = typeof meta.slug === 'string' ? meta.slug : filePath ? basename(filePath, '.md') : null;
-  const targets = [...(primaryTarget ? [primaryTarget] : []), ...relatedTargets.filter(Boolean)];
-  return { path: filePath, text, slug, primaryTarget, relatedTargets, targets };
-}
-
-export function listSurfaceBriefs(projectRoot) {
-  const dir = getSurfaceBriefDir(projectRoot);
-  let names;
-  try {
-    names = readdirSync(dir);
-  } catch {
-    return [];
-  }
-  return names
-    .filter((n) => n.endsWith('.md'))
-    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
-    .map((name) => {
-      const fp = join(dir, name);
-      const t = safeRead(fp);
-      return t === null ? null : parseSurfaceBrief(t, fp);
-    })
-    .filter(Boolean);
-}
-
-/** The surface brief for a target: { brief, candidates, reason }. */
-export function resolveSurfaceBrief(projectRoot, target) {
-  const briefs = listSurfaceBriefs(projectRoot);
-  if (!target) {
-    const n = briefs.length;
-    return { brief: n === 1 ? briefs[0] : null, reason: n === 1 ? 'only-brief' : n > 1 ? 'ambiguous' : 'none', candidates: briefs };
-  }
-  const normalized = normalizeSurfaceTarget(target, projectRoot);
-  if (normalized === null) return { brief: null, candidates: briefs, reason: 'invalid-target' };
-  const exactPath = briefPathForTarget(normalized, projectRoot, kebab);
-  const legacyPath = briefPathForTarget(normalized, projectRoot, legacyKebab);
-  const exact =
-    briefs.find((b) => b.path === exactPath && (b.targets.length === 0 || b.targets.includes(normalized))) ??
-    briefs.find((b) => b.path === legacyPath && b.targets.includes(normalized));
-  if (exact) return { brief: exact, candidates: briefs, reason: 'slug' };
-  const mapped = briefs.filter((b) => b.targets.includes(normalized));
-  const n = mapped.length;
-  return { brief: n === 1 ? mapped[0] : null, candidates: n > 1 ? mapped : briefs, reason: n === 1 ? 'mapping' : n > 1 ? 'ambiguous-target' : 'not-found' };
-}
-
-/** Where the surface brief for a target lives, or null when the target is not concrete. */
-export const surfaceBriefPathForTarget = (target, projectRoot) => briefPathForTarget(target, projectRoot, kebab);

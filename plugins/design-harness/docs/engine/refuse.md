@@ -11,8 +11,7 @@ Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0)
 „Refuse" section of its `craft-floor.md`, with that guide's „Motion" check, the taste
 in its other checks and its closing line, rewritten as the plugin's own text; the
 list's items are kept word for word. A project's „Design-run instructions" that cite the
-„Refuse" list of `skills/impeccable/reference/craft-floor.md` mean this list, item for
-item.
+„Refuse" list of Impeccable's `craft-floor.md` mean this list, item for item.
 
 ## Earning an item
 

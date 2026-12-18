@@ -55,8 +55,8 @@ picture matches the first.
   photograph (`docs/site/core.md` → 3 → „A generated picture on the page"); without the image tool's key it makes none
   (both: `docs/site/core.md` → „Build paths" → „Without image generation").
 - **A style recorded from finished pictures.** A direction's pictures are usually made
-  from its comp with Impeccable's own generator (`design-harness impeccable
-  generate-image`), not with the image tool. When such a direction ships, its style is
+  from its comp with the picture maker (`design-harness generate-image`), not with the
+  image tool. When such a direction ships, its style is
   recorded anyway: a style file written from the pictures' prompts and the brief's
   pictures rule, with the approved pictures as its reference images (PNG, through
   `design-harness image adopt <style> <picture.png>`). From then on later pictures in
@@ -84,9 +84,9 @@ replaced, so when a set is regenerated for a fault, the reference is regenerated
 swapped first. A capture of another site never goes to an image generator as a
 reference (`docs/site/core.md` → 3 → „Before the directions or the compositions").
 
-**Never run Impeccable's `embed-prompt` on a file under the served folder:** the prompt
-and the provenance live in the sources record, and anything embedded in a served file
-ships at a public URL.
+**Never embed a prompt in a file under the served folder:** the prompt and the
+provenance live in the sources record, and anything embedded in a served file ships at a
+public URL.
 
 ## Captures of the app
 

@@ -17,10 +17,28 @@
  */
 export const TOOLS = [
   {
-    name: 'impeccable',
+    name: 'context',
     run: 'node',
-    path: 'tools/impeccable/impeccable.mjs',
-    summary: "the jobs the runs call: context, concept-seed, critique-storage and generate-image in the plugin's own code; detect and live-server through the vendored engine",
+    path: 'tools/context/context.mjs',
+    summary: "a surface's PRODUCT.md and DESIGN.md for an agent at a run's start, where they resolved from, and what the machine offers for pictures",
+  },
+  {
+    name: 'concept-seed',
+    run: 'node',
+    path: 'tools/concept-seed/concept-seed.mjs',
+    summary: "the deal: which three of an agent's candidate structures reach the owner, reproducible from its key",
+  },
+  {
+    name: 'critique-storage',
+    run: 'node',
+    path: 'tools/critique-storage/critique-storage.mjs',
+    summary: "a run's dated critique snapshots, kept under .design-harness/critique/",
+  },
+  {
+    name: 'generate-image',
+    run: 'node',
+    path: 'tools/generate-image/generate-image.mjs',
+    summary: "one picture from OpenAI's image API, billed to the user's key, its prompt embedded",
   },
   {
     name: 'static-server',

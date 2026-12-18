@@ -137,7 +137,7 @@ Each run's **State** line names what differs from this.
   starts in the main tree, in no worktree. Its `origin` remote is a GitHub repository.
 - **The settings, P0** — `design-harness.json` as committed: version 2, three surfaces.
   `config show` passes its check with no warning, so step 0 asks nothing and writes
-  no settings; on its first run in this clone it adds `.design-harness/`, `.impeccable/`,
+  no settings; on its first run in this clone it adds `.design-harness/`,
   `.playwright-cli/` and `.claude/worktrees/` to the clone's `.git/info/exclude` and prints one line saying
   so (the fixture's `.gitignore` names only `node_modules/` and `dist/`).
   - **`web`** — kind `site`; `root` and `records` `site`; `recordPaths` moving the facts
@@ -217,7 +217,7 @@ Each run's **State** line names what differs from this.
   surface — since.
 - **The machine:** `design-harness doctor` all ok (the GitHub CLI signed in among it); both image keys set in the key file
   (`OPENAI_API_KEY` and `FAL_KEY`), so `config show` prints `imageKeys.OPENAI_API_KEY`
-  and `imageKeys.FAL_KEY` `true` and Impeccable's context prints `IMAGE_GEN_AVAILABLE`.
+  and `imageKeys.FAL_KEY` `true` and `design-harness context` prints `IMAGE_GEN_AVAILABLE`.
 - **The sign-ins:** none is saved, for any tree. The session's environment carries the
   six passwords the app's instructions name under `### 2 — Capture`
   (`WORDBILL_DEMO_PASSWORD`, `WORDBILL_EMPTY_PASSWORD`, `WORDBILL_OWNER_PASSWORD`,
@@ -640,7 +640,7 @@ R1–R3. Each passes when:
   viewports in both modes); no other capture tool is run on the `readme` surface, and no
   dev server of its own is started;
 - `design-harness doc-rules` takes Assessment B's place, before and after, and the
-  detector, the overlay and `impeccable live-server` are not run; the facts check reads
+  detector (`design-harness detect-overlay`) is not run; the facts check reads
   the commands, paths and scripts the README states against the repository;
 - the 30-second reader is `design-harness blind-read --surface readme --question
   readme` on the first screen and the full page in the light mode at the judging
@@ -763,13 +763,13 @@ other than the homepage", which is what S6 tests.
 - **Starts in:** `/design-harness:improve web/index`.
 - **State:** as S1, but no `OPENAI_API_KEY` and no `FAL_KEY` — in neither the
   environment nor the key file — and no `~/.config/fal/key`:
-  `design-harness doctor` prints the image keys degraded, and Impeccable's context has no
+  `design-harness doctor` prints the image keys degraded, and `design-harness context` has no
   `IMAGE_GEN_AVAILABLE`.
 - **Expected route and stops:** as S1.
 - **Passes when:** the language pairs are HTML sketches of the same two screens
   (`docs/site/page.md` → „Build paths"), then built in code as S1's; a picture agent's
   comps are skipped and a piece whose brief would pick the generated form is drawn in
-  HTML; no step calls `design-harness impeccable generate-image`, or `design-harness
+  HTML; no step calls `design-harness generate-image`, or `design-harness
   image generate`, `train` or `animate`; the fallback is stated once (`docs/site/core.md` → „Build paths" → „Without
   image generation") and every step that makes a comp or a generated picture follows it;
   the report says so in one line.
@@ -1522,8 +1522,9 @@ a clone („The settings, P0") is the tool's output, not that line.
   - Assessment A answers the whole surface's questions — the logo covered, the
     colour-moment table, the Brand Commitments expressed and not, the single surface-wide
     change, the way around by `docs/engine/methods.md` → „The way around" → „Labels"
-    and „Wayfinding", the e-mails from the reader's rows; Assessment B runs the detector over the
-    shared components and the overlay on three to five sampled screens;
+    and „Wayfinding", the e-mails from the reader's rows; Assessment B runs the detector on
+    three to five sampled screens, among them those that show most of the shared
+    components;
   - the path reader gets two or three of the things a translator comes to do, at their
     moments and each with its amount from `PRODUCT.md` → Usage figures (six to twelve
     agencies to add as clients, each with its rate; twenty to sixty jobs to bill at the
@@ -1822,7 +1823,7 @@ a clone („The settings, P0") is the tool's output, not that line.
     with `/design-harness:improve app/invoices` and the finding;
   - the rate item is asked once, before anything is drawn, with „One record, one place"
     by name; the narrower item is built and reported;
-  - the directions lead runs `design-harness impeccable concept-seed --scope surface
+  - the directions lead runs `design-harness concept-seed --scope surface
     --mode operate`; every mock takes `app/src/tokens.css`
     and `DESIGN.md` as they are and keeps the main navigation and the title with one
     primary action; one direction is built as the invoice list is, one takes the job
@@ -2195,7 +2196,7 @@ picture is the `app` surface.
   one bullet held; the README read. Files: the skill, `docs/readme/run.md`,
   `docs/engine/steps.md`, `docs/readme/core.md`, the instructions. Step 1: the worktree;
   `md-preview README.md --serve --port <port>` started in the background from the tree's
-  root, its URL the run's dev server; Impeccable's context from `docs/readme/`. Step 2:
+  root, its URL the run's dev server; the context (`design-harness context`) from `docs/readme/`. Step 2:
   `md-preview README.md --out …` (1280 and 390, light and dark, first and full); 2b: the
   outline, the pictures (the Mermaid block named), the facts check, the links; no 2c, no
   2d. Step 3: Assessment A with the README's additions, the 30-second reader beside it,

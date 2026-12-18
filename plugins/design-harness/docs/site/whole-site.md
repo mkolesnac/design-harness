@@ -16,7 +16,7 @@ sentence of any of them.
 
 One picture of the whole site, so a redesign sets the site's direction once; the page
 runs it queues then build on it. The judging context is the site's `PRODUCT.md`, with
-its `DESIGN.md` — named by Impeccable's context and read by path — as the incumbent
+its `DESIGN.md` — named by the context (`design-harness context`) and read by path — as the incumbent
 look.
 
 ## Where a site run stops

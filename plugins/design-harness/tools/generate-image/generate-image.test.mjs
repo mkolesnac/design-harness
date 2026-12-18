@@ -15,7 +15,7 @@ import {
   sniffedType,
   svgFake,
   urlFileName,
-} from './generateImage.mjs';
+} from './generate-image.mjs';
 
 // The 4x1 RGBA PNG (clear, partial, near-opaque and opaque pixels) the engine's own tests answer with.
 const PNG_B64 = 'iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAGklEQVR4nGP4////f7mAigYGBgaG/////wMAUdQJXhk2RAEAAAAASUVORK5CYII=';
@@ -93,8 +93,8 @@ describe('argument errors', () => {
   });
 });
 
-describe('the fake mode (IMPECCABLE_IMAGE_GEN_FAKE)', () => {
-  const env = { IMPECCABLE_IMAGE_GEN_FAKE: '1' };
+describe('the fake mode (DESIGN_HARNESS_IMAGE_FAKE)', () => {
+  const env = { DESIGN_HARNESS_IMAGE_FAKE: '1' };
 
   test('draws a synthetic PNG at the asked size, with no request and no key, even for a URL ref', async () => {
     const r = await run(['--prompt', 'A calm invoice list', '--out', 'comp.png', '--size', '64x48', '--ref', 'https://refs.example.test/a.webp'], { env });
@@ -143,19 +143,6 @@ describe('the fake mode (IMPECCABLE_IMAGE_GEN_FAKE)', () => {
     const r = await run(['--prompt', 'p', '--out', 'nodir/a.png'], { env });
     expect([r.code, r.stdout, r.stderr]).toEqual([1, '', "Error: ENOENT: no such file or directory, open 'nodir/a.png'\n"]);
   });
-
-  test("marks a decision page's declared slot as generated", async () => {
-    const cwd = tempDir();
-    mkdirSync(join(cwd, '.impeccable/questions'), { recursive: true });
-    mkdirSync(join(cwd, '.impeccable/mocks/decision'), { recursive: true });
-    writeFileSync(join(cwd, '.impeccable/questions/k1.hand.json'), JSON.stringify({ id: 'abc123', comps: ['.impeccable/mocks/decision/a.png'] }));
-    const r = await run(['--prompt', 'p', '--out', '.impeccable/mocks/decision/a.png', '--size', '8x8'], { env, cwd });
-    expect(r.code).toBe(0);
-    const generated = join(cwd, '.impeccable/questions/k1.generated');
-    expect(readdirSync(generated)).toEqual(['bc804e5cae3cb360-abc123.json']);
-    expect(readFileSync(join(generated, 'bc804e5cae3cb360-abc123.json'), 'utf8')).toBe('{"slot":".impeccable/mocks/decision/a.png","hand":"abc123"}');
-    expect(readFileSync(join(cwd, '.impeccable/questions/.gitignore'), 'utf8')).toBe('# Written by Impeccable: local runtime state, never committed.\n*\n');
-  });
 });
 
 describe('a call to the API (stubbed)', () => {
@@ -176,7 +163,7 @@ describe('a call to the API (stubbed)', () => {
     const body = req.body.toString('latin1');
     if (edit) {
       expect(req.url).toBe('https://api.openai.com/v1/images/edits');
-      const boundary = /^multipart\/form-data; boundary=(----impeccable[0-9a-f]+)$/.exec(req.headers['Content-Type'])[1];
+      const boundary = /^multipart\/form-data; boundary=(----design-harness[0-9a-f]+)$/.exec(req.headers['Content-Type'])[1];
       const field = (n, v) => `--${boundary}\r\nContent-Disposition: form-data; name="${n}"\r\n\r\n${v}\r\n`;
       let expected = field('model', usedModel) + field('prompt', 'Comp regression') + field('size', '1536x1024') + field('quality', 'high') + field('n', '1');
       if (background) expected += field('background', background) + field('output_format', 'png');
@@ -192,12 +179,12 @@ describe('a call to the API (stubbed)', () => {
     }
     const sidecar = JSON.parse(readFileSync(join(cwd, 'comp.png.json'), 'utf8'));
     expect(Object.keys(sidecar)).toEqual(['prompt', 'createdAt', 'tool', 'model', ...(background ? ['background', 'outputFormat'] : []), ...(edit ? ['refs'] : [])]);
-    expect(sidecar).toMatchObject({ prompt: 'Comp regression', tool: 'impeccable generate-image', model: usedModel });
+    expect(sidecar).toMatchObject({ prompt: 'Comp regression', tool: 'design-harness generate-image', model: usedModel });
     if (edit) expect(sidecar.refs).toEqual(['ref.png']);
     // The prompt is embedded before IEND; every image chunk is kept.
     const image = readFileSync(join(cwd, 'comp.png'));
     expect(image.subarray(0, PNG.length - 12).equals(PNG.subarray(0, PNG.length - 12))).toBe(true);
-    expect(image.toString('latin1')).toContain('tEXtimpeccable:prompt\0Comp regression');
+    expect(image.toString('latin1')).toContain('tEXtdesign-harness:prompt\0Comp regression');
     expect(r.stderr).toBe('');
     expect(r.stdout).toBe(`IMAGE: comp.png (1536x1024, high, ${usedModel}, billed to your OpenAI key); prompt embedded + sidecar at comp.png.json\n`);
   }
