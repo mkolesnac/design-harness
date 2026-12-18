@@ -215,7 +215,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   the procedure is reported done without them, its report naming the sets the commit
   will walk. The dry runs of `tests/dry-runs/scenarios.md` are walked in its sets,
   one fresh walker per set, in the order below: the `design-harness:dry-run-walker` agent,
-  or a general-purpose agent told to read the `brief.md` that `tests/dry-runs/ledger.mjs
+  or a general-purpose agent on Opus at medium effort told to read the `brief.md` that `tests/dry-runs/ledger.mjs
   reading` writes (`agents/dry-run-walker.md`'s body, then the set, the plugin root and the
   reading's parts), which does the same and asks besides for the block of passages the
   ledger records (below). In this repository it is always the latter, the
@@ -258,7 +258,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
      what counts as a note, what `auto`, `--spec` and `--verify` do, what the report
      holds — and search `docs/` and `skills/` for every passage that states it
      (`grep -rn`); a rule stated in several places is edited in all of them, in the same
-     pass. Then one fresh `general-purpose` agent is given the diff and only the files
+     pass. Then one fresh `general-purpose` agent (Opus at medium effort) is given the diff and only the files
      those searches found, and asked one thing: does any passage now contradict another,
      or still name what the change removed? The contradictions and stale names it finds
      are fixed before the first walker starts; anything else it suggests is a note, judged

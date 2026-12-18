@@ -136,7 +136,7 @@ above, before the trial), then the first set alone until it passes, then the oth
 fresh walker per set, each given this branch's plugin root
 (`<tree root>/plugins/design-harness`, never another tree's) and the parts `ledger.mjs reading <set>
 --base <main>` prints, as `/commit` step 4 → „The dry runs" item 2 says. The
-walker is a `general-purpose` agent told to read first the `brief.md` that `ledger.mjs
+walker is a `general-purpose` agent on Opus at medium effort (`model: opus`, `effort: medium`, as `/commit` says) told to read first the `brief.md` that `ledger.mjs
 reading` writes from this tree (the body of `plugins/design-harness/agents/dry-run-walker.md`,
 then the walk), as `/commit` step 4 → „The dry runs" item 2 says, never the installed plugin's agent. Where
 `status` names runs of a set, the walker walks those alone (`reading <set> … --runs <ids>`).

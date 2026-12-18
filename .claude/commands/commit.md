@@ -208,8 +208,9 @@ the next parallel round starts, and what the owner takes joins this change: it c
 walk at most, where a landing of its own walks every set again.
 
 1. Find every passage that states a rule the change touches and edit them together, then
-   have one fresh `general-purpose` agent, given the staged diff and only those files,
-   say whether any passage contradicts another or still names what the change removed.
+   have one fresh `general-purpose` agent (`model: opus`, `effort: medium`: it reads a
+   handful of files, and a contradiction it misses a walk still finds), given the staged
+   diff and only those files, say whether any passage contradicts another or still names what the change removed.
    Fix and stage the contradictions and stale names it finds; what else it suggests is a
    note. The notes are judged now, before any set walks, by step 7's agent and bar, and the
    owner is asked once which of the kept ones this change takes, each as a commit of its own.
@@ -220,7 +221,7 @@ walk at most, where a landing of its own walks every set again.
    `ledger.mjs reading <set> --out <scratchpad>/set-<set> --base <HEAD, or main in a
    worktree>` prints, made anew for every walk. They are its whole reading and the change to
    it: its brief says to read every part in full, one Read call each (`allow_large`),
-   in place of opening the files, and to open a file only to find a passage again. A walker is a `general-purpose` agent whose prompt only tells it to read first, in full,
+   in place of opening the files, and to open a file only to find a passage again. A walker is a `general-purpose` agent on Opus at medium effort (`model: opus`, `effort: medium`: on a past text with a known failure it caught what a walker at the default effort caught, in less time; Sonnet missed it, and read a fraction of the set) whose prompt only tells it to read first, in full,
    the `brief.md` that `ledger.mjs reading` writes beside the parts (given `--change "<what
    the change is, in one line>"`), and to follow it as its instructions: the body of
    `plugins/design-harness/agents/dry-run-walker.md` as it is in this tree (all below its
@@ -306,8 +307,8 @@ test cannot.
    Every diagram must render, and each picture it saves (light and dark theme) is looked
    at against „Writing docs for people". A fix is made, staged and rendered again.
 3. **A new or rewritten reader-facing doc gets a fresh reader.** Where the commit adds
-   such a doc, or rewrites a whole section of one, one fresh `general-purpose` agent reads
-   only that doc, with no access to the repository. It answers the questions a newcomer
+   such a doc, or rewrites a whole section of one, one fresh `general-purpose` agent
+   (`model: sonnet`: it stands in for a newcomer, and needs no more) reads only that doc, with no access to the repository. It answers the questions a newcomer
    would ask of it and names every term it met unexplained, everything it had to guess,
    and every place it got lost. Each finding is fixed in the doc and staged.
 
@@ -336,7 +337,7 @@ A follow-up is anything this session would propose doing next: a note from step 
 or its rules agent, something noticed while making the change, a gap the change leaves. It
 is done in this session, while the problem is in hand, or not at all: nothing is saved for
 later. The session that proposed a follow-up is a poor judge of it, so when there is any,
-one fresh `general-purpose` agent judges them before the report. It is given the list
+one fresh `general-purpose` agent (`model: sonnet`) judges them before the report. It is given the list
 (each item as proposed, with the passage or file it concerns), the commit's diff and this
 step's bar; it reads and searches the repository to answer, and changes no file.
 
