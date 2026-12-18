@@ -45,7 +45,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   docs/site/, docs/ui/              the marketing-site procedure; the product-UI procedure
   docs/readme/                      the README procedure; sync.md, the README's part of a sync
   docs/settings.md                  the settings file, the records layout, the plugin's defaults
-  docs/maintaining.md               changing the procedure, the dry runs, updating the vendored Impeccable
+  docs/maintaining.md               changing the procedure, the dry runs, updating Impeccable's detector
   docs/how-it-works.md              the plain-language guide for a project's owner (CLAUDE.md → "Writing docs for people")
   tests/                            plugin-wide tests; tests/dry-runs/scenarios.md, the dry runs
   tests/dry-runs/ledger.mjs         which sets a change walks (sets.mjs: each set's reading; passed.json: the ledger)
@@ -114,7 +114,11 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
 - **Project state** a tool writes goes under `<main tree>/.design-harness/` (from
   `lib/projectRoot.mjs`), user state under `~/.cache/design-harness/<project-slug>/`, a
   session's record of the sheets it made and showed the owner under
-  `~/.cache/design-harness/sessions/<session id>/` (`lib/sheets.mjs`).
+  `~/.cache/design-harness/sessions/<session id>/` (`lib/sheets.mjs`). Two tools keep
+  theirs where they run: `critique-storage` under the `.design-harness/` of the project
+  root it resolves from its working folder, `concept-seed` under that of its working
+  folder (a surface's root or a worktree), with the seed salt at
+  `~/.cache/design-harness/seed-salt` (else beside the ledger).
 - **Pages are looked at with `playwright-cli`.** Checking the fixture site, a tool's
   output or an app while working on the plugin goes through `playwright-cli` in a named
   session, or a `design-harness` capture tool — never Claude in Chrome: it drives the
@@ -195,7 +199,7 @@ the runs and for maintainers reading the history.
 ## Changing the procedure
 
 Changing a step, a stop or a fallback of the procedure (`docs/engine/`, `docs/site/`,
-`docs/ui/`, the skills), running the dry runs, and updating the vendored Impeccable follow
+`docs/ui/`, the skills), running the dry runs, and updating Impeccable's detector follow
 `plugins/design-harness/docs/maintaining.md`.
 
 Every change reaches `main` through a pull request on GitHub, whoever makes it and from

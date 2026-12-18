@@ -143,9 +143,12 @@ the picture maker (the site's procedure) and the detector (step 3) are its own c
   the format `docs/engine/setup.md` → „`DESIGN.md`" gives. A rework that changes the look
   rewrites it the way `docs/engine/directions.md` → „What a run starts from" and that
   section say; a change to product behaviour goes where the procedure says. No
-  design.json and no direction contract is left in the repo. The deal's ledger and the
-  critiques' records are kept in the surface's `.design-harness/` folder, which stays
-  untracked (`design-harness config show`, which step 0 runs, has git ignore it).
+  design.json and no direction contract is left in the repo. The deal's ledger is kept
+  in the `.design-harness/` folder of the surface's root, where the deal runs
+  (`docs/engine/directions.md` → „Running it"), and the critiques' records in that of
+  the project root `critique-storage` resolves from the folder it runs in; both stay
+  untracked (`design-harness config show`, which step 0 runs, has git ignore every
+  `.design-harness/` folder).
 - **Context:** run `design-harness context --target <path>` once, from the
   surface's project root (`surfaces.<s>.root`), then `cd` back to the project root
   before the next agent starts (subagents start in the session's current directory,
@@ -157,8 +160,9 @@ the picture maker (the site's procedure) and the detector (step 3) are its own c
   their paths in its prompt and reads them itself. A surface with no `DESIGN.md` yet
   (a brand-new site) has no recorded look: the agents are told so, and judge the
   build as it stands; step 4's print says so in one line.
-- **Nothing of Impeccable's own is run**: no skill, command or engine of it, and no
-  file it keeps is read.
+- **Nothing of Impeccable's own is run but its in-page detector**, which the plugin
+  carries and `design-harness detect-overlay` loads: no skill, command or engine of it,
+  and no file it keeps is read.
 
 ## Who does what
 
@@ -699,7 +703,7 @@ its fields join 2b's field table and its states the capture list.
 
 Run the two assessments (`docs/engine/assessments.md` → „The two assessments") as
 background `general-purpose` agents. **Assessment B starts right after step 1**, beside
-the inventory and capture agents, since it needs only the markup and the live page;
+the inventory and capture agents, since it needs only the live page;
 **Assessment A — and beside it any agent the procedure starts with it — starts when
 the captures and the inventories are back.**
 
@@ -769,8 +773,10 @@ the captures and the inventories are back.**
   `design-harness detect-overlay --surface <s> --base <dev server URL> --pages <paths>
   --out <dir>` (its viewports default to `surfaces.<s>.viewports.default`; a `ui`
   surface's routes are overlaid with its saved sign-in, as step 2 → „Signing in"
-  captures them, and an exit 3 is handled as there),
-  never a hand-written injection script.
+  captures them, and an exit 3 is handled as there; where the surface's
+  „Design-run instructions" name checks to switch off, `--rules-off <ids>` with the
+  whole list, since it replaces the default one: those the instructions name and, on a
+  `ui` surface, `defaults.detector.offOnUi`'s), never a hand-written injection script.
 
 When they return (and whatever the procedure runs before the synthesis is done),
 synthesize them (`docs/engine/assessments.md` → „The synthesis"). Then take the user's
@@ -1045,8 +1051,9 @@ without seeing any screenshot:
     interactive parts — what it could not get through is named not walked, with its
     reason — `design-harness crop`), never a `run-code` script;
   - run `design-harness detect-overlay --surface <s> --base <dev server URL> --pages
-    <the changed pages> --out <dir>` once over the pages the build changed and fix what
-    is real;
+    <the changed pages> --out <dir>` once over the pages the build changed, as step 3
+    runs it (a `ui` surface's saved sign-in, an exit 3, `--rules-off`), and fix what is
+    real;
   - commit the build on the run's branch (one sentence in the project's style; nothing
     reaches the integration branch: the owner merges), then run the surface's checks —
     each command of `surfaces.<s>.checks`, in order, once, immediately before

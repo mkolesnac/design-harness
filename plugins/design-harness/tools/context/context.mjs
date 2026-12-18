@@ -12,12 +12,12 @@
  * picks the workspace; at a monorepo's root without one it lists the workspaces
  * instead (TARGET_SELECTION_REQUIRED).
  *
- * Its blocks, separated by `---`: `# PRODUCT.md`, `# DESIGN.md` (or the lines for
- * a folder without them: NO_PRODUCT_MD, EXISTING_VISUAL_SYSTEM, LOOK_UNDOCUMENTED,
- * NO_LOOK_YET), RESOLVED_CONTEXT (JSON: the target, the project and repository
+ * Its blocks, separated by `---`: `# PRODUCT.md` (or, without it, NO_PRODUCT_MD and
+ * EXISTING_VISUAL_SYSTEM), `# DESIGN.md`, RESOLVED_CONTEXT (JSON: the target, the project and repository
  * roots, the records' paths, whether code holds a look, the platform),
- * MONOREPO_TARGET_REQUIRED where it applies, IMAGE_GEN_AVAILABLE where an OpenAI
- * key is set, IMAGE_TOOLS, and a WARNING for an unrecognised `## Platform`.
+ * IMAGE_GEN_AVAILABLE where an OpenAI key is set, MONOREPO_TARGET_REQUIRED where
+ * it applies, LOOK_UNDOCUMENTED or NO_LOOK_YET where PRODUCT.md has no DESIGN.md
+ * beside it, IMAGE_TOOLS, and a WARNING for an unrecognised `## Platform`.
  *
  * Derived from Impeccable 0.1.18 (github.com/pbakaus/impeccable, Apache-2.0):
  * crates/context/src/context_cli.rs, ported to Node, with the project and
@@ -86,7 +86,7 @@ function appendImageGen(parts, env) {
   parts.push([
     'IMAGE_GEN_AVAILABLE: an OpenAI key is set, so pictures can be made with',
     `\`design-harness generate-image --prompt "..." --out <file>\` (${IMAGE_MODEL}, billed to the owner's key; say so before the first one).`,
-    'A harness that has an image tool of its own uses that first.',
+    'A design run makes its pictures with it, as its procedure says; outside a design run, a harness\'s own image tool comes first.',
   ].join(' '));
 }
 
@@ -183,13 +183,13 @@ export async function runContext(args, io) {
   }
   if (ctx.hasDesign) parts.doc('# DESIGN.md', ctx.designPath ?? '', ctx.design ?? '');
   appendResolvedContext(parts, ctx, options, targetExists);
+  appendImageGen(parts, env);
   if (shouldWarnMissingTarget(ctx, targetProvided, targetExists)) parts.push(missingTargetDirective());
   if (ctx.hasProduct && !ctx.hasDesign) {
     parts.push(ctx.hasVisualImplementation
       ? 'LOOK_UNDOCUMENTED: PRODUCT.md exists and DESIGN.md is missing, but the code holds the look as built: a change inherits it, and the missing DESIGN.md is a documentation gap (docs/engine/directions.md).'
       : 'NO_LOOK_YET: PRODUCT.md exists, but there is no DESIGN.md and no look in code yet: a look is made only where the surface\'s procedure opens one (docs/engine/directions.md).');
   }
-  appendImageGen(parts, env);
   appendImageTools(parts, env, probe);
   if (ctx.hasProduct && ctx.platform === null) {
     const raw = extractSectionValue(ctx.product, 'Platform');

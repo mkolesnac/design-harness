@@ -57,12 +57,13 @@ session lacks the answer, and none under `auto`.
   `design-harness context` resolves the README's `PRODUCT.md` and `DESIGN.md`, never a
   site's at the project root. This replaces `docs/engine/steps.md` → „The records and the
   context" → „Context"'s „from the surface's project root (`surfaces.<s>.root`)".
-- **Assessment B is not run** (below, 3): a README has no page of the project's own
-  for the detector, and GitHub's page is not the README's to judge; `design-harness
+- **Assessment B is not run** (below, 3): the detector runs on a served page, and a
+  README has none of its own: GitHub renders it, and GitHub's page around it is not
+  the README's to judge; `design-harness
   doc-rules` and the facts check take its place.
 - **Builds are written, not coded**: the builder writes the README in Markdown and draws
   its pictures as SVG sources filled from `DESIGN.md` (below, 5); no comp round, no
-  plates, no `build-phase`.
+  plates.
 
 ## Who does what
 

@@ -782,8 +782,8 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
 - **`defaults.detector.offOnUi`** — `overused-font`, `ai-color-palette`,
   `monotonous-spacing`: the detector's rules switched off on a `ui` surface's pages (new
   in 5.0), taste checks for marketing pages that call an app's plain, consistent screens
-  defects. Read by `design-harness detect-overlay` (a project's other list is passed with
-  `--rules-off`).
+  defects. Read by `design-harness detect-overlay` (`--rules-off` passes a whole list in its
+  place).
 - **`defaults.instructionsSection`** — `Design-run instructions`, the heading of
   `PRODUCT.md` the engine reads at step 0 (was `surfaces.<s>.records.siteRules`, a file).
 - **`defaults.checkScripts`** — `check`, `typecheck`, `lint`, `test`, `build`: the
@@ -976,7 +976,10 @@ Besides every key of the file, resolved: `settingsPath`, `projectRoot`, `mainTre
 parent of the git common dir), `tree` (the worktree's name, `main` in the main tree),
 `stateDir` (`<main tree>/.design-harness/`, the tools' project state — the craft-bar
 store, the spend ledger, the pending image generations, a replaced version-1 file, the
-record of each site's and README's last sync, the saved sign-ins, and the saved runs; git ignores it through the
+record of each site's and README's last sync, the saved sign-ins, and the saved runs; the critiques that
+`design-harness critique-storage` keeps go in the `.design-harness/` of the project root
+it resolves from where it runs, and the dealt hands that `concept-seed` keeps in the
+`.design-harness/` of the folder it runs in; git ignores every `.design-harness/` through the
 clone's `.git/info/exclude`, „How setup detects", item 5), `userStateDir` (`~/.cache/design-harness/<project-slug>/`), `port` (with `--port`), `surface` (with `--surface`), `defaults`, and `imageKeys` — whether
 each image key is set, `true` or `false`, never its value („The image keys"). Per
 surface:
