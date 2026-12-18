@@ -332,11 +332,12 @@ Then add to the root `.gitignore` (create it where there is none) each of
 `.design-harness/`, `.playwright-cli/` and `.claude/worktrees/` it does not name yet,
 whatever the project's surfaces — setup and `design-harness config show` have git ignore
 them in this clone only (its `.git/info/exclude`); the `.gitignore` does so for every
-clone: the tools' state lives in the first (at the root, and in a surface's folder for
-the deal and the critiques: `docs/engine/steps.md` → „The records and the context"),
+clone: the tools' state lives in the first (at the root, the critiques' records among
+it, and in a surface's folder for the deal: `docs/engine/steps.md` → „The records and the
+context"),
 `playwright-cli` leaves its page snapshots and console logs in the second, and a design
 run's worktrees (`EnterWorktree`) are made in the third. A `.gitignore` that names all
-three is left as it is; an `.impeccable/` line a 4.x setup added may stay or go.
+three is left as it is; an `.impeccable/` line a 4.x setup added stays: setup adds lines to the `.gitignore` and removes none.
 
 Then run `design-harness config show` from the project root. An error is fixed — a missing record
 written, a value or path setup recorded that is gone corrected by writing the settings
@@ -350,7 +351,10 @@ does not cover, which are not printed (`skills/improve/SKILL.md` → „A surfac
 commit, which would not hold these files otherwise. One commit, `design-harness: set up <the
 surfaces' names>`, on the branch the session sits on, of the files the report lists as written
 or changed, each staged by its path, with the settings file and every record of
-the surfaces set up that git does not hold as it stands (one a setup cut short had written).
+the surfaces set up that git does not hold as it stands (one a setup cut short had written),
+and the root `.gitignore` where only the lines this step names, added by a setup cut short,
+stand in it uncommitted (the report then lists it as changed, with
+the lines a setup cut short added).
 A file that already held uncommitted changes of the owner's before the setup changed it (a
 `CLAUDE.md`, the `.gitignore`) is left out, and the report names it: its edits are theirs to
 commit. Where the project's own commit checks refuse the commit, what they name in the setup's
@@ -364,7 +368,7 @@ Then the report, short, in this order:
 - **Written:** every file and folder the setup created, as a tree from the project root
   (`node_modules`, `dist`, every other path git ignores, and the craft-bar store left
   out), and every existing file it changed, with what changed (the root `.gitignore`:
-  the lines this step added; a surface's `CLAUDE.md` whose text changed: its everyday
+  the lines this step added, or that a setup cut short had added; a surface's `CLAUDE.md` whose text changed: its everyday
   section appended, or rewritten where the text between its lines differed).
 - **Kept:** every existing file it kept unchanged, a `CLAUDE.md` whose everyday section
   was rewritten with the text it already held among them.

@@ -380,6 +380,8 @@ lessons line and, where the run asks it, the settle line (`docs/engine/steps.md`
 starts `/design-harness:lessons <s>`, which files the session's lessons, when the owner
 says the work is done, before the settle question where the run asks it — or, on a run
 that ends building nothing and asks nothing at its end, at once, before it ends and
-before any offer to remove its worktree. A run that is a part of a creation prints no
+before any offer to remove its worktree. A run that ends with one line at step 0 or at
+step 1's first check, a note already met among them, starts none (`docs/engine/steps.md`
+→ 7 → „The lessons line"). A run that is a part of a creation prints no
 lessons line and starts no lessons: the creation does, once (`docs/engine/create.md` →
 „A part's start and end").

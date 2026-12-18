@@ -90,7 +90,8 @@ Joins step 2 of every whole-site run, on both routes.
   a page is captured by its walk alone: its walk's first screen stands for its first
   screen in the sample and in the site map (below, „The structure pass" → „The site
   map"); Assessment B's detector run over the sample (`design-harness detect-overlay`,
-  the shared step 3) is no capture and may take it at rest. Its section crops for
+  the shared step 3) is no capture and takes it at rest, its walked-only pieces not overlaid
+  (`docs/engine/assessments.md` → „Assessment B — detector and browser evidence"). Its section crops for
   Assessment A (`docs/site/core.md` → 2b, item 6) are its walk's screens at the judging
   viewport, each the part in one of its states, never a `mock-shots` capture at rest;
   a picture of the app on it shown only in a walked state is captured as that item
@@ -239,7 +240,8 @@ line the run asked for still is —, and the report says so in one line.
     are named in the report. At step 6 the orchestrator's state list names its states
     removed: its URL is read in their place — a status, not a page (`docs/engine/steps.md`
     → „Who does what") — and answers with the 301 to the target the picked structure
-    gave it, a URL that does not being a miss; its P1 and P2 findings are checked on the
+    gave it, a URL that does not being a miss; Assessment B's run at step 6 leaves its
+    path out of `--pages`; its P1 and P2 findings are checked on the
     page its content went to, or named gone with the page where the content went nowhere;
   - a page it adds, or another is merged into (the homepage aside, reworked in this
     run), is built in the frame of the nearest page kind, carrying the content of the
@@ -247,9 +249,12 @@ line the run asked for still is —, and the report says so in one line.
     (`docs/site/core.md` → 3 → „The copy path") — and joins the queue as a page rework. At step 6 the orchestrator's
     state list adds it where step 2's does not hold it, whole at the judging and the phone
     viewport, with no before state, so the checks of every built page (`docs/site/core.md` →
-    6) read it too. Of what they find on it, this run mends a certain slip, a link it broke
-    and a loading target it missed; everything else, the body still to build included, is no
-    miss and goes into its queue entry, save in a fix or a picture this run built on the
+    6) read it too, and Assessment B's run at step 6 takes its path in `--pages`, as the
+    implementer's detector run takes it among the pages it built. Of what they find on it,
+    this run mends a certain slip, a link it broke and a loading target it missed;
+    everything else, a detector finding and the body still to build included, is no miss,
+    exempt as `docs/engine/steps.md` → 5 and 6 say (the plan's brief tells the implementer
+    so, and it names each such finding with its rule and page), and goes into its queue entry, save in a fix or a picture this run built on the
     page itself (4 → „The page queue"), which is judged as on any page;
   - its new lines — each navigation label it adds or rewords, and the head, lead and
     label of a page it adds or merges into another — go through the copy path once,

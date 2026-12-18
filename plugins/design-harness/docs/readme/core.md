@@ -56,7 +56,7 @@ session lacks the answer, and none under `auto`.
 - **Context root:** the surface's records folder (`surfaces.<s>.records.folder`), so
   `design-harness context` resolves the README's `PRODUCT.md` and `DESIGN.md`, never a
   site's at the project root. This replaces `docs/engine/steps.md` → „The records and the
-  context" → „Context"'s „from the surface's project root (`surfaces.<s>.root`)".
+  context" → „Context"'s „from the surface's root (`surfaces.<s>.root`)", and the folder of its compound command in a worktree.
 - **Assessment B is not run** (below, 3): the detector runs on a served page, and a
   README has none of its own: GitHub renders it, and GitHub's page around it is not
   the README's to judge; `design-harness

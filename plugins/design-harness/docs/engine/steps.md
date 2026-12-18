@@ -83,8 +83,10 @@ Then:
   the evidence leaves exactly balanced — is returned as a decision-stop item, beside
   any the procedure adds.
 - **Step 5** asks nothing anyway: a structural build's phases are built in the run.
-- **Step 7 reports to the caller**, not the owner: the verdict, what was built, the
-  branch and its commits, and the full paths of one or two after-captures of the
+- **Step 7 reports to the caller**, not the owner: the verdict, what was built, every
+  finding open and 7's detector lines (the pieces not overlaid, the findings left
+  unfixed, those on an exempt item, each with its rule and page), the branch and its
+  commits, and the full paths of one or two after-captures of the
   changed state at `surfaces.<s>.viewports.judging`. „Good as it is" is reported the
   same way, without the offer to remove the worktree. A question the procedure asks at
   the end of a run (the site's settle question) is returned as a decision-stop item,
@@ -149,13 +151,16 @@ the picture maker (the site's procedure) and the detector (step 3) are its own c
   the project root `critique-storage` resolves from the folder it runs in; both stay
   untracked (`design-harness config show`, which step 0 runs, has git ignore every
   `.design-harness/` folder).
-- **Context:** run `design-harness context --target <path>` once, from the
-  surface's project root (`surfaces.<s>.root`), then `cd` back to the project root
-  before the next agent starts (subagents start in the session's current directory,
-  and a run left in a sub-project sends every project-relative command of theirs to
-  the wrong tree) — so it resolves that root's `PRODUCT.md` and `DESIGN.md` — the
-  product truth a judgement binds to (the audience, voice, principles, the owner's
-  standing decisions) and the look as built today. A file too long to inline it names
+- **Context:** run `design-harness context` once, with no `--target` (but `--target .`
+  at a monorepo's root, where it would list the workspaces instead), from the surface's
+  root (`surfaces.<s>.root`), so it resolves that root's `PRODUCT.md` and `DESIGN.md`:
+  the product truth a judgement binds to (the audience, voice, principles, the owner's
+  standing decisions) and the look as built today. In a worktree that is the one compound command
+  „Who does what" allows, `cd <the surface's root, written out> && design-harness context`.
+  Then `cd` back to the root of the tree the run works in (the worktree's, where the run sits in
+  one, entered at step 1 or already there; else the project root) before the next agent starts: subagents start in the session's current
+  directory, and a run left in a sub-project sends every project-relative command of
+  theirs to the wrong tree. A file too long to inline it names
   instead („DOCUMENT_NOT_INLINED"), so each agent these steps say reads them gets
   their paths in its prompt and reads them itself. A surface with no `DESIGN.md` yet
   (a brand-new site) has no recorded look: the agents are told so, and judge the
@@ -234,12 +239,12 @@ The agents every run has — the procedure adds its own rows and extends these:
 | Agent | Step | Starts when | Returns |
 |---|---|---|---|
 | Inventory | 2b–2d | step 1 is done | the written inventories |
-| Detector (Assessment B) | 3 | step 1 is done | the detector's findings and overlay screenshots |
+| Detector (Assessment B) | 3, and again at 6 | step 1 is done; at 6, with Assessment A (6, item 2) | the detector's findings and overlay screenshots |
 | Capture | 2, 3, 6 | step 1 is done (the surface's own states); again with the inventory's states; again after the build | capture paths, one line each |
 | Design review (Assessment A) | 3, 6 | captures and inventories are back | its return (`docs/engine/assessments.md`); in step 6, each criterion and the before/after verdict |
 | Directions | 3 | the diagnosis says „rework" | mock files, captures (the sheet the owner chooses from: 4 → „A choice between pictures is made on one sheet") |
 | Plan agent (structural only) | 5 | step 4 is printed (and the direction picked, when one is asked) | the phased spec's path and summary |
-| Implementer | 5 | step 4 is printed, or on a structural build the plan agent (then the previous phase's implementer) is back | files changed, check results |
+| Implementer | 5 | step 4 is printed, or on a structural build the plan agent (then the previous phase's implementer) is back | files changed, check results, the pieces its detector run did not overlay, the detector findings it left unfixed |
 
 **What runs together.** After step 1, the inventory, detector and first capture agents
 start at once, in one message. The capture agent is resumed with the states the
@@ -776,7 +781,16 @@ the captures and the inventories are back.**
   captures them, and an exit 3 is handled as there; where the surface's
   „Design-run instructions" name checks to switch off, `--rules-off <ids>` with the
   whole list, since it replaces the default one: those the instructions name and, on a
-  `ui` surface, `defaults.detector.offOnUi`'s), never a hand-written injection script.
+  `ui` surface, `defaults.detector.offOnUi`'s, which the checks the instructions name add to; a
+  value they give for that default itself replaces it, as 0 → „The surface's own rules"
+  says), never a hand-written
+  injection script.
+  A „Refuse" item that is earned (by the instructions, or as `docs/engine/refuse.md` →
+  „Earning an item" says) is no check to switch off: its rule stays on, and
+  its findings are read as the surface's procedure says (on a site, `docs/site/core.md` → 3 → „The „Refuse" list
+  on this site"; elsewhere a finding on an item so earned is left unfixed and named in the
+  report, 7). Such an item, and one the surface's procedure names, is what steps 5 to 7
+  call an item the surface's procedure exempts.
 
 When they return (and whatever the procedure runs before the synthesis is done),
 synthesize them (`docs/engine/assessments.md` → „The synthesis"). Then take the user's
@@ -1051,9 +1065,21 @@ without seeing any screenshot:
     interactive parts — what it could not get through is named not walked, with its
     reason — `design-harness crop`), never a `run-code` script;
   - run `design-harness detect-overlay --surface <s> --base <dev server URL> --pages
-    <the changed pages> --out <dir>` once over the pages the build changed, as step 3
-    runs it (a `ui` surface's saved sign-in, an exit 3, `--rules-off`), and fix what is
-    real;
+    <the changed pages> --out <dir>` once over the pages the build changed (the pages it built, and each sibling
+    the spec carries a frame change or a changed shared style to; a page it removed
+    aside, whose address answers with a status, not a page), as step 3
+    runs it (a `ui` surface's saved sign-in, an exit 3, and the `--rules-off` list built as
+    step 3 → „Assessment B — detector and browser evidence" builds it, written into this
+    prompt whole), and fix what is real where the build brought it or the spec's scope
+    reaches it; a finding on what the build did not change and the spec does not reach is
+    left unfixed, as is one the surface's procedure exempts, and one it reads as a false
+    positive, with why. With consecutive builders
+    (Route A's slices, Route B's phases), only the one whose prompt names it the last runs
+    it, over every page any of them changed (the orchestrator lists them), and the others
+    run none. A
+    piece a page shows only once walked to it (a result, an opened part), or only to
+    another account than the saved sign-in's (an empty account's zero state), is not
+    overlaid, and the report names it so;
   - commit the build on the run's branch (one sentence in the project's style; nothing
     reaches the integration branch: the owner merges), then run the surface's checks —
     each command of `surfaces.<s>.checks`, in order, once, immediately before
@@ -1064,8 +1090,11 @@ without seeing any screenshot:
     agent's context is past ~250k tokens: then it reports the failing check's output
     instead, and the orchestrator hands it to a fresh agent with that output and
     `git diff --stat`. With `surfaces.<s>.checks` empty nothing is checked, and the
-    report says so. Report files changed, checks with results, and anything it could
-    not build as specified, with why.
+    report says so. Report files changed, checks with results, anything it could
+    not build as specified, with why, each piece its detector run did not overlay, and
+    each detector finding it left unfixed (outside what the build changed and the spec
+    reaches, as the surface's procedure exempts, or as a false positive, with why), with
+    its rule and page.
   After each builder reports, the orchestrator reads its check results before the next
   builder starts; a builder that reports a check failing hands that output to the next
   one (or a fresh agent) before any new slice is built.
@@ -1117,7 +1146,7 @@ not kept once this one is over, so the file stands alone:
   (`docs/engine/directions.md` → „The brief"), for the project's own planning to phase — no plan agent runs.
 - **What verification needs:** the before score with each heuristic's score; every P1
   and P2 finding of the diagnosis in Assessment A's words, each marked open where step
-  3 narrowed or left it; step 2's state list as the capture agent took it (surface,
+  3 narrowed or left it; Assessment B's findings, each with its rule, page and element; step 2's state list as the capture agent took it (surface,
   state, how to reach it, account, viewports), the inventory's states included; the
   user's notes with how each is answered; and what the procedure's blind readers
   returned on the before state, where it ran them then.
@@ -1162,7 +1191,15 @@ When the build reports:
    still standing that the spec's acceptance criteria covered in full is a miss, fixed
    in the rounds below; a finding narrowed or left at step 3 is never a miss and stays
    open; any other is reported open with A's words, and where A's step-6 verdict on
-   its section reads „keep", the report prints „open" instead. Record the after score
+   its section reads „keep", the report prints „open" instead. Assessment B's after
+   findings are read against the builder's report: one it named left unfixed, and one on
+   an item the surface's procedure exempts, go to the report as step 7 says, save one the
+   surface's procedure has step 6 draw and ask (`docs/site/core.md` → 5 → „The
+   implementer"), which is a miss for item 4; any other on
+   what the build changed that the before's B did not report (on a new screen, any other)
+   is a miss; the rest stand as the before's findings do. Under `--verify`, with no
+   builder's report, the spec's B findings stand for the before's, and the pieces this B
+   did not overlay stand for the builder's in the report (7). Record the after score
    (`docs/engine/assessments.md` → „The score" → „Its record").
    Beside them run the blind readers the procedure names.
 3. Confirm the verdict yourself from the side-by-side sheets and from each picture a
@@ -1188,7 +1225,8 @@ When the build reports:
    would change the look the owner picked — a picked screen's ground, picture or
    staging — is drawn the same way and asked, never built as a fix. Re-verify on step
    2's whole state list and every viewport in it — a delta made for one width changes
-   the others. **Two fix rounds at most**; a residual miss is reported, not looped on.
+   the others — and, after a round that fixed a detector miss, run Assessment B again
+   over the pages it changed. **Two fix rounds at most**; a residual miss is reported, not looped on.
 
 **An owner's request to check more.** Where the owner, after the build, asks the run to
 check what step 2's state list does not hold — a part walked again, a width, a state —
@@ -1247,8 +1285,19 @@ for steps 2–5, and the build is someone else's:
 - What changed (files), each acceptance criterion, the check results, residual misses
   with a recommendation, every finding open — a before P1 or P2 still standing (step 6
   → 2), and one narrowed, left or out of scope at step 4 with its rule — in one list,
-  siblings that now look different and are left for later, the "not judged" list, and
-  any decision collected during the build.
+  siblings that now look different and are left for later, the "not judged" list, the
+  pieces the builder's detector run names not overlaid in a line of their own (each
+  judged where step 6 looks at it again: in the after captures of the state list it takes
+  again (step 2's, and on a new screen the spec's too), or by a check step 6 runs on that
+  piece (on a site, an interactive element's `interaction-check`,
+  `docs/site/interactive.md` → „On the page"), or in a walk the surface's „Design-run
+  instructions" have step 6 take, at the widths it takes it at; where none reaches it, as
+  with a piece in a sibling's walked state that no such walk takes, or at a width none
+  takes it at, it is named „not judged" with why), each detector finding the builder's run left
+  unfixed (outside the build and the spec's reach, as the surface's procedure allows, or
+  as a false positive, with why)
+  and each Assessment B finding on an item the surface's procedure exempts, with its rule
+  and page, apart from the open findings, and any decision collected during the build.
 - What the procedure adds to the report, and every staleness the run noticed in a
   record it does not refresh (the product facts, the voice digest), with what makes it
   behind (the facts' commits or the stamp's age; the digest's export day) and the
@@ -1294,15 +1343,22 @@ report names the command the owner runs for it once the build is merged.
 - **`--spec`:** the one link first, labelled as the result, is the spec file's full
   path. Then the before score, the direction picked (or taken on recommendation), the
   recommended changes as step 4 printed them, every new line of copy as the spec holds it, every finding
-  open, the „not judged" list, the questions left for the owner, any staleness, and the
+  open, each Assessment B finding on an item the surface's procedure exempts, with its
+  rule and page, the „not judged" list, the questions left for the owner, any staleness, and the
   command that checks the build once the project has made it:
   `/design-harness:improve <the scope> --verify <file>`.
 - **`--verify`:** the one link first is the dev server serving the verified build (under
   `auto`, the command that serves it: `surfaces.<s>.start` as step 1 filled it, from the
   project root of the tree holding the build, with that tree's branch and commit). Then
   the score before (the spec's) → after as above, each acceptance criterion pass or miss
-  with the picture that shows it, what the blind readers found, every finding open, the
-  fix list (6 → „Under `--verify`"), and the „not judged" list.
+  with the picture that shows it, what the blind readers found, every finding open, each
+  Assessment B finding on an item the surface's procedure exempts, with its rule and page,
+  each piece step 6's Assessment B did not overlay, in a line of its own, judged in the
+  after captures of the spec's state list or by a check step 6 runs on that piece (on a
+  site, an interactive element's `interaction-check`), or in a walk the surface's
+  „Design-run instructions" have step 6 take, at the widths it takes it at, or, where none
+  reaches it, named
+  „not judged" with why, the fix list (6 → „Under `--verify`"), and the „not judged" list.
 
 ## 8 — Learnings, when the owner is done
 

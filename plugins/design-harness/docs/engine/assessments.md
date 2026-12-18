@@ -84,9 +84,13 @@ softened.
   unavailable".
 - **Its return:** the findings with their counts, rule names and the elements they sit
   on (page and viewport); the contrast reads that did not pass; the false positives it
-  sees; each page or step skipped or failed, with its concrete reason.
+  sees; each page or step skipped or failed, with its concrete reason. B reads each page at
+  rest and with one sign-in, so a piece a page shows only once walked to it (a result, an
+  opened part), or only to another account (an empty account's zero state), is never
+  overlaid: the synthesis reads B's silence on such a piece as not looked at, never as
+  clean.
 
-The orchestrator reuses B's findings, and runs the detector again only where B failed,
+At step 3 the orchestrator reuses B's findings, and runs the detector again only where B failed,
 was cut short, or left out the counts, rule names or locations.
 
 ## The synthesis
@@ -566,8 +570,9 @@ errors, read in its own named `playwright-cli` session (on a signed-in screen, t
 a page loads, seen on its captures (measured only where the procedure measures them, never
 by a script of the builder's own);
 agreement with the
-incumbent record, neighbouring features and the spec's scope. The detector runs once,
-over the changed pages, as the builder's prompt says, never as a second pass. Real
+incumbent record, neighbouring features and the spec's scope. The builder runs the
+detector once, over the changed pages, as its prompt says, never as a second pass of its
+own; step 6's Assessment B is the verify's. Real
 defects are fixed and only narrow, deliberate exceptions documented; a clean run does
 not replace looking. The diff is read last, and accidental churn, orphaned code,
 redundant values and temporary files go. The work is done when the path is functionally

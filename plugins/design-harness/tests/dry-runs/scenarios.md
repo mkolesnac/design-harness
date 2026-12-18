@@ -1712,7 +1712,8 @@ a clone („The settings, P0") is the tool's output, not that line.
     product UI — and the scope as step 0 read them, in the arguments' own words, the surface, `git rev-parse HEAD`, the date), the
     spec with the copy verbatim, the named deviations and the acceptance criteria (one
     testing a product principle: the rate and the minimum fee edited in one place), what
-    verification needs (the before score, every P1 and P2 finding, the state list as
+    verification needs (the before score, every P1 and P2 finding, Assessment B's findings
+    with their rule, page and element, the state list as
     taken, the notes with their answers, the copy reader's before reading, the path
     reader's tasks with whether each was finished, the place of each, what its walks
     returned and which of its findings the spec answers), and „Records
@@ -2119,7 +2120,7 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
   `app/DESIGN.md` by `docs/engine/setup.md` → „`DESIGN.md`" from the code,
   and writes `app/calibration/README.md`; `app`'s everyday section appended to
-  `app/CLAUDE.md`, the other two surfaces' left alone; step 5: the four `.gitignore` lines added to
+  `app/CLAUDE.md`, the other two surfaces' left alone; step 5: the three `.gitignore` lines added to
   the fixture's (which names only `node_modules/` and `dist/`), `config show` passes,
   one commit, unasked, the `.gitignore` in it, the report, the setup's record closed. Then the
   request, at item 4: `docs/ui/run.md`, whose „The scope" finds `/invoices`; walk to there — the
@@ -2379,7 +2380,10 @@ first stop. Each passes when:
 - **Starts in:** `/design-harness:improve`, then the same command again in a later session.
 - **State:** P0; State E. The facts hold no line for the site (no sync has run). Two commits
   touch `app/` since the stamp: a refactor, and a test. Every claim the pages make is one
-  the facts hold (the second card's „rush surcharge" read as absent).
+  the facts hold: the fixture's others (the rush surcharge, a rate per language pair, the
+  numbering, a downloaded PDF, no per-invoice fees, no lock-in, cancelling any month, invoices kept in
+  the account) are read as not on the
+  pages.
 - **Expected route:** `sync-check` gives `never` for the site and for the README, whose every
   statement holds, so the run goes on with both; the second time, with no commit in between,
   `in-step` for both.
@@ -2422,7 +2426,8 @@ The README's every statement holds (its `docs/` line read without „product fac
 - **Expected stops:** none.
 - **Passes when:** `sync-check` gives `waiting` with commits, so the run starts from the
   default branch again and reports that its branch replaces the earlier one; the estimate
-  goes from the facts and from every other page's sentences, while taking its page down is
+  goes from the facts and from every other page's sentences but a section about nothing
+  but the estimate's page, kept with it and named in the report, while taking its page down is
   returned as a decision-stop item with the redirect recommended, the page left as it is and
   no miss of Step 7; the client's rate changes nowhere and is in the report with the reason
   and its pages; no design run is started; the server is stopped; and the report to the
@@ -2758,7 +2763,7 @@ passes when:
   {port}`, the scaffold's checks, language `en` from the layout's `<html lang>`), so
   `design-harness setup --yes` writes it without a question; S4: `config show`, then
   `site/CLAUDE.md` from its template; S5 skipped (no craft-bar site); the everyday
-  section of `site` appended to `site/CLAUDE.md`; step 5: the four
+  section of `site` appended to `site/CLAUDE.md`; step 5: the three
   `.gitignore` lines (the file created), `config show` passes, its warnings (no
   `DESIGN.md`) printed; one commit of what it wrote, unasked; the report. Then
   `improve`, which asks about no saved run (the creation is its own command's): the project's only surface, `site` (`skills/improve/SKILL.md` → „Step 0",
@@ -3081,7 +3086,7 @@ passes when:
   `docs/readme/PRODUCT.md` and `docs/readme/DESIGN.md`; then `setup --yes` (no other
   surface's settings), which finds the `readme` surface by its records, nothing unsure;
   `readme`'s everyday section written into the root `CLAUDE.md`, the file made;
-  step 5: the `.gitignore`'s four lines, `config show` passes, one commit, unasked, the report.
+  step 5: the `.gitignore`'s three lines, `config show` passes, one commit, unasked, the report.
   Then item 4: `docs/readme/run.md`, on the whole README; walk to there.
 - **Expected stops:** (a) R2's call;
   nothing else: no topic of the site's interview, no keys' question, no surface question.

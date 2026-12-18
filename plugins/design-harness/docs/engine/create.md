@@ -323,7 +323,9 @@ started by the owner only where this doc says:
 When it has reported, the creation writes into its own `run.md`, under „4 — The
 homepage": the argument and the look the owner picked, the preview link, the structure
 taken, what the report says of the interactive element (`docs/site/interactive.md` → „On the
-page" → „The report"), what the report says to publish before the site goes live, each capability the owner
+page" → „The report"), what the report says to publish before the site goes live, the findings it left open and
+its detector lines (`docs/engine/steps.md` → 7: the pieces not overlaid, the findings
+left unfixed, those on an exempt item, each with its rule and page), each capability the owner
 left out at the arguments question (`docs/site/page.md` → 3 → „The material" → „Nothing is
 left out without asking"), each visitor whose frustration they struck there (the same, 4 →
 „What the owner corrects or strikes"), and **the page queue** (`docs/site/whole-site.md` → 4 → „The page
@@ -365,7 +367,8 @@ What each does:
   reported, the creation writes into its `run.md`, under „5 — The homepage question:
   other looks <n>" (<n> counting from 1), the argument and the look the owner picked there,
   its preview link, its commits, what its report says of the interactive element, what it says
-  to publish first, every capability
+  to publish first, the findings it left open and its detector lines (as at step 4), which
+  stand in for step 4's on every page this run built or changed (the homepage that stands, and the frames it carried the look to), every capability
   left out and every visitor whose frustration was struck so far, which stand in for step 4's from then on, and saves it by
   that name. Where that run built nothing, what stood
   before it stands, with any capability left out and any visitor whose frustration was struck there added (the
@@ -402,7 +405,7 @@ and the old page is never what it recommends (`docs/site/page.md` → 3 → „C
 recommendation"); a form or a tool keeps what it asks for and where it sends it. After each, the creation writes
 into its `run.md`, under „6 — Page: <page>", what the run built, what it chose at each
 stop with the runner-up it passed over, what its report says of the interactive element, its
-decision-stop items and its after-captures,
+decision-stop items, the findings it left open and its detector lines (as at step 4; they stand in for 4's and 5's on that page, which its run diagnoses afresh, so the findings step 4 sent into its queue entry are not reported beside them), and its after-captures,
 and saves the step by that name; an entry that carries a note is written and saved under a name
 of its own, „6 — Page: <page>, <the note in a few words>". One line tells the owner which page is done and which
 is next, and that the work can be stopped and the branch merged as it stands.
@@ -445,7 +448,9 @@ has reported:
   still hold their old text; and the old pages' parts and pictures nothing uses any more, left in
   place.
 - **What the owner may want to change**: every decision-stop item, every page left
-  unbuilt with its reason, every finding the parts left open, the setup's open lines
+  unbuilt with its reason; then, of each page, from the last of the runs at 4, 5 and 6 that built or changed it (a run at 6 that left its page unbuilt counts, in place of 4's and 5's on that page), every finding it left open and, apart from them, each piece
+  its detector run did not overlay, in a line of their own, each detector finding it left unfixed and each Assessment B finding
+  on an item the surface's procedure exempts, with its rule and page (`docs/engine/steps.md` → 7); the setup's open lines
   that a page now shows as a gap (`docs/site/records.md` → „Trust is content").
 - **The branch** and its commits, which the owner merges with the project's own
   workflow, with what the main tree's settings file needs before it where „Isolation", item 4, applied; the creation never merges. Then the line: „Once you say the work is done, I

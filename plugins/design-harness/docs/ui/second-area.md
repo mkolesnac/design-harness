@@ -117,5 +117,6 @@ screen of a second area is a screen run, as any other.
 
 - **Verdict.** The two tiers of `docs/ui/whole-surface.md` → 4, the surface-wide tier
   limited to rules that change this area; a proposal that would also change the main
-  area is named as such, with its blast radius on both. The screen queue lists the
+  area is named as such, with its blast radius on both. The builder's detector run takes
+  the area's sampled screens, none of the main area's. The screen queue lists the
   area's routes, followed up with `/design-harness:improve <surface>/<route>`.
