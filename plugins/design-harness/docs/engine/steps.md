@@ -38,9 +38,7 @@ the run's surface; step 0 resolves them.
 The design judgement is the plugin's own assessments (`docs/engine/assessments.md`: the
 diagnosis, the score, the craft floor and polish, with `docs/engine/refuse.md`), its
 way of proposing directions (`docs/engine/directions.md`, with each surface's
-principles), and **Impeccable** (`skills/impeccable/`, vendored and pinned in the
-plugin): its sub-command references (`clarify`, `layout`, `typeset`, `distill` …) are
-the playbooks the builder follows. Further methods are the plugin's
+principles), and the fixes the builder follows (`docs/engine/fixes.md`). Further methods are the plugin's
 own, in `docs/engine/methods.md`, each read by the section named where it is used, with
 the three rules that open that file (what a method finds goes into the return the
 passage that hands it asks for, `PRODUCT.md` outranks a method, a page is looked at only
@@ -51,7 +49,7 @@ pages or is about finding something. The procedures and the records add only wha
 cannot know about the project — which states to capture and on which account, the
 inventories that find duplicates across pages, the owner's stops, the worktree, the
 build routes, the checks. **Keep it that way when editing these files:** judging rules
-live in `docs/engine/assessments.md`, `docs/engine/refuse.md`, Impeccable,
+live in `docs/engine/assessments.md`, `docs/engine/refuse.md`, `docs/engine/fixes.md`,
 `docs/engine/methods.md` and the surface's `PRODUCT.md`
 (`surfaces.<s>.records.product`), never here.
 
@@ -137,24 +135,18 @@ neither (`docs/site/run.md` → „Spec and verify modes").
 
 ## How Impeccable is driven here
 
-Impeccable's sub-commands are instruction files under
-`skills/impeccable/reference/<command>.md`, not programs. The procedures hand those
-files to their agents and override their interactive steps:
+What a run still takes from Impeccable it runs as `design-harness impeccable <verb>`: the
+context below, the deal (`docs/engine/directions.md`), the critique's record
+(`docs/engine/assessments.md`), the picture maker (the site's procedure) and the detector.
+The design judgement and the builder's methods are the plugin's own docs (above).
 
-- **Impeccable's questions are answered by the run, except the direction.** Every
-  question an Impeccable playbook asks and waits on (`bolder`'s, `harden`'s,
-  `delight`'s or any other's) is answered by the agents from the user's request and
-  `PRODUCT.md`, and every assumption is listed so step 4 can print it. Only the
-  direction choice (`docs/engine/directions.md`) reaches the user, at step 4, beside the
-  stops the surface's procedure names.
-- **The design record is Impeccable's own DESIGN.md** — the surface's,
-  `surfaces.<s>.records.design`. A rework that changes the look rewrites DESIGN.md the
-  way `docs/engine/directions.md` → „What a run starts from" and Impeccable's `document`
-  reference say; a change to product
-  behaviour goes where the procedure says. No Impeccable design.json and no direction
-  contract is left in the repo. A surface brief Impeccable writes into its own
-  run-state folder stays untracked (`design-harness config show`, which step 0 runs,
-  has git ignore that folder, `.impeccable/`).
+- **The design record is the surface's `DESIGN.md`**, `surfaces.<s>.records.design`, in
+  the format `docs/engine/setup.md` → „`DESIGN.md`" gives. A rework that changes the look
+  rewrites it the way `docs/engine/directions.md` → „What a run starts from" and that
+  section say; a change to product behaviour goes where the procedure says. No
+  Impeccable design.json and no direction contract is left in the repo. A surface brief
+  Impeccable writes into its own run-state folder stays untracked (`design-harness config
+  show`, which step 0 runs, has git ignore that folder, `.impeccable/`).
 - **Context:** run `design-harness impeccable context --target <path>` once, from the
   surface's project root (`surfaces.<s>.root`), then `cd` back to the project root
   before the next agent starts (subagents start in the session's current directory,
@@ -166,14 +158,8 @@ files to their agents and override their interactive steps:
   their paths in its prompt and reads them itself. A surface with no `DESIGN.md` yet
   (a brand-new site) has no recorded look: the agents are told so, and judge the
   build as it stands; step 4's print says so in one line.
-- **Impeccable's `hooks`, `live`, `pin` and `extract` are not used**, and `document`
-  only as the reference a look-changing build follows when it rewrites DESIGN.md
-  (above), never as a command.
-- **The browser is `playwright-cli`.** Where an Impeccable reference loads „the live
-  site" when browser automation is available, or drives a browser in any other step,
-  the browser is `playwright-cli` or the `design-harness` tool that does the job, on the
-  dev server the agent was given, never a deployed site — the third rule every agent
-  prompt carries („Who does what"; 2 → „The browser").
+- **Impeccable's own commands (`hooks`, `live`, `pin`, `extract`, `document`) are not
+  used.**
 
 ## Who does what
 
@@ -820,9 +806,9 @@ reported open — never reported as kept on the run's own reading of a rule.
 **Decide what the change needs**, and say which:
 
 - **Fixes** — the findings are local: copy, hierarchy, spacing, type, colour,
-  contrast, states, responsiveness. Map each finding to the Impeccable reference that
-  fixes it (`clarify`, `layout`, `typeset`, `distill`, `quieter`, `bolder`,
-  `colorize`, `adapt`, `harden`, `onboard`, `animate`, `delight`, `optimize`).
+  contrast, states, responsiveness. Map each finding to the fix that builds it, a
+  section of `docs/engine/fixes.md`: Clarify, Layout, Typeset, Distill, Quieter, Bolder
+  (a site's only), Colorize, Adapt, Harden, Onboard, Animate, Delight or Optimize.
 - **Rework** — the surface needs a new composition or a new look, or it is new, or a
   different layout, structure or set of components would serve its outcome clearly
   better than fixes to the current one. When in doubt between fixes and a rework,
@@ -988,8 +974,9 @@ without seeing any screenshot:
 
 - Per surface: the one thing the user should do there, the structure (the zero state
   included), and the copy verbatim, each line as it last stood: as printed in step 4, unless it changed since.
-- The references to follow for each change, by path (Impeccable's playbooks) — always ending with
-  `docs/engine/assessments.md` → „Polish" — and, for a rework, the chosen direction's
+- The references to follow for each change: its fixes, by their sections of
+  `docs/engine/fixes.md`, always ending with `docs/engine/assessments.md` → „Polish" —
+  and, for a rework, the chosen direction's
   mock files
   and screenshots as the target picture (or what the procedure names in their place).
 - **Named deviations:** every house-style rule the approved design overrides, each
@@ -1048,10 +1035,9 @@ without seeing any screenshot:
     them back;
   - read the references the spec names, `docs/engine/assessments.md` → „The craft
     floor" and `docs/engine/refuse.md`, and the surface's implementation
-    skill in full, as the procedure names it — never the `frontend-design` skill; a
-    playbook's closing „hand off to `/impeccable polish`" is the spec's last reference,
-    `docs/engine/assessments.md` → „Polish", run once when every change of its own is built — never
-    a command or a skill of that name;
+    skill in full, as the procedure names it — never the `frontend-design` skill; the
+    spec's last reference, `docs/engine/assessments.md` → „Polish", is run once, when
+    every change of its own is built;
   - the three rules of „Who does what" and, in a worktree, its two worktree rules;
   - the dev server's URL (step 1), every capture tool's `--base`;
   - captures and measurements go through the dispatcher's tools, each that takes it

@@ -6,7 +6,7 @@ and the route": the settings checked, the surface picked, the run routed here). 
 a problem the owner describes about the marketing site — „the homepage doesn't
 convince", „the price card's text is too small", „the variants are too dull", or just a
 page — and carries it to a verified result: diagnose, settle what the page argues,
-propose, build, verify and report. The run drives Impeccable's sub-commands itself and
+propose, build, verify and report. The run drives its own steps and
 asks the owner only at the stops the site procedure lists (below, „Where a site run
 stops"); the rest it settles on its own recommendation (`docs/engine/steps.md` → 4).
 

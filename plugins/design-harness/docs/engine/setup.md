@@ -235,6 +235,94 @@ own alone, in one commit of its own on its branch (`docs/engine/steps.md` → 5 
 sections"). A surface with no `PRODUCT.md` takes none: the section would point at records that
 are not there.
 
+## `DESIGN.md`
+
+The format of a site's and an app's `DESIGN.md` (`surfaces.<s>.records.design`), the look
+as built, and how it is written from the code (a README's is its template's, written at its
+setup: `docs/readme/setup.md`): by a product UI's setup (`docs/ui/setup.md` →
+U3), by the first build that builds a look, and by a build that changes one
+(`docs/engine/steps.md` → 5 → „Named deviations"), each of which reads this section. It
+follows the DESIGN.md format (github.com/google-labs-code/design.md): YAML frontmatter
+holding the tokens, then the body. **The frontmatter is normative; the body says where and
+why each token is used.** A site's records doc adds what a site's records
+(`docs/site/records.md` → „`DESIGN.md`").
+
+**The frontmatter** holds only tokens the code defines and reuses, a one-off left out:
+`name` and `description` (one line), then `colors`, `typography`, `rounded`, `spacing` and
+`components`, and no other top-level group (no `motion`, `shadows` or `breakpoints`: those
+are told in the body). A `canvas` colour is among the colours where the code has a page
+ground.
+
+- **Keys are the project's own names**, descriptive slugs (`ink-deep`, `surface-raised`),
+  never renamed to a framework's defaults; colours grouped by role.
+- **Colour values** are any CSS colour, in the format the project treats as its source
+  (hex by default, `oklch()` where the project uses it), never two formats for one token.
+- **Typography** is one entry per role in use (`display`, `headline`, `title`, `body`,
+  `label`), each with only its real properties (`fontFamily`, `fontSize`, `fontWeight`,
+  `lineHeight`, `letterSpacing`, `fontFeature`, `fontVariation`).
+- **Components** are one entry per variant (`button-primary`, `button-primary-hover`), at
+  most these properties: `backgroundColor`, `textColor`, `typography`, `rounded`,
+  `padding`, `size`, `height`, `width`, referring to the primitives as `{colors.primary}`
+  or `{rounded.md}`; a primitive never refers to another.
+
+**The body** opens with `# Design System: <title>`, then these sections, in this order and
+under these exact headings, each left out where the surface has nothing to say:
+`## Overview`, `## Colors`, `## Typography`, `## Layout`, `## Elevation & Depth`,
+`## Shapes`, `## Components`, `## Do's and Don'ts`.
+
+- **Overview:** a named metaphor for the whole look (its north star), then two or three
+  paragraphs on its personality, density and philosophy, naming only rejections the owner
+  confirmed, and a short list of its key characteristics.
+- **Colors:** the palette's character in a sentence; then Primary, Secondary and Tertiary
+  where they exist (one accent is Primary and Neutral), and Neutral, each colour with a
+  descriptive name, its value and where and why it is used.
+- **Typography:** the display, body and label (or mono) faces with their fallbacks, the
+  pairing's character in a sentence, and the scale's ratio; the hierarchy, each role with
+  its weight, size, leading and purpose (the measure where it matters; a label's tracking
+  and case).
+- **Layout:** the grid or spatial model, containers, density, the spacing rhythm and what
+  changes with the width, exact values only where observed. **Elevation & Depth:** shadows,
+  tonal layers or a hybrid, each shadow with its value and when it is used; a flat look
+  says so and how depth is told instead. **Shapes:** radii, borders, clipping and recurring
+  forms. **Components:** per component a line of character, then its shape, its colours,
+  its padding, its states (hover, focus, active, selected, error, disabled) and variants,
+  and its behaviour, a navigation's on narrow screens too; only components that exist (the
+  buttons, chips, cards, inputs, navigation, list items, tooltips it has), a signature
+  component where the surface has one. On an app whose instructions name no implementation
+  skill, the product behaviour a run records here (`docs/ui/core.md` → „How Impeccable is
+  driven here") is told with the component it governs.
+- **Motion** has no section of its own: it is told with the look in the Overview, or with
+  the component it belongs to.
+- **Named rules** (`**The <name> Rule.** …`, one to three a section where they help) and
+  **Do's and Don'ts** say how today's look does a thing, from what the built system does
+  consistently or a standing decision the owner made in their own words; never a reaction of
+  the owner's in one run, and never a limit drawn from one screen (`docs/engine/steps.md` →
+  5). Each Do or Don't opens with „Do" or „Don't", with an exact value only where one is
+  established; a one-sentence test beats a paragraph of principle.
+
+**Style.** Descriptive before technical, the exact value in parentheses („gently rounded
+corners (8px)"); where and why before what; hard words only for real invariants. It names
+no code: no path, class, custom property or component name. It restates no token value of
+the frontmatter differently and repeats nothing of `PRODUCT.md`, whose lines it carries only
+where they truly constrain the look.
+
+**Written from the code.** One agent reads, in order: CSS custom properties for colours,
+fonts, spacing, radii, shadows and motion; a Tailwind theme; a CSS-in-JS theme or token
+files; the main components (button, card, input, chip, list item, tooltip, navigation,
+dialog), their variants, states and padding;
+the global stylesheet. No browser. It maps what it found onto the frontmatter and the
+sections above, and answers itself what the code cannot say (the north star, the names of
+the colours, the character of the type, the elevation and components), from the code,
+`PRODUCT.md` and the brief, listing each such answer as an assumption for the report. A
+setup never rewrites a `DESIGN.md` that exists; a build rewrites the parts that describe
+what it changed, and keeps every other part, a section of the project's own included. A
+surface with no look built yet has no `DESIGN.md`: the first build of a look writes it.
+
+Derived from Impeccable's `document.md` (github.com/pbakaus/impeccable, skill 4.8.0,
+Apache-2.0), rewritten as the plugin's own text. Left out: its questions to the user, its
+seed mode, its sidecar file, its live panel and its reading of the live site. A project's
+„Design-run instructions" that cite `document.md` mean this section.
+
 ## Step 5 — Check, report and commit
 
 Where the craft bar's agent is still running (`docs/site/setup.md` → S5), wait for it and

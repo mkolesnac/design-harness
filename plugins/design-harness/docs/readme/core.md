@@ -311,8 +311,8 @@ today's (step 2's capture), each at the judging viewport, light above dark (`doc
 
 **The spec** is the engine's, with the new outline and the first screen verbatim in
 place of the copy, each picture to be made with its kind and, where it moves, the line
-step 4 printed of what its motion shows, the Impeccable references
-`skills/impeccable/reference/clarify.md` (the words) and `distill.md` (what goes), and,
+step 4 printed of what its motion shows, the fixes `docs/engine/fixes.md` → „Clarify"
+(the words) and „Distill" (what goes), and,
 last, `docs/engine/assessments.md` → „Polish", as the engine says. Its acceptance criteria include at least: the first
 screen answers what, who, why and how to start; every fact the facts check found stale
 holds; `doc-rules` reports nothing; and each picture reads in both modes at the column's

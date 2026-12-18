@@ -10,7 +10,8 @@
  * printed); no iOS or Android reference is inlined (the plugin does not carry
  * them); the commands it prints are `design-harness impeccable <verb>`; no build-path
  * line or offer (the surface's procedure names the path); its lines for a folder without
- * PRODUCT.md or DESIGN.md are the plugin's own and point at its docs, not Impeccable's guides.
+ * PRODUCT.md or DESIGN.md are the plugin's own and point at its docs, not Impeccable's guides;
+ * no finding about a design.json sidecar, which the plugin never keeps.
  */
 import { existsSync, mkdirSync, statSync, writeFileSync, accessSync, constants } from 'node:fs';
 import { delimiter, dirname, isAbsolute, join, relative, resolve } from 'node:path';
@@ -190,7 +191,6 @@ function targetSelectionDirective(sel) {
 // ─── staleness: Impeccable's own files drifting from what this version reads ─
 
 const PRODUCT_SCHEMA_VERSION = 1;
-const DESIGN_SIDECAR_SCHEMA_VERSION = 2;
 const PRODUCT_V4_SECTIONS = ['Positioning', 'Operating Context', 'Evidence on Hand', 'Product Principles'];
 const PRODUCT_DEPRECATED_SECTIONS = [['Register', 'v4 replaced the brand/product register axis with the four visitor modes (Persuade, Operate, Read, Experience), which are chosen per surface and persisted in that surface\'s brief. Nothing reads `## Register` any more.']];
 const KNOWN_CONFIG_KEYS = ['hook', 'detector', 'updateCheck', 'stalenessCheck', 'projectRoots', 'buildPath', 'browser', 'telemetry', '$schema', 'version'];
@@ -215,13 +215,6 @@ const wrapTicks = (items) => items.map((k) => `\`${k}\``).join(', ');
 function toRelative(filePath, root) {
   const rel = relative(root, filePath);
   return rel !== '' && !rel.startsWith('..') && !isAbsolute(rel) ? rel : filePath;
-}
-function mtimeMs(p) {
-  try {
-    return statSync(p).mtimeMs;
-  } catch {
-    return null;
-  }
 }
 
 function readProductSchemaVersion(md) {
@@ -278,43 +271,6 @@ function checkNativePlatformEvidence(projectRoot, platform, product, productPath
   return [finding('platform-native-evidence', 'PRODUCT.md', productPath, 'mention',
     `${declared}, but the project carries ${evidence.map((e) => e.reason).join(' and ')}. Web guidance is being applied to a native codebase, and the iOS and Android references never load.`,
     `Ask the user whether \`## Platform\` should be \`${suggested}\`. If it should, write the value and load the matching native reference before designing.`)];
-}
-
-function designSidecarCandidates(projectRoot, contextDir) {
-  const c = [join(projectRoot, '.impeccable', 'design.json'), join(projectRoot, 'DESIGN.json')];
-  const legacy = join(contextDir ?? projectRoot, 'DESIGN.json');
-  if (!c.includes(legacy)) c.push(legacy);
-  return c;
-}
-
-function checkDesignSidecar(designPath, candidates, projectRoot) {
-  const out = [];
-  const present = candidates.find((c) => exists(c));
-  if (!present) return out;
-  const relPresent = toRelative(present, projectRoot);
-  if (resolve(present) !== resolve(candidates[0])) {
-    out.push(finding('design-sidecar-legacy-path', 'design.json', relPresent, 'auto',
-      `The design sidecar sits at ${relPresent}, a location kept only for backward compatibility.`,
-      `Move it to ${toRelative(candidates[0], projectRoot)} the next time the sidecar is written. No user decision is needed.`));
-  }
-  const sidecar = readJson(present);
-  let version = null;
-  if (sidecar && typeof sidecar === 'object' && !Array.isArray(sidecar) && Number.isInteger(sidecar.schemaVersion)) version = sidecar.schemaVersion;
-  if (sidecar !== null && jsTruthy(sidecar) && (version === null || version < DESIGN_SIDECAR_SCHEMA_VERSION)) {
-    out.push(finding('design-sidecar-schema-outdated', 'design.json', relPresent, 'route',
-      `${relPresent} is schemaVersion ${version ?? 'unset'}; the current sidecar is ${DESIGN_SIDECAR_SCHEMA_VERSION}. Token primitives moved to the DESIGN.md frontmatter, so the old shape carries values that are now read from two places.`,
-      'Offer `document` to regenerate the sidecar. It reads the existing DESIGN.md, so no interview is needed.'));
-  }
-  if (designPath) {
-    const d = mtimeMs(designPath);
-    const s = mtimeMs(present);
-    if (d !== null && s !== null && d > s) {
-      out.push(finding('design-sidecar-stale', 'design.json', relPresent, 'mention',
-        `DESIGN.md was edited after ${relPresent} was generated, so the sidecar's ramps, shadows, motion tokens, and component snippets may contradict it.`,
-        'Offer `document` to refresh the sidecar, preserving DESIGN.md.'));
-    }
-  }
-  return out;
 }
 
 function uniqueRoots(a, b) {
@@ -460,11 +416,9 @@ function appendStaleness(parts, ctx, options, cwd, env, now) {
       candidates = discoverTargetCandidates(ctx.repoRoot, env);
     }
   }
-  const absDesignPath = ctx.designPath ? resolve(absCwd, ctx.designPath) : null;
   const findings = [
     ...checkProduct(ctx.product, ctx.productPath ?? 'PRODUCT.md'),
     ...(ctx.product ? checkNativePlatformEvidence(projectRoot, ctx.platform, ctx.product, ctx.productPath) : []),
-    ...checkDesignSidecar(absDesignPath, designSidecarCandidates(projectRoot, ctx.contextDir), projectRoot),
     ...checkConfig(projectRoot, ctx.repoRoot),
     ...checkSurfaceBriefs(ctx.surfaceBriefCandidates, projectRoot),
     ...(patterns ? checkProjectRoots(patterns, candidates.length) : []),

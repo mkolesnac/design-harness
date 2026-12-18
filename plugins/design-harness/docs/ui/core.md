@@ -272,14 +272,14 @@ open, and the siblings.
   scope makes without showing it — a row saved where the screen does not show it, a
   panel that replaces what stood there, a total that changes away from the field that
   changed it — as a finding whose fix may be motion
-  (`skills/impeccable/reference/animate.md`), read from the captures before and after
+  (`docs/engine/fixes.md` → „Animate"), read from the captures before and after
   the press and from the code; for each form in scope, and each overlay that takes over
   the screen, what no picture shows, read from its code — when a field's error appears and
   when it goes, what takes an error off the screen, and where the keyboard focus goes as
   the overlay opens and closes: an error shown before the user has finished with the
   field, one that stays once the field is right, one a timer takes away, and a focus left
   behind the overlay or not given back to what opened it, each a finding with its file
-  and line, its fix mapped to `harden` (for these alone this
+  and line, its fix mapped to Harden (for these alone this
   replaces `docs/engine/steps.md` → 2 → „Never judge from source"); and each structural
   proposal names the duplicate it removes and what it costs: the users' spatial memory,
   what they learned to find where it stood. The methods the engine names (`docs/engine/methods.md`) — the
@@ -465,8 +465,8 @@ open, and the siblings.
 - **Rework** — how a product UI renders the engine's rework (`docs/engine/steps.md` → 3
   → „Decide what the change needs"):
   - **One background agent, the directions lead,** proposes the directions by
-    `docs/engine/directions.md`, with the diagnosis as its input and the engine's
-    overrides (`docs/engine/steps.md` → „How Impeccable is driven here"). A working
+    `docs/engine/directions.md`, with the diagnosis as its input; it asks nothing and
+    lists its assumptions for step 4's print (`docs/engine/steps.md` → 4). A working
     screen is an Operate surface (`docs/ui/operate.md`), unless `PRODUCT.md` says the
     surface is read (`docs/readme/read.md`) or persuades (`docs/site/persuade.md`): the
     directions may reorganise the screen but keep standard controls. The colours, faces
@@ -548,7 +548,7 @@ open, and the siblings.
     tells the user — that a thing was saved, where a new row went, what a press opened,
     a finding of Assessment A's on a change of state it answers — or that it stays
     still. On an Operate surface motion only explains a change of state
-    (`skills/impeccable/reference/animate.md` → „Visitor mode"); motion that only
+    (`docs/engine/fixes.md` → „Animate"); motion that only
     decorates is left out. The builder builds its direction's motion in its mock pages,
     each started by the press that starts it in the app, and films every one at the
     judging viewport: `design-harness app-shots --surface <s> --signed-out --base <the
@@ -688,11 +688,9 @@ open, and the siblings.
 - **Motion the spec names** — the picked direction's, from its card and its builder's
   lines, or a fix's — is listed in the spec one motion a line: the press that starts it,
   what moves, what it tells the user, its duration (as the direction's filmstrip gave
-  it; a fix's from `skills/impeccable/reference/animate.md` → „Timing and easing"), and
-  that under reduced motion the screen shows its end at once — nothing animates, in
-  place of animate.md → „Accessibility and control"'s gentler alternative, as
-  `docs/engine/steps.md` → 4 says of motion built in code. The implementer builds it
-  with animate.md, in CSS or the Web Animations API (the project's motion library only
+  it; a fix's from `docs/engine/fixes.md` → „Animate"), and that under reduced motion
+  the screen shows its end at once. The implementer builds it
+  by „Animate", in CSS or the Web Animations API (the project's motion library only
   where it runs on them), which a `film` step holds and steps through; where the
   project's motion library draws frame by frame in a script, the spec names that
   motion so. On a whole-surface run the picked direction's motion is no part of this
@@ -745,7 +743,7 @@ open, and the siblings.
   and every status, selection, error and chart series it shows is still told apart in
   each view, each miss with the view that shows it. One told apart by hue alone is a
   miss, fixed within the two rounds by a lightness step, a label or a shape: colour is
-  never the only code (`skills/impeccable/reference/colorize.md`). Of the colour pairs,
+  never the only code (`docs/engine/fixes.md` → „Colorize"). Of the colour pairs,
   text or a thin line in one strong hue on another (a pair marked `hues ✗`) is a miss,
   and so are two strong fields that meet under the `ground` floor against each other. A
   miss whose fix would change a colour the owner picked (the picked direction's palette

@@ -47,7 +47,7 @@ and assets.
 - **Today's screen, improved,** where the surface's procedure keeps such a direction, is
   one of the set, beside the others, not a fallback outside it.
 - **`DESIGN.md` after a look changes** is rewritten from what was built, once it is
-  built, in the format of Impeccable's `document` reference; it is never written first
+  built, in the format `docs/engine/setup.md` → „`DESIGN.md`" gives; it is never written first
   as a rulebook the build then has to defend.
 
 ## How much is open
@@ -219,4 +219,4 @@ Where a step asks for the design as a brief, it is the smallest useful one:
 Three to five bullets where the task is settled; the full structure only for an
 ambiguous, multi-screen or standalone plan. It does not restate the conversation. Nothing
 is asked to write it: the run answers from the request and `PRODUCT.md` and lists its
-assumptions (`docs/engine/steps.md` → „How Impeccable is driven here").
+assumptions for step 4's print (`docs/engine/steps.md` → 4).

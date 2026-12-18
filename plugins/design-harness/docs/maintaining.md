@@ -403,10 +403,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
 
 The plugin carries the part of one third-party skill its runs use, pinned, so every
 session and every consuming project runs the same version, and a new release never
-changes how a run behaves halfway through a project. A run never reads a global install
-(`~/.claude/skills/impeccable/`): it calls the jobs Impeccable's guides name as
-`design-harness impeccable <verb>` and cites reference files as
-`skills/impeccable/reference/<file>`.
+changes how a run behaves halfway through a project: the launcher of Impeccable's
+detector. A run never reads a global install (`~/.claude/skills/impeccable/`) and reads
+no Impeccable guide: it calls the jobs as `design-harness impeccable <verb>`.
 
 **The jobs are the plugin's own.** `design-harness impeccable` is the plugin's router
 (`tools/impeccable/`): `context`, `concept-seed`, `critique-storage`,
@@ -431,24 +430,12 @@ An update is its own change, never part of a design run.
 |---|---|---|---|
 | `skills/impeccable/` | github.com/pbakaus/impeccable, the `.claude/skills/impeccable/` folder of the tag, trimmed | skill 4.8.0 (tag `skill-v4.8.0`), engine 0.1.18 (`scripts/VERSION`) | Apache-2.0: `skills/impeccable/LICENSE` and `NOTICE` |
 
-**The copy is trimmed, never edited.** It holds what a run reads or runs: the guides in
-`reference/` the procedure cites or a cited guide's passage sends an agent to, and in
-`scripts/` the launcher
-and what the engine reads beside it (`command-metadata.json`, `VERSION`,
+**The copy is trimmed, never edited.** It holds what a run runs: in `scripts/` the
+launcher and what the engine reads beside it (`command-metadata.json`, `VERSION`,
 `engine-checksums.txt`). Each of those files is byte-for-byte upstream's; never edit one.
-Left out on purpose: `SKILL.md` (runs are handed guides by path, so the folder is no
-skill and no command of the owner's), the guides no run reaches (among them live mode,
-audits, `overdrive`, iOS, Android, Impeccable's own setup, doctor and routing, the
-comp-led build's region map and component review, the fallbacks of its agents), its
-two agents (the finish reviewer and the asset producer, which no step starts), the live
-mode's browser scripts and the font index the comp-led build's `font-match` reads. A link in a
-kept guide to a left-out one leads nowhere; each sits in a passage the procedure does
-not take (native platforms, live mode, Impeccable's `init`, the comp-led build and its
-finish review, and, in the links to the left-out new-work guide, a new look, which a run makes only
-where `docs/engine/directions.md` → „What a run starts from" says). The fix playbooks'
-closing „hand off to `/impeccable polish`" names no
-command a run has: the builder's spec ends with `docs/engine/assessments.md` → „Polish"
-(`docs/engine/steps.md` → 5). The engine binary is not in the plugin either: the launcher downloads it
+Left out on purpose: `SKILL.md` (the folder is no skill and no command of the owner's),
+every guide (the ones runs used are the plugin's own text now, below), its agents, the
+live mode's browser scripts and the font index. The engine binary is not in the plugin either: the launcher downloads it
 on the first detection into `~/.impeccable/bin/<engine version>/` (or under
 `IMPECCABLE_HOME`) and refuses it unless its SHA-256 matches
 `scripts/engine-checksums.txt`; `design-harness doctor` probes it. `concept-seed` prints
@@ -473,6 +460,14 @@ text, `docs/engine/directions.md` and the surfaces' principles (`docs/ui/operate
 `docs/site/persuade.md`, `docs/readme/read.md`), the rest left out, and the copies
 removed. `directions.md` names its source.
 
+**Impeccable's fix playbooks and its DESIGN.md guide are no longer vendored.** On
+2026-12-18 the thirteen playbooks the builder followed (`clarify`, `layout`, `typeset`,
+`distill`, `quieter`, `bolder`, `colorize`, `adapt`, `harden`, `onboard`, `animate`,
+`delight`, `optimize`) were rewritten as the plugin's own text, `docs/engine/fixes.md`, a
+section each, and `document.md` as `docs/engine/setup.md` → „`DESIGN.md`"; their questions,
+diagnosis passes, native and live-mode parts left out, and the copies removed. Both name
+their source.
+
 ### Updating Impeccable
 
 1. Fetch the new release **outside this repository**: clone
@@ -484,29 +479,28 @@ removed. `directions.md` names its source.
    `plugins/design-harness/skills/impeccable/`):
 
    ```
-   for f in $(git ls-files -- reference scripts); do
+   for f in $(git ls-files -- scripts); do
      cp "<new release>/.claude/skills/impeccable/$f" "$f" || echo "gone upstream: $f"
    done
    ```
 
-   A file upstream removed or renamed is found in step 4's reading. A guide the release
-   adds, or one a kept guide now sends an agent to, is copied only where a passage the
-   procedure takes reaches it; the engine's own files the launcher or a verb now reads
-   (its `--help`, its errors) are copied too. Leave every file as upstream wrote it.
+   A file upstream removed or renamed is found in step 4's reading. No guide is copied;
+   the engine's own files the launcher or a verb now reads (its `--help`, its errors) are
+   copied. Leave every file as upstream wrote it.
 3. Update `skills/impeccable/NOTICE`: the skill and engine versions; upstream's own
    `NOTICE.md` at the new tag (copy any new section that covers a kept file);
    `LICENSE`, if upstream's changed; and a kept file without a license header of its
    own: check whether it is third-party code and record what was found.
-4. Read the diff of `skills/impeccable/reference/` for everything the procedure relies
-   on by name, and fix the plugin's docs and skills (`docs/engine/`, `docs/site/`,
-   `docs/ui/`) where one moved or changed meaning: the playbooks the builder follows;
-   the DESIGN.md format in `document.md`; and the engine's verbs `detect` and
+4. Read the release's changes for everything the procedure relies on by name, and fix
+   the plugin's docs and skills (`docs/engine/`, `docs/site/`, `docs/ui/`) where one moved
+   or changed meaning: the engine's verbs `detect` and
    `live-server` (`design-harness detect-overlay`
    parses the JSON line `live-server --background` prints, stops it with `live-server
    stop --keep-inject`, and calls the injected `detect.js`'s
    `window.impeccableDetectAsync`). The plugin's own jobs (`tools/impeccable/`),
-   assessments (`docs/engine/assessments.md`, `docs/engine/refuse.md`) and directions
-   (`docs/engine/directions.md` and the surfaces' principles) follow no new
+   assessments (`docs/engine/assessments.md`, `docs/engine/refuse.md`), directions
+   (`docs/engine/directions.md` and the surfaces' principles), fixes
+   (`docs/engine/fixes.md`) and DESIGN.md format (`docs/engine/setup.md`) follow no new
    release: read the release's changes to them for anything worth taking by hand, as
    for any other reference.
 5. **The `IMAGE:` line contract** is the plugin's own now, and a release does not move

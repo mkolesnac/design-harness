@@ -2116,7 +2116,7 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   says (`app/src/emails/`; the payment reminder's text in the mail provider's
   dashboard), so searching nothing; U2's one call: the craft bar, the sign-in, and the found list of who uses it and what it is for, from the code; U3 writes
   `app/PRODUCT.md` from `ui-PRODUCT.template.md`, has one `general-purpose` agent write
-  `app/DESIGN.md` by `skills/impeccable/reference/document.md`'s scan mode from the code,
+  `app/DESIGN.md` by `docs/engine/setup.md` → „`DESIGN.md`" from the code,
   and writes `app/calibration/README.md`; `app`'s everyday section appended to
   `app/CLAUDE.md`, the other two surfaces' left alone; step 5: the four `.gitignore` lines added to
   the fixture's (which names only `node_modules/` and `dist/`), `config show` passes,

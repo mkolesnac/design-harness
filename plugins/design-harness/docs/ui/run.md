@@ -7,7 +7,7 @@ route": the settings checked, the surface picked, the run routed here). It takes
 problem the owner describes about a screen of the product — „the new-invoice flow is
 confusing", „the invoice list is heavy", or just a route — and carries it to a verified
 result: diagnose, propose, build (phase by phase where the change is structural), verify
-and report. The owner never invokes an Impeccable sub-command and is asked only at the
+and report. The owner runs no command of the run's and is asked only at the
 engine's stops: whether to allow a fix a binding rule blocks (or, on a new screen, an
 item of its brief), which design direction to
 take when the run renders more than one, a correction after the build that judges the
