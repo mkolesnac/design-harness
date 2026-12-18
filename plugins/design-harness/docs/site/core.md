@@ -1600,20 +1600,22 @@ from the layout component the page imports). A whole-site run's inventory:
   **The „Refuse" list on this site.** Once the look is settled, every
   treatment `IDENTITY.md` records is earned as recorded and needs no card line, though
   the list names some of them (soft rounded cards, icon-heading-text cards)
-  among its defaults. While it is exploring, a run that builds no new language (one that
+  among its defaults; an item the project bans is not (`docs/engine/refuse.md` → „Earning
+  an item"). While it is exploring, a run that builds no new language (one that
   renders no direction: a fixes run, a pictures-only run, a build on the current candidate;
   or one whose owner keeps today's language at the language sheet or today's page at the
   first screens, `docs/site/look.md` → „Where a site run stops") keeps the candidate's
   look, today's look as built where no candidate is recorded (on a site being replaced,
   `docs/engine/create.md` → 2b, none: its old look is not kept), and what that look's
   stylesheet as built does is earned as the incumbent's
-  (`docs/engine/refuse.md` → „Earning an item"), save the item „What binds every design
-  direction" keeps from every brief. Every other item on the list that the project's „Design-run
+  (`docs/engine/refuse.md` → „Earning an item"), save an item the project bans (there).
+  Every other item on the list that the project's „Design-run
   instructions" do not name as earned stays open to a direction that names it in its card,
   with why it uses it, or shows it in its coded pair (a composition: in its comps or drawn
   screens),
-  save an item `PRODUCT.md` → „What binds every design direction" carries as no brief's
-  to earn. A detector finding (Assessment B, or the implementer's run) is the look as
+  save an item the project bans, which no brief earns (`docs/engine/refuse.md` → „Earning
+  an item": one the instructions ban, or the one `PRODUCT.md` → „What binds every design
+  direction" holds). A detector finding (Assessment B, or the implementer's run) is the look as
   picked where it is on an earned item, or on one the direction or composition being built
   so names or shows; and so is one on a treatment of the look being built or kept, where
   what it faults is that treatment being there and not a reading it fails (contrast, size,
@@ -1626,8 +1628,8 @@ from the layout component the page imports). A whole-site run's inventory:
   or, on a run that builds no new language with no candidate recorded, today's stylesheet
   as built. A look the build replaces is neither, the old look of a site being replaced
   (`docs/engine/create.md` → 2b) included, though `IDENTITY.md` may still describe it: a
-  finding on what is left of it is read as any other. No finding on the item „What binds every design direction" keeps from every
-  brief is the look as picked: that one is a defect. A finding that is the look as picked
+  finding on what is left of it is read as any other. No finding on an item the project bans is the look as picked: that one is
+  a defect. A finding that is the look as picked
   is left unfixed and named in the report (`docs/engine/steps.md` → 7), and never drawn or
   asked as a miss.
 - **Every picture of the app starts as a brief**, written before its first screen or
@@ -2233,9 +2235,8 @@ from the layout component the page imports). A whole-site run's inventory:
   that list earns; on a run that builds no new
   language while the look is exploring (fixes, pictures only, a build on the current
   candidate, today's language or page kept at the language sheet or the first screens) it says that what the candidate's stylesheet as built does (today's, where no candidate is
-  recorded, save on a site being replaced) is earned, save the
-  item „What binds every design direction" keeps from every brief (3 → „The „Refuse" list
-  on this site"). The implementer runs the
+  recorded, save on a site being replaced) is earned, save an
+  item the project bans (3 → „The „Refuse" list on this site"). The implementer runs the
   surface's checks, `surfaces.<s>.checks`, in order, before it reports. It measures a ground's or a gradient's
   strength with `design-harness lightest-pixel … --stats --grid N`, never a hand-written
   pixel probe.
