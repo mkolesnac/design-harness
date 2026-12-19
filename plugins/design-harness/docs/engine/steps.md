@@ -928,7 +928,7 @@ step.
   mock-shots --surface <s> … --element <selector> --frames 8`, motion a press starts
   with a `film` step of `design-harness app-shots`, as the procedure films it
   (`docs/ui/core.md` → 3 → „Rework" → „Where it moves"; `docs/site/core.md` → 3 →
-  „Graphics built in the page, and their motion"); under reduced motion it stands as its final frame.
+  „Graphics built in the page, and their motion"); under reduced motion it stands as its final frame (an interactive element, on the item it shows at rest: `docs/site/interactive.md` → „The maker" → „4. How it behaves").
 
 Nothing lands until the owner merges the run's branch, with the project's own workflow
 (the run never merges, step 7) — so every one of these is the user's to undo after
