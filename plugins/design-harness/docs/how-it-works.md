@@ -409,7 +409,9 @@ merging a branch never settles anything.
   comparison. Each direction is Claude's own design. The sites you admire set how much
   it must carry: how strong its colour is, how much depth it has, how finished its
   pictures are and how much of it moves. They never set what it looks like. At most one
-  of the three is the calm one. The step that invents the directions never sees those
+  of the three is the calm one. A separate reader compares each direction with your
+  gallery, the pictures from the sites you admire and from designs you reacted to. A
+  direction it finds too quiet or unfinished is redrawn once before you see it. The step that invents the directions never sees those
   sites, and a separate reader checks that no direction is one of them with your words
   swapped in. Two kinds of request skip the three directions. One asks only for a small fix.
   The other asks to build on the look you have, such as `/design-harness:improve web/pricing
