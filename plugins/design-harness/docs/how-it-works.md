@@ -419,7 +419,11 @@ merging a branch never settles anything.
   you pick. Before you see a working page, it is checked for the slips that would make a
   good idea look worse than it is: a font that failed to load, text too faint to read,
   and a screen that is cut off or scrolls sideways. What it finds is fixed, and anything
-  left is named under the direction. The step that invents the directions never sees those
+  left is named under the direction. What a picture dares on its own, such as a page shown
+  tilted, is part of the look you pick, and the build keeps it. Where the built page must
+  differ from a picture, because the picture shows the product doing something it does not
+  do, the picture is drawn again; if it still differs, the choice you are asked says so in
+  plain words. The step that invents the directions never sees those
   sites, and a separate reader checks that no direction is one of them with your words
   swapped in. Two kinds of request skip the three directions. One asks only for a small fix.
   The other asks to build on the look you have, such as `/design-harness:improve web/pricing

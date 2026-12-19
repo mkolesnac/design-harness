@@ -188,6 +188,9 @@ describe('judge, an element that plays by itself', () => {
     const never = playing();
     never.arrive = { errors: [], shots: [], states: [], underPointer: false };
     expect(judged(never, HELD).notes).toEqual(['mouse · arrived: the wheel never brought its frame under a pointer standing mid-window']);
+    const first = playing();
+    first.arrive = { errors: [], shots: [], states: [], firstScreen: true, underPointer: false };
+    expect(judged(first, HELD).notes).toEqual(["mouse · arrived: its frame stands under the window's middle at the page's top, so the pointer moved onto it there, a use: not checked"]);
     const broken = playing();
     broken.arrive.errors.push('TypeError: y');
     expect(judged(broken, HELD).misses).toEqual(['mouse · arrived: a script error, TypeError: y']);
