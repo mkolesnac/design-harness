@@ -208,7 +208,10 @@ pick".
     and a direction still placed so goes on the sheet with the reader's words. One placed
     right or too loud goes on the sheet as drawn. Where the owner's note asks for less
     („too loud", „busy"), a pair placed too quiet is not below the floor: it is not written
-    again, and goes on the sheet with the reader's words. A pair redrawn for the owner's change, or
+    again, and goes on the sheet with the reader's words. With „The craft bar" empty there
+    is no floor in amounts (3a → „The craft bar sets how much, never what"): a pair placed
+    too quiet is not written again for it, and goes on the sheet with the reader's words;
+    one called unfinished is written again as above. A pair redrawn for the owner's change, or
     two combined, is read the same way, in folders numbered on from the last, its placement printed in its caption; it is not
     written again for it, and the recommendation does not pass it over for it, since the
     owner asked for its strength. With the gallery empty, or a reading
@@ -356,8 +359,10 @@ before reading a word: the ground (light or dark, warm or cool), the palette and
 temperature, the type's voice, and what the colour comes from (a flat fill, a gradient or
 light, a photograph, a rendered object). Set side by side, their first screens read as
 three sites, not as three screens of one. Two that share the ground's tone and the
-palette's temperature are one visual world however their layouts differ, and the second
-is rewritten before anything is rendered. No ground is a default: a warm off-white or
+palette's temperature are one visual world however their layouts, faces or colour
+sources differ, and the second is rewritten before anything is rendered; the type's voice
+and what the colour comes from tell the three apart further where their ideas differ
+there. No ground is a default: a warm off-white or
 cream ground under dark type, the one a writer and an image model reach for unasked, is
 at most one direction's, chosen for its idea, save where the owner's words or `PRODUCT.md`
 pin a ground or a colour, which every direction then carries. Nor is a record of today's
@@ -388,7 +393,7 @@ are — one visual world carried through its two screens, more than an accent on
 neutral template — and what makes it a language is that its parts are visually
 compatible and read as one polished site. Type and palette follow from each direction's
 own idea of how this page sells to this audience, drawn from the product, what it makes
-and who it is for; two directions may share a face or one hue, never the ground's tone
+and who it is for; two directions may share a face, one hue or what their colour comes from, never the ground's tone
 and the palette's temperature together („Three sites at a glance").
 
 **The craft bar sets how much, never what.** The craft bar's ambition counts how strong
