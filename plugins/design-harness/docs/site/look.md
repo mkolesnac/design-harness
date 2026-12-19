@@ -364,7 +364,12 @@ an invoice as an invoice. It is not set out in a place it never stands in (a gal
 shop window, a stage), not remade in another material (a page cast in glass or carved in
 wood), and nothing beside it stands for an idea of the copy (a lens for a review, an empty
 chair for a second opinion). A visitor gives a picture a few seconds, and one that has to be
-worked out says nothing of the product in them. The rest stays the direction's own: how large
+worked out says nothing of the product in them. It is drawn finished, as the craft bar's
+ambition says its sites' pictures are: a page, a report or a screen the product makes is a
+designed one, with its colours, its type and its pictures, never grey boxes, a wireframe or
+a blur standing in for it; where a picture holds many small ones (thumbnails, a grid of
+results), each is a different finished design, and its prompt says so in place of only
+saying that their words are too small to read. The rest stays the direction's own: how large
 the thing is, its crop, a tilt, an overlap, a shadow, a glow or a reflection, the colour or
 the gradient it stands on. A thing that is physical may lie where such a thing lies, and a
 photograph or an illustration of the visitor's own world is as open a lead as any.
