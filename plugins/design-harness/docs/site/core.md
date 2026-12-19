@@ -1005,7 +1005,9 @@ from the layout component the page imports). A whole-site run's inventory:
   - **At C, in either mode**, the agent that drew the screens writes the same list for
     its own screens before the gallery, headline and section readers read them. Where
     more than half of the body's screens are one pattern, it recomposes the ones whose
-    content asks for another carrier, once, so the readers read the screens the owner
+    content asks for another carrier, once — on the look route never the hero's or the
+    feature section's screen, which the picked pair's renders set (`docs/site/page.md` → 3 →
+    „C"); where only they could be, the sheet prints the list as it stands — so the readers read the screens the owner
     sees; the sheet prints the list either way. In a page rework's drawn composition
     this recompose is part of the draw, before its readers (`docs/site/page.md` → 3 →
     „C").
@@ -1594,10 +1596,15 @@ from the layout component the page imports). A whole-site run's inventory:
   render are not written again.
   On a language pair the directions agent
   starts the reading, after its likeness reading (`docs/site/look.md` → 3 → „B. The
-  language" → „Then the pairs are read against the calibration gallery"). **A stage C first screen reaches the owner as drawn**,
-  whatever the reader places it (the floor above is a language pair's alone), its place
-  and the reader's reason printed beside it, and nothing is redrawn for them: the
-  owner names a screen to redo at the first-screens stop where it is asked, and in the
+  language" → „Then the pairs are read against the calibration gallery"). **A stage C first screen the reader places too quiet,
+  or calls a wireframe, a generated template or a dashboard, is below the floor too** and is
+  drawn again once, by the agent that drew it, keeping its copy and the language, before
+  the sheet, on the same exceptions as a pair (the owner's note asking for less, „The craft
+  bar" empty, an HTML sketch called unfinished): a first screen is often never asked about,
+  and a section the run's own reader found empty reached the build that way. Every other
+  first screen reaches the owner as drawn, whatever the reader places it, its place and the
+  reader's reason printed beside it, and nothing is redrawn for them: the owner names a
+  screen to redo at the first-screens stop where it is asked, and in the
   conversation where it is not (→ „Where a site run stops" → „The first screens"). The hero's first screen is read
   with its headline here as on the built page („Beside the craft bar"): a picture of the
   app the reader says shows only part of the headline's claim, or neither the problem the
@@ -1946,9 +1953,11 @@ from the layout component the page imports). A whole-site run's inventory:
     three seconds is its lead's point and not its heading's: it goes on the sheet marked with
     the reader's words, without a recompose. A lead the reader's three seconds show only
     repeating what the screen's heading and picture already show is named on the sheet with
-    the reader's words, and the writer cuts it in the copy path's way before the spec
-    (`docs/site/page.md` → 3 → „Each section makes its point to a visitor who skims"), the cut
-    printed with the lines.
+    the reader's words, and it is cut before the spec as `docs/site/page.md` → 3 → „Each
+    section makes its point to a visitor who skims" says: the agent that drew the screen takes
+    it out of its mock, and the message that links the first screens' sheet prints the cut
+    beside its section, or, where that sheet is already linked or under `auto`, step 7's
+    report does.
   - **On the built page**, in step 6 only. A failing section the build departs from its
     picked screen in is a miss, fixed within step 6's two rounds; one that matches its
     picked screen and still fails is reported marked with the reader's words, left as
@@ -2488,9 +2497,10 @@ from the layout component the page imports). A whole-site run's inventory:
   beside its earlier places, a section the build made new named so, and the page's line
   before and after, beside the gallery reader's place (3 → „Each section beside the
   craft bar" → „The place, printed"). A place is no miss, whatever it moved.
-- **Where the run drew first screens, Assessment A also says what they dared that the
-  build did not** (`docs/engine/directions.md` → „The build path" → „The comp check"), section by section. Each is a departure from the picked screen and a
-  miss of the fix rounds (`docs/engine/steps.md` → 6); what the picked screen itself did not
+- **Where the run drew first screens, Assessment A also says, of each picked screen the
+  build built, what it dared that the build did not** (`docs/engine/directions.md` → „The build path" → „The comp check"), section by section; a screen nobody picked, and a
+  section kept as today's, are not compared. Each difference is a departure from the picked
+  screen and a miss of the fix rounds (`docs/engine/steps.md` → 6); what the picked screen itself did not
   keep of its render was printed beside it on the sheet at C.
 - **The built page's sections are listed again** by Assessment A as at the diagnosis (3
   → „The page's sections, read as a sequence"), and the report prints the list beside

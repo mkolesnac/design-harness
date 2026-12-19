@@ -136,7 +136,8 @@ one thing in use — and it is still the product's things under the product's na
 
 Among the sections it may take, the one whose heading the material proves; the element takes the place of its picture. The
 heading and the lead stay word for word, but for a lead that only repeats what the element now
-shows, which goes, the cut named in the spec and printed in the report beside the element („On the
+shows, which goes as `docs/site/page.md` → 3 → „Each section makes its point to a visitor
+who skims" says (in a pictures-only run, to the report instead), the cut named in the spec and printed in the report beside the element („On the
 page" → „The report"), the lead taking no copy path since it only leaves
 (`docs/site/page.md` → 3 → „Each section makes its point to a visitor who skims"). Nothing else in that section moves by itself. One
 element a page, and a second only where another section has material of its own and of another
@@ -163,7 +164,7 @@ Limits, which the check measures where it can:
   element that halts under the pointer reads as broken; a page scrolled under a still pointer
   changes nothing either. It plays only while in view, and it begins at once: a visitor scrolling past gives
   it a second or two, so its first step comes within half a second of its coming into view,
-  each time it comes into view again too, whatever press, touch or focus held it
+  each time it comes into view again too, whatever press or touch held it, or a focus that has gone since,
   before (never its pause control, which holds it until pressed again), and the next every 2
   to 3 s. Where it plays, it stands, until its first step, on the start of what it plays,
   itself a finished moment (above), so the first step begins the story; the item chosen at
@@ -179,9 +180,13 @@ Limits, which the check measures where it can:
   the detail cross-fades, the old one out before the new one in, so the whole step is over
   in about 1.2 s. A loop that comes back to its start draws back or fades, never jumps. Its
   step is built in CSS or the Web Animations API, so the check can time it, save where the
-  element is drawn in a canvas: then a step is filmed by the capture agent at „The check" item 2 (`design-harness mock-shots <the mock's
-  folder> --surface <s> --base <its URL> --pages / --element <its frame's selector> --frames
-  8`) and timed off its frames.
+  element is drawn in a canvas: then a step is filmed by the capture agent at „The check" item 2 (`design-harness mock-shots
+  <a folder in the scratchpad> --surface <s> --base <the mock's URL; on the built page, the
+  dev server's> --pages <the page's path: / on the mock> --element <its frame's selector>
+  --frames 8`) and timed off its frames at the interval `mock-shots` prints for them, the
+  step counted from the first frame in which the marker has left its item to the first in
+  which it rests on the next; where it prints none, the step is named not timed in the
+  check's output and the report says so.
 - **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
   mark beneath it, or reads off the point beside it. What changes the content is a press, a
   drag, or the arrow keys.
@@ -199,7 +204,10 @@ Limits, which the check measures where it can:
 
 ### 5. The finish
 
-**It tells one point, in two to four states.** A visitor gives it the few seconds the section
+**It tells one point, in two to four states.** A state is what the element plays by itself or
+what `states.json` lists (6), not an item of its material: where the material holds more items
+or stages, they stay in view, reached by use, and what is played or listed is grouped into the
+two to four that carry the section's point. A visitor gives it the few seconds the section
 gets and a few more only where it holds them, so a material with more stages is grouped into
 the few that carry the section's point, never played one by one: each state read at a glance,
 from what lights and a label of a word or three, its detail one short line, never a paragraph
