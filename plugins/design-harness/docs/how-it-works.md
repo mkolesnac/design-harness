@@ -411,7 +411,8 @@ merging a branch never settles anything.
   layout. The sites you admire set how much
   it must carry: how strong its colour is, how much depth it has, how finished its
   pictures are and how much of it moves. They never set what it looks like. At most one
-  of the three is the calm one. A separate reader compares each direction with your
+  of the three is the calm one. For a software product whose work happens over time, one
+  of the three always opens on a product story, described below. A separate reader compares each direction with your
   gallery, the pictures from the sites you admire and from designs you reacted to. A
   direction it finds too quiet or unfinished is redrawn once before you see it. Each
   direction that moves also gets its first screen built as a working page, linked beside
@@ -495,13 +496,32 @@ use a licensed stock clip or a generated loop. Either one shows only a general s
 water or a street, and never claims to be your own place or people. A generated loop is made
 only on your word, like any video clip. Where nothing suitable exists yet, the section gets a
 photograph, and the report tells you what footage to film. A software product gets no
-scenery video: its real subject is the app.
+scenery video: its real subject is the app, which it can show as a product story.
 
 Claude cuts the footage into a loop with no visible jump, in a wide version for computers and
 a tall one for phones, each small enough to load quickly. The video plays only while the
 section is on screen. Visitors who asked their computer for less motion, or to save data,
 see a still picture instead. Every visitor who sees it move gets a pause button. Claude checks that the words
 over the video stay readable on every part of the loop.
+
+**A product story.** For a software product, the app at work is what footage is for a
+place or a thing. A product story is a mock-up of your app, drawn in the page's own code
+in the site's colours and decoration, that plays a few moments of one real task and ends
+on its result, then starts again: for an invoicing app, a finished job is counted, its
+invoice drawn up and sent. Each moment is a real state of your app, with its real words
+and the data of the demo account you named for pictures of the product. Every word goes
+through the same checks as the page's other words. Each moment stays long enough to read,
+and a change from one moment to the next shows its cause. It fits when your product is
+software, what the page promises happens over time, and Claude has your app or real
+screens of it to draw from. A product that isn't open yet, with nothing of it at hand,
+gets none, because a made-up working screen would mislead. While the look is still being
+chosen, one of the three directions opens on one wherever it fits, unless you asked for
+less. In a page rework, one of the proposed layouts may use one in its hero or in one section. You can also
+ask for one yourself, or ask for a page to stay still. A page has at most one. It plays
+only while it is on screen, and it has a pause button. Visitors who asked their computer
+for less motion, or to save data, see its last moment as a still picture. Claude films it
+over a whole loop, films it again with less motion asked for, and presses its pause
+button from the keyboard, before you see it and again on the built page.
 
 "Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
 pick the site's structure, meaning which pages there are and how they link, from 2–3
