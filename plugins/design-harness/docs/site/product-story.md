@@ -54,7 +54,8 @@ Where it fits:
   „C"); none is made to.
 - **A note that asks for one** („show the app at work", „animate the hero's app") is the
   owner's word for it on any run that draws a first screen: it is built in the section the
-  note names, else in the hero, though no direction or card proposed it. Where it does not
+  note names, else in the hero, though no direction or card proposed it; where the page
+  already carries one, the note's takes its place. Where it does not
   fit for want of something of the app at hand, or of a claim that happens over time, the
   report says which and the section keeps its still.
 - **One a page.** A page carries one product story, as it carries one authored moment
@@ -85,7 +86,7 @@ before its first screen is drawn:
   generated render of a language pair, on every sheet and in every blind reading of a
   still („The check").
 - **The timing:** each scene stays until its new words can be read, about 1.5 s and
-  0.3 s for each word that appears; each change takes 300 to 600 ms with a natural
+  0.3 s for each word that appears; each change takes 300 to 500 ms with a natural
   deceleration (`docs/engine/fixes.md` → „Animate" → „Timing"); the last scene stays
   longest, 3 s at the least; the whole loop runs 8 to 20 s. The loop starts again with the
   first scene fading in over the last, never by playing the story backwards.
@@ -188,7 +189,8 @@ markup holds every scene's words, so a failed script hides nothing and shows the
   (`docs/site/pictures.md` → „Video sections" → „The pause button is always there"): a
   real `<button>` in a corner of the frame its scenes leave free, outside the `role="img"`
   part, its words „pause" and „play" in `surfaces.<s>.language`, at least 44 px square,
-  reached by the keyboard with a visible focus.
+  reached by the keyboard with a visible focus, and holding the text floor against the
+  lightest pixel under it.
 - **It is one picture to a screen reader:** the frame's `aria-label` says in one sentence
   what the story shows, from its start to its result, in the page's language; the scenes
   are `aria-hidden`.
@@ -205,7 +207,7 @@ capture agent, checks it before it is shown or reported:
 1. **Filmed whole:** as `docs/site/core.md` → 3 → „Graphics built in the page, and their
    motion" films a motion that plays as the page loads, its filmstrip spanning one whole
    loop: `--frames` the loop's length over the interval, plus one, at most 60, with
-   `--frame-interval` set to fit (400 ms for a loop of up to 24 s), and its one line naming
+   `--frame-interval` set to fit (400 ms for a loop of up to 20 s), and its one line naming
    what moves, what starts it and what it tells. The frames must show every scene whole and
    its words readable in at least one frame, one change at a time, and the end scene
    standing.
@@ -221,7 +223,8 @@ capture agent, checks it before it is shown or reported:
    page, too") — and its motion is judged from its filmstrip alone.
 
 In a mock or a live first screen, one that fails 1 to 3 is rebuilt once, then dropped,
-its section given its end scene as a still and the report saying why; on the built page a
+its section given its end scene as a still and the report saying why (on a live first
+screen, its column's caption: the direction is then shown as still); on the built page a
 failure is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4).
 
 ## On the page

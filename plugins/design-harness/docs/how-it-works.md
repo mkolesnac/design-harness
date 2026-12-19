@@ -412,7 +412,7 @@ merging a branch never settles anything.
   it must carry: how strong its colour is, how much depth it has, how finished its
   pictures are and how much of it moves. They never set what it looks like. At most one
   of the three is the calm one. For a software product whose work happens over time, one
-  of the three always opens on a product story, described below. A separate reader compares each direction with your
+  of the three opens on a product story wherever one fits, described below. A separate reader compares each direction with your
   gallery, the pictures from the sites you admire and from designs you reacted to. A
   direction it finds too quiet or unfinished is redrawn once before you see it. Each
   direction that moves also gets its first screen built as a working page, linked beside
@@ -508,8 +508,8 @@ over the video stay readable on every part of the loop.
 place or a thing. A product story is a mock-up of your app, drawn in the page's own code
 in the site's colours and decoration, that plays a few moments of one real task and ends
 on its result, then starts again: for an invoicing app, a finished job is counted, its
-invoice drawn up and sent. Each moment is a real state of your app, with its real words
-and the data of the demo account you named for pictures of the product. Every word goes
+invoice drawn up and sent. Each moment is a real state of your app, with its labels put in
+plain words and the data of the demo account you named for pictures of the product. Every word goes
 through the same checks as the page's other words. Each moment stays long enough to read,
 and a change from one moment to the next shows its cause. It fits when your product is
 software, what the page promises happens over time, and Claude has your app or real
