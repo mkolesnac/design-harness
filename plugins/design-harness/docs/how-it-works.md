@@ -416,7 +416,10 @@ merging a branch never settles anything.
   direction it finds too quiet or unfinished is redrawn once before you see it. Each
   direction that moves also gets its first screen built as a working page, linked beside
   the pictures, so you can watch its motion and try what responds to the pointer before
-  you pick. The step that invents the directions never sees those
+  you pick. Before you see a working page, it is measured against its direction's own
+  text sizes, fonts, colours and spacing, and anything off them is fixed, so that a
+  rough build doesn't sink a good idea. Each picture is checked the same way by eye, and
+  one with muddled text sizes or colours from outside its palette is drawn again. The step that invents the directions never sees those
   sites, and a separate reader checks that no direction is one of them with your words
   swapped in. Two kinds of request skip the three directions. One asks only for a small fix.
   The other asks to build on the look you have, such as `/design-harness:improve web/pricing
