@@ -35,7 +35,7 @@ file adds:
 - **The language sheet** (3 → „B. The language"), drawn in the picked argument — an
   exploring run that renders directions. One call, one question, „Which look
   should your site have?": one option per direction, the one the run reads as strongest first and
-  marked „(Recommended)" (never one the likeness reading names, or the gallery reading still places below the floor, while another is not so:
+  marked „(Recommended)" (never one the likeness reading names, or the gallery reading still places below the floor (a pair redrawn for the owner's change, or two combined, aside: 3 → „Then the pairs are read against the calibration gallery"), while another is not so:
   3 → „B. The language" → „One sheet"), then „Keep today's language", which the owner reads as „Keep today's look" — offered only where a candidate
   is recorded (3 → „B. The language"). Picking a direction as it stands ends this stop. A
   pair that comes back changed, and a new round after all three were turned down, are
@@ -252,7 +252,7 @@ pick".
     column's number and name alone, as the mock page of an option whose motion plays there
     (`docs/engine/steps.md` → 4 → „The message links the sheet"): the orchestrator starts `design-harness static-server <scratchpad>/live` in
     the background, links each page's `/<n>/`, and stops the server once the owner has
-    answered; the one the run reads as strongest, among the directions the likeness reading does not name and the gallery reading does not still place below the floor (among all of them where they leave none, or where no reading ran), is marked recommended — made once the pairs' readings are back, so the
+    answered; the one the run reads as strongest, among the directions the likeness reading does not name and the gallery reading does not still place below the floor (a pair redrawn for the owner's change, or two combined, aside: 3 → „Then the pairs are read against the calibration gallery") (among all of them where they leave none, or where no reading ran), is marked recommended — made once the pairs' readings are back, so the
     strongest it names is the run's own read after them and the option the stop
     recommends, not the directions agent's pick before anything was drawn. The owner
     picks a direction, combines two, names what to change, rejects all three (a new
@@ -483,7 +483,7 @@ fails that test, not a rule.
   it how much moves, never what moves or how.
 - **The run marks the direction it reads as strongest** as recommended on the language
   sheet, never one the likeness reading names, or the gallery reading still places below
-  the floor, while another is not so (3 → „B. The language" → „One sheet"), and gives the reason in that option's description.
+  the floor (a pair redrawn for the owner's change, or two combined, aside: 3 → „Then the pairs are read against the calibration gallery"), while another is not so (3 → „B. The language" → „One sheet"), and gives the reason in that option's description.
 - **Measured before it is built:** every text-on-ground pair of the picked direction with
   `design-harness contrast '#fg' '#bg' …`. A ground under 1.3 : 1 against what it sits
   on is darkened or given an edge, and a colour that carries small text only below
