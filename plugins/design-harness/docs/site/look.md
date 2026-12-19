@@ -197,8 +197,9 @@ pick".
     unfinished (its „Finished or not" a wireframe, a generated template or a dashboard),
     is below the craft bar's floor (3a → „The craft bar sets how much, never what"): it
     is written again with more of what the reader says it lacks, its colour, its depth or
-    its finish, by its own means and never towards the gallery picture the reader names
-    closest, and both its screens are rendered again — their second render. The round's
+    its finish, by its own means, still differing from the other two in its ground's tone
+    and its palette's temperature as 3a → „Three sites at a glance" says, and never
+    towards the gallery picture the reader names closest, and both its screens are rendered again — their second render. The round's
     quiet one is written again only where it is called unfinished: placed too quiet, it
     is not below the floor. Where either of its screens is already at its second render,
     it goes on the sheet as it stands, the reader's words in its caption. The renders made
@@ -232,16 +233,21 @@ pick".
     generation" gives, and the rules every agent prompt carries, and told that until the language is
     set it opens no capture or crop of the craft bar's sites and nothing in the gallery's
     `references/` (3a → „The craft bar is the measure of a direction, never its
-    source"). Each builder films its motion as `docs/site/core.md` → 3 → „Graphics built
-    in the page, and their motion" says, less the judging beside the craft bar's moving
-    pieces, which waits for the coded pair (a motion whose own films fail is rebuilt once, then
-    dropped from the page and named so in its column's caption), and returns the page's
-    folder, its films and the one line that names what moves, what starts it and what it
-    tells, and, for a designed piece in it, the copy file of its words through
-    `evaluate-copy` (`docs/site/core.md` → 3 → „The words inside a designed piece are
-    copy"; the builder resumed to reword a string that fails, before it films). A generated
-    picture's words go to the orchestrator before it is rendered, as `docs/site/core.md` →
-    „Build paths" says. A direction that leads with footage has its loop placed in it as „Then the
+    source"). A builder with words to check returns twice. First, once the page is built
+    and before anything is filmed or a generated picture rendered, it returns the copy
+    file of a designed piece's words in it through `evaluate-copy` and a generated
+    picture's words (`docs/site/core.md` → 3 → „The words inside a designed piece are
+    copy", „Build paths"). Once every builder's first return is in, the orchestrator
+    resumes the argument agent once with all their strings and the evaluator's JSON, then
+    resumes each builder with its answer: what failed, to reword it once, or that all
+    passed. Then the builder renders its picture, holds its screenshot beside the hero's
+    render (the comp check above), films its motion as `docs/site/core.md` → 3 →
+    „Graphics built in the page, and their motion" says, less the judging beside the craft
+    bar's moving pieces, which waits for the coded pair (a motion whose own films fail is
+    rebuilt once, then dropped from the page and named so in its column's caption), and
+    returns the page's folder, its films, the one line that names what moves, what starts
+    it and what it tells, and what the render dared that the page did not. A builder with
+    no designed piece and no generated picture returns once, after its films. A direction that leads with footage has its loop placed in it as „Then the
     pair is built in code" says of the pair (below), those passages given to its builder. A still direction gets none. A pair redrawn for
     the owner's change, two combined, and a new round's pairs get theirs the same way
     before they are asked about.
@@ -429,8 +435,9 @@ A direction is written one sentence per part, and the parts hold together as one
 - **where it moves, and what answers the visitor** — what moves as the page loads, what
   as a section comes into view, and what answers the pointer or a press, each with what it
   tells the visitor (the product at work, a result arriving, what changed), as much of it
-  as the craft bar's ambition counts moving on its sites; a part named here that answers
-  the visitor is built with the direction as `docs/site/core.md` → 3 → „Graphics built in
+  as the craft bar's ambition counts moving on its sites. The pointer's answer named here
+  is one a resting pointer shows, never a part that follows the pointer or answers a drag.
+  A part named here that answers the visitor is built with the direction as `docs/site/core.md` → 3 → „Graphics built in
   the page, and their motion" says, not later as an interactive element. A direction that
   stays still says why its idea is still, and is the round's quiet one („The craft bar
   sets how much, never what"), save as that passage says where the bar has no motion or
