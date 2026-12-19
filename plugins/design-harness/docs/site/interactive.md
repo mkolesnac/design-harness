@@ -155,7 +155,7 @@ Limits, which the check measures where it can:
   element may play them, in their own order and at a pace that can be followed: the material's
   events and nothing else, no drift, glow or pulse added to look alive. Material with no events
   of its own plays nothing. A visitor always knows which mode it is in: a press, a touch or the
-  focus arriving stops it at once on what it shows, and from then it answers the visitor alone;
+  keyboard's focus arriving stops it at once on what it shows, and from then it answers the visitor alone;
   it plays again no sooner than 3 s after the pointer has left the frame or the focus has gone,
   or, while it stays in view, 3 s after a scroll. A pointer passing over it or resting on it
   never stops it: the frame is wide, a pointer is on it as often by chance as by choice, and an
@@ -178,8 +178,9 @@ Limits, which the check measures where it can:
   the detail cross-fades, the old one out before the new one in, so the whole step is over
   in about 1.2 s. A loop that comes back to its start draws back or fades, never jumps. It is
   built in CSS or the Web Animations API, so the check can time it; a step drawn in a canvas
-  is filmed by the capture agent at „The check" item 2 (`design-harness mock-shots <the mock>
-  --surface <s> --element <its frame's selector> --frames 8`) and timed off its frames.
+  is filmed by the capture agent at „The check" item 2 (`design-harness mock-shots <the mock's
+  folder> --surface <s> --base <its URL> --pages / --element <its frame's selector> --frames
+  8`) and timed off its frames.
 - **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
   mark beneath it, or reads off the point beside it. What changes the content is a press, a
   drag, or the arrow keys.
@@ -244,7 +245,8 @@ In this order, the maker resumed at most once for the words and once for the res
 2. **Use and calm.** The capture agent, resumed, serves the mock and runs `design-harness
    interaction-check --surface <s> --url <the mock> --section <its section's selector> --frame
    <its frame's> --states <its states.json> --out <scratchpad>/interactive/<page>-<section>-check`,
-   with `--pause <its pause control's>` where it plays. Exit 3 is a miss.
+   with `--pause <its pause control's>` where it plays. Exit 3 is a miss. Where its steps are
+   drawn in a canvas, it also films one step and times it, as „4. How it behaves" says.
 3. **The glance.** The element on its item chosen at rest (the check's picture without script,
    `noscript-0-rest.png`, or a capture with `--reduced-motion`), cropped by the capture agent to its frame with some of
    the page's ground around it, is read blind as any piece is

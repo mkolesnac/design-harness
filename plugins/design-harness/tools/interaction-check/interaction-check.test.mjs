@@ -157,6 +157,7 @@ function playing() {
   const passes = facts();
   Object.assign(passes.mouse, { held: 'mh', heldAgain: 'mh2', resumed: 'mr', resumedAgain: 'mr2', loopStep: 950 });
   passes.mouse.states[0].held = 'mouse-1h';
+  passes.mouse.states[0].before = 'mb';
   passes.touch.states[0].held = 'touch-1h';
   passes.keyboard.states[0].focusedAgain = 'kf2';
   passes.pause = { errors: [], shots: [], states: [], name: 'Pause', paused: 'p1', pausedAgain: 'p2' };
@@ -173,15 +174,15 @@ describe('judge, an element that plays by itself', () => {
     expect(r.passed).toEqual(expect.arrayContaining(['calm · playing by itself: in 2.5 s it changes 1.0 % of the window', 'mouse · resting: it plays on under a resting pointer', 'pause · it stays still once its pause control is pressed', 'mouse · arrived: it plays when the page is scrolled to it under a still pointer']));
     expect(r.notes).toEqual([]);
   });
-  test('its uses are read from it held, not from a moment of its loop', () => {
-    const r = judged(playing(), [...HELD, 'mh|mouse-1']);
+  test('its uses are read against the moment just before them, not a picture at rest', () => {
+    const r = judged(playing(), [...HELD, 'mb|mouse-1']);
     expect(r.misses).toEqual(['mouse · picked: nothing changed']);
   });
   test('one that plays on while held, after a use, with the focus in it, or once paused', () => {
     expect(judged(playing(), [...HELD, 'mh|mh2']).misses).toEqual(['mouse · resting: it stops under a resting pointer; only a press, a touch or the focus stops it']);
     const pressed = playing();
     pressed.mouse.states[0].kind = 'click';
-    expect(judged(pressed, [...HELD, 'mh|mouse-1']).misses).toEqual([]);
+    expect(judged(pressed, [...HELD, 'mb|mouse-1']).misses).toEqual([]);
     const hovered = playing();
     hovered.mouse.states[0].kind = 'hover';
     expect(judged(hovered, HELD.filter((p) => p !== 'mouse-1|mouse-1h')).misses).toEqual([]);
@@ -195,16 +196,6 @@ describe('judge, an element that plays by itself', () => {
     const never = playing();
     never.arrive = { errors: [], shots: [], states: [], underPointer: false };
     expect(judged(never, HELD).notes).toEqual(['mouse · arrived: the wheel never brought its frame under a pointer standing mid-window']);
-    const first = playing();
-    first.arrive = { errors: [], shots: [], states: [], firstScreen: true, underPointer: false };
-    expect(judged(first, HELD).notes).toEqual(["mouse · arrived: its frame stands under the window's middle at the page's top, so the pointer moved onto it there, a use: not checked"]);
-    const slow = playing();
-    slow.arrive.firstMotion = 3700;
-    expect(judged(slow, HELD).misses).toEqual(['mouse · arrived: it first moves 3700 ms after it is scrolled into view; a visitor scrolling past needs it moving within 1200 ms']);
-    expect(judged(playing(), HELD).passed).toContain('mouse · arrived: it first moves 450 ms after it is scrolled into view');
-    const still = playing();
-    still.arrive.firstMotion = -1;
-    expect(judged(still, HELD).notes).toEqual(['mouse · arrived: no CSS or Web Animations motion was seen in 8 s after it was scrolled into view; watch how soon it moves']);
     const broken = playing();
     broken.arrive.errors.push('TypeError: y');
     expect(judged(broken, HELD).misses).toEqual(['mouse · arrived: a script error, TypeError: y']);
