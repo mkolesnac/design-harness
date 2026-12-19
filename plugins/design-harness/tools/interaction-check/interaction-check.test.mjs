@@ -195,6 +195,9 @@ describe('judge, an element that plays by itself', () => {
     slow.arrive.firstMotion = 3700;
     expect(judged(slow, HELD).misses).toEqual(['mouse · arrived: it first moves 3700 ms after it is scrolled into view; a visitor scrolling past needs it moving within 1200 ms']);
     expect(judged(playing(), HELD).passed).toContain('mouse · arrived: it first moves 450 ms after it is scrolled into view');
+    const still = playing();
+    still.arrive.firstMotion = -1;
+    expect(judged(still, HELD).notes).toEqual(['mouse · arrived: no CSS or Web Animations motion was seen in 8 s after it was scrolled into view; watch how soon it moves']);
     const broken = playing();
     broken.arrive.errors.push('TypeError: y');
     expect(judged(broken, HELD).misses).toEqual(['mouse · arrived: a script error, TypeError: y']);
@@ -204,6 +207,9 @@ describe('judge, an element that plays by itself', () => {
     const quick = playing();
     quick.mouse.loopStep = 220;
     expect(judged(quick, HELD).misses).toEqual(["calm · its loop's step: it switches in 220 ms; a step it plays by itself travels over 600 to 1000 ms, eased in and out"]);
+    const dragging = playing();
+    dragging.mouse.loopStep = 2400;
+    expect(judged(dragging, HELD).notes).toEqual(["calm · its loop's step: it moves over 2400 ms, past the 1600 a step takes at most; watch that it does not drag"]);
     const unseen = playing();
     unseen.mouse.loopStep = 0;
     expect(judged(unseen, HELD).notes).toEqual(["calm · its loop's step: no CSS or Web Animations motion was seen in 8 s; a step that only switches looks cheap, so watch one"]);

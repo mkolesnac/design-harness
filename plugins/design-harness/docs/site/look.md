@@ -149,9 +149,9 @@ pick".
     that reads as another direction's page is made again with its ground and palette named
     in its prompt. It holds each picture to its brief's records too (`docs/site/core.md` →
     3 → „Every picture of the app starts as a brief"): an image model letters rows, findings
-    and labels of its own in their place — rows, fields, findings or states the records do
-    not hold; a word the model garbled is not read for its spelling (`docs/site/page.md` →
-    3 → „A picture of the app on a language pair and on a first screen") —; a picture that shows the product doing what it
+    and labels of its own in their place: rows, fields, findings or states the records do
+    not hold. A word the model garbled is not read for its spelling (`docs/site/page.md` →
+    3 → „A picture of the app on a language pair and on a first screen"). A picture that shows the product doing what it
     does not is a broken rule like the others. What 3a → „A direction's pictures show the
     thing itself" leaves the direction's own — how large the thing is, its crop, a tilt, an
     overlap, a shadow, a glow or a reflection, the colour or the gradient it stands on — is
@@ -159,7 +159,7 @@ pick".
     owner's words asked for that other — save the app drawn as a small card, which
     `docs/site/page.md` → 3 → „A picture of the app on a language pair and on a first
     screen" renders again, and a ground that makes the hero read as another direction's
-    page, which „Three sites at a glance" renders again: a render that dares one its prompt did not name has
+    page, which this bullet renders again (above): a render that dares one its prompt did not name has
     drawn the direction's look, the owner picks it as drawn, and it is neither made again
     nor returned as wrong, and the live first screen and the coded pair keep it. A render that breaks any of these rules where the owner's words did not ask for it is made once
     more, its prompt put right. No screen is rendered more than twice before a sheet, one
