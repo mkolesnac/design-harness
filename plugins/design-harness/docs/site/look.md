@@ -328,8 +328,14 @@ A direction is written one sentence per part, and the parts hold together as one
   seeing the app is the proof, how the app is shown;
 - **its components** — the few panels, cards, buttons, labels and lists every section is
   built from;
-- **where it moves**, if it does, and what the motion tells the visitor (proved in code
-  on the pair — 3 → „B. The language"); a direction that leads with footage is drawn as
+- **where it moves, and what answers the visitor** — what moves as the page loads, what
+  as a section comes into view, and what answers the pointer or a press, each with what it
+  tells the visitor (the product at work, a result arriving, what changed), as much of it
+  as the craft bar's ambition counts moving on its sites; a part named here that answers
+  the visitor is built with the direction as `docs/site/core.md` → 3 → „Graphics built in
+  the page, and their motion" says, not later as an interactive element. A direction that
+  stays still says why its idea is still, and is the round's quiet one („The craft bar
+  sets how much, never what"). Proved in code (3 → „B. The language"); a direction that leads with footage is drawn as
   its poster frame on the pairs, and the coded pair plays the owner's footage where there
   is some, a stock clip where `docs/site/pictures.md` → „Video sections" takes one, its
   still where there is neither.
@@ -373,8 +379,8 @@ fails that test, not a rule.
 - **How strong the reference sites' colour is, and how much moves on them**, reaches the
   directions in the craft bar's ambition alone, as kinds (a material, an image, a
   gradient or a flat fill; what moves and what it tells), never as one site's colours or
-  one site's motion; a direction's own motion (its card's „where it moves") needs
-  neither.
+  one site's motion; a direction's own motion (its card's „where it moves") takes from
+  it how much moves, never what moves or how.
 - **The run marks the direction it reads as strongest** as recommended on the language
   sheet, never one the likeness reading names while another is not named (3 → „B. The
   language" → „One sheet"), and gives the reason in that option's description.
