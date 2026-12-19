@@ -231,10 +231,14 @@ pick".
     `references/` (3a → „The craft bar is the measure of a direction, never its
     source"). Each builder films its motion as `docs/site/core.md` → 3 → „Graphics built
     in the page, and their motion" says, less the judging beside the craft bar's moving
-    pieces, which waits for the coded pair (a motion that fails there is rebuilt once, then
+    pieces, which waits for the coded pair (a motion whose own films fail is rebuilt once, then
     dropped from the page and named so in its column's caption), and returns the page's
     folder, its films and the one line that names what moves, what starts it and what it
-    tells. A direction that leads with footage has its loop placed in it as „Then the
+    tells, and, for a designed piece in it, the copy file of its words through
+    `evaluate-copy` (`docs/site/core.md` → 3 → „The words inside a designed piece are
+    copy"; the builder resumed to reword a string that fails, before it films). A generated
+    picture's words go to the orchestrator before it is rendered, as `docs/site/core.md` →
+    „Build paths" says. A direction that leads with footage has its loop placed in it as „Then the
     pair is built in code" says of the pair (below), those passages given to its builder. A still direction gets none. A pair redrawn for
     the owner's change, two combined, and a new round's pairs get theirs the same way
     before they are asked about.
@@ -288,9 +292,11 @@ pick".
     coded pair's sheet is linked; one it calls a real app piece is redrawn once from its
     brief by the agent that built the pair, and one still so read is marked on the sheet
     with the reader's words. **Where the direction moves**, the motion its live first
-    screen does not already hold is built here and filmed as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"
+    screen does not already hold is built here, and every motion of the pair, the live
+    first screen's included, is filmed and judged beside the craft bar's moving pieces (a
+    motion that fails is rebuilt once, then dropped and named so on the coded pair's sheet) as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"
     says (`--pages /<section>/index.html` for a filmstrip of motion on load or in view),
-    beside a link the owner can open, named in one line: what moves, what starts it and
+    each motion kept shown beside a link the owner can open, named in one line: what moves, what starts it and
     what it tells the visitor. A direction that leads with footage has its loop placed in
     the pair as `docs/site/pictures.md` → „Video sections" says, that passage and
     „Photographs" → „A stock photograph" given to the directions agent for it: the owner's
@@ -386,7 +392,9 @@ kind, a lead or an arrangement because the sites use it. One direction of the th
 most stands at the bar's quiet end, less colour and little or no motion, where its own
 idea is a quiet one; it is never quieter than the bar's quietest site, and its card says
 that it is the quiet one. Each card says in one line how its colour, its depth, its
-pictures and its motion reach that amount. Where the ambition counts nothing moving,
+pictures and its motion reach that amount. Where the owner's note asks for less („too
+loud", „busy"), the floor is the bar's quietest site: any direction may stand at the quiet
+end, none quieter than that site, and none is the round's quiet one. Where the ambition counts nothing moving,
 any direction may stay still, and the one quiet one is told by its colour and depth
 alone. With „The craft bar" empty there is no ambition: the floor is the one visual world
 above, and none is the quiet one.
@@ -421,7 +429,8 @@ A direction is written one sentence per part, and the parts hold together as one
   the visitor is built with the direction as `docs/site/core.md` → 3 → „Graphics built in
   the page, and their motion" says, not later as an interactive element. A direction that
   stays still says why its idea is still, and is the round's quiet one („The craft bar
-  sets how much, never what"), save as that passage says where the bar has no motion. Proved in code (3 → „B. The language"); a direction that leads with footage is drawn as
+  sets how much, never what"), save as that passage says where the bar has no motion or
+  the owner's note asks for less. Proved in code (3 → „B. The language"); a direction that leads with footage is drawn as
   its poster frame on the pairs, and the coded pair plays the owner's footage where there
   is some, a stock clip where `docs/site/pictures.md` → „Video sections" takes one, its
   still where there is neither.
