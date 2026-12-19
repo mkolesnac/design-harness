@@ -231,7 +231,8 @@ the still stays.
 
 **It returns** the material it listed and the one it kept, the shape in its one sentence, the
 two sketches and why one won, the mock with `states.json`, **the section's and the frame's CSS
-selectors**, and its pause control's where it plays, the copy file with the evaluator's answer, what the check printed, and the weakest
+selectors**, and its pause control's where it plays, the copy file with the evaluator's answer, the lead it cut under „3. The place", word for
+word, where it cut one, what the check printed, and the weakest
 thing left, with no praise; or none, with its reason. Beyond a note that asks for one, it is
 not told that the owner likes such elements, or of a site that has them.
 
@@ -270,7 +271,8 @@ In this order, the maker resumed at most once for the words and once for the res
 ## On the page
 
 - **The spec.** An element that stays is its section's target in place of the still: named
-  with its mock, its `states.json`, its selectors and the still it replaces. Its check is an acceptance criterion.
+  with its mock, its `states.json`, its selectors and the still it replaces, and the lead it
+  cut, where it cut one. Its check is an acceptance criterion.
   A motion of the picture it replaces leaves the spec's list of motions. Under `--spec` these go
   beside the spec with its other pictures, and with them the check's own pictures, which need
   no server to be looked at later.
@@ -282,7 +284,9 @@ In this order, the maker resumed at most once for the words and once for the res
   piece against its pick, the element's mock stands for both; the piece has no place beside
   the craft bar from a pick, so the one it gets is information. The capture agent runs
   `interaction-check` on the built page with what the implementer returned (under `--verify` it
-  first writes that for the built page, from the spec's); a miss is a miss of the fix rounds
+  first writes that for the built page, from the spec's), and where its steps are drawn in a
+  canvas, films one step on the built page and times it, as „4. How it behaves" says; a miss
+  is a miss of the fix rounds
   (`docs/engine/steps.md` → 6, item 4; under `--verify`, a line of the fix list). The after-run of Assessment A gets its pictures beside
   the mock's, and what the page lost of the mock is one too. The blind readings of the
   element, as a piece and, in the hero, with its headline (`docs/site/core.md` → 3 → „Beside the
@@ -293,6 +297,7 @@ In this order, the maker resumed at most once for the words and once for the res
   again, and what that shows is reported, not fixed.
 - **The report** says in a line or two what the element is, the material it shows and where
   that came from, with the link to the page where the owner can try it (the check's pictures
-  where the report carries no link) and the weakest thing left; or, in one line, why the page
+  where the report carries no link), the lead it cut, where it cut one, and the weakest thing
+  left; or, in one line, why the page
   has none — where the run was to remake one that shows what is gone and today's stays, first
   that the page still shows it, and what is untrue in it.
