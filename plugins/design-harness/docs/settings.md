@@ -1056,7 +1056,7 @@ plugin disagree.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
   whole: `engine/assessments`, `engine/create`, `engine/directions`, `engine/fixes`, `engine/methods`, `engine/refuse`, `engine/saved-run`, `engine/setup`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/read`, `readme/run`, `readme/setup`, `readme/sync`,
   `settings`, `site/app-pictures`,
-  `site/core`, `site/facts`, `site/interactive`, `site/look`, `site/maintain`, `site/page`, `site/persuade`, `site/pictures`,
+  `site/core`, `site/facts`, `site/interactive`, `site/look`, `site/maintain`, `site/page`, `site/persuade`, `site/pictures`, `site/product-story`,
   `site/records`, `site/run`, `site/settle`, `site/setup`, `site/sync`, `site/verification`, `site/voice`,
   `site/whole-site`, `ui/core`, `ui/new-screen`, `ui/operate`, `ui/run`, `ui/second-area`, `ui/setup`,
   `ui/whole-surface`. The name is stable; a heading or a step number inside the doc is
