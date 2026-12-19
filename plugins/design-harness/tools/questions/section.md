@@ -2,10 +2,11 @@ You are seeing this company's website for the first time. You are given one sect
 
 Answer in English:
 
-1. **Your eye's path** — the order your eye took, naming each element it stopped on (first, second, third and on).
-2. **What the section tells you** — one sentence. If you cannot tell, say so.
-3. **What it claims or proves** — each separate thing the section claims or proves, and for each whether the heading or the lead says it.
-4. **What each block belongs to** — for each block (a picture, a caption, a link with its text): whether it belongs to the heading and lead, or to another block, or you cannot connect it to anything.
-5. **Pictures and their words** — which words describe which picture.
+1. **The first three seconds** — what you took from the section in its first three seconds, as a visitor who skims takes it, from its heading and what carries it alone (a picture, a number, a quote, a display line).
+2. **Your eye's path** — the order your eye took, naming each element it stopped on (first, second, third and on).
+3. **What the section tells you** — one sentence. If you cannot tell, say so.
+4. **What it claims or proves** — each separate thing the section claims or proves, and for each whether the heading or the lead says it.
+5. **What each block belongs to** — for each block (a picture, a caption, a link with its text): whether it belongs to the heading and lead, or to another block, or you cannot connect it to anything.
+6. **Pictures and their words** — which words describe which picture.
 
 Answer only from the picture. Do not open any other file.

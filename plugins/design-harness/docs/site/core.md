@@ -546,7 +546,8 @@ drawn — a build through the site's logo component, a scratchpad mock as they s
 draws it; where they say nothing, as the site's layout sets it today, its markup copied. Fixes are
 code-led as on any surface.
 
-**Without image generation.** Two generators make the site's pictures: the picture maker
+**Without image generation.** A sketch stands for a render wherever a comp check names
+one. Two generators make the site's pictures: the picture maker
 (`design-harness generate-image`), which needs `IMAGE_GEN_AVAILABLE` in
 the context output (`design-harness context`; an `OPENAI_API_KEY`), and the image tool (`design-harness
 image`), which needs its own key (`FAL_KEY`) — each from the environment or the user's
@@ -1942,8 +1943,8 @@ from the layout component the page imports). A whole-site run's inventory:
     not say goes on the sheet marked with the reader's words, without a recompose: its
     cure is a heading or a section of its own, which is the argument agent's and the
     writer's. So too a screen that fails only because what the reader took in its first
-    three seconds is its lead's point and not its heading's: it goes on the sheet marked, and
-    its heading goes to the writer's fix round as a note.
+    three seconds is its lead's point and not its heading's: it goes on the sheet marked with
+    the reader's words, without a recompose.
   - **On the built page**, in step 6 only. A failing section the build departs from its
     picked screen in is a miss, fixed within step 6's two rounds; one that matches its
     picked screen and still fails is reported marked with the reader's words, left as

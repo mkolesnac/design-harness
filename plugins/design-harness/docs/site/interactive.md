@@ -136,7 +136,8 @@ one thing in use — and it is still the product's things under the product's na
 
 Among the sections it may take, the one whose heading the material proves; the element takes the place of its picture. The
 heading and the lead stay word for word, but for a lead that only repeats what the element now
-shows, which goes, the cut printed with the element in step 4's message and named in the spec
+shows, which goes, the cut named in the spec and printed in the report beside the element („On the
+page" → „The report"), the lead taking no copy path since it only leaves
 (`docs/site/page.md` → 3 → „Each section makes its point to a visitor who skims"). Nothing else in that section moves by itself. One
 element a page, and a second only where another section has material of its own and of another
 shape; each is then made, checked and named as the first is.
@@ -176,9 +177,9 @@ Limits, which the check measures where it can:
   the marker or the highlight moves from the last item to the next over 600 to 1000 ms, eased
   in and out; the item it reaches lights as it arrives, the one it leaves dims as it sets off;
   the detail cross-fades, the old one out before the new one in, so the whole step is over
-  in about 1.2 s. A loop that comes back to its start draws back or fades, never jumps. It is
-  built in CSS or the Web Animations API, so the check can time it; a step drawn in a canvas
-  is filmed by the capture agent at „The check" item 2 (`design-harness mock-shots <the mock's
+  in about 1.2 s. A loop that comes back to its start draws back or fades, never jumps. Its
+  step is built in CSS or the Web Animations API, so the check can time it, save where the
+  element is drawn in a canvas: then a step is filmed by the capture agent at „The check" item 2 (`design-harness mock-shots <the mock's
   folder> --surface <s> --base <its URL> --pages / --element <its frame's selector> --frames
   8`) and timed off its frames.
 - **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
