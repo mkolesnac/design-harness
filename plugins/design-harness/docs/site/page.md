@@ -1018,8 +1018,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   surface, depth, density, ground and crop. An image model tends to draw the app as a
   small floating card; the prompt asks for the app at the scale and in the treatment the
   screen wants, and a pair that shrinks it to a card is rendered again. Lettering in a
-  generated pair is never read as copy (image models garble lettering). In the coded
-  pair and on a first screen: `docs/site/core.md` → 3 → „A picture of the app on a first
+  generated pair is never read as copy (image models garble lettering). In a direction's
+  live first screen, the coded pair and on a first screen: `docs/site/core.md` → 3 → „A picture of the app on a first
   screen".
 - **Length is judged.** A homepage carries the argument in the fewest sections that hold
   its proofs, each a selling point of its own: five to eight and a close, where the material

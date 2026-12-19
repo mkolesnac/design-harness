@@ -263,15 +263,17 @@ The shared rows extend so:
   paths", or in a settled run that is not a page rework, `docs/site/maintain.md` → 3 →
   „C. The page's first screens"), and the renders and blind transcriptions of any generated picture of the app
   their screens carry (below, „Build paths"), and, on a run that renders directions, what
-  the likeness readings found (`docs/site/look.md` → 3 → „B. The language" → „Then the
-  renders are read for likeness to the craft bar"); on a settled page rework, the roll's seed
+  the likeness readings and the gallery reading found (`docs/site/look.md` → 3 → „B. The
+  language" → „Then the renders are read for likeness to the craft bar", „Then the pairs
+  are read against the calibration gallery"); on a settled page rework, the roll's seed
   reference and three cards with their comps, then the picked composition's other
   sections comped and the composition drawn by one builder. On the look route the
-  directions agent is resumed to build the picked pair in code (`docs/site/look.md` → 3
-  → „B. The language"), and then to draw C's first screens and their redraws while its
+  directions agent is resumed to build the picked pair in code from the picked
+  direction's live first screen where it has one (`docs/site/look.md` → 3 → „B. The
+  language"), and then to draw C's first screens and their redraws while its
   last completion notification reports under ~250k `subagent_tokens`; past that, a fresh
   directions agent takes over with its first prompt, the picked card, the pair's folder, the
-  owner's words at the pick and the passages it was given for the pair, and is the one
+  picked direction's live first screen's folder where it has one, the owner's words at the pick and the passages it was given for the pair, and is the one
   resumed from then on.
 
 The site's own agents:
@@ -287,6 +289,7 @@ The site's own agents:
 | Register readers (one per argument) | 3 | on a run that writes several arguments, beside the evaluator and the copy reader; a fresh one after the fix round, and one after the picked argument's round | every line an established company would be embarrassed to publish, with its word, the page read blind among two of the register sheet's (`docs/site/page.md` → 3 → „The register") |
 | Comparison readers (three) | 3 | on a run that writes several arguments, once every argument's lines are final, all three together | each: which first screens it would read on from, every argument ranked by how much it makes the visitor want the product, what decided and what doubt is left (`docs/site/page.md` → 3 → „The arguments, compared") |
 | Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, or whose section reader keeps today's section (`docs/site/maintain.md` → „Where a site run stops" → „The first screens"), where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
+| Live first screen (one per direction that moves) | 3 | on the look route, once the directions agent's renders and readings are back, all together, before the language sheet; again for each pair redrawn or new round before it is asked about | the hero built in code in `<scratchpad>/live/<n>/`, its films, the one line naming what moves, what starts it and what it tells, and what the render dared that the page did not (`docs/site/look.md` → 3 → „B. The language") |
 | Interaction maker (one a page) | 5 | once the first screens are settled and the run builds any of them, before the spec, or where the note asks for an interactive element; resumed with what the check or the glance missed | none with its reason, or the element in a copy of the mock with its `states.json`, the material it shows, the form it chose and why, and what is weak (`docs/site/interactive.md` → „The maker") |
 | Proofreader | 6 | the capture agent has written the built pages' words; a fresh one for the pages a fix changed | every certain slip of spelling, grammar or a name, with the line put right (6 → „Every built page is proofread") |
 
@@ -1559,7 +1562,8 @@ from the layout component the page imports). A whole-site run's inventory:
   with the reader's placement and reason: choosing among directions is the owner's, and a
   pair toned down first is a direction the owner never saw. One it places too quiet, or
   calls a wireframe, a generated template or a dashboard, is below the craft bar's floor
-  and is written again once before the sheet; on a language pair the directions agent
+  and is written again once before the sheet, save the round's quiet one placed too quiet
+  and a pair already at its second render; on a language pair the directions agent
   starts the reading, after its likeness reading (`docs/site/look.md` → 3 → „B. The
   language" → „Then the pairs are read against the calibration gallery"). **A stage C first screen reaches the owner the same way**, its
   place and the reader's reason printed beside it, and nothing is redrawn for them: the
@@ -1796,8 +1800,10 @@ from the layout component the page imports). A whole-site run's inventory:
   into view is captured as a filmstrip (`design-harness mock-shots <dir> --surface <s>
   --base <url> --pages / --element <selector> --frames 8`); one a press starts (a fold
   opening, a menu, a part's answer) with one `film` step per motion of `design-harness
-  app-shots --surface <s> --signed-out --base <url> --states <file> --out <dir>/film`.
-  Each is filmed once more by the same command with `--reduced-motion`, into
+  app-shots --surface <s> --signed-out --base <url> --states <file> --out <dir>/film`;
+  one the pointer starts by resting on a part is shot at rest and after a `hover` step on
+  it, by the same command, and judged from the two shots and its CSS, its transition
+  under `prefers-reduced-motion` none. Each is filmed once more by the same command with `--reduced-motion`, into
   `<dir>/film-reduced`, where it must stand still and whole: `mock-shots` says of each
   piece „stands still" or „MOVES", and `app-shots` counts in its `films` line the
   animations the press started, none where it stands still. A motion a press starts is

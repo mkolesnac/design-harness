@@ -177,38 +177,49 @@ pick".
     site it reads as in its caption. A reading that fails is printed so on the sheet, and
     nothing is rendered for it. With „The craft bar" empty there is no reading.
   - **Then the pairs are read against the calibration gallery**, once the likeness
-    readings are back, by the reader and in the folders `docs/site/core.md` → 3 →
-    „Judged against the calibration gallery, not counted" gives, each direction's current
-    hero and feature render the candidates; the directions agent starts it, as it starts
-    the likeness reading, and returns its answers with its renders. A direction either of
-    whose renders the reader places too quiet, or calls a wireframe, a generated template
-    or a dashboard, is below the craft bar's floor (3a → „The craft bar sets how much,
-    never what"): it is written again with more of what the reader says it lacks, its
-    colour, its depth, its finish or its motion, by its own means and never towards the
-    gallery picture the reader names closest, and both its screens are rendered again —
-    their second render; the round's quiet one is written again only where it is called
-    unfinished. Where either of its screens is already at its second render, it goes on
-    the sheet as it stands, the reader's words in its caption. The renders made again are
-    read once more, alone, for likeness as above and against the same gallery, and a
-    direction still placed so goes on the sheet with the reader's words. One placed right
-    or too loud goes on the sheet as drawn. A pair redrawn for the owner's change, or two
+    readings are back (at once, where none ran), by the reader `docs/site/core.md` → 3 →
+    „Judged against the calibration gallery, not counted" gives, which the directions
+    agent starts as it starts the likeness reading: it copies with `cp` each direction's
+    current hero and feature render into `<scratchpad>/gallery/candidates/` as `c1.png`,
+    `c2.png` …, the folder made first with `mkdir -p` and its key written to
+    `<scratchpad>/gallery-candidates.md`, and runs `design-harness blind-read --question
+    gallery --out-dir <scratchpad>/gallery "gallery=<every candidate>,<the gallery's
+    pictures>"`, the gallery's pictures as that passage lists them, `references/`
+    included, passed by their paths and never opened. It returns the answers with its
+    renders. A direction either of whose renders the reader places too quiet, or calls
+    unfinished (its „Finished or not" a wireframe, a generated template or a dashboard),
+    is below the craft bar's floor (3a → „The craft bar sets how much, never what"): it
+    is written again with more of what the reader says it lacks, its colour, its depth or
+    its finish, by its own means and never towards the gallery picture the reader names
+    closest, and both its screens are rendered again — their second render. The round's
+    quiet one is written again only where it is called unfinished: placed too quiet, it
+    is not below the floor. Where either of its screens is already at its second render,
+    it goes on the sheet as it stands, the reader's words in its caption. The renders made
+    again are read once more, alone, for likeness as above, in folders numbered on from
+    the last, and against the same gallery, into `<scratchpad>/gallery-2/` the same way,
+    and a direction still placed so goes on the sheet with the reader's words. One placed
+    right or too loud goes on the sheet as drawn. A pair redrawn for the owner's change, or two
     combined, is not written again for this reading. With the gallery empty, or a reading
     that fails, nothing is redrawn for it.
   - **Then each direction that moves gets a live first screen**, before the sheet, since
     a still cannot show what moves or what answers the visitor: its hero built in code
-    in `<scratchpad>/live/<n>/` (`<n>` its column's number), HTML and CSS in the
+    in `<scratchpad>/live/<n>/` (`<n>` counting on across the stop's rounds, so a page
+    shown earlier stays), HTML and CSS in the
     direction's real faces and colours, with the hero's copy and the header's items, its
     picture made from its brief in its form (`docs/site/core.md` → 3 → „A picture of the
     app on a first screen"), and what its card's „where it moves" names moving and
-    answering the visitor there. It translates the hero's render and never recomposes it
-    (`docs/engine/directions.md` → „The build path" → „The comp check"), and puts right a
-    fault the render's caption names. The orchestrator starts one builder per such
+    answering the visitor there. It translates the hero's render and never recomposes it,
+    and puts right a fault the render's caption names: the builder holds its screenshot
+    beside the render as `docs/engine/directions.md` → „The build path" → „The comp check"
+    says, closes what the render dared that the page did not where it can, and returns
+    the rest, which goes into its column's caption. The orchestrator starts one builder per such
     direction, all at once, each handed its card, its hero render, the copy, the picture's
     brief and the rules every agent prompt carries, and told that until the language is
     set it opens no capture or crop of the craft bar's sites and nothing in the gallery's
     `references/` (3a → „The craft bar is the measure of a direction, never its
     source"). Each builder films its motion as `docs/site/core.md` → 3 → „Graphics built
-    in the page, and their motion" says (a motion that fails there is rebuilt once, then
+    in the page, and their motion" says, less the judging beside the craft bar's moving
+    pieces, which waits for the coded pair (a motion that fails there is rebuilt once, then
     dropped from the page and named so in its column's caption), and returns the page's
     folder, its films and the one line that names what moves, what starts it and what it
     tells. A direction that leads with footage has its loop placed in it as „Then the
@@ -222,8 +233,9 @@ pick".
     that it stays still. The message that links the sheet links each live first screen
     beside it, as the mock page of an option whose motion plays there
     (`docs/engine/steps.md` → 4 → „The message links the sheet"), its line the
-    builder's, the folder `<scratchpad>/live/` served with `design-harness static-server`
-    in the background until the owner has answered and stopped then; the one the run reads as strongest, among the directions the likeness reading does not name and the gallery reading does not still place below the floor (among all of them where they leave none, or where no reading ran), is marked recommended — made once the pairs' readings are back, so the
+    builder's: the orchestrator starts `design-harness static-server <scratchpad>/live` in
+    the background, links each page's `/<n>/`, and stops the server once the owner has
+    answered; the one the run reads as strongest, among the directions the likeness reading does not name and the gallery reading does not still place below the floor (among all of them where they leave none, or where no reading ran), is marked recommended — made once the pairs' readings are back, so the
     strongest it names is the run's own read after them and the option the stop
     recommends, not the directions agent's pick before anything was drawn. The owner
     picks a direction, combines two, names what to change, rejects all three (a new
@@ -345,8 +357,10 @@ kind, a lead or an arrangement because the sites use it. One direction of the th
 most stands at the bar's quiet end, less colour and little or no motion, where its own
 idea is a quiet one; it is never quieter than the bar's quietest site, and its card says
 that it is the quiet one. Each card says in one line how its colour, its depth, its
-pictures and its motion reach that amount. With „The craft bar" empty there is no
-ambition, and the floor is the one visual world above.
+pictures and its motion reach that amount. Where the ambition counts nothing moving,
+any direction may stay still, and the one quiet one is told by its colour and depth
+alone. With „The craft bar" empty there is no ambition: the floor is the one visual world
+above, and none is the quiet one.
 
 A direction is written one sentence per part, and the parts hold together as one system:
 
@@ -378,7 +392,7 @@ A direction is written one sentence per part, and the parts hold together as one
   the visitor is built with the direction as `docs/site/core.md` → 3 → „Graphics built in
   the page, and their motion" says, not later as an interactive element. A direction that
   stays still says why its idea is still, and is the round's quiet one („The craft bar
-  sets how much, never what"). Proved in code (3 → „B. The language"); a direction that leads with footage is drawn as
+  sets how much, never what"), save as that passage says where the bar has no motion. Proved in code (3 → „B. The language"); a direction that leads with footage is drawn as
   its poster frame on the pairs, and the coded pair plays the owner's footage where there
   is some, a stock clip where `docs/site/pictures.md` → „Video sections" takes one, its
   still where there is neither.
