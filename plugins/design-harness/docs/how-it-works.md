@@ -488,7 +488,10 @@ itself, such as invoices being paid one by one. It plays that and nothing else, 
 step moves smoothly from one item to the next, never switching abruptly. It starts within
 half a second of coming into view, so a visitor who scrolls past quickly still sees it move,
 and it tells one point in two to four states, each readable at a glance. Every section is
-held to the same test: a visitor who only skims should get its point in about three seconds. It stops as soon as a visitor clicks or taps it or
+held to the same test: a visitor who only skims should get its point in about three seconds.
+A section of text alone is allowed only where its heading makes the point by itself, never
+as a half-empty block just above another section's heading, and every section keeps the
+page's alignment unless there is a stated reason. It stops as soon as a visitor clicks or taps it or
 reaches it with the keyboard, so they always know whether it is playing or following them, and
 it has a pause button. A mouse that only passes over it or rests on it does not stop it. For a visitor who asked for less motion or to save data, it stands still. It stays in its
 own frame, and nothing jumps out at a visitor who only passes over it. Claude tries it with a mouse, by touch on a phone and with the

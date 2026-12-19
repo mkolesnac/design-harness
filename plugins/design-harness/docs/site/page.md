@@ -699,11 +699,13 @@ stylesheet as built are what its first screens are drawn in and checked against 
   today's language was kept there is no render and no such check), the agent that draws the
   first screens sets the hero's and the feature section's beside the pair's renders (its sketches,
   without the picture maker: „Build paths"), names what each render dared that the screen did
-  not and closes it once (`docs/engine/directions.md` → „The build path" → „The comp check")
+  not and closes it once, save what the render shows wrong (`docs/site/look.md` → 3 → „B. The
+  language": its caption's „Built, it differs"), which is no target, (`docs/engine/directions.md` → „The build path" → „The comp check")
   as soon as the screens are drawn, before the picture, headline and section readers read
   them. Every later redraw of those two screens before the sheet — a reader's redraw, the
   recompose of `docs/site/core.md` → 3 → „The page's sections, read as a sequence", a screen
-  redone for its words — keeps the render's scale, staging and strongest move and moves only
+  redone for its words — keeps the render's scale, staging and strongest move, less what the render shows wrong,
+  and moves only
   what its reader's or check's words name; what the screen on the sheet still does not keep
   of its render, after them, is printed beside it. **Every section is built in the one language** —
   its type, palette, shape and depth — and a section may bring a module of its own kind
@@ -879,8 +881,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   thumbnail), and the directions agent beside the comps, naming for each comped section
   what its comp dared that the drawn screen did not (`docs/engine/directions.md` → „The
   build path" → „The comp check"). The
-  builder answers all of it in one redraw; what a reader still names after it reaches
-  the sheet marked with its words. Then the craft-bar readings put its pieces and
+  builder answers all of it in one redraw; what a reader still names after it, and what
+  the comp check still names, reaches the sheet marked with their words. Then the craft-bar readings put its pieces and
   graphics beside the craft bar's and the anchors (`docs/site/core.md` → 3 → „Beside the
   craft bar") and the gallery reader places the page (`docs/site/core.md` → 3 → „Judged
   against the calibration gallery, not counted"); both are printed on the sheet beside
@@ -972,7 +974,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
     the same for both, today's page from the diagnosis (3 → „Assessment A"), the
     composition from its design review: a section marked „recompose", a header marked
     „rework", or a P0 or P1 issue about how the page looks or reads — its staging,
-    grounds, density, repetition, a section whose blocks do not read together (not one
+    grounds, density, repetition, a section that leaves the page's alignment or measure (left-aligned
+    at half the measure among centred or full-width sections, say) with no reason its card or
+    plan names, a section of type alone set as `docs/site/page.md` → 3 → „Each section makes its
+    point to a visitor who skims" forbids, a section whose blocks do not read together (not one
     failing only for a proof its heading does not say) — rather than about its argument
     or about content the site does not yet have, such as a quote. A page-level finding
     counts once; a „recompose" given only for a section's words is a copy finding
@@ -1042,7 +1047,17 @@ stylesheet as built are what its first screens are drawn in and checked against 
   points gives the second a heading of its own or moves it (`docs/engine/steps.md` → 3 →
   „Assessment A"). The section reader tests it at C and on the built page, and Assessment A
   at the diagnosis, as they test the rest; a lead that only repeats
-  the heading and the picture is a copy finding, cut on the copy path.
+  the heading and the picture or element goes, cut and not rewritten (`docs/site/core.md` → 3
+  → „Argument and copy" → „Which lines change"), taking no evaluator run or check since it
+  only leaves; the orchestrator takes it out of the argument's file where the run wrote
+  several (`docs/site/core.md` → 3 → „The writer"), and the spec leaves it out. In a run
+  whose note names only pictures it is not cut but goes to the report as a copy run's
+  (`docs/site/maintain.md` → 3 → „What the owner's words change"). A section of type alone —
+  a heading and a paragraph, no picture, number, quote or element — stands only where its
+  heading makes the point at a glance on its own, it fills the measure as the sections around
+  it do, and it does not sit straight above another section's heading and lead; otherwise
+  its point goes into a neighbour's heading or lead, and the section goes. A section keeps
+  the page's alignment and measure unless its card or plan names why it leaves them.
 - **Length is judged.** A homepage carries the argument in the fewest sections that hold
   its proofs, each a selling point of its own: five to eight and a close, where the material
   has that many; the report states the built page's height beside the current page's, so a
