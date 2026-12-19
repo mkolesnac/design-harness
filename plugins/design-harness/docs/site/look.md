@@ -196,27 +196,35 @@ pick".
     renders. A direction either of whose renders the reader places too quiet, or calls
     unfinished (its „Finished or not" a wireframe, a generated template or a dashboard),
     is below the craft bar's floor (3a → „The craft bar sets how much, never what"): it
-    is written again with more of what the reader says it lacks, its colour, its depth or
-    its finish, by its own means, still a visual world of its own beside the other two,
+    is written again with more of what the reader's words point to (its finish, where it
+    is called unfinished), else of whichever of its colour, its depth or its finish its
+    card holds least of beside the craft bar's ambition, by its own means, still a visual world of its own beside the other two,
     never sharing with one of them both its ground's tone and its palette's temperature
     where 3a → „Three sites at a glance" leaves them open (that passage says how they
     differ under a pin), and never
     towards the gallery picture the reader names closest, and both its screens are rendered again — their second render. The round's
     quiet one is written again only where it is called unfinished: placed too quiet, it
-    is not below the floor. Where either of its screens is already at its second render,
+    is not below the floor, and goes on the sheet as drawn, the reader's placement and
+    words in its caption. Where either of its screens is already at its second render,
     it goes on the sheet as it stands, the reader's words in its caption. The renders made
     again are read once more, alone, for likeness as above, in folders numbered on from
     the last, and against the same gallery, into `<scratchpad>/gallery-2/` the same way,
     and a direction still placed so goes on the sheet with the reader's words. One placed
-    right or too loud goes on the sheet as drawn. Where the owner's note asks for less
+    right or too loud, and not called unfinished, goes on the sheet as drawn, nothing
+    redrawn for its place. Where the owner's note asks for less
     („too loud", „busy"), a pair placed too quiet is not below the floor: it is not written
     again, and goes on the sheet with the reader's words. With „The craft bar" empty there
     is no floor in amounts (3a → „The craft bar sets how much, never what"): a pair placed
     too quiet is not written again for it, and goes on the sheet with the reader's words;
-    one called unfinished is written again as above. A pair redrawn for the owner's change, or
+    one called unfinished is written again as above. Without the picture maker
+    (`docs/site/core.md` → „Build paths" → „Without image generation") the pairs are HTML
+    sketches, and none is written again for being called unfinished, a sketch standing in
+    for a finish it cannot show: only one placed too quiet is below the floor, and the
+    sheet says the pairs are sketches. A pair redrawn for the owner's change, or
     two combined, is read the same way, in folders numbered on from the last, its placement printed in its caption; it is not
     written again for it, and the recommendation does not pass it over for it, since the
-    owner asked for its strength. With the gallery empty, or a reading
+    owner asked for its strength. A language set by the stop's last answer is not read.
+    With the gallery empty, or a reading
     that fails, nothing is redrawn for it.
   - **Then each direction that moves gets a live first screen**, before the sheet, since
     a still cannot show what moves or what answers the visitor: its hero built in code
@@ -369,7 +377,9 @@ and what the colour comes from tell the three apart further where their ideas di
 there. No ground is a default: a warm off-white or
 cream ground under dark type, the one a writer and an image model reach for unasked, is
 at most one direction's, chosen for its idea, save where the owner's words or `PRODUCT.md`
-pin a ground or a colour, which every direction then carries. The rewrite above then
+→ „What binds every design direction" pin a ground or a colour, which every direction
+then carries; an action colour Brand Commitments names is each direction's default, which
+one may depart from as „its palette" says (below), and pins nothing here. The rewrite above then
 looks only at what they leave open: a pinned ground fixes its tone, and a pinned colour
 fixes the palette's temperature only where the pin names one. Where one of the two is
 left open, two directions at most share it, and those two differ in the type's voice and
