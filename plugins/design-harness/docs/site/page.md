@@ -704,8 +704,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   not and closes it once, save what the render shows wrong (`docs/site/look.md` → 3 → „B. The
   language": its caption's „Built, it differs"), which is no target, (`docs/engine/directions.md` → „The build path" → „The comp check")
   as soon as the screens are drawn, before the picture, headline and section readers read
-  them. Every later redraw of those two screens before the sheet — a reader's redraw, the
-  recompose of `docs/site/core.md` → 3 → „The page's sections, read as a sequence", a screen
+  them. Every later redraw of those two screens before the sheet — a reader's redraw, a screen
   redone for its words — keeps the render's scale, staging and strongest move, less what the render shows wrong,
   and moves only
   what its reader's or check's words name; what the screen on the sheet still does not keep
@@ -1055,11 +1054,15 @@ stylesheet as built are what its first screens are drawn in and checked against 
   only leaves; the orchestrator takes it out of the argument's file where the run wrote
   several (`docs/site/core.md` → 3 → „The writer"), and the spec leaves it out. In a run
   whose note names only pictures it is not cut but goes to the report as a copy run's
-  (`docs/site/maintain.md` → 3 → „What the owner's words change"). A section of type alone —
+  (`docs/site/maintain.md` → 3 → „What the owner's words change"); one the section reader names
+  on the built page is reported, as a copy run's. A section of type alone —
   a heading and a paragraph, no picture, number, quote or element — stands only where its
   heading makes the point at a glance on its own, it fills the measure as the sections around
   it do, and it does not sit straight above another section's heading and lead; otherwise
-  its point goes into a neighbour's heading or lead, and the section goes. A section keeps
+  its point goes into a neighbour's lead, written by the writer as a changed line on the copy
+  path (the neighbour's heading kept, as headings are by default), and the section goes.
+  Assessment A, which sees the whole page, marks these two; the section reader, reading one
+  crop, does not. A section keeps
   the page's alignment and measure unless its card or plan names why it leaves them.
 - **Length is judged.** A homepage carries the argument in the fewest sections that hold
   its proofs, each a selling point of its own: five to eight and a close, where the material

@@ -760,7 +760,8 @@ the captures and the inventories are back.**
   **page-level finding** that stands above the per-section findings, and proposes the
   body anew from what each section holds — several parallel items as a grid or tabs, a
   sequence as steps, one proof as one picture or one number, a claim believed from a
-  sentence as type alone — merging or splitting sections where the content asks for
+  sentence as type alone (on a site, only where its heading makes the point on its own:
+  `docs/site/page.md` → 3 → „Each section makes its point to a visitor who skims") — merging or splitting sections where the content asks for
   it. A section that claims more than its heading says is a finding of its own: each
   claim gets a heading of its own, or moves to the section that is its. **It looks for
   improvements, not only defects**: a different layout, section order, structure or
