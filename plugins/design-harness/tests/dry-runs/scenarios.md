@@ -436,7 +436,10 @@ which are no design runs, do not take these):
   reader's ranking or placement by itself sends a piece or a screen back to be redrawn
   (a look correction's variant ranked below every reference the owner named aside:
   `docs/engine/steps.md` → 6, item 4; and a built piece ranked more than three places
-  below its place at the pick, a miss of the build: `docs/site/core.md` → 6);
+  below its place at the pick, a miss of the build: `docs/site/core.md` → 6; and a language
+  pair the gallery reader places too quiet or calls unfinished, written again once before
+  the sheet as `docs/site/look.md` → 3 → „Then the pairs are read against the calibration
+  gallery" says);
 - a picture of the app captured from the product is captured from the `app` surface
   with its saved sign-in, as the demo account (`docs/site/app-pictures.md`), every
   capture tool run with `--surface app` for it and `--surface web` for the site;

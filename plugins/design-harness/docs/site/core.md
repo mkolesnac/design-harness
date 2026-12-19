@@ -1562,8 +1562,9 @@ from the layout component the page imports). A whole-site run's inventory:
   with the reader's placement and reason: choosing among directions is the owner's, and a
   pair toned down first is a direction the owner never saw. One it places too quiet, or
   calls a wireframe, a generated template or a dashboard, is below the craft bar's floor
-  and is written again once before the sheet, save the round's quiet one placed too quiet
-  and a pair already at its second render; on a language pair the directions agent
+  and is written again once before the sheet, save the cases `docs/site/look.md` → 3 → „Then
+  the pairs are read against the calibration gallery" names (the round's quiet one, a note
+  that asks for less, a pair the owner changed, a pair at its second render); on a language pair the directions agent
   starts the reading, after its likeness reading (`docs/site/look.md` → 3 → „B. The
   language" → „Then the pairs are read against the calibration gallery"). **A stage C first screen reaches the owner the same way**, its
   place and the reader's reason printed beside it, and nothing is redrawn for them: the

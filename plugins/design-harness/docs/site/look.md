@@ -140,7 +140,8 @@ pick".
     in its prompt. A render that breaks any of these where the owner's words did not ask for it is made once
     more, its prompt put right. No screen is rendered more than twice before a sheet, one
     whose app came out as a small card included, and one that still breaks a rule goes on
-    the sheet with what is wrong in its caption, and that the built page puts it right: the
+    the sheet with what is wrong in its caption, which the directions agent returns beside
+    the render, and that the built page puts it right: the
     owner picks the look, not its fault. Where that pair is picked, it is put right when the
     pair is built in code, and what the render shows wrong is from then on neither the
     reference a picture is made from (`--ref`) nor the target a screen is checked against,
@@ -201,8 +202,12 @@ pick".
     again are read once more, alone, for likeness as above, in folders numbered on from
     the last, and against the same gallery, into `<scratchpad>/gallery-2/` the same way,
     and a direction still placed so goes on the sheet with the reader's words. One placed
-    right or too loud goes on the sheet as drawn. A pair redrawn for the owner's change, or two
-    combined, is not written again for this reading. With the gallery empty, or a reading
+    right or too loud goes on the sheet as drawn. Where the owner's note asks for less
+    („too loud", „busy"), a pair placed too quiet is not below the floor: it is not written
+    again, and goes on the sheet with the reader's words. A pair redrawn for the owner's change, or
+    two combined, is read the same way, in folders numbered on from the last, its placement printed in its caption; it is not
+    written again for it, and the recommendation does not pass it over for it, since the
+    owner asked for its strength. With the gallery empty, or a reading
     that fails, nothing is redrawn for it.
   - **Then each direction that moves gets a live first screen**, before the sheet, since
     a still cannot show what moves or what answers the visitor: its hero built in code
@@ -212,12 +217,16 @@ pick".
     picture made from its brief in its form (`docs/site/core.md` → 3 → „A picture of the
     app on a first screen"), and what its card's „where it moves" names moving and
     answering the visitor there. It translates the hero's render and never recomposes it,
-    and puts right a fault the render's caption names: the builder holds its screenshot
+    and puts right what the directions agent returned as still wrong in it: the builder holds its screenshot
     beside the render as `docs/engine/directions.md` → „The build path" → „The comp check"
     says, closes what the render dared that the page did not where it can, and returns
     the rest, which goes into its column's caption. The orchestrator starts one builder per such
-    direction, all at once, each handed its card, its hero render, the copy, the picture's
-    brief and the rules every agent prompt carries, and told that until the language is
+    direction, all at once, each handed its card, its hero render, the hero's copy and the
+    header's items, the picture's brief and, where the project has a `ui` surface, its
+    server's URL (`docs/site/app-pictures.md` → „Its server"), what the directions agent
+    returned as still wrong in that render, where `config show` lacks an image key, the
+    fallback for a first screen that `docs/site/core.md` → „Build paths" → „Without image
+    generation" gives, and the rules every agent prompt carries, and told that until the language is
     set it opens no capture or crop of the craft bar's sites and nothing in the gallery's
     `references/` (3a → „The craft bar is the measure of a direction, never its
     source"). Each builder films its motion as `docs/site/core.md` → 3 → „Graphics built
@@ -233,10 +242,11 @@ pick".
     sheet"), the three pairs side by side beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and
     where it moves (3a, „where it moves"), or
-    that it stays still. The message that links the sheet links each live first screen
-    beside it, as the mock page of an option whose motion plays there
-    (`docs/engine/steps.md` → 4 → „The message links the sheet"), its line the
-    builder's: the orchestrator starts `design-harness static-server <scratchpad>/live` in
+    that it stays still: where it moves in the builder's line where it has a live first
+    screen, else as its card says. The
+    message that links the sheet links each live first screen beside it, under its
+    column's number and name alone, as the mock page of an option whose motion plays there
+    (`docs/engine/steps.md` → 4 → „The message links the sheet"): the orchestrator starts `design-harness static-server <scratchpad>/live` in
     the background, links each page's `/<n>/`, and stops the server once the owner has
     answered; the one the run reads as strongest, among the directions the likeness reading does not name and the gallery reading does not still place below the floor (among all of them where they leave none, or where no reading ran), is marked recommended — made once the pairs' readings are back, so the
     strongest it names is the run's own read after them and the option the stop
