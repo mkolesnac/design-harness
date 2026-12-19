@@ -1944,7 +1944,11 @@ from the layout component the page imports). A whole-site run's inventory:
     cure is a heading or a section of its own, which is the argument agent's and the
     writer's. So too a screen that fails only because what the reader took in its first
     three seconds is its lead's point and not its heading's: it goes on the sheet marked with
-    the reader's words, without a recompose.
+    the reader's words, without a recompose. A lead the reader's three seconds show only
+    repeating what the screen's heading and picture already show is named on the sheet with
+    the reader's words, and the writer cuts it in the copy path's way before the spec
+    (`docs/site/page.md` → 3 → „Each section makes its point to a visitor who skims"), the cut
+    printed with the lines.
   - **On the built page**, in step 6 only. A failing section the build departs from its
     picked screen in is a miss, fixed within step 6's two rounds; one that matches its
     picked screen and still fails is reported marked with the reader's words, left as

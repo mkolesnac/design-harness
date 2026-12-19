@@ -143,7 +143,8 @@ The poster and the reduced-motion still are the same picture prepared with
 meaning.
 
 Motion built in the page's own code (a CSS or SVG animation) is not a clip: it ships with
-the page, reads as its final frame under reduced motion, and is judged from its frames,
+the page, reads as its final frame under reduced motion (an interactive element on its item chosen at
+rest: `docs/site/interactive.md` → „The maker" → „4. How it behaves"), and is judged from its frames,
 filmed as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion" says.
 
 ## Video sections
