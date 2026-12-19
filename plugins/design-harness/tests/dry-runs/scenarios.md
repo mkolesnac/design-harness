@@ -61,8 +61,8 @@ default's meaning or absence is in question; sets 5, 7 and 8 read it in full.
 - `docs/site/run.md` (every site run is routed by it) and `docs/site/core.md`;
 - `docs/site/records.md`, `docs/site/pictures.md`, `docs/site/interactive.md`,
   `docs/site/app-pictures.md` (the
-  project has a `ui` surface, `app`) and `docs/site/verification.md` — the docs
-  `docs/site/core.md` hands its agents;
+  project has a `ui` surface, `app`), `docs/site/product-story.md` and
+  `docs/site/verification.md` — the docs `docs/site/core.md` hands its agents;
 - `docs/site/settle.md` (where a run ends on the settle question, and where it
   must not);
 - the `web` surface's records and the files they name: `site/PRODUCT.md` (with its
@@ -690,7 +690,13 @@ R1–R3. Each passes when:
   to avoid, no idea to look for in the copy and no reason the site must stand out, since
   neither the owner nor the records gave one; three directions, each its own language,
   are rendered as generated pairs on the
-  hero and one feature section beside the candidate's two screens; no card, brief or prompt
+  hero and one feature section beside the candidate's two screens; a product story fits
+  (Wordbill is software, a job goes from a source file counted to a dated invoice sent, and
+  the `app` surface is at hand), so
+  one direction leads with one, its brief's story a task of the product facts told in
+  scenes of the invoice screen with the demo account's records, its render the story's
+  end scene, and its live first screen plays it and passes `docs/site/product-story.md` →
+  „The check" before the sheet; no card, brief or prompt
   sets the invoice out in a place it never stands in, remakes it in another material or puts
   beside it an object that stands for an idea of the copy; no brief's first look is the
   invented translator's or agency's own matter, and neither's name is lettered as large as

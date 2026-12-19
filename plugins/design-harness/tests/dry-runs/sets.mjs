@@ -37,6 +37,7 @@ const SITE = [
   'docs/site/pictures.md',
   'docs/site/interactive.md',
   'docs/site/app-pictures.md',
+  'docs/site/product-story.md',
   'docs/site/verification.md',
   'docs/site/settle.md',
   // The site's principles, which the deal prints.
