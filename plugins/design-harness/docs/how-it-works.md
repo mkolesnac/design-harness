@@ -406,10 +406,12 @@ merging a branch never settles anything.
 
 - **While the look is still being chosen**, a run on a page offers three complete new
   directions to choose from. The look you built most recently is shown beside them for
-  comparison. Each direction is Claude's own design: the sites you admire set how
-  finished it must be, but the step that invents the directions never sees them, and a
-  separate reader checks that no direction is one of those sites with your words swapped
-  in. Two kinds of request skip the three directions. One asks only for a small fix.
+  comparison. Each direction is Claude's own design. The sites you admire set how much
+  it must carry: how strong its colour is, how much depth it has, how finished its
+  pictures are and how much of it moves. They never set what it looks like. At most one
+  of the three is the calm one. The step that invents the directions never sees those
+  sites, and a separate reader checks that no direction is one of them with your words
+  swapped in. Two kinds of request skip the three directions. One asks only for a small fix.
   The other asks to build on the look you have, such as `/design-harness:improve web/pricing
   build on the current look`: the page is then designed in the look you built last.
 - **Once the look is settled**, runs work within it: they rework a page's layout, or fix
