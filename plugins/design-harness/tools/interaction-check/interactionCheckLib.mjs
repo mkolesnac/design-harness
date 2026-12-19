@@ -43,6 +43,16 @@ export const RESUME_MS = 3000;
  */
 export const REST_APART_MS = 2500;
 
+/**
+ * A step an element plays by itself is told over 600 to 1000 ms (`docs/site/interactive.md` →
+ * „A step it plays by itself is told, not switched"); its longest motion under `MIN_LOOP_STEP_MS`
+ * is a switch, a miss. A step is waited for `STEP_WATCH_MS` at most.
+ */
+export const MIN_LOOP_STEP_MS = 500;
+/** A visitor scrolling past gives it a second or two: its first step starts within this of its arrival. */
+export const MAX_FIRST_STEP_MS = 1200;
+export const STEP_WATCH_MS = 8000;
+
 /** The room kept over and under the section in the window its pictures are taken in. */
 export const SECTION_MARGIN = 60;
 
@@ -221,6 +231,17 @@ export async function interactionRun(page, plan) {
     await run.p.waitForTimeout(plan.restApart);
     run.pass.restAgain = await shoot(run, 'rest-again');
     plays = !restBuffer.equals(run.pass.buffer);
+    if (plays) { // How long a step it plays by itself moves: the longest CSS or Web Animations motion in its frame, delay included.
+      const longest = () => run.p.evaluate((sel) => {
+        const frame = document.querySelector(sel);
+        return Math.max(0, ...document.getAnimations().filter((a) => a.playState === 'running' && frame.contains(a.effect?.target)).map((a) => { const t = a.effect.getComputedTiming(); return Number.isFinite(t.endTime) ? t.endTime : 0; }));
+      }, plan.frame);
+      let step = 0;
+      for (let waited = 0; waited < plan.stepWatch && step === 0; waited += 50) { step = await longest(); if (step === 0) await run.p.waitForTimeout(50); }
+      for (let i = 0; i < 30 && step > 0; i += 1) { await run.p.waitForTimeout(50); step = Math.max(step, await longest()); }
+      run.pass.loopStep = Math.round(step);
+      await settleAt(run.p);
+    }
     if (plays) { // The pointer comes to rest just inside the frame's corner, and it stops there.
       const f = await run.p.locator(plan.frame).first().boundingBox();
       await run.p.mouse.move(f.x + Math.min(12, f.width / 2), f.y + Math.min(12, f.height / 2), { steps: 8 });
@@ -258,7 +279,12 @@ export async function interactionRun(page, plan) {
     run.pass.firstScreen = await under();
     for (let i = 0; i < 200 && !run.pass.firstScreen && !(await under()); i += 1) { await run.p.mouse.wheel(0, 120); await run.p.waitForTimeout(40); }
     run.pass.underPointer = !run.pass.firstScreen && await under();
-    if (run.pass.underPointer) {
+    if (run.pass.underPointer) { // How soon it first moves once it is in view.
+      const moving = () => run.p.evaluate((sel) => { const frame = document.querySelector(sel); return document.getAnimations().some((a) => a.playState === 'running' && frame.contains(a.effect?.target)); }, plan.frame);
+      const since = Date.now();
+      run.pass.firstMotion = -1;
+      while (Date.now() - since < plan.stepWatch) { if (await moving()) { run.pass.firstMotion = Date.now() - since; break; } await run.p.waitForTimeout(50); }
+      await settleAt(run.p);
       await run.p.waitForTimeout(700);
       run.pass.arrived = await shoot(run, 'arrived');
       await run.p.waitForTimeout(plan.restApart + plan.resume);
@@ -368,6 +394,7 @@ export function buildRunCode({ opts, states, out, hideCss = '' }) {
     hold: HOLD_MS,
     resume: RESUME_MS,
     restApart: REST_APART_MS,
+    stepWatch: STEP_WATCH_MS,
   };
   return `async page => {\n  const run = ${interactionRun.toString()};\n  return JSON.stringify(await run(page, ${JSON.stringify(plan)}));\n}`;
 }
@@ -500,6 +527,9 @@ export function judge(passes, between, area) {
     const loop = calm(between(mouse.rest, mouse.restAgain), (share) => `in 2.5 s it changes ${share} % of the window`);
     if (loop.found.length) misses.push(`calm · playing by itself: ${loop.found.join('; ')}`);
     else passed.push(`calm · playing by itself: ${loop.said}`);
+    if (mouse.loopStep === 0) notes.push(`calm · its loop's step: no CSS or Web Animations motion was seen in ${STEP_WATCH_MS / 1000} s; a step that only switches looks cheap, so watch one`);
+    else if (mouse.loopStep > 0 && mouse.loopStep < MIN_LOOP_STEP_MS) misses.push(`calm · its loop's step: it switches in ${mouse.loopStep} ms; a step it plays by itself travels over 600 to 1000 ms, eased in and out`);
+    else if (mouse.loopStep > 0) passed.push(`calm · its loop's step: it moves over ${mouse.loopStep} ms`);
     if (!mouse.held) misses.push('mouse · held: the pointer was not brought to rest on it');
     else if (changed(mouse.held, mouse.heldAgain)) misses.push('mouse · held: it plays on with the pointer resting on it');
     else passed.push('mouse · held: it stops while the pointer rests on it');
@@ -509,6 +539,8 @@ export function judge(passes, between, area) {
     else if (arrive && !arrive.underPointer) notes.push('mouse · arrived: the wheel never brought its frame under a pointer standing mid-window');
     else if (arrive?.arrived && !changed(arrive.arrived, arrive.arrivedAgain)) misses.push('mouse · arrived: scrolled to by the wheel under a pointer standing still mid-window, it stands still; a page scrolled under a still pointer is not use');
     else if (arrive?.arrived) passed.push('mouse · arrived: it plays when the page is scrolled to it under a still pointer');
+    if (arrive?.firstMotion > MAX_FIRST_STEP_MS) misses.push(`mouse · arrived: it first moves ${arrive.firstMotion} ms after it is scrolled into view; a visitor scrolling past needs it moving within ${MAX_FIRST_STEP_MS} ms`);
+    else if (arrive?.firstMotion >= 0) passed.push(`mouse · arrived: it first moves ${arrive.firstMotion} ms after it is scrolled into view`);
     for (const e of arrive?.errors ?? []) misses.push(`mouse · arrived: a script error, ${e}`);
     const { pause } = passes;
     if (!pause) misses.push('pause: it plays by itself, and no pause control was named (--pause)');

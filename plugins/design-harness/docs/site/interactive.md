@@ -158,13 +158,24 @@ Limits, which the check measures where it can:
   left. A page scrolled under a still pointer is not use: the frame is wide, and a visitor who
   scrolls to it with the pointer mid-window would otherwise never see it play. So a move counts
   only where the pointer's place on the screen changed, and a scroll lets go of a pointer that
-  held it. It plays only while in view. A pause control in its frame, a named button that Tab reaches,
+  held it, as though it had left: it plays again 3 s after the scroll. It plays only while in view,
+  and it begins at once: a visitor scrolling past gives it a second or two, so its first
+  step comes within half a second of its coming into view, the next every 2 to 3 s. Where it
+  plays, it waits at the start of what it plays, so the first step begins the story. A pause control in its frame, a named button that Tab reaches,
   stops it until pressed again. Under reduced motion, with data saving asked for or with no
   script it stands still and whole.
+- **A step it plays by itself is told, not switched.** A use answers quickly (below), but a
+  step of its loop that only switches, the next item lit and the last one dark in a fifth
+  of a second, reads as a slideshow and looks cheap. What carries the step travels: the line,
+  the marker or the highlight moves from the last item to the next over 600 to 1000 ms, eased
+  in and out; the item it reaches lights as it arrives, the one it leaves dims as it sets off;
+  the detail cross-fades, the old one out before the new one in. A loop that comes back to
+  its start draws back or fades, never jumps. It is built in CSS or the Web Animations API,
+  so the check can time it.
 - **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
   mark beneath it, or reads off the point beside it. What changes the content is a press, a
   drag, or the arrow keys.
-- **What changes is the detail, in place,** in 120 to 220 ms, a fade or a slide of at most 8 px.
+- **What a use changes is the detail, in place,** in 120 to 220 ms, a fade or a slide of at most 8 px.
   One use changes a few per cent of the window, and so does a step of its loop.
 - **Quiet.** It is never the brightest or most contrasted thing on the page: a light screenshot
   on a dark page is toned to it or redrawn in its colours. One accent, on the chosen item and
