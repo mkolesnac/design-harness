@@ -506,7 +506,7 @@ over the video stay readable on every part of the loop.
 
 **A product story.** For a software product, the app at work is what footage is for a
 place or a thing. A product story is a mock-up of your app, drawn in the page's own code
-in the site's colours and decoration, that plays a few moments of one real task and ends
+in the site's colours and light, that plays a few moments of one real task and ends
 on its result, then starts again: for an invoicing app, a finished job is counted, its
 invoice drawn up and sent. Each moment is a real state of your app, with its labels put in
 plain words and the data of the demo account you named for pictures of the product. Every word goes

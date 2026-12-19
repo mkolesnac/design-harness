@@ -70,7 +70,7 @@ before its first screen is drawn:
   what starts it to the result the hero's or the section's claim promises, in the
   visitor's words. Where the facts name a moment (`docs/site/core.md` → 3 → „Every picture
   of the app starts as a brief" → „The claim"), the story ends on it.
-- **The scenes:** three to five, each a state of the app — a screen or the part of it that
+- **The scenes:** three or four, each a state of the app — a screen or the part of it that
   matters, a message, a document it makes — by the name the app gives it, each with its
   own „The screen" and „The records" lines as the brief has them: the app's strings, read
   from its code, and records an account of the app could hold (the demo account's where
@@ -99,18 +99,25 @@ before its first screen is drawn:
 
 It is drawn as finished as the craft bar's ambition says its sites' pictures are
 (`docs/site/look.md` → 3a → „A direction's pictures show the thing itself"), in the
-direction's, the card's or the settled look's means:
+direction's, the card's or the settled look's means, and read before it is admired: a
+visitor who watches one loop can say what the product did. Clarity comes first, so the
+hero around it keeps the plain layout its direction or card gives it, and the story adds
+nothing to the page but its frame:
 
 - **The app's parts, redrawn:** its panels, rows and messages in the page's faces and
   palette, no app chrome (`docs/site/core.md` → 3 → „Every picture of the app starts as a
   brief" → „The chrome"); the words a scene rests on at 14 px or more, at the piece
   scale's floor in `DESIGN.md` where that is larger.
-- **What decorates it** is the look's: a ground of colour or light behind the panels, a
-  glow on the part in play, panels laid over one another at a slight offset, the people
-  and tools taking part as small chips beside the panels, a fine line from a cause to its
-  result — in the page's palette (`IDENTITY.md`'s palette), as a designed piece's
-  decoration is (`docs/site/core.md` → 3 → „Every picture of the app starts as a brief" →
-  „The staging"). Its depth and colour reach the direction's or the card's amount.
+- **One panel in focus.** Each scene shows one part of the app large enough to read,
+  the part in play; what the earlier scenes showed steps back or leaves. Nothing stands
+  beside it that the visitor must work out: no icon, chip or line that is not the app's
+  own, and a person or a tool taking part appears only where the task cannot be told
+  without them, as the app itself shows them (an avatar, a sender's name).
+- **What decorates it** is the look's own ground and light: a ground of colour or light
+  behind the frame, the frame's depth (a shadow, a fine border), in the page's palette
+  (`IDENTITY.md`'s palette), as a designed piece's decoration is (`docs/site/core.md` → 3
+  → „Every picture of the app starts as a brief" → „The staging"). Its depth and colour
+  reach the direction's or the card's amount through these, never through more pieces.
 - **One frame:** its size is set once, by an `aspect-ratio`, and every scene plays inside
   it, so nothing on the page moves when a scene changes; it stays in its section, never
   across the window's full width.
