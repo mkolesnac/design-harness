@@ -147,11 +147,21 @@ pick".
     asked. It also sets the three heroes side by side and holds them to 3a → „Three sites
     at a glance": an image model drifts towards one ground and one palette, and a hero
     that reads as another direction's page is made again with its ground and palette named
-    in its prompt. A render that breaks any of these where the owner's words did not ask for it is made once
+    in its prompt. It holds each picture to its brief's records too (`docs/site/core.md` →
+    3 → „Every picture of the app starts as a brief"): an image model letters rows, findings
+    and labels of its own in their place, and a picture that shows the product doing what it
+    does not is a broken rule like the others. What 3a → „A direction's pictures show the
+    thing itself" leaves the direction's own — how large the thing is, its crop, a tilt, an
+    overlap, a shadow, a glow or a reflection, the ground it stands on — is never a fault,
+    though the prompt asked for another: a render that dares one its prompt did not name has
+    drawn the direction's look, the owner picks it as drawn, and it is neither made again
+    nor returned as wrong, and the live first screen and the coded pair keep it. A render that breaks any of these rules where the owner's words did not ask for it is made once
     more, its prompt put right. No screen is rendered more than twice before a sheet, one
     whose app came out as a small card included, and one that still breaks a rule goes on
-    the sheet with what is wrong in its caption, which the directions agent returns beside
-    the render, and that the built page puts it right: the
+    the sheet with what the built page will show in its place leading its caption („Built,
+    it differs: …"), which the directions agent returns beside the render, and the option's
+    description in the question says it too, in plain words (`docs/engine/steps.md` → 4 →
+    „The question decides"), so the owner picks knowing what the build will not keep: the
     owner picks the look, not its fault. Where that pair is picked, it is put right when the
     pair is built in code, and what the render shows wrong is from then on neither the
     reference a picture is made from (`--ref`) nor the target a screen is checked against,
@@ -323,7 +333,9 @@ pick".
     render's (the comp check above), a sketch's as sketched. It is run once more after the
     fixes, where it made any (the detector's output into `<scratchpad>/live-checks/<n>-2`);
     where the first run finds nothing, that run is its last and nothing is run again. What is still wrong goes into the column's caption beside what the render
-    dared that the page did not; nothing is fixed a third time.
+    dared that the page did not, and the option's description in the question names what
+    the page does not keep of the render in plain words, as for a render that still breaks a
+    rule (above); nothing is fixed a third time.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
     sheet"), the three pairs side by side beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and
