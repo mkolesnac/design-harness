@@ -152,8 +152,9 @@ pick".
     and labels of its own in their place, and a picture that shows the product doing what it
     does not is a broken rule like the others. What 3a → „A direction's pictures show the
     thing itself" leaves the direction's own — how large the thing is, its crop, a tilt, an
-    overlap, a shadow, a glow or a reflection, the ground it stands on — is never a fault,
-    though the prompt asked for another: a render that dares one its prompt did not name has
+    overlap, a shadow, a glow or a reflection, the colour or the gradient it stands on — is
+    never a fault, though the prompt asked for another, unless the owner's words asked for
+    it: a render that dares one its prompt did not name has
     drawn the direction's look, the owner picks it as drawn, and it is neither made again
     nor returned as wrong, and the live first screen and the coded pair keep it. A render that breaks any of these rules where the owner's words did not ask for it is made once
     more, its prompt put right. No screen is rendered more than twice before a sheet, one
@@ -271,7 +272,8 @@ pick".
     and puts right what the directions agent returned as still wrong in it: the builder holds its screenshot
     beside the render as `docs/engine/directions.md` → „The build path" → „The comp check"
     says, closes what the render dared that the page did not where it can, and returns
-    the rest, which goes into its column's caption. The orchestrator starts one builder per such
+    the rest, which goes into its column's caption and the option's description (below,
+    „Each live first screen is checked for defects"). The orchestrator starts one builder per such
     direction, all at once, each handed its card, its hero render, the hero's copy and the
     header's items, the picture's brief and, where the project has a `ui` surface, its
     server's URL (`docs/site/app-pictures.md` → „Its server"), what the directions agent

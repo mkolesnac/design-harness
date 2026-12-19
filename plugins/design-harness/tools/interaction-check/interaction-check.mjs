@@ -24,7 +24,7 @@
  * pointer does the same: the control Tab must reach, then the keys pressed there (none:
  * the focus alone does it), or, in words, why they miss nothing without it.
  *
- * Five passes, each on a page loaded afresh: the mouse at the judging viewport, then a
+ * Five passes, each on a page loaded afresh (two more for an element that plays, below): the mouse at the judging viewport, then a
  * pointer that crosses the section fast and leaves; a finger at the phone viewport, a tap
  * for every hover and click, then a swipe begun on the element; Tab and the keys; the mouse
  * with `prefers-reduced-motion: reduce`, pictured at rest twice 2.5 s apart, as the mouse is;
@@ -32,16 +32,17 @@
  *
  * An element may play by itself (`docs/site/interactive.md` → „How it behaves"): two
  * pictures at rest, 2.5 s apart, differ. Then it must stop while it is used and hold what
- * it shows for a while after: the pointer is brought to rest in the frame's corner and it is
- * pictured twice 2 s apart, every use is pictured again 2 s later (mouse and finger), and so is
+ * it shows for a while after: the pointer is moved into the frame's corner and, once a step
+ * under way has finished its own motion, it is pictured twice 2 s apart, every use is pictured again 2 s later (mouse and finger), and so is
  * every control the focus reaches; those pictures must be alike. Its loop keeps the calm limits
  * of a use. `--pause` names its pause control: a sixth pass reaches it with Tab, presses
  * Enter, takes the focus and the pointer away and pictures it twice after 4.5 s; it must stand
  * still. Without `--pause`, an element that plays misses. Whether it plays again once left is a
- * note. And it must play when a visitor scrolls to it: a seventh pass puts the pointer still in
+ * note. And it must play when a visitor scrolls to it: one more pass puts the pointer still in
  * the window's middle at the page's top and turns the wheel until the frame stands under it,
  * then pictures it twice 5.5 s apart; they must differ, since a page scrolled under a still
- * pointer is not use (`mouse · arrived`).
+ * pointer is not use (`mouse · arrived`). Where the frame already stands under that pointer
+ * at the page's top, the move put it there, a use, and the pass is a note.
  *
  * A miss of use: a state that changes nothing, a control Tab never reaches, a focus that
  * cannot be seen or has no name, a swipe that does not scroll the page, a target under 24 px
