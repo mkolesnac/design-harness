@@ -289,7 +289,7 @@ The site's own agents:
 | Register readers (one per argument) | 3 | on a run that writes several arguments, beside the evaluator and the copy reader; a fresh one after the fix round, and one after the picked argument's round | every line an established company would be embarrassed to publish, with its word, the page read blind among two of the register sheet's (`docs/site/page.md` → 3 → „The register") |
 | Comparison readers (three) | 3 | on a run that writes several arguments, once every argument's lines are final, all three together | each: which first screens it would read on from, every argument ranked by how much it makes the visitor want the product, what decided and what doubt is left (`docs/site/page.md` → 3 → „The arguments, compared") |
 | Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, or whose section reader keeps today's section (`docs/site/maintain.md` → „Where a site run stops" → „The first screens"), where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
-| Live first screen (one per direction that moves) | 3 | on the look route, once the directions agent's renders and readings are back, all together, before the language sheet; again for each pair redrawn or new round before it is asked about | the hero built in code in `<scratchpad>/live/<n>/`, its films, the copy file of a designed piece's words in it through `evaluate-copy`, the one line naming what moves, what starts it and what it tells, and what the render dared that the page did not (`docs/site/look.md` → 3 → „B. The language") |
+| Live first screen (one per direction that moves) | 3 | on the look route, once the directions agent's renders and readings are back, all together, before the language sheet; again for each pair redrawn or new round before it is asked about | where it has words to check, first, before it films or renders a generated picture, the copy file of a designed piece's words in it through `evaluate-copy` and a generated picture's words; resumed with the check's answer (what failed, to reword once, or that all passed), the hero built in code in `<scratchpad>/live/<n>/`, its films, the one line naming what moves, what starts it and what it tells, and what the render dared that the page did not (`docs/site/look.md` → 3 → „B. The language") |
 | Interaction maker (one a page) | 5 | once the first screens are settled and the run builds any of them, before the spec, or where the note asks for an interactive element; resumed with what the check or the glance missed | none with its reason, or the element in a copy of the mock with its `states.json`, the material it shows, the form it chose and why, and what is weak (`docs/site/interactive.md` → „The maker") |
 | Proofreader | 6 | the capture agent has written the built pages' words; a fresh one for the pages a fix changed | every certain slip of spelling, grammar or a name, with the line put right (6 → „Every built page is proofread") |
 
@@ -1572,10 +1572,11 @@ from the layout component the page imports). A whole-site run's inventory:
   with the reader's placement and reason: choosing among directions is the owner's, and a
   pair toned down first is a direction the owner never saw. One it places too quiet, or
   calls a wireframe, a generated template or a dashboard, is below the craft bar's floor
-  and is written again once before the sheet, save the cases `docs/site/look.md` → 3 → „Then
-  the pairs are read against the calibration gallery" names (the round's quiet one and a pair under
-  a note that asks for less, placed too quiet; a pair the owner changed, or two combined; a
-  pair at its second render); on a language pair the directions agent
+  and is written again once before the sheet. The exceptions are those `docs/site/look.md`
+  → 3 → „Then the pairs are read against the calibration gallery" names. Placed too quiet,
+  the round's quiet one and a pair under a note that asks for less are not below it. A pair
+  the owner changed, two combined, and a pair at its second render are not written again.
+  On a language pair the directions agent
   starts the reading, after its likeness reading (`docs/site/look.md` → 3 → „B. The
   language" → „Then the pairs are read against the calibration gallery"). **A stage C first screen reaches the owner the same way**, its
   place and the reader's reason printed beside it, and nothing is redrawn for them: the
@@ -1773,9 +1774,9 @@ from the layout component the page imports). A whole-site run's inventory:
   made out to, the date, a heading lettered on it — is checked (`PRODUCT.md`'s pictures'
   rules on a document shown); a title lettered on a document is its template's title, or
   the app's own name for the document where the printed one carries no title line,
-  declared in the brief. The agent that drew the piece — the picture agent, the agent
-  that drew the language pair or the first screens, or a live first screen's builder,
-  resumed — writes one section per
+  declared in the brief. The agent that drew the piece — the picture agent or the agent
+  that drew the language pair or the first screens, resumed, or a live first screen's
+  builder, before it films or renders a generated picture — writes one section per
   piece into a copy file, the brief's claim as its `>` note, and runs `design-harness
   evaluate-copy --surface <s>` on it (in `surfaces.<s>.language`); the argument agent, resumed with the strings and
   the evaluator's JSON, holds each string to `PRODUCT.md`'s plain-words rule (would the
@@ -1825,8 +1826,10 @@ from the layout component the page imports). A whole-site run's inventory:
   in the background by the agent that films and stopped once the films are taken, before
   it returns (`docs/engine/steps.md` → „Who does what"); on the built page it is this
   tree's dev server's. The agent that builds a motion in a mock films it and returns it
-  in one line: what moves, what starts it (the page's load, its coming into view, or the
-  press) and what it tells the visitor. In a mock, a motion whose frames do not show
+  in one line: what moves, what starts it (the page's load, its coming into view, the
+  pointer resting on a part, or the press) and what it tells the visitor. A direction's or
+  a composition's card names no part that follows the pointer or answers a drag: the
+  pointer's answer it names is one a resting pointer shows. In a mock, a motion whose frames do not show
   that, or whose reduced-motion film moves or leaves the piece hidden or half drawn, is
   rebuilt once, then dropped; on the built page it is a miss of the fix rounds (6). Each motion built is named in
   the report by its line, with a link to the page so the owner can watch it. Under
