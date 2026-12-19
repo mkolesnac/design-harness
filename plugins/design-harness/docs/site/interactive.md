@@ -136,8 +136,8 @@ one thing in use — and it is still the product's things under the product's na
 
 Among the sections it may take, the one whose heading the material proves; the element takes the place of its picture. The
 heading and the lead stay word for word, but for a lead that only repeats what the element now
-shows, which goes (`docs/site/page.md` → 3 → „Each section makes its point to a visitor who
-skims"). Nothing else in that section moves by itself. One
+shows, which goes, the cut printed with the element in step 4's message and named in the spec
+(`docs/site/page.md` → 3 → „Each section makes its point to a visitor who skims"). Nothing else in that section moves by itself. One
 element a page, and a second only where another section has material of its own and of another
 shape; each is then made, checked and named as the first is.
 
@@ -154,16 +154,15 @@ Limits, which the check measures where it can:
   Where the material has its own events (things changing state, one thing on its way), the
   element may play them, in their own order and at a pace that can be followed: the material's
   events and nothing else, no drift, glow or pulse added to look alive. Material with no events
-  of its own plays nothing. A visitor always knows which mode it is in: a pointer the visitor
-  moves onto it, a press, a touch or the focus arriving stops it at once on what it shows, and
-  from then it answers the visitor alone; it plays again no sooner than 3 s after they have
-  left. A page scrolled under a still pointer is not use: the frame is wide, and a visitor who
-  scrolls to it with the pointer mid-window would otherwise never see it play. So a move counts
-  only where the pointer's place on the screen changed, and a scroll lets go of a pointer that
-  held it, as though it had left: while it stays in view, it plays again 3 s after the
-  scroll. It plays only while in view, and it begins at once: a visitor scrolling past gives
+  of its own plays nothing. A visitor always knows which mode it is in: a press, a touch or the
+  focus arriving stops it at once on what it shows, and from then it answers the visitor alone;
+  it plays again no sooner than 3 s after the pointer has left the frame or the focus has gone,
+  or, while it stays in view, 3 s after a scroll. A pointer passing over it or resting on it
+  never stops it: the frame is wide, a pointer is on it as often by chance as by choice, and an
+  element that halts under the pointer reads as broken; a page scrolled under a still pointer
+  changes nothing either. It plays only while in view, and it begins at once: a visitor scrolling past gives
   it a second or two, so its first step comes within half a second of its coming into view,
-  each time it comes into view again too, whatever pointer, press, touch or focus held it
+  each time it comes into view again too, whatever press, touch or focus held it
   before (never its pause control, which holds it until pressed again), and the next every 2
   to 3 s. Where it plays, it stands, until its first step, on the start of what it plays,
   itself a finished moment (above), so the first step begins the story; the item chosen at
@@ -179,7 +178,8 @@ Limits, which the check measures where it can:
   the detail cross-fades, the old one out before the new one in, so the whole step is over
   in about 1.2 s. A loop that comes back to its start draws back or fades, never jumps. It is
   built in CSS or the Web Animations API, so the check can time it; a step drawn in a canvas
-  is read off its films instead.
+  is filmed by the capture agent at „The check" item 2 (`design-harness mock-shots <the mock>
+  --surface <s> --element <its frame's selector> --frames 8`) and timed off its frames.
 - **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
   mark beneath it, or reads off the point beside it. What changes the content is a press, a
   drag, or the arrow keys.
@@ -245,7 +245,8 @@ In this order, the maker resumed at most once for the words and once for the res
    interaction-check --surface <s> --url <the mock> --section <its section's selector> --frame
    <its frame's> --states <its states.json> --out <scratchpad>/interactive/<page>-<section>-check`,
    with `--pause <its pause control's>` where it plays. Exit 3 is a miss.
-3. **The glance.** The element at rest, cropped by the capture agent to its frame with some of
+3. **The glance.** The element on its item chosen at rest (the check's picture without script,
+   `noscript-0-rest.png`, or a capture with `--reduced-motion`), cropped by the capture agent to its frame with some of
    the page's ground around it, is read blind as any piece is
    (`design-harness blind-read --question piece`; `docs/site/core.md` → 3 → „The built page is
    checked as a whole page, too"), by three readers. It fails where two cannot say what it shows or why it

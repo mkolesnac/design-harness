@@ -193,7 +193,7 @@ export async function interactionRun(page, plan) {
   };
   const play = async (run, act, after, then) => {
     for (const s of plan.states) {
-      const state = { label: s.label };
+      const state = { label: s.label, kind: s.hover ? 'hover' : s.click ? 'click' : 'drag' };
       run.pass.states.push(state);
       try {
         const said = await act(run.p, s);
@@ -244,13 +244,13 @@ export async function interactionRun(page, plan) {
       run.pass.loopStep = Math.round(step);
       await settleAt(run.p);
     }
-    if (plays) { // The pointer comes to rest just inside the frame's corner, and it stops there.
+    if (plays) { // The pointer comes to rest just inside the frame's corner, and it plays on there.
       const f = await run.p.locator(plan.frame).first().boundingBox();
       await run.p.mouse.move(f.x + Math.min(12, f.width / 2), f.y + Math.min(12, f.height / 2), { steps: 8 });
       await run.p.waitForTimeout(600);
       await settleAt(run.p); // a step under way when the pointer came finishes its own motion first
       run.pass.held = await shoot(run, 'held');
-      await run.p.waitForTimeout(plan.hold);
+      await run.p.waitForTimeout(plan.restApart);
       run.pass.heldAgain = await shoot(run, 'held-again');
     }
     await play(run, byMouse, null, plays ? holds : null);
@@ -289,7 +289,9 @@ export async function interactionRun(page, plan) {
       await settleAt(run.p);
       await run.p.waitForTimeout(700);
       run.pass.arrived = await shoot(run, 'arrived');
-      await run.p.waitForTimeout(plan.restApart + plan.resume);
+      await run.p.waitForTimeout(plan.restApart);
+      run.pass.arrivedMid = await shoot(run, 'arrived-mid');
+      await run.p.waitForTimeout(plan.resume);
       run.pass.arrivedAgain = await shoot(run, 'arrived-again');
     }
     await run.c.close();
@@ -454,7 +456,10 @@ export function comparisons(passes) {
     for (const s of mouse.states) if (s.file) pairs.push([mouse.held, s.file]);
   }
   if (mouse.resumed) pairs.push([mouse.resumed, mouse.resumedAgain]);
-  if (passes.arrive?.arrived) pairs.push([passes.arrive.arrived, passes.arrive.arrivedAgain]);
+  if (passes.arrive?.arrived) {
+    pairs.push([passes.arrive.arrived, passes.arrive.arrivedAgain]);
+    if (passes.arrive.arrivedMid) pairs.push([passes.arrive.arrived, passes.arrive.arrivedMid]);
+  }
   for (const name of ['mouse', 'touch']) for (const s of passes[name].states) if (s.file && s.held) pairs.push([s.file, s.held]);
   for (const s of passes.keyboard.states) if (s.focused && s.focusedAgain) pairs.push([s.focused, s.focusedAgain]);
   if (pause?.paused) pairs.push([pause.paused, pause.pausedAgain]);
@@ -508,11 +513,14 @@ export function judge(passes, between, area) {
         continue;
       }
       const found = [];
-      if (!changed(s.unfocused ?? before, s.file)) found.push('nothing changed');
+      // On an element that plays, a press on the item its loop already shows changes nothing
+      // but stops it there: held still, it answered.
+      const stopped = plays && s.kind && s.kind !== 'hover' && s.held && !changed(s.file, s.held);
+      if (!changed(s.unfocused ?? before, s.file) && !stopped) found.push('nothing changed');
       if (s.focused && !changed(s.focused, s.unfocused)) found.push('the focus cannot be seen');
       if (s.focused && !s.name) found.push('the focused control has no name for a screen reader');
       if (key === 'reduced' && (s.moving > 0 || changed(s.atOnce, s.file))) found.push('it still moves');
-      if (plays && s.held && changed(s.file, s.held)) found.push('it went on playing after it answered');
+      if (plays && s.held && s.kind !== 'hover' && changed(s.file, s.held)) found.push('it went on playing after it answered');
       if (plays && s.focusedAgain && changed(s.focused, s.focusedAgain)) found.push('it went on playing with the focus in it');
       before = s.file;
       if (found.length) misses.push(`${at}: ${found.join('; ')}`);
@@ -533,14 +541,14 @@ export function judge(passes, between, area) {
     else if (mouse.loopStep > 0 && mouse.loopStep < MIN_LOOP_STEP_MS) misses.push(`calm · its loop's step: it switches in ${mouse.loopStep} ms; a step it plays by itself travels over 600 to 1000 ms, eased in and out`);
     else if (mouse.loopStep > MAX_LOOP_STEP_MS) notes.push(`calm · its loop's step: it moves over ${mouse.loopStep} ms, past the ${MAX_LOOP_STEP_MS} a step takes at most; watch that it does not drag`);
     else if (mouse.loopStep > 0) passed.push(`calm · its loop's step: it moves over ${mouse.loopStep} ms`);
-    if (!mouse.held) misses.push('mouse · held: the pointer was not brought to rest on it');
-    else if (changed(mouse.held, mouse.heldAgain)) misses.push('mouse · held: it plays on with the pointer resting on it');
-    else passed.push('mouse · held: it stops while the pointer rests on it');
+    if (!mouse.held) misses.push('mouse · resting: the pointer was not brought to rest on it');
+    else if (!changed(mouse.held, mouse.heldAgain)) misses.push('mouse · resting: it stops under a resting pointer; only a press, a touch or the focus stops it');
+    else passed.push('mouse · resting: it plays on under a resting pointer');
     if (mouse.resumed && !changed(mouse.resumed, mouse.resumedAgain)) notes.push('mouse · left: it had not played again 5 s after the pointer left');
     const { arrive } = passes;
     if (arrive?.firstScreen) notes.push('mouse · arrived: its frame stands under the window\'s middle at the page\'s top, so the pointer moved onto it there, a use: not checked');
     else if (arrive && !arrive.underPointer) notes.push('mouse · arrived: the wheel never brought its frame under a pointer standing mid-window');
-    else if (arrive?.arrived && !changed(arrive.arrived, arrive.arrivedAgain)) misses.push('mouse · arrived: scrolled to by the wheel under a pointer standing still mid-window, it stands still; a page scrolled under a still pointer is not use');
+    else if (arrive?.arrived && !changed(arrive.arrived, arrive.arrivedAgain) && !(arrive.arrivedMid && changed(arrive.arrived, arrive.arrivedMid))) misses.push('mouse · arrived: scrolled to by the wheel under a pointer standing still mid-window, it stands still; a page scrolled under a still pointer is not use');
     else if (arrive?.arrived) passed.push('mouse · arrived: it plays when the page is scrolled to it under a still pointer');
     if (arrive?.firstMotion > MAX_FIRST_STEP_MS) misses.push(`mouse · arrived: it first moves ${arrive.firstMotion} ms after it is scrolled into view; a visitor scrolling past needs it moving within ${MAX_FIRST_STEP_MS} ms`);
     else if (arrive?.firstMotion === -1) notes.push(`mouse · arrived: no CSS or Web Animations motion was seen in ${STEP_WATCH_MS / 1000} s after it was scrolled into view; watch how soon it moves`);

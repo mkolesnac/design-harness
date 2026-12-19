@@ -700,7 +700,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   as built — whose CSS is the language. On the look route the agent that draws the first
   screens sets the hero's and the feature section's beside the pair's renders, names what
   each render dared that the screen did not and closes it once (`docs/engine/directions.md` →
-  „The build path" → „The comp check"); what it cannot close is printed beside the screen on
+  „The build path" → „The comp check"), after the section reader's recompose where one is
+  made, which keeps the render's scale, staging and strongest move and moves only what the
+  reader's words name; what it cannot close is printed beside the screen on
   the sheet. **Every section is built in the one language** —
   its type, palette, shape and depth — and a section may bring a module of its own kind
   (a number, a quote, a timeline, an accordion) drawn in that language.
@@ -1034,9 +1036,11 @@ stylesheet as built are what its first screens are drawn in and checked against 
   lead and the body are for the visitor who stopped, never needed to get the point, and a
   lead that repeats what the heading and the picture already say goes. A section that needs
   its paragraph read, its picture studied or its element watched through to be understood
-  is drawn again; one that carries two points is cut to one. The section reader tests it
-  at C and on the built page, and Assessment A at the diagnosis, as they test the rest
-  (`docs/site/core.md` → 3 → „Every section is read blind, whole"); a lead that only repeats
+  fails the section reading and is acted on as `docs/site/core.md` → 3 → „Every section is
+  read blind, whole" says where it runs and who acts on a failure; one that carries two
+  points gives the second a heading of its own or moves it (`docs/engine/steps.md` → 3 →
+  „Assessment A"). The section reader tests it at C and on the built page, and Assessment A
+  at the diagnosis, as they test the rest; a lead that only repeats
   the heading and the picture is a copy finding, cut on the copy path.
 - **Length is judged.** A homepage carries the argument in the fewest sections that hold
   its proofs, each a selling point of its own: five to eight and a close, where the material

@@ -489,9 +489,9 @@ itself, such as invoices being paid one by one. It plays that and nothing else, 
 step moves smoothly from one item to the next, never switching abruptly. It starts within
 half a second of coming into view, so a visitor who scrolls past quickly still sees it move,
 and it tells one point in two to four states, each readable at a glance. Every section is
-held to the same test: a visitor who only skims should get its point in about three seconds. It stops as soon as a visitor moves the mouse onto it or
+held to the same test: a visitor who only skims should get its point in about three seconds. It stops as soon as a visitor clicks or taps it or
 reaches it with the keyboard, so they always know whether it is playing or following them, and
-it has a pause button. Scrolling the page under a mouse that stands still does not stop it. For a visitor who asked for less motion or to save data, it stands still. It stays in its
+it has a pause button. A mouse that only passes over it or rests on it does not stop it. For a visitor who asked for less motion or to save data, it stands still. It stays in its
 own frame, and nothing jumps out at a visitor who only passes over it. Claude tries it with a mouse, by touch on a phone and with the
 keyboard, checks that it plays when a visitor scrolls to it, and measures how much it changes at a time. You are not asked. The report says what
 was made and where its content came from, or why there is nothing. You can also ask for one
