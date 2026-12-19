@@ -1,13 +1,17 @@
 /**
  * Pure halves of `measure`: argument parsing, the width sweep, the Playwright
  * code `playwright-cli run-code` runs, reading its result back, and the printed
- * report. Tested by `measure.test.mjs`.
+ * report, and the census (`--census`): the run code that reads a page's sizes, faces,
+ * colours and spacing, and the summary and the token check made of them. Tested by
+ * `measure.test.mjs`.
  *
  * The dev chrome hidden on every page comes from the surface's framework
  * preset (`lib/browser/devStrip.mjs`); the CLI passes it in.
  */
 import { hideCssLines } from '../../lib/browser/devStrip.mjs';
+import { normalizeHex } from '../contrast/contrastLib.mjs';
 import { injectedCssLines, pageUrl, parseViewport } from '../mock-shots/mockShotsLib.mjs';
+import { oklab } from '../vision/visionLib.mjs';
 
 /** Viewports measured when neither the run nor the surface names any. */
 export const DEFAULT_VIEWPORTS = ['1366x768', '390x844'];
@@ -22,6 +26,18 @@ export const SWEEP_HEIGHT = 900;
  * widths takes over twenty minutes, resizing it takes about one.
  */
 export const SWEEP_SETTLE_MS = 150;
+
+/** The census reads at most this many elements of a page (a long page's tail is left out, and the report says so). */
+export const CENSUS_MAX_ELEMENTS = 4000;
+/** Two font sizes this close (the larger over the smaller) are a near pair: one step of a scale, or two? */
+export const NEAR_SIZE_RATIO = 1.1;
+/** Two spacing values this close are a near pair, from this many pixels up (below it a pixel is a step). */
+export const NEAR_SPACING_RATIO = 1.1;
+export const NEAR_SPACING_FROM = 4;
+/** A size or a spacing value within this many pixels of a token is that token. */
+export const TOKEN_PX_TOLERANCE = 0.5;
+/** A colour within this OKLab distance of a token is that token (a rounding, a canvas read). */
+export const TOKEN_COLOUR_TOLERANCE = 0.02;
 
 const RESULT_START = '@@MEASURE@@';
 const RESULT_END = '@@END@@';
@@ -49,7 +65,7 @@ export function parseSweep(value) {
 
 /**
  * argv → `{ dir, base, pages, viewports, selectors, props, overflow, sweep,
- * out, session, waitMs, limit }`, or `{ error }`.
+ * census, tokens, out, session, waitMs, limit }`, or `{ error }`.
  * `--select` repeats; a value starting with `text=` matches by visible text
  * instead of CSS. A bare first argument is a folder of local pages (mocks)
  * to serve instead of `--base`; its `--pages` are file paths in it, each given
@@ -73,8 +89,10 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     limit: DEFAULT_LIMIT,
     css: [],
     cssFiles: [],
+    census: false,
+    tokens: null,
   };
-  const withValue = ['--base', '--pages', '--viewports', '--select', '--props', '--sweep', '--out', '--session', '--wait', '--limit', '--css', '--css-file'];
+  const withValue = ['--base', '--pages', '--viewports', '--select', '--props', '--sweep', '--out', '--session', '--wait', '--limit', '--css', '--css-file', '--tokens'];
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     const value = argv[i + 1];
@@ -99,6 +117,8 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     else if (arg === '--limit') opts.limit = Number(value);
     else if (arg === '--css') opts.css.push(value);
     else if (arg === '--css-file') opts.cssFiles.push(value);
+    else if (arg === '--census') opts.census = true;
+    else if (arg === '--tokens') opts.tokens = value;
     else if (i === 0 && !arg.startsWith('-')) opts.dir = arg;
     else return { error: `unknown argument ${arg}` };
   }
@@ -113,8 +133,9 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   if (opts.pages.length === 0) return { error: '--pages is required (paths on that site, e.g. /,/pricing/)' };
   const bad = opts.viewports.find((v) => !parseViewport(v));
   if (bad) return { error: `bad viewport ${bad} (expected WIDTHxHEIGHT)` };
-  if (opts.selectors.length === 0 && !opts.overflow && !opts.sweep) {
-    return { error: 'nothing to measure: give --select, --overflow or --sweep' };
+  if (opts.tokens !== null && !opts.census) return { error: '--tokens needs --census' };
+  if (opts.selectors.length === 0 && !opts.overflow && !opts.sweep && !opts.census) {
+    return { error: 'nothing to measure: give --select, --overflow, --sweep or --census' };
   }
   if (opts.sweepReload && !opts.sweep) return { error: '--sweep-reload needs --sweep' };
   if (opts.props.length > 0 && opts.selectors.length === 0) return { error: '--props needs at least one --select' };
@@ -157,11 +178,299 @@ export function buildJobs({ base, pages, viewports, sweep, sweepReload = false }
 }
 
 /**
+ * What the census looks for in a computed value that may hold several colours
+ * (a gradient, a shadow): each colour function or hex colour in it. Computed
+ * values serialise colours as functions (`rgb(…)`, `oklch(…)`, `color(srgb …)`).
+ */
+export const COLOUR_TOKEN_SOURCE = '#[0-9a-fA-F]{3,8}\\b|\\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\\([^()]*\\)';
+
+/** The colours named in a computed value, in order (`censusInPage` runs the same pattern). */
+export function colourTokens(value) {
+  return String(value || '').match(new RegExp(COLOUR_TOKEN_SOURCE, 'g')) ?? [];
+}
+
+/** Families that name no face of their own: the browser's or the system's. */
+export const GENERIC_FAMILIES = [
+  'serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'math', 'emoji', 'fangsong',
+  'ui-serif', 'ui-sans-serif', 'ui-monospace', 'ui-rounded', '-apple-system', 'blinkmacsystemfont',
+];
+
+/**
+ * The census, run in the page (`page.evaluate`; never called in Node): every
+ * visible element's text style, colours and spacing, each distinct value once
+ * with how often it is used and the first element that uses it. A face is
+ * `loaded` (a web font the page loaded for that weight and style), `not loaded`
+ * (the page serves it, but it failed or never loaded: the text shows a
+ * fallback), `not served` (no @font-face for it: shown only on a machine that
+ * has it installed) or `generic`. It waits for the page's fonts first.
+ */
+export async function censusInPage({ colourSource, generic, maxElements }) {
+  await document.fonts.ready;
+  const served = new Set([...document.fonts].map((f) => f.family.replace(/^["']|["']$/g, '').toLowerCase()));
+  const canvas = document.createElement('canvas');
+  canvas.width = 1;
+  canvas.height = 1;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const rgba = (value) => {
+    if (!value || !CSS.supports('color', value)) return null;
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = value;
+    ctx.fillRect(0, 0, 1, 1);
+    const d = ctx.getImageData(0, 0, 1, 1).data;
+    return d[3] === 0 ? null : [d[0], d[1], d[2], Math.round((d[3] / 255) * 100) / 100];
+  };
+  const describe = (el) => {
+    const id = el.id ? '#' + el.id : '';
+    const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '';
+    return el.tagName.toLowerCase() + id + cls;
+  };
+  const type = new Map();
+  const colours = new Map();
+  const spacing = new Map();
+  const add = (map, key, entry) => {
+    const had = map.get(key);
+    if (had) had.count += 1;
+    else map.set(key, { ...entry, count: 1 });
+  };
+  const addColour = (value, role, el) => {
+    const c = rgba(value);
+    if (c) add(colours, c.join(',') + '|' + role, { rgba: c, role, element: describe(el) });
+  };
+  // The root and the body first: the page's ground is often theirs.
+  const all = [document.documentElement, document.body, ...document.body.querySelectorAll('*')];
+  let scanned = 0;
+  for (const el of all) {
+    if (scanned >= maxElements) break;
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    if (r.width === 0 || r.height === 0 || cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) === 0) continue;
+    scanned += 1;
+    const ownText = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').replace(/\s+/g, ' ').trim();
+    if (ownText) {
+      const stack = cs.fontFamily.split(',').map((f) => f.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+      const family = stack[0] || '';
+      let state = 'generic';
+      if (!generic.includes(family.toLowerCase())) {
+        if (!served.has(family.toLowerCase())) state = 'not served';
+        else state = document.fonts.check(cs.fontStyle + ' ' + cs.fontWeight + ' 16px "' + family + '"', ownText) ? 'loaded' : 'not loaded';
+      }
+      const size = Math.round(parseFloat(cs.fontSize) * 100) / 100;
+      add(type, [size, cs.fontWeight, cs.lineHeight, family, state].join('|'), {
+        size, weight: cs.fontWeight, lineHeight: cs.lineHeight, family, state, element: describe(el), text: ownText.slice(0, 40),
+      });
+      addColour(cs.color, 'text', el);
+    }
+    addColour(cs.backgroundColor, 'fill', el);
+    if (cs.backgroundImage && cs.backgroundImage !== 'none') {
+      for (const token of cs.backgroundImage.match(new RegExp(colourSource, 'g')) || []) addColour(token, 'gradient', el);
+    }
+    for (const side of ['top', 'right', 'bottom', 'left']) {
+      if (parseFloat(cs.getPropertyValue('border-' + side + '-width')) > 0 && cs.getPropertyValue('border-' + side + '-style') !== 'none') {
+        addColour(cs.getPropertyValue('border-' + side + '-color'), 'border', el);
+      }
+    }
+    if (cs.boxShadow && cs.boxShadow !== 'none') {
+      for (const token of cs.boxShadow.match(new RegExp(colourSource, 'g')) || []) addColour(token, 'shadow', el);
+    }
+    if (el instanceof SVGElement && !(el instanceof SVGSVGElement)) {
+      if (cs.fill && cs.fill !== 'none') addColour(cs.fill, 'svg', el);
+      if (cs.stroke && cs.stroke !== 'none') addColour(cs.stroke, 'svg', el);
+    }
+    // Horizontal margins are left out: an auto margin computes to whatever centres the box.
+    const props = ['padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'margin-top', 'margin-bottom'];
+    if (/flex|grid/.test(cs.display)) props.push('row-gap', 'column-gap');
+    for (const prop of props) {
+      const px = parseFloat(cs.getPropertyValue(prop));
+      if (px > 0) add(spacing, String(Math.round(px * 100) / 100) + '|' + prop, { px: Math.round(px * 100) / 100, prop, element: describe(el) });
+    }
+  }
+  return {
+    elements: scanned,
+    capped: all.length > scanned && scanned >= maxElements,
+    type: [...type.values()],
+    colours: [...colours.values()],
+    spacing: [...spacing.values()],
+  };
+}
+
+/** `[r, g, b]` (0–255) → `#rrggbb`. */
+export function hexOfRgb([r, g, b]) {
+  return `#${[r, g, b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+}
+
+const sortedDistinct = (values) => [...new Set(values)].sort((a, b) => a - b);
+
+/** Neighbouring values of a sorted scale that sit closer than `ratio` (and from `from` up): `[[a, b], …]`. */
+export function nearPairs(values, { ratio, from = 0 }) {
+  const v = sortedDistinct(values).filter((x) => x >= from);
+  const pairs = [];
+  for (let i = 1; i < v.length; i += 1) if (v[i] / v[i - 1] < ratio) pairs.push([v[i - 1], v[i]]);
+  return pairs;
+}
+
+/**
+ * The page's census as read (`censusInPage`) → what the report prints:
+ * `{ elements, capped, sizes, faces, colours, spacing, near }`. Sizes and
+ * spacing values are grouped by value, colours by hex and alpha with every role
+ * they play, faces by family and state; each with its count and one example.
+ */
+export function summariseCensus(census) {
+  const sizes = new Map();
+  const faces = new Map();
+  for (const t of census.type || []) {
+    const s = sizes.get(t.size) ?? { size: t.size, count: 0, weights: new Set(), example: t };
+    s.count += t.count;
+    s.weights.add(t.weight);
+    sizes.set(t.size, s);
+    const key = `${t.family}|${t.state}`;
+    const f = faces.get(key) ?? { family: t.family, state: t.state, count: 0, weights: new Set() };
+    f.count += t.count;
+    f.weights.add(t.weight);
+    faces.set(key, f);
+  }
+  const colours = new Map();
+  for (const c of census.colours || []) {
+    const hex = hexOfRgb(c.rgba);
+    const alpha = c.rgba[3] ?? 1;
+    const key = `${hex}|${alpha}`;
+    const e = colours.get(key) ?? { hex, alpha, rgb: c.rgba.slice(0, 3), count: 0, roles: new Map(), example: c.element };
+    e.count += c.count;
+    e.roles.set(c.role, (e.roles.get(c.role) ?? 0) + c.count);
+    colours.set(key, e);
+  }
+  const spacing = new Map();
+  for (const sp of census.spacing || []) {
+    const e = spacing.get(sp.px) ?? { px: sp.px, count: 0, props: new Set(), example: sp.element };
+    e.count += sp.count;
+    e.props.add(sp.prop);
+    spacing.set(sp.px, e);
+  }
+  const bySize = [...sizes.values()].sort((a, b) => b.size - a.size);
+  const bySpace = [...spacing.values()].sort((a, b) => a.px - b.px);
+  return {
+    elements: census.elements ?? 0,
+    capped: Boolean(census.capped),
+    sizes: bySize.map((s) => ({ ...s, weights: [...s.weights].sort() })),
+    faces: [...faces.values()].sort((a, b) => b.count - a.count).map((f) => ({ ...f, weights: [...f.weights].sort() })),
+    colours: [...colours.values()].sort((a, b) => b.count - a.count).map((c) => ({ ...c, roles: Object.fromEntries(c.roles) })),
+    spacing: bySpace.map((s) => ({ ...s, props: [...s.props].sort() })),
+    near: {
+      sizes: nearPairs(bySize.map((s) => s.size), { ratio: NEAR_SIZE_RATIO }),
+      spacing: nearPairs(bySpace.map((s) => s.px), { ratio: NEAR_SPACING_RATIO, from: NEAR_SPACING_FROM }),
+    },
+  };
+}
+
+const pxOf = (v) => (typeof v === 'number' ? v : /^\s*\d+(\.\d+)?\s*(px)?\s*$/.test(String(v)) ? parseFloat(v) : NaN);
+
+/**
+ * A tokens file's text → `{ fontSizes, faces, colours, spacing }` (each list
+ * absent where the file gives none), or `{ error }`. Sizes and spacing are
+ * pixels at the viewport measured (`16` or `"16px"`); colours are hex.
+ */
+export function parseTokens(text) {
+  let raw;
+  try {
+    raw = JSON.parse(text);
+  } catch (err) {
+    return { error: `the tokens file is not JSON: ${err.message}` };
+  }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { error: 'the tokens file must be an object: { "fontSizes": […], "faces": […], "colours": […], "spacing": […] }' };
+  const known = ['fontSizes', 'faces', 'colours', 'spacing'];
+  const unknown = Object.keys(raw).filter((k) => !known.includes(k));
+  if (unknown.length) return { error: `unknown key(s) in the tokens file: ${unknown.join(', ')} (known: ${known.join(', ')})` };
+  const tokens = {};
+  for (const key of ['fontSizes', 'spacing']) {
+    if (raw[key] === undefined) continue;
+    if (!Array.isArray(raw[key])) return { error: `${key} must be a list of pixel sizes` };
+    const px = raw[key].map(pxOf);
+    const bad = raw[key].find((_, i) => !Number.isFinite(px[i]));
+    if (bad !== undefined) return { error: `${key}: not a pixel size: ${JSON.stringify(bad)}` };
+    tokens[key] = px;
+  }
+  if (raw.faces !== undefined) {
+    if (!Array.isArray(raw.faces) || raw.faces.some((f) => typeof f !== 'string' || !f.trim())) return { error: 'faces must be a list of family names' };
+    tokens.faces = raw.faces.map((f) => f.trim());
+  }
+  if (raw.colours !== undefined) {
+    if (!Array.isArray(raw.colours)) return { error: 'colours must be a list of hex colours' };
+    const hex = raw.colours.map((c) => (typeof c === 'string' ? normalizeHex(c) : null));
+    const bad = raw.colours.find((_, i) => !hex[i]);
+    if (bad !== undefined) return { error: `colours: not a hex colour: ${JSON.stringify(bad)}` };
+    tokens.colours = hex;
+  }
+  return tokens;
+}
+
+const rgbOfHex = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const labDistance = (p, q) => {
+  const a = oklab(...p);
+  const b = oklab(...q);
+  return Math.hypot(a.L - b.L, a.a - b.a, a.b - b.b);
+};
+
+/**
+ * What a page's census uses that the tokens do not name: `{ sizes, faces,
+ * colours, spacing }`, each the summary's entries off their list (none where
+ * the tokens give no list). A colour is on its list where its RGB is within
+ * `TOKEN_COLOUR_TOLERANCE` of a token's, whatever its alpha (a token laid
+ * thinner is that token); a face is on its list by name, any case.
+ */
+export function offTokens(summary, tokens) {
+  const nearPx = (list) => (v) => list.some((t) => Math.abs(t - v) <= TOKEN_PX_TOLERANCE);
+  const faces = tokens.faces?.map((f) => f.toLowerCase());
+  const colours = tokens.colours?.map(rgbOfHex);
+  return {
+    sizes: tokens.fontSizes ? summary.sizes.filter((s) => !nearPx(tokens.fontSizes)(s.size)) : [],
+    faces: faces ? summary.faces.filter((f) => !faces.includes(f.family.toLowerCase())) : [],
+    colours: colours ? summary.colours.filter((c) => !colours.some((t) => labDistance(t, c.rgb) <= TOKEN_COLOUR_TOLERANCE)) : [],
+    spacing: tokens.spacing ? summary.spacing.filter((s) => !nearPx(tokens.spacing)(s.px)) : [],
+  };
+}
+
+const roleList = (roles) => Object.entries(roles).map(([r, n]) => `${r} ×${n}`).join(', ');
+const colourName = (c) => (c.alpha < 1 ? `${c.hex} at ${Math.round(c.alpha * 100)} %` : c.hex);
+
+/** The census's lines under a page × viewport block of the report, indented by two spaces. */
+export function formatCensus(census, { tokens = null } = {}) {
+  if (census.error) return [`  census · read failed: ${census.error}`];
+  const s = summariseCensus(census);
+  const out = [`  census · ${s.elements} visible element(s)${s.capped ? ` (the first ${s.elements}: the page has more)` : ''}`];
+  out.push(`    type · ${s.sizes.length} size(s)`);
+  for (const z of s.sizes) out.push(`      ${z.size}px ×${z.count} · weight ${z.weights.join('/')} · ${z.example.family}, line ${z.example.lineHeight} · ${z.example.element} „${z.example.text}"`);
+  out.push(`    faces · ${s.faces.map((f) => `${f.family || '(none)'} ${f.state} (weight ${f.weights.join('/')}, ×${f.count})`).join(' · ') || 'no text'}`);
+  out.push(`    colours · ${s.colours.length}`);
+  for (const c of s.colours) out.push(`      ${colourName(c)} · ${roleList(c.roles)} · ${c.example}`);
+  out.push(`    spacing · ${s.spacing.length} value(s)`);
+  for (const sp of s.spacing) out.push(`      ${sp.px}px ×${sp.count} · ${sp.props.join(', ')} · ${sp.example}`);
+  const near = [
+    ...s.near.sizes.map(([a, b]) => `font sizes ${a}px and ${b}px`),
+    ...s.near.spacing.map(([a, b]) => `spacing ${a}px and ${b}px`),
+  ];
+  out.push(`    near · ${near.length ? `${near.join(' · ')} (one step of a scale, or two?)` : 'none'}`);
+  const fellBack = s.faces.filter((f) => f.state === 'not loaded' || f.state === 'not served');
+  const why = { 'not loaded': 'its text shows another face', 'not served': 'only a machine with it installed shows it' };
+  if (fellBack.length) out.push(`    fallback · ${fellBack.map((f) => `${f.family} ${f.state}: ${why[f.state]}`).join(' · ')}`);
+  if (tokens) {
+    const off = offTokens(s, tokens);
+    const lines = [
+      ...off.sizes.map((z) => `font size ${z.size}px (${z.example.element} „${z.example.text}")`),
+      ...off.faces.map((f) => `face ${f.family || '(none)'} (×${f.count})`),
+      ...off.colours.map((c) => `colour ${colourName(c)} (${roleList(c.roles)}; ${c.example})`),
+      ...off.spacing.map((sp) => `spacing ${sp.px}px (${sp.props.join(', ')}; ${sp.example})`),
+    ];
+    out.push(`    off the tokens · ${lines.length ? lines.length : 'none'}`);
+    for (const l of lines) out.push(`      ${l}`);
+  }
+  return out;
+}
+
+/**
  * The Playwright code `playwright-cli run-code` runs. It returns every job's
  * result as one marked JSON string, read by `parseRunResult`. `hideCss` is the
  * framework preset's dev-chrome CSS ('' for none).
  */
-export function buildRunCode({ base, pages, viewports, selectors, props, lines, overflow, sweep, sweepReload, waitMs, limit, hideCss = '', css = '' }) {
+export function buildRunCode({ base, pages, viewports, selectors, props, lines, overflow, sweep, sweepReload, waitMs, limit, census = false, hideCss = '', css = '' }) {
   // `css` is the run's own stylesheet as one string (`joinInjectedCss`); the
   // CLI passes it in place of the parsed `--css` list.
   const loaded = [...hideCssLines(hideCss, '      '), ...injectedCssLines(typeof css === 'string' ? css : '', '      ')].join('\n');
@@ -173,6 +482,8 @@ export function buildRunCode({ base, pages, viewports, selectors, props, lines, 
   const wantOverflow = ${JSON.stringify(Boolean(overflow))};
   const wantLines = ${JSON.stringify(Boolean(lines))};
   const limit = ${Number(limit)};
+  const wantCensus = ${JSON.stringify(Boolean(census))};
+  const census = ${censusInPage.toString()};
   const results = { measure: {}, sweep: {} };
   for (const job of jobs) {
     await page.setViewportSize({ width: job.width, height: job.height });
@@ -266,6 +577,10 @@ export function buildRunCode({ base, pages, viewports, selectors, props, lines, 
       }
       return { elements, overflow: wantOverflow ? overflowOf() : null };
     }, { kind: job.kind, selectors, props, wantOverflow, wantLines, limit }).catch((e) => ({ error: String(e && e.message || e) }));
+    if (wantCensus && job.kind === 'measure' && !read.error) {
+      read.census = await page.evaluate(census, ${JSON.stringify({ colourSource: COLOUR_TOKEN_SOURCE, generic: GENERIC_FAMILIES, maxElements: CENSUS_MAX_ELEMENTS })})
+        .catch((e) => ({ error: String(e && e.message || e) }));
+    }
     results[job.kind][job.key] = read;
   }
   return ${JSON.stringify(RESULT_START)} + JSON.stringify(results) + ${JSON.stringify(RESULT_END)};
@@ -370,7 +685,7 @@ export function mergeLineRects(rects) {
 }
 
 /** The printed report: one block per page × viewport, then one line per page for the sweep. */
-export function formatResults(results, { pages, sweep }) {
+export function formatResults(results, { pages, sweep, tokens = null }) {
   const out = [];
   for (const [key, r] of Object.entries(results.measure || {})) {
     out.push(key + (r.error ? ` · read failed: ${r.error}` : ''));
@@ -393,6 +708,7 @@ export function formatResults(results, { pages, sweep }) {
         }
       }
     }
+    if (r.census) out.push(...formatCensus(r.census, { tokens }));
     if (r.overflow) {
       const o = r.overflow;
       out.push(

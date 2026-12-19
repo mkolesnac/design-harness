@@ -1,6 +1,14 @@
 import { describe, expect, test } from 'vitest';
 
 import {
+  CENSUS_MAX_ELEMENTS,
+  colourTokens,
+  formatCensus,
+  hexOfRgb,
+  nearPairs,
+  offTokens,
+  parseTokens,
+  summariseCensus,
   DEFAULT_LIMIT,
   DEFAULT_VIEWPORTS,
   SWEEP_HEIGHT,
@@ -286,5 +294,118 @@ describe('isNavigationRace', () => {
     expect(isNavigationRace('### Error\nError: page.goto: net::ERR_CONNECTION_REFUSED')).toBe(false);
     expect(isNavigationRace('### Result\n{}')).toBe(false);
     expect(isNavigationRace(undefined)).toBe(false);
+  });
+});
+
+describe('--census: every size, face, colour and spacing value a page uses', () => {
+  const census = {
+    elements: 12,
+    capped: false,
+    type: [
+      { size: 64, weight: '700', lineHeight: '68px', family: 'Fraunces', state: 'loaded', element: 'h1', text: 'Bill a job', count: 1 },
+      { size: 17, weight: '400', lineHeight: '26px', family: 'Inter', state: 'loaded', element: 'p.lead', text: 'Counts words', count: 2 },
+      { size: 16, weight: '400', lineHeight: '24px', family: 'Inter', state: 'loaded', element: 'p', text: 'Every file', count: 3 },
+      { size: 16, weight: '600', lineHeight: '24px', family: 'Inter', state: 'loaded', element: 'a.button', text: 'Start', count: 1 },
+      { size: 14, weight: '400', lineHeight: '20px', family: 'Söhne', state: 'not loaded', element: 'nav a', text: 'Pricing', count: 4 },
+    ],
+    colours: [
+      { rgba: [11, 13, 18, 1], role: 'text', element: 'h1', count: 4 },
+      { rgba: [11, 13, 18, 1], role: 'fill', element: 'a.button', count: 1 },
+      { rgba: [11, 13, 18, 0.5], role: 'border', element: 'hr', count: 2 },
+      { rgba: [51, 51, 51, 1], role: 'text', element: 'p.note', count: 1 },
+      { rgba: [243, 241, 234, 1], role: 'fill', element: 'body', count: 1 },
+    ],
+    spacing: [
+      { px: 24, prop: 'padding-top', element: 'section', count: 2 },
+      { px: 24, prop: 'row-gap', element: 'div.grid', count: 1 },
+      { px: 22, prop: 'margin-bottom', element: 'h2', count: 1 },
+      { px: 48, prop: 'padding-bottom', element: 'section', count: 2 },
+      { px: 3, prop: 'margin-top', element: 'small', count: 1 },
+    ],
+  };
+
+  test('parses, alone is enough to measure, and --tokens needs it', () => {
+    const o = parseArgs(['mocks', '--pages', 'a/index.html', '--census', '--tokens', 'card.json']);
+    expect(o.census).toBe(true);
+    expect(o.tokens).toBe('card.json');
+    expect(parseArgs(['mocks', '--pages', 'a/index.html', '--tokens', 'card.json']).error).toMatch(/--tokens needs --census/);
+    expect(parseArgs(['mocks', '--pages', 'a/index.html']).error).toMatch(/--census/);
+  });
+
+  test('the run code reads the census only when asked, after the page is measured, and stays valid JavaScript', () => {
+    const base = parseArgs(['mocks', '--pages', 'a/index.html', '--census']);
+    const code = buildRunCode({ ...base, base: 'http://localhost:1' });
+    expect(code).toContain('const wantCensus = true;');
+    expect(code).toContain('document.fonts.ready');
+    expect(code).toContain(`"maxElements":${CENSUS_MAX_ELEMENTS}`);
+    expect(() => new Function(`return ${code}`)).not.toThrow();
+    expect(buildRunCode({ ...base, base: 'http://localhost:1', census: false })).toContain('const wantCensus = false;');
+  });
+
+  test('colourTokens finds every colour in a gradient or a shadow', () => {
+    expect(colourTokens('linear-gradient(90deg, rgb(11, 13, 18) 0%, oklch(0.7 0.1 200) 100%)')).toEqual(['rgb(11, 13, 18)', 'oklch(0.7 0.1 200)']);
+    expect(colourTokens('rgba(0, 0, 0, 0.2) 0px 4px 12px 0px, #fff 0 0 0 1px')).toEqual(['rgba(0, 0, 0, 0.2)', '#fff']);
+    expect(colourTokens('none')).toEqual([]);
+  });
+
+  test('hexOfRgb', () => {
+    expect(hexOfRgb([11, 13, 18])).toBe('#0b0d12');
+  });
+
+  test('nearPairs: neighbours under the ratio, from a floor up', () => {
+    expect(nearPairs([16, 17, 20, 64, 16], { ratio: 1.1 })).toEqual([[16, 17]]);
+    expect(nearPairs([2, 3, 22, 24, 48], { ratio: 1.1, from: 4 })).toEqual([[22, 24]]);
+  });
+
+  test('summariseCensus groups by value, keeps every role and face state, and finds the near pairs', () => {
+    const s = summariseCensus(census);
+    expect(s.sizes.map((z) => z.size)).toEqual([64, 17, 16, 14]);
+    expect(s.sizes.find((z) => z.size === 16)).toMatchObject({ count: 4, weights: ['400', '600'] });
+    expect(s.faces.find((f) => f.family === 'Söhne')).toMatchObject({ state: 'not loaded', count: 4 });
+    const ink = s.colours.find((c) => c.hex === '#0b0d12' && c.alpha === 1);
+    expect(ink).toMatchObject({ count: 5, roles: { text: 4, fill: 1 } });
+    expect(s.colours.find((c) => c.alpha === 0.5)).toMatchObject({ hex: '#0b0d12', roles: { border: 2 } });
+    expect(s.spacing.find((sp) => sp.px === 24)).toMatchObject({ count: 3, props: ['padding-top', 'row-gap'] });
+    expect(s.near).toEqual({ sizes: [[16, 17]], spacing: [[22, 24]] });
+  });
+
+  test('parseTokens reads pixel lists, faces and hex colours, and refuses what it cannot read', () => {
+    expect(parseTokens('{"fontSizes":[64,"16px"],"faces":["Inter"],"colours":["#0B0D12","f3f1ea"],"spacing":[8,"24px"]}')).toEqual({
+      fontSizes: [64, 16], faces: ['Inter'], colours: ['#0b0d12', '#f3f1ea'], spacing: [8, 24],
+    });
+    expect(parseTokens('{"faces":["Inter"]}')).toEqual({ faces: ['Inter'] });
+    expect(parseTokens('not json').error).toMatch(/not JSON/);
+    expect(parseTokens('[]').error).toMatch(/must be an object/);
+    expect(parseTokens('{"sizes":[16]}').error).toMatch(/unknown key/);
+    expect(parseTokens('{"fontSizes":["1rem"]}').error).toMatch(/not a pixel size/);
+    expect(parseTokens('{"colours":["ink"]}').error).toMatch(/not a hex colour/);
+  });
+
+  test('offTokens lists what the tokens do not name; a token laid thinner is that token', () => {
+    const tokens = parseTokens('{"fontSizes":[64,16,14],"faces":["Fraunces","inter"],"colours":["#0b0d12","#f3f1ea"],"spacing":[8,24,48]}');
+    const off = offTokens(summariseCensus(census), tokens);
+    expect(off.sizes.map((z) => z.size)).toEqual([17]);
+    expect(off.faces.map((f) => f.family)).toEqual(['Söhne']);
+    expect(off.colours.map((c) => c.hex)).toEqual(['#333333']);
+    expect(off.spacing.map((sp) => sp.px)).toEqual([3, 22]);
+    expect(offTokens(summariseCensus(census), { faces: ['Inter'] }).sizes).toEqual([]);
+  });
+
+  test('the report prints the census, the near pairs, a face that fell back, and what is off the tokens', () => {
+    const tokens = parseTokens('{"colours":["#0b0d12","#f3f1ea"]}');
+    const text = formatResults({ measure: { '/a/index.html@1366': { elements: {}, overflow: null, census } }, sweep: {} }, { pages: ['/a/index.html'], sweep: null, tokens });
+    expect(text).toContain('census · 12 visible element(s)');
+    expect(text).toContain('64px ×1 · weight 700 · Fraunces, line 68px · h1 „Bill a job"');
+    expect(text).toContain('Söhne not loaded');
+    expect(text).toContain('#0b0d12 at 50 % · border ×2 · hr');
+    expect(text).toContain('near · font sizes 16px and 17px · spacing 22px and 24px');
+    expect(text).toContain('fallback · Söhne not loaded: its text shows another face');
+    expect(text).toContain('off the tokens · 1');
+    expect(text).toContain('colour #333333 (text ×1; p.note)');
+    const unserved = { ...census, type: [{ ...census.type[0], family: 'Helvetica Neue', state: 'not served' }] };
+    expect(formatCensus(unserved).join('\n')).toContain('fallback · Helvetica Neue not served: only a machine with it installed shows it');
+    expect(formatCensus({ error: 'boom' })).toEqual(['  census · read failed: boom']);
+    expect(formatCensus({ ...census, capped: true }).join('\n')).toContain('(the first 12: the page has more)');
+    expect(formatCensus(census).join('\n')).not.toContain('off the tokens');
   });
 });
