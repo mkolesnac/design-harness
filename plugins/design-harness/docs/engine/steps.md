@@ -939,7 +939,9 @@ for every stop of the procedures whose options are pictures: looks, layouts, scr
 picture's candidates, photographs, the first screens of a README, the variants of a
 correction (the sites a setup asks about have their own rule, `docs/site/setup.md` → S1, topic 6;
 versions of a page's text theirs, `docs/site/page.md` → 4). The sheet, the message and the
-question each say what the other two do not:
+question each say what the other two do not, save what a stop has both a picture's caption
+and its option's description say, since the question may be all the owner sees
+(`docs/site/look.md` → 3 → „B. The language": what the build will not keep of a render):
 
 - **The sheet shows the options.** `design-harness option-sheet --numbered --out
   <scratchpad>/<name>.png --title "<the question's first sentence>" --note "<what a column is, and that these

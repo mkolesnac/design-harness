@@ -155,12 +155,12 @@ describe('judge', () => {
 /** A run of an element that plays by itself, stops when held and when focused, and has a pause control. */
 function playing() {
   const passes = facts();
-  Object.assign(passes.mouse, { held: 'mh', heldAgain: 'mh2', resumed: 'mr', resumedAgain: 'mr2' });
+  Object.assign(passes.mouse, { held: 'mh', heldAgain: 'mh2', resumed: 'mr', resumedAgain: 'mr2', loopStep: 950 });
   passes.mouse.states[0].held = 'mouse-1h';
   passes.touch.states[0].held = 'touch-1h';
   passes.keyboard.states[0].focusedAgain = 'kf2';
   passes.pause = { errors: [], shots: [], states: [], name: 'Pause', paused: 'p1', pausedAgain: 'p2' };
-  passes.arrive = { errors: [], shots: [], states: [], underPointer: true, arrived: 'a1', arrivedAgain: 'a2' };
+  passes.arrive = { errors: [], shots: [], states: [], underPointer: true, arrived: 'a1', arrivedAgain: 'a2', firstMotion: 450 };
   return passes;
 }
 /** Alike: what is held stays put; the reduced-motion pictures as ever. Not alike: the two pictures at rest, so it plays. */
@@ -191,9 +191,22 @@ describe('judge, an element that plays by itself', () => {
     const first = playing();
     first.arrive = { errors: [], shots: [], states: [], firstScreen: true, underPointer: false };
     expect(judged(first, HELD).notes).toEqual(["mouse · arrived: its frame stands under the window's middle at the page's top, so the pointer moved onto it there, a use: not checked"]);
+    const slow = playing();
+    slow.arrive.firstMotion = 3700;
+    expect(judged(slow, HELD).misses).toEqual(['mouse · arrived: it first moves 3700 ms after it is scrolled into view; a visitor scrolling past needs it moving within 1200 ms']);
+    expect(judged(playing(), HELD).passed).toContain('mouse · arrived: it first moves 450 ms after it is scrolled into view');
     const broken = playing();
     broken.arrive.errors.push('TypeError: y');
     expect(judged(broken, HELD).misses).toEqual(['mouse · arrived: a script error, TypeError: y']);
+  });
+  test('a step of its loop that switches misses; one that travels passes; none seen is a note', () => {
+    expect(judged(playing(), HELD).passed).toContain("calm · its loop's step: it moves over 950 ms");
+    const quick = playing();
+    quick.mouse.loopStep = 220;
+    expect(judged(quick, HELD).misses).toEqual(["calm · its loop's step: it switches in 220 ms; a step it plays by itself travels over 600 to 1000 ms, eased in and out"]);
+    const unseen = playing();
+    unseen.mouse.loopStep = 0;
+    expect(judged(unseen, HELD).notes).toEqual(["calm · its loop's step: no CSS or Web Animations motion was seen in 8 s; a step that only switches looks cheap, so watch one"]);
   });
   test('a pause control missing, out of Tab\'s reach or without a name', () => {
     const none = playing();

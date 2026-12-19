@@ -484,7 +484,9 @@ What it looks like depends on what there is to show. Hundreds of databases check
 become a field of small marks, and pointing at one says which it is and how it did. A journey
 becomes a line the visitor moves along. A few findings become a list with the detail beside
 it. This part of the page may also play by itself when something in the content happens by
-itself, such as invoices being paid one by one. It plays that and nothing else. It stops as soon as a visitor moves the mouse onto it or
+itself, such as invoices being paid one by one. It plays that and nothing else, and each
+step moves smoothly from one item to the next, never switching abruptly. It starts within
+half a second of coming into view, so a visitor who scrolls past quickly still sees it move. It stops as soon as a visitor moves the mouse onto it or
 reaches it with the keyboard, so they always know whether it is playing or following them, and
 it has a pause button. Scrolling the page under a mouse that stands still does not stop it. For a visitor who asked for less motion or to save data, it stands still. It stays in its
 own frame, and nothing jumps out at a visitor who only passes over it. Claude tries it with a mouse, by touch on a phone and with the
