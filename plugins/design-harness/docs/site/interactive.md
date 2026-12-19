@@ -161,9 +161,12 @@ Limits, which the check measures where it can:
   held it, as though it had left: while it stays in view, it plays again 3 s after the
   scroll. It plays only while in view, and it begins at once: a visitor scrolling past gives
   it a second or two, so its first step comes within half a second of its coming into view,
-  each time it comes into view again too, whatever held it before, and the next every 2 to
-  3 s. Where it plays, it waits at the start of what it plays, so the first step begins the
-  story. A pause control in its frame, a named button that Tab reaches,
+  each time it comes into view again too, whatever pointer, press, touch or focus held it
+  before (never its pause control, which holds it until pressed again), and the next every 2
+  to 3 s. Where it plays, it stands, until its first step, on the start of what it plays,
+  itself a finished moment (above), so the first step begins the story; the item chosen at
+  rest is the one it stands on where it does not play, and the one the glance and the
+  check's picture without script show. A pause control in its frame, a named button that Tab reaches,
   stops it until pressed again. Under reduced motion, with data saving asked for or with no
   script it stands still and whole, on the item chosen at rest (above), not at the start.
 - **A step it plays by itself is told, not switched.** A use answers quickly (below), but a
@@ -191,6 +194,12 @@ Limits, which the check measures where it can:
   there too.
 
 ### 5. The finish
+
+**It tells one point, in two to four states.** A visitor gives it the few seconds the section
+gets and a few more only where it holds them, so a material with more stages is grouped into
+the few that carry the section's point, never played one by one: each state read at a glance,
+from what lights and a label of a word or three, its detail one short line, never a paragraph
+or a second column of text per state. The whole loop is over in about ten seconds.
 
 The material is cut down until every word earns its place: the few items a buyer cares about,
 in plain words, a finding reworded only to lose jargon, never to claim more. Of a screen, the

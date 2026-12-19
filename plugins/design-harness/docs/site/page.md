@@ -695,7 +695,11 @@ stylesheet as built are what its first screens are drawn in and checked against 
   picked, the page's mock (`docs/site/core.md` → 3 → „C") is extended from the
   language's coded pair — the picked direction's (`docs/site/look.md` → 3 → „B. The
   language"), or, on a run that builds on the candidate, the candidate's own stylesheet
-  as built — whose CSS is the language. **Every section is built in the one language** —
+  as built — whose CSS is the language. On the look route the directions agent sets the
+  hero's and the feature section's first screens beside the pair's renders and names what
+  each render dared that the screen did not, closing it once (`docs/engine/directions.md` →
+  „The build path" → „The comp check"); what it cannot close is printed beside the screen on
+  the sheet. **Every section is built in the one language** —
   its type, palette, shape and depth — and a section may bring a module of its own kind
   (a number, a quote, a timeline, an accordion) drawn in that language.
 
@@ -1021,6 +1025,14 @@ stylesheet as built are what its first screens are drawn in and checked against 
   generated pair is never read as copy (image models garble lettering). In a direction's
   live first screen, the coded pair and on a first screen: `docs/site/core.md` → 3 → „A picture of the app on a first
   screen".
+- **Each section makes its point to a visitor who skims, in about three seconds.** A visitor
+  scrolls past a section in a few seconds and reads its prose only where those seconds won
+  them: its heading states its point, and its picture or element shows it at a glance; the
+  lead and the body are for the visitor who stopped, never needed to get the point, and a
+  lead that repeats what the heading and the picture already say goes. A section that needs
+  its paragraph read, its picture studied or its element watched through to be understood
+  is drawn again; one that carries two points is cut to one. Assessment A reads every
+  section so, and marks one that fails it „recompose" (below, „Layout marks are printed").
 - **Length is judged.** A homepage carries the argument in the fewest sections that hold
   its proofs, each a selling point of its own: five to eight and a close, where the material
   has that many; the report states the built page's height beside the current page's, so a
