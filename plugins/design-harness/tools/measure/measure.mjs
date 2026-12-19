@@ -10,7 +10,8 @@
  *   design-harness measure --base http://localhost:4321 --pages /,/pricing/ \
  *        [--viewports 1366x768,390x844] \
  *        [--select ".nav__link" --select "text=Sign in"] [--props font-size,gap,padding-left] [--lines] \
- *        [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--limit 20] [--out FILE.json] \
+ *        [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--census [--tokens FILE.json]] \
+ *        [--limit 20] [--out FILE.json] \
  *        [--session NAME] [--wait 300] [--surface NAME] [--signed-out]
  *   design-harness measure <mock folder> --pages a-plan/index.html --select "figure.picture"
  *
@@ -30,6 +31,23 @@
  *              it through every width in the range and prints the widths where
  *              it scrolls sideways, merged into ranges, with the widest element.
  *              `--sweep-reload` loads the page afresh at every width instead.
+ *   --census   at each viewport, every distinct value the page's visible
+ *              elements use, each with how often and one element that uses it:
+ *              its font sizes (with weight, face and line height), its faces
+ *              (loaded; not loaded, where the page serves it but its text
+ *              shows a fallback; not served, with no @font-face, shown only
+ *              where the face is installed; or generic), its colours (text, fill,
+ *              gradient, border, shadow, svg), and its spacing (padding,
+ *              vertical margins, gaps); then the near pairs, two font sizes or
+ *              two spacing values under 10 % apart (one step of a scale, or
+ *              two?). The page's fonts are waited for first. At most the first
+ *              4000 visible elements are read.
+ *   --tokens   with --census: a JSON file of the values the page should use,
+ *              `{ "fontSizes": [72, 20, 16], "faces": ["Inter"],
+ *              "colours": ["#0b0d12", "#f3f1ea"], "spacing": [8, 16, 24, 48] }`
+ *              (each list optional; sizes in px at the viewport measured).
+ *              The census then lists each value off its list: a colour within
+ *              a rounding of a token is that token, at any alpha.
  *   --css      CSS rules added to every page after it loads, before anything is
  *              measured (repeatable; `--css-file PATH` for a stylesheet).
  *   --help     print the usage line and exit.
@@ -62,10 +80,10 @@ import { checkSignedIn, loadSignIn, savedSignIn, takeSignedOutOption, wrapForSig
 import { defaultViewports, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { joinInjectedCss } from '../mock-shots/mockShotsLib.mjs';
 import { listen, serveFolder } from '../static-server/staticServerLib.mjs';
-import { buildRunCode, DEFAULT_VIEWPORTS, formatResults, isNavigationRace, parseArgs, parseRunResult } from './measureLib.mjs';
+import { buildRunCode, DEFAULT_VIEWPORTS, formatResults, isNavigationRace, parseArgs, parseRunResult, parseTokens } from './measureLib.mjs';
 
 const USAGE =
-  'usage: design-harness measure (<dir> | --base http://host:port) --pages /,/a/ [--viewports 1366x768,390x844] [--select CSS|text=…]… [--props a,b] [--lines] [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--css RULES]… [--css-file PATH]… [--limit N] [--out FILE.json] [--session NAME] [--wait MS] [--surface NAME] [--signed-out] [--help]';
+  'usage: design-harness measure (<dir> | --base http://host:port) --pages /,/a/ [--viewports 1366x768,390x844] [--select CSS|text=…]… [--props a,b] [--lines] [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--census [--tokens FILE.json]] [--css RULES]… [--css-file PATH]… [--limit N] [--out FILE.json] [--session NAME] [--wait MS] [--surface NAME] [--signed-out] [--help]';
 
 async function main() {
   const argv = process.argv.slice(2);
@@ -88,6 +106,21 @@ async function main() {
   } catch (err) {
     console.error(`measure: --css-file could not be read: ${err.message}\n${USAGE}`);
     return 1;
+  }
+  let tokens = null;
+  if (opts.tokens !== null) {
+    let text;
+    try {
+      text = readFileSync(resolve(opts.tokens), 'utf8');
+    } catch (err) {
+      console.error(`measure: --tokens could not be read: ${err.message}\n${USAGE}`);
+      return 1;
+    }
+    tokens = parseTokens(text);
+    if (tokens.error) {
+      console.error(`measure: --tokens ${opts.tokens}: ${tokens.error}`);
+      return 1;
+    }
   }
   const { hideCss } = devStripForSurface(found?.surface);
   // A folder of mocks is no page of the app: only a run against --base signs in.
@@ -133,8 +166,8 @@ async function main() {
   }
 
   if (results) {
-    console.log(formatResults(results, { pages: opts.pages, sweep: opts.sweep }));
-    const pageFailed = Object.values({ ...results.measure, ...results.sweep }).some((r) => r && r.error);
+    console.log(formatResults(results, { pages: opts.pages, sweep: opts.sweep, tokens }));
+    const pageFailed = Object.values({ ...results.measure, ...results.sweep }).some((r) => r && (r.error || r.census?.error));
     if (pageFailed) failed = true;
     if (opts.out) {
       const file = resolve(opts.out);
