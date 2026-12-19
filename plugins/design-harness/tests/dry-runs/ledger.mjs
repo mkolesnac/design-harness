@@ -395,10 +395,15 @@ export function readingParts(root, set, { max = PART_CHARS, sets = SETS } = {}) 
     '', '',
   ].join('\n'));
   for (const { rel, lines } of files) {
+    // A file too long for one part is split anyway: its first piece fills what the part
+    // in hand has room for, where that is a tenth of a part or more.
+    const long = lines.reduce((n, l) => n + l.length + 1, 0) > max - 200;
     for (let from = 0; from < lines.length; ) {
+      const room = max - parts.at(-1).length - 200;
+      const limit = from === 0 && long && room >= max / 10 ? room : max - 200;
       let to = from;
       let size = 0;
-      while (to < lines.length && (to === from || size + lines[to].length + 1 <= max - 200)) size += lines[to++].length + 1;
+      while (to < lines.length && (to === from || size + lines[to].length + 1 <= limit)) size += lines[to++].length + 1;
       const range = from || to < lines.length ? `, lines ${from + 1}–${to} of ${lines.length}` : '';
       put(`===== ${rel}${range} =====\n${lines.slice(from, to).join('\n')}\n\n`);
       from = to;
