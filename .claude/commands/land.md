@@ -1,5 +1,5 @@
 ---
-description: Bring this branch onto main through a pull request — rebase onto GitHub's main, the tests, the trial and the dry runs on the combined text, push, open the pull request — and, once it has merged, remove the branch and its worktree
+description: Bring this branch onto main through a pull request — rebase onto GitHub's main, the tests, the rules check and the trial on the combined text, push, open the pull request — and, once it has merged, remove the branch and its worktree
 argument-hint: "[--into <branch>] [commit message for uncommitted work]"
 ---
 
@@ -8,14 +8,15 @@ argument-hint: "[--into <branch>] [commit message for uncommitted work]"
 Every change reaches `main` through a pull request on GitHub, from a cloud session or a
 maintainer's own clone alike (`CLAUDE.md` → „Changing the procedure"). This command makes
 a branch ready to merge: it rebases it onto GitHub's `main` (`origin/main`), runs the
-tests, the trial and the dry runs on the combined text, pushes the branch and opens its
+tests, the rules check and the trial on the combined text, pushes the branch and opens its
 pull request, and turns on auto-merge: GitHub rebases it onto `main` once the tests check
 passes, with nobody clicking merge. Sessions that work in parallel on one machine each
-work in a git worktree of their own, so one session's edits never reach another's
-dry-run walkers (`plugins/design-harness/docs/maintaining.md` → „Parallel sessions"). In a
-worktree `/commit` commits without trying or walking; the trial and the dry runs are run
-here, on the text that reaches `main`: this branch's change on top of everything merged
-before it.
+work in a git worktree of their own, so one session's edits never reach another's tests
+(`plugins/design-harness/docs/maintaining.md` → „Parallel sessions"). In a worktree
+`/commit` commits without the rules check or the trial; they are run here, on the text
+that reaches `main`: this branch's change on top of everything merged before it. No
+landing walks the dry runs: a scheduled session walks them on `main` once a week
+(`.claude/commands/walk.md`).
 
 Below, `<main>` is `origin/main`, fetched fresh (`git fetch origin main`) before each step
 that reads it. **With `--into <branch>`** (`/implement`, landing a lane into its own branch),
@@ -56,7 +57,7 @@ If `plugins/design-harness/node_modules` is missing, run `npm ci` in
 
 If `git status --porcelain` lists anything, run `/commit` (Skill tool) with `$ARGUMENTS` as
 its message, if given; the owner never has to run it first. In a worktree it commits without
-the trial or the dry runs. Where it asks the owner something (work to split, a red test), its
+the rules check or the trial. Where it asks the owner something (work to split, a red test), its
 question is answered before landing goes on.
 
 Then `git status --porcelain` again. If it still lists anything (a file `/commit` left out,
@@ -66,10 +67,8 @@ be removed. Ask whether to commit them; nothing is discarded unless the owner sa
 
 ## Step 2 — Rebase onto main
 
-Other sessions, on this machine or another, may be rebasing, testing and walking at the
-same time. A pull request that merges meanwhile costs this one only the sets its change
-touched: the ledger records each set against the text it passed on, and step 5's rebase
-walks again only what that merge changed.
+Other sessions, on this machine or another, may be rebasing and testing at the same time.
+A pull request that merges meanwhile costs this one a rebase and the tests again (step 5).
 
 ```
 git fetch origin main
@@ -87,8 +86,9 @@ right merge is not clear, stop and ask. Resolve every other file first; then, if
 node plugins/design-harness/tests/dry-runs/ledger.mjs reconcile
 ```
 
-It keeps, for each set, the side that passed on the set's text as it is now. Stage what was
-resolved and `git rebase --continue`.
+It keeps, for each set, the side that passed on the set's text as it is now; only the
+week's walk changes the ledger, so this is a walk's branch meeting another's. Stage what
+was resolved and `git rebase --continue`.
 
 ## Step 3 — The tests
 
@@ -104,84 +104,38 @@ Then read the branch's whole diff (`git diff <main>...HEAD`) and its commit mess
 pull request merges itself, and no one reads it before it does. A hit is fixed here, in a
 new commit, or with a reworded message where it is in one.
 
-## Step 4 — The trial and the dry runs, on the combined text
+## Step 4 — The rules check and the trial, on the combined text
 
-First, the rules check: `/commit` step 4 → „The dry runs" item 1, given `git diff
+First, the rules check: `/commit` step 4 → „The rules check", given `git diff
 <main>...HEAD`, its fixes committed. Its fixes change the text, so it runs before the trial,
 and the trial tries the text it settled; where the trial's rework changes the text, it
-runs again before the walks. Then the trial. Read the branch's diff (`git diff <main>...HEAD`) as `/commit` step 4 →
+runs again. Then the trial. Read the branch's diff (`git diff <main>...HEAD`) as `/commit` step 4 →
 „The trial" says. Where the diff is a change to what a run draws, try it as that step
 says, with `--base <main>`, from this branch's plugin root
 (`<tree root>/plugins/design-harness`), never another tree's. The owner judges the
-arms blind before anything is walked. A change that fails is reworked here, in a new commit,
+arms blind. A change that fails is reworked here, in a new commit,
 and tried again, unless the owner lands it as the better text, as that step's item 5 allows.
 Where the diff needs no trial, say why in the report.
 
-Then the dry runs:
+The dry runs are not walked: the week's walk on `main` walks what this change moved
+(`.claude/commands/walk.md`). A branch that `/walk` made already holds its walk.
 
-```
-node plugins/design-harness/tests/dry-runs/ledger.mjs status
-```
+Then commit what this step changed, after `/commit`'s steps 2, 3 and 5 (the tests, the read for project content, the docs for people):
 
-It names each set, or the runs of a set, whose reading or cited passages moved since it
-last passed, whether this branch changed it or the rebase brought it in. Where the branch's diff (`git diff
-<main>...HEAD`) changes what `docs/settings.md` says a setting, a record's absence or a default
-means, add the sets of 1–4 and 6 whose runs have it so. If there is nothing to walk and no trial
-ran, go to step 5. If there is nothing to walk but a trial ran, record its verdict as the
-commit below says, then go to step 5.
-
-Name the sets, then walk them in the order `maintaining.md` → „A change passes the dry run
-before it is committed" gives — the rules the change touches checked first by one agent (done
-above, before the trial), then the first set alone until it passes, then the others in parallel — one
-fresh walker per set, each given this branch's plugin root
-(`<tree root>/plugins/design-harness`, never another tree's) and the parts `ledger.mjs reading <set>
---base <main>` prints, as `/commit` step 4 → „The dry runs" item 2 says. The
-walker is a `general-purpose` agent on Opus at medium effort (`model: opus`, `effort: medium`, as `/commit` says) told to read first the `brief.md` that `ledger.mjs
-reading` writes from this tree (the body of `plugins/design-harness/agents/dry-run-walker.md`,
-then the walk), as `/commit` step 4 → „The dry runs" item 2 says, never the installed plugin's agent. Where
-`status` names runs of a set, the walker walks those alone (`reading <set> … --runs <ids>`).
-Each set that reports every run passing is recorded with the stamp `status` gave before its
-walk and the walker's report, its block marked `cited` included:
-
-```
-node plugins/design-harness/tests/dry-runs/ledger.mjs pass <set> <stamp> --cites <report>
-```
-
-Every walker's report, failing or passing, is logged as it comes in, as `/commit` step 4 →
-„The dry runs" says (`ledger.mjs walked <set> --tokens <n> --tools <n> --ms <n> [--runs
-<ids>] --result pass|fail`), each into a file of its own under `tests/dry-runs/walks/`,
-staged with `passed.json` below.
-
-A failure is fixed in the procedure here. The fix is checked and the sets are walked again
-in the order `/commit` step 4 → „The dry runs" items 2 and 3 give — one agent checks the
-fix for contradictions, one failing set walks alone until it passes, then the others
-`status` names — until none is left. The agent is given the branch's diff
-with the fixes in it (`git diff --merge-base <main>`), which `git diff <main>...HEAD` leaves
-out until they are committed; each walker its set's parts, made anew after the fix. Only a
-failure is fixed here, with the contradictions no run met where a run of the round failed;
-those of a round where every run passed, and every note, are follow-ups, judged before the
-report (step 7), but for what is found before a parallel round, or in one where a run failed,
-which `/commit` step 4 → „The dry runs" items 1 to 3 judge and offer once, before the next one starts. Skip the walk only when the owner says so.
-
-Then commit what the walk changed, after `/commit`'s steps 2, 3 and 5 (the tests, the read for project content, the docs for people):
-
-- **No fix, only the ledger or the trial's verdict:** stage `passed.json`, if the walk
-  changed it, and the walks' files under `tests/dry-runs/walks/`, and amend the branch's last commit
+- **No fix, only the trial's verdict:** amend the branch's last commit
   (`git commit --amend -F <file in the scratchpad>`). Its message gets a closing paragraph
-  that carries the trial's line (`reveal`), and names the sets walked with their results.
-- **Fixes:** stage them with `passed.json` and the walks' files as one commit whose message says what the walk
-  found and fixed, carries the trial's line (`reveal`), and names the sets walked with their
-  results. A fix that alters what a run draws goes back to the trial first.
-- **Skipped on the owner's word:** nothing is recorded; the last commit's message says which
-  sets were not walked, or which trial was not made.
+  that carries the trial's line (`reveal`).
+- **Fixes:** stage them as one commit whose message says what the rules check or the trial
+  found and fixed, and carries the trial's line (`reveal`). A fix that alters what a run
+  draws goes back to the trial first.
+- **Skipped on the owner's word:** the last commit's message says which trial was not made.
 
 ## Step 5 — Onto main
 
 Without `--into`, `git fetch origin main` again. If `<main>` moved since step 2 (`git merge-base
---is-ancestor <main> HEAD` fails), bring it in: rebase as step 2 says, run step 3, then
-step 4's dry runs. `status` names only the sets the newly merged changes touched, and only
-those are walked and recorded, and the result committed, as step 4 says. The trial is not
-made again unless a conflict's resolution changed what this branch's change draws.
+--is-ancestor <main> HEAD` fails), bring it in: rebase as step 2 says and run step 3. The
+trial is not made again unless a conflict's resolution changed what this branch's change
+draws.
 
 **Without `--into`: push and open the pull request.**
 
@@ -196,8 +150,8 @@ open for the branch (`gh api repos/<owner>/<repo>/pulls -X GET -f head=<owner>:<
 owner and repository read from `git remote get-url origin`); where the session's own
 instructions say how pull requests are opened and what their description carries, they
 hold. Its title is the change in one sentence; its description says what changed and why,
-the tests' result, the trial's line from `reveal` or why none was needed, and the dry-run
-sets walked with their results. Where `gh` is not signed in, give the owner the link that
+the tests' result, and the trial's line from `reveal` or why none was needed (a branch
+`/walk` made: the description its step 6 gives). Where `gh` is not signed in, give the owner the link that
 opens it: `https://github.com/<owner>/<repo>/compare/main...<branch>?expand=1`.
 
 Then turn on auto-merge, by rebase: `gh pr merge <number> --auto --rebase`, or where the
@@ -210,11 +164,10 @@ in the report: the owner merges it with „Rebase and merge" once the tests pass
 
 A pull request that merged before this one is no reason to come back: GitHub rebases this
 one onto it at the merge. Two pull requests that changed the same lines conflict, and the
-second one then stops. Two that walked the same set conflict too, on its entry in
-`passed.json`, so neither lands that set as passed on a combined text no walk read. GitHub
-cannot merge such a pull request, and `.github/workflows/conflicts.yml` comments on it, naming `/land`. `/land` run again
-on the branch rebases it (step 2), resolves the conflict, runs the tests, walks only what
-the merge before it changed, and pushes; auto-merge then finishes it. The owner is asked
+second one then stops. GitHub cannot merge such a pull request, and
+`.github/workflows/conflicts.yml` comments on it, naming `/land`. `/land` run again on the
+branch rebases it (step 2), resolves the conflict, runs the tests, and pushes; auto-merge
+then finishes it. The owner is asked
 only where two changes truly disagree (step 2: where the right merge is not clear). After
 the merge, `/land` on this branch
 goes from step 0 to step 6.
@@ -270,14 +223,13 @@ else `git merge --ff-only origin/main` in that tree.
 
 A few lines: the pull request's link (or, with `--into`, the commits landed, hashes and
 subjects), any conflict and how it was resolved, the tests' result, the trial: its line from
-`reveal`, or why none was needed, the dry-run sets walked (and which
-were brought in by the rebase) with their results, or skipped, and what the owner does
+`reveal`, or why none was needed, and what the owner does
 next: nothing where auto-merge is on (it merges once the tests pass), else merge the pull
 request once they do. After step 6, whether the branch and worktree were removed. Where the owner may go on with another change in this
 session, the report's last line suggests typing `/compact` first: every turn after a
 landing otherwise carries the landed change's whole context.
 
-Then the follow-ups: the walk's notes, the contradictions it left (step 4) and anything else
+Then the follow-ups: the rules check's notes (step 4) and anything else
 this session would propose doing
 next, judged first by `/commit`'s step 7 (one fresh agent, its bar) — the kept ones offered
 to do now, on a new branch, in a new worktree, or in the next planned change's where that step says
