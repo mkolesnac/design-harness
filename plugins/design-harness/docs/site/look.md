@@ -104,7 +104,10 @@ pick".
     - the owner's words about the look, and their note where it is about the page or the site
       as a whole.
 
-    With them go the rules every agent prompt carries, what to return, and each fact
+    With them go the rules every agent prompt carries, what to return, where `config
+    show` lacks an image key the detector's `--rules-off` list and the judging viewport as
+    for a live first screen („Then each direction that moves gets a live first screen"),
+    and each fact
     another passage has this agent told, such as a component's rulings, as history
     (`docs/engine/steps.md` → 3 → „Assessment A"), a capability the owner left out
     (`docs/site/page.md` → 3 → „Nothing is left out without asking"), or that the site has no
@@ -218,12 +221,22 @@ pick".
     too quiet is not written again for it, and goes on the sheet with the reader's words;
     one called unfinished is written again as above. Without the picture maker
     (`docs/site/core.md` → „Build paths" → „Without image generation") the pairs are HTML
-    sketches, each screen's page given the live first screen's defect check (below) by the
-    directions agent as soon as it is sketched, before the likeness reading, and
-    screenshotted again after it: each direction's sketches are in a folder of their own,
-    which stands for `<scratchpad>/live/<n>`, each screen's file for `index.html`; the detector is given `--pages /<file>`, the
-    server is stopped once the check's last detector run is done, and what the check leaves wrong goes
-    into the pair's caption; none is written again for being called unfinished, a sketch standing in
+    sketches. The directions agent writes each direction's two sketches into
+    `<scratchpad>/sketches/<n>/` as `hero.html` and `feature.html`, with every file they
+    load beside them (`<n>` counting on across the stop's rounds as the live first
+    screens' does; a direction sketched again takes the next number), and gives them the
+    live first screen's defect check (below) as soon as they are sketched, before the
+    likeness reading: it starts `design-harness static-server <scratchpad>/sketches/<n>`
+    in the background, runs `design-harness measure <scratchpad>/sketches/<n> --pages
+    hero.html,feature.html --viewports <the judging viewport> --census --overflow` (and
+    `design-harness contrast` on its text colours as that check does) and the detector on
+    both (`--base` that server's address, `--pages /hero.html,/feature.html`, with the
+    same `--rules-off` list and the judging viewport, its output into
+    `<scratchpad>/sketch-checks/<n>` and, on a second run, `<scratchpad>/sketch-checks/<n>-2`,
+    so a live first screen the direction gets keeps its own), puts right what the check
+    names, screenshots both screens again from that server, and then stops it. What the
+    check left wrong and the colours it deepened are returned with the screenshots and go
+    into the pair's caption. None is written again for being called unfinished, a sketch standing in
     for a finish it cannot show: only one placed too quiet is below the floor, and the
     sheet says the pairs are sketches. A pair redrawn for the owner's change, or
     two combined, is read the same way, in folders numbered on from the last, its placement printed in its caption; it is not
@@ -250,7 +263,10 @@ pick".
     server's URL (`docs/site/app-pictures.md` → „Its server"), what the directions agent
     returned as still wrong in that render, where `config show` lacks an image key, the
     fallback for a first screen that `docs/site/core.md` → „Build paths" → „Without image
-    generation" gives, and the rules every agent prompt carries, and told that until the language is
+    generation" gives, the detector's `--rules-off` list as `docs/engine/steps.md` → 3 →
+    „Assessment B — detector and browser evidence" builds it (none where it passes none),
+    the judging viewport (`surfaces.<s>.viewports.judging`), written out, and the rules
+    every agent prompt carries, and told that until the language is
     set it opens no capture or crop of the craft bar's sites and nothing in the gallery's
     `references/` (3a → „The craft bar is the measure of a direction, never its
     source"). A builder with words to check returns twice. First, once the page is built
@@ -281,13 +297,15 @@ pick".
     <scratchpad>/live/<n> --pages index.html --viewports <the judging viewport> --census
     --overflow`, and the detector in one call, `design-harness detect-overlay --base <url>
     --pages / --viewports <the judging viewport> --out <scratchpad>/live-checks/<n>`
-    (outside the folder shown to the owner), `<url>` the address that server printed. It then puts right:
+    (outside the folder shown to the owner), with the `--rules-off` list the orchestrator
+    hands it, `<url>` the address that server printed. It then puts right:
     - each face the census says is not loaded or not served, served from the page's folder
       or its font service, every file linked as the page's others are;
     - text below the contrast floors (`design-harness contrast` on each text colour the
       census shows against the fill it sits on; the detector's contrast reads name the
       pairs), deepened as 3a → „Measured before it is built" deepens a
-      colour, and named in its return;
+      colour, and named in its return and in its column's caption, beside what is still
+      wrong;
     - a page that scrolls sideways, and anything the screen holds that the judging
       viewport cuts off;
     - each detector finding that is a reading the page fails (contrast, size, overflow).
@@ -299,7 +317,8 @@ pick".
 
     The check moves no element to another place in the layout: the composition stays the
     render's (the comp check above), a sketch's as sketched. It is run once more after the
-    fixes (the detector's output into `<scratchpad>/live-checks/<n>-2`), and what is still wrong goes into the column's caption beside what the render
+    fixes, where it made any (the detector's output into `<scratchpad>/live-checks/<n>-2`);
+    where the first run finds nothing, that run is its last and nothing is run again. What is still wrong goes into the column's caption beside what the render
     dared that the page did not; nothing is fixed a third time.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
     sheet"), the three pairs side by side beside the current candidate's same two
@@ -326,7 +345,9 @@ pick".
     „The language sheet"). Nothing beyond the two screens is drawn before then.
   - **Then the pair is built in code**, its hero the picked direction's live first
     screen carried on where it has one: HTML and CSS in the scratchpad, the direction's
-    real faces and colours, any picture of the app made from the same brief in its form
+    real faces and colours (each colour its live first screen's defect check deepened, and
+    any other its sketches' check deepened, at that deeper step, handed to the directions
+    agent with the page), any picture of the app made from the same brief in its form
     (`docs/site/core.md` → 3 → „Every picture of the app starts as a brief"), data an
     account of the app could hold in it (the demo account the owner named for the
     captures, where the project has a `ui` surface), screenshotted at the judging
