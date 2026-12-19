@@ -224,10 +224,11 @@ pick".
     one called unfinished is written again as above. Without the picture maker
     (`docs/site/core.md` → „Build paths" → „Without image generation") the pairs are HTML
     sketches, each screen's page given the live first screen's craft pass (below) by the
-    directions agent before this reading, its tokens file beside the page, its `<url>` the
-    `static-server` the agent starts on the page's folder (`docs/site/core.md` → 3 →
-    „Graphics built in the page, and their motion" says how a mock is served), and what the
-    pass leaves off the card in the pair's caption; none is written again for being called unfinished, a sketch standing in
+    directions agent as soon as it is sketched, before the likeness reading, and
+    screenshotted again after it: each direction's sketches are in a folder of their own,
+    which stands for `<scratchpad>/live/<n>`, each screen's file for `index.html`; the detector is given `--pages /<file>`, the
+    server is stopped once the detector has run, and what the pass leaves off the card goes
+    into the pair's caption; none is written again for being called unfinished, a sketch standing in
     for a finish it cannot show: only one placed too quiet is below the floor, and the
     sheet says the pairs are sketches. A pair redrawn for the owner's change, or
     two combined, is read the same way, in folders numbered on from the last, its placement printed in its caption; it is not
@@ -279,38 +280,47 @@ pick".
   - **Each live first screen gets a craft pass before it is filmed**, so that the owner
     weighs three directions built to one standard: a face that fell back, a size between
     two steps or a colour off the palette sinks a direction for its build, not its idea.
-    The page is held to the floor a built page is held to (`docs/engine/assessments.md` →
-    „The craft floor") at the judging viewport, measured against its own card. The builder
-    writes the card's values to `<scratchpad>/live/<n>/tokens.json` as `design-harness
-    measure --help` gives the file: `fontSizes` the type scale's sizes at the judging
-    width, `faces` its faces, `colours` its palette and grounds with the colours of the
-    thing its picture shows, and `spacing` its composition's spacing, a list the card gives
-    no values for left out. It runs `design-harness measure <scratchpad>/live/<n>
-    --pages index.html --viewports <the judging viewport> --census --tokens
-    <scratchpad>/live/<n>/tokens.json --overflow`, and the detector once, `design-harness
-    detect-overlay --base <url> --pages / --viewports <the judging viewport> --out
-    <scratchpad>/live/<n>/detector`, `<url>` the `static-server` of the page's folder it
-    films from. It then puts right:
+    The page is held to the craft floor's contrast and spacing checks and its type's steps
+    of size and weight
+    (`docs/engine/assessments.md` → „The craft floor") at the judging viewport alone,
+    measured against its own card. The builder writes the card's values to
+    `<scratchpad>/live/<n>/tokens.json` as `design-harness measure --help` gives the file:
+    `fontSizes` the type scale's sizes in pixels at the judging width (a size the card
+    gives in `rem` or a `clamp()` worked out there), `faces` its faces, `colours` its
+    palette and grounds with the colours of the thing its picture shows, and `spacing` its
+    composition's spacing, a list the card gives no values for left out. It starts
+    `design-harness static-server <scratchpad>/live/<n>` in the background, kept for the
+    films, and runs `design-harness measure <scratchpad>/live/<n> --pages index.html
+    --viewports <the judging viewport> --census --tokens <scratchpad>/live/<n>/tokens.json
+    --overflow`, and the detector once, `design-harness detect-overlay --base <url>
+    --pages / --viewports <the judging viewport> --out <scratchpad>/live/<n>/detector`,
+    `<url>` the address that server printed. It then puts right:
     - each size, face, colour and spacing value the census lists off the tokens, set to
       the card's nearest, save a value the page's picture or graphic needs and the card
-      names none for (a chart's series), which it names in its return;
+      names none for (a chart's series), which it adds to `tokens.json` and names in its
+      return;
     - each face the census says is not loaded or not served, served from the page's folder
       or its font service, every file linked as the page's others are;
     - each near pair the census lists, made one step or set clearly apart;
     - spacing that is not tight within a group and wider between groups, with more space
       above a heading than below it, read from the census's values;
     - text below the contrast floors (`design-harness contrast` on the card's pairs of
-      text and ground);
-    - a page that scrolls sideways, and anything the hero holds that the judging screen
-      cuts off;
+      text and ground), deepened as 3a → „Measured before it is built" deepens a colour:
+      the deeper step goes into `tokens.json` and is named in its return;
+    - a page that scrolls sideways, and anything the screen holds that the judging
+      viewport cuts off;
     - each detector finding that is a reading the page fails (contrast, size, overflow).
-      One on a treatment the card names is the direction's look and stays
+      A finding that faults only a treatment the card names being there, and no reading,
+      is the direction's look and stays; one on a treatment the card neither names nor its
+      render shows, or on an item the project bans, is taken off the page
       (`docs/site/core.md` → 3 → „The „Refuse" list on this site").
 
-    The pass sets values onto the card and moves nothing: the composition stays the
-    render's (the comp check above), a sketch's as sketched. The census is run once more after the fixes, and what
-    it still lists goes into the column's caption beside what the render dared that the
-    page did not; nothing is fixed a third time.
+    The pass sets values onto the card, or onto the steps it adds to `tokens.json`, and
+    moves no element to another place in the
+    layout: the composition stays the render's (the comp check above), a sketch's as
+    sketched. The census is run once more after the fixes, and what it still lists goes
+    into the column's caption beside what the render dared that the page did not; nothing
+    is fixed a third time.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
     sheet"), the three pairs side by side beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and
