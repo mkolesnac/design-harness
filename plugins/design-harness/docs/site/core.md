@@ -1577,15 +1577,17 @@ from the layout component the page imports). A whole-site run's inventory:
   pair toned down first is a direction the owner never saw. One it places too quiet, or
   calls a wireframe, a generated template or a dashboard, is below the craft bar's floor
   and is written again once before the sheet. The exceptions are those `docs/site/look.md`
-  → 3 → „Then the pairs are read against the calibration gallery" names. Placed too quiet,
-  the round's quiet one, a pair under a note that asks for less, and every pair where „The
-  craft bar" is empty are not below it. A pair
+  → 3 → „Then the pairs are read against the calibration gallery" names. A pair placed
+  too quiet is not below it where it is the round's quiet one, where the owner's note asks
+  for less („too loud", „busy"), or where „The craft bar" is empty; a pair drawn as an HTML
+  sketch, without the picture maker, is not below it for being called unfinished. A pair
   the owner changed, two combined, and a pair either of whose screens is at its second
   render are not written again.
   On a language pair the directions agent
   starts the reading, after its likeness reading (`docs/site/look.md` → 3 → „B. The
-  language" → „Then the pairs are read against the calibration gallery"). **A stage C first screen reaches the owner the same way**, its
-  place and the reader's reason printed beside it, and nothing is redrawn for them: the
+  language" → „Then the pairs are read against the calibration gallery"). **A stage C first screen reaches the owner as drawn**,
+  whatever the reader places it (the floor above is a language pair's alone), its place
+  and the reader's reason printed beside it, and nothing is redrawn for them: the
   owner names a screen to redo at the first-screens stop where it is asked, and in the
   conversation where it is not (→ „Where a site run stops" → „The first screens"). The hero's first screen is read
   with its headline here as on the built page („Beside the craft bar"): a picture of the

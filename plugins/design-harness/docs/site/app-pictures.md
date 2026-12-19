@@ -27,7 +27,8 @@ are made up:
 
 - **Its server.** When the run first needs a capture — before it starts the first agent
   that captures `<u>` (a picture agent writing its briefs, the directions agent writing
-  a language pair's briefs or a page rework's cards, or the agent drawing a first screen
+  a language pair's briefs or a page rework's cards, a direction's live first screen's
+  builder, or the agent drawing a first screen
   where the argument gives a proof a picture of the app as its carrier, `docs/site/core.md`
   → 3 → „Argument and copy"), whose prompt then carries `surfaces.<u>.url` — the orchestrator resolves `<u>` as
   `docs/engine/steps.md` → 0 → „Resolve the settings once" says of another surface —
@@ -127,8 +128,9 @@ dates and states — are the demo account's, entered for this picture through th
 Where a screen of the app holds the claim in words a visitor understands, a composed
 capture of it is one of a picture agent's candidates (`docs/site/core.md` → 2b, item 6).
 It takes no comp, since it shows its screen as captured, and it counts as the one
-candidate of rows of names and states where it captures a list screen. On a first screen
-(C) and in a coded language pair it is built from the brief as captured.
+candidate of rows of names and states where it captures a list screen. On a direction's live
+first screen, a first screen (C) and in a coded language pair it is built from the brief
+as captured.
 
 **Its words** are neither reworded nor sent through the copy checks of the words inside a
 designed piece (`docs/site/core.md` → 3 → „The words inside a designed piece are copy"):
