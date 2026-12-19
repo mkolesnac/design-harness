@@ -123,7 +123,11 @@ pick".
     items, the direction's language as 3a
     writes it, and the brief of each screen's picture, where it has one
     (`docs/site/page.md` → 3 → „A picture of the app on a language pair and on a first
-    screen"), and no more of the run's taste than the brief does. **No prompt describes a liked or built page, its modules or its stagings,
+    screen"), and no more of the run's taste than the brief does. **A prompt rules out
+    only what the owner's words, the site's records or this procedure rule out.** It names
+    what the screen holds and never fences it with a list of what it must not: a line of
+    the directions agent's own that excludes a gradient, a glow, light, people, colour or
+    motion is its taste, and pushes all three directions towards the same bare page. **No prompt describes a liked or built page, its modules or its stagings,
     and no gallery picture goes in as a reference**: a direction described from a kept
     arrangement returns that arrangement. A third-party capture never goes to an image
     generator; a reader that only judges pictures may see the gallery's `references/`.

@@ -155,7 +155,9 @@ stays.
   finished screen and never a fragment; a page with no navigation says so rather than
   have one invented. Sizes, positions, colours and component styling stay out, save a
   colour, a face or a brand element the owner or the records pinned: that is content,
-  and is stated.
+  and is stated. Nor does it list what the screen must not hold, but what the owner, the
+  records or the procedure rule out: any other exclusion is the drawer's taste, and the
+  image model obeys it across the whole screen („The subject is in it", below).
 - **The look comes from a picture wherever one exists.** A reference picture (`--ref`: a
   capture of the surface's own pages, or what the surface's procedure names) carries the
   look; where the look is settled, a capture of one of the surface's own pages always
