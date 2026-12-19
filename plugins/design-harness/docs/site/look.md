@@ -334,9 +334,10 @@ three sites, not as three screens of one. Two that share the ground's tone and t
 palette's temperature are one visual world however their layouts differ, and the second
 is rewritten before anything is rendered. No ground is a default: a warm off-white or
 cream ground under dark type, the one a writer and an image model reach for unasked, is
-at most one direction's, chosen for its idea. Nor is any record one: while the look is
-exploring, `DESIGN.md`, the image styles (`surfaces.<s>.records.imageStyles`) and today's
-tokens describe today's page or the current candidate, one point of comparison, and set
+at most one direction's, chosen for its idea, save where the owner's words or `PRODUCT.md`
+pin a ground or a colour, which every direction then carries. Nor is a record of today's
+look one: while the look is exploring, `DESIGN.md`, `IDENTITY.md`'s current candidate, the
+image styles (`surfaces.<s>.records.imageStyles`) and today's tokens describe today's page or the current candidate, one point of comparison, and set
 no direction's ground, palette or picture style; and the colours of the thing a picture
 shows (a white page, a paper invoice) are the thing's own, never the page's ground or
 palette.
