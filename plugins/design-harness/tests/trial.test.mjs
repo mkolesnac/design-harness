@@ -10,10 +10,12 @@ import { assignLabels, BARS, commitLine, comparePage, compareSheets, copyName, f
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'trial.mjs');
 
 describe('parseArgs', () => {
-  test('prepare takes the kind, the base, the intent and a folder; two samples by default', () => {
+  test('prepare takes the kind, the base, the intent and a folder; two samples by default, one for look', () => {
     expect(parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves', '--out', '/tmp/t'])).toMatchObject({
-      command: 'prepare', kind: 'look', base: 'main', intent: 'improves', out: '/tmp/t', samples: 2,
+      command: 'prepare', kind: 'look', base: 'main', intent: 'improves', out: '/tmp/t', samples: 1,
     });
+    expect(parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves', '--out', 'd', '--samples', '2']).samples).toBe(2);
+    expect(parseArgs(['prepare', '--kind', 'page', '--base', 'main', '--intent', 'improves', '--out', 'd']).samples).toBe(2);
     expect(parseArgs(['prepare', '--kind', 'ui', '--base', 'HEAD', '--intent', 'no-harm', '--out', 'd', '--samples', '3']).samples).toBe(3);
     expect(parseArgs(['prepare', '--kind', 'readme', '--base', 'main', '--intent', 'improves', '--out', 'd']).kind).toBe('readme');
     expect(parseArgs(['prepare', '--kind', 'arguments', '--base', 'main', '--intent', 'improves', '--out', 'd']).kind).toBe('arguments');
@@ -25,14 +27,17 @@ describe('parseArgs', () => {
     expect(() => parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves'])).toThrow(/--out/);
     expect(() => parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves', '--out', 'd', '--samples', '0'])).toThrow(/--samples/);
   });
-  test('run, blind and reveal take the folder; run takes the model, reveal the pick', () => {
-    expect(parseArgs(['run', 'd', '--model', 'm'])).toMatchObject({ command: 'run', out: 'd', model: 'm' });
-    expect(() => parseArgs(['run', 'd'])).toThrow(/run takes --model/);
+  test('run, blind and reveal take the folder; run takes the model and the effort, reveal the pick', () => {
+    expect(parseArgs(['run', 'd', '--model', 'm', '--effort', 'high'])).toMatchObject({ command: 'run', out: 'd', model: 'm', effort: 'high' });
+    expect(() => parseArgs(['run', 'd', '--effort', 'high'])).toThrow(/run takes --model/);
+    expect(() => parseArgs(['run', 'd', '--model', 'm'])).toThrow(/run takes --effort/);
+    expect(() => parseArgs(['run', 'd', '--model', 'm', '--effort', 'hard'])).toThrow(/run takes --effort/);
+    expect(() => parseArgs(['blind', 'd', '--effort', 'high'])).toThrow(/blind takes no --effort/);
     expect(() => parseArgs(['blind', 'd', '--model', 'm'])).toThrow(/blind takes no --model/);
     expect(parseArgs(['blind', 'd'])).toMatchObject({ command: 'blind', out: 'd' });
     expect(parseArgs(['reveal', 'd', '--pick', 'same'])).toMatchObject({ command: 'reveal', pick: 'same' });
     expect(() => parseArgs(['reveal', 'd', '--pick', 'Z'])).toThrow(UsageError);
-    expect(() => parseArgs(['run', '--model', 'm'])).toThrow(UsageError);
+    expect(() => parseArgs(['run', '--model', 'm', '--effort', 'high'])).toThrow(UsageError);
     expect(() => parseArgs(['judge', 'd'])).toThrow(UsageError);
   });
   test('reveal takes --bar with a picked side, and only there', () => {
@@ -51,7 +56,7 @@ describe('parseArgs', () => {
   });
   test('the other commands refuse --bar', () => {
     expect(() => parseArgs(['blind', 'd', '--bar', 'good'])).toThrow(/blind takes no --bar/);
-    expect(() => parseArgs(['run', 'd', '--model', 'm', '--bar', 'good'])).toThrow(/run takes no --bar/);
+    expect(() => parseArgs(['run', 'd', '--model', 'm', '--effort', 'high', '--bar', 'good'])).toThrow(/run takes no --bar/);
     expect(() => parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves', '--out', 'd', '--bar', 'good'])).toThrow(/prepare takes no --bar/);
   });
 });
@@ -113,8 +118,10 @@ describe('a sample\'s session', () => {
     for (const part of ['/t/s3/project', '/t/plugin-1/bin/design-harness', '/t/input/input.md', 'THE ENTRY', 'trial-look-s3']) expect(prompt).toContain(part);
     expect(prompt).not.toContain('undefined');
   });
-  test('the session loads no settings and no MCP server, and reaches its own folders', () => {
-    const args = sessionArgs({ dir: '/t/s1', pluginRoot: '/t/plugin-1', inputDir: '/t/input', model: 'm' });
+  test('the session loads no settings and no MCP server, runs on the model and at the effort given, and reaches its own folders', () => {
+    const args = sessionArgs({ dir: '/t/s1', pluginRoot: '/t/plugin-1', inputDir: '/t/input', model: 'm', effort: 'high' });
+    expect(args[args.indexOf('--model') + 1]).toBe('m');
+    expect(args[args.indexOf('--effort') + 1]).toBe('high');
     expect(args[args.indexOf('--setting-sources') + 1]).toBe('');
     expect(args).toContain('--strict-mcp-config');
     expect(args.slice(args.indexOf('--add-dir'))).toEqual(['--add-dir', '/t/s1', '/t/plugin-1', '/t/input']);
@@ -155,29 +162,66 @@ console.log(JSON.stringify({ is_error: false, result: fails ? 'failed: the hooks
     }
     expect(readFileSync(join(out, 'plugin-2', 'tests', 'trial.mjs'), 'utf8')).toBe(readFileSync(SCRIPT, 'utf8'));
 
-    expect(trial('run', out, '--model', 'm').stderr).toContain('holds no input yet');
+    expect(trial('run', out, '--model', 'm', '--effort', 'high').stderr).toContain('holds no input yet');
     writeFileSync(join(out, 'input', 'input.md'), 'The homepage.');
     expect(trial('blind', out).stderr).toContain('s1, s2 did not finish');
     writeFileSync(join(dir, 'fail'), '');
-    const first = trial('run', out, '--model', 'm');
+    const first = trial('run', out, '--model', 'm', '--effort', 'high');
     expect(first.status).toBe(1);
     expect(first.stdout.trim().split('\n')).toEqual(['s1\tdone\t0 min, $1.00', 's2\tfailed\t0 min, $1.00\tfailed: the hooks']);
     const seen = JSON.parse(readFileSync(join(out, 's1', 'seen.json'), 'utf8'));
     expect(seen.memory).toBe('1');
-    expect(seen.args).toEqual(sessionArgs({ dir: join(out, 's1'), pluginRoot: join(out, 'plugin-1'), inputDir: join(out, 'input'), model: 'm' }));
+    expect(seen.args).toEqual(sessionArgs({ dir: join(out, 's1'), pluginRoot: join(out, 'plugin-1'), inputDir: join(out, 'input'), model: 'm', effort: 'high' }));
     expect(seen.prompt).toContain(kindEntry(maintaining, 'arguments'));
     expect(trial('blind', out).stderr).toContain('s2 did not finish');
 
     rmSync(join(out, 's1', 'seen.json'));
     rmSync(join(dir, 'fail'));
-    const second = trial('run', out, '--model', 'm');
+    const second = trial('run', out, '--model', 'm', '--effort', 'high');
     expect(second.stdout.trim().split('\n')[1]).toBe('s2\tdone\t0 min, $1.00');
     expect(existsSync(join(out, 's1', 'seen.json'))).toBe(false);
     expect(JSON.parse(readFileSync(join(out, 's2', 'seen.json'), 'utf8'))).toMatchObject({ work: [], left: false });
     expect(readdirSync(join(out, 'failed', 's2'))).toContain('sheet');
 
     writeFileSync(join(out, 's2', 'session.json'), '');
-    expect(trial('run', out, '--model', 'm').stderr).toContain('s2 failed twice');
+    expect(trial('run', out, '--model', 'm', '--effort', 'high').stderr).toContain('s2 failed twice');
+    rmSync(dir, { recursive: true });
+  });
+
+  test("prepare on a project: one sample per arm for look, each a clone holding the project's craft-bar store, which a failed attempt's clean-up keeps", () => {
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'trial-project-')));
+    const project = join(dir, 'project');
+    const out = join(dir, 't');
+    mkdirSync(project);
+    const git = (...args) => execFileSync('git', ['-c', 'user.name=T', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', ...args], { cwd: project });
+    git('init', '-q', '-b', 'main');
+    writeFileSync(join(project, 'README.md'), 'A project.');
+    git('add', '-A');
+    git('commit', '-q', '-m', 'A project');
+    const capture = join('.design-harness', 'craft-bar', 'example.com', '2026-12-01', 'home');
+    mkdirSync(join(project, capture), { recursive: true });
+    writeFileSync(join(project, capture, 'done.md'), 'taken');
+    const prepared = spawnSync('node', [SCRIPT, 'prepare', '--kind', 'look', '--base', 'HEAD', '--intent', 'improves', '--project', project, '--out', out], { encoding: 'utf8' });
+    expect(prepared.stderr).toBe('');
+    expect(prepared.stdout).toContain('1 per arm');
+    expect(prepared.stdout).toContain(`craft-bar store: ${join(project, '.design-harness', 'craft-bar')}, copied into each project`);
+    expect(readdirSync(out).filter((f) => /^s\d+$/.test(f)).sort()).toEqual(['s1', 's2']);
+    for (const s of ['s1', 's2']) expect(readFileSync(join(out, s, 'project', capture, 'done.md'), 'utf8')).toBe('taken');
+
+    const bin = join(dir, 'bin');
+    mkdirSync(bin);
+    writeFileSync(join(bin, 'claude'), `#!/usr/bin/env node
+require('node:fs').writeFileSync('left.txt', 'x');
+console.log(JSON.stringify({ is_error: false, result: 'failed: the renders', total_cost_usd: 1 }));
+`);
+    chmodSync(join(bin, 'claude'), 0o755);
+    const run = () => spawnSync('node', [SCRIPT, 'run', out, '--model', 'm', '--effort', 'high'], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
+    writeFileSync(join(out, 'input', 'input.md'), 'The argument.');
+    expect(run().status).toBe(1);
+    expect(run().status).toBe(1);
+    expect(existsSync(join(out, 's1', 'project', 'left.txt'))).toBe(true);
+    expect(readdirSync(join(out, 'failed'))).toEqual(['s1', 's2']);
+    expect(readFileSync(join(out, 's1', 'project', capture, 'done.md'), 'utf8')).toBe('taken');
     rmSync(dir, { recursive: true });
   });
 });

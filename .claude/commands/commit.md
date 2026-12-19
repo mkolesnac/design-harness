@@ -68,7 +68,8 @@ the text, and a walk made before it would have to be walked again. Where the tri
 changes the text, item 1 checks it again before the first walk.
 
 **Which changes need a trial.** Read the staged diff against that passage's eight kinds:
-`look` (what a direction must be or keep, or how a sheet is judged or filtered), `page`
+`look` (what a direction must be or keep, how a sheet is judged or filtered, or how the
+picked one is built in code), `page`
 (what a page rework's compositions must be or keep, or how the picked one is comped or
 drawn), `picture` (what a picture agent's candidates must be or keep), `interactive` (what
 makes a page get an interactive element, or how it is found, made or checked), `sections` (the
@@ -112,8 +113,11 @@ and why none of the eight applies.
    saved notes (maintaining.md → „One clean session per sample"). In one background command:
 
    ```
-   node plugins/design-harness/tests/trial.mjs run <folder> --model <the model this session runs on>
+   node plugins/design-harness/tests/trial.mjs run <folder> --model <the model this session runs on> --effort <the effort it runs at>
    ```
+
+   The samples load no settings, so the model and the effort are given: a run of the owner's
+   takes both from the session they start it in.
 
    It ends when every sample has, with a line for each. Read none of their output. Where a
    sample failed, run the same command once more: it starts only that one, afresh.
