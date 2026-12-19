@@ -937,7 +937,7 @@ seeing the result.
 **A choice between pictures is made on one sheet.** It holds for the direction question and
 for every stop of the procedures whose options are pictures: looks, layouts, screens, a
 picture's candidates, photographs, the first screens of a README, the variants of a
-correction (the sites a setup asks about have their own rule, `docs/site/setup.md` → S1, topic 6;
+correction (the sites a setup shows for the craft bar have their own rule, `docs/site/setup.md` → S1, topic 6;
 versions of a page's text theirs, `docs/site/page.md` → 4). The sheet, the message and the
 question each say what the other two do not:
 

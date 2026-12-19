@@ -14,8 +14,9 @@ unless setup found it elsewhere.
 first"): the owner asked for something on it, and is asked only what its pages cannot say.
 
 Seven topics, in this order. The owner may have only an idea, and is rarely a designer
-or a marketer: what they cannot be expected to know, the run proposes and the owner
-picks, or drafts without asking, and what only they can know they say or leave open.
+or a marketer: what they cannot be expected to know, the run drafts without asking and
+lists for the owner to check in one answer (below, „What was found is listed, not asked"),
+and what only they can know they say or leave open.
 Each topic that asks something is asked after a short printed line
 saying what it is for, in `AskUserQuestion`
 calls of at most four questions each: one call where the topic's questions fit, else the
@@ -44,62 +45,53 @@ not one of the four. The options:
   mark or option description uses a word of the setup's own for the source („the
   brief", „the source", „the guide", „the repository" alone): the owner gave a file, a
   folder or a link, and knows it by that. The drafted
-  description is neither a fact quoted nor a proposal: the fact and bet rules below do
+  description is neither a fact quoted nor a draft of the market: the fact and draft rules below do
   not apply to it, save that it states no number, price, customer or proof and no
   capability the source does not name.
-- **A bet** — the one question about the market the product is sold into that the
-  owner is asked, who arrives (topic 3) — offers up to three proposals (two where its first option is an
-  answer marked as above), each a plain sentence drawn from the description (topic 1),
-  the brief and the repository and marked „(proposed)", then „I don't know" (its
-  description: „Nothing is guessed: it is written down as unknown, and design runs don't
-  rely on it"), which writes the `Open — needs the owner` line as „Leave it open" does
-  elsewhere. It is a multi-select, since a product may have several kinds of visitor,
-  and its question ends „Your best guess is fine: tick every one that applies." Each
-  proposal ticked is written with the mark „(proposed, picked by the owner, <today>)",
-  in `PRODUCT.md` and the persona cards alike: it is the
-  owner's choice of a guess, which a run treats as the owner's word and the voice digest
-  may later overturn. Text typed under „Other" is the owner's own words, written
-  unmarked, beside any proposal ticked with it. „I don't know" ticked beside a proposal
-  or typed text is passed over: the question is open only where nothing else is given. A
-  proposal states no fact: no number, price, customer or proof, and no capability the
-  description and the brief do not name.
-- **A draft** — the rest of the market: what each visitor does today instead, what
+- **A draft** — the market the product is sold into: the site's language and the country
+  it sells to (topic 2), who arrives, what each visitor does today instead, what
   frustrates them about it, why they say no and how they arrive (topic 3), what the product is sold as (topic 4) and what
   it gives its customers (the benefits, topic 5), judgements of what sells that the
-  owner is rarely the one to make — is not asked. Once the interview's answers are in,
-  before S2, the run writes each: where the brief states
+  owner is rarely the one to make, and the sites whose finish the site is to match (topic 6) —
+  is not asked. The language, the market, who arrives and the craft bar are drafted before
+  the found list and stand in it, so the owner checks them in that one answer („What was
+  found is listed, not asked", below); the rest is written once the interview's answers
+  are in, before S2. The run writes each: where the brief states
   it, as the brief says, unmarked (what the product is sold as is stated where the brief
   names, in a few words, the kind of product it is — „<name> is invoicing for freelance
   translators" — and those words are taken); else drafted from the description (topic 1), the
   brief, the repository and the owner's answers (the visitors, what a visitor can do
   today), each line carrying the mark „(drafted by Claude, <today>)", in `PRODUCT.md`,
-  the product facts and the persona cards alike. A draft states no fact, as a proposal
-  states none. It is not the owner's word: a run builds on it as on any line of the
+  the product facts and the persona cards alike (the language and the market are codes in
+  the settings and the records, written without a mark; the craft bar's sites carry
+  „(picked by Claude, <today>)", topic 6). A draft states no fact: no number, price,
+  customer or proof, and no capability the description and the brief do not name. „All
+  correct" at the found list checks that nothing was misread; it confirms no draft, whose
+  mark goes only where the owner names its line. It is not the owner's word: a run builds on it as on any line of the
   records, and an argument that leads elsewhere needs no reason but selling better; the
   voice digest may overturn it; a refresh of the facts with no `ui`
   surface asks whether it still holds (`docs/site/facts.md` → 1); and the mark goes when the owner restates or confirms the
   line. With no description and no brief to draft from, it is open. The report lists
   every draft for the owner to correct (`docs/engine/setup.md` → „Step 5", „Drafted for you").
 - **A fact** — the product's name, its plans and price, what it never
-  does, who runs the site, every trust slot's content — is never proposed. Its answer is the
-  text the owner types under „Other", or the answer the brief, the repository, a page of
-  the existing site or an earlier answer gives (who runs the site and a trust slot's
-  content only as topic 7 finds them), marked as above; never a
-  proposal the run wrote. After
-  that answer, its options are its answer for none, where the fact has one, then „Leave
-  it open". An answer for none is the owner's own, and writes the fact absent, not open:
-  - the plans and price: „No price yet" (its description: „Written down as no price
-    yet: no page shows one"), written „None yet.";
-  - what it never does: „Nothing yet" (its description: „Written down as nothing named
-    yet: no page promises a limit"), written „None named by the owner yet.";
-  - a trust slot's content or who runs the site (topic 7, asked only after a correction):
+  does, who runs the site, every trust slot's content — is never proposed or drafted. Its answer is the
+  answer the brief, the repository, a page of the existing site or an earlier answer gives
+  (who runs the site and a trust slot's content only as topic 7 finds them), marked as
+  above, or the text the owner types; never one the run wrote. **Where nothing found gives
+  it, only the name is asked** (topic 4). The others are written absent, not open, and named
+  in the found list's line of what was not found, where the owner gives one by correcting
+  that line (topic 4, topic 7):
+  - the plans and price: written „None yet.", so no page shows one;
+  - what it never does: written „None named by the owner yet.", so no page promises a limit;
+  - a trust slot's content or who runs the site (topic 7). Where a correction makes one
+    real without saying what it is, its question is asked, its options
     „Not ready yet" (its description: „Written down as missing: the site won't show it"),
-    the slot written absent, who runs the site „Not named on the site.".
+    which writes the slot absent, who runs the site „Not named on the site.", then „Leave
+    it open".
 
   The name has none: nothing is written for a product with no name (S2).
 - **Typing goes under Other.** A question whose answer may be typed says so at the
-  end of its own text, „Type it under Other." where its topic gives no other words (a
-  bet and the craft bar's sheet questions keep the texts their rules give them), and
+  end of its own text, „Type it under Other." where its topic gives no other words, and
   no option points to „Other" — save a question that would otherwise have one option:
   the name or the description with no answer found, topic 1's source question (each left
   with its last, „Leave it open" or „Nowhere yet"), the questions of `docs/ui/setup.md` and `docs/readme/setup.md` that say so, and the found list's question (below, „What was
@@ -113,9 +105,7 @@ not one of the four. The options:
   picked, it is answered as that one option.
 - **A question with set answers** offers the ones its topic names, and nothing else.
 - **Every question offers „Leave it open" as its last option**, which writes the
-  `Open — needs the owner` line — save a bet, whose last option is „I don't know"
-  (above), the craft bar's sheet questions (topic 6), whose last option is „None of
-  these", topic 1's source question, whose last is „Nowhere yet", the found list's question
+  `Open — needs the owner` line — save topic 1's source question, whose last is „Nowhere yet", the found list's question
   (below, „What was found is listed, not asked"), whose two options are its own, and topic
   1's question
   of what a visitor can do today, whose four set answers are all the tool holds: there,
@@ -168,35 +158,37 @@ before both: the list's line then names the two and what each says. Where the pr
 words outside the site (the brief, the repository) do not describe it, the site's pages are the
 source of topic 1's two drafts, and its source question is not asked.
 
-**What is left is asked together.** With a site that was read, the questions left of topics 2 to
-4, the craft bar's first among them, are one call where they are at most four.
+**What is left is asked together.** Of topics 2 to 6 only the product's name can be asked
+(topic 4), and only where nothing found gives it; topic 7 asks only of quotes found. The
+interview's questions are so, on most sites, the found list's alone.
 
 **What was found is listed, not asked.** A question whose whole answer
 was found as the first bullet above says, or drafted from what was found (topic 1's two
 drafts), is left out of its topic's call: its answer, with its mark, goes into the found
-list, and the topics after it go on from it. A bet (topic 3) and the question of the quotes found (topic 7) are asked as written,
-even one whose options were all found, since whether the people quoted agreed is the owner's
-to say, the found options first and marked — save the answer
+list, and the topics after it go on from it. The question of the quotes found (topic 7) is asked as written,
+even where its answer was found, since whether the people quoted agreed is the owner's
+to say, the found option first and marked — save the answer
 an earlier setup printed for it („(your earlier answer)", Step 1), which is the owner's
 whole answer and goes into the found list like any other; a call left with no question is not made. **The found
-list** is asked once, in the interview's last call: beside the craft bar's sheets where
-they leave a place among the call's four questions, else in a call of its own straight
-after the interview's last topic. The message before it lists every found answer,
+list** is asked once, in a call of its own, the interview's last: in a site's setup once the
+craft-bar candidates' agent has returned (topic 6). The message before it lists every found answer,
 numbered, each with its question in a few plain words and its mark, and for topic 1's
-drafts what each rests on (topic 1), and, in a site's setup, topic 7's lines (who runs the
+drafts what each rests on (topic 1), and, in a site's setup, the drafts of topics 2, 3 and 6 —
+the site's language, the country it sells to, each kind of visitor and the craft bar's sites,
+each with its mark and in a few words what it rests on — and topic 7's lines (who runs the
 site where something named it, each trust slot found save quotes its question already
 answered, and one line naming the slots not found, who runs the site among them where
-nothing named it), numbered with the found answers, the line of what was not found among
+nothing named it, the plans and price and what it never does among them where nothing gave
+them, topic 4), numbered with the found answers, the line of what was not found among
 them, so each can be corrected by its number; then one question,
 „Is what I found right? To correct one, type its number and the right answer under
 Other.", the numbered list repeated in the question's text, since while it is open the
 owner may see only the question — „All correct (Recommended)", then „I'll correct some under Other" (its
 description: „Picking this keeps them all: to correct one, type under Other instead.").
 A corrected answer is the owner's own words, written unmarked, as if typed at its
-question. A correction to what a convinced visitor can do today that changes what the
-interview asks (topic 1's list of what it changes) has the questions it now calls for
-asked straight after, in one call; a corrected description has the who-arrives question
-(topic 3) asked again in that call, its proposals drawn from it; and a correction that makes
+question. A corrected description has who arrives (topic 3) drafted again from it, and
+the new draft goes with every other draft into the report („Drafted for you"); a corrected
+language, market or craft bar is written as topics 2 and 6 write one typed; and a correction that makes
 a trust slot or who runs the site real without saying what it is („we do have a guarantee")
 has its question asked in that call, „What is <it>, in your own words? Type it under
 Other.", with the options „A fact" gives it (above: „Not ready yet", then „Leave it open").
@@ -212,8 +204,7 @@ not found. In a setup of another kind (`docs/ui/setup.md` → U2, `docs/readme/s
 R2), with nothing found there is no list, and no question asks about one.
 
 **No gap is filled** with a plausible guess, a typical value or an example,
-save a draft (above), which carries its mark from the start: a proposal is a guess only
-once the owner picks it, and then it carries its mark. The one other exception is
+save a draft (above), which carries its mark from the start. The one other exception is
 topic 1's drafted description: where the source does not say who the
 product is for, it infers that from whom the source addresses, and its line in the found
 list says so.
@@ -273,7 +264,7 @@ list says so.
    sentence or two is enough. Type it under Other." — asked only where there is neither a draft (below), which goes into the found list
    instead („What was found is listed, not asked"), nor a description typed at the source
    question, which is its answer: „I'll type it under Other", then „Leave it open" („Typing goes under Other"
-   above); every proposal of the topics after it is drawn from
+   above); every draft of the topics after it is drawn from
    this answer. It is also the product's paragraph (S2), so no later question asks what
    the product does.
 
@@ -311,32 +302,39 @@ list says so.
 
    A drafted answer picked is written unmarked, a drafted description too: the
    owner's word once picked; but where its audience was inferred, topic 3's who-arrives
-   option drawn from it is a proposal, marked „(proposed)", not „(from your answer)". A
-   description typed at the source question (above) is written as typed, not drafted, and is not listed. What a visitor can do today changes one
-   topic of the interview: on **Join a waitlist**, the plans and price are taken only where
-   the brief, the repository, a page of the existing site or an earlier answer gives them,
-   and otherwise written absent („None yet."). Any
-   other answer, or none, asks every topic as written. Something typed that is not one of the
+   visitor drawn from it is a draft, marked „(drafted by Claude, <today>)", not „(from your answer)". A
+   description typed at the source question (above) is written as typed, not drafted, and is not listed.
+   Something typed at what a visitor can do today that is not one of the
    set answers but says nobody can use the product yet („Follow the launch", „Book a call
-   with the founder before we build it") counts as a waitlist.
-2. **Language and market.** One call, two questions, and topic 3's question with them.
-   The site's language: one option
-   per language preset (the files of `lib/languages/`, without `.test`), at most three,
-   with more the question's text naming the rest, to type under „Other"; a language typed under
-   „Other" that has no preset cannot be written yet, and the report says a preset is
-   needed. The market it sells to, its text ending „Type a country under Other.":
-   „Worldwide (no one country)", then „Leave it open" — no country is proposed. A country typed is written as
-   its lower-case ISO country code; „Worldwide" as `worldwide`, the market of a product
-   sold everywhere alike.
-3. **The visitor.** One question, asked in topic 2's call: who arrives, a bet and a
-   multi-select („Who comes to the site to decide whether to use your product?": topic 4 has not asked
-   the name yet), one
-   or more kinds of visitor, each a persona card; its first option is the brief's; else
-   the visitor topic 1's description names, marked „(from your answer)" where the owner typed the description, „(from <its file>)"
-   where a draft names it from its source, and „(proposed)" where the
-   draft's audience was inferred (topic 1); else, where the description names no one,
-   the visitor it points to first, „(proposed)". For each visitor
-   ticked or typed, four drafts (above), not asked: what they do today instead of the
+   with the founder before we build it") counts as a waitlist (its „Stage" line, S2).
+2. **Language and market.** Not asked: drafts (above), made once topic 1's answers are in,
+   each a line of the found list.
+   - **The site's language** is the language preset (the files of `lib/languages/`, without
+     `.test`) its words are in, read by the presets' `commonWords`: the existing site's pages
+     where there are some, else the brief, else the repository's README and docs, else the
+     owner's own words, to the command and in their answers. Its line names what it was read in („language: English
+     (drafted by Claude, from wordbill's README.md)"). Where those words are in a language with no
+     preset, the line says so and that a preset is needed before the site can be written in
+     it, and the language is drafted as the nearest preset the owner's words use, else `en`. A
+     language the owner corrects it to that has no preset cannot be written yet, and the
+     report says a preset is needed.
+   - **The market it sells to**, as its lower-case ISO country code, or `worldwide`, the
+     market of a product sold everywhere alike. Where the existing site's pages, the brief or
+     the repository state it (a record's „Market:" line, „sold only in Canada"), it is a found
+     answer, marked with its file. Else it is drafted: `worldwide`, unless they name one
+     country as what the product is made for (its laws, its institutions, its tax), then that
+     country; its line names what it rests on („sells to: worldwide (drafted by Claude:
+     nothing names one country)"). A country the owner corrects it to is written as its code.
+3. **The visitor.** Not asked: a draft (above), made once topic 1's answers are in and
+   listed in the found list, one line per kind of visitor, each a persona card. The brief's
+   visitors where it names them, unmarked; else the visitor topic 1's description names,
+   marked as that description is („(from your answer)" where the owner typed it, „(from
+   <its file>)" where a draft names it from its source); else, where the draft's audience was
+   inferred (topic 1) or the description names no one, the visitor it points to first,
+   marked „(drafted by Claude, <today>)". At most three kinds, each a plain sentence drawn
+   from the description, the brief and the repository, stating no fact. With no description
+   and no brief, who arrives is open. For each visitor, four drafts more (above), not listed
+   in the found list but in the report: what they do today instead of the
    product; what frustrates them about it, as they would say it to a colleague — what is
    wrong with the result today's way leaves them with, as the people it is for see it, and
    what that costs them, then, where today's way plainly costs it, the effort it takes (the
@@ -346,9 +344,13 @@ list says so.
    colleague's link, an ad) with what each arrival already knows. A visitor the brief describes takes the brief's words for each, unmarked.
    What moves them, how they read and what they must come to believe are written where
    the owner or the brief volunteers them, else open.
-4. **The offer.** One call, facts only: the product's name; its plans and
-   price (for a waitlist, as topic 1 says); what it never does; and topic 6's first
-   question with them. What the product does and what a convinced visitor does next are not
+4. **The offer.** Facts only („A fact", above). The product's name is asked where nothing
+   found gives it: one call, one question, „What is your product called? Type it under
+   Other.", „I'll type it under Other", then „Leave it open", with topic 7's question of the
+   quotes where that is asked. Its plans and price and what it never does are not asked:
+   found, they stand in the found list; not found, they are written absent („None yet.",
+   „None named by the owner yet.") and named in its line of what was not found, so a price
+   or a limit the owner has is given by correcting that line. What the product does and what a convinced visitor does next are not
    asked again: topic 1's answers say both, and its description is the product's
    paragraph (S2). What the
    product is sold as, what a visitor should take it for in a few words, is a draft
@@ -370,32 +372,30 @@ list says so.
    the benefits' order stands in for it.
 6. **The craft bar.** Sites whose finish the owner wants theirs to match. No reason is
    asked: most owners cannot put why a site looks well made into words, and a run reads
-   each site's captures for that itself. Two parts:
-   - **Its first question**, asked in topic 4's call: „Do you know sites you'd like yours
-     to be as well made as? Type their addresses under Other." — „Find some for me
-     (Recommended)", then „Leave it open". Addresses typed are taken as given
-     (`https://example.com/`, with a page's own path where the owner names one page). On
-     „Find some for me", start the candidates' agent („The craft-bar candidates",
-     below) in the background, and go on with topic 7.
-   - **The sheets**, the interview's last call, once the agent has returned. The owner
-     sees nothing of an agent's report, so the sheets are opened for them and the message
-     right before the call links them: `design-harness show` with every sheet's path,
+   each site's captures for that itself. Not asked: the sites are a found answer or a
+   draft, and a line of the found list.
+   - **Sites the owner names** in the brief or in their words to the command („make it as
+     well made as stripe.com") are the craft bar, taken as given (`https://example.com/`,
+     with a page's own path where the owner names one page) and marked as found; no site is
+     searched for.
+   - **Else Claude picks them.** Once topics 2 and 3 are drafted, start the candidates'
+     agent („The craft-bar candidates", below) in the background, and go on with topic 7.
+     Once it has returned, the craft bar is the first three sites of its kept order, the
+     most finished first (all of them where fewer passed), each marked „(picked by Claude,
+     <today>)". The owner sees nothing of an agent's report, so the sheets are opened for
+     them in the message before the found list: `design-harness show` with every sheet's path,
      each labelled as the agent's link line labels it (`<path>::Sheet <n>: <site>, …`),
-     which opens them on the owner's screen and prints their link lines; then one line
-     saying to look at them and tick the sites whose finish they like, and the printed
-     link lines pasted as given. That message is the reply's own text: one written in the
+     which opens them on the owner's screen and prints their link lines, pasted into that
+     message as given, with one line saying which sites Claude picked from them and that
+     the owner may name others. That message is the reply's own text: one written in the
      session's reasoning is not shown. A sheet named without its link, or a path only in
-     the agent's report, is not shown; the call waits until the message holds every
-     link, and the plugin's `require-sheet-link` hook refuses it while a sheet has not
-     been through `show`. Then one call, one multi-select question per sheet, „Which of
-     the sites on sheet <n> look well made to you? Tick any." (its first sentence the
-     sheet's title, the sheet's number as the agent's report numbers it, so no two
-     questions of the call read alike) — its sites'
-     addresses as options, then „None of these". The question names no path: its text
-     can be neither clicked nor copied.
-     The ticked sites, and any address typed under „Other", are the craft bar. A site not
-     ticked is filed nowhere. Where the agent made no sheet (no site passed), there is
-     no sheet call, and the report says the craft bar is empty.
+     the agent's report, is not shown; the found list's call waits until the message holds every
+     link (no question asks about the sheets, so the plugin's `require-sheet-link` hook,
+     which refuses a question carrying a sheet's title, does not hold it back). The found list's line names the picked sites („sites to match for
+     finish: a.com, b.com, c.com (picked by Claude from the 6 on the sheets above)"); the
+     owner corrects it with other addresses, any of the sheets' or their own, or „none".
+     A site not picked is filed nowhere. Where the agent made no sheet (no site passed), the
+     craft bar is empty, the found list's line says so, and so does the report.
 7. **Trust.** Who runs the site (`docs/site/records.md` → „`PRODUCT.md`" →
    „Capabilities and Constraints": a fact, not proof) and the four trust slots („Trust is
    content": proof from peers, a public record of expertise, accountability in writing, a
@@ -456,8 +456,8 @@ Collect the answers as notes before writing anything; every open question is a l
 
 ## The craft-bar candidates
 
-One `general-purpose` agent, started at topic 6 on „Find some for me", finds and
-captures the sites the owner picks from, so the screenshots stay out of this session.
+One `general-purpose` agent, started at topic 6 where the owner names no site, finds and
+captures the sites the craft bar is picked from, so the screenshots stay out of this session.
 Give it, written out in its prompt: the product's name, the owner's description (topic
 1, else the brief's closest statement), its visitor (topic 3), the site's language and market
 (topic 2); the folder `<scratchpad>/craft-bar-candidates` (the run's folder,
@@ -480,20 +480,24 @@ these steps:
    half-loaded is dropped. Of the rest, keep the six that look most finished, or all of
    them where fewer pass: a confident first screen, type with a clear scale, pictures
    finished rather than stock or template. Mix the fields: three from the product's own
-   field or its visitors' world where three pass, the rest from any field.
+   field or its visitors' world where three pass, the rest from any field. Order the kept
+   sites by how finished they look, the most finished first, so that the first three hold
+   one of the product's own field or its visitors' world and one of any other field where
+   both pass: the first three are the craft bar (topic 6).
 4. Make the option sheets, at most three sites to a sheet, in the order kept: with
    four to six sites, two sheets, the first holding three and the second the rest; with
    one to three, one sheet; with none, no sheet. Each sheet:
-   `design-harness option-sheet --numbered --out <folder>/sheet-<n>.png --title "Which of the
-   sites on sheet <n> look well made to you?" --option "<site>" "<its s01 slice>::First screen" "<its s02
+   `design-harness option-sheet --numbered --out <folder>/sheet-<n>.png --title "Sheet <n>:
+   well-made sites found for yours" --option "<site>" "<its s01 slice>::First screen" "<its s02
    slice>::Scrolled" …`, one `--option` per site, the slices by absolute path.
 5. Report: first, each sheet as one markdown link line, whose label the session gives
    `design-harness show`,
    `[Sheet <n>: <site>, <site>, <site>](<the sheet's absolute path, in one piece>)` —
-   these link lines, not a list of bare paths, and nothing opened —, or that no site passed; then the sites dropped, each with a line on why. Nothing else
+   these link lines, not a list of bare paths, and nothing opened —, or that no site passed; then
+   the sites kept, in their order, each with a line on what makes it look finished; then the sites dropped, each with a line on why. Nothing else
    goes into the folder.
 
-The sites the owner ticks are moved, folder and all, from `<folder>` into
+The craft bar's sites, as the found list leaves them, are moved, folder and all, from `<folder>` into
 `<scratchpad>/craft-bar` before S5 starts, where the surface's judging viewport
 (`surfaces.<s>.viewports.judging`) is the one they were taken at: S5's snapshot then
 finds their homepages taken. The rest are left in the scratchpad and filed nowhere.
@@ -540,12 +544,11 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   (`{{workedIn}}`), „none yet.", but for a site that exists each tool or form its pages hold, by its
   page's path and what it is for; who runs the site (`{{operator}}`) and the trust slots from topic 7; Evidence on
   Hand lists what proof exists and names every absent kind (testimonials, counts, logos,
-  press) as absent so no run invents it. Every proposal the owner picked carries its
-  mark, „(proposed, picked by the owner, <today>)", and every draft its own, „(drafted by
-  Claude, <today>)"; where a slot holds several answers —
-  several visitors picked or typed, or several drafted — each is a bullet of its own
-  under its slot, here, in the product facts and on the persona cards alike, a picked
-  proposal and a draft each with its mark and the owner's own words without one. `{{stage}}` points
+  press) as absent so no run invents it. Every draft carries its mark, „(drafted by
+  Claude, <today>)", and a found answer its own; where a slot holds several answers —
+  several visitors drafted, found or typed — each is a bullet of its own
+  under its slot, here, in the product facts and on the persona cards alike, a draft with
+  its mark, and a found answer and the owner's own words without one. `{{stage}}` points
   to the product facts and restates no stage, so it stays true when the stage moves:
   „the product facts' „Stage" line, the one place it is kept. It says what a visitor can do
   today, and so what the page's button asks for. A page speaks of the product in the
@@ -564,11 +567,12 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   (`{{picturesOwnerFixed}}`) are open unless the owner said them. Two sections of
   the plugin's close the file:
   - **„The craft bar"** — `{{craftBar}}`: topic 6's sites, one bullet each, `- <the
-    site's address> (picked by the owner, <today>)`, the address written in full
+    site's address> (picked by Claude, <today>)`, the address written in full
     (`https://example.com/`) so `design-harness config show` reads it
-    (`surfaces.<s>.craftBar`); a site the brief names, `(from the brief, <today>)`; „None
-    recorded yet — the owner has named no site." where the topic is open or no site was
-    ticked.
+    (`surfaces.<s>.craftBar`); a site the brief or the owner's words name, `(from the brief, <today>)`
+    or `(from your answer, <today>)`, and one the owner gives at the found list `(picked by the
+    owner, <today>)`; „None recorded yet — no site was found or named." where no site passed
+    and none was named, or the owner corrected the line to none.
   - **„Design-run instructions"** — as the template has it: one bullet naming
     `<folder>/CLAUDE.md` as the file of the site's mechanics every run reads at step 0
     (the implementer in full), and no
@@ -634,9 +638,9 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
 - **`<folder>/audience/personas.md`** from `personas.template.md`: one card per visitor
   named in topic 3 — `## <the visitor, in a few words>`, then `Market: <market>.`
   (`Market: worldwide.` for a product sold worldwide), then
-  who they are, as the owner said or picked it; what they do today instead, their
+  who they are, as topic 3 drafted or found it, or as the owner corrected it; what they do today instead, their
   objection and how they arrive, each as the brief says it or drafted (open where
-  neither); a picked proposal and a draft each with its mark, several answers one bullet
+  neither); a draft with its mark, several answers one bullet
   each (`PRODUCT.md` above). The file
   says „a lens, not evidence".
 - **`<folder>/audience/reader.md`** from `reader.template.md`: the four paragraphs
