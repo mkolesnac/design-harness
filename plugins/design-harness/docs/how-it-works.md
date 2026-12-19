@@ -745,8 +745,11 @@ The pink, rounded boxes are where you answer questions.
 - **The homepage** comes from a design run on the whole site. That run decides which
   pages the site has, then designs and builds the homepage, and lists the other pages to
   build. On a new site it decides the pages without asking you, because nothing is public yet
-  and a page is easy to add or remove later. When you replace a site, you pick them. You pick the page's message, one of three looks, and any
-  picture it draws in several versions. Then it builds the homepage and checks it.
+  and a page is easy to add or remove later. When you replace a site, you pick them. You pick the page's message and one of three
+  looks in one set of questions: the looks are drawn with the message Claude recommends,
+  and you can pick another message beside the look. Where the run draws a picture or a
+  screen in several versions, Claude takes the one it recommends, and the report names the
+  one it passed over, so you can ask for that instead. Then it builds the homepage and checks it.
 - **"Settle on this look and build the other pages?"** You get a preview link to the
   built homepage and three answers. "Settle and build the rest" keeps this look for every
   page from now on. "Show me three other looks" draws three new designs for the homepage
@@ -1079,7 +1082,9 @@ numbers and adds what speaks for and against each. To see one at full size, ask 
 
 The two create commands also ask the questions of setup and of the runs they start, as
 listed above, except the site's structure where there was no site before, the settle question at the end of a run, and
-anything in the pages `/design-harness:create-site` builds by itself.
+anything in the pages `/design-harness:create-site` builds by itself. In the homepage's run,
+`/design-harness:create-site` asks the page's message together with the look, and takes Claude's
+pick for pictures, photographs and screens drawn in several versions.
 
 A catch-up is not a design run. It has one such moment of its own, the questions listed
 under "Keeping the site and the README in step with your app", and it asks first about work that was cut
