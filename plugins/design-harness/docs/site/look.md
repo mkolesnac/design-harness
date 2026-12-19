@@ -134,7 +134,10 @@ pick".
     The directions agent opens each render and holds it to 3a → „A direction's pictures show
     the thing itself" and „An invented example never leads the page": an image model stages a
     thing its prompt did not, and draws an example's photograph and headline larger than
-    asked. A render that breaks either where the owner's words did not ask for it is made once
+    asked. It also sets the three heroes side by side and holds them to 3a → „Three sites
+    at a glance": an image model drifts towards one ground and one palette, and a hero
+    that reads as another direction's page is made again with its ground and palette named
+    in its prompt. A render that breaks any of these where the owner's words did not ask for it is made once
     more, its prompt put right. No screen is rendered more than twice before a sheet, one
     whose app came out as a small card included, and one that still breaks a rule goes on
     the sheet with what is wrong in its caption, and that the built page puts it right: the
@@ -323,6 +326,21 @@ asked for, and none is ruled out but footage for a product that is software („
 leads with", below): the product, a photograph, footage, an illustration, a gradient
 under the type and type alone all work.
 
+**Three sites at a glance.** The three also differ in the visual world a visitor sees
+before reading a word: the ground (light or dark, warm or cool), the palette and its
+temperature, the type's voice, and what the colour comes from (a flat fill, a gradient or
+light, a photograph, a rendered object). Set side by side, their first screens read as
+three sites, not as three screens of one. Two that share the ground's tone and the
+palette's temperature are one visual world however their layouts differ, and the second
+is rewritten before anything is rendered. No ground is a default: a warm off-white or
+cream ground under dark type, the one a writer and an image model reach for unasked, is
+at most one direction's, chosen for its idea. Nor is any record one: while the look is
+exploring, `DESIGN.md`, the image styles (`surfaces.<s>.records.imageStyles`) and today's
+tokens describe today's page or the current candidate, one point of comparison, and set
+no direction's ground, palette or picture style; and the colours of the thing a picture
+shows (a white page, a paper invoice) are the thing's own, never the page's ground or
+palette.
+
 **The craft bar is the measure of a direction, never its source.** `PRODUCT.md` → „The
 craft bar" says how finished and how committed a direction must be; what it looks like
 is its own. No direction is modelled on a craft-bar site, and none takes one site's
@@ -344,8 +362,8 @@ are — one visual world carried through its two screens, more than an accent on
 neutral template — and what makes it a language is that its parts are visually
 compatible and read as one polished site. Type and palette follow from each direction's
 own idea of how this page sells to this audience, drawn from the product, what it makes
-and who it is for; two directions may share a face or a
-hue, and neither is changed only to tell the directions apart.
+and who it is for; two directions may share a face or one hue, never the ground's tone
+and the palette's temperature together („Three sites at a glance").
 
 **The craft bar sets how much, never what.** The craft bar's ambition counts how strong
 its sites' colour is, how much depth they carry, how finished their pictures are and how
