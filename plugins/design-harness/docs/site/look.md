@@ -222,7 +222,7 @@ pick".
     directions agent as soon as it is sketched, before the likeness reading, and
     screenshotted again after it: each direction's sketches are in a folder of their own,
     which stands for `<scratchpad>/live/<n>`, each screen's file for `index.html`; the detector is given `--pages /<file>`, the
-    server is stopped once the detector has run, and what the check leaves wrong goes
+    server is stopped once the check's last detector run is done, and what the check leaves wrong goes
     into the pair's caption; none is written again for being called unfinished, a sketch standing in
     for a finish it cannot show: only one placed too quiet is below the floor, and the
     sheet says the pairs are sketches. A pair redrawn for the owner's change, or
@@ -279,25 +279,27 @@ pick".
     viewport, the builder starts `design-harness static-server <scratchpad>/live/<n>` in
     the background, kept for the films, and runs `design-harness measure
     <scratchpad>/live/<n> --pages index.html --viewports <the judging viewport> --census
-    --overflow`, and the detector once, `design-harness detect-overlay --base <url> --pages
-    / --viewports <the judging viewport> --out <scratchpad>/live/<n>/detector`, `<url>`
-    the address that server printed. It then puts right:
+    --overflow`, and the detector in one call, `design-harness detect-overlay --base <url>
+    --pages / --viewports <the judging viewport> --out <scratchpad>/live-checks/<n>`
+    (outside the folder shown to the owner), `<url>` the address that server printed. It then puts right:
     - each face the census says is not loaded or not served, served from the page's folder
       or its font service, every file linked as the page's others are;
-    - text below the contrast floors (`design-harness contrast` on the pairs of text and
-      ground the census shows), deepened as 3a → „Measured before it is built" deepens a
+    - text below the contrast floors (`design-harness contrast` on each text colour the
+      census shows against the fill it sits on; the detector's contrast reads name the
+      pairs), deepened as 3a → „Measured before it is built" deepens a
       colour, and named in its return;
     - a page that scrolls sideways, and anything the screen holds that the judging
       viewport cuts off;
     - each detector finding that is a reading the page fails (contrast, size, overflow).
       A finding that faults only a treatment the card names being there, and no reading,
       is the direction's look and stays; one on a treatment the card neither names nor its
-      render shows, or on an item the project bans, is taken off the page
+      render shows, and that passage does not earn, or on an item the project bans, is
+      taken off the page
       (`docs/site/core.md` → 3 → „The „Refuse" list on this site").
 
     The check moves no element to another place in the layout: the composition stays the
     render's (the comp check above), a sketch's as sketched. It is run once more after the
-    fixes, and what is still wrong goes into the column's caption beside what the render
+    fixes (the detector's output into `<scratchpad>/live-checks/<n>-2`), and what is still wrong goes into the column's caption beside what the render
     dared that the page did not; nothing is fixed a third time.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
     sheet"), the three pairs side by side beside the current candidate's same two
