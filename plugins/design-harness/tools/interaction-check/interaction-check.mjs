@@ -38,7 +38,10 @@
  * of a use. `--pause` names its pause control: a sixth pass reaches it with Tab, presses
  * Enter, takes the focus and the pointer away and pictures it twice after 4.5 s; it must stand
  * still. Without `--pause`, an element that plays misses. Whether it plays again once left is a
- * note.
+ * note. And it must play when a visitor scrolls to it: a seventh pass puts the pointer still in
+ * the window's middle at the page's top and turns the wheel until the frame stands under it,
+ * then pictures it twice 5.5 s apart; they must differ, since a page scrolled under a still
+ * pointer is not use (`mouse · arrived`).
  *
  * A miss of use: a state that changes nothing, a control Tab never reaches, a focus that
  * cannot be seen or has no name, a swipe that does not scroll the page, a target under 24 px
@@ -50,7 +53,7 @@
  * section's mean lightness by more than 6 of 255.
  *
  * Every picture is the whole section, what floats over the page hidden:
- * `<out>/<pass>-<n>-<state>.png`, `mouse-…-left.png` after the pointer left, `-held` and
+ * `<out>/<pass>-<n>-<state>.png`, `mouse-…-left.png` after the pointer left, `arrive-…-arrived`, `-held` and
  * `-focus-again` the second pictures of an element that plays,
  * `noscript-0-rest.png`. The tool never says whether an element is worth having or
  * beautiful: whoever runs it opens the pictures.

@@ -152,10 +152,13 @@ Limits, which the check measures where it can:
   Where the material has its own events (things changing state, one thing on its way), the
   element may play them, in their own order and at a pace that can be followed: the material's
   events and nothing else, no drift, glow or pulse added to look alive. Material with no events
-  of its own plays nothing. A visitor always knows which mode it is in: the pointer coming to
-  rest on it, a press, a touch or the focus arriving stops it at once on what it shows, and from
-  then it answers the visitor alone; it plays again no sooner than 3 s after they have left. It
-  plays only while in view. A pause control in its frame, a named button that Tab reaches,
+  of its own plays nothing. A visitor always knows which mode it is in: a pointer the visitor
+  moves onto it, a press, a touch or the focus arriving stops it at once on what it shows, and
+  from then it answers the visitor alone; it plays again no sooner than 3 s after they have
+  left. A page scrolled under a still pointer is not use: the frame is wide, and a visitor who
+  scrolls to it with the pointer mid-window would otherwise never see it play. So a move counts
+  only where the pointer's place on the screen changed, and a scroll lets go of a pointer that
+  held it. It plays only while in view. A pause control in its frame, a named button that Tab reaches,
   stops it until pressed again. Under reduced motion, with data saving asked for or with no
   script it stands still and whole.
 - **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
