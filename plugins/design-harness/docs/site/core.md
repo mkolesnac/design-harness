@@ -1554,11 +1554,14 @@ from the layout component the page imports). A whole-site run's inventory:
   today's pages in `approved/`, for the same reason. What a reader's answer is printed as — which answers mark a page as misplaced
   or unfinished, and what else of the page is judged on the picture for what the owner
   fixed — are the project's gallery rules, in its „Design-run instructions" under step 3; without
-  them, each reader's answers are printed as given. **A direction's pair reaches the
-  owner as drawn**, nothing redrawn for the reader's answer (the directions agent's own check
-  of its renders, and the likeness reading, come before it: `docs/site/look.md` → 3 → „B. The language"), marked with the reader's placement and reason: choosing among
-  directions is the owner's, and a pair redrawn towards the middle first is a direction
-  the owner never saw. **A stage C first screen reaches the owner the same way**, its
+  them, each reader's answers are printed as given. **A direction's pair the reader places
+  right or too loud reaches the owner as drawn**, nothing redrawn for that answer, marked
+  with the reader's placement and reason: choosing among directions is the owner's, and a
+  pair toned down first is a direction the owner never saw. One it places too quiet, or
+  calls a wireframe, a generated template or a dashboard, is below the craft bar's floor
+  and is written again once before the sheet; on a language pair the directions agent
+  starts the reading, after its likeness reading (`docs/site/look.md` → 3 → „B. The
+  language" → „Then the pairs are read against the calibration gallery"). **A stage C first screen reaches the owner the same way**, its
   place and the reader's reason printed beside it, and nothing is redrawn for them: the
   owner names a screen to redo at the first-screens stop where it is asked, and in the
   conversation where it is not (→ „Where a site run stops" → „The first screens"). The hero's first screen is read

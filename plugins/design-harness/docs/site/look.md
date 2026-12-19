@@ -35,7 +35,7 @@ file adds:
 - **The language sheet** (3 → „B. The language"), drawn in the picked argument — an
   exploring run that renders directions. One call, one question, „Which look
   should your site have?": one option per direction, the one the run reads as strongest first and
-  marked „(Recommended)" (never one the likeness reading names while another is not named:
+  marked „(Recommended)" (never one the likeness reading names, or the gallery reading still places below the floor, while another is not so:
   3 → „B. The language" → „One sheet"), then „Keep today's language", which the owner reads as „Keep today's look" — offered only where a candidate
   is recorded (3 → „B. The language"). Picking a direction as it stands ends this stop. A
   pair that comes back changed, and a new round after all three were turned down, are
@@ -176,12 +176,30 @@ pick".
     the sheet with the
     site it reads as in its caption. A reading that fails is printed so on the sheet, and
     nothing is rendered for it. With „The craft bar" empty there is no reading.
+  - **Then the pairs are read against the calibration gallery**, once the likeness
+    readings are back, by the reader and in the folders `docs/site/core.md` → 3 →
+    „Judged against the calibration gallery, not counted" gives, each direction's current
+    hero and feature render the candidates; the directions agent starts it, as it starts
+    the likeness reading, and returns its answers with its renders. A direction either of
+    whose renders the reader places too quiet, or calls a wireframe, a generated template
+    or a dashboard, is below the craft bar's floor (3a → „The craft bar sets how much,
+    never what"): it is written again with more of what the reader says it lacks, its
+    colour, its depth, its finish or its motion, by its own means and never towards the
+    gallery picture the reader names closest, and both its screens are rendered again —
+    their second render; the round's quiet one is written again only where it is called
+    unfinished. Where either of its screens is already at its second render, it goes on
+    the sheet as it stands, the reader's words in its caption. The renders made again are
+    read once more, alone, for likeness as above and against the same gallery, and a
+    direction still placed so goes on the sheet with the reader's words. One placed right
+    or too loud goes on the sheet as drawn. A pair redrawn for the owner's change, or two
+    combined, is not written again for this reading. With the gallery empty, or a reading
+    that fails, nothing is redrawn for it.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
     sheet"), the three pairs side by side beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and
     where it moves (3a, „where it moves"), or
     that it stays still, since the comps are stills and the motion is first built on the
-    coded pair; the one the run reads as strongest, among the directions the likeness reading does not name (among all of them where it names every one, or where no reading ran), is marked recommended — made once the pairs' readings are back, so the
+    coded pair; the one the run reads as strongest, among the directions the likeness reading does not name and the gallery reading does not still place below the floor (among all of them where they leave none, or where no reading ran), is marked recommended — made once the pairs' readings are back, so the
     strongest it names is the run's own read after them and the option the stop
     recommends, not the directions agent's pick before anything was drawn. The owner
     picks a direction, combines two, names what to change, rejects all three (a new
@@ -382,8 +400,8 @@ fails that test, not a rule.
   one site's motion; a direction's own motion (its card's „where it moves") takes from
   it how much moves, never what moves or how.
 - **The run marks the direction it reads as strongest** as recommended on the language
-  sheet, never one the likeness reading names while another is not named (3 → „B. The
-  language" → „One sheet"), and gives the reason in that option's description.
+  sheet, never one the likeness reading names, or the gallery reading still places below
+  the floor, while another is not so (3 → „B. The language" → „One sheet"), and gives the reason in that option's description.
 - **Measured before it is built:** every text-on-ground pair of the picked direction with
   `design-harness contrast '#fg' '#bg' …`. A ground under 1.3 : 1 against what it sits
   on is darkened or given an edge, and a colour that carries small text only below
