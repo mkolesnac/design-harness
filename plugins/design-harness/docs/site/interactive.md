@@ -134,7 +134,7 @@ one thing in use — and it is still the product's things under the product's na
 
 ### 3. The place
 
-Among the sections it may take, the one whose heading the material proves; the element takes the place of its picture. The
+Among the sections it may take, the one whose heading the material proves; the element takes the place of its picture. A section whose picture is a product story (`docs/site/product-story.md`) is not one it takes, unless a note asks for an element there. The
 heading and the lead stay word for word. Nothing else in that section moves by itself. One
 element a page, and a second only where another section has material of its own and of another
 shape; each is then made, checked and named as the first is.

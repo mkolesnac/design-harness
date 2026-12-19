@@ -741,7 +741,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   `docs/site/pictures.md` → „Video sections" → „When a run proposes one" lets a run
   propose one, never for a product that is software —, an art picture, a texture, a light field,
   a colour field), how its product or graphic stands on that ground (framed, tilted,
-  overlapping, at what size against it) and how much each picture holds — in the fixed
+  overlapping, at what size against it, or played as a product story where
+  `docs/site/product-story.md` → „When it fits" lets a card give one) and how much each
+  picture holds — in the fixed
   core, or as a new treatment with its one job. An arrangement drawn without what
   carries its finish reads unfinished — three numbers on a grainy art picture drawn as
   one number on a bare gradient, product windows framed in a photograph drawn as cards
@@ -849,7 +851,11 @@ stylesheet as built are what its first screens are drawn in and checked against 
   directions agent with the cards and to this builder: its comps draw the loop's poster
   frame; the builder places the owner's footage, else a stock clip found and fetched as „A
   stock photograph" says and cut with `design-harness footage`, else its still; and the
-  message that links the first screens' sheet links the mock page where the loop plays. Its
+  message that links the first screens' sheet links the mock page where the loop plays. A
+  section whose card gives it a product story has it built from its brief's story as
+  `docs/site/product-story.md` says, that doc given to the directions agent with the cards
+  and to this builder: its comps draw its end scene, and the message that links the first
+  screens' sheet links the mock page where it plays. Its
   comps are its target: each comped section is drawn to match its comp, and a section left
   uncomped in the comps' finish. A builder that meets a section without lines returns it
   to the orchestrator for the copy path and resumes on the lines (a fresh builder past

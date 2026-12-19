@@ -95,7 +95,9 @@ pick".
     snapshot folder, written out, opened only once the language is set (the coded pair's craft-bar
     copies, „Then the pair is built in code"), and, where the
     project has a `ui` surface, its server's URL (`docs/site/app-pictures.md` → „Its
-    server"). It gives what the run has settled, each where the run has it:
+    server"), and `docs/site/product-story.md`, whose „When it fits" the agent reads
+    against the product facts and the records before it writes the cards. It gives what
+    the run has settled, each where the run has it:
     - the picked argument, the two screens' copy, and what each screen's picture claims;
     - the header's items: after a structure pass, those of the structure picked or taken
       (`docs/site/whole-site.md` → „The structure pass"), with what it has the homepage
@@ -263,7 +265,11 @@ pick".
     returns the page's folder, its films, the one line that names what moves, what starts
     it and what it tells, and what the render dared that the page did not. A builder with
     no designed piece and no generated picture returns once, after its films. A direction that leads with footage has its loop placed in it as „Then the
-    pair is built in code" says of the pair (below), those passages given to its builder. A still direction gets none. A pair redrawn for
+    pair is built in code" says of the pair (below), those passages given to its builder. A
+    direction that leads with a product story has it built there from its brief's story,
+    as `docs/site/product-story.md` says, that doc given to its builder, and checked as
+    its „The check" says in place of the films above; its column's caption names the
+    story's task. A still direction gets none. A pair redrawn for
     the owner's change, two combined, and a new round's pairs get theirs the same way
     before they are asked about.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
@@ -362,9 +368,11 @@ swapped. The directions differ where a design is decided — in composition and 
 leads the page — from one another and from the candidate: two whose hero, or whose
 feature section, shares a layout and a lead and differs in face and colour are one
 direction, and the second is rewritten before anything is rendered. No kind of lead is
-asked for, and none is ruled out but footage for a product that is software („what it
-leads with", below): the product, a photograph, footage, an illustration, a gradient
-under the type and type alone all work.
+asked for but one, and none is ruled out but footage for a product that is software („what
+it leads with", below): the product, a photograph, footage, an illustration, a gradient
+under the type and type alone all work. The one asked for is a product story, where one
+fits (`docs/site/product-story.md` → „When it fits"): one direction of the three leads
+with one, as that passage says.
 
 **Three sites at a glance.** The three also differ in the visual world a visitor sees
 before reading a word: the ground (light or dark, warm or cool), the palette and its
@@ -430,7 +438,8 @@ loud", „busy"), the floor is the bar's quietest site: any direction may stand 
 end, none quieter than that site, and none is the round's quiet one. Where the ambition counts nothing moving,
 any direction may stay still, and the one quiet one is told by its colour and depth
 alone. With „The craft bar" empty there is no ambition: the floor is the one visual world
-above, any direction may stay still, and none is the quiet one.
+above, any direction may stay still, and none is the quiet one. In every case the direction
+that leads with a product story moves, and is never the quiet one.
 
 A direction is written one sentence per part, and the parts hold together as one system:
 
@@ -450,9 +459,10 @@ A direction is written one sentence per part, and the parts hold together as one
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill
   the window, where the product has a real place, thing or people and footage of it can be
   had — never for a product that is software, whose footage is its app at work:
-  `docs/site/pictures.md` → „Video sections"), an illustration, a gradient or
-  atmosphere under the type, or type alone — and how that returns down the page; where
-  seeing the app is the proof, how the app is shown;
+  `docs/site/pictures.md` → „Video sections"), the app at work as a product story (a
+  picture of the app that plays a few moments of one task, `docs/site/product-story.md`),
+  an illustration, a gradient or atmosphere under the type, or type alone — and how that
+  returns down the page; where seeing the app is the proof, how the app is shown;
 - **its components** — the few panels, cards, buttons, labels and lists every section is
   built from;
 - **where it moves, and what answers the visitor** — what moves as the page loads, what

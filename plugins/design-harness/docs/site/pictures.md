@@ -161,8 +161,9 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   section it as its ground (`docs/site/page.md` → 3 → „C", „What carries each section's
   finish is on the card"); no stop asks for it, and it is judged with the rest of the
   direction or the composition. A product that is software has the app at work as its
-  literal footage, shown as `PRODUCT.md`'s pictures' rules allow it (its pictures or a
-  recording), so a run proposes no scenery loop for it: a landscape or a stock street says
+  literal footage, shown as `PRODUCT.md`'s pictures' rules allow it (its pictures, a
+  product story among them, `docs/site/product-story.md`, or a recording), so a run
+  proposes no scenery loop for it: a landscape or a stock street says
   nothing of an app.
 - **Where the footage comes from, in this order.**
   1. **The owner's own** — a file the run's note names, one in the repository (the served

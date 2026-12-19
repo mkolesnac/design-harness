@@ -1823,7 +1823,9 @@ from the layout component the page imports). A whole-site run's inventory:
   so it films the screen alone, and its motion is judged beside the craft bar's only on
   the coded pair of the direction picked (`docs/site/look.md` → 3 → „B. The language" →
   „Then each direction that moves gets a live first screen", „Then the pair is built in
-  code"). One that plays as the page loads or comes
+  code"). A product story, the app at work played as a few scenes of one task, is such a
+  graphic, written, built and checked as `docs/site/product-story.md` says, its filmstrip
+  spanning one whole loop. One that plays as the page loads or comes
   into view is captured as a filmstrip (`design-harness mock-shots <dir> --surface <s>
   --base <url> --pages / --element <selector> --frames 8`); one a press starts (a fold
   opening, a menu, a part's answer) with one `film` step per motion of `design-harness
@@ -2302,6 +2304,10 @@ from the layout component the page imports). A whole-site run's inventory:
   starts it again, and its label changes; the words over a video section hold their floor
   on each of the eight frames the footage tool wrote per cut. Any of these that fails is a miss of the fix rounds
   (`docs/engine/steps.md` → 6, item 4).
+- **A product story is checked on the built page** by the capture agent with the after
+  captures, as `docs/site/product-story.md` → „The check" says: filmed over one whole loop,
+  filmed again with less motion asked for, and its pause button pressed by the keyboard;
+  any of these that fails is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4).
 - **An interactive element is used on the built page** as its mock was, by the mouse, by
   touch, by the keyboard and with less motion asked for, and what does not answer or is not
   calm is a miss of the fix rounds (`docs/site/interactive.md` → „On the page").
