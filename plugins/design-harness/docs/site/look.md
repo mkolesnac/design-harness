@@ -286,8 +286,22 @@ neutral template — and what makes it a language is that its parts are visually
 compatible and read as one polished site. Type and palette follow from each direction's
 own idea of how this page sells to this audience, drawn from the product, what it makes
 and who it is for; two directions may share a face or a
-hue, and neither is changed only to tell the directions apart. It is written one
-sentence per part, and the parts hold together as one system:
+hue, and neither is changed only to tell the directions apart.
+
+**The craft bar sets how much, never what.** The craft bar's ambition counts how strong
+its sites' colour is, how much depth they carry, how finished their pictures are and how
+much moves on them, and a direction carries as much as the sites do, read as a whole: that
+is the floor its card is written to. The kinds the ambition counts (a gradient, rendered
+light, a photograph, a live picture of the product) measure that amount and nothing else:
+a direction reaches it by the means its own idea chooses, and is never written to take a
+kind, a lead or an arrangement because the sites use it. One direction of the three at
+most stands at the bar's quiet end, less colour and little or no motion, where its own
+idea is a quiet one; it is never quieter than the bar's quietest site, and its card says
+that it is the quiet one. Each card says in one line how its colour, its depth, its
+pictures and its motion reach that amount. With „The craft bar" empty there is no
+ambition, and the floor is the one visual world above.
+
+A direction is written one sentence per part, and the parts hold together as one system:
 
 - **its type** — the faces and their roles, the scale from the headline down, with the
   craft bar's ambition's measured sizes as reference where there are any, and how headings, leads and labels differ;
