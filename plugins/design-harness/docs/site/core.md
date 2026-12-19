@@ -957,7 +957,8 @@ from the layout component the page imports). A whole-site run's inventory:
   run whose note names the header, with A's words; a rework mark where the homepage's
   page line is settled goes into the report as a proposal for a new homepage composition
   instead (`docs/site/run.md` → „Two modes" → „A page's own mode"). So a header verdict widens no
-  note's scope. Its prompt carries the section reader's tests word for word (3 → „Every
+  note's scope. Its prompt carries `docs/site/page.md` → 3 → „Each section makes its point to
+  a visitor who skims" (a section of type alone, the page's alignment) and the section reader's tests word for word (3 → „Every
   section is read blind, whole"); A has read the product facts, so its reading of what a
   section tells is weaker than a blind reader's, which is why the readers still judge
   the first screens and the built page. A „fix" is a page-local finding; the
@@ -1059,8 +1060,8 @@ from the layout component the page imports). A whole-site run's inventory:
     (below; today's lines are run through it first), a flag of the copy reader, or a
     proof of the argument it should carry and does not, or a lead that only repeats what its
     heading and its section's picture or element already show (`docs/site/page.md` → 3 →
-    „Each section makes its point to a visitor who skims"), read from the captures, which is
-    cut and not rewritten — and its note names the failure. „Flat" or „could be stronger" is not a failure, and nor is the form of
+    „Each section makes its point to a visitor who skims"), read from the captures here and
+    by the section reader at C, which is cut and not rewritten — and its note names the failure. „Flat" or „could be stronger" is not a failure, and nor is the form of
     today's headline (a problem named, what does not work, more than eight words): that rule of
     Voice is for a headline the run writes, a new argument's or the one in place of today's
     where it fails another test. A kept line needs no
@@ -1596,7 +1597,7 @@ from the layout component the page imports). A whole-site run's inventory:
   or calls a wireframe, a generated template or a dashboard, is below the floor too** and is
   drawn again once, by the agent that drew it, keeping its copy and the language, before
   the sheet, on the same exceptions as a pair (the owner's note asking for less, „The craft
-  bar" empty, an HTML sketch called unfinished): a first screen is often never asked about,
+  bar" empty, a screen drawn without the picture maker called unfinished): a first screen is often never asked about,
   and a section the run's own reader found empty reached the build that way. Every other
   first screen reaches the owner as drawn, whatever the reader places it, its place and the
   reader's reason printed beside it, and nothing is redrawn for them: the owner names a

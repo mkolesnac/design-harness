@@ -183,10 +183,9 @@ Limits, which the check measures where it can:
   element is drawn in a canvas: then a step is filmed by the capture agent at „The check" item 2 (`design-harness mock-shots
   <a folder in the scratchpad> --surface <s> --base <the mock's URL; on the built page, the
   dev server's> --pages <the page's path: / on the mock> --element <its frame's selector>
-  --frames 8`) and timed off its frames at the interval `mock-shots` prints for them, the
-  step counted from the first frame in which the marker has left its item to the first in
-  which it rests on the next; where it prints none, the step is named not timed in the
-  check's output and the report says so.
+  --frames 12 --frame-interval 100`) and timed off its frames, 100 ms apart, the step
+  counted from the first frame in which the marker has left its item to the first in which
+  it rests on the next.
 - **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
   mark beneath it, or reads off the point beside it. What changes the content is a press, a
   drag, or the arrow keys.
