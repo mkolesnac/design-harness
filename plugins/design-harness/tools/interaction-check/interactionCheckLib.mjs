@@ -246,6 +246,23 @@ export async function interactionRun(page, plan) {
     }
     await run.c.close();
   }
+  if (plays) { // Arrived at by the wheel, the pointer standing still mid-window: a page scrolled under it is not use, so it plays.
+    const run = await open('arrive', plan.url, plan.judging);
+    await run.p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    const mid = { x: plan.judging.width / 2, y: plan.judging.height / 2 };
+    await run.p.mouse.move(mid.x, mid.y, { steps: 8 });
+    await run.p.waitForTimeout(300);
+    const under = () => run.p.evaluate(({ sel, x, y }) => { const r = document.querySelector(sel).getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }, { sel: plan.frame, ...mid });
+    for (let i = 0; i < 200 && !(await under()); i += 1) { await run.p.mouse.wheel(0, 120); await run.p.waitForTimeout(40); }
+    run.pass.underPointer = await under();
+    if (run.pass.underPointer) {
+      await run.p.waitForTimeout(700);
+      run.pass.arrived = await shoot(run, 'arrived');
+      await run.p.waitForTimeout(plan.restApart + plan.resume);
+      run.pass.arrivedAgain = await shoot(run, 'arrived-again');
+    }
+    await run.c.close();
+  }
   { // A finger on a phone: a tap does what the pointer does, and a swipe begun on the element scrolls the page.
     const run = await open('touch', plan.url, plan.phone, { hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
     run.pass.rest = await shoot(run, 'rest');
@@ -405,6 +422,7 @@ export function comparisons(passes) {
     for (const s of mouse.states) if (s.file) pairs.push([mouse.held, s.file]);
   }
   if (mouse.resumed) pairs.push([mouse.resumed, mouse.resumedAgain]);
+  if (passes.arrive?.arrived) pairs.push([passes.arrive.arrived, passes.arrive.arrivedAgain]);
   for (const name of ['mouse', 'touch']) for (const s of passes[name].states) if (s.file && s.held) pairs.push([s.file, s.held]);
   for (const s of passes.keyboard.states) if (s.focused && s.focusedAgain) pairs.push([s.focused, s.focusedAgain]);
   if (pause?.paused) pairs.push([pause.paused, pause.pausedAgain]);
@@ -483,6 +501,11 @@ export function judge(passes, between, area) {
     else if (changed(mouse.held, mouse.heldAgain)) misses.push('mouse · held: it plays on with the pointer resting on it');
     else passed.push('mouse · held: it stops while the pointer rests on it');
     if (mouse.resumed && !changed(mouse.resumed, mouse.resumedAgain)) notes.push('mouse · left: it had not played again 5 s after the pointer left');
+    const { arrive } = passes;
+    if (arrive && !arrive.underPointer) notes.push('mouse · arrived: the wheel never brought its frame under a pointer standing mid-window');
+    else if (arrive?.arrived && !changed(arrive.arrived, arrive.arrivedAgain)) misses.push('mouse · arrived: scrolled to by the wheel under a pointer standing still mid-window, it stands still; a page scrolled under a still pointer is not use');
+    else if (arrive?.arrived) passed.push('mouse · arrived: it plays when the page is scrolled to it under a still pointer');
+    for (const e of arrive?.errors ?? []) misses.push(`mouse · arrived: a script error, ${e}`);
     const { pause } = passes;
     if (!pause) misses.push('pause: it plays by itself, and no pause control was named (--pause)');
     else if (pause.unreachable) misses.push(`pause: Tab never reaches ${pause.unreachable}`);
