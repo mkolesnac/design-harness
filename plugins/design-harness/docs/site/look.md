@@ -197,8 +197,10 @@ pick".
     unfinished (its „Finished or not" a wireframe, a generated template or a dashboard),
     is below the craft bar's floor (3a → „The craft bar sets how much, never what"): it
     is written again with more of what the reader says it lacks, its colour, its depth or
-    its finish, by its own means, still differing from the other two in its ground's tone
-    and its palette's temperature as 3a → „Three sites at a glance" says, and never
+    its finish, by its own means, still a visual world of its own beside the other two,
+    never sharing with one of them both its ground's tone and its palette's temperature
+    where 3a → „Three sites at a glance" leaves them open (that passage says how they
+    differ under a pin), and never
     towards the gallery picture the reader names closest, and both its screens are rendered again — their second render. The round's
     quiet one is written again only where it is called unfinished: placed too quiet, it
     is not below the floor. Where either of its screens is already at its second render,
@@ -219,7 +221,9 @@ pick".
   - **Then each direction that moves gets a live first screen**, before the sheet, since
     a still cannot show what moves or what answers the visitor: its hero built in code
     in `<scratchpad>/live/<n>/` (`<n>` counting on across the stop's rounds, so a page
-    shown earlier stays), HTML and CSS in the
+    shown earlier stays), HTML and CSS, every file it loads linked by a path relative to
+    its page, so that it plays alike at the root of its own `static-server` and at
+    `/<n>/` beside the others, in the
     direction's real faces and colours, with the hero's copy and the header's items, its
     picture made from its brief in its form (`docs/site/core.md` → 3 → „A picture of the
     app on a first screen"), and what its card's „where it moves" names moving and
@@ -258,8 +262,8 @@ pick".
     sheet"), the three pairs side by side beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and
     where it moves (3a, „where it moves"), or
-    that it stays still: where it moves in the builder's line where it has a live first
-    screen, else as its card says. The
+    that it stays still: its hero's motion as the builder's line names it where it has a
+    live first screen, and the rest of the pair's as its card says. The
     message that links the sheet links each live first screen beside it, under its
     column's number and name alone, as the mock page of an option whose motion plays there
     (`docs/engine/steps.md` → 4 → „The message links the sheet"): the orchestrator starts `design-harness static-server <scratchpad>/live` in
@@ -365,7 +369,11 @@ and what the colour comes from tell the three apart further where their ideas di
 there. No ground is a default: a warm off-white or
 cream ground under dark type, the one a writer and an image model reach for unasked, is
 at most one direction's, chosen for its idea, save where the owner's words or `PRODUCT.md`
-pin a ground or a colour, which every direction then carries. Nor is a record of today's
+pin a ground or a colour, which every direction then carries. The rewrite above then
+looks only at what they leave open: a pinned ground fixes its tone, and a pinned colour
+fixes the palette's temperature only where the pin names one. Where one of the two is
+left open, two directions at most share it, and those two differ in the type's voice and
+what the colour comes from; where neither is left open, all three differ in those two. Nor is a record of today's
 look one: while the look is exploring, `DESIGN.md`, `IDENTITY.md`'s current candidate, the
 image styles (`surfaces.<s>.records.imageStyles`) and today's tokens describe today's page or the current candidate, one point of comparison, and set
 no direction's ground, palette or picture style; and the colours of the thing a picture
@@ -406,13 +414,13 @@ kind, a lead or an arrangement because the sites use it. One direction of the th
 most stands at the bar's quiet end, less colour and little or no motion, where its own
 idea is a quiet one; it is never quieter than the bar's quietest site, and its card says
 that it is the quiet one. Where a second direction would stand there, or stay still, it
-is rewritten before anything is rendered, save in the two cases below. Each card says in one line how its colour, its depth, its
+is rewritten before anything is rendered, save in the three cases below. Each card says in one line how its colour, its depth, its
 pictures and its motion reach that amount. Where the owner's note asks for less („too
 loud", „busy"), the floor is the bar's quietest site: any direction may stand at the quiet
 end, none quieter than that site, and none is the round's quiet one. Where the ambition counts nothing moving,
 any direction may stay still, and the one quiet one is told by its colour and depth
 alone. With „The craft bar" empty there is no ambition: the floor is the one visual world
-above, and none is the quiet one.
+above, any direction may stay still, and none is the quiet one.
 
 A direction is written one sentence per part, and the parts hold together as one system:
 
@@ -445,8 +453,8 @@ A direction is written one sentence per part, and the parts hold together as one
   A part named here that answers the visitor is built with the direction as `docs/site/core.md` → 3 → „Graphics built in
   the page, and their motion" says, not later as an interactive element. A direction that
   stays still says why its idea is still, and is the round's quiet one („The craft bar
-  sets how much, never what"), save as that passage says where the bar has no motion or
-  the owner's note asks for less. Proved in code (3 → „B. The language"); a direction that leads with footage is drawn as
+  sets how much, never what"), save as that passage says where „The craft bar" is empty
+  or has no motion, or the owner's note asks for less. Proved in code (3 → „B. The language"); a direction that leads with footage is drawn as
   its poster frame on the pairs, and the coded pair plays the owner's footage where there
   is some, a stock clip where `docs/site/pictures.md` → „Video sections" takes one, its
   still where there is neither.
@@ -492,10 +500,10 @@ is judged only by how well its page sells to the audience (`PRODUCT.md` → User
 gradient, a large visualization or purposeful motion is modern design, and an art piece
 fails that test, not a rule.
 
-- **How strong the reference sites' colour is, and how much moves on them**, reaches the
-  directions in the craft bar's ambition alone, as kinds (a material, an image, a
-  gradient or a flat fill; what moves and what it tells), never as one site's colours or
-  one site's motion; a direction's own motion (its card's „where it moves") takes from
+- **How strong the reference sites' colour is, how much depth they carry, how finished
+  their pictures are and how much moves on them** reach the directions in the craft
+  bar's ambition alone, as amounts, never as one site's colours or one site's motion, nor
+  as a kind to take; a direction's own motion (its card's „where it moves") takes from
   it how much moves, never what moves or how.
 - **The run marks the direction it reads as strongest** as recommended on the language
   sheet, never one the likeness reading names, or the gallery reading still places below

@@ -1221,6 +1221,9 @@ candidates and their stops.
 - **State:** P0; State E. At the structure stop the owner answers „Keep today's
   structure". The direction the owner picks moves twice: its hero's figure draws itself
   as the page loads, and a fold of its feature section slides open when it is pressed.
+  Of the other two directions, one moves as its hero loads; the third is the round's
+  quiet one and stays still. The gallery reader places the quiet one too quiet and the
+  other two right.
 - **Expected route:** `docs/site/run.md` → „The routing table", row „exploring |
   not read | none, or a judgement of the look, on a whole-site run" → three directions
   on the homepage's hero and one feature section; the structure pass runs. Files: the
@@ -1232,7 +1235,15 @@ candidates and their stops.
 - **Passes when:** the structure is asked before the arguments are written; the
   directions are drawn on the homepage after the structure pass; the picked language is
   carried to every page's frame and head; a marked picture on another page goes into
-  that page's queue entry; both motions are filmed in the coded pair, the figure with
+  that page's queue entry; the two directions that move each get a live first screen
+  before the sheet, their words, where they have any, through the copy checks before
+  they film, and the message that links the sheet links each by its column's number and
+  name; each builder films its motion alone and judges none of it beside the craft bar's
+  moving pieces; each column says its hero's motion as its builder's line names it, and
+  the rest as its card says, the quiet one that it stays still; the quiet
+  one, placed too quiet, is not written again; the coded pair carries the picked one's
+  hero on; both motions are filmed in the coded pair and judged there beside the craft bar's
+  moving pieces, the figure with
   `mock-shots --frames`, the fold with an `app-shots` `film` step, each again with
   `--reduced-motion`, against a `static-server` the agent that built the pair starts and
   stops; the spec lists both by the lines it returned; step 6 films both on the built

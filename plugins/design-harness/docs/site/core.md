@@ -1401,7 +1401,11 @@ from the layout component the page imports). A whole-site run's inventory:
   strong its colour is, how much depth it carries, how finished its pictures are and how
   much moves on it — the floor of a round's quiet one and,
   under a note that asks for less, of every direction (`docs/site/look.md` → 3a → „The
-  craft bar sets how much, never what"). With it, the capture agent copies the likeness
+  craft bar sets how much, never what"). Every count of kinds it gives (what the heroes lead
+  with, what the colour comes from, whether the grounds are light or dark, how the
+  pictures stand, what moves) measures how much the sites carry: the directions agent
+  reads it for how much, never for what to take. With
+  it, the capture agent copies the likeness
   reading's references (`docs/site/look.md` → 3 → „B. The language"): each site's first
   three slices, `home/index-<width>-s01.png` to `-s03.png`, or, where its `notes.md`
   names one of them covered, the first three it does not, into
@@ -1576,7 +1580,8 @@ from the layout component the page imports). A whole-site run's inventory:
   → 3 → „Then the pairs are read against the calibration gallery" names. Placed too quiet,
   the round's quiet one, a pair under a note that asks for less, and every pair where „The
   craft bar" is empty are not below it. A pair
-  the owner changed, two combined, and a pair at its second render are not written again.
+  the owner changed, two combined, and a pair either of whose screens is at its second
+  render are not written again.
   On a language pair the directions agent
   starts the reading, after its likeness reading (`docs/site/look.md` → 3 → „B. The
   language" → „Then the pairs are read against the calibration gallery"). **A stage C first screen reaches the owner the same way**, its
@@ -1811,7 +1816,12 @@ from the layout component the page imports). A whole-site run's inventory:
   Motion built this way is built in the page, not deferred as a paid clip is
   (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
   picture is built as its still"): every moving piece is filmed and judged from its
-  frames beside the craft bar's moving pieces. One that plays as the page loads or comes
+  frames beside the craft bar's moving pieces. A direction's live first screen is the
+  exception: its builder sees nothing of the craft bar's sites until the language is set,
+  so it films the screen alone, and its motion is judged beside the craft bar's only on
+  the coded pair of the direction picked (`docs/site/look.md` → 3 → „B. The language" →
+  „Then each direction that moves gets a live first screen", „Then the pair is built in
+  code"). One that plays as the page loads or comes
   into view is captured as a filmstrip (`design-harness mock-shots <dir> --surface <s>
   --base <url> --pages / --element <selector> --frames 8`); one a press starts (a fold
   opening, a menu, a part's answer) with one `film` step per motion of `design-harness
