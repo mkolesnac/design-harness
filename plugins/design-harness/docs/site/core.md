@@ -1574,7 +1574,8 @@ from the layout component the page imports). A whole-site run's inventory:
   calls a wireframe, a generated template or a dashboard, is below the craft bar's floor
   and is written again once before the sheet. The exceptions are those `docs/site/look.md`
   → 3 → „Then the pairs are read against the calibration gallery" names. Placed too quiet,
-  the round's quiet one and a pair under a note that asks for less are not below it. A pair
+  the round's quiet one, a pair under a note that asks for less, and every pair where „The
+  craft bar" is empty are not below it. A pair
   the owner changed, two combined, and a pair at its second render are not written again.
   On a language pair the directions agent
   starts the reading, after its likeness reading (`docs/site/look.md` → 3 → „B. The
