@@ -1895,14 +1895,16 @@ from the layout component the page imports). A whole-site run's inventory:
   screens, the spec, any component's header comment, the product facts or the other
   sections; it gets that one crop and, as the site's visitor seeing the product for the
   first time (the section reader's paragraph of `surfaces.<s>.records.reader`), looking for ten
-  seconds, writes: the order its eye took, naming each element it stopped on (first,
+  seconds, writes: first, what it took from the first three seconds, as a visitor who skims
+  takes it, from the heading and what carries it alone; then the order its eye took, naming each element it stopped on (first,
   second, third and on); in one sentence what the section tells the visitor; each
   separate thing the section claims or proves, and for each whether the heading or the
   lead says it; for each block of the section — a picture, a caption, a link with its
   text — what it belongs to: the heading and lead, or another block; and which words it
   takes to describe which picture. A section fails when the first thing the reader
   notices is neither its heading nor what carries it (a picture, a number, a quote, a
-  display line); when it cannot say what the section tells the visitor; when it proves
+  display line); when what it took in those three seconds is not what the section tells
+  the visitor, so that its lead or body must be read for the point; when it cannot say what the section tells the visitor; when it proves
   something its heading and lead do not say and that has no heading of its own (a second
   and a third proof standing under the first one's heading); when a block stands apart —
   the reader cannot connect it to the heading and lead or to another block (a second
@@ -2472,9 +2474,9 @@ from the layout component the page imports). A whole-site run's inventory:
   before and after, beside the gallery reader's place (3 → „Each section beside the
   craft bar" → „The place, printed"). A place is no miss, whatever it moved.
 - **Where the run drew first screens, Assessment A also says what they dared that the
-  build did not** (`docs/engine/directions.md` → „The build path" → „The comp check"), section by section. A difference where the build departs from its
-  picked screen is a miss of the fix rounds (`docs/engine/steps.md` → 6); one the picked
-  screen itself did not keep is reported.
+  build did not** (`docs/engine/directions.md` → „The build path" → „The comp check"), section by section. Each is a departure from the picked screen and a
+  miss of the fix rounds (`docs/engine/steps.md` → 6); what the picked screen itself did not
+  keep of its render was printed beside it on the sheet at C.
 - **The built page's sections are listed again** by Assessment A as at the diagnosis (3
   → „The page's sections, read as a sequence"), and the report prints the list beside
   the before list and the craft bar's. A body the run drew that still comes back as one
