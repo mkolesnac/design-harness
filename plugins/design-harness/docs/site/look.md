@@ -127,7 +127,10 @@ pick".
     only what the owner's words, the site's records or this procedure rule out.** It names
     what the screen holds and never fences it with a list of what it must not: a line of
     the directions agent's own that excludes a gradient, a glow, light, people, colour or
-    motion is its taste, and pushes all three directions towards the same bare page. **No prompt describes a liked or built page, its modules or its stagings,
+    motion is its taste, and pushes all three directions towards the same bare page. While
+    the look is exploring, a record of today's look rules nothing out (3a → „Three sites at
+    a glance"): an image style's rules bind the pictures made in that style, never a
+    direction's prompt. **No prompt describes a liked or built page, its modules or its stagings,
     and no gallery picture goes in as a reference**: a direction described from a kept
     arrangement returns that arrangement. A third-party capture never goes to an image
     generator; a reader that only judges pictures may see the gallery's `references/`.
@@ -391,7 +394,8 @@ a direction reaches it by the means its own idea chooses, and is never written t
 kind, a lead or an arrangement because the sites use it. One direction of the three at
 most stands at the bar's quiet end, less colour and little or no motion, where its own
 idea is a quiet one; it is never quieter than the bar's quietest site, and its card says
-that it is the quiet one. Each card says in one line how its colour, its depth, its
+that it is the quiet one. Where a second direction would stand there, or stay still, it
+is rewritten before anything is rendered, save in the two cases below. Each card says in one line how its colour, its depth, its
 pictures and its motion reach that amount. Where the owner's note asks for less („too
 loud", „busy"), the floor is the bar's quietest site: any direction may stand at the quiet
 end, none quieter than that site, and none is the round's quiet one. Where the ambition counts nothing moving,
