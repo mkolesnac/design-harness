@@ -1853,7 +1853,9 @@ from the layout component the page imports). A whole-site run's inventory:
   reduced motion it reads as its final frame. A part that answers the visitor — the
   pointer moving over it, a press, a drag —, is no ordinary control, no tool worked through to a
   result, and was named by no direction's or composition's card is none of this: it is an interactive element, made once the screens are
-  settled and checked by use, not filmed (5 → „Interactive elements").
+  settled and checked by use, not filmed (5 → „Interactive elements"), but for the steps of
+  one drawn in a canvas, which are filmed to be timed (`docs/site/interactive.md` → „The
+  maker" → „4. How it behaves").
 - **Every first screen is checked for how much it asks the visitor to read** before it
   reaches the owner: one idea per section, a short lead, space around it, and a picture,
   a number or a confident display line carrying the section rather than paragraphs

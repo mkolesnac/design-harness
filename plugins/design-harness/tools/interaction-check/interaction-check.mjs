@@ -44,15 +44,15 @@
  * note. And it must play when a visitor scrolls to it: one more pass puts the pointer still in
  * the window's middle at the page's top and turns the wheel until the frame stands under it,
  * then pictures it 2.5 s and 5.5 s later; one of them must differ from the first, since a page scrolled under a still
- * pointer is not use (`mouse · arrived`), and its first motion must start within 1.2 s of
- * the frame's arrival under the pointer, for a visitor scrolling past. Where the frame already stands under that pointer
- * at the page's top, the move put it there, a use, and the pass is a note.
+ * pointer changes nothing (`mouse · arrived`), and its first motion must start within 1.2 s of
+ * the frame's arrival under the pointer, for a visitor scrolling past. An element in
+ * the first screen is read the same way, with no wheel turned.
  *
  * A miss of use: a state that changes nothing, a control Tab never reaches, a focus that
  * cannot be seen or has no name, a swipe that does not scroll the page, a target under 24 px
  * on a phone, movement where less was asked for, a script error, a page that scrolls
- * sideways. A miss of calm, read off the mouse's pictures against the section at rest (held,
- * where it plays): its frame (`--frame`) runs the window's full width,
+ * sideways. A miss of calm, read off the mouse's pictures against the section at rest (where it
+ * plays, against the picture taken just before each use, `-before`): its frame (`--frame`) runs the window's full width,
  * something changes outside the frame or the section changes its height, one use changes more
  * than 8 % of the window, a faint tint counted by its strength (aim under 4), or moves the
  * section's mean lightness by more than 6 of 255.
