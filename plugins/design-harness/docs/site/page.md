@@ -696,11 +696,12 @@ stylesheet as built are what its first screens are drawn in and checked against 
   language's coded pair — the picked direction's (`docs/site/look.md` → 3 → „B. The
   language"), or, on a run that builds on the candidate, the candidate's own stylesheet
   as built — whose CSS is the language. On the look route the agent that draws the first
-  screens sets the hero's and the feature section's beside the pair's renders, names what
-  each render dared that the screen did not and closes it once (`docs/engine/directions.md` →
-  „The build path" → „The comp check"), after the section reader's recompose where one is
-  made, which keeps the render's scale, staging and strongest move and moves only what the
-  reader's words name; what it cannot close is printed beside the screen on
+  screens sets the hero's and the feature section's beside the pair's renders (its sketches,
+  without the picture maker: „Build paths"), names what each render dared that the screen did
+  not and closes it once (`docs/engine/directions.md` → „The build path" → „The comp check")
+  as soon as the screens are drawn, before the picture, headline and section readers read
+  them; a section reader's recompose then keeps the render's scale, staging and strongest
+  move and moves only what the reader's words name; what it cannot close is printed beside the screen on
   the sheet. **Every section is built in the one language** —
   its type, palette, shape and depth — and a section may bring a module of its own kind
   (a number, a quote, a timeline, an accordion) drawn in that language.
