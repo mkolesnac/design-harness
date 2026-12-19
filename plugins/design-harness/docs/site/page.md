@@ -46,7 +46,9 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   directions (`docs/site/look.md`), a run that builds on the candidate and was asked for
   new content (3 → „B, on a run that builds on the candidate"), and a page rework in the
   settled look. The message before it links one sheet of all of them, each drawn as a whole
-  page (4, below). One call, one question, „Which version should your <page> use?": „Keep today's argument" first,
+  page (4, below). In a part of a creation the question is asked in the language sheet's
+  call instead, the run going on in the recommended argument until then
+  (`docs/engine/create.md` → „A part's start and end" → „Its stops"). One call, one question, „Which version should your <page> use?": „Keep today's argument" first,
   which the owner reads as „Keep today's text",
   and marked „(Recommended)", then the arguments in their order (3 → „The
   arguments, compared"). Every option, today's included, carries the number and the name its column has on the sheet;

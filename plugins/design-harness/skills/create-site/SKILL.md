@@ -40,8 +40,9 @@ it, and those that ask for something this command does not make (`docs/engine/cr
 
 At the question whether to go on with an unfinished creation (`docs/engine/saved-run.md`
 → „An unfinished run"), at the question what to do with a site that exists
-(`docs/engine/create.md` → „What exists already") or with one made and not merged yet (there, 0, item 2), at the questions of the runs it starts (setup's; a design run's
-own stops, none in a page built under `auto`), at the homepage question
+(`docs/engine/create.md` → „What exists already") or with one made and not merged yet (there, 0, item 2), at the questions of the runs it starts (setup's; of a design run's
+own stops, the message and the look, asked in one call, and none in a page built under `auto`:
+`docs/engine/create.md` → „A part's start and end" → „Its stops"), at the homepage question
 (`docs/engine/create.md` → 5), and, once the owner says the work is done, at the lessons
 and the pages' layouts (`docs/engine/create.md` → „The end"). It ends with its work
 committed on its worktree's branch, never merged, the report naming the branch and the

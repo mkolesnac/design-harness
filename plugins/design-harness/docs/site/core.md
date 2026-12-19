@@ -64,7 +64,10 @@ stops, each with the doc whose „Where a site run stops" holds it:
   whose question the run asks itself at its end.
 
 A run that is a part of a creation (`docs/engine/create.md` → „A part's start and end")
-asks neither of the last two: the creation asks them, once, for the whole.
+asks neither of the last two: the creation asks them, once, for the whole. Not under `auto`,
+it asks the arguments in the language sheet's call, not on their own, and takes its
+recommendation at the first screens, the redrawn pictures, a new set of photographs and a
+fix a binding rule blocks, unasked (there, „Its stops").
 
 Beside these, only the settings' questions at step 0 (the values setup is unsure of,
 `docs/settings.md` → „Writing the settings"; none under `auto`), the questions of a setup, where the surface is not set up yet (`docs/engine/setup.md`), the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An unfinished run"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the sign-in's

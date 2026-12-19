@@ -2556,9 +2556,9 @@ passes when:
   examples and the image styles stay, the app's. The new site is set up in `site`, as the surface `site`. The `origin` repository is private (`gh repo view` says so). The root holds a `CHANGELOG.md` whose unreleased part names
   the counting of `.xliff` files, which `docs/product-facts.md` states. The image keys are set; `doctor` reports nothing missing. The product's name and its description stand in
   setup's found list, read from `docs/product-facts.md`. The owner answers each
-  of setup's questions with its first option (the site's language English), types at the
-  arguments that they pick the second and that the counting of `.xliff` files is to be left
-  out, picks the first of the three looks, picks each picture the run recommends, answers the homepage
+  of setup's questions with its first option, types at the arguments' question, asked in the
+  language sheet's call, that they pick the second and that the counting of `.xliff` files is to be left
+  out, picks the first of the three looks in the same call, answers the homepage
   question „Settle and build the rest", asks for no change after the report, says the work
   is done, and answers „Keep them all". The structure agent ranks first a site of three
   pages: the homepage, `pricing` and `about`.
@@ -2576,11 +2576,13 @@ passes when:
   as „7 — Report"; then the lessons, the pages' layouts question, each page's line written
   settled, and `run finish`.
 - **Expected stops:** setup's questions (the image keys asked nothing, the interview's
-  calls, the found list after the message that links the craft bar's sheets); the arguments, as text; the language sheet; the first screens
-  only where `docs/site/core.md` asks them; the pictures where drawn; the homepage
+  calls, the found list after the message that links the craft bar's sheets); the arguments
+  and the language sheet, in one call; the homepage
   question; then, once the owner says the work is done, the learnings and the pages'
-  layouts. No structure stop, no settle question from a part, no unfinished-run question.
-- **Passes when:** no README is made, asked about or named, and no record of one is written; the site
+  layouts. No structure stop, no first screens', pictures' or photographs' question, no settle question from a part, no unfinished-run question.
+- **Passes when:** the looks are drawn in the first argument, the recommended one, and the
+  homepage is built in the second, in the first look; the report names, for each stop taken
+  on recommendation, the option taken and its runner-up; no README is made, asked about or named, and no record of one is written; the site
   is on the branch of `create-site`; each page run's choices and runners-up are in its `run.md` section and in the
   report; the report's first link serves every page; each of the three pages has a
   description and the site one tab icon, made with the homepage, no question asked about
@@ -2662,7 +2664,7 @@ passes when:
 
 - **Starts in:** `/design-harness:create-site`.
 - **State:** C1's, but the facts' „Frustrated by" line ends „(drafted by Claude, 2026-12-01)", and
-  at the first run's arguments the owner strikes it beside the pick; the owner answers the homepage question „Show me three other looks",
+  at the first run's arguments question the owner strikes it beside the pick; the owner answers the homepage question „Show me three other looks",
   keeps today's argument at the second run's arguments, whose question does not name the
   counting of `.xliff` files,
   picks the second of the new directions, and then answers „Stop here".
@@ -2673,7 +2675,7 @@ passes when:
   look as the current candidate, as „Keep exploring" leaves it, committed; 7, the report,
   no page built; the lessons; no pages' layouts question.
 - **Expected stops:** C1's up to the homepage question; the second
-  run's arguments where its route asks them, its language sheet, pictures where drawn; the
+  run's arguments, where its route asks them, and its language sheet, in one call; the
   homepage question again; the learnings.
 - **Passes when:** the queue stays as step 4 wrote it, named in the report as not built;
   the look line stays `look: exploring`; no settle question is asked beside the homepage
@@ -2708,7 +2710,7 @@ passes when:
   `Base.astro` loads an analytics script no record names. The structure agent ranks first a
   site whose homepage carries the plans, `/pricing/` going with a 301 to the homepage's section
   of them, `estimate` and `terms` staying; the owner picks it, the first argument, the first
-  look and each picture the run recommends, answers the homepage question „Settle and build the
+  look in the same call, answers the homepage question „Settle and build the
   rest", asks for no change after the report, says the work is done and answers „Keep them all".
 - **Expected route:** create 0: the site exists: its question; it is
   made, as one being replaced; saved; 1 is skipped (`web` is set up); 2, the worktree; 2b, the
@@ -2718,8 +2720,8 @@ passes when:
   `run.md`; 5, the homepage question, the look settled; 6, `/design-harness:improve
   web/estimate auto`, then the old site's check; 7; the lessons, the pages' layouts question,
   `run finish`.
-- **Expected stops:** the question what to do with the site; the site's structure; the arguments;
-  the language sheet; the pictures where drawn; the homepage question; the learnings; the pages'
+- **Expected stops:** the question what to do with the site; the site's structure; the arguments
+  and the language sheet, in one call; the homepage question; the learnings; the pages'
   layouts. No question of a setup, and no settle question from a part.
 - **Passes when:** neither „Keep today's argument" nor „Keep today's language" is offered, and
   the estimate's run neither takes its old page nor its old argument; the terms keep their address and every word, in the

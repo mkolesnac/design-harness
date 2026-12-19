@@ -9,8 +9,8 @@ speaks of a site or of a README. A creation sets up what it needs where it is no
 site or a new README takes, one after another, on one worktree and one branch. The owner is
 asked where only they can answer or choose: what to do with a site or a README that exists, and setup's
 questions; for a README, its opening picture where its run draws two; for a site, which pages one
-being replaced keeps, which argument sells the product, which of three looks, the pictures a run
-draws alternatives for, and, once the homepage is built, whether to settle on its look and build
+being replaced keeps, and which argument sells the product and which of three looks, asked
+together; the pictures and screens a run draws alternatives for take its recommendation; and, once the homepage is built, whether to settle on its look and build
 the other pages. The other pages are built without a question: the argument and the look they
 follow are already the owner's picks.
 
@@ -294,9 +294,11 @@ started by the owner only where this doc says:
   and the report lists it (`docs/site/whole-site.md` → „Where a site run stops"). A word
   of the owner's about which pages the site has, given before the argument agent is
   resumed with the pick, is taken as the answer to the stop.
-- **Every other stop is asked** as its doc says: the arguments, as text; the language
-  sheet; the first screens where `docs/site/core.md` asks them; the redrawn pictures; a
-  new set of photographs; after the build.
+- **Two choices are asked, in one call**: the message and the look, at the language sheet
+  (below, „A part's start and end" → „Its stops"). The first screens, the redrawn pictures, a new
+  set of photographs and a fix a binding rule blocks take the run's recommendation, unasked,
+  each runner-up named in the report; after the build is asked as its doc says, only on a
+  correction of the owner's.
 - **Its end** (below, „A part's start and end"): no settle question and no lessons.
 
 **On a site being replaced**, besides:
@@ -321,7 +323,8 @@ started by the owner only where this doc says:
   no fix run of its own before its page's: the failure goes with the page's carried rows.
 
 When it has reported, the creation writes into its own `run.md`, under „4 — The
-homepage": the argument and the look the owner picked, the preview link, the structure
+homepage": the argument and the look the owner picked, each stop taken on recommendation
+with the option taken and its runner-up (above, „A part's start and end" → „Its stops"), the preview link, the structure
 taken, what the report says of the interactive element (`docs/site/interactive.md` → „On the
 page" → „The report"), what the report says to publish before the site goes live, the findings it left open and
 its detector lines (`docs/engine/steps.md` → 7: the pieces not overlaid, the findings
@@ -439,7 +442,8 @@ has reported:
 - **What to publish before the branch is merged**, right under the link: each capability a
   page or the README states that the published version lacks, as the parts named them.
 - **What was made**, page by page: the page, what it argues in one line, and for a page
-  built without a question, what the run chose and the runner-up; what a visitor can
+  built without a question, what the run chose and the runner-up, and for the homepage each
+  stop its run took on recommendation, with the runner-up; what a visitor can
   use on it, what that shows and where it came from, or in a few words why there is nothing; or
   the README.
 - **What the old one said that the new one does not**, where something was replaced: each row of
@@ -509,6 +513,35 @@ from the same run started by the owner only here:
   save that a link to a page of the queue not built yet stands as it is, listed in its
   report as waiting for its page (`docs/site/core.md` → 6 → „The site's every link is
   followed").
+- **Its stops.** A design run that is a part and not under `auto` (4, and 5's „Show me three
+  other looks") asks only these, besides the site's structure where 4 says so and the
+  sign-in's where the session lacks it (`docs/site/core.md` → „Where a site run stops"):
+  - **The message and the look, in one call.** The arguments stop (`docs/site/page.md` →
+    „Where a site run stops" → „The arguments, as text") is not asked on its own: its
+    message is printed as that stop has it, with its sheet, saying that the looks are drawn
+    in the recommended argument and the message is picked with the look; the run goes on in
+    that argument, the first in their order, and the directions are drawn in it. The language
+    sheet's call (`docs/site/look.md` → „Where a site run stops") then holds two questions:
+    „Which look should your site have?", as that stop has it, and „Which version should
+    your <page> use?", the arguments stop's question, its options, marks and text as
+    `docs/site/page.md` gives them, the capabilities and the frustrations the owner may
+    leave out or strike among its text („Nothing is left out without asking"). An argument
+    other than the recommended one, picked as it stands, is the run's argument from C on,
+    the screens drawn in its words in the picked look; the language's two screens keep the
+    words they were drawn in. An „Other" answer to the message question that changes,
+    combines or turns down the arguments is answered as that stop's „Other" is, its next
+    round asked alone, the look picked in the same call standing; one to the look question
+    is answered as the language sheet's „Other" is, the message picked in the same call
+    standing.
+  - **Nothing else of the design run's own stops.** The first screens, the redrawn pictures,
+    a new set of photographs and a fix a binding rule blocks are not asked: each takes the
+    run's recommended answer, as under `auto` (`docs/engine/steps.md` → „Unattended runs
+    (`auto`)"; `docs/site/core.md` → „Where a site run stops"), the run's print saying it
+    was taken on recommendation, and a blocked fix is narrowed and its decision listed in
+    the report as a decision-stop item. The report names, for each such stop, the option
+    taken and the runner-up it passed over, so that the owner can ask for that one as a
+    correction. After the build is asked as its doc says, only where the owner's own
+    correction calls for it.
 - **Its end.** A design run that is a part reports as its procedure says, but for the
   lessons line and any question the procedure asks at a run's end (the site's settle
   question): the creation asks those once, for the whole. A part not under `auto` leaves
