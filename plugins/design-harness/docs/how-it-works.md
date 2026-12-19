@@ -874,9 +874,9 @@ flowchart LR
   something that isn't set up ends with one line that says so.
 - **For a site that exists**, setup reads its pages before it asks you anything. It takes the
   language, the product's name, price and description, and any contact details from there, and
-  shows you what it found in one numbered list to confirm. It asks only what your pages can't
-  say: who your visitors are, which sites you'd like yours to match, and, where it finds
-  customers' quotes, whether the people quoted agreed. So a small request isn't held up by a long interview. The points
+  shows you what it found in one numbered list to confirm. What your pages can't say, such as
+  who your visitors are, Claude drafts and adds to the same list. It asks a question of its own
+  only where it finds customers' quotes: whether the people quoted agreed. So a small request isn't held up by a long interview. The points
   below on answers, drafts and sites to match hold for an existing site and a new one alike.
 - **For a new site**, setup interviews you. It starts with what a convinced
   visitor can do today (start using the product, ask for early access, join a waitlist or
@@ -884,9 +884,10 @@ flowchart LR
   it is, what it does and who it is for. This is the only time it asks what the product
   does. If it finds no description, it first asks where it can read about the product
   (see below).
-  Then it asks the site's language and the country you sell to, or whether you sell
-  worldwide; who visits; the offer and its price; and sites as well made as you want yours
-  to be. The questions use plain words, with no design or marketing terms.
+  Everything else is drafted or looked up, not asked: the site's language, the country you
+  sell to (worldwide unless your files name one), who visits, the price and the sites to
+  match. You check it all in the numbered list at the end. Only the product's name is asked,
+  and only when no file gives it. The questions use plain words, with no design or marketing terms.
 - **Proof is looked up, not asked.** Proof is what a visitor can check for themselves:
   customers' quotes, a dated track record, a guarantee in writing or a way to reach a person.
   Setup looks for it in your files and on your pages, and also notes who runs the site.
@@ -916,18 +917,15 @@ flowchart LR
   marked with the file it was found in, and you answer once: all correct, or the numbers
   to correct, with the right answer. If
   you type the description itself at that first question instead, setup takes it as your description and doesn't ask for it again.
-- **You don't need every answer.** Where you may not know yet, such as who your
-  visitors are, Claude proposes up to three answers drawn from your
-  description. You tick every one that rings true, type your own, or answer "I don't
-  know". A best guess is enough. Each answer you pick is written down with the note
-  "proposed, picked by the owner" and the date. That note tells you and later runs that
-  this answer is your best guess, not something you know for sure. An answer of "I don't
-  know" leaves the question open, and runs don't rely on it. Facts, such as the price or what the product never does, are never
-  proposed: you type them, confirm what the files you pointed to say, say there is none
-  yet (no price yet, for example), or leave them open. You type an answer under
-  "Other", which every question offers; where a question expects you to type, it says
-  so. Where visitors can only join a waitlist, setup skips the price unless your files, your
-  existing site or an earlier answer of yours gives one.
+- **You don't need every answer.** Where you may not know yet, such as who your visitors
+  are, Claude drafts the answer from your description and marks it "drafted by Claude",
+  with the date. That note tells you and later runs that it is Claude's guess, not
+  something you said. Facts, such as the price or what the product never does, are never
+  drafted. Setup takes them from your files, or writes them down as none yet, so no page
+  shows a price or promises a limit you didn't give. Either way they stand in the numbered
+  list, where you give the real one by typing its number and the answer. You type an
+  answer under "Other", which every question offers; where a question expects you to type,
+  it says so.
 - **A product that isn't open yet gets a normal site.** The pages describe your product in
   the present tense, like any other product's site, and never say that it is still being
   built. The button tells visitors where things stand: it asks them to request early
@@ -940,7 +938,7 @@ flowchart LR
   things you should have to know: what your visitors do today instead of using your
   product, what frustrates them about it, why they might say no, how they find you,
   what they should take the product for, and what customers gain from it. Setup doesn't
-  ask them. Claude writes the answers itself, from your description, your visitors and
+  ask them. Claude writes the answers itself, from your description, the visitors it drafted and
   what the product does, with three benefits among them. Each benefit says what the
   customer ends up with, such as the finished thing or the hours saved, not a step the
   product takes. The first benefit answers the frustration. It marks each with the note "drafted by Claude" and the
@@ -950,10 +948,11 @@ flowchart LR
   you can correct any of them in your next message (see "At the end", below). Runs build on the
   drafts but also try other angles on real pages. When you approve a homepage, the order of benefits it
   leads with is written down for later runs.
-- **Sites to match.** You don't need to know any sites already: Claude can find up to six,
-  show you their homepages on one picture, and you tick the ones that look well made to
-  you. Runs hold your site to their finish, and its words to their tone. You are never asked why you like a site. If you tick none, the list stays empty,
-  and you can add sites to it later.
+- **Sites to match.** You don't need to know any sites: if you name none in your words,
+  Claude finds up to six well-made ones, shows you their homepages on pictures, and picks the
+  three that look most finished. They stand in the numbered list, so you can swap in others
+  or say none. Runs hold your site to their finish, and its words to their tone. You are
+  never asked why you like a site, and you can add sites to the list later.
 - **For an app**, setup drafts the notes from your code and lists them for you to
   confirm or correct in one answer. The notes include where your app's e-mails are built, and which e-mails
   keep their text outside your code. Setup doesn't ask for usage figures (how much a new

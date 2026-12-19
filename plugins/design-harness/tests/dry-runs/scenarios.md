@@ -290,7 +290,7 @@ Each run's **State** line names what differs from this.
   without a question, and a run's Expected stops do not name them.
 - **The owner** answers every stop with the option the procedure marks „(Recommended)",
   unless the run says otherwise; a stop that marks none is a finding (a setup's
-  interview, whose marked options are the craft bar's „Find some for me" and the found list's
+  interview, whose marked option is the found list's
   „All correct", its U2 call, whose marked options are the
   sign-in's and the found list's, and its R2 call, whose are the look's and the found
   list's, are answered as N1's, N5's, N6's, N7's, N8's, N9's and N11's States say; the
@@ -2576,7 +2576,7 @@ passes when:
   as „7 — Report"; then the lessons, the pages' layouts question, each page's line written
   settled, and `run finish`.
 - **Expected stops:** setup's questions (the image keys asked nothing, the interview's
-  calls, the craft bar's sheets, the found list); the arguments, as text; the language sheet; the first screens
+  calls, the found list after the message that links the craft bar's sheets); the arguments, as text; the language sheet; the first screens
   only where `docs/site/core.md` asks them; the pictures where drawn; the homepage
   question; then, once the owner says the work is done, the learnings and the pages'
   layouts. No structure stop, no settle question from a part, no unfinished-run question.
@@ -2746,14 +2746,15 @@ passes when:
   and the Markdown and text files under its `docs/` (read in full by the walker, as the
   run reads them) are the brief; its `site/`, `app/` and `scripts/` are code. At the found list, which holds every answer the brief gives, the owner answers „All correct",
   marked with the file it was read in („(from profile's docs/product-facts.md)"); at the
-  description, the drafted option („(written from profile's …)"). The owner's other interview answers: what a convinced visitor can do today,
-  „Start a trial", typed under „Other" unless the drafted option is that one; language `en`, market
-  `us`; one visitor (the freelance translator of the fixture's persona card, whose objection,
-  „my spreadsheet already does it", and arrival, a colleague's mention, the brief states:
-  `docs/design/audience/reader.md`); the offer: Wordbill,
-  its plans, never translates anything; the craft bar „Leave it open"; trust: the brief names
-  no one who runs the site and no proof, so nothing of it is asked. Each answer in the owner's own words that the brief does not give is
-  typed under „Other". Every other question of the interview: „Leave it open", or on a bet „I don't know". The repository holds no app of the product.
+  description, the drafted option („(written from profile's …)"). What the brief gives, and
+  so the found list holds: what a convinced visitor can do today (a trial, as „Start a
+  trial"), the language `en` and the market `us`, one visitor (the freelance translator of the
+  fixture's persona card, whose objection, „my spreadsheet already does it", and arrival, a
+  colleague's mention, the brief states: `docs/design/audience/reader.md`), the offer: Wordbill,
+  its plans, never translates anything. The owner names no site to match: the candidates' agent
+  runs, and at the found list the owner's one correction is the craft bar's line, „none", so
+  the craft bar stays empty; trust: the brief names
+  no one who runs the site and no proof, so nothing of it is asked. Every other question of the interview: „Leave it open". The repository holds no app of the product.
 - **Expected route:** create 0 (no unfinished creation; a site to make; saved as „0 — The start"); 1, setup in the same session, a part of the creation:
   `docs/engine/setup.md` step 1 (`doctor`, nothing to fix), step 2 (the keys' question), step 3
   (no settings file: `design-harness setup --dry-run --json` finds no surface, exit 1, so no
@@ -2786,11 +2787,10 @@ passes when:
   „exploring | not read | none … on one page", the files as S1.
 - **Expected stops:** in the setup, the keys' question,
   the interview's calls (for this State: the source question; topic 1's second call only
-  for what the brief does not answer; the language's call, with the visitor's question;
-  the offer's call, holding the craft bar's first question and only what the brief does
-  not answer of the name, the plans and what it never does; no call for trust;
-  and the found list, alone in the interview's last call, the craft bar left open bringing
-  no sheets — the benefits are not asked) — neither the starter site nor the commit is asked,
+  for what the brief does not answer; no call for the language, the market, the visitor or
+  the craft bar, which are found or drafted; no call for the offer, the brief giving the
+  name; no call for trust; and the found list, alone in the interview's last call, after the
+  message that links the craft-bar candidates' sheets — the benefits are not asked) — neither the starter site nor the commit is asked,
   and no settings question, setup being unsure of nothing; in `improve`, the arguments →
   the language sheet → the learnings → the settle question.
 - **Passes when:**
@@ -2800,10 +2800,12 @@ passes when:
     does); it commits what it wrote on the branch the session sits on and says so in its report;
   - the source question is the interview's first call, asked once; the folder typed is
     read for its `README.md` and the Markdown and text files under its `docs/`, never its
-    code; no question the brief answers is asked but the who-arrives bet, asked in the language's
-    call with the brief's visitor first and marked „(from profile's
-    docs/design/audience/personas.md)"; every other answer the brief gives stands in the
-    found list, marked
+    code; no question the brief answers is asked, and none asks the language, the market,
+    who arrives or the sites to match: the brief's visitor stands in the found list marked
+    „(from profile's docs/design/audience/personas.md)", the market `us` marked by the same
+    file, and the craft bar as the three sites Claude picked from the candidates' sheets,
+    each „(picked by Claude, 2026-12-07)", until the owner's correction empties it; every
+    other answer the brief gives stands in the found list, marked
     „(from profile's <file>)", the folder by its name (`profile`) and the file by its path
     within it, confirmed by one question, and no fact is proposed; no question asks how far along the product is, and what a convinced visitor can do today is asked or listed once, and nowhere after; the
     description, and that answer where the brief shows one, stand in the found list marked
@@ -2870,37 +2872,42 @@ passes when:
 - **State:** as N1's machine and keys. The owner is no designer and has only an idea.
   The interview's answers: at the source question „Nowhere yet" (the idea is described nowhere
   else); what a convinced visitor can do today „Join a waitlist", the product described as „An
-  app that turns a freelance translator's finished job into an invoice"; language `en`,
-  market `us`; the visitor: the who-arrives question's first option; the offer's call: the name „Wordbill"
-  typed, what it never does „Leave it open"; the craft bar „Find some for
-  me" (the candidates' agent keeps six sites, on two sheets of three), then on the sheets one site ticked on each; at the found list,
-  its line of what was not found corrected under Other with the contact path typed („hello@" the
-  product's own domain, as the owner types it), nothing else corrected.
+  app that turns a freelance translator's finished job into an invoice"; the name „Wordbill"
+  typed at the name's question. The owner names no site to match: the candidates' agent keeps
+  six sites, on two sheets of three. At the found list two lines are corrected under Other:
+  the line of what was not found, with the contact path typed („hello@" the product's own
+  domain, as the owner types it), and the craft bar's, with two sites typed by their
+  addresses, one from each sheet; nothing else is corrected.
   The repository holds no app of the product.
 - **Expected route:** create 0 and the setup's steps 1–3 as N1; step 4 → `docs/site/setup.md`: S1 with the source question
-  first, answered „Nowhere yet", then what a visitor can do today with the description, the candidates' agent started in the background at the offer's call and the
-  sheets asked as the interview's last call once it has returned; S2–S4 as N1; S5 on
-  the two ticked sites, their homepages moved from the candidates' folder into the
+  first, answered „Nowhere yet", then what a visitor can do today with the description, the
+  language (`en`, from the owner's words), the market (`worldwide`) and the visitor drafted,
+  the candidates' agent started in the background, the name's question, and the found list
+  asked as the interview's last call once it has returned, after the message that links its
+  sheets; S2–S4 as N1; S5 on
+  the two sites the owner typed, their homepages moved from the candidates' folder into the
   snapshot folder before S5's agent starts, which takes their crops only; the everyday
   section and step 5 as N1. Then `improve` as N1's second half: the project's only surface, `site`,
   routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
   page", with the image keys as N1's (none).
-- **Expected stops:** in the setup, the keys' question, the interview's calls (five for this
-  State: the source question, what a visitor can do today with the description, the language with the visitor, and the offer one each;
-  the sheets one, the found list beside them; no call for trust, and none after the
+- **Expected stops:** in the setup, the keys' question, the interview's calls (four for this
+  State: the source question, what a visitor can do today with the description, the name,
+  and the found list; no call for the language, the market, the visitor, the price or the
+  sites to match; no call for trust, and none after the
   correction, which says what the human path is); in `improve`, as N1's.
 - **Passes when:**
-  - no question asks the price or of trust: the price is written „None yet."; proof from
+  - no question asks the price, what it never does or of trust: the price is written
+    „None yet." and what it never does „None named by the owner yet.", both named in the
+    found list's line of what was not found; proof from
     peers, a public record and accountability in writing absent, not open; who runs the
     site „Not named on the site."; the human path the address as typed, unmarked; the found
     list held one line naming every slot not found, and who runs the site, in plain words;
   - no question asks what the product does a second time: `site/product-facts.md` → „In
     one paragraph" holds the description as the owner typed it;
-  - the who-arrives question, asked in the language's call, is the interview's only
-    bet: at most three proposals marked „(proposed)", „I don't know" last, a
-    multi-select ending „Your best guess is fine: tick every one that applies."; no
-    option proposes the name, a price, a customer, a trust slot's content or a
-    capability the description does not name;
+  - no question asks the language, the market or who arrives: the found list holds the
+    language `en`, the market `worldwide` „(drafted by Claude: nothing names one country)",
+    and the visitor, written into the persona card as `Market: worldwide.`; no draft names a
+    price, a customer, a trust slot's content or a capability the description does not name;
   - no question asks what the visitor does today, what frustrates them, why they say no,
     how they arrive or what the product is sold as: the persona card holds what they do
     today, why they say no and how they arrive, drafted for the picked visitor, the
@@ -2909,11 +2916,10 @@ passes when:
     and what that costs them, then the effort where today's way plainly costs it, as they would say it, judging no other product — and why they say no, and `PRODUCT.md` → „Positioning" what it is sold as, each
     ending „(drafted by Claude, 2026-12-07)", none stating a number, price or customer,
     and each listed under the report's „Drafted for you";
-  - the who-arrives question's first option is the freelance translator the typed
-    description names, marked „(from your answer)", the others proposals; the picked
-    visitor is written unmarked in `PRODUCT.md` and the persona card, as the owner's word,
-    and no line carries „(proposed, picked by the owner, …)"; the readers' paragraphs
-    carry no mark; the name, typed, carries none;
+  - the found list's visitor is the freelance translator the typed description names,
+    marked „(from your answer)", and no other; it is written unmarked in `PRODUCT.md` and
+    the persona card, as the owner's word, and no line carries „(proposed, picked by the
+    owner, …)"; the readers' paragraphs carry no mark; the name, typed, carries none;
   - the product facts carry the stamp `Verified by the owner: 2026-12-07.`, which
     `defaults.facts.stampPattern` matches, and under it the line „Stage: waitlist,
     2026-12-07. A visitor leaves their address and cannot start alone yet.", then „Read
@@ -2931,11 +2937,13 @@ passes when:
   - no question asks which benefits the homepage leads with or in what order: the
     product facts' „Ranking" reads „None yet: until the owner settles the homepage, the
     benefits' order stands in for it.", and no Open line names the ranking;
-  - the craft bar holds the two ticked sites, each `- https://<site>/ (picked by the
-    owner, 2026-12-07)`, no reason asked; the four unticked sites are filed nowhere; the
-    gallery's `references/` lines name each crop's site without a reason;
-  - no question or option uses a design or marketing term, and the sheets' question
-    shows pictures, never names a style;
+  - the found list's craft-bar line named the first three sites of the agent's order,
+    „(picked by Claude, 2026-12-07)", after a message that linked both sheets through
+    `design-harness show`; the craft bar holds the two sites the owner typed, each
+    `- https://<site>/ (picked by the owner, 2026-12-07)`, no reason asked; the other four
+    are filed nowhere; the gallery's `references/` lines name each crop's site without a reason;
+  - no question or option uses a design or marketing term, and no question asks about the
+    sheets;
   - in `improve`, every line a page writes about a capability says what the product
     does, in the present tense; no line says the product is still being built or not
     available yet, and none says a visitor can start today; the arguments' and the first
@@ -2956,7 +2964,9 @@ passes when:
   the key file, `ffmpeg` present, the playwright-cli skill installed. The `origin`
   repository's issues are off (`gh repo view` says so). The site's dependencies are installed in
   the main tree, and its dev server, once started, serves the fixture site's pages. The
-  owner confirms the found list (the two drafts among it); who arrives, the first option; the craft bar „Leave it open"; at the found list, „All correct". Every other question: „Leave it open", or on a bet „I don't know".
+  owner names no site to match; at the found list, which holds topic 1's two drafts, who
+  arrives and the three sites Claude picked, the owner's one correction is the craft bar's
+  line, „none". Every other question: „Leave it open".
 - **Expected route:** `improve`'s step 0: `config show` succeeds but warns „no records for web",
   so the settings stand; the note's problem is found on the site's `pricing` page, so the
   surface is `web` (item 3), which is not set up: one line says so and what follows, then
@@ -2972,26 +2982,26 @@ passes when:
   line „No per-invoice fees and no lock-in. Cancel any month." (on `/pricing/`), and no
   named quote, dated record or operator's details. No source question (the repository describes
   the product, in its product facts); topic 1's two answers, the language, the name, the plans
-  and price and what the product never does go into the found list, the facts before a page;
-  what is left of topics 2 to 4 is one call. S2 writes `site/PRODUCT.md` alone;
+  and price and what the product never does go into the found list, the facts before a page,
+  with the market and who arrives, found or drafted; nothing is left of topics 2 to 4 to ask;
+  the candidates' agent runs in the background. S2 writes `site/PRODUCT.md` alone;
   S3 does not run (the site exists); S4 keeps `site/CLAUDE.md`;
   S5 is skipped (no craft-bar site); `web`'s everyday section, rewritten with the text it held;
   step 5, the commit, the report, its record closed. Then the request, at item 4: routed to
   `docs/site/run.md`, whose „The scope" finds `pricing` and whose routing table gives row
   „exploring | not read | names a change on the current page" → maintain, fixes only; walk to
   there — the rest is the maintain route's, which set 3 walks.
-- **Expected stops:** the interview's calls (one for what is left of topics 2 to 4: who arrives,
-  the craft bar's first question, and the market and what the product never does only where
-  neither the repository nor a page says; no call for trust, the site holding no named quote;
-  the found list, alone in the interview's last call); nothing else, the request going on
+- **Expected stops:** the interview's one call, the found list's (no call for topics 2 to 6;
+  no call for trust, the site holding no named quote); nothing else, the request going on
   unasked.
 - **Passes when:**
   - the site is read before the first question, through `page-text` on the dev server of
     this tree, never the deployed site, and a server the run started is stopped once
     read; no question asks the language, the name, the price, what the product is or what a
-    visitor can do today: each is in the found list, marked with the file or the page it was read
-    in, and the owner is asked in two calls before the request goes on, the found list's
-    among them;
+    visitor can do today, and none asks the market, who arrives or the sites to match: each
+    is in the found list, marked with the file or the page it was read in, or as Claude's
+    draft or pick, and the owner is asked in one call, the found list's, before the request
+    goes on;
   - nothing is asked of trust: the found list holds a human path, the e-mail address
     marked „(from your site's /)", accountability in writing, the price and the
     cancel-any-month line marked „(from your site's /pricing/)", each in the site's words,
@@ -3013,14 +3023,15 @@ passes when:
   command, the owner answering „Continue"; (b) `/design-harness:improve`, nothing after it, the
   owner answering „Start fresh".
 - **State:** N9's. One unfinished setup is saved, from the day before, for the request of (a).
-  Finished: steps 1 to 3, the site read, and the call for what was left of topics 2 to 4, the
-  owner having typed who arrives in their own words and left the craft bar open. It was
-  cut short at the found list, which nobody answered.
+  Finished: steps 1 to 3, the site read, and the drafts of topics 2, 3 and 6, the
+  candidates' agent returned and its picks noted in `run.md`. It was cut short at the found
+  list, which nobody answered.
 - **Expected route:** the unfinished setup is listed and the command is about it: (a) by its surface,
   asked at `skills/improve/SKILL.md` → „A surface not set up yet", once item 3 of its „Step 0" has
   picked `web`; (b) with no argument, asked at item 2. (a) The saved setup is
   resumed in the tree the session sits in, no worktree entered; `run.md` is read; the interview
-  goes on at the found list, what the site's pages gave taken from `run.md`; once the setup is finished, the request typed, at item 4. (b) The
+  goes on at the found list, what the site's pages gave and the drafts taken from `run.md`,
+  the sheets linked again; once the setup is finished, the request typed, at item 4. (b) The
   saved setup's request is taken up from the beginning: its surface, not set up; the setup starts
   with `run start --command setup --replace`, which prints the old answers; its steps run as in any
   setup; each question an earlier answer fits is left out, its answer in the found list; then the
@@ -3029,9 +3040,9 @@ passes when:
   two alone and in (b) with „Bring everything up to date" third, since the README is set up and
   can be brought up to date; then (a) the found list; (b) the interview's calls for what is left unanswered, then the
   found list.
-- **Passes when:** (a) asks nothing the owner answered the day before; (b) lists each earlier
-  answer to the interview in the found list, marked „(your earlier answer)", and writes none the
-  owner has not confirmed there; in neither is the request lost or asked for again; neither
+- **Passes when:** (a) asks nothing before the found list and drafts nothing again; (b) finds
+  no earlier answer to print, nobody having answered the old setup, and makes its drafts afresh,
+  in the found list as a new setup's are; in neither is the request lost or asked for again; neither
   writes over a record; and no key or password is in the saved run.
 
 ### N7 — a request on a README that is not set up yet
@@ -3125,21 +3136,21 @@ passes when:
   so the interview opens with the source question; the owner answers „Nowhere yet" there; the
   question of what a convinced visitor can do today „Start a trial", typed (the README shows no way to start, so none is drafted);
   at the found list, the drafted description corrected under „Other" by its number: „Bills
-  a translation job from a file's word count"; language `en`, market `us`; the product's name, found as
-  „wordbill-cli", corrected there too, to „Wordbill"; the craft bar „Leave it open"; every other question „Leave it open", or on a bet
-  „I don't know".
+  a translation job from a file's word count"; the product's name, found as
+  „wordbill-cli", corrected there too, to „Wordbill"; and the craft bar's line corrected to
+  „none"; every other question „Leave it open".
   - **Expected route:** create 0: a site to make; 1, the setup, a
     part of the creation: step 1 as (a); step 2 passed over (`readme` has its records); step 3:
     `config show` succeeds with no „no records" warning; a new site in `site/`;
     step 4 → `docs/site/setup.md`: S1, S2, S3 (the starter site), then the
     settings by `setup --dry-run --json --surface site` (nothing unsure), then
     `setup --yes --surface site`, `readme` kept as it is; S4; no S5 (the
-    craft bar left open); `site`'s everyday section into `site/CLAUDE.md`; step 5.
+    craft bar corrected to none); `site`'s everyday section into `site/CLAUDE.md`; step 5.
   - **Expected stops:** the interview's calls; no keys' question, no settings question.
   - **Passes when:** the found list holds a draft „(written from this repository's README.md)" saying what
     the tool does and no audience, noting „who it is for: not said" (the README addresses no
-    one), the owner's correction then written as their words and the who-arrives question
-    asked again from it, drawn from the README, never from
+    one), the owner's correction then written as their words and who arrives drafted again
+    from it and listed under „Drafted for you", drawn from the README, never from
     `docs/readme/`; the settings keep `readme` as (a) wrote
     it and add `site`, kind `site`, root `site`; topic 7 makes no call, and the found list
     holds its three lines: who runs the site, not named on the site, this repository's
