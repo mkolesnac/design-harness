@@ -137,7 +137,12 @@ pick".
     The directions agent opens each render and holds it to 3a → „A direction's pictures show
     the thing itself" and „An invented example never leads the page": an image model stages a
     thing its prompt did not, and draws an example's photograph and headline larger than
-    asked. It also sets the three heroes side by side and holds them to 3a → „Three sites
+    asked. It holds each render to its own card too, since an image model sets type between
+    the steps it was given, drifts off a palette and garbles lettering, and a pair drawn
+    worse than its language loses at the sheet for its drawing: the headline, the lead and
+    the labels stand at clearly different steps, in the order the card's scale gives them;
+    the colours are the card's palette and grounds; and the headline and the lead are
+    whole words, as the prompt gave them. It also sets the three heroes side by side and holds them to 3a → „Three sites
     at a glance": an image model drifts towards one ground and one palette, and a hero
     that reads as another direction's page is made again with its ground and palette named
     in its prompt. A render that breaks any of these where the owner's words did not ask for it is made once
@@ -218,7 +223,11 @@ pick".
     too quiet is not written again for it, and goes on the sheet with the reader's words;
     one called unfinished is written again as above. Without the picture maker
     (`docs/site/core.md` → „Build paths" → „Without image generation") the pairs are HTML
-    sketches, and none is written again for being called unfinished, a sketch standing in
+    sketches, each screen's page given the live first screen's craft pass (below) by the
+    directions agent before this reading, its tokens file beside the page, its `<url>` the
+    `static-server` the agent starts on the page's folder (`docs/site/core.md` → 3 →
+    „Graphics built in the page, and their motion" says how a mock is served), and what the
+    pass leaves off the card in the pair's caption; none is written again for being called unfinished, a sketch standing in
     for a finish it cannot show: only one placed too quiet is below the floor, and the
     sheet says the pairs are sketches. A pair redrawn for the owner's change, or
     two combined, is read the same way, in folders numbered on from the last, its placement printed in its caption; it is not
@@ -256,16 +265,52 @@ pick".
     resumes the argument agent once with all their strings and the evaluator's JSON, then
     resumes each builder with its answer: what failed, to reword it once, or that all
     passed. Then the builder renders its picture, holds its screenshot beside the hero's
-    render (the comp check above), films its motion as `docs/site/core.md` → 3 →
+    render (the comp check above), gives the page its craft pass (below), films its motion as `docs/site/core.md` → 3 →
     „Graphics built in the page, and their motion" says, less the judging beside the craft
     bar's moving pieces, which waits for the coded pair (a motion whose own films fail is
     rebuilt once, then dropped from the page and named so in its column's caption), and
     returns the page's folder, its films, the one line that names what moves, what starts
     it and what it tells, and what the render dared that the page did not. A builder with
-    no designed piece and no generated picture returns once, after its films. A direction that leads with footage has its loop placed in it as „Then the
+    no designed piece and no generated picture returns once, after its films. Its last
+    return holds what its craft pass left off its card. A direction that leads with footage has its loop placed in it as „Then the
     pair is built in code" says of the pair (below), those passages given to its builder. A still direction gets none. A pair redrawn for
     the owner's change, two combined, and a new round's pairs get theirs the same way
     before they are asked about.
+  - **Each live first screen gets a craft pass before it is filmed**, so that the owner
+    weighs three directions built to one standard: a face that fell back, a size between
+    two steps or a colour off the palette sinks a direction for its build, not its idea.
+    The page is held to the floor a built page is held to (`docs/engine/assessments.md` →
+    „The craft floor") at the judging viewport, measured against its own card. The builder
+    writes the card's values to `<scratchpad>/live/<n>/tokens.json` as `design-harness
+    measure --help` gives the file: `fontSizes` the type scale's sizes at the judging
+    width, `faces` its faces, `colours` its palette and grounds with the colours of the
+    thing its picture shows, and `spacing` its composition's spacing, a list the card gives
+    no values for left out. It runs `design-harness measure <scratchpad>/live/<n>
+    --pages index.html --viewports <the judging viewport> --census --tokens
+    <scratchpad>/live/<n>/tokens.json --overflow`, and the detector once, `design-harness
+    detect-overlay --base <url> --pages / --viewports <the judging viewport> --out
+    <scratchpad>/live/<n>/detector`, `<url>` the `static-server` of the page's folder it
+    films from. It then puts right:
+    - each size, face, colour and spacing value the census lists off the tokens, set to
+      the card's nearest, save a value the page's picture or graphic needs and the card
+      names none for (a chart's series), which it names in its return;
+    - each face the census says is not loaded or not served, served from the page's folder
+      or its font service, every file linked as the page's others are;
+    - each near pair the census lists, made one step or set clearly apart;
+    - spacing that is not tight within a group and wider between groups, with more space
+      above a heading than below it, read from the census's values;
+    - text below the contrast floors (`design-harness contrast` on the card's pairs of
+      text and ground);
+    - a page that scrolls sideways, and anything the hero holds that the judging screen
+      cuts off;
+    - each detector finding that is a reading the page fails (contrast, size, overflow).
+      One on a treatment the card names is the direction's look and stays
+      (`docs/site/core.md` → 3 → „The „Refuse" list on this site").
+
+    The pass sets values onto the card and moves nothing: the composition stays the
+    render's (the comp check above), a sketch's as sketched. The census is run once more after the fixes, and what
+    it still lists goes into the column's caption beside what the render dared that the
+    page did not; nothing is fixed a third time.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
     sheet"), the three pairs side by side beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and
