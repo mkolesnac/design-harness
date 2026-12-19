@@ -161,7 +161,8 @@ pick".
     screen" renders again, and a ground that makes the hero read as another direction's
     page, which this bullet renders again (above): a render that dares one its prompt did not name has
     drawn the direction's look, the owner picks it as drawn, and it is neither made again
-    nor returned as wrong, and the live first screen and the coded pair keep it. A render that breaks any of these rules where the owner's words did not ask for it is made once
+    nor returned as wrong, and the live first screen, the coded pair, the first screens C draws
+    from it and the build keep it. A render that breaks any of these rules where the owner's words did not ask for it is made once
     more, its prompt put right. No screen is rendered more than twice before a sheet, one
     whose app came out as a small card included, and one that still breaks a rule goes on
     the sheet with what the built page will show in its place leading its caption („Built,

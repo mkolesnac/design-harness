@@ -2476,7 +2476,9 @@ from the layout component the page imports). A whole-site run's inventory:
   before and after, beside the gallery reader's place (3 → „Each section beside the
   craft bar" → „The place, printed"). A place is no miss, whatever it moved.
 - **Where the run drew first screens, Assessment A also says what they dared that the
-  build did not** (`docs/engine/directions.md` → „The build path" → „The comp check"), section by section.
+  build did not** (`docs/engine/directions.md` → „The build path" → „The comp check"), section by section. A difference where the build departs from its
+  picked screen is a miss of the fix rounds (`docs/engine/steps.md` → 6); one the picked
+  screen itself did not keep is reported.
 - **The built page's sections are listed again** by Assessment A as at the diagnosis (3
   → „The page's sections, read as a sequence"), and the report prints the list beside
   the before list and the craft bar's. A body the run drew that still comes back as one

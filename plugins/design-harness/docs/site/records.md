@@ -373,7 +373,8 @@ records these, whatever its look:
   than any gap inside one, so the sections can be counted on the thumbnail (the
   perception check, above).
 - **Reduced motion.** Under the reduced-motion preference every duration and delay is
-  zeroed, so whatever moves reads correctly as its final frame (a video section or a clip
+  zeroed, so whatever moves reads correctly as its final frame (an interactive element on its
+  item chosen at rest: `docs/site/interactive.md` → „The maker" → „4. How it behaves"; a video section or a clip
   stands as its poster: `docs/site/pictures.md` → „Video sections"), and nothing waits to be
   scrolled to before it shows.
 - **Text measured at the lightest point.** Every text is measured against the ground it
