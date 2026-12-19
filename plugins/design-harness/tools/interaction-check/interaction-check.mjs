@@ -34,15 +34,16 @@
  * pictures at rest, 2.5 s apart, differ. Then a step of its loop must move, not switch: the
  * longest CSS or Web Animations motion in its frame during one step, its delay included, is
  * timed, and under 500 ms it misses (`calm · its loop's step`); with none seen, a note. Then it must stop while it is used and hold what
- * it shows for a while after: the pointer is moved into the frame's corner and, once a step
- * under way has finished its own motion, it is pictured twice 2 s apart, every use is pictured again 2 s later (mouse and finger), and so is
- * every control the focus reaches; those pictures must be alike. Its loop keeps the calm limits
+ * it shows for a while after, but never for the pointer alone: the pointer is moved into the
+ * frame's corner and, once a step under way has finished its own motion, it is pictured twice
+ * 2.5 s apart, which must differ (`mouse · resting`); every press and touch is pictured again
+ * 2 s later, and so is every control the focus reaches; those pictures must be alike. Its loop keeps the calm limits
  * of a use. `--pause` names its pause control: a sixth pass reaches it with Tab, presses
  * Enter, takes the focus and the pointer away and pictures it twice after 4.5 s; it must stand
  * still. Without `--pause`, an element that plays misses. Whether it plays again once left is a
  * note. And it must play when a visitor scrolls to it: one more pass puts the pointer still in
  * the window's middle at the page's top and turns the wheel until the frame stands under it,
- * then pictures it twice 5.5 s apart; they must differ, since a page scrolled under a still
+ * then pictures it 2.5 s and 5.5 s later; one of them must differ from the first, since a page scrolled under a still
  * pointer is not use (`mouse · arrived`), and its first motion must start within 1.2 s of
  * the frame's arrival under the pointer, for a visitor scrolling past. Where the frame already stands under that pointer
  * at the page's top, the move put it there, a use, and the pass is a note.

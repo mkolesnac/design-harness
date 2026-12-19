@@ -1054,8 +1054,10 @@ from the layout component the page imports). A whole-site run's inventory:
     substance test (vague, unbacked, nothing new, swappable, a repeat, inside), a Voice
     rule of `PRODUCT.md` for its kind, the cold read below, a FAIL of the copy evaluator
     (below; today's lines are run through it first), a flag of the copy reader, or a
-    proof of the argument it should carry and does not — and its note names the
-    failure. „Flat" or „could be stronger" is not a failure, and nor is the form of
+    proof of the argument it should carry and does not, or a lead that only repeats what its
+    heading and its section's picture or element already show (`docs/site/page.md` → 3 →
+    „Each section makes its point to a visitor who skims"), read from the captures, which is
+    cut and not rewritten — and its note names the failure. „Flat" or „could be stronger" is not a failure, and nor is the form of
     today's headline (a problem named, what does not work, more than eight words): that rule of
     Voice is for a headline the run writes, a new argument's or the one in place of today's
     where it fails another test. A kept line needs no
@@ -1933,7 +1935,9 @@ from the layout component the page imports). A whole-site run's inventory:
     `docs/site/page.md` → 3 → „C"). A screen that fails only for a proof its heading does
     not say goes on the sheet marked with the reader's words, without a recompose: its
     cure is a heading or a section of its own, which is the argument agent's and the
-    writer's.
+    writer's. So too a screen that fails only because what the reader took in its first
+    three seconds is its lead's point and not its heading's: it goes on the sheet marked, and
+    its heading goes to the writer's fix round as a note.
   - **On the built page**, in step 6 only. A failing section the build departs from its
     picked screen in is a miss, fixed within step 6's two rounds; one that matches its
     picked screen and still fails is reported marked with the reader's words, left as
