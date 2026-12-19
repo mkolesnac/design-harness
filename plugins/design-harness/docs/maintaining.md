@@ -47,7 +47,10 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   - **The arms.** `node tests/trial.mjs prepare --kind <kind> --base <commit> --intent
     <intent> --out <folder>` copies the plugin twice, as the base has it (`HEAD` for a
     staged change, `/land`'s `<main>` for a branch) and as the working tree has it at that moment,
-    unstaged edits included, and makes two samples of each arm, the base and the change. An
+    unstaged edits included, and makes the samples of each arm, the base and the change: two
+    of each, or one for `look`, the costliest, whose one sample already shows each arm's
+    text on three directions (`--samples`
+    sets another number). An
     edit made after that reaches no sample: the trial is prepared again, in a new folder.
     Copies and samples have numbers for names, and no history beside them: the name of a
     worktree or a folder can tell a sample the rule under trial. Each sample is a scratch
@@ -60,7 +63,10 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     before any sample runs, the rules in „Voice" of each sample's `PRODUCT.md`
     (`site/PRODUCT.md` in the fixture) are written as its own arm's
     `setup/templates/PRODUCT.template.md` states them, the project's own words there
-    kept, and committed in the scratch project.
+    kept, and committed in the scratch project. With `--project`, the project's craft-bar
+    store (`<main tree>/.design-harness/craft-bar/`, which no clone carries) is copied into
+    each sample's project, so a sample captures only what the store lacks or holds too old
+    (`docs/site/core.md` → 3 → „The craft-bar store") and spends its time on the stage.
   - **The intent** is stated before anything runs. A change meant to improve the output
     (`improves`) passes only when the owner picks its arm and calls it good enough to use
     as it is: the better of two bad arms has not solved the problem the change was for. A
@@ -71,7 +77,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     the trial's `input/input.md` and handed whole to every sample, the files it names
     (captures, a mock, a snapshot of a reference site) put beside it in `input/`, which is
     where a sample may read, and what the kind's entry leaves to this trial (the first
-    screens alone, the number of files) said in it too: stage B's argument; stage
+    screens alone, the number of files) said in it too: stage B's argument (for a change to
+    how the picked direction is built in code, that direction's card and generated pair
+    too); stage
     C's picked language and argument; a picture's brief; for `interactive`, the homepage's
     settled screens as one HTML mock, drawn once by a fresh agent as the base's text has C
     draw a page, with the picked direction's card, the argument they make and where the
@@ -85,8 +93,10 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     an agent started from this repository is given its `CLAUDE.md` and the maintainer's
     saved notes, the owner's taste among them, so both arms would follow the rule under
     trial, where a run in a consuming project knows neither. `trial.mjs run <folder> --model
-    <the session's model>` starts them all at once, each a `claude` session in its scratch
-    project with no settings, notes, plugins or MCP servers, given its copy of the plugin,
+    <the session's model> --effort <the effort it runs at>` starts them all at once, each a
+    `claude` session in its scratch project with no settings, notes, plugins or MCP servers,
+    on that model and at that effort, as the owner's own run would be (loading no settings, it
+    would otherwise take the model's default effort, not the owner's), given its copy of the plugin,
     the input and its kind's entry below, with the rules every sample keeps
     (`tests/trialLib.mjs` → `samplePrompt`). It follows that copy's text for the stage, and
     takes the recommended option wherever the stage would ask the owner (as `auto`
@@ -123,16 +133,31 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     copies them into each scratch project's gallery `anchors/`, so the stage's own
     craft-bar readings place each arm's pieces (`docs/site/core.md` → 3 → „Beside the
     craft bar"), and each sample's `places.md` is read after `reveal`. With fewer, the
-    readings place nothing, and the report says so.
+    readings place nothing, and the report says so. A `look` trial stops before the coded
+    pair, whose pieces those readings place, so its `places.md` gives none either way; a
+    trial of how the picked direction is built in code places them.
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
     - `look`, a change that alters what a direction must be or keep, or how a sheet is
-      judged or filtered before the owner sees it: stage B alone (`docs/site/look.md` →
-      3 → „B. The language"), the coded pair of the direction the sample recommends
-      first, its three generated pairs after it. The coded pairs are what the owner
-      judges; the generated pairs stand beside them. Where the change is to where a
-      direction moves or what its motion must be, the coded pair's motion is judged too:
-      after each pair that moves stands that pair as a live page, playing as the page will
-      („The owner judges blind" above), and the question tells the owner which items move.
+      judged or filtered before the owner sees it, or how the picked direction is built in
+      code: stage B alone (`docs/site/look.md` → 3 → „B. The language"), from the
+      directions' brief to the language sheet the owner would pick from, and no further: no
+      pick, no second round, no coded pair. Where this entry narrows the stage, it holds over
+      the arm's text. What the owner judges is what they would pick from, so each direction
+      is drawn on its hero alone, its feature section neither written nor rendered, and every
+      reading of the renders the arm's text makes before the sheet (the likeness reading, a
+      gallery reading where it has one) reads the heroes alone. Its `sheet/` holds one entry
+      per direction, the recommended one first: the live first screen the arm's text builds
+      for that direction before the sheet, where it builds one (the coded pair is not one),
+      else its generated hero, never both, and no column of today's page or the candidate, no
+      feature section, coded screen or sheet of them combined. The question tells the owner
+      which entries move. A change to how the picked direction is built in code (`docs/site/look.md`
+      → 3 → „Then the pair is built in code"), or to where a direction moves or what its
+      motion must be where the base's text first builds the motion there, is tried on one
+      direction instead: its card and its generated pair, drawn once by a fresh agent as the
+      base's text has B draw them, in the input, and that build alone, up to the coded pair's
+      sheet, its readings and measures made as the arm's text says and no message sent. Its
+      `sheet/` holds the coded hero and then the coded feature section at the judging width,
+      each a live page where the direction moves.
     - `page`, a change to what a settled page rework's compositions must be or keep:
       that stage alone, the roll's three comps of the homepage (`docs/site/page.md` → 3
       → „C"). A change to how the picked composition is comped or drawn is tried on one
@@ -189,7 +214,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       the fixture's invoice list (`/invoices/`, signed in through `/login/`) alone, as
       far as the comparison sheet (`option-sheet`), that sheet alone, as a run's owner
       is shown it, and, where the change is to where a direction moves or what its motion
-      must be, after it each moving direction's mock as a live page, as `look` has it. The directions' captures and mock pages stay in the sample's `work/`, for a
+      must be, after it each moving direction's mock as a live page, playing as the page will („The owner judges blind" above). The directions' captures and mock pages stay in the sample's `work/`, for a
       maintainer to open where the owner asks. A change to `docs/ui/new-screen.md`'s directions is
       tried the same way, on one new screen briefed beside the invoice list. A run's
       built screens are code, which the build's checks and the run's own assessment of

@@ -11,14 +11,22 @@ export const PICKS = ['X', 'Y', 'same', 'bad'];
 export const BARS = ['good', 'less-bad'];
 const BAR_WORDS = { good: 'good enough', 'less-bad': 'only less bad' };
 export const ARMS = ['base', 'change'];
+/**
+ * Samples per arm, unless `--samples` says otherwise: two, since two draws of the image model
+ * differ more than most changes do; one for `look`, whose sample already draws three directions.
+ */
 export const SAMPLES = 2;
+export const SAMPLES_BY_KIND = { look: 1 };
+export const samplesFor = (kind) => SAMPLES_BY_KIND[kind] ?? SAMPLES;
+/** The effort levels a sample's `claude` session takes (`claude --effort`). */
+export const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
 
 export class UsageError extends Error {}
 
-/** `prepare --kind K --base REF --intent I --out DIR [--project PATH] [--samples N]`, `run DIR --model ID`, `blind DIR`, `reveal DIR --pick P [--bar B]`. */
+/** `prepare --kind K --base REF --intent I --out DIR [--project PATH] [--samples N]`, `run DIR --model ID --effort LEVEL`, `blind DIR`, `reveal DIR --pick P [--bar B]`. */
 export function parseArgs(argv) {
   const [command, ...rest] = argv;
-  const opts = { command, samples: SAMPLES };
+  const opts = { command };
   const positional = [];
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
@@ -34,6 +42,7 @@ export function parseArgs(argv) {
     else if (a === '--project') opts.project = value();
     else if (a === '--samples') opts.samples = Number(value());
     else if (a === '--model') opts.model = value();
+    else if (a === '--effort') opts.effort = value();
     else if (a === '--pick') opts.pick = value();
     else if (a === '--bar') opts.bar = value();
     else if (a.startsWith('--')) throw new UsageError(`unknown argument ${a}`);
@@ -44,12 +53,16 @@ export function parseArgs(argv) {
     if (!opts.base) throw new UsageError('--base names the commit the change is tried against (main, HEAD)');
     if (!INTENTS.includes(opts.intent)) throw new UsageError(`--intent is one of ${INTENTS.join(', ')}`);
     if (!opts.out) throw new UsageError('--out names a new folder for the trial');
+    opts.samples ??= samplesFor(opts.kind);
     if (!Number.isInteger(opts.samples) || opts.samples < 1) throw new UsageError('--samples is a whole number from 1');
     if (positional.length) throw new UsageError(`prepare takes no ${positional[0]}`);
   } else if (['run', 'blind', 'reveal'].includes(command)) {
     if (positional.length !== 1) throw new UsageError(`${command} takes the trial's folder`);
     opts.out = positional[0];
     if (command === 'run' && !opts.model) throw new UsageError('run takes --model: the model this session runs on, which a sample would otherwise not share');
+    if (command === 'run' && !EFFORTS.includes(opts.effort)) {
+      throw new UsageError(`run takes --effort ${EFFORTS.join('|')}: the effort this session runs at, which a sample, loading no settings, would otherwise not share`);
+    }
     if (command === 'reveal') {
       if (!PICKS.includes(opts.pick)) throw new UsageError(`reveal takes --pick ${PICKS.join('|')}`);
       const sidePicked = opts.pick === 'X' || opts.pick === 'Y';
@@ -62,6 +75,7 @@ export function parseArgs(argv) {
     throw new UsageError('the command is prepare, run, blind or reveal');
   }
   if (command !== 'run' && opts.model !== undefined) throw new UsageError(`${command} takes no --model: it goes with run`);
+  if (command !== 'run' && opts.effort !== undefined) throw new UsageError(`${command} takes no --effort: it goes with run`);
   if (command !== 'reveal' && opts.bar !== undefined) throw new UsageError(`${command} takes no --bar: it goes with reveal`);
   return opts;
 }
@@ -197,12 +211,6 @@ Then say „done", with nothing about what you made but what the entry says to r
 }
 
 /**
- * The arguments of a sample's `claude` session, its prompt on stdin. It loads no settings, so
- * no plugin and no `CLAUDE.md`, and no MCP server: an agent of the maintainer's own session
- * would carry this repository's `CLAUDE.md` and the maintainer's saved notes, the owner's
- * taste among them, into both arms.
- */
-/**
  * The fixture app's sign-in, as its `app/PRODUCT.md` → „Design-run instructions" names the
  * variables: its stub sign-in page (`tests/fixtures/site/login/`) takes the password `demo`.
  */
@@ -224,8 +232,15 @@ export function sessionEnv(base, { onFixture }) {
   };
 }
 
-export function sessionArgs({ dir, pluginRoot, inputDir, model }) {
-  return ['-p', '--model', model, '--setting-sources', '', '--strict-mcp-config', '--permission-mode', 'auto',
+/**
+ * The arguments of a sample's `claude` session, its prompt on stdin. It loads no settings, so
+ * no plugin and no `CLAUDE.md`, and no MCP server: an agent of the maintainer's own session
+ * would carry this repository's `CLAUDE.md` and the maintainer's saved notes, the owner's
+ * taste among them, into both arms. Loading no settings, it would not share the effort the
+ * maintainer's session runs at either, so the model and the effort are both given.
+ */
+export function sessionArgs({ dir, pluginRoot, inputDir, model, effort }) {
+  return ['-p', '--model', model, '--effort', effort, '--setting-sources', '', '--strict-mcp-config', '--permission-mode', 'auto',
     '--output-format', 'json', '--add-dir', dir, pluginRoot, inputDir];
 }
 

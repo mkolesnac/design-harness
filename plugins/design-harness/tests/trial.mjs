@@ -7,7 +7,7 @@
  *
  *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|interactive|sections|arguments|ui|readme> \
  *        --base <commit> --intent <improves|no-harm> --out <new folder> [--samples N] [--project <path>]
- *   node plugins/design-harness/tests/trial.mjs run <folder> --model <the model this session runs on>
+ *   node plugins/design-harness/tests/trial.mjs run <folder> --model <the model this session runs on> --effort <the effort it runs at>
  *   node plugins/design-harness/tests/trial.mjs blind <folder>
  *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <X|Y> --bar <good|less-bad>
  *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <same|bad>
@@ -15,7 +15,7 @@
  * prepare: copies the plugin twice, as the base commit has it to `<folder>/plugin-1` and as
  * this tree has it now, unstaged and untracked edits included, to `<folder>/plugin-2` (each
  * with this tree's `node_modules` where the lockfiles match, else `npm ci`), and makes one
- * scratch project per arm (`base`, `change`) and sample (2 by default), each in
+ * scratch project per arm (`base`, `change`) and sample (2 by default, 1 for `look`), each in
  * `<folder>/s<number>/project` with an empty `sheet/` and `work/` beside it. The names are
  * numbers, and neither copy holds its history: a sample must not learn which arm it is. A
  * scratch project is a git repository holding a copy of `tests/fixtures/profile/`, set up
@@ -25,12 +25,15 @@
  * so its rework renders two directions), the trial anchors (`~/.cache/design-harness/trial/anchors/`, the
  * pieces the owner turned down in trials) copied into its gallery's `anchors/`, and the
  * product facts' stamp at the project's commit. With
- * `--project`, it is a clone of that project as committed, and nothing in it is changed.
+ * `--project`, it is a clone of that project as committed, and nothing in it is changed but
+ * that the project's craft-bar store (`<main tree>/.design-harness/craft-bar/`, which no clone
+ * carries) is copied into it, so a sample captures only what the store lacks or holds too old.
  * Writes `<folder>/trial.json` and an empty `<folder>/input/input.md`, whose folder also takes
  * the files the input names, and prints each sample's arm, plugin root and project.
  *
  * run: one clean `claude` session per sample, all at once, each started in its scratch project
- * with no settings, plugin, MCP server or saved notes (`sessionArgs`), and told its paths, the
+ * with no settings, plugin, MCP server or saved notes, on the model and at the effort given
+ * (`sessionArgs`), and told its paths, the
  * rules and its kind's entry of docs/maintaining.md (`samplePrompt`). Prints how each ended,
  * its minutes and cost, never what it made. Run again, it starts only the samples that did not
  * finish, each afresh, what the first attempt left moved to `<folder>/failed/`; a sample that
@@ -61,6 +64,7 @@ import { constants, copyFileSync, cpSync, existsSync, mkdirSync, openSync, readd
 import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mainTree, STATE_DIR } from '../lib/projectRoot.mjs';
 import { assignLabels, ARMS, commitLine, comparePage, compareSheets, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -68,7 +72,7 @@ const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
 /** The pieces the owner turned down in trials: the trials' stand-in for a gallery's anchors, kept out of the repository. */
 const TRIAL_ANCHORS = join(homedir(), '.cache', 'design-harness', 'trial', 'anchors');
 const countFiles = (dir) => (existsSync(dir) ? readdirSync(dir, { recursive: true }).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).length : 0);
-const USAGE = 'usage: trial.mjs prepare --kind K --base COMMIT --intent improves|no-harm --out DIR [--samples N] [--project PATH] | run DIR --model ID | blind DIR | reveal DIR --pick X|Y --bar good|less-bad | reveal DIR --pick same|bad';
+const USAGE = 'usage: trial.mjs prepare --kind K --base COMMIT --intent improves|no-harm --out DIR [--samples N] [--project PATH] | run DIR --model ID --effort LEVEL | blind DIR | reveal DIR --pick X|Y --bar good|less-bad | reveal DIR --pick same|bad';
 
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const git = (args, cwd) =>
@@ -103,12 +107,19 @@ function copyPlugin(sha, dest) {
   return dest;
 }
 
+/** The craft-bar store of the project a trial is tried on, or null where it has none. */
+function craftBarStore(project) {
+  const store = join(mainTree(resolve(project)), STATE_DIR, 'craft-bar');
+  return existsSync(store) && readdirSync(store).length ? store : null;
+}
+
 function prepare(opts) {
   const out = resolve(opts.out);
   if (existsSync(out) && readdirSync(out).length) throw new UsageError(`${out} is not empty: a trial starts in a new folder`);
   mkdirSync(out, { recursive: true });
   const baseSha = git(['rev-parse', '--verify', `${opts.base}^{commit}`], PLUGIN_ROOT);
   const roots = { base: copyPlugin(baseSha, join(out, copyName('base'))), change: copyPlugin(null, join(out, copyName('change'))) };
+  const store = opts.project ? craftBarStore(opts.project) : null;
   const samples = [];
   for (const arm of ARMS) {
     for (let n = 1; n <= opts.samples; n++) {
@@ -118,6 +129,7 @@ function prepare(opts) {
       for (const d of ['sheet', 'work']) mkdirSync(join(dir, d), { recursive: true });
       if (opts.project) {
         git(['clone', '--quiet', resolve(opts.project), project], out);
+        if (store) cpSync(store, join(project, STATE_DIR, 'craft-bar'), { recursive: true });
       } else {
         mkdirSync(project);
         git(['init', '-q', '-b', 'main'], project);
@@ -148,6 +160,7 @@ function prepare(opts) {
   console.log(`trial: ${opts.kind}, intent ${opts.intent}, base ${opts.base} (${baseSha.slice(0, 9)}), ${opts.samples} per arm`);
   for (const s of samples) console.log(`${s.name}\t${s.arm} ${s.n}\tplugin root ${s.pluginRoot}\tproject ${s.project}`);
   console.log(`input: ${inputFile(out)}`);
+  if (opts.project) console.log(store ? `craft-bar store: ${store}, copied into each project` : 'craft-bar store: the project has none, so each sample captures the craft bar itself');
   const anchors = opts.project ? null : countFiles(TRIAL_ANCHORS);
   if (anchors !== null) console.log(`trial anchors: ${anchors} in ${TRIAL_ANCHORS}${anchors < 4 ? ' — fewer than four: the craft-bar readings give no score' : ', copied into each project\'s gallery anchors/'}`);
 }
@@ -163,7 +176,7 @@ function endOf(sample) {
   };
 }
 
-/** Moves what a failed attempt left out of the sample's folder, and puts its project back as committed. */
+/** Moves what a failed attempt left out of the sample's folder, and puts its project back as committed, its craft-bar store kept: what it captured is still the craft bar. */
 function setAside(out, sample) {
   const failed = join(out, 'failed', sample.name);
   if (existsSync(failed)) throw new UsageError(`${sample.name} failed twice: the trial ends here, and the owner is told why`);
@@ -171,7 +184,7 @@ function setAside(out, sample) {
   for (const f of readdirSync(sample.dir)) if (f !== 'project') renameSync(join(sample.dir, f), join(failed, f));
   for (const d of ['sheet', 'work']) mkdirSync(join(sample.dir, d));
   git(['reset', '--quiet', '--hard'], sample.project);
-  git(['clean', '-fdxq', '-e', 'node_modules'], sample.project);
+  git(['clean', '-fdxq', '-e', 'node_modules', '-e', `${STATE_DIR}/craft-bar`], sample.project);
 }
 
 async function runSamples(opts) {
@@ -192,7 +205,7 @@ async function runSamples(opts) {
   await Promise.all(waiting.map((s) => new Promise((ended, broken) => {
     const at = (f) => join(s.dir, f);
     writeFileSync(at('prompt.md'), samplePrompt({ ...s, label: basename(out), input: inputFile(out), entry }));
-    const child = spawn('claude', sessionArgs({ ...s, inputDir: join(out, 'input'), model: opts.model }), {
+    const child = spawn('claude', sessionArgs({ ...s, inputDir: join(out, 'input'), model: opts.model, effort: opts.effort }), {
       cwd: s.project,
       env: sessionEnv(process.env, { onFixture: trial.project === 'the fixture' }),
       stdio: [openSync(at('prompt.md'), 'r'), openSync(at('session.json'), 'w'), openSync(at('session.err'), 'w')],
