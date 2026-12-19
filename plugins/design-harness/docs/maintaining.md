@@ -37,9 +37,10 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   picture's finish flatters any text. So the stage is run on both texts, on the same
   input, and the owner judges the two blind. A change of the plugin's own is tried at
   commit (`.claude/commands/commit.md` → step 4 → „The trial"), or in a worktree at
-  landing (`.claude/commands/land.md` → step 4), before its dry runs; a fix made after
-  the trial, by the rules agent or a walk, that alters what a run draws sends the change
-  back to the trial. A change made for a consuming project's owner is tried on a clone of
+  landing (`.claude/commands/land.md` → step 4), after its rules check; a fix made after
+  the trial by the rules agent that alters what a run draws sends the change back to the
+  trial. The week's walk runs with no owner to judge a trial, so a fix it makes that alters
+  what a run draws lands untried, and its pull request names it as such. A change made for a consuming project's owner is tried on a clone of
   that project (`--project`), used as committed: its `IDENTITY.md` is already in the mode
   the stage needs, or the trial waits until it is. That owner judges it. A change of the
   plugin's own, made because of what a run wrote or drew for one real project, may be
@@ -234,50 +235,46 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   samples, the owner's answers and the verdict) and, beside it, each arm's places or that
   none were given. A change that only deletes a superseded passage, repairs a reference
   or moves text needs no trial.
-- **A change passes the dry run before it is committed.** The dry runs are walked once,
-  at commit (`.claude/commands/commit.md` → step 4), or in a worktree at landing
-  („Parallel sessions" below) — never after each edit. An edit to
-  the procedure is reported done without them, its report naming the sets the commit
-  will walk. The dry runs of `tests/dry-runs/scenarios.md` are walked in its sets,
-  one fresh walker per set, in the order below: the `design-harness:dry-run-walker` agent,
-  or a general-purpose agent on Opus at medium effort told to read the `brief.md` that `tests/dry-runs/ledger.mjs
-  reading` writes (`agents/dry-run-walker.md`'s body, then the set, the plugin root and the
-  reading's parts), which does the same and asks besides for the block of passages the
-  ledger records (below). In this repository it is always the latter, the
-  body read from the tree being checked: the installed plugin is a pinned release, and its
-  walker's instructions lag the tree a change is made in. Each walker reads in full the skills and docs its set's runs follow and the
-  fixture project's settings file with every record its set's runs read, walks each run
-  step by step citing the passage each step follows, and holds it to every criterion
-  common to every set and to its own. It returns a result per run, each failure with the
-  passage at fault and a proposed fix, and a few lines a run; it keeps the walk itself, to
-  be asked for it (`SendMessage`) where a fix needs the steps around a failure. A walk
-  reads a set's twenty or thirty files in full, and a change to a
-  file every set reads sends every set back to the start, so the walk is ordered to find
-  what is wrong as cheaply as it can. **Only a failure is fixed in the change, and only a
-  failure walks a set again.** A failure names the run, the step and what a run following
-  the text would do wrong there: stop, guess, contradict a passage, or do something its
-  criteria rule out. Two passages that say different things, one of them the change's,
-  which no run of the set meets, are held until the round has reported (the first set's: 2 below): fixed with the
-  failures where a run failed, since the fix walks the sets again anyway; a follow-up where
-  every run passed, and no set walks again for them. Every other finding is a note — wording,
-  a clearer reference, a passage that could say more. A careful reader of the procedure always finds
-  notes, and nearly always a contradiction some unwalked run could meet, so a
-  change that fixed them and walked again would find a fresh set each time and never
-  settle: a note is never fixed in the change whose walk found it, but for those found before
-  a parallel round (1 and 2 below) or in one where a run failed (3), which are judged and
-  offered to the owner once, before the next parallel round starts: taken then, they cost one set's walk at most, where a landing of their own walks every
-  set again. Any other is a follow-up, and
-  a follow-up is done in the session that found it or not at all: before the change's
-  report, one fresh agent judges each against the bar of `.claude/commands/commit.md` →
-  „Step 7 — The follow-ups", and the report offers the kept ones to do now, each a
-  commit of its own, taken with the next planned change where that walks the same sets, and
-  names the dropped ones. A note names nothing a run would get wrong, so
-  few pass, and the rounds end. The walk of a change that takes follow-ups judges
-  failures only, as every walk does, and the notes it finds are judged in turn. A walker's
-  prompt asks for the report its instructions describe and the block of passages below it,
-  and nothing more:
+- **The dry runs are walked once a week, on main.** No change is walked when it is
+  committed or landed: `/commit` and `/land` run the tests, the rules check (1 below) and
+  the trial of a change to what a run draws, and leave `tests/dry-runs/passed.json` and
+  `tests/dry-runs/walks/` as they are. Once a week a scheduled cloud session runs
+  `.claude/commands/walk.md` on GitHub's `main`: it walks every set `ledger.mjs status`
+  names there, so the week's changes are walked together and each set once, fixes what
+  failed, and lands the ledger, the walks and the fixes as one pull request that merges
+  itself. Walked at each change, the dry runs cost a round per fix, and every fix moved
+  the text and started another round (one stage took about ten rounds, two hours); walked
+  weekly, they cost one round a week, however many changes landed. The price is that a
+  failure a change brings stays on `main` until the week's walk finds it. The dry runs of
+  `tests/dry-runs/scenarios.md` are walked in its sets, one fresh walker per set: the
+  `design-harness:dry-run-walker` agent, or a general-purpose agent on Opus at medium
+  effort told to read the `brief.md` that `tests/dry-runs/ledger.mjs reading` writes
+  (`agents/dry-run-walker.md`'s body, then the set, the plugin root and the reading's
+  parts), which does the same and asks besides for the block of passages the ledger
+  records (below). In this repository it is always the latter, the body read from the tree
+  being checked: the installed plugin is a pinned release, and its walker's instructions
+  lag the tree a change is made in. Each walker reads in full the skills and docs its
+  set's runs follow and the fixture project's settings file with every record its set's
+  runs read, walks each run step by step citing the passage each step follows, and holds
+  it to every criterion common to every set and to its own. It returns a result per run,
+  each failure with the passage at fault and a proposed fix, and a few lines a run; it
+  keeps the walk itself, to be asked for it (`SendMessage`) where a fix needs the steps
+  around a failure. **Only a failure is fixed by the walk, and no set walks again in the
+  same week.** A failure names the run, the step and what a run following the text would
+  do wrong there: stop, guess, contradict a passage, or do something its criteria rule
+  out. Two passages that say different things, which no run of the set meets, are fixed
+  with the failures where a run of the round failed, and are a follow-up where every run
+  passed. Every other finding is a note — wording, a clearer reference, a passage that
+  could say more. A careful reader of the procedure always finds notes, and nearly always
+  a contradiction some unwalked run could meet, so a walk that fixed them and walked again
+  would find a fresh set each time and never settle. A note is a follow-up: one fresh
+  agent judges each against the bar of `.claude/commands/commit.md` → „Step 7 — The
+  follow-ups", the kept ones are made in the week's pull request, each a commit of its
+  own, and the dropped ones are named in it. A fix and a follow-up are walked the week
+  after, with whatever else landed. A walker's prompt asks for the report its instructions
+  describe and the block of passages below it, and nothing more:
 
-  1. **The rules the change touches are found before anything is walked.** Name each rule
+  1. **The rules a change touches are checked when it is committed.** Name each rule
      of the procedure the change adds to or alters — where a run may stop, what it reads
      of another surface's records, how a question is asked and which option it marks,
      what counts as a note, what `auto`, `--spec` and `--verify` do, what the report
@@ -286,29 +283,24 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
      pass. Then one fresh `general-purpose` agent (Opus at medium effort) is given the diff and only the files
      those searches found, and asked one thing: does any passage now contradict another,
      or still name what the change removed? The contradictions and stale names it finds
-     are fixed before the first walker starts; anything else it suggests is a note, judged
-     and offered before that walker starts too. It
-     reads a handful of files where a walk reads a set.
-  2. **One set walks first, alone:** the set whose runs the change is for (the product-UI
-     set for a change to `docs/ui/`), else the one `status` names with the most changed
-     files. Each failure is fixed, and it is walked again by a fresh walker until it
-     passes. Then, where other sets are still to walk, its notes and the contradictions it
-     held are judged and offered, once before each parallel round.
-  3. **Then every other set `status` names walks, in parallel, on that text.** The
-     failures are fixed in the procedure together, once every walker of the round has
-     reported, and where there was one the round's notes are judged and offered then. Before any set walks on a fix, here or in 2, 1's agent, started afresh on
-     the whole diff, says whether the fix contradicts a passage, and what it finds is
-     fixed first: a fix can contradict a passage as the change could, and the agent reads a
-     handful of files where a walk reads a set. Then one failing set, the
-     one with the most failures, walks again alone until it passes, and only then every
-     other set `status` then names — another that failed, and any whose runs rest on a
-     passage a fix touched — walks again, in parallel, each by a fresh walker, until every
-     run passes.
+     are fixed before the change is committed (in a worktree, before it is landed), and
+     every landing runs it again on the combined text; anything else it suggests is a
+     note, judged and offered to the owner then (in the week's walk, judged and made or
+     dropped, with nobody asked). It reads
+     a handful of files where a walk reads a set, and it is the only check of what a
+     change means until the week's walk.
+  2. **The week's walk walks every set `status` names, in parallel, on `main`'s text.**
+     Each set that reports every run passing is recorded at once, before anything is
+     fixed. The failures are fixed in the procedure together, once every walker has
+     reported, and 1's agent, started afresh on the fixes, says whether a fix contradicts
+     a passage; what it finds is fixed first. No set walks again that week: the sets the
+     fixes touched, and the sets that failed, are owed, and `status` names them to the
+     next week's walk.
 
-  The change's report names the sets walked, in their order, their results, and the
+  The week's pull request names the sets walked, their results, the fixes, and the
   follow-ups as judged: the kept ones, and the dropped ones with their reasons.
 
-  **Which sets a change walks is computed, not looked up.** A set walks when what it
+  **Which sets the week's walk walks is computed, not looked up.** A set walks when what it
   rests on differs from the text it last passed on: every file it reads, or, once it has
   passed with its passages, only the passages its runs rest on (below). The same text
   gives the same walk. What
@@ -317,12 +309,12 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   change to one set's runs walks that set alone; `tests/dry-runs/ledger.test.mjs` fails
   where „The sets" names a file its set's list does not hold. The ledger,
   `tests/dry-runs/passed.json`, holds each set's last passing walk — the hash of every
-  file it read — and is committed with the change it checked:
+  file it read — and is committed by the week's walk:
 
   ```
   node tests/dry-runs/ledger.mjs status          # each set: walk (or the runs to walk) or passed, what changed, its stamp
   node tests/dry-runs/ledger.mjs pass <set> <stamp> --cites <report>   # the walker's report, or - for stdin
-  node tests/dry-runs/ledger.mjs reads <file>...   # the sets a change to these files walks
+  node tests/dry-runs/ledger.mjs reads <file>...   # the sets a change to these files owes the week's walk
   node tests/dry-runs/ledger.mjs reconcile         # a conflict on the ledger, after a rebase
   node tests/dry-runs/ledger.mjs lanes <items.json> # /implement's lanes: who builds what, the landing order
   node tests/dry-runs/ledger.mjs walked <set> --tokens <n> --tools <n> --ms <n> [--runs <ids>] --result pass|fail   # a walk's cost, logged
@@ -332,7 +324,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   A set's stamp is taken from `status` when its walker starts and given to `pass` when it
   reports every run passing; `pass` refuses a stamp the set's reading has moved from
   since, and the set is walked again. One judgement stays the walker's caller's: sets 1–4 and 6
-  consult `docs/settings.md` without reading it whole, so a change to what a setting, a
+  consult `docs/settings.md` without reading it whole, so a week whose changes alter what a setting, a
   record's absence or a default means also walks those of them whose runs have it so
   (each run's state says which), though `status` does not name them until those runs have
   passed with the passages they cite.
@@ -351,7 +343,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   recorded as a pass of the set, the other runs keeping their passages; `pass` refuses a
   run that was to walk and lists no passage of the procedure. A change to a passage no run
   cites walks nothing: what it contradicts is item 1's agent's to find, which reads the
-  diff and every passage stating the rules it touches before anything walks. A set the
+  diff and every passage stating the rules it touches when the change is committed. A set the
   ledger holds without passages walks whole, as every set did before, until a pass
   records them.
 
@@ -359,9 +351,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   and a resumed one's included, is logged by `walked` with what the `Agent` tool reported
   with it: its tokens, its tool calls and its time, beside the runs it walked and the size
   of the set's reading and its stamp. Each walk is a file of its own under
-  `tests/dry-runs/walks/`, committed with `passed.json` in the change it checked, so the
-  walks of every machine and every cloud session reach `main` with their pull requests, and
-  two pull requests' walks never conflict. No set reads the folder: a walk's file walks
+  `tests/dry-runs/walks/`, committed with `passed.json` by the week's walk, so two walks
+  never touch the same file. No set reads the folder: a walk's file walks
   nothing. `usage` sums the files per set and per day. A change meant to make the walks cheaper (a set's reading cut, runs moved between
   sets, finer passages) is judged by these figures, before and after, not by estimate.
 
@@ -377,24 +368,21 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   change the plugin at the same time on one machine each work in a git worktree of their
   own. A session started in the main tree enters one with `EnterWorktree` (asked to work
   in a worktree): `.claude/settings.json` sets `worktree.baseRef` to `head`, so it
-  branches from the session's own commit. In the shared tree one session's edits are read
-  by another's walkers, and every edit sends that walk back to the start. In a worktree
-  `/commit` commits without walking, and `.claude/commands/land.md` lands the branch: it
-  rebases onto GitHub's `main` (`origin/main`), runs the tests and the trial of a change
-  to what a run draws, walks the sets `ledger.mjs status` names on the combined text
-  (this branch's change and every merge before it), records them, pushes the branch and
-  opens its pull request with auto-merge on. The tests run again on GitHub
-  (`.github/workflows/test.yml`), and GitHub rebases the pull request onto `main` once
-  they pass, after whatever merged meanwhile. Two pull requests that walked the same set
-  conflict on its entry in `passed.json`, as do two that changed the same lines, so
-  neither lands a set as passed on a combined text no walk read: the second stops,
-  `.github/workflows/conflicts.yml` comments on it, and `/land` run again rebases it,
-  resolves the conflict and walks only the sets the first one's merge touched. A change
-  that touches no set's reading walks nothing; two changes to a file every set reads walk
-  every set once each, and the second walks again the sets the first one touched, where
-  the first merged while the second walked. Where two branches' ledgers meet in a
-  conflict, `ledger.mjs reconcile` keeps for each set the side that
-  passed on its text now, and `status` names the rest. Once the pull request has merged,
+  branches from the session's own commit. In the shared tree one session's edits reach
+  another's tests and commits. In a worktree `/commit` commits without the rules check or
+  the trial, and `.claude/commands/land.md` lands the branch: it rebases onto GitHub's
+  `main` (`origin/main`), runs the tests, the rules check and the trial of a change to
+  what a run draws on the combined text (this branch's change and every merge before
+  it), pushes the branch and opens its pull request with auto-merge on. It walks no dry
+  run: the week's walk does („The dry runs are walked once a week, on main" above). The
+  tests run again on GitHub (`.github/workflows/test.yml`), and GitHub rebases the pull
+  request onto `main` once they pass, after whatever merged meanwhile. Two pull requests
+  that changed the same lines conflict: the second stops,
+  `.github/workflows/conflicts.yml` comments on it, and `/land` run again rebases it and
+  resolves the conflict. Only the week's walk changes `passed.json`; where its pull
+  request meets another change to the ledger in a conflict, `ledger.mjs reconcile` keeps
+  for each set the side that passed on its text now, and `status` names the rest to the
+  next week's walk. Once the pull request has merged,
   `/land` run again removes the branch and its worktree.
 
   A session's agreed proposals, or a change described to it, are built with
@@ -404,9 +392,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   same file share a lane, an item goes after the one it builds on, every other item has a
   lane of its own; the session builds the lane with the most files a set reads, agents in
   worktrees build the rest from self-contained briefs; and the lanes land one at a time
-  into the session's own branch (`/land --into`), those walking no set first, then by the
-  fewest sets — two landings at once would send each other's walks back to the start —
-  and the branch is opened as one pull request.
+  into the session's own branch (`/land --into`), in the order `lanes` prints — never two
+  at a time, since each rebases onto the ones before it — and the branch is opened as one
+  pull request.
 - **A change replaces text; it does not pile up beside it.** A rule that a new one
   supersedes is deleted in the same edit.
 - **What a project may rely on changes only in a major release.** Consuming projects

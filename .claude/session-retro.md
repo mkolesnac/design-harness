@@ -13,9 +13,9 @@
   commit on `main` is tagged only once it passes.
 - **Example check**: `plugins/design-harness/tests/reader-docs.test.mjs`.
 - **Commit**: `/commit`. It runs the tests and reads the staged diff for project content
-  first. In the main tree it also runs the blind trial and the dry runs.
+  first. In the main tree it also runs the rules check and the blind trial.
 - **Landing**: `/land`, which rebases a branch onto GitHub's `main`, runs the tests, the
-  trial and the dry runs on the combined text, pushes the branch and opens its pull
+  rules check and the trial on the combined text, pushes the branch and opens its pull
   request with auto-merge on, which merges it once the tests pass;
   `.github/workflows/conflicts.yml` flags one that conflicts. `/implement` builds lanes, lands each into its own branch
   through `/land --into`, and opens one pull request.
@@ -23,7 +23,8 @@
   `refuse-chrome` hook does the same in consuming projects. `/commit` and `/land` read each
   diff for project content, to keep it out of this public repository. Sessions isolated in a worktree run git as plain,
   separate commands.
-- **Agent naming**: a dry-run walk names its agents `Dry-run walk, set <n>`, one per set.
+- **Agent naming**: the week's dry-run walk (`/walk`, run by a scheduled cloud session
+  once a week on `main`) names its agents `Dry-run walk, set <n>`, one per set.
   A blind trial's samples are not agents of the session: since 2026-12-16
   `tests/trial.mjs run` starts each as a clean `claude -p` session named `s<n>` (its
   folder), so they are absent from this session's transcripts, and their cost is only in

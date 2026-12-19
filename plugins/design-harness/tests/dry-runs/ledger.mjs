@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The dry runs' ledger: which sets a change walks, and which passed on what text.
+ * The dry runs' ledger: which sets the week's walk walks, and which passed on what text.
  *
  *   node tests/dry-runs/ledger.mjs status [--json]
  *   node tests/dry-runs/ledger.mjs pass <set> <stamp> [--cites <report> | --cites -]
@@ -67,7 +67,7 @@
  * them per set and per day (`--since` from a date on), so what the dry runs cost is measured,
  * not guessed.
  *
- * The ledger is `tests/dry-runs/passed.json`, committed with the change it checked.
+ * The ledger is `tests/dry-runs/passed.json`, committed by the week's walk (`.claude/commands/walk.md`).
  */
 import { createHash, randomBytes } from 'node:crypto';
 import { execFileSync } from 'node:child_process';

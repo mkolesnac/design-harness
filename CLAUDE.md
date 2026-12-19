@@ -48,7 +48,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   docs/maintaining.md               changing the procedure, the dry runs, updating Impeccable's detector
   docs/how-it-works.md              the plain-language guide for a project's owner (CLAUDE.md → "Writing docs for people")
   tests/                            plugin-wide tests; tests/dry-runs/scenarios.md, the dry runs
-  tests/dry-runs/ledger.mjs         which sets a change walks (sets.mjs: each set's reading; passed.json: the ledger)
+  tests/dry-runs/ledger.mjs         which sets the week's walk walks (sets.mjs: each set's reading; passed.json: the ledger)
   tests/reader-docs.test.mjs        the docs for people and their mechanical rules
   tests/render-mermaid.mjs          renders a doc's Mermaid diagrams in both themes, for a maintainer to look at
   tests/trial.mjs                   a change to what a run draws, run against its base on the same input, judged blind (trialLib.mjs, its test)
@@ -206,7 +206,9 @@ Every change reaches `main` through a pull request on GitHub, whoever makes it a
 wherever: a cloud session, or a maintainer's own clone in a local editor. Nobody pushes
 `main`, and nobody merges by hand. `/land` brings a branch up to date with GitHub's
 `main`, runs the checks on the combined text, pushes the branch, opens its pull request
-and turns on auto-merge, which rebases it onto `main` once the tests pass. A pull request
+and turns on auto-merge, which rebases it onto `main` once the tests pass. No commit or
+landing walks the dry runs: a scheduled cloud session walks them on `main` once a week with
+`/walk`, and lands what it finds as one pull request that merges itself. A pull request
 that conflicts with what merged before it is flagged on GitHub, and `/land` run again
 resolves it. Sessions that change the plugin at the same time
 on one machine each work in a worktree of their own; a session's agreed proposals are
@@ -220,4 +222,5 @@ at all: nothing is saved to a list for later. Before follow-ups are proposed, at
 any piece of work and not only in `/commit`, `/land` and `/implement`, one fresh agent
 judges them against `.claude/commands/commit.md` → „Step 7 — The follow-ups". Only the
 kept ones are offered, to do now; the dropped ones get one line each with the reason, for
-the owner to bring back.
+the owner to bring back. The week's walk runs with nobody to offer them to: it makes the
+kept ones in its own pull request (`.claude/commands/walk.md` step 5).
