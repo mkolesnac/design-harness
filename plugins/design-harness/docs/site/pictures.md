@@ -173,7 +173,7 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
      stock photograph's rule (below, „Photographs" → „A stock photograph"): a candidate that
      earned its place on a rendered screenshot, fetched under its licence, its source,
      author and licence recorded, credited where the licence asks. It is found and
-     fetched so, and cut with the footage tool, when the coded pair or the first screen that carries it is
+     fetched so, and cut with the footage tool, when a direction's live first screen, the coded pair or the first screen that carries it is
      built, its poster standing in that screen, so the owner sees the clip on that screen's
      sheet and it is picked with the first screen that carries it, as a photograph a first
      screen carries is (`docs/site/core.md` → 5 → „A new set of photographs"). A video
@@ -205,7 +205,7 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   by the frame sheet and the numbers the tool prints; a warning is answered with another
   stretch or a smaller cut, never passed over, and the tool's exit 2 (a file over its
   budget) with a shorter `--length` or a smaller cut. `<outBase>` lies in the run's
-  folder in the scratchpad (the one `design-harness run resume` restores), where the cut is made when the coded pair or the first screen that carries it
+  folder in the scratchpad (the one `design-harness run resume` restores), where the cut is made when a direction's live first screen, the coded pair or the first screen that carries it
   is built, and where the frame sheet, the frames and the tool's JSON stay for step 6
   (`docs/site/core.md` → 6); the build copies each cut's WebM, MP4 and poster into the
   served folder with `cp`, both paths written out (`docs/engine/steps.md` → „Who does

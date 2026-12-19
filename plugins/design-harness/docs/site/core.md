@@ -523,7 +523,7 @@ brief, the reason printed beside them, and at B or C its piece is drawn in HTML 
 the reason printed on the sheet. Where a picture agent's redraw after a reader fails its
 lettering, the earlier render stays among the candidates, marked with the reader's
 words. A round is a picture agent's (1), a reader's redraw in its (4), the owner's
-change at its stop, a coded pair's draw at B, a first screen's draw at C, a redraw at C
+change at its stop, a live first screen's or a coded pair's draw at B, a first screen's draw at C, a redraw at C
 after its readers, or a page rework's redraw round; each opens at most two renders of
 its own, and in each the picture's words pass the copy checks before it is rendered — at
 B and C the agent drawing the screens returns a generated picture's words to the
@@ -1777,7 +1777,7 @@ from the layout component the page imports). A whole-site run's inventory:
   reworded nor sent through these checks (`docs/site/app-pictures.md` → „Its words").
 - **A picture of the app on a first screen** (on a language pair:
   `docs/site/page.md` → 3 → „A picture of the app on a language pair and on a first
-  screen"). In the coded pair and on a first screen (C) the picture is built from the
+  screen"). In a direction's live first screen and the coded pair (B) and on a first screen (C) the picture is built from the
   same brief in its form — a designed piece, a generated picture of the app's output
   rendered there as „Build paths" says, that render the asset, or, where the project
   has a `ui` surface, a composed capture — its words and states the brief's,

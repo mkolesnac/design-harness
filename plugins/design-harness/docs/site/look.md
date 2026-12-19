@@ -194,12 +194,36 @@ pick".
     or too loud goes on the sheet as drawn. A pair redrawn for the owner's change, or two
     combined, is not written again for this reading. With the gallery empty, or a reading
     that fails, nothing is redrawn for it.
+  - **Then each direction that moves gets a live first screen**, before the sheet, since
+    a still cannot show what moves or what answers the visitor: its hero built in code
+    in `<scratchpad>/live/<n>/` (`<n>` its column's number), HTML and CSS in the
+    direction's real faces and colours, with the hero's copy and the header's items, its
+    picture made from its brief in its form (`docs/site/core.md` → 3 → „A picture of the
+    app on a first screen"), and what its card's „where it moves" names moving and
+    answering the visitor there. It translates the hero's render and never recomposes it
+    (`docs/engine/directions.md` → „The build path" → „The comp check"), and puts right a
+    fault the render's caption names. The orchestrator starts one builder per such
+    direction, all at once, each handed its card, its hero render, the copy, the picture's
+    brief and the rules every agent prompt carries, and told that until the language is
+    set it opens no capture or crop of the craft bar's sites and nothing in the gallery's
+    `references/` (3a → „The craft bar is the measure of a direction, never its
+    source"). Each builder films its motion as `docs/site/core.md` → 3 → „Graphics built
+    in the page, and their motion" says (a motion that fails there is rebuilt once, then
+    dropped from the page and named so in its column's caption), and returns the page's
+    folder, its films and the one line that names what moves, what starts it and what it
+    tells. A direction that leads with footage has its loop placed in it as „Then the
+    pair is built in code" says of the pair (below), those passages given to its builder. A still direction gets none. A pair redrawn for
+    the owner's change, two combined, and a new round's pairs get theirs the same way
+    before they are asked about.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one
     sheet"), the three pairs side by side beside the current candidate's same two
     screens, a column per direction under its name, its one sentence the run's read of it and
     where it moves (3a, „where it moves"), or
-    that it stays still, since the comps are stills and the motion is first built on the
-    coded pair; the one the run reads as strongest, among the directions the likeness reading does not name and the gallery reading does not still place below the floor (among all of them where they leave none, or where no reading ran), is marked recommended — made once the pairs' readings are back, so the
+    that it stays still. The message that links the sheet links each live first screen
+    beside it, as the mock page of an option whose motion plays there
+    (`docs/engine/steps.md` → 4 → „The message links the sheet"), its line the
+    builder's, the folder `<scratchpad>/live/` served with `design-harness static-server`
+    in the background until the owner has answered and stopped then; the one the run reads as strongest, among the directions the likeness reading does not name and the gallery reading does not still place below the floor (among all of them where they leave none, or where no reading ran), is marked recommended — made once the pairs' readings are back, so the
     strongest it names is the run's own read after them and the option the stop
     recommends, not the directions agent's pick before anything was drawn. The owner
     picks a direction, combines two, names what to change, rejects all three (a new
@@ -212,7 +236,8 @@ pick".
     strength („too much", „more life") — and the owner is asked again, until one is
     picked as it stands or the stop's last answer sets it („Where a site run stops" →
     „The language sheet"). Nothing beyond the two screens is drawn before then.
-  - **Then the pair is built in code**: HTML and CSS in the scratchpad, the direction's
+  - **Then the pair is built in code**, its hero the picked direction's live first
+    screen carried on where it has one: HTML and CSS in the scratchpad, the direction's
     real faces and colours, any picture of the app made from the same brief in its form
     (`docs/site/core.md` → 3 → „Every picture of the app starts as a brief"), data an
     account of the app could hold in it (the demo account the owner named for the
@@ -237,8 +262,8 @@ pick".
     piece (`design-harness blind-read --question piece`, one call per crop) before the
     coded pair's sheet is linked; one it calls a real app piece is redrawn once from its
     brief by the agent that built the pair, and one still so read is marked on the sheet
-    with the reader's words. **Where the direction moves**, the motion is built here and
-    filmed as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"
+    with the reader's words. **Where the direction moves**, the motion its live first
+    screen does not already hold is built here and filmed as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"
     says (`--pages /<section>/index.html` for a filmstrip of motion on load or in view),
     beside a link the owner can open, named in one line: what moves, what starts it and
     what it tells the visitor. A direction that leads with footage has its loop placed in
