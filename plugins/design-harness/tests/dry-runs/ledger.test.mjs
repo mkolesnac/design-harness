@@ -356,6 +356,15 @@ describe('a set’s reading in parts', () => {
     expect(() => readingParts(root, '9', { sets })).toThrow(/no set 9/);
   });
 
+  test('a file too long for a part starts in the room the part in hand has left', () => {
+    const root = project({ 'docs/a.md': 'alpha\n', 'docs/b.md': `${'b'.repeat(400)}\n`, 'docs/long.md': `${long.join('\n')}\n` });
+    const { parts } = readingParts(root, '1', { max: 1600, sets: { 1: { name: 'one', reads: ['docs/'] } } });
+    for (const part of parts) expect(part.length).toBeLessThanOrEqual(1600);
+    expect(parts[0]).toContain('===== docs/a.md =====');
+    expect(parts[0]).toMatch(/===== docs\/long\.md, lines 1–\d+ of 60 =====/);
+    for (const line of long) expect(parts.join('').split(`${line}\n`)).toHaveLength(2);
+  });
+
   test('the change names only the set’s files, the working tree included, a new file by its name', () => {
     const root = makeRepo();
     const write = (rel, text) => {
