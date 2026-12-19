@@ -697,9 +697,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   picked, the page's mock (`docs/site/core.md` → 3 → „C") is extended from the
   language's coded pair — the picked direction's (`docs/site/look.md` → 3 → „B. The
   language"), or, on a run that builds on the candidate, the candidate's own stylesheet
-  as built — whose CSS is the language. On the look route the directions agent sets the
-  hero's and the feature section's first screens beside the pair's renders and names what
-  each render dared that the screen did not, closing it once (`docs/engine/directions.md` →
+  as built — whose CSS is the language. On the look route the agent that draws the first
+  screens sets the hero's and the feature section's beside the pair's renders, names what
+  each render dared that the screen did not and closes it once (`docs/engine/directions.md` →
   „The build path" → „The comp check"); what it cannot close is printed beside the screen on
   the sheet. **Every section is built in the one language** —
   its type, palette, shape and depth — and a section may bring a module of its own kind
@@ -1034,8 +1034,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   lead and the body are for the visitor who stopped, never needed to get the point, and a
   lead that repeats what the heading and the picture already say goes. A section that needs
   its paragraph read, its picture studied or its element watched through to be understood
-  is drawn again; one that carries two points is cut to one. Assessment A reads every
-  section so, and marks one that fails it „recompose" (below, „Layout marks are printed").
+  is drawn again; one that carries two points is cut to one. The section reader tests it
+  at C and on the built page, and Assessment A at the diagnosis, as they test the rest
+  (`docs/site/core.md` → 3 → „Every section is read blind, whole"); a lead that only repeats
+  the heading and the picture is a copy finding, cut on the copy path.
 - **Length is judged.** A homepage carries the argument in the fewest sections that hold
   its proofs, each a selling point of its own: five to eight and a close, where the material
   has that many; the report states the built page's height beside the current page's, so a

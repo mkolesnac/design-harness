@@ -121,7 +121,7 @@ form that hides the shape is wrong, however tidy it is.
 | things that have a place | where, and what is next to what | a plan, a map, a cross-section, with its places to point at |
 | an amount that depends on another | how one drives the other | a curve or a bar read off by the pointer |
 | parts that go into something | what comes from where | the thing itself, its parts lit with their source |
-| a few items, each needing its own words | what exactly each one says | a list whose chosen row shows its detail; tabs over one panel |
+| a few items, each needing its own line | what exactly each one says, in a line | a list whose chosen row shows its detail; tabs over one panel |
 
 The last row is the safe one, and the commonest mistake: taken for material of another shape,
 it turns a thousand things into five rows. The table is no closed list. Before it decides, the
@@ -135,7 +135,9 @@ one thing in use — and it is still the product's things under the product's na
 ### 3. The place
 
 Among the sections it may take, the one whose heading the material proves; the element takes the place of its picture. The
-heading and the lead stay word for word. Nothing else in that section moves by itself. One
+heading and the lead stay word for word, but for a lead that only repeats what the element now
+shows, which goes (`docs/site/page.md` → 3 → „Each section makes its point to a visitor who
+skims"). Nothing else in that section moves by itself. One
 element a page, and a second only where another section has material of its own and of another
 shape; each is then made, checked and named as the first is.
 
@@ -214,7 +216,7 @@ only a screen reader says, and runs the evaluator before its last round.
 
 It copies the still's mock to `<scratchpad>/interactive/<page>-<section>/` and builds there, in HTML,
 CSS, SVG, canvas and plain script alone: no new package, no new generated picture. It writes
-`states.json` beside it, the three or four most telling states, each with how a keyboard
+`states.json` beside it, the two to four most telling states, each with how a keyboard
 visitor reaches it (`design-harness interaction-check --help`), and serves the folder with
 `design-harness static-server` (in the background, stopped before it returns).
 
