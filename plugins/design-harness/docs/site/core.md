@@ -1372,11 +1372,14 @@ from the layout component the page imports). A whole-site run's inventory:
   step 4 names it), read for their kinds of modules, scale and contrast, and for the
   design language each one is: what it leads with (the product, a photograph, an
   illustration, a gradient), where its colour stands and how strong it is, its type and
-  its depth. A capture goes to no image generator. The directions (through the craft
-  bar's ambition alone, below) and the compositions
-  take from that reading ambition and finish — what the sites lead with, how strong their
-  colour is, their materials, how their product stands and how finished their pictures are —
-  in the run's own words, and neither takes a site's section list as its own: a
+  its depth. A capture goes to no image generator. The directions take from that reading,
+  through the craft bar's ambition alone (below), how much — how strong the sites' colour
+  is, how much depth they carry, how finished their pictures are and how much moves on them
+  — and never what the sites lead with, their materials or how their product stands
+  (`docs/site/look.md` → 3a → „The craft bar sets how much, never what"); the compositions
+  take from it ambition and finish — what the sites lead with, how strong their colour is,
+  their materials, how their product stands and how finished their pictures are — in the
+  run's own words; and neither takes a site's section list as its own: a
   direction's two screens are composed from its own idea of how this page sells to this
   audience (`docs/site/look.md` → 3a), a composition's sections from the roll
   (`docs/site/page.md` → 3 → „C"). **The craft bar's ambition**, for a run that renders
@@ -1393,7 +1396,12 @@ from the layout component the page imports). A whole-site run's inventory:
   finished those pictures are; how those pictures stand (how large beside their section,
   framed, tilted or bare, and on what ground); what moves and what
   it tells; and the range of their headline, section-heading and body sizes and of the
-  steps between them, from the type tables. With it, the capture agent copies the likeness
+  steps between them, from the type tables. Last, the bar's quietest site read as a whole,
+  named by no site and in amounts alone, never what they come from, what moves or how: how
+  strong its colour is, how much depth it carries, how finished its pictures are and how
+  much moves on it — the floor of a round's quiet one and,
+  under a note that asks for less, of every direction (`docs/site/look.md` → 3a → „The
+  craft bar sets how much, never what"). With it, the capture agent copies the likeness
   reading's references (`docs/site/look.md` → 3 → „B. The language"): each site's first
   three slices, `home/index-<width>-s01.png` to `-s03.png`, or, where its `notes.md`
   names one of them covered, the first three it does not, into
