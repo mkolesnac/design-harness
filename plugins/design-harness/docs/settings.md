@@ -1049,7 +1049,7 @@ plugin disagree.
 - **The commands**, `design-harness <command>`, each with the options its `--help`
   prints: `setup`, `config`, `docs`, `doctor`, `help`; and the tools `context`,
   `concept-seed`, `critique-storage`, `generate-image`, `static-server`, `md-preview`, `doc-rules`, `readme-pictures`, `mock-shots`, `login`,
-  `app-shots`, `interaction-check`, `measure`, `load-speed`, `crop`, `page-mock`, `page-text`, `link-check`, `page-set`, `option-sheet`, `copy-sheet`, `show`,
+  `app-shots`, `app-reel`, `interaction-check`, `measure`, `load-speed`, `crop`, `page-mock`, `page-text`, `link-check`, `page-set`, `option-sheet`, `copy-sheet`, `show`,
   `lightest-pixel`, `contrast`, `vision`, `detect-overlay`, `site-walks`, `pw-walk`, `blind-read`,
   `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `footage`, `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
