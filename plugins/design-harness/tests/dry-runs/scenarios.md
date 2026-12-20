@@ -257,7 +257,7 @@ Each run's **State** line names what differs from this.
     `look: exploring`; „Pages" (not read while exploring) as the fixture's; „Built so
     far": one current candidate, built and merged 2026-11-10 on the homepage and on the
     frame and head of every page, recorded as `docs/site/look.md` → 3a → „Recorded when
-    the owner has a candidate built" says (palette, grounds, motion, picture style);
+    the owner has a candidate built" says (palette, grounds, texture, motion, picture style);
     `DESIGN.md` describes that candidate. (The fixture's own `IDENTITY.md` records
     nothing built: that is N1's state.)
   - **State S — the look settled.** `IDENTITY.md` line 1 `look: settled 2026-11-20`, the
