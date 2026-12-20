@@ -567,6 +567,7 @@ the app starts as a brief" → „The staging"); a painting, a photograph or an 
 it would have made is not made — on a screen the run draws (a language pair, a first
 screen) the ground its direction's card or its brief names stands in its place, drawn in
 CSS, and a section the run does not draw keeps today's picture; and no clip is made. A
+field drawn in code needs no key, and is built all the same. A
 video section of the owner's footage, an app reel or a stock clip needs no key and is made
 all the same; one whose loop would be generated stands still on the ground above, and the report's
 „Content to make" names the footage to film.
@@ -895,8 +896,8 @@ from the layout component the page imports). A whole-site run's inventory:
    bar" gives the capture command), a list it makes written into the site's snapshot
    folder as sections.md: per section, what carries it (a picture, a number, a table, a
    list, a grid of cards, tabs, a timeline, a comparison, a quote, type alone), its parts
-   in order and where its colour comes from (a material, an image, a gradient, a flat
-   fill), with how much of the page is the calm canvas and the page's height at the
+   in order and where its colour comes from (a material, an image, a gradient, a field
+   drawn in code, a flat fill), with how much of the page is the calm canvas and the page's height at the
    judging width. Where the gallery's `anchors/sections/` holds a section (3 → „Each
    section beside the craft bar"), the agent also cuts every section that list names
    whole, from its heading to its last element, into the snapshot folder's
@@ -1401,8 +1402,8 @@ from the layout component the page imports). A whole-site run's inventory:
   measure of a direction, never its source"), learns how far to go and sees nothing of what any
   site looks like. It names no site, no colour value, no typeface and no move one site is known
   by, and says, counted across the sites: what their heroes lead with (the product, a
-  photograph, an illustration, a gradient, type alone); how strong their colour is, where it stands (none, an accent, fields, in the pictures)
-  and what it comes from (a material, an image, a gradient, a flat fill); whether their grounds are
+  photograph, an illustration, a gradient, a field drawn in code, type alone); how strong their colour is, where it stands (none, an accent, fields, in the pictures)
+  and what it comes from (a material, an image, a gradient, a field drawn in code, a flat fill); whether their grounds are
   light or dark and how their sections are told apart; their depth; how many sections
   carry a picture of the product, and how many a number, a quote or type alone, and how
   finished those pictures are; how those pictures stand (how large beside their section,
@@ -1832,6 +1833,29 @@ from the layout component the page imports). A whole-site run's inventory:
   (`docs/engine/directions.md` → „Drawing a direction" → „Code or picture"). Each shows a fact the page states (`PRODUCT.md` → Voice: a picture
   that claims something shows a fact) and is true in its words: the visitor's own
   material and questions, or a data source the product really reads, named in text.
+  A field drawn in code under the type (`docs/site/look.md` → 3a → „what it leads with":
+  a gradient set in characters, dots or a dither, or light from a shader) is the
+  exception: it is an atmosphere, which shows no fact and claims none; it is neither
+  cropped beside the craft bar's product pictures nor ranked among them, and a hero it
+  leads is read as one led by an atmosphere is („Beside the craft bar" → „The place,
+  printed"). It is no generated picture (3 → „A generated picture on the page").
+  **How a field is built:** in a `<canvas>` marked `aria-hidden`, in plain script or
+  WebGL with no new package, sized to the device's pixel ratio capped at 2, its glyphs
+  measured once the page's fonts have loaded. It is the one expensive effect that may
+  cover a hero (`docs/engine/fixes.md` → „Animate" bounds the others to small regions): it
+  draws at most 30 frames a second, and its loop stops while it is out of view or the tab
+  is hidden. It drifts slowly, with no seam or jump, and leaves a calm stretch under the
+  words; the text on it is measured (`design-harness contrast`) against the colour, over
+  its whole drift, that contrasts least with that text, and the field is calmed there
+  where the text fails. It is filmed as every moving piece is (below), and what it tells
+  the visitor is the atmosphere its direction names: the agent that films it checks from
+  its own frames that it drifts without a seam or a jump. Under reduced motion it draws
+  one whole frame once, after the fonts have loaded, and never again: that frame is its
+  final frame for the spec and the films. The hero's ground under the `<canvas>` is set in
+  CSS, so a field that never draws leaves the words on that ground. It answers no
+  pointer: a part that follows the pointer is no part of a direction, and a ripple shows
+  nothing of the product, so it is no interactive element either (`docs/site/interactive.md`
+  → „It is worth what is in it").
   Motion built this way is built in the page, not deferred as a paid clip is
   (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
   picture is built as its still"): every moving piece is filmed and judged from its
@@ -1967,7 +1991,8 @@ from the layout component the page imports). A whole-site run's inventory:
     information beside these readings, not a miss. Any other failure is reported and
     goes to the report's queue as a run that draws its first screen.
 - **Beside the craft bar.** Every picture of the app and every graphic built in the page
-  — a number on a field, a set of chips, a timeline, a diagram; a picture of the
+  — a number on a field, a set of chips, a timeline, a diagram; a field drawn in code
+  under the type aside (3 → „Graphics built in the page, and their motion"), and a picture of the
   visitor's world a brief draws in place of a picture of the app aside (above, „Every
   picture of the app starts as a brief" → „The screen") — is also cropped from
   each first screen at C once its redraws are done (above), and from the built page's
@@ -2097,8 +2122,9 @@ from the layout component the page imports). A whole-site run's inventory:
     information for the owner, as a piece's place is. A redraw comes from a defect a
     reader or a check names, or from the owner, named at a stop; a section the owner
     then calls cheap or unfinished is what the anchors are filed from.
-- **A generated picture on the page** — a painting, an atmosphere, any picture that is
-  not the app (a generated picture of the app's output, a document or a phone, is a
+- **A generated picture on the page** — a painting, an atmosphere made as a picture (a
+  field drawn in code is built in the page: 3 → „Graphics built in the page, and their
+  motion"), any picture that is not the app (a generated picture of the app's output, a document or a phone, is a
   picture of the app: its brief is 3's, its render made as „Build paths" says) — is made
   for its first screen and judged there: rendered at the size the page shows it with
   `design-harness generate-image`, `--background opaque`, its `--out` in the
@@ -2204,7 +2230,9 @@ from the layout component the page imports). A whole-site run's inventory:
   screen carries, copied into the served folder as the footage tool made them and recorded
   in the sources record of the site's footage, never prepared again with `prepare-web` or given a style
   (`docs/site/pictures.md` → „Video sections"); a generated loop's still is the photograph
-  it was made as. Every other picture (a painting, an atmosphere, a photograph) is
+  it was made as. A field drawn in code is built as 3 → „Graphics built in the page, and
+  their motion" says, with no asset and no style. Every other picture (a painting, a
+  generated atmosphere, a photograph) is
   the one its first screen carries, or, in a section whose first screen the run does not
   draw, the render the owner picked at „A new set of photographs", named with the
   scratchpad mock of its section it was judged in, which is its section's target (3 →

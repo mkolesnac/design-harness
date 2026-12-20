@@ -445,12 +445,12 @@ feature section, shares a layout and a lead and differs in face and colour are o
 direction, and the second is rewritten before anything is rendered. No kind of lead is
 asked for, and none is ruled out but scenery footage for a product that is software, whose
 footage is its app at work („what it leads with", below): the product, a photograph, footage, an illustration, a gradient
-under the type and type alone all work.
+under the type, a field the page draws in code and type alone all work.
 
 **Three sites at a glance.** The three also differ in the visual world a visitor sees
 before reading a word: the ground (light or dark, warm or cool), the palette and its
 temperature, the type's voice, and what the colour comes from (a flat fill, a gradient or
-light, a photograph, a rendered object). Set side by side, their first screens read as
+light, a field drawn in code, a photograph, a rendered object). Set side by side, their first screens read as
 three sites, not as three screens of one. Two that share the ground's tone and the
 palette's temperature are one visual world however their layouts, faces or colour
 sources differ, and the second is rewritten before anything is rendered; the type's voice
@@ -533,13 +533,23 @@ A direction is written one sentence per part, and the parts hold together as one
   had; for a product that is software, only its app at work, never scenery: the owner's
   recording of the app, or an app reel recorded from its `ui` surface,
   `docs/site/pictures.md` → „Video sections", „App reels"), an illustration, a gradient or
-  atmosphere under the type, or type alone — and how that returns down the page; where
-  seeing the app is the proof, how the app is shown;
+  atmosphere under the type, a field the page draws in code under the type (a gradient set
+  in characters, dots or a dither, or light from a shader, that drifts; `docs/site/core.md`
+  → 3 → „Graphics built in the page, and their motion"), or type alone — and how that
+  returns down the page; where seeing the app is the proof, how the app is shown. Like every
+  lead it is taken for the direction's own idea of this audience, never because it is
+  listed here: a field's material (characters, dots, light) tells the visitor which world
+  the page belongs to, so it suits a direction whose visitors would take that world as
+  their own (`PRODUCT.md` → Users).
+  A field of characters is a picture made of glyphs, never the type's voice nor gradient
+  text; where its glyphs are monospace, the why its card gives earns it on the „Refuse"
+  list's monospace item (`docs/site/core.md` → 3 → „The „Refuse" list on this site");
 - **its components** — the few panels, cards, buttons, labels and lists every section is
   built from;
 - **where it moves, and what answers the visitor** — what moves as the page loads, what
   as a section comes into view, and what answers the pointer or a press, each with what it
-  tells the visitor (the product at work, a result arriving, what changed), as much of it
+  tells the visitor (the product at work, a result arriving, what changed; a field's drift
+  tells the atmosphere its direction names), as much of it
   as the craft bar's ambition counts moving on its sites. The pointer's answer named here
   is one a resting pointer shows, never a part that follows the pointer or answers a drag.
   A part named here that answers the visitor is built with the direction as `docs/site/core.md` → 3 → „Graphics built in
