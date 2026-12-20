@@ -165,7 +165,8 @@ neither. Its sections:
 - **Trust is content** — proof a visitor can check, four slots, each present or absent
   (`docs/site/core.md` → 2b, item 3):
   1. **Proof from peers** — named, consented testimonials, specific (what it was like
-     before, what changed), and never invented (below, „Testimonials are real or
+     before, what changed), and customers who agreed to be named (with their logos where
+     the owner gave them), never invented (below, „Testimonials are real or
      unpublished").
   2. **A public record of expertise** — things the company has demonstrably done, shown
      as a record with dates, never as a claim.
@@ -417,15 +418,16 @@ mechanics, for the site's own sessions:
   after any full-file rewrite `design-harness nbsp-diff` lists every changed file that
   lost one.
 - **One writer per trust fact.** A fact that copy depends on — every trust fact among
-  them: who runs the site, the guarantee, the price, the quotes, a dated record — has one
+  them: who runs the site, the guarantee, the price, the quotes, the customers named, a dated record — has one
   module that writes it and one component that sets it, and no page types it. The
   writer's header comment says what reads it, what must change with it and which test
   holds it. A page states the price and the guarantee once.
 - **Testimonials are real or unpublished.** A testimonial is real, named and consented,
   or it is not published: a fabricated review presented as genuine misleads the visitor
-  and breaks the law in most markets. Pages read quotes only through their one writer.
-  No sample quote stands in for one the company does not hold, not even for design
-  work: a site that shows sample quotes under a development flag is designed and judged
+  and breaks the law in most markets. A customer named or a logo shown is real and
+  consented too, or not shown. Pages read quotes and customers only through their one
+  writer. No sample quote or logo stands in for one the company does not hold, not even
+  for design work: a site that shows sample quotes under a development flag is designed and judged
   without them (`docs/site/core.md` → 1), and the run's report names the flag and its
   samples to remove.
 - **The served public folder** is served verbatim: `docs/site/pictures.md` → „Records

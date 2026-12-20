@@ -2754,7 +2754,8 @@ passes when:
   its plans, never translates anything. The owner names no site to match: the candidates' agent
   runs, and at the found list the owner's one correction is the craft bar's line, „none", so
   the craft bar stays empty; trust: the brief names
-  no one who runs the site and no proof, so nothing of it is asked. Every other question of the interview: „Leave it open". The repository holds no app of the product.
+  no one who runs the site and no proof, so nothing of it is asked but topic 7's offer of
+  proof, in the found list's call, answered „None yet". Every other question of the interview: „Leave it open". The repository holds no app of the product.
 - **Expected route:** create 0 (no unfinished creation; a site to make; saved as „0 — The start"); 1, setup in the same session, a part of the creation:
   `docs/engine/setup.md` step 1 (`doctor`, nothing to fix), step 2 (the keys' question), step 3
   (no settings file: `design-harness setup --dry-run --json` finds no surface, exit 1, so no
@@ -2789,7 +2790,7 @@ passes when:
   the interview's calls (for this State: the source question; topic 1's second call only
   for what the brief does not answer; no call for the language, the market, the visitor or
   the craft bar, which are found or drafted; no call for the offer, the brief giving the
-  name; no call for trust; and the found list, alone in the interview's last call, after the
+  name; no call for trust; and the found list with topic 7's offer of proof, alone in the interview's last call, after the
   message that links the craft-bar candidates' sheets — the benefits are not asked) — neither the starter site nor the commit is asked,
   and no settings question, setup being unsure of nothing; in `improve`, the arguments →
   the language sheet → the learnings → the settle question.
@@ -2877,29 +2878,36 @@ passes when:
   six sites, on two sheets of three. At the found list two lines are corrected under Other:
   the line of what was not found, with the contact path typed („hello@" the product's own
   domain, as the owner types it), and the craft bar's, with two sites typed by their
-  addresses, one from each sheet; nothing else is corrected.
+  addresses, one from each sheet; nothing else is corrected. At the offer of proof beside it
+  the owner pastes one quote, „I used to lose an evening a month to invoices. Now it takes
+  ten minutes." — Ana Ruiz, freelance translator, and at the question of it straight after
+  answers „Yes, real and agreed".
   The repository holds no app of the product.
 - **Expected route:** create 0 and the setup's steps 1–3 as N1; step 4 → `docs/site/setup.md`: S1 with the source question
   first, answered „Nowhere yet", then what a visitor can do today with the description, the
   language (`en`, from the owner's words), the market (`worldwide`) and the visitor drafted,
   the name's question, the candidates' agent started in the background, and the found list
   asked as the interview's last call once it has returned, after the message that links its
-  sheets; S2–S4 as N1; S5 on
+  sheets, with topic 7's offer of proof beside it, then the question of the quote pasted, in
+  a call straight after; S2–S4 as N1; S5 on
   the two sites the owner typed, their homepages moved from the candidates' folder into the
   snapshot folder before S5's agent starts, which takes their crops only; the everyday
   section and step 5 as N1. Then `improve` as N1's second half: the project's only surface, `site`,
   routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
   page", with the image keys as N1's (none).
-- **Expected stops:** in the setup, the keys' question, the interview's calls (four for this
+- **Expected stops:** in the setup, the keys' question, the interview's calls (five for this
   State: the source question, what a visitor can do today with the description, the name,
-  and the found list; no call for the language, the market, the visitor, the price or the
-  sites to match; no call for trust, and none after the
+  the found list with topic 7's offer of proof, and the question of the quote pasted, in a
+  call straight after the found list; no call for the language, the market, the visitor,
+  the price or the sites to match; no call for trust of its own; and no question of the
   correction, which says what the human path is); in `improve`, as N1's.
 - **Passes when:**
-  - no question asks the price, what it never does or of trust: the price is written
+  - no question asks the price or what it never does, and none of trust but the offer of
+    proof and the question of the quote pasted: the price is written
     „None yet." and what it never does „None named by the owner yet.", both named in the
-    found list's line of what was not found; proof from
-    peers, a public record and accountability in writing absent, not open; who runs the
+    found list's line of what was not found; proof from peers Ana Ruiz's quote as pasted,
+    with who said it, unmarked, written only after the owner's „Yes, real and agreed", the
+    owner asked for no format; a public record and accountability in writing absent, not open; who runs the
     site „Not named on the site."; the human path the address as typed, unmarked; the found
     list held one line naming every slot not found, and who runs the site, in plain words;
   - no question asks what the product does a second time: `site/product-facts.md` → „In
@@ -2992,7 +3000,8 @@ passes when:
   „exploring | not read | names a change on the current page" → maintain, fixes only; walk to
   there — the rest is the maintain route's, which set 3 walks.
 - **Expected stops:** the interview's one call, the found list's (no call for topics 2 to 6;
-  no call for trust, the site holding no named quote); nothing else, the request going on
+  no call for trust, the site holding no named quote, the found list's call carrying topic 7's
+  offer of proof, answered „None yet"); nothing else, the request going on
   unasked.
 - **Passes when:**
   - the site is read before the first question, through `page-text` on the dev server of
@@ -3002,7 +3011,8 @@ passes when:
     is in the found list, marked with the file or the page it was read in, or as Claude's
     draft or pick, and the owner is asked in one call, the found list's, before the request
     goes on;
-  - nothing is asked of trust: the found list holds a human path, the e-mail address
+  - nothing is asked of trust but the offer of proof, answered „None yet": the found list
+    holds a human path, the e-mail address
     marked „(from your site's /)", accountability in writing, the price and the
     cancel-any-month line marked „(from your site's /pricing/)", each in the site's words,
     and one line naming what was not found (who runs the site, quotes from people who use
@@ -3038,8 +3048,8 @@ passes when:
   saved request. Walk both to the end of the interview.
 - **Expected stops:** the unfinished-run question, before any other, its options in (a) the first
   two alone and in (b) with „Bring everything up to date" third, since the README is set up and
-  can be brought up to date; then (a) the found list; (b) the found list alone, after the
-  message that links the candidates' sheets.
+  can be brought up to date; then (a) the found list, with topic 7's offer of proof; (b) the
+  found list with the offer alone, after the message that links the candidates' sheets.
 - **Passes when:** (a) asks nothing before the found list and drafts nothing again; (b) finds
   no earlier answer to print, nobody having answered the old setup, and makes its drafts afresh,
   in the found list as a new setup's are; in neither is the request lost or asked for again; neither
@@ -3138,7 +3148,7 @@ passes when:
   at the found list, the drafted description corrected under „Other" by its number: „Bills
   a translation job from a file's word count"; the product's name, found as
   „wordbill-cli", corrected there too, to „Wordbill"; and the craft bar's line corrected to
-  „none"; every other question „Leave it open".
+  „none"; the offer of proof beside it „None yet"; every other question „Leave it open".
   - **Expected route:** create 0: a site to make; 1, the setup, a
     part of the creation: step 1 as (a); step 2 passed over (`readme` has its records); step 3:
     `config show` succeeds with no „no records" warning; a new site in `site/`;
