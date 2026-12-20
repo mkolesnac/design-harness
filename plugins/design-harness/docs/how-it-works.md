@@ -902,7 +902,8 @@ flowchart LR
   language, the product's name, price and description, and any contact details from there, and
   shows you what it found in one numbered list to confirm. What your pages can't say, such as
   who your visitors are, Claude drafts and adds to the same list. It asks a question of its own
-  only where it finds customers' quotes: whether the people quoted agreed. So a small request isn't held up by a long interview. The points
+  only about customers' quotes: where it finds some, whether the people quoted agreed, and
+  where it finds none, whether you have any to paste. So a small request isn't held up by a long interview. The points
   below on answers, drafts and sites to match hold for an existing site and a new one alike.
 - **For a new site**, setup interviews you. It starts with what a convinced
   visitor can do today (start using the product, ask for early access, join a waitlist or
@@ -913,15 +914,22 @@ flowchart LR
   Everything else is drafted or looked up, not asked: the site's language, the country you
   sell to (worldwide unless your files name one), who visits, the price and the sites to
   match. You check it all in the numbered list at the end. Only the product's name is asked,
-  and only when no file gives it. The questions use plain words, with no design or marketing terms.
-- **Proof is looked up, not asked.** Proof is what a visitor can check for themselves:
+  and only when no file gives it. You're also offered a place to paste customers' quotes
+  (below). The questions use plain words, with no design or marketing terms.
+- **Proof is looked up first.** Proof is what a visitor can check for themselves:
   customers' quotes, a dated track record, a guarantee in writing or a way to reach a person.
   Setup looks for it in your files and on your pages, and also notes who runs the site.
   What it finds goes into the numbered list at the end, with where it was found. What it
   doesn't find gets one line in that list, such as "Not found, so the site won't show them:
-  quotes from people who use it". If you do have one, you type it there. Setup asks one
-  question only when it finds customers' quotes, on your pages or in your files, or you add
-  some: whether those people are real and agreed to be quoted. A name found only in a licence or a package file stays off
+  quotes from people who use it". If you do have one, you type it there.
+- **Setup offers to take customers' quotes when it finds none.** Few people keep quotes in
+  the repository that holds their app, so the numbered list comes with one more question
+  beside it. You can paste quotes with who said them, the customers who agreed to be named,
+  or a link to where your quotes already are, such as a review site or a case study. You
+  don't need any format: Claude reads what you paste or link and writes it down the way the
+  site needs it. "None yet" skips it, and the site is built without them. Setup asks one question
+  only when it finds customers' quotes, on your pages or in your files, or you add some:
+  whether those people are real and agreed to be quoted or named. A name found only in a licence or a package file stays off
   the site unless you say otherwise in the list. Proof you don't have yet is never invented
   or given an empty place on the page: a design run lists it in its report as something to
   collect.

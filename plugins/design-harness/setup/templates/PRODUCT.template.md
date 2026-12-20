@@ -132,8 +132,8 @@ Proof a visitor can check, four slots, each present or absent. A missing slot is
 item for the owner to collect, named in a run's report; the page is designed with the
 proof that exists and keeps no section, place or sample for what does not.
 
-1. **Proof from peers** — {{trust.peers}} Testimonials are real, named and consented,
-   or unpublished; no sample quote stands in for one.
+1. **Proof from peers** — {{trust.peers}} Testimonials and customers named are real,
+   named and consented, or unpublished; no sample quote or logo stands in for one.
 2. **A public record of expertise** — {{trust.record}}
 3. **Accountability in writing** — {{trust.accountability}} The price is stated as a
    plain fact, once, where the visitor decides (the product facts' „Plans and price").
