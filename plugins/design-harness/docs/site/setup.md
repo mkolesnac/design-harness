@@ -72,7 +72,9 @@ not one of the four. The options:
   voice digest may overturn it; a refresh of the facts with no `ui`
   surface asks whether it still holds (`docs/site/facts.md` → 1); and the mark goes when the owner restates or confirms the
   line. With no description and no brief to draft from, it is open. The report lists
-  every draft for the owner to correct (`docs/engine/setup.md` → „Step 5", „Drafted for you").
+  every line marked as a draft for the owner to correct (`docs/engine/setup.md` → „Step 5", „Drafted for you");
+  the language, the market and the craft bar were checked in the found list, and the report
+  names them with what was written.
 - **A fact** — the product's name, its plans and price, what it never
   does, who runs the site, every trust slot's content — is never proposed or drafted. Its answer is the
   answer the brief, the repository, a page of the existing site or an earlier answer gives
@@ -170,7 +172,7 @@ even where its answer was found, since whether the people quoted agreed is the o
 to say, the found option first and marked — save the answer
 an earlier setup printed for it („(your earlier answer)", Step 1), which is the owner's
 whole answer and goes into the found list like any other; a call left with no question is not made. **The found
-list** is asked once, in a call of its own, the interview's last: in a site's setup once the
+list** is asked once, in the interview's last call: in a site's setup a call of its own, once the
 craft-bar candidates' agent has returned (topic 6). The message before it lists every found answer,
 numbered, each with its question in a few plain words and its mark, and for topic 1's
 drafts what each rests on (topic 1), and, in a site's setup, the drafts of topics 2, 3 and 6 —
@@ -186,11 +188,11 @@ Other.", the numbered list repeated in the question's text, since while it is op
 owner may see only the question — „All correct (Recommended)", then „I'll correct some under Other" (its
 description: „Picking this keeps them all: to correct one, type under Other instead.").
 A corrected answer is the owner's own words, written unmarked, as if typed at its
-question. A corrected description has who arrives (topic 3) drafted again from it, and
+question, save the craft bar's sites, written `(picked by the owner, <today>)` (S2). A corrected description has who arrives (topic 3) drafted again from it, and
 the new draft goes with every other draft into the report („Drafted for you"); a corrected
 language, market or craft bar is written as topics 2 and 6 write one typed; and a correction that makes
 a trust slot or who runs the site real without saying what it is („we do have a guarantee")
-has its question asked in that call, „What is <it>, in your own words? Type it under
+has its question asked in one call straight after the found list, „What is <it>, in your own words? Type it under
 Other.", with the options „A fact" gives it (above: „Not ready yet", then „Leave it open").
 A correction that says what it is (the address, the guarantee's wording) is its answer. A
 correction that makes proof from peers real has topic 7's question of the quotes asked once
@@ -311,9 +313,10 @@ list says so.
    each a line of the found list.
    - **The site's language** is the language preset (the files of `lib/languages/`, without
      `.test`) its words are in, read by the presets' `commonWords`: the existing site's pages
-     where there are some, else the brief, else the repository's README and docs, else the
-     owner's own words, to the command and in their answers. Its line names what it was read in („language: English
-     (drafted by Claude, from wordbill's README.md)"). Where those words are in a language with no
+     where there are some, else the brief, else the repository's README and docs, a found
+     answer marked with its file („language: English (from wordbill's README.md)"); else the
+     owner's own words, to the command and in their answers, a draft („language: English
+     (drafted by Claude, from your words)"). Where those words are in a language with no
      preset, the line says so and that a preset is needed before the site can be written in
      it, and the language is drafted as the nearest preset the owner's words use, else `en`. A
      language the owner corrects it to that has no preset cannot be written yet, and the
@@ -345,9 +348,9 @@ list says so.
    What moves them, how they read and what they must come to believe are written where
    the owner or the brief volunteers them, else open.
 4. **The offer.** Facts only („A fact", above). The product's name is asked where nothing
-   found gives it: one call, one question, „What is your product called? Type it under
-   Other.", „I'll type it under Other", then „Leave it open", with topic 7's question of the
-   quotes where that is asked. Its plans and price and what it never does are not asked:
+   found gives it, in one call: the name's question, „What is your product called? Type it
+   under Other.", „I'll type it under Other", then „Leave it open", and topic 7's question of
+   the quotes with it where that is asked. Its plans and price and what it never does are not asked:
    found, they stand in the found list; not found, they are written absent („None yet.",
    „None named by the owner yet.") and named in its line of what was not found, so a price
    or a limit the owner has is given by correcting that line. What the product does and what a convinced visitor does next are not
@@ -378,7 +381,8 @@ list says so.
      well made as stripe.com") are the craft bar, taken as given (`https://example.com/`,
      with a page's own path where the owner names one page) and marked as found; no site is
      searched for.
-   - **Else Claude picks them.** Once topics 2 and 3 are drafted, start the candidates'
+   - **Else Claude picks them.** Once topics 2 and 3 are drafted and the product's name is
+     known (found, or answered at topic 4's call), start the candidates'
      agent („The craft-bar candidates", below) in the background, and go on with topic 7.
      Once it has returned, the craft bar is the first three sites of its kept order, the
      most finished first (all of them where fewer passed), each marked „(picked by Claude,
@@ -438,8 +442,8 @@ list says so.
      a guarantee in writing". A run names an absent slot as an item to collect, and
      designs no place for it.
    - **The one question, where quotes were found:** whether the people quoted are real
-     and agreed is the owner's alone to say. One call, one question, before the found
-     list: „Are the people quoted on <where, as the mark names it> real, and did they agree
+     and agreed is the owner's alone to say. One question, before the found list, in topic
+     4's call where the name is asked, else in a call of its own: „Are the people quoted on <where, as the mark names it> real, and did they agree
      to be quoted?" — „Yes, real and agreed" (first, with the quotes' mark, its
      description naming what was found: „3 named quotes"), „No, leave them off" (its
      description: „Written down as missing: the site won't show them"), then „Leave it
@@ -481,9 +485,9 @@ these steps:
    them where fewer pass: a confident first screen, type with a clear scale, pictures
    finished rather than stock or template. Mix the fields: three from the product's own
    field or its visitors' world where three pass, the rest from any field. Order the kept
-   sites by how finished they look, the most finished first, so that the first three hold
-   one of the product's own field or its visitors' world and one of any other field where
-   both pass: the first three are the craft bar (topic 6).
+   sites by how finished they look, the most finished first; where both kinds pass and the
+   first three hold only one kind, the most finished site of the other kind moves up to third.
+   The first three are the craft bar (topic 6).
 4. Make the option sheets, at most three sites to a sheet, in the order kept: with
    four to six sites, two sheets, the first holding three and the second the rest; with
    one to three, one sheet; with none, no sheet. Each sheet:
@@ -723,8 +727,8 @@ one's are written after S3 (Step 3):
 ## S5 — The craft bar's pictures in `references/`
 
 With no site in `PRODUCT.md` → „The craft bar" (`config show` → `surfaces.<s>.craftBar`
-empty), skip this step: `references/` stays empty, `{{references}}` is „None: the owner
-has named no craft-bar site yet." (the `README.md` then grepped for `{{` as in S2), and
+empty), skip this step: `references/` stays empty, `{{references}}` is „None: no
+craft-bar site was found or named yet." (the `README.md` then grepped for `{{` as in S2), and
 the report says the craft-bar readings will place nothing until the owner lists sites
 there.
 

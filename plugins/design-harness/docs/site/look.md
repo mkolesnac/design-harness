@@ -42,11 +42,13 @@ file adds:
   asked the same way, the redrawn pairs as the options and „Keep today's language" last.
   The stop is asked at most three times in all, its re-asks included: a third „Other"
   answer is drawn as the owner words it and taken as the language (3 → „B. The
-  language"), and nothing further is asked about it. In a part of a creation the call
+  language"), and nothing further is asked about it. In a part of a creation not under
+  `auto` the call
   holds the arguments' question too, the directions drawn in the recommended argument
   (`docs/engine/create.md` → „A part's start and end" → „Its stops").
 
-The run's other stops — the arguments, as text, before the sheet, and the first screens
+The run's other stops — the arguments, as text, before the sheet (in such a part, in the
+sheet's call), and the first screens
 after it, among those it reaches — are asked where `docs/site/core.md` → „Where a site
 run stops" lists them. At the first screens of a direction run, „Keep today's page —
 build nothing" keeps today's language and today's lines too: nothing is built, the

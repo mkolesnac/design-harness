@@ -94,7 +94,7 @@ Then:
   changed state at `surfaces.<s>.viewports.judging`. „Good as it is" is reported the
   same way, without the offer to remove the worktree. A question the procedure asks at
   the end of a run (the site's settle question) is returned as a decision-stop item,
-  save by a part of a creation, whose creation asks it (`docs/engine/create.md`).
+  save by a part of a creation, whose creation settles itself (`docs/engine/create.md`).
 - **Step 8 does not apply**: the run held no correction from the owner.
 
 ## Spec and verify modes (`--spec`, `--verify`)
@@ -1335,7 +1335,7 @@ for steps 2–5, and the build is someone else's:
   for a question it asks at the end of the run: „If
   you go on changing this design in this session, run `/design-harness:lessons`
   before you finish." (8). A run that is a part of a creation prints neither that line
-  nor the end question's: the creation asks both, once, for the whole
+  nor the end question's: the creation asks the lessons once, for the whole, and settles itself
   (`docs/engine/create.md` → „A part's start and end"). A run that ends with one line at step 0, or at step 1's first check (no surface
   picked, what it works on not committed, a site's record task on a surface that is not a
   site, a note already met, a new screen without its brief, a `--verify` file no design run wrote or a scope that is

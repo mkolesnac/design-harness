@@ -297,8 +297,7 @@ started by the owner only where this doc says:
 - **Two choices are asked, in one call**: the message and the look, at the language sheet
   (below, „A part's start and end" → „Its stops"). The first screens, the redrawn pictures, a new
   set of photographs and a fix a binding rule blocks take the run's recommendation, unasked,
-  each runner-up named in the report; after the build is asked as its doc says, only on a
-  correction of the owner's.
+  each runner-up named in the report; after the build is asked as its doc says.
 - **Its end** (below, „A part's start and end"): no settle question and no lessons.
 
 **On a site being replaced**, besides:
@@ -324,7 +323,7 @@ started by the owner only where this doc says:
 
 When it has reported, the creation writes into its own `run.md`, under „4 — The
 homepage": the argument and the look the owner picked, each stop taken on recommendation
-with the option taken and its runner-up (above, „A part's start and end" → „Its stops"), the preview link, the structure
+with the option taken and its runner-up (below, „A part's start and end" → „Its stops"), the preview link, the structure
 taken, what the report says of the interactive element (`docs/site/interactive.md` → „On the
 page" → „The report"), what the report says to publish before the site goes live, the findings it left open and
 its detector lines (`docs/engine/steps.md` → 7: the pieces not overlaid, the findings
@@ -342,7 +341,9 @@ at the language sheet, and the command is their word to have the site built in i
 settled as `docs/site/settle.md` → „What „Settle" writes" says for the look, in the creation's
 worktree, committed on its branch, the owner's words under `IDENTITY.md`'s first line being
 „Picked at the language sheet of `/design-harness:create-site`, <today>" with any note they
-typed there. One line then gives the preview link, says the look is settled and names in plain
+typed there; the product facts' „Ranking", where it writes one, takes the mark `(from the
+homepage built at /design-harness:create-site on the argument and the look the owner picked,
+<today>)`: their picks stand in for the settle answer's yes to that order. One line then gives the preview link, says the look is settled and names in plain
 words the pages now built in it, or that the site has no other page, and that the owner may
 say stop at any time, or ask for three other looks. Saved as „5 — The look settled", then
 step 6.
@@ -367,8 +368,8 @@ from then on, and saves it by that name. Where that run built nothing, what stoo
 stands, with any capability left out and any visitor whose frustration was struck there added
 (the creation takes a struck line the facts still hold out of them, in a commit of its own),
 and the section says so. Then the look that stands is settled again, as above, and step 6 goes
-on: every page of the queue already built in another look is built again in this one, as its
-entry is run, then the rest. The queue stays as step 4 wrote it.
+on: every page of the queue already built in another look, which the section names, is built
+again in this one, as its entry is run, then the rest. The queue stays as step 4 wrote it.
 
 A correction of the homepage the owner asks for meanwhile is made on the branch as a correction
 after a run's build is (`docs/engine/steps.md` → 6, item 4), once the page in hand is built.
@@ -498,8 +499,11 @@ from the same run started by the owner only here:
     „Where a site run stops" → „The arguments, as text") is not asked on its own: its
     message is printed as that stop has it, with its sheet, saying that the looks are drawn
     in the recommended argument and the message is picked with the look; the run goes on in
-    that argument, the first in their order, and the directions are drawn in it. The language
-    sheet's call (`docs/site/look.md` → „Where a site run stops") then holds two questions:
+    the argument that stop would mark „(Recommended)" (today's where „Keep today's argument"
+    carries the mark, else the first in their order), and the directions are drawn in it. The
+    message before the language sheet's call links both sheets, the arguments' and the
+    language's, as `docs/engine/steps.md` → „A choice between pictures is made on one sheet"
+    has a call that asks about several things link each. The language sheet's call (`docs/site/look.md` → „Where a site run stops") then holds two questions:
     „Which look should your site have?", as that stop has it, and „Which version should
     your <page> use?", the arguments stop's question, its options, marks and text as
     `docs/site/page.md` gives them, the capabilities and the frustrations the owner may
@@ -518,11 +522,12 @@ from the same run started by the owner only here:
     was taken on recommendation, and a blocked fix is narrowed and its decision listed in
     the report as a decision-stop item. The report names, for each such stop, the option
     taken and the runner-up it passed over, so that the owner can ask for that one as a
-    correction. After the build is asked as its doc says, only where the owner's own
-    correction calls for it.
+    correction. After the build is asked as its doc says (`docs/site/core.md` → „Where a
+    site run stops" → „After the build").
 - **Its end.** A design run that is a part reports as its procedure says, but for the
   lessons line and any question the procedure asks at a run's end (the site's settle
-  question): the creation asks those once, for the whole. A part not under `auto` leaves
+  question): the creation asks the lessons once, for the whole, and settles the look and
+  the pages itself (5, „The end"). A part not under `auto` leaves
   its server running for the creation's next step; one under `auto` stops a
   server it started itself, as every unattended run does, and the creation starts it again
   where the old site's check (6) or its report finds none. It then closes its record (`design-harness run finish`) at

@@ -85,7 +85,8 @@ twice).
 
 A run's route is set by three inputs, read at step 0: the look's line, the page's own
 line, and the owner's note (above). The site is in one of two modes, read from the first
-line of `IDENTITY.md`. Only the owner's words change it.
+line of `IDENTITY.md`. Only the owner's words change it, or `/design-harness:create-site`
+on the owner's pick at its language sheet (`docs/engine/create.md` → 5).
 
 - **`look: exploring`** — the owner is still choosing the site's design language. Every
   run renders variants unless its note asks for a fix or to build on the current
@@ -97,7 +98,8 @@ line of `IDENTITY.md`. Only the owner's words change it.
   reaches unless its note's request is already met. A candidate the owner wants to see
   in a browser is built as one candidate, on the run's branch; merging it does not
   settle anything — only the owner's answer to the settle question does
-  (`docs/site/settle.md`).
+  (`docs/site/settle.md`), or, in a creation, the owner's pick at its language sheet
+  (`docs/engine/create.md` → 5).
 
   A note that names a change on the current page (a size, a word, a picture) makes fixes
   only; a judgement of the look („dull", „loud", „busy") goes to the directions. A note
@@ -110,8 +112,9 @@ line of `IDENTITY.md`. Only the owner's words change it.
   → „Built so far") — the run says so and ends.
 - **`look: settled <date>`** — written only when the owner answers „Settle on this look"
   to the settle question the run asks at its end (`docs/site/settle.md`) after a site
-  design session that built a candidate — or, in a creation, „Settle" at its homepage
-  question (`docs/engine/create.md` → 5) — or says so in so many words, with the owner's
+  design session that built a candidate — or, in a creation, picks the look at its language
+  sheet, which the creation settles once the homepage is built (`docs/engine/create.md` →
+  5) — or says so in so many words, with the owner's
   words beside it; the other answer, „Keep exploring — keep it as a candidate", keeps
   the work on the run's branch as the current candidate and leaves the line
   `exploring`. Approving pictures, picking a variant to see, or merging the branch never
@@ -136,7 +139,8 @@ line of `IDENTITY.md`. Only the owner's words change it.
 **A page's own mode.** Once the look is settled, each page has a line of its own in
 `IDENTITY.md` → „Pages" for what stands above the fixed core, read at step 0 for the
 page the run is on (a whole-site run reads the homepage's); a page with no row is
-`composition: exploring`. Only the owner's words change it. While the look is
+`composition: exploring`. Only the owner's words change it, or `/design-harness:create-site`
+once the owner says its work is done (`docs/engine/create.md` → „The end"). While the look is
 exploring, the page lines are not read: every page follows the look's mode.
 
 - **`composition: exploring`** — the owner is still choosing the page: a run with no
@@ -157,7 +161,9 @@ exploring, the page lines are not read: every page follows the look's mode.
   exploring — one that built the picked composition, or one that ended on „Keep today's
   page" at the compositions stop or the first-screens stop, whose settle question then
   asks whether to settle today's composition — ends with the page's settle question
-  (`docs/site/settle.md`), and the owner may also settle a page in so many words. „Keep
+  (`docs/site/settle.md`), and the owner may also settle a page in so many words; a
+  creation settles every page it built once the owner says the work is done
+  (`docs/engine/create.md` → „The end"). „Keep
   exploring this page" leaves the line as it is, and merging the run's branch alone
   settles nothing. Pages that share one body template (one page file or body layout
   rendering several URLs) share one line and settle together; pages that share only the
@@ -364,7 +370,7 @@ decision-stop item:
 
 Every other run — fixes, a picture, a section, a build on the current candidate, a page
 kept settled — asks nothing about settling. Nor does a run that is a part of a creation:
-the creation asks it (`docs/engine/create.md` → 5 and „The end").
+the creation settles the look and the pages itself (`docs/engine/create.md` → 5 and „The end").
 
 A `--spec` or `--verify` run asks no settle question (above, „Spec and verify modes"): it
 ends as `docs/engine/steps.md` → 7 → „Under `--spec` and `--verify`" says.

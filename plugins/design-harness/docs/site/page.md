@@ -46,7 +46,7 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   directions (`docs/site/look.md`), a run that builds on the candidate and was asked for
   new content (3 → „B, on a run that builds on the candidate"), and a page rework in the
   settled look. The message before it links one sheet of all of them, each drawn as a whole
-  page (4, below). In a part of a creation the question is asked in the language sheet's
+  page (4, below). In a part of a creation not under `auto` the question is asked in the language sheet's
   call instead, the run going on in the recommended argument until then
   (`docs/engine/create.md` → „A part's start and end" → „Its stops"). One call, one question, „Which version should your <page> use?": „Keep today's argument" first,
   which the owner reads as „Keep today's text",
@@ -114,8 +114,8 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
 The settle question at the end of the run, after a run that built a new candidate or
 ran a page rework on a page whose own mode is exploring at the run's end:
 `docs/site/settle.md`'s question, asked by the run itself (never under `auto`,
-where it is a decision-stop item; in a creation, by the creation:
-`docs/engine/create.md`).
+where it is a decision-stop item; in a creation, not asked: the creation settles itself,
+`docs/engine/create.md` → 5 and „The end").
 
 ## Build paths
 

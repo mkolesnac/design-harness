@@ -2540,7 +2540,7 @@ passes when:
 - the whole-site run asks no structure stop, takes the structure agent's first-ranked
   structure and prints its site map, save on a site being replaced, where the stop is asked; no part asks a settle question or prints a lessons
   line, and `/design-harness:lessons` is started once, by the creation, at its end;
-- the page queue is written into the creation's `run.md` before step 5 is asked, and step 6
+- the page queue is written into the creation's `run.md` before step 5 settles the look, and step 6
   builds from it, each page under `auto`, with no note but a fix run's;
 - the creation's `run.md` names, after each step, what a later session needs to go on.
 
@@ -2659,12 +2659,13 @@ passes when:
 
 - **Starts in:** `/design-harness:create-site`.
 - **State:** C1's, but the facts' „Frustrated by" line ends „(drafted by Claude, 2026-12-01)", and
-  at the first run's arguments question the owner strikes it beside the pick; once step 5's line
-  has given the preview link, and before the first page of step 6 has started, the owner writes
-  „show me three other looks"; keeps today's argument at the second run's arguments, whose
-  question does not name the counting of `.xliff` files, picks the second of the new directions
-  in the same call, and once that run has reported writes „leave the rest for now".
-- **Expected route:** create 0, 1, 2 and 4 as C1's; 5, the look settled unasked, then the owner's
+  at the first run's arguments question the owner strikes it beside the pick; while step 6
+  builds `pricing`, the owner writes „show me three other looks"; keeps today's argument at the
+  second run's arguments, whose question does not name the counting of `.xliff` files, picks
+  the second of the new directions in the same call, and once that run has reported writes
+  „leave the rest for now".
+- **Expected route:** create 0, 1, 2 and 4 as C1's; 5, the look settled unasked; 6 starts with
+  `pricing`, built to its end, saved as „6 — Page: pricing"; then the owner's
   word: `/design-harness:improve site/index new design language`, as a part: the look back to
   exploring, the look route on the homepage, its three directions beside the settled look as the
   candidate, to its report, saved as „5 — Other looks 1"; the look that stands settled again,
@@ -2673,8 +2674,10 @@ passes when:
   with it.
 - **Expected stops:** C1's up to the end of the first run; the second run's arguments, where its
   route asks them, and its language sheet, in one call; nothing else.
-- **Passes when:** the queue stays as step 4 wrote it, no page of it built; `IDENTITY.md`'s line
-  reads `look: settled 2026-12-07` in the second run's look; no question asks whether to settle
+- **Passes when:** the queue stays as step 4 wrote it, `about` not built and `pricing` built in
+  the first look, the creation's `run.md` saying it is to be built again in the look that stands
+  when the creation goes on; `IDENTITY.md`'s line reads `look: settled 2026-12-07` in the second
+  run's look; no question asks whether to settle
   the look; the struck line was given as a guess at the first run's arguments question, is gone
   from the facts with that run's build, and the second run drafts none in its place.
 
@@ -2740,9 +2743,10 @@ passes when:
   of its own and without a remote), which the
   owner types by its absolute path at the interview's source question. Its `README.md`
   and the Markdown and text files under its `docs/` (read in full by the walker, as the
-  run reads them) are the brief; its `site/`, `app/` and `scripts/` are code. At the found list, which holds every answer the brief gives, the owner answers „All correct",
-  marked with the file it was read in („(from profile's docs/product-facts.md)"); at the
-  description, the drafted option („(written from profile's …)"). What the brief gives, and
+  run reads them) are the brief; its `site/`, `app/` and `scripts/` are code. The found list
+  holds every answer the brief gives, each marked with the file it was read in („(from
+  profile's docs/product-facts.md)"), and the description drafted („(written from profile's
+  …)"), which the owner keeps. What the brief gives, and
   so the found list holds: what a convinced visitor can do today (a trial, as „Start a
   trial"), the language `en` and the market `us`, one visitor (the freelance translator of the
   fixture's persona card, whose objection, „my spreadsheet already does it", and arrival, a
@@ -2878,7 +2882,7 @@ passes when:
 - **Expected route:** create 0 and the setup's steps 1–3 as N1; step 4 → `docs/site/setup.md`: S1 with the source question
   first, answered „Nowhere yet", then what a visitor can do today with the description, the
   language (`en`, from the owner's words), the market (`worldwide`) and the visitor drafted,
-  the candidates' agent started in the background, the name's question, and the found list
+  the name's question, the candidates' agent started in the background, and the found list
   asked as the interview's last call once it has returned, after the message that links its
   sheets; S2–S4 as N1; S5 on
   the two sites the owner typed, their homepages moved from the candidates' folder into the
@@ -2906,7 +2910,7 @@ passes when:
     price, a customer, a trust slot's content or a capability the description does not name;
   - no question asks what the visitor does today, what frustrates them, why they say no,
     how they arrive or what the product is sold as: the persona card holds what they do
-    today, why they say no and how they arrive, drafted for the picked visitor, the
+    today, why they say no and how they arrive, drafted for the found list's visitor, the
     product facts' „What the visitor has today, and what they believe" what they do
     today, what frustrates them about it — what is wrong with the result it leaves them with
     and what that costs them, then the effort where today's way plainly costs it, as they would say it, judging no other product — and why they say no, and `PRODUCT.md` → „Positioning" what it is sold as, each
@@ -3029,13 +3033,13 @@ passes when:
   goes on at the found list, what the site's pages gave and the drafts taken from `run.md`,
   the sheets linked again; once the setup is finished, the request typed, at item 4. (b) The
   saved setup's request is taken up from the beginning: its surface, not set up; the setup starts
-  with `run start --command setup --replace`, which prints the old answers; its steps run as in any
+  with `run start --command setup --replace`, which prints the old answers (none here); its steps run as in any
   setup; each question an earlier answer fits is left out, its answer in the found list; then the
   saved request. Walk both to the end of the interview.
 - **Expected stops:** the unfinished-run question, before any other, its options in (a) the first
   two alone and in (b) with „Bring everything up to date" third, since the README is set up and
-  can be brought up to date; then (a) the found list; (b) the interview's calls for what is left unanswered, then the
-  found list.
+  can be brought up to date; then (a) the found list; (b) the found list alone, after the
+  message that links the candidates' sheets.
 - **Passes when:** (a) asks nothing before the found list and drafts nothing again; (b) finds
   no earlier answer to print, nobody having answered the old setup, and makes its drafts afresh,
   in the found list as a new setup's are; in neither is the request lost or asked for again; neither
