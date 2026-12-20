@@ -193,4 +193,6 @@ in its staging, its provenance comment naming the shot and the cut. The implemen
 reads this file on a build that places a composed capture.
 
 A recording of the app reaches a page only where the site's `PRODUCT.md`'s pictures'
-rules let the app be shown by a recording; otherwise a recording is a reference only.
+rules let the app be shown by a recording, or by a composed capture: an app reel is a
+composed capture in motion, recorded from the demo account as a capture is
+(`docs/site/pictures.md` → „App reels"). Otherwise a recording is a reference only.

@@ -413,9 +413,9 @@ two of its states and without script, beside the still (`docs/site/interactive.m
   run decides itself" → „A generated moving picture is built as its still" applies,
   its clip paid for only on the owner's word); how the app itself may be shown on the
   site — by its pictures or by a recording — is its `PRODUCT.md`'s pictures' rules. A
-  video section of the owner's footage or a stock clip is built like any section, with no
-  question of its own (a stock clip is seen and picked with the screen that carries it,
-  `docs/site/pictures.md` → „Video sections"); one whose loop would be generated is built with its still, its loop offered
+  video section of the owner's footage, an app reel or a stock clip is built like any
+  section, with no question of its own (an app reel or a stock clip is seen and picked with
+  the screen that carries it, `docs/site/pictures.md` → „Video sections", „App reels"); one whose loop would be generated is built with its still, its loop offered
   in the report as any clip is (`docs/site/pictures.md` → „Video sections").
 
 ### 5 — Build
@@ -566,8 +566,8 @@ the app starts as a brief" → „The staging"); a painting, a photograph or an 
 it would have made is not made — on a screen the run draws (a language pair, a first
 screen) the ground its direction's card or its brief names stands in its place, drawn in
 CSS, and a section the run does not draw keeps today's picture; and no clip is made. A
-video section of the owner's footage or a stock clip needs no key and is made all the
-same; one whose loop would be generated stands still on the ground above, and the report's
+video section of the owner's footage, an app reel or a stock clip needs no key and is made
+all the same; one whose loop would be generated stands still on the ground above, and the report's
 „Content to make" names the footage to film.
 The report says in one line which of these the run met. This is the one statement of
 that fallback; every step that makes a comp or a generated picture follows it.

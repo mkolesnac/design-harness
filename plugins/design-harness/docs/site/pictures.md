@@ -161,9 +161,12 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   section it as its ground (`docs/site/page.md` → 3 → „C", „What carries each section's
   finish is on the card"); no stop asks for it, and it is judged with the rest of the
   direction or the composition. A product that is software has the app at work as its
-  literal footage, shown as `PRODUCT.md`'s pictures' rules allow it (its pictures or a
-  recording), so a run proposes no scenery loop for it: a landscape or a stock street says
-  nothing of an app.
+  literal footage: the owner's own recording of the app, else an app reel recorded from
+  its `ui` surface (below, „App reels"), each where `PRODUCT.md`'s pictures' rules let the
+  app be shown so. A run proposes a video section for it on the same terms as for any
+  product, and never a scenery loop: a landscape or a stock street says nothing of an app.
+  Without a `ui` surface, or where the pictures' rules let the app be shown by neither, a
+  product that is software gets no video section.
 - **Where the footage comes from, in this order.**
   1. **The owner's own** — a file the run's note names, one in the repository (the served
      folder, the sources record of the site's footage), or one the site's „Design-run
@@ -189,7 +192,9 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
      asks for; the clip `animate` wrote (its `NN.mp4`) loops on its still already, so the
      footage tool cuts it whole with `--fade 0`.
 
-  A stock or a generated loop shows a general scene and is never presented as the
+  For a product that is software the second and third are never used: its footage is the
+  owner's own recording of the app, else an app reel (below, „App reels"), made where a
+  stock clip would be found, its poster standing in the same screens. A stock or a generated loop shows a general scene and is never presented as the
   product's own place, things or people: no line, caption or heading beside it says it is
   theirs. Where the product has a real subject and none of these is at hand, the section
   is built with a photograph as its ground (without the image key, on the ground
@@ -289,6 +294,49 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   under reduced motion is its poster, the loop's first frame, not a final frame, and it is
   checked on the built page as `docs/site/core.md` → 6 → „A video section, or a clip, is
   checked on the built page" says, not filmed.
+
+## App reels
+
+An app reel is the footage of a product that is software: a short task played in the
+real app, recorded frame by frame from its `ui` surface, then set in a window on a ground,
+zoomed onto what each moment is about and cross-faded moment to moment
+(`design-harness app-reel`). It is a composed capture in motion: taken from the demo
+account as „Captures of the app" says, its records real and entered through the app, and
+it reaches a page only where a composed capture or a recording may
+(`docs/site/app-pictures.md` → „In the build"). It is footage in every other respect: a
+video section's ground or a hero's picture, cut, placed, paused and checked as „Video
+sections" says.
+
+- **The task** is one the product facts name, the one the section's words are about,
+  played as a user does it: three to five shots, one moment each (the list, the record
+  opened, the field filled, the result), eight to twenty seconds in all. A shot that would
+  leave its page (a form sent, a link followed) ends there, and the next shot starts on
+  the page it reaches: a page that changes inside a shot reads as a cut, which the footage
+  tool warns of. Each shot's zoom ends on what its moment is about; the whole window is
+  shown once, at the start, so the visitor sees what app it is.
+- **The script** is a JSON file in the run's folder: the shots with their routes, the
+  setup that brings a screen to where its shot starts (played at full speed, not
+  recorded), the steps the shot plays, and the zoom of each; the ground, the window's
+  frame and the words' treatment (`design-harness app-reel --help` gives its form). A step
+  that saves data saves it in the demo account, as a capture's records are entered.
+- **Only the surroundings are styled.** The ground is the direction's or the page's own
+  (its colour, its gradient, its light, the same CSS), the window's radius, shadow and
+  border are the look's; the screens are the app as it draws them, with nothing drawn on,
+  added or invented, and no generated frame between them.
+- **Its words.** `"text": "keep"` where the words on screen pass the plain-words rule
+  (`PRODUCT.md`'s pictures' rules) and the reel stands beside the section's words;
+  `"text": "soft"` where they do not, or where the section's words are laid over the reel:
+  every word on the screens becomes a smudge of its own colour, so the screen reads as the
+  app and only the section's words are read.
+- **Made in three commands**, in the run's folder in the scratchpad, where the footage tool
+  would make a stock clip's cut: `design-harness app-reel record <script> --out <dir>
+  --surface <u>`, `design-harness app-reel compose <script> --out <dir>`, the two frame
+  sheets it writes looked at (a shot that shows the wrong screen or an empty state is
+  scripted again), then `design-harness footage <dir>/reel.wide.mp4 <outBase>
+  --tall-source <dir>/reel.tall.mp4 --fade 1`, its cuts judged and placed as „Video
+  sections" says. The script, the commands and the demo account go into the sources record
+  of the site's footage; the script is kept beside it, so a later run records it again when
+  the app changes.
 
 ## Photographs
 
