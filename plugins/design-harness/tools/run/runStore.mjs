@@ -29,7 +29,7 @@ import { basename, join, resolve, sep } from 'node:path';
 
 import { PLUGIN_ROOT } from '../../lib/config.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
-import { NOTES_FILE, REPORTED_MAX_DAYS, holderOf, isReported, isTextFile, movePaths, newId, notesHoldStep, otherPluginRoots, withStep } from './runLib.mjs';
+import { NOTES_FILE, REPORTED_MAX_DAYS, holderOf, isReported, isTextFile, mergeBlockers, movePaths, newId, notesHoldStep, otherPluginRoots, porcelainPaths, withStep } from './runLib.mjs';
 
 const RUNS = 'runs';
 /** Folders never copied: installed packages and clones are fetched again, not saved. */
@@ -564,4 +564,90 @@ export function discardRun(ctx, id, me) {
   drop(ctx, run);
   if (basename(run.folder) === id) rmSync(run.folder, { recursive: true, force: true });
   return { run, removed };
+}
+
+// ---- merging a run's branch ---------------------------------------------------
+
+/** A file as a commit holds it, or null where the commit has none at that path. */
+function blobAt(rev, path, cwd) {
+  try {
+    return execFileSync('git', ['cat-file', 'blob', `${rev}:${path}`], { cwd, stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 256 * 1024 * 1024 });
+  } catch {
+    return null;
+  }
+}
+
+/** A file of a working tree, or null where there is none. */
+function fileAt(root, path) {
+  try {
+    return readFileSync(join(root, path));
+  } catch {
+    return null;
+  }
+}
+
+const sameBytes = (a, b) => (a === null ? b === null : b !== null && a.equals(b));
+
+/**
+ * Merges the branch of the worktree this runs in into the branch the main tree has checked
+ * out: a fast-forward where the main tree's branch has not moved since, else one merge
+ * commit. It merges nothing, and says why, where the worktree holds uncommitted edits, the
+ * main tree is on no branch, a file the branch changed is changed differently in the main
+ * tree, or the merge conflicts (then aborted). A file the main tree holds changed or new
+ * that is already what the branch makes of it — the settings file a run's step 0 wrote, and
+ * committed in its worktree — is put aside first, and the merge brings it back.
+ *
+ * `{ branch, target, how: 'fast-forward' | 'merge commit' | 'already merged', head, setAside }`.
+ */
+export function mergeBranch(ctx) {
+  if (ctx.tree === 'main') {
+    throw new HarnessError("run merge merges the branch of the worktree it runs in: run it in the run's worktree, not the main tree");
+  }
+  const tree = ctx.projectRoot;
+  const main = ctx.mainTree;
+  const branch = tryGit(['symbolic-ref', '--short', '-q', 'HEAD'], tree);
+  if (!branch) throw new HarnessError('this worktree is on no branch: there is nothing to merge', { exitCode: 4 });
+  const edits = git(['status', '--porcelain', '--untracked-files=no'], tree);
+  if (edits) {
+    throw new HarnessError(`the worktree holds edits not committed, so nothing was merged:\n${edits}\ncommit them, then merge`, { exitCode: 4 });
+  }
+  const target = tryGit(['symbolic-ref', '--short', '-q', 'HEAD'], main);
+  if (!target) throw new HarnessError(`the main tree (${main}) is on no branch, so nothing was merged: the branch ${branch} stays`, { exitCode: 4 });
+  const head = git(['rev-parse', 'HEAD'], main);
+  const tip = git(['rev-parse', 'HEAD'], tree);
+  if (tryGit(['merge-base', '--is-ancestor', tip, head], main) !== null) {
+    return { branch, target, how: 'already merged', head: head.slice(0, 7), setAside: [] };
+  }
+  const base = git(['merge-base', head, tip], main);
+  const changed = git(['diff', '--name-only', '--no-renames', '-z', base, tip], main).split('\0').filter(Boolean);
+  const dirty = porcelainPaths(execFileSync('git', ['status', '--porcelain', '-z', '--untracked-files=all', '--no-renames'], { cwd: main, encoding: 'utf8' }));
+  const { setAside, blocking } = mergeBlockers(changed, dirty, (p) => sameBytes(fileAt(main, p), blobAt(tip, p, main)));
+  if (blocking.length) {
+    throw new HarnessError(
+      `the main tree holds uncommitted changes to files the branch ${branch} changes too, so nothing was merged:\n${blocking.map((p) => `- ${p}`).join('\n')}\ncommit or put them aside in the main tree, then merge again`,
+      { exitCode: 4 },
+    );
+  }
+  // Put aside what the merge brings back as it stands: back to its commit, or gone where it is new.
+  const kept = setAside.map((p) => ({ path: p, bytes: fileAt(main, p) }));
+  for (const { path } of kept) {
+    if (blobAt('HEAD', path, main) === null) rmSync(join(main, path), { force: true });
+    else git(['checkout', '-q', 'HEAD', '--', path], main);
+  }
+  const ff = tryGit(['merge-base', '--is-ancestor', head, tip], main) !== null;
+  try {
+    if (ff) git(['merge', '-q', '--ff-only', branch], main);
+    else git(['merge', '-q', '--no-ff', '--no-edit', '-m', `Merge ${branch} (design-harness)`, branch], main);
+  } catch (err) {
+    tryGit(['merge', '--abort'], main);
+    for (const { path, bytes } of kept) {
+      if (bytes !== null) {
+        mkdirSync(join(main, path, '..'), { recursive: true });
+        writeFileSync(join(main, path), bytes);
+      }
+    }
+    const conflicts = (err.stdout || err.stderr || '').toString().trim();
+    throw new HarnessError(`merging ${branch} into ${target} failed, so it was undone and nothing was merged; the branch stays:\n${conflicts}`, { exitCode: 4 });
+  }
+  return { branch, target, how: ff ? 'fast-forward' : 'merge commit', head: git(['rev-parse', '--short', 'HEAD'], main), setAside };
 }
