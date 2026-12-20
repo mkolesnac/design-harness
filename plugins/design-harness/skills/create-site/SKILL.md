@@ -1,6 +1,6 @@
 ---
 name: create-site
-description: "Makes a new marketing website for your product, in one go, on a branch you merge (design-harness). Use when the owner of a project wants a website made, created or built where there is none or only the starter page, or wants theirs started over with a new one in its place: it sets the project up where it is not, builds the homepage on the message and the look the owner picks, then, once they settle that look, every other page in it by itself. Where a site exists, it asks whether to improve it, replace it or leave it. Not for changing a site that stays: that is /design-harness:improve's. Not for a README (/design-harness:create-readme) or a product's app."
+description: "Makes a new marketing website for your product, in one go, on a branch you merge (design-harness). Use when the owner of a project wants a website made, created or built where there is none or only the starter page, or wants theirs started over with a new one in its place: it sets the project up where it is not, builds the homepage on the message and the look the owner picks, then every other page in that look by itself. Where a site exists, it asks whether to improve it, replace it or leave it. Not for changing a site that stays: that is /design-harness:improve's. Not for a README (/design-harness:create-readme) or a product's app."
 argument-hint: "[note…]"
 ---
 
@@ -42,8 +42,7 @@ At the question whether to go on with an unfinished creation (`docs/engine/saved
 → „An unfinished run"), at the question what to do with a site that exists
 (`docs/engine/create.md` → „What exists already") or with one made and not merged yet (there, 0, item 2), at the questions of the runs it starts (setup's; of a design run's
 own stops, the message and the look, asked in one call, and none in a page built under `auto`:
-`docs/engine/create.md` → „A part's start and end" → „Its stops"), at the homepage question
-(`docs/engine/create.md` → 5), and, once the owner says the work is done, at the lessons
+`docs/engine/create.md` → „A part's start and end" → „Its stops"), and, once the owner says the work is done, at the lessons
 and the pages' layouts (`docs/engine/create.md` → „The end"). It ends with its work
 committed on its worktree's branch, never merged, the report naming the branch and the
 preview link.

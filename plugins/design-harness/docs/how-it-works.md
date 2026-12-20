@@ -401,8 +401,9 @@ make it again from a fresh export.
 ### The site's look: still being chosen, or settled
 
 Your site's overall look is its type, its colours and the way its pages are composed.
-It is either still being chosen or settled. Only you decide when it is settled: a run asks at its end, and
-merging a branch never settles anything.
+It is either still being chosen or settled. Only you decide when it is settled: a run asks at its end,
+`/design-harness:create-site` settles the look you pick for the new site, and merging a branch never
+settles anything.
 
 - **While the look is still being chosen**, a run on a page offers three complete new
   directions to choose from. The look you built most recently is shown beside them for
@@ -730,11 +731,10 @@ It works in this order:
 ```mermaid
 flowchart TD
   setup(["Set the project up<br>only where needed"]) --> home(["Build the homepage<br>you pick the message and the look"])
-  home --> settle(["Settle on this look<br>and build the other pages?"])
-  settle --> pages["Build each other page<br>in that look, by itself"]
+  home --> pages["Keep that look and build<br>each other page in it, by itself"]
   pages --> review(["Look at the whole site<br>keep the pages' layouts?"])
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
-  class setup,home,settle,review you
+  class setup,home,review you
 ```
 
 The pink, rounded boxes are where you answer questions.
@@ -750,13 +750,12 @@ The pink, rounded boxes are where you answer questions.
   and you can pick another message beside the look. Where the run draws a picture or a
   screen in several versions, Claude takes the one it recommends, and the report names the
   one it passed over, so you can ask for that instead. Then it builds the homepage and checks it.
-- **"Settle on this look and build the other pages?"** You get a preview link to the
-  built homepage and three answers. "Settle and build the rest" keeps this look for every
-  page from now on. "Show me three other looks" draws three new designs for the homepage
-  beside the built one. You pick one, it rebuilds the homepage in it, and then it asks
-  again. "Stop here" keeps the homepage on its branch and builds nothing more. To go on
-  from there later, merge the branch and type `/design-harness:improve` followed by what
-  you want next.
+- **The look is kept.** Once the homepage is built, you get a preview link to it, and the
+  look you picked is settled for every page without a question: you already chose it. If you
+  want other looks after all, say so at any time. Claude then draws three new designs for the
+  homepage beside the one built, you pick one, and every page is built in it, the ones already
+  built included. To stop, say so: what is built stays on its branch, and typing
+  `/design-harness:create-site` again goes on from there.
 - **The other pages** are each built in the settled look without a question. Claude
   picks each page's text and layout itself, following the message and the look you chose.
   After each page it tells you which is next. You can stop at any point and merge what is
@@ -1076,7 +1075,6 @@ numbers and adds what speaks for and against each. To see one at full size, ask 
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
 | At the start | Improve, replace or leave the site or README that already exists, or keep one you haven't merged yet or make another. For a site you replace, then also which pages it has | `/design-harness:create-site`, `/design-harness:create-readme` |
-| After the homepage | Settle on this look and build the other pages, see three other looks, or stop | `/design-harness:create-site` |
 | At the end | Keep the built pages' layouts as they are, all in one answer | `/design-harness:create-site` |
 | Learn | Which lessons to keep, all in one answer | all |
 

@@ -64,7 +64,8 @@ stops, each with the doc whose „Where a site run stops" holds it:
   whose question the run asks itself at its end.
 
 A run that is a part of a creation (`docs/engine/create.md` → „A part's start and end")
-asks neither of the last two: the creation asks them, once, for the whole. Not under `auto`,
+asks neither of the last two: the creation asks the learnings once, for the whole, and
+settles the look itself (`docs/engine/create.md` → 5). Not under `auto`,
 it asks the arguments in the language sheet's call, not on their own, and takes its
 recommendation at the first screens, the redrawn pictures, a new set of photographs and a
 fix a binding rule blocks, unasked (there, „Its stops").
