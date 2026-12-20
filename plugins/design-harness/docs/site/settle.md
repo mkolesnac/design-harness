@@ -40,11 +40,10 @@ conversation. `auto` last: an unattended caller (below).
   whole-site session asks once per
   page it ran a page rework on. A settle that has just settled the look asks no page
   question: every page then starts as `composition: exploring`.
-- **In a creation**, apart from these conditions: the look is not asked but settled by the
-  creation once its homepage is built; every page it built is asked once the owner says
-  the work is done — the homepage, built as the
-  look's candidate, and each page whose composition its run took on recommendation —
-  as `docs/engine/create.md` → 5 and „The end" say.
+- **In a creation**, apart from these conditions: nothing is asked. The creation settles the
+  look once its homepage is built, and every page it built once the owner says the work is
+  done — the homepage, built as the look's candidate, and each page whose composition its
+  run took on recommendation —, as `docs/engine/create.md` → 5 and „The end" say.
 - **Not asked** by a session that built no new candidate look and ran no page rework on
   a page whose line reads exploring at the run's end —
   fixes, a picture, a section, a build on the current candidate, a page kept settled —
@@ -69,9 +68,8 @@ conversation. `auto` last: an unattended caller (below).
   asks the look's question: the creation settles the look itself once the homepage is
   built, the owner having picked it at the language sheet, and writes what „Settle on this
   look" writes (there, 5); a later word of the owner's asking for other looks reopens it.
-  The creation asks each page's question once the owner says the work is done, for every
-  page built, in one question (there, „The end"). Each answer writes what this doc says it
-  writes.
+  Nor is a page's question asked: once the owner says the work is done, the creation settles
+  every page it built, writing what „Settle this page" writes (there, „The end").
 - **Never under `auto`.** An unattended run asks nothing and writes nothing here: its
   report to the caller returns the question as a decision-stop item
   (`docs/engine/steps.md` → „Unattended runs (`auto`)") — the question, its two options,

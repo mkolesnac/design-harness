@@ -43,6 +43,6 @@ At the question whether to go on with an unfinished creation (`docs/engine/saved
 (`docs/engine/create.md` → „What exists already") or with one made and not merged yet (there, 0, item 2), at the questions of the runs it starts (setup's; of a design run's
 own stops, the message and the look, asked in one call, and none in a page built under `auto`:
 `docs/engine/create.md` → „A part's start and end" → „Its stops"), and, once the owner says the work is done, at the lessons
-and the pages' layouts (`docs/engine/create.md` → „The end"). It ends with its work
+(`docs/engine/create.md` → „The end"), the pages' layouts then kept unasked. It ends with its work
 committed on its worktree's branch, never merged, the report naming the branch and the
 preview link.
