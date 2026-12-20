@@ -40,8 +40,8 @@ conversation. `auto` last: an unattended caller (below).
   whole-site session asks once per
   page it ran a page rework on. A settle that has just settled the look asks no page
   question: every page then starts as `composition: exploring`.
-- **In a creation**, apart from these conditions: the look once its homepage is built,
-  and, where the owner settled that look there, every page it built once the owner says
+- **In a creation**, apart from these conditions: the look is not asked but settled by the
+  creation once its homepage is built; every page it built is asked once the owner says
   the work is done — the homepage, built as the
   look's candidate, and each page whose composition its run took on recommendation —
   as `docs/engine/create.md` → 5 and „The end" say.
@@ -65,12 +65,13 @@ conversation. `auto` last: an unattended caller (below).
   to a session — after a session whose run ended before the owner said the work was
   done: the run reads what the session's site runs did from their reports (or the note)
   and asks as below, in the tree of the run's branch.
-- **In a creation** (`docs/engine/create.md`) the creation asks it, never the runs it
-  starts: the look's question once the homepage is built, as its homepage question
-  (there, 5), with a third option, „Show me three other looks", beside „Settle" and
-  „Stop here", which keeps exploring; each page's question once the owner says the work
-  is done, for every page built, in one question (there, „The end"). Each answer writes
-  what this doc says it writes.
+- **In a creation** (`docs/engine/create.md`) neither the creation nor the runs it starts
+  asks the look's question: the creation settles the look itself once the homepage is
+  built, the owner having picked it at the language sheet, and writes what „Settle on this
+  look" writes (there, 5); a later word of the owner's asking for other looks reopens it.
+  The creation asks each page's question once the owner says the work is done, for every
+  page built, in one question (there, „The end"). Each answer writes what this doc says it
+  writes.
 - **Never under `auto`.** An unattended run asks nothing and writes nothing here: its
   report to the caller returns the question as a decision-stop item
   (`docs/engine/steps.md` → „Unattended runs (`auto`)") — the question, its two options,

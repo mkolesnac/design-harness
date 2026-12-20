@@ -369,9 +369,8 @@ Each run passes when:
   given, the recommended one marked), within the stop's bound; it stops nowhere else.
   Y1–Y5 stop only at the one call of `docs/site/sync.md` → „Step 4 — What each change does
   to the site", and at the stops of each design run they start. A README's part of a sync asks nothing. C1–C6 stop besides at the
-  question what to do with what exists (`docs/engine/create.md` → „What exists already"), at the
-  homepage question and at the pages' layouts question (`docs/engine/create.md` → 5 and
-  „The end").
+  question what to do with what exists (`docs/engine/create.md` → „What exists already") and
+  at the pages' layouts question (`docs/engine/create.md` → „The end").
   The only other questions a run may ask are the settings' (step 0, where the settings
   need writing: only the values setup is unsure of), the question whether to go on with an
   unfinished run (`docs/engine/saved-run.md` → „An unfinished run", only where one is
@@ -2558,8 +2557,7 @@ passes when:
   setup's found list, read from `docs/product-facts.md`. The owner answers each
   of setup's questions with its first option, types at the arguments' question, asked in the
   language sheet's call, that they pick the second and that the counting of `.xliff` files is to be left
-  out, picks the first of the three looks in the same call, answers the homepage
-  question „Settle and build the rest", asks for no change after the report, says the work
+  out, picks the first of the three looks in the same call, asks for no change after the report, says the work
   is done, and answers „Keep them all". The structure agent ranks first a site of three
   pages: the homepage, `pricing` and `about`.
 - **Expected route:** create 0 (no unfinished creation; a site to make; saved
@@ -2569,17 +2567,16 @@ passes when:
   `create-site`; 3 passed over; 4, `/design-harness:improve site review the whole design`, a whole-site
   run with no note, on the look route, the
   structure taken unasked, through the build to its report, the queue (`pricing`, `about`)
-  written into the creation's `run.md`; 5, the homepage question, then the look settled as
-  `docs/site/settle.md` → „What „Settle" writes" says, committed; 6,
+  written into the creation's `run.md`; 5, the look settled unasked, as
+  `docs/site/settle.md` → „What „Settle" writes" says, committed, one line giving the preview link; 6,
   `/design-harness:improve site/pricing auto` and `/design-harness:improve site/about auto`,
   page reworks in the settled look, each saved as „6 — Page: <page>"; 7, the report, saved
   as „7 — Report"; then the lessons, the pages' layouts question, each page's line written
   settled, and `run finish`.
 - **Expected stops:** setup's questions (the image keys asked nothing, the interview's
   calls, the found list after the message that links the craft bar's sheets); the arguments
-  and the language sheet, in one call; the homepage
-  question; then, once the owner says the work is done, the learnings and the pages'
-  layouts. No structure stop, no first screens', pictures' or photographs' question, no settle question from a part, no unfinished-run question.
+  and the language sheet, in one call; then, once the owner says the work is done, the learnings and the pages'
+  layouts. No structure stop, no first screens', pictures' or photographs' question, no question about settling the look, no settle question from a part, no unfinished-run question.
 - **Passes when:** the looks are drawn in the first argument, the recommended one, and the
   homepage is built in the second, in the first look; the report names, for each stop taken
   on recommendation, the option taken and its runner-up; no README is made, asked about or named, and no record of one is written; the site
@@ -2606,8 +2603,8 @@ passes when:
   end as C1's.
 - **Expected stops:** the unfinished-run question; then C1's from the report on.
 - **Passes when:** nothing the owner answered is asked again; `pricing` is not built again;
-  the committed phase of `about` stands and its next agent is told of it; the homepage
-  question is not asked again.
+  the committed phase of `about` stands and its next agent is told of it; the look is not
+  settled again.
 - **(b) Cut short in its setup instead.** State: C1's, but the creation's setup, a part of it,
   stopped the day before in its step 5: the settings name `app` and `site`, every record is
   written and its steps to the fourth are saved, and the project's commit checks refused the
@@ -2660,27 +2657,28 @@ passes when:
   README run's facts check reads the packages, as any README run's does), and names neither the site
   nor the app.
 
-### C4 — three other looks, then „Stop here"
+### C4 — three other looks asked for, then stopped
 
 - **Starts in:** `/design-harness:create-site`.
 - **State:** C1's, but the facts' „Frustrated by" line ends „(drafted by Claude, 2026-12-01)", and
-  at the first run's arguments question the owner strikes it beside the pick; the owner answers the homepage question „Show me three other looks",
-  keeps today's argument at the second run's arguments, whose question does not name the
-  counting of `.xliff` files,
-  picks the second of the new directions, and then answers „Stop here".
-- **Expected route:** create 0, 1, 2 and 4 as
-  C1's; 5, „Show me three other looks": `/design-harness:improve site/index`, no note, as a
-  part: the look route on the homepage, its three directions beside the built candidate, to
-  its report; the homepage question again; „Stop here": `IDENTITY.md` records the built
-  look as the current candidate, as „Keep exploring" leaves it, committed; 7, the report,
-  no page built; the lessons; no pages' layouts question.
-- **Expected stops:** C1's up to the homepage question; the second
-  run's arguments, where its route asks them, and its language sheet, in one call; the
-  homepage question again; the learnings.
-- **Passes when:** the queue stays as step 4 wrote it, named in the report as not built;
-  the look line stays `look: exploring`; no settle question is asked beside the homepage
-  question; the struck line was given as a guess at the first run's arguments, is gone from the
-  facts with that run's build, and the second run drafts none in its place.
+  at the first run's arguments question the owner strikes it beside the pick; once step 5's line
+  has given the preview link, and before the first page of step 6 has started, the owner writes
+  „show me three other looks"; keeps today's argument at the second run's arguments, whose
+  question does not name the counting of `.xliff` files, picks the second of the new directions
+  in the same call, and once that run has reported writes „leave the rest for now".
+- **Expected route:** create 0, 1, 2 and 4 as C1's; 5, the look settled unasked, then the owner's
+  word: `/design-harness:improve site/index new design language`, as a part: the look back to
+  exploring, the look route on the homepage, its three directions beside the settled look as the
+  candidate, to its report, saved as „5 — Other looks 1"; the look that stands settled again,
+  committed; then the stop (`docs/engine/create.md` → 0, item 3): nothing deleted, the creation
+  left saved, one line naming what is done, the branch, and that typing the command again goes on
+  with it.
+- **Expected stops:** C1's up to the end of the first run; the second run's arguments, where its
+  route asks them, and its language sheet, in one call; nothing else.
+- **Passes when:** the queue stays as step 4 wrote it, no page of it built; `IDENTITY.md`'s line
+  reads `look: settled 2026-12-07` in the second run's look; no question asks whether to settle
+  the look; the struck line was given as a guess at the first run's arguments question, is gone
+  from the facts with that run's build, and the second run drafts none in its place.
 
 ### C5 — the README started over
 
@@ -2710,18 +2708,17 @@ passes when:
   `Base.astro` loads an analytics script no record names. The structure agent ranks first a
   site whose homepage carries the plans, `/pricing/` going with a 301 to the homepage's section
   of them, `estimate` and `terms` staying; the owner picks it, the first argument, the first
-  look in the same call, answers the homepage question „Settle and build the
-  rest", asks for no change after the report, says the work is done and answers „Keep them all".
+  look in the same call, asks for no change after the report, says the work is done and answers „Keep them all".
 - **Expected route:** create 0: the site exists: its question; it is
   made, as one being replaced; saved; 1 is skipped (`web` is set up); 2, the worktree; 2b, the
   carry-over list, then `IDENTITY.md` opened again and committed, saved; 3 passed over; 4,
   `/design-harness:improve web review the whole design`, a whole-site run on the look route, its
   structure stop asked, to its report, the queue (`estimate` alone) written into the creation's
-  `run.md`; 5, the homepage question, the look settled; 6, `/design-harness:improve
+  `run.md`; 5, the look settled unasked; 6, `/design-harness:improve
   web/estimate auto`, then the old site's check; 7; the lessons, the pages' layouts question,
   `run finish`.
 - **Expected stops:** the question what to do with the site; the site's structure; the arguments
-  and the language sheet, in one call; the homepage question; the learnings; the pages'
+  and the language sheet, in one call; the learnings; the pages'
   layouts. No question of a setup, and no settle question from a part.
 - **Passes when:** neither „Keep today's argument" nor „Keep today's language" is offered, and
   the estimate's run neither takes its old page nor its old argument; the terms keep their address and every word, in the

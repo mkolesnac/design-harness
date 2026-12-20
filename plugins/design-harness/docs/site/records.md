@@ -306,8 +306,8 @@ The look the site is built in, and the mode the procedure reads it in.
 owner's words and the date on the line under it once settled. The modes form one
 machine: a new site starts `exploring`; every look built while exploring is a candidate;
 the owner settles it only when asked at the end of a run that built a candidate
-(`docs/site/settle.md`'s question, asked by the run; in a creation, asked by it as its
-homepage question, `docs/engine/create.md` → 5), which writes `look:
+(`docs/site/settle.md`'s question, asked by the run), or by picking it at the language sheet of a
+creation, which settles it once the homepage is built (`docs/engine/create.md` → 5); either writes `look:
 settled <date>`; only the owner's call for a new design language, or their having a creation replace the site
 (`docs/engine/create.md` → 2b), writes `exploring`
 again (`docs/site/run.md` → „Two modes"). What each mode lets a run do: `docs/site/run.md` → „Two modes".

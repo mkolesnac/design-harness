@@ -10,9 +10,9 @@ site or a new README takes, one after another, on one worktree and one branch. T
 asked where only they can answer or choose: what to do with a site or a README that exists, and setup's
 questions; for a README, its opening picture where its run draws two; for a site, which pages one
 being replaced keeps, and which argument sells the product and which of three looks, asked
-together; the pictures and screens a run draws alternatives for take its recommendation; and, once the homepage is built, whether to settle on its look and build
-the other pages. The other pages are built without a question: the argument and the look they
-follow are already the owner's picks.
+together; the pictures and screens a run draws alternatives for take its recommendation. Once the
+homepage is built, its look is settled and the other pages are built without a question: the
+argument and the look they follow are already the owner's picks.
 
 A creation is long, and outlives sessions: it is a saved run (`docs/engine/saved-run.md`),
 and each run it starts is a part of it (there, „An unfinished run" → „A part of a
@@ -335,58 +335,43 @@ left out without asking"), each visitor whose frustration they struck there (the
 queue") as the report gave it, each entry its page and its note — the queue is in no other record, and
 step 6 builds from it. Saved as „4 — The homepage".
 
-## 5 — The homepage question
+## 5 — The look settled
 
-Asked by the creation itself, once step 4 has reported and the owner has the preview
-link — the settle question for the look (`docs/site/settle.md` → „The question"), asked
-here, in the creation, in place of at the end. One `AskUserQuestion` call, one question:
-„Your homepage is built in the look you picked: <the preview link>. Settle on this look
-and build the other pages in it?", the pages named after it in plain words. Its options:
+Once step 4 has reported, the creation settles the look itself, unasked: the owner picked it
+at the language sheet, and the command is their word to have the site built in it. It is
+settled as `docs/site/settle.md` → „What „Settle" writes" says for the look, in the creation's
+worktree, committed on its branch, the owner's words under `IDENTITY.md`'s first line being
+„Picked at the language sheet of `/design-harness:create-site`, <today>" with any note they
+typed there. One line then gives the preview link, says the look is settled and names in plain
+words the pages now built in it, or that the site has no other page, and that the owner may
+say stop at any time, or ask for three other looks. Saved as „5 — The look settled", then
+step 6.
 
-- **„Settle and build the rest (Recommended)"** — „The look is kept for every page from
-  now on. Claude writes and lays out each other page itself, in this look and on the
-  message you picked; you look at them all at the end." Where the queue holds no page,
-  the option is „Settle on this look (Recommended)", its description the first sentence
-  alone.
-- **„Show me three other looks"** — „New designs for the homepage, beside the one built
-  now, which stays one to compare."
-- **„Stop here"** — „The homepage stays on its branch, the look not settled; nothing more
-  is built. `/design-harness:improve <s>`, followed by what you want, goes on from it later." On a
-  site being replaced its description goes on: „The other pages keep their old text, in the new
-  frame."
+**Three other looks, asked for.** A word of the owner's that asks for other looks for the site
+(„show me other looks", „I don't like this look"), at any point from here until they say the
+work is done, is answered once the page in hand, if any, is built: the Skill tool,
+`design-harness:improve <s>/<the homepage, defaults.indexPage> new design language`, as a part:
+the look route on the homepage, the look back to exploring and the settled look the candidate
+its three new directions stand beside (`docs/site/run.md` → „The owner's „new design
+language""). Its stops are asked as „A part's start and end" → „Its stops" says; its end is a
+part's. A capability the owner left out at an earlier arguments question of this creation
+stays out of its arguments and its pictures, and is not asked about again; for a visitor whose
+frustration they struck there, none is drafted in its place. When it has reported, the
+creation writes into its `run.md`, under „5 — Other looks <n>" (<n> counting from 1), the
+argument and the look the owner picked there, its preview link, its commits, what its report
+says of the interactive element, what it says to publish first, the findings it left open and
+its detector lines (as at step 4), which stand in for step 4's on every page this run built or
+changed (the homepage that stands, and the frames it carried the look to), every capability
+left out and every visitor whose frustration was struck so far, which stand in for step 4's
+from then on, and saves it by that name. Where that run built nothing, what stood before it
+stands, with any capability left out and any visitor whose frustration was struck there added
+(the creation takes a struck line the facts still hold out of them, in a commit of its own),
+and the section says so. Then the look that stands is settled again, as above, and step 6 goes
+on: every page of the queue already built in another look is built again in this one, as its
+entry is run, then the rest. The queue stays as step 4 wrote it.
 
-What each does:
-
-- **Settle** — the look is settled as `docs/site/settle.md` → „What „Settle" writes"
-  says for the look, in the creation's worktree, committed on its branch; saved as „5 —
-  The homepage question", then step 6.
-- **Show me three other looks** — the Skill tool, `design-harness:improve <s>/<the
-  homepage, defaults.indexPage>`, no note, as a part: the look route on the homepage, its
-  three new directions drawn beside the built candidate (`docs/site/run.md` → „Two
-  modes" → `look: exploring`). Its stops are asked; its end is a part's. A capability the
-  owner left out at an earlier arguments question of this creation stays out of its
-  arguments and its pictures, and is not asked about again; for a visitor whose frustration they
-  struck there, none is drafted in its place. When it has
-  reported, the creation writes into its `run.md`, under „5 — The homepage question:
-  other looks <n>" (<n> counting from 1), the argument and the look the owner picked there,
-  its preview link, its commits, what its report says of the interactive element, what it says
-  to publish first, the findings it left open and its detector lines (as at step 4), which
-  stand in for step 4's on every page this run built or changed (the homepage that stands, and the frames it carried the look to), every capability
-  left out and every visitor whose frustration was struck so far, which stand in for step 4's from then on, and saves it by
-  that name. Where that run built nothing, what stood
-  before it stands, with any capability left out and any visitor whose frustration was struck there added (the
-  creation takes a struck line the facts still hold out of them, in a commit of its own), and the section says so. Then
-  this question again, with the preview of the look that stands. The queue stays as step 4 wrote it.
-- **Stop here** — `IDENTITY.md` records what was built as the current candidate, as
-  „Keep exploring" does (`docs/site/settle.md` → „What „Keep exploring" leaves"),
-  committed on the branch; then, on a site being replaced, the old site's check (6, its last
-  paragraph); then 7, with no page built.
-
-A word of the owner's typed instead, under „Other" or in the conversation, save one that stops the
-creation (0, item 3), is read as a
-correction of the homepage before anything is settled: it is made on the branch as a
-correction after a run's build is (`docs/engine/steps.md` → 6, item 4), and the question
-is asked again.
+A correction of the homepage the owner asks for meanwhile is made on the branch as a correction
+after a run's build is (`docs/engine/steps.md` → 6, item 4), once the page in hand is built.
 
 ## 6 — The other pages
 
@@ -424,13 +409,11 @@ names; then one background agent finds each carried row on the pages as they are
 and asks the dev server for every old address. A carried row that stands nowhere, that no run
 said why it left out, and an old address that answers with neither a page nor its redirect, go to one implementer,
 as a correction after a run's build (`docs/engine/steps.md` → 6, item 4), and are checked once more; what is still missing
-is named in the report. Where the owner stopped at „Stop here", the same check is made of the
-homepage and of the old addresses. Saved as „6 — The old site's check".
+is named in the report. Saved as „6 — The old site's check".
 
 ## 7 — The report
 
-When the last page is done or the creation stopped at „Stop here", or, for a README, step 3
-has reported:
+When the last page is done, or, for a README, step 3 has reported:
 
 - **Exactly one link first**: the preview, the site's dev server in the creation's
   worktree, serving every page built („Your new site: …") — checked first, and started
@@ -459,8 +442,7 @@ has reported:
 - **The branch** and its commits, which the owner merges with the project's own
   workflow, with what the main tree's settings file needs before it where „Isolation", item 4, applied; the creation never merges. Then the line: „Once you say the work is done, I
   ask which lessons to file" — with „whether to keep these pages' layouts as they are,
-  and" before „which lessons" only where the owner settled the look at step 5 („The end",
-  item 2).
+  and" before „which lessons" under `create-site` („The end", item 2).
 
 Saved as „7 — Report": from then on, the creation is no longer offered as unfinished.
 
@@ -473,7 +455,7 @@ owner says the work is done:
 1. **The lessons**: `/design-harness:lessons` (the Skill tool), once, with no surface
    named, so those on another surface it touched, an app set up with the site, are filed too
    (`docs/engine/steps.md` → 8).
-2. **The pages' layouts** — where the owner settled the look at step 5, for every page
+2. **The pages' layouts** — under `create-site`, for every page
    built, the homepage among them: one
    `AskUserQuestion` call, one question, the settle question for each page built
    (`docs/site/settle.md` → „The question" → „A page"), asked once for all of them as
@@ -513,8 +495,8 @@ from the same run started by the owner only here:
   save that a link to a page of the queue not built yet stands as it is, listed in its
   report as waiting for its page (`docs/site/core.md` → 6 → „The site's every link is
   followed").
-- **Its stops.** A design run that is a part and not under `auto` (4, and 5's „Show me three
-  other looks") asks only these, besides the site's structure where 4 says so and the
+- **Its stops.** A design run that is a part and not under `auto` (4, and 5's three other
+  looks) asks only these, besides the site's structure where 4 says so and the
   sign-in's where the session lacks it (`docs/site/core.md` → „Where a site run stops"):
   - **The message and the look, in one call.** The arguments stop (`docs/site/page.md` →
     „Where a site run stops" → „The arguments, as text") is not asked on its own: its
