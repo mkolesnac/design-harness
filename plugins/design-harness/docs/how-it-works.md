@@ -732,7 +732,7 @@ It works in this order:
 flowchart TD
   setup(["Set the project up<br>only where needed"]) --> home(["Build the homepage<br>you pick the message and the look"])
   home --> pages["Keep that look and build<br>each other page in it, by itself"]
-  pages --> review(["Look at the whole site<br>keep the pages' layouts?"])
+  pages --> review(["Look at the whole site<br>and ask for changes"])
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class setup,home,review you
 ```
@@ -764,11 +764,11 @@ The pink, rounded boxes are where you answer questions.
   page, the text and layout Claude chose and the alternative it passed over, so you can
   ask for that one instead. It also lists the decisions only you can make, such as a price
   it could not find, and any page it could not finish. Ask for changes in the chat.
-- **When you say the work is done**, it asks which lessons to keep, and whether to keep the
-  pages' layouts as they are from now on. A layout you keep is improved within itself by
-  later runs, as with any settled page (see "The site's look: still being chosen, or
-  settled"). A page you leave open gets three new layouts to choose from the next time you
-  run `/design-harness:improve` on it.
+- **When you say the work is done**, it asks which lessons to keep, and keeps the pages'
+  layouts as they are from now on, without a question. A kept layout is improved within itself
+  by later runs, as with any settled page (see "The site's look: still being chosen, or
+  settled"). To get three new layouts for a page later, ask for a new layout of it with
+  `/design-harness:improve`. To leave a page's layout open now, say so when you say the work is done.
 
 Everything is built on one branch, so one merge brings in the whole site.
 Claude never merges it. Building a whole site takes hours. You don't have to sit through
@@ -1075,7 +1075,6 @@ numbers and adds what speaks for and against each. To see one at full size, ask 
 | After the build | If you correct the result in vague terms ("too cold"), which of 2–3 variants to keep | all |
 | 7 · Hand over | Settle the look (or this page's layout), or keep choosing | site |
 | At the start | Improve, replace or leave the site or README that already exists, or keep one you haven't merged yet or make another. For a site you replace, then also which pages it has | `/design-harness:create-site`, `/design-harness:create-readme` |
-| At the end | Keep the built pages' layouts as they are, all in one answer | `/design-harness:create-site` |
 | Learn | Which lessons to keep, all in one answer | all |
 
 The two create commands also ask the questions of setup and of the runs they start, as

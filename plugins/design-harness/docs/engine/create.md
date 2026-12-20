@@ -441,8 +441,8 @@ When the last page is done, or, for a README, step 3 has reported:
   that a page now shows as a gap (`docs/site/records.md` → „Trust is content").
 - **The branch** and its commits, which the owner merges with the project's own
   workflow, with what the main tree's settings file needs before it where „Isolation", item 4, applied; the creation never merges. Then the line: „Once you say the work is done, I
-  ask which lessons to file" — with „whether to keep these pages' layouts as they are,
-  and" before „which lessons" under `create-site` („The end", item 2).
+  ask which lessons to file" — with „ and keep these pages' layouts as they are" after it
+  under `create-site` („The end", item 2).
 
 Saved as „7 — Report": from then on, the creation is no longer offered as unfinished.
 
@@ -455,18 +455,14 @@ owner says the work is done:
 1. **The lessons**: `/design-harness:lessons` (the Skill tool), once, with no surface
    named, so those on another surface it touched, an app set up with the site, are filed too
    (`docs/engine/steps.md` → 8).
-2. **The pages' layouts** — under `create-site`, for every page
-   built, the homepage among them: one
-   `AskUserQuestion` call, one question, the settle question for each page built
-   (`docs/site/settle.md` → „The question" → „A page"), asked once for all of them as
-   one list. The message before it numbers the pages; the question repeats the list and
-   reads „Keep these pages' layouts as they are from now on? To leave some open, type
-   their numbers under Other." — „Keep them all (Recommended)" („A later run improves
-   each page within its layout; a new layout takes your word for it"), then „Leave them
-   all open" („A later run on a page with no note proposes new layouts for it"). Numbers
-   typed under „Other" leave those pages open and settle the rest. Each settled page is
-   written as `docs/site/settle.md` → „What „Settle" writes" says, committed on the
-   branch.
+2. **The pages' layouts** — under `create-site`, every page built, the homepage among
+   them, is settled unasked, as „Settle this page" writes it (`docs/site/settle.md` → „What
+   „Settle" writes"), committed on the branch, the owner's words in each row being „Kept as
+   built by `/design-harness:create-site`, <today>": the owner has seen the site and said the
+   work is done. One line says so, and that a later run improves each page within its layout,
+   while `/design-harness:improve <s>/<page> new composition` gives a page new layouts to
+   pick from. A page the owner's words leave open („leave the pricing page's layout open") is
+   not settled.
 3. `design-harness run finish`: the creation's record goes, with any part still saved;
    the branch stays.
 
@@ -527,7 +523,7 @@ from the same run started by the owner only here:
 - **Its end.** A design run that is a part reports as its procedure says, but for the
   lessons line and any question the procedure asks at a run's end (the site's settle
   question): the creation asks those once, for the whole. A part not under `auto` leaves
-  its server running for the creation's next question; one under `auto` stops a
+  its server running for the creation's next step; one under `auto` stops a
   server it started itself, as every unattended run does, and the creation starts it again
   where the old site's check (6) or its report finds none. It then closes its record (`design-harness run finish`) at
   once, not when the owner says the work is done: what it found is in the creation's
