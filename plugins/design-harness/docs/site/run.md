@@ -255,8 +255,9 @@ table sends there says so in one line and ends. What the site adds:
   with its mock's folder, its `states.json` and its check's pictures
   (`docs/site/interactive.md`, run before the spec is written, as on any run), and a video section
   with each of its cuts' WebM, MP4, poster, frame sheet and frames, and the footage tool's JSON,
-  every file the tool wrote whose name starts with its `<outBase>`, its frames folders whole (`docs/site/pictures.md` →
-  „Video sections"), since the scratchpad is not kept for the build and the check of it; a render is prepared by the
+  every file the tool wrote whose name starts with its `<outBase>`, its frames folders whole, and for an app reel its
+  script and its `reel.*.mp4`, `reel.*.frames.jpg` and `reel.json` (`docs/site/pictures.md` →
+  „Video sections", „App reels"), since the scratchpad is not kept for the build and the check of it; a render is prepared by the
   build, not by this run. The copy-fit pass (`docs/site/core.md` → 3 → „The copy-fit
   pass") puts lines into the page and takes them out again, so a run that reaches it
   enters a worktree for it (save where `docs/engine/steps.md` → 1 says it enters none). The records a site run commits before step 5 — the copy

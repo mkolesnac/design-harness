@@ -562,7 +562,7 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   is „Astro with Tailwind CSS v4, scaffolded by `/design-harness:create-site` on
   <today>." for the scaffold, else the site's own. `{{standingRules}}` and
   `{{refuseItem}}` are the owner's own standing rules, dated and in the owner's words, or
-  „none yet". `{{captureForm}}` is „, or a composed capture of its screen"
+  „none yet". `{{captureForm}}` is „, or a composed capture of its screen, still or in motion as an app reel"
   where the repository holds the product's own app (a folder other than `<folder>` whose
   `package.json` depends on a web framework: the `ui` surface setup will find), else
   empty. The three words, the owner's fixed look, the principles, the beliefs in order,
