@@ -566,8 +566,9 @@ illustration inside a piece is built in the page from the tokens (3 → „Every
 the app starts as a brief" → „The staging"); a painting, a photograph or an atmosphere
 it would have made is not made — on a screen the run draws (a language pair, a first
 screen) the ground its direction's card or its brief names stands in its place, drawn in
-CSS, and a section the run does not draw keeps today's picture; and no clip is made. A
-field drawn in code needs no key, and is built all the same. A
+CSS, flat where the card names a texture (`docs/site/look.md` → 3a → „its texture"), and
+a section the run does not draw keeps today's picture; and no clip is made. A
+field drawn in code needs no key, and is built all the same, its texture with it. A
 video section of the owner's footage, an app reel or a stock clip needs no key and is made
 all the same; one whose loop would be generated stands still on the ground above, and the report's
 „Content to make" names the footage to film.

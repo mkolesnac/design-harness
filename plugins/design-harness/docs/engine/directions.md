@@ -188,7 +188,8 @@ stays.
 - **Code or picture.** What a region of a comp is decides how it is built, never what
   feels buildable. A figure, a product object, machinery, any illustration with
   perspective, shading or drawing skill in it, and any texture by name (cloth, paper
-  grain, leather, brushed metal) is a picture and ships as one, made from the comp's
+  grain, leather, brushed metal, a film grain over a gradient; the grain, dots or dither of a
+  field drawn in code under the type is that field's own, `docs/site/look.md` → 3a → „its texture") is a picture and ships as one, made from the comp's
   region as `docs/site/core.md` → „Build paths" makes plates: the region's crop is the reference the
   picture is generated from, never the shipped picture itself. Text, controls, chrome,
   diagrams with countable elements, flat shape systems, a field set in characters, dots

@@ -412,7 +412,11 @@ settles anything.
   layout. A direction may open with your product, a photograph, an illustration,
   a gradient, type alone, or a pattern the page draws itself that drifts slowly behind the
   words, such as a gradient made of text characters. Claude picks what opens each
-  direction from what suits your visitors, and nothing makes it use any one of them. The sites you admire set how much
+  direction from what suits your visitors, and nothing makes it use any one of them. Each
+  direction also picks a texture for its pictures and backgrounds, such as clean and flat,
+  a film grain or a soft focus. Pictures of your product always stay readable. At most two
+  of the three directions are clean and flat, unless you have ruled textures out for your
+  product or Claude has no image generator to draw them with. The sites you admire set how much
   it must carry: how strong its colour is, how much depth it has, how finished its
   pictures are and how much of it moves. They never set what it looks like. At most one
   of the three is the calm one. A separate reader compares each direction with your

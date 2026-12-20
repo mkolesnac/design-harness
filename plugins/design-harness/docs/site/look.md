@@ -146,8 +146,8 @@ pick".
     thing its prompt did not, and draws an example's photograph and headline larger than
     asked. It also sets the three heroes side by side and holds them to 3a → „Three sites
     at a glance": an image model drifts towards one ground and one palette, and a hero
-    that reads as another direction's page is made again with its ground and palette named
-    in its prompt. It holds each picture to its brief's records too (`docs/site/core.md` →
+    that reads as another direction's page is made again with its ground, palette and
+    texture named in its prompt. It holds each picture to its brief's records too (`docs/site/core.md` →
     3 → „Every picture of the app starts as a brief"): an image model letters rows, findings
     and labels of its own in their place: rows, fields, findings or states the records do
     not hold. A word the model garbled is not read for its spelling (`docs/site/page.md` →
@@ -455,7 +455,13 @@ three sites, not as three screens of one. Two that share the ground's tone and t
 palette's temperature are one visual world however their layouts, faces or colour
 sources differ, and the second is rewritten before anything is rendered; the type's voice
 and what the colour comes from tell the three apart further where their ideas differ
-there. No ground is a default: a warm off-white or
+there. At most two of the three are clean and flat: at least one carries a texture of its
+own (its card's „its texture", below), chosen for its idea, save where the owner's words
+or `PRODUCT.md` → „What binds every design direction" rule textures out, or where neither
+generator's key is set: a texture then stands only in a field drawn in code
+(`docs/site/core.md` → „Build paths" → „Without image generation"), no direction is
+written to lead with one for this rule, and a direction without one is drawn clean and
+flat. No ground is a default: a warm off-white or
 cream ground under dark type, the one a writer and an image model reach for unasked, is
 at most one direction's, chosen for its idea, save where the owner's words or `PRODUCT.md`
 → „What binds every design direction" pin a ground or a colour, which every direction
@@ -523,6 +529,24 @@ A direction is written one sentence per part, and the parts hold together as one
   so;
 - **its grounds** — what the page stands on and how its sections are told apart; every
   ground clears 1.3 : 1 against its parent (`PRODUCT.md`'s perception checks);
+- **its texture** — the surface its pictures and grounds carry, seen close up: clean and
+  flat, a film grain or noise over a gradient or a photograph, soft focus, paper, gloss
+  or glass, or another its idea asks for; chosen, like every part, for the direction's
+  own idea of this audience, and carried by every atmosphere and photograph it
+  generates and by the grounds its card names, so the page reads as one material. A
+  named texture ships as a picture
+  (`docs/engine/directions.md` → „Drawing a direction" → „Code or picture"), never as a
+  filter laid over the built page; drawn in code, it lives only in the hero's field (the
+  dots or dither of a field drawn in code under the type, `docs/site/core.md` → 3 →
+  „Graphics built in the page, and their motion"), and any other ground the card names
+  carries it as a picture. It is the texture of the direction's atmosphere and of its photographs'
+  style, and a piece's own surface and motion's filters are no part of it: a picture of
+  the product, or of what the product makes, keeps its words and states sharp („A
+  direction's pictures show the thing itself"), so a grain may lie over a generated one,
+  never over a capture, and a soft focus over none. It lives in the pictures, so it earns
+  nothing on the „Refuse" list: a blur or a glass on the built page is a component's,
+  named on the card with its own why (`docs/site/core.md` → 3 → „The „Refuse" list on
+  this site");
 - **its composition and spacing** — the grid, the measure, the space between and inside
   sections, and where a large element breaks the column. The hero's layout is the
   direction's own choice for its content and design — a centred stack, the words beside
@@ -615,7 +639,7 @@ fails that test, not a rule.
   on is darkened or given an edge, and a colour that carries small text only below
   4.5 : 1 gets a deeper step for it.
 - **Recorded when the owner has a candidate built:** the palette with each colour's job
-  and its measured ratios, the grounds, the motion and the picture style go into
+  and its measured ratios, the grounds, the texture, the motion and the picture style go into
   `IDENTITY.md` as the current candidate, with the pages that carry it in „Built so
   far", the line staying `look: exploring`; the generated pictures' style, where the candidate
   carries any, into the image styles (`surfaces.<s>.records.imageStyles`)
