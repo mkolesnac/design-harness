@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Morel – Invoices – Wordbill</title>
+  <!--
+    One invoice of the list (/invoices/), opened from its card: the task a reel or a
+    capture of the app plays (`design-harness app-reel`, `app-shots`). Its facts are the
+    fixture's own: the list's card, the client's rate on /clients/ and the invoice's
+    number in the profile's `app/src/routes/invoices.html`. „Send reminder" shows a
+    note that the reminder went, and sends nothing; „Download PDF" does nothing. The
+    note fades in (200 ms), and appears at once for a browser that asks for reduced motion.
+  -->
+  <script>
+    // Behind the fixture's sign-in, as the list is (/invoices/).
+    (() => {
+      const m = /(?:^|; )wordbill_session=(\d+)/.exec(document.cookie);
+      if (!m || Number(m[1]) < Date.now()) location.replace('/login/?next=' + encodeURIComponent(location.pathname));
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .invoice-page .wrap { max-width: 840px; }
+    .invoice-back { display: inline-block; margin-bottom: 18px; text-decoration: none; }
+    .invoice-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .invoice-head h1 { margin: 0; }
+    .invoice-status { padding: 4px 12px; border-radius: 999px; background: var(--ground); color: var(--accent); font-weight: 600; font-size: 15px; }
+    .invoice-meta { color: var(--muted); margin: 6px 0 28px; }
+    .invoice { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+    .invoice table { width: 100%; border-collapse: collapse; }
+    .invoice th { text-align: left; font-size: 14px; font-weight: 600; color: var(--muted); padding: 0 0 10px; border-bottom: 1px solid var(--line); }
+    .invoice td { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .invoice th:last-child, .invoice td:last-child { text-align: right; }
+    .invoice .invoice-unused td { color: var(--muted); text-decoration: line-through; }
+    .invoice-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; font-size: 22px; font-weight: 700; }
+    .invoice-actions { display: flex; gap: 12px; margin-top: 24px; }
+    .invoice-note { margin: 18px 0 0; padding: 12px 16px; border-radius: 10px; background: var(--ground); color: var(--ink); }
+    .invoice-note:not([hidden]) { animation: note-in 200ms ease-out; }
+    @keyframes note-in { from { opacity: 0; transform: translateY(6px); } }
+    @media (prefers-reduced-motion: reduce) { .invoice-note:not([hidden]) { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/invoices/">Word<span>bill</span></a>
+      <nav class="nav" aria-label="App"><span id="workspace"></span><a href="/login/">Sign out</a></nav>
+    </div>
+  </header>
+  <main class="section invoice-page">
+    <div class="wrap">
+      <a class="invoice-back" href="/invoices/">← Invoices</a>
+      <div class="invoice-head">
+        <h1>Atelier Morel</h1>
+        <span class="invoice-status">Sent</span>
+      </div>
+      <p class="invoice-meta">Invoice WB-0143 · Dated 12 Nov · Sent 12 Nov · Word count attached</p>
+      <section class="invoice" aria-label="Invoice WB-0143">
+        <table>
+          <thead><tr><th>Item</th><th>Words</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr class="invoice-unused"><td>Per word, at $0.10</td><td>1,980</td><td>$198.00</td></tr>
+            <tr><td>Minimum fee, which applies</td><td>1,980</td><td>$250.00</td></tr>
+          </tbody>
+        </table>
+        <p class="invoice-total"><span>Total</span><span id="total">$250.00</span></p>
+      </section>
+      <div class="invoice-actions">
+        <button class="button" type="button" id="remind">Send reminder</button>
+        <button class="button button--quiet" type="button">Download PDF</button>
+      </div>
+      <p class="invoice-note" id="note" role="status" hidden>Reminder sent to Atelier Morel.</p>
+    </div>
+  </main>
+  <script>
+    document.getElementById('workspace').textContent = localStorage.getItem('wordbill.workspace') || '';
+    document.getElementById('remind').addEventListener('click', () => {
+      document.getElementById('note').hidden = false;
+    });
+  </script>
+</body>
+</html>
