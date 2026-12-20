@@ -27,15 +27,24 @@
  *   design-harness run discard <id>
  *       throws the run away, with the worktree and the branch it made and any server still
  *       running from it, and its parts with theirs
+ *   design-harness run merge
+ *       run in a run's worktree: merges its branch into the branch the main tree has checked
+ *       out, a fast-forward where that branch has not moved since, else one merge commit; a
+ *       file the main tree holds changed or new that is already what the branch makes of it
+ *       (the settings file a run wrote there and committed in its worktree) is put aside
+ *       first. It merges nothing where the worktree holds uncommitted edits, the main tree is
+ *       on no branch or holds other changes to a file the branch changes, or the merge
+ *       conflicts (undone): it says why, and the branch stays
  *
  * The record is <main tree>/.design-harness/runs/<id>/ (`runStore.mjs`). The session is
  * read from the environment Claude Code gives a command. The owner's answers are saved by
  * the keep-run hook as they are given; one that may hold a password or a key never is.
  *
  * Exit 0 done · 1 bad arguments, or a step run.md does not hold · 2 no such run · 3 the run
- * is open in another Claude window.
+ * is open in another Claude window · 4 nothing was merged (`merge`), the reason printed.
  *
- * Tested by `run.test.mjs`, `runTree.test.mjs`, `runTreeKept.test.mjs` and `runServer.test.mjs`.
+ * Tested by `run.test.mjs`, `runTree.test.mjs`, `runTreeKept.test.mjs`, `runServer.test.mjs` and
+ * `runMerge.test.mjs`.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -44,9 +53,9 @@ import { runMain } from '../../lib/browser/surface.mjs';
 import { projectContext } from '../../lib/projectRoot.mjs';
 import { excludeRunFolders } from '../../lib/setup.mjs';
 import { NOTES_FILE, formatRun, parseArgs } from './runLib.mjs';
-import { comparedFrom, discardRun, finishRun, listRuns, resumeRun, saveRun, sessionOf, startRun } from './runStore.mjs';
+import { comparedFrom, discardRun, finishRun, listRuns, mergeBranch, resumeRun, saveRun, sessionOf, startRun } from './runStore.mjs';
 
-const USAGE = 'usage: design-harness run start|save|list|resume|finish|discard … (--help)';
+const USAGE = 'usage: design-harness run start|save|list|resume|finish|discard|merge … (--help)';
 const CHANGED_SHOWN = 40;
 
 const answerLines = (answers) => answers.flatMap((a) => [`- ${a.question}`, `  → ${a.answer}${a.note ? ` (${a.note})` : ''}`]);
@@ -100,6 +109,11 @@ function main() {
     console.log(rows.length ? rows.map(({ run, ...rest }) => formatRun(run, { ...rest, now: Date.now() })).join('\n') : 'no unfinished run');
   } else if (opts.verb === 'resume') {
     printResumed(resumeRun(ctx, { id: opts.id, scratch: opts.scratch, takeOver: opts['take-over'] }, me));
+  } else if (opts.verb === 'merge') {
+    const { branch, target, how, head, setAside } = mergeBranch(ctx);
+    if (how === 'already merged') console.log(`${branch} is merged into ${target} already: nothing to do`);
+    else console.log(`merged ${branch} into ${target} (${how}): ${target} is now at ${head}`);
+    for (const p of setAside) console.log(`put aside in the main tree, being what the branch makes of it: ${p}`);
   } else if (opts.verb === 'finish') {
     const { run, aside } = finishRun(ctx, opts, me);
     console.log(`run ${run.id} is over: its record is removed${run.tree?.branch ? `, the branch ${run.tree.branch} stays` : ''}`);

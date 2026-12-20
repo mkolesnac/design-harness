@@ -26,8 +26,9 @@ const VALUE_OPTIONS = {
   resume: ['--scratch'],
   finish: [],
   discard: [],
+  merge: [],
 };
-const FLAGS = { start: ['--auto'], save: ['--entered-tree'], list: ['--all'], resume: ['--take-over'], finish: [], discard: [] };
+const FLAGS = { start: ['--auto'], save: ['--entered-tree'], list: ['--all'], resume: ['--take-over'], finish: [], discard: [], merge: [] };
 const TAKES_ID = { resume: true, finish: false, discard: true };
 
 /** `{ verb, id, … }` with each option under its name without dashes, or `{ error }`. */
@@ -61,6 +62,37 @@ export function parseArgs(argv) {
   if (verb === 'start' && opts.words !== undefined && opts['words-file'] !== undefined) return { error: '--words and --words-file are given together' };
   if (opts.step !== undefined && !opts.step.trim()) return { error: '--step needs the step\'s name' };
   return opts;
+}
+
+/**
+ * The paths `git status --porcelain -z --untracked-files=all` lists, a rename's both sides
+ * included: every file of the tree that differs from its last commit.
+ */
+export function porcelainPaths(out) {
+  const fields = out.split('\0').filter(Boolean);
+  const paths = [];
+  for (let i = 0; i < fields.length; i += 1) {
+    const f = fields[i];
+    paths.push(f.slice(3));
+    // A rename or a copy is followed by the path it came from, in a field of its own.
+    if (f[0] === 'R' || f[0] === 'C') paths.push(fields[(i += 1)]);
+  }
+  return paths;
+}
+
+/**
+ * What stands in the way of merging a branch into the main tree: of the files the branch
+ * changed, those the main tree also holds changed or new. One whose working copy is already
+ * what the branch makes of it (`sameAsBranch`) is put aside and the merge brings it back,
+ * so nothing is lost; any other blocks the merge. `{ setAside, blocking }`, each sorted.
+ */
+export function mergeBlockers(changed, dirty, sameAsBranch) {
+  const mine = new Set(dirty);
+  const both = [...new Set(changed)].filter((p) => mine.has(p)).sort();
+  return {
+    setAside: both.filter((p) => sameAsBranch(p)),
+    blocking: both.filter((p) => !sameAsBranch(p)),
+  };
 }
 
 /**

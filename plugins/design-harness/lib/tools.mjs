@@ -272,6 +272,6 @@ export const TOOLS = [
     name: 'run',
     run: 'node',
     path: 'tools/run/run.mjs',
-    summary: "save a run's work after each step, so a later session can go on with it: start, save, list, resume, finish, discard",
+    summary: "save a run's work after each step, so a later session can go on with it: start, save, list, resume, finish, discard; and merge a run's branch into the main tree's",
   },
 ];
