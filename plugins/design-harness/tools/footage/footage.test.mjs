@@ -45,7 +45,14 @@ describe('options', () => {
       tallKB: DEFAULTS.video.tallKB,
       fps: null,
       noTall: false,
+      tallSource: null,
     })
+  })
+
+  test('takes the tall cut from a second source where one is named', () => {
+    expect(resolveFootageOptions({ 'tall-source': 'reel.tall.mp4' }).tallSource).toBe('reel.tall.mp4')
+    expect(() => resolveFootageOptions({ 'tall-source': true })).toThrow(/names a video file/)
+    expect(() => resolveFootageOptions({ 'tall-source': 'reel.tall.mp4', 'no-tall': true })).toThrow(/cannot go together/)
   })
 
   test('reads every flag, the tall focus defaulting to the focus', () => {
