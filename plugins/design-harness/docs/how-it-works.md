@@ -498,8 +498,19 @@ You name the file in your request or keep it in the site's repository. Without i
 use a licensed stock clip or a generated loop. Either one shows only a general scene, such as
 water or a street, and never claims to be your own place or people. A generated loop is made
 only on your word, like any video clip. Where nothing suitable exists yet, the section gets a
-photograph, and the report tells you what footage to film. A software product gets no
-scenery video: its real subject is the app.
+photograph, and the report tells you what footage to film.
+
+A software product never gets a scenery video, because its real subject is the app. Its
+video is the app at work instead: your own screen recording if you have one, otherwise an
+"app reel". To make an app reel, Claude plays one short task in your real app, signed in as
+the demo account, the account you name the first time Claude needs a picture of your app.
+It records the screen frame by
+frame, then sets it in a window on a background in the site's colours. It zooms in on what
+each moment is about and fades from one moment to the next. Nothing on the screens is
+invented or drawn over. Where the app's own words would mean little to a visitor, or the
+page's words sit on top of the video, the screen's words are blurred into soft smudges, so
+the app is recognisable but only the page's words are read. An app reel costs nothing, so
+Claude makes one without asking, and you see it on the same pages as the rest of the look.
 
 Claude cuts the footage into a loop with no visible jump, in a wide version for computers and
 a tall one for phones, each small enough to load quickly. The video plays only while the
@@ -1164,7 +1175,7 @@ them yourself.
 | Reading | A page's words in reading order, with its description, tab icon and shared picture; a site's links, followed one by one; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `link-check`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; sheets that compare options, every screen drawn in proportion to the others, and sheets of versions of a page's text; a sheet opened on your screen before you are asked about it | `page-mock`, `option-sheet`, `copy-sheet`, `show` |
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |
-| Pictures | Generated pictures in saved styles, cropping, web-ready files; footage cut into a looping video for a page; a README's diagrams and terminal pictures in a light and a dark version, still or moving | `image`, `crop`, `prepare-web`, `footage`, `readme-pictures` |
+| Pictures | Generated pictures in saved styles, cropping, web-ready files; footage cut into a looping video for a page; an app reel recorded from your app; a README's diagrams and terminal pictures in a light and a dark version, still or moving | `image`, `crop`, `prepare-web`, `footage`, `app-reel`, `readme-pictures` |
 | Keeping up | Whether your app changed since the site and the README were last checked against it | `sync-check` |
 | Saving | Saves a run's work as it goes, so you can continue it later | `run` |
 | Setup | Saves an app sign-in; checks your computer; writes and shows the settings | `login`, `doctor`, `setup`, `config` |

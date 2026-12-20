@@ -382,9 +382,10 @@ pick".
     says (`--pages /<section>/index.html` for a filmstrip of motion on load or in view),
     each motion kept shown beside a link the owner can open, named in one line: what moves, what starts it and
     what it tells the visitor. A direction that leads with footage has its loop placed in
-    the pair as `docs/site/pictures.md` → „Video sections" says, that passage and
+    the pair as `docs/site/pictures.md` → „Video sections" says, that passage, „App reels" and
     „Photographs" → „A stock photograph" given to the directions agent for it: the owner's
-    footage, else a stock clip found and fetched there as „A stock photograph" says and cut
+    footage, else, for software, an app reel recorded and composed as „App reels" says, else
+    a stock clip found and fetched there as „A stock photograph" says, cut
     with `design-harness footage`,
     its poster standing in the screen, else its still; C's first screens carry the same
     files, and the message that links either sheet links the mock page where the loop
@@ -422,8 +423,8 @@ swapped. The directions differ where a design is decided — in composition and 
 leads the page — from one another and from the candidate: two whose hero, or whose
 feature section, shares a layout and a lead and differs in face and colour are one
 direction, and the second is rewritten before anything is rendered. No kind of lead is
-asked for, and none is ruled out but footage for a product that is software („what it
-leads with", below): the product, a photograph, footage, an illustration, a gradient
+asked for, and none is ruled out but scenery footage for a product that is software, whose
+footage is its app at work („what it leads with", below): the product, a photograph, footage, an illustration, a gradient
 under the type and type alone all work.
 
 **Three sites at a glance.** The three also differ in the visual world a visitor sees
@@ -509,8 +510,9 @@ A direction is written one sentence per part, and the parts hold together as one
   where they say;
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill
   the window, where the product has a real place, thing or people and footage of it can be
-  had — never for a product that is software, whose footage is its app at work:
-  `docs/site/pictures.md` → „Video sections"), an illustration, a gradient or
+  had; for a product that is software, only its app at work, never scenery: the owner's
+  recording of the app, or an app reel recorded from its `ui` surface,
+  `docs/site/pictures.md` → „Video sections", „App reels"), an illustration, a gradient or
   atmosphere under the type, or type alone — and how that returns down the page; where
   seeing the app is the proof, how the app is shown;
 - **its components** — the few panels, cards, buttons, labels and lists every section is
@@ -526,8 +528,8 @@ A direction is written one sentence per part, and the parts hold together as one
   sets how much, never what"), save as that passage says where „The craft bar" is empty
   or has no motion, or the owner's note asks for less. Proved in code (3 → „B. The language"); a direction that leads with footage is drawn as
   its poster frame on the pairs, and the coded pair plays the owner's footage where there
-  is some, a stock clip where `docs/site/pictures.md` → „Video sections" takes one, its
-  still where there is neither.
+  is some, an app reel or a stock clip where `docs/site/pictures.md` → „Video sections"
+  takes one, its still where there is none.
 
 **A direction's pictures show the thing itself.** Where one shows the product, or what the
 product makes, the thing is there as the person who uses it would see it: a page as a page,
