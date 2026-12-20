@@ -83,6 +83,12 @@ export const TOOLS = [
     summary: 'capture routes state by state at the surface\'s judging viewport, the dev chrome hidden',
   },
   {
+    name: 'app-reel',
+    run: 'node',
+    path: 'tools/app-reel/app-reel.mjs',
+    summary: "a hero video from the app itself: a scripted task recorded frame by frame in the real product, then set in a styled window, zoomed and cross-faded into a wide and a tall MP4 (needs ffmpeg)",
+  },
+  {
     name: 'interaction-check',
     run: 'node',
     path: 'tools/interaction-check/interaction-check.mjs',
