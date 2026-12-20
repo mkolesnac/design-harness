@@ -14,6 +14,13 @@
     })();
   </script>
   <link rel="stylesheet" href="/styles.css">
+  <style>
+    /* A card with a page of its own opens it wherever it is clicked. */
+    .card:has(a) { position: relative; }
+    .card:has(a):hover { border-color: var(--accent); }
+    .card h3 a { color: inherit; text-decoration: none; }
+    .card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -28,7 +35,7 @@
       <p class="lead">Three sent this month, one waiting for its word count.</p>
       <div class="cards">
         <article class="card"><h3>Lindqvist Legal</h3><p>4,210 words · $0.11 per word · $463.10 · Sent 3 Nov</p></article>
-        <article class="card"><h3>Atelier Morel</h3><p>1,980 words · minimum fee · $250.00 · Sent 12 Nov</p></article>
+        <article class="card"><h3><a href="/invoices/atelier-morel/">Atelier Morel</a></h3><p>1,980 words · minimum fee · $250.00 · Sent 12 Nov</p></article>
         <article class="card"><h3>Northgate Press</h3><p>Counting 2 source files … · Draft</p></article>
       </div>
     </div>
