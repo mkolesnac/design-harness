@@ -493,7 +493,7 @@ yourself, or ask for a page to stay still.
 motion: where it is made or grown, the thing in use, the people who do the work. For such a
 product, a run may suggest a section that stands on a silent looping video, often as wide as
 the window, with the page's words over it or beside it. It is the only moving thing that may
-fill the window's width. Your own footage comes first, and Claude uses it without asking.
+fill the window's width. For a product with a real place or people, your own footage comes first, and Claude uses it without asking.
 You name the file in your request or keep it in the site's repository. Without it, a run may
 use a licensed stock clip or a generated loop. Either one shows only a general scene, such as
 water or a street, and never claims to be your own place or people. A generated loop is made
@@ -509,8 +509,10 @@ frame, then sets it in a window on a background in the site's colours. It zooms 
 each moment is about and fades from one moment to the next. Nothing on the screens is
 invented or drawn over. Where the app's own words would mean little to a visitor, or the
 page's words sit on top of the video, the screen's words are blurred into soft smudges, so
-the app is recognisable but only the page's words are read. An app reel costs nothing, so
-Claude makes one without asking, and you see it on the same pages as the rest of the look.
+the app is recognisable but only the page's words are read. Claude can make one only when
+it can sign in to your app, and only where your product's rules for pictures let your app be
+shown. An app reel costs nothing, so Claude makes one without asking, and you see it playing
+on the comparison page where you pick the design, beside everything else on it.
 
 Claude cuts the footage into a loop with no visible jump, in a wide version for computers and
 a tall one for phones, each small enough to load quickly. The video plays only while the

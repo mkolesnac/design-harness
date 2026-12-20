@@ -2385,7 +2385,7 @@ from the layout component the page imports). A whole-site run's inventory:
   (`docs/site/app-pictures.md` → „The scale, measured"), and only its quality is lowered —,
   its size written in the markup, one below the first screen loaded late and the first
   screen's own loaded first, a video section's files cut again under their budget with
-  `design-harness footage` and its poster loaded first where the section is the first
+  `design-harness footage` (an app reel's with its `--tall-source` again) and its poster loaded first where the section is the first
   screen, a typeface cut to the glyphs the page's language needs
   (`docs/site/records.md` → „The glyph subset gates a new typeface"), a script deferred.
   The round ends with the surface's checks run again, so the new build is what is measured
