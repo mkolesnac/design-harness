@@ -11,13 +11,16 @@
 //
 //   design-harness footage <source video> <outBase> [--start 0] [--length S] [--fade 1]
 //     [--wide 1920x1080] [--tall 720x960] [--no-tall] [--focus 0.5,0.5] [--tall-focus x,y]
-//     [--wide-kb N] [--tall-kb N] [--fps N]
+//     [--wide-kb N] [--tall-kb N] [--fps N] [--tall-source <video>]
 //
 // --start and --length pick the stretch (seconds; the rest of the source by
 // default). --fade blends the stretch's last seconds into its first, so the
 // loop is --length minus --fade long; --fade 0 only cuts, for a clip that loops
 // already. --focus is the point each crop keeps in view (0,0 top left), the
-// tall cut's own with --tall-focus. The budgets default to
+// tall cut's own with --tall-focus. --tall-source cuts the tall cut from a
+// second video of the same length made for an upright screen (as
+// `design-harness app-reel` writes one), the same stretch looped the same
+// way, in place of a crop of the first. The budgets default to
 // `defaults.video.wideKB` and `defaults.video.tallKB` per file: a visitor's
 // browser downloads one of the WebM and the MP4, so each must fit alone. Each
 // file is encoded at the best quality its budget allows.
@@ -56,7 +59,7 @@ import {
 } from './footageLib.mjs'
 
 const USAGE =
-  'Usage: design-harness footage <source video> <outBase> [--start S] [--length S] [--fade S] [--wide WxH] [--tall WxH] [--no-tall] [--focus x,y] [--tall-focus x,y] [--wide-kb N] [--tall-kb N] [--fps N]'
+  'Usage: design-harness footage <source video> <outBase> [--start S] [--length S] [--fade S] [--wide WxH] [--tall WxH] [--no-tall] [--focus x,y] [--tall-focus x,y] [--wide-kb N] [--tall-kb N] [--fps N] [--tall-source <video>]'
 
 function fail(message, code = 1) {
   console.error(message)
@@ -67,8 +70,8 @@ const kb = (bytes) => `${Math.round(bytes / 1024)} KB`
 const pct = (v) => `${(v * 100).toFixed(1)} %`
 
 /** The loop, once, losslessly enough to cut both sizes from: the blend is made a single time. */
-function makeLoop(source, stretch, fps, tmp) {
-  const loop = join(tmp, 'loop.mp4')
+function makeLoop(source, stretch, fps, tmp, name = 'loop') {
+  const loop = join(tmp, `${name}.mp4`)
   ffmpeg(['-i', source, '-filter_complex', loopFilter(stretch, fps), '-map', '[loop]', '-an', '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', loop])
   return loop
 }
@@ -145,6 +148,8 @@ async function main() {
   }
   const source = resolve(sourceArg)
   if (!existsSync(source)) fail(`No file ${source}`)
+  const tallSource = options.tallSource ? resolve(options.tallSource) : null
+  if (tallSource && !existsSync(tallSource)) fail(`No file ${tallSource}`)
   try {
     requireFfmpeg('footage')
   } catch (error) {
@@ -160,6 +165,16 @@ async function main() {
   } catch (error) {
     fail(error.message)
   }
+  let tallSourceSize = sourceSize
+  if (tallSource) {
+    const tallProbe = ffmpegProbe(tallSource)
+    try {
+      tallSourceSize = parseVideoSize(tallProbe)
+      resolveStretch(options, parseDuration(tallProbe))
+    } catch (error) {
+      fail(`--tall-source: ${error.message}`)
+    }
+  }
   const fps = loopFps(options.fps, parseFps(probe))
   const base = resolve(baseArg)
   mkdirSync(dirname(base), { recursive: true })
@@ -174,7 +189,12 @@ async function main() {
   try {
     const loop = makeLoop(source, stretch, fps, tmp)
     cuts.push(await makeCut('wide', loop, base, sourceSize, options.wide, options.focus, options.wideKB))
-    if (!options.noTall) cuts.push(await makeCut('tall', loop, base, sourceSize, options.tall, options.tallFocus, options.tallKB))
+    if (tallSource) {
+      const tallLoop = makeLoop(tallSource, stretch, fps, tmp, 'tall-loop')
+      cuts.push(await makeCut('tall', tallLoop, base, tallSourceSize, options.tall, options.tallFocus, options.tallKB))
+    } else if (!options.noTall) {
+      cuts.push(await makeCut('tall', loop, base, sourceSize, options.tall, options.tallFocus, options.tallKB))
+    }
   } finally {
     rmSync(tmp, { recursive: true, force: true })
   }
@@ -185,6 +205,7 @@ async function main() {
       {
         source,
         sourceSize,
+        ...(tallSource ? { tallSource, tallSourceSize } : {}),
         stretch,
         fps,
         cuts: cuts.map((cut) => ({

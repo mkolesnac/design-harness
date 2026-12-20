@@ -84,7 +84,13 @@ export function resolveFootageOptions(flags) {
     fps = Number(flags.fps)
     if (!Number.isInteger(fps) || fps < 12 || fps > MAX_FPS) throw new Error(`--fps must be a whole number from 12 to ${MAX_FPS}`)
   }
-  return { start, length, fade, wide, tall, focus, tallFocus, wideKB, tallKB, fps, noTall: flags['no-tall'] === true }
+  let tallSource = null
+  if (flags['tall-source'] !== undefined) {
+    if (typeof flags['tall-source'] !== 'string' || !flags['tall-source']) throw new Error('--tall-source names a video file')
+    if (flags['no-tall'] === true) throw new Error('--tall-source and --no-tall cannot go together')
+    tallSource = flags['tall-source']
+  }
+  return { start, length, fade, wide, tall, focus, tallFocus, wideKB, tallKB, fps, noTall: flags['no-tall'] === true, tallSource }
 }
 
 /** „Duration: 00:00:21.16, …" in `ffmpeg -i` output, as seconds. */
