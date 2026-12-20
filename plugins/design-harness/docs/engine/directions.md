@@ -191,8 +191,8 @@ stays.
   grain, leather, brushed metal) is a picture and ships as one, made from the comp's
   region as `docs/site/core.md` → „Build paths" makes plates: the region's crop is the reference the
   picture is generated from, never the shipped picture itself. Text, controls, chrome,
-  diagrams with countable elements, flat shape systems, and anything that must move,
-  scale or respond are drawn in code, and a comp's text and controls are never made into
+  diagrams with countable elements, flat shape systems, a field set in characters, dots
+  or light, and anything that must move, scale or respond are drawn in code, and a comp's text and controls are never made into
   a picture. Writing CSS for a painted finish, or a many-point `clip-path` for a torn
   edge, quietly deletes the picked design; leaving out a region a comp draws as a
   picture is the owner's decision, made when the comp is picked, never a silent
