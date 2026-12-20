@@ -14,9 +14,8 @@ sets up the machine, the image keys, the settings file and the surface's records
 site's from the owner's interview, a product UI's drafted from its code, a README's from the
 project and at most three questions —, and gives the surface's `CLAUDE.md` the section that
 tells the project's ordinary sessions how to work on it (below, „The everyday section"). It
-writes what the owner, the code or the brief said, what the owner picked from its proposals,
-marked as picked, and what it drafted where the owner is rarely the one to know, marked as
-drafted, and nothing else: **a question nobody answers becomes an `Open — needs the owner:
+writes what the owner, the code or the brief said, and what it drafted or picked where the
+owner is rarely the one to know, marked as drafted or picked, and nothing else: **a question nobody answers becomes an `Open — needs the owner:
 <what>` line, never an invented answer.** It never rewrites a record that exists.
 
 **Where things are.** The templates are `setup/templates/` and the starter site

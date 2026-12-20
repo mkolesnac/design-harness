@@ -920,8 +920,8 @@ flowchart LR
   to correct, with the right answer. If
   you type the description itself at that first question instead, setup takes it as your description and doesn't ask for it again.
 - **You don't need every answer.** Where you may not know yet, such as who your visitors
-  are, Claude drafts the answer from your description and marks it "drafted by Claude",
-  with the date. That note tells you and later runs that it is Claude's guess, not
+  are, Claude takes the answer from your description, or drafts it where your description
+  doesn't say, and marks a draft "drafted by Claude", with the date. That note tells you and later runs that it is Claude's guess, not
   something you said. Facts, such as the price or what the product never does, are never
   drafted. Setup takes them from your files, or writes them down as none yet, so no page
   shows a price or promises a limit you didn't give. Either way they stand in the numbered
@@ -1081,7 +1081,8 @@ The two create commands also ask the questions of setup and of the runs they sta
 listed above, except the site's structure where there was no site before, the settle question at the end of a run, and
 anything in the pages `/design-harness:create-site` builds by itself. In the homepage's run,
 `/design-harness:create-site` asks the page's message together with the look, and takes Claude's
-pick for pictures, photographs and screens drawn in several versions.
+pick for pictures, photographs and screens drawn in several versions, and the narrower fix
+where a rule of yours forbids one.
 
 A catch-up is not a design run. It has one such moment of its own, the questions listed
 under "Keeping the site and the README in step with your app", and it asks first about work that was cut

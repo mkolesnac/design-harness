@@ -2529,7 +2529,8 @@ from the layout component the page imports). A whole-site run's inventory:
 
 The settle question at the end of a run that built a candidate or reworked an exploring
 page: `docs/site/settle.md`, asked by the run itself (under `auto`, a
-decision-stop item; in a creation, by the creation: `docs/engine/create.md`); a built
+decision-stop item; in a creation, not asked: the creation settles itself,
+`docs/engine/create.md` → 5 and „The end"); a built
 composition's record:
 `docs/site/page.md` → 7.
 

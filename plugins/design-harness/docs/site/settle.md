@@ -3,8 +3,8 @@
 The settle question of the marketing-site procedure: whether the look a design session
 built is the site's look from now on, or a page's composition the page's — and what each
 answer writes. It is asked once, after the session's corrections to the build and never
-earlier in a run: by the site run itself at its end, or when the owner asks for it — in
-a creation, by the creation, at the points it names (below, „Who asks it, and when").
+earlier in a run: by the site run itself at its end, or when the owner asks for it; a
+creation asks it nowhere, and settles itself (below, „Who asks it, and when").
 
 **Where it is read.** By a site run at its end, or by a creation (below, „Who asks it, and when"), whose
 settings' values are its step-0 `design-harness config show` output (rerun in its
@@ -59,7 +59,7 @@ conversation. `auto` last: an unattended caller (below).
   the lessons line, with one line saying the question comes then, so the owner answers
   after any
   corrections to the build. The run reads this doc and asks its question; nothing else
-  asks it in the run's place, save in a creation (below).
+  asks it in the run's place, and a creation settles instead (below).
 - **The owner may ask for it** — `/design-harness:improve <s> settle`, or the same words
   to a session — after a session whose run ended before the owner said the work was
   done: the run reads what the session's site runs did from their reports (or the note)
@@ -74,14 +74,13 @@ conversation. `auto` last: an unattended caller (below).
   report to the caller returns the question as a decision-stop item
   (`docs/engine/steps.md` → „Unattended runs (`auto`)") — the question, its two options,
   „Keep exploring" as the recommendation, and the rule that only the owner settles the
-  look or a page. A part of a creation returns none: its creation asks the question.
+  look or a page. A part of a creation returns none: its creation settles itself
+  (`docs/engine/create.md` → 5, „The end").
 
 ## The question
 
-One `AskUserQuestion` call, with exactly two options — save in a creation, whose questions
-`docs/engine/create.md` words, with its own options and marks (5 and „The end"): there the
-owner has just seen the look or the pages built on their own picks, and the creation goes
-on only once the look is settled. „Keep exploring …" comes first and
+One `AskUserQuestion` call, with exactly two options (a creation asks none: above).
+„Keep exploring …" comes first and
 carries the mark „(Recommended)", unless the owner has said in their own words — not by
 a pick at a stop — that they want this look or this page kept as it stands: then
 „Settle …" comes first, carries the mark, and quotes those words in its description. A
@@ -154,7 +153,8 @@ over, a benefit the page never states is left out, and is no difference.
   the owner settled, <today>)` on „Settle on this look", any „None yet" sentence
   removed. Beside what a run found the facts to lack before its arguments, and a drafted
   frustration the owner corrected or struck there (`docs/site/page.md` → 5), this is the one edit a design run makes to the facts: the settle answer is the
-  owner's yes to that order, or to the homepage built in the look it settles, and the
+  owner's yes to that order, or to the homepage built in the look it settles (in a creation,
+  the owner's picks at its language sheet, `docs/engine/create.md` → 5), and the
   stamp does not move.
 - **Set, and the settled homepage orders the benefits differently:** the answer writes
   nothing to the facts: the run names the difference in one line after the answer,

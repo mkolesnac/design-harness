@@ -15,8 +15,8 @@ settling the homepage writes where none is set, and what a design run found miss
 before it wrote a page's arguments: what frustrates a visitor, and what the product's own docs
 say it does, with the owner's own words where they corrected a draft there, and without one they struck. A line marked „Open — needs the
 owner" is a slot no page fills with a stand-in. A line marked „(proposed, picked by the
-owner, <date>)" is a guess the owner chose from the proposals design-harness's setup
-made: a page treats it as the owner's word, and a refresh asks whether it still holds.
+owner, <date>)", an older setup's mark, is a guess the owner chose from the proposals that
+setup made: a page treats it as the owner's word, and a refresh asks whether it still holds.
 A line marked „(drafted by Claude, <date>)" is a guess design-harness's setup, or a later
 run, wrote without asking, where the owner is rarely the one to know: a page builds on it, but it
 is not the owner's word, and a refresh asks whether it still holds; the mark goes when

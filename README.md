@@ -118,8 +118,9 @@ fonts), with its pictures beside them in `pictures/`.
 Two sections of `PRODUCT.md` are yours to extend:
 
 - **"The craft bar"**: the sites the surface's craft is held to, one URL per bullet,
-  with your reason where you have one (`- https://example.com/ — why`). Setup can
-  propose sites for you to pick from, and records each pick without a reason.
+  with your reason where you have one (`- https://example.com/ — why`). Setup takes the sites
+  you name, or finds well-made ones and picks three for you to check in its list, and records
+  each without a reason.
 - **"Design-run instructions"**: the project's own rules that every run of the surface
   follows. A bullet binds the whole run; a rule under a heading naming a step
   (`### 3 — Diagnose`) binds that step. It names the project's other files a run must
@@ -181,10 +182,10 @@ page. The README is the one at the repository's root, for the whole repository. 
 starts its text and its look over, keeps its folder, its technology and how it is published, asks
 you which pages stay, and leads old addresses to the new pages.
 
-For a new site you answer setup's questions, then pick the homepage's message, one of three
-looks, and any pictures it shows you alternatives for. Once the homepage is built, it asks
-whether to settle on that look and build the other pages. It then builds each other page by itself
-in that look, and shows you all of them at the end. A new README asks little beside setup's
+For a new site you check what setup found and drafted, in one list, then pick the homepage's
+message and one of three looks, together. Claude takes its own pick for pictures and screens it
+draws in several versions. Once the homepage is built, the look is kept, and each other page is
+built by itself in that look; you see all of them at the end. A new README asks little beside setup's
 questions. Typing either command again after a break asks whether to continue where it stopped or
 start fresh.
 
