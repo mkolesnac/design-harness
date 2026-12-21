@@ -2405,12 +2405,12 @@ from the layout component the page imports). A whole-site run's inventory:
   the owner picked; every other place is information for the owner.
 - **Every composed capture's scale is measured**, where the project has a `ui` surface:
   `docs/site/app-pictures.md` → „The scale, measured".
-- **Every built page is seen in lightness and colour vision, and its colour pairs
-  measured** (`docs/site/verification.md` → „Lightness and colour vision" and „Strong
-  colours"). The capture agent, once the after captures are back (the shared step 6,
+- **Every built page is seen in lightness and colour vision, its loud colour measured,
+  and its colour pairs measured** (`docs/site/verification.md` → „Lightness and colour
+  vision", „Strong colours" and „Loud colour"). The capture agent, once the after captures are back (the shared step 6,
   item 1), runs `design-harness vision <png>...` on each after capture at the judging
   viewport that item took and sets each beside its views on one sheet (`design-harness
-  option-sheet`, one per capture); it also runs `design-harness contrast` on every colour
+  option-sheet`, one per capture), and `design-harness glare` on the same captures; it also runs `design-harness contrast` on every colour
   pair the build added or set on a new ground, read from the build's diff of the
   stylesheet — its token block and its component layer, each custom property resolved
   to its value in the token block — and of the changed markup, a colour there that is
@@ -2419,11 +2419,11 @@ from the layout component the page imports). A whole-site run's inventory:
   <s>`, as `docs/site/verification.md` → „Grounds and text, measured" reads a ground,
   each pair labelled (`label=#hex`)
   with what it is and where — text, a thin line, or a field that meets another, with
-  its section — and returns the sheets' paths and the lines `contrast` printed. Assessment A's after-run gets them beside its prompt and
-  returns each miss those two bullets name, with the view or the line that shows it.
+  its section, a text of more than two lines labelled as running text — and returns the sheets' paths and the lines `glare` and `contrast` printed. Assessment A's after-run gets them beside its prompt and
+  returns each miss those three bullets name, with the view or the line that shows it.
   These misses are reported, never fixed: none is a miss of the fix rounds, none is
   drawn or asked, and the report lists each under its page with the view or the
-  `contrast` line that shows it, for the owner to act on.
+  `glare` or `contrast` line that shows it, for the owner to act on.
 - **Every built page's loading is measured**, on the pages the site's build wrote and
   never on the dev server, whose files are not what a visitor downloads. The capture
   agent, once the after captures are back, runs `design-harness load-speed --surface <s>
