@@ -67,7 +67,7 @@
  *      filmstrip of each match as the page scrolls past it: the page is walked
  *      down in 20 px steps, then the window is captured at N scroll positions
  *      evenly apart from where the match first shows to where it last does
- *      (and, where the page held it, at 0.7 of the hold and at its end),
+ *      (and, where the page held it, at 0.85 of the hold and at its end),
  *      <out>/<page>-<width>-el01-s01.png … (N frames, up to N+2 where the page
  *      held it), and one line per match says
  *      for how many px of scroll (and screens) the page held it at one place in
