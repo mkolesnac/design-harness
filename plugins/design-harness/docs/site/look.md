@@ -74,8 +74,9 @@ pick".
   point of comparison. (A run whose note asks to build on the current candidate renders
   none: `docs/site/page.md` → 3 → „B, on a run that builds on the candidate".) Three
   design directions, each a complete language (3a), rendered as the same two screens at
-  full size: the hero and one representative feature section, each one screen at the
-  judging viewport (`design-harness generate-image --size 1536x864 --quality
+  full size: the hero and one feature section, the one of the argument whose picture shows
+  its point without being read (never one whose picture is made of text while another
+  section's is not), each one screen at the judging viewport (`design-harness generate-image --size 1536x864 --quality
   high`, into the scratchpad). All three carry the same copy in the site's language
   (`surfaces.<s>.language`) — the hero and that section of the argument the owner picked
   (`docs/site/page.md` → 3 → „A. The argument, as text") — so among the three the
@@ -130,7 +131,9 @@ pick".
     items, the direction's language as 3a
     writes it, and the brief of each screen's picture, where it has one
     (`docs/site/page.md` → 3 → „A picture of the app on a language pair and on a first
-    screen"), and no more of the run's taste than the brief does. **A prompt rules out
+    screen"), with the few words of it that are set to be read, the rest of the picture
+    there to be seen (`docs/site/core.md` → 3 → „Every first screen is checked for how
+    much it asks the visitor to read"), and no more of the run's taste than the brief does. **A prompt rules out
     only what the owner's words, the site's records or this procedure rule out.** It names
     what the screen holds and never fences it with a list of what it must not: a line of
     the directions agent's own that excludes a gradient, a glow, light, people, colour or
@@ -172,7 +175,7 @@ pick".
     from it and the build keep it. A render that breaks any of these rules where the owner's words did not ask for it is made once
     more, its prompt put right. No screen is rendered more than twice in one language for
     a broken rule, one whose app came out as a small card included; a render one of the
-    two readings below asks for is counted apart, so that a wrong word in a picture never
+    readings below asks for is counted apart, so that a wrong word in a picture never
     costs a look its redraw. One that still breaks a rule goes on the sheet with what the built page will show in its place leading its caption („Built,
     it differs: …"), which the directions agent returns beside the render, and the option's
     description in the question says it too, in plain words (`docs/engine/steps.md` → 4 →
@@ -181,6 +184,19 @@ pick".
     pair is built in code, and what the render shows wrong is from then on neither the
     reference a picture is made from (`--ref`) nor the target a screen is checked against,
     unless the owner's words ask to keep it.
+  - **Then each render is read for how much it asks the visitor to read**, before the two
+    readings below, since a screen may be handsome and still be a page of text. The
+    directions agent runs `design-harness blind-read --question section --out-dir
+    <scratchpad>/reading "a=<a render>" "b=<a render>" …`, one label per render, the
+    labels' key in `<scratchpad>/reading-key.md`. A screen the reader says asks for a lot,
+    or whose first three seconds give it nothing of the screen's point, gets a new
+    staging of its picture for the same claim, with fewer words at reading size, and is
+    rendered again in the same language, once, a render counted apart as the two readings'
+    are; the settled copy is never cut for it. It is then read again, in the next numbered
+    folder. One that still asks for a lot is below the craft bar's floor, as a render the
+    gallery reader calls unfinished is, and so is one made again for the readings below
+    that asks for a lot when it is read here once more; what the reader says beside these
+    two goes with the return and redraws nothing. A reading that fails redraws nothing.
   - **Then the renders are read for likeness to the craft bar** (3a → „The craft bar is
     the measure of a direction, never its source"), where `<scratchpad>/likeness/references/` holds any picture, by a blind
     reader the directions agent starts without opening the craft bar's pictures itself.
