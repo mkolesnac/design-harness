@@ -213,11 +213,12 @@ The rules bind truth, never style.
   are one and consented.
 - **Moving pictures as stills first:** a generated moving picture is proposed as its
   still, and its clip made only on the owner's word, save the loop of a hero's depth
-  picture, which a run makes; motion built in the page's own code is part of the design.
+  picture and of a video section, which a run makes; motion built in the page's own code is part of the design.
 - **Footage shows the real thing:** a section whose ground is a looping video shows the
   owner's own footage of the product's place, things or people, or, for software, the
-  app itself at work, recorded from it where „The forms" let the app be shown so; a stock or a generated loop shows a general scene
-  and is never presented as theirs, and never stands for software.
+  app itself at work, recorded from it where „The forms" let the app be shown so; a stock or a generated loop shows a general scene,
+  or a software product's visitors' own world with the app shown on the same ground, and is
+  never presented as theirs or a customer's, and never stands for software.
 
 ## Evidence on Hand
 
