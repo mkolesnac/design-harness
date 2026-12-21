@@ -608,6 +608,15 @@ made-up story, since motion like that looks false. On a phone the picture plays 
 without following anything; for a visitor who asked for less motion it stays a still picture.
 A picture of your app is never drawn this way: it stays sharp and still.
 
+**An edge that flows between sections.** Where a dark section meets a light one, a
+direction may join them with an edge the page draws itself instead of a straight line. The
+dark background breaks into columns of small characters or dots that rise into the light
+section, like a skyline. Its shape changes only while the visitor scrolls, so it never
+moves on its own and needs no pause button. It stays clear of the words and pictures on
+either side, and a visitor who asked for less motion sees one still shape. Claude chooses
+it where its material suits your visitors, as it does for a pattern behind the first
+screen, and films it while scrolling to check that it holds still when the page does.
+
 "Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
 pick the site's structure, meaning which pages there are and how they link, from 2–3
 proposals. The one exception is a site made by `/design-harness:create-site` where there was none:
