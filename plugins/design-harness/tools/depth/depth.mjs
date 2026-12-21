@@ -43,6 +43,7 @@ import {
   depthImageUrl,
   fakeDepth,
   formatDepth,
+  growNear,
   parseDepthArgs,
   readDepth,
 } from './depthLib.mjs';
@@ -135,8 +136,12 @@ async function main() {
     map = sharp(raw).greyscale().resize({ width, height, fit: 'fill' }).normalise();
   }
 
-  let pipeline = map.toColourspace('b-w');
-  if (soften > 0) pipeline = sharp(await pipeline.png().toBuffer()).dilate(soften).blur(Math.max(0.3, soften / 2));
+  // One channel, the picture's size: near light, far dark.
+  const flat = await map.toColourspace('b-w').raw().toBuffer({ resolveWithObject: true });
+  const grey = flat.info.channels === 1 ? flat.data : Uint8Array.from({ length: width * height }, (_, i) => flat.data[i * flat.info.channels]);
+  const grown = growNear(grey, width, height, soften);
+  let pipeline = sharp(Buffer.from(grown), { raw: { width, height, channels: 1 } });
+  if (soften > 0) pipeline = pipeline.blur(Math.max(0.3, soften / 2));
   const { data, info } = await pipeline.toColourspace('b-w').raw().toBuffer({ resolveWithObject: true });
   const one = info.channels === 1 ? data : Uint8Array.from({ length: info.width * info.height }, (_, i) => data[i * info.channels]);
   mkdirSync(dirname(out), { recursive: true });

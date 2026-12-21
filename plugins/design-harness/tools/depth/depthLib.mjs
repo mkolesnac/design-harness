@@ -49,6 +49,34 @@ export function defaultSoften(width) {
   return Math.max(2, Math.round(width / 256));
 }
 
+/**
+ * Grows the near (light) parts of a one-channel map by `radius` pixels: each
+ * pixel takes the lightest value within `radius` of it, along the row and then
+ * along the column (a grey dilation; libvips' own morphology quantises a grey map
+ * into steps). The CLI then blurs the result by half the radius.
+ */
+export function growNear(data, width, height, radius) {
+  if (radius <= 0) return Uint8Array.from(data);
+  const rows = new Uint8Array(width * height);
+  for (let y = 0; y < height; y += 1) {
+    const at = y * width;
+    for (let x = 0; x < width; x += 1) {
+      let max = 0;
+      for (let k = Math.max(0, x - radius); k <= Math.min(width - 1, x + radius); k += 1) if (data[at + k] > max) max = data[at + k];
+      rows[at + x] = max;
+    }
+  }
+  const out = new Uint8Array(width * height);
+  for (let x = 0; x < width; x += 1) {
+    for (let y = 0; y < height; y += 1) {
+      let max = 0;
+      for (let k = Math.max(0, y - radius); k <= Math.min(height - 1, y + radius); k += 1) if (rows[k * width + x] > max) max = rows[k * width + x];
+      out[y * width + x] = max;
+    }
+  }
+  return out;
+}
+
 /** The queue request for one picture given as a data URI. */
 export function buildDepthRequest(dataUri) {
   return { endpoint: DEPTH_ENDPOINT, body: { image_url: dataUri } };
