@@ -8,7 +8,8 @@ corrects what is no longer true, on the sync's branch.
 **It is no README run** (`docs/readme/run.md`). It scores nothing, and keeps the README's
 order, its sections, its voice and its pictures' look. What needs more than a true word in
 place of an untrue one is named in the report with the command that does it. **It asks
-nothing**: the merge is the owner's yes.
+nothing**: it merges what it corrected when it reports (`docs/engine/steps.md` → 7 → „The
+merge"), and the owner corrects a line by asking, or undoes the merge.
 
 **Where it is read.** By a sync (`docs/engine/sync.md`), after the sites it covers, in the
 same worktree, for each `readme` surface `<r>` it covers. Every value is read from
@@ -28,8 +29,8 @@ project's default branch and `commit` that branch's commit, as `docs/site/sync.m
   README's part ends.
 - **`no-readme`** — one line: the default branch holds no README, and
   `/design-harness:create-readme` writes one. The part ends.
-- **`waiting`** — with `commits` 0, one line: the README's update is ready on the branch
-  `waiting` and only its merge is missing; the part ends. Otherwise go on: this sync starts
+- **`waiting`** — with `commits` 0, the branch `waiting` is merged as `docs/site/sync.md` →
+  Step 0 → „`waiting`" says, with one line on it; the part ends. Otherwise go on: this sync starts
   from the default branch again, and the report says that its branch replaces that one.
 - **`never`**, **`changed`** — go on.
 
@@ -134,7 +135,7 @@ reported open.
 **Its part of the sync's report** (`docs/engine/sync.md` → „The end"), in plain words: what
 was corrected, each with the old words, the new ones and what changed in the code; what was
 taken out or added; then what needs the owner: first each command or feature marked as not
-released yet, with what to publish, before the branch is merged where the sync leaves one;
+released yet, with what to publish before the README is pushed;
 then each picture and each
 larger change left, with its command, what a list lacks and was not added, and each statement left unchecked,
 with why. Where nothing changed, one line says that the README holds, or, where a

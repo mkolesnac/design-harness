@@ -2,7 +2,7 @@
 
 Read by `/design-harness:create-site` and `/design-harness:create-readme`
 (`skills/create-site/SKILL.md`, `skills/create-readme/SKILL.md`), from its step 0 to its end.
-Each command makes one thing, the one its name says, from nothing to a branch the owner merges:
+Each command makes one thing, the one its name says, from nothing to a branch merged into the owner's when it reports:
 a marketing site, or the repository's README; and, where the owner says so, a new one in place of
 the one that is there. What this doc says holds for both commands, save where it names one or
 speaks of a site or of a README. A creation sets up what it needs where it is not, then runs the design runs a new
@@ -20,7 +20,7 @@ creation"). Its own notes, `run.md` in its folder, hold everything a later sessi
 to go on: what is being created, each step's result, the pages still to build, and what
 each part returned.
 
-**It never merges, never pushes, and has no unattended mode.** Its steps after setup start runs with
+**It merges its branch when it reports (7), never pushes, and has no unattended mode.** Its steps after setup start runs with
 the Skill tool and the runs follow their own procedures, save what this doc changes for a
 part of a creation.
 
@@ -69,8 +69,8 @@ it to be replaced („start the README over", „a new site instead of this one"
 
 **The question.** One `AskUserQuestion` call, one question, before anything is saved: „You already
 have a website (`<its folder>`). What do you want to do with it?", or „You already have a README.
-What do you want to do with it?", going on „A new one is built on a branch of its own: today's stays as it is until
-you merge that branch, and git keeps it after that." No option is marked „(Recommended)": which is meant is the
+What do you want to do with it?", going on „A new one is built on a branch of its own and merged into yours when it is
+ready: today's stays as it is until then, and git keeps it after that." No option is marked „(Recommended)": which is meant is the
 owner's to say. The options, in this order:
 
 - **„Improve it"** — „Keeps what it holds and makes it better."
@@ -112,7 +112,7 @@ Where the session still sits in a worktree another run made (a site's creation, 
 asked for next), and that run is not the creation this command goes on with (item 1): one that has
 reported and is not ended yet is ended there first, since the new command is the owner's word that its work is done — a
 creation by „The end" (below), any other run by its own procedure's end —, and one that has not stays
-saved as it is. Then the session leaves that worktree (`ExitWorktree` with `keep`): what exists is read,
+saved as it is. Then, where that worktree is still there (its run unfinished, or its last merge not through), the session leaves it (`ExitWorktree` with `keep`): what exists is read,
 setup commits and this creation's worktree starts from the project's own branch, never from another run's.
 
 1. **An unfinished creation.** `docs/engine/saved-run.md` → „An unfinished run", with the
@@ -147,12 +147,14 @@ setup commits and this creation's worktree starts from the project's own branch,
    or the same with `create-readme`. A branch of a creation still saved as unfinished is passed over:
    item 1 has dealt with it. Where one is left, the first, one `AskUserQuestion` call, one question, before anything is saved: „You
    already have a new website that isn't merged yet, on the branch `<branch>`. What do you want to do?"
-   („a new README"), its options „Keep that one (Recommended)" — „Merge the branch to have it. Nothing new is made." —
+   („a new README"), its options „Keep that one (Recommended)" — „It is merged into your branch now. Nothing new is made." —
    and „Make another one" — „Starts from the beginning. That branch stays as it is." Words that already ask
-   for another, or for it to be started over, are that second answer, and it is not asked. „Keep that one" ends the
-   command with one line naming the branch, nothing saved. Words typed under „Other" are read as the answer
+   for another, or for it to be started over, are that second answer, and it is not asked. „Keep that one" merges that branch into the one the main tree has checked out, from the
+   main tree (`git merge --no-edit <branch>`; one that does not go through is undone with
+   `git merge --abort`), and ends the command with one line saying it merged the branch, or
+   why not with the branch's name, nothing saved. Words typed under „Other" are read as the answer
    they come nearest to: a change to the one made is „Keep that one", the line adding that
-   `/design-harness:improve` makes it once the branch is merged.
+   `/design-harness:improve` makes it.
 3. **Start saving**: `design-harness run start --command <create-site | create-readme> --scratch <the session's
    scratchpad> --words-file <the owner's words, written to a file>`. Its `run.md` opens
    with `## The request` and then `## 0 — The start`, which names what is made and why,
@@ -213,7 +215,7 @@ with `-2` after it where that name is taken), and saved at once with `design-har
 then run once more inside it (there, item 5): the record paths it prints are absolute, so every
 record the creation itself reads or writes from here on (2b, 5, „The end") is taken from this
 output, never from step 0's. Every run the
-creation starts after this works in it, and its branch is the one the owner merges. Saved
+creation starts after this works in it, and its branch is the one merged at 7. Saved
 as „2 — The worktree".
 
 ## 2b — What the old one holds
@@ -405,7 +407,7 @@ stop with the runner-up it passed over, what its report says of the interactive 
 decision-stop items, the findings it left open and its detector lines (as at step 4; they stand in for 4's and 5's on that page, which its run diagnoses afresh, so the findings step 4 sent into its queue entry are not reported beside them), and its after-captures,
 and saves the step by that name; an entry that carries a note is written and saved under a name
 of its own, „6 — Page: <page>, <the note in a few words>". One line tells the owner which page is done and which
-is next, and that the work can be stopped and the branch merged as it stands.
+is next, and that the work can be stopped at any time.
 
 A page the run left unbuilt — a decision-stop item it could not settle, a check that
 failed — stays unbuilt, is named in the creation's report with the reason, and the next
@@ -431,7 +433,7 @@ When the last page is done, or, for a README, step 3 has reported:
   command that starts it again (`docs/engine/steps.md` → 7 → „The branch and the preview
   link"); `create-readme`
   links the README as `docs/readme/core.md` → 7 does.
-- **What to publish before the branch is merged**, right under the link: each capability a
+- **What to publish before the site goes live**, right under the link: each capability a
   page or the README states that the published version lacks, as the parts named them.
 - **What was made**, page by page: the page, what it argues in one line, and for a page
   built without a question, what the run chose and the runner-up, and for the homepage each
@@ -448,8 +450,12 @@ When the last page is done, or, for a README, step 3 has reported:
   its detector run did not overlay, in a line of their own, each detector finding it left unfixed and each Assessment B finding
   on an item the surface's procedure exempts, with its rule and page (`docs/engine/steps.md` → 7); the setup's open lines
   that a page now shows as a gap (`docs/site/records.md` → „Trust is content").
-- **The branch** and its commits, which the owner merges with the project's own
-  workflow, with what the main tree's settings file needs before it where „Isolation", item 4, applied; the creation never merges. Then the line: „Once you say the work is done, I
+- **The merge.** Before the report is shown, the creation's branch is merged into the owner's
+  (`docs/engine/steps.md` → 7 → „The merge", from the creation's worktree), and the report says
+  „Merged `<the creation's branch>` into `<the owner's branch>`", with its commits, or why the merge did not go through,
+  the branch's name with it and what the main tree's settings file needs where „Isolation", item
+  4, applied. Every commit after the report — a correction, the lessons, the layouts — is merged
+  the same way once it is made. Then the line: „Once you say the work is done, I
   ask which lessons to file" — with „ and keep these pages' layouts as they are" after it
   under `create-site` („The end", item 2).
 
@@ -472,8 +478,12 @@ owner says the work is done:
    while `/design-harness:improve <s>/<page> new composition` gives a page new layouts to
    pick from. A page the owner's words leave open („leave the pricing page's layout open") is
    not settled.
-3. `design-harness run finish`: the creation's record goes, with any part still saved;
-   the branch stays.
+3. **The worktree goes**, its branch merged, as `docs/engine/steps.md` → 8 → „The worktree
+   goes once the work is done" says of a run's; where the last merge did not go through, it
+   stays, and one line names the branch. A creation resumed in a later session removes it as
+   `docs/engine/saved-run.md` → „A worktree to remove" says, `run discard` then taking item
+   4's place.
+4. `design-harness run finish`: the creation's record goes, with any part still saved.
 
 ## A part's start and end
 

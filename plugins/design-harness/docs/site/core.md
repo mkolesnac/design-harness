@@ -170,8 +170,9 @@ two combined, a change named, all rejected for a new round.
   learnings where the shared step 8 says, and then offers to remove the worktree, once
   `/design-harness:lessons` has reported (none where that skill committed a
   lesson, none where it committed something alone on its branch, „What the site
-  adds to the shared steps" → „Constraints" — its report then ends with the branch's name
-  and that commit, for the owner to merge, then the lessons line, `docs/engine/steps.md`
+  adds to the shared steps" → „Constraints": that commit is merged, and the worktree goes
+  unasked once the work is done, `docs/engine/steps.md` → 8 — its report then ends with that commit, merged
+  (`docs/engine/steps.md` → 7 → „The merge"), then the lessons line, `docs/engine/steps.md`
   → 7 → „The branch and the preview link" and „The lessons line" — and, on a page
   rework of a page whose line reads exploring, none before its settle question, its
   report ending as 4 → „Good as it is" says, on the settle line).
@@ -379,7 +380,7 @@ two of its states and without script, beside the still (`docs/site/interactive.m
   stop, with no picture marked to redraw and no changed line the keep builds into
   today's layout (3 → „The copy-fit pass" names them) (`docs/site/run.md` → „Two modes").
   What a run that reaches it left in its tree — a sheet filed in the gallery, the copy
-  examples — is committed alone on the run's branch, its report ending with the branch's
+  examples — is committed alone on the run's branch and merged, its report ending with the branch's
   name and that commit, then the lessons line (`docs/engine/steps.md` → 7 → „The branch
   and the preview link", „The lessons line"), and no worktree removal is then offered
   (below, „Constraints"). A page rework that reaches it on a page whose line reads
@@ -486,8 +487,9 @@ The content to make (7 → „Content to make").
   run's branch before the run ends. A run that builds nothing but has committed something alone on its branch — these, a
   correction of a line the setup drafted (`docs/site/page.md` → 5), or the look's line
   (`docs/site/run.md` → „The owner's „new design language"") — offers no
-  worktree removal where it would otherwise offer one: the branch holds work for the
-  owner to merge.
+  worktree removal where it would otherwise offer one: that work is merged
+  (`docs/engine/steps.md` → 7 → „The merge"), and the worktree goes unasked once the work
+  is done (`docs/engine/steps.md` → 8).
 - **The user is asked** at the stops of „Where a site run stops" (above), as it says. A
   further `AskUserQuestion` is also allowed for revised pictures at the redrawn-pictures
   stop, a revised structure at the structure stop and a new round of arguments at the
@@ -2246,7 +2248,7 @@ from the layout component the page imports). A whole-site run's inventory:
   the pictures' prompts with the approved pictures as its reference images, so a later
   picture and any motion match them. A photograph is recorded as `docs/site/pictures.md`
   → „Photographs" says. The owner approves the pictures on screenshots of the built
-  page, and they go in with the build when the owner merges the run's branch. A build
+  page, and they go in with the build when the run merges its branch. A build
   that replaces the look or builds a picked composition also rewrites the records:
   `docs/site/page.md` → 5. A build that changes the canvas token also writes its value
   as the colour `canvas` in `DESIGN.md`'s frontmatter, in the same commit, so later runs
@@ -2573,14 +2575,14 @@ from the layout component the page imports). A whole-site run's inventory:
   built"), filed and committed by the capture agent, resumed for it: each picture
   copied from the scratchpad with `cp`, both paths written out, each row written with
   Edit (`docs/engine/steps.md` → „Who does what"), the commit staging each of those
-  files by its path — on the run's branch before the report's last line, so it goes in
-  with the work when the owner merges the branch.
+  files by its path — on the run's branch before the merge (`docs/engine/steps.md` → 7 →
+  „The merge"), so it goes in with the work.
 - **The branch and the preview link.** The report ends with the run's branch, every
-  commit on it, and the dev server's URL serving it — with, where the run started that
+  commit on it, where it was merged (`docs/engine/steps.md` → 7 → „The merge"), and the dev server's URL serving it — with, where the run started that
   server, what `docs/engine/steps.md` → 7 → „The branch and the preview link" adds to
   it — followed only by the lessons line (`docs/engine/steps.md` → 7 → „The lessons
   line") and the settle line where the run asks the settle question (`docs/site/settle.md` → „Who asks it,
-  and when"); nothing is merged (`docs/engine/steps.md` → 7).
+  and when").
 
 The settle question at the end of a run that built a candidate or reworked an exploring
 page: `docs/site/settle.md`, asked by the run itself (under `auto`, a

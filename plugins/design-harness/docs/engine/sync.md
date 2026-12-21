@@ -8,8 +8,8 @@ alone, once the app has moved on: what changed, what of it matters to a visitor 
 newcomer and where the site and the README say it are found by the run, in the code and on
 the pages. It asks only what neither can answer, in one call for each site and none for a
 README (an app whose code is in another repository takes one more, for what changed, and a
-sync that was cut short one first, whether to go on with it; a site or a README named that is made and not set up yet has its setup's questions first, `docs/engine/setup.md`), and it leaves one branch for
-the owner to merge.
+sync that was cut short one first, whether to go on with it; a site or a README named that is made and not set up yet has its setup's questions first, `docs/engine/setup.md`), and it leaves its work on one branch,
+merged into the owner's when it reports (`docs/engine/steps.md` → 7 → „The merge").
 
 **It is no design run**: it draws nothing and scores nothing, and of `docs/engine/steps.md`
 it follows only what it names.

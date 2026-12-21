@@ -12,8 +12,9 @@ You say what feels wrong, for example "the invoice list is heavy" or "the pricin
 doesn't convince", and Claude takes it from there. It photographs the page in every state,
 has it reviewed by two reviewers who work separately, shows you alternatives when
 there is a real choice to make, builds the change on a separate branch of your
-repository, checks the result against what it photographed before, and hands you a
-preview to try. You merge it when you are happy. Along the way it learns your taste,
+repository, checks the result against what it photographed before, merges the branch into the one
+you work on, and hands you a preview to try. If you don't like it, ask for changes, or
+undo the merge. Along the way it learns your taste,
 so the next run starts closer to what you want.
 
 ## How you use it
@@ -37,7 +38,7 @@ flowchart LR
   new README"). You type it alone too, and it leaves your website as it is. If you already have a
   README, it asks the same question.
 
-  If you want both a website and a README, run one command, merge its branch, then run the other.
+  If you want both a website and a README, run one command, then the other.
   The order is up to you.
 - **`/design-harness:improve`** is for what you have and want better. Followed by what you want in your own words, it is a
   **design run**: one request carried all the way to a finished, checked change.
@@ -143,17 +144,16 @@ flowchart TD
   s6 --> s7["7 · Hand over<br>a report and a preview link"]
   s7 --> you3(["You try the preview<br>and ask for changes"])
   you3 --> learn(["Learn<br>you keep them all,<br>or name those to leave"])
-  learn --> you4(["You merge the branch"])
   notes[("Your product's notes")] -. "read at the start" .-> s1
   learn -. "written on your yes" .-> notes
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
-  class you1,you2,you3,learn,you4 you
+  class you1,you2,you3,learn you
 ```
 
 The diagram shows the usual moments. A run can also stop to ask you about settings it
 can't work out, your app's sign-in, or a fix that a rule of yours forbids; the full list
 is under "When a run stops and waits for you", at the end. The notes Learn writes go on
-the run's branch, so they reach your main branch when you merge.
+the run's branch, and reach your branch the same way as the rest of the run's work.
 
 ### The stages, and your part in each
 
@@ -165,8 +165,8 @@ the run's branch, so they reach your main branch when you merge.
 | **4 · Propose** | Prints the score, what it will change and why, every new line of text, and any assumptions it made. | Pick an alternative, only if it drew several. On a site there are more decisions here (see below). |
 | **5 · Build** | Writes a plan with 3–7 measurable goals, then builds it, commits it to its branch and runs your project's tests. | Nothing. |
 | **6 · Check** | Takes the same screenshots again; fresh reviewers compare before and after; every earlier problem is checked one by one. On a site it also checks speed, spelling, links and how a page looks elsewhere, such as in a search result. A missed goal goes back to the builder, at most twice. | Nothing. |
-| **7 · Hand over** | Reports the score before and after, each goal met or missed, anything still open, and gives you the preview link (your site or app, or for a README the README as GitHub will show it, running on your computer from the run's branch) and the branch name. It never merges. | Try the preview, ask for more changes. |
-| **Learn** | Collects what you rejected or corrected and proposes each as a note. A design you picked or reacted to is kept as a picture in your gallery (a README keeps none). | "Write them all", or type the numbers of those to leave. Then merge the branch. |
+| **7 · Hand over** | Reports the score before and after, each goal met or missed, anything still open, and gives you the preview link (your site or app, or for a README the README as GitHub will show it, running on your computer from the run's branch) and the branch name. Before it reports, it merges the run's branch into the branch your project has checked out (see "Merged when it reports"). | Try the preview, ask for more changes. |
+| **Learn** | Collects what you rejected or corrected and proposes each as a note. A design you picked or reacted to is kept as a picture in your gallery (a README keeps none). | "Write them all", or type the numbers of those to leave. |
 
 ### Who does the work
 
@@ -179,12 +179,36 @@ When a helper has a question for you, a sheet of designs to choose from, or its 
 hands that to your conversation, which shows it to you. Your answer goes back to the same
 helper, which still holds everything it has read and goes on where it stopped. When a job is
 done, the next job gets a fresh helper. So a new website's pages are built one after another,
-each by a helper that starts clean instead of carrying the pages before it.
+each by a helper that starts clean instead of carrying the pages before it. Where the helpers
+can't start helpers of their own, as in a Claude Code session in the cloud, the conversation you
+type in does the work itself, as it did before.
 
 This is about time and cost. Each time you answer, Claude reads the whole conversation again
 before it replies, and the plugin's instructions are long. Because the helpers do that
 reading, your conversation holds only the questions, the sheets, the reports and your
 answers, so each answer is quick and cheap. What you type and what you get back stay the same.
+
+### Merged when it reports
+
+A run makes its change on a branch of its own, in a separate copy of your project. When it
+is finished and checked, and before it shows you its report, it merges that branch into the
+branch your project has checked out. You don't run any git commands. The report says "Merged",
+with the name of the run's branch and of yours. If you then ask for a change, the same helper makes it on the
+run's branch and merges it the same way. When you say the work is done, the separate copy is deleted, since everything on it is in
+your branch. The run's branch stays, already merged.
+
+The merge stays on your computer. Claude never pushes, so nothing reaches GitHub or your
+live site until you push it yourself. To take a run's work back, ask Claude to undo the
+merge, or revert the run's commits with git. The merge is not put to you as a question first: you look at
+the result on your own branch.
+
+If the merge can't be made, for example because you changed one of the same files in the
+meantime, nothing is merged. The report says why, and the run's branch keeps the work. A
+file of yours that you changed and that the branch changes in exactly the same way is no
+obstacle: Claude takes the branch's copy.
+
+A run that runs on its own, with `auto`, merges nothing: it leaves its branch, and the
+separate copy, for whoever started it, such as your own script.
 
 ### An example: "the invoice list is heavy"
 
@@ -200,7 +224,7 @@ transcript):
 | **5 · Build** | It writes the change on a new branch, `improve-invoices`, and runs your project's own tests. |
 | **6 · Check** | It takes the same screenshots again. Fresh reviewers compare before and after: 33/40. One goal was missed, so the builder fixes it (at most two such rounds). |
 | **7 · Hand over** | You get a preview link to try the new list, and the branch name. You ask for one more change; it is made and checked the same way. |
-| **Learn** | You said "the empty state should say *No invoices yet*". It lists that, and on your "Write them all" saves it in your notes on the branch. You merge. |
+| **Learn** | You said "the empty state should say *No invoices yet*". It lists that, and on your "Write them all" saves it in your notes, and that is merged too. |
 
 Behind the scenes, the Claude session you talk to plans and decides. It hands the
 legwork (screenshots, reviewing, drawing and building) to separate helper agents. Each
@@ -357,8 +381,8 @@ way they manage today. Claude takes the first from your docs and drafts the seco
 own guess. You see both next to the link to the picture. If a version answers something Claude guessed earlier, such as at setup, you see that guess there too. To refuse or correct one, choose
 "Other" in the question and type it beside your pick. Claude then rewrites the lines that
 rested on it. What you leave standing is written into your product facts when the page is
-built, the guesses marked as guesses. Like the page itself it is on the run's branch, so
-your main branch gets it only when you merge.
+built, the guesses marked as guesses. Like the page itself it is on the run's branch, and
+reaches your branch when the run reports.
 
 **3. It writes the versions.** Each promises your visitors the main thing your product gives them (or, on a page about one
 part of it, that part),
@@ -643,7 +667,7 @@ flowchart TD
   d --> e(["You answer at most<br>four questions, often none"])
   e --> f["Updates the pages<br>and the product facts"]
   f --> r["Checks every page again<br>and writes a report"]
-  r --> g(["You read the report,<br>try the preview<br>and merge the branch"])
+  r --> g(["You read the report<br>and try the preview"])
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class e,g you
 ```
@@ -662,10 +686,11 @@ flowchart TD
 
 The questions come together, before anything is changed, and each marks the answer Claude
 recommends. What doesn't fit into four is listed in the report, and you can answer it in the
-chat before you merge. If you choose to redesign a page or have something redrawn, Claude starts
+chat. If you choose to redesign a page or have something redrawn, Claude starts
 that design run for you once the catch-up's own updates are done, on the same branch, with the
 request already written. That run may then ask you things of its own, like any other.
-Merge once, when it has finished too.
+The catch-up's updates are merged when it reports, and that run's work when it reports in
+turn.
 
 ### The README
 
@@ -690,14 +715,14 @@ or the README is still right. Nothing starts it for you, and nothing interrupts 
 suggest it. A design run that finds the product facts older than your app says so in its
 report.
 
-**The report** is what you read before you merge. It lists each change with the
+**The report** lists each change with the
 old words, the new words and what changed in the app; what went into the product facts
-only; and what was left alone, and why. If a line is wrong, say so in the chat before you
-merge, and Claude corrects it on the branch.
+only; and what was left alone, and why. If a line is wrong, say so in the chat, and Claude
+corrects it and merges the correction the same way.
 
 - **It holds the site and the README to your main branch, released or not.** A feature you
   have merged and not released yet is added like any other. Where your project says it isn't
-  released, the report tells you to publish it before you merge. A new feature that is
+  released, the report tells you to publish it before you publish the site. A new feature that is
   switched off, or that customers couldn't reach even once it is released, is listed in the
   report and added neither to the site nor to the product facts. One your product facts already name is left where it is, if
   your product isn't open to everyone yet.
@@ -711,8 +736,9 @@ merge, and Claude corrects it on the branch.
 - **It leaves no broken links behind.** Taking out a section or rewording a heading can
   break a link on another page. So the catch-up follows every link within your site at the end
   and repairs the ones it broke. Links that were already broken are listed in the report.
-- **It never merges.** You are not asked about each line, so merging the branch is your yes
-  to the new pages, the new README and the new product facts together.
+- **It asks nothing about each line.** The pages, the README and the product facts are
+  merged together when the catch-up reports. Read the report before you publish them, and
+  ask for a correction or undo the merge where a line is wrong.
 
 ## README runs
 
@@ -807,8 +833,8 @@ The pink, rounded boxes are where you answer questions.
   `/design-harness:create-site` again goes on from there.
 - **The other pages** are each built in the settled look without a question. Claude
   picks each page's text and layout itself, following the message and the look you chose.
-  After each page it tells you which is next. You can stop at any point and merge what is
-  there.
+  After each page it tells you which is next. You can stop at any point. What is built
+  stays on its branch, and typing the command again goes on from there.
 - **At the end** you get one preview link to the whole site. The report lists, for each
   page, the text and layout Claude chose and the alternative it passed over, so you can
   ask for that one instead. It also lists the decisions only you can make, such as a price
@@ -819,8 +845,8 @@ The pink, rounded boxes are where you answer questions.
   settled"). To get three new layouts for a page later, ask for a new layout of it with
   `/design-harness:improve`. To leave a page's layout open now, say so when you say the work is done.
 
-Everything is built on one branch, so one merge brings in the whole site.
-Claude never merges it. Building a whole site takes hours. You don't have to sit through
+Everything is built on one branch, and it is merged into yours when the report comes, so
+the site reaches your branch whole. Changes you ask for after that are merged the same way. Building a whole site takes hours. You don't have to sit through
 it. If it is cut short, type `/design-harness:create-site` again. As with any run (see "If a
 run is cut short"), it asks whether to continue or start fresh. Continue goes on where it
 stopped, with your picks kept. Start fresh throws away the branch with everything built on
@@ -840,7 +866,8 @@ It works in two steps:
   Claude read in your code about who reads the README and what they must be able to do after
   reading it. It may also ask how the pictures should look (see "The first time: setup"). It
   commits the notes on the branch you are on.
-- **A README run** then writes the README itself, on a branch that you merge (see "README runs").
+- **A README run** then writes the README itself, on a branch of its own that is merged into
+  yours when it reports (see "README runs").
   It asks at most which of two opening pictures you prefer, and which test account's screens of
   your app the README may show.
 
@@ -852,15 +879,15 @@ Nothing is overwritten. When you type `/design-harness:create-site` and have a w
 `/design-harness:create-readme` and have a README, the command asks what you want. It doesn't ask
 where the words you added already say so, as in `/design-harness:create-site start my site over`.
 
-If your project has none yet, but an earlier run of the same command made one that you haven't
-merged, the command tells you which branch holds it. You can keep that one and merge it, or have another one made.
+If your project has none yet, but an earlier run of the same command made one that was never
+merged, the command tells you which branch holds it. You can keep that one, or have another one made.
 
 When you already have one in your project, you choose between three answers:
 
 - **Improve it** keeps what is there and makes it better. Claude starts a design run on the
   whole site or README right away, with the questions such a run asks.
 - **Replace it with a new one** starts over. The new one is built on a branch, so the old one
-  stays as it is until you merge, and git keeps it after that. Claude first lists what the old
+  stays as it is until the new one is merged, and git keeps it after that. Claude first lists what the old
   one says, such as a price, a licence, a contact address or where a form sends its answers.
   What is still true goes into the new one. The report lists what was left out and what Claude
   could not check. A new README asks you as little as any README run. If you
@@ -881,7 +908,7 @@ You then pick a new message and a new look, as for a new site. Keeping today's m
 is not offered, because you asked to start over. If you stop before every page is built again,
 the remaining pages keep their old text under the new header and footer. They work, but
 the site is half old and half new. If you don't want to publish it like that, let Claude build
-the rest before you merge.
+the rest before you publish.
 
 To keep your pages and what they say and change only the look, don't replace the site. Type
 `/design-harness:improve site new design language` instead.
@@ -1037,7 +1064,7 @@ creates in your repository: `design-harness.json` at its root, and the others in
 folder of your site or of your app (the README's in `docs/readme/`). You can read and edit all of them except
 `design-harness.json` and the section setup writes into `CLAUDE.md`. Once setup has written
 them, runs update some of them as part of their work, on the run's
-branch, so nothing more changes until you merge. Your own rules change only when you say yes.
+branch, merged with the rest of the run. Your own rules change only when you say yes.
 
 | File | What it holds | For |
 |---|---|---|
@@ -1162,8 +1189,11 @@ short.
 Some rules are part of the procedure; others are enforced by small guards that watch
 Claude's own actions in your project (and do nothing in projects without the plugin).
 
-- **Never merges.** Every design run and every catch-up ends on a branch of its own. A design
-  run that a catch-up starts shares its branch.
+- **Merges only its own branch, and never pushes.** Every design run and every catch-up
+  works on a branch of its own, and merges it into the branch your project has checked out when it
+  reports. A design run that a catch-up starts shares its branch. Claude never pushes, so
+  nothing reaches GitHub or your live site until you push. A run that runs on its own
+  (`auto`, see "Other ways to run it") merges nothing.
 - **Never uses your browser.** Screenshots come from a separate browser at fixed sizes,
   without your extensions or sign-ins; a guard blocks your own Chrome.
 - **Never reads your keys or writes down passwords.** A saved sign-in keeps only browser
@@ -1202,12 +1232,13 @@ reads and may write.
 | `image-styles/` | | | R | | RW | | | |
 | Your code | | R | | | W | | | |
 
-Your code changes only on the run's own branch. Run state lives in a `.design-harness/`
+Your code changes on the run's own branch, and reaches yours by the merge when the run reports. Run state lives in a `.design-harness/`
 folder that git ignores: saved sign-ins, unfinished runs, a picture cache, the spending
 log, and a run's saved critiques and random draws of layouts.
 The folder is in your project and only on your computer. An unfinished run can take a few
 hundred megabytes there. It goes when you say the work is done or choose Start fresh, and a
-run that gave you its report goes once its branch is merged, or after two weeks.
+run that gave you its report and was never finished goes after two weeks, or once its branch
+is gone.
 
 ### The tools behind it
 

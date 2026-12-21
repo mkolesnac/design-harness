@@ -8,7 +8,7 @@
 
 Every claim a page of the site makes rests on a line of this file. It is brought up to
 date by `/design-harness:improve {{surface}}`, with nothing after it, together with the pages
-that state it, on a branch the owner merges,
+that state it, on a branch merged into the owner's when it reports,
 or alone by `/design-harness:improve {{surface}} refresh the facts`, line by line with the
 owner's yes; no other session edits it, save the „Ranking" of the homepage, which
 settling the homepage writes where none is set, and what a design run found missing here

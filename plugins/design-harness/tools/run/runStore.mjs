@@ -409,13 +409,27 @@ export function saveRun(ctx, { id, step, enteredTree }, me) {
   return { run, copied };
 }
 
-/** A reported run whose branch is merged or gone, or that nobody came back to, is over: its record goes, its branch stays. */
+/**
+ * A reported run whose branch is merged or gone, or that nobody came back to, is over: its
+ * record goes, its branch stays. A branch `run merge` merged is the run's own doing, at its
+ * report, while the owner may still ask for changes: that run is over once its branch is gone
+ * (or `run finish` drops it), or nobody came back to it.
+ */
 function isOver(ctx, run, now) {
   if (!isReported(run)) return false;
   if (now - savedAt(ctx.stateDir, run) > REPORTED_MAX_DAYS * 86400000) return true;
   if (!run.tree?.branch) return false;
   const head = branchHead(ctx.mainTree, run.tree.branch);
-  return head === null || (head !== run.tree.start && tryGit(['merge-base', '--is-ancestor', head, 'HEAD'], ctx.mainTree) !== null);
+  if (head === null) return true;
+  if (run.mergedByRun) return false;
+  return head !== run.tree.start && tryGit(['merge-base', '--is-ancestor', head, 'HEAD'], ctx.mainTree) !== null;
+}
+
+/** The runs whose worktree is on `branch` note that `run merge` merged it, so it does not end them. */
+function markMerged(ctx, branch) {
+  for (const run of allRuns(ctx.stateDir)) {
+    if (run.tree?.branch === branch && !run.mergedByRun) writeRun(ctx.stateDir, { ...run, mergedByRun: true });
+  }
 }
 
 /**
@@ -616,6 +630,7 @@ export function mergeBranch(ctx) {
   const head = git(['rev-parse', 'HEAD'], main);
   const tip = git(['rev-parse', 'HEAD'], tree);
   if (tryGit(['merge-base', '--is-ancestor', tip, head], main) !== null) {
+    markMerged(ctx, branch);
     return { branch, target, how: 'already merged', head: head.slice(0, 7), setAside: [] };
   }
   const base = git(['merge-base', head, tip], main);
@@ -649,5 +664,6 @@ export function mergeBranch(ctx) {
     const conflicts = (err.stdout || err.stderr || '').toString().trim();
     throw new HarnessError(`merging ${branch} into ${target} failed, so it was undone and nothing was merged; the branch stays:\n${conflicts}`, { exitCode: 4 });
   }
+  markMerged(ctx, branch);
   return { branch, target, how: ff ? 'fast-forward' : 'merge commit', head: git(['rev-parse', '--short', 'HEAD'], main), setAside };
 }

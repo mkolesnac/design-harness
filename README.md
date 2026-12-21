@@ -138,9 +138,9 @@ From a Claude Code session in the project:
 
 | Skill | What it does |
 |---|---|
-| `/design-harness:create-site` | makes a new marketing site in one go: sets it up where it isn't, then builds every page on one branch you merge |
-| `/design-harness:create-readme` | writes a new README for the repository: sets it up where it isn't, then writes it on a branch you merge |
-| `/design-harness:improve` | typed alone: brings the marketing site and the README back in step with the app, correcting, removing or adding what changed on the pages, in the README and in the product facts, on a branch you merge. With a request: every design run, on the site, the product UI or the README: say what is wrong, or name a page or a screen. It sets up what you ask about first, where it isn't (above), and offers to create a site or a README you ask about and don't have |
+| `/design-harness:create-site` | makes a new marketing site in one go: sets it up where it isn't, then builds every page on one branch, merged into yours when it reports |
+| `/design-harness:create-readme` | writes a new README for the repository: sets it up where it isn't, then writes it on a branch merged into yours when it reports |
+| `/design-harness:improve` | typed alone: brings the marketing site and the README back in step with the app, correcting, removing or adding what changed on the pages, in the README and in the product facts, on a branch merged into yours when it reports. With a request: every design run, on the site, the product UI or the README: say what is wrong, or name a page or a screen. It sets up what you ask about first, where it isn't (above), and offers to create a site or a README you ask about and don't have |
 | `/design-harness:lessons` | files the session's design lessons (the runs' and every change asked for after them) into the records, on your yes |
 
 `/design-harness:improve` with no request is a catch-up, below. For a design run it takes a
@@ -195,8 +195,9 @@ in one go, only what the code can't answer: whether to take down a page or a cus
 or a part of the page visitors can use, that shows the old app, or redesign a page to give a new feature a place of its own. In the README it corrects what the code no
 longer bears out, asking nothing. It takes `auto` too.
 
-A run that builds works in its own git worktree, commits on its branch, and ends with the
-branch's name and a preview link; it never merges. When you say the work is done, the run
+A run that builds works in its own git worktree, commits on its branch, merges that branch
+into the one your project has checked out, and ends with the branch's name, whether it merged
+and a preview link. It never pushes. Under `auto` it merges nothing. When you say the work is done, the run
 files its lessons through `lessons`. If you go on changing the design afterwards,
 run `/design-harness:lessons` before ending the session. A surface's name limits
 it to that surface; `auto` lists the lessons without writing them. A project's own
@@ -205,6 +206,37 @@ end-of-session command may run it too.
 Behind the skills is one command, `design-harness`, which only Claude calls. It covers the
 settings, the machine check, and the capture, measuring, blind-reading and image tools:
 `plugins/design-harness/docs/settings.md` → "The commands the skills call".
+
+## Upgrading from 5.x
+
+In 6.0.0 a run you start merges its work for you. Before, a run that built something ended
+on a branch of its own and left the merge to you. Now, when it is finished and checked, it
+merges that branch into the branch your project has checked out, and then reports. The report
+says "Merged", with the run's branch and yours, or why it could not merge, in which case the run's
+branch keeps the work as before. Changes you ask for after the report are merged the same
+way, and when you say the work is done, the run's worktree is deleted, since everything on it is
+in your branch; the run's branch stays, merged. Nothing is pushed: the merge stays on your computer until you push it. To take a run's
+work back, ask Claude to undo the merge, or revert the run's commits: where your branch had not
+moved, the merge is a fast-forward and makes no merge commit of its own.
+
+A run under `auto` still merges nothing: it ends on its branch, with its commits, for
+whatever started it.
+
+The session you type a command in now hands the work to helpers: each job (a setup, a
+design run, a page of a new site) is done by another Claude in the background, and your
+session only passes on their questions, sheets and reports. What you type, the questions
+you are asked and the reports you get are unchanged; the session you type in stays small,
+so each answer costs less. Where the helpers can't start other agents of their own, as in a
+cloud session, the command runs in your session as before.
+
+To upgrade:
+
+1. **Move the pin**, if your project has one ("Pin a version", below), and fetch the new
+   version ("Update", below).
+2. **Drop your own merge step**, if your project's own commands or notes merge a run's
+   branch after it reports: the run has already merged it. Where they rely on a run's work
+   staying off your branch, or on its branch staying after the work is done, start those
+   runs with `auto`, which asks nothing, takes each recommended option and leaves the branch.
 
 ## Upgrading from 4.x
 

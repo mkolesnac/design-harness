@@ -283,6 +283,27 @@ describe('the end of a run', () => {
     expect(existsSync(tree)).toBe(true);
   });
 
+  test('a run that merged its own branch at its report stays until its branch is gone', () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const { id, folder } = start(one, repo);
+    const tree = addWorktree(repo, 'merged');
+    note(folder, '1 — Worktree', '7 — Report');
+    expect(one.run(tree, 'save', '--step', '1 — Worktree', '--entered-tree').code).toBe(0);
+    writeFileSync(join(tree, 'page.html'), 'new\n');
+    git(['add', '-A'], tree);
+    git(['commit', '-q', '-m', 'built'], tree);
+    expect(one.run(tree, 'merge').code).toBe(0);
+    expect(one.run(tree, 'save', '--step', '7 — Report').code).toBe(0);
+    const two = session('two');
+    expect(two.run(repo, 'list', '--all').out).toContain(id);
+    expect(existsSync(record(repo, id))).toBe(true);
+    git(['worktree', 'remove', tree], repo);
+    git(['branch', '-q', '-D', 'wt-merged'], repo);
+    expect(two.run(repo, 'list', '--all').out).toContain('no unfinished run');
+    expect(existsSync(record(repo, id))).toBe(false);
+  });
+
   test("a run that replaces another starts with that one's answers", () => {
     const repo = makeRepo();
     const one = session('one');

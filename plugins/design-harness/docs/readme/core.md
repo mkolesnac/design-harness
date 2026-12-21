@@ -182,7 +182,7 @@ links to and the code, and capturing nothing:
   project's product facts say early access or a waitlist in their „Stage" line (in a file
   written earlier, being built or an idea), there is no published version to lack one, and
   none is marked.
-  Step 4 names each one marked, with what to publish before the README is merged, and the
+  Step 4 names each one marked, with what to publish before the README is pushed, and the
   report repeats it right under its first link (7). A sync, which takes neither step, names
   them in its own report (`docs/readme/sync.md` → „Step 5 — Record and report").
 - **The links**: each local link and where it lands; each section that a file it links
@@ -466,7 +466,7 @@ The engine's report, with these:
   screen, before beside after;
 - **beside the score before → after**, the 30-second reader's two lines before → after,
   and the `doc-rules` findings before → after (none after);
-- **what to publish before the README is merged**, where it states something the published
+- **what to publish before the README is pushed**, where it states something the published
   version lacks (2b → „The facts check"), right under the first link and its sheets;
 - **the pictures made**, each with its source, its files and what it shows, and a
   moving one with what its motion shows; each
