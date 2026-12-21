@@ -30,7 +30,7 @@ project's default branch and `commit` that branch's commit, as `docs/site/sync.m
 - **`no-readme`** — one line: the default branch holds no README, and
   `/design-harness:create-readme` writes one. The part ends.
 - **`waiting`** — with `commits` 0, the branch `waiting` is merged as `docs/site/sync.md` →
-  Step 0 → „`waiting`" says, with one line on it; the part ends. Otherwise go on: this sync starts
+  „Step 0 — Is there anything to do, and where" → „`waiting`" says, with one line on it; the part ends. Otherwise go on: this sync starts
   from the default branch again, and the report says that its branch replaces that one.
 - **`never`**, **`changed`** — go on.
 

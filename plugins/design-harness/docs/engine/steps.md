@@ -1337,8 +1337,8 @@ for steps 2–5, and the build is someone else's:
   before the report is shown: `design-harness run merge`, from the run's worktree. It
   fast-forwards that branch where it can, else makes one merge commit; where the branch
   holds nothing new, it says so and nothing changes. Where it merges nothing else — the
-  owner holds uncommitted changes to a file the branch changes, the main tree is on no
-  branch, or the merge conflicts and was undone — the report says so in one line, with what
+  worktree holds uncommitted edits, the owner holds uncommitted changes to a file the branch
+  changes, the main tree is on no branch, or the merge conflicts and was undone — the report says so in one line, with what
   the command printed, and the branch stays for the owner. A run that worked in a worktree
   the owner's session already sat in when the command began (1 → „Isolation") merges
   nothing, since that branch holds more than the run, and its report names the branch; a
@@ -1433,13 +1433,14 @@ session — the run, and every change the owner asked for after it — routes ea
 as below, asks for them in one question, and writes only what the owner approves, committed on the
 run's branch and merged (7 → „The merge"; under `--spec`, into the spec's „Records the build writes"). **The
 worktree goes once the work is done:** a run that entered one, committed something on its
-branch and merged all of it removes it (its branch, merged, stays) after the question the procedure
-asks at the end, unasked, since nothing on it is left unmerged. It first stops any server it
-started from it (1 → „The surface's dev server") and checks the merge once more:
-`design-harness run merge` from the worktree prints that the branch is merged already and
+branch and merged all of it removes it after the question the procedure
+asks at the end, unasked, since nothing on it is left unmerged (whether its branch goes with
+it matters not: the owner's branch holds all of it). It first stops any server it
+started from it (1 → „The surface's dev server") and checks, from the worktree:
+`git merge-base --is-ancestor HEAD <the owner's branch>` succeeds and
 `git status --porcelain` prints nothing. Then `ExitWorktree` with `remove` and
 `discard_changes`, since the tool counts the merged commits as the branch's own and refuses
-them otherwise. One whose last merge did not go through, or whose check finds anything,
+them otherwise (a resumed run: `docs/engine/saved-run.md` → „A worktree to remove"). One whose last merge did not go through, or whose check finds anything,
 keeps it, saying so with the branch's name. A run that committed nothing on its branch offers
 the removal instead, as 1 → „Isolation" says. The saved
 run is closed last, after the question the procedure asks at the end and any removal of the

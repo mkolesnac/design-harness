@@ -215,7 +215,7 @@ merges that branch into the branch your project has checked out, and then report
 says "Merged", with the run's branch and yours, or why it could not merge, in which case the run's
 branch keeps the work as before. Changes you ask for after the report are merged the same
 way, and when you say the work is done, the run's worktree is deleted, since everything on it is
-in your branch; the run's branch stays, merged. Nothing is pushed: the merge stays on your computer until you push it. To take a run's
+in your branch. Nothing is pushed: the merge stays on your computer until you push it. To take a run's
 work back, ask Claude to undo the merge, or revert the run's commits: where your branch had not
 moved, the merge is a fast-forward and makes no merge commit of its own.
 
@@ -235,8 +235,8 @@ To upgrade:
    version ("Update", below).
 2. **Drop your own merge step**, if your project's own commands or notes merge a run's
    branch after it reports: the run has already merged it. Where they rely on a run's work
-   staying off your branch, or on its branch staying after the work is done, start those
-   runs with `auto`, which asks nothing, takes each recommended option and leaves the branch.
+   staying off your branch, or on its worktree staying after the work is done, start those
+   runs with `auto`, which asks nothing, takes each recommended option and leaves the branch and its worktree.
 
 ## Upgrading from 4.x
 
