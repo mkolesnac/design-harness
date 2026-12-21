@@ -14,6 +14,7 @@ import {
   depthImageUrl,
   fakeDepth,
   formatDepth,
+  growNear,
   parseDepthArgs,
   readDepth,
 } from './depthLib.mjs';
@@ -58,6 +59,21 @@ describe('softening and reading', () => {
     expect(defaultSoften(1536)).toBe(6);
     expect(defaultSoften(200)).toBe(2);
   });
+  test('growing the near parts keeps a ramp smooth and widens a near block', () => {
+    const w = 40;
+    const h = 30;
+    const ramp = Uint8Array.from({ length: w * h }, (_, i) => Math.floor(i / w) * 8);
+    const grown = growNear(ramp, w, h, 3);
+    expect(grown[10 * w + 5]).toBe(13 * 8); // each row takes the value three rows nearer
+    expect(grown[29 * w + 5]).toBe(29 * 8);
+    const block = new Uint8Array(w * h);
+    for (let y = 10; y < 20; y += 1) for (let x = 10; x < 20; x += 1) block[y * w + x] = 250;
+    const wide = growNear(block, w, h, 2);
+    expect(wide[15 * w + 8]).toBe(250);
+    expect(wide[15 * w + 7]).toBe(0);
+    expect(growNear(block, w, h, 0)).toEqual(block);
+  });
+
   test('a map near at the bottom reads as ordinary', () => {
     const r = readDepth(fakeDepth(100, 100), { width: 100, height: 100 });
     expect(r.bottom).toBeGreaterThan(r.top);
