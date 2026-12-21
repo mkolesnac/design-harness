@@ -565,13 +565,20 @@ the window, with the page's words over it or beside it. It and a painting with d
 things that may fill the window's width. For a product with a real place or people, your own footage comes first, and Claude uses it without asking.
 You name the file in your request or keep it in the site's repository. Without it, a run may
 use a licensed stock clip or a generated loop. Either one shows only a general scene, such as
-water or a street, and never claims to be your own place or people. A generated loop is made
-only on your word, like other video clips; the one exception is a painting with depth, below. Where nothing suitable exists yet, the section gets a
-photograph, and the report tells you what footage to film.
+water or a street, and never claims to be your own place or people. Claude makes a generated
+loop during the run without asking you, for one to two dollars, from a still photograph it
+makes first. Only what moves in the scene by itself moves, such as steam, a curtain or
+shifting light, at its natural pace, so a visitor sees it move at a glance. Where nothing
+suitable exists yet, the section gets a photograph, and the report tells you what footage to
+film.
 
-A software product never gets a scenery video, because its real subject is the app. Its
-video is the app at work instead: your own screen recording if you have one, otherwise an
-"app reel". To make an app reel, Claude plays one short task in your real app, signed in as
+A software product never gets a scenery video such as a landscape or a street, because it
+says nothing about the work your app serves. It can get two other kinds of video. The first
+is your visitors' own world: their desk, their workplace, the people at their work, from a
+stock clip or a generated loop. Such a video never claims to show your customers, and the
+screen it stands on still shows your app, for example as a panel of it on the same
+background. The second is the app at work: your own screen recording if you have one,
+otherwise an "app reel". To make an app reel, Claude plays one short task in your real app, signed in as
 the demo account, the account you name the first time Claude needs a picture of your app.
 It records the screen frame by
 frame, then sets it in a window on a background in the site's colours. It zooms in on what
@@ -1232,7 +1239,7 @@ Claude's own actions in your project (and do nothing in projects without the plu
   your language needs.
 - **Keeps image spending visible**: every OpenAI image is logged; generated video clips
   are made only on your word, at most two per picture, except the loop of a painting with
-  depth. Your own footage costs nothing.
+  depth and the loop of a video section, which a run makes itself, at most two each. Your own footage costs nothing.
 
 ### Which files each stage reads and writes
 

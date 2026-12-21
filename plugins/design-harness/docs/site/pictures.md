@@ -124,7 +124,8 @@ the picture with `design-harness composite-masked`, so only what moves changes a
 rest stays the still's own pixels. The picture's file is its poster and its
 reduced-motion still. It reaches a page only in the design run's order: the still
 approved first, then the clip, made only on the owner's word, since a clip is paid for (a
-hero's depth picture's loop excepted: below, „Depth pictures")
+hero's depth picture's loop and a video section's generated loop excepted: below, „Depth
+pictures", „Video sections")
 (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
 picture is built as its still"; `defaults.images.clipCap` clips per brief at most).
 
@@ -413,19 +414,26 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   (`docs/site/look.md` → 3a, „what it leads with"), and a composition's card may give a
   section it as its ground (`docs/site/page.md` → 3 → „C", „What carries each section's
   finish is on the card"); no stop asks for it, and it is judged with the rest of the
-  direction or the composition. A product that is software has the app at work as its
-  literal footage: the owner's own recording of the app, else an app reel recorded from
-  its `ui` surface (below, „App reels"), each where `PRODUCT.md`'s pictures' rules let the
-  app be shown so. A run proposes a video section for it on the same terms as for any
-  product, and never a scenery loop: a landscape or a stock street says nothing of an app.
-  Without the owner's recording and without a `ui` surface, or where the pictures' rules
-  let the app be shown by neither, a product that is software gets no video section.
+  direction or the composition. A product that is software has two subjects worth seeing
+  move. One is the app at work, its literal footage: the owner's own recording of the app,
+  else an app reel recorded from its `ui` surface (below, „App reels"), each where
+  `PRODUCT.md`'s pictures' rules let the app be shown so. The other is its visitors' own
+  world: the place where they do the work the product serves, their desk, their counter,
+  their tools, the people at that work, as a photograph of the visitor's world may show it
+  (`docs/site/look.md` → 3a, „A direction's pictures show the thing itself"), from a stock
+  or a generated loop (below, 2 and 3). A run proposes a video section for it on the same
+  terms as for any product, and never a scenery loop: a landscape, a sky or a street says
+  nothing of the visitors' work. A screen whose ground is the visitors' world still shows
+  the app on it, as a panel or a piece of the app on that ground, where seeing the app is
+  the proof (`docs/site/look.md` → 3a, „what it leads with"): the loop sets the scene and
+  never stands for the product.
 - **Where the footage comes from, in this order.**
   1. **The owner's own** — a file the run's note names, one in the repository (the served
      folder, the sources record of the site's footage), or one the site's „Design-run
      instructions" name. It is the real thing and costs nothing, so a run uses it without
      asking.
-  2. **A stock clip of a general scene** — water, a street, a kitchen, a field — under the
+  2. **A stock clip of a general scene** — water, a street, a kitchen, a field, or, for
+     software, its visitors' world — under the
      stock photograph's rule (below, „Photographs" → „A stock photograph"): a candidate that
      earned its place on a rendered screenshot, fetched under its licence, its source,
      author and licence recorded, credited where the licence asks. It is found and
@@ -436,34 +444,44 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
      section is proposed only on a screen the run draws, so a section the run does not draw
      keeps the ground it has: what it stands on is layout, left to a run that draws it
      (`docs/site/core.md` → 2b, item 6).
-  3. **A generated loop of a general scene** — its still made first, as a photograph in the
-     site's photograph style (below, „Photographs"), and its clip only on the owner's word,
-     as every clip but a depth picture's (above, „Depth pictures"; `docs/engine/steps.md` → 4 → „What the run decides itself" → „A
-     generated moving picture is built as its still"): `design-harness image animate
-     <style> <still.png> "<what moves>" --brief <brief.json> --model kling-pro --duration
-     10`, the better render, since the loop fills the window, at a length the stretch below
-     asks for; the clip `animate` wrote (its `NN.mp4`) loops on its still already, so the
-     footage tool cuts it whole with `--fade 0`.
+  3. **A generated loop of a general scene**, or, for software, of its visitors' world —
+     its still made first, as a photograph in the site's photograph style (below,
+     „Photographs"), and its loop made in the run, the owner's word not asked, as a depth
+     picture's is (above, „Depth pictures"; `docs/engine/steps.md` → 4 → „What the run
+     decides itself" → „A generated moving picture is built as its still"), when the screen
+     that carries it is built: `design-harness image animate <style> <still.png> "<what
+     moves>" --brief <brief.json> --natural-pace --model kling-pro --duration 10`, the
+     better render, since the loop fills the window, at a length the stretch below asks
+     for. „<what moves>" names only what moves in that scene by itself, as „Depth pictures"
+     → „Its loop" says (steam rising, a curtain stirring, light and leaf shadows shifting,
+     rain running down a window), so a visitor sees it move at first glance and nothing in
+     it is made up. The clip `animate` wrote (its `NN.mp4`) loops on its still already, so
+     the footage tool cuts it whole with `--fade 0`. A cut its frame sheet shows melting,
+     morphing or adding a thing, or that the tool calls a still, is made once more within
+     `defaults.images.clipCap`; a second failure leaves the section on its still, and the
+     report says so, with nothing taken back to the owner.
 
-  A stock or a generated loop shows a general scene and is never presented as the
-  product's own place, things or people: no line, caption or heading beside it says it is
-  theirs. Where the product has a real subject and none of these is at hand, the section
+  A stock or a generated loop shows a general scene, or a software product's visitors'
+  world, and is never presented as the product's own place, things or people, nor as a
+  customer's: no line, caption or heading beside it says it is theirs. Where the product has a real subject and none of these is at hand, the section
   is built with a photograph as its ground (without the image key, on the ground
   `docs/site/core.md` → „Build paths" names), and the report's „Content to make"
   (`docs/site/core.md` → 7) names the footage to film: what it shows, held still and level,
   in landscape, ten to thirty seconds with nothing cut in it.
 
-  For a product that is software the second and third are never used: its footage is the
-  owner's own recording of the app, else an app reel (below, „App reels"), made where a
-  stock clip would be found, its poster standing in the same screens. Where neither can be
-  had (no `ui` surface, no saved sign-in, the app not running), the section takes no video
-  ground: its picture is a composed capture or a designed piece, and „Content to make"
-  names the recording to make (the task, at the app's own window size), never scenery to
-  film.
+  For a product that is software, footage of the app is the owner's own recording of the
+  app, else an app reel (below, „App reels"), made where a stock clip would be found, its
+  poster standing in the same screens; footage of its visitors' world is the second or
+  the third. Where a section's card asks for the app at work and neither can be had (no
+  `ui` surface, no saved sign-in, the app not running), the section takes no video ground:
+  its picture is a composed capture or a designed piece, and „Content to make" names the
+  recording to make (the task, at the app's own window size), never scenery to film.
 - **Prepared with `design-harness footage <source> <outBase> [--start <s>] [--length <s>]
-  [--fade <s>] [--focus x,y] [--tall-focus x,y]`**: a stretch of eight to twenty seconds
-  with no cut in it, calm enough under the section's words, closed into a loop with no
-  jump, as a wide cut for a desktop window and a tall cut for a phone held upright, each a
+  [--fade <s>] [--find-loop] [--focus x,y] [--tall-focus x,y]`**: a stretch of eight to
+  twenty seconds with no cut in it, calm enough under the section's words, closed into a
+  loop with no jump (for footage that does not loop by itself, a stock clip or the
+  owner's, `--find-loop --length 8` takes the stretch whose end blends into its start
+  most cleanly), as a wide cut for a desktop window and a tall cut for a phone held upright, each a
   silent WebM and MP4 under its budget (`defaults.video.wideKB`, `defaults.video.tallKB`),
   each with its first frame as its poster and reduced-motion still. The run judges each cut
   by the frame sheet and the numbers the tool prints; a warning is answered with another

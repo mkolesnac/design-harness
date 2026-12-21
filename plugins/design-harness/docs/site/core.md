@@ -415,13 +415,14 @@ two of its states and without script, beside the still (`docs/site/interactive.m
   structural proposal").
 - **Moving pictures.** The site's pictures may move (so the shared step 4 → „What the
   run decides itself" → „A generated moving picture is built as its still" applies,
-  its clip paid for only on the owner's word, save the loop of a hero's depth picture,
-  made in the run: `docs/site/pictures.md` → „Depth pictures"); how the app itself may be shown on the
+  its clip paid for only on the owner's word, save the loop of a hero's depth picture and
+  a video section's generated loop, made in the run: `docs/site/pictures.md` → „Depth
+  pictures", „Video sections"); how the app itself may be shown on the
   site — by its pictures or by a recording — is its `PRODUCT.md`'s pictures' rules. A
-  video section of the owner's footage, an app reel or a stock clip is built like any
-  section, with no question of its own (an app reel or a stock clip is seen and picked with
-  the screen that carries it, `docs/site/pictures.md` → „Video sections", „App reels"); one whose loop would be generated is built with its still, its loop offered
-  in the report as any clip is (`docs/site/pictures.md` → „Video sections").
+  video section of the owner's footage, an app reel, a stock clip or a generated loop is
+  built like any section, with no question of its own (an app reel, a stock clip or a
+  generated loop is seen and picked with the screen that carries it,
+  `docs/site/pictures.md` → „Video sections", „App reels").
 
 ### 5 — Build
 

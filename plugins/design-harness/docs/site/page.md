@@ -860,9 +860,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   whose card gives it footage has its loop placed as `docs/site/pictures.md` → „Video
   sections" says, that passage, „App reels" and „Photographs" → „A stock photograph" given
   to the directions agent with the cards and to this builder: its comps draw the loop's
-  poster frame; the builder places the owner's footage, else, for software, an app reel
-  recorded and composed as „App reels" says, else a stock clip found and fetched as „A
-  stock photograph" says, cut with `design-harness footage`, else its still; and the
+  poster frame; the builder places the owner's footage, else, for software where the card
+  asks for its app at work, an app reel recorded and composed as „App reels" says, else a
+  stock clip found and fetched as „A stock photograph" says, else a loop generated as
+  „Video sections" says, cut with `design-harness footage`, else its still; and the
   message that links the first screens' sheet links the mock page where the loop plays. Its
   comps are its target: each comped section is drawn to match its comp, and a section left
   uncomped in the comps' finish. A builder that meets a section without lines returns it
