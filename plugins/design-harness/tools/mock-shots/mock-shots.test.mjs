@@ -13,6 +13,9 @@ import {
   INSTANT_SCROLL_CSS,
   MOTION_INSTANT_MS,
   MOTION_REPORT_MARK,
+  parseScrollReport,
+  scrollLine,
+  scrollWalk,
   WATCH_MOTION_FN,
   motionLine,
   parseMotionReport,
@@ -448,8 +451,7 @@ describe('--frames: a filmstrip of each element', () => {
   });
 
 
-  test('--reduced-motion needs frames, opens the page as such a visitor does, and watches from before its scripts', () => {
-    expect(parseArgs(['d', '--pages', 'a.html', '--element', '.x', '--reduced-motion']).error).toMatch(/needs --frames/);
+  test('--reduced-motion with --frames opens the page as such a visitor does, and watches from before its scripts', () => {
     expect(parseArgs(['d', '--pages', 'a.html', '--element', '.x', '--frames', '4', '--reduced-motion', '--dismiss-consent']).error).toMatch(/one of them/);
     expect(parseArgs(['d', '--pages', 'a.html', '--element', '.x', '--frames', '4', '--reduced-motion']).reducedMotion).toBe(true);
     const args = { baseUrl: 'http://127.0.0.1:1', element: '.loop', frames: 4, captures: planCaptures(['d1.html'], ['1366x768']), shotsDir: '/s', compare: null };
@@ -618,5 +620,60 @@ describe("--dismiss-consent: another site's cookie or consent dialog closed befo
       'consent dialog on https://example.com/ at 390: hid 2 elements',
     ]);
     expect(consentReportLines(null)).toEqual([]);
+  });
+});
+
+describe('--scroll-frames', () => {
+  test('needs --element, a count, and stands alone beside --frames, --sweep and --dismiss-consent', () => {
+    expect(parseArgs(['m', '--pages', 'd.html', '--scroll-frames', '6']).error).toMatch(/needs --element/);
+    expect(parseArgs(['m', '--pages', 'd.html', '--element', '.x', '--scroll-frames', '1']).error).toMatch(/2–60/);
+    expect(parseArgs(['m', '--pages', 'd.html', '--element', '.x', '--scroll-frames', '6', '--frames', '4']).error).toMatch(/capture of its own/);
+    expect(parseArgs(['m', '--pages', 'd.html', '--element', '.x', '--scroll-frames', '6', '--sweep']).error).toMatch(/capture of its own/);
+    expect(parseArgs(['m', '--pages', 'd.html', '--element', '.x', '--scroll-frames', '6', '--dismiss-consent']).error).toMatch(/capture of its own/);
+    expect(parseArgs(['m', '--pages', 'd.html', '--element', '.x', '--scroll-frames', '6']).scrollFrames).toBe(6);
+    expect(parseArgs(['m', '--pages', 'd.html', '--element', '.x', '--scroll-frames', '6', '--reduced-motion']).reducedMotion).toBe(true);
+  });
+
+  test('--reduced-motion alone opens every page as such a visitor sees it, and reports no motion', () => {
+    const opts = parseArgs(['m', '--pages', 'd.html', '--reduced-motion']);
+    expect(opts.error).toBeUndefined();
+    const code = buildRunCode({ baseUrl: 'http://localhost:1', reducedMotion: true, captures: planCaptures(['d.html'], ['1366x768']), shotsDir: '/s' });
+    expect(code.indexOf("emulateMedia({ reducedMotion: 'reduce' })")).toBeLessThan(code.indexOf('page.goto('));
+    expect(code).not.toContain('mock-shots-motion:');
+  });
+
+  test('films from where a piece first shows to where it last does, and measures how long the page held it', () => {
+    // a stage held at the window's top for 900 px of scroll, then scrolled away
+    const seen = [];
+    for (let y = 0; y <= 2000; y += 20) {
+      const top = y <= 900 ? 0 : 900 - y;
+      seen.push([y, top, top + 900]);
+    }
+    const walk = scrollWalk(seen, 900, 5);
+    expect(walk.start).toBe(0);
+    expect(walk.end).toBe(1780);
+    expect(walk.positions).toEqual([0, 445, 890, 1335, 1780]);
+    expect(walk.heldPx).toBe(900);
+  });
+
+  test('a piece that scrolls with the page is held for nothing; one never shown gives no walk', () => {
+    const seen = [];
+    for (let y = 0; y <= 1000; y += 20) seen.push([y, 1200 - y, 1500 - y]);
+    expect(scrollWalk(seen, 900, 3).heldPx).toBe(0);
+    expect(scrollWalk([[0, 1000, 1200]], 900, 3)).toBeNull();
+  });
+
+  test('says how long it was held, in px and screens, and whether it moved with the page at rest', () => {
+    expect(scrollLine({ tag: 'index-1440-hero01', heldPx: 900, vh: 900, still: false })).toBe('scroll, index-1440-hero01: held for 900 px of scroll (1.00 screens); MOVES at rest');
+    expect(scrollLine({ tag: 'index-1440-seam01', heldPx: 0, vh: 900, still: true })).toBe('scroll, index-1440-seam01: held for 0 px of scroll (0.00 screens); still at rest');
+  });
+
+  test('the run code walks, films each position and reports behind its mark', () => {
+    const code = buildRunCode({ baseUrl: 'http://localhost:1', element: '.stage', scrollFrames: 4, captures: planCaptures(['d.html'], ['1440x900']), shotsDir: '/s' });
+    expect(code).toContain("'-s' + String(f + 1)");
+    expect(code).toContain('mock-shots-scroll:');
+    expect(code).not.toContain('mock-shots-motion:');
+    expect(parseScrollReport('### Result\n' + JSON.stringify('mock-shots-scroll:[{"tag":"/s/d-1440-el01","heldPx":900,"vh":900,"still":true}]'))).toEqual([{ tag: '/s/d-1440-el01', heldPx: 900, vh: 900, still: true }]);
+    expect(isNumberedCapture('d-1440-el01-s03.png', 'd-1440-el')).toBe(true);
   });
 });

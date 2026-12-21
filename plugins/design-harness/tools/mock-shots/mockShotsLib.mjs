@@ -47,6 +47,18 @@ export const DEFAULT_FRAME_INTERVAL_MS = 400;
  */
 export const SWEEP_SETTLE_MS = 1500;
 
+/**
+ * The step of `--scroll-frames`' walk down the page, in px: fine enough that a
+ * piece held while the page scrolls is measured to within a step.
+ */
+export const SCROLL_WALK_STEP_PX = 20;
+
+/** How long `--scroll-frames` waits at each position for a piece the scroll redraws (a frame or two of its own loop). */
+export const SCROLL_SETTLE_MS = 300;
+
+/** How long `--scroll-frames` watches a piece at one scroll position to say whether it moves with the page at rest. */
+export const SCROLL_REST_WATCH_MS = 1000;
+
 /** The stations of `--sweep`, as a share of the piece's width, at half its height. */
 export const SWEEP_STATIONS = [
   ['left', 0.1],
@@ -84,6 +96,7 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     dismissConsent: false,
     reducedMotion: false,
     sweep: false,
+    scrollFrames: 0,
   };
   const rest = [];
   for (let i = 0; i < argv.length; i += 1) {
@@ -152,6 +165,10 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
       const v = Number(next());
       if (!Number.isInteger(v) || v < 2 || v > 60) return { error: '--frames needs a frame count 2–60' };
       opts.frames = v;
+    } else if (arg === '--scroll-frames') {
+      const v = Number(next());
+      if (!Number.isInteger(v) || v < 2 || v > 60) return { error: '--scroll-frames needs a frame count 2–60' };
+      opts.scrollFrames = v;
     } else if (arg === '--frame-interval') {
       const v = Number(next());
       if (!Number.isInteger(v) || v < 50 || v > 10000) return { error: '--frame-interval needs milliseconds 50–10000' };
@@ -187,8 +204,11 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   if (opts.sweep && (opts.frames > 0 || opts.dismissConsent)) {
     return { error: '--sweep is a capture of its own: give it without --frames and --dismiss-consent' };
   }
-  if (opts.reducedMotion && opts.frames === 0) {
-    return { error: '--reduced-motion needs --frames: it says whether a piece still moves for a visitor who asks for reduced motion' };
+  if (opts.scrollFrames > 0 && !opts.element) {
+    return { error: '--scroll-frames needs --element: the frames follow each matching piece as the page scrolls past it' };
+  }
+  if (opts.scrollFrames > 0 && (opts.frames > 0 || opts.sweep || opts.dismissConsent)) {
+    return { error: '--scroll-frames is a capture of its own: give it without --frames, --sweep and --dismiss-consent' };
   }
   if (opts.reducedMotion && opts.dismissConsent) {
     return { error: '--reduced-motion checks our own page; --dismiss-consent is for another site: give one of them' };
@@ -276,7 +296,7 @@ export function elementPrefix(page, viewport, name = 'el') {
  */
 export function isNumberedCapture(fileName, prefix) {
   if (!fileName.startsWith(prefix)) return false;
-  return /^\d{2}(-f\d{2}|-(left|centre|right))?\.png$/.test(fileName.slice(prefix.length));
+  return /^\d{2}(-f\d{2}|-s\d{2}|-(left|centre|right))?\.png$/.test(fileName.slice(prefix.length));
 }
 
 /** Every capture a run produces, in order, as `{ page, viewport, kind, file }`. */
@@ -658,6 +678,47 @@ export function consentReportLines(report) {
   });
 }
 
+/** What the run code puts before its report of `--scroll-frames`. */
+export const SCROLL_REPORT_MARK = 'mock-shots-scroll:';
+
+/**
+ * Where `--scroll-frames` films a piece, from its walk down the page: `seen` holds,
+ * for each scroll position walked (in order, from the top), `[scrollY, top, bottom]`
+ * of the piece in the window, and `vh` is the window's height. The piece is filmed
+ * from the first position where it shows to the last, at `frames` positions evenly
+ * apart; `heldPx` is the longest stretch of scrolling over which it stood at one
+ * place in the window (a part held while the page scrolls past, as a sticky stage
+ * is), 0 where it never did. Pure; the run code holds it as its text.
+ */
+export function scrollWalk(seen, vh, frames) {
+  const shown = seen.filter(([, top, bottom]) => bottom > 0 && top < vh);
+  if (shown.length === 0) return null;
+  const start = shown[0][0];
+  const end = shown[shown.length - 1][0];
+  const positions = [];
+  for (let f = 0; f < frames; f += 1) positions.push(Math.round(start + ((end - start) * f) / Math.max(1, frames - 1)));
+  let heldPx = 0;
+  let run = 0;
+  for (let i = 1; i < seen.length; i += 1) {
+    const [y0, t0] = seen[i - 1];
+    const [y1, t1, b1] = seen[i];
+    const showing = b1 > 0 && t1 < vh;
+    if (showing && y1 > y0 && Math.abs(t1 - t0) < 1) {
+      run += y1 - y0;
+      heldPx = Math.max(heldPx, run);
+    } else {
+      run = 0;
+    }
+  }
+  return { start, end, positions, heldPx };
+}
+
+/** One line per piece `--scroll-frames` filmed: how long the page held it, and whether it moved with the page at rest. */
+export function scrollLine({ tag, heldPx, vh, still }) {
+  const screens = vh > 0 ? (heldPx / vh).toFixed(2) : '0.00';
+  return `scroll, ${tag}: held for ${Math.round(heldPx)} px of scroll (${screens} screens); ${still ? 'still at rest' : 'MOVES at rest'}`;
+}
+
 /** What the run code puts before its report of what moved under `--reduced-motion`. */
 export const MOTION_REPORT_MARK = 'mock-shots-motion:';
 
@@ -738,6 +799,7 @@ export function buildRunCode({
   dismissConsent = false,
   reducedMotion = false,
   sweep = false,
+  scrollFrames = 0,
   captures,
   shotsDir,
   compare,
@@ -779,6 +841,7 @@ export function buildRunCode({
           '  const motionReport = [];',
         ]
       : []),
+    ...(scrollFrames > 0 ? ['  const scrollReport = [];'] : []),
     '  for (const s of steps) {',
     '    await page.setViewportSize({ width: s.viewport.width, height: s.viewport.height });',
     // Load, then wait for the network to go quiet for at most ten seconds: a page
@@ -821,7 +884,7 @@ export function buildRunCode({
     // held until its entry motion has played, so it is captured at rest.
     '    if (s.elGroups) {',
     '     for (const g of s.elGroups) {',
-    ...elementLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss, dismissConsent, reducedMotion, sweep }),
+    ...(scrollFrames > 0 ? scrollLoop(scrollFrames) : elementLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss, dismissConsent, reducedMotion, sweep })),
     '      await page.evaluate(() => window.scrollTo(0, 0));',
     '     }',
     '    }',
@@ -838,7 +901,8 @@ export function buildRunCode({
   }
   lines.push("  if (missing.length) throw new Error('page not found: ' + missing.join(' · '));");
   if (dismissConsent) lines.push(`  return ${JSON.stringify(CONSENT_REPORT_MARK)} + JSON.stringify(consentReport);`);
-  if (reducedMotion) lines.push(`  return ${JSON.stringify(MOTION_REPORT_MARK)} + JSON.stringify(motionReport);`);
+  if (scrollFrames > 0) lines.push(`  return ${JSON.stringify(SCROLL_REPORT_MARK)} + JSON.stringify(scrollReport);`);
+  else if (reducedMotion && frames > 0) lines.push(`  return ${JSON.stringify(MOTION_REPORT_MARK)} + JSON.stringify(motionReport);`);
   lines.push('}');
   return lines.join('\n');
 }
@@ -927,6 +991,67 @@ function filmLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss,
 }
 
 /**
+ * The lines of `--scroll-frames N`, inside the loop over a group's matches. Each
+ * match is walked down the page in `SCROLL_WALK_STEP_PX` steps, reading where it
+ * stands in the window at each (`scrollWalk`), then the window is captured at N
+ * positions evenly apart from where it first shows to where it last does
+ * (`…-el01-s01.png` … `-s0N.png`), each after `SCROLL_SETTLE_MS`, so what the
+ * scroll redraws (a canvas drawn on the next frame) has drawn. At the middle
+ * position the part of the window the piece covers is captured twice,
+ * `SCROLL_REST_WATCH_MS` apart: alike, it is still while the page stands. How a
+ * session that cannot scroll judges a piece the scroll drives, and how long the
+ * page holds it.
+ */
+function scrollLoop(frames) {
+  return [
+    `      const scrollWalk = ${scrollWalk.toString()};`,
+    '      const els = page.locator(g.selector);',
+    '      const n = await els.count();',
+    '      for (let i = 0; i < n; i += 1) {',
+    "        const tag = g.prefix + String(i + 1).padStart(2, '0');",
+    '        const el = els.nth(i);',
+    '        const { seen, vh } = await el.evaluate((node, step) => {',
+    '          const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);',
+    '          const seen = [];',
+    '          for (let y = 0; ; y = Math.min(max, y + step)) {',
+    '            window.scrollTo(0, y);',
+    '            const r = node.getBoundingClientRect();',
+    '            seen.push([window.scrollY, r.top, r.bottom]);',
+    '            if (y >= max) break;',
+    '          }',
+    '          window.scrollTo(0, 0);',
+    '          return { seen, vh: window.innerHeight };',
+    `        }, ${SCROLL_WALK_STEP_PX});`,
+    `        const walk = scrollWalk(seen, vh, ${Number(frames)});`,
+    "        if (!walk) throw new Error('--scroll-frames: ' + g.selector + ' (match ' + (i + 1) + ') never shows in the window on ' + s.url);",
+    '        let still = true;',
+    '        for (let f = 0; f < walk.positions.length; f += 1) {',
+    '          await page.evaluate((y) => window.scrollTo(0, y), walk.positions[f]);',
+    `          await page.waitForTimeout(${SCROLL_SETTLE_MS});`,
+    "          await page.screenshot({ path: tag + '-s' + String(f + 1).padStart(2, '0') + '.png' });",
+    '          if (f === Math.floor((walk.positions.length - 1) / 2)) {',
+    '            const clip = await el.evaluate((node) => {',
+    '              const r = node.getBoundingClientRect();',
+    '              const x = Math.max(0, Math.floor(r.left));',
+    '              const y = Math.max(0, Math.floor(r.top));',
+    '              const width = Math.min(window.innerWidth, Math.ceil(r.right)) - x;',
+    '              const height = Math.min(window.innerHeight, Math.ceil(r.bottom)) - y;',
+    '              return width > 0 && height > 0 ? { x, y, width, height } : null;',
+    '            });',
+    '            if (clip) {',
+    '              const a = await page.screenshot({ clip });',
+    `              await page.waitForTimeout(${SCROLL_REST_WATCH_MS});`,
+    '              const b = await page.screenshot({ clip });',
+    '              still = a.equals(b);',
+    '            }',
+    '          }',
+    '        }',
+    '        scrollReport.push({ tag, heldPx: walk.heldPx, vh, still });',
+    '      }',
+  ];
+}
+
+/**
  * The lines of `--sweep`, inside the loop over a group's matches: the pointer
  * moves across the match at half its height, from the left to its centre to the
  * right (`SWEEP_STATIONS`), in small steps, as a visitor's hand would; at each
@@ -1006,4 +1131,9 @@ function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, cs
   }
   out.push('      }');
   return out;
+}
+
+/** What `--scroll-frames` reported, as the run code returned it: `[{ tag, heldPx, vh, still }]`, or null where the output holds none. */
+export function parseScrollReport(stdout) {
+  return parseMarkedReport(stdout, SCROLL_REPORT_MARK);
 }
