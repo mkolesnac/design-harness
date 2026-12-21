@@ -948,7 +948,8 @@ step.
   from a filmstrip:
   motion that plays as the page loads or comes into view with `design-harness
   mock-shots --surface <s> … --element <selector> --frames 8`, motion the page's scroll
-  drives with `--scroll-frames 6` in place of `--frames`, motion a press starts
+  drives with `--scroll-frames` in place of `--frames` (the count the passage that
+  names it gives), motion a press starts
   with a `film` step of `design-harness app-shots`, as the procedure films it
   (`docs/ui/core.md` → 3 → „Rework" → „Where it moves"; `docs/site/core.md` → 3 →
   „Graphics built in the page, and their motion"); under reduced motion it stands as its final frame (an interactive element, on its item chosen at rest, not the start of its loop: `docs/site/interactive.md` → „The maker" → „4. How it behaves").

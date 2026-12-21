@@ -61,8 +61,9 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   `--reduced-motion`, and its frames leave every line of text and every picture whole
   (`docs/site/core.md` → 3 → „Graphics built in the page, and their motion" → „A seam
   between two grounds"); a hero that opens into the next section, its stage filmed with
-  `--scroll-frames 8`, prints a hold of at most `1.00 screens`, and `held for 0 px` with
-  `--reduced-motion`, its next section whole by the frame at 0.7 of the hold (the same
+  `--scroll-frames 8`, prints a hold of at most `1.00 screens`, and `held for 0 px` and
+  `still at rest` with `--reduced-motion`, its next section whole in every frame taken
+  between 0.7 of the hold and its end (the same
   passage → „A hero that opens into the next section"). One that misses where the build
   made it is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4).
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text;

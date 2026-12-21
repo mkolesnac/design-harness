@@ -1866,7 +1866,10 @@ from the layout component the page imports). A whole-site run's inventory:
   WebGL with no new package, sized to the device's pixel ratio capped at 2, its glyphs
   measured once the page's fonts have loaded. It and a depth picture
   (`docs/site/pictures.md` → „Depth pictures"), never both, are the expensive effects that
-  may cover a hero (`docs/engine/fixes.md` → „Animate" bounds the others to small regions): it
+  may cover a hero, and a seam between two grounds and a hero's opening into the next
+  section (below), with a video section (`docs/site/pictures.md` → „Video sections"), the
+  only others that may span the window (`docs/engine/fixes.md` →
+  „Animate" bounds the rest to small regions): it
   draws at most 30 frames a second, and its loop stops while it is out of view or the tab
   is hidden. It drifts slowly, with no seam or jump, and leaves a calm stretch under the
   words; the text on it is measured on a second filmstrip of the field, taken as it is filmed
@@ -1897,19 +1900,22 @@ from the layout component the page imports). A whole-site run's inventory:
   read from the scroll position alone:** it changes as the page scrolls and stands still
   while the page stands, with no clock of its own (so it is no loop to stop and no pause
   to give), drawn for every seam of the page once the fonts have loaded and redrawn only
-  on a scroll, and only while it is in view. Its band is at most 40 % of the judging
+  on a scroll or a resize, and only while it is in view. Its band is at most 40 % of the judging
   viewport's height tall and lies in the padding of the section it rises into, clear of
   that section's words and pictures, so the sections stay countable on the page's
   thumbnail (below, „The built page is checked as a whole page, too"). A page's seams are of
-  one material, the hero field's where the hero has one, and a page has one at most where
-  its grounds change. Under reduced motion it is drawn once, at the middle of its range,
-  and never again. It is filmed with `design-harness mock-shots <dir> --surface <s> --base
+  one material, the hero field's where the hero has one; a seam stands only where two
+  grounds meet, never inside one section, and a page may have one at each such meeting
+  but the one a hero that opens into the next section (below) already joins.
+  Under reduced motion it is drawn once, at the middle of its range, and never again: that
+  frame is its final frame for the spec and the films. It is filmed with `design-harness mock-shots <dir> --surface <s> --base
   <url> --pages <page> --element <the seam's selector> --scroll-frames 6`, which must
   print `still at rest`, and once more with `--reduced-motion` beside it, where it must
-  print the same and its frames stay alike; its frames are judged as a field's are, by the
+  print the same and the band keeps one shape in every frame; its frames are judged as a field's are, by the
   atmosphere its direction names and beside no craft-bar piece. A seam whose frames
   cover a line of text or a picture, that moves at rest, or that is blank in a frame where
-  it shows, is rebuilt once, then dropped for the straight edge.
+  it shows, is rebuilt once in a mock, then dropped for the straight edge; on the built
+  page it is a miss of the fix rounds (6).
   **A hero that opens into the next section.** A hero led by a field drawn in code may
   open, as the page scrolls, into the section after it: at rest the field holds an
   opening with the next section's picture standing in it whole, small; as the visitor
@@ -1922,7 +1928,7 @@ from the layout component the page imports). A whole-site run's inventory:
   has one at most, on its hero alone. **How it is built:** the hero and the next section
   stand in one stage held by the scroll (a `position: sticky` stage in a wrapper one screen
   taller), held for **at most one screen of scroll**, and the opening is complete, the
-  next section's heading, lead and picture whole and still, by 0.7 of that screen, so a
+  next section's heading, lead and picture whole and still, by 0.7 of the hold, so a
   visitor who scrolls on reads the section at once; the next section is laid over the
   hero and shown through a `clip-path` or a mask that grows, the field drawn in its
   `<canvas>` as above, the picture moved by transforms alone. The hero's words stand
@@ -1931,20 +1937,23 @@ from the layout component the page imports). A whole-site run's inventory:
   it (`docs/engine/fixes.md` → „Animate"). **Without its script, and under reduced
   motion,** nothing is held: the hero and the next section stand as two sections, the field
   drawn once (above) and the picture in its place in the section, which is what the
-  section reader and the full-page capture read (above, „Every section is read blind,
-  whole"; 2 → „Scroll through a page before a full-page capture"). It is filmed with
+  section reader and the full-page capture read (below, „Every section is read blind,
+  whole"; 2 → „Scroll through a page before a full-page capture"); that is its final frame
+  for the spec and the films. On a phone it plays as on a wider window. It is filmed with
   `design-harness mock-shots <dir> --surface <s> --base <url> --pages <page> --element <the
   stage's selector> --scroll-frames 8`, which must print a hold of at most `1.00
   screens`, and once more with `--reduced-motion` beside it, where it must print `held for
-  0 px`; its frames are judged as every moving piece's are, beside the craft bar's moving
-  pieces (below). One held longer than a screen, whose next section is not whole by its
-  frame at 0.7 of the hold, or whose reduced-motion film holds it, is rebuilt once, then
-  built still: the field and the two sections as reduced motion shows them.
+  0 px` and `still at rest`; its frames are judged as every moving piece's are, beside the craft bar's moving
+  pieces (below). One held longer than a screen, whose next section is not whole in every
+  frame taken between 0.7 of the hold and its end (the hold's span and each frame's
+  scroll position are in the line `mock-shots` prints), or whose reduced-motion film holds it, is rebuilt once in a
+  mock, then built still: the field and the two sections as reduced motion shows them; on
+  the built page it is a miss of the fix rounds (6).
   Motion built this way is built in the page, not deferred as a paid clip is
   (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
   picture is built as its still"): every moving piece is filmed and judged from its
-  frames beside the craft bar's moving pieces, save a field drawn in code (above), judged by
-  the atmosphere its direction names, and a hero's depth picture, judged by its own checks
+  frames beside the craft bar's moving pieces, save a field drawn in code and a seam between
+  two grounds (above), judged by the atmosphere its direction names, and a hero's depth picture, judged by its own checks
   (`docs/site/pictures.md` → „Depth pictures"). A direction's live first screen is an
   exception too: its builder sees nothing of the craft bar's sites until the language is set,
   so it films the screen alone, and its motion is judged beside the craft bar's only on
@@ -1957,9 +1966,11 @@ from the layout component the page imports). A whole-site run's inventory:
   app-shots --surface <s> --signed-out --base <url> --states <file> --out <dir>/film`;
   one the pointer starts by resting on a part is shot at rest and after a `hover` step on
   it, by the same command, and judged from the two shots and its CSS, its transition
-  under `prefers-reduced-motion` none. Each is filmed once more by the same command with `--reduced-motion`, into
+  under `prefers-reduced-motion` none; one the page's scroll drives with `--scroll-frames`,
+  as its passage above gives. Each is filmed once more by the same command with `--reduced-motion`, into
   `<dir>/film-reduced`, where it must stand still and whole: `mock-shots` says of each
-  piece „stands still" or „MOVES", and `app-shots` counts in its `films` line the
+  piece „stands still" or „MOVES" (with `--scroll-frames`, „still at rest" or „MOVES at
+  rest"), and `app-shots` counts in its `films` line the
   animations the press started, none where it stands still. A motion a press starts is
   built in CSS or the Web Animations API, which a `film` step holds. On a scratchpad mock
   `<url>` is the URL `design-harness static-server <the mock's folder>` prints, started
@@ -1967,7 +1978,7 @@ from the layout component the page imports). A whole-site run's inventory:
   it returns (`docs/engine/steps.md` → „Who does what"); on the built page it is this
   tree's dev server's. The agent that builds a motion in a mock films it and returns it
   in one line: what moves, what starts it (the page's load, its coming into view, the
-  pointer resting on a part, or the press) and what it tells the visitor. A direction's or
+  page's scroll, the pointer resting on a part, or the press) and what it tells the visitor. A direction's or
   a composition's card names no part that follows the pointer or answers a drag: the
   pointer's answer it names is one a resting pointer shows, save a hero's depth picture,
   which is checked as `docs/site/pictures.md` → „Depth pictures" says. In a mock, a motion whose frames do not show
@@ -2013,8 +2024,9 @@ from the layout component the page imports). A whole-site run's inventory:
 - **Every section is read blind, whole.** A picture read alone says nothing about what
   lies between the pieces of a section — how they are arranged, which caption belongs to
   which picture, whether each block connects to the rest — so each section is also read
-  as one. The capture agent captures it alone at the judging width, from its heading to
-  its last element, its words, pictures, captions and links together, at the size a
+  as one. The capture agent captures it alone at the judging width (on a page with a part
+  the scroll drives, with `--reduced-motion`: above, „Graphics built in the page, and their
+  motion"), from its heading to its last element, its words, pictures, captions and links together, at the size a
   visitor reads it (`design-harness mock-shots --element` on the section selector the
   stylesheet's role index names; on a mock, the mock's own section element, named in its
   file), whole rather than as a strip of the full-page capture or a judging-viewport
@@ -2079,7 +2091,8 @@ from the layout component the page imports). A whole-site run's inventory:
     goes to the report's queue as a run that draws its first screen.
 - **Beside the craft bar.** Every picture of the app and every graphic built in the page
   — a number on a field, a set of chips, a timeline, a diagram; a field drawn in code
-  under the type aside (3 → „Graphics built in the page, and their motion"), and a picture of the
+  under the type and a seam between two grounds aside (3 → „Graphics built in the page, and
+  their motion"), and a picture of the
   visitor's world a brief draws in place of a picture of the app aside (above, „Every
   picture of the app starts as a brief" → „The screen") — is also cropped from
   each first screen at C once its redraws are done (above), and from the built page's

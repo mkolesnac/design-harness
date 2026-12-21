@@ -665,9 +665,11 @@ A direction is written one sentence per part, and the parts hold together as one
 - **its components** — the few panels, cards, buttons, labels and lists every section is
   built from;
 - **where it moves, and what answers the visitor** — what moves as the page loads, what
-  as a section comes into view, what as the page scrolls (a seam's shape, and a hero led
-  by a field that opens into the next section, and nothing else the scroll drives:
-  `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"), and what
+  as a section comes into view, what as the page scrolls (a seam's shape, a hero led by a
+  field that opens into the next section, and a hero's depth picture shifting slightly as
+  it scrolls away, and nothing else the scroll drives: `docs/site/core.md` → 3 →
+  „Graphics built in the page, and their motion", `docs/site/pictures.md` → „Depth
+  pictures"), and what
   answers the pointer or a press, each with what it
   tells the visitor (the product at work, a result arriving, what changed; a field's drift
   and a seam's shape tell the atmosphere its direction names), as much of it
