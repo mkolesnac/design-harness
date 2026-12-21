@@ -362,6 +362,14 @@ export const MOTION_RULE =
   'No new objects, people or light appear, nothing enters or leaves the frame, and the style and colours never change. ' +
   'Calm, unhurried movement, small enough to notice only on a second look.'
 
+// `--natural-pace`: a depth picture's loop (`docs/site/pictures.md` → „Depth pictures"),
+// the hero's own motion, where „noticed only on a second look" reads as a still: the
+// named elements move at the pace they would have if the scene were filmed.
+export const MOTION_RULE_NATURAL_PACE =
+  'The camera is locked off: no pan, zoom, dolly, tilt, parallax or shake. ' +
+  'Only the elements named above move, each at its own natural pace, as it would if the scene were filmed; everything else in the picture stays exactly as it is. ' +
+  'No new objects, people or light appear, nothing enters or leaves the frame, and the style and colours never change.'
+
 export const LOOP_RULE = 'The last frame is identical to the first, so the clip loops seamlessly.'
 
 export const VIDEO_NO_TEXT_RULE = 'No text, letters or numbers appear at any point.'
@@ -370,10 +378,10 @@ export const MOTION_NEGATIVE_PROMPT =
   'camera movement, zoom, pan, dolly, parallax, shake, fast motion, morphing, new objects, people entering, ' +
   'text, flicker, colour shift, lighting change, blur, distortion, low quality'
 
-export function buildMotionPrompt(motion, style, loop) {
+export function buildMotionPrompt(motion, style, loop, naturalPace = false) {
   const parts = [motion.trim().replace(/\.$/, '') + '.']
   if (style.motion) parts.push(style.motion.prompt.trim())
-  parts.push(MOTION_RULE)
+  parts.push(naturalPace ? MOTION_RULE_NATURAL_PACE : MOTION_RULE)
   if (loop) parts.push(LOOP_RULE)
   parts.push(VIDEO_NO_TEXT_RULE)
   return parts.join(' ')
@@ -394,13 +402,16 @@ export function resolveAnimateOptions(flags) {
   // Refused, not ignored: a caller passing it expects clips it could make again.
   if (flags.seed !== undefined) throw new Error(`--seed is not taken by animate: ${Object.keys(VIDEO_MODELS).join(' and ')} take no seed`)
 
-  return { model, duration, n, loop: flags['no-loop'] !== true, whiten: flags.whiten === true }
+  return { model, duration, n, loop: flags['no-loop'] !== true, whiten: flags.whiten === true, naturalPace: flags['natural-pace'] === true }
 }
 
 // A clip is the expensive half of a moving picture, so `animate` runs only
-// against a brief the owner approved — the still and one sentence of motion —
-// and a brief gets a capped number of clips: the plugin's `defaults.images.clipCap`. A miss at the cap goes back to the owner with the frame
-// sheets rather than another paid run.
+// against a brief, the still and one sentence of motion: one the owner approved,
+// or, for a hero's depth picture, the one a site run writes itself
+// (docs/site/pictures.md → „Depth pictures"). A brief gets a capped number of
+// clips, the plugin's `defaults.images.clipCap`. A miss at the cap goes back to
+// the owner with the frame sheets rather than another paid run, save a depth
+// picture's, which then stands on its still.
 export const ANIMATE_CLIP_CAP = DEFAULTS.images.clipCap
 
 // fal's prices per second of clip with audio off, as animate asks for it
@@ -432,7 +443,7 @@ export function clipCapStatus(previous, n, { cap = ANIMATE_CLIP_CAP, overCap = f
 
 // One request per clip: neither model takes a clip count.
 export function buildVideoRequests({ motion, style, options, imageDataUri }) {
-  const prompt = buildMotionPrompt(motion, style, options.loop)
+  const prompt = buildMotionPrompt(motion, style, options.loop, options.naturalPace)
   const { endpoint } = VIDEO_MODELS[options.model]
   const body = {
     prompt,

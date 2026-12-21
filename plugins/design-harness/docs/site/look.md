@@ -332,7 +332,8 @@ pick".
     One whose hero a painting, an illustration or a photograph of the visitor's world
     leads has it built there as a depth picture, its map and its loop made then
     (`docs/site/pictures.md` → „Depth pictures", given to its builder), and the coded pair
-    carries both. A still direction gets none. A pair redrawn for
+    carries both; such a direction moves, so it is never the round's quiet one, save where the ambition
+    counts nothing moving („The craft bar sets how much, never what"). A still direction gets none. A pair redrawn for
     the owner's change, two combined, and a new round's pairs get theirs the same way
     before they are asked about.
   - **Each live first screen is checked for defects before it is filmed**: the slips that
@@ -449,7 +450,8 @@ pick".
     with the reader's words. **Where the direction moves**, the motion its live first
     screen does not already hold is built here, and every motion of the pair, the live
     first screen's included, is filmed and judged beside the craft bar's moving pieces (a field drawn in code, by
-    the atmosphere its direction names; a
+    the atmosphere its direction names; a depth picture, as `docs/site/pictures.md` →
+    „Depth pictures" → „Checked" says; a
     motion that fails is rebuilt once, then dropped and named so on the coded pair's sheet) as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"
     says (`--pages /<section>/index.html` for a filmstrip of motion on load or in view),
     each motion kept shown beside a link the owner can open, named in one line: what moves, what starts it and

@@ -573,7 +573,9 @@ the app starts as a brief" → „The staging"); a painting, a photograph or an 
 it would have made is not made — on a screen the run draws (a language pair, a first
 screen) the ground its direction's card or its brief names stands in its place, drawn in
 CSS, flat where the card names a texture (`docs/site/look.md` → 3a → „its texture"), and
-a section the run does not draw keeps today's picture; and no clip is made. A
+a section the run does not draw keeps today's picture; and no clip and no depth map is
+made, so a hero's painting, illustration or photograph the picture maker made stands as a
+still (`docs/site/pictures.md` → „Depth pictures"). A
 field drawn in code needs no key, and is built all the same, its texture with it. A
 video section of the owner's footage, an app reel or a stock clip needs no key and is made
 all the same; one whose loop would be generated stands still on the ground above, and the report's
@@ -1881,7 +1883,8 @@ from the layout component the page imports). A whole-site run's inventory:
   (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
   picture is built as its still"): every moving piece is filmed and judged from its
   frames beside the craft bar's moving pieces, save a field drawn in code (above), judged by
-  the atmosphere its direction names. A direction's live first screen is an
+  the atmosphere its direction names, and a hero's depth picture, judged by its own checks
+  (`docs/site/pictures.md` → „Depth pictures"). A direction's live first screen is an
   exception too: its builder sees nothing of the craft bar's sites until the language is set,
   so it films the screen alone, and its motion is judged beside the craft bar's only on
   the coded pair of the direction picked (`docs/site/look.md` → 3 → „B. The language" →

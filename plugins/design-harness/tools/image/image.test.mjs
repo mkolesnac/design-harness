@@ -17,6 +17,7 @@ import {
   LOOP_RULE,
   MOTION_NEGATIVE_PROMPT,
   MOTION_RULE,
+  MOTION_RULE_NATURAL_PACE,
   NO_TEXT_RULE,
   VIDEO_MODELS,
   buildMotionPrompt,
@@ -365,10 +366,15 @@ describe('animate', () => {
     expect(prompt).toContain(MOTION_RULE)
     expect(prompt).toContain(LOOP_RULE)
     expect(buildMotionPrompt('The curtain sways', style, false)).not.toContain(LOOP_RULE)
+    const natural = buildMotionPrompt('The river flows', style, true, true)
+    expect(natural).toContain(MOTION_RULE_NATURAL_PACE)
+    expect(natural).not.toContain('second look')
+    expect(natural).toContain('locked off')
   })
 
   test('options default to one looping 5 s kling clip and validate per model', () => {
-    expect(resolveAnimateOptions({})).toEqual({ model: 'kling', duration: 5, n: 1, loop: true, whiten: false })
+    expect(resolveAnimateOptions({})).toEqual({ model: 'kling', duration: 5, n: 1, loop: true, whiten: false, naturalPace: false })
+    expect(resolveAnimateOptions({ 'natural-pace': true }).naturalPace).toBe(true)
     expect(resolveAnimateOptions({ 'no-loop': true, whiten: true }).loop).toBe(false)
     for (const model of ['kling', 'kling-pro']) {
       expect(resolveAnimateOptions({ model, duration: '3' }).duration).toBe(3)

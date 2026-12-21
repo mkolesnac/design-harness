@@ -7,7 +7,7 @@
 //   design-harness image generate <style> "<subject>" [--engine vector|raster] [--n 1-4] [--aspect 4:3] [--seed N] [--resolution 1K|2K|4K] [--edit <image.png>] [--out DIR]
 //   design-harness image adopt <style> <image.png>
 //   design-harness image train <style>
-//   design-harness image animate <style> <still.png> "<what moves>" --brief <file.json> [--model kling|kling-pro] [--duration 5] [--n 1-2] [--no-loop] [--whiten] [--out DIR] [--over-cap]
+//   design-harness image animate <style> <still.png> "<what moves>" --brief <file.json> [--model kling|kling-pro] [--duration 5] [--n 1-2] [--no-loop] [--natural-pace] [--whiten] [--out DIR] [--over-cap]
 //   design-harness image finish <still.png> <NN.raw.mp4> [--whiten] [--no-loop]
 //
 // From the settings (`--surface`, else the first `site` surface): the styles are
@@ -31,6 +31,9 @@
 // animate renders with Kling v3 Standard (`kling`, the default) or Kling v3 Pro
 // (`kling-pro`, the better render, for a loop that fills the window); 3–15 s.
 // Neither takes a seed, so animate has no --seed.
+// The named elements move slowly and slightly, noticed only on a second look;
+// with --natural-pace each moves at the pace it would have if the scene were
+// filmed, for a depth picture's loop (docs/site/pictures.md → „Depth pictures").
 //
 // Exit codes: 0 done · 1 bad arguments, no key, no style, a refused clip ·
 // 2 no styles to list.
@@ -448,7 +451,7 @@ function readLedger() {
 function readBrief(path) {
   if (typeof path !== 'string') {
     fail(
-      'animate needs --brief <file.json>: the owner-approved still and motion, as ' +
+      'animate needs --brief <file.json>: the approved still and motion, as ' +
         '{ "id", "still", "motion", "approved" }.',
     )
   }
@@ -467,7 +470,7 @@ function readBrief(path) {
 
 async function commandAnimate(positional, flags) {
   const usage =
-    'Usage: animate <style> <still.png> "<what moves>" --brief <file.json> [--model kling|kling-pro] [--duration 5] [--n 1-2] [--no-loop] [--whiten] [--out DIR] [--over-cap]'
+    'Usage: animate <style> <still.png> "<what moves>" --brief <file.json> [--model kling|kling-pro] [--duration 5] [--n 1-2] [--no-loop] [--natural-pace] [--whiten] [--out DIR] [--over-cap]'
   const [name, still, motion] = positional
   if (!motion) fail(usage)
   const style = loadStyle(name)
