@@ -1096,7 +1096,8 @@ what the sheet cannot:
   `--weak`, in a few plain words, what held the copy reader back; where nothing did, the
   doubt left with a comparison reader who ranked it first; where none did, what made one
   close it; with none of these, the flag is left out. Look at the picture before it is linked: a line cut off or
-  a word of the run's own in it is mended in its file. Where an answer changes lines and picks no argument (3 → „Nothing is
+  a word of the run's own in it is mended in its file (a picture box's sentence is the run's
+  by design, and only one cut off is mended). Where an answer changes lines and picks no argument (3 → „Nothing is
   left out without asking"), the orchestrator puts each new line into its argument's file once
   the copy path has passed it. Each time the question is asked again,
   for a new round or because a line changed, the sheet is drawn again from the files as they

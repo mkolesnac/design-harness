@@ -87,7 +87,7 @@ describe('parsePage', () => {
   test('a text runs on over the next lines, and a runner-up is left off however it is marked', () => {
     const { sections } = parsePage('## Hero\n**Headline:** Stop retyping\nword counts\n- **2:** Get paid sooner\n- 3: Bill faster\nand better\n\nWhy the first: it is plain.\n**Picture:** an invoice\nwith its files\n- **Word files**: counted as\nthe agency counts');
     expect(sections).toEqual([
-      { name: 'Hero', heading: 'Stop retyping word counts', picture: true, items: [{ name: 'Word files', text: 'counted as the agency counts' }] },
+      { name: 'Hero', heading: 'Stop retyping word counts', picture: true, shows: 'an invoice with its files', items: [{ name: 'Word files', text: 'counted as the agency counts' }] },
     ]);
   });
 
@@ -137,6 +137,15 @@ describe('buildSheetHtml', () => {
 
   test('a picture is a grey box in the hero and where the section names one', () => {
     expect(html.match(/<div class="picture">/g)).toHaveLength(4);
+  });
+
+  test("a Picture line's words say in its box what it will show; a caption's stay off", () => {
+    const shown = buildSheetHtml({
+      title: 'x',
+      options: [{ name: 'A', ...parsePage('## Hero\n**Headline:** h\n**Picture:** today\'s spreadsheet row <beside>\nthe invoice\n## Two\n**Heading:** y\n**Caption:** Forty files') }],
+    });
+    expect(shown).toContain("<div class=\"picture shows\"><span>today's spreadsheet row &lt;beside&gt; the invoice</span></div>");
+    expect(shown).not.toContain('Forty files');
   });
 });
 

@@ -1048,7 +1048,10 @@ from the layout component the page imports). A whole-site run's inventory:
     **Each proof names the carrier that proves it best** — a confident line, a number,
     a quote, a document, a picture of the app or another picture — chosen for that
     proof, never a picture by default: a benefit the visitor believes from one sentence
-    needs no screen of the app, and the app is shown where seeing it is the proof.
+    needs no screen of the app, and the app is shown where seeing it is the proof. A
+    picture is named by what a visitor sees in it, in one sentence („today's spreadsheet row
+    beside the invoice written from the same job"), which its section's note carries, so the
+    owner who picks the words sees what picture each section gets.
     **One proof per thing shown.** Two proofs whose best carrier is the same thing of the
     app — the same screen, record or object, such as the report one click sends, a
     report for each client and what a report holds — are one proof with one section,
@@ -1062,7 +1065,9 @@ from the layout component the page imports). A whole-site run's inventory:
     content", by its number; for a section that opens on the visitor's pain, the pain and
     the line of the facts it rests on, too; of several arguments, the claim and its source
     alone, with no list of what the line must not say (`docs/site/page.md` → 3 → „True, and
-    not hedged" is the one test) — and no wording — no phrase in the page's language and no candidate line.
+    not hedged" is the one test) — and no wording — no phrase in the page's language and no candidate line;
+    and, where the proof's carrier is a picture, its sentence on what a visitor sees in it
+    (above), a description for the owner and never a line of the page.
     Every later step checks a line against its note.
   - **Which lines change.** The headline, the hero's lead and each section's heading
     and lead are kept by default. A line changes only when it fails a named test — the
@@ -1145,14 +1150,16 @@ from the layout component the page imports). A whole-site run's inventory:
     `design-harness copy-sheet --help` gives, which the owner's sheet is drawn from
     (`docs/site/page.md` → 4): every line a visitor would read, its runners-up under it, and a
     `Picture` line in each section whose proof the argument agent gave a picture as its carrier,
-    the names of those sections given to it with the notes and nothing else of the pictures. The
+    holding the note's sentence on what a visitor sees in it, copied as given, in the language
+    the run speaks with the owner, which the owner's sheet sets in the picture's place; nothing else of the pictures is given to it. The
     first fix round changes the lines there; every later change, before the owner's pick or
     after it, is put there by the orchestrator (there, 3 → „The picked argument's round"; 4 →
     „The sheet"). It is not the evaluator's copy file (below),
     which has a form of its own. Where the question will offer „Keep today's argument", the writer adds
     `copy/today.md` once today's changed lines are final, from the page's strings in rendered
-    order (`design-harness page-text`) and the names of the sections that hold a picture, both given to it
-    for this: every line as „Keep today's argument" would leave it, the changed ones in place or,
+    order (`design-harness page-text`) and one sentence per section that holds a picture on
+    what a visitor sees in it, which the orchestrator writes from the captures, both given to
+    it for this (that sentence becomes the section's `Picture` line): every line as „Keep today's argument" would leave it, the changed ones in place or,
     after a structure pick that changed what the homepage carries, today's served lines. For the hero headline and
     every changed heading it writes three candidates, each passing Voice, ranks them and
     returns the best first with one line on why it beats the others; leads, captions and

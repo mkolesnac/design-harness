@@ -36,7 +36,8 @@
  *
  * The fields are Headline or Heading, Lead, Text (any other line a visitor reads, a
  * second button included, as many as there are), Button, and Caption or Picture, which
- * draw the grey box and whose words, if any, stay off the sheet. Another field is refused, so no line goes missing
+ * draw the grey box: a Picture line's words, what the picture will show, are set in its
+ * box, and a Caption's stay off the sheet. Another field is refused, so no line goes missing
  * unseen. A text may run on over the next lines, up to an empty one. Section names,
  * runners-up (a list entry that opens on its number) and any other line are the run's
  * own notes and are left off.

@@ -361,7 +361,8 @@ them and you can keep it. If you like none, choose "Other" in the question and t
 you want instead, such as two versions combined or a new set. A small fix never asks.
 
 In the picture each version is a column: the whole page from top to bottom as a plain grey
-sketch, with the words a visitor would read and grey boxes where pictures will go. Above
+sketch, with the words a visitor would read and grey boxes where pictures will go, each
+saying in a line what its picture will show. Above
 each column stand its name and what it promises. Below it stands what the *test readers*
 said: other Claudes who read the versions as your visitor would (step 4). The sketches all
 look alike on purpose, because you are choosing only the words. You choose the look or the
