@@ -35,7 +35,7 @@ file adds:
 - **The language sheet** (3 → „B. The language"), drawn in the picked argument — an
   exploring run that renders directions. One call, one question, „Which look
   should your site have?": one option per direction, the one the run reads as strongest first and
-  marked „(Recommended)" (never one the likeness reading names, or the gallery reading still places below the floor (a pair redrawn for the owner's change, or two combined, aside: 3 → „Then the pairs are read against the calibration gallery"), while another is not so:
+  marked „(Recommended)" (never one the likeness reading names, or a reading still places below the floor (a pair redrawn for the owner's change, or two combined, aside: 3 → „Then the pairs are read against the calibration gallery"), while another is not so:
   3 → „B. The language" → „One sheet"), then „Keep today's language", which the owner reads as „Keep today's look" — offered only where a candidate
   is recorded (3 → „B. The language"). Picking a direction as it stands ends this stop. A
   pair that comes back changed, and a new round after all three were turned down, are
@@ -192,9 +192,13 @@ pick".
     or whose first three seconds give it nothing of the screen's point, gets a new
     staging of its picture for the same claim, with fewer words at reading size, and is
     rendered again in the same language, once, a render counted apart as the two readings'
-    are; the settled copy is never cut for it. It is then read again, in the next numbered
-    folder. One that still asks for a lot is below the craft bar's floor, as a render the
-    gallery reader calls unfinished is, and so is one made again for the readings below
+    are; the settled copy is never cut for it, and a screen that asks for a lot only for
+    its heading and lead is neither rendered again nor below the floor: the reader's words
+    go with the return. It is then read again, in the next numbered folder, its key
+    numbered with it. One that still asks for a lot is below the craft bar's floor (a
+    sketch too, and where no gallery reading ran): its direction is written again once
+    with less to read, and replaced where that does not lift it, as the gallery passage
+    below says. So is one made again for the readings below
     that asks for a lot when it is read here once more; what the reader says beside these
     two goes with the return and redraws nothing. A reading that fails redraws nothing.
   - **Then the renders are read for likeness to the craft bar** (3a → „The craft bar is
@@ -297,7 +301,8 @@ pick".
     names, screenshots both screens again from that server, and then stops it. What the
     check left wrong and the colours it deepened are returned with the screenshots and go
     into the pair's caption. None is written again for being called unfinished, a sketch standing in
-    for a finish it cannot show: only one placed too quiet is below the floor, and the
+    for a finish it cannot show: only one placed too quiet, or that still asks for a lot
+    of reading (above), is below the floor, and the
     sheet says the pairs are sketches. A pair redrawn for the owner's change, or
     two combined, is read the same way, in folders numbered on from the last, its placement printed in its caption; it is not
     written again for it, and the recommendation does not pass it over for it, since the
@@ -428,7 +433,7 @@ pick".
     column's number and name alone, as the mock page of an option whose motion plays there
     (`docs/engine/steps.md` → 4 → „The message links the sheet"): the orchestrator starts `design-harness static-server <scratchpad>/live` in
     the background, links each page's `/<n>/`, and stops the server once the owner has
-    answered; the one the run reads as strongest, among the directions the likeness reading does not name and the gallery reading does not still place below the floor (a pair redrawn for the owner's change, or two combined, aside: 3 → „Then the pairs are read against the calibration gallery") (among all of them where they leave none, or where no reading ran), is marked recommended — made once the pairs' readings are back, so the
+    answered; the one the run reads as strongest, among the directions the likeness reading does not name and no reading still places below the floor (a pair redrawn for the owner's change, or two combined, aside: 3 → „Then the pairs are read against the calibration gallery") (among all of them where they leave none, or where no reading ran), is marked recommended — made once the pairs' readings are back, so the
     strongest it names is the run's own read after them and the option the stop
     recommends, not the directions agent's pick before anything was drawn. The owner
     picks a direction, combines two, names what to change, rejects all three (a new
@@ -761,7 +766,7 @@ fails that test, not a rule.
   as a kind to take; a direction's own motion (its card's „where it moves") takes from
   it how much moves, never what moves or how.
 - **The run marks the direction it reads as strongest** as recommended on the language
-  sheet, never one the likeness reading names, or the gallery reading still places below
+  sheet, never one the likeness reading names, or a reading still places below
   the floor (a pair redrawn for the owner's change, or two combined, aside: 3 → „Then the pairs are read against the calibration gallery"), while another is not so (3 → „B. The language" → „One sheet"), and gives the reason in that option's description.
 - **Measured before it is built:** every text-on-ground pair of the picked direction with
   `design-harness contrast '#fg' '#bg' …`. A ground under 1.3 : 1 against what it sits
