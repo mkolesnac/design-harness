@@ -610,9 +610,9 @@ A picture of your app is never drawn this way: it stays sharp and still.
 
 **An edge that flows between sections.** Where a dark section meets a light one, a
 direction may join them with an edge the page draws itself instead of a straight line. The
-dark background fades into the light one through a short band of small squares, each a
-shade between the two, so one section seems to melt into the next with no sharp line. The
-band is between an eighth and a quarter of the screen deep. Its shape shifts a little only
+dark background fades into the light one through a short band of small marks (squares,
+letters or dots, like the pattern behind the first screen), each a shade between the two,
+so one section seems to melt into the next with no sharp line. The fade is between an eighth and a quarter of the screen deep. Its shape shifts a little only
 while the visitor scrolls, gliding after the scroll instead of jumping, so it never moves
 on its own and needs no pause button. It stays clear of the words and pictures on either
 side, and the screen never shows two such edges at once. A visitor who asked for less
@@ -622,7 +622,7 @@ it holds still when the page does.
 
 **A first screen that opens as you scroll.** When a direction opens with a pattern the
 page draws itself, its first screen may open into the next section as the visitor scrolls.
-The first screen fills the whole window. A round window in the pattern shows the next
+The first screen fills the whole window. A window in the pattern shows the next
 section's picture of your product, large enough to read. Scrolling widens that window at
 an even pace until the next section fills the screen, and the picture settles into its
 place there. The first screen's words stay until the window's edge comes near them, and
