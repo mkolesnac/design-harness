@@ -610,29 +610,36 @@ A picture of your app is never drawn this way: it stays sharp and still.
 
 **An edge that flows between sections.** Where a dark section meets a light one, a
 direction may join them with an edge the page draws itself instead of a straight line. The
-dark background fades into the light one through a short band of small marks (squares,
-letters or dots, like the pattern behind the first screen), each a shade between the two,
-so one section seems to melt into the next with no sharp line. The fade is between an eighth and a quarter of the screen deep. Its shape shifts a little only
-while the visitor scrolls, gliding after the scroll instead of jumping, so it never moves
-on its own and needs no pause button. It stays clear of the words and pictures on either
-side, and the screen never shows two such edges at once. A visitor who asked for less
-motion sees one still shape. Claude chooses it where its material suits your visitors, as
-it does for a pattern behind the first screen, and films it while scrolling to check that
-it holds still when the page does.
+dark background dissolves into the light one through a short band of small marks (blocks,
+letters or dots, like the pattern behind the first screen) in the two sections' own solid
+colours: dark marks scatter into the light section and light marks into the dark one,
+thinning out on each side, so one section seems to give way to the next with no sharp line
+and no muddy in-between shades. The band is between an eighth and a quarter of the screen
+deep. Its shape shifts a little only while the visitor scrolls, gliding after the scroll
+instead of jumping, so it never moves on its own and needs no pause button. It stays clear
+of the words and pictures on either side, and the screen never shows two such edges at
+once. A visitor who asked for less motion sees one still shape. Claude chooses it where
+its material suits your visitors, as it does for a pattern behind the first screen. It
+films it while scrolling, to check that it holds still when the page does, and scrolls
+through it with a simulated mouse wheel, timing every frame, to check that it plays
+smoothly.
 
 **A first screen that opens as you scroll.** When a direction opens with a pattern the
 page draws itself, its first screen may open into the next section as the visitor scrolls.
-The first screen fills the whole window. A window in the pattern shows the next
-section's picture of your product, large enough to read. Scrolling widens that window at
-an even pace until the next section fills the screen, and the picture settles into its
-place there. The first screen's words stay until the window's edge comes near them, and
-the next section's heading appears before the window is fully open. The first screen
-stays in place for one and a half to two screens of scrolling, so one turn of the mouse
-wheel never rushes through it, and the next section can be read before that ends. It
-plays the same way on a phone. Scrolling keeps its normal speed and feel. A visitor who
-asked for less motion, or whose browser runs no scripts, sees the first screen and the
-next section as two ordinary sections. On the comparison page where you pick the design,
-you scroll the working first screen to see it open.
+The first screen fills the whole window. A window in the pattern shows the next section's
+picture of your product, large enough to read. Scrolling widens that window at an even
+pace until the next section fills the screen, and the picture settles into its place
+there. The first screen's words stay until the window's edge comes near them, and the next
+section's heading appears before the window is fully open. The first screen stays in place
+for one and a half to two screens of scrolling, so one turn of the mouse wheel never
+rushes through it, and the next section can be read before that ends. The pattern is drawn
+from letters prepared once, so it keeps up with the window's edge on a large screen;
+Claude times every frame while scrolling through it to check that it never stutters. It
+plays the same way on a phone, where the window opens below the words so they are never
+hidden. Scrolling keeps its normal speed and feel. A visitor who asked for less motion, or
+whose browser runs no scripts, sees the first screen and the next section as two ordinary
+sections. On the comparison page where you pick the design, you scroll the working first
+screen to see it open.
 
 "Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
 pick the site's structure, meaning which pages there are and how they link, from 2–3

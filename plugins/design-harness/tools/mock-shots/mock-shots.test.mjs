@@ -16,6 +16,7 @@ import {
   parseScrollReport,
   scrollLine,
   scrollWalk,
+  frameStats,
   WATCH_MOTION_FN,
   motionLine,
   parseMotionReport,
@@ -670,11 +671,25 @@ describe('--scroll-frames', () => {
     expect(scrollLine({ tag: 'h', heldPx: 900, heldFrom: 0, vh: 900, still: true, positions: [0, 450, 900] })).toBe('scroll, h: held for 900 px of scroll (1.00 screens, from 0 to 900 px); still at rest; frames at 0, 450, 900 px');
   });
 
+  test('times the display frames of a wheel pass, and names one that stalls', () => {
+    const smooth = Array(200).fill(16.7);
+    expect(frameStats(smooth)).toEqual({ frames: 200, p95: 17, slowest: 17, slowShare: 0 });
+    const stalls = [...Array(180).fill(16.7), ...Array(20).fill(250)];
+    const f = frameStats(stalls);
+    expect(f.p95).toBe(250);
+    expect(f.slowShare).toBeCloseTo(0.1);
+    expect(frameStats([])).toEqual({ frames: 0, p95: 0, slowest: 0, slowShare: 0 });
+    expect(scrollLine({ tag: 'h', heldPx: 0, vh: 900, still: true, intervals: smooth })).toBe('scroll, h: held for 0 px of scroll (0.00 screens); still at rest; wheel-scrolled: 200 display frames, 95% within 17 ms, slowest 17 ms, 0% over 25 ms');
+    expect(scrollLine({ tag: 'h', heldPx: 0, vh: 900, still: true, intervals: stalls })).toContain('10% over 25 ms (STALLS)');
+  });
+
   test('the run code walks, films each position and reports behind its mark', () => {
     const code = buildRunCode({ baseUrl: 'http://localhost:1', element: '.stage', scrollFrames: 4, captures: planCaptures(['d.html'], ['1440x900']), shotsDir: '/s' });
     expect(code).toContain("'-s' + String(f + 1)");
     expect(code).toContain('mock-shots-scroll:');
     expect(code).not.toContain('mock-shots-motion:');
+    expect(code).toContain('page.mouse.wheel(0, 100)');
+    expect(code).toContain('requestAnimationFrame(tick)');
     expect(parseScrollReport('### Result\n' + JSON.stringify('mock-shots-scroll:[{"tag":"/s/d-1440-el01","heldPx":900,"vh":900,"still":true}]'))).toEqual([{ tag: '/s/d-1440-el01', heldPx: 900, vh: 900, still: true }]);
     expect(isNumberedCapture('d-1440-el01-s03.png', 'd-1440-el')).toBe(true);
   });

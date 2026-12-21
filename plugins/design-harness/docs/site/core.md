@@ -1863,15 +1863,20 @@ from the layout component the page imports). A whole-site run's inventory:
   leads is read as one led by an atmosphere is („Beside the craft bar" → „The place,
   printed"). It is no generated picture (3 → „A generated picture on the page").
   **How a field is built:** in a `<canvas>` marked `aria-hidden`, in plain script or
-  WebGL with no new package, sized to the device's pixel ratio capped at 2, its glyphs
-  measured once the page's fonts have loaded. It and a depth picture
+  WebGL with no new package, the window's size at the device's pixel ratio capped at 2
+  and no larger, its glyphs measured once the page's fonts have loaded and drawn once
+  into a sprite sheet (at each of the few sizes it shows them at), then placed from it
+  with `drawImage`: never set with `fillText` frame by frame, which a large window cannot
+  redraw in a frame. It and a depth picture
   (`docs/site/pictures.md` → „Depth pictures"), never both, are the expensive effects that
   may cover a hero, and a seam between two grounds and a hero's opening into the next
   section (below), with a video section (`docs/site/pictures.md` → „Video sections"), the
   only others that may span the window (`docs/engine/fixes.md` →
   „Animate" bounds the rest to small regions): it
-  draws at most 30 frames a second, and its loop stops while it is out of view or the tab
-  is hidden. It drifts slowly, with no seam or jump, and leaves a calm stretch under the
+  draws at most 30 frames a second while the page stands, and its loop stops while it is
+  out of view or the tab is hidden; what the scroll moves in it (a hero's opening, below)
+  is drawn in the same display frame the scroll moves it, never left to the next of its
+  own frames. It drifts slowly, with no seam or jump, and leaves a calm stretch under the
   words; the text on it is measured on a second filmstrip of the field, taken as it is filmed
   (below) with the words hidden through `--css`, as words over a video section's frames are
   (`docs/site/verification.md` → „Grounds and text, measured": `design-harness
@@ -1890,23 +1895,25 @@ from the layout component the page imports). A whole-site run's inventory:
   **A seam between two grounds.** Where two neighbouring sections stand on grounds that
   differ in lightness (a dark one meeting a light one), a direction may join them with a
   seam drawn in code instead of a straight edge (`docs/site/look.md` → 3a → „its grounds"):
-  a band where the one ground fades into the other, drawn as a mosaic of the gradient
-  between them. Its cells are of the material a field is made of (squares, characters,
-  dots), each taking the tone the gradient has at its place, nudged by an amount fixed for
-  that cell, in a few even steps from the one ground's colour to the other's (the middle
-  steps may lean to the palette's accent), so that neighbouring cells differ by a step or
-  two and the eye reads one ground turning into the other: never a sharp line, and never
-  cells of the two grounds' full colours scattered side by side. A few characters may be
-  set faintly into the mixed cells. The part where the grounds mix is between an eighth and
-  a quarter of the judging viewport's height deep all along the band, its middle line
-  wandering across the window, never one straight line; the band paints both grounds' own
-  colours at its two ends, so the sections' grounds meet it with no line between. It is an
+  a band where the one ground dissolves into the other, drawn as a mosaic in the two
+  grounds' own colours alone. Its marks are of the material a field is made of (blocks,
+  characters, dots; the hero field's words where it has them), each one of the two
+  colours, opaque: no tone between the two grounds and nothing drawn translucent, which
+  reads as dirt. Where the grounds meet, blocks of each run into the other in short runs,
+  a word long; beyond, the one ground's marks thin out on the other's, dark marks loose on
+  the light ground above the meeting and light ones on the dark ground below, so the eye
+  reads one ground giving way to the other, never a sharp line. The whole band, from the
+  first loose mark on the one side to the last on the other, is between an eighth and a
+  quarter of the judging viewport's height deep all along it, its middle line wandering
+  across the window, never one straight line; each seam of a page draws its own pattern,
+  and the band paints both grounds' own colours at its two ends, so the sections' grounds
+  meet it with no line between. It is an
   atmosphere, as a field is, showing no fact and claiming none, and it is built as one: a
   `<canvas>` marked `aria-hidden`, plain script or WebGL with no new package, sized to the
   device's pixel ratio capped at 2, its glyphs measured once the page's fonts have loaded,
   the grounds under it set in CSS so a seam that never draws leaves the straight edge.
-  **Its shape is set by the scroll position alone:** as the page scrolls, the fade's line
-  drifts and its cells turn a step at a time; while the page stands it stands, with no
+  **Its shape is set by the scroll position alone:** as the page scrolls, the meeting's
+  line drifts and its marks turn one at a time; while the page stands it stands, with no
   clock of its own (so it is no loop to stop and no pause to give). What it draws eases
   toward the scroll position, closing a share of the gap as time passes (it arrives within
   about half a second, whatever the frame rate), so a wheel's notches glide instead of
@@ -1927,21 +1934,27 @@ from the layout component the page imports). A whole-site run's inventory:
   Under reduced motion it is drawn once, at the middle of its range, and never again: that
   frame is its final frame for the spec and the films. It is filmed with `design-harness mock-shots <dir> --surface <s> --base
   <url> --pages <page> --element <the seam's selector> --scroll-frames 6`, which must
-  print `still at rest`, and once more with `--reduced-motion` beside it, where it must
+  print `still at rest` and no `(STALLS)` (the tool scrolls the page through the piece by
+  mouse-wheel notches and times every display frame: `(STALLS)` is printed where more
+  than 2 % of them, or the slowest 5 %, take over 25 ms, a page the visitor sees jerk),
+  and once more with `--reduced-motion` beside it, where it must
   print the same and the band keeps one shape in every frame; its frames are judged as a field's are, by the
   atmosphere its direction names and beside no craft-bar piece. A seam whose frames
   cover a line of text or a picture, that moves at rest, that is blank in a frame where
-  its band stands whole in the window, or whose band there shows a straight edge, a
-  mixed part shallower or deeper than the bounds above, or cells of the two grounds' full
-  colours side by side, is rebuilt once in a mock, then dropped for the straight edge; on
-  the built page it is a miss of the fix rounds (6).
+  its band stands whole in the window, whose band there shows a straight edge, a tone
+  between the two grounds, a mark drawn translucent, or a depth outside the bounds above,
+  or whose line prints `(STALLS)` (its wheel pass: below), is rebuilt once in a mock, then
+  dropped for the straight edge; on the built page it is a miss of the fix rounds (6).
   **A hero that opens into the next section.** A hero led by a field drawn in code may
   open, as the page scrolls, into the section after it. At rest the hero fills the window
   (its stage the window's full height) and the field covers it to every edge, with an
   opening in it, clear of the hero's words, that holds the next section's picture whole at
   a size its smallest words read (9 px or more on the screen), or, on a window too narrow
   for that, a crop of the picture's middle at that size: never a hero shorter than the
-  window, a field cut off inside it, an empty opening or a picture too small to read. As
+  window, a field cut off inside it, an empty opening or a picture too small to read. The
+  opening is clear of the words at rest at every width the page is captured at, a phone's
+  included: where the window is too narrow for the two side by side, it stands below the
+  words, as on a phone, so the words are whole in the first frame at every width. As
   the visitor scrolls, the field grows past the window's edges while the opening widens
   until the next section fills the window, its picture settling into its place in that
   section's layout and its heading arriving before the opening completes. It tells the
@@ -1958,8 +1971,9 @@ from the layout component the page imports). A whole-site run's inventory:
   is complete, the next section's heading, lead and picture whole and still, by 0.85 of
   the hold, so a visitor who scrolls on reads the section at once; the next section is
   laid over the hero and shown through a `clip-path` or a mask that grows, the field drawn
-  in its `<canvas>` as above, the picture moved by transforms alone and never larger than
-  the opening holds. **No frame of the hold is empty:** the hero's words stand still and
+  in its `<canvas>` as above (from its sprite sheet, in the same display frame as the
+  opening's edge, so the two never part), the picture moved by transforms alone and never
+  larger than the opening holds. **No frame of the hold is empty:** the hero's words stand still and
   whole until the opening's edge comes near them, and are gone before it reaches them, so
   the opening widens round them, never across them; the picture stands readable in the
   opening in every frame; the field stays round the opening until the opening covers the
@@ -1971,14 +1985,16 @@ from the layout component the page imports). A whole-site run's inventory:
   which is what the section reader and the full-page capture read (below, „Every section
   is read blind, whole"; 2 → „Scroll through a page before a full-page capture"); that is
   its final frame for the spec and the films. On a phone it plays as on a wider window. It
-  is filmed with `design-harness mock-shots <dir> --surface <s> --base <url> --pages <page>
-  --element <the stage's selector> --scroll-frames 8`, which must print a hold of between
+  is filmed at each of the surface's viewports with `design-harness mock-shots <dir>
+  --surface <s> --base <url> --pages <page> --element <the stage's selector>
+  --scroll-frames 8`, which must print a hold of between
   `1.50` and `2.00 screens`, and once more with `--reduced-motion` beside it, where it must
   print `held for 0 px` and `still at rest`; its frames are judged as every moving piece's
-  are, beside the craft bar's moving pieces (below). One held for less or more, whose
-  frames show the opening's growth bunched into one or two steps of the walk, whose first
-  frame shows the hero short of the window, the field cut off inside it or the opening
-  empty, a frame where the opening crosses the hero's words, a picture in the opening too
+  are, beside the craft bar's moving pieces (below). One held for less or more, whose line
+  prints `(STALLS)`, whose frames show the opening's growth bunched into one or two steps
+  of the walk, whose first frame at any width shows the hero short of the window, the
+  field cut off inside it, the opening empty or the hero's words not whole, a frame where
+  the opening crosses the hero's words, a picture in the opening too
   small to read, whose next section is not whole in every frame taken between 0.85 of the
   hold and its end (the hold's span and each frame's scroll position are in the line
   `mock-shots` prints), or whose reduced-motion film holds it, is rebuilt once in a mock,

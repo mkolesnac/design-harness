@@ -74,8 +74,11 @@
  *      the window and from which scroll position to which (a sticky stage the
  *      scroll plays through), and whether it is
  *      "still at rest" or "MOVES at rest" (the part of the window it covers,
- *      captured twice a second apart at the middle position), and the scroll
- *      position of each frame: what a part the
+ *      captured twice a second apart at the middle position), how smoothly
+ *      it plays as a mouse wheel scrolls through it (100 px notches 300 ms apart,
+ *      every display frame timed: the 95th-percentile and slowest frame, the
+ *      share over 25 ms, "(STALLS)" past 2 % or a 95th percentile over 25 ms),
+ *      and the scroll position of each frame: what a part the
  *      scroll drives does, for a session that cannot scroll (a hero that opens into
  *      the next section, a seam between two grounds: `docs/site/core.md` → 3 →
  *      „Graphics built in the page, and their motion"); --reduced-motion
