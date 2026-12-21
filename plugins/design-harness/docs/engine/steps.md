@@ -937,7 +937,7 @@ step.
   so (save the loop of a site hero's depth picture, which the run makes:
   `docs/site/pictures.md` → „Depth pictures") — a generated picture's with `design-harness image animate --brief`
   (`defaults.images.clipCap` clips per brief at most; a miss at the cap goes back to
-  the owner). On a site, footage the owner supplied, an app reel the run records, or a clip
+  the owner, save a depth picture's, which its procedure settles). On a site, footage the owner supplied, an app reel the run records, or a clip
   the site's procedure lets a run fetch, is no paid clip: it is built in the run as `docs/site/pictures.md` → „Video
   sections" says; the product-UI and README procedures name no video section, and there
   footage is no picture a run builds: the report names it, with the place it would stand. **Motion built in code** — a CSS or SVG animation in the page, a dot

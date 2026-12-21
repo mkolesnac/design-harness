@@ -253,8 +253,9 @@ neither. Its sections:
     still and its clip made only on the owner's word, save the loop of a hero's depth
     picture, which a run makes (`docs/engine/steps.md` → 4 → „What the run decides
     itself" → „A generated moving picture is built as its still"; `docs/site/pictures.md`
-    → „Depth pictures"). A `PRODUCT.md` that still has the line as setups wrote it before,
-    without the depth picture's loop, is read the same;
+    → „Depth pictures"). A `PRODUCT.md` that still has this line word for word as setups
+    wrote it before, without the depth picture's loop, is read the same; one the owner
+    worded binds as worded;
     motion built in the page's own code is part of the design.
   - **Footage shows the real thing:** a video section's loop is the owner's own footage of
     the product's place, things or people, or, for software, the app itself at work,

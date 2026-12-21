@@ -561,8 +561,8 @@ yourself, or ask for a page to stay still.
 **A video section.** Some products have a real place, thing or people worth seeing in
 motion: where it is made or grown, the thing in use, the people who do the work. For such a
 product, a run may suggest a section that stands on a silent looping video, often as wide as
-the window, with the page's words over it or beside it. It is the only moving thing that may
-fill the window's width. For a product with a real place or people, your own footage comes first, and Claude uses it without asking.
+the window, with the page's words over it or beside it. It and a painting with depth (below) are the only moving
+things that may fill the window's width. For a product with a real place or people, your own footage comes first, and Claude uses it without asking.
 You name the file in your request or keep it in the site's repository. Without it, a run may
 use a licensed stock clip or a generated loop. Either one shows only a general scene, such as
 water or a street, and never claims to be your own place or people. A generated loop is made
@@ -595,7 +595,7 @@ service works out which parts of the picture are near and which are far, for a f
 As a visitor moves the mouse, the near parts shift more than the far ones, as a view does
 when you move your head, while the words stay still. The picture also plays its own quiet
 motion: water flowing, mist drifting, smoke rising. Claude makes that short looping video
-during the run without asking you, for about two dollars, because without it the painting
+during the run without asking you, for one to two dollars, because without it the painting
 barely moves. The camera stays still, nothing crosses the picture and nothing tells a
 made-up story, since motion like that looks false. On a phone the picture plays its loop
 without following anything; for a visitor who asked for less motion it stays a still picture.
@@ -961,7 +961,7 @@ flowchart LR
   video, and python3 only for a detail of the log of image spending. Setup installs
   what it can.
 - **Image keys**, asked for once in a project, let runs generate pictures: an OpenAI key for design mock-ups, a fal.ai
-  key for paintings, photographs and short clips. You paste them into one file on your
+  key for paintings, photographs, short clips and the depth of a painting. You paste them into one file on your
   computer, `~/.config/design-harness/keys.env`; Claude never reads it and never asks
   for a key in the chat. Without keys, runs draw pictures in code instead.
 - **What is set up.** Only what your request is about. Asking about the invoice list sets up
@@ -1231,7 +1231,8 @@ Claude's own actions in your project (and do nothing in projects without the plu
 - **Keeps your typography**: a guard warns when an edit loses the non-breaking spaces
   your language needs.
 - **Keeps image spending visible**: every OpenAI image is logged; generated video clips
-  are made only on your word, at most two per picture. Your own footage costs nothing.
+  are made only on your word, at most two per picture, except the loop of a painting with
+  depth. Your own footage costs nothing.
 
 ### Which files each stage reads and writes
 
@@ -1268,7 +1269,7 @@ them yourself.
 
 | Job | What the tools do | Tools |
 |---|---|---|
-| Screenshots | Pages and mock-ups at set sizes; app screens state by state while signed in; walks through forms and menus; a section a visitor can use, tried with the mouse, by touch and with the keyboard; a README as GitHub shows it, in light and dark mode | `mock-shots`, `app-shots`, `site-walks`, `interaction-check`, `md-preview` |
+| Screenshots | Pages and mock-ups at set sizes, and a picture as the mouse crosses it; app screens state by state while signed in; walks through forms and menus; a section a visitor can use, tried with the mouse, by touch and with the keyboard; a README as GitHub shows it, in light and dark mode | `mock-shots`, `app-shots`, `site-walks`, `interaction-check`, `md-preview` |
 | Measuring | Sizes, styles and lines of text; overflow at every width; whether a page keeps its layout on a large monitor; colour contrast; how much of a screen is in strong, bright colour; a page as it looks in shades of grey and to colour-blind eyes; how fast a site's finished pages load on a phone with a slow connection | `measure`, `contrast`, `glare`, `lightest-pixel`, `vision`, `load-speed` |
 | Reading | A page's words in reading order, with its description, tab icon and shared picture; a site's links, followed one by one; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `link-check`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; sheets that compare options, every screen drawn in proportion to the others, and sheets of versions of a page's text; a sheet opened on your screen before you are asked about it | `page-mock`, `option-sheet`, `copy-sheet`, `show` |

@@ -123,7 +123,8 @@ and finished with `design-harness image finish`, then a masked clip composited b
 the picture with `design-harness composite-masked`, so only what moves changes and the
 rest stays the still's own pixels. The picture's file is its poster and its
 reduced-motion still. It reaches a page only in the design run's order: the still
-approved first, then the clip, made only on the owner's word, since a clip is paid for
+approved first, then the clip, made only on the owner's word, since a clip is paid for (a
+hero's depth picture's loop excepted: below, „Depth pictures")
 (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
 picture is built as its still"; `defaults.images.clipCap` clips per brief at most).
 
@@ -150,59 +151,73 @@ filmed as `docs/site/core.md` → 3 → „Graphics built in the page, and their
 ## Depth pictures
 
 A generated picture of the visitor's world — a painting, an illustration or a photograph —
-that leads a hero (`docs/site/core.md` → 3 → „A generated picture on the page") is drawn
-with depth: the page draws it in a `<canvas>`, each part shifted by how near it is, so that
-as the pointer crosses the hero its near parts move more than its far ones, as a view does
-when the head moves; and it plays its scene's own motion, a loop the run makes. A picture of
-the app, or of what the product makes, is none: its words and states stay sharp and still
-(`docs/site/look.md` → 3a → „A direction's pictures show the thing itself"). Nor is a
-picture further down the page, which stays a still or a clip in its frame (above, „Clips").
+that leads a hero on a first screen the run draws (`docs/site/core.md` → 3 → „A generated
+picture on the page") is drawn with depth: the page draws it in a `<canvas>`, each part
+shifted by how near it is, so that as the pointer crosses the hero its near parts move more
+than its far ones, as a view does when the head moves; and it plays its scene's own motion,
+a loop the run makes. It is the lead itself seen in depth, not an effect laid over the page,
+which is why it alone may follow the pointer. A picture of the app, or of what the product
+makes, is never one: its words and states stay sharp and still (`docs/site/look.md` → 3a →
+„A direction's pictures show the thing itself"). Nor is a picture further down the page,
+which stays a still or a clip in its frame (above, „Clips"), nor the hero's picture in a
+run that draws no first screen, which keeps it as it stands. Both its map and its loop need
+`imageKeys.FAL_KEY`: without it the hero carries its picture as a still
+(`docs/site/core.md` → „Build paths" → „Without image generation"), and the report says
+what the key would add.
 
-- **Its depth map** is made once the picture's still is rendered, with `design-harness depth
-  <still> --out <the run's folder>/<name>.depth.png`: near light, far dark, each near edge
-  grown so a near thing's rim moves with it. It costs cents and is made without asking. The
-  map is looked at beside the picture; where the tool prints its ✗ and the map reads near
-  and far wrongly (the sky near, a figure far), the hero carries the picture as a still,
-  with no depth, and the report says so.
 - **Its loop** is made in the run, the owner's word not asked: the one generated moving
   picture `docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
-  picture is built as its still" leaves to the run. `design-harness image animate <style>
-  <still.png> "<what moves>" --brief <brief.json> --model kling-pro --duration 10`, in the
-  picture's style, or a scratch style written from its brief where it has none (above,
-  „Styles"), the brief's `approved` naming where the still was taken (the stop, or the
-  recommendation); the tool keeps the camera still and adds nothing, and the loop ends on
-  its still. „<what moves>" names only what moves in that scene by
-  itself, at its own pace: water flowing, mist or cloud drifting, smoke rising, leaves
-  stirring, a light flickering, a moored boat rocking on the water. The camera stays still,
-  since the loop lies on the depth map pixel for pixel; nothing crosses the picture and
-  nothing appears in it; nothing moves that looks right only where a model gets its physics
-  right (a figure walking or rowing, a bird in flight, a vehicle on its way); and the loop
-  tells no story and shows no symbol (a light travelling from one place to another, a thing
-  carried across), which a visitor reads as motion for its own sake. The loop is judged from
-  the frame sheet `animate` writes: the picture's style kept, nothing melting, morphing or
-  added, the calm stretch under the words still calm. One that fails is made once more,
-  within `defaults.images.clipCap`; a second failure leaves the depth picture on its still,
-  and the report says so. The loop is then cut whole with `design-harness footage <NN.mp4>
-  <outBase> --fade 0`, a wide and a tall cut under their budgets, as a generated loop of a
-  video section is (below, „Video sections" → „Where the footage comes from"), and the
-  words over it are measured on its frames (below, „Words over the loop are measured on
-  every frame"). It is made once for each picture, where the picture is first built in
-  code (a direction's live first screen, else the coded pair, else the built page), and
-  carried from there.
+  picture is built as its still" leaves to the run, at about US$1.12 a clip.
+  `design-harness image animate <style> <still.png> "<what moves>" --brief <brief.json>
+  --natural-pace --model kling-pro --duration 10 --out <the run's folder>/<name>.loop`, in
+  the picture's style, or a scratch style written from its brief where it has none (above,
+  „Styles"); the brief's `approved` names where the still was taken (the stop, the
+  recommendation, or a direction's live first screen before the pick). The tool keeps the
+  camera still and adds nothing, and the loop ends on its still; `--natural-pace` lets what
+  moves keep its own pace, where a clip in a picture's frame moves only enough to be noticed
+  on a second look. „<what moves>" names only what moves in that scene by itself: water
+  flowing, mist or cloud drifting, smoke rising, leaves stirring, a light flickering, a
+  moored boat rocking on the water. Nothing crosses the picture or appears in it; nothing
+  moves that looks right only where a model gets its physics right (a figure walking or
+  rowing, a bird in flight, a vehicle on its way); and the loop tells no story and shows no
+  symbol (a light travelling from one place to another, a thing carried across), which a
+  visitor reads as motion for its own sake. The loop is judged from the frame sheet
+  `animate` writes: the picture's style kept, nothing melting, morphing or added, the calm
+  stretch under the words still calm. One that fails is made once more, within
+  `defaults.images.clipCap`; a second failure leaves the hero drawn with depth on its still
+  alone, and the report says so, with nothing taken back to the owner. The loop is then cut
+  whole with `design-harness footage <the run's folder>/<name>.loop/01.mp4 <outBase> --fade 0`
+  (the second clip's `02.mp4` where the first failed), a wide and a tall cut under their budgets, as a generated
+  loop of a video section is (below, „Video sections" → „Where the footage comes from"),
+  and the words over it are measured on its frames (below, „Words over the loop are
+  measured on every frame"). It is made once for each picture, where the picture is first
+  built in code (a direction's live first screen, else the coded pair, else the built page),
+  and carried from there; a picture redrawn after that (a new round, a combined pair, the
+  owner's change) is drawn with depth on its still, and gets its loop only once it is picked.
+- **Its depth map** is made from what the canvas draws: the wide cut's poster
+  (`<outBase>.wide.poster.webp`), whose frame the loop's wide cut keeps pixel for pixel, or,
+  with no loop, the still prepared with `design-harness prepare-web`. `design-harness depth
+  <that picture> --out <the run's folder>/<name>.depth.png` writes it, near light and far
+  dark, each near edge grown so a near thing's rim moves with it, for cents, without
+  asking. It is looked at beside the picture; where the tool prints its ✗ and the map reads
+  near and far wrongly (the sky near, a figure far), the hero carries its picture with no
+  depth (the loop as a video section's ground, else the still), and the report says so.
 - **The pointer's answer** is the one answer of a direction that follows the pointer
   (`docs/site/look.md` → 3a → „where it moves, and what answers the visitor"): the nearest
-  part shifts about 1.4% of the hero's width across the pointer's whole range (20 px at
-  1440), the farthest hardly at all; it follows the hand with a soft lag, settling within
+  part shifts about 1.4% of the picture's width across the pointer's whole range (20 px
+  at 1440 where the picture spans the hero's width), the farthest hardly at all; it follows the hand with a soft lag, settling within
   about 0.7 s, and comes back to the centre when the pointer leaves the window; scrolling
   the hero away adds a slight shift. Only the picture moves: the words, the buttons and the
-  header stand still on it. A visitor without a hovering pointer (a phone, a tablet) sees
-  the loop as a video section's ground, with no answer to a touch; one who asked for less
-  motion or to save data sees the still, and no loop is downloaded. It draws only while
-  the hero is in view and the tab is shown: each new frame of the loop, and every display
-  frame while it eases. The loop moves for longer than five seconds beside the page's
-  words, so it keeps the pause button (below, „The pause button is always there").
-- **Placed** so, the still prepared with `design-harness prepare-web`, the loop's wide and
-  tall cuts and the map copied beside it into the served folder:
+  header stand still on it. A visitor without a hovering pointer (a phone, a tablet), or on
+  a window taller than it is wide, sees the loop as a video section's ground, with no
+  answer to a touch; one who asked for less motion or to save data sees the still, and no
+  loop is downloaded. It draws only while the hero is in view and the tab is shown: each new
+  frame of the loop, and every display frame while it eases. The loop moves for longer than
+  five seconds beside the page's words, so it keeps the pause button (below, „The pause
+  button is always there").
+- **Placed** so, the loop's cuts, their wide poster and the map copied into the served
+  folder (a hero with no loop leaves the `<source>` lines and the button out, its `<img>`
+  the still prepared with `prepare-web`):
 
   ```html
   <section class="depth-ground">
@@ -234,22 +249,25 @@ picture further down the page, which stays a still or a clip in its frame (above
   ```js
 const DEPTH_SHIFT = 0.014; // the nearest part's shift across the pointer's whole range, as a share of the picture's width
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
-const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+// A hovering pointer on a landscape window: the wide cut, which the map was made from, is the one playing.
+const fine = matchMedia('(hover: hover) and (pointer: fine) and (orientation: landscape)').matches;
 for (const section of document.querySelectorAll('.depth-ground')) {
   if (still) continue; // the still stands, and no loop is downloaded
   const picture = section.querySelector('.depth-ground-still');
-  const video = section.querySelector('.depth-ground-loop');
+  const video = section.querySelector('.depth-ground-loop source') ? section.querySelector('.depth-ground-loop') : null; // none where no loop was made
   const canvas = section.querySelector('.depth-ground-canvas');
   const button = section.querySelector('.depth-ground-pause');
   const gl = fine ? canvas.getContext('webgl') : null;
+  if (!gl && !video) continue;
   let held = false;
   let inView = false;
-  section.classList.add('is-live', gl ? 'is-depth' : 'is-video');
-  const play = () => (inView && !held && !document.hidden ? video.play().catch(() => {}) : video.pause());
+  section.classList.add(gl ? 'is-depth' : 'is-video');
+  if (video) section.classList.add('is-live');
+  const play = () => { if (video) inView && !held && !document.hidden ? video.play().catch(() => {}) : video.pause(); };
   const redraw = gl ? drawWithDepth(gl, section, canvas, picture, video) : () => {};
   new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; play(); redraw(); }).observe(section);
   document.addEventListener('visibilitychange', () => { play(); redraw(); });
-  button.addEventListener('click', () => {
+  button?.addEventListener('click', () => {
     held = !held;
     play();
     button.setAttribute('aria-pressed', String(held));
@@ -266,7 +284,7 @@ function drawWithDepth(gl, section, canvas, picture, video) {
     void main() {
       vec2 at = (uv - 0.5) * cover + 0.5;
       float near = texture2D(depth, at).r;
-      gl_FragColor = texture2D(pic, at + offset * (near - 0.25));
+      gl_FragColor = texture2D(pic, at + offset * near);
     }`));
   gl.linkProgram(program);
   gl.useProgram(program);
@@ -288,14 +306,17 @@ function drawWithDepth(gl, section, canvas, picture, video) {
   const offset = gl.getUniformLocation(program, 'offset');
   const depthMap = new Image();
   let ready = false;
-  depthMap.onload = () => {
+  depthMap.src = picture.dataset.depth;
+  Promise.all([depthMap.decode(), picture.decode()]).then(() => {
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, depthTexture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, depthMap);
     ready = true;
     resize();
-  };
-  depthMap.src = picture.dataset.depth;
+  }).catch(() => { // no depth: the loop plays plain where there is one, else the still stands
+    section.classList.remove('is-depth');
+    if (video) section.classList.add('is-video');
+  });
 
   const target = { x: 0, y: 0 };
   const at = { x: 0, y: 0 };
@@ -319,7 +340,7 @@ function drawWithDepth(gl, section, canvas, picture, video) {
     gl.viewport(0, 0, canvas.width, canvas.height);
     const pictureAspect = picture.naturalWidth / picture.naturalHeight || 1.5;
     const canvasAspect = canvas.width / canvas.height;
-    const fit = 1 - 2 * DEPTH_SHIFT; // enough overscale that no edge ever shows
+    const fit = 1 - DEPTH_SHIFT; // enough overscale that no edge ever shows
     gl.uniform2f(cover, (canvasAspect < pictureAspect ? canvasAspect / pictureAspect : 1) * fit, (canvasAspect < pictureAspect ? 1 : pictureAspect / canvasAspect) * fit);
     redraw();
   }
@@ -337,7 +358,7 @@ function drawWithDepth(gl, section, canvas, picture, video) {
     at.x += (target.x - at.x) * ease;
     at.y += (target.y + scroll - at.y) * ease;
     const easing = Math.abs(target.x - at.x) + Math.abs(target.y + scroll - at.y) > 0.002;
-    const playing = video.readyState >= 2 && !video.paused;
+    const playing = Boolean(video) && video.readyState >= 2 && !video.paused;
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, picTexture);
     if (playing && video.currentTime !== frameTime) {
@@ -347,7 +368,7 @@ function drawWithDepth(gl, section, canvas, picture, video) {
       frameTime = 0;
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
     }
-    gl.uniform2f(offset, at.x * DEPTH_SHIFT, at.y * DEPTH_SHIFT * 0.5);
+    gl.uniform2f(offset, (at.x * DEPTH_SHIFT) / 2, (at.y * DEPTH_SHIFT) / 4);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (!easing) last = 0;
     if (easing || playing) pending = playing && !easing ? setTimeout(() => requestAnimationFrame(draw), 33) : requestAnimationFrame(draw);
@@ -361,18 +382,28 @@ function drawWithDepth(gl, section, canvas, picture, video) {
   language, its numbers kept: plain WebGL, no new package. The still stands under the
   canvas until the first frame is drawn, and without the script it stands alone.
 - **Checked** at the judging viewport with `design-harness mock-shots <dir> --pages <the
-  page> --element ".depth-ground" --sweep`, and judged from its three shots beside the
-  still: the near parts shifted and the far ones hardly; no edge of the picture showing;
-  no near edge smeared over what lies behind it past a thin seam (a wider one is answered
-  with `depth --soften` raised, never with a larger shift). Under reduced motion
-  (`--frames 4 --reduced-motion`) it stands still.
+  page> --element ".depth-ground" --sweep` and judged from its three shots beside the
+  still: the near parts shifted and the far ones hardly (the loop plays on through the
+  shots, so they differ by its own motion too); no edge of the picture showing; no near
+  edge smeared over what lies behind it past a thin seam (a wider one is answered with
+  `depth --soften` raised, never with a larger shift). Then once more with `--element
+  ".depth-ground" --frames 4 --reduced-motion`, where it stands still. Its loop is checked
+  on the built page as a video section's is (`docs/site/core.md` → 6 → „A video section, or
+  a clip, is checked on the built page"): the pause button by the keyboard, no loop loaded
+  under less motion.
+- **It is no motion of the spec's list** (`docs/site/core.md` → 5 → „The spec"), as a
+  video section's loop is not, and is judged by these checks, not beside the craft bar's
+  moving pieces. A direction it leads moves, so it is never the round's quiet one, save
+  where the ambition counts nothing moving and the quiet one is told by its colour and
+  depth alone (`docs/site/look.md` → 3a → „The craft bar sets how much, never what").
 - **It is decoration:** `aria-hidden`, and the section's words carry its meaning.
 
 ## Video sections
 
 A video section is a section whose ground is a muted loop of footage, its words laid over
-it or beside it: a hero, or a band further down the page. It is the one moving thing on a
-site that may fill the window's full width; a clip stays in its picture's frame and an
+it or beside it: a hero, or a band further down the page. It and a hero's depth picture
+(above, „Depth pictures") are the moving things on a site that may fill the window's full
+width; a clip stays in its picture's frame and an
 interactive element in its frame in the page's column (`docs/site/interactive.md`).
 
 - **When a run proposes one.** Where the product has a real place, thing or people a
@@ -407,7 +438,7 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
      (`docs/site/core.md` → 2b, item 6).
   3. **A generated loop of a general scene** — its still made first, as a photograph in the
      site's photograph style (below, „Photographs"), and its clip only on the owner's word,
-     as every clip (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A
+     as every clip but a depth picture's (above, „Depth pictures"; `docs/engine/steps.md` → 4 → „What the run decides itself" → „A
      generated moving picture is built as its still"): `design-harness image animate
      <style> <still.png> "<what moves>" --brief <brief.json> --model kling-pro --duration
      10`, the better render, since the loop fills the window, at a length the stretch below
