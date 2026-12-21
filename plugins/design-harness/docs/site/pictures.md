@@ -189,8 +189,8 @@ what the key would add.
   `defaults.images.clipCap`; a second failure leaves the hero drawn with depth on its still
   alone, and the report says so, with nothing taken back to the owner. The loop is then cut
   whole with `design-harness footage <the run's folder>/<name>.loop/01.mp4 <outBase> --fade 0`
-  (the second clip's `02.mp4` where the first failed), a wide and a tall cut under their budgets, as a generated
-  loop of a video section is (below, „Video sections" → „Where the footage comes from"),
+  (the second clip's `02.mp4` where the first failed), a wide and a tall cut under their budgets, like a video
+  section's (below, „Video sections" → „Prepared with"),
   and the words over it are measured on its frames (below, „Words over the loop are
   measured on every frame"). It is made once for each picture, where the picture is first
   built in code (a direction's live first screen, else the coded pair, else the built page),
@@ -451,17 +451,19 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
      picture's is (above, „Depth pictures"; `docs/engine/steps.md` → 4 → „What the run
      decides itself" → „A generated moving picture is built as its still"), when the screen
      that carries it is built: `design-harness image animate <style> <still.png> "<what
-     moves>" --brief <brief.json> --natural-pace --model kling-pro --duration 10 --out
-     <the run's folder>/<name>.loop`, the better render, since the loop fills the window,
-     at a length the stretch below asks for, the brief's `approved` naming where the still
-     was taken, as for a depth picture. It is made once for each still, where the screen
+     moves>" --brief <brief.json> --natural-pace --no-loop --model kling-pro --duration 15
+     --out <the run's folder>/<name>.loop`, the better render, since the loop fills the
+     window, the brief's `approved` naming where the still was taken, as for a depth
+     picture. It is made with no end frame: a video section's calm scene told to end on its still
+     came back frozen in trials, where one left to end freely moved at a glance. It is made once for each still, where the screen
      that carries it is first built in code, and carried from there; the owner sees it
      on that screen's sheet and picks it with that screen, as item 2 says of a
      stock clip. „<what moves>" names only what moves in that scene by itself, as „Depth pictures"
      → „Its loop" says (steam rising, a curtain stirring, light and leaf shadows shifting,
      rain running down a window), so a visitor sees it move at first glance and nothing in
-     it is made up. The clip `animate` wrote (its `NN.mp4`) loops on its still already, so
-     the footage tool cuts it whole with `--fade 0`. Where the cut's frame sheet shows the
+     it is made up. The footage tool closes the clip `animate` wrote (its `NN.mp4`) into a
+     loop with `--find-loop --length 9` (below, „Prepared with"), since a scene may change
+     once and stay changed (a curtain blown in). Where the cut's frame sheet shows the
      clip melting, morphing or adding a thing, or the tool calls the cut a still, the clip
      is made once more within
      `defaults.images.clipCap`; a second failure leaves the section on its still, and the
@@ -485,8 +487,8 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
 - **Prepared with `design-harness footage <source> <outBase> [--start <s>] [--length <s>]
   [--fade <s>] [--find-loop] [--focus x,y] [--tall-focus x,y]`**: a loop of eight to
   twenty seconds from a stretch with no cut in it, calm enough under the section's words, closed into a
-  loop with no jump (for footage that does not loop by itself, a stock clip or the
-  owner's, `--find-loop --length 9` takes the stretch whose end blends into its start most
+  loop with no jump (for footage that does not loop by itself, a stock clip, the
+  owner's or a generated clip, `--find-loop --length 9` takes the stretch whose end blends into its start most
   cleanly, a loop of eight to twenty seconds once the one-second fade is laid over it), as a wide cut for a desktop window and a tall cut for a phone held upright, each a
   silent WebM and MP4 under its budget (`defaults.video.wideKB`, `defaults.video.tallKB`),
   each with its first frame as its poster and reduced-motion still. The run judges each cut
