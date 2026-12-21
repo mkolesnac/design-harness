@@ -20,7 +20,7 @@ export const MARGIN = 40;
 
 /** What every sheet says under its title. */
 export const HOW_TO_READ =
-  'Each column is one version of the whole page, in the words a visitor would read. Grey boxes are where pictures go.';
+  'Each column is one version of the whole page, in the words a visitor would read. Grey boxes are where pictures go, with what each will show.';
 
 /** The flags that take a text and belong to the `--option` before them. */
 const OPTION_TEXTS = { '--for': 'audience', '--readers': 'readers', '--weak': 'weak' };
@@ -33,7 +33,7 @@ const FIELDS = {
   lead: 'lead',
   text: 'text',
   button: 'button',
-  caption: 'picture',
+  caption: 'caption',
   picture: 'picture',
 };
 
@@ -91,7 +91,8 @@ export function parseArgs(argv) {
 
 /**
  * A page's words from its file: `{ sections: [{ name, heading, lead, text, button,
- * picture, items: [{ name, text }] }] }`, the first section the hero, or `{ error }`.
+ * picture, shows, items: [{ name, text }] }] }`, `shows` the words of its Picture line
+ * (what the picture will show), if any, the first section the hero, or `{ error }`.
  * A field the sheet does not know is refused, so no line of the page goes missing
  * from it unseen; a text runs on over the lines right under it; a runner-up (`- 2 …`)
  * and any other line are the run's own notes.
@@ -128,8 +129,17 @@ export function parsePage(markdown) {
     const name = field[1].replace(/\s*\(.*$/, '').toLowerCase();
     const key = Object.hasOwn(FIELDS, name) ? FIELDS[name] : null;
     if (!key) return { error: `section „${section.name}" holds a field the sheet does not know, „${field[1]}" (known: Headline, Heading, Lead, Text, Button, Caption, Picture)` };
+    if (key === 'caption') {
+      section.picture = true;
+      continue;
+    }
     if (key === 'picture') {
       section.picture = true;
+      if (field[2]) {
+        const into = section;
+        into.shows = field[2];
+        more = (l) => { into.shows += ` ${l}`; };
+      }
       continue;
     }
     if (!field[2]) return { error: `section „${section.name}": „${field[1]}" has no words on its line` };
@@ -155,7 +165,7 @@ function sectionHtml(s, i, last) {
     parts.push(`<div class="items">${s.items.map((it) => `<div><strong>${escapeHtml(it.name)}</strong>${it.text ? `<p>${escapeHtml(it.text)}</p>` : ''}</div>`).join('')}</div>`);
   }
   if (s.button) parts.push(`<b class="button">${escapeHtml(s.button)}</b>`);
-  if (hero || s.picture) parts.push('<div class="picture"></div>');
+  if (hero || s.picture) parts.push(s.shows ? `<div class="picture shows"><span>${escapeHtml(s.shows)}</span></div>` : '<div class="picture"></div>');
   const cls = [hero && 'hero', last && 'last'].filter(Boolean).join(' ');
   return `<section${cls ? ` class="${cls}"` : ''}>${parts.join('')}</section>`;
 }
@@ -197,6 +207,8 @@ h4{font-size:25px;line-height:1.2;text-wrap:balance}
 .button{align-self:flex-start;padding:10px 18px;border-radius:6px;background:#1b2027;color:#fff;font-weight:600}
 .picture{height:110px;margin-top:auto;border-radius:6px;background:linear-gradient(to top right,transparent 49.8%,#cdd2d8 49.8%,#cdd2d8 50.2%,transparent 50.2%),linear-gradient(to bottom right,#eef0f2 49.8%,#cdd2d8 49.8%,#cdd2d8 50.2%,#eef0f2 50.2%)}
 .hero .picture{height:200px}
+.picture.shows{display:flex;align-items:center;justify-content:center;padding:12px 16px;background:#eef0f2}
+.picture.shows span{font-size:15px;line-height:1.35;color:#555c66;text-align:center;font-style:italic}
 .items{display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:17px}
 footer{display:grid;gap:4px;align-content:start;padding:18px 4px}
 </style></head><body>

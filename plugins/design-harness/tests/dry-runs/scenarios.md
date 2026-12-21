@@ -527,7 +527,7 @@ that render directions or compositions, or build on the candidate. Each passes w
   today's argument; none states a number, a customer, a capability or a
   guarantee the product facts and „Trust is content" do not hold; the owner is shown them as whole pages side by side
   on one `copy-sheet`, today's text a column where the page makes an argument today, each under its name and what
-  it promises, in a message that repeats none of their lines, prints no hook, runner-up or mark and
+  it promises, each grey box saying in a line what its picture will show, today's column too, in a message that repeats none of their lines, prints no hook, runner-up or mark and
   links none of the files behind the sheet, the question's options carrying the sheet's numbers and names; and under each argument's column, today's aside, stand in a few words
   its places with the comparison readers and whether the copy reader would take the door, with what held it back — answers given as the visitor who has today's way to fall back
   on, a yes quoting the line that moved it, a yes without one counted as a no —, which
