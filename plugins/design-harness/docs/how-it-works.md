@@ -475,7 +475,8 @@ settles anything.
   the pictures, so you can watch its motion and try what responds to the pointer before
   you pick. Before you see a working page, it is checked for the slips that would make a
   good idea look worse than it is: a font that failed to load, text too faint to read,
-  long text on a vivid colour, and a screen that is cut off or scrolls sideways. What it finds is fixed, and anything
+  long text on a vivid colour, a screen that is cut off or scrolls sideways, and a layout
+  that stretches or falls apart on a large monitor. What it finds is fixed, and anything
   left is named under the direction. What a picture dares on its own, such as a page shown
   tilted, is part of the look you pick, and the build keeps it. Where the built page must
   differ from a picture, because the picture shows the product doing something it does not
@@ -1255,7 +1256,7 @@ them yourself.
 | Job | What the tools do | Tools |
 |---|---|---|
 | Screenshots | Pages and mock-ups at set sizes; app screens state by state while signed in; walks through forms and menus; a section a visitor can use, tried with the mouse, by touch and with the keyboard; a README as GitHub shows it, in light and dark mode | `mock-shots`, `app-shots`, `site-walks`, `interaction-check`, `md-preview` |
-| Measuring | Sizes, styles and lines of text; overflow at every width; colour contrast; how much of a screen is in strong, bright colour; a page as it looks in shades of grey and to colour-blind eyes; how fast a site's finished pages load on a phone with a slow connection | `measure`, `contrast`, `glare`, `lightest-pixel`, `vision`, `load-speed` |
+| Measuring | Sizes, styles and lines of text; overflow at every width; whether a page keeps its layout on a large monitor; colour contrast; how much of a screen is in strong, bright colour; a page as it looks in shades of grey and to colour-blind eyes; how fast a site's finished pages load on a phone with a slow connection | `measure`, `contrast`, `glare`, `lightest-pixel`, `vision`, `load-speed` |
 | Reading | A page's words in reading order, with its description, tab icon and shared picture; a site's links, followed one by one; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `link-check`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; sheets that compare options, every screen drawn in proportion to the others, and sheets of versions of a page's text; a sheet opened on your screen before you are asked about it | `page-mock`, `option-sheet`, `copy-sheet`, `show` |
 | Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |

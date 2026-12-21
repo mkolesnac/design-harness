@@ -258,7 +258,9 @@ pick".
     live first screen's defect check (below) as soon as they are sketched, before the
     likeness reading: it starts `design-harness static-server <scratchpad>/sketches/<n>`
     in the background, runs `design-harness measure <scratchpad>/sketches/<n> --pages
-    hero.html,feature.html --viewports <the judging viewport> --census --overflow` (and
+    hero.html,feature.html --viewports <the judging viewport> --census --overflow` and
+    `design-harness measure <scratchpad>/sketches/<n> --pages hero.html,feature.html
+    --viewports <the wide viewport> --hold` (and
     `design-harness contrast` on its text colours as that check does, and `design-harness
     glare` on a shot of each screen at the judging viewport taken from that server, never
     the detector's shots, whose overlay skews it, and again on the screenshots taken after
@@ -286,7 +288,10 @@ pick".
     direction's real faces and colours, with the hero's copy and the header's items, its
     picture made from its brief in its form (`docs/site/core.md` → 3 → „A picture of the
     app on a first screen"), and what its card's „where it moves" names moving and
-    answering the visitor there. It translates the hero's render and never recomposes it,
+    answering the visitor there. Its words and its picture stand on one ground (3a → „its
+    composition and spacing"): a field drawn in code runs under both, calmed where the
+    words need it or set under one panel that holds both, never under a scrim beneath the
+    words alone. It translates the hero's render and never recomposes it,
     and puts right what the directions agent returned as still wrong in it: the builder holds its screenshot
     beside the render as `docs/engine/directions.md` → „The build path" → „The comp check"
     says, closes what the render dared that the page did not where it can, and returns
@@ -299,7 +304,8 @@ pick".
     fallback for a first screen that `docs/site/core.md` → „Build paths" → „Without image
     generation" gives, the detector's `--rules-off` list as `docs/engine/steps.md` → 3 →
     „Assessment B — detector and browser evidence" builds it (none where it passes none),
-    the judging viewport (`surfaces.<s>.viewports.judging`), written out, and the rules
+    the judging viewport (`surfaces.<s>.viewports.judging`) and the wide viewport (the
+    first of `surfaces.<s>.viewports.wide`), written out, and the rules
     every agent prompt carries, and told that until the language is
     set it opens no capture or crop of the craft bar's sites and nothing in the gallery's
     `references/` (3a → „The craft bar is the measure of a direction, never its
@@ -325,7 +331,8 @@ pick".
     before they are asked about.
   - **Each live first screen is checked for defects before it is filmed**: the slips that
     sink a direction for its build and not its idea, a face that fell back, text below the
-    contrast floors, running text on a loud ground, a screen cut off or scrolling sideways. Its sizes, colours and spacing
+    contrast floors, running text on a loud ground, a screen cut off or scrolling sideways,
+    a composition that comes apart on a wide window. Its sizes, colours and spacing
     are not set to the card's: the builder's reading of its render stands. At the judging
     viewport, the builder starts `design-harness static-server <scratchpad>/live/<n>` in
     the background, kept for the films, and runs `design-harness measure
@@ -333,7 +340,9 @@ pick".
     --overflow`, and the detector in one call, `design-harness detect-overlay --base <url>
     --pages / --viewports <the judging viewport> --out <scratchpad>/live-checks/<n>`
     (outside the folder shown to the owner), with the `--rules-off` list the orchestrator
-    hands it, `<url>` the address that server printed. It then puts right:
+    hands it, `<url>` the address that server printed, and `design-harness measure
+    <scratchpad>/live/<n> --pages index.html --viewports <the wide viewport> --hold`. It
+    then puts right:
     - each face the census says is not loaded or not served, served from the page's folder
       or its font service, every file linked as the page's others are;
     - text below the contrast floors (`design-harness contrast` on each text colour the
@@ -354,6 +363,12 @@ pick".
       with); each named in its return and in
       its column's caption. A loud ground the owner's words or `PRODUCT.md` pin stays, its
       running text set on a quiet panel;
+    - a composition that does not hold on a wide window (`--hold`'s `✗`, the elements it
+      names stretching with the window or pinned to its edge): the screen's content set in
+      one centred container of a fixed largest width, no narrower than its layout takes at
+      the judging viewport, so that viewport's screen stays as it was, its grounds and
+      fields still running to the window's edges (3a → „its composition and spacing"),
+      named in its return;
     - each detector finding that is a reading the page fails (contrast, size, overflow).
       A finding that faults only a treatment the card names being there, and no reading,
       is the direction's look and stays; one on a treatment the card neither names nor its
@@ -361,8 +376,8 @@ pick".
       taken off the page
       (`docs/site/core.md` → 3 → „The „Refuse" list on this site").
 
-    The check moves no element to another place in the layout: the composition stays the
-    render's (the comp check above), a sketch's as sketched. It is run once more after the
+    The check moves no element to another place in the layout at the judging viewport: the
+    composition stays the render's (the comp check above), a sketch's as sketched. It is run once more after the
     fixes, where it made any (the detector's output into `<scratchpad>/live-checks/<n>-2`);
     where the first run finds nothing, that run is its last and nothing is run again. What is still wrong goes into the column's caption beside what the render
     dared that the page did not, and the option's description in the question names what
@@ -404,7 +419,9 @@ pick".
     with `design-harness glare` (a full-page shot with `--screen`, the judging viewport's
     height in its pixels) and its text pairs with `contrast`, and quieted where loud
     colour is marked ✗ or running text stands on a loud ground, as the live first screen's
-    defect check quiets it (above), and set on a sheet of its own — the
+    defect check quiets it (above), held on a wide window as the live first screen is
+    (`design-harness measure --hold` at the wide viewport, a `✗` put right as its defect
+    check puts it right, above), and set on a sheet of its own — the
     coded pair's sheet, linked in a message and not asked: the language goes on to C
     after it without a stop. Its type is measured at both widths as the craft bar's
     were (`docs/site/core.md` → 3 → „Before the directions or the compositions"), and
@@ -599,7 +616,14 @@ A direction is written one sentence per part, and the parts hold together as one
   sections, and where a large element breaks the column. The hero's layout is the
   direction's own choice for its content and design — a centred stack, the words beside
   the picture, or another — read as `PRODUCT.md`'s perception checks say a hero reads,
-  where they say;
+  where they say. Whatever the layout, every screen stands on one measure, centred, as a
+  built page does (`docs/site/records.md` → „One measure"): a window wider than the judging
+  one adds only ground at each side. A ground, a band, a field or a colour block may run to
+  the window's edges; what stands on it keeps to the measure, so a split drawn at half the
+  window, or words pinned to the window's edge, does not come apart on a large monitor. The
+  hero is one composed block: its words and its picture stand on one ground (the field or
+  the canvas behind both, or one panel under both), never on a scrim or a panel under the
+  words alone that fades out before the picture and leaves the field showing between them;
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill
   the window, where the product has a real place, thing or people and footage of it can be
   had; for a product that is software, only its app at work, never scenery: the owner's

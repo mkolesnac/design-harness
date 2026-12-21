@@ -882,8 +882,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   `IDENTITY.md`'s fixed core pin aside) and no running text on a loud ground, `contrast`'s `running text ✗`
   (`docs/site/look.md` → 3a → „Loud colour is spent, never spread"), nothing inside a piece under 14 px but the lettering
   inside a generated picture, whose legibility the picture reader judges, each capture's
-  scale, no horizontal scroll at the phone width, the sections countable on the
-  thumbnail), and the directions agent beside the comps, naming for each comped section
+  scale, no horizontal scroll at the phone width, the page holding its composition on a
+  wide window, `design-harness measure <the mock's folder> --pages <its page> --viewports
+  <the wide viewport> --hold` printing `holds ✓` (`docs/site/records.md` → „One measure"),
+  the sections countable on the thumbnail), and the directions agent beside the comps, naming for each comped section
   what its comp dared that the drawn screen did not (`docs/engine/directions.md` → „The
   build path" → „The comp check"). The
   builder answers all of it in one redraw; what a reader still names after it, and what
