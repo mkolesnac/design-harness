@@ -41,6 +41,20 @@ export const SCROLL_SETTLE_CAP_MS = 2000;
 export const DEFAULT_FRAME_INTERVAL_MS = 400;
 
 /**
+ * How long `--sweep` lets a piece settle after the pointer reaches each of its
+ * stations: a picture that eases after the pointer comes to rest within about
+ * a second.
+ */
+export const SWEEP_SETTLE_MS = 1500;
+
+/** The stations of `--sweep`, as a share of the piece's width, at half its height. */
+export const SWEEP_STATIONS = [
+  ['left', 0.1],
+  ['centre', 0.5],
+  ['right', 0.9],
+];
+
+/**
  * Parse `argv` (without node and the script) into the run's options.
  * Returns `{ error }` for anything the CLI should refuse, so the caller prints
  * usage without this module touching `process`.
@@ -69,6 +83,7 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     cssFiles: [],
     dismissConsent: false,
     reducedMotion: false,
+    sweep: false,
   };
   const rest = [];
   for (let i = 0; i < argv.length; i += 1) {
@@ -125,6 +140,8 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
       opts.dismissConsent = true;
     } else if (arg === '--reduced-motion') {
       opts.reducedMotion = true;
+    } else if (arg === '--sweep') {
+      opts.sweep = true;
     } else if (arg === '--keep-fixed') {
       opts.keepFixed = true;
     } else if (arg === '--element-wait') {
@@ -163,6 +180,12 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   }
   if (opts.frames > 0 && !opts.element) {
     return { error: '--frames needs --element: the frames follow each matching piece as it moves' };
+  }
+  if (opts.sweep && !opts.element) {
+    return { error: '--sweep needs --element: the pointer crosses each matching piece' };
+  }
+  if (opts.sweep && (opts.frames > 0 || opts.dismissConsent)) {
+    return { error: '--sweep is a capture of its own: give it without --frames and --dismiss-consent' };
   }
   if (opts.reducedMotion && opts.frames === 0) {
     return { error: '--reduced-motion needs --frames: it says whether a piece still moves for a visitor who asks for reduced motion' };
@@ -253,7 +276,7 @@ export function elementPrefix(page, viewport, name = 'el') {
  */
 export function isNumberedCapture(fileName, prefix) {
   if (!fileName.startsWith(prefix)) return false;
-  return /^\d{2}(-f\d{2})?\.png$/.test(fileName.slice(prefix.length));
+  return /^\d{2}(-f\d{2}|-(left|centre|right))?\.png$/.test(fileName.slice(prefix.length));
 }
 
 /** Every capture a run produces, in order, as `{ page, viewport, kind, file }`. */
@@ -714,6 +737,7 @@ export function buildRunCode({
   hideCss = '',
   dismissConsent = false,
   reducedMotion = false,
+  sweep = false,
   captures,
   shotsDir,
   compare,
@@ -797,7 +821,7 @@ export function buildRunCode({
     // held until its entry motion has played, so it is captured at rest.
     '    if (s.elGroups) {',
     '     for (const g of s.elGroups) {',
-    ...elementLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss, dismissConsent, reducedMotion }),
+    ...elementLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss, dismissConsent, reducedMotion, sweep }),
     '      await page.evaluate(() => window.scrollTo(0, 0));',
     '     }',
     '    }',
@@ -903,6 +927,29 @@ function filmLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss,
 }
 
 /**
+ * The lines of `--sweep`, inside the loop over a group's matches: the pointer
+ * moves across the match at half its height, from the left to its centre to the
+ * right (`SWEEP_STATIONS`), in small steps, as a visitor's hand would; at each
+ * station the piece settles `SWEEP_SETTLE_MS` and is captured alone
+ * (`…-el01-left.png`, `-centre.png`, `-right.png`). How a session that cannot move a mouse sees what a picture drawn with depth
+ * does as the pointer crosses it: a near edge that smears over what is behind it.
+ */
+function sweepLines() {
+  return [
+    '        {',
+    '          const box = await el.boundingBox();',
+    '          if (box) {',
+    `            for (const [name, at] of ${JSON.stringify(SWEEP_STATIONS)}) {`,
+    '              await page.mouse.move(box.x + box.width * at, box.y + box.height / 2, { steps: 12 });',
+    `              await page.waitForTimeout(${SWEEP_SETTLE_MS});`,
+    "              await el.screenshot({ path: g.prefix + String(i + 1).padStart(2, '0') + '-' + name + '.png' });",
+    '            }',
+    '          }',
+    '        }',
+  ];
+}
+
+/**
  * The lines that capture every `--element` match. Without `--frames`: each match
  * scrolled to the screen's middle, held `elementWait` ms, captured once at rest
  * (`…-el01.png`). With `--frames N`: `N` captures of each, `frameInterval` ms
@@ -912,7 +959,7 @@ function filmLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss,
  * never fade, and its layout may differ from load to load: the page is loaded
  * afresh once and each match captured as it plays from the moment it enters view.
  */
-function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, css = '', hideCss = '', dismissConsent = false, reducedMotion = false }) {
+function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, css = '', hideCss = '', dismissConsent = false, reducedMotion = false, sweep = false }) {
   if (frames > 0 && !dismissConsent) return filmLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss, reducedMotion });
   const out = [];
   const hide = keepFixed ? [] : [`        await el.evaluate(${HIDE_FIXED_OUTSIDE_FN});`];
@@ -953,6 +1000,7 @@ function elementLoop({ elementWait, frames, frameInterval, keepFixed = false, cs
       ...settleLines(elementWait, '        '),
       ...hide,
       "        await el.screenshot({ path: g.prefix + String(i + 1).padStart(2, '0') + '.png' });",
+      ...(sweep ? sweepLines() : []),
       ...restore,
     );
   }
