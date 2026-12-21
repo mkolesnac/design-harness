@@ -1590,7 +1590,9 @@ from the layout component the page imports). A whole-site run's inventory:
   calibration gallery" says; the project's rules decide only how they are printed. **A direction's pair the reader places
   right or too loud reaches the owner as drawn**, nothing redrawn for that answer, marked
   with the reader's placement and reason: choosing among directions is the owner's, and a
-  pair toned down first is a direction the owner never saw. One it places too quiet, or
+  pair toned down first is a direction the owner never saw (a screen past
+  `docs/site/look.md` → 3a → „Loud colour is spent, never spread" was made again by that
+  rule, before this reading, and never for the reader's placement). One it places too quiet, or
   calls a wireframe, a generated template or a dashboard, is below the craft bar's floor
   and is written again once before the sheet. The exceptions are those `docs/site/look.md`
   → 3 → „Then the pairs are read against the calibration gallery" names. A pair placed
@@ -2410,7 +2412,9 @@ from the layout component the page imports). A whole-site run's inventory:
   vision", „Strong colours" and „Loud colour"). The capture agent, once the after captures are back (the shared step 6,
   item 1), runs `design-harness vision <png>...` on each after capture at the judging
   viewport that item took and sets each beside its views on one sheet (`design-harness
-  option-sheet`, one per capture), and `design-harness glare` on the same captures; it also runs `design-harness contrast` on every colour
+  option-sheet`, one per capture), and `design-harness glare` on the same captures, a
+  full-page one read screen by screen (`--screen`, the judging viewport's height in the
+  capture's pixels); it also runs `design-harness contrast` on every colour
   pair the build added or set on a new ground, read from the build's diff of the
   stylesheet — its token block and its component layer, each custom property resolved
   to its value in the token block — and of the changed markup, a colour there that is

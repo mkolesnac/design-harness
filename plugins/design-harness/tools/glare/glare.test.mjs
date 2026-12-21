@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { formatGlare, hueName, parseGlareArgs, readGlare } from './glareLib.mjs';
+import { formatGlare, hueName, parseGlareArgs, readGlare, screensOf } from './glareLib.mjs';
 
 /** A w×h RGB buffer filled by `fill(x, y)` → [r, g, b]. */
 function image(w, h, fill) {
@@ -45,7 +45,7 @@ describe('readGlare', () => {
     expect(readGlare(data, info).glaring).toBe(false);
   });
 
-  test('a deep dark ground with a lime accent neither glares nor stands empty', () => {
+  test('a deep dark ground with a lime accent does not glare', () => {
     const { data, info } = image(160, 90, (x, y) => (x < 20 && y < 10 ? LIME : NAVY));
     const r = readGlare(data, info);
     expect(r.loudShare).toBeCloseTo(200 / 14400, 5);
@@ -85,8 +85,29 @@ describe('formatGlare', () => {
 
 describe('parseGlareArgs', () => {
   test('takes pictures and --json, and refuses none or an unknown option', () => {
-    expect(parseGlareArgs(['a.png', '--json', 'b.png'])).toEqual({ inputs: ['a.png', 'b.png'], json: true });
+    expect(parseGlareArgs(['a.png', '--json', 'b.png'])).toEqual({ inputs: ['a.png', 'b.png'], json: true, screen: null });
+    expect(parseGlareArgs(['--screen', '768', 'a.png'])).toEqual({ inputs: ['a.png'], json: false, screen: 768 });
+    expect(parseGlareArgs(['a.png', '--screen', 'tall']).error).toMatch(/--screen/);
     expect(parseGlareArgs([]).error).toMatch(/picture/);
     expect(parseGlareArgs(['a.png', '--grid']).error).toMatch(/--grid/);
+  });
+});
+
+describe('screensOf', () => {
+  test('one screen without --screen or where the picture is no taller', () => {
+    expect(screensOf(3000)).toEqual([{ top: 0, height: 3000 }]);
+    expect(screensOf(700, 768)).toEqual([{ top: 0, height: 700 }]);
+  });
+
+  test('a full-page capture in screens, a thin last strip left out', () => {
+    expect(screensOf(2000, 768)).toEqual([
+      { top: 0, height: 768 },
+      { top: 768, height: 768 },
+      { top: 1536, height: 464 },
+    ]);
+    expect(screensOf(1600, 768)).toEqual([
+      { top: 0, height: 768 },
+      { top: 768, height: 768 },
+    ]);
   });
 });
