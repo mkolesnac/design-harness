@@ -9,14 +9,18 @@
 // sheet, its motion numbers, and the whole frames written beside it, which the
 // contrast of words laid over the loop is measured on.
 //
-//   design-harness footage <source video> <outBase> [--start 0] [--length S] [--fade 1]
+//   design-harness footage <source video> <outBase> [--start 0] [--length S] [--fade 1] [--find-loop]
 //     [--wide 1920x1080] [--tall 720x960] [--no-tall] [--focus 0.5,0.5] [--tall-focus x,y]
 //     [--wide-kb N] [--tall-kb N] [--fps N] [--tall-source <video>]
 //
 // --start and --length pick the stretch (seconds; the rest of the source by
 // default). --fade blends the stretch's last seconds into its first, so the
 // loop is --length minus --fade long; --fade 0 only cuts, for a clip that loops
-// already. --focus is the point each crop keeps in view (0,0 top left), the
+// already. --find-loop picks the stretch itself, for a clip that does not loop
+// by itself: of every start, and every length from --length to the source's
+// end, the one whose end blends into its start most cleanly, the longest of
+// those about as clean; it prints the stretch it took and the runners-up.
+// --focus is the point each crop keeps in view (0,0 top left), the
 // tall cut's own with --tall-focus. --tall-source cuts the tall cut from a
 // second video of the same length made for an upright screen (as
 // `design-harness app-reel` writes one), the same stretch looped the same
@@ -42,13 +46,15 @@ import { basename, dirname, join, resolve } from 'node:path'
 
 import { loadSharp } from '../../lib/deps.mjs'
 import { ffmpeg, ffmpegFrames, ffmpegProbe, requireFfmpeg } from '../../lib/ffmpeg.mjs'
-import { METRICS_WIDTH, metricsHeight, motionMetrics, parseArgs, parseVideoSize } from '../image/imageLib.mjs'
+import { METRICS_WIDTH, MOTION_PIXEL_THRESHOLD, metricsHeight, motionMetrics, parseArgs, parseVideoSize } from '../image/imageLib.mjs'
 import {
   CHECK_FRAMES,
   CRF_LADDER,
   cropFor,
   encodeArgs,
+  findLoop,
   fitToBudget,
+  frameDiff,
   judgeFootage,
   loopFilter,
   loopFps,
@@ -59,7 +65,7 @@ import {
 } from './footageLib.mjs'
 
 const USAGE =
-  'Usage: design-harness footage <source video> <outBase> [--start S] [--length S] [--fade S] [--wide WxH] [--tall WxH] [--no-tall] [--focus x,y] [--tall-focus x,y] [--wide-kb N] [--tall-kb N] [--fps N] [--tall-source <video>]'
+  'Usage: design-harness footage <source video> <outBase> [--start S] [--length S] [--fade S] [--find-loop] [--wide WxH] [--tall WxH] [--no-tall] [--focus x,y] [--tall-focus x,y] [--wide-kb N] [--tall-kb N] [--fps N] [--tall-source <video>]'
 
 function fail(message, code = 1) {
   console.error(message)
@@ -68,6 +74,16 @@ function fail(message, code = 1) {
 
 const kb = (bytes) => `${Math.round(bytes / 1024)} KB`
 const pct = (v) => `${(v * 100).toFixed(1)} %`
+
+/** A video's frames, greyscale at the motion numbers' width; `fps` a second where given, else every frame. */
+function greyFrames(file, size, fps = null) {
+  const mh = metricsHeight(size.width, size.height)
+  const grey = ffmpegFrames(['-i', file, '-vf', `${fps ? `fps=${fps},` : ''}scale=${METRICS_WIDTH}:${mh},format=gray`, '-f', 'rawvideo', 'pipe:1'])
+  const frameBytes = METRICS_WIDTH * mh
+  const frames = []
+  for (let offset = 0; offset + frameBytes <= grey.length; offset += frameBytes) frames.push(grey.subarray(offset, offset + frameBytes))
+  return frames
+}
 
 /** The loop, once, losslessly enough to cut both sizes from: the blend is made a single time. */
 function makeLoop(source, stretch, fps, tmp, name = 'loop') {
@@ -97,11 +113,7 @@ async function makeCut(name, loop, base, sourceSize, size, focus, budgetKB) {
   await sharp(posterPng).webp({ quality: 78 }).toFile(poster)
   rmSync(posterPng)
 
-  const mh = metricsHeight(size.width, size.height)
-  const grey = ffmpegFrames(['-i', mp4, '-vf', `scale=${METRICS_WIDTH}:${mh},format=gray`, '-f', 'rawvideo', 'pipe:1'])
-  const frameBytes = METRICS_WIDTH * mh
-  const frames = []
-  for (let offset = 0; offset + frameBytes <= grey.length; offset += frameBytes) frames.push(grey.subarray(offset, offset + frameBytes))
+  const frames = greyFrames(mp4, size)
   const metrics = motionMetrics(frames)
 
   const every = Math.max(1, Math.floor((frames.length - 1) / (CHECK_FRAMES - 1)))
@@ -159,8 +171,22 @@ async function main() {
   const probe = ffmpegProbe(source)
   let sourceSize
   let stretch
+  const fps = loopFps(options.fps, parseFps(probe))
   try {
     sourceSize = parseVideoSize(probe)
+    if (options.findLoop) {
+      const found = findLoop(greyFrames(source, sourceSize, fps), fps, {
+        minLength: options.length,
+        fade: options.fade,
+        diff: (a, b) => frameDiff(a, b, MOTION_PIXEL_THRESHOLD),
+      })
+      console.log(
+        `Found the loop: from ${found.start} s for ${found.length} s, its end and start differing on ${pct(found.seam)} of the picture. ` +
+          `Runners-up: ${found.best.filter((b) => b.start !== found.start || b.length !== found.length).slice(0, 3).map((b) => `${b.start} s for ${b.length} s (${pct(b.seam)})`).join(', ')}.`,
+      )
+      options.start = found.start
+      options.length = found.length
+    }
     stretch = resolveStretch(options, parseDuration(probe))
   } catch (error) {
     fail(error.message)
@@ -175,7 +201,6 @@ async function main() {
       fail(`--tall-source: ${error.message}`)
     }
   }
-  const fps = loopFps(options.fps, parseFps(probe))
   const base = resolve(baseArg)
   mkdirSync(dirname(base), { recursive: true })
   const tmp = `${base}.tmp`

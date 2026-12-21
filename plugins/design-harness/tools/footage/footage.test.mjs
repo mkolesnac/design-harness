@@ -12,8 +12,11 @@ import {
   DEFAULT_TALL,
   DEFAULT_WIDE,
   cropFor,
+  STILL_FLOOR,
   encodeArgs,
+  findLoop,
   fitToBudget,
+  frameDiff,
   judgeFootage,
   loopFilter,
   loopFps,
@@ -46,6 +49,7 @@ describe('options', () => {
       fps: null,
       noTall: false,
       tallSource: null,
+      findLoop: false,
     })
   })
 
@@ -155,6 +159,13 @@ describe('the cuts', () => {
     expect(fitToBudget([33, 37], 1, () => 5000)).toEqual({ crf: 37, bytes: 5000, over: true })
   })
 
+  test('warns of a loop that reads as a still', () => {
+    const still = { movingArea: STILL_FLOOR / 10, peakFrameArea: 0, biggestStep: 0, seam: 0 }
+    expect(judgeFootage(still, { upscaled: false, over: false, budgetKB: 3000, name: 'wide', sourceWidth: 1920 })).toEqual([
+      expect.stringMatching(/a visitor sees a still/),
+    ])
+  })
+
   test('warns of a jump inside the loop, at its seam, a soft enlargement and a missed budget', () => {
     const calm = { movingArea: 0.9, peakFrameArea: 0.5, biggestStep: 0.05, seam: 0.01 }
     expect(judgeFootage(calm, { upscaled: false, over: false, budgetKB: 3000, name: 'wide', sourceWidth: 1920 })).toEqual([])
@@ -164,6 +175,36 @@ describe('the cuts', () => {
     expect(bad.join('\n')).toMatch(/the loop will jump/)
     expect(bad.join('\n')).toMatch(/1280 px wide source/)
     expect(bad.join('\n')).toMatch(/--wide/)
+  })
+})
+
+describe('finding the loop', () => {
+  test('--find-loop needs a --length and a fade, and picks the start itself', () => {
+    expect(resolveFootageOptions({ 'find-loop': true, length: '8' })).toMatchObject({ findLoop: true, length: 8, fade: 1 })
+    expect(() => resolveFootageOptions({ 'find-loop': true })).toThrow(/needs --length/)
+    expect(() => resolveFootageOptions({ 'find-loop': true, length: '8', start: '2' })).toThrow(/leave out --start/)
+    expect(() => resolveFootageOptions({ 'find-loop': true, length: '8', fade: '0' })).toThrow(/--fade above 0/)
+  })
+
+  // One-pixel frames: each frame is its brightness, so the seam is 0 where the
+  // frames that meet are equal and 1 where they differ.
+  const clip = (values) => values.map((v) => Uint8Array.of(v))
+  const diff = (a, b) => frameDiff(a, b, 8)
+
+  test('frameDiff counts the pixels that differ past the threshold', () => {
+    expect(frameDiff(Uint8Array.of(100, 100, 100, 100), Uint8Array.of(108, 109, 0, 100), 8)).toBe(0.5)
+  })
+
+  test('takes the stretch whose end meets its start, the longest of the equally clean', () => {
+    // 1 fps, 12 s: a curtain at rest (10) billows in at 4 s and stays in (200).
+    const frames = clip([10, 10, 10, 10, 200, 200, 200, 200, 200, 200, 200, 200])
+    const found = findLoop(frames, 1, { minLength: 4, fade: 1, step: 1, diff })
+    expect(found).toMatchObject({ start: 4, length: 8, seam: 0 })
+    expect(found.best[0].seam).toBe(0)
+  })
+
+  test('a source shorter than --length is refused', () => {
+    expect(() => findLoop(clip([1, 2, 3]), 1, { minLength: 8, fade: 1, step: 1, diff })).toThrow(/shorter than --length 8 s/)
   })
 })
 
@@ -198,7 +239,21 @@ describe('the CLI', () => {
     const manifest = JSON.parse(readFileSync(`${base}.json`, 'utf8'))
     expect(manifest.cuts.map((c) => c.size)).toEqual(['320x180', '120x160'])
     expect(manifest.cuts[0].webm.kb).toBeLessThanOrEqual(400)
-    expect(manifest.cuts[0].metrics.seam).toBeLessThan(0.05)
+    // A clean loop's seam is one more step: no bigger than its largest frame-to-frame change.
+    expect(manifest.cuts[0].metrics.seam).toBeLessThanOrEqual(manifest.cuts[0].metrics.biggestStep)
     expect(existsSync(`${base}.tmp`)).toBe(false)
+  }, 120000)
+
+  test.skipIf(!ffmpegAvailable())('--find-loop finds the stretch and says which it took', () => {
+    const dir = tempDir()
+    const src = join(dir, 'src.mp4')
+    spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=size=320x180:rate=12:duration=5', '-c:v', 'libx264', src])
+    const base = join(dir, 'out', 'hero')
+    const r = spawnSync(process.execPath, [BIN, 'footage', src, base, '--find-loop', '--length', '3', '--no-tall', '--wide', '320x180', '--wide-kb', '400'], { encoding: 'utf8' })
+    expect(r.stderr).toBe('')
+    expect(r.status).toBe(0)
+    expect(r.stdout).toMatch(/Found the loop: from [\d.]+ s for [\d.]+ s/)
+    const manifest = JSON.parse(readFileSync(`${base}.json`, 'utf8'))
+    expect(manifest.stretch.length).toBeGreaterThanOrEqual(3)
   }, 120000)
 })

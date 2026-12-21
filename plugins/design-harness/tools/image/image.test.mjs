@@ -426,8 +426,8 @@ describe('animate', () => {
   })
 
   test('metrics frame height keeps the aspect on an even number', () => {
-    expect(metricsHeight(1280, 720)).toBe(90)
-    expect(metricsHeight(1024, 768)).toBe(120)
+    expect(metricsHeight(1280, 720)).toBe(270)
+    expect(metricsHeight(1024, 768)).toBe(360)
     expect(metricsHeight(1000, 1)).toBe(2)
   })
 
@@ -444,7 +444,8 @@ describe('animate', () => {
   })
 
   test('codec noise under the threshold is not motion', () => {
-    expect(motionMetrics([frame(), frame([5], 110)]).movingArea).toBe(0)
+    expect(motionMetrics([frame(), frame([5], 108)]).movingArea).toBe(0)
+    expect(motionMetrics([frame(), frame([5], 109)]).movingArea).toBe(0.01)
   })
 
   test('judge: quiet loop passes, whole-frame change, invisible motion and a seam are named', () => {
