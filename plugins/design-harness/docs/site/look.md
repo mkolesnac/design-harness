@@ -604,7 +604,8 @@ A direction is written one sentence per part, and the parts hold together as one
 - **its grounds** — what the page stands on and how its sections are told apart; every
   ground clears 1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); where two
   neighbouring sections stand on grounds that differ in lightness, whether they meet at a
-  straight edge or at a seam drawn in code that the scroll reshapes (`docs/site/core.md` →
+  straight edge or at a seam drawn in code, a short mosaic fade from one ground into the
+  other that the scroll reshapes (`docs/site/core.md` →
   3 → „Graphics built in the page, and their motion" → „A seam between two grounds"),
   taken, like a field, where its material tells this audience's world; where a
   ground is loud, which block, band or field it is, and which quiet ground carries the

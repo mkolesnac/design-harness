@@ -53,8 +53,11 @@ export const SWEEP_SETTLE_MS = 1500;
  */
 export const SCROLL_WALK_STEP_PX = 20;
 
-/** How long `--scroll-frames` waits at each position for a piece the scroll redraws (a frame or two of its own loop). */
-export const SCROLL_SETTLE_MS = 300;
+/**
+ * How long `--scroll-frames` waits at each position for a piece the scroll redraws: long
+ * enough for one whose drawing eases toward the scroll position to have arrived.
+ */
+export const SCROLL_SETTLE_MS = 1000;
 
 /** How long `--scroll-frames` watches a piece at one scroll position to say whether it moves with the page at rest. */
 export const SCROLL_REST_WATCH_MS = 1000;
@@ -689,7 +692,7 @@ export const SCROLL_REPORT_MARK = 'mock-shots-scroll:';
  * apart; `heldPx` is the longest stretch of scrolling over which it stood at one
  * place in the window (a part held while the page scrolls past, as a sticky stage
  * is), 0 where it never did, and `heldFrom` the scroll position it began at; where
- * it held, a frame is added at 0.7 of the hold and one at its end, where the rules
+ * it held, a frame is added at 0.85 of the hold and one at its end, where the rules
  * that call it judge a held piece. Pure; the run code holds it as its text.
  */
 export function scrollWalk(seen, vh, frames) {
@@ -718,9 +721,9 @@ export function scrollWalk(seen, vh, frames) {
       run = 0;
     }
   }
-  // A hold is judged at 0.7 of it and at its end: a frame is always taken there.
+  // A hold is judged at 0.85 of it and at its end: a frame is always taken there.
   if (heldPx > 0) {
-    for (const y of [heldFrom + Math.round(heldPx * 0.7), heldFrom + heldPx]) if (!positions.includes(y)) positions.push(y);
+    for (const y of [heldFrom + Math.round(heldPx * 0.85), heldFrom + heldPx]) if (!positions.includes(y)) positions.push(y);
     positions.sort((a, b) => a - b);
   }
   return { start, end, positions, heldPx, heldFrom };
@@ -1014,7 +1017,7 @@ function filmLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss,
  * match is walked down the page in `SCROLL_WALK_STEP_PX` steps, reading where it
  * stands in the window at each (`scrollWalk`), then the window is captured at N
  * positions evenly apart from where it first shows to where it last does, plus
- * one at 0.7 of a hold and one at its end (`scrollWalk`) (`…-el01-s01.png` …), each after `SCROLL_SETTLE_MS`, so what the
+ * one at 0.85 of a hold and one at its end (`scrollWalk`) (`…-el01-s01.png` …), each after `SCROLL_SETTLE_MS`, so what the
  * scroll redraws (a canvas drawn on the next frame) has drawn. At the middle
  * position the part of the window the piece covers is captured twice,
  * `SCROLL_REST_WATCH_MS` apart: alike, it is still while the page stands. How a
