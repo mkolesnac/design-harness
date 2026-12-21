@@ -2054,7 +2054,18 @@ from the layout component the page imports). A whole-site run's inventory:
   a number or a confident display line carrying the section rather than paragraphs
   (`PRODUCT.md`'s perception checks — not text-heavy — and its pictures' rules: type
   wins the first screen as a picture does). A prompt asks for no more copy than that; a
-  viewport that reads as a wall of text is redone, its words cut, never set smaller.
+  viewport that reads as a wall of text is redone, its words cut, never set smaller. **The
+  words in a picture count as the screen's own:** a visitor does not know which words are
+  not meant for them, and a picture made of sentences is a wall of text in a frame. At
+  reading size its picture holds only the few words that carry the point (a name, a
+  number, a verdict, one line), about fifteen at most, which its brief names; an app's
+  rows, names and figures, seen as a screen and not read line by line, are not counted,
+  while sentences and lists of phrases are. A thing made of text (a page, a document, a
+  sheet of versions) is there to be seen: it stands whole and small, or cropped, so that
+  its design shows and not its lines, drawn finished all the same, and the one part that
+  carries the claim stands large. A visitor reads less the further they scroll, so a
+  screen's picture asks for no more reading than those above it. A point that no picture
+  can show without being read is carried by a number, a quote or a display line instead.
 - **The built page is checked as a whole page, too** — the first viewport hides what
   goes wrong below it. Its full-page screenshot, shrunk to a thumbnail, must show every
   section as one (`PRODUCT.md`'s perception checks: a section is seen to be one before
@@ -2098,17 +2109,19 @@ from the layout component the page imports). A whole-site run's inventory:
   second, third and on); in one sentence what the section tells the visitor; each
   separate thing the section claims or proves, and for each whether the heading or the
   lead says it; for each block of the section — a picture, a caption, a link with its
-  text — what it belongs to: the heading and lead, or another block; and which words it
-  takes to describe which picture. A section fails when the first thing the reader
+  text — what it belongs to: the heading and lead, or another block; which words it takes
+  to describe which picture; and how much the section asks it to read, the words in its
+  pictures counted. A section fails when the first thing the reader
   notices is neither its heading nor what carries it (a picture, a number, a quote, a
   display line); when what it took in those three seconds is not what the section tells
   the visitor, so that its lead or body must be read for the point; when it cannot say what the section tells the visitor; when it proves
   something its heading and lead do not say and that has no heading of its own (a second
   and a third proof standing under the first one's heading); when a block stands apart —
   the reader cannot connect it to the heading and lead or to another block (a second
-  picture with nothing leading to it, a caption far from what it explains); or when a
-  caption set by one picture describes another, or names an example its picture does not
-  show. A detail inside a picture of the app the reader cannot explain is the picture
+  picture with nothing leading to it, a caption far from what it explains); when a caption
+  set by one picture describes another, or names an example its picture does not show; or
+  when it asks for a lot of reading, the words in its pictures counted (above, „Every
+  first screen is checked for how much it asks the visitor to read"). A detail inside a picture of the app the reader cannot explain is the picture
   reader's (above), and a photograph used as atmosphere — a ground under a piece, a tile
   of mood — is the look's; neither is a block standing apart, and the reader's words on
   them are information — on the sheet at C, in the report on the built page. The eye's
@@ -2116,8 +2129,9 @@ from the layout component the page imports). A whole-site run's inventory:
   picture and back is how a two-column section is read. A section passes or fails on
   this reading whatever the spec or a header comment says its composition should be: a
   layout described in a record is no evidence that it reads. How plain or how bold a
-  composition is stays the direction's: the reading judges whether each block connects
-  and the section is understood, not how few things it holds.
+  composition is stays the direction's: the reading judges whether each block connects,
+  the section is understood and its words are few enough to be read, not how few things it
+  holds.
 
   Where it runs, and who acts on a failure. It runs where the run judges its own work
   against a brief or a spec that describes it: a reviewer who has read them fills in
@@ -2131,7 +2145,8 @@ from the layout component the page imports). A whole-site run's inventory:
     `docs/site/page.md` → 3 → „C"). A screen that fails only for a proof its heading does
     not say goes on the sheet marked with the reader's words, without a recompose: its
     cure is a heading or a section of its own, which is the argument agent's and the
-    writer's. So too a screen that fails only because what the reader took in its first
+    writer's; a screen that fails only for the length of its heading and lead is the
+    writer's in the same way. So too a screen that fails only because what the reader took in its first
     three seconds is its lead's point and not its heading's: it goes on the sheet marked with
     the reader's words, without a recompose. A lead the reader's three seconds show only
     repeating what the screen's heading and picture already show is named on the sheet with

@@ -469,8 +469,10 @@ settles anything.
   always sit on that calmer background, because long text on a vivid colour tires the eye
   even when it is easy to tell apart. Every picture of a direction is checked for this,
   and one that breaks it is drawn again before you see it. If it still breaks it, the
-  choice you are asked says so. A separate reader compares each direction with your
-  gallery, the pictures from the sites you admire and from designs you reacted to. A
+  choice you are asked says so. Another reader looks at each picture for a few seconds and
+  says how much it asks a visitor to read, counting the words inside the pictures. One
+  that asks for a lot is drawn again with fewer words to read. A separate reader compares
+  each direction with your gallery, the pictures from the sites you admire and from designs you reacted to. A
   direction it finds too quiet, unfinished or more like print than software is redrawn
   before you see it, and replaced by a new one if that does not help. Up to two directions
   are replaced this way. After that, one that still falls short is shown with what the

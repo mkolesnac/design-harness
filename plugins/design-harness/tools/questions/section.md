@@ -8,5 +8,6 @@ Answer in English:
 4. **What it claims or proves** — each separate thing the section claims or proves, and for each whether the heading or the lead says it.
 5. **What each block belongs to** — for each block (a picture, a caption, a link with its text): whether it belongs to the heading and lead, or to another block, or you cannot connect it to anything.
 6. **Pictures and their words** — which words describe which picture.
+7. **How much it asks you to read** — little, some or a lot, counting the words inside its pictures as well as around them, and whether on the page you would read them or scroll on. Name the words you would skip.
 
 Answer only from the picture. Do not open any other file.
