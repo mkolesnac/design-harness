@@ -1938,7 +1938,9 @@ from the layout component the page imports). A whole-site run's inventory:
   <url> --pages <page> --element <the seam's selector> --scroll-frames 6`, which must
   print `still at rest` and no `(STALLS)` (the tool scrolls the page through the piece by
   mouse-wheel notches and times every display frame: `(STALLS)` is printed where more
-  than 2 % of them, or the slowest 5 %, take over 25 ms, a page the visitor sees jerk),
+  than 2 % of them, or the slowest 5 %, take over 25 ms, a page the visitor sees jerk; on
+  a machine whose browser draws without a graphics processor, as a cloud container's
+  does, it prints `(not judged: …)` instead, which is no miss, and the run's report says that the piece's smoothness was not judged),
   and once more with `--reduced-motion` beside it, where it must
   print the same and the band keeps one shape in every frame; its frames are judged as a field's are, by the
   atmosphere its direction names and beside no craft-bar piece. A seam whose frames
@@ -1993,8 +1995,8 @@ from the layout component the page imports). A whole-site run's inventory:
   --scroll-frames 8`, which must print a hold of between
   `1.50` and `2.00 screens`, and once more with `--reduced-motion` beside it, where it must
   print `held for 0 px` and `still at rest`; its frames are judged as every moving piece's
-  are, beside the craft bar's moving pieces (below). One held for less or more, whose line
-  prints `(STALLS)`, whose frames show the opening's growth bunched into one or two steps
+  are, beside the craft bar's moving pieces (below). One held for less or more, whose line prints `(STALLS)` (its wheel pass, and a `(not judged: …)` line, which is no
+  miss and is named in the report: „A seam between two grounds", above), whose frames show the opening's growth bunched into one or two steps
   of the walk, whose first frame at any width shows the hero short of the window, the
   field cut off inside it, the opening empty or the hero's words not whole, a frame where
   the opening crosses the hero's words, a picture in the opening too

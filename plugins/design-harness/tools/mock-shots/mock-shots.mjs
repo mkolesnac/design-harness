@@ -77,7 +77,9 @@
  *      captured twice a second apart at the middle position), how smoothly
  *      it plays as a mouse wheel scrolls through it (100 px notches 300 ms apart,
  *      every display frame timed: the 95th-percentile and slowest frame, the
- *      share over 25 ms, "(STALLS)" past 2 % or a 95th percentile over 25 ms),
+ *      share over 25 ms, "(STALLS)" past 2 % or a 95th percentile over 25 ms,
+ *      or "(not judged: …)" where the browser draws without a graphics
+ *      processor, as a cloud container's does, whose frame times judge the machine),
  *      and the scroll position of each frame: what a part the
  *      scroll drives does, for a session that cannot scroll (a hero that opens into
  *      the next section, a seam between two grounds: `docs/site/core.md` → 3 →
