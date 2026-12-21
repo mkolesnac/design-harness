@@ -1610,15 +1610,17 @@ from the layout component the page imports). A whole-site run's inventory:
   with the reader's placement and reason: choosing among directions is the owner's, and a
   pair toned down first is a direction the owner never saw (a screen past
   `docs/site/look.md` → 3a → „Loud colour is spent, never spread" was made again by that
-  rule, before this reading, and never for the reader's placement). One it places too quiet, or
-  calls a wireframe, a generated template or a dashboard, is below the craft bar's floor
-  and is written again once before the sheet. The exceptions are those `docs/site/look.md`
-  → 3 → „Then the pairs are read against the calibration gallery" names. A pair placed
-  too quiet is not below it where it is the round's quiet one, where the owner's note asks
-  for less („too loud", „busy"), or where „The craft bar" is empty; a pair drawn as an HTML
-  sketch, without the picture maker, is not below it for being called unfinished. A pair
-  the owner changed, two combined, and a pair either of whose screens is at its second
-  render are not written again.
+  rule, before this reading, and never for the reader's placement). One it places too
+  quiet, or calls a wireframe, a generated template, a dashboard, or nostalgic or
+  analogue, is below the craft bar's floor and is written again once before the sheet, and
+  replaced by a new direction where that does not lift it, as `docs/site/look.md` → 3 →
+  „Then the pairs are read against the calibration gallery" says, which also names the
+  exceptions. A pair placed too quiet is not below it where the owner's note asks for less
+  („too loud", „busy"), or where „The craft bar" is empty; one called nostalgic or
+  analogue is not where the owner's words or the site's records ask for such a look; a
+  pair drawn as an HTML sketch, without the picture maker, is not below it for being
+  called unfinished. A pair the owner changed and two combined are neither written again
+  nor replaced.
   On a language pair the directions agent
   starts the reading, after its likeness reading (`docs/site/look.md` → 3 → „B. The
   language" → „Then the pairs are read against the calibration gallery"). **A stage C first screen the reader places too quiet,

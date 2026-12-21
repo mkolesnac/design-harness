@@ -170,9 +170,10 @@ pick".
     drawn the direction's look, the owner picks it as drawn, and it is neither made again
     nor returned as wrong, and the live first screen, the coded pair, the first screens C draws
     from it and the build keep it. A render that breaks any of these rules where the owner's words did not ask for it is made once
-    more, its prompt put right. No screen is rendered more than twice before a sheet, one
-    whose app came out as a small card included, and one that still breaks a rule goes on
-    the sheet with what the built page will show in its place leading its caption („Built,
+    more, its prompt put right. No screen is rendered more than twice in one language for
+    a broken rule, one whose app came out as a small card included; a render one of the
+    two readings below asks for is counted apart, so that a wrong word in a picture never
+    costs a look its redraw. One that still breaks a rule goes on the sheet with what the built page will show in its place leading its caption („Built,
     it differs: …"), which the directions agent returns beside the render, and the option's
     description in the question says it too, in plain words (`docs/engine/steps.md` → 4 →
     „The question decides"), so the owner picks knowing what the build will not keep: the
@@ -195,10 +196,8 @@ pick".
     (`<scratchpad>/likeness-candidates.md` gives the direction of each `c<n>.png`) is
     named, and is written again as a language of its own, changed in what
     the reader says it shares and still differing from the other two as 3a says, and both
-    its screens are rendered again with any other fault of theirs put right — their second
-    render. Where either of its screens is already at its second render, the direction is
-    not written again, so its pair keeps one language: it goes on the sheet with the site it
-    reads as in its caption (each site its renders are named for, where they name two). The renders made again are read
+    its screens are rendered again with any other fault of theirs put right, once, however
+    often a broken rule had them rendered before. The renders made again are read
     once more, alone, copied as `c1.png` … into `<scratchpad>/likeness-2/candidates/` and
     read with `--out-dir <scratchpad>/likeness-2` beside the same references, their key in
     `<scratchpad>/likeness-2-candidates.md`. The directions agent returns, beside its
@@ -211,8 +210,8 @@ pick".
     two combined, is read so too, but a direction the reader names there is not written
     again, since the owner picked it: it goes on the sheet with the site it reads as in its
     caption. A language set by the stop's last answer is not read. One still named goes on
-    the sheet with the
-    site it reads as in its caption. A reading that fails is printed so on the sheet, and
+    the sheet with the site it reads as in its caption (each site its renders are named
+    for, where they name two). A reading that fails is printed so on the sheet, and
     nothing is rendered for it. With „The craft bar" empty there is no reading.
   - **Then the pairs are read against the calibration gallery**, once the likeness
     readings are back (at once, where none ran), by the reader `docs/site/core.md` → 3 →
@@ -225,8 +224,10 @@ pick".
     pictures>"`, the gallery's pictures as that passage lists them, `references/`
     included, passed by their paths and never opened. It returns the answers with its
     renders. A direction either of whose renders the reader places too quiet, or calls
-    unfinished (its „Finished or not" a wireframe, a generated template or a dashboard),
-    is below the craft bar's floor (3a → „The craft bar sets how much, never what"): it
+    unfinished (its „Finished or not" a wireframe, a generated template, a dashboard, or
+    something nostalgic or analogue, this last not where the owner's words or the site's
+    records ask for a look of print or of the past), is below the craft bar's floor (3a →
+    „The craft bar sets how much, never what"), the round's quiet one like the others: it
     is written again with more of what the reader's words point to (its finish, where it
     is called unfinished), else of whichever of its colour, its depth or its finish its
     card holds least of beside the craft bar's ambition, by its own means, its colour spent
@@ -234,22 +235,28 @@ pick".
     never sharing with one of them both its ground's tone and its palette's temperature
     where 3a → „Three sites at a glance" leaves them open (that passage says how they
     differ under a pin), and never
-    towards the gallery picture the reader names closest, and both its screens are rendered again — their second render. The round's
-    quiet one is written again only where it is called unfinished: placed too quiet, it
-    is not below the floor, and goes on the sheet as drawn, the reader's placement and
-    words in its caption. Where either of its screens is already at its second render,
-    it goes on the sheet as it stands, the reader's words in its caption. The renders made
-    again are read once more, alone, for likeness as above, in folders numbered on from
-    the last, and against the same gallery, into `<scratchpad>/gallery-2/` the same way,
-    and a direction still placed so goes on the sheet with the reader's words. One placed
+    towards the gallery picture the reader names closest, and both its screens are
+    rendered again, once, however often a broken rule or the likeness reading had them
+    rendered before. The renders made again are read once more, alone, for likeness as above, in folders numbered on from
+    the last, and against the same gallery, into `<scratchpad>/gallery-2/` the same way.
+    **A direction still below the floor is replaced, not shown:** the directions agent
+    writes a new one from another idea of how this page sells to this audience, still a
+    visual world of its own beside the other two, and not the failed one with a part
+    changed; its card and both its screens are made, held to the rules above and read as
+    the first three were, in folders numbered on, and it is written again once where a
+    reading asks for it. A round replaces at most two directions, a replacement that fails
+    in its turn counted. Past that, a direction below the floor goes on the sheet with the
+    reader's words in its caption: the owner is there to choose between looks they could
+    use, and one good look beside two rejected ones is no choice. The directions agent
+    returns each direction it replaced, in a line with the reader's words. One placed
     right or too loud, and not called unfinished, goes on the sheet as drawn, nothing
     redrawn for its place (3a → „Loud colour is spent, never spread" is held before the
     readings, above). Where the owner's note asks for less
-    („too loud", „busy"), a pair placed too quiet is not below the floor: it is not written
-    again, and goes on the sheet with the reader's words. With „The craft bar" empty there
+    („too loud", „busy"), a pair placed too quiet is not below the floor: it is neither
+    written again nor replaced, and goes on the sheet with the reader's words. With „The craft bar" empty there
     is no floor in amounts (3a → „The craft bar sets how much, never what"): a pair placed
-    too quiet is not written again for it, and goes on the sheet with the reader's words;
-    one called unfinished is written again as above. Without the picture maker
+    too quiet is neither written again nor replaced for it, and goes on the sheet with the
+    reader's words; one called unfinished is written again, and replaced, as above. Without the picture maker
     (`docs/site/core.md` → „Build paths" → „Without image generation") the pairs are HTML
     sketches. The directions agent writes each direction's two sketches into
     `<scratchpad>/sketches/<n>/` as `hero.html` and `feature.html`, with every file they
@@ -568,7 +575,9 @@ a direction reaches it by the means its own idea chooses, and is never written t
 kind, a lead or an arrangement because the sites use it. One direction of the three at
 most stands at the bar's quiet end, less colour and little or no motion, where its own
 idea is a quiet one; it is never quieter than the bar's quietest site, and its card says
-that it is the quiet one. Where a second direction would stand there, or stay still, it
+that it is the quiet one. Quiet is an amount of colour and motion, never of finish: the
+gallery reading holds it to the same floor as the other two (3 → „Then the pairs are read
+against the calibration gallery"). Where a second direction would stand there, or stay still, it
 is rewritten before anything is rendered, save in the three cases below. Each card says in one line how its colour, its depth, its
 pictures and its motion reach that amount. Where the owner's note asks for less („too
 loud", „busy"), the floor is the bar's quietest site: any direction may stand at the quiet
