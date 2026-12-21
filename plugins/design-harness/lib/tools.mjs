@@ -167,6 +167,12 @@ export const TOOLS = [
     summary: 'WCAG contrast of hex colour pairs against the text, large/UI and ground floors, and whether two strong hues clash',
   },
   {
+    name: 'glare',
+    run: 'node',
+    path: 'tools/glare/glare.mjs',
+    summary: 'how much of a screen is in loud colour, its loud hues, and how much is an empty stretch of one flat loud colour',
+  },
+  {
     name: 'vision',
     run: 'node',
     path: 'tools/vision/vision.mjs',

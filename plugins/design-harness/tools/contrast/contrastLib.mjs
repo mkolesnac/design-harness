@@ -58,6 +58,20 @@ export function parseContrastArgs(argv) {
 
 /** A colour is strong from this OKLCH chroma up: tinted neutrals sit near 0.01–0.03, accents near 0.12–0.20. */
 export const STRONG_CHROMA = 0.1;
+/**
+ * A colour is loud from this OKLCH chroma and this lightness up: strong colour
+ * that glows (a vivid blue, an orange, a lime at full strength), not a deep dark
+ * of a hue nor a pale or muted tint. Running text — more than two lines: a
+ * lead, a list, a card's body — never sits on a loud ground, whatever its
+ * ratio (`docs/site/look.md` → 3a → „Loud colour is spent, never spread");
+ * `glare` measures how much of a screen is loud.
+ */
+export const LOUD_CHROMA = 0.13;
+export const LOUD_LIGHTNESS = 0.4;
+
+/** Whether an OKLCH colour `{ L, C }` is loud. */
+export const isLoud = ({ L, C }) => C >= LOUD_CHROMA && L >= LOUD_LIGHTNESS;
+
 /** Two strong hues this many degrees apart or more clash. */
 export const CLASH_HUE = 60;
 
@@ -78,7 +92,7 @@ export function clashes(fg, bg) {
   return fg.C >= STRONG_CHROMA && bg.C >= STRONG_CHROMA && hueDistance(fg.h, bg.h) >= CLASH_HUE;
 }
 
-/** The pair's ratio; per floor, whether it clears it; each colour's OKLCH; and whether the hues clash. */
+/** The pair's ratio; per floor, whether it clears it; each colour's OKLCH; whether the hues clash; and whether the ground is loud. */
 export function ratePair({ fg, bg }) {
   const ratio = contrast(hexLuminance(fg), hexLuminance(bg));
   const f = hexOklch(fg);
@@ -89,13 +103,18 @@ export function ratePair({ fg, bg }) {
     fg: f,
     bg: b,
     clash: clashes(f, b),
+    loudGround: isLoud(b),
   };
 }
 
-/** One line per pair: `4.16  text ✗  large/UI ✓  ground ✓  hues ✓  muted: #6e7a74 on #f7f7f4  (chroma 0.02 on 0.00)`. */
+/**
+ * One line per pair: `4.16  text ✗  large/UI ✓  ground ✓  hues ✓  running text ✓  muted: #6e7a74 on #f7f7f4  (chroma 0.02 on 0.00)`.
+ * `running text ✗` says the ground is loud: a headline, a label or a button may
+ * sit on it, running text may not.
+ */
 export function formatPair(pair) {
-  const { ratio, passes, fg, bg, clash } = ratePair(pair);
-  const marks = [...passes.map((p) => `${p.name} ${p.ok ? '✓' : '✗'}`), `hues ${clash ? '✗' : '✓'}`].join('  ');
+  const { ratio, passes, fg, bg, clash, loudGround } = ratePair(pair);
+  const marks = [...passes.map((p) => `${p.name} ${p.ok ? '✓' : '✗'}`), `hues ${clash ? '✗' : '✓'}`, `running text ${loudGround ? '✗' : '✓'}`].join('  ');
   const name = pair.label ? `${pair.label}: ` : '';
   return `${ratio.toFixed(2).padStart(5)}  ${marks}  ${name}${pair.fg} on ${pair.bg}  (chroma ${fg.C.toFixed(2)} on ${bg.C.toFixed(2)})`;
 }
