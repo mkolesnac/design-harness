@@ -250,8 +250,11 @@ neither. Its sections:
   - **A person** in a picture is never presented as a customer or a colleague unless
     they are one and consented.
   - **Moving pictures as stills first:** a generated moving picture is proposed as its
-    still and its clip made only on the owner's word (`docs/engine/steps.md` → 4 → „What
-    the run decides itself" → „A generated moving picture is built as its still");
+    still and its clip made only on the owner's word, save the loop of a hero's depth
+    picture, which a run makes (`docs/engine/steps.md` → 4 → „What the run decides
+    itself" → „A generated moving picture is built as its still"; `docs/site/pictures.md`
+    → „Depth pictures"). A `PRODUCT.md` that still has the line as setups wrote it before,
+    without the depth picture's loop, is read the same;
     motion built in the page's own code is part of the design.
   - **Footage shows the real thing:** a video section's loop is the owner's own footage of
     the product's place, things or people, or, for software, the app itself at work,

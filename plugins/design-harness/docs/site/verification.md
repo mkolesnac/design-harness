@@ -69,6 +69,9 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   picture's sources record lists, each read letter by letter on the render
   (`docs/site/core.md` → „Build paths"); no person presented as a customer, a colleague
   or a real customer's business.
+- **A depth picture** (`docs/site/pictures.md` → „Depth pictures"): its three shots as the
+  pointer crosses it and its film under reduced motion, judged as that section's
+  „Checked" says.
 - **The page's language** (`surfaces.<s>.language`) everywhere: nothing in another language; every
   letter the language preset lists among its diacritics drawn on every label (the face
   carries the preset's `glyphSubset`, `docs/site/records.md` → „The glyph subset gates a
