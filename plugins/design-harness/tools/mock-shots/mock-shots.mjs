@@ -11,7 +11,7 @@
  *   design-harness mock-shots <dir> --base http://localhost:4321 \
  *        --pages /,/pricing/,/features/invoices/ --viewports 1366x768,1920x1080,390x844 --slices
  *   design-harness mock-shots <dir> --base http://localhost:4321 \
- *        --pages /,/pricing/ --element "figure.picture" [--element-wait 3000]
+ *        --pages /,/pricing/ --element "figure.picture" [--element-wait 3000] [--sweep]
  *   design-harness mock-shots <dir> --base http://localhost:4321 \
  *        --pages / --css ".hero h1{visibility:hidden!important}"
  *   design-harness mock-shots <dir> --base https://example.com --pages / --slices --dismiss-consent --signed-out
@@ -58,7 +58,11 @@
  *      who asks for reduced motion (`prefers-reduced-motion: reduce`), and one
  *      line per match says whether it "stands still" or "MOVES": an animation
  *      longer than a display frame that ran on it from the load on (CSS, Web
- *      Animations or SVG's own), however short, or frames that are not all alike; with
+ *      Animations or SVG's own), however short, or frames that are not all alike;
+ *      with --sweep beside --element (and no --frames) also each match as the
+ *      pointer crosses it at half its height, <out>/<page>-<width>-el01-left.png,
+ *      -centre.png, -right.png, each after the piece has settled 1.5 s: what a picture drawn with depth does under a
+ *      visitor's hand (`docs/site/pictures.md` → „Depth pictures"); with
  *      --css RULES (repeatable) or --css-file PATH every page gets that
  *      stylesheet before anything is captured (never the comparison sheet);
  *      with --dismiss-consent, a cookie or consent dialog (one floating over
@@ -109,7 +113,7 @@ import {
   resolveCompareImages,
 } from './mockShotsLib.mjs';
 
-const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS] [--reduced-motion]] [--css RULES]… [--css-file PATH]… [--dismiss-consent] [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME] [--signed-out]`;
+const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS] [--reduced-motion] | --sweep] [--css RULES]… [--css-file PATH]… [--dismiss-consent] [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME] [--signed-out]`;
 
 /** Rewrites an image path so the static server can serve it: absolute → /abs/…, relative → as is. */
 function sheetSrc(path) {
@@ -188,6 +192,7 @@ async function main() {
       hideCss,
       dismissConsent: opts.dismissConsent,
       reducedMotion: opts.reducedMotion,
+      sweep: opts.sweep,
       captures,
       shotsDir,
       compare,

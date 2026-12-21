@@ -19,6 +19,7 @@ import {
   SCROLL_SETTLE_CAP_MS,
   buildCompareHtml,
   isNumberedCapture,
+  SWEEP_SETTLE_MS,
   parseElementGroup,
   joinInjectedCss,
   buildRunCode,
@@ -156,6 +157,38 @@ describe('comparison sheet', () => {
     expect(html).toContain('<h4>A &lt;now&gt;</h4>');
     expect(html).toContain('src="x&quot;y.png"');
     expect((html.match(/<div class="c">/g) || []).length).toBe(2);
+  });
+});
+
+describe('--sweep', () => {
+  test('needs --element, and stands alone beside --frames and --dismiss-consent', () => {
+    expect(parseArgs(['m', '--pages', 'd.html', '--sweep']).error).toMatch(/--sweep needs --element/);
+    expect(parseArgs(['m', '--pages', 'd.html', '--element', 'canvas', '--sweep', '--frames', '4']).error).toMatch(/without --frames/);
+    expect(parseArgs(['m', '--pages', 'd.html', '--element', 'canvas', '--sweep', '--dismiss-consent']).error).toMatch(/without --frames/);
+    expect(parseArgs(['m', '--pages', 'd.html', '--element', 'canvas', '--sweep']).sweep).toBe(true);
+  });
+
+  test('moves the pointer across each match and captures it settled at the left, the centre and the right', () => {
+    const code = buildRunCode({
+      baseUrl: 'http://h',
+      element: '.hero canvas',
+      sweep: true,
+      captures: planCaptures(['/'], ['1366x768']),
+      shotsDir: '/s',
+      compare: null,
+    });
+    expect(code).toContain('page.mouse.move(box.x + box.width * at, box.y + box.height / 2, { steps: 12 })');
+    expect(code).toContain(`page.waitForTimeout(${SWEEP_SETTLE_MS})`);
+    expect(code).toContain('[["left",0.1],["centre",0.5],["right",0.9]]');
+    expect(code).toContain("'-' + name + '.png'");
+    expect(() => new Function(`return (${code})`)).not.toThrow();
+    expect(buildRunCode({ baseUrl: 'http://h', element: 'canvas', captures: [], shotsDir: '/s', compare: null })).not.toContain('page.mouse.move');
+  });
+
+  test('its captures are listed with the match they belong to', () => {
+    expect(isNumberedCapture('index-1366-el01-left.png', 'index-1366-el')).toBe(true);
+    expect(isNumberedCapture('index-1366-el01-right.png', 'index-1366-el')).toBe(true);
+    expect(isNumberedCapture('index-1366-el01-up.png', 'index-1366-el')).toBe(false);
   });
 });
 
