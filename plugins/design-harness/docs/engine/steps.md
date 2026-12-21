@@ -415,10 +415,12 @@ The procedure reads the argument and sets the scope. Then:
      (`docs/engine/setup.md` → „Step 5 — Check, report and commit"), the new worktree does not hold it (a
      worktree holds only what is committed): the run writes it there the same way —
      `design-harness setup --yes` with step 0's `--surface`, `--set` and `--drop` — and commits it on
-     the run's branch, its first commit, for the owner to merge with the rest. The
-     report (7) then says what the main tree's copy needs before the merge: a file step 0
-     created is deleted (git refuses to overwrite an untracked file); a tracked file step
-     0 rewrote is restored (`git checkout -- design-harness.json`).
+     the run's branch, its first commit, merged with the rest (7 → „The merge"). The main
+     tree's copy is then what the branch makes of it, so the merge puts it aside first and
+     brings it back; where the owner has changed it since, the merge does not go through,
+     and the report says what the main tree's copy needs: a file step 0 created is deleted
+     (git refuses to overwrite an untracked file); a tracked file step 0 rewrote is
+     restored (`git checkout -- design-harness.json`).
   5. It runs step 0's two `config show` commands once more inside it.
 
   Every capture,
@@ -426,9 +428,9 @@ The procedure reads the argument and sets the scope. Then:
   then happen in one tree, on its own branch (on the account this session alone uses,
   where the surface signs in). If the run ends on „Verdict only", offer to remove the
   tree (`ExitWorktree`), once step 8's skill has reported (8) — never a tree a sync or a
-  creation started the run in, here or at any other end that offers it: its branch holds
-  the sync's commit (`docs/site/sync.md`) or the creation's other work
-  (`docs/engine/create.md`); a run that was resumed removes its tree as
+  creation started the run in, here or at any other end that offers it: that sync or
+  creation removes its tree itself when its work is done (`docs/site/sync.md` → „Step 8 —
+  Record, report, and what comes next"; `docs/engine/create.md` → „The end"); a run that was resumed removes its tree as
   `docs/engine/saved-run.md` → „The end of a run" says, here and wherever these docs say
   `ExitWorktree`. A reading-only run — one that by its arguments builds nothing,
   as a `--spec` or a `--verify` run („Spec and verify modes") — enters none, save where
@@ -944,9 +946,9 @@ step.
   (`docs/ui/core.md` → 3 → „Rework" → „Where it moves"; `docs/site/core.md` → 3 →
   „Graphics built in the page, and their motion"); under reduced motion it stands as its final frame (an interactive element, on its item chosen at rest, not the start of its loop: `docs/site/interactive.md` → „The maker" → „4. How it behaves").
 
-Nothing lands until the owner merges the run's branch, with the project's own workflow
-(the run never merges, step 7) — so every one of these is the user's to undo after
-seeing the result.
+All of it lands on the owner's branch when the run reports (7 → „The merge"), as a
+correction asked after it does — so every one of these is the user's to undo after seeing the result: by asking
+for a change, or by reverting the run's commits (a fast-forward leaves no merge commit).
 
 **A choice between pictures is made on one sheet.** It holds for the direction question and
 for every stop of the procedures whose options are pictures: looks, layouts, screens, a
@@ -1105,7 +1107,7 @@ without seeing any screenshot:
     another account than the saved sign-in's (an empty account's zero state), is not
     overlaid, and the report names it so;
   - commit the build on the run's branch (one sentence in the project's style; nothing
-    reaches the integration branch: the owner merges), then run the surface's checks —
+    reaches the owner's branch before the report merges it, 7 → „The merge"), then run the surface's checks —
     each command of `surfaces.<s>.checks`, in order, once, immediately before
     reporting, scoped to what the diff touched where a check takes a scope (a check may
     need the committed tree). One test run at a time — never two live, never
@@ -1328,21 +1330,41 @@ for steps 2–5, and the build is someone else's:
   command the owner starts for it: for the facts `/design-harness:improve <the site>` with
   nothing after it, the sync that brings them and the site's pages up to date together; for the digest a site's record task,
   named on the project's site surface whatever the run's surface.
-- Where the run committed the settings file step 0 wrote in its worktree (1 → „Isolation", item 4),
-  what the main tree's copy needs before the merge.
+- Where the run committed the settings file step 0 wrote in its worktree (1 → „Isolation", item 4)
+  and the merge did not go through for it, what the main tree's copy needs.
+- **The merge.** A run that built, or committed anything on its branch, merges it into
+  the branch the owner's main tree has checked out once everything above is written and
+  before the report is shown: `design-harness run merge`, from the run's worktree. It
+  fast-forwards that branch where it can, else makes one merge commit; where the branch
+  holds nothing new, it says so and nothing changes. Where it merges nothing else — the
+  owner holds uncommitted changes to a file the branch changes, the main tree is on no
+  branch, or the merge conflicts and was undone — the report says so in one line, with what
+  the command printed, and the branch stays for the owner. A run that worked in a worktree
+  the owner's session already sat in when the command began (1 → „Isolation") merges
+  nothing, since that branch holds more than the run, and its report names the branch; a
+  design run a sync started, in a worktree the sync entered itself, merges as any run. A run that is a part of a creation merges nothing:
+  the creation merges (`docs/engine/create.md` → „7 — The report"). Under `auto`, `--spec`
+  and `--verify` nothing is merged: the caller decides what happens to the branch. **Every
+  commit the run makes on its branch after the report** — a correction the owner asks for,
+  the lessons, a settle — is merged the same way once it is made, and the message that
+  reports that commit says in one line that it is merged, or why not. So is a lessons commit on
+  the branch of a run that built nothing and committed nothing before it (ended on „Verdict
+  only").
 - **The branch and the preview link.** A run that built has committed its work on its
-  worktree's branch; the report ends with the branch's name and the preview link above
+  worktree's branch and merged it (above); the report ends with the line „Merged
+  `<the run's branch>` into `<the owner's branch>`" (or why not, with the run's branch's name) and the preview link above
   — with, where the run started the server the link points at, its port, how to stop
   it, the time it stops by itself and the command that starts it again (1 → „The
   surface's dev server") — followed only by the lessons line (below) and the one line
   the procedure names for a question it asks at the end of the run, where it asks one
   (the site's settle line, `docs/site/settle.md` → „Who asks it, and when"). A
   run that built nothing but committed something alone on its branch (a record a step
-  wrote, a record's line) ends its report with the branch's name and those commits, for
-  the owner to merge, and the lessons line. Under `auto` the report to the caller names the branch and its
-  commits and carries no preview link („Unattended runs (`auto`)"). The run never
-  merges: the user looks at the running result, asks for changes here, and merges the
-  branch with the project's own workflow when it is done. A question the procedure asks
+  wrote, a record's line) ends its report with the branch's name and those commits, merged as above, and the
+  lessons line. Under `auto` the report to the caller names the branch and its
+  commits, never merged, and carries no preview link („Unattended runs (`auto`)"). The
+  user looks at the running result through the preview link, the same work their own
+  branch now holds, and asks for changes here; the
+  run's worktree stays, serving the preview, until the work is done (8). A question the procedure asks
   at the end of a run (the site's settle question) is asked after the report, never
   under `auto`.
 - **The lessons line.** Every report — a run's that built nothing, and under `auto`,
@@ -1404,11 +1426,22 @@ argument):
 
 When the user abandons the work, the run names its lessons in one line instead. A
 removal of the worktree a run offers when it ends building nothing (1 → „Isolation";
-4 → „Nothing is worth changing") is offered only once the skill has reported, and none
-where it committed a lesson on the run's branch. The skill walks the
+4 → „Nothing is worth changing") is offered only once the skill has reported; where the
+skill committed a lesson on the run's branch, none is offered: the lesson is merged, and the
+worktree goes as below. The skill walks the
 session — the run, and every change the owner asked for after it — routes each lesson
 as below, asks for them in one question, and writes only what the owner approves, committed on the
-run's branch (under `--spec`, into the spec's „Records the build writes"). The saved
+run's branch and merged (7 → „The merge"; under `--spec`, into the spec's „Records the build writes"). **The
+worktree goes once the work is done:** a run that entered one, committed something on its
+branch and merged all of it removes it (its branch, merged, stays) after the question the procedure
+asks at the end, unasked, since nothing on it is left unmerged. It first stops any server it
+started from it (1 → „The surface's dev server") and checks the merge once more:
+`design-harness run merge` from the worktree prints that the branch is merged already and
+`git status --porcelain` prints nothing. Then `ExitWorktree` with `remove` and
+`discard_changes`, since the tool counts the merged commits as the branch's own and refuses
+them otherwise. One whose last merge did not go through, or whose check finds anything,
+keeps it, saying so with the branch's name. A run that committed nothing on its branch offers
+the removal instead, as 1 → „Isolation" says. The saved
 run is closed last, after the question the procedure asks at the end and any removal of the
 worktree (`docs/engine/saved-run.md` → „The end of a run"). The owner, or a project's own end-of-session command, starts the same skill when the session goes
 on past the run (7 → „The lessons line").

@@ -1163,7 +1163,7 @@ name and the path within it>)"; a point the owner struck stays out, and so does 
 unchecked (`docs/engine/create.md` → 2b). The „Read from"
 line, where the run asked for it, is written too, under the „Stage" line. The file's opening is brought in line as `docs/site/facts.md` → „Step 3 —
 Re-check what the file already says" → „A visitor with no frustration" says. An Open line for it leaves the facts' „Open" list. The stamp stays, since nothing else was checked, and the
-report names the lines: the merge is the owner's yes to them. A run that builds nothing
+report names the lines, for the owner to correct by asking. A run that builds nothing
 writes none, save a correction of a line the setup listed (above); in a
 creation, the creation itself takes out a line struck there (`docs/engine/create.md` → 5).
 

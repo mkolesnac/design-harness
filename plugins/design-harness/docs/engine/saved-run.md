@@ -258,7 +258,8 @@ it is:
 - **A run that built** is saved at step 7 as „7 — Report", a sync at its Step 8 as „8 —
   Report": by that name it is no longer offered as unfinished. When the owner says the
   work is done, once step 8's skill has reported and any question the procedure asks at
-  the end is answered, `design-harness run finish` removes its record; the branch stays.
+  the end is answered, and its merged worktree is removed (`docs/engine/steps.md` → 8),
+  `design-harness run finish` removes its record; a branch the merge left stays.
 - **A run that ends building nothing**, and one under `--spec`, once it has reported and
   step 8's skill has too, runs `design-harness run finish`.
 - **A setup** runs `design-harness run finish` right after its report

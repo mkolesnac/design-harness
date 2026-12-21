@@ -54,8 +54,8 @@ conversation. `auto` last: an unattended caller (below).
 
 - **The run asks it itself, at its end**: when the owner says the work is done
   (`docs/engine/steps.md` → 8), after any corrections to the build and the learnings
-  step 8 files then (`/design-harness:lessons`), before the owner merges the
-  run's branch. The run's report (step 7) ends, after the branch, the preview link and
+  step 8 files then (`/design-harness:lessons`), before the run's worktree is
+  removed (there). The run's report (step 7) ends, after the branch, the preview link and
   the lessons line, with one line saying the question comes then, so the owner answers
   after any
   corrections to the build. The run reads this doc and asks its question; nothing else
@@ -86,8 +86,8 @@ a pick at a stop — that they want this look or this page kept as it stands: th
 „Settle …" comes first, carries the mark, and quotes those words in its description. A
 „Keep today's page" picked at the compositions or first-screens stop keeps the page for
 that run and is not such a word. Both keep the work: never offer „throw it away" here —
-the owner has said the work is done. Either way the work stays committed on the run's
-branch, which the owner merges with the project's own workflow; the run never merges.
+the owner has said the work is done. Either way the work stays committed, and merged into
+the owner's branch (`docs/engine/steps.md` → 7 → „The merge").
 
 **The look:**
 
@@ -114,8 +114,9 @@ branch, which the owner merges with the project's own workflow; the run never me
 In the run's tree, as a commit on the run's branch after the work (or alone on that
 branch where the run built nothing), so the answer is merged with the work — written by
 one background agent, the records with Edit and the pictures moved with `git mv`, each
-path written out. Where the report has already ended, the run then says in one line
-the branch and that commit, for the owner to merge:
+path written out, and merged as `docs/engine/steps.md` → 7 → „The merge" says of a commit
+after the report. Where the report has already ended, the run then says in one line that
+commit and that it is merged:
 
 - **„Settle on this look":** set the first line of `IDENTITY.md` to
   `look: settled <today>` and put the owner's answer under it as the owner's words

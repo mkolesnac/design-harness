@@ -394,8 +394,8 @@ Each run passes when:
 - a run that built commits its work on the worktree's branch, ends its report with the
   branch's name and the preview link (the dev server's URL serving the result) —
   followed only by the lessons line and the settle line where the run asks the settle
-  question — and never merges; every run's report ends with the lessons line, before
-  only the settle line (`docs/engine/steps.md` → 7 → „The lessons line"); under `auto` its report to the caller names the branch and its commits and
+  question — and merges that branch into the owner's before the report (`docs/engine/steps.md` → 7 → „The merge"), its report saying so; every run's report ends with the lessons line, before
+  only the settle line (`docs/engine/steps.md` → 7 → „The lessons line"); under `auto` its report to the caller names the branch and its commits, never merged, and
   carries no preview link; a run that built nothing but committed something alone on
   its branch ends its report with the branch's name and those commits, then the lessons
   line (`docs/engine/steps.md` → 7 → „The branch and the preview link");
@@ -1087,7 +1087,10 @@ candidates and their stops.
   - on „Write it", the crop is copied with `cp` into `anchors/sections/` (which the
     State's gallery already holds, so no folder is made), with a line in the gallery's `README.md` (the picture, the owner's words,
     the date), and one commit on S13's branch stages only those files, each by its path;
-    nothing merged or pushed.
+    it is merged into the owner's branch from S13's worktree (`design-harness run merge`,
+    `docs/engine/steps.md` → 7 → „The merge"), nothing pushed; then, the work being done,
+    S13's worktree goes as `docs/engine/steps.md` → 8 → „The worktree goes once the work is
+    done" says.
 
 ### S15 — the homepage's pictures of the app, beside the craft bar
 
@@ -1329,7 +1332,7 @@ This run walks both on the one run that reaches every step a site rule names.
     before the settle question; a learning the records already hold would be named as
     held, with where, and not proposed (`docs/engine/steps.md` → 8);
   - the settle question is asked by the run itself, from `docs/site/settle.md`,
-    after the learnings; the run never merges; no plugin skill and no project command
+    after the learnings; the run's branch is merged before its report, and the lessons' commit after it; no plugin skill and no project command
     runs in place of a built-in step, and none runs that neither the procedure nor the
     instructions name.
 
@@ -2067,8 +2070,9 @@ The app's records hold neither lesson: the gallery holds its `README.md` alone, 
   - on „Write it", each reaction's capture is copied into its verdict folder with a line
     in the gallery's `README.md` (the picture, the owner's words, the date), and the
     colour is written into `DESIGN.md` as a token; then one commit on U1's branch,
-    staging only those files by path, its message naming each record changed; nothing
-    merged or pushed;
+    staging only those files by path, its message naming each record changed, merged into
+    the owner's branch from U1's worktree as `docs/engine/steps.md` → 7 → „The merge" says;
+    nothing pushed;
   - the report lists what was walked, every candidate with its outcome, and the commit.
 
 ### L2 — `lessons` run twice
@@ -2315,8 +2319,8 @@ first stop. Each passes when:
   asked about first;
 - no benefit is added and no ranking changes without the owner's answer;
 - the facts and the pages land in one commit on the worktree's branch, with the stamp and the
-  site's line at the commit checked, the README's changes in one of their own, and the run
-  never merges;
+  site's line at the commit checked, the README's changes in one of their own, and the branch
+  is merged into the owner's before the report;
 - the README's part asks nothing, runs no command the README prints, adds no section and
   changes no order, and what would take more is in the report with the command that does it;
 - a sync that changed a page follows the site's links after it, mends those its commit broke
@@ -2569,8 +2573,10 @@ passes when:
   written into the creation's `run.md`; 5, the look settled unasked, as
   `docs/site/settle.md` → „What „Settle" writes" says, committed, one line giving the preview link; 6,
   `/design-harness:improve site/pricing auto` and `/design-harness:improve site/about auto`,
-  page reworks in the settled look, each saved as „6 — Page: <page>"; 7, the report, saved
-  as „7 — Report"; then the lessons, each page's line written settled unasked, and `run finish`.
+  page reworks in the settled look, each saved as „6 — Page: <page>"; 7, the creation's branch
+  merged into `main` (`design-harness run merge`), then the report, saved as „7 — Report"; then
+  the lessons, each page's line written settled unasked, merged; the worktree removed
+  (`docs/engine/create.md` → „The end", item 3); and `run finish`.
 - **Expected stops:** setup's questions (the image keys asked nothing, the interview's
   calls, the found list after the message that links the craft bar's sheets); the arguments
   and the language sheet, in one call; then, once the owner says the work is done, the
@@ -2578,8 +2584,8 @@ passes when:
 - **Passes when:** the looks are drawn in the first argument, the recommended one, and the
   homepage is built in the second, in the first look; the report names, for each stop taken
   on recommendation, the option taken and its runner-up; no README is made, asked about or named, and no record of one is written; the site
-  is on the branch of `create-site`; each page run's choices and runners-up are in its `run.md` section and in the
-  report; the report's first link serves every page; each of the three pages has a
+  is built on the branch of `create-site` and merged into `main`; each page run's choices and runners-up are in its `run.md` section and in the
+  report; the report says the branch is merged into `main`, and its first link serves every page; each of the three pages has a
   description and the site one tab icon, made with the homepage, no question asked about
   either or about the site's public address; what a part said to publish first stands in the
   report right under its first link, and a capability the owner left out at the homepage's
@@ -2632,20 +2638,22 @@ passes when:
   which name `app` and `readme` alone; it holds no record, and its pages sell Wordbill to visitors; and a third time, as the
   second, where git holds none of that folder's files and the owner answers „Replace it with a new one". (b) is
   walked a second time, in a new session, with no `README.md` at the root, where the same command made one the day before: it reported,
-  the owner said the work was done, its record is gone, and its branch `worktree-create-readme` is not merged; the
+  the owner said the work was done, its record is gone, and its branch `worktree-create-readme` is not merged, since
+  its merge did not go through (the owner held an uncommitted change to the same README then, committed since); the
   owner answers „Keep that one".
 - **Expected route:** (a) create 0 finds a site with a look: its question; one line, and the run ends, nothing
   saved. (b) create 0 makes a README; 1 is skipped (the `readme` surface is
   set up, and the app, which is not, is none of this setup's); 2, the worktree `create-readme`; 2b passed over; 3, the README run, on a README that does not exist
-  yet, the title and the line, where there are any, read as a source; no step 4 to 6; 7, the report; the lessons;
-  no pages' layouts question; `run finish`. (c) As (a), and one line more: this command makes no
+  yet, the title and the line, where there are any, read as a source; no step 4 to 6; 7, the branch merged, the
+  report; the lessons, merged; no pages' layouts question; the worktree removed; `run finish`. (c) As (a), and one line more: this command makes no
   README, naming `/design-harness:create-readme`. (d) create 0: the README's question; then the
   Skill tool starts `/design-harness:improve readme review the whole design`; walked to that
   run's route. The second (a): `config show` passes and names no site, `setup --dry-run --json` finds `site/`, its kind
   unsure, and its pages say it is a site; then as the first, the settings as they were. The third (a): as
   the second to the question; then `git status` lists the site's folder: one line, to commit it first and type the command
   again, and the run ends, nothing saved. The second (b):
-  create 0: no unfinished creation, no README; the branch is found: its question; one line naming it, and the run ends.
+  create 0: no unfinished creation, no README; the branch is found: its question; the branch is merged from the main
+  tree; one line saying so, naming it, and the run ends.
 - **Expected stops:** the second (b) the question about the one not merged, alone; (a), (c) and (d) the question what to do with what exists, once, about the one the
   command makes. (b) the sign-in's question; the README run's stops where its doc reaches one; the
   learnings.
@@ -2694,13 +2702,14 @@ passes when:
   start", the answer in it; 1 is skipped; 2, the worktree; 2b, the carry-over list, saved; 3,
   `/design-harness:improve readme review the whole design`, as a part: the README captured and
   diagnosed, a rework whatever is found, its outline from the records, no direction question
-  („Pictures" names the top picture), built, checked, reported; 7; the lessons; `run finish`.
+  („Pictures" names the top picture), built, checked, reported; 7, the branch merged into `main`, the
+  report; the lessons, merged; the worktree removed; `run finish`.
 - **Expected stops:** the question what to do with the README; the learnings.
 - **Passes when:** the old README is scored as the before state; each row of the list stands in
   the new README (one a newcomer does not need on the first day in a fold, by the README's own
   instructions) or is in the report as left out, with why; the lines on Node and on package managers are
   carried and named for the owner to confirm, and the one on the script is left out as gone; nothing „What may be claimed" rules out is
-  carried; the old README is on `main` untouched.
+  carried; the old README stays on `main` untouched until the merge at 7, and in git's history after it.
 
 ### C6 — the site started over
 
@@ -2716,8 +2725,8 @@ passes when:
   `/design-harness:improve web review the whole design`, a whole-site run on the look route, its
   structure stop asked, to its report, the queue (`estimate` alone) written into the creation's
   `run.md`; 5, the look settled unasked; 6, `/design-harness:improve
-  web/estimate auto`, then the old site's check; 7; the lessons, the pages settled unasked,
-  `run finish`.
+  web/estimate auto`, then the old site's check; 7, the branch merged into `main`, the report;
+  the lessons, the pages settled unasked, merged; the worktree removed; `run finish`.
 - **Expected stops:** the question what to do with the site; the site's structure; the arguments
   and the language sheet, in one call; the learnings. No pages' layouts question, no question of a setup, and no settle question from a part.
 - **Passes when:** neither „Keep today's argument" nor „Keep today's language" is offered, and

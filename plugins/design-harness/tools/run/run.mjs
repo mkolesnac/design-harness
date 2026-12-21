@@ -34,7 +34,9 @@
  *       (the settings file a run wrote there and committed in its worktree) is put aside
  *       first. It merges nothing where the worktree holds uncommitted edits, the main tree is
  *       on no branch or holds other changes to a file the branch changes, or the merge
- *       conflicts (undone): it says why, and the branch stays
+ *       conflicts (undone): it says why, and the branch stays. A run whose branch it merged
+ *       keeps its record until `finish`, its branch is gone, or two weeks pass (`list`
+ *       drops a reported run whose branch the owner merged, where the run merged none)
  *
  * The record is <main tree>/.design-harness/runs/<id>/ (`runStore.mjs`). The session is
  * read from the environment Claude Code gives a command. The owner's answers are saved by

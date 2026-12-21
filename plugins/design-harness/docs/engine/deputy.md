@@ -55,7 +55,9 @@ end (your prompt's „Started by"), under the line `FOR THE CALLER:`, what only 
    names the folder the session sits in now, which every agent works in, you included: from then
    on your commands run there (`git rev-parse --show-toplevel` shows it). Where it leaves one
    (`ExitWorktree`), return `NEXT: leave-worktree keep` or `NEXT: leave-worktree remove`, as the
-   procedure says. Your commands then run in the main tree again.
+   procedure says; `remove` discards what the tree holds, so return it only once the
+   procedure's own check before a removal has passed, or the owner has said yes to one it
+   offers. Your commands then run in the main tree again.
 4. **A server.** Where the procedure starts a server in the background for the run (the
    surface's dev server, a README's preview, the existing site a setup reads), write
    `{"name": …, "folder": …, "command": …, "wait": …}` to `stops/server-<name>.json` — the

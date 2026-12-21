@@ -472,8 +472,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   with testimonials named absent in „Evidence on Hand" where the file has that section, and
   which, where it writes the facts' „Stage" line or finds the facts already hold a changed
   one, words Users' outcome for that stage, and Product Purpose's site's job where it states
-  that outcome (`docs/site/sync.md` → „Step 6 — Build"), the merge the
-  owner's yes.
+  that outcome (`docs/site/sync.md` → „Step 6 — Build"), merged into the owner's branch when the sync
+  reports.
 - **Read by:** every run of the surface (the user or visitor, the honesty rules, the
   craft bar, the instructions). On a `site` surface: the trust list, Assessment A and the
   writer (`docs/site/core.md` → 3), `design-harness evaluate-copy` („Users" and „Voice",
@@ -536,8 +536,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   and what they believe", the benefits `B1`…`Bn`, „Ranking" (per page), „Checkable
   numbers", „Open — needs the owner".
 - **Written by:** setup on a site (minimal, an owner-dated stamp); then
-  a sync (`/design-harness:improve` with no request), on the branch that brings the pages up to date with them, the merge
-  the owner's yes (`docs/site/sync.md`), which also writes under the stamp the line that says
+  a sync (`/design-harness:improve` with no request), on the branch that brings the pages up to date with them, merged into the owner's
+  branch when it reports (`docs/site/sync.md`), which also writes under the stamp the line that says
   what its site was last checked against (`defaults.facts.sitePattern`); or
   `/design-harness:improve <s> refresh the facts`, the facts alone, with the owner's yes. No
   design run starts either. A design run makes two edits besides: settling the homepage
@@ -923,7 +923,8 @@ step still needs it. The record goes when the run is over or the owner throws it
 design runs a creation starts are saved as its parts, gone on with through it and gone with
 it. A
 run that has reported and that nobody came back to goes after 14 days, or once its branch
-is merged; its branch is never touched.
+is gone, or merged by the owner where the run could not merge it; the record's going never
+touches the branch (a run removes its own once the work is done, `docs/engine/steps.md` → 8).
 
 ## The image keys
 
@@ -1037,8 +1038,12 @@ plugin disagree.
 
   These four are all the commands there are.
 - **What a run gives back.** A run that built ends with its work committed on its
-  worktree's branch, never merged, and a report naming the branch: with the preview
-  link, or under `auto` with the branch's commits and no preview link. Under `--spec` it
+  worktree's branch and a report naming the branch. Under `auto` the branch is never merged,
+  and the report gives its commits and no preview link. Without `auto` the run merges the
+  branch into the one the main tree has checked out before it reports (since 6.0; a 5.x run
+  never merged), and the report says so, or why it could not, beside the preview link; once
+  the owner says the work is done, a run that merged everything removes its worktree; its branch,
+  merged, stays. Under `--spec` it
   writes the spec file, which stands alone: its head (the procedure, the scope in the
   arguments' own words, the surface, the commit and the date), the spec, what
   verification needs, a folder of pictures beside it named as the file without its

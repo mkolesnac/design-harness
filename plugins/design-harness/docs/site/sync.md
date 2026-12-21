@@ -8,8 +8,10 @@ after it: where the app's code is in the project, what changed is read from it a
 asked of them.
 
 **Its output is a branch** holding the facts, the pages and the records they take with
-them, never merged. **The merge is the owner's yes** to all of it: unlike a refresh of the facts (`docs/site/facts.md`), which
-asks before it writes, a sync shows its changes as a finished result. What no code can
+them, merged into the owner's branch when it reports (`docs/engine/steps.md` → 7 → „The
+merge"): unlike a refresh of the facts (`docs/site/facts.md`), which asks before it writes, a
+sync shows its changes as a finished result, which the owner corrects by asking, or undoes by
+reverting its commits. What no code can
 decide — whether a new capability gets a place of its own on a page, a page or a customer's
 quote that goes, a picture or an interactive element to make again — is asked (Step 4).
 
@@ -48,8 +50,9 @@ that branch were last checked against, and where Step 1 starts reading. By its `
   `branch`, which has to be brought into it before a design run.
 - **`no-facts`** — say in one line that the site has no product facts on the default branch to
   check against, name `/design-harness:improve <s> refresh the facts`, and end.
-- **`waiting`** — an earlier sync's branch is not merged. With `commits` 0, say in one line
-  that the update is ready on the branch `waiting` and only its merge is missing, and end.
+- **`waiting`** — an earlier sync's branch is not merged. With `commits` 0, merge it
+  as `docs/engine/create.md` → 0, item 2 merges a branch kept („Keep that one"), say in one
+  line that it is merged, or why not with the branch's name, and end.
   Otherwise go on: this sync starts from the default branch again, reading from `from`, so
   it finds what that one found, and the report says that its branch replaces that one.
 - **`never`, `changed`, `facts`, `aged`** — go on.
@@ -439,7 +442,7 @@ capability the code lacks, asking whether it is still coming.
    the site said what the app, as far as its code shows, never did;
 3. what went into the product facts alone;
 4. **what needs the owner**: first each capability this sync wrote into the facts or a page
-   that is marked as not released yet, with what to publish before the branch is merged;
+   that is marked as not released yet, with what to publish before the site goes live;
    each change of what a visitor can do today that only the code shows (Step 4), and each
    change of a door's terms that may change the stage, with
    `/design-harness:improve <s> refresh the facts`;
@@ -450,19 +453,21 @@ capability the code lacks, asking whether it is still coming.
    was asked and answered „for now", what was not asked for want of room; what the checks left
    open, and the detector's findings Step 6 left, each with its page and rule, and the pieces it did not overlay, each with its page;
 5. new capabilities found that customers cannot reach yet, for the next sync;
-6. that merging the branch accepts the facts, the pages and the records they changed together, the branch's name,
-   and the server's stop as `docs/engine/steps.md` → 7 → „The branch and the preview link"
-   says. Then its „The lessons line". The sync never merges.
+6. that the facts, the pages and the records they changed are merged into the owner's branch together
+   („Merged `<the sync's branch>` into `<the owner's branch>`", or why not and the branch's name: the sync merges as
+   `docs/engine/steps.md` → 7 → „The merge" says, before the report is shown), and the server's
+   stop as `docs/engine/steps.md` → 7 → „The branch and the preview link" says. Then its „The
+   lessons line".
 
 What the owner answers to the report in the session — a line to word differently, a question
 that had found no room — is made on the branch in a further commit, each changed line through
-Step 5's facts check, before the merge.
+Step 5's facts check, and merged as that commit is made.
 
 Under `auto` the report goes to the caller, with the branch, its commits, the
 decision-stop items, the detector's findings Step 6 left, each with its page and rule, and the pieces it did not overlay, each with its page, and no preview link; the server is stopped.
 
 **Then the design runs the owner asked for**, one after another, each on this worktree and
-branch, so one merge brings everything. The sync's server is left running for its preview
+branch, each merging its own commits when it reports. The sync's server is left running for its preview
 link (one for each site, where it took several), and each design run works on its own
 site's, since a framework's dev server can refuse a second start in one folder (Astro's
 does): each `design-harness config show --surface <s> --port auto` of the run is run with
@@ -472,7 +477,8 @@ checks it before each step that needs it, as that passage says of a server it st
 where it no longer answers, at step 1 or later, starts it on that port. That server is not
 a design run's to stop, one it started again included, since the sync's preview link points
 at it, and its report names how to stop it as the sync's did. The report says which run
-starts next, and that the owner can stop it and merge what is there. Each is started with
+starts next, and that the owner can stop it: what is there is merged already, and each run
+merges its own commits when it reports. Each is started with
 the Skill tool,
 `design-harness:improve`, one per page, every picture of that page in one note, the pictures' runs before the redesigns, and a page that
 is redesigned has its pictures named in that run's note. `<page>` is the page's name as
@@ -497,5 +503,8 @@ the sync names its id (`design-harness run save --id <the sync's id> --step …`
 session took up last (`docs/engine/saved-run.md` → „Saving as the run goes").
 
 From there the design run follows its own procedure, with its own stops and report. One that
-ends building nothing never offers to remove the worktree: its branch holds the sync's
-commit.
+ends building nothing never offers to remove the worktree: the sync removes it itself.
+**The sync's worktree goes once the work is done**, where the sync entered it itself
+and it or a design run it started committed something: after the owner says so, following the sync's report or the last
+design run it started, it is removed as `docs/engine/steps.md` → 8 → „The worktree goes
+once the work is done" says, with the same exceptions.

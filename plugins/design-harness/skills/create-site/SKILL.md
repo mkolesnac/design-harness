@@ -1,6 +1,6 @@
 ---
 name: create-site
-description: "Makes a new marketing website for your product, in one go, on a branch you merge (design-harness). Use when the owner of a project wants a website made, created or built where there is none or only the starter page, or wants theirs started over with a new one in its place: it sets the project up where it is not, builds the homepage on the message and the look the owner picks, then every other page in that look by itself. Where a site exists, it asks whether to improve it, replace it or leave it. Not for changing a site that stays: that is /design-harness:improve's. Not for a README (/design-harness:create-readme) or a product's app."
+description: "Makes a new marketing website for your product, in one go, on a branch merged into yours when it reports (design-harness). Use when the owner of a project wants a website made, created or built where there is none or only the starter page, or wants theirs started over with a new one in its place: it sets the project up where it is not, builds the homepage on the message and the look the owner picks, then every other page in that look by itself. Where a site exists, it asks whether to improve it, replace it or leave it. Not for changing a site that stays: that is /design-harness:improve's. Not for a README (/design-harness:create-readme) or a product's app."
 argument-hint: "[note…]"
 ---
 
@@ -15,8 +15,8 @@ session the conductor's doc sends back to this file, reads on from here.
 Make the project's marketing site from nothing, in one command, typed alone; where there is
 one already, ask whether to improve it, replace it or leave it, and do that. It makes the site
 and nothing else. It asks only what nobody but the owner can answer or choose, keeps its
-progress, so typing it again goes on where it stopped, and leaves one branch for the owner to
-merge.
+progress, so typing it again goes on where it stopped, and builds on one branch, merged into
+the owner's when it reports.
 
 **Where things are.** This skill belongs to the `design-harness` plugin, whose root is
 `${CLAUDE_PLUGIN_ROOT}`; every `docs/…` and `skills/…` path in this file and in the docs
@@ -51,5 +51,5 @@ own stops, the message and the look, asked in one call, the site's structure whe
 replaced and the sign-in where the session lacks it, and none in a page built under `auto`:
 `docs/engine/create.md` → „A part's start and end" → „Its stops"), and, once the owner says the work is done, at the lessons
 (`docs/engine/create.md` → „The end"), the pages' layouts then kept unasked. It ends with its work
-committed on its worktree's branch, never merged, the report naming the branch and the
-preview link.
+committed on its worktree's branch and merged into the owner's, the report saying so (or why
+not, naming the branch) beside the preview link.

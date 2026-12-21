@@ -441,8 +441,9 @@ open, and the siblings.
   (`docs/engine/steps.md` → „Constraints"): it is written in the run's tree and committed
   with the run's work — the spec names it and the build's commit takes it (step 5), or,
   where the run builds nothing, it is committed alone on the run's branch before the run
-  ends, and the run then offers no worktree removal where it would otherwise offer one,
-  since the branch holds work for the owner to merge. Under `--spec`, which enters no
+  ends, and the run then offers no worktree removal where it would otherwise offer one:
+  that work is merged (`docs/engine/steps.md` → 7 → „The merge"), and the worktree goes
+  unasked once the work is done (`docs/engine/steps.md` → 8). Under `--spec`, which enters no
   worktree for it, it is written to the scratchpad, that copy is the one the run's
   writers read, and the spec's „Records the build writes" carries it whole. Where the
   agent runs, the directions lead is started only once it has returned, and the

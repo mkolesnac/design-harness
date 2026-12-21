@@ -210,7 +210,11 @@ worktree, that worktree's branch), staging
 only the files the skill wrote, each by its path — never `git add -A` or `git add .`, so
 nothing else the tree holds is committed —, with a message naming each record changed
 (`Design lessons: app/PRODUCT.md („Design-run instructions"), app/calibration/README.md,
-app/calibration/too-wordy/`). The skill never merges or pushes.
+app/calibration/too-wordy/`). The skill never pushes. Its commit on a run's branch is merged into the owner's branch once
+it is made, from that worktree, as `docs/engine/steps.md` → 7 → „The merge" says (not under
+`auto`, `--spec` or `--verify`, on a creation's part, or where the run worked in a worktree the
+owner's session already sat in); outside a run's worktree it is on the branch the
+owner works on already.
 
 ## The report
 

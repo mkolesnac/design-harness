@@ -379,8 +379,9 @@ ends as `docs/engine/steps.md` → 7 → „Under `--spec` and `--verify`" says.
 Every run that built ends as `docs/engine/steps.md` → 7 says: its work committed on the
 worktree's branch (step 1 entered the worktree), the report naming that branch beside the
 preview link — the dev server's URL, `surfaces.<s>.url`, serving the result — and the
-run never merges: the owner merges the branch with the project's own workflow. Under
-`auto` the report goes to the caller with the branch and its commits and no preview link
+branch merged into the owner's before the report is shown (`docs/engine/steps.md` → 7 → „The
+merge"). Under `auto` the report goes to the caller with the branch and its commits, never
+merged, and no preview link
 (`docs/engine/steps.md` → „Unattended runs (`auto`)"). The report's last lines are the
 lessons line and, where the run asks it, the settle line (`docs/engine/steps.md` → 7 →
 „The lessons line"). The learnings are step 8's (`docs/engine/steps.md` → 8): the run
