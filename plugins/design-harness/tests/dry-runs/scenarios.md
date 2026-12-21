@@ -46,6 +46,11 @@ which sets a change walks; a file added to a set here is added there
 - `skills/improve/SKILL.md` (every design run starts in it, and N4 has it pick the
   surface);
 - `skills/lessons/SKILL.md` (every run's step 8 starts it, and L1–L3 start in it);
+- `docs/engine/conduct.md` and `docs/engine/deputy.md`: the session a command is typed in,
+  which conducts, and the background agent that does each of its jobs (every skill, but under
+  `auto`, sends its session to the first; a run's questions, its worktree, its servers, the
+  skills it starts and the owner's messages go through them, `docs/engine/steps.md` → „Who does
+  what");
 - the fixture's settings file, `tests/fixtures/profile/design-harness.json`;
 - `docs/engine/methods.md`, the methods the assessments use, each section checked to
   exist under the name cited and read where a run's step turns on it;
@@ -397,8 +402,10 @@ Each run passes when:
   question — and merges that branch into the owner's before the report (`docs/engine/steps.md` → 7 → „The merge"), its report saying so; every run's report ends with the lessons line, before
   only the settle line (`docs/engine/steps.md` → 7 → „The lessons line"); under `auto` its report to the caller names the branch and its commits, never merged, and
   carries no preview link; a run that built nothing but committed something alone on
-  its branch ends its report with the branch's name and those commits, then the lessons
-  line (`docs/engine/steps.md` → 7 → „The branch and the preview link");
+  its branch ends its report with the branch's name and those commits, merged as
+  `docs/engine/steps.md` → 7 → „The merge" says, then the lessons line (`docs/engine/steps.md`
+  → 7 → „The branch and the preview link"); a run that merged all it committed removes its
+  worktree unasked once the work is done (`docs/engine/steps.md` → 8);
 - every agent prompt — but a blind agent's, whose prompt the procedure lists whole
   (the site's copy reader, step 6's check of the before findings, every reader run
   through `blind-read`) — carries the surface's whole-run instructions verbatim and the
@@ -792,8 +799,9 @@ other than the homepage", which is what S6 tests.
   step 5 together with the build; the walker also follows the branch where the owner
   answers „Keep today's language" at the sheet, today's argument kept: the run builds no
   new candidate and draws no section; where nothing else is built, it commits the line
-  alone on the run's branch, offers no worktree removal and ends its report with the
-  branch's name and that commit, then the lessons line, and where the copy path
+  alone on the run's branch and merges it, ends its report with the branch's name and that
+  commit, merged, then the lessons line, offers no worktree removal and removes the worktree
+  unasked once the work is done, and where the copy path
   changed a line, it builds that line into today's layout as a fix and the look's line
   lands with it (`docs/site/look.md` → „Where a site run stops"); either way it asks
   nothing about settling.
@@ -2522,7 +2530,7 @@ passes by its own „Passes when" and the criteria above that name it, and the l
 the C runs' alone. The criteria common to every set apply to each design
 run a creation starts, walked as far as its run says; of the creation itself they apply
 where they name its skill. Where those criteria and the ones below differ (the settle and
-lessons lines, who starts the lessons, the structure stop), the ones below hold. Each C run
+lessons lines, who starts the lessons, who merges, the structure stop), the ones below hold. Each C run
 passes when:
 
 - what is made is the one thing the command's name says, never asked, and what the project lacks
@@ -2540,7 +2548,9 @@ passes when:
   `docs/engine/setup.md` → „What a setup covers" says (the site and an app with no records yet, or
   the README alone), and asks nothing about making a starter site;
 - every design run works in the creation's one worktree, made at its step 2 after setup's
-  commit, and none enters, removes or offers to remove a worktree; nothing is merged;
+  commit, and none enters, removes or offers to remove a worktree; no part merges: the creation
+  merges its branch at its 7, and each commit after its report (`docs/engine/create.md` → „7 —
+  The report" → „The merge");
 - the whole-site run asks no structure stop, takes the structure agent's first-ranked
   structure and prints its site map, save on a site being replaced, where the stop is asked; no part asks a settle question or prints a lessons
   line, and `/design-harness:lessons` is started once, by the creation, at its end;
@@ -2604,7 +2614,8 @@ passes when:
   `create-site` entered, its `run.md` read whole; 6 goes on with `about`: its part found with `run list
   --part-of`, resumed and gone on with at its first step not finished, without a question
   (an unfinished run under `auto`, the same arguments, in this worktree); then 7 and the
-  end as C1's.
+  end as C1's, but for the worktree: resumed, it is left (`ExitWorktree` with `keep`) and `run
+  discard` takes `run finish`'s place (`docs/engine/create.md` → „The end", item 3).
 - **Expected stops:** the unfinished-run question; then C1's from the report on.
 - **Passes when:** nothing the owner answered is asked again; `pricing` is not built again;
   the committed phase of `about` stands and its next agent is told of it; the look is not
@@ -2735,8 +2746,8 @@ passes when:
   it asked and shares its result at the same address; the analytics script is still loaded, and
   the report names it as carried unchecked; `site/`'s framework, `astro.config.mjs`' build
   settings and the settings file are as they were, but for what a redirect needs; `IDENTITY.md`
-  ends with `look: settled 2026-12-07`, a settled line for the homepage and for `estimate`; `main`
-  still holds the old site.
+  ends with `look: settled 2026-12-07`, a settled line for the homepage and for `estimate`; the old
+  site stays on `main` untouched until the merge at 7, and in git's history after it.
 
 ### N1 — a brand-new project: a creation's setup, then `improve`
 
@@ -3109,7 +3120,7 @@ passes when:
 ### N8 — a repository with only a README: `improve`, then a site made
 
 - **Starts in:** (a) `/design-harness:improve`, nothing after it; (b)
-  `/design-harness:create-site`, in a new session, from the commit (a)'s setup made, (a)'s README run not merged.
+  `/design-harness:create-site`, in a new session, from the commit (a)'s setup made, (a)'s README run never having reported, so nothing of it is merged.
 - **State:** not the fixture: a repository of its own for Wordbill's command-line tool,
   which bills a finished job from a file's word count. At its root: `package.json`
   (`name` `wordbill-cli`, `description` „Bill a translation job by its word count",

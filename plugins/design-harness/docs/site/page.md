@@ -1061,9 +1061,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   it do, and it does not sit straight above another section's heading and lead; otherwise
   its point goes into a neighbour's lead, written by the writer as a changed line on the copy
   path (the neighbour's heading kept, as headings are by default), and the section goes.
-  Assessment A, which sees the whole page, marks these two; the section reader, reading one
-  crop, does not. A section keeps
-  the page's alignment and measure unless its card or plan names why it leaves them.
+  A section keeps the page's alignment and measure unless its card or plan names why it
+  leaves them. Assessment A, which sees the whole page, marks a section of type alone that
+  fails these tests and a section that leaves the page's alignment or measure with no reason its card or plan
+  names; the section reader, reading one crop, marks neither.
 - **Length is judged.** A homepage carries the argument in the fewest sections that hold
   its proofs, each a selling point of its own: five to eight and a close, where the material
   has that many; the report states the built page's height beside the current page's, so a

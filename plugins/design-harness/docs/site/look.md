@@ -301,7 +301,8 @@ pick".
     passed. Then the builder renders its picture, holds its screenshot beside the hero's
     render (the comp check above), gives the page its defect check (below), films its motion as `docs/site/core.md` → 3 →
     „Graphics built in the page, and their motion" says, less the judging beside the craft
-    bar's moving pieces, which waits for the coded pair (a motion whose own films fail is
+    bar's moving pieces, which waits for the coded pair (a field drawn in code is judged by the
+    atmosphere its direction names, here too; a motion whose own films fail is
     rebuilt once, then dropped from the page and named so in its column's caption), and
     returns the page's folder, its films, the one line that names what moves, what starts
     it and what it tells, and what the render dared that the page did not. A builder with
@@ -397,7 +398,8 @@ pick".
     brief by the agent that built the pair, and one still so read is marked on the sheet
     with the reader's words. **Where the direction moves**, the motion its live first
     screen does not already hold is built here, and every motion of the pair, the live
-    first screen's included, is filmed and judged beside the craft bar's moving pieces (a
+    first screen's included, is filmed and judged beside the craft bar's moving pieces (a field drawn in code, by
+    the atmosphere its direction names; a
     motion that fails is rebuilt once, then dropped and named so on the coded pair's sheet) as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"
     says (`--pages /<section>/index.html` for a filmstrip of motion on load or in view),
     each motion kept shown beside a link the owner can open, named in one line: what moves, what starts it and

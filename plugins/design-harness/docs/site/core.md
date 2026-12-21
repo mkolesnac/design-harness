@@ -966,7 +966,7 @@ from the layout component the page imports). A whole-site run's inventory:
   page line is settled goes into the report as a proposal for a new homepage composition
   instead (`docs/site/run.md` → „Two modes" → „A page's own mode"). So a header verdict widens no
   note's scope. Its prompt carries `docs/site/page.md` → 3 → „Each section makes its point to
-  a visitor who skims" (a section of type alone, the page's alignment) and the section reader's tests word for word (3 → „Every
+  a visitor who skims" (a section of type alone, the page's alignment and measure) and the section reader's tests word for word (3 → „Every
   section is read blind, whole"); A has read the product facts, so its reading of what a
   section tells is weaker than a blind reader's, which is why the readers still judge
   the first screens and the built page. A „fix" is a page-local finding; the
@@ -1850,8 +1850,8 @@ from the layout component the page imports). A whole-site run's inventory:
   is hidden. It drifts slowly, with no seam or jump, and leaves a calm stretch under the
   words; the text on it is measured (`design-harness contrast`) against the colour, over
   its whole drift, that contrasts least with that text, and the field is calmed there
-  where the text fails. It is filmed as every moving piece is (below), and what it tells
-  the visitor is the atmosphere its direction names: the agent that films it checks from
+  where the text fails. It is filmed as every moving piece is (below), but judged beside no
+  craft-bar piece: what it tells the visitor is the atmosphere its direction names, and the agent that films it checks from
   its own frames that it drifts without a seam or a jump. Under reduced motion it draws
   one whole frame once, after the fonts have loaded, and never again: that frame is its
   final frame for the spec and the films. The hero's ground under the `<canvas>` is set in
@@ -1862,8 +1862,9 @@ from the layout component the page imports). A whole-site run's inventory:
   Motion built this way is built in the page, not deferred as a paid clip is
   (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
   picture is built as its still"): every moving piece is filmed and judged from its
-  frames beside the craft bar's moving pieces. A direction's live first screen is the
-  exception: its builder sees nothing of the craft bar's sites until the language is set,
+  frames beside the craft bar's moving pieces, save a field drawn in code (above), judged by
+  the atmosphere its direction names. A direction's live first screen is an
+  exception too: its builder sees nothing of the craft bar's sites until the language is set,
   so it films the screen alone, and its motion is judged beside the craft bar's only on
   the coded pair of the direction picked (`docs/site/look.md` → 3 → „B. The language" →
   „Then each direction that moves gets a live first screen", „Then the pair is built in
