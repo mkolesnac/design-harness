@@ -67,7 +67,7 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   `1.50` and `2.00 screens`, and `held for 0 px` and `still at rest` with
   `--reduced-motion`, its first frame the hero filling the window with the field to every
   edge round a readable picture, its opening widening by similar steps from frame to
-  frame and never across the hero's words, its next section whole in every frame taken
+  frame and never across the hero's words, the picture readable in the opening in every frame, its next section whole in every frame taken
   between 0.85 of the hold and its end (the same passage → „A hero that opens into the
   next section"). One that misses where the build made it is a miss of the fix rounds
   (`docs/engine/steps.md` → 6, item 4).
@@ -162,8 +162,9 @@ sections").
   still shows it, and it is not judged there.
 - **Scroll through a page before a full-page capture** (`docs/site/core.md` → 2): a
   piece that animates into view shows its rewound start until it has been in view, and
-  a capture taken before it plays is not a bug. A page with a part the scroll drives is
-  captured whole with `--reduced-motion` (the same passage).
+  a capture taken before it plays is not a bug. A page with a seam between two grounds or
+  a hero that opens into the next section is captured whole with `--reduced-motion` (the
+  same passage).
 - **A component's edited style that does not reach the page** (the browser's injected
   style still shows the old rules while a direct fetch of the stylesheet is current):
   `touch` the component to re-trigger hot reload before judging the screenshot; a new

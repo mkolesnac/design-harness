@@ -1907,11 +1907,12 @@ from the layout component the page imports). A whole-site run's inventory:
   **Its shape is set by the scroll position alone:** as the page scrolls, the fade's line
   drifts and its cells turn a step at a time; while the page stands it stands, with no
   clock of its own (so it is no loop to stop and no pause to give). What it draws eases
-  toward the scroll position, closing a share of the gap each display frame (about a
-  seventh at 60 frames a second, so it arrives within about half a second), so a wheel's
-  notches glide instead of jumping and the band never trails the page in steps; it is
-  drawn for every seam of the page once the fonts have loaded and redrawn only while it
-  eases to a new scroll position or after a resize, and only while it is in view. Its band
+  toward the scroll position, closing a share of the gap as time passes (it arrives within
+  about half a second, whatever the frame rate), so a wheel's notches glide instead of
+  jumping and the band never trails the page in steps; once within a pixel of the scroll
+  position it snaps there and stops drawing. It is drawn for every seam of the page once
+  the fonts have loaded and redrawn only while it eases to a new scroll position or after
+  a resize, and only while it is in view. Its band
   is at most 40 % of the judging viewport's height tall and lies in the padding of the
   sections it joins, clear of their words and pictures, so the sections stay countable on
   the page's thumbnail (below, „The built page is checked as a whole page, too"). A page's
@@ -1919,8 +1920,9 @@ from the layout component the page imports). A whole-site run's inventory:
   where two grounds meet, never inside one section, and a page may have one at each such
   meeting but the one a hero that opens into the next section (below) already joins. No
   window shows two seams at once: a section met by a seam at both ends is a judging
-  viewport's height tall or more, and a shorter one stands on one of its neighbours'
-  grounds instead, so a small stretch of the page never turns twice.
+  viewport's height taller than the parts of the two bands that lie inside it, and a
+  shorter one stands on one of its neighbours' grounds instead, so a small stretch of the
+  page never turns twice.
   Under reduced motion it is drawn once, at the middle of its range, and never again: that
   frame is its final frame for the spec and the films. It is filmed with `design-harness mock-shots <dir> --surface <s> --base
   <url> --pages <page> --element <the seam's selector> --scroll-frames 6`, which must
