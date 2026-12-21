@@ -479,7 +479,8 @@ surface has earned. Motion that only decorates is left out.
   Animations API) for interruption and sequencing; view
   transitions where continuity is the point; scroll-driven motion only where the scroll
   relationship means something, with a fallback (on a site, only what `docs/site/core.md`
-  → 3 → „Graphics built in the page, and their motion" names: a seam between two grounds),
+  → 3 → „Graphics built in the page, and their motion" names: a seam between two grounds,
+  and a hero that opens into the next section, held for at most one screen of scroll),
   the page always scrolling at the visitor's own pace, never taken over by a script or a
   smooth-scrolling package; no new dependency for what the stack can
   do. Content is visible in its default state, so a failed script hides nothing; layout
