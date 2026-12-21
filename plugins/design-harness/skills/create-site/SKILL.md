@@ -6,6 +6,12 @@ argument-hint: "[note…]"
 
 # /design-harness:create-site
 
+**The session this command is typed in conducts it, and runs none of it.** It reads
+`docs/engine/conduct.md` (`design-harness docs path engine/conduct` prints its path) and
+follows it, and reads nothing more of this file: each job of the command is done by a deputy, a
+background agent that reads this file and follows it (`docs/engine/deputy.md`). A deputy, or a
+session the conductor's doc sends back to this file, reads on from here.
+
 Make the project's marketing site from nothing, in one command, typed alone; where there is
 one already, ask whether to improve it, replace it or leave it, and do that. It makes the site
 and nothing else. It asks only what nobody but the owner can answer or choose, keeps its

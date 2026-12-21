@@ -175,7 +175,20 @@ the picture maker (the site's procedure) and the detector (step 3) are its own c
 
 ## Who does what
 
-This session is the **orchestrator**. It keeps what needs the conversation or is the
+**The session the owner typed the command in conducts the run, and does none of it**
+(`docs/engine/conduct.md`): the run is done by its **deputy**, a background agent that reads
+these docs and follows them (`docs/engine/deputy.md`), so that the owner's answers and the
+session's every turn re-read a short conversation, not the run's reading. Every „this
+session", „the orchestrator" and „the run" of the procedure is the deputy, save where it asks
+the owner (`AskUserQuestion`), tells or shows them anything, enters or leaves a worktree
+(`EnterWorktree`, `ExitWorktree`), starts a server in the background for the run, or starts a
+skill with the Skill tool: those it hands to the conductor, as `docs/engine/deputy.md` →
+„What only the conductor can do" says, and the procedure reads each as done where it says.
+Under `auto` typed as the command, and in a session whose agents cannot start agents, the
+session does the run itself (`docs/engine/conduct.md` → „Where the conductor conducts
+nothing").
+
+The deputy, or the session that does the run itself, is the **orchestrator**. It keeps what needs the conversation or is the
 judgement the user is shown: the scope and the user's notes, the list of states to
 capture, which overlays are in scope, the synthesis, the recommendation and the
 direction question, the spec and the report. Everything that is reading code, driving

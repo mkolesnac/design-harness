@@ -24,6 +24,13 @@ each part returned.
 the Skill tool and the runs follow their own procedures, save what this doc changes for a
 part of a creation.
 
+**Who does it.** The session the command is typed in conducts it (`docs/engine/conduct.md`)
+and does none of it. This doc's own steps are done by one deputy, the creation's, and every run
+it starts — its setup, the homepage's run, each other page's, the other looks' — by a deputy of its
+own, started afresh for it (`docs/engine/deputy.md` → „What only the conductor can do", item 5),
+so that no run carries the reading and the returns of the runs before it. Each run's deputy ends
+with its report, which the creation's deputy reads as the run's return.
+
 ## What a creation makes
 
 - **`create-site`: a site**, where the project has no marketing site, or where its only one is still the
@@ -153,7 +160,8 @@ setup commits and this creation's worktree starts from the project's own branch,
    what order, setup's questions first where step 1 runs, and that
    the work can be stopped at any time and gone on with by typing the command again. Beyond the question of item 2, what
    is made is not asked: the command is the owner's word for it. A word of the owner's that
-   stops it, for now or for good („leave the rest for now"), stops it where it is, at any step, and deletes
+   stops it, for now or for good („leave the rest for now"), stops it where it is, at any step — given while
+   a part works, it reaches the creation in that part's return (`docs/engine/deputy.md` → „The rest") —, and deletes
    nothing: its record stays saved, and one line says what is done, its branch where it has one, and
    that typing the command again goes on with it. First the session stops, so that no notice
    of theirs reaches the command typed next, each agent that has not returned (`TaskStop`) and,
@@ -178,8 +186,8 @@ setup commits and this creation's worktree starts from the project's own branch,
 
 Where `design-harness config show` fails, names no surface for what is being made
 (a site, a `readme` surface), or warns „no records for" a surface this creation's setup covers
-(`docs/engine/setup.md` → „What a setup covers"), setup runs first, in this
-session: `docs/engine/setup.md`, from its start to its end, the owner's words its brief where
+(`docs/engine/setup.md` → „What a setup covers"), setup runs first, in a deputy of its
+own (`docs/engine/deputy.md`, item 5: the owner's words in a file it names): `docs/engine/setup.md`, from its start to its end, the owner's words its brief where
 they say anything of the product. What it covers, and what differs in a creation's:
 there, „What a setup covers".
 
@@ -377,7 +385,7 @@ after a run's build is (`docs/engine/steps.md` → 6, item 4), once the page in 
 ## 6 — The other pages
 
 Once the look is settled, each entry of the page queue, in its order: the Skill tool,
-`design-harness:improve <s>/<page> auto`, as a part. The entry's note goes after the page
+`design-harness:improve <s>/<page> auto`, as a part, each in a fresh deputy of its own. The entry's note goes after the page
 where the queue gives one; an entry written while the look was exploring („keep the
 current look and rework this page's body") is run as the settled look reads it, with no note: a
 page rework in the settled look (`docs/site/whole-site.md` → 4 → „The page queue": once
@@ -533,4 +541,9 @@ from the same run started by the owner only here:
   where the old site's check (6) or its report finds none. It then closes its record (`design-harness run finish`) at
   once, not when the owner says the work is done: what it found is in the creation's
   notes, and the creation goes on. Under `auto` it closes it right before its report, as
-  any unattended run does.
+  any unattended run does. Its report, the creation's deputy's only view of the run, also gives, for the creation
+  alone (`FOR THE CALLER:`, `docs/engine/deputy.md`, item 6), the owner's words at each of its stops, verbatim —
+  each answer, and what they typed under „Other" —, and every word of theirs that reached it
+  and was the creation's, which the creation writes into its `run.md` with the rest of what the run returned: the
+  lessons, asked at the creation's end, are walked from there (`skills/lessons/SKILL.md` →
+  „Step 1 — Walk the session").

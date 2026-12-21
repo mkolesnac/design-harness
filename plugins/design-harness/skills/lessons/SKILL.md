@@ -6,6 +6,12 @@ argument-hint: "[<surface>] [auto]"
 
 # /design-harness:lessons
 
+**The session this command is typed in conducts it, and runs none of it.** It reads
+`docs/engine/conduct.md` (`design-harness docs path engine/conduct` prints its path) and
+follows it, and reads nothing more of this file: each job of the command is done by a deputy, a
+background agent that reads this file and follows it (`docs/engine/deputy.md`). A deputy, or a
+session the conductor's doc sends back to this file, reads on from here.
+
 A design run files its lessons at step 8, when the owner says the work is done
 (`docs/engine/steps.md` → 8). The owner often goes on after the run — „make the hero
 quieter", „the empty state should say X" — and those requests teach as much as the
@@ -100,6 +106,14 @@ scratchpad (`improve-spec-<surface>.md`, which records the owner's reactions,
 `docs/engine/steps.md` → 5 → „The owner's reactions stay in the run"), a `--spec` run's
 spec file, and the commits on the current branch (`git log`), and the report says it
 walked the session from what remains.
+
+**In a deputy** (`docs/engine/deputy.md`), the session is no one conversation: each job of the
+command was done by a deputy of its own. So the skill walks, with its own conversation, every
+file `words-*.md` in the `stops/` folder of the session's scratchpad, one per deputy, in which
+each kept the owner's words of its job verbatim and in order (there, „The owner's words,
+kept"), and, as above, the notes of each saved run and the commits on the current branch. A
+creation's `run.md` also holds what each part returned of the owner's words at its stops
+(`docs/engine/create.md` → „A part's start and end" → „Its end").
 
 ## Step 2 — The candidates
 
