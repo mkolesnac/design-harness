@@ -98,11 +98,16 @@ and why none of the eight applies.
    only place the trial is skipped.
 2. For `arguments`, where the change is to what a headline or the hero's lead says, run the
    first-screens trial first, as the kind's entry in maintaining.md says. Then prepare the arms
-   in the scratchpad, against `HEAD`:
+   against `HEAD`:
 
    ```
-   node plugins/design-harness/tests/trial.mjs prepare --kind <kind> --base HEAD --intent <intent> --out <scratchpad>/trial-<kind>
+   node plugins/design-harness/tests/trial.mjs prepare --kind <kind> --base HEAD --intent <intent>
    ```
+
+   It makes the trial's folder under the scratch folder,
+   `~/.cache/design-harness/scratch/trial-<kind>-<UTC date and time>/`, and prints it first: that
+   is `<folder>` below. Never give `--out` a folder in or beside the repository
+   (`CLAUDE.md` → „Rules" → „A session's scratch goes in one folder").
 
    Write the stage's input into the trial's `input/input.md`, the files it names beside it
    (maintaining.md's bullet „One input" says what it holds for each kind), once, before any
@@ -118,12 +123,14 @@ and why none of the eight applies.
    The samples load no settings, so the model and the effort are given: a run of the owner's
    takes both from the session they start it in.
 
-   It ends when every sample has, with a line for each. Read none of their output. Where a
+   It ends when every sample has, with a line for each, also kept in `<folder>/run.log`:
+   send its output to no file of your own. Read none of their output. Where a
    sample failed, run the same command once more: it starts only that one, afresh.
 4. Once every sample is done, run `trial.mjs blind <folder>`. Show the owner
    the two labels side by side: where any sheet holds a live page (`interactive`, or a
    piece that moves in any kind), the page `compare.html`, served (`design-harness static-server
-   <folder>/blind`, running until the owner has picked) and opened by its address; else, for a
+   <folder>/blind`, in the background, running until the owner has picked, its output, where it
+   is kept at all, in `<folder>/server.log`) and opened by its address; else, for a
    kind that draws, one sheet per label (`plugins/design-harness/bin/design-harness
    option-sheet`, one option per sample, its files in their numbered order), both opened with
    one `open <png> <png>`; for `sections`
@@ -136,8 +143,8 @@ and why none of the eight applies.
    another way: a page (`compare.html`, live or of texts) is published as one private page
    with every file under `<folder>/blind/` it loads, `compare.html` as the page's
    `index.html` and every other file at its path relative to `blind/` (where the publishing
-   tool refuses the folder the scratchpad is in, `/tmp` say, copy `blind/` into the working
-   folder first and publish the copy), and the question gives that page's address; the two
+   tool refuses the folder the trial is in, copy `blind/` into a folder it takes, the repository
+   only where it takes no other, publish the copy and remove it at once), and the question gives that page's address; the two
    sheets are attached to the message that asks, or, where the session cannot attach a
    file, published on one private page, X's above Y's.
    Where the publishing tool has the session read a file first, it reads it and says

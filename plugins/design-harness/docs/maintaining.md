@@ -46,7 +46,10 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   plugin's own, made because of what a run wrote or drew for one real project, may be
   tried the same way.
   - **The arms.** `node tests/trial.mjs prepare --kind <kind> --base <commit> --intent
-    <intent> --out <folder>` copies the plugin twice, as the base has it (`HEAD` for a
+    <intent>` makes the trial's folder under the scratch folder,
+    `~/.cache/design-harness/scratch/trial-<kind>-<YYYY-MM-DD-hh-mm-ss, UTC>/` (`--out` names
+    another, never in or beside the repository: `CLAUDE.md` → „Rules"), and copies the
+    plugin twice, as the base has it (`HEAD` for a
     staged change, `/land`'s `<main>` for a branch) and as the working tree has it at that moment,
     unstaged edits included, and makes the samples of each arm, the base and the change: two
     of each, or one for `look`, the costliest, whose one sample already shows each arm's

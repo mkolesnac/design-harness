@@ -6,13 +6,15 @@
  * plugin's runs never try the plugin.
  *
  *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|interactive|sections|arguments|ui|readme> \
- *        --base <commit> --intent <improves|no-harm> --out <new folder> [--samples N] [--project <path>]
+ *        --base <commit> --intent <improves|no-harm> [--out <new folder>] [--samples N] [--project <path>]
  *   node plugins/design-harness/tests/trial.mjs run <folder> --model <the model this session runs on> --effort <the effort it runs at>
  *   node plugins/design-harness/tests/trial.mjs blind <folder>
  *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <X|Y> --bar <good|less-bad>
  *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <same|bad>
  *
- * prepare: copies the plugin twice, as the base commit has it to `<folder>/plugin-1` and as
+ * prepare: makes the trial's folder, `--out` where given, else a new one under the scratch folder,
+ * `~/.cache/design-harness/scratch/trial-<kind>-<UTC date and time>` (`trialLib.mjs` → `trialFolder`;
+ * never in or beside the repository: an `--out` there is refused), and prints it first. Then it copies the plugin twice, as the base commit has it to `<folder>/plugin-1` and as
  * this tree has it now, unstaged and untracked edits included, to `<folder>/plugin-2` (each
  * with this tree's `node_modules` where the lockfiles match, else `npm ci`), and makes one
  * scratch project per arm (`base`, `change`) and sample (2 by default, 1 for `look`), each in
@@ -35,7 +37,7 @@
  * with no settings, plugin, MCP server or saved notes, on the model and at the effort given
  * (`sessionArgs`), and told its paths, the
  * rules and its kind's entry of docs/maintaining.md (`samplePrompt`). Prints how each ended,
- * its minutes and cost, never what it made. Run again, it starts only the samples that did not
+ * its minutes and cost, never what it made, and appends the same lines to `<folder>/run.log`. Run again, it starts only the samples that did not
  * finish, each afresh, what the first attempt left moved to `<folder>/failed/`; a sample that
  * failed twice is refused. Exit 1 while a sample is unfinished. `claude` comes from PATH.
  *
@@ -60,19 +62,19 @@
  * The pure half is `trialLib.mjs`, tested by `trial.test.mjs`.
  */
 import { execFileSync, spawn } from 'node:child_process';
-import { constants, copyFileSync, cpSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, constants, copyFileSync, cpSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mainTree, STATE_DIR } from '../lib/projectRoot.mjs';
-import { assignLabels, ARMS, commitLine, comparePage, compareSheets, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, ARMS, commitLine, misplacedTrial, trialFolder, comparePage, compareSheets, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
 /** The pieces the owner turned down in trials: the trials' stand-in for a gallery's anchors, kept out of the repository. */
 const TRIAL_ANCHORS = join(homedir(), '.cache', 'design-harness', 'trial', 'anchors');
 const countFiles = (dir) => (existsSync(dir) ? readdirSync(dir, { recursive: true }).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).length : 0);
-const USAGE = 'usage: trial.mjs prepare --kind K --base COMMIT --intent improves|no-harm --out DIR [--samples N] [--project PATH] | run DIR --model ID --effort LEVEL | blind DIR | reveal DIR --pick X|Y --bar good|less-bad | reveal DIR --pick same|bad';
+const USAGE = 'usage: trial.mjs prepare --kind K --base COMMIT --intent improves|no-harm [--out DIR] [--samples N] [--project PATH] | run DIR --model ID --effort LEVEL | blind DIR | reveal DIR --pick X|Y --bar good|less-bad | reveal DIR --pick same|bad';
 
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const git = (args, cwd) =>
@@ -114,7 +116,9 @@ function craftBarStore(project) {
 }
 
 function prepare(opts) {
-  const out = resolve(opts.out);
+  const out = resolve(opts.out ?? trialFolder(homedir(), opts.kind, new Date()));
+  const misplaced = misplacedTrial(out, git(['rev-parse', '--show-toplevel'], PLUGIN_ROOT));
+  if (misplaced) throw new UsageError(`${misplaced}: a trial goes under the scratch folder (leave out --out)`);
   if (existsSync(out) && readdirSync(out).length) throw new UsageError(`${out} is not empty: a trial starts in a new folder`);
   mkdirSync(out, { recursive: true });
   const baseSha = git(['rev-parse', '--verify', `${opts.base}^{commit}`], PLUGIN_ROOT);
@@ -157,6 +161,7 @@ function prepare(opts) {
   });
   mkdirSync(join(out, 'input'));
   writeFileSync(inputFile(out), INPUT_HEAD);
+  console.log(`trial folder: ${out}`);
   console.log(`trial: ${opts.kind}, intent ${opts.intent}, base ${opts.base} (${baseSha.slice(0, 9)}), ${opts.samples} per arm`);
   for (const s of samples) console.log(`${s.name}\t${s.arm} ${s.n}\tplugin root ${s.pluginRoot}\tproject ${s.project}`);
   console.log(`input: ${inputFile(out)}`);
@@ -217,12 +222,14 @@ async function runSamples(opts) {
     });
     child.on('close', ended);
   })));
-  for (const s of trial.samples) {
+  const report = trial.samples.map((s) => {
     const e = endOf(s);
     const cost = e.cost === undefined ? '' : `\t${e.minutes} min, $${e.cost.toFixed(2)}${e.denials ? `, ${e.denials} calls denied` : ''}`;
-    console.log(`${s.name}\t${e.done ? 'done' : 'failed'}${cost}${e.say ? `\t${e.say}` : ''}`);
     if (!e.done) process.exitCode = 1;
-  }
+    return `${s.name}\t${e.done ? 'done' : 'failed'}${cost}${e.say ? `\t${e.say}` : ''}`;
+  });
+  console.log(report.join('\n'));
+  appendFileSync(join(out, 'run.log'), `${new Date().toISOString()}\n${report.join('\n')}\n`);
 }
 
 function blind(opts) {

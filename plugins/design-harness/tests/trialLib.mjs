@@ -23,7 +23,28 @@ export const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
 
 export class UsageError extends Error {}
 
-/** `prepare --kind K --base REF --intent I --out DIR [--project PATH] [--samples N]`, `run DIR --model ID --effort LEVEL`, `blind DIR`, `reveal DIR --pick P [--bar B]`. */
+/**
+ * The one folder a maintainer's session keeps what it makes and does not commit: trials,
+ * a copy of the repository to try a change in, a patch set aside, a background command's log
+ * (CLAUDE.md → „Rules" → „A session's scratch goes in one folder"). Never in or beside a repository.
+ */
+export const scratchDir = (home) => `${home.replace(/\/$/, '')}/.cache/design-harness/scratch`;
+/**
+ * Why a trial may not go in `out`, an absolute path, given the repository's root `top`, or null
+ * where it may: never in the repository, nor beside it in the folder that holds it.
+ */
+export function misplacedTrial(out, top) {
+  const strip = (p) => p.replace(/\/+$/, '');
+  const [o, t] = [strip(out), strip(top)];
+  const holder = t.slice(0, t.lastIndexOf('/'));
+  if (o === t || o.startsWith(`${t}/`)) return `${out} is in the repository`;
+  if (o === holder || o.slice(0, o.lastIndexOf('/')) === holder) return `${out} is beside the repository`;
+  return null;
+}
+/** Where `prepare` puts a trial given no `--out`: a new folder under the scratch folder, named for its kind and the second it began, in UTC. */
+export const trialFolder = (home, kind, now) => `${scratchDir(home)}/trial-${kind}-${now.toISOString().slice(0, 19).replace(/[T:]/g, '-')}`;
+
+/** `prepare --kind K --base REF --intent I [--out DIR] [--project PATH] [--samples N]`, `run DIR --model ID --effort LEVEL`, `blind DIR`, `reveal DIR --pick P [--bar B]`. */
 export function parseArgs(argv) {
   const [command, ...rest] = argv;
   const opts = { command };
@@ -52,7 +73,6 @@ export function parseArgs(argv) {
     if (!KINDS.includes(opts.kind)) throw new UsageError(`--kind is one of ${KINDS.join(', ')}`);
     if (!opts.base) throw new UsageError('--base names the commit the change is tried against (main, HEAD)');
     if (!INTENTS.includes(opts.intent)) throw new UsageError(`--intent is one of ${INTENTS.join(', ')}`);
-    if (!opts.out) throw new UsageError('--out names a new folder for the trial');
     opts.samples ??= samplesFor(opts.kind);
     if (!Number.isInteger(opts.samples) || opts.samples < 1) throw new UsageError('--samples is a whole number from 1');
     if (positional.length) throw new UsageError(`prepare takes no ${positional[0]}`);

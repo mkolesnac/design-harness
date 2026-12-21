@@ -120,6 +120,18 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   root it resolves from its working folder, `concept-seed` under that of its working
   folder (a surface's root or a worktree), with the seed salt at
   `~/.cache/design-harness/seed-salt` (else beside the ledger).
+- **A session's scratch goes in one folder.** What a session working on the plugin makes
+  for its own work and does not commit (a trial's folder, a copy of the repository to try a
+  change in, a patch set aside, the output of a background command, a server's log, a page
+  rendered to look at) goes under `~/.cache/design-harness/scratch/`, in a folder of its own
+  named for the work, on whichever machine the session runs; what lasts no longer than the
+  session (a commit message, a walker's report) may go in the scratchpad its harness gives
+  it outside every repository, where it gives one. Never in the repository, beside it, or in
+  the folder that holds it: on the owner's machine that folder holds their other projects.
+  `trial.mjs prepare` puts its trial there unless given `--out`, and `trial.mjs run` keeps
+  its log in the trial's folder. A session asked to try a change made elsewhere,
+  as a patch or a branch, clones the repository into that folder too, and removes what it
+  made there once the work it was for has landed or been dropped.
 - **Pages are looked at with `playwright-cli`.** Checking the fixture site, a tool's
   output or an app while working on the plugin goes through `playwright-cli` in a named
   session, or a `design-harness` capture tool — never Claude in Chrome: it drives the
