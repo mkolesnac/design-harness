@@ -147,7 +147,11 @@ pick".
     asked. It also sets the three heroes side by side and holds them to 3a → „Three sites
     at a glance": an image model drifts towards one ground and one palette, and a hero
     that reads as another direction's page is made again with its ground, palette and
-    texture named in its prompt. It holds each picture to its brief's records too (`docs/site/core.md` →
+    texture named in its prompt. It runs `design-harness glare` on every render and holds
+    each to 3a → „Loud colour is spent, never spread", running text by eye: an image model
+    spreads a strong colour over the whole screen, and a render whose loud colour is marked
+    ✗, or whose running text stands on a loud ground, is made again with its quiet ground
+    and where its loud colour stands named in its prompt. It holds each picture to its brief's records too (`docs/site/core.md` →
     3 → „Every picture of the app starts as a brief"): an image model letters rows, findings
     and labels of its own in their place: rows, fields, findings or states the records do
     not hold. A word the model garbled is not read for its spelling (`docs/site/page.md` →
@@ -159,7 +163,8 @@ pick".
     owner's words asked for that other — save the app drawn as a small card, which
     `docs/site/page.md` → 3 → „A picture of the app on a language pair and on a first
     screen" renders again, and a ground that makes the hero read as another direction's
-    page, which this bullet renders again (above): a render that dares one its prompt did not name has
+    page, or a screen past 3a → „Loud colour is spent, never spread", which this bullet
+    renders again (above): a render that dares one its prompt did not name has
     drawn the direction's look, the owner picks it as drawn, and it is neither made again
     nor returned as wrong, and the live first screen, the coded pair, the first screens C draws
     from it and the build keep it. A render that breaks any of these rules where the owner's words did not ask for it is made once
@@ -250,7 +255,8 @@ pick".
     likeness reading: it starts `design-harness static-server <scratchpad>/sketches/<n>`
     in the background, runs `design-harness measure <scratchpad>/sketches/<n> --pages
     hero.html,feature.html --viewports <the judging viewport> --census --overflow` (and
-    `design-harness contrast` on its text colours as that check does) and the detector on
+    `design-harness contrast` on its text colours as that check does, and `design-harness
+    glare` on its two screenshots) and the detector on
     both (`--base` that server's address, `--pages /hero.html,/feature.html`, with the
     same `--rules-off` list and the judging viewport, its output into
     `<scratchpad>/sketch-checks/<n>` and, on a second run, `<scratchpad>/sketch-checks/<n>-2`,
@@ -313,7 +319,7 @@ pick".
     before they are asked about.
   - **Each live first screen is checked for defects before it is filmed**: the slips that
     sink a direction for its build and not its idea, a face that fell back, text below the
-    contrast floors, a screen cut off or scrolling sideways. Its sizes, colours and spacing
+    contrast floors, running text on a loud ground, a screen cut off or scrolling sideways. Its sizes, colours and spacing
     are not set to the card's: the builder's reading of its render stands. At the judging
     viewport, the builder starts `design-harness static-server <scratchpad>/live/<n>` in
     the background, kept for the films, and runs `design-harness measure
@@ -331,6 +337,13 @@ pick".
       wrong;
     - a page that scrolls sideways, and anything the screen holds that the judging
       viewport cuts off;
+    - loud colour past 3a → „Loud colour is spent, never spread": running text on a loud
+      ground (`contrast`'s `running text ✗`, above, on a text of more than two lines) and
+      a screen whose loud colour is marked ✗ (`design-harness glare` on its screenshot at
+      the judging viewport, the one the comp check takes); the ground under that text taken
+      to a quiet step of its own hue, deeper or paler, or a quiet panel set under it, and a
+      loud fill drawn back to the block, band or field its render gives it, each named in
+      its return and in its column's caption;
     - each detector finding that is a reading the page fails (contrast, size, overflow).
       A finding that faults only a treatment the card names being there, and no reading,
       is the direction's look and stays; one on a treatment the card neither names nor its
@@ -521,6 +534,23 @@ any direction may stay still, and the one quiet one is told by its colour and de
 alone. With „The craft bar" empty there is no ambition: the floor is the one visual world
 above, any direction may stay still, and none is the quiet one.
 
+**Loud colour is spent, never spread.** Loud colour is strong colour that glows, a vivid
+blue, an orange or a lime at full strength (OKLCH chroma 0.13 or more at lightness 0.40 or
+more), and never a deep dark of a hue nor a pale or muted tint. A screen that is mostly loud
+leaves the eye nowhere to rest, and running text on a loud ground tires it, whatever their
+contrast ratio. So on each of a direction's screens at the judging viewport, loud colour
+covers at most half: one block, band or field, or accents (a button, a highlight), the
+colour of its pictures counted too; the rest stands on a quiet ground, a tinted neutral, a
+deep dark, or a pale or muted tone of any hue. Running text — more than two lines: a lead, a
+list, a card's body — sits on a quiet ground; a loud one carries a headline, a short label
+or a button. `design-harness glare` measures a screen's share (✗ over half), and
+`design-harness contrast` marks a loud ground `running text ✗`. This rule says where
+colour goes, never how much a direction carries: the strength the craft bar's ambition
+counts is reached by a loud block that leads, a deep or rich ground, a gradient that passes
+through quiet tones, a photograph or a rendered object, and a bold direction stays bold. A
+loud ground the owner's words or `PRODUCT.md` → „What binds every design direction" pin is
+carried as pinned, its running text set on a quiet panel.
+
 A direction is written one sentence per part, and the parts hold together as one system:
 
 - **its type** — the faces and their roles, the scale from the headline down, with the
@@ -530,7 +560,9 @@ A direction is written one sentence per part, and the parts hold together as one
   fixed for the product, it is the default, and a direction that departs from it says
   so;
 - **its grounds** — what the page stands on and how its sections are told apart; every
-  ground clears 1.3 : 1 against its parent (`PRODUCT.md`'s perception checks);
+  ground clears 1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); where a
+  ground is loud, which block, band or field it is, and which quiet ground carries the
+  running text („Loud colour is spent, never spread");
 - **its texture** — the surface its pictures and grounds carry, seen close up: clean and
   flat, a film grain or noise over a gradient or a photograph, soft focus, paper, gloss
   or glass, or another its idea asks for; chosen, like every part, for the direction's

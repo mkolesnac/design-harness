@@ -461,14 +461,20 @@ settles anything.
   product or Claude has no image generator to draw them with. The sites you admire set how much
   it must carry: how strong its colour is, how much depth it has, how finished its
   pictures are and how much of it moves. They never set what it looks like. At most one
-  of the three is the calm one. A separate reader compares each direction with your
+  of the three is the calm one. No direction spreads a strong, bright colour, such as a
+  vivid blue or a lime, over the whole screen. Such a colour fills one block or band of
+  at most half a screen, or picks out a few details. The rest of the screen sits on a
+  calmer background: a soft neutral, a deep dark or a muted tone. Paragraphs and lists
+  always sit on that calmer background, because long text on a vivid colour tires the eye
+  even when it is easy to tell apart. Every picture of a direction is measured for this,
+  and one that breaks it is drawn again before you see it. A separate reader compares each direction with your
   gallery, the pictures from the sites you admire and from designs you reacted to. A
   direction it finds too quiet or unfinished is redrawn once before you see it. Each
   direction that moves also gets its first screen built as a working page, linked beside
   the pictures, so you can watch its motion and try what responds to the pointer before
   you pick. Before you see a working page, it is checked for the slips that would make a
   good idea look worse than it is: a font that failed to load, text too faint to read,
-  and a screen that is cut off or scrolls sideways. What it finds is fixed, and anything
+  long text on a vivid colour, and a screen that is cut off or scrolls sideways. What it finds is fixed, and anything
   left is named under the direction. What a picture dares on its own, such as a page shown
   tilted, is part of the look you pick, and the build keeps it. Where the built page must
   differ from a picture, because the picture shows the product doing something it does not
