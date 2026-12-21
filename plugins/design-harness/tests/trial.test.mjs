@@ -5,9 +5,23 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE } from './helpers.mjs';
-import { assignLabels, BARS, commitLine, comparePage, compareSheets, copyName, fixtureSets, identityFor, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, textToHtml, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, BARS, commitLine, comparePage, compareSheets, copyName, fixtureSets, identityFor, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, misplacedTrial, scratchDir, textToHtml, trialFolder, UsageError, verdict } from './trialLib.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'trial.mjs');
+
+describe('the scratch folder', () => {
+  test('a trial given no --out goes under the scratch folder, named for its kind and second', () => {
+    expect(scratchDir('/Users/m')).toBe('/Users/m/.cache/design-harness/scratch');
+    expect(scratchDir('/Users/m/')).toBe('/Users/m/.cache/design-harness/scratch');
+    expect(misplacedTrial('/Users/m/repos/dh/trial', '/Users/m/repos/dh')).toMatch(/in the repository/);
+    expect(misplacedTrial('/Users/m/repos/dh', '/Users/m/repos/dh')).toMatch(/in the repository/);
+    expect(misplacedTrial('/Users/m/repos/dh-trial-look', '/Users/m/repos/dh')).toMatch(/beside the repository/);
+    expect(misplacedTrial('/Users/m/.cache/design-harness/scratch/t', '/Users/m/dh')).toBeNull();
+    expect(misplacedTrial('/Users/m/repos', '/Users/m/repos/dh')).toMatch(/beside the repository/);
+    expect(misplacedTrial('/tmp/t', '/Users/m/repos/dh')).toBeNull();
+    expect(trialFolder('/Users/m', 'look', new Date('2026-12-21T09:05:59Z'))).toBe('/Users/m/.cache/design-harness/scratch/trial-look-2026-12-21-09-05-59');
+  });
+});
 
 describe('parseArgs', () => {
   test('prepare takes the kind, the base, the intent and a folder; two samples by default, one for look', () => {
@@ -24,7 +38,7 @@ describe('parseArgs', () => {
     expect(() => parseArgs(['prepare', '--kind', 'hero', '--base', 'main', '--intent', 'improves', '--out', 'd'])).toThrow(UsageError);
     expect(() => parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'better', '--out', 'd'])).toThrow(UsageError);
     expect(() => parseArgs(['prepare', '--kind', 'look', '--intent', 'improves', '--out', 'd'])).toThrow(/--base/);
-    expect(() => parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves'])).toThrow(/--out/);
+    expect(parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves']).out).toBeUndefined();
     expect(() => parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves', '--out', 'd', '--samples', '0'])).toThrow(/--samples/);
   });
   test('run, blind and reveal take the folder; run takes the model and the effort, reveal the pick', () => {
