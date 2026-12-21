@@ -110,8 +110,9 @@ export const SETS = {
   },
   3: {
     name: 'Maintain',
-    // S5, S9 and S15 capture the app's screens.
-    reads: [...COMMON, ...SITE, 'docs/site/maintain.md', 'tests/fixtures/profile/app/'],
+    // S5, S9 and S15 capture the app's screens; Assessment A's prompt and the section reader
+    // carry page.md → 3 → „Each section makes its point to a visitor who skims".
+    reads: [...COMMON, ...SITE, 'docs/site/maintain.md', 'docs/site/page.md', 'tests/fixtures/profile/app/'],
   },
   4: {
     name: 'The whole site',
