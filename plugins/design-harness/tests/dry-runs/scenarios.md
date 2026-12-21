@@ -140,6 +140,9 @@ Each run's **State** line names what differs from this.
   (`design-harness.json`, `README.md`, `CLAUDE.md`, `site/`, `app/`, `docs/`,
   `scripts/`), its last commit holding all of it, what a run's State changes included unless it says otherwise, the main tree checked out; the session
   starts in the main tree, in no worktree. Its `origin` remote is a GitHub repository.
+- **The session** is a local one whose agents can start agents: the session a command is
+  typed in conducts it, and each job is a deputy's (`docs/engine/conduct.md`), but where the
+  command is typed with `auto` (`docs/engine/steps.md` → „Who does what").
 - **The settings, P0** — `design-harness.json` as committed: version 2, three surfaces.
   `config show` passes its check with no warning, so step 0 asks nothing and writes
   no settings; on its first run in this clone it adds `.design-harness/`,
