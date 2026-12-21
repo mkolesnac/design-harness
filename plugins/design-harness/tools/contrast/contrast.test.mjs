@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { clashes, formatPair, hexOklch, hueDistance, normalizeHex, parseContrastArgs, ratePair, STRONG_CHROMA } from './contrastLib.mjs';
+import { clashes, formatPair, hexOklch, hueDistance, isLoud, normalizeHex, parseContrastArgs, ratePair, STRONG_CHROMA } from './contrastLib.mjs';
 
 describe('normalizeHex', () => {
   test('accepts six and three digits, with or without #, and rejects the rest', () => {
@@ -48,13 +48,13 @@ describe('ratePair', () => {
 describe('formatPair', () => {
   test('prints the ratio, each floor and the labelled pair', () => {
     expect(formatPair({ label: 'muted', fg: '#6e7a74', bg: '#f7f7f4' })).toBe(
-      ' 4.16  text ✗  large/UI ✓  ground ✓  hues ✓  muted: #6e7a74 on #f7f7f4  (chroma 0.02 on 0.00)',
+      ' 4.16  text ✗  large/UI ✓  ground ✓  hues ✓  running text ✓  muted: #6e7a74 on #f7f7f4  (chroma 0.02 on 0.00)',
     );
   });
 
   test('marks two strong hues far apart, whatever their ratio', () => {
     expect(formatPair({ label: '', fg: '#ffffff', bg: '#2f6feb' })).toMatch(/hues ✓/);
-    expect(formatPair({ label: 'band', fg: '#e5484d', bg: '#2f6feb' })).toMatch(/hues ✗  band: #e5484d on #2f6feb  \(chroma 0\.\d\d on 0\.\d\d\)$/);
+    expect(formatPair({ label: 'band', fg: '#e5484d', bg: '#2f6feb' })).toMatch(/hues ✗  running text ✗  band: #e5484d on #2f6feb  \(chroma 0\.\d\d on 0\.\d\d\)$/);
   });
 });
 
@@ -83,5 +83,17 @@ describe('clashes', () => {
     expect(r.clash).toBe(true);
     expect(r.fg.C).toBeGreaterThan(0.15);
     expect(ratePair({ fg: '#6e7a74', bg: '#f7f7f4' }).clash).toBe(false);
+  });
+});
+
+describe('isLoud', () => {
+  test('a vivid mid-tone and a full-strength light hue are loud; a deep dark, a muted tone and a pale tint are not', () => {
+    for (const hex of ['#2236c4', '#2563eb', '#ff5a36', '#d4f25a', '#00a86b']) expect(isLoud(hexOklch(hex))).toBe(true);
+    for (const hex of ['#1a237e', '#0a2540', '#0f766e', '#eef2ff', '#f7f7f4', '#6e7a74']) expect(isLoud(hexOklch(hex))).toBe(false);
+  });
+
+  test('marks running text on a loud ground, whatever the ratio', () => {
+    expect(formatPair({ label: 'lead', fg: '#ffffff', bg: '#2236c4' })).toMatch(/text ✓ .* running text ✗  lead:/);
+    expect(formatPair({ label: 'lead', fg: '#ffffff', bg: '#1a237e' })).toMatch(/running text ✓  lead:/);
   });
 });

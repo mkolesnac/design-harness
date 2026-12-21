@@ -13,7 +13,9 @@
  * per pair: the ratio, a mark per floor, `hues ✗` where both colours are
  * strong (OKLCH chroma 0.10 or more) and their hues 60° or more apart — text
  * or a thin line in one strong hue on another, whose edge flickers whatever
- * the ratio — and each colour's chroma. Two strong fields that meet are
+ * the ratio —, `running text ✗` where the ground is loud (OKLCH chroma 0.13 or
+ * more at lightness 0.40 or more: a headline, a label or a button may sit on
+ * it, running text may not, whatever the ratio), and each colour's chroma. Two strong fields that meet are
  * judged by the `ground` mark, which keeps them apart in lightness. A colour
  * read off a screenshot is `lightest-pixel`'s job; this one takes the
  * palette's values.
