@@ -62,6 +62,30 @@ export const SCROLL_SETTLE_MS = 1000;
 /** How long `--scroll-frames` watches a piece at one scroll position to say whether it moves with the page at rest. */
 export const SCROLL_REST_WATCH_MS = 1000;
 
+/**
+ * The wheel pass of `--scroll-frames`: the page is scrolled through the piece by
+ * wheel notches of this many px, this many ms apart, as a visitor's mouse wheel
+ * does, while every display frame's interval is recorded.
+ */
+export const WHEEL_NOTCH_PX = 100;
+export const WHEEL_NOTCH_MS = 300;
+
+/** A display frame longer than this (ms) is a frame the visitor sees stall: a 60 Hz frame is 16.7. */
+export const SLOW_FRAME_MS = 25;
+
+/**
+ * What the wheel pass's frame intervals (ms) come to: how many frames, the 95th
+ * percentile interval, the slowest, and the share of frames slower than
+ * `SLOW_FRAME_MS`. Pure.
+ */
+export function frameStats(intervals) {
+  const iv = intervals.filter((x) => Number.isFinite(x) && x > 0).sort((a, b) => a - b);
+  if (iv.length === 0) return { frames: 0, p95: 0, slowest: 0, slowShare: 0 };
+  const p95 = iv[Math.min(iv.length - 1, Math.ceil(iv.length * 0.95) - 1)];
+  const slow = iv.filter((x) => x > SLOW_FRAME_MS).length;
+  return { frames: iv.length, p95: Math.round(p95), slowest: Math.round(iv[iv.length - 1]), slowShare: slow / iv.length };
+}
+
 /** The stations of `--sweep`, as a share of the piece's width, at half its height. */
 export const SWEEP_STATIONS = [
   ['left', 0.1],
@@ -734,11 +758,17 @@ export function scrollWalk(seen, vh, frames) {
  * it moved with the page at rest, and the scroll position of each frame, so a
  * frame can be read against how far into the hold it was taken.
  */
-export function scrollLine({ tag, heldPx, heldFrom = null, vh, still, positions = [] }) {
+export function scrollLine({ tag, heldPx, heldFrom = null, vh, still, positions = [], intervals = null }) {
   const screens = vh > 0 ? (heldPx / vh).toFixed(2) : '0.00';
   const span = heldPx > 0 && heldFrom !== null ? `, from ${Math.round(heldFrom)} to ${Math.round(heldFrom + heldPx)} px` : '';
   const at = positions.length ? `; frames at ${positions.map((y) => `${Math.round(y)}`).join(', ')} px` : '';
-  return `scroll, ${tag}: held for ${Math.round(heldPx)} px of scroll (${screens} screens${span}); ${still ? 'still at rest' : 'MOVES at rest'}${at}`;
+  let wheel = '';
+  if (intervals) {
+    const f = frameStats(intervals);
+    const share = Math.round(f.slowShare * 100);
+    wheel = `; wheel-scrolled: ${f.frames} display frames, 95% within ${f.p95} ms, slowest ${f.slowest} ms, ${share}% over ${SLOW_FRAME_MS} ms${f.slowShare > 0.02 || f.p95 > SLOW_FRAME_MS ? ' (STALLS)' : ''}`;
+  }
+  return `scroll, ${tag}: held for ${Math.round(heldPx)} px of scroll (${screens} screens${span}); ${still ? 'still at rest' : 'MOVES at rest'}${wheel}${at}`;
 }
 
 /** What the run code puts before its report of what moved under `--reduced-motion`. */
@@ -1020,7 +1050,9 @@ function filmLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss,
  * one at 0.85 of a hold and one at its end (`scrollWalk`) (`…-el01-s01.png` …), each after `SCROLL_SETTLE_MS`, so what the
  * scroll redraws (a canvas drawn on the next frame) has drawn. At the middle
  * position the part of the window the piece covers is captured twice,
- * `SCROLL_REST_WATCH_MS` apart: alike, it is still while the page stands. How a
+ * `SCROLL_REST_WATCH_MS` apart: alike, it is still while the page stands. Then the
+ * page is wheel-scrolled through the piece (`WHEEL_NOTCH_PX` every `WHEEL_NOTCH_MS`)
+ * while each display frame's interval is recorded, for `frameStats`. How a
  * session that cannot scroll judges a piece the scroll drives, and how long the
  * page holds it.
  */
@@ -1068,7 +1100,25 @@ function scrollLoop(frames) {
     '            }',
     '          }',
     '        }',
-    '        scrollReport.push({ tag, heldPx: walk.heldPx, heldFrom: walk.heldFrom, vh, still, positions: walk.positions });',
+    // The wheel pass: from where the piece first shows to where it last does, in notches,
+    // every display frame's interval recorded in the page.
+    '        await page.evaluate((y) => window.scrollTo(0, y), walk.start);',
+    `        await page.waitForTimeout(${SCROLL_SETTLE_MS});`,
+    '        await page.mouse.move(Math.floor((page.viewportSize() || { width: 800 }).width / 2), Math.floor(vh / 2));',
+    '        await page.evaluate(() => {',
+    '          const iv = (window.__mockShotsFrames = []);',
+    '          window.__mockShotsFramesOn = true;',
+    '          let last = performance.now();',
+    '          const tick = (t) => { iv.push(t - last); last = t; if (window.__mockShotsFramesOn) requestAnimationFrame(tick); };',
+    '          requestAnimationFrame(tick);',
+    '        });',
+    `        for (let y = walk.start; y < walk.end; y += ${WHEEL_NOTCH_PX}) {`,
+    `          await page.mouse.wheel(0, ${WHEEL_NOTCH_PX});`,
+    `          await page.waitForTimeout(${WHEEL_NOTCH_MS});`,
+    '        }',
+    `        await page.waitForTimeout(${SCROLL_SETTLE_MS});`,
+    '        const intervals = await page.evaluate(() => { window.__mockShotsFramesOn = false; return window.__mockShotsFrames.slice(1); });',
+    '        scrollReport.push({ tag, heldPx: walk.heldPx, heldFrom: walk.heldFrom, vh, still, positions: walk.positions, intervals });',
     '      }',
   ];
 }

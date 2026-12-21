@@ -57,20 +57,21 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   loud ground the owner's words or `PRODUCT.md` pin, or the identity's fixed core holds once
   the look is settled, is not this bullet's miss; running text on it is.
 - **Parts the scroll drives:** each seam between two grounds filmed with `design-harness
-  mock-shots --scroll-frames 6` prints `still at rest`, with and without
+  mock-shots --scroll-frames 6` prints `still at rest` and no `(STALLS)`, with and without
   `--reduced-motion`, and its frames leave every line of text and every picture whole,
-  its band, where it stands whole in the window, a graded fade of the depth that passage
-  bounds with no straight edge and no cells of the two grounds' full colours side by
-  side, and no window showing two seams (`docs/site/core.md` → 3 → „Graphics built in the
-  page, and their motion" → „A seam between two grounds"); a hero that opens into the
-  next section, its stage filmed with `--scroll-frames 8`, prints a hold of between
-  `1.50` and `2.00 screens`, and `held for 0 px` and `still at rest` with
-  `--reduced-motion`, its first frame the hero filling the window with the field to every
-  edge round a readable picture, its opening widening by similar steps from frame to
-  frame and never across the hero's words, the picture readable in the opening in every frame, its next section whole in every frame taken
-  between 0.85 of the hold and its end (the same passage → „A hero that opens into the
-  next section"). One that misses where the build made it is a miss of the fix rounds
-  (`docs/engine/steps.md` → 6, item 4).
+  its band, where it stands whole in the window, a mosaic in the two grounds' own colours
+  alone, opaque, of the depth that passage bounds, with no straight edge, and no window
+  showing two seams (`docs/site/core.md` → 3 → „Graphics built in the page, and their
+  motion" → „A seam between two grounds"); a hero that opens into the next section, its
+  stage filmed with `--scroll-frames 8` at each of the surface's viewports, prints a hold
+  of between `1.50` and `2.00 screens` and no `(STALLS)`, and `held for 0 px` and `still
+  at rest` with `--reduced-motion`, its first frame at every width the hero filling the
+  window with the field to every edge round a readable picture and its words whole, its
+  opening widening by similar steps from frame to frame and never across the hero's
+  words, the picture readable in the opening in every frame, its next section whole in
+  every frame taken between 0.85 of the hold and its end (the same passage → „A hero that
+  opens into the next section"). One that misses where the build made it is a miss of the
+  fix rounds (`docs/engine/steps.md` → 6, item 4).
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text;
   cropped alone, the piece still makes sense; every picture of the app on the page —
   new, redrawn, reframed or untouched — has its place beside the craft-bar sites'
