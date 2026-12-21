@@ -236,6 +236,13 @@ export function judgeFootage(metrics, { upscaled, over, budgetKB, name, sourceWi
 /** How finely `findLoop` steps through starts and lengths, in seconds. */
 export const FIND_LOOP_STEP = 0.25
 
+/**
+ * The longest loop `findLoop` makes, in seconds: a video section's loop is eight to
+ * twenty seconds (docs/site/pictures.md → „Video sections"), so its stretch is at most
+ * that plus the fade.
+ */
+export const FIND_LOOP_MAX_LOOP = 20
+
 /** Seams within this share of the picture of the best count as equal, and the longer stretch wins. */
 export const FIND_LOOP_TIE = 0.002
 
@@ -247,17 +254,17 @@ export const FIND_LOOP_TIE = 0.002
  * one `fade` before its end, and the one `fade` in against its last; a
  * stretch's seam is the larger share of the picture that differs between
  * either pair (`diff(a, b)`, one greyscale frame each). Every start and every
- * length from `minLength` to the source's end is tried, `step` apart; the
+ * length from `minLength` to `maxLength` or the source's end is tried, `step` apart; the
  * lowest seam wins, and of seams within `tie` of it the longest stretch.
  * `frames` are the source's frames at `fps`. Returns the stretch and the five
  * best seen, best first.
  */
-export function findLoop(frames, fps, { minLength, fade, step = FIND_LOOP_STEP, tie = FIND_LOOP_TIE, diff }) {
+export function findLoop(frames, fps, { minLength, fade, maxLength = FIND_LOOP_MAX_LOOP + fade, step = FIND_LOOP_STEP, tie = FIND_LOOP_TIE, diff }) {
   const duration = frames.length / fps
   const at = (seconds) => frames[Math.min(frames.length - 1, Math.round(seconds * fps))]
   const tried = []
   for (let start = 0; start + minLength <= duration + 1e-9; start += step) {
-    for (let length = minLength; start + length <= duration + 1e-9; length += step) {
+    for (let length = minLength; length <= maxLength + 1e-9 && start + length <= duration + 1e-9; length += step) {
       const s = +start.toFixed(3)
       const l = +length.toFixed(3)
       const seam = Math.max(diff(at(s), at(s + l - fade)), diff(at(s + fade), at(s + l - 1 / fps)))

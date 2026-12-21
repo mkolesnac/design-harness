@@ -166,9 +166,10 @@ run that draws no first screen, which keeps it as it stands. Both its map and it
 (`docs/site/core.md` → „Build paths" → „Without image generation"), and the report says
 what the key would add.
 
-- **Its loop** is made in the run, the owner's word not asked: the one generated moving
-  picture `docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
-  picture is built as its still" leaves to the run, at about US$1.12 a clip.
+- **Its loop** is made in the run, the owner's word not asked: one of the two generated
+  moving pictures `docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated
+  moving picture is built as its still" leaves to the run (the other a video section's
+  generated loop, below, „Video sections"), at about US$1.12 a clip.
   `design-harness image animate <style> <still.png> "<what moves>" --brief <brief.json>
   --natural-pace --model kling-pro --duration 10 --out <the run's folder>/<name>.loop`, in
   the picture's style, or a scratch style written from its brief where it has none (above,
@@ -450,14 +451,19 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
      picture's is (above, „Depth pictures"; `docs/engine/steps.md` → 4 → „What the run
      decides itself" → „A generated moving picture is built as its still"), when the screen
      that carries it is built: `design-harness image animate <style> <still.png> "<what
-     moves>" --brief <brief.json> --natural-pace --model kling-pro --duration 10`, the
-     better render, since the loop fills the window, at a length the stretch below asks
-     for. „<what moves>" names only what moves in that scene by itself, as „Depth pictures"
+     moves>" --brief <brief.json> --natural-pace --model kling-pro --duration 10 --out
+     <the run's folder>/<name>.loop`, the better render, since the loop fills the window,
+     at a length the stretch below asks for, the brief's `approved` naming where the still
+     was taken, as for a depth picture. It is made once for each still, where the screen
+     that carries it is first built in code, and carried from there; the owner sees it
+     on that screen's sheet and picks it with that screen, as item 2 says of a
+     stock clip. „<what moves>" names only what moves in that scene by itself, as „Depth pictures"
      → „Its loop" says (steam rising, a curtain stirring, light and leaf shadows shifting,
      rain running down a window), so a visitor sees it move at first glance and nothing in
      it is made up. The clip `animate` wrote (its `NN.mp4`) loops on its still already, so
-     the footage tool cuts it whole with `--fade 0`. A cut its frame sheet shows melting,
-     morphing or adding a thing, or that the tool calls a still, is made once more within
+     the footage tool cuts it whole with `--fade 0`. Where the cut's frame sheet shows the
+     clip melting, morphing or adding a thing, or the tool calls the cut a still, the clip
+     is made once more within
      `defaults.images.clipCap`; a second failure leaves the section on its still, and the
      report says so, with nothing taken back to the owner.
 
@@ -477,16 +483,18 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   its picture is a composed capture or a designed piece, and „Content to make" names the
   recording to make (the task, at the app's own window size), never scenery to film.
 - **Prepared with `design-harness footage <source> <outBase> [--start <s>] [--length <s>]
-  [--fade <s>] [--find-loop] [--focus x,y] [--tall-focus x,y]`**: a stretch of eight to
-  twenty seconds with no cut in it, calm enough under the section's words, closed into a
+  [--fade <s>] [--find-loop] [--focus x,y] [--tall-focus x,y]`**: a loop of eight to
+  twenty seconds from a stretch with no cut in it, calm enough under the section's words, closed into a
   loop with no jump (for footage that does not loop by itself, a stock clip or the
-  owner's, `--find-loop --length 8` takes the stretch whose end blends into its start
-  most cleanly), as a wide cut for a desktop window and a tall cut for a phone held upright, each a
+  owner's, `--find-loop --length 9` takes the stretch whose end blends into its start most
+  cleanly, a loop of eight to twenty seconds once the one-second fade is laid over it), as a wide cut for a desktop window and a tall cut for a phone held upright, each a
   silent WebM and MP4 under its budget (`defaults.video.wideKB`, `defaults.video.tallKB`),
   each with its first frame as its poster and reduced-motion still. The run judges each cut
   by the frame sheet and the numbers the tool prints; a warning is answered with another
   stretch or a smaller cut, never passed over, and the tool's exit 2 (a file over its
-  budget) with a shorter `--length` or a smaller cut. `<outBase>` lies in the run's
+  budget) with a shorter `--length` or a smaller cut (after `--find-loop`, its found
+  `--start` with a shorter `--length`, no less than nine seconds, and no `--find-loop`;
+  where the stretch found is nine already, a smaller cut). `<outBase>` lies in the run's
   folder in the scratchpad (the one `design-harness run resume` restores), where the cut is made when a direction's live first screen, the coded pair or the first screen that carries it
   is built, and where the frame sheet, the frames and the tool's JSON stay for step 6
   (`docs/site/core.md` → 6); the build copies each cut's WebM, MP4 and poster into the

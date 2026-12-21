@@ -752,7 +752,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   because of how it is staged far more than because of its order. For each section the
   card names its ground (a photograph, footage — a video section, only where
   `docs/site/pictures.md` → „Video sections" → „When a run proposes one" lets a run
-  propose one, for a product that is software only its app at work —, an art picture, a texture, a light field,
+  propose one, for a product that is software its app at work or its visitors' own world,
+  never scenery —, an art picture, a texture, a light field,
   a colour field), how its product or graphic stands on that ground (framed, tilted,
   overlapping, at what size against it) and how much each picture holds — in the fixed
   core, or as a new treatment with its one job. An arrangement drawn without what

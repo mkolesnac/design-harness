@@ -17,8 +17,8 @@
 // default). --fade blends the stretch's last seconds into its first, so the
 // loop is --length minus --fade long; --fade 0 only cuts, for a clip that loops
 // already. --find-loop picks the stretch itself, for a clip that does not loop
-// by itself: of every start, and every length from --length to the source's
-// end, the one whose end blends into its start most cleanly, the longest of
+// by itself: of every start, and every length from --length to a 20 s loop
+// (plus --fade) or the source's end, the one whose end blends into its start most cleanly, the longest of
 // those about as clean; it prints the stretch it took and the runners-up.
 // --focus is the point each crop keeps in view (0,0 top left), the
 // tall cut's own with --tall-focus. --tall-source cuts the tall cut from a
