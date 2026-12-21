@@ -22,6 +22,13 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   `docs/site/core.md` → 1 → „The dev server" names; every ground and every text at its floor, measured (below, „Grounds and text,
   measured"); no horizontal scroll at any width from 320 to 1920 (`design-harness
   measure --overflow --sweep 320-1920:8`).
+- **Wide windows:** every page holds its composition on a wide window: `design-harness
+  measure --surface <s> --base <url> --pages <the pages> --hold --viewports <the
+  viewports of surfaces.<s>.viewports.wide>` prints `holds ✓` for each, the content on one
+  centred measure that a wider window only sets more ground beside (`docs/site/records.md`
+  → „One measure"). A ground, a band, a field or a picture bled to the window's edges
+  stands outside it. A page marked `✗` is a miss of the fix rounds (`docs/engine/steps.md`
+  → 6, item 4), the elements it names put on the measure.
 - **Lightness and colour vision:** the page's captures at the judging viewport seen
   through `design-harness vision <png>...` (in lightness alone, and as the two
   red–green deficiencies see them): what leads, the button and each state a piece shows
@@ -80,8 +87,8 @@ not held to them:
   viewport.
 - **One frame on every page:** the faces at their roles (`DESIGN.md`'s typography); the
   same canvas, header and footer on the page measure; the header's logo and button on
-  the same edges as every block below, at the judging width and the owner's widths
-  (`docs/site/records.md` → „One measure").
+  the same edges as every block below, at the judging width, the owner's widths and the
+  wide widths (`docs/site/records.md` → „One measure").
 - **The pieces:** nothing under the floor `DESIGN.md` sets for a piece's words but the
   words inside a generated picture, which scale with it; each cropped alone still says
   what it shows, and each holds up beside the pieces it shares the page with, one

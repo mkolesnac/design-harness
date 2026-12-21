@@ -36,9 +36,10 @@ generated picture, or — only where the project has a `ui` surface — a compos
 of its screen, captured from that surface with its saved sign-in
 (`docs/site/app-pictures.md`, which a run reads only then; without one the pictures of
 the app are designed pieces and generated pictures alone). „The judging viewport" is
-`surfaces.<s>.viewports.judging` and „the phone viewport" the phone-wide viewport of
-`surfaces.<s>.viewports.default` (1366 × 768 and 390 × 844 in the plugin's examples);
-„the judging width" and „the phone width" are their widths.
+`surfaces.<s>.viewports.judging`, „the phone viewport" the phone-wide viewport of
+`surfaces.<s>.viewports.default` and „the wide viewport" the first of
+`surfaces.<s>.viewports.wide` (1366 × 768, 390 × 844 and 1920 × 1080 in the plugin's
+examples); „the judging width" and „the phone width" are their widths.
 
 ## Where a site run stops
 

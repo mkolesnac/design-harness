@@ -560,8 +560,9 @@ surface, else the first surface:
   The signed-in screens of a `ui` surface are captured with its saved sign-in (below,
   „Signing in"); a surface that signs no one in — a marketing site — is captured as
   served pages;
-- an element's box, gap or computed style, and whether a page scrolls sideways at any
-  width (`--overflow --sweep 320-1920:8`): `design-harness measure --surface <s>` (a
+- an element's box, gap or computed style, whether a page scrolls sideways at any
+  width (`--overflow --sweep 320-1920:8`), and whether it holds its composition on a
+  window 640 px wider (`--hold`): `design-harness measure --surface <s>` (a
   folder of mocks passed as its first argument, as to `mock-shots`; `--lines` for where
   each line of a heading's text sits), never a hand-written `run-code` script;
 - a region of a capture (one section, the page from the hero down to a given section):
