@@ -531,8 +531,9 @@ mark drawn apart from its letter, as some serif faces draw it) is put to a secon
 call on a crop of that word alone, enlarged, and its reading decides; a doubt it raises
 again counts as a mismatch. A call that errors or returns no transcript is taken once
 more and then treated, for that picture, as the blind call not running. The agent also
-opens each render for a stamp, a signature, a seal, a logo or a person's name. A
-misspelt, unreadable or extra word, or one of those marks, means a new render, at most
+opens each render for a stamp, a signature, a seal, a logo or a person's name. A misspelt,
+unreadable or extra word (the small lines of a thing made of text aside: 3 → „Every first
+screen is checked for how much it asks the visitor to read"), or one of those marks, means a new render, at most
 two renders per candidate in a round (at B or C, per picture); a candidate still failing
 after them is dropped from its candidates or replaced by an HTML candidate of the same
 brief, the reason printed beside them, and at B or C its piece is drawn in HTML instead,
@@ -719,8 +720,9 @@ from the layout component the page imports). A whole-site run's inventory:
    reader on each piece alone and the two craft-bar readings, the same readers and
    questions as on the built page (3 → „The built page is checked as a whole page, too"
    and „Beside the craft bar"). A piece a reader fails — it cannot say what the piece
-   shows or why it helps the visitor, it names lettering in it it cannot read, it calls
-   it a card of text, or, while the product is not open yet and nothing of it is at hand
+   shows or why it helps the visitor, it names lettering in it it cannot read (the small
+   lines of a thing made of text aside: 3 → „Every first screen is checked for how much it
+   asks the visitor to read"), it calls it a card of text, or, while the product is not open yet and nothing of it is at hand
    (3 → „The screen"), it calls it a real app piece — is marked (an interactive element aside:
    `docs/site/interactive.md` → „When it runs") to redraw in the synthesis with the reader's
    words, whatever Assessment A found. A piece's place beside the craft bar (3 → „Beside
@@ -2063,7 +2065,9 @@ from the layout component the page imports). A whole-site run's inventory:
   while sentences and lists of phrases are. A thing made of text (a page, a document, a
   sheet of versions) is there to be seen: it stands whole and small, or cropped, so that
   its design shows and not its lines, drawn finished all the same, and the one part that
-  carries the claim stands large. A visitor reads less the further they scroll, so a
+  carries the claim stands large. Such a thing's small lines are its design and not its
+  lettering: no reader's word that they cannot be read, no lettering check and no 14 px
+  floor fails the piece for them, while the part that stands large answers to all three. A visitor reads less the further they scroll, so a
   screen's picture asks for no more reading than those above it. A point that no picture
   can show without being read is carried by a number, a quote or a display line instead.
 - **The built page is checked as a whole page, too** — the first viewport hides what
@@ -2080,8 +2084,9 @@ from the layout component the page imports). A whole-site run's inventory:
   document or message included), or a card of text (`PRODUCT.md`'s pictures' rules; a
   hero's first screen is read with `--question headline`). A reading that cannot say
   what it shows, that names a thing but not why it helps, that notices first something
-  other than its brief's first look, that names lettering in it it cannot read, that
-  calls it only a card of text, or, while the product is not open yet and nothing of it is
+  other than its brief's first look, that names lettering in it it cannot read (the small
+  lines of a thing made of text aside: above, „Every first screen is checked for how much
+  it asks the visitor to read"), that calls it only a card of text, or, while the product is not open yet and nothing of it is
   at hand („The screen", above), that calls it a real app piece fails the piece, and it is redrawn before the owner sees
   it — but for a generated picture the owner already picked, which is resized or
   prepared again from its picked render, and one still failing is reported as an open
