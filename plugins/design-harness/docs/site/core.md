@@ -415,7 +415,8 @@ two of its states and without script, beside the still (`docs/site/interactive.m
   structural proposal").
 - **Moving pictures.** The site's pictures may move (so the shared step 4 → „What the
   run decides itself" → „A generated moving picture is built as its still" applies,
-  its clip paid for only on the owner's word); how the app itself may be shown on the
+  its clip paid for only on the owner's word, save the loop of a hero's depth picture,
+  made in the run: `docs/site/pictures.md` → „Depth pictures"); how the app itself may be shown on the
   site — by its pictures or by a recording — is its `PRODUCT.md`'s pictures' rules. A
   video section of the owner's footage, an app reel or a stock clip is built like any
   section, with no question of its own (an app reel or a stock clip is seen and picked with
@@ -1856,8 +1857,9 @@ from the layout component the page imports). A whole-site run's inventory:
   printed"). It is no generated picture (3 → „A generated picture on the page").
   **How a field is built:** in a `<canvas>` marked `aria-hidden`, in plain script or
   WebGL with no new package, sized to the device's pixel ratio capped at 2, its glyphs
-  measured once the page's fonts have loaded. It is the one expensive effect that may
-  cover a hero (`docs/engine/fixes.md` → „Animate" bounds the others to small regions): it
+  measured once the page's fonts have loaded. It and a depth picture
+  (`docs/site/pictures.md` → „Depth pictures"), never both, are the expensive effects that
+  may cover a hero (`docs/engine/fixes.md` → „Animate" bounds the others to small regions): it
   draws at most 30 frames a second, and its loop stops while it is out of view or the tab
   is hidden. It drifts slowly, with no seam or jump, and leaves a calm stretch under the
   words; the text on it is measured on a second filmstrip of the field, taken as it is filmed
@@ -1871,7 +1873,8 @@ from the layout component the page imports). A whole-site run's inventory:
   one whole frame once, after the fonts have loaded, and never again: that frame is its
   final frame for the spec and the films. The hero's ground under the `<canvas>` is set in
   CSS, so a field that never draws leaves the words on that ground. It answers no
-  pointer: a part that follows the pointer is no part of a direction, and a ripple shows
+  pointer: no part of a direction follows the pointer but a hero's depth picture
+  (`docs/site/pictures.md` → „Depth pictures"), and a ripple shows
   nothing of the product, so it is no interactive element either (`docs/site/interactive.md`
   → „It is worth what is in it").
   Motion built this way is built in the page, not deferred as a paid clip is
@@ -1902,7 +1905,8 @@ from the layout component the page imports). A whole-site run's inventory:
   in one line: what moves, what starts it (the page's load, its coming into view, the
   pointer resting on a part, or the press) and what it tells the visitor. A direction's or
   a composition's card names no part that follows the pointer or answers a drag: the
-  pointer's answer it names is one a resting pointer shows. In a mock, a motion whose frames do not show
+  pointer's answer it names is one a resting pointer shows, save a hero's depth picture,
+  which is checked as `docs/site/pictures.md` → „Depth pictures" says. In a mock, a motion whose frames do not show
   that, or whose reduced-motion film moves or leaves the piece hidden or half drawn, is
   rebuilt once, then dropped; on the built page it is a miss of the fix rounds (6). Each motion built is named in
   the report by its line, with a link to the page so the owner can watch it. Under
@@ -2154,6 +2158,8 @@ from the layout component the page imports). A whole-site run's inventory:
   into a picture (`docs/engine/directions.md` → „Drawing a direction" → „Code or
   picture"). At most two renders per
   picture, each judged on a screenshot of the screen it stands in, never as a bare file.
+  One of the visitor's world that leads the hero is then drawn with depth, with its own
+  loop (`docs/site/pictures.md` → „Depth pictures").
   In a section whose first screen the run does not draw (a fixes run), the picture agent
   makes it after the synthesis with `design-harness image generate`, in the style the
   site's photographs are recorded in (a style of `surfaces.<s>.records.imageStyles`, its approved

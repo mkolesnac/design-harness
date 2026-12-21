@@ -481,7 +481,8 @@ surface has earned. Motion that only decorates is left out.
   relationship means something, with a fallback; no new dependency for what the stack can
   do. Content is visible in its default state, so a failed script hides nothing; layout
   properties are not animated casually (transforms instead); expensive effects bounded to
-  small regions; `will-change` only during a known animation; measured, not assumed fast.
+  small regions (on a site, a hero's field drawn in code or its depth picture excepted:
+  `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"); `will-change` only during a known animation; measured, not assumed fast.
 - **Control:** autoplay and sound follow the user's settings; a loop that is not essential
   stops when it is off screen or hidden. **Under reduced motion nothing animates:** every
   motion shows its end state at once, the state it tells still shown

@@ -212,8 +212,8 @@ The rules bind truth, never style.
 - **A person** in a picture is never presented as a customer or a colleague unless they
   are one and consented.
 - **Moving pictures as stills first:** a generated moving picture is proposed as its
-  still, and its clip made only on the owner's word; motion built in the page's own code
-  is part of the design.
+  still, and its clip made only on the owner's word, save the loop of a hero's depth
+  picture, which a run makes; motion built in the page's own code is part of the design.
 - **Footage shows the real thing:** a section whose ground is a looping video shows the
   owner's own footage of the product's place, things or people, or, for software, the
   app itself at work, recorded from it where „The forms" let the app be shown so; a stock or a generated loop shows a general scene

@@ -328,7 +328,11 @@ pick".
     it and what it tells, and what the render dared that the page did not. A builder with
     no designed piece and no generated picture returns once, after its films. Its last
     return holds what its defect check left wrong. A direction that leads with footage has its loop placed in it as „Then the
-    pair is built in code" says of the pair (below), those passages given to its builder. A still direction gets none. A pair redrawn for
+    pair is built in code" says of the pair (below), those passages given to its builder.
+    One whose hero a painting, an illustration or a photograph of the visitor's world
+    leads has it built there as a depth picture, its map and its loop made then
+    (`docs/site/pictures.md` → „Depth pictures", given to its builder), and the coded pair
+    carries both. A still direction gets none. A pair redrawn for
     the owner's change, two combined, and a new round's pairs get theirs the same way
     before they are asked about.
   - **Each live first screen is checked for defects before it is filmed**: the slips that
@@ -642,7 +646,10 @@ A direction is written one sentence per part, and the parts hold together as one
   their own (`PRODUCT.md` → Users).
   A field of characters is a picture made of glyphs, never the type's voice nor gradient
   text; where its glyphs are monospace, the why its card gives earns it on the „Refuse"
-  list's monospace item (`docs/site/core.md` → 3 → „The „Refuse" list on this site");
+  list's monospace item (`docs/site/core.md` → 3 → „The „Refuse" list on this site").
+  A painting, an illustration or a photograph of the visitor's world that leads the hero
+  is drawn with depth and plays its scene's own loop (`docs/site/pictures.md` → „Depth
+  pictures");
 - **its components** — the few panels, cards, buttons, labels and lists every section is
   built from;
 - **where it moves, and what answers the visitor** — what moves as the page loads, what
@@ -650,7 +657,9 @@ A direction is written one sentence per part, and the parts hold together as one
   tells the visitor (the product at work, a result arriving, what changed; a field's drift
   tells the atmosphere its direction names), as much of it
   as the craft bar's ambition counts moving on its sites. The pointer's answer named here
-  is one a resting pointer shows, never a part that follows the pointer or answers a drag.
+  is one a resting pointer shows, never a part that follows the pointer or answers a drag,
+  save the depth picture of a hero led by a painting, an illustration or a photograph of
+  the visitor's world (`docs/site/pictures.md` → „Depth pictures").
   A part named here that answers the visitor is built with the direction as `docs/site/core.md` → 3 → „Graphics built in
   the page, and their motion" says, not later as an interactive element. A direction that
   stays still says why its idea is still, and is the round's quiet one („The craft bar
