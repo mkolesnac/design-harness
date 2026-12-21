@@ -1848,9 +1848,12 @@ from the layout component the page imports). A whole-site run's inventory:
   cover a hero (`docs/engine/fixes.md` → „Animate" bounds the others to small regions): it
   draws at most 30 frames a second, and its loop stops while it is out of view or the tab
   is hidden. It drifts slowly, with no seam or jump, and leaves a calm stretch under the
-  words; the text on it is measured (`design-harness contrast`) against the colour, over
-  its whole drift, that contrasts least with that text, and the field is calmed there
-  where the text fails. It is filmed as every moving piece is (below), but judged beside no
+  words; the text on it is measured on a second filmstrip of the field, taken as it is filmed
+  (below) with the words hidden through `--css`, as words over a video section's frames are
+  (`docs/site/verification.md` → „Grounds and text, measured": `design-harness
+  lightest-pixel … --stats` under each line of text, and `design-harness contrast` against
+  the colour there that contrasts least with that text, the frame where it contrasts least
+  being the reading), and the field is calmed there where the text fails. It is filmed as every moving piece is (below), but judged beside no
   craft-bar piece: what it tells the visitor is the atmosphere its direction names, and the agent that films it checks from
   its own frames that it drifts without a seam or a jump. Under reduced motion it draws
   one whole frame once, after the fonts have loaded, and never again: that frame is its
