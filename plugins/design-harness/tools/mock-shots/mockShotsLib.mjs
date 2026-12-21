@@ -74,6 +74,18 @@ export const WHEEL_NOTCH_MS = 300;
 export const SLOW_FRAME_MS = 25;
 
 /**
+ * Whether the browser draws without a graphics processor, from its WebGL renderer's
+ * name (SwiftShader, llvmpipe, a software rasterizer, or '' for no WebGL at all): a cloud
+ * container's browser does, and there a canvas that runs smoothly on a visitor's
+ * machine can take several frames to draw, so its frame times judge the machine, not
+ * the page. Pure.
+ */
+export function softwareRenderer(renderer) {
+  if (renderer === null || renderer === undefined) return false; // not read: judged as before
+  return renderer === '' || /swiftshader|llvmpipe|softpipe|software|microsoft basic render/i.test(String(renderer));
+}
+
+/**
  * What the wheel pass's frame intervals (ms) come to: how many frames, the 95th
  * percentile interval, the slowest, and the share of frames slower than
  * `SLOW_FRAME_MS`. Pure.
@@ -758,7 +770,7 @@ export function scrollWalk(seen, vh, frames) {
  * it moved with the page at rest, and the scroll position of each frame, so a
  * frame can be read against how far into the hold it was taken.
  */
-export function scrollLine({ tag, heldPx, heldFrom = null, vh, still, positions = [], intervals = null }) {
+export function scrollLine({ tag, heldPx, heldFrom = null, vh, still, positions = [], intervals = null, renderer = null }) {
   const screens = vh > 0 ? (heldPx / vh).toFixed(2) : '0.00';
   const span = heldPx > 0 && heldFrom !== null ? `, from ${Math.round(heldFrom)} to ${Math.round(heldFrom + heldPx)} px` : '';
   const at = positions.length ? `; frames at ${positions.map((y) => `${Math.round(y)}`).join(', ')} px` : '';
@@ -766,7 +778,11 @@ export function scrollLine({ tag, heldPx, heldFrom = null, vh, still, positions 
   if (intervals) {
     const f = frameStats(intervals);
     const share = Math.round(f.slowShare * 100);
-    wheel = `; wheel-scrolled: ${f.frames} display frames, 95% within ${f.p95} ms, slowest ${f.slowest} ms, ${share}% over ${SLOW_FRAME_MS} ms${f.slowShare > 0.02 || f.p95 > SLOW_FRAME_MS ? ' (STALLS)' : ''}`;
+    const stalls = f.slowShare > 0.02 || f.p95 > SLOW_FRAME_MS;
+    const verdict = softwareRenderer(renderer)
+      ? ` (not judged: this browser draws without a graphics processor, ${renderer || 'no WebGL'})`
+      : stalls ? ' (STALLS)' : '';
+    wheel = `; wheel-scrolled: ${f.frames} display frames, 95% within ${f.p95} ms, slowest ${f.slowest} ms, ${share}% over ${SLOW_FRAME_MS} ms${verdict}`;
   }
   return `scroll, ${tag}: held for ${Math.round(heldPx)} px of scroll (${screens} screens${span}); ${still ? 'still at rest' : 'MOVES at rest'}${wheel}${at}`;
 }
@@ -1118,7 +1134,15 @@ function scrollLoop(frames) {
     '        }',
     `        await page.waitForTimeout(${SCROLL_SETTLE_MS});`,
     '        const intervals = await page.evaluate(() => { window.__mockShotsFramesOn = false; return window.__mockShotsFrames.slice(1); });',
-    '        scrollReport.push({ tag, heldPx: walk.heldPx, heldFrom: walk.heldFrom, vh, still, positions: walk.positions, intervals });',
+    '        const renderer = await page.evaluate(() => {',
+    '          try {',
+    "            const gl = document.createElement('canvas').getContext('webgl');",
+    "            if (!gl) return '';",
+    "            const ext = gl.getExtension('WEBGL_debug_renderer_info');",
+    '            return String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));',
+    "          } catch { return ''; }",
+    '        });',
+    '        scrollReport.push({ tag, heldPx: walk.heldPx, heldFrom: walk.heldFrom, vh, still, positions: walk.positions, intervals, renderer });',
     '      }',
   ];
 }

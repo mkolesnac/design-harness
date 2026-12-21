@@ -17,6 +17,7 @@ import {
   scrollLine,
   scrollWalk,
   frameStats,
+  softwareRenderer,
   WATCH_MOTION_FN,
   motionLine,
   parseMotionReport,
@@ -680,7 +681,18 @@ describe('--scroll-frames', () => {
     expect(f.slowShare).toBeCloseTo(0.1);
     expect(frameStats([])).toEqual({ frames: 0, p95: 0, slowest: 0, slowShare: 0 });
     expect(scrollLine({ tag: 'h', heldPx: 0, vh: 900, still: true, intervals: smooth })).toBe('scroll, h: held for 0 px of scroll (0.00 screens); still at rest; wheel-scrolled: 200 display frames, 95% within 17 ms, slowest 17 ms, 0% over 25 ms');
-    expect(scrollLine({ tag: 'h', heldPx: 0, vh: 900, still: true, intervals: stalls })).toContain('10% over 25 ms (STALLS)');
+    expect(scrollLine({ tag: 'h', heldPx: 0, vh: 900, still: true, intervals: stalls, renderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)' })).toContain('10% over 25 ms (STALLS)');
+  });
+
+  test('a browser that draws without a graphics processor has its frame times named, not judged', () => {
+    expect(softwareRenderer('ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)')).toBe(true);
+    expect(softwareRenderer('llvmpipe (LLVM 15.0.7, 256 bits)')).toBe(true);
+    expect(softwareRenderer('')).toBe(true);
+    expect(softwareRenderer('ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)')).toBe(false);
+    const stalls = [...Array(180).fill(16.7), ...Array(20).fill(250)];
+    const line = scrollLine({ tag: 'h', heldPx: 0, vh: 900, still: true, intervals: stalls, renderer: 'SwiftShader driver' });
+    expect(line).toContain('(not judged: this browser draws without a graphics processor, SwiftShader driver)');
+    expect(line).not.toContain('(STALLS)');
   });
 
   test('the run code walks, films each position and reports behind its mark', () => {
@@ -690,6 +702,7 @@ describe('--scroll-frames', () => {
     expect(code).not.toContain('mock-shots-motion:');
     expect(code).toContain('page.mouse.wheel(0, 100)');
     expect(code).toContain('requestAnimationFrame(tick)');
+    expect(code).toContain('UNMASKED_RENDERER_WEBGL');
     expect(parseScrollReport('### Result\n' + JSON.stringify('mock-shots-scroll:[{"tag":"/s/d-1440-el01","heldPx":900,"vh":900,"still":true}]'))).toEqual([{ tag: '/s/d-1440-el01', heldPx: 900, vh: 900, still: true }]);
     expect(isNumberedCapture('d-1440-el01-s03.png', 'd-1440-el')).toBe(true);
   });

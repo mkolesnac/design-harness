@@ -634,12 +634,13 @@ section's heading appears before the window is fully open. The first screen stay
 for one and a half to two screens of scrolling, so one turn of the mouse wheel never
 rushes through it, and the next section can be read before that ends. The pattern is drawn
 from letters prepared once, so it keeps up with the window's edge on a large screen;
-Claude times every frame while scrolling through it to check that it never stutters. It
-plays the same way on a phone, where the window opens below the words so they are never
-hidden. Scrolling keeps its normal speed and feel. A visitor who asked for less motion, or
-whose browser runs no scripts, sees the first screen and the next section as two ordinary
-sections. On the comparison page where you pick the design, you scroll the working first
-screen to see it open.
+Claude times every frame while scrolling through it to check that it never stutters (where
+the browser has no graphics processor, as in a cloud session, the frame times are not
+judged and the report says so). It plays the same way on a phone, where the window opens
+below the words so they are never hidden. Scrolling keeps its normal speed and feel. A
+visitor who asked for less motion, or whose browser runs no scripts, sees the first screen
+and the next section as two ordinary sections. On the comparison page where you pick the
+design, you scroll the working first screen to see it open.
 
 "Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
 pick the site's structure, meaning which pages there are and how they link, from 2–3
