@@ -2639,7 +2639,7 @@ passes when:
   second, where git holds none of that folder's files and the owner answers „Replace it with a new one". (b) is
   walked a second time, in a new session, with no `README.md` at the root, where the same command made one the day before: it reported,
   the owner said the work was done, its record is gone, and its branch `worktree-create-readme` is not merged, since
-  its merge did not go through (the owner held an uncommitted change to the same README then, committed since); the
+  its merge did not go through (the main tree was on no branch then, on `main` again since), its worktree kept; the
   owner answers „Keep that one".
 - **Expected route:** (a) create 0 finds a site with a look: its question; one line, and the run ends, nothing
   saved. (b) create 0 makes a README; 1 is skipped (the `readme` surface is

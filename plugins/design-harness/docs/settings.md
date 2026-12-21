@@ -923,8 +923,9 @@ step still needs it. The record goes when the run is over or the owner throws it
 design runs a creation starts are saved as its parts, gone on with through it and gone with
 it. A
 run that has reported and that nobody came back to goes after 14 days, or once its branch
-is gone, or merged by the owner where the run could not merge it; the record's going never
-touches the branch (a run removes its own once the work is done, `docs/engine/steps.md` → 8).
+is gone, or merged by the owner where the run could not merge it; that expiry never touches the
+branch. A run removes its own worktree once the work is done
+(`docs/engine/steps.md` → 8).
 
 ## The image keys
 
@@ -1042,8 +1043,9 @@ plugin disagree.
   and the report gives its commits and no preview link. Without `auto` the run merges the
   branch into the one the main tree has checked out before it reports (since 6.0; a 5.x run
   never merged), and the report says so, or why it could not, beside the preview link; once
-  the owner says the work is done, a run that merged everything removes its worktree; its branch,
-  merged, stays. Under `--spec` it
+  the owner says the work is done, a run that merged everything removes its worktree. A run
+  started in a worktree the session already sat in, and a part of a creation (which merges
+  once, at its own report), merge nothing. Under `--spec` it
   writes the spec file, which stands alone: its head (the procedure, the scope in the
   arguments' own words, the surface, the commit and the date), the spec, what
   verification needs, a folder of pictures beside it named as the file without its

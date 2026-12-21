@@ -195,7 +195,7 @@ is finished and checked, and before it shows you its report, it merges that bran
 branch your project has checked out. You don't run any git commands. The report says "Merged",
 with the name of the run's branch and of yours. If you then ask for a change, the same helper makes it on the
 run's branch and merges it the same way. When you say the work is done, the separate copy is deleted, since everything on it is in
-your branch. The run's branch stays, already merged.
+your branch.
 
 The merge stays on your computer. Claude never pushes, so nothing reaches GitHub or your
 live site until you push it yourself. To take a run's work back, ask Claude to undo the
@@ -226,9 +226,9 @@ transcript):
 | **7 · Hand over** | You get a preview link to try the new list, and the branch name. You ask for one more change; it is made and checked the same way. |
 | **Learn** | You said "the empty state should say *No invoices yet*". It lists that, and on your "Write them all" saves it in your notes, and that is merged too. |
 
-Behind the scenes, the Claude session you talk to plans and decides. It hands the
-legwork (screenshots, reviewing, drawing and building) to separate helper agents. Each
-helper sees only what it is given, which is what keeps the reviewers independent.
+Behind the scenes, the helper doing the run plans and decides. It hands the legwork
+(screenshots, reviewing, drawing and building) to agents of its own. Each of those sees only
+what it is given, which is what keeps the reviewers independent.
 
 ## Site runs and app runs
 

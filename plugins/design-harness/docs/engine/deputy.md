@@ -114,6 +114,12 @@ starts it, and you hand over the question once it has returned.
   stops the work stops the run where it is: its agents stopped, its record left saved, it
   returns `done` at once, the owner's word under `FOR THE CALLER:`, and the deputy that waits
   stops as its procedure says (a creation: `docs/engine/create.md` → 0, item 3).
+- **Runs you started that have reported** (a sync's design runs, each followed at once by the
+  next) end with you: the owner's later messages come to you. A correction to what such a run
+  built is made here, in the same worktree, committed and merged as `docs/engine/steps.md` →
+  7 → „The merge" says; once the owner says the work is done, the one lessons pass covers them
+  all, and each run's question at its end (a settle question) is asked in turn, as their
+  procedure says.
 - **The owner's words, kept.** Every word of the owner's that reaches you — each answer to a
   question, each message — is also added, verbatim and in order, to `stops/words-<the time
   your job started, date +%s>.md` (Write, then Edit), under a first line naming your job. The
