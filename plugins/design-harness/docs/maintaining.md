@@ -153,8 +153,14 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       per direction, the recommended one first: the live first screen the arm's text builds
       for that direction before the sheet, where it builds one (the coded pair is not one),
       else its generated hero, never both, and no column of today's page or the candidate, no
-      feature section, coded screen or sheet of them combined. The question tells the owner
-      which entries move. A change to how the picked direction is built in code (`docs/site/look.md`
+      feature section, coded screen or sheet of them combined. The question tells the
+      owner which entries move. A change to what becomes of a direction the readings fault
+      before the sheet is tried from a round already drawn and read, since a fresh round
+      may hold no such direction: the input holds that round's three cards, its pairs with
+      how often each screen was rendered and why, and its readings, and the stage runs
+      from those readings to the sheet, its feature screens included and no live first
+      screen built. Its `sheet/` holds each direction's hero and then its feature screen,
+      as pictures, the recommended direction first. A change to how the picked direction is built in code (`docs/site/look.md`
       → 3 → „Then the pair is built in code"), or to where a direction moves or what its
       motion must be where the base's text first builds the motion there, is tried on one
       direction instead: its card and its generated pair, drawn once by a fresh agent as the

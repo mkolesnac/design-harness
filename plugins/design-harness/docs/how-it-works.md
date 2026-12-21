@@ -471,7 +471,10 @@ settles anything.
   and one that breaks it is drawn again before you see it. If it still breaks it, the
   choice you are asked says so. A separate reader compares each direction with your
   gallery, the pictures from the sites you admire and from designs you reacted to. A
-  direction it finds too quiet or unfinished is redrawn once before you see it. Each
+  direction it finds too quiet, unfinished or more like print than software is redrawn
+  before you see it, and replaced by a new one if that does not help. Up to two directions
+  are replaced this way. After that, one that still falls short is shown with what the
+  reader said about it. Each
   direction that moves also gets its first screen built as a working page, linked beside
   the pictures, so you can watch its motion and try what responds to the pointer before
   you pick. Before you see a working page, it is checked for the slips that would make a
