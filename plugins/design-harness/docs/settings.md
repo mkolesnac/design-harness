@@ -1059,7 +1059,8 @@ plugin disagree.
   `app-shots`, `app-reel`, `interaction-check`, `measure`, `load-speed`, `crop`, `page-mock`, `page-text`, `link-check`, `page-set`, `option-sheet`, `copy-sheet`, `show`,
   `lightest-pixel`, `contrast`, `glare`, `vision`, `detect-overlay`, `site-walks`, `pw-walk`, `blind-read`,
   `find-path`, `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
-  `footage`, `depth`, `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`.
+  `footage`, `depth`, `composite-masked`, `composite-edit`, `nbsp-diff`, `sync-check`, `run`,
+  `wait-files`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
   whole: `engine/assessments`, `engine/conduct`, `engine/create`, `engine/deputy`, `engine/directions`, `engine/fixes`, `engine/methods`, `engine/refuse`, `engine/saved-run`, `engine/setup`, `engine/steps`, `engine/sync`, `how-it-works`, `maintaining`, `readme/core`, `readme/read`, `readme/run`, `readme/setup`, `readme/sync`,
   `settings`, `site/app-pictures`,
