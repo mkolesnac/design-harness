@@ -688,7 +688,9 @@ export const SCROLL_REPORT_MARK = 'mock-shots-scroll:';
  * from the first position where it shows to the last, at `frames` positions evenly
  * apart; `heldPx` is the longest stretch of scrolling over which it stood at one
  * place in the window (a part held while the page scrolls past, as a sticky stage
- * is), 0 where it never did. Pure; the run code holds it as its text.
+ * is), 0 where it never did, and `heldFrom` the scroll position it began at; where
+ * it held, a frame is added at 0.7 of the hold and one at its end, where the rules
+ * that call it judge a held piece. Pure; the run code holds it as its text.
  */
 export function scrollWalk(seen, vh, frames) {
   const shown = seen.filter(([, top, bottom]) => bottom > 0 && top < vh);
@@ -698,25 +700,42 @@ export function scrollWalk(seen, vh, frames) {
   const positions = [];
   for (let f = 0; f < frames; f += 1) positions.push(Math.round(start + ((end - start) * f) / Math.max(1, frames - 1)));
   let heldPx = 0;
+  let heldFrom = null;
   let run = 0;
+  let runFrom = null;
   for (let i = 1; i < seen.length; i += 1) {
     const [y0, t0] = seen[i - 1];
     const [y1, t1, b1] = seen[i];
     const showing = b1 > 0 && t1 < vh;
     if (showing && y1 > y0 && Math.abs(t1 - t0) < 1) {
+      if (run === 0) runFrom = y0;
       run += y1 - y0;
-      heldPx = Math.max(heldPx, run);
+      if (run > heldPx) {
+        heldPx = run;
+        heldFrom = runFrom;
+      }
     } else {
       run = 0;
     }
   }
-  return { start, end, positions, heldPx };
+  // A hold is judged at 0.7 of it and at its end: a frame is always taken there.
+  if (heldPx > 0) {
+    for (const y of [heldFrom + Math.round(heldPx * 0.7), heldFrom + heldPx]) if (!positions.includes(y)) positions.push(y);
+    positions.sort((a, b) => a - b);
+  }
+  return { start, end, positions, heldPx, heldFrom };
 }
 
-/** One line per piece `--scroll-frames` filmed: how long the page held it, and whether it moved with the page at rest. */
-export function scrollLine({ tag, heldPx, vh, still }) {
+/**
+ * One line per piece `--scroll-frames` filmed: how long the page held it, whether
+ * it moved with the page at rest, and the scroll position of each frame, so a
+ * frame can be read against how far into the hold it was taken.
+ */
+export function scrollLine({ tag, heldPx, heldFrom = null, vh, still, positions = [] }) {
   const screens = vh > 0 ? (heldPx / vh).toFixed(2) : '0.00';
-  return `scroll, ${tag}: held for ${Math.round(heldPx)} px of scroll (${screens} screens); ${still ? 'still at rest' : 'MOVES at rest'}`;
+  const span = heldPx > 0 && heldFrom !== null ? `, from ${Math.round(heldFrom)} to ${Math.round(heldFrom + heldPx)} px` : '';
+  const at = positions.length ? `; frames at ${positions.map((y) => `${Math.round(y)}`).join(', ')} px` : '';
+  return `scroll, ${tag}: held for ${Math.round(heldPx)} px of scroll (${screens} screens${span}); ${still ? 'still at rest' : 'MOVES at rest'}${at}`;
 }
 
 /** What the run code puts before its report of what moved under `--reduced-motion`. */
@@ -994,8 +1013,8 @@ function filmLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss,
  * The lines of `--scroll-frames N`, inside the loop over a group's matches. Each
  * match is walked down the page in `SCROLL_WALK_STEP_PX` steps, reading where it
  * stands in the window at each (`scrollWalk`), then the window is captured at N
- * positions evenly apart from where it first shows to where it last does
- * (`…-el01-s01.png` … `-s0N.png`), each after `SCROLL_SETTLE_MS`, so what the
+ * positions evenly apart from where it first shows to where it last does, plus
+ * one at 0.7 of a hold and one at its end (`scrollWalk`) (`…-el01-s01.png` …), each after `SCROLL_SETTLE_MS`, so what the
  * scroll redraws (a canvas drawn on the next frame) has drawn. At the middle
  * position the part of the window the piece covers is captured twice,
  * `SCROLL_REST_WATCH_MS` apart: alike, it is still while the page stands. How a
@@ -1046,7 +1065,7 @@ function scrollLoop(frames) {
     '            }',
     '          }',
     '        }',
-    '        scrollReport.push({ tag, heldPx: walk.heldPx, vh, still });',
+    '        scrollReport.push({ tag, heldPx: walk.heldPx, heldFrom: walk.heldFrom, vh, still, positions: walk.positions });',
     '      }',
   ];
 }
