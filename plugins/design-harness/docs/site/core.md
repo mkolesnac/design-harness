@@ -1683,9 +1683,9 @@ from the layout component the page imports). A whole-site run's inventory:
   direction" holds). A detector finding (Assessment B, or the implementer's run) is the look as
   picked where it is on an earned item, or on one the direction or composition being built
   so names or shows; and so is one on a treatment of the look being built or kept, where
-  what it faults is that treatment being there and not a reading it fails (contrast, size,
-  overflow). That look's treatments (a colour, a gradient, a glow, a blur, a face, a
-  ground) are those of the build's design record (5 → „The implementer"; `docs/site/page.md`
+  what it faults is that treatment being there and not a reading it fails (contrast, in
+  every state the element can stand in and not only at rest; size; overflow). That
+  look's treatments (a colour, a gradient, a glow, a blur, a face, a ground) are those of the build's design record (5 → „The implementer"; `docs/site/page.md`
   → 5 → „The implementer") and of what it was drawn from: a picked direction's card
   and coded pair, a picked composition's card and drawn screens with the comps they were
   drawn from, a picked piece's brief, comp and mock; and

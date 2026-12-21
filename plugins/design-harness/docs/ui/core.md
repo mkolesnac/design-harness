@@ -683,9 +683,9 @@ open, and the siblings.
 - **The look as picked.** A detector finding (step 3's Assessment B, the implementer's
   run, step 6's) is the look as picked where it is on a treatment of the look being built
   or kept (a colour, a gradient, a glow, a blur, a face, a ground) and what it faults is
-  that treatment being there, not a reading it fails (contrast, size, overflow, a state
-  told apart). The look being built is the picked direction's: its card, its mock pages
-  and its motion lines (3 → „Rework"), on a whole-surface run the surface-wide tier built
+  that treatment being there, not a reading it fails (contrast, in every state the
+  element can stand in and not only at rest; size; overflow; a state told apart). The
+  look being built is the picked direction's: its card, its mock pages and its motion lines (3 → „Rework"), on a whole-surface run the surface-wide tier built
   from them (`docs/ui/whole-surface.md` → 4); the look kept is what `DESIGN.md` states and
   the screens show as built, where the build does not replace it. A look the build
   replaces (the palette and faces a whole-surface direction's tier takes the place of) is
