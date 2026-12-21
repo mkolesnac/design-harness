@@ -63,6 +63,21 @@
  *      pointer crosses it at half its height, <out>/<page>-<width>-el01-left.png,
  *      -centre.png, -right.png, each after the piece has settled 1.5 s: what a picture drawn with depth does under a
  *      visitor's hand (`docs/site/pictures.md` → „Depth pictures"); with
+ *      --scroll-frames N beside --element (and no --frames or --sweep) a
+ *      filmstrip of each match as the page scrolls past it: the page is walked
+ *      down in 20 px steps, then the window is captured at N scroll positions
+ *      evenly apart from where the match first shows to where it last does,
+ *      <out>/<page>-<width>-el01-s01.png … -s0N.png, and one line per match says
+ *      for how many px of scroll (and screens) the page held it at one place in
+ *      the window (a sticky stage the scroll plays through), and whether it is
+ *      "still at rest" or "MOVES at rest" (the part of the window it covers,
+ *      captured twice a second apart at the middle position): what a part the
+ *      scroll drives does, for a session that cannot scroll (a hero that opens into
+ *      the next section, a seam between two grounds: `docs/site/core.md` → 3 →
+ *      „Graphics built in the page, and their motion"); --reduced-motion
+ *      without --frames opens every page as a visitor who asks for reduced
+ *      motion sees it, for all its captures, and says nothing of what moved
+ *      (a full-page capture of a page that holds a part while it scrolls); with
  *      --css RULES (repeatable) or --css-file PATH every page gets that
  *      stylesheet before anything is captured (never the comparison sheet);
  *      with --dismiss-consent, a cookie or consent dialog (one floating over
@@ -105,6 +120,8 @@ import {
   isNumberedCapture,
   joinInjectedCss,
   motionLine,
+  parseScrollReport,
+  scrollLine,
   pageStem,
   parseConsentReport,
   parseMotionReport,
@@ -113,7 +130,7 @@ import {
   resolveCompareImages,
 } from './mockShotsLib.mjs';
 
-const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS] [--reduced-motion] | --sweep] [--css RULES]… [--css-file PATH]… [--dismiss-consent] [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME] [--signed-out]`;
+const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS] | --sweep | --scroll-frames N] [--reduced-motion] [--css RULES]… [--css-file PATH]… [--dismiss-consent] [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME] [--signed-out]`;
 
 /** Rewrites an image path so the static server can serve it: absolute → /abs/…, relative → as is. */
 function sheetSrc(path) {
@@ -193,6 +210,7 @@ async function main() {
       dismissConsent: opts.dismissConsent,
       reducedMotion: opts.reducedMotion,
       sweep: opts.sweep,
+      scrollFrames: opts.scrollFrames,
       captures,
       shotsDir,
       compare,
@@ -218,7 +236,15 @@ async function main() {
       failed = true;
     }
     if (opts.dismissConsent) for (const line of consentReportLines(parseConsentReport(run.stdout))) console.error(line);
-    if (opts.reducedMotion && !failed) {
+    if (opts.scrollFrames > 0 && !failed) {
+      const report = parseScrollReport(run.stdout);
+      if (!report) {
+        console.error('mock-shots: the run did not say how the scroll moved the pieces');
+        failed = true;
+      }
+      for (const piece of report ?? []) console.log(scrollLine({ ...piece, tag: basename(piece.tag) }));
+    }
+    if (opts.reducedMotion && opts.frames > 0 && !failed) {
       const report = parseMotionReport(run.stdout);
       if (!report) {
         console.error('mock-shots: the run did not say what moved under reduced motion');
