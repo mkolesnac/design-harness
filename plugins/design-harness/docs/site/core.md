@@ -2431,6 +2431,12 @@ from the layout component the page imports). A whole-site run's inventory:
   These misses are reported, never fixed: none is a miss of the fix rounds, none is
   drawn or asked, and the report lists each under its page with the view or the
   `glare` or `contrast` line that shows it, for the owner to act on.
+- **Every built page is held on a wide window** (`docs/site/verification.md` → „Wide
+  windows"): the capture agent, once the after captures are back, runs `design-harness
+  measure --surface <s> --base <url> --pages <the after captures' pages> --hold
+  --viewports <the viewports of surfaces.<s>.viewports.wide>` and returns what it printed.
+  A page marked `✗` is a miss of the fix rounds where the build's diff brought what it
+  names, as that passage says.
 - **Every built page's loading is measured**, on the pages the site's build wrote and
   never on the dev server, whose files are not what a visitor downloads. The capture
   agent, once the after captures are back, runs `design-harness load-speed --surface <s>
