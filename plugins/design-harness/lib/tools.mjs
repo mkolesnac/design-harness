@@ -173,6 +173,12 @@ export const TOOLS = [
     summary: 'how much of a screen is in loud colour, and its loud hues (--screen: a full-page capture, screen by screen)',
   },
   {
+    name: 'depth',
+    run: 'node',
+    path: 'tools/depth/depth.mjs',
+    summary: "a map of what is near and what is far in a picture (fal.ai's Depth Anything v2, billed to the user's key), for a picture drawn with depth",
+  },
+  {
     name: 'vision',
     run: 'node',
     path: 'tools/vision/vision.mjs',
