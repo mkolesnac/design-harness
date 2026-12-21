@@ -1900,18 +1900,20 @@ from the layout component the page imports). A whole-site run's inventory:
   characters, dots; the hero field's words where it has them), each one of the two
   colours, opaque: no tone between the two grounds and nothing drawn translucent, which
   reads as dirt. Where the grounds meet, blocks of each run into the other in short runs,
-  a word long; beyond, the one ground's marks thin out on the other's, dark marks loose on
-  the light ground above the meeting and light ones on the dark ground below, so the eye
+  a word long; beyond, the one ground's marks thin out on the other's, dark marks loose on the light ground and light ones on the dark ground, each on its own
+  side of the meeting, so the eye
   reads one ground giving way to the other, never a sharp line. The whole band, from the
   first loose mark on the one side to the last on the other, is between an eighth and a
   quarter of the judging viewport's height deep all along it, its middle line wandering
   across the window, never one straight line; each seam of a page draws its own pattern,
   and the band paints both grounds' own colours at its two ends, so the sections' grounds
   meet it with no line between. It is an
-  atmosphere, as a field is, showing no fact and claiming none, and it is built as one: a
-  `<canvas>` marked `aria-hidden`, plain script or WebGL with no new package, sized to the
-  device's pixel ratio capped at 2, its glyphs measured once the page's fonts have loaded,
-  the grounds under it set in CSS so a seam that never draws leaves the straight edge.
+  atmosphere, as a field is, showing no fact and claiming none, and it is built as one
+  (above): a `<canvas>` marked `aria-hidden`, plain script or WebGL with no new package, no
+  larger than its band at the device's pixel ratio capped at 2, its glyphs measured once
+  the page's fonts have loaded, drawn once into a sprite sheet and placed with
+  `drawImage`, never set with `fillText` frame by frame, the grounds under it set in CSS
+  so a seam that never draws leaves the straight edge.
   **Its shape is set by the scroll position alone:** as the page scrolls, the meeting's
   line drifts and its marks turn one at a time; while the page stands it stands, with no
   clock of its own (so it is no loop to stop and no pause to give). What it draws eases
@@ -1920,8 +1922,8 @@ from the layout component the page imports). A whole-site run's inventory:
   jumping and the band never trails the page in steps; once within a pixel of the scroll
   position it snaps there and stops drawing. It is drawn for every seam of the page once
   the fonts have loaded and redrawn only while it eases to a new scroll position or after
-  a resize, and only while it is in view. Its band
-  is at most 40 % of the judging viewport's height tall and lies in the padding of the
+  a resize, and only while it is in view. Its canvas, which holds the band wherever its line wanders, is at most 40 % of the judging
+  viewport's height tall and lies in the padding of the
   sections it joins, clear of their words and pictures, so the sections stay countable on
   the page's thumbnail (below, „The built page is checked as a whole page, too"). A page's
   seams are of one material, the hero field's where the hero has one; a seam stands only
@@ -1943,7 +1945,7 @@ from the layout component the page imports). A whole-site run's inventory:
   cover a line of text or a picture, that moves at rest, that is blank in a frame where
   its band stands whole in the window, whose band there shows a straight edge, a tone
   between the two grounds, a mark drawn translucent, or a depth outside the bounds above,
-  or whose line prints `(STALLS)` (its wheel pass: below), is rebuilt once in a mock, then
+  or whose line prints `(STALLS)` (its wheel pass: above), is rebuilt once in a mock, then
   dropped for the straight edge; on the built page it is a miss of the fix rounds (6).
   **A hero that opens into the next section.** A hero led by a field drawn in code may
   open, as the page scrolls, into the section after it. At rest the hero fills the window
@@ -1956,7 +1958,8 @@ from the layout component the page imports). A whole-site run's inventory:
   included: where the window is too narrow for the two side by side, it stands below the
   words, as on a phone, so the words are whole in the first frame at every width. As
   the visitor scrolls, the field grows past the window's edges while the opening widens
-  until the next section fills the window, its picture settling into its place in that
+  until the next section fills the window (what grows is what the window-sized canvas
+  draws), its picture settling into its place in that
   section's layout and its heading arriving before the opening completes. It tells the
   visitor that the page's atmosphere opens onto the product, so the picture it carries is
   the next section's picture of the product or of what the product makes, never one made
