@@ -369,8 +369,8 @@ records these, whatever its look:
   and the footer share its two edges. The root size is fixed at every width, so the page
   does not scale with the window: on a wide window the content stays on the measure and
   the canvas, or a video section's ground (`docs/site/pictures.md` → „Video sections"),
-  shows at each side; a ground, a band or a field may run to the window's edges, what
-  stands on it keeps to the measure. Measured with `design-harness measure --hold` at
+  shows at each side; a ground, a band, a field, a colour block or a picture bled to the
+  edges may run to the window's edges, what stands on it keeps to the measure. Measured with `design-harness measure --hold` at
   the wide viewports (`docs/site/verification.md` → „Wide windows").
 - **Outer gaps larger than inner ones.** The gap between two blocks is clearly larger
   than any gap inside one, so the sections can be counted on the thumbnail (the

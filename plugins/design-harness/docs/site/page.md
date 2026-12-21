@@ -884,7 +884,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   inside a generated picture, whose legibility the picture reader judges, each capture's
   scale, no horizontal scroll at the phone width, the page holding its composition on a
   wide window, `design-harness measure <the mock's folder> --pages <its page> --viewports
-  <the wide viewport> --hold` printing `holds ✓` (`docs/site/records.md` → „One measure"),
+  <the wide viewport> --hold` printing `holds ✓` (`docs/site/verification.md` → „Wide windows"),
   the sections countable on the thumbnail), and the directions agent beside the comps, naming for each comped section
   what its comp dared that the drawn screen did not (`docs/engine/directions.md` → „The
   build path" → „The comp check"). The

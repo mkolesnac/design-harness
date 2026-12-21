@@ -39,7 +39,9 @@ the app are designed pieces and generated pictures alone). „The judging viewpo
 `surfaces.<s>.viewports.judging`, „the phone viewport" the phone-wide viewport of
 `surfaces.<s>.viewports.default` and „the wide viewport" the first of
 `surfaces.<s>.viewports.wide` (1366 × 768, 390 × 844 and 1920 × 1080 in the plugin's
-examples); „the judging width" and „the phone width" are their widths.
+examples; where that list is empty, every check at the wide viewport is skipped and the
+report says so); „the judging width", „the phone width" and „the wide width" are their
+widths.
 
 ## Where a site run stops
 
