@@ -52,8 +52,9 @@ that branch were last checked against, and where Step 1 starts reading. By its `
   check against, name `/design-harness:improve <s> refresh the facts`, and end.
 - **`waiting`** — an earlier sync's branch is not merged. With `commits` 0, merge it
   as `docs/engine/create.md` → 0, item 2 merges a branch kept („Keep that one"), say in one
-  line that it is merged, or why not with the branch's name, and end.
-  Otherwise go on: this sync starts from the default branch again, reading from `from`, so
+  line that it is merged, or why not with the branch's name, and end; under `auto` nothing is
+  merged (`docs/engine/steps.md` → 7 → „The merge"): the sync goes on as below, but its report
+  to the caller names the waiting branch as left for the owner, not replaced. Otherwise go on: this sync starts from the default branch again, reading from `from`, so
   it finds what that one found, and the report says that its branch replaces that one.
 - **`never`, `changed`, `facts`, `aged`** — go on.
 
