@@ -21,6 +21,9 @@ const COMMON = [
   'docs/engine/saved-run.md',
   'skills/improve/SKILL.md',
   'skills/lessons/SKILL.md',
+  // Who conducts a command, and the deputy that does each of its jobs.
+  'docs/engine/conduct.md',
+  'docs/engine/deputy.md',
   'tests/fixtures/profile/design-harness.json',
   // The methods and the assessments the engine and the procedure's docs cite.
   'docs/engine/methods.md',

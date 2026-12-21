@@ -860,7 +860,7 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
 | `hooks.landing`, `hooks.settle` | The settle question (`docs/site/settle.md`) is asked at the end of a run that built a candidate or reworked an exploring page: the question is asked there (never under `auto`, where it is a decision-stop item). |
 | `hooks.learnings` | Step 8 files the run's lessons itself, through `/design-harness:lessons` — which the owner, or a project's own end-of-session command, also starts to file the lessons of a whole session: an owner's reaction → the gallery as pictures (on a `ui` surface; a site files them at `docs/site/core.md` → 5 → „The owner's reactions"); a judging criterion → `PRODUCT.md` only on the owner's words; a token → `DESIGN.md`; a project-specific procedural rule → `PRODUCT.md` → „Design-run instructions"; a gap in the method → named in the report as a proposed plugin change; a description of today's composition → nowhere. |
 | `hooks.plan` | A structural change is built inside the run: a phased spec in the run's scratch folder, one implementer per phase in order, the surface's `checks` after each. |
-| `hooks.landing` (merging) | A run that built commits its work on its worktree's branch and ends with the branch name and the preview link; it never merges. |
+| `hooks.landing` (merging) | A run that built commits its work on its worktree's branch and merges it into the branch the owner's main tree has checked out before it reports, ending with the line that says so (or why not, with the branch's name) and the preview link (`docs/engine/steps.md` → 7 → „The merge"; since 6.0). Under `auto`, `--spec` and `--verify`, in a part of a creation, and in a worktree the owner's session already sat in, it merges nothing. |
 | `hooks.factsRefresh`, `hooks.voiceRefresh` | A run refreshes neither the facts nor the voice digest, and reports staleness (above, the records); the owner asks for their refresh (`/design-harness:improve <s>` with nothing after it, a sync, which brings the pages up to date too; `/design-harness:improve <s> voice <export…>`). |
 | `surfaces.<s>.login` | `design-harness login <surface>`: signs in once and saves the browser state per tree. |
 | `surfaces.<s>.walks` | The built-in walker, `design-harness site-walks`, finds each page's forms, step-by-step flows, header menus and disclosures and walks them, never sending a form; what it could not get through is named not walked. |
@@ -1040,7 +1040,7 @@ plugin disagree.
   These four are all the commands there are.
 - **What a run gives back.** A run that built ends with its work committed on its
   worktree's branch and a report naming the branch. Under `auto` the branch is never merged,
-  and the report gives its commits and no preview link. Without `auto` the run merges the
+  and the report gives its commits and no preview link. Without `auto`, `--spec` and `--verify` the run merges the
   branch into the one the main tree has checked out before it reports (since 6.0; a 5.x run
   never merged), and the report says so, or why it could not, beside the preview link; once
   the owner says the work is done, a run that merged everything removes its worktree. A run
