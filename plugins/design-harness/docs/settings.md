@@ -1040,7 +1040,7 @@ plugin disagree.
   These four are all the commands there are.
 - **What a run gives back.** A run that built ends with its work committed on its
   worktree's branch and a report naming the branch. Under `auto` the branch is never merged,
-  and the report gives its commits and no preview link. Without `auto`, `--spec` and `--verify` the run merges the
+  and the report gives its commits and no preview link. Without `auto`, `--spec` or `--verify`, the run merges the
   branch into the one the main tree has checked out before it reports (since 6.0; a 5.x run
   never merged), and the report says so, or why it could not, beside the preview link; once
   the owner says the work is done, a run that merged everything removes its worktree. A run
