@@ -11,6 +11,9 @@ import { expect } from 'vitest';
 
 import { BIN, addWorktree, cleanup, git, makeRepo, tempDir } from '../../tests/helpers.mjs';
 
+/** The identity git takes for a commit the tool makes (`run merge`'s merge commit): CI has none of its own. */
+const GIT_IDENTITY = { GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.com', GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.com' };
+
 /** The processes a test leaves standing, ended by `endAll`. */
 export const children = [];
 
@@ -36,7 +39,7 @@ export function session(name, { pid = (gone += 1) } = {}) {
   const scratch = tempDir('dh-scratch-');
   const run = (cwd, ...args) => {
     const r = spawnSync(process.execPath, [BIN, 'run', ...args], {
-      cwd, encoding: 'utf8', env: { ...process.env, CLAUDE_CODE_SESSION_ID: name, CLAUDE_PID: String(pid) },
+      cwd, encoding: 'utf8', env: { ...process.env, ...GIT_IDENTITY, CLAUDE_CODE_SESSION_ID: name, CLAUDE_PID: String(pid) },
     });
     return { code: r.status, out: r.stdout, err: r.stderr };
   };
