@@ -488,8 +488,7 @@ async function commandAnimate(positional, flags) {
   if (!mime) fail('The still must be PNG, JPEG or WebP. For an SVG, animate its .preview.png.')
 
   requireFfmpeg('animate (to finish the clips it pays for)')
-  const ledger = readLedger()
-  const previous = ledger[brief.id] ?? []
+  const previous = readLedger()[brief.id] ?? []
   const cap = clipCapStatus(previous, options.n, { cap: CLIP_CAP, overCap: flags['over-cap'] === true })
   if (!cap.allowed) {
     fail(
@@ -512,12 +511,16 @@ async function commandAnimate(positional, flags) {
   )
   const runs = await Promise.all(requests.map((request) => runQueued(request.endpoint, request.body, key, VIDEO_TIMEOUT_MS)))
   // Paid for once the models answer, whatever the finishing below makes of it.
+  // Read again, not the copy read before the models were called: another animate (a
+  // direction built beside this one) may have recorded its clips in the minutes between,
+  // and writing the old copy back would drop them from the count the cap is checked by.
   mkdirSync(dirname(LEDGER_FILE), { recursive: true })
-  ledger[brief.id] = [
-    ...previous,
+  const current = readLedger()
+  current[brief.id] = [
+    ...(current[brief.id] ?? []),
     { at: new Date().toISOString(), model: options.model, duration: options.duration, n: options.n, estimateUsd: estimate, still: stillPath, outDir },
   ]
-  writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2))
+  writeFileSync(LEDGER_FILE, JSON.stringify(current, null, 2))
 
   const clips = []
   for (const [i, { result }] of runs.entries()) {
