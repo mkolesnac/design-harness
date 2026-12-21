@@ -93,15 +93,38 @@ export function formatGlare(reading) {
   ];
 }
 
-/** Reads `glare`'s arguments: `{ inputs, json }` or `{ error }`. */
+/**
+ * The screens a picture of `height` px holds, each `screen` px tall, as
+ * `[{ top, height }]`: the whole picture where `screen` is absent or the picture
+ * no taller; else one per screen from the top, the last as tall as what is left,
+ * dropped where that is under a quarter of a screen (a strip too thin to judge).
+ */
+export function screensOf(height, screen) {
+  if (!screen || height <= screen) return [{ top: 0, height }];
+  const out = [];
+  for (let top = 0; top < height; top += screen) {
+    const h = Math.min(screen, height - top);
+    if (top > 0 && h < screen / 4) break;
+    out.push({ top, height: h });
+  }
+  return out;
+}
+
+/** Reads `glare`'s arguments: `{ inputs, json, screen }` or `{ error }`. */
 export function parseGlareArgs(argv) {
   const inputs = [];
   let json = false;
-  for (const a of argv) {
+  let screen = null;
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i];
     if (a === '--json') json = true;
-    else if (a.startsWith('--')) return { error: `unknown option ${a}` };
+    else if (a === '--screen') {
+      screen = Number(argv[i + 1]);
+      if (!Number.isInteger(screen) || screen <= 0) return { error: '--screen takes a whole number of pixels: one screen\'s height in the picture' };
+      i += 1;
+    } else if (a.startsWith('--')) return { error: `unknown option ${a}` };
     else inputs.push(a);
   }
   if (!inputs.length) return { error: 'give at least one picture' };
-  return { inputs, json };
+  return { inputs, json, screen };
 }

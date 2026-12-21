@@ -29,7 +29,7 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   view; a ground's edge against what it sits on is „Sections and text"'s, held to its
   floor as on any build. One that only hue carries is
   reported with the view that shows it, not fixed (`docs/site/core.md` → 6, which runs
-  this check and the next).
+  this check and the next two).
 - **Strong colours:** text and a thin line on a strong colour (OKLCH chroma 0.10 or
   more) are never a second strong hue, whose edge flickers whatever the ratio, and two
   strong fields that meet side by side clear the ground floor against each other, so
@@ -38,14 +38,14 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   fields side by side under the floor, are reported with the line `contrast` printed,
   as above. A field that sits on another is not this bullet's: „Sections and text"
   holds every ground to its floor against what it sits on, as on any build.
-- **Loud colour:** on each capture at the judging viewport, loud colour covers at most half
-  the screen, and no running text (more than two lines) sits on a loud ground
+- **Loud colour:** on each screen of each capture at the judging viewport, loud colour
+  covers at most half of it, and no running text (more than two lines) sits on a loud ground
   (`docs/site/look.md` → 3a → „Loud colour is spent, never spread") — the captures read
   with `design-harness glare`, the text pairs with `design-harness contrast`'s `running
-  text` mark (`docs/site/core.md` → 6). A capture marked ✗, and a text pair of running
+  text` mark (`docs/site/core.md` → 6). A screen marked ✗, and a text pair of running
   text marked `running text ✗`, are reported with the line the tool printed, as above. A
-  loud ground the owner's words or `PRODUCT.md` pin is not this bullet's miss; its running
-  text on it is.
+  loud ground the owner's words or `PRODUCT.md` pin, or the identity's fixed core holds once
+  the look is settled, is not this bullet's miss; running text on it is.
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text;
   cropped alone, the piece still makes sense; every picture of the app on the page —
   new, redrawn, reframed or untouched — has its place beside the craft-bar sites'

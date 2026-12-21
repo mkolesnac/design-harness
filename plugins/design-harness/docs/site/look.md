@@ -151,7 +151,9 @@ pick".
     each to 3a → „Loud colour is spent, never spread", running text by eye: an image model
     spreads a strong colour over the whole screen, and a render whose loud colour is marked
     ✗, or whose running text stands on a loud ground, is made again with its quiet ground
-    and where its loud colour stands named in its prompt. It holds each picture to its brief's records too (`docs/site/core.md` →
+    and where its loud colour stands named in its prompt (a loud ground the owner's words
+    or `PRODUCT.md` → „What binds every design direction" pin stays, its running text
+    moved onto a quiet panel). It holds each picture to its brief's records too (`docs/site/core.md` →
     3 → „Every picture of the app starts as a brief"): an image model letters rows, findings
     and labels of its own in their place: rows, fields, findings or states the records do
     not hold. A word the model garbled is not read for its spelling (`docs/site/page.md` →
@@ -227,7 +229,8 @@ pick".
     is below the craft bar's floor (3a → „The craft bar sets how much, never what"): it
     is written again with more of what the reader's words point to (its finish, where it
     is called unfinished), else of whichever of its colour, its depth or its finish its
-    card holds least of beside the craft bar's ambition, by its own means, still a visual world of its own beside the other two,
+    card holds least of beside the craft bar's ambition, by its own means, its colour spent
+    as 3a → „Loud colour is spent, never spread" says, still a visual world of its own beside the other two,
     never sharing with one of them both its ground's tone and its palette's temperature
     where 3a → „Three sites at a glance" leaves them open (that passage says how they
     differ under a pin), and never
@@ -240,7 +243,8 @@ pick".
     the last, and against the same gallery, into `<scratchpad>/gallery-2/` the same way,
     and a direction still placed so goes on the sheet with the reader's words. One placed
     right or too loud, and not called unfinished, goes on the sheet as drawn, nothing
-    redrawn for its place. Where the owner's note asks for less
+    redrawn for its place (3a → „Loud colour is spent, never spread" is held before the
+    readings, above). Where the owner's note asks for less
     („too loud", „busy"), a pair placed too quiet is not below the floor: it is not written
     again, and goes on the sheet with the reader's words. With „The craft bar" empty there
     is no floor in amounts (3a → „The craft bar sets how much, never what"): a pair placed
@@ -256,7 +260,9 @@ pick".
     in the background, runs `design-harness measure <scratchpad>/sketches/<n> --pages
     hero.html,feature.html --viewports <the judging viewport> --census --overflow` (and
     `design-harness contrast` on its text colours as that check does, and `design-harness
-    glare` on its two screenshots) and the detector on
+    glare` on a shot of each screen at the judging viewport taken from that server, never
+    the detector's shots, whose overlay skews it, and again on the screenshots taken after
+    the fixes) and the detector on
     both (`--base` that server's address, `--pages /hero.html,/feature.html`, with the
     same `--rules-off` list and the judging viewport, its output into
     `<scratchpad>/sketch-checks/<n>` and, on a second run, `<scratchpad>/sketch-checks/<n>-2`,
@@ -340,10 +346,14 @@ pick".
     - loud colour past 3a → „Loud colour is spent, never spread": running text on a loud
       ground (`contrast`'s `running text ✗`, above, on a text of more than two lines) and
       a screen whose loud colour is marked ✗ (`design-harness glare` on its screenshot at
-      the judging viewport, the one the comp check takes); the ground under that text taken
-      to a quiet step of its own hue, deeper or paler, or a quiet panel set under it, and a
-      loud fill drawn back to the block, band or field its render gives it, each named in
-      its return and in its column's caption;
+      the judging viewport, the one the comp check takes, a sketch's from its static server, and a fresh one on the check's
+      second run); the ground under that text taken to a quiet step of its own hue, deeper
+      or paler, or a quiet panel set under it (the one element the check adds), and a
+      loud fill drawn back to at most half the screen: to the block, band or field its
+      render gives it where the render keeps within half (a sketch: the one it leads
+      with); each named in its return and in
+      its column's caption. A loud ground the owner's words or `PRODUCT.md` pin stays, its
+      running text set on a quiet panel;
     - each detector finding that is a reading the page fails (contrast, size, overflow).
       A finding that faults only a treatment the card names being there, and no reading,
       is the direction's look and stays; one on a treatment the card neither names nor its
@@ -390,7 +400,11 @@ pick".
     account of the app could hold in it (the demo account the owner named for the
     captures, where the project has a `ui` surface), screenshotted at the judging
     width and at the owner's width (the first of `surfaces.<s>.viewports.owner`; the
-    judging width alone where that list is empty), and set on a sheet of its own — the
+    judging width alone where that list is empty), each screen at the judging width read
+    with `design-harness glare` (a full-page shot with `--screen`, the judging viewport's
+    height in its pixels) and its text pairs with `contrast`, and quieted where loud
+    colour is marked ✗ or running text stands on a loud ground, as the live first screen's
+    defect check quiets it (above), and set on a sheet of its own — the
     coded pair's sheet, linked in a message and not asked: the language goes on to C
     after it without a stop. Its type is measured at both widths as the craft bar's
     were (`docs/site/core.md` → 3 → „Before the directions or the compositions"), and
@@ -671,7 +685,8 @@ fails that test, not a rule.
 - **Measured before it is built:** every text-on-ground pair of the picked direction with
   `design-harness contrast '#fg' '#bg' …`. A ground under 1.3 : 1 against what it sits
   on is darkened or given an edge, and a colour that carries small text only below
-  4.5 : 1 gets a deeper step for it.
+  4.5 : 1 gets a deeper step for it, and a ground `contrast` marks `running text ✗` carries no
+  running text („Loud colour is spent, never spread").
 - **Recorded when the owner has a candidate built:** the palette with each colour's job
   and its measured ratios, the grounds, the texture, the motion and the picture style go into
   `IDENTITY.md` as the current candidate, with the pages that carry it in „Built so

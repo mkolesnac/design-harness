@@ -877,7 +877,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   picture reader on each piece, the headline reader on the hero, the section reader on
   each screen, the copy checks on the words inside its pieces (for a generated picture,
   already before its render), the measured checks (every ground at 1.3 : 1 against its
-  parent, small text at 4.5 : 1, nothing inside a piece under 14 px but the lettering
+  parent, small text at 4.5 : 1, no screen whose loud colour `design-harness glare` marks ✗
+  (a loud ground the owner's words, `PRODUCT.md` → „What binds every design direction" or
+  `IDENTITY.md`'s fixed core pin aside) and no running text on a loud ground, `contrast`'s `running text ✗`
+  (`docs/site/look.md` → 3a → „Loud colour is spent, never spread"), nothing inside a piece under 14 px but the lettering
   inside a generated picture, whose legibility the picture reader judges, each capture's
   scale, no horizontal scroll at the phone width, the sections countable on the
   thumbnail), and the directions agent beside the comps, naming for each comped section

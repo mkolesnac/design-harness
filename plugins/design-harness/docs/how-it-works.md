@@ -466,8 +466,9 @@ settles anything.
   at most half a screen, or picks out a few details. The rest of the screen sits on a
   calmer background: a soft neutral, a deep dark or a muted tone. Paragraphs and lists
   always sit on that calmer background, because long text on a vivid colour tires the eye
-  even when it is easy to tell apart. Every picture of a direction is measured for this,
-  and one that breaks it is drawn again before you see it. A separate reader compares each direction with your
+  even when it is easy to tell apart. Every picture of a direction is checked for this,
+  and one that breaks it is drawn again before you see it. If it still breaks it, the
+  choice you are asked says so. A separate reader compares each direction with your
   gallery, the pictures from the sites you admire and from designs you reacted to. A
   direction it finds too quiet or unfinished is redrawn once before you see it. Each
   direction that moves also gets its first screen built as a working page, linked beside
