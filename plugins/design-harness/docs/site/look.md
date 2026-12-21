@@ -288,7 +288,10 @@ pick".
     direction's real faces and colours, with the hero's copy and the header's items, its
     picture made from its brief in its form (`docs/site/core.md` → 3 → „A picture of the
     app on a first screen"), and what its card's „where it moves" names moving and
-    answering the visitor there. Its words and its picture stand on one ground (3a → „its
+    answering the visitor there; where its hero opens into the next section, that
+    section's first screen is built behind it, its heading, lead and the picture the
+    opening carries, so the opening plays as the owner scrolls, and the sheet's question
+    says to scroll it. Its words and its picture stand on one ground (3a → „its
     composition and spacing"): a field drawn in code runs under both, calmed where the
     words need it or set under one panel that holds both, never under a scrim beneath the
     words alone that stops short of a picture set beside them. It translates the hero's
@@ -662,9 +665,10 @@ A direction is written one sentence per part, and the parts hold together as one
 - **its components** — the few panels, cards, buttons, labels and lists every section is
   built from;
 - **where it moves, and what answers the visitor** — what moves as the page loads, what
-  as a section comes into view, what as the page scrolls (a seam's shape, and nothing else
-  the scroll drives but what `docs/site/core.md` → 3 → „Graphics built in the page, and
-  their motion" names), and what answers the pointer or a press, each with what it
+  as a section comes into view, what as the page scrolls (a seam's shape, and a hero led
+  by a field that opens into the next section, and nothing else the scroll drives:
+  `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"), and what
+  answers the pointer or a press, each with what it
   tells the visitor (the product at work, a result arriving, what changed; a field's drift
   and a seam's shape tell the atmosphere its direction names), as much of it
   as the craft bar's ambition counts moving on its sites. The pointer's answer named here

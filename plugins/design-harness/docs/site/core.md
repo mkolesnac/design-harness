@@ -640,7 +640,7 @@ A rework's comp round, and what its comps become without image generation:
 - **Scroll through a page before a full-page capture** — a picture that animates into
   view shows its rewound start until it has been in view. A page with a part the scroll
   drives (3 → „Graphics built in the page, and their motion" → „A seam between two
-  grounds") is captured whole with `--reduced-motion` beside the capture's other options,
+  grounds", „A hero that opens into the next section") is captured whole with `--reduced-motion` beside the capture's other options,
   where each such part is drawn once and holds nothing; how it moves is judged from its
   `--scroll-frames` film.
 
@@ -1910,6 +1910,36 @@ from the layout component the page imports). A whole-site run's inventory:
   atmosphere its direction names and beside no craft-bar piece. A seam whose frames
   cover a line of text or a picture, that moves at rest, or that is blank in a frame where
   it shows, is rebuilt once, then dropped for the straight edge.
+  **A hero that opens into the next section.** A hero led by a field drawn in code may
+  open, as the page scrolls, into the section after it: at rest the field holds an
+  opening with the next section's picture standing in it whole, small; as the visitor
+  scrolls, the field grows past the window's edges while the opening widens until the
+  next section fills the window, its picture settling into its place in that section's
+  layout and its heading arriving as the opening completes. It tells the visitor that the
+  page's atmosphere opens onto the product, so the picture it carries is the next
+  section's picture of the product or of what the product makes, never one made for the
+  opening. Its card names it in „where it moves" (`docs/site/look.md` → 3a), and a page
+  has one at most, on its hero alone. **How it is built:** the hero and the next section
+  stand in one stage held by the scroll (a `position: sticky` stage in a wrapper one screen
+  taller), held for **at most one screen of scroll**, and the opening is complete, the
+  next section's heading, lead and picture whole and still, by 0.7 of that screen, so a
+  visitor who scrolls on reads the section at once; the next section is laid over the
+  hero and shown through a `clip-path` or a mask that grows, the field drawn in its
+  `<canvas>` as above, the picture moved by transforms alone. The hero's words stand
+  still and whole until the visitor scrolls, and fade as the opening begins. The page
+  scrolls at the visitor's own pace: no script or package takes the scroll over or smooths
+  it (`docs/engine/fixes.md` → „Animate"). **Without its script, and under reduced
+  motion,** nothing is held: the hero and the next section stand as two sections, the field
+  drawn once (above) and the picture in its place in the section, which is what the
+  section reader and the full-page capture read (above, „Every section is read blind,
+  whole"; 2 → „Scroll through a page before a full-page capture"). It is filmed with
+  `design-harness mock-shots <dir> --surface <s> --base <url> --pages <page> --element <the
+  stage's selector> --scroll-frames 8`, which must print a hold of at most `1.00
+  screens`, and once more with `--reduced-motion` beside it, where it must print `held for
+  0 px`; its frames are judged as every moving piece's are, beside the craft bar's moving
+  pieces (below). One held longer than a screen, whose next section is not whole by its
+  frame at 0.7 of the hold, or whose reduced-motion film holds it, is rebuilt once, then
+  built still: the field and the two sections as reduced motion shows them.
   Motion built this way is built in the page, not deferred as a paid clip is
   (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
   picture is built as its still"): every moving piece is filmed and judged from its

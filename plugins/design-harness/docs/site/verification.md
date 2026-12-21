@@ -60,8 +60,11 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   mock-shots --scroll-frames 6` prints `still at rest`, with and without
   `--reduced-motion`, and its frames leave every line of text and every picture whole
   (`docs/site/core.md` → 3 → „Graphics built in the page, and their motion" → „A seam
-  between two grounds"). One that misses where the build made it is a miss of the fix
-  rounds (`docs/engine/steps.md` → 6, item 4).
+  between two grounds"); a hero that opens into the next section, its stage filmed with
+  `--scroll-frames 8`, prints a hold of at most `1.00 screens`, and `held for 0 px` with
+  `--reduced-motion`, its next section whole by the frame at 0.7 of the hold (the same
+  passage → „A hero that opens into the next section"). One that misses where the build
+  made it is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4).
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text;
   cropped alone, the piece still makes sense; every picture of the app on the page —
   new, redrawn, reframed or untouched — has its place beside the craft-bar sites'
