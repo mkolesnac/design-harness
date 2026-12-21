@@ -883,10 +883,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   (a loud ground the owner's words, `PRODUCT.md` → „What binds every design direction" or
   `IDENTITY.md`'s fixed core pin aside) and no running text on a loud ground, `contrast`'s `running text ✗`
   (`docs/site/look.md` → 3a → „Loud colour is spent, never spread"), nothing inside a
-      piece under 14 px but the lettering inside a generated picture, whose legibility the
-      picture reader judges, and the small lines of a thing made of text
-      (`docs/site/core.md` → 3 → „Every first screen is checked for how much it asks the
-      visitor to read"), each capture's
+  piece under 14 px but the lettering inside a generated picture, whose legibility the
+  picture reader judges, and the small lines of a thing made of text
+  (`docs/site/core.md` → 3 → „Every first screen is checked for how much it asks the
+  visitor to read"), each capture's
   scale, no horizontal scroll at the phone width, the page holding its composition on a
   wide window, `design-harness measure <the mock's folder> --pages <its page> --viewports
   <the wide viewport> --hold` printing `holds ✓` (`docs/site/verification.md` → „Wide windows"),
