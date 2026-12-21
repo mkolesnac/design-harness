@@ -33,7 +33,8 @@
 // Neither takes a seed, so animate has no --seed.
 // The named elements move slowly and slightly, noticed only on a second look;
 // with --natural-pace each moves at the pace it would have if the scene were
-// filmed, for a depth picture's loop (docs/site/pictures.md → „Depth pictures").
+// filmed, for a depth picture's loop or a video section's generated loop
+// (docs/site/pictures.md → „Depth pictures", „Video sections").
 //
 // Exit codes: 0 done · 1 bad arguments, no key, no style, a refused clip ·
 // 2 no styles to list.
@@ -494,7 +495,7 @@ async function commandAnimate(positional, flags) {
     fail(
       `Brief "${brief.id}" has used ${cap.used} of its ${cap.cap} clips:\n` +
         previous.map((run) => `  ${run.at}  ${run.n} × ${run.model} ${run.duration} s  ${run.outDir}`).join('\n') +
-        '\nTake those frame sheets back to the owner. Pass --over-cap only on their word.',
+        '\nTake those frame sheets back to the owner, save a depth picture\'s or a video section\'s loop, which then stands on its still. Pass --over-cap only on the owner\'s word.',
     )
   }
   const estimate = estimateClipCostUsd(options)
@@ -581,9 +582,9 @@ function reportClip(clip, options) {
       `at most at once: ${pct(m.peakFrameArea)}, biggest frame-to-frame change: ${pct(m.biggestStep)}` +
       (options.loop ? `, loop seam: ${pct(m.seam)}` : ''),
   )
-  const warnings = judgeMotion(m, { loop: options.loop })
+  const warnings = judgeMotion(m, { loop: options.loop, naturalPace: options.naturalPace })
   for (const warning of warnings) console.log(`  ! ${warning}`)
-  if (warnings.length === 0) console.log('  numbers look like a quiet loop — judge the sheet, then the clip on its page')
+  if (warnings.length === 0) console.log(`  numbers look like a ${options.naturalPace ? 'clean' : 'quiet'} loop — judge the sheet, then the clip on its page`)
 }
 
 // Re-runs the finishing on a clip already downloaded (a re-encode with

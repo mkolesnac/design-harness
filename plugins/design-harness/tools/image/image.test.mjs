@@ -452,6 +452,8 @@ describe('animate', () => {
     expect(judgeMotion({ movingArea: 0.08, peakFrameArea: 0.04, biggestStep: 0.01, seam: 0.002 }, { loop: true })).toEqual([])
     const warnings = judgeMotion({ movingArea: 0.9, peakFrameArea: 0.8, biggestStep: 0.3, seam: 0.4 }, { loop: true })
     expect(warnings.join(' ')).toMatch(/not a subtle animation.*jump, not a drift.*loop will visibly jump/)
+    const natural = judgeMotion({ movingArea: 0.5, peakFrameArea: 0.3, biggestStep: 0.01, seam: 0 }, { loop: true, naturalPace: true })
+    expect(natural).toEqual([expect.stringMatching(/Check the sheet for a camera move/)])
     expect(judgeMotion({ movingArea: 0.001, peakFrameArea: 0.001, biggestStep: 0, seam: 0.3 }, { loop: false })).toEqual([
       expect.stringMatching(/will not see it/),
     ])

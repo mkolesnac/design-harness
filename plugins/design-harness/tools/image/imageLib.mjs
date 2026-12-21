@@ -362,8 +362,9 @@ export const MOTION_RULE =
   'No new objects, people or light appear, nothing enters or leaves the frame, and the style and colours never change. ' +
   'Calm, unhurried movement, small enough to notice only on a second look.'
 
-// `--natural-pace`: a depth picture's loop (`docs/site/pictures.md` → „Depth pictures"),
-// the hero's own motion, where „noticed only on a second look" reads as a still: the
+// `--natural-pace`: a depth picture's loop or a video section's generated loop
+// (`docs/site/pictures.md` → „Depth pictures", „Video sections"), motion that fills the
+// window, where „noticed only on a second look" reads as a still: the
 // named elements move at the pace they would have if the scene were filmed.
 export const MOTION_RULE_NATURAL_PACE =
   'The camera is locked off: no pan, zoom, dolly, tilt, parallax or shake. ' +
@@ -407,11 +408,12 @@ export function resolveAnimateOptions(flags) {
 
 // A clip is the expensive half of a moving picture, so `animate` runs only
 // against a brief, the still and one sentence of motion: one the owner approved,
-// or, for a hero's depth picture, the one a site run writes itself
-// (docs/site/pictures.md → „Depth pictures"). A brief gets a capped number of
-// clips, the plugin's `defaults.images.clipCap`. A miss at the cap goes back to
-// the owner with the frame sheets rather than another paid run, save a depth
-// picture's, which then stands on its still.
+// or, for a hero's depth picture or a video section's generated loop, the one a
+// site run writes itself (docs/site/pictures.md → „Depth pictures", „Video
+// sections"). A brief gets a capped number of clips, the plugin's
+// `defaults.images.clipCap`. A miss at the cap goes back to the owner with the
+// frame sheets rather than another paid run, save a depth picture's or a video
+// section's, which then stands on its still.
 export const ANIMATE_CLIP_CAP = DEFAULTS.images.clipCap
 
 // fal's prices per second of clip with audio off, as animate asks for it
@@ -654,13 +656,17 @@ export function cubeLut3d(lut, multipliers = { r: 1, g: 1, b: 1 }) {
 
 // Advisory: what the numbers say before anyone looks. The sheet and the page
 // still decide.
-export function judgeMotion(metrics, { loop }) {
+export function judgeMotion(metrics, { loop, naturalPace = false }) {
   const pct = (v) => `${(v * 100).toFixed(1)} %`
   const warnings = []
   if (metrics.movingArea > 0.35) {
+    // At its natural pace a scene may move widely (a billowing curtain), so only the
+    // usual causes are named, not a call for smaller movements.
     warnings.push(
-      `${pct(metrics.movingArea)} of the picture moves at some point — not a subtle animation. ` +
-        'Usually a camera move or a restyled frame; name fewer, smaller movements.',
+      naturalPace
+        ? `${pct(metrics.movingArea)} of the picture moves at some point. Check the sheet for a camera move or a restyled frame.`
+        : `${pct(metrics.movingArea)} of the picture moves at some point — not a subtle animation. ` +
+            'Usually a camera move or a restyled frame; name fewer, smaller movements.',
     )
   }
   if (metrics.movingArea < 0.005) {

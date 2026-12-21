@@ -203,6 +203,11 @@ describe('finding the loop', () => {
     expect(found.best[0].seam).toBe(0)
   })
 
+  test('takes no stretch longer than its longest', () => {
+    const frames = clip(Array(40).fill(10))
+    expect(findLoop(frames, 1, { minLength: 4, maxLength: 21, fade: 1, step: 1, diff }).length).toBe(21)
+  })
+
   test('a source shorter than --length is refused', () => {
     expect(() => findLoop(clip([1, 2, 3]), 1, { minLength: 8, fade: 1, step: 1, diff })).toThrow(/shorter than --length 8 s/)
   })
