@@ -168,6 +168,24 @@ the run's branch, so they reach your main branch when you merge.
 | **7 · Hand over** | Reports the score before and after, each goal met or missed, anything still open, and gives you the preview link (your site or app, or for a README the README as GitHub will show it, running on your computer from the run's branch) and the branch name. It never merges. | Try the preview, ask for more changes. |
 | **Learn** | Collects what you rejected or corrected and proposes each as a note. A design you picked or reacted to is kept as a picture in your gallery (a README keeps none). | "Write them all", or type the numbers of those to leave. Then merge the branch. |
 
+### Who does the work
+
+The conversation you type a command in does none of the work itself. It hands each job to a
+helper: another Claude, started in the background, that reads the plugin's instructions and
+does that one job. A job is the setup, one design run, or one page of a new website. One
+helper works at a time, and you never talk to a helper directly.
+
+When a helper has a question for you, a sheet of designs to choose from, or its report, it
+hands that to your conversation, which shows it to you. Your answer goes back to the same
+helper, which still holds everything it has read and goes on where it stopped. When a job is
+done, the next job gets a fresh helper. So a new website's pages are built one after another,
+each by a helper that starts clean instead of carrying the pages before it.
+
+This is about time and cost. Each time you answer, Claude reads the whole conversation again
+before it replies, and the plugin's instructions are long. Because the helpers do that
+reading, your conversation holds only the questions, the sheets, the reports and your
+answers, so each answer is quick and cheap. What you type and what you get back stay the same.
+
 ### An example: "the invoice list is heavy"
 
 What a run on an app screen might look like, stage by stage (an illustration, not a

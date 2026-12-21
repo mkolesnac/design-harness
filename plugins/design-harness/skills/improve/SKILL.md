@@ -6,6 +6,12 @@ argument-hint: "[site | app | readme | <surface>][/<page or route>] [note…] [-
 
 # /design-harness:improve
 
+**The session this command is typed in conducts it, and runs none of it.** It reads
+`docs/engine/conduct.md` (`design-harness docs path engine/conduct` prints its path) and
+follows it, and reads nothing more of this file: each job of the command is done by a deputy, a
+background agent that reads this file and follows it (`docs/engine/deputy.md`). A deputy, or a
+session the conductor's doc sends back to this file, reads on from here.
+
 Take what the owner says about the product's site or UI, or the repository's README —
 „the homepage doesn't convince", „the invoice list is heavy", „the README is a wall of
 text", or just a page or a screen — and carry it to a
