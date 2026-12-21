@@ -599,7 +599,11 @@ A direction is written one sentence per part, and the parts hold together as one
   fixed for the product, it is the default, and a direction that departs from it says
   so;
 - **its grounds** — what the page stands on and how its sections are told apart; every
-  ground clears 1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); where a
+  ground clears 1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); where two
+  neighbouring sections stand on grounds that differ in lightness, whether they meet at a
+  straight edge or at a seam drawn in code that the scroll reshapes (`docs/site/core.md` →
+  3 → „Graphics built in the page, and their motion" → „A seam between two grounds"),
+  taken, like a field, where its material tells this audience's world; where a
   ground is loud, which block, band or field it is, and which quiet ground carries the
   running text („Loud colour is spent, never spread");
 - **its texture** — the surface its pictures and grounds carry, seen close up: clean and
@@ -611,7 +615,8 @@ A direction is written one sentence per part, and the parts hold together as one
   (`docs/engine/directions.md` → „Drawing a direction" → „Code or picture"), never as a
   filter laid over the built page; drawn in code, it lives only in the hero's field (the
   dots or dither of a field drawn in code under the type, `docs/site/core.md` → 3 →
-  „Graphics built in the page, and their motion"), and any other ground the card names
+  „Graphics built in the page, and their motion") and in a seam between two grounds (the
+  same passage), and any other ground the card names
   carries it as a picture. It is the texture of the direction's atmosphere and of its photographs'
   style, and a piece's own surface and motion's filters are no part of it: a picture of
   the product, or of what the product makes, keeps its words and states sharp („A
@@ -655,9 +660,11 @@ A direction is written one sentence per part, and the parts hold together as one
 - **its components** — the few panels, cards, buttons, labels and lists every section is
   built from;
 - **where it moves, and what answers the visitor** — what moves as the page loads, what
-  as a section comes into view, and what answers the pointer or a press, each with what it
+  as a section comes into view, what as the page scrolls (a seam's shape, and nothing else
+  the scroll drives but what `docs/site/core.md` → 3 → „Graphics built in the page, and
+  their motion" names), and what answers the pointer or a press, each with what it
   tells the visitor (the product at work, a result arriving, what changed; a field's drift
-  tells the atmosphere its direction names), as much of it
+  and a seam's shape tell the atmosphere its direction names), as much of it
   as the craft bar's ambition counts moving on its sites. The pointer's answer named here
   is one a resting pointer shows, never a part that follows the pointer or answers a drag,
   save the depth picture of a hero led by a painting, an illustration or a photograph of

@@ -637,7 +637,11 @@ A rework's comp round, and what its comps become without image generation:
   first nor the last option opens — is named not walked with the walker's reason, in
   the capture list and the report, and is not judged.
 - **Scroll through a page before a full-page capture** — a picture that animates into
-  view shows its rewound start until it has been in view.
+  view shows its rewound start until it has been in view. A page with a part the scroll
+  drives (3 → „Graphics built in the page, and their motion" → „A seam between two
+  grounds") is captured whole with `--reduced-motion` beside the capture's other options,
+  where each such part is drawn once and holds nothing; how it moves is judged from its
+  `--scroll-frames` film.
 
 ## 2b — The site inventory
 
@@ -1879,6 +1883,32 @@ from the layout component the page imports). A whole-site run's inventory:
   (`docs/site/pictures.md` → „Depth pictures"), and a ripple shows
   nothing of the product, so it is no interactive element either (`docs/site/interactive.md`
   → „It is worth what is in it").
+  **A seam between two grounds.** Where two neighbouring sections stand on grounds that
+  differ in lightness (a dark one meeting a light one), a direction may join them with a
+  seam drawn in code instead of a straight edge (`docs/site/look.md` → 3a → „its grounds"):
+  the edge of one ground broken into a band of the material a field is made of (columns of
+  characters, cells, dots or a dither) that rises into the other ground, the darker
+  ground's cells loose on the lighter one at its top. It is an atmosphere, as a field is,
+  showing no fact and claiming none, and it is built as one: a `<canvas>` marked
+  `aria-hidden`, plain script or WebGL with no new package, sized to the device's pixel
+  ratio capped at 2, its glyphs measured once the page's fonts have loaded, the grounds
+  under it set in CSS so a seam that never draws leaves the straight edge. **Its shape is
+  read from the scroll position alone:** it changes as the page scrolls and stands still
+  while the page stands, with no clock of its own (so it is no loop to stop and no pause
+  to give), drawn for every seam of the page once the fonts have loaded and redrawn only
+  on a scroll, and only while it is in view. Its band is at most 40 % of the judging
+  viewport's height tall and lies in the padding of the section it rises into, clear of
+  that section's words and pictures, so the sections stay countable on the page's
+  thumbnail (below, „The built page is checked as a whole page, too"). A page's seams are of
+  one material, the hero field's where the hero has one, and a page has one at most where
+  its grounds change. Under reduced motion it is drawn once, at the middle of its range,
+  and never again. It is filmed with `design-harness mock-shots <dir> --surface <s> --base
+  <url> --pages <page> --element <the seam's selector> --scroll-frames 6`, which must
+  print `still at rest`, and once more with `--reduced-motion` beside it, where it must
+  print the same and its frames stay alike; its frames are judged as a field's are, by the
+  atmosphere its direction names and beside no craft-bar piece. A seam whose frames
+  cover a line of text or a picture, that moves at rest, or that is blank in a frame where
+  it shows, is rebuilt once, then dropped for the straight edge.
   Motion built this way is built in the page, not deferred as a paid clip is
   (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
   picture is built as its still"): every moving piece is filmed and judged from its

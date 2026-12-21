@@ -478,7 +478,10 @@ surface has earned. Motion that only decorates is left out.
   Animations API (or the project's motion library where it runs on CSS or the Web
   Animations API) for interruption and sequencing; view
   transitions where continuity is the point; scroll-driven motion only where the scroll
-  relationship means something, with a fallback; no new dependency for what the stack can
+  relationship means something, with a fallback (on a site, only what `docs/site/core.md`
+  → 3 → „Graphics built in the page, and their motion" names: a seam between two grounds),
+  the page always scrolling at the visitor's own pace, never taken over by a script or a
+  smooth-scrolling package; no new dependency for what the stack can
   do. Content is visible in its default state, so a failed script hides nothing; layout
   properties are not animated casually (transforms instead); expensive effects bounded to
   small regions (on a site, a hero's field drawn in code or its depth picture excepted:
