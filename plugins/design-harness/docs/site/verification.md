@@ -56,6 +56,12 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   text marked `running text ✗`, are reported with the line the tool printed, as above. A
   loud ground the owner's words or `PRODUCT.md` pin, or the identity's fixed core holds once
   the look is settled, is not this bullet's miss; running text on it is.
+- **Parts the scroll drives:** each seam between two grounds filmed with `design-harness
+  mock-shots --scroll-frames 6` prints `still at rest`, with and without
+  `--reduced-motion`, and its frames leave every line of text and every picture whole
+  (`docs/site/core.md` → 3 → „Graphics built in the page, and their motion" → „A seam
+  between two grounds"). One that misses where the build made it is a miss of the fix
+  rounds (`docs/engine/steps.md` → 6, item 4).
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text;
   cropped alone, the piece still makes sense; every picture of the app on the page —
   new, redrawn, reframed or untouched — has its place beside the craft-bar sites'
@@ -147,7 +153,8 @@ sections").
   still shows it, and it is not judged there.
 - **Scroll through a page before a full-page capture** (`docs/site/core.md` → 2): a
   piece that animates into view shows its rewound start until it has been in view, and
-  a capture taken before it plays is not a bug.
+  a capture taken before it plays is not a bug. A page with a part the scroll drives is
+  captured whole with `--reduced-motion` (the same passage).
 - **A component's edited style that does not reach the page** (the browser's injected
   style still shows the old rules while a direct fetch of the stylesheet is current):
   `touch` the component to re-trigger hot reload before judging the screenshot; a new
