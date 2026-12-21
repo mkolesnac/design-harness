@@ -480,13 +480,17 @@ surface has earned. Motion that only decorates is left out.
   transitions where continuity is the point; scroll-driven motion only where the scroll
   relationship means something, with a fallback (on a site, only what `docs/site/core.md`
   → 3 → „Graphics built in the page, and their motion" names: a seam between two grounds,
-  and a hero that opens into the next section, held for at most one screen of scroll),
+  and a hero that opens into the next section, held for at most one screen of scroll; and
+  the slight shift of a hero's depth picture as it scrolls away, `docs/site/pictures.md` →
+  „Depth pictures"),
   the page always scrolling at the visitor's own pace, never taken over by a script or a
   smooth-scrolling package; no new dependency for what the stack can
   do. Content is visible in its default state, so a failed script hides nothing; layout
   properties are not animated casually (transforms instead); expensive effects bounded to
-  small regions (on a site, a hero's field drawn in code or its depth picture excepted:
-  `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"); `will-change` only during a known animation; measured, not assumed fast.
+  small regions (on a site, a hero's field drawn in code with its opening into the next
+  section, or its depth picture, and a seam between two grounds excepted:
+  `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"; and a video
+  section's loop, `docs/site/pictures.md` → „Video sections"); `will-change` only during a known animation; measured, not assumed fast.
 - **Control:** autoplay and sound follow the user's settings; a loop that is not essential
   stops when it is off screen or hidden. **Under reduced motion nothing animates:** every
   motion shows its end state at once, the state it tells still shown

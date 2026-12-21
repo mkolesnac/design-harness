@@ -159,7 +159,9 @@ a loop the run makes. It is the lead itself seen in depth, not an effect laid ov
 which is why it alone may follow the pointer. A picture of the app, or of what the product
 makes, is never one: its words and states stay sharp and still (`docs/site/look.md` → 3a →
 „A direction's pictures show the thing itself"). Nor is a picture further down the page,
-which stays a still or a clip in its frame (above, „Clips"), nor the hero's picture in a
+which stays a still or a clip in its frame (above, „Clips") save where a hero that opens
+into the next section carries it into its place there (`docs/site/core.md` → 3 →
+„Graphics built in the page, and their motion"), nor the hero's picture in a
 run that draws no first screen, which keeps it as it stands. Both its map and its loop need
 `imageKeys.FAL_KEY`: without it the hero carries its picture as a still
 (`docs/site/core.md` → „Build paths" → „Without image generation"), and the report says
@@ -402,8 +404,10 @@ function drawWithDepth(gl, section, canvas, picture, video) {
 
 A video section is a section whose ground is a muted loop of footage, its words laid over
 it or beside it: a hero, or a band further down the page. It and a hero's depth picture
-(above, „Depth pictures") are the moving things on a site that may fill the window's full
-width; a clip stays in its picture's frame and an
+(above, „Depth pictures") are the moving pictures on a site that may fill the window's full
+width, beside what is drawn in code across it (a hero's field and its opening into the
+next section, a seam between two grounds: `docs/site/core.md` → 3 → „Graphics built in the
+page, and their motion"); a clip stays in its picture's frame and an
 interactive element in its frame in the page's column (`docs/site/interactive.md`).
 
 - **When a run proposes one.** Where the product has a real place, thing or people a

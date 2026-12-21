@@ -562,7 +562,7 @@ yourself, or ask for a page to stay still.
 motion: where it is made or grown, the thing in use, the people who do the work. For such a
 product, a run may suggest a section that stands on a silent looping video, often as wide as
 the window, with the page's words over it or beside it. It and a painting with depth (below) are the only moving
-things that may fill the window's width. For a product with a real place or people, your own footage comes first, and Claude uses it without asking.
+pictures that may fill the window's width, beside the patterns the page draws itself (above), and the edges and first screens it draws from them (below). For a product with a real place or people, your own footage comes first, and Claude uses it without asking.
 You name the file in your request or keep it in the site's repository. Without it, a run may
 use a licensed stock clip or a generated loop. Either one shows only a general scene, such as
 water or a street, and never claims to be your own place or people. A generated loop is made
@@ -614,8 +614,9 @@ screen, and films it while scrolling to check that it holds still when the page 
 page draws itself, its first screen may open into the next section as the visitor scrolls.
 A small window in the pattern shows the next section's picture of your product. Scrolling
 widens that window until the next section fills the screen, and the picture settles into
-its place there as the section's heading appears. The page holds still for at most one
-screen of scrolling, and the next section can be read well before that ends. Scrolling
+its place there as the section's heading appears. The first screen stays in place for at
+most one screen of scrolling, and the next section can be read well before that ends. It
+plays the same way on a phone. Scrolling
 keeps its normal speed and feel. A visitor who asked for less motion, or whose browser
 runs no scripts, sees the first screen and the next section as two ordinary sections. On
 the comparison page where you pick the design, you scroll the working first screen to see

@@ -652,8 +652,9 @@ describe('--scroll-frames', () => {
     const walk = scrollWalk(seen, 900, 5);
     expect(walk.start).toBe(0);
     expect(walk.end).toBe(1780);
-    expect(walk.positions).toEqual([0, 445, 890, 1335, 1780]);
+    expect(walk.positions).toEqual([0, 445, 630, 890, 900, 1335, 1780]);
     expect(walk.heldPx).toBe(900);
+    expect(walk.heldFrom).toBe(0);
   });
 
   test('a piece that scrolls with the page is held for nothing; one never shown gives no walk', () => {
@@ -664,8 +665,9 @@ describe('--scroll-frames', () => {
   });
 
   test('says how long it was held, in px and screens, and whether it moved with the page at rest', () => {
-    expect(scrollLine({ tag: 'index-1440-hero01', heldPx: 900, vh: 900, still: false })).toBe('scroll, index-1440-hero01: held for 900 px of scroll (1.00 screens); MOVES at rest');
+    expect(scrollLine({ tag: 'index-1440-hero01', heldPx: 900, heldFrom: 120, vh: 900, still: false })).toBe('scroll, index-1440-hero01: held for 900 px of scroll (1.00 screens, from 120 to 1020 px); MOVES at rest');
     expect(scrollLine({ tag: 'index-1440-seam01', heldPx: 0, vh: 900, still: true })).toBe('scroll, index-1440-seam01: held for 0 px of scroll (0.00 screens); still at rest');
+    expect(scrollLine({ tag: 'h', heldPx: 900, heldFrom: 0, vh: 900, still: true, positions: [0, 450, 900] })).toBe('scroll, h: held for 900 px of scroll (1.00 screens, from 0 to 900 px); still at rest; frames at 0, 450, 900 px');
   });
 
   test('the run code walks, films each position and reports behind its mark', () => {

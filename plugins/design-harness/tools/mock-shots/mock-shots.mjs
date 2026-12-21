@@ -66,18 +66,22 @@
  *      --scroll-frames N beside --element (and no --frames or --sweep) a
  *      filmstrip of each match as the page scrolls past it: the page is walked
  *      down in 20 px steps, then the window is captured at N scroll positions
- *      evenly apart from where the match first shows to where it last does,
- *      <out>/<page>-<width>-el01-s01.png … -s0N.png, and one line per match says
+ *      evenly apart from where the match first shows to where it last does
+ *      (and, where the page held it, at 0.7 of the hold and at its end),
+ *      <out>/<page>-<width>-el01-s01.png … (N frames, up to N+2 where the page
+ *      held it), and one line per match says
  *      for how many px of scroll (and screens) the page held it at one place in
- *      the window (a sticky stage the scroll plays through), and whether it is
+ *      the window and from which scroll position to which (a sticky stage the
+ *      scroll plays through), and whether it is
  *      "still at rest" or "MOVES at rest" (the part of the window it covers,
- *      captured twice a second apart at the middle position): what a part the
+ *      captured twice a second apart at the middle position), and the scroll
+ *      position of each frame: what a part the
  *      scroll drives does, for a session that cannot scroll (a hero that opens into
  *      the next section, a seam between two grounds: `docs/site/core.md` → 3 →
  *      „Graphics built in the page, and their motion"); --reduced-motion
  *      without --frames opens every page as a visitor who asks for reduced
  *      motion sees it, for all its captures, and says nothing of what moved
- *      (a full-page capture of a page that holds a part while it scrolls); with
+ *      beside --scroll-frames' own line (a full-page capture of a page that holds a part while it scrolls); with
  *      --css RULES (repeatable) or --css-file PATH every page gets that
  *      stylesheet before anything is captured (never the comparison sheet);
  *      with --dismiss-consent, a cookie or consent dialog (one floating over
