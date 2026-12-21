@@ -480,7 +480,8 @@ surface has earned. Motion that only decorates is left out.
   transitions where continuity is the point; scroll-driven motion only where the scroll
   relationship means something, with a fallback (on a site, only what `docs/site/core.md`
   → 3 → „Graphics built in the page, and their motion" names: a seam between two grounds,
-  and a hero that opens into the next section, held for at most one screen of scroll; and
+  and a hero that opens into the next section, held for one and a half to two screens of
+  scroll, both drawing what eases toward the scroll position; and
   the slight shift of a hero's depth picture as it scrolls away, `docs/site/pictures.md` →
   „Depth pictures"),
   the page always scrolling at the visitor's own pace, never taken over by a script or a

@@ -652,7 +652,7 @@ describe('--scroll-frames', () => {
     const walk = scrollWalk(seen, 900, 5);
     expect(walk.start).toBe(0);
     expect(walk.end).toBe(1780);
-    expect(walk.positions).toEqual([0, 445, 630, 890, 900, 1335, 1780]);
+    expect(walk.positions).toEqual([0, 445, 765, 890, 900, 1335, 1780]);
     expect(walk.heldPx).toBe(900);
     expect(walk.heldFrom).toBe(0);
   });
