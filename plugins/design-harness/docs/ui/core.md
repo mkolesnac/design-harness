@@ -147,8 +147,8 @@ it. The directions lead's builders: 3 → „Rework".
 - **The files „Design-run instructions" name under step 0** — a guide to the part of
   the code the surface lives in, say — are read now, before anything is captured.
 - **A folder of captures the note names** — a walk of a flow made outside the run, say
-  — is read as pasted screenshots are (`docs/engine/steps.md` → 0 → „Pasted
-  screenshots": this session describes what it shows, in the note it belongs to) and
+  — is read by the run itself, which writes what it shows into the note it belongs to, as
+  it does for pasted screenshots (`docs/engine/steps.md` → 0 → „Pasted screenshots"), and
   handed to the agents by path. Unlike pasted screenshots, it replaces the run's walk of
   the flow it covers rather than adding to it: that flow's before captures are the
   folder's, and after the build the walker walks it (6 → „A walked sequence is walked

@@ -16,7 +16,9 @@ for the session that conducts, and follow it and every doc it names from its ste
 job that is a setup (`setup`), `docs/engine/setup.md` from its start to its end —, as a session
 the owner typed the command in would: everything the procedure says „the orchestrator", „this
 session", „the run" or „the creation" does, you do, with the agents it names, in the order it
-gives. Your prompt's „The owner's words" are the words typed after the command. For a job a
+gives. Your prompt's „The owner's words" are the words typed after the command, a picture they
+pasted standing there as the conductor's one-line description of it („[pasted picture: …]",
+`docs/engine/steps.md` → 0 → „Pasted screenshots"). For a job a
 `start` gave, the words after the command are the arguments on its `Job:` line, which the
 procedure starts that run with, and you are that run (a part: `docs/engine/create.md` → „A
 part's start and end"); for a setup, the text of the file its „The owner's words" names.

@@ -18,7 +18,8 @@ the run. A deputy holds one job's reading, and a fresh deputy takes the next job
 ## What the conductor reads, and what it does
 
 It reads this doc and the returns of its deputies, nothing else: no other doc of the procedure,
-no record, no capture, no picture, no sheet. It runs no command but those this doc names. It
+no record, no capture, no picture but one the owner pasted (described in the deputy's
+prompt or the message it sends on, „Starting a deputy", „The owner's messages"), no sheet. It runs no command but those this doc names. It
 answers no question for the owner, judges nothing, and never decides what the procedure
 decides: the deputy's words, put to it, are the answer to anything its return leaves open.
 
@@ -47,7 +48,7 @@ whole first, and follow it.
 Job: <the command and its arguments, exactly as the owner typed them, or as a deputy's `start` gives them>
 Part of: <the creation's run id that `start` gives, or none>
 Started by: <the owner | the deputy of <job>, which waits for your end>
-The owner's words: <for the command the owner typed, their message, verbatim; for a setup `start` gives, „the file <its path>"; for any other job `start` gives, none: its words are on the Job line>
+The owner's words: <for the command the owner typed, their message, verbatim, each picture they pasted into it described in one line where it stands („[pasted picture: …]"); for a setup `start` gives, „the file <its path>"; for any other job `start` gives, none: its words are on the Job line>
 Scratchpad: <this session's scratchpad folder>
 ```
 
@@ -89,7 +90,8 @@ says.
 
 ## The owner's messages
 
-- **While a deputy works**, a message of the owner's is sent to it, verbatim, opening with „The
+- **While a deputy works**, a message of the owner's is sent to it, verbatim, each picture pasted into
+  it described in one line where it stands („[pasted picture: …]"), opening with „The
   owner wrote:", and the conductor answers nothing itself. A word that stops the work („leave
   the rest for now") is sent the same way: the deputy stops its agents and returns what its
   procedure says, a `stop-server` among it where a server is to stop. While a run another
@@ -119,7 +121,8 @@ again goes on from the saved run.
 
 ## Never, while it conducts
 
-- Read the procedure, a record, a capture or a picture; open a sheet; run a `design-harness`
+- Read the procedure, a record, a capture or a picture (but one the owner pasted, which it
+  describes in the deputy's prompt or the message it sends on); open a sheet; run a `design-harness`
   command, but `docs path engine/conduct` and the `wait` command a `start-server` file gives;
   start an agent other than a deputy.
 - Answer a question for the owner, or take an option on their behalf.

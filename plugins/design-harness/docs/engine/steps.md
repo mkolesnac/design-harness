@@ -367,9 +367,11 @@ The procedure reads the argument and sets the scope. Then:
   failed run (saying what already answers it, and where to see it, is an answer; under
   `auto`, so is a decision-stop item naming the change the run recommends, where the
   answer is the owner's to pick).
-- **Pasted screenshots** are read here, by this session — a subagent cannot see them.
-  Describe what each shows in the note it belongs to. They add to the capture, never
-  replace it.
+- **Pasted screenshots** are seen only by the session the owner pasted them into, never by
+  a subagent. Where a conductor holds them (`docs/engine/conduct.md` → „Starting a deputy", „The
+  owner's messages"), its description of each, one line, stands among the owner's words;
+  the run writes what each shows into the note it belongs to. They add to the capture,
+  never replace it.
 
 ## 1 — Worktree and context
 
