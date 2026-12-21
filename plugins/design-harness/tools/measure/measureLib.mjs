@@ -38,6 +38,19 @@ export const NEAR_SPACING_FROM = 4;
 export const TOKEN_PX_TOLERANCE = 0.5;
 /** A colour within this OKLab distance of a token is that token (a rounding, a canvas read). */
 export const TOKEN_COLOUR_TOLERANCE = 0.02;
+/**
+ * `--hold` compares each viewport with a window this much wider: 1920 → 2560,
+ * a large monitor beside the common desktop width.
+ */
+export const HOLD_WIDER_PX = 640;
+/** How far an element may widen or move off the centred line before it drifts, in px. */
+export const HOLD_TOLERANCE_PX = 4;
+/** The listed drifting elements: the outermost ones, the largest first. */
+export const HOLD_LIST = 5;
+/** At most this many elements are read on a page for `--hold`. */
+export const HOLD_MAX_ELEMENTS = 6000;
+/** The wait between `--hold`'s two reads of a page: an element whose box moved between them is moving. */
+export const HOLD_MOTION_MS = 250;
 
 const RESULT_START = '@@MEASURE@@';
 const RESULT_END = '@@END@@';
@@ -91,6 +104,7 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     cssFiles: [],
     census: false,
     tokens: null,
+    hold: false,
   };
   const withValue = ['--base', '--pages', '--viewports', '--select', '--props', '--sweep', '--out', '--session', '--wait', '--limit', '--css', '--css-file', '--tokens'];
   for (let i = 0; i < argv.length; i += 1) {
@@ -118,6 +132,7 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     else if (arg === '--css') opts.css.push(value);
     else if (arg === '--css-file') opts.cssFiles.push(value);
     else if (arg === '--census') opts.census = true;
+    else if (arg === '--hold') opts.hold = true;
     else if (arg === '--tokens') opts.tokens = value;
     else if (i === 0 && !arg.startsWith('-')) opts.dir = arg;
     else return { error: `unknown argument ${arg}` };
@@ -134,8 +149,8 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   const bad = opts.viewports.find((v) => !parseViewport(v));
   if (bad) return { error: `bad viewport ${bad} (expected WIDTHxHEIGHT)` };
   if (opts.tokens !== null && !opts.census) return { error: '--tokens needs --census' };
-  if (opts.selectors.length === 0 && !opts.overflow && !opts.sweep && !opts.census) {
-    return { error: 'nothing to measure: give --select, --overflow, --sweep or --census' };
+  if (opts.selectors.length === 0 && !opts.overflow && !opts.sweep && !opts.census && !opts.hold) {
+    return { error: 'nothing to measure: give --select, --overflow, --sweep, --census or --hold' };
   }
   if (opts.sweepReload && !opts.sweep) return { error: '--sweep-reload needs --sweep' };
   if (opts.props.length > 0 && opts.selectors.length === 0) return { error: '--props needs at least one --select' };
@@ -150,20 +165,35 @@ export function resultKey(page, width) {
   return `${page}@${width}`;
 }
 
+/** The window `--hold` compares a viewport with: `HOLD_WIDER_PX` wider, its height in the same proportion. */
+export function holdWider({ width, height }) {
+  const wide = width + HOLD_WIDER_PX;
+  return { width: wide, height: Math.round((height * wide) / width) };
+}
+
 /**
  * The jobs the browser runs: one `measure` job per viewport × page (selectors,
  * props and overflow, after a scroll-through so anything that plays on entry
- * has played), then one `sweep` job per page × sweep width (overflow only).
+ * has played) where any of those is asked for, one `hold` job per viewport ×
+ * page with `--hold` (the page read at the viewport and at `holdWider` of it),
+ * then one `sweep` job per page × sweep width (overflow only).
  * A page's first sweep job loads it (`load: true`); the rest resize the loaded
  * page, unless `sweepReload` asks for a fresh load at every width (a page whose
  * layout is decided when it loads).
  */
-export function buildJobs({ base, pages, viewports, sweep, sweepReload = false }) {
+export function buildJobs({ base, pages, viewports, sweep, sweepReload = false, hold = false, measure = true }) {
   const jobs = [];
   for (const v of viewports) {
     const vp = parseViewport(v);
     for (const page of pages) {
-      jobs.push({ kind: 'measure', key: resultKey(page, vp.width), width: vp.width, height: vp.height, url: pageUrl(page, { base }) });
+      if (measure) jobs.push({ kind: 'measure', key: resultKey(page, vp.width), width: vp.width, height: vp.height, url: pageUrl(page, { base }) });
+      if (hold) {
+        const wide = holdWider(vp);
+        jobs.push({
+          kind: 'hold', key: resultKey(page, vp.width), url: pageUrl(page, { base }),
+          width: vp.width, height: vp.height, wideWidth: wide.width, wideHeight: wide.height,
+        });
+      }
     }
   }
   for (const page of sweep ? pages : []) {
@@ -466,15 +496,128 @@ export function formatCensus(census, { tokens = null } = {}) {
 }
 
 /**
+ * Runs inside the page for `--hold`: every element that shows something, as
+ * `{ p, k, l, x0, x1 }` — `p` its place in the document (child numbers from
+ * the body down, the same on every load of the page), `k` `box` (a picture, a
+ * control, or an element that paints a fill, a border or a shadow) or `text`
+ * (the element's own text, its glyphs' extent), `l` a label, `x0`/`x1` its left
+ * and right edge in page pixels. Hidden elements, and the inside of an svg, are
+ * skipped. Returns `{ vw, items }`, `vw` the viewport's width without a scrollbar.
+ */
+export function holdInPage({ maxElements }) {
+  const vw = document.documentElement.clientWidth;
+  const sx = window.scrollX;
+  const canvas = document.createElement('canvas');
+  canvas.width = 1;
+  canvas.height = 1;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const shows = (value) => {
+    if (!value || value === 'transparent' || !CSS.supports('color', value)) return false;
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = value;
+    ctx.fillRect(0, 0, 1, 1);
+    return ctx.getImageData(0, 0, 1, 1).data[3] > 0;
+  };
+  const replaced = new Set(['img', 'video', 'canvas', 'svg', 'iframe', 'input', 'button', 'select', 'textarea', 'embed', 'object']);
+  const paints = (cs) =>
+    cs.backgroundImage !== 'none' ||
+    shows(cs.backgroundColor) ||
+    (cs.boxShadow && cs.boxShadow !== 'none') ||
+    ['top', 'right', 'bottom', 'left'].some((side) =>
+      parseFloat(cs.getPropertyValue(`border-${side}-width`)) > 0 &&
+      cs.getPropertyValue(`border-${side}-style`) !== 'none' &&
+      shows(cs.getPropertyValue(`border-${side}-color`)));
+  const placeOf = (el) => {
+    const parts = [];
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      let n = 1;
+      for (let s = e.previousElementSibling; s; s = s.previousElementSibling) n += 1;
+      parts.push(n);
+    }
+    return parts.reverse().join('.');
+  };
+  const labelOf = (el) => {
+    const id = el.id ? '#' + el.id : '';
+    const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '';
+    const text = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+    return el.localName + id + cls + (text ? ` „${text}"` : '');
+  };
+  const items = [];
+  const range = document.createRange();
+  let read = 0;
+  for (const el of document.body.querySelectorAll('*')) {
+    if (read >= maxElements) break;
+    if (el.ownerSVGElement) continue;
+    if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) continue;
+    read += 1;
+    const cs = getComputedStyle(el);
+    const p = placeOf(el);
+    if (replaced.has(el.localName) || paints(cs)) {
+      items.push({ p, k: 'box', l: labelOf(el), x0: Math.round(r.left + sx), x1: Math.round(r.right + sx) });
+    }
+    let x0 = Infinity;
+    let x1 = -Infinity;
+    for (const node of el.childNodes) {
+      if (node.nodeType !== 3 || !/\S/.test(node.data)) continue;
+      range.selectNodeContents(node);
+      for (const q of range.getClientRects()) {
+        if (q.width < 1 || q.height < 1) continue;
+        x0 = Math.min(x0, q.left + sx);
+        x1 = Math.max(x1, q.right + sx);
+      }
+    }
+    if (x1 > x0) items.push({ p, k: 'text', l: labelOf(el), x0: Math.round(x0), x1: Math.round(x1) });
+  }
+  return { vw, items };
+}
+
+/** The run code's `--hold` reader (`holdAt`), written in only where `--hold` is asked for. */
+function holdLines(loaded, waitMs) {
+  return `  const holdRead = ${holdInPage.toString()};
+  // --hold: the page loaded afresh at a width, with less motion asked for so
+  // what moves stands still, scrolled through, read twice; an element whose
+  // box moved between the two reads is marked moving.
+  const holdAt = async (url, width, height) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height });
+    await page.goto(url, { waitUntil: 'load' });${loaded ? `\n${loaded}` : ''}
+    await page.evaluate(async () => {
+      const step = Math.max(200, Math.floor(window.innerHeight * 0.8));
+      for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+        window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+    await page.waitForTimeout(${Number(waitMs)});
+    const args = ${JSON.stringify({ maxElements: HOLD_MAX_ELEMENTS })};
+    const first = await page.evaluate(holdRead, args);
+    await page.waitForTimeout(${HOLD_MOTION_MS});
+    const second = await page.evaluate(holdRead, args);
+    const before = new Map(first.items.map((i) => [i.p + '|' + i.k, i]));
+    for (const i of second.items) {
+      const b = before.get(i.p + '|' + i.k);
+      if (!b || Math.abs(b.x0 - i.x0) > 1 || Math.abs(b.x1 - i.x1) > 1) i.moving = true;
+    }
+    await page.emulateMedia({ reducedMotion: null });
+    return second;
+  };
+`;
+}
+
+/**
  * The Playwright code `playwright-cli run-code` runs. It returns every job's
  * result as one marked JSON string, read by `parseRunResult`. `hideCss` is the
  * framework preset's dev-chrome CSS ('' for none).
  */
-export function buildRunCode({ base, pages, viewports, selectors, props, lines, overflow, sweep, sweepReload, waitMs, limit, census = false, hideCss = '', css = '' }) {
+export function buildRunCode({ base, pages, viewports, selectors, props, lines, overflow, sweep, sweepReload, waitMs, limit, census = false, hold = false, hideCss = '', css = '' }) {
   // `css` is the run's own stylesheet as one string (`joinInjectedCss`); the
   // CLI passes it in place of the parsed `--css` list.
   const loaded = [...hideCssLines(hideCss, '      '), ...injectedCssLines(typeof css === 'string' ? css : '', '      ')].join('\n');
-  const jobs = buildJobs({ base, pages, viewports, sweep, sweepReload });
+  const measure = !hold || selectors.length > 0 || Boolean(overflow) || census;
+  const jobs = buildJobs({ base, pages, viewports, sweep, sweepReload, hold, measure });
   return `async (page) => {
   const jobs = ${JSON.stringify(jobs)};
   const selectors = ${JSON.stringify(selectors)};
@@ -484,8 +627,19 @@ export function buildRunCode({ base, pages, viewports, selectors, props, lines, 
   const limit = ${Number(limit)};
   const wantCensus = ${JSON.stringify(Boolean(census))};
   const census = ${censusInPage.toString()};
-  const results = { measure: {}, sweep: {} };
-  for (const job of jobs) {
+  const results = { measure: {}, sweep: {}, hold: {} };
+${hold ? holdLines(loaded, waitMs) : ''}  for (const job of jobs) {
+    if (job.kind === 'hold') {
+      try {
+        results.hold[job.key] = {
+          narrow: await holdAt(job.url, job.width, job.height),
+          wide: await holdAt(job.url, job.wideWidth, job.wideHeight),
+        };
+      } catch (e) {
+        results.hold[job.key] = { error: String(e && e.message || e) };
+      }
+      continue;
+    }
     await page.setViewportSize({ width: job.width, height: job.height });
     // A sweep job after its page's first only resizes the page already loaded.
     const resizeOnly = job.kind === 'sweep' && !job.load;
@@ -684,6 +838,91 @@ export function mergeLineRects(rects) {
     .map((l) => ({ x: Math.round(l.x), y: Math.round(l.y), w: Math.round(l.w), h: Math.round(l.h) }));
 }
 
+/** Whether an item reaches a window's edge: a ground, a band or a picture bled off the page, not held to the measure. */
+function atEdge(item, vw) {
+  return item.x0 <= 0 || item.x1 >= vw;
+}
+
+/**
+ * One `--hold` job's two reads → whether the composition holds on the wider
+ * window: every element that stands clear of the window's edges at both
+ * widths keeps its width and moves right by half the width added, so the
+ * wider window adds only ground at each side. Returns `{ narrow, wide, added,
+ * spans: [narrowSpan, wideSpan], edge, moving, drifts, listed, holds }`: a
+ * span is the content's `{ x0, x1, left, right }` (left and right its margins;
+ * null with no content), `edge` the elements at the window's edges at both
+ * widths (grounds and bleeds, not held), `moving` those left out for moving,
+ * `drifts` every element that widened, moved off the centred line, or reached
+ * an edge at one width and not the other, `listed` the outermost of them
+ * (none inside another listed), the largest first.
+ */
+export function holdReport({ narrow, wide }, { tolerance = HOLD_TOLERANCE_PX, list = HOLD_LIST } = {}) {
+  const added = wide.vw - narrow.vw;
+  const span = (read) => {
+    const content = read.items.filter((i) => !i.moving && !atEdge(i, read.vw));
+    if (content.length === 0) return null;
+    const x0 = Math.min(...content.map((i) => i.x0));
+    const x1 = Math.max(...content.map((i) => i.x1));
+    return { x0, x1, left: x0, right: read.vw - x1 };
+  };
+  const before = new Map(narrow.items.map((i) => [`${i.p}|${i.k}`, i]));
+  let edge = 0;
+  let moving = 0;
+  const drifts = [];
+  for (const w of wide.items) {
+    const n = before.get(`${w.p}|${w.k}`);
+    if (!n) continue;
+    if (n.moving || w.moving) {
+      moving += 1;
+      continue;
+    }
+    const nEdge = atEdge(n, narrow.vw);
+    const wEdge = atEdge(w, wide.vw);
+    if (nEdge && wEdge) {
+      edge += 1;
+      continue;
+    }
+    const widens = (w.x1 - w.x0) - (n.x1 - n.x0);
+    const moves = w.x0 - n.x0;
+    const off = moves - added / 2;
+    if (nEdge !== wEdge || Math.abs(widens) > tolerance || Math.abs(off) > tolerance) {
+      drifts.push({ p: w.p, k: w.k, label: w.l, widens, moves, off, from: [n.x0, n.x1], to: [w.x0, w.x1], edge: wEdge ? 'wide' : nEdge ? 'narrow' : null });
+    }
+  }
+  const size = (d) => Math.max(Math.abs(d.widens), Math.abs(d.off));
+  const sorted = [...drifts].sort((a, b) => a.p.split('.').length - b.p.split('.').length || size(b) - size(a));
+  const outer = [];
+  for (const d of sorted) {
+    if (outer.some((o) => d.p === o.p || d.p.startsWith(`${o.p}.`))) continue;
+    outer.push(d);
+  }
+  const listed = outer.sort((a, b) => size(b) - size(a)).slice(0, list);
+  return { narrow: narrow.vw, wide: wide.vw, added, spans: [span(narrow), span(wide)], edge, moving, drifts, listed, holds: drifts.length === 0 };
+}
+
+/** One drifting element in words: `div.table „Invoices…" widens 640 px` / `… moves 0 px (centred: 320)`. */
+function driftLine(d, added) {
+  const parts = [];
+  if (d.edge === 'wide') parts.push(`reaches the window's edge at the wider width`);
+  else if (d.edge === 'narrow') parts.push(`leaves the window's edge at the wider width`);
+  if (Math.abs(d.widens) > HOLD_TOLERANCE_PX) parts.push(`${d.widens > 0 ? 'widens' : 'narrows'} ${Math.abs(d.widens)} px`);
+  if (Math.abs(d.off) > HOLD_TOLERANCE_PX) parts.push(`moves ${d.moves} px (centred: ${added / 2})`);
+  return `${d.label}${d.k === 'text' ? ' (text)' : ''} · x ${d.from[0]}–${d.from[1]} → ${d.to[0]}–${d.to[1]} · ${parts.join(', ')}`;
+}
+
+/** The printed lines for one page's `--hold` job. */
+export function formatHold(key, job) {
+  if (job.error) return [`hold ${key} · read failed: ${job.error}`];
+  const r = holdReport(job);
+  const spanText = (sp) => (sp ? `x ${sp.x0}–${sp.x1} (${sp.x1 - sp.x0} px, margins ${sp.left} | ${sp.right})` : 'nothing clear of the edges');
+  const out = [`hold ${key.replace(/@\d+$/, '')} · ${r.narrow} → ${r.wide} px · ${r.holds ? 'holds ✓' : `✗ ${r.drifts.length} element(s) stretch or drift`}`];
+  out.push(`  content · ${spanText(r.spans[0])} → ${spanText(r.spans[1])}`);
+  out.push(`  at the window's edges at both widths (grounds, bleeds; not held) · ${r.edge} · moving, left out · ${r.moving}`);
+  for (const d of r.listed) out.push(`  drifts · ${driftLine(d, r.added)}`);
+  if (r.drifts.length > r.listed.length) out.push(`  … and ${r.drifts.length - r.listed.length} more inside or smaller`);
+  return out;
+}
+
 /** The printed report: one block per page × viewport, then one line per page for the sweep. */
 export function formatResults(results, { pages, sweep, tokens = null }) {
   const out = [];
@@ -718,6 +957,7 @@ export function formatResults(results, { pages, sweep, tokens = null }) {
       );
     }
   }
+  for (const [key, job] of Object.entries(results.hold || {})) out.push(...formatHold(key, job));
   if (sweep) {
     for (const page of pages) {
       const ranges = overflowRanges(results.sweep, page);
