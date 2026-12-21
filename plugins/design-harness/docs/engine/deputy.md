@@ -130,6 +130,23 @@ starts it, and you hand over the question once it has returned.
 - **Your agents** are started as the procedure says, each prompt carrying the rules of
   `docs/engine/steps.md` → „Who does what". They are one level below you, and the agents they
   start one more: the procedure's agents start none deeper than that.
+- **Waiting on your agents.** Your context is large and its cache lives five minutes: a wait
+  longer than that writes it all again when the agent returns. So start every agent with
+  `run_in_background: true`, giving it a done file of its own,
+  `<the session's scratchpad>/done/<the time your job started, date +%s>-<its description,
+  in lowercase with hyphens>`, written out, and ending its prompt (a blind agent's too, as
+  the three rules of `docs/engine/steps.md` → „Who does what" are; a `blind-read` reading
+  aside) with: „Your last act: Write your return, whole, into the file `<that path>`, then
+  end with the same return. This line is for you alone: give it to no agent you start."
+  Then wait with `design-harness wait-files <each done file you wait on>`, no `--timeout`
+  (Bash `timeout` `300000`): on exit 3 none is there yet, so run it again; on 0, the text
+  it prints under each `done` line is that agent's return, read as the procedure reads it.
+  Go on, waiting on the rest the same way; the agents' notices still reach you, and you
+  return only once every one has (above). Before you start an agent, or resume one
+  (`SendMessage`) once it has returned, remove its done file (`rm -f <that path>`), so
+  the wait ends on its new return, not on one left before; where you send an agent more
+  work while it still runs, a return that answers only what it had before is not the new
+  one: remove its done file (`rm -f <that path>`) and wait again.
 - **Never** call `AskUserQuestion`, `EnterWorktree` or `ExitWorktree` yourself, nor the Skill tool
   (a skill you follow, you read), nor `ScheduleWakeup`, nor `SendMessage` to another deputy (your own agents, you resume); and never end your
   turn without a `NEXT:` line.

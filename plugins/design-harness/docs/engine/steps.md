@@ -200,7 +200,8 @@ work in this tree, on its port and (where the surface signs in) its account. Eve
 agent prompt carries these three rules verbatim — a blind agent's too (0 → „The surface's own
 rules"), save a reading run through `design-harness blind-read`, whose reader runs no
 command and whose question file is the procedure's alone: it says nothing about what
-the agent judges:
+the agent judges (a deputy's own agents' prompts also carry its done-file line, which
+their own agents do not get: `docs/engine/deputy.md` → „Waiting on your agents"):
 
 - **Wait for your own commands before you return.** Run each command in the
   foreground with a timeout long enough for it — several at once as separate calls in
@@ -275,7 +276,8 @@ step 3 → „Rework" says), and two builders in one tree would edit the same sh
 per decision, and only the single screenshots a finding or a miss points at — at most
 four per response.
 
-**The orchestrator waits on its agents' completion notices**, never on a timed wake-up
+**The orchestrator waits on its agents' completion notices** (a deputy through their done
+files first, `docs/engine/deputy.md` → „Waiting on your agents"), never on a timed wake-up
 (`ScheduleWakeup`) it sets for itself: a wake-up still pending when the run has reported
 wakes the run again after its work is done, and keeps an unattended session (`claude
 -p`) open until it fires.
