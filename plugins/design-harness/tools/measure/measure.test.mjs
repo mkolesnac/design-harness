@@ -11,6 +11,10 @@ import {
   summariseCensus,
   DEFAULT_LIMIT,
   DEFAULT_VIEWPORTS,
+  HOLD_LIST,
+  formatHold,
+  holdReport,
+  holdWider,
   SWEEP_HEIGHT,
   buildJobs,
   buildRunCode,
@@ -407,5 +411,98 @@ describe('--census: every size, face, colour and spacing value a page uses', () 
     expect(formatCensus({ error: 'boom' })).toEqual(['  census · read failed: boom']);
     expect(formatCensus({ ...census, capped: true }).join('\n')).toContain('(the first 12: the page has more)');
     expect(formatCensus(census).join('\n')).not.toContain('off the tokens');
+  });
+});
+
+describe('--hold: the composition on a wider window', () => {
+  const read = (vw, items) => ({ vw, items: items.map(([p, x0, x1, extra = {}]) => ({ p, k: 'box', l: `div#${p}`, x0, x1, ...extra })) });
+
+  test('parses, and stands alone as something to measure', () => {
+    const o = parseArgs(['--base', 'http://x:1', '--pages', '/', '--viewports', '1920x1080', '--hold']);
+    expect(o.error).toBeUndefined();
+    expect(o.hold).toBe(true);
+    expect(parseArgs(['--base', 'http://x:1', '--pages', '/']).error).toMatch(/--hold/);
+  });
+
+  test('the wider window is 640 px wider, its height in proportion', () => {
+    expect(holdWider({ width: 1920, height: 1080 })).toEqual({ width: 2560, height: 1440 });
+  });
+
+  test('one hold job per viewport × page; no measure job where --hold is all that is asked', () => {
+    const jobs = buildJobs({ base: 'http://x:1', pages: ['/'], viewports: ['1920x1080'], sweep: null, hold: true, measure: false });
+    expect(jobs).toEqual([{ kind: 'hold', key: '/@1920', url: 'http://x:1/', width: 1920, height: 1080, wideWidth: 2560, wideHeight: 1440 }]);
+    expect(buildJobs({ base: 'http://x:1', pages: ['/'], viewports: ['1920x1080'], sweep: null, hold: true }).map((j) => j.kind)).toEqual(['measure', 'hold']);
+  });
+
+  test('the run code asks for less motion only for the hold reads, and stays valid JavaScript', () => {
+    const opts = { base: 'http://x:1', pages: ['/'], viewports: ['1920x1080'], selectors: [], props: [], overflow: false, sweep: null, waitMs: 300, limit: 5 };
+    const code = buildRunCode({ ...opts, hold: true });
+    expect(code).toContain("reducedMotion: 'reduce'");
+    expect(code).toContain('reducedMotion: null');
+    expect(code).not.toContain('"kind":"measure"');
+    // eslint-disable-next-line no-new-func
+    expect(() => new Function(`return (${code});`)).not.toThrow();
+    expect(buildRunCode({ ...opts, overflow: true, hold: true })).toContain('"kind":"measure"');
+  });
+
+  test('content on a centred measure holds: same width, moved by half the width added', () => {
+    const r = holdReport({ narrow: read(1920, [['1', 360, 1560], ['1.1', 400, 900]]), wide: read(2560, [['1', 680, 1880], ['1.1', 720, 1220]]) });
+    expect(r.holds).toBe(true);
+    expect(r.spans).toEqual([{ x0: 360, x1: 1560, left: 360, right: 360 }, { x0: 680, x1: 1880, left: 680, right: 680 }]);
+  });
+
+  test('a block that stretches with the window drifts, and only the outermost is listed', () => {
+    const r = holdReport({
+      narrow: read(1920, [['2', 20, 1900], ['2.1', 40, 400], ['2.2', 1500, 1880]]),
+      wide: read(2560, [['2', 20, 2540], ['2.1', 40, 400], ['2.2', 2140, 2520]]),
+    });
+    expect(r.holds).toBe(false);
+    expect(r.drifts).toHaveLength(3);
+    expect(r.listed.map((d) => d.p)).toEqual(['2']);
+    expect(r.listed[0]).toMatchObject({ widens: 640, moves: 0, off: -320 });
+  });
+
+  test('a column pinned to one side of the window drifts though its width holds', () => {
+    const r = holdReport({ narrow: read(1920, [['1', 33, 450]]), wide: read(2560, [['1', 33, 450]]) });
+    expect(r.holds).toBe(false);
+    expect(r.listed[0]).toMatchObject({ widens: 0, off: -320 });
+  });
+
+  test('grounds at the edges at both widths are counted, not held; moving elements are left out', () => {
+    const r = holdReport({
+      narrow: read(1920, [['1', 0, 1920], ['2', 960, 1920], ['3', 500, 600, { moving: true }]]),
+      wide: read(2560, [['1', 0, 2560], ['2', 1280, 2560], ['3', 100, 200, { moving: true }]]),
+    });
+    expect(r).toMatchObject({ holds: true, edge: 2, moving: 1 });
+    expect(r.spans).toEqual([null, null]);
+  });
+
+  test('an element that reaches an edge at one width only drifts', () => {
+    const r = holdReport({ narrow: read(1920, [['1', 24, 1896]]), wide: read(2560, [['1', 0, 2560]]) });
+    expect(r.holds).toBe(false);
+    expect(r.listed[0].edge).toBe('wide');
+  });
+
+  test('lists at most HOLD_LIST, the largest first', () => {
+    const n = [];
+    const w = [];
+    for (let i = 1; i <= HOLD_LIST + 2; i += 1) {
+      n.push([String(i), 100, 200]);
+      w.push([String(i), 100 + i * 10, 200 + i * 10]);
+    }
+    const r = holdReport({ narrow: read(1920, n), wide: read(2560, w) });
+    expect(r.drifts).toHaveLength(HOLD_LIST + 2);
+    expect(r.listed).toHaveLength(HOLD_LIST);
+    expect(r.listed[0].p).toBe('1');
+  });
+
+  test('prints the verdict, the content at both widths, and what drifts', () => {
+    const job = { narrow: read(1920, [['1', 20, 1900]]), wide: read(2560, [['1', 20, 2540]]) };
+    const lines = formatHold('/@1920', job);
+    expect(lines[0]).toBe('hold / · 1920 → 2560 px · ✗ 1 element(s) stretch or drift');
+    expect(lines[1]).toBe('  content · x 20–1900 (1880 px, margins 20 | 20) → x 20–2540 (2520 px, margins 20 | 20)');
+    expect(lines[3]).toBe('  drifts · div#1 · x 20–1900 → 20–2540 · widens 640 px, moves 0 px (centred: 320)');
+    expect(formatHold('/@1920', { error: 'boom' })).toEqual(['hold /@1920 · read failed: boom']);
+    expect(formatResults({ measure: {}, sweep: {}, hold: { '/@1920': job } }, { pages: ['/'], sweep: null })).toContain('hold / · 1920 → 2560 px');
   });
 });

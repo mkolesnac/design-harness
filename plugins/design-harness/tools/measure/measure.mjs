@@ -10,7 +10,7 @@
  *   design-harness measure --base http://localhost:4321 --pages /,/pricing/ \
  *        [--viewports 1366x768,390x844] \
  *        [--select ".nav__link" --select "text=Sign in"] [--props font-size,gap,padding-left] [--lines] \
- *        [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--census [--tokens FILE.json]] \
+ *        [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--census [--tokens FILE.json]] [--hold] \
  *        [--limit 20] [--out FILE.json] \
  *        [--session NAME] [--wait 300] [--surface NAME] [--signed-out]
  *   design-harness measure <mock folder> --pages a-plan/index.html --select "figure.picture"
@@ -48,6 +48,19 @@
  *              (each list optional; sizes in px at the viewport measured).
  *              The census then lists each value off its list: a colour within
  *              a rounding of a token is that token, at any alpha.
+ *   --hold     whether each page holds its composition on a wider window: the
+ *              page is loaded at each viewport and at one 640 px wider (1920 →
+ *              2560, a large monitor), with less motion asked for, and every
+ *              element that shows something (a picture, a control, a fill, a
+ *              border or a shadow, a text's glyphs) and stands clear of the
+ *              window's edges must keep its width and move right by half the
+ *              width added: the wider window adds only ground at each side.
+ *              Prints the content's extent and margins at both widths, `holds ✓`
+ *              or `✗` with the outermost elements that widen, move off the
+ *              centred line, or reach an edge at one width only. Elements at
+ *              the window's edges at both widths (a ground, a band, a picture
+ *              bled off the page) are counted, not held; one whose box moves
+ *              between two reads 250 ms apart is left out as moving.
  *   --css      CSS rules added to every page after it loads, before anything is
  *              measured (repeatable; `--css-file PATH` for a stylesheet).
  *   --help     print the usage line and exit.
@@ -83,7 +96,7 @@ import { listen, serveFolder } from '../static-server/staticServerLib.mjs';
 import { buildRunCode, DEFAULT_VIEWPORTS, formatResults, isNavigationRace, parseArgs, parseRunResult, parseTokens } from './measureLib.mjs';
 
 const USAGE =
-  'usage: design-harness measure (<dir> | --base http://host:port) --pages /,/a/ [--viewports 1366x768,390x844] [--select CSS|text=…]… [--props a,b] [--lines] [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--census [--tokens FILE.json]] [--css RULES]… [--css-file PATH]… [--limit N] [--out FILE.json] [--session NAME] [--wait MS] [--surface NAME] [--signed-out] [--help]';
+  'usage: design-harness measure (<dir> | --base http://host:port) --pages /,/a/ [--viewports 1366x768,390x844] [--select CSS|text=…]… [--props a,b] [--lines] [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--census [--tokens FILE.json]] [--hold] [--css RULES]… [--css-file PATH]… [--limit N] [--out FILE.json] [--session NAME] [--wait MS] [--surface NAME] [--signed-out] [--help]';
 
 async function main() {
   const argv = process.argv.slice(2);
@@ -167,7 +180,7 @@ async function main() {
 
   if (results) {
     console.log(formatResults(results, { pages: opts.pages, sweep: opts.sweep, tokens }));
-    const pageFailed = Object.values({ ...results.measure, ...results.sweep }).some((r) => r && (r.error || r.census?.error));
+    const pageFailed = [results.measure, results.sweep, results.hold].flatMap((r) => Object.values(r || {})).some((r) => r && (r.error || r.census?.error));
     if (pageFailed) failed = true;
     if (opts.out) {
       const file = resolve(opts.out);
