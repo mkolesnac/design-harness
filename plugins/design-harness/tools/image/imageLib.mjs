@@ -457,11 +457,15 @@ export function buildVideoRequests({ motion, style, options, imageDataUri }) {
 }
 
 // Claude cannot watch a video, so a clip is judged from a frame sheet plus
-// these numbers, measured on small greyscale frames (one byte per pixel).
+// these numbers, measured on greyscale frames (one byte per pixel) 480 px wide.
 // A pixel "moves" when its brightness differs from the first frame's by more
-// than the threshold, which sits above codec noise.
-export const MOTION_PIXEL_THRESHOLD = 12
-export const METRICS_WIDTH = 160
+// than the threshold, which sits above codec noise. Slow, natural motion (rain
+// running down a window, steam, a shifting patch of light) is thin and faint:
+// at 160 px and a threshold of 12 a rain loop a visitor sees at once measured
+// 0.1 % moving and a hero that read as a still 0.0 %; at 480 px and 8 they
+// measured 1.5 % and 0.05 %, so the floor below tells the two apart.
+export const MOTION_PIXEL_THRESHOLD = 8
+export const METRICS_WIDTH = 480
 
 export function metricsHeight(width, height, target = METRICS_WIDTH) {
   return Math.max(2, Math.round((height * target) / width / 2) * 2)

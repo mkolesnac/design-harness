@@ -90,7 +90,13 @@ export function resolveFootageOptions(flags) {
     if (flags['no-tall'] === true) throw new Error('--tall-source and --no-tall cannot go together')
     tallSource = flags['tall-source']
   }
-  return { start, length, fade, wide, tall, focus, tallFocus, wideKB, tallKB, fps, noTall: flags['no-tall'] === true, tallSource }
+  const findLoop = flags['find-loop'] === true
+  if (findLoop) {
+    if (flags.start !== undefined) throw new Error('--find-loop picks the start itself: leave out --start')
+    if (length === null) throw new Error('--find-loop needs --length, the shortest stretch to look for')
+    if (fade <= 0) throw new Error('--find-loop blends the stretch\'s end into its start: it needs a --fade above 0')
+  }
+  return { start, length, fade, wide, tall, focus, tallFocus, wideKB, tallKB, fps, noTall: flags['no-tall'] === true, tallSource, findLoop }
 }
 
 /** „Duration: 00:00:21.16, …" in `ffmpeg -i` output, as seconds. */
@@ -192,14 +198,26 @@ export function fitToBudget(ladder, budgetKB, encode) {
 }
 
 /**
+ * Under this share of the picture ever moving, a loop reads as a still. A hero
+ * loop that a visitor took for a still moved 0.05 % at the motion numbers'
+ * resolution; a rain loop seen at once, 1.5 % (tools/image/imageLib.mjs →
+ * `MOTION_PIXEL_THRESHOLD`).
+ */
+export const STILL_FLOOR = 0.005
+
+/**
  * What the run is told about a finished cut. The motion numbers are
  * `motionMetrics`' (tools/image/imageLib.mjs), measured on the encoded file;
- * real footage moves more than an animated picture does, so only a jump
- * inside the loop and a jump at its seam are warned of here.
+ * real footage moves more than an animated picture does, so only a loop that
+ * reads as a still, a jump inside the loop and a jump at its seam are warned
+ * of here.
  */
 export function judgeFootage(metrics, { upscaled, over, budgetKB, name, sourceWidth }) {
   const pct = (v) => `${(v * 100).toFixed(1)} %`
   const warnings = []
+  if (metrics.movingArea < STILL_FLOOR) {
+    warnings.push(`Only ${pct(metrics.movingArea)} of the picture ever moves: a visitor sees a still, not a video; pick a livelier stretch or other footage.`)
+  }
   if (metrics.biggestStep > 0.15) {
     warnings.push(`${pct(metrics.biggestStep)} of the picture changes between two frames: a cut or a jump inside the loop; pick a stretch without one (--start, --length).`)
   }
@@ -213,4 +231,53 @@ export function judgeFootage(metrics, { upscaled, over, budgetKB, name, sourceWi
     warnings.push(`Still over its ${budgetKB} KB budget at the lowest quality tried: shorten --length or cut a smaller --${name}.`)
   }
   return warnings
+}
+
+/** How finely `findLoop` steps through starts and lengths, in seconds. */
+export const FIND_LOOP_STEP = 0.25
+
+/** Seams within this share of the picture of the best count as equal, and the longer stretch wins. */
+export const FIND_LOOP_TIE = 0.002
+
+/**
+ * The stretch of a source whose end blends into its start most cleanly, for a
+ * clip that does not loop by itself (a generated clip made with no end frame,
+ * a stock clip). The loop's cross-fade lays the stretch's first `fade` seconds
+ * over its last, so the frames that meet are the stretch's first against the
+ * one `fade` before its end, and the one `fade` in against its last; a
+ * stretch's seam is the larger share of the picture that differs between
+ * either pair (`diff(a, b)`, one greyscale frame each). Every start and every
+ * length from `minLength` to the source's end is tried, `step` apart; the
+ * lowest seam wins, and of seams within `tie` of it the longest stretch.
+ * `frames` are the source's frames at `fps`. Returns the stretch and the five
+ * best seen, best first.
+ */
+export function findLoop(frames, fps, { minLength, fade, step = FIND_LOOP_STEP, tie = FIND_LOOP_TIE, diff }) {
+  const duration = frames.length / fps
+  const at = (seconds) => frames[Math.min(frames.length - 1, Math.round(seconds * fps))]
+  const tried = []
+  for (let start = 0; start + minLength <= duration + 1e-9; start += step) {
+    for (let length = minLength; start + length <= duration + 1e-9; length += step) {
+      const s = +start.toFixed(3)
+      const l = +length.toFixed(3)
+      const seam = Math.max(diff(at(s), at(s + l - fade)), diff(at(s + fade), at(s + l - 1 / fps)))
+      tried.push({ start: s, length: l, seam })
+    }
+  }
+  if (tried.length === 0) {
+    throw new Error(`The source (${duration.toFixed(2)} s) is shorter than --length ${minLength} s`)
+  }
+  const best = Math.min(...tried.map((t) => t.seam))
+  const ranked = [...tried].sort((a, b) => a.seam - b.seam || b.length - a.length)
+  const pick = tried
+    .filter((t) => t.seam <= best + tie)
+    .sort((a, b) => b.length - a.length || a.seam - b.seam)[0]
+  return { ...pick, best: ranked.slice(0, 5) }
+}
+
+/** The share of pixels whose brightness differs by more than `threshold` between two greyscale frames. */
+export function frameDiff(a, b, threshold) {
+  let changed = 0
+  for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > threshold) changed++
+  return changed / a.length
 }
