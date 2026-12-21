@@ -480,10 +480,10 @@ owner says the work is done:
    not settled.
 3. **The worktree goes**, its branch merged, as `docs/engine/steps.md` → 8 → „The worktree
    goes once the work is done" says of a run's; where the last merge did not go through, it
-   stays, and one line names the branch. A creation resumed in a later session whose last
-   merge went through removes it as `docs/engine/saved-run.md` → „A worktree to remove" says,
-   `run discard` then taking item 4's place; one whose last merge did not go through keeps the
-   worktree and its branch, and item 4 is run as written.
+   stays, and one line names the branch. A creation that was resumed (0, in a later session
+   or in this one) and whose last merge went through removes it as
+   `docs/engine/saved-run.md` → „A worktree to remove" says, `run discard` then taking item
+   4's place.
 4. `design-harness run finish`: the creation's record goes, with any part still saved.
 
 ## A part's start and end
