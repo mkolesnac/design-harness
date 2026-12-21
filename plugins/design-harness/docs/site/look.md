@@ -239,7 +239,9 @@ pick".
     rendered again, once, however often a broken rule or the likeness reading had them
     rendered before. The renders made again are read once more, alone, for likeness as above, in folders numbered on from
     the last, and against the same gallery, into `<scratchpad>/gallery-2/` the same way.
-    **A direction still below the floor is replaced, not shown:** the directions agent
+    One the likeness reading names only there is not written again for it: where it stays,
+    it goes on the sheet with the site it reads as in its caption. **A direction still
+    below the floor is replaced, not shown:** the directions agent
     writes a new one from another idea of how this page sells to this audience, still a
     visual world of its own beside the other two, and not the failed one with a part
     changed; its card and both its screens are made, held to the rules above and read as
