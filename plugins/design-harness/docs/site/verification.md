@@ -26,9 +26,12 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   measure --surface <s> --base <url> --pages <the pages> --hold --viewports <the
   viewports of surfaces.<s>.viewports.wide>` prints `holds ✓` for each, the content on one
   centred measure that a wider window only sets more ground beside (`docs/site/records.md`
-  → „One measure"). A ground, a band, a field or a picture bled to the window's edges
-  stands outside it. A page marked `✗` is a miss of the fix rounds (`docs/engine/steps.md`
-  → 6, item 4), the elements it names put on the measure.
+  → „One measure"). A ground, a band, a field, a colour block or a picture bled to the
+  edges stands outside it. A page marked `✗` where the build changed what it names is a
+  miss of the fix rounds (`docs/engine/steps.md` → 6, item 4), the elements it names put
+  on the measure, a fix of how the page is laid out and not a change to what the owner
+  picked; one already `✗` before the build is reported. With
+  `surfaces.<s>.viewports.wide` empty the check is skipped, and the report says so.
 - **Lightness and colour vision:** the page's captures at the judging viewport seen
   through `design-harness vision <png>...` (in lightness alone, and as the two
   red–green deficiencies see them): what leads, the button and each state a piece shows

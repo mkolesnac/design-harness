@@ -291,7 +291,9 @@ pick".
     answering the visitor there. Its words and its picture stand on one ground (3a → „its
     composition and spacing"): a field drawn in code runs under both, calmed where the
     words need it or set under one panel that holds both, never under a scrim beneath the
-    words alone. It translates the hero's render and never recomposes it,
+    words alone that stops short of a picture set beside them. It translates the hero's
+    render and never recomposes it (setting its words and its picture on one ground moves
+    neither, and recomposes nothing; its return names where the render differs),
     and puts right what the directions agent returned as still wrong in it: the builder holds its screenshot
     beside the render as `docs/engine/directions.md` → „The build path" → „The comp check"
     says, closes what the render dared that the page did not where it can, and returns
@@ -616,14 +618,15 @@ A direction is written one sentence per part, and the parts hold together as one
   sections, and where a large element breaks the column. The hero's layout is the
   direction's own choice for its content and design — a centred stack, the words beside
   the picture, or another — read as `PRODUCT.md`'s perception checks say a hero reads,
-  where they say. Whatever the layout, every screen stands on one measure, centred, as a
-  built page does (`docs/site/records.md` → „One measure"): a window wider than the judging
-  one adds only ground at each side. A ground, a band, a field or a colour block may run to
-  the window's edges; what stands on it keeps to the measure, so a split drawn at half the
-  window, or words pinned to the window's edge, does not come apart on a large monitor. The
-  hero is one composed block: its words and its picture stand on one ground (the field or
-  the canvas behind both, or one panel under both), never on a scrim or a panel under the
-  words alone that fades out before the picture and leaves the field showing between them;
+  where they say. Whatever the layout, every screen stands on one measure, centred
+  (`docs/site/verification.md` → „Wide windows"): a window wider than the judging one adds
+  only ground at each side. A ground, a band, a field, a colour block or a picture bled to
+  the edges may run to the window's edges; what stands on it keeps to the measure, so a
+  split drawn at half the window, or words pinned to the window's edge, does not come apart
+  on a large monitor. The hero is one composed block: its words and its picture stand on
+  one ground (the field, the footage or the canvas behind both, or one panel under both),
+  never on a scrim or a panel under the words alone that fades out before a picture set
+  beside them and leaves the field showing between the two;
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill
   the window, where the product has a real place, thing or people and footage of it can be
   had; for a product that is software, only its app at work, never scenery: the owner's
