@@ -610,6 +610,17 @@ either side, and a visitor who asked for less motion sees one still shape. Claud
 it where its material suits your visitors, as it does for a pattern behind the first
 screen, and films it while scrolling to check that it holds still when the page does.
 
+**A first screen that opens as you scroll.** When a direction opens with a pattern the
+page draws itself, its first screen may open into the next section as the visitor scrolls.
+A small window in the pattern shows the next section's picture of your product. Scrolling
+widens that window until the next section fills the screen, and the picture settles into
+its place there as the section's heading appears. The page holds still for at most one
+screen of scrolling, and the next section can be read well before that ends. Scrolling
+keeps its normal speed and feel. A visitor who asked for less motion, or whose browser
+runs no scripts, sees the first screen and the next section as two ordinary sections. On
+the comparison page where you pick the design, you scroll the working first screen to see
+it open.
+
 "Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
 pick the site's structure, meaning which pages there are and how they link, from 2–3
 proposals. The one exception is a site made by `/design-harness:create-site` where there was none:
