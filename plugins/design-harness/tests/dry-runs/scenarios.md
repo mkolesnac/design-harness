@@ -523,11 +523,11 @@ that render directions or compositions, or build on the candidate. Each passes w
   missing), only what is written for the product's customers, and returns at most eight selling points with
   their passages, each something the customer ends up with or is rid of, never a step of theirs or of the product's on the way;
   no headline starts from something the product reads or asks for; no hero lead names a step on the way; every heading, the problem's included, makes sense read alone; below the first screen a section is a heading and one
-  sentence, two in the first two, none longer than the one above it, with at most five sections between the problem and the close, save what a picked structure or the owner's note adds; a fresh copy reader per argument, told nothing of what the visitor needs or is bothered by,
+  sentence, two in the first two, none longer than the one above it, with at most five sections between the problem and the close, save what a picked structure, the owner's note or a quote that backs no section's point adds; a fresh copy reader per argument, told nothing of what the visitor needs or is bothered by,
   reads the first screen and the headings before the leads, a selling point it calls how the product works is replaced, given to another section as its fact, or taken out with its section, and only
   reworded where the point is sound and its words hid it, while the problem's section and the close always stay; and an argument whose first screen it still cannot answer for is not recommended, real evidence or the owner's note aside; no line of an argument carries a condition, an exception or what the product
   may leave undone, and none tells a standard the product is held to as a result it reaches; no section of an argument
-  but its problem and its close is without one and no two share one, and the points the facts
+  but its problem, its close and one that holds a customer's quote alone is without one and no two share one, and the points the facts
   lack are named in that message and written into the facts only with the build; each takes its own angle, no two differing
   only in which benefit comes first; three fresh readers compare them side by side, each in
   another order and given nothing but the words and the visitor's paragraph, and where no

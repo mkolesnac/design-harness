@@ -463,8 +463,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
       what someone must have before they start (what it runs in or on); and each link a
       section sends the visitor on by, with what they find there;
     - each guarantee, testimonial or record an argument uses, in its own words, copied as
-      „Trust is content" holds it, with the section it stands in, and the customers named: the one
-      part of the brief that is not reworded.
+      „Trust is content" holds it, with the section it stands in, and the customers named, as one
+      row under the hero's button that says only that they use the product: the one part of the
+      brief that is not reworded.
 
     Nothing in it says how the product does its work: not what it reads, checks, compares,
     scores or asks, not what it has the customer pick on the way or from how many, not who or
@@ -531,8 +532,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
       it: never a sentence of the lead. **A free start is said there too**: where the facts' „Plans
       and price" state a free plan, a free trial or that the product is free, and a visitor can
       start today, a note of its own beside the button says so in the facts' terms, six words at
-      most („Free for your first three invoices"), with „no card needed" only where the facts say
-      it. A visitor who wants to try it learns at the button that trying costs nothing. Any other
+      most („Free for your first three invoices"), with „no card needed" after it, not counted, only where the facts
+      say it. A visitor who wants to try it learns at the button that trying costs nothing. Any other
       price is not there: it stands once on the page, in its own place, and this note is no second
       statement of it. While the product is not open yet there is no such note
       (`docs/site/records.md` → „A product not open yet").
@@ -542,7 +543,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
       goes wrong, as a whole statement, in up to two short sentences: read with nothing round
       it, it is the visitor's trouble, and never only the name of what today's way produces
       („A page of loose totals"), which reads as something this page offers.
-    - **Every section after it carries one selling point of the material** (above, „The
+    - **Every section after it, but one that holds a customer's quote alone, carries one selling
+      point of the material** (above, „The
       material"), one of the brief's reasons, and no other section carries it, in their order
       as far as the argument allows. Its heading is what the visitor gains, in two to eight
       words, never the mechanism, and says it alone: a visitor who reads the page's headings
@@ -649,7 +651,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
       what the visitor gets (a heading: or which problem is solved), and would fit a product of another kind.
 
     A reading that names lines in both groups of the sheet is taken once more by another agent.
-  - **What it changes.** The lines it names in the argument go to the writer's fix round
+  - **What it changes.** The lines it names in the argument, a customer's quote aside, go to the writer's fix round
     with the other marks, and a fresh agent reads the page once more after it; what that
     reading names is written again only in the
     argument the owner picks, once („The picked argument's round", below), and the owner is
@@ -1176,7 +1178,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   cut moves a proof only to a page that structure keeps, or leaves it out. A capability the
   owner's note asks the page to carry keeps its section, where the argument taken carries it:
   „One proof per thing shown" and a picture that repeats another's (`docs/site/core.md` → 3)
-  neither merge nor cut it; the other proof gives way, or the picture is redrawn. On a
+  neither merge nor cut it; the other proof gives way, or the picture is redrawn. The
+  customer's quote and the customers named keep their place too (above, „Proof from peers
+  always has a place"). On a
   whole-site run, where the directions are drawn and in which order a rework's stages run is
   „Three stages" (above) and `docs/site/whole-site.md` → 3.
 - **A picture of the app on a language pair and on a first screen.** On a generated
