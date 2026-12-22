@@ -98,7 +98,9 @@ pick".
     capture agent prepared, whose paths it passes to `blind-read` and never opens (3 →
     „Then the renders are read for likeness to the craft bar"), the run's craft-bar
     snapshot folder, written out, opened only once the language is set (the coded pair's craft-bar
-    copies, „Then the pair is built in code"), and, where the
+    copies, „Then the pair is built in code"), the paths of its crops, written out, where they
+    stand for `references/` (`docs/site/core.md` → 3 → „Judged against the calibration
+    gallery, not counted"), passed to `blind-read` and never opened, and, where the
     project has a `ui` surface, its server's URL (`docs/site/app-pictures.md` → „Its
     server"). It gives what the run has settled, each where the run has it:
     - the picked argument, the two screens' copy, and what each screen's picture claims;

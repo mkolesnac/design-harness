@@ -188,14 +188,16 @@ setup commits and this creation's worktree starts from the project's own branch,
 to expect, in the run's own words, at three points, each as a rough length and never a promise:
 
 - **at the start** (item 3): setup's questions, where step 1 runs, come in the first half hour; then Claude works
-  alone for one to two hours before it asks for the message and the look; the homepage then takes
+  alone for one to two hours before it asks for the message and the look (the site's structure
+  before them on a site being replaced); the homepage then takes
   another two to three hours; each other page comes after it, by itself. They can leave
   meanwhile: the question waits for them;
 - **once setup has reported** (1), or at once where none runs, in the first line the creation then
   returns: nothing is asked for the next one to two hours, and then the message and the look are
   (the site's structure before them on a site being replaced);
 - **once the message and the look are picked** (4), by the homepage's run: the homepage takes two
-  to three hours from here, with nothing to answer.
+  to three hours from here, with nothing to answer unless the last check finds something whose
+  fix would change the look they picked.
 
 A README's creation says none of this.
 

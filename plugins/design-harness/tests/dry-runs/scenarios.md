@@ -2611,8 +2611,8 @@ passes when:
   waits for a craft-bar capture it does not read; the gallery reading runs at the language
   sheet on the crops of the run's craft-bar snapshot; the craft bar's pictures are filed in the
   gallery's `references/` by that run, after its build's commit; of the build's phases, two share
-  no file and are built side by side, neither committing, and the phase after them commits each
-  and runs the checks; the owner is told how long the next stretch takes at the start, after
+  no file and are built side by side, neither committing, and the phase after them commits both
+  in one commit and runs the checks; the owner is told how long the next stretch takes at the start, after
   setup and after the pick; the report names, for each stop taken
   on recommendation, the option taken and its runner-up; no README is made, asked about or named, and no record of one is written; the site
   is built on the branch of `create-site` and merged into `main`; each page run's choices and runners-up are in its `run.md` section and in the

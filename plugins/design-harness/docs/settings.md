@@ -235,7 +235,7 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
   `test` and `build` (`defaults.checkScripts`), in that order, through the package
   manager; on a `readme` surface, `[]`: its run checks the README with `design-harness
   doc-rules`, which no setting names.
-- **Read by:** the engine after every build phase (step 5) and before reporting.
+- **Read by:** the engine after every build phase, or group of phases built side by side (step 5), and before reporting.
 - **When `[]`:** nothing is checked; the report says so.
 
 ### `surfaces.<s>.signIn`

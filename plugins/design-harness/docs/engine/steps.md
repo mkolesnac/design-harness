@@ -1190,10 +1190,13 @@ without seeing any screenshot:
     the surface's checks, which read a tree the others are still writing; look at the part
     with the capture tools, and read an error the dev server names in a file off the list as
     another builder's, looking again once it is gone. Once all of them are back, the
-    orchestrator checks with `git status --porcelain` that only the listed files changed, and
-    the next phase's implementer, before its own work, adds what they returned as needed,
-    commits each phase in a commit of its own, its files staged by their paths, and runs the
-    surface's checks, fixing what fails.
+    orchestrator checks with `git status --porcelain` that only the listed files changed and
+    writes what each returned into `run.md` before it saves them as one step
+    (`docs/engine/saved-run.md` → „Saving as the run goes"). The next phase's implementer, as
+    its first act, commits the whole group in one commit, its files staged by their paths (one
+    commit, since a run cut short between two would lose the second's files), then adds what
+    they returned as needed and runs the surface's checks, fixing what fails, before its own
+    work.
 
 While an agent runs, do nothing that collides with its edits — it shares this tree,
 its ports and its claims.
