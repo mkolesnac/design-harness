@@ -72,7 +72,7 @@
  * and each rewrite with its back-translation. `--out` also writes the JSON. Needs the `claude` CLI on the PATH,
  * signed in.
  *
- * Several copy files (a run's arguments, a site's pages) go in one command, since
+ * Several copy files one agent holds (a site's pages) go in one command, since an agent's
  * separate commands may wait for one another: every file's calls share one pool,
  * `--concurrency` of them open at once. Each file keeps its own report, its own cap and its
  * own `--out`, given once per file in the files' order; a file that cannot be read or

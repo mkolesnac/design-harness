@@ -260,7 +260,7 @@ The shared rows extend so:
   at C, after its one round (`docs/site/page.md` → 3 → „C"); it is resumed for the
   copy-fit pass, returning each copy finding as covered, open or new; on the drawn
   composition it returns its review, and once more after a P0 it sent back.
-- **Directions** — start (on a run that renders directions, once the craft bar's ambition is written where the craft bar has sites) once the owner has picked the argument, beside its round, and resumed when the round is done, before any screen is rendered
+- **Directions** — start (on a run that renders directions, once the craft bar's ambition is written where the craft bar has sites) once the owner has picked the argument (in a creation, once the run goes on in the recommended one: `docs/engine/create.md` → „Its stops"), beside its round, and resumed when the round is done, before any screen is rendered
   (`docs/site/page.md` → 3 → „The picked argument's round" → „The looks are thought out
   meanwhile"; for a combined or changed argument, once its lines have passed the copy path); on a run that builds on the
   candidate, when the synthesis has set which screens it draws, or, where the note asked
@@ -295,8 +295,8 @@ The site's own agents:
 | Hooks | 3 | on a run that writes several arguments, once the material is back, beside Assessment A | ten to fifteen hooks, each with the pain it opens on, its promise, its benefit, its evidence from the voice digest (`surfaces.<s>.records.voice`) or the product facts, and the persona cards (`surfaces.<s>.records.personas`) it is for (`docs/site/page.md` → 3 → „Hooks"); with no voice digest, or one older than `defaults.voice.maxAgeMonths`, its evidence is the product facts alone, the persona cards still naming whom each hook is for |
 | Argument and copy | 3 | captures and inventories are back and, on a run that starts a hooks agent, the material too; on a run that writes several arguments, resumed with the hooks for them | where the page's language has no copy examples, first the file it filled (3 → „A language without examples"); the page's argument as it stands and as it should be, a message note per section, the lines that change and why, the cold read, the content to make; the several arguments, each taking a named hook and ranked by real evidence against today's; later its one check of the writer's page (back-translation, substance, facts), its one answer in an argument's notes to a no of the copy reader or a point it had replaced, and its check of the lines a fix round changed |
 | Writer (of several arguments, one per argument) | 3 | the argument agent's notes are back, and of several arguments its stranger's brief, all of them together | each page's changed lines — on a rework an argument's whole page — written as one piece in the page's language (`surfaces.<s>.language`) from the notes, the product facts and the trust slots the notes name (of several arguments, from the stranger's brief alone), with runners-up for the headline and headings; the first-ranked line through `design-harness evaluate-copy`, a runner-up only when the line above it FAILs; then one fix round answering every mark (3 → „The writer", „The copy evaluator"), and one more on the argument the owner picks (`docs/site/page.md` → 3 → „The picked argument's round"); for a page the run builds whole, its description (3 → „A page built whole has a description") |
-| Copy reader (of several arguments, one per argument) | 3 | beside the evaluator and the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned; of several arguments, a fresh one per argument after the fix round for its first screen and headings | what the first screen and each heading say on their own; per section, what it understood in one sentence, why a visitor would want it or that it tells how the product works, and every phrase it flags; on a run that writes several arguments, its argument's whole read too — what it would remember, and whether it would take the door or stay with what it does today, a yes with the line that moved it — read once more after the fix round (3 → „The copy reader"); the sections the picked argument's round changed |
-| Register readers (one per argument) | 3 | on a run that writes several arguments, beside the evaluator and the copy reader; a fresh one after the fix round, and one after the picked argument's round | every line an established company would be embarrassed to publish, with its word, the page read blind among two of the register sheet's (`docs/site/page.md` → 3 → „The register") |
+| Copy reader (of several arguments, one per argument) | 3 | beside the argument agent's check of the writer's page, or, when no writer ran, once the argument agent has returned; of several arguments, each once its own argument's writer has returned, waiting for no other, and a fresh one per argument after the fix round for its first screen and headings | what the first screen and each heading say on their own; per section, what it understood in one sentence, why a visitor would want it or that it tells how the product works, and every phrase it flags; on a run that writes several arguments, its argument's whole read too — what it would remember, and whether it would take the door or stay with what it does today, a yes with the line that moved it — read once more after the fix round (3 → „The copy reader"); the sections the picked argument's round changed |
+| Register readers (one per argument) | 3 | on a run that writes several arguments, with that argument's copy reader; a fresh one after the fix round, and one after the picked argument's round | every line an established company would be embarrassed to publish, with its word, the page read blind among two of the register sheet's (`docs/site/page.md` → 3 → „The register") |
 | Comparison readers (three) | 3 | on a run that writes several arguments, once every argument's lines are final, all three together | each: which first screens it would read on from, every argument ranked by how much it makes the visitor want the product, what decided and what doubt is left (`docs/site/page.md` → 3 → „The arguments, compared") |
 | Picture (pictures of the app, photographs) | 3 | after the synthesis, as 3 → Assessment A times it, in a section whose first screen the run does not draw, or draws and the owner keeps, or whose section reader keeps today's section (`docs/site/maintain.md` → „Where a site run stops" → „The first screens"), where the diagnosis or a note marks a picture to redraw: a picture of the app (2b item 6) or a photograph (3 → „A generated picture on the page") | each candidate's brief (opening with its look at a glance), each candidate's comp, its piece made to that comp in its brief's form (HTML, a generated picture with its words read letter by letter, or HTML on a generated render) or, where the project has a `ui` surface, its capture crop, and its screenshot in the section, all made by this agent, with its words through `design-harness evaluate-copy` and the copies for the two craft-bar readings; once the candidates are read, each redrawn section mocked whole with its recommended candidates in place and captured for the gallery reader; resumed for rewording, redraws for what a reader fails, the polish pass and a change the owner names at the pictures stop, in the order 2b item 6 gives, while the orchestrator resumes the argument agent and starts the readers |
 | Live first screen (one per direction that moves) | 3 | on the look route, once the directions agent's renders and readings are back, all together, before the language sheet; again for each pair redrawn or new round before it is asked about | where it has words to check, first, before it films or renders a generated picture, the copy file of a designed piece's words in it through `evaluate-copy` and a generated picture's words; resumed with the check's answer (what failed, to reword once, or that all passed), the hero built in code in `<scratchpad>/live/<n>/`, its films, the one line naming what moves, what starts it and what it tells, what the render dared that the page did not, the colours its defect check deepened, and what it left wrong (`docs/site/look.md` → 3 → „B. The language") |
@@ -306,7 +306,8 @@ The site's own agents:
 **What runs together.** The argument agent starts beside the design review; on a run that
 starts a hooks agent, both it and the hooks agent wait for the material agent. The copy
 path (writer, then the evaluator, the argument agent's check and the copy reader
-together, then one fix round — 3 → „The copy path") follows the argument agent and may
+together, then one fix round; of several arguments, each page's readers once its own writer
+has returned — 3 → „The copy path") follows the argument agent and may
 overlap Assessment A; where it changed or cut lines and no first screens are set to be
 drawn, the copy-fit pass (3 → „The copy-fit pass") resumes the capture agent and then
 Assessment A on them before the synthesis. On a run that writes several arguments the
@@ -1156,12 +1157,12 @@ from the layout component the page imports). A whole-site run's inventory:
   of several arguments has a writer of its own, all started together, and one more writes
   every other line of the run (today's, `copy/today.md`, an added page's), so what that one
   has read never reaches them. Each of them runs the evaluator on its own page as soon as it is
-  written, and the page's copy reader and register reader start when it returns, waiting for
+  written, and the page's copy reader and register reader start when that writer returns, waiting for
   no other argument; the argument agent checks the arguments' pages in one go, once the last
   is back, and the fix rounds then run side by side; today's page's changed lines wait for
   none of them. **A page's lines are written once, as one piece, checked once, and fixed once:** the
-  writer's page goes to the evaluator, the argument agent's check and the copy reader together
-  (of several arguments, to the register reading too, `docs/site/page.md` → 3 → „The
+  writer's page is read by the evaluator, the argument agent and the copy reader before
+  anything on it is written again (of several arguments, by the register reading too, `docs/site/page.md` → 3 → „The
   register"), and every mark they leave goes back to the writer in one fix round; of several
   arguments, the one the owner picks then gets one more (`docs/site/page.md` → 3 → „The picked
   argument's round"). A line still marked after the first round reaches the owner with that
@@ -1186,7 +1187,8 @@ from the layout component the page imports). A whole-site run's inventory:
     would call them different reasons to want the product. Once the pages are back, the
     orchestrator sets their headlines and first headings side by side: where two say the same
     thing, the one the argument agent ranked lower, or listed later where it ranked neither,
-    is told in its fix round which words are taken, and says its own reason instead. What
+    is told in its fix round which words are taken; its line keeps the finished thing it
+    names and says its own reason for it. What
     reaches it in a later round comes through the brief too (there). For any other page it
     gets the notes, the product facts, `PRODUCT.md` (its Users and Voice sections, and „Trust
     is content" where a note names one of its slots), the page's kept lines in rendered order,
@@ -1278,9 +1280,9 @@ from the layout component the page imports). A whole-site run's inventory:
     which it reads three ways, as above.
   - **The copy reader — what each section tells a visitor.** A fifth agent (of several
     arguments, one for each and one for today's page, whose sections alone it reads, since a
-    reader of one version knows the product when it opens the next), started with the
-    evaluator and the argument agent's check on the writer's page (or, when no writer ran,
-    when the argument agent has returned), that has seen neither the product facts, the
+    reader of one version knows the product when it opens the next), started with
+    the argument agent's check on the writer's page (of several arguments, when its own page's
+    writer returns; when no writer ran, when the argument agent has returned), that has seen neither the product facts, the
     argument, the notes, the app nor the pictures. It gets only the page's words in rendered
     order, and it is told only what the site's visitor does and which tools they know, taken
     from the section reader's paragraph of `surfaces.<s>.records.reader` (its `## section`;
@@ -1381,8 +1383,8 @@ from the layout component the page imports). A whole-site run's inventory:
   page. A page is **built whole** when the run builds its body, not its frame alone, in a
   language picked or kept at the language sheet, on the current candidate, or in a page
   rework's picked composition. Once such a page's argument is settled, its lines are final
-  and no stop is left that can keep today's page, the writer (started for this alone where
-  no line changed) writes the description in the page's language: at most 155 characters
+  and no stop is left that can keep today's page, the writer (of several arguments, the
+  picked one's; started for this alone where no line changed) writes the description in the page's language: at most 155 characters
   that say what the product is and what the visitor gets. It says only what
   the page's own lines say, so nobody checks it against the facts again; it answers to
   Voice, and goes through `design-harness evaluate-copy` once; on a FAIL it is written

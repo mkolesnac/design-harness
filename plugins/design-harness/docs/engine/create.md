@@ -538,7 +538,8 @@ from the same run started by the owner only here:
     message is printed as that stop has it, with its sheet, saying that the looks are drawn
     in the recommended argument and the message is picked with the look; the run goes on in
     the argument that stop would mark „(Recommended)" (today's where „Keep today's argument"
-    carries the mark, else the first in their order), and the directions are drawn in it. The
+    carries the mark, else the first in their order), and the directions are drawn in it, its round
+    run first (`docs/site/page.md` → 3 → „The picked argument's round"). The
     message before the language sheet's call links both sheets, the arguments' and the
     language's, as `docs/engine/steps.md` → „A choice between pictures is made on one sheet"
     has a call that asks about several things link each. The language sheet's call (`docs/site/look.md` → „Where a site run stops") then holds two questions:
@@ -546,7 +547,7 @@ from the same run started by the owner only here:
     your <page> use?", the arguments stop's question, its options, marks and text as
     `docs/site/page.md` gives them, the capabilities and the frustrations the owner may
     leave out or strike among its text („Nothing is left out without asking"). An argument
-    other than the recommended one, picked as it stands, is the run's argument from C on,
+    other than the recommended one, picked as it stands, is the run's argument from C on, once its own round is done,
     the screens drawn in its words in the picked look; the language's two screens keep the
     words they were drawn in. An „Other" answer to the message question that changes,
     combines or turns down the arguments is answered as that stop's „Other" is, its next

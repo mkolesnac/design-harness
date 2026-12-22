@@ -457,8 +457,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     argument's changed notes, a combined or changed argument, a point the owner struck or
     asked for, or a section a composition creates asks for new lines, the argument agent
     changes that part of the brief first, and the writer gets the part as it now reads, never
-    the note. The marks of the evaluator, the copy reader and the register reader go to it as
-    they are.
+    the note. The marks of the evaluator, the copy reader and the register reader, and the words
+    another argument's headline has taken, go to it as they are.
   - **The promise first, said plainly.** The writer is given this passage whole, its example
     included. The promise is the one finished thing the page's visitors come for.
     - **Who reads it.** Someone who has never heard of the product, is not technical, is a
@@ -607,8 +607,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     readable, the copy examples (`surfaces.<s>.records.copyExamples`) stand in, one group
     per site. The sheet is the reading's alone: the writer does not get it, since
     established sites write for visitors who know them.
-  - **The register reading** judges each argument's page beside the evaluator, the argument
-    agent's check and the copy reader: one fresh agent per argument that has seen nothing of the run
+  - **The register reading** judges each argument's page as its copy reader does, once
+    its writer has returned: one fresh agent per argument that has seen nothing of the run
     gets one file, the argument's words and two groups of the register sheet (the one there
     is, where it holds one) as separate pages under neutral labels, the argument's in a place that differs per argument. It is
     told that it edits homepages for established companies of the site's kind, that these speak
@@ -674,7 +674,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   never recommended, and its report says why.
 - **The picked argument's round — one more, on the lines that will ship.** Every argument
   gets one fix round, since all but one are dropped. Once the owner has picked one (under
-  `auto`, once the run has taken the recommended one), and before anything is drawn, each of
+  `auto`, and in a creation, whose looks are drawn before the pick, once the run has taken the
+  recommended one; another that the owner then picks there has its own round before C), and before anything is drawn, each of
   its lines that a check still marks goes to its writer once more, with the check's words (the
   argument agent's as a changed line of the brief): a FAIL or an `edit` of the evaluator with
   its rewrites, a flag of the copy reader, a mark of the argument agent's check, a word of the
@@ -719,8 +720,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     untrue, and the headline's two other candidates, which no earlier print gave; with no
     round, the marks that stand, each line left out as untrue and those two. The run goes on. A line
     the owner then asks to have back is a runner-up swapped in afterwards (below).
-  - **The looks are thought out meanwhile.** On a run that renders directions (B, below) the
-    directions agent starts as this round does, with the argument's file as it stands, and is
+  - **The looks are thought out meanwhile.** On a run that renders directions (B, below) and
+    has not drawn them yet, the directions agent starts as this round does, with the argument's file as it stands, and is
     told that a round is on its lines. It writes its three cards and the brief of each
     screen's picture, then hands back, before it writes any prompt. Once the round is done it
     is resumed with the argument's file: it reads the lines again, mends whatever in a card or
