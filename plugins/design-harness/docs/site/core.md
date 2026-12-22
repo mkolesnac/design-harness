@@ -260,12 +260,12 @@ The shared rows extend so:
   at C, after its one round (`docs/site/page.md` → 3 → „C"); it is resumed for the
   copy-fit pass, returning each copy finding as covered, open or new; on the drawn
   composition it returns its review, and once more after a P0 it sent back.
-- **Directions** — start (on a run that renders directions, once the craft bar's ambition is written where the craft bar has sites) once the owner has picked the argument and its round is done
-  (`docs/site/page.md` → 3 → „The picked argument's round"; for a combined or changed
-  argument, once its lines have passed the copy path); on a run that builds on the
+- **Directions** — start (on a run that renders directions, once the craft bar's ambition is written where the craft bar has sites) once the owner has picked the argument, beside its round, and resumed when the round is done, before any screen is rendered
+  (`docs/site/page.md` → 3 → „The picked argument's round" → „The looks are thought out
+  meanwhile"; for a combined or changed argument, once its lines have passed the copy path); on a run that builds on the
   candidate, when the synthesis has set which screens it draws, or, where the note asked
   for new content, once the owner has picked the argument and its round is done; once the
-  site's look is settled, on a page rework at that same point, and on any other settled run when the synthesis has set which
+  site's look is settled, on a page rework once the owner has picked the argument and its round is done, and on any other settled run when the synthesis has set which
   first screens the run draws and the copy path is done. They return comps beside the
   mocks (none on a run that builds on the candidate, `docs/site/page.md` → „Build
   paths", or in a settled run that is not a page rework, `docs/site/maintain.md` → 3 →
