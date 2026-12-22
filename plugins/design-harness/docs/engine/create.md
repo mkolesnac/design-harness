@@ -540,8 +540,9 @@ from the same run started by the owner only here:
     the argument that stop would mark „(Recommended)" (today's where „Keep today's argument"
     carries the mark, else the first in their order), and the directions are drawn in it, its round
     run first (`docs/site/page.md` → 3 → „The picked argument's round"). The
-    message before the language sheet's call links both sheets, the arguments' and the
-    language's, as `docs/engine/steps.md` → „A choice between pictures is made on one sheet"
+    message before the language sheet's call links both sheets, the arguments' (drawn again
+    first from the files as they then stand, where the round changed a line:
+    `docs/site/page.md` → 4 → „The sheet") and the language's, as `docs/engine/steps.md` → „A choice between pictures is made on one sheet"
     has a call that asks about several things link each. The language sheet's call (`docs/site/look.md` → „Where a site run stops") then holds two questions:
     „Which look should your site have?", as that stop has it, and „Which version should
     your <page> use?", the arguments stop's question, its options, marks and text as
