@@ -53,9 +53,10 @@ not one of the four. The options:
   frustrates them about it, why they say no and how they arrive (topic 3), what the product is sold as (topic 4) and what
   it gives its customers (the benefits, topic 5), judgements of what sells that the
   owner is rarely the one to make, and the sites whose finish the site is to match (topic 6) —
-  is not asked. The language, the market, who arrives and the craft bar are drafted before
+  is not asked. The language, the market and who arrives are drafted before
   the found list and stand in it, so the owner checks them in that one answer („What was
-  found is listed, not asked", below); the rest is written once the interview's answers
+  found is listed, not asked", below); the sites to match are picked while the owner answers it
+  (topic 6); the rest is written once the interview's answers
   are in, before S2. The run writes each: where the brief states
   it, as the brief says, unmarked (what the product is sold as is stated where the brief
   names, in a few words, the kind of product it is — „<name> is invoicing for freelance
@@ -73,8 +74,8 @@ not one of the four. The options:
   surface asks whether it still holds (`docs/site/facts.md` → 1); and the mark goes when the owner restates or confirms the
   line. With no description and no brief to draft from, it is open. The report lists
   every line marked as a draft for the owner to correct (`docs/engine/setup.md` → „Step 5", „Drafted for you");
-  the language, the market and the craft bar were checked in the found list, and the report
-  names them with what was written.
+  the language and the market were checked in the found list, and the report
+  names them with what was written; the craft bar has an item of its own there.
 - **A fact** — the product's name, its plans and price, what it never
   does, who runs the site, every trust slot's content — is never proposed or drafted. Its answer is the
   answer the brief, the repository, a page of the existing site or an earlier answer gives
@@ -177,11 +178,11 @@ to say, the found option first and marked — save the answer
 an earlier setup printed for it („(your earlier answer)", Step 1), which is the owner's
 whole answer and goes into the found list like any other; a call left with no question is not made. **The found
 list** is asked once, in the interview's last call: in a site's setup a call of its own (with topic 7's offer of proof beside it, where it is
-made), once the craft-bar candidates' agent has returned (topic 6). The message before it lists every found answer,
+made), as soon as its lines are written: it waits for no agent (topic 6). The message before it lists every found answer,
 numbered, each with its question in a few plain words and its mark, and for topic 1's
-drafts what each rests on (topic 1), and, in a site's setup, the drafts of topics 2, 3 and 6 —
-the site's language, the country it sells to, each kind of visitor and the craft bar's sites,
-each with its mark and in a few words what it rests on — and topic 7's lines (who runs the
+drafts what each rests on (topic 1), and, in a site's setup, the drafts of topics 2 and 3 —
+the site's language, the country it sells to and each kind of visitor,
+each with its mark and in a few words what it rests on —, topic 6's line, and topic 7's lines (who runs the
 site where something named it, each trust slot found save quotes its question already
 answered, and one line naming the slots not found, who runs the site among them where
 nothing named it, the plans and price and what it never does among them where nothing gave
@@ -189,7 +190,9 @@ them, topic 4), numbered with the found answers, the line of what was not found 
 them, so each can be corrected by its number; then one question,
 „Is what I found right? To correct one, type its number and the right answer under
 Other.", the numbered list repeated in the question's text, since while it is open the
-owner may see only the question — „All correct (Recommended)", then „I'll correct some under Other" (its
+owner may see only the question, each line in as few words as still say what was found: the tool
+shows no question text over about 2,000 characters, so the text is kept under 1,500 and says that
+the full wording is in the message above — „All correct (Recommended)", then „I'll correct some under Other" (its
 description: „Picking this keeps them all: to correct one, type under Other instead.").
 A corrected answer is the owner's own words, written unmarked, as if typed at its
 question, save the craft bar's sites, written `(picked by the owner, <today>)` (S2). A corrected description has who arrives (topic 3) drafted again from it, and
@@ -220,7 +223,8 @@ list says so.
 
 1. **Where the product is.** First, where neither a brief, the repository nor the existing site
    describes the product (what it is and who it is for), one call, one question, the interview's
-   first: the source. „Where can I read about your product? Paste its repository (a
+   first: the source (in an empty repository the conductor has often asked it already:
+   `docs/engine/deputy.md` → „Who you are"; its answer is then read as below). „Where can I read about your product? Paste its repository (a
    folder on this computer or a link) or any file about it under Other, and I'll draft
    the description from it." — „I'll type it under Other" (its description: „Picking
    this answers „Nowhere yet": paste a folder, a file or a repository link under Other
@@ -382,31 +386,26 @@ list says so.
    the benefits' order stands in for it.
 6. **The craft bar.** Sites whose finish the owner wants theirs to match. No reason is
    asked: most owners cannot put why a site looks well made into words, and a run reads
-   each site's captures for that itself. Not asked: the sites are a found answer or a
-   draft, and a line of the found list.
+   each site's captures for that itself. Not asked: the sites are a found answer, or Claude
+   picks them while the owner reads the found list, which has a line for them either way.
    - **Sites the owner names** in the brief or in their words to the command („make it as
      well made as stripe.com") are the craft bar, taken as given (`https://example.com/`,
      with a page's own path where the owner names one page) and marked as found; no site is
      searched for.
-   - **Else Claude picks them.** Once topics 2 and 3 are drafted and the product's name is
-     known (found, or answered at topic 4's call), start the candidates'
-     agent („The craft-bar candidates", below) in the background, and go on with topic 7.
-     Once it has returned, the craft bar is the first three sites of its kept order, the
-     most finished first (all of them where fewer passed), each marked „(picked by Claude,
-     <today>)". The owner sees nothing of an agent's report, so the sheets are opened for
-     them in the message before the found list: `design-harness show` with every sheet's path,
-     each labelled as the agent's link line labels it (`<path>::Sheet <n>: <site>, …`),
-     which opens them on the owner's screen and prints their link lines, pasted into that
-     message as given, with one line saying which sites Claude picked from them and that
-     the owner may name others. That message is the reply's own text: one written in the
-     session's reasoning is not shown. A sheet named without its link, or a path only in
-     the agent's report, is not shown; the found list's call waits until the message holds every
-     link (no question asks about the sheets, so the plugin's `require-sheet-link` hook,
-     which refuses a question carrying a sheet's title, does not hold it back). The found list's line names the picked sites („sites to match for
-     finish: a.com, b.com, c.com (picked by Claude from the 6 on the sheets above)"); the
-     owner corrects it with other addresses, any of the sheets' or their own, or „none".
-     A site not picked is filed nowhere. Where the agent made no sheet (no site passed), the
-     craft bar is empty, the found list's line says so, and so does the report.
+   - **Else Claude picks them, and no question waits for it.** Finding and capturing them takes
+     longer than everything else the interview needs. So once topics 2 and 3 are drafted, the candidates'
+     agent („The craft-bar candidates", below) starts in the background beside the interview's
+     next call — topic 4's, topic 7's of quotes, or the found list's, whichever comes first
+     (`docs/engine/deputy.md` → „What only the conductor can do" says how a deputy has it
+     started) —, and works on after it. The found list's line says so: „sites to match for finish:
+     Claude is picking three well-made ones now. To use your own instead, type their addresses, or
+     „none"". Corrected there, the owner's sites are the craft bar and the agent's are not
+     used, nor waited for. Left as it stands, the craft bar is the first three sites of the agent's kept
+     order, the most finished first (all of them where fewer passed), each marked „(picked by
+     Claude, <today>)", written at S5. The owner sees them in the setup's report, on the
+     agent's sheets, and may name others then (`docs/engine/setup.md` → „Step 5 — Check, report
+     and commit" → „The craft bar"). A site not picked is filed nowhere. Where the agent made no
+     sheet (no site passed), the craft bar is empty, and the report says so.
 7. **Trust.** Who runs the site (`docs/site/records.md` → „`PRODUCT.md`" →
    „Capabilities and Constraints": a fact, not proof) and the four trust slots („Trust is
    content": proof from peers, a public record of expertise, accountability in writing, a
@@ -507,7 +506,8 @@ Collect the answers as notes before writing anything; every open question is a l
 
 One `general-purpose` agent, started at topic 6 where the owner names no site, finds and
 captures the sites the craft bar is picked from, so the screenshots stay out of this session.
-Give it, written out in its prompt: the product's name, the owner's description (topic
+Give it, written out in its prompt: the product's name (where the call it starts beside asks it,
+that it has none yet), the owner's description (topic
 1, else the brief's closest statement), its visitor (topic 3), the site's language and market
 (topic 2); the folder `<scratchpad>/craft-bar-candidates` (the run's folder,
 absolute); the viewport `defaults.viewports.site.judging` (`docs/settings.md` → „The
@@ -546,8 +546,8 @@ these steps:
    the sites kept, in their order, each with a line on what makes it look finished; then the sites dropped, each with a line on why. Nothing else
    goes into the folder.
 
-The craft bar's sites, as the found list leaves them, are moved, folder and all, from `<folder>` into
-`<scratchpad>/craft-bar` before S5 starts, where the surface's judging viewport
+The craft bar's sites are moved, folder and all, from `<folder>` into
+`<scratchpad>/craft-bar` at S5, once they are picked there, where the surface's judging viewport
 (`surfaces.<s>.viewports.judging`) is the one they were taken at: S5's snapshot then
 finds their homepages taken. The rest are left in the scratchpad and filed nowhere.
 
@@ -555,8 +555,8 @@ finds their homepages taken. The rest are left in the scratchpad and filed nowhe
 
 Each from its template in `setup/templates/`, every `{{…}}` replaced by an
 answer or by an `Open — needs the owner: …` line; when a file is written, grep it for
-`{{` — none may remain, save `{{references}}` in the gallery's `README.md`, which S5
-fills (and greps again). Every record goes in the layout of `docs/settings.md` → „The
+`{{` — none may remain, save `{{references}}` in the gallery's `README.md` and, while the
+candidates' agent works, `{{craftBar}}` in `PRODUCT.md`, which S5 fills (and greps again). Every record goes in the layout of `docs/settings.md` → „The
 records" under the records folder, `<folder>`, unless Step 3 found it already
 elsewhere. `{{productName}}` is the product's name and `{{productParagraph}}` its
 paragraph: topic 1's description as the owner typed it, or the draft the owner picked,
@@ -615,7 +615,7 @@ without its date); `{{languageLine}}` the language preset's `name` and its code
   (`{{voice.owner}}`) and what the owner fixed about the pictures showing the product
   (`{{picturesOwnerFixed}}`) are open unless the owner said them. Two sections of
   the plugin's close the file:
-  - **„The craft bar"** — `{{craftBar}}`: topic 6's sites, one bullet each, `- <the
+  - **„The craft bar"** — `{{craftBar}}` (at S5, where Claude picks them): topic 6's sites, one bullet each, `- <the
     site's address> (picked by Claude, <today>)`, the address written in full
     (`https://example.com/`) so `design-harness config show` reads it
     (`surfaces.<s>.craftBar`); a site the brief or the owner's words name, `(from the brief, <today>)`
@@ -770,6 +770,12 @@ one's are written after S3 (Step 3):
    Grep it for `{{` as in S2.
 
 ## S5 — The craft bar's pictures in `references/`
+
+**First the sites themselves**, where the candidates' agent picks them (topic 6): wait for it (a
+setup gone on with starts it again where it left neither a return nor sheets), put
+its first three into `PRODUCT.md` in place of `{{craftBar}}` as S2 says, grep the file for `{{`,
+and move their folders („The craft-bar candidates", above). Everything before S5 is done without
+them.
 
 With no site in `PRODUCT.md` → „The craft bar" (`config show` → `surfaces.<s>.craftBar`
 empty), skip this step: `references/` stays empty, `{{references}}` is „None: no

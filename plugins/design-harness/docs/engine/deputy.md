@@ -21,7 +21,10 @@ pasted standing there as the conductor's one-line description of it („[pasted 
 `docs/engine/steps.md` → 0 → „Pasted screenshots"). For a job a
 `start` gave, the words after the command are the arguments on its `Job:` line, which the
 procedure starts that run with, and you are that run (a part: `docs/engine/create.md` → „A
-part's start and end"); for a setup, the text of the file its „The owner's words" names.
+part's start and end"); for a setup, the text of the file its „The owner's words" names. A line
+„Answered already: <question> → <answer>" in your prompt is a question of your job the conductor
+has asked before you started: read it as that question's answer, write it into the run's record
+once you have started saving, and never ask it again.
 
 **First, the agents.** Where the `Agent` tool is not among your tools (load it with
 `ToolSearch`, `select:Agent`, where it is deferred), return at once, having done nothing, with
@@ -100,10 +103,15 @@ end (your prompt's „Started by"), under the line `FOR THE CALLER:`, what only 
 
 **Before you return, everything you started has ended**: every agent has sent its completion
 notice and every command you ran in the background has exited, or been stopped (`TaskStop`).
-An agent's or a command's that is still running holds up your return. So where the procedure
-asks the owner while an agent works on beside the question (a setup's craft-bar candidates, and,
-in a setup no creation started, its craft-bar captures), that question waits for the agent: the agent starts where the procedure
-starts it, and you hand over the question once it has returned.
+An agent's or a command's that is still running holds up your return. So where the procedure has
+an agent work beside a question to the owner, and on after it (a setup's craft-bar candidates),
+the conductor starts that agent for you: write its whole prompt, its done file's line last
+(„The rest" → „Waiting on your agents"), to `stops/<its description, in lowercase with
+hyphens>.md`, remove its done file, and return the question as `NEXT: ask <the question's file>
+beside <that prompt file>`. You then go on with the answer, and wait for the agent's done file
+where the procedure needs what it returns. Told that it failed, you start it yourself, once.
+Where an agent of your own still works when a question comes (in a setup no creation started, the
+craft-bar captures), the question waits for it.
 
 ## The rest
 
