@@ -1317,7 +1317,8 @@ from the layout component the page imports). A whole-site run's inventory:
       the fix round, as a no does (below): it gives the section another point of the material,
       gives what the section says to the section whose point it makes believable, as its fact,
       or takes the section out; only where the point is sound and its words hid it does the
-      note stand and the writer word it afresh. The problem's section, the close, the one the
+      note stand and the writer word it afresh. A customer's quote whose section goes is placed
+      again (`docs/site/page.md` → 3 → „Proof from peers always has a place"). The problem's section, the close, the one the
       material's „expected" share, one that answers an objection, one that holds a customer's quote alone, what a picked structure
       brings to the page and a capability the owner's note asks for are never replaced or
       taken out: a mark on one goes to the writer, and of the problem's section only that the
