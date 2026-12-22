@@ -728,9 +728,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
     written and read once more („What a first screen must pass"). Where its first screen
     passes only now, the argument is recommended all the same. Where it does not pass even then,
     the run still goes on in it, and the question is asked as where none passed („Only an
-    argument whose first screen passed", above), real evidence or the owner's note aside: no
-    argument is marked, and its text says what the first version's first screen still leaves
-    unsaid. So the mark is on the argument taken or on none. Which new line is taken, and who
+    argument whose first screen passed", above), unless real evidence or the owner's note gives it
+    the mark: no argument is marked, and its text says what the first version's first screen still
+    leaves unsaid, in place of the sentence that no new version tells it. So the mark is on the argument taken or on none. Which new line is taken, and who
     puts it into the file, is as the next passage says; a line written for a replaced point or a
     changed note of the hero has no earlier line to fall back on, and is left out only where it
     FAILs or is untrue.
