@@ -116,7 +116,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   - **The owner judges blind.** `trial.mjs blind <folder>` copies the arms' `sheet/`
     folders under the labels X and Y in a random order and keeps the key in a file. Texts
     it also sets side by side on one page, `blind/compare.html`, which is what the owner is
-    shown. A piece that moves (a motion built in the page, a clip, a video section's loop),
+    shown; for `arguments` it draws each argument as a wireframe of its page, the same one for
+    X and Y, with each section level with the other's. A piece that moves (a motion built in the page, a clip, a video section's loop),
     in any kind, is judged playing, never from pictures of its frames: the sample puts it in
     its `sheet/` as a live page: the page its kind's entry names, where it names one, else a
     folder holding the `index.html` that plays it and every file that page loads, in its place in the entry's order (`tests/trialLib.mjs` →
@@ -208,12 +209,19 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       rankings). Its `sheet/` holds one text file, `arguments.md`: each argument in the
       order its arm would offer them, the recommended one marked, and for each only what
       a visitor would read — the headline ranked first, its two runners-up, the hero's
-      lead, then every section's heading and lead in order, and the button's words.
+      lead, then every section's heading and lead in order, the button's words, and the line under
+      the button and the command to copy where the page has them.
+      The file is Markdown in this form, which the owner's page of wireframes is drawn from:
+      `## Version <n>` opens each argument, with ` (Recommended)` after it on the recommended
+      one; each section, the hero first and the closing one last, opens with its heading (the
+      hero's its headline) alone on a line in bold, `**…**`; under the hero's comes
+      `Other headlines: <one> / <other>`; every other line a visitor reads stands under its
+      own section's heading, in the page's order, as a paragraph of its own, unwrapped, a button's as `Button: <its words>`, a command to copy in backticks.
       „Keep today's argument", where the arm would offer it, stands in its place as that
-      one line, marked where it is the recommended one. No argument's name or what it promises, no hook,
+      one line under its own `## Version <n>`, that heading marked where it is the recommended one. No argument's name or what it promises, no hook,
       no evidence, no reader's answer, no reason for the ranking and no line about the
       run: any of them could tell the owner which arm wrote it. The owner judges blind
-      which arm's arguments would sell the product better. Nothing is drawn, so the trial
+      which arm's arguments would sell the product better. No sample draws a picture, so the trial
       needs no image key, and its `places.md` says that no readings were given.
       **Where the change is to what a headline or the hero's lead says, first screens come
       first:** a trial in a folder of its own, prepared the same way, whose samples write only

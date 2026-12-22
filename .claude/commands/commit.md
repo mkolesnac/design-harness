@@ -161,7 +161,9 @@ and why none of the eight applies.
      browser or the private page: X on the left and Y on the right, or, on `compare.html`'s
      live pages, one at a time with a button for each version) and the full path of what was opened, so the
      owner can open it again: in a cloud session, the private page's address, or that the
-     sheets are attached above. Its options are „X is better", „Y is better", „No difference"
+     sheets are attached above. For `arguments` it adds that each side holds several proposals
+     for the page, judged together, drawn as the same wireframe so that only the words differ (or,
+     where `blind` said a text could not be drawn, that the page shows the texts alone). Its options are „X is better", „Y is better", „No difference"
      and „Both are bad".
    - The second asks whether the better one is good enough to use as it is, or only less bad
      than the other: „X is better" alone passes for „solved" where X is the better of two bad
