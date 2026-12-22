@@ -749,7 +749,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
     round, the marks that stand, each line left out as untrue and those two. The run goes on. A line
     the owner then asks to have back is a runner-up swapped in afterwards (below).
   - **The looks are thought out meanwhile.** On a run that renders directions (B, below) and
-    has not drawn them yet, the directions agent starts as this round does, with the argument's file as it stands, and is
+    has not drawn them yet, the directions agent starts as this round does, before the round's
+    first answer is waited for (a deputy starts it in two steps: `docs/engine/deputy.md` → „The
+    rest"), with the argument's file as it stands, and is
     told that a round is on its lines. It writes its three cards and the brief of each
     screen's picture, then hands back, before it writes any prompt. Once the round is done it
     is resumed with the argument's file: it reads the lines again, mends whatever in a card or

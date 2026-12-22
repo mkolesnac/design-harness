@@ -131,9 +131,21 @@ starts it, and you hand over the question once it has returned.
 - **Your agents** are started as the procedure says, each prompt carrying the rules of
   `docs/engine/steps.md` → „Who does what". They are one level below you, and the agents they
   start one more: the procedure's agents start none deeper than that.
+- **An `Agent` call of yours holds you up until its agent returns**, `run_in_background: true`
+  or not: a deputy is an agent itself, and only the calls of one message run side by side. So
+  agents that can work at the same time are started in one message, all of them, never one
+  message after another. **An agent the procedure has work on beside something else** —
+  beside your own work, or beside an agent whose start waits on something you do first — is
+  started in two steps: the `Agent` call with „Reply with the one word `ready` and do nothing
+  else: your job comes in the next message." as its whole prompt, which returns in seconds,
+  then `SendMessage` to it with its prompt as the procedure has it, which returns at once while
+  the agent works. An agent you resume (`SendMessage`) works beside you the same way. Several
+  resumed in one message start together.
 - **Waiting on your agents.** Your context is large and its cache lives five minutes: a wait
-  longer than that writes it all again when the agent returns. So start every agent with
-  `run_in_background: true`, giving it a done file of its own,
+  longer than that writes it all again when the agent returns. So an agent likely to work
+  longer than four minutes (a capture agent, the directions agent, an implementer) is started
+  in two steps too, with nothing beside it as well. Give every agent you start so, or
+  resume, a done file of its own,
   `<the session's scratchpad>/done/<the time your job started, date +%s>-<its description,
   in lowercase with hyphens>`, written out, and ending its prompt (a blind agent's too, as
   the three rules of `docs/engine/steps.md` → „Who does what" are; a `blind-read` reading
