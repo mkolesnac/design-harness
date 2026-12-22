@@ -317,7 +317,10 @@ time, in the order of their sections on the page (on a whole-site run, page by p
 `docs/site/whole-site.md` → 2b, item 6). On a whole-site run whose structure pass runs, the structure agent starts
 beside Assessment A, and its stop is asked as soon as it and Assessment A have both
 returned, before the argument agent is resumed with the hooks
-(`docs/site/whole-site.md` → „The structure pass"). A page rework's three cards' comps
+(`docs/site/whole-site.md` → „The structure pass"). On a site that is only its starter page
+no Assessment A runs at the diagnosis, and none of these waits for one, or for a capture
+it does not read (3 → „A site that is only its starter page is not reviewed at the
+diagnosis"). A page rework's three cards' comps
 are made together, the picked one's section comps together after the pick, and the
 picked one is drawn by one builder (`docs/site/page.md` → 3 → „C").
 
@@ -375,7 +378,9 @@ two of its states and without script, beside the still (`docs/site/interactive.m
 - **The print is a message, not a question**, apart from the stops below; a whole-site
   run's structure stop is asked in step 3 (`docs/site/whole-site.md` → „Where a site run
   stops" → „The site's structure").
-- The page's argument follows the before score (4 → „Print the page's argument").
+- The page's argument follows the before score, or the line in its place on a site that is
+  only its starter page (4 → „Print the page's argument"; 3 → „A site that is only its
+  starter page is not reviewed at the diagnosis").
 - **„Good as it is"**, while the look is exploring, is reached only when the note's
   request is found already met past step 0 (one met at step 0 ends the run there with one
   line, `docs/site/run.md` → „Two modes", and starts no lessons, `docs/site/run.md` → „The end of a run"); once settled, a run that is a page rework reaches it only
@@ -1004,6 +1009,24 @@ from the layout component the page imports). A whole-site run's inventory:
   in one line and returns no section verdicts, no header verdict and no page-level
   finding; its before score is printed marked as the placeholder's, and step 7 prints
   the after score beside it as not like-for-like.
+- **A site that is only its starter page is not reviewed at the diagnosis.** Where the
+  one page the site serves is the placeholder its setup wrote (never on a site being
+  replaced, `docs/engine/create.md` → 2b, whose old pages are read), neither
+  Assessment A nor Assessment B starts at step 3, and no before score is recorded: the
+  change is a rework, and nothing waits for a review of a page with nothing on it.
+  - **What starts beside Assessment A, or once it has returned, starts without it**: the
+    material agent once the site inventory is back; the structure agent once the site map
+    is back; the hooks agent once the material is; the argument agent once the inventories
+    and the material are. None of them waits for the rest of the captures: the craft bar's
+    pictures, section lists and type tables are taken meanwhile, and only what reads them
+    (the directions, through the craft bar's ambition) waits for them. The structure is
+    settled once the structure agent has returned.
+  - **Step 4** prints „A new site: no before score" in the before score's place. **Step 6**
+    runs both assessments on the built page as ever, with no before captures, no before
+    findings to check one by one and no side-by-side sheet against the starter page; A
+    judges the page by the spec's acceptance criteria, and any finding of B's on what the
+    build changed is a miss, as on a new screen (`docs/engine/steps.md` → 6, item 2).
+    **Step 7** prints the after score alone.
 - **The page's sections, read as a sequence.** A section's verdict is given from its
   crop, where each section of a page that repeats one heading, lead, link and picture in
   section after section passes alone. So on every run on a page, whatever its note,

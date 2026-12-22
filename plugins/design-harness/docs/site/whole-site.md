@@ -177,7 +177,9 @@ line the run asked for still is —, and the report says so in one line.
   the header and footer of its homepage in the craft bar's captures (`docs/site/core.md`
   → 2b, item 7): how many pages it splits its product across, and whether its homepage
   carries the product or sends the visitor elsewhere for it.
-- **The structure agent**, isolated, started with Assessment A, seeing none of the other
+- **The structure agent**, isolated, started with Assessment A (on a site that is only its
+  starter page, where none runs, once the site map is back: `docs/site/core.md` → 3 → „A
+  site that is only its starter page is not reviewed at the diagnosis"), seeing none of the other
   agents' output and none of the user's notes. Prompt: `PRODUCT.md` (Users, Product
   Purpose with the one-subject rule, Positioning, „Trust is content" and „Capabilities
   and Constraints" → „Who runs the site"), the product facts

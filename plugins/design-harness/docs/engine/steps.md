@@ -734,7 +734,9 @@ Run the two assessments (`docs/engine/assessments.md` → „The two assessments
 background `general-purpose` agents. **Assessment B starts right after step 1**, beside
 the inventory and capture agents, since it needs only the live page;
 **Assessment A — and beside it any agent the procedure starts with it — starts when
-the captures and the inventories are back.**
+the captures and the inventories are back.** On a site that is only its starter page neither
+runs here (`docs/site/core.md` → 3 → „A site that is only its starter page is not reviewed at
+the diagnosis"), as on a README that does not exist yet (`docs/readme/core.md` → 2).
 
 - **Assessment A — design review.** Prompt: `docs/engine/assessments.md` → „Assessment
   A — design review" with the sections it names, the surface's `PRODUCT.md` and
