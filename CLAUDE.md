@@ -22,7 +22,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   lib/defaults.mjs                  the plugin's defaults, the records layout, the kinds of surface
   lib/records.mjs                   where each record of a surface is, and what the loader reads from them
   lib/projectRoot.mjs               project root, main tree, tree name, state folder
-  lib/doctor.mjs, lib/docs.mjs      `doctor`; `docs path`
+  lib/doctor.mjs, lib/docs.mjs      `doctor`; `docs path`, `docs reads`
   lib/keys.mjs                      the user's image-key file, read by the dispatcher, made by doctor
   lib/builtSite.mjs                 where a site's build leaves its pages, and whether it is older than the source
   lib/browser/                      what the browser tools share; signIn.mjs: the saved sign-in a tool loads

@@ -11,6 +11,7 @@
  *                                       (checks the settings first, and has git ignore the
  *                                       folders runs write into a tree)
  *   design-harness docs path <name>
+ *   design-harness docs reads <name>…
  *   design-harness doctor               (makes the empty key file where there is none)
  *   design-harness <tool> [args]        one row of lib/tools.mjs each
  *   design-harness <tool> --help        the tool's header comment
@@ -26,7 +27,7 @@ import { constants, homedir } from 'node:os';
 import { join } from 'node:path';
 
 import { checkSettings, flatten, loadConfig, settingsStatus } from './config.mjs';
-import { docPath } from './docs.mjs';
+import { docPath, docReads } from './docs.mjs';
 import { formatDoctor, runDoctor } from './doctor.mjs';
 import { HarnessError, UsageError } from './errors.mjs';
 import { ensureKeysFile, keysFile, withKeys } from './keys.mjs';
@@ -46,6 +47,7 @@ export function usage(pluginRoot, tools = TOOLS) {
     '  config show [--surface <name>] [--json] [--port <n>|auto] [--wait <seconds>]',
     '                       check the settings and every record they point to, then print them resolved',
     '  docs path <name>     the absolute path of a plugin doc (engine/steps, site/core, …)',
+    '  docs reads <name>…   the Read calls that load those docs whole, to make in one message (skills/improve names a skill)',
     '  doctor               check the prerequisites and say what is degraded without each',
     '  help                 this text',
     '',
@@ -209,7 +211,14 @@ async function configCommand(args, io) {
 
 function docsCommand(args, io) {
   const [sub, ...rest] = args;
-  if (sub !== 'path') throw new UsageError(`docs: unknown subcommand "${sub ?? ''}" (path)`);
+  if (sub === 'reads') {
+    if (!rest.length) throw new UsageError('usage: design-harness docs reads <name>…');
+    const reads = docReads(io.pluginRoot, rest);
+    io.out(`${reads.length} Read call${reads.length === 1 ? '' : 's'}, all to be made in one message:`);
+    for (const r of reads) io.out(JSON.stringify({ file_path: r.path, offset: r.offset, limit: r.limit }));
+    return 0;
+  }
+  if (sub !== 'path') throw new UsageError(`docs: unknown subcommand "${sub ?? ''}" (path, reads)`);
   if (rest.length !== 1) throw new UsageError('usage: design-harness docs path <name>');
   io.out(docPath(io.pluginRoot, rest[0]));
   return 0;

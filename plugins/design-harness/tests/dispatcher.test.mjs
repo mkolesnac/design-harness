@@ -178,6 +178,20 @@ describe('main', () => {
     expect((await run(['docs', 'open'], { pluginRoot: root })).code).toBe(2);
   });
 
+  test('docs reads', async () => {
+    const { root } = fakePlugin();
+    const r = await run(['docs', 'reads', 'engine/steps', 'site/core'], { pluginRoot: root });
+    expect(r.code).toBe(0);
+    const [head, ...lines] = r.out.split('\n');
+    expect(head).toBe('2 Read calls, all to be made in one message:');
+    expect(lines.map((l) => JSON.parse(l))).toEqual([
+      { file_path: join(root, 'docs/engine/steps.md'), offset: 1, limit: 1 },
+      { file_path: join(root, 'docs/site/core.md'), offset: 1, limit: 1 },
+    ]);
+    expect((await run(['docs', 'reads'], { pluginRoot: root })).code).toBe(2);
+    expect((await run(['docs', 'reads', 'site/nope'], { pluginRoot: root })).code).not.toBe(0);
+  });
+
   test('a tool gets the key file\'s keys where the environment has none; the environment wins', async () => {
     const { root, tools } = fakePlugin();
     const home = tempDir('dh-home-');

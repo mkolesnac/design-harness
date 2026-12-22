@@ -338,6 +338,13 @@ site doc (any of them may replace a sentence of the shared steps, as above).
    with it, by whoever reads the step, and a file the section names is read where it
    says (`docs/engine/steps.md` → 0). A `PRODUCT.md` without the section adds nothing.
 
+**Read in one message.** Once step 0 has the route, and the run is not one that ends there (a request
+already met, above, „Two modes"; a `--spec` run on the look route, „Spec and verify modes"),
+the docs of items 1 to 4 not read yet are loaded together:
+`design-harness docs reads engine/steps site/core <every doc item 3 gives this run, as site/page,
+site/look or site/maintain> <site/whole-site, on a whole-site run>` prints the `Read` calls that
+load them whole, all made in one message. They are followed in the order above.
+
 The docs `docs/site/core.md` hands to its agents — `docs/site/records.md`,
 `docs/site/pictures.md`, `docs/site/interactive.md`, `docs/site/verification.md`, and
 `docs/site/app-pictures.md` only where the project has a `ui` surface — are read where it names them.
