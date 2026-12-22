@@ -77,12 +77,15 @@ What each mode lets a run do: `docs/site/run.md` → „Two modes". This file ad
   the site, a page it has not built again yet (`docs/engine/create.md` → 2b) — „Keep today's
   argument" is not offered: the
   options are the arguments in their order (3 → „The arguments, compared"), the first
-  marked „(Recommended)", what its description says for it being the real evidence that
-  backs it, or what decided it for the comparison readers who put it first. The question's text says the page makes no argument today (in a creation that replaces the
-  site, that today's is not kept, since the owner asked for a new site) and, where every
-  reader would have closed every argument, says that too. **On any page** the question's
-  text also names each capability that is not published yet or that the run doubts, and what
-  the owner can do about it (3 → „The material" → „Nothing is left out without asking").
+  marked „(Recommended)" (none where no first screen passed: there), what its description says
+  for it being the real evidence that backs it, or what decided it for the comparison readers
+  who put it first, or, where its place comes from that, that its first screen alone told a
+  first-time visitor what they would get. The question's text says the page makes no argument
+  today (in a creation that replaces the site, that today's is not kept, since the owner asked
+  for a new site) and, where every reader would have closed every argument, says that too.
+  **On any page** the question's text also names each capability that is not published yet or
+  that the run doubts, and what the owner can do about it (3 → „The material" → „Nothing is
+  left out without asking").
 - **The compositions** (3 → „C"), in a page rework in the settled look, before any
   composition is drawn in code. One call, one question, „Which layout should your <page> have?": one option
   per dealt composition, named by its structure in a few words, the one the run reads as
@@ -177,11 +180,13 @@ stylesheet as built are what its first screens are drawn in and checked against 
   too for a visitor whose frustration the owner struck at an arguments' question of the creation
   this run is a part of (`docs/engine/create.md` → 4 to 6): none is drafted in its place. The drafts go into
   `<scratchpad>/frustrations.md`, one per visitor, each marked „(drafted by Claude,
-  <date>)". The hooks agent, the argument agent and the writer are given them beside the
+  <date>)". The hooks agent and the argument agent are given them beside the
   facts and read them as lines of the facts. Nothing stops for them: step 4 gives them
   in the message that links the arguments' sheet, and the build writes them into the facts (5, below).
-- **The material — what the product does that a visitor would tell a colleague about.** An
-  argument written from a few bare capabilities retells them, whatever its angle. So on every
+- **The material — what a customer has once the product has done its work.** An
+  argument written from a few bare capabilities retells them, whatever its angle, and one
+  written from a guide's account of how the product works tells a visitor the way and never
+  why they would want it. So on every
   run that starts a hooks agent, once the site inventory is back and before that agent and
   the argument agent start, a fresh **material agent** reads the product's own words in full:
   - **Where they are:** the words written for whoever uses the product: its README, its guide
@@ -202,16 +207,18 @@ stylesheet as built are what its first screens are drawn in and checked against 
     then „Nowhere else". The build writes the answer as that line (5, below), so no run
     after that build is merged asks. Under `auto` with no such line, where nothing can be
     read, and where what is read holds no words for whoever uses the product, the
-    material agent writes its list from the product facts alone: each benefit, then each
-    capability no benefit states, in the facts' order, each a point with its line of the
-    facts as its passage, and no more points than the facts hold. The run goes on with that
-    list and says so at step 4.
-  - **What it returns:** eight to twelve **selling points**, or as many as the source and the
-    product facts hold between them where they hold fewer: none is split or padded to reach
-    the count. Each is *the point*, in one plain
-    sentence about the result, in the present tense: what the customer has, sees or chooses,
-    with the one concrete detail that makes it believable (how many, compared with what, what
-    is on the screen), not how the product gets there; *the passage* it rests on, by file and
+    material agent writes its list from the product facts alone: each benefit, then each gain
+    no benefit states, each a point with its line of the facts as its passage, by the same
+    rules as from any source (below), and no more points than the facts hold. The run goes on
+    with that list and says so at step 4.
+  - **What it returns:** the **selling points**, one for each different thing the customer
+    gains, eight at most: often four or five, and none is split or padded to make more. Each is
+    *the point*, in one plain
+    sentence, in the present tense: what the customer ends up with, can now do, or no longer
+    has to do, wait for or worry about, said so that someone who has never used the product and
+    is told nothing of how it works would want it; *what makes it believable*, the one or two
+    concrete facts of the source that back it (how many, compared with what, who judges it,
+    what is on the screen); *the passage* it rests on, by file and
     line; and *the frustration, belief or objection it answers*. A point is true by the one
     test of „True, and not hedged" (below), and carries no list of its exceptions. Every objection of the facts is searched for in the source before
     it is called unanswered. What the source says is still to be built, or gone, is no point;
@@ -219,19 +226,17 @@ stylesheet as built are what its first screens are drawn in and checked against 
     source and the product facts disagree, the facts hold, and the report names both.
   - **What is not published yet is used like the rest.** A capability the product facts state,
     or the source says the product has, may be missing from the version a customer gets today
-    (the release is behind the code). It is a point all the same, in its place in the order
-    and with no mark, it may lead an argument, and no agent's prompt, the structure agent's
-    included, says to leave it out or to rest nothing on it, until the owner leaves it out
-    (below). **How the run knows:** beside its
-    list, and never on a point, the material agent returns each capability the source says is
-    built and not released yet, with the passage that says so; the orchestrator adds each one
-    that the product facts, the unreleased part of the product's changelog, the
-    owner's words or what the run, its creation or the sync that started it has already
-    found say is missing from the
-    published version. Nothing else is looked up for this, and where nothing says so, none is
-    named. While the product is not open
-    yet (`docs/site/records.md` → „A product not open yet") there is no published version to
-    lack one, and none is named below for that.
+    (the release is behind the code). It is a point, or a point's fact, all the same, in its
+    place in the order and with no mark, it may lead an argument, and no agent's prompt, the
+    structure agent's included, says to leave it out or to rest nothing on it, until the owner
+    leaves it out (below). **How the run knows:** beside its list, and never on a point, the
+    material agent returns each capability the source says is built and not released yet, with
+    the passage that says so; the orchestrator adds each one that the product facts, the
+    unreleased part of the product's changelog, the owner's words or what the run, its
+    creation or the sync that started it has already found say is missing from the published
+    version. Nothing else is looked up for this, and where nothing says so, none is named.
+    While the product is not open yet (`docs/site/records.md` → „A product not open yet")
+    there is no published version to lack one, and none is named below for that.
   - **Built, but switched off, is no point.** A capability no customer could reach once it is
     published (behind a switch that is off by default, for the company's own staff, a
     placeholder in its place) stays off the page, as a sync keeps it
@@ -260,15 +265,25 @@ stylesheet as built are what its first screens are drawn in and checked against 
     started or resumed after the answer that writes a line, a brief or a picture is told that
     it is left out. One the owner asks for changes the lines as a changed argument does; one
     that stays is named again in the report, right under its first link. Under `auto` it stays, as a decision-stop item.
-  - **What it looks for first**, since a guide often says it in passing: what the result is
-    held to or measured against; what it looks or reads like beside what today's way leaves;
-    what the customer chooses between; how they can tell it is better; what it keeps out of
-    the result. Each that the source holds, however briefly, is a point.
+  - **A step is no point.** What the customer picks, types, reads or waits for on the way,
+    and what the product does on the way (how many drafts it makes, who reads them, what it
+    scores or checks, where it keeps its work) is how they get there, however clever it is and
+    however much of the guide it fills. The test: take away everything the customer no longer
+    has once the work is done; where nothing is left, it is a step. It goes to the point it
+    helps a visitor believe, as its fact („every invoice lists its files and their words" backs
+    „an invoice the client has no reason to question"), or is left out. A step the product takes
+    over is a point only as the work the customer is rid of. The product facts' „What it
+    does" is read the same way: a line there that states a step is a fact for a point.
+  - **What it looks for first:** what the finished thing is like beside what today's way
+    leaves; what the customer can do with it that they could not; what work, cost or waiting is
+    gone; what can no longer go wrong. Then, since a guide often says them in passing, the facts
+    that make those believable: what the result is held to or measured against, who judges it,
+    what the customer chooses between, what is kept out of it.
   - **Their order** is how much the visitor wants the result, not how clever the mechanism
     is: would they want it if nobody told them how it is done? First what makes the outcome
-    itself better than today's way gives; then what they get to decide; then what saves
+    itself better than today's way gives; then what saves
     them work; last, marked „expected", what any tool of its kind has (a preview, an export,
-    an undo). A mechanism whose result is already a point is no second point.
+    an undo). Two points whose customer ends up with the same thing are one.
 
   - **What joins the list without being read there**, each an entry that rests on its line of
     the product facts or its slot of „Trust is content", marked „expected": the price, where
@@ -286,10 +301,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
     one thing, the price on a pricing page, that thing is not marked: it stands in the hero
     of every argument, under the lead.
 
-  The list goes into `<scratchpad>/material.md`; the hooks agent, the argument agent, the
-  writer and the facts checks are given it beside the facts and read its points as lines of
-  the facts. Step 4 names the points the facts lack, and the build
-  writes them there (5, below).
+  The list goes into `<scratchpad>/material.md`; the hooks agent, the argument agent and the
+  facts checks are given it beside the facts and read its points as lines of the facts. Step 4
+  names the points the facts lack, and the build writes them there (5, below).
 - **Hooks — what moves this audience, before any argument.** On every run that writes
   several arguments (below, „Several arguments on a rework"), a hooks agent starts with
   the argument agent, beside Assessment A and once the material is back, seeing neither's output, the page or its
@@ -320,8 +334,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   - the cards it is for.
 
   A frustration, belief or objection of the digest that a hook cites goes to the argument
-  agent, the writer and the facts checks beside the facts, its theme and its count, and is
-  read as a line of the facts about the visitor, never as one about the product.
+  agent and the facts checks beside the facts, its theme and its count, and is read as a line
+  of the facts about the visitor, never as one about the product.
 
   Where the digest is missing (`surfaces.<s>.records.voice` absent), or the export day
   in its stamp is more than `defaults.voice.maxAgeMonths` months back, the hooks are
@@ -366,27 +380,28 @@ stylesheet as built are what its first screens are drawn in and checked against 
   product they show, are one argument, and
   the second is rewritten from another angle. An argument whose headline says how the
   product is used (what the visitor asks it, how many screens at a time, that it reviews
-  its work) has no angle yet: it is rewritten from the result that use gives, and the use is
-  a proof further down. Each has its own notes, from which the writer writes
-  its headline (three ranked candidates, `docs/site/core.md` → 3 → „The writer"), hero
-  lead and section headings and leads, each through the copy path (`docs/site/core.md`
-  → 3 → „The copy path"). They are written from the hooks (above, „Hooks"): the agent's
-  first prompt leaves them out, and it is resumed with the hooks once its first return is
-  in and any check of the writer's lines it is running has returned, so one agent takes
-  one message at a time and the hooks stage holds the page's own copy path back in
-  nothing. On a whole-site run whose structure pass ran, that resume also carries the
-  structure the owner picked (`docs/site/whole-site.md` → „Where a site run stops" →
-  „The site's structure"): which proofs the homepage carries whole and which have a page
-  of their own to send the visitor to. Each argument takes one hook, named: its
-  frustration is answered in the first section, its belief or objection in a section further
-  down. Each also starts from
-  the audience (`PRODUCT.md` → Users, and what the product facts say the visitor has
-  today and believes) and from everything the product facts and the material say the product does, never
-  from the current page's copy. **The owner meets it by its name**, so it is named by its angle, in two
-  to six plain words that need nothing of the run to be understood — for example „From job to
+  its work, what it reads to make the thing) has no angle yet: it is rewritten from the result
+  that use gives, and the use is at most the fact in the lead of the section it makes
+  believable. Each has its own notes and its part of the brief (below, „The stranger's
+  brief"), from which the writer writes its headline (three ranked candidates,
+  `docs/site/core.md` → 3 → „The writer"), hero lead and section headings and leads, each
+  through the copy path (`docs/site/core.md` → 3 → „The copy path"). They are written from the
+  hooks (above, „Hooks"): the agent's first prompt leaves them out, and it is resumed with the
+  hooks once its first return is in and any check of the writer's lines it is running has
+  returned, so one agent takes one message at a time and the hooks stage holds the page's own
+  copy path back in nothing. On a whole-site run whose structure pass ran, that resume also
+  carries the structure the owner picked (`docs/site/whole-site.md` → „Where a site run stops"
+  → „The site's structure"): which proofs the homepage carries, as far as „How much is said"
+  (below) holds them, and which have a page of their own to send the visitor to. Each argument
+  takes one hook, named: its frustration is answered in the first section, its belief or
+  objection in a section further down. Each also starts from the audience (`PRODUCT.md` →
+  Users, and what the product facts say the visitor has today and believes) and from
+  everything the product facts and the material say the product does, never from the current
+  page's copy. **The owner meets it by its name**, so it is named by its angle, in two to six
+  plain words that need nothing of the run to be understood — for example „From job to
   invoice", „Professional invoices" —, with one sentence on what it promises („A finished job
-  becomes a sent invoice."). Both are
-  in the language the run speaks with the owner, and neither is a line for the page.
+  becomes a sent invoice."). Both are in the language the run speaks with the owner, and
+  neither is a line for the page.
   - **The one test of an argument is how well it sells the product (named in the
     product facts' title) to this audience.** The product facts' ranking for the page —
     the homepage's order, or its area's lead benefit — is one candidate for the order of
@@ -410,9 +425,61 @@ stylesheet as built are what its first screens are drawn in and checked against 
     comes only from the product
     facts and the proof `PRODUCT.md` → „Trust is content" holds, a guarantee only in its own words, no invented testimonial, count or number,
     no promise the product facts or `PRODUCT.md` rule out, and no threat.
-  - **The promise first, said plainly.** The promise is the one finished
-    thing the page's visitors come for; what bothers the visitors decides the first section and which selling points
-    the argument needs.
+  - **The stranger's brief — the writer is not told how the product works.** A writer who has
+    read the product's docs explains the product, whatever its rules forbid. So the notes stay
+    with the argument agent and its check, and from them it writes one brief,
+    `<scratchpad>/stranger.md`, which is all the writer is given of the product. It says, in
+    everyday words and in one sentence each:
+    - the product's name, and what the visitor ends up with;
+    - who comes, what they really want it for (the wish behind the thing: the client pays,
+      visitors want to try it), what they have today and what is wrong with it, and what
+      they are not good at or have no time for;
+    - for each argument, its angle, no two with the same one; the reason it leads with; the
+      trouble its first section names; and, where a section answers a doubt, the doubt and the
+      answer;
+    - the reasons to want the product, one for each selling point the pages use, in their
+      order, each as what the visitor has, can do or is rid of; beside any of them, a **plain
+      fact** about what they end up with that makes it easier to believe, where there is one
+      that someone who has never heard of the product understands with no explanation;
+    - which arguments use which reasons; what a picked structure or the material's „expected"
+      brings; the price where the facts state one; the door's words, and when they can start;
+      what someone must have before they start (what it runs in or on); and each link a
+      section sends the visitor on by, with what they find there;
+    - each guarantee, testimonial or record an argument uses, in its own words, copied as
+      „Trust is content" holds it: the one part of the brief that is not reworded.
+
+    Nothing in it says how the product does its work: not what it reads, checks, compares,
+    scores or asks, not what it has the customer pick on the way or from how many, not who or
+    what judges it inside, and no word its docs give a meaning of their own. The orchestrator
+    reads the brief before the writer gets it, as someone who has never seen the product, and
+    sends back once each line it could not repeat to a friend. **The brief is how anything of
+    the product reaches the writer, later too.** Where the argument agent's own mark, an
+    argument's changed notes, a combined or changed argument, a point the owner struck or
+    asked for, or a section a composition creates asks for new lines, the argument agent
+    changes that part of the brief first, and the writer gets the part as it now reads, never
+    the note. The marks of the evaluator, the copy reader and the register reader go to it as
+    they are.
+  - **The promise first, said plainly.** The writer is given this passage whole, its example
+    included. The promise is the one finished thing the page's visitors come for.
+    - **Who reads it.** Someone who has never heard of the product, is not technical, is a
+      little bored, and gives the page a few seconds before closing it. They scroll fast, read
+      headings and work nothing out. They read a line or two of a section at most, and less the
+      further they are down the page. Every line has one job: they want to try the product.
+    - **How much is said.** Below the first screen a section is its heading and one sentence;
+      the problem's and the one after it may take two. No section says more than the one above
+      it, and the last ones may be a heading alone. It has no other line, but for what this
+      leaves out of the count: the close's commands, a price, a link, a guarantee or
+      testimonial in its own words, and the questions and answers a picked structure brings.
+      The close is a heading and at most one sentence, whatever stands above it. A page holds
+      the problem, at most five sections after it, what the material marks „expected" among
+      them, and the close; only what a picked structure brings to it from another page, or the
+      owner's note asks for, may add one. A reason that finds no place is left out: the
+      visitor who wants more finds it after they have started.
+    - **How a line is said.** A sentence holds one idea in at most fourteen words, its subject
+      first, in words a twelve-year-old uses, with nothing hung on after a comma or a full
+      stop to add, limit or contrast. Said aloud to a friend it sounds like speech; it is
+      plain and not childish, a confident company talking to an adult in a hurry. Nothing in
+      it says how the product does its work.
     - **The headline, read alone, tells a stranger in a few seconds what they get.** It is
       positive: it names the good thing the visitor ends up with, never the trouble („Stop
       …"), what does not work („… won't …") or what they are doing wrong. It holds the concrete
@@ -425,43 +492,84 @@ stylesheet as built are what its first screens are drawn in and checked against 
       („a bookkeeper in your browser"); those are a lead's or a section's. The angles a
       homepage's argument takes on it (the examples sell invoicing to freelance translators:
       the angle is taken, never the words), one each, its three candidates wording the same one:
-      - from what they have to the finished thing: „From finished job to sent invoice";
+      - what it is good for, the wish behind it: „An invoice your client understands at once";
+      - from what they have to the finished thing: „From finished job to sent invoice". What
+        they have is their own work, what they would name if asked what they have made; never
+        something the product reads or asks for on the way (a file, a form, an answer);
       - how good it is: „Get professional invoices for your translations";
       - made for them: „Invoices made for translation work";
-      - done for them: „Your invoices, counted and written for you".
-    - **The hero's lead** answers the headline in one or two short sentences, twenty-five
-      words at most: what the product is and the one or two strongest things it does to
-      give that result, named, so a visitor who gives the first screen a few seconds knows both.
-      What does not fit is a section's.
+      - done for them: „Your invoices, written and sent for you".
+    - **The hero's lead** answers what the visitor asks next, „what is this, and why is that
+      good for me?", in one or two sentences, twenty-five words at most. One says in a plain
+      verb what the product does for them (it makes, writes, sends, keeps); the other says what
+      that gets them, or what they no longer have to do or be good at. With the headline they
+      could tell a friend what they would be getting. Neither says the headline again in other
+      words: where the headline already names the thing and who it is for, the lead goes on from
+      there.
+    - **What someone must have before they start** (what it runs in or on) is a short note
+      beside the button, eight words at most, a `Text` line of the hero, where the brief names
+      it: never a sentence of the lead. The price is not there: it stands once on the page, in
+      its own place.
     - **The first section is the problem**, in things the visitor can see in what today's way
       gives them, or in what they go through to get it, and what it costs their product or their work. It may name the tool they
-      use today and what comes out of it, as they see it themselves. Its heading may run to
-      two short sentences.
+      use today and what comes out of it, as they see it themselves. Its heading says what
+      goes wrong, as a whole statement, in up to two short sentences: read with nothing round
+      it, it is the visitor's trouble, and never only the name of what today's way produces
+      („A page of loose totals"), which reads as something this page offers.
     - **Every section after it carries one selling point of the material** (above, „The
-      material"), and no other section carries it, in the material's order as far as the
-      argument allows. Its heading is the result in two to eight words, never the mechanism;
-      its lead is one or two short sentences, thirty words at most: what the visitor
-      picks, sees and gets, and the one detail that makes them believe the heading — what it
-      is compared with, who judges it, what they will have in front of them —, since a result
-      with no reason is what every product claims. No
-      step-by-step, and no word about how the product is organised inside. What the
-      material marks „expected" shares one section near
-      the end, but for what a picked structure brings to the homepage, which keeps its own
-      there, and for the one thing a page is there to give, which stands in its hero (above,
-      „The material").
-    - **The close** says where to start, in one line, and holds the button.
+      material"), one of the brief's reasons, and no other section carries it, in their order
+      as far as the argument allows. Its heading is what the visitor gains, in two to eight
+      words, never the mechanism, and says it alone: a visitor who reads the page's headings
+      and nothing else knows what they would get and has a reason to want it. Its lead makes
+      the gain real, in as few words as „How much is said" (above) allows: what is different
+      in the visitor's day, or in what they have in their hands, or the brief's plain fact
+      where that says more. A section a visitor would sum up as how the product works carries
+      no point, and a weak section is left out rather than written. Where an objection of the
+      facts is about how it works, one section near the end may answer it, its heading still
+      what the visitor can count on. What the material marks „expected" shares one section
+      near the end, but for what a picked structure brings to the homepage, which keeps its
+      own there, and for the one thing a page is there to give, which stands in its hero
+      (above, „The material").
+    - **The close** says where to start, in a heading and at most one sentence, and holds the
+      button.
     - **Direct, and professional.** The page speaks to the visitor („you", „stop", „get"),
       may name the problem bluntly and may quote a complaint of a few words. It leaves out
       their evenings, moods, pride and embarrassment, mocks nothing they made, and does not
       plead („finally", „at last"), joke or chat. A frustration the facts hold in the
       visitor's own spoken words gives the page its fact, never its tone.
+
+    **A page that does this**, for the invented product of the examples. Its build is taken,
+    never its words:
+
+    > **From finished job to sent invoice**
+    > Wordbill writes the invoice for your translation job and sends it. You never type one by hand
+    > again.
+    >
+    > **Your client asks where the number comes from**
+    > You have a spreadsheet and nothing to show them. The invoice waits.
+    >
+    > **An invoice your client can check**
+    > Every file and its words stand under the total.
+    >
+    > **Send the bill the day you finish**
+    > It is ready a minute later.
+    >
+    > **You never look up a price again**
+    >
+    > **Nothing goes out until you say so**
+    >
+    > **Start with the job you just finished**
+    > Your first invoice can go out today.
+  - **What the lines rest on** is the argument agent's to keep, in the notes, the brief and
+    its check; the writer is not given it.
     - **What it rests on.** The problem rests on a frustration of the facts or on what a
       benefit puts an end to in the visitor's way today; the result on a benefit or a selling
       point; the section that answers a doubt on the selling point it carries and the objection
       or the belief it answers. None need quote them. The substance test (`PRODUCT.md` →
       Voice) is read by this: where it asks for a frustration, a belief, an objection or a
       benefit of the facts, each line answers for the one its kind rests on here, and a
-      selling point counts as a benefit does. A
+      selling point counts as a benefit does; the lead that answers an objection about how the
+      product works, or the material's „expected", is not „inside" for saying it. A
       benefit the facts word as a step of
       the product (it reviews, it checks) is read for its result. A result is never left
       out because nothing proves it yet: the missing proof (a real before and after, a
@@ -485,35 +593,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     count against the agency's says „checked against the agency's own count", never „always
     the agency's count"), a claim that a named product is bad or worse than this one, or
     a threat.
-
-    **A page that does this**, for the invented product of the examples. Its build is taken,
-    never its words:
-
-    > **From finished job to sent invoice**
-    > Wordbill counts your source files and sends an invoice the client can check.
-    >
-    > **A spreadsheet can't settle a dispute over words**
-    > You count one way, the agency counts another, and the invoice waits while you both look
-    > for the difference.
-    >
-    > **The count travels with the invoice**
-    > Every invoice lists its files and their words. Clients check the number before they
-    > question it.
-    >
-    > **Every client's rate, remembered**
-    > Set a per-word rate and a minimum fee once. Each new job is priced as soon as its files
-    > are in.
-    >
-    > **Word, XLIFF and plain text**
-    > Drop the job in as the agency sent it. Wordbill counts each file and adds them up.
-    >
-    > **Nothing goes out until you send it**
-    > Read the invoice, change what you like, then send it.
-    >
-    > **Start with the job you just finished**
-    > Its files are all Wordbill needs.
-- **The register — how the sites the owner admires word theirs.** A rule about tone swings
-  from flat to shouting; lines the owner's own chosen sites publish do not. So on every run
+- **The register — how the craft bar's sites word theirs.** A rule about tone swings from
+  flat to shouting; lines well-made sites publish do not. So on every run
   that writes several arguments:
   - **The register sheet**, `<scratchpad>/register.md`, is made before the writer starts.
     For each site of „The craft bar" (`surfaces.<s>.craftBar`) the orchestrator takes the
@@ -524,8 +605,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     own voice) head the sheet. A site whose words that does not give (a page drawn in the browser) is read
     from its slices in the run's craft-bar snapshot. With the craft bar empty, or no site
     readable, the copy examples (`surfaces.<s>.records.copyExamples`) stand in, one group
-    per site. The writer gets the sheet and reads it for length, directness and confidence,
-    in whatever language it is; never for its wording or its claims.
+    per site. The sheet is the reading's alone: the writer does not get it, since
+    established sites write for visitors who know them.
   - **The register reading** judges each argument's page beside the evaluator, the argument
     agent's check and the copy reader: one fresh agent per argument that has seen nothing of the run
     gets one file, the argument's words and two groups of the register sheet (the one there
@@ -569,23 +650,41 @@ stylesheet as built are what its first screens are drawn in and checked against 
     in a sentence;
   - from the whole pages: all of them ranked by how much each makes me want the product,
     none tied, with what decided the first place and what the first still leaves me
-    doubting.
+    doubting. A page that describes my trouble well has given me nothing yet: what counts is
+    what I would have.
 
   **The order of the arguments** is real evidence's where there is any („Several arguments on
-  a rework", above); those it does not separate stand by the sum of their places with the three readers, a
-  tie by the first places, then by how many would read on, then by the argument agent's
-  own reading. The product facts' ranking and the benefits' order decide nothing here. The order
-  is a model's reading and no real evidence: it orders the new arguments and never clears
-  today's. Nothing is rewritten for it: the readers' places
-  stand under each argument on the sheet, with its weak spot (4, below).
+  a rework", above); those it does not separate stand in two groups, first every argument
+  whose first screen passed the copy reader's last reading (`docs/site/core.md` → 3 → „The
+  copy reader" → „What a first screen must pass"), then the rest; within a group they stand by
+  the sum of their places with the three readers, a tie by the first places, then by how many
+  would read on, then by the argument agent's own reading. The product facts' ranking and the
+  benefits' order decide nothing here. The order is a model's reading and no real evidence: it
+  orders the new arguments and never clears today's. Nothing is rewritten for the readers'
+  places, which stand under each argument on the sheet, with its weak spot (4, below).
+
+  **Only an argument whose first screen passed is recommended**, real evidence or the owner's
+  note for another aside, whose description then says what its first screen leaves unsaid.
+  Where neither gives the mark, „Keep today's argument" is not offered and none passed, the
+  first of a weak set is no recommendation: none is marked, and the question's text says that
+  no new version tells a first-time visitor yet why they would want the product, what the
+  reader missed in a few words, and that a new round is asked for under „Other". Wherever a
+  passage then names the recommended argument (a creation's looks drawn before the pick, a
+  third answer, `auto`), it is the first in order, which the run goes on in and calls that,
+  never recommended, and its report says why.
 - **The picked argument's round — one more, on the lines that will ship.** Every argument
   gets one fix round, since all but one are dropped. Once the owner has picked one (under
   `auto`, once the run has taken the recommended one), and before anything is drawn, each of
-  its lines that a check still marks goes to the writer once more, with the check's words: a
-  FAIL or an `edit` of the evaluator with its rewrites, a flag of the copy reader, a mark of
-  the argument agent's check, a word of the register reading. A line is a heading, a lead or a
-  caption, written and taken whole; a mark counts where it stands on the line as the owner read it,
-  not where the first round answered it.
+  its lines that a check still marks goes to the writer once more, with the check's words (the
+  argument agent's as a changed line of the brief): a FAIL or an `edit` of the evaluator with
+  its rewrites, a flag of the copy reader, a mark of the argument agent's check, a word of the
+  register reading. A line is a heading, a lead or a caption, written and taken whole; a mark
+  counts where it stands on the line as the owner read it, not where the first round answered
+  it; a phrase the copy reader could not explain in either of its readings still counts where
+  the line still holds it, and is more than an `edit`.
+  - **The owner picked these sections,** so none is given another point or taken out now: one
+    still marked as how the product works goes to the writer with the rest, and is printed
+    with its mark where it stands.
   - **What is not sent:** a line the owner worded or said to keep;
     a line the writer kept with its reason; and a mark no wording can answer — a doubt that
     asks for proof nobody has made yet, which is an item of the content to make (step 4), or
@@ -597,6 +696,9 @@ stylesheet as built are what its first screens are drawn in and checked against 
   - **The new lines are read once,** by all the copy path's checks together: the evaluator,
     the argument agent's check (the facts alone, as after the first round), the copy reader
     on their sections and a fresh register reader on the page. The comparison is not made again.
+  - **A new headline or hero's lead is read as a first screen too,** by a fresh copy reader
+    with its first message, and is taken only where the first screen passes with it, or did
+    not pass without it.
   - **A new line is taken only where no check marks what it changed.** A mark on words, or
     for a reason, the two lines share speaks against neither: the new line is taken and the
     mark printed. Where the line it replaces carried more than an `edit`, an `edit` on the
@@ -741,12 +843,15 @@ stylesheet as built are what its first screens are drawn in and checked against 
   in what order, what carries each, its density, how its grounds alternate down the
   page, how large its product stands and how it is staged, and how its header, its heads
   and its close are arranged. A section the grouping creates or merges, whose heading or
-  lead the argument does not hold, goes through the copy path (the argument agent's
-  note, the writer, the checks) before its screen is drawn. **The craft bar lends
-  ambition, not a skeleton:** the card reads from its captures (`docs/site/core.md` → 3 →
-  „Before the directions or the compositions") what each site leads with, how strong its
-  colour is, its materials, how its product stands and how finished its pictures are,
-  and takes no site's section list as its own.
+  lead the argument does not hold, goes through the copy path (the argument agent's note, the
+  writer, the checks) before its screen is drawn. Where the run wrote the argument, a grouping
+  keeps to „How much is said" (above), and a section its order leaves saying more than the one
+  above it goes through the copy path too; today's argument, kept, keeps its lines and as many
+  sections as its proofs need. **The craft bar lends ambition, not a skeleton:** the card
+  reads from its captures (`docs/site/core.md` → 3 → „Before the directions or the
+  compositions") what each site leads with, how strong its colour is, its materials, how its
+  product stands and how finished its pictures are, and takes no site's section list as its
+  own.
 
   **What carries each section's finish is on the card.** A section looks finished
   because of how it is staged far more than because of its order. For each section the
@@ -894,11 +999,11 @@ stylesheet as built are what its first screens are drawn in and checked against 
   what its comp dared that the drawn screen did not (`docs/engine/directions.md` → „The
   build path" → „The comp check"). The
   builder answers all of it in one redraw; what a reader still names after it, and what
-  the comp check still names, reaches the sheet marked with their words. Then the craft-bar readings put its pieces and
-  graphics beside the craft bar's and the anchors (`docs/site/core.md` → 3 → „Beside the
-  craft bar") and the gallery reader places the page (`docs/site/core.md` → 3 → „Judged
-  against the calibration gallery, not counted"); both are printed on the sheet beside
-  its screens and send nothing back.
+  the comp check still names, reaches the sheet marked with their words. Then the craft-bar
+  readings put its pieces and graphics beside the craft bar's and the anchors
+  (`docs/site/core.md` → 3 → „Beside the craft bar") and the gallery reader places the page
+  (`docs/site/core.md` → 3 → „Judged against the calibration gallery, not counted"); both are
+  printed on the sheet beside its screens and send nothing back.
 
   **The drawn composition's review.** The readers above each answer one narrow question,
   and a page can pass all of them and still look unfinished: a section the section
@@ -998,13 +1103,12 @@ stylesheet as built are what its first screens are drawn in and checked against 
     frame, is printed beside that head and goes with the frame to the build or the
     queue.
   - **A picture's or a section's place beside the craft bar is not a layout mark.** A
-    piece the craft-bar readings place below their median, or another reader still
-    names, is printed beside its screen with the readers' words and leaves the
-    composition open to the recommendation; built as the owner picked it, it is reported
-    as an open finding, not a miss (step 6), and goes to the report's queue as a run
-    whose note names it, where a picture agent redraws it if the owner starts that run.
-    A section's place is printed beside its screen and weighs nothing in the
-    recommendation.
+    piece the craft-bar readings place below their median, or another reader still names, is
+    printed beside its screen with the readers' words and leaves the composition open to the
+    recommendation; built as the owner picked it, it is reported as an open finding, not a
+    miss (step 6), and goes to the report's queue as a run whose note names it, where a
+    picture agent redraws it if the owner starts that run. A section's place is printed beside
+    its screen and weighs nothing in the recommendation.
 
   The sheet prints, for each page, its places in the understanding readings with every
   reader's words on where they got lost, its standing layout marks, its pictures' places
@@ -1023,17 +1127,18 @@ stylesheet as built are what its first screens are drawn in and checked against 
   A candidate the owner has built is recorded as `docs/site/look.md` → 3a → „Recorded
   when the owner has a candidate built" says.
 - **Pages may cut.** Its argument ranks the proofs; the page carries the belief and the
-  leading proofs, and which of the rest get a section of their own, shrink to a line
-  inside another, or move to the page about that part of the product is its own — its
-  card names each proof it leaves off the page and where it goes instead. It never carries a proof
-  it gives no form of its own just to keep the list complete. On a whole-site run whose
-  structure pass ran, the proofs the picked structure gives the homepage stay on it, and
-  a cut moves a proof only to a page that structure keeps. A capability the owner's note asks
-  the page to carry keeps its section, where the argument taken carries it: „One proof per thing shown" and a
-  picture that repeats another's (`docs/site/core.md` → 3) neither merge nor cut it; the other
-  proof gives way, or the picture is redrawn. On a whole-site run, where the
-  directions are drawn and in which order a rework's stages run is „Three stages"
-  (above) and `docs/site/whole-site.md` → 3.
+  leading proofs, and which of the rest get a section of their own, become the one fact of a
+  neighbour they make believable, or move to the page about that part of the product is its
+  own — its card names each proof it leaves off the page and where it goes instead. It never
+  carries a proof it gives no form of its own just to keep the list complete. On a whole-site
+  run whose structure pass ran, the proofs the picked structure gives the homepage stay on it
+  as far as „How much is said" (above) holds them, the most wanted first, and beyond that a
+  cut moves a proof only to a page that structure keeps, or leaves it out. A capability the
+  owner's note asks the page to carry keeps its section, where the argument taken carries it:
+  „One proof per thing shown" and a picture that repeats another's (`docs/site/core.md` → 3)
+  neither merge nor cut it; the other proof gives way, or the picture is redrawn. On a
+  whole-site run, where the directions are drawn and in which order a rework's stages run is
+  „Three stages" (above) and `docs/site/whole-site.md` → 3.
 - **A picture of the app on a language pair and on a first screen.** On a generated
   language pair (`docs/site/look.md` → 3 → „B. The language") it is described in its
   prompt from its brief — the screen, its records, the names, numbers and states the
@@ -1068,17 +1173,19 @@ stylesheet as built are what its first screens are drawn in and checked against 
   on the built page is reported, as a copy run's. A section of type alone —
   a heading and a paragraph, no picture, number, quote or element — stands only where its
   heading makes the point at a glance on its own, it fills the measure as the sections around
-  it do, and it does not sit straight above another section's heading and lead; otherwise
-  its point goes into a neighbour's lead, written by the writer as a changed line on the copy
-  path (the neighbour's heading kept, as headings are by default), and the section goes.
-  A section keeps the page's alignment and measure unless its card or plan names why it
+  it do, and it does not sit straight above another section's heading and lead; otherwise its
+  point goes into a neighbour's lead, where it is the fact that makes that neighbour
+  believable, written by the writer as a changed line on the copy path (the neighbour's
+  heading kept, as headings are by default), and is left out where it is not, and the section
+  goes. A section keeps the page's alignment and measure unless its card or plan names why it
   leaves them. Assessment A, which sees the whole page, marks a section of type alone that
-  fails these tests and a section that leaves the page's alignment or measure with no reason its card or plan
-  names; the section reader, reading one crop, marks neither.
+  fails these tests and a section that leaves the page's alignment or measure with no reason
+  its card or plan names; the section reader, reading one crop, marks neither.
 - **Length is judged.** A homepage carries the argument in the fewest sections that hold
-  its proofs, each a selling point of its own: five to eight and a close, where the material
-  has that many; the report states the built page's height beside the current page's, so a
-  longer page is a choice the owner sees.
+  its proofs, each a selling point of its own: as many as „The promise first, said plainly" →
+  „How much is said" (above) allows, and fewer where fewer
+  sell (today's argument, kept, as many as its proofs need); the report states the built
+  page's height beside the current page's, so a longer page is a choice the owner sees.
 
 ## 4 — The recommendation
 
@@ -1093,22 +1200,24 @@ what the sheet cannot:
   in the settled look, „The layout is chosen in the next step."; on a run that builds on the
   candidate, „The design follows your pick." One `--option` per version, in
   the order the question names them („Where a site run stops" → „The arguments, as text"),
-  the recommended one with `--recommended`: each argument by its name and its file
-  (`docs/site/core.md` → 3 → „The writer"), and, where the question offers „Keep today's
-  argument", „Today's text" and `copy/today.md`. An argument also takes `--for`, its sentence
-  on what it promises; `--readers`, its three places with the comparison readers and whether
-  the copy reader would take the door („Ranked 1st, 1st and 3rd; a fourth would try it"); and
-  `--weak`, in a few plain words, what held the copy reader back; where nothing did, the
-  doubt left with a comparison reader who ranked it first; where none did, what made one
-  close it; with none of these, the flag is left out. Look at the picture before it is linked: a line cut off or
-  a word of the run's own in it is mended in its file (a picture box's sentence is the run's
-  by design, and only one cut off is mended). Where an answer changes lines and picks no argument (3 → „Nothing is
-  left out without asking"), the orchestrator puts each new line into its argument's file once
-  the copy path has passed it. Each time the question is asked again,
-  for a new round or because a line changed, the sheet is drawn again from the files as they
-  then stand, as `messages-2.png`, then `messages-3.png`, and linked in a short message before
-  the question by the link line `design-harness show` printed when it opened the new sheet, as
-  item 2 below links the first; a new round's arguments get files of new names.
+  the recommended one with `--recommended`, none where none is marked: each argument by its
+  name and its file (`docs/site/core.md` → 3 → „The writer"), and, where the question offers
+  „Keep today's argument", „Today's text" and `copy/today.md`. An argument also takes `--for`,
+  its sentence on what it promises; `--readers`, its three places with the comparison readers
+  and whether the copy reader would take the door („Ranked 1st, 1st and 3rd; a fourth would
+  try it"); and `--weak`, in a few plain words, what its first screen left unsaid to the copy
+  reader, where it did not pass; else what held that reader back; where nothing did, the doubt
+  left with a comparison reader who ranked it first; where none did, what made one close it;
+  with none of these, the flag is left out. Look at the picture before it is linked: a line
+  cut off or a word of the run's own in it is mended in its file (a picture box's sentence is
+  the run's by design, and only one cut off is mended). Where an answer changes lines and
+  picks no argument (3 → „Nothing is left out without asking"), the orchestrator puts each new
+  line into its argument's file once the copy path has passed it. Each time the question is
+  asked again, for a new round or because a line changed, the sheet is drawn again from the
+  files as they then stand, as `messages-2.png`, then `messages-3.png`, and linked in a short
+  message before the question by the link line `design-harness show` printed when it opened
+  the new sheet, as item 2 below links the first; a new round's arguments get files of new
+  names.
 - **The message**, after the diagnosis and right before the question. It holds, in a line or
   two each and in this order:
   1. what the owner is choosing: what the page says, each column a version of its whole text,
@@ -1170,14 +1279,17 @@ arguments' question, is replaced there by the owner's words, without the mark;
 one they struck is taken out. Where this session's or this creation's setup listed that line
 as „Drafted for you", both are done at once instead, whether or not the run then builds, in a
 commit of its own (`docs/engine/setup.md` → „Step 5 — Check, report and commit"). **The selling points the facts lacked** (3 → „The material") go in the same
-way, in „What it does", one bullet each: the point, then „(from <its file, as the source's
-name and the path within it>)"; a point the owner struck stays out, and so does a carried row marked
-unchecked (`docs/engine/create.md` → 2b). The „Read from"
-line, where the run asked for it, is written too, under the „Stage" line. The file's opening is brought in line as `docs/site/facts.md` → „Step 3 —
-Re-check what the file already says" → „A visitor with no frustration" says. An Open line for it leaves the facts' „Open" list. The stamp stays, since nothing else was checked, and the
-report names the lines, for the owner to correct by asking. A run that builds nothing
-writes none, save a correction of a line the setup listed (above); in a
-creation, the creation itself takes out a line struck there (`docs/engine/create.md` → 5).
+way, in „What it does", one bullet each: the point with the facts that make it believable,
+then „(from <its file, as the source's name and the path within it>)"; a point whose gain and
+facts the file holds already, in whatever words, is none of them; a point the owner struck
+stays out, and so does a carried row marked unchecked (`docs/engine/create.md` → 2b). The
+„Read from" line, where the run asked for it, is written too, under the „Stage" line. The
+file's opening is brought in line as `docs/site/facts.md` → „Step 3 — Re-check what the file
+already says" → „A visitor with no frustration" says. An Open line for it leaves the facts'
+„Open" list. The stamp stays, since nothing else was checked, and the report names the lines,
+for the owner to correct by asking. A run that builds nothing writes none, save a correction
+of a line the setup listed (above); in a creation, the creation itself takes out a line struck
+there (`docs/engine/create.md` → 5).
 
 A rework that replaces the look rewrites `DESIGN.md` from the built site; a built
 composition rewrites its compositions, and every passage of `IDENTITY.md` that describes

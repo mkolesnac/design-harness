@@ -25,12 +25,12 @@
  *   ## Hero
  *   **Headline:** From finished job to sent invoice
  *   - 2: a runner-up, left off the sheet
- *   **Lead:** Wordbill counts your files and sends an invoice the client can check.
+ *   **Lead:** Wordbill is invoicing for translators. Every invoice shows the words it charges for.
  *   **Button:** Try it on your last job
  *
  *   ## The count (M2)
- *   **Heading:** The count travels with the invoice
- *   **Lead:** Every invoice lists its files and their words.
+ *   **Heading:** An invoice nobody has to question
+ *   **Lead:** Its files and their words are listed under the total.
  *   **Picture:** an invoice with its list of files
  *   - **Word files**: an entry of a list on the page, such as a question and its answer
  *

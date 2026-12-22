@@ -551,7 +551,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
   reports staleness, naming `/design-harness:improve <s>` with nothing after it, a sync — when the stamp's commit is older than commits touching any `ui` surface's root
   (its `CLAUDE.md` aside), or, with no `ui` surface, when the stamp is older than
   `defaults.facts.maxAgeDays`, unless `design-harness sync-check` says the site is `in-step`
-  — and goes on; Assessment A and the writer; the hooks
+  — and goes on; Assessment A and the writer, save of several arguments
+  (`docs/site/page.md` → 3 → „The stranger's brief"); the hooks
   agent; the substance test; `design-harness evaluate-copy` (the paragraph). On a `ui`
   surface: the source of a line that states a fact of the product's domain, where „Design-run
   instructions" name no other (`docs/ui/core.md` → 4).
@@ -603,9 +604,11 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 - **When absent:** a warning in `config show` on a `site` surface (a `ui` surface's
   readers take their paragraph from its instructions or `PRODUCT.md` → Users); a
   persona question stops naming the file, and the run reads without blind readers and
-  says so; the whole read of each argument and the arguments' comparison readers alone
-  take a paragraph written from `PRODUCT.md` → Users and the product facts' „What the
-  visitor has today, and what they believe" (`docs/site/core.md` → 3, `docs/site/page.md` → 3).
+  says so; the copy reader's whole read of an argument and the arguments' comparison readers
+  alone take a paragraph written from `PRODUCT.md` → Users and the product facts' „What the
+  visitor has today, and what they believe" (`docs/site/core.md` → 3, `docs/site/page.md` →
+  3), and the copy reader's first reading one sentence from Users alone (`docs/site/core.md` →
+  3 → „The copy reader").
 
 ### The audience folder, `audience/` (`audience`)
 

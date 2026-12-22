@@ -159,8 +159,8 @@ neither. Its sections:
     cannot miss, judged at the owner's width, where a sliver is widest.
   - **The page reads as one system:** one palette a visitor could say the meaning of,
     one type pairing through every section.
-  - **Not text-heavy:** one idea per module; a subject that needs more words gets its
-    own module or its own page.
+  - **Not text-heavy:** one idea per module, said in a heading and a line or two, and in fewer
+    words the further down the page; a subject that needs more words gets its own page.
   - Small text at its accessibility floor on its ground (4.5 : 1).
 - **Trust is content** — proof a visitor can check, four slots, each present or absent
   (`docs/site/core.md` → 2b, item 3):
@@ -185,22 +185,22 @@ neither. Its sections:
   discipline: active voice, things named by what the visitor controls; the hero's
   headline, read alone, tells a stranger in a few seconds what they get, in three to eight
   everyday words that name the concrete thing, and never opens on a problem or on what does
-  not work; a
-  section's heading is one claim of two to eight words: a
-  thing the visitor gets or, where the section is about the problem, the problem, which may
-  take two short sentences; a lead
-  says what the visitor gets in one or two short sentences, the how only
-  where it is the proof; the page speaks to the visitor directly and may name the problem
-  bluntly, and leaves out their evenings, moods and embarrassment, pleading, jokes and chat;
-  a line is true where an ordinary customer gets what it says, and carries no condition, no
-  exception and no word on what the product may leave undone; a claim
-  stands without a footnote; no sentence threatens (a problem the visitor has today is no
-  threat, a harm that awaits them without the product is one); no number but the price, a date or
-  one a visitor could check. Then **every line says something**: every section rests on
-  a fact of the product facts or on a slot of „Trust is content" the company holds, and a
-  section whose fact is „Open — needs the owner" is an
-  open slot, never filled with a stand-in; and **the substance test** on every heading,
-  lead and caption, current and proposed — a line fails if it is
+  not work; a section's heading is one claim of two to eight words that makes sense read
+  alone: a thing the visitor gets or, where the section is about the problem, what goes wrong,
+  said whole, which may take two short sentences; a lead says what the visitor gets in one or
+  two short sentences, never how the product works; every line is written for someone who has
+  never heard of the product, is not technical and gives the page a few seconds, in everyday
+  words, one idea to a sentence, nothing hung on at its end; the page speaks to the visitor
+  directly and may name the problem bluntly, and leaves out their evenings, moods and
+  embarrassment, pleading, jokes and chat; a line is true where an ordinary customer gets what
+  it says, and carries no condition, no exception and no word on what the product may leave
+  undone; a claim stands without a footnote; no sentence threatens (a problem the visitor has
+  today is no threat, a harm that awaits them without the product is one); no number but the
+  price, a date or one a visitor could check. Then **every line says something**: every
+  section rests on a fact of the product facts or on a slot of „Trust is content" the company
+  holds, and a section whose fact is „Open — needs the owner" is an open slot, never filled
+  with a stand-in; and **the substance test** on every heading, lead and caption, current and
+  proposed — a line fails if it is
   1. **vague** — it names no thing the product does, and nothing in a slot of „Trust is
      content" the company holds;
   2. **unbacked** — its specifics are neither in the product facts nor in a slot of
@@ -208,7 +208,8 @@ neither. Its sections:
   3. **nothing new** — the visitor learns nothing they did not know;
   4. **swappable** — it would stand unchanged on a competitor's site;
   5. **a repeat** — it restates the heading above it or the line before it;
-  6. **inside** — it explains how the app behaves to a visitor who has not seen it.
+  6. **inside** — it explains how the product works, or what the customer does on the way, to
+     a visitor who has not used it, where it should say what they have at the end.
 
   **A line that names the visitor's problem or the result they get** is not vague for
   naming no part of the product, nor unbacked for saying it more plainly and more
@@ -301,7 +302,11 @@ hands the file to:
 - in Voice, „the hero's headline names what the visitor gets …, in one plain clause", „a
   section's heading says one thing the visitor gets" and „no sentence threatens", „tells a stranger
   which problem the product solves or what they get, in one sentence of three to ten everyday
-  words", with the substance test's six items standing alone — as „Voice" and the substance test above;
+  words", with the substance test's six items standing alone, „the how only where it is the
+  proof", a section's „the problem" and „it explains how the app behaves to a visitor who has
+  not seen it" — as „Voice" and the substance test above;
+- in the perception checks, „a subject that needs more words gets its own module or its own
+  page" — as: it gets its own page;
 - in Positioning, „it rests on the benefits of the product facts in their ranking" and „it starts
   from a problem the visitor has today" — as: it promises the one finished thing the visitor
   comes for, answers what bothers them today after it, and rests on the facts' benefits;

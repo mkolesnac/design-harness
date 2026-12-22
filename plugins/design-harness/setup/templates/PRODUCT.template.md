@@ -122,8 +122,8 @@ What the visitor must be able to see, never how a page achieves it:
   miss, judged at the owner's width, where a sliver is widest.
 - **The page reads as one system:** one palette a visitor could say the meaning of, one
   type pairing through every section.
-- **Not text-heavy:** one idea per module; a subject that needs more words gets its own
-  module or its own page.
+- **Not text-heavy:** one idea per module, said in a heading and a line or two, and in fewer
+  words the further down the page; a subject that needs more words gets its own page.
 - Small text at its accessibility floor on its ground (4.5 : 1).
 
 ### Trust is content
@@ -145,15 +145,17 @@ The interface's copy rules the site adopts, and on top of them its discipline: a
 voice, things named by what the visitor controls; the hero's headline, read alone, tells a
 stranger in a few seconds what they get, in three to eight everyday words that name the
 concrete thing, and never opens on a problem or on what does not work; a section's heading is one claim
-of two to eight words: a thing the visitor gets or, where the section is about the problem,
-the problem, which may take two short sentences; a lead says what the visitor gets in one or two short sentences, the how only
-where it is the proof; the page speaks to the visitor directly and may name the problem
-bluntly, and leaves out their evenings, moods and embarrassment, pleading, jokes and chat;
-a line is true where an ordinary customer gets what it says, and carries no condition, no
-exception and no word on what the product may leave undone; a claim stands
-without a footnote; no sentence threatens (a problem the visitor has today is no threat, a harm that
-awaits them without the product is one); no number but the price, a date or one a visitor could
-check. {{voice.owner}}
+of two to eight words that makes sense read alone: a thing the visitor gets or, where the
+section is about the problem, what goes wrong, said whole, which may take two short sentences;
+a lead says what the visitor gets in one or two short sentences, never how the product works;
+every line is written for someone who has never heard of the product, is not technical and
+gives the page a few seconds, in everyday words, one idea to a sentence, nothing hung on at
+its end; the page speaks to the visitor directly and may name the problem bluntly, and leaves
+out their evenings, moods and embarrassment, pleading, jokes and chat; a line is true where an
+ordinary customer gets what it says, and carries no condition, no exception and no word on
+what the product may leave undone; a claim stands without a footnote; no sentence threatens (a
+problem the visitor has today is no threat, a harm that awaits them without the product is
+one); no number but the price, a date or one a visitor could check. {{voice.owner}}
 
 **Every line says something.** Every section rests on a fact of the product facts or on a
 slot of „Trust is content" the company holds, and a section whose fact is „Open — needs the owner" is an open slot, never filled with a
@@ -167,7 +169,8 @@ proposed — a line fails if it is:
 3. **nothing new** — the visitor learns nothing they did not know;
 4. **swappable** — it would stand unchanged on a competitor's site;
 5. **a repeat** — it restates the heading above it or the line before it;
-6. **inside** — it explains how the app behaves to a visitor who has not seen it.
+6. **inside** — it explains how the product works, or what the customer does on the way, to a
+   visitor who has not used it, where it should say what they have at the end.
 
 **A line that names the visitor's problem or the result they get** is not vague for naming
 no part of the product, nor unbacked for saying it more plainly and more confidently than

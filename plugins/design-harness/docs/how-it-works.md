@@ -369,8 +369,9 @@ look alike on purpose, because you are choosing only the words. You choose the l
 layout next, from designs drawn with the words you picked.
 
 **1. Claude gathers what there is to say.** It reads your product's README and the guides
-written for your customers, and lists what a visitor would tell a colleague about: what
-they get, what they choose, how they can tell it beats what they do today. It sets this
+written for your customers, and lists what your customers end up with: what they have, what
+they can now do, and what they no longer have to do. The steps that get them there are not on the
+list. A step is kept only as a fact that makes one of these easier to believe. It sets this
 beside your **product facts**, the file that says what your product does, costs and never
 does (`product-facts.md`). If your site lives in another repository than your product,
 Claude asks where it can read about the product, unless you already said so at setup. It
@@ -389,32 +390,44 @@ reaches your branch when the run reports.
 part of it, that part),
 from a different side: how good it is, for example, or that it is done for them. The headline
 names that one thing in a few words, so it also speaks to someone who has nothing of the kind yet. What bothers
-your visitors today comes right below, in the first section. The text under the headline is kept to
+your visitors today comes right below, in the first section. The Claude that writes the words is never told how
+your product works, only what your visitors want and what they get, because a writer who knows the
+workings explains them. It writes for someone who has never heard of your product and is
+about to leave: short sentences, everyday words. The text under the headline says what your
+product does for them and why that is good. It is kept to
 about 25 words, because most visitors give a page only a few seconds. Each section then makes one of the
-points Claude gathered, never a step of how the product works. The tone follows the sites
-you want yours to measure up to, which you named at setup: Claude reads how they word
-their homepages and writes yours as short and as direct. Whatever a visitor could check,
+points Claude gathered, never a step of how the product works, and its heading makes sense
+to someone who reads nothing else. A section is a heading and a line, two at most, and the
+page says less the further down it goes, because visitors read less the further they scroll. Whatever a visitor could check,
 such as a feature, a number or a guarantee, comes from your product facts or your
 product's docs.
 
 **4. The test readers read them.** They are other Claudes, and none of them has seen the
 run.
 
-- An **editor** gets the words of each version mixed in with the words of two of the sites
-  you named, not knowing which are yours. It marks every line an established company would
+- An **editor** gets the words of each version mixed in with the words of two *sites to match*,
+  the well-made sites Claude picked at setup, not knowing which are yours. It marks every line an established company would
   be embarrassed to publish, because it is chatty, pushy, sentimental or vague. Claude
   rewrites those lines once before you see them.
-- A **test visitor** reads each version alone, knowing how it manages today. It says what
+- A **first-time reader** for each version starts with the top of the page and the headings
+  alone. It is told what your visitor does for a living, but not what they need or what
+  bothers them. It says what the product is, what it would have with it and why it would
+  want that. Where it can't, or where a section only tells it how the product works, Claude
+  puts another point there or drops the section. It rewords the line only where the point is good and the words hid it.
+- The same reader is then told how your visitor manages today, and reads its version whole as a **test visitor**. It says what
   it would remember, and whether it would take the page's next step, such as asking for
   access, or carry on as it does now. A "yes" must quote the line that convinced it, and
   one that quotes nothing counts as a "no". After a "no", Claude reworks that version
   once. You see the final answer below its column.
 - **Three more test visitors** each rank all the new versions side by side. Their ranking
-  decides the order you see them in, and below each column you see the three places it
+  decides the order you see them in, after the first-time reader has had its say: a version it
+  understood stands before one it did not. Below each column you see the three places it
   got.
 
 **5. It recommends one.** If your page has no text of its own yet, the version the three
-test visitors preferred is recommended. If it has one, Claude recommends keeping it,
+test visitors preferred is recommended, among those whose top of the page a first-time reader
+understood and saw a reason to want. If there is none, Claude tells you so and recommends no new version. If your page already has a text,
+Claude recommends keeping it,
 unless real evidence speaks for another: a count of what your customers and prospects
 actually said, or figures you give it, such as sign-ups. There is one other exception: if
 you asked for the page to carry a feature your text leaves out, Claude recommends the best new
@@ -459,7 +472,8 @@ settles anything.
   direction also picks a texture for its pictures and backgrounds, such as clean and flat,
   a film grain or a soft focus. Pictures of your product always stay readable. At most two
   of the three directions are clean and flat, unless you have ruled textures out for your
-  product or Claude has no image generator to draw them with. The sites you admire set how much
+  product or Claude has no image generator to draw them with. The sites to match, the well-made ones
+  Claude picked at setup, set how much
   it must carry: how strong its colour is, how much depth it has, how finished its
   pictures are and how much of it moves. They never set what it looks like. At most one
   of the three is the calm one. No direction spreads a strong, bright colour, such as a
@@ -472,7 +486,7 @@ settles anything.
   choice you are asked says so. Another reader looks at each picture for a few seconds and
   says how much it asks a visitor to read, counting the words inside the pictures. One
   that asks for a lot is drawn again with fewer words to read. A separate reader compares
-  each direction with your gallery, the pictures from the sites you admire and from designs you reacted to. A
+  each direction with your gallery, the pictures from the sites to match and from designs you reacted to. A
   direction it finds too quiet, unfinished or more like print than software is redrawn
   before you see it, and replaced by a new one if that does not help. Up to two directions
   are replaced this way. After that, one that still falls short is shown with what the
@@ -1104,7 +1118,7 @@ flowchart LR
 - **Sites to match.** You don't need to know any sites: if you name none in your words,
   Claude finds up to six well-made ones, shows you their homepages on pictures, and picks the
   three that look most finished. They stand in the numbered list, so you can swap in others
-  or say none. Runs hold your site to their finish, and its words to their tone. You are
+  or say none. Runs hold your site to their finish, and check that none of its words would embarrass a company like theirs. You are
   never asked why you like a site, and you can add sites to the list later.
 - **For an app**, setup drafts the notes from your code and lists them for you to
   confirm or correct in one answer. The notes include where your app's e-mails are built, and which e-mails
@@ -1137,7 +1151,7 @@ branch, merged with the rest of the run. Your own rules change only when you say
 |---|---|---|
 | `design-harness.json` | Where your site and app live, how to start them, their language. Written by the plugin, never by hand: if something in it is wrong, tell Claude and it corrects it through the plugin's setup | both |
 | `CLAUDE.md` | Your own instructions file for Claude Code. Setup adds one section to it, between two marker lines, telling everyday sessions how to keep to your notes (see "Work outside a design run"). The rest of the file stays yours. When a new version of the plugin words that section differently, the next run that builds something rewrites it on its branch, so edits inside it don't last | both |
-| `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, sites you admire, for an app how much its users enter and how often, and your own rules for runs | both |
+| `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, the sites to match, for an app how much its users enter and how often, and your own rules for runs | both |
 | `DESIGN.md` | The look as built: colours, type, components. Rewritten by a run that changes the look, to match what ships | both |
 | `IDENTITY.md` | Whether the site's look is still being chosen or settled, and each page's status | site |
 | `product-facts.md` | What the product does, costs and never does, its benefits, what your visitors do today and what bothers them about it. Runs warn when it is out of date; a catch-up brings it up to date together with the site | site |
@@ -1147,8 +1161,8 @@ branch, merged with the rest of the run. Your own rules change only when you say
 | `image-styles/` | A saved style for each kind of generated picture | both |
 | `docs/readme/` | The README's own `PRODUCT.md` (who reads it, what they must be able to do after reading, what may be claimed) and `DESIGN.md` (its pictures' colours and fonts), and its pictures | README |
 
-Three parts of `PRODUCT.md` are yours to grow: **"The craft bar"**, the sites you picked
-as well made, with a reason wherever you care to add one, which new work is measured
+Three parts of `PRODUCT.md` are yours to grow: **"The craft bar"**, the sites to match, which Claude
+picks at setup and you can swap, with a reason wherever you care to add one, which new work is measured
 against and never copied from; for an app, **"Usage figures"**, how much a new user brings to enter and how
 often the main job is done, which runs weigh a screen's work by; and **"Design-run
 instructions"**, your project's own rules for runs — for example which test account to
@@ -1319,7 +1333,7 @@ them yourself.
 | Measuring | Sizes, styles and lines of text; overflow at every width; whether a page keeps its layout on a large monitor; colour contrast; how much of a screen is in strong, bright colour; a page as it looks in shades of grey and to colour-blind eyes; how fast a site's finished pages load on a phone with a slow connection | `measure`, `contrast`, `glare`, `lightest-pixel`, `vision`, `load-speed` |
 | Reading | A page's words in reading order, with its description, tab icon and shared picture; a site's links, followed one by one; lost non-breaking spaces; a README's writing rules, links and pictures | `page-text`, `link-check`, `nbsp-diff`, `doc-rules` |
 | Comparing | A copy of a live page with sections swapped for alternatives; sheets that compare options, every screen drawn in proportion to the others, and sheets of versions of a page's text; a sheet opened on your screen before you are asked about it | `page-mock`, `option-sheet`, `copy-sheet`, `show` |
-| Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites you admire; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |
+| Blind reading | Fresh Claude readers that see only pictures and one question; screenshots of the sites to match; a native-speaker check for text, and for an app's labels read screen by screen, which also catches text that reads as written by AI; a reader who looks for the place where a task is done, with nothing it presses being saved unless it finishes the task on a throwaway test account | `blind-read`, `blind-set`, `craft-bar`, `evaluate-copy`, `find-path` |
 | Pictures | Generated pictures in saved styles, cropping, web-ready files; a map of what is near and far in a picture, for a painting drawn with depth; footage cut into a looping video for a page; an app reel recorded from your app; a README's diagrams and terminal pictures in a light and a dark version, still or moving | `image`, `crop`, `depth`, `prepare-web`, `footage`, `app-reel`, `readme-pictures` |
 | Keeping up | Whether your app changed since the site and the README were last checked against it | `sync-check` |
 | Saving | Saves a run's work as it goes, so you can continue it later | `run` |
