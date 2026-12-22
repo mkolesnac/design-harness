@@ -173,7 +173,9 @@ neither. Its sections:
   2. **A public record of expertise** — things the company has demonstrably done, shown
      as a record with dates, never as a claim.
   3. **Accountability in writing** — the guarantee in the owner's wording and the price
-     as a plain fact, each stated once on a page, where the visitor decides.
+     as a plain fact, each stated once on a page, where the visitor decides (a free plan or
+     trial is also said in the note beside the hero's button: `docs/site/page.md` → 3 → „The
+     promise first, said plainly").
   4. **A human path** — a way to reach a person, and what it promises.
 
   **A missing slot is an item to collect, not a place to design.** The run's report
@@ -438,7 +440,8 @@ mechanics, for the site's own sessions:
   them: who runs the site, the guarantee, the price, the quotes, the customers named, a dated record — has one
   module that writes it and one component that sets it, and no page types it. The
   writer's header comment says what reads it, what must change with it and which test
-  holds it. A page states the price and the guarantee once.
+  holds it. A page states the price and the guarantee once, the note of a free start beside
+  the hero's button aside.
 - **Testimonials are real or unpublished.** A testimonial is real, named and consented,
   or it is not published: a fabricated review presented as genuine misleads the visitor
   and breaks the law in most markets. A customer named or a logo shown is real and

@@ -136,7 +136,8 @@ proof that exists and keeps no section, place or sample for what does not.
    named and consented, or unpublished; no sample quote or logo stands in for one.
 2. **A public record of expertise** — {{trust.record}}
 3. **Accountability in writing** — {{trust.accountability}} The price is stated as a
-   plain fact, once, where the visitor decides (the product facts' „Plans and price").
+   plain fact, once, where the visitor decides (the product facts' „Plans and price"); a free
+   plan or trial is also said in a short note beside the hero's button.
 4. **A human path** — {{trust.humanPath}}
 
 ### Voice

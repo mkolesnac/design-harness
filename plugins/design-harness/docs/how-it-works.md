@@ -396,7 +396,8 @@ your product works, only what your visitors want and what they get, because a wr
 workings explains them. It writes for someone who has never heard of your product and is
 about to leave: short sentences, everyday words. The text under the headline says what your
 product does for them and why that is good. It is kept to
-about 25 words, because most visitors give a page only a few seconds. Each section then makes one of the
+about 25 words, because most visitors give a page only a few seconds. If your product has a free plan
+or trial, a short note beside the button says so. Each section then makes one of the
 points Claude gathered, never a step of how the product works, and its heading makes sense
 to someone who reads nothing else. A section is a heading and a line, two at most, and the
 page says less the further down it goes, because visitors read less the further they scroll. Whatever a visitor could check,
