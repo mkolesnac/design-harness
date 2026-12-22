@@ -191,7 +191,9 @@ to expect, in the run's own words, at three points, each as a rough length and n
   alone for one to two hours before it asks for the message and the look (the site's structure
   before them on a site being replaced); the homepage then takes
   another two to three hours; each other page comes after it, by itself. They can leave
-  meanwhile: the question waits for them;
+  meanwhile: the question waits for them. Where the project has an app that signs in and the
+  session lacks its demo account or its sign-in, this line and the next two add that the run may
+  ask for it when it first takes a picture of the app;
 - **once setup has reported** (1), or at once where none runs, in the first line the creation then
   returns: nothing is asked for the next one to two hours, and then the message and the look are
   (the site's structure before them on a site being replaced);

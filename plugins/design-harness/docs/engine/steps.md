@@ -1193,7 +1193,7 @@ without seeing any screenshot:
     orchestrator checks with `git status --porcelain` that only the listed files changed and
     writes what each returned into `run.md` before it saves them as one step
     (`docs/engine/saved-run.md` → „Saving as the run goes"). The next phase's implementer, as
-    its first act, commits the whole group in one commit, its files staged by their paths (one
+    its first act, unless a resumed run has already, commits the whole group in one commit, its files staged by their paths (one
     commit, since a run cut short between two would lose the second's files), then adds what
     they returned as needed and runs the surface's checks, fixing what fails, before its own
     work.

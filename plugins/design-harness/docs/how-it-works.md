@@ -935,7 +935,8 @@ asks you to pick the message and the look (when it replaces a site, it asks abou
 before that), and for another two to three hours until the homepage
 is done. The other pages follow by themselves. It tells you at each of these points how long the next
 stretch takes. A new site's homepage has no "before" score, only a score for what was built. You don't have to sit through
-it: a question waits until you answer. If the work is cut short, type `/design-harness:create-site` again. As with any run (see "If a
+it: a question waits until you answer. If your app has a sign-in, Claude may also ask which account
+to use when it first needs a picture of a screen. If the work is cut short, type `/design-harness:create-site` again. As with any run (see "If a
 run is cut short"), it asks whether to continue or start fresh. Continue goes on where it
 stopped, with your picks kept. Start fresh throws away the branch with everything built on
 it, but keeps the files setup wrote, which are already committed.
