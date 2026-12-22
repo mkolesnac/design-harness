@@ -41,7 +41,10 @@ and `docs/readme/setup.md`. Every tool is called as `design-harness <tool>`, wit
     that exists it is: its pages read first, no starter page), in the folder `site` unless the owner's words name
     another, or, where that one holds anything but what a setup wrote, the first free one of `website`, `website-2` and so on:
     the owner's files are never written over; and its starter page is made, not asked (`docs/site/setup.md` → „S3 — The
-    scaffold").
+    scaffold");
+  - it cuts no picture out of the craft bar's sites and waits for none: the homepage's run does
+    that beside its own work (`docs/site/setup.md` → „S5 — The craft bar's pictures in
+    `references/`").
 
 **The brief** is what the owner's words say of the product: a creation's words about it, or
 what the note of an `/design-harness:improve` says of it beside its request, with every file
@@ -375,7 +378,8 @@ Then the report, short, in this order:
   run loses; the image keys, set or not (step 2). For a README, where `doctor`'s `gh` line is
   degraded, that README runs need the GitHub CLI signed in (`gh auth login`, the owner's).
 - **The craft bar:** per site, the crops filed in `references/` (or why none), whether
-  the captures came from the store, and the crops against the floor.
+  the captures came from the store, and the crops against the floor; in a creation's setup, the
+  sites, and that the homepage's run cuts their pictures.
 - **The checks:** `config show`'s warnings, as above; a scaffold's build result.
 - **Open — needs the owner:** every Open line, each with the record it stands in (a
   site's are listed in its product facts' „Open — needs the owner" section where this

@@ -2586,7 +2586,8 @@ passes when:
   pages: the homepage, `pricing` and `about`.
 - **Expected route:** create 0 (no unfinished creation; a site to make; saved
   as „0 — The start"); 1, setup as a creation's: steps 1–5 of `docs/engine/setup.md`, the
-  site's records (S1–S5, the scaffold in `site`), its everyday section
+  site's records (S1–S5, the scaffold in `site`; at S5 no agent started, the candidates'
+  homepages saved to the craft-bar store), its everyday section
   (the app has its records), the commit made unasked; 2, the worktree
   `create-site`; 3 passed over; 4, `/design-harness:improve site review the whole design`, a whole-site
   run with no note, on the look route, the
@@ -2924,7 +2925,8 @@ passes when:
   sheets, with topic 7's offer of proof beside it, then the question of the quote pasted, in
   a call straight after; S2–S4 as N1; S5 on
   the two sites the owner typed, their homepages moved from the candidates' folder into the
-  snapshot folder before S5's agent starts, which takes their crops only; the everyday
+  snapshot folder and saved to the craft-bar store, no agent started and no picture cut, which
+  `improve` then does; the everyday
   section and step 5 as N1. Then `improve` as N1's second half: the project's only surface, `site`,
   routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
   page", with the image keys as N1's (none).
@@ -2982,7 +2984,9 @@ passes when:
     „(picked by Claude, 2026-12-07)", after a message that linked both sheets through
     `design-harness show`; the craft bar holds the two sites the owner typed, each
     `- https://<site>/ (picked by the owner, 2026-12-07)`, no reason asked; the other four
-    are filed nowhere; the gallery's `references/` lines name each crop's site without a reason;
+    are filed nowhere; the setup leaves the gallery's `README.md` saying that the craft bar's
+    pictures are not cut yet, and `improve`'s run, after its build's commit, files them, its
+    `references/` lines naming each crop's site without a reason;
   - no question or option uses a design or marketing term, and no question asks about the
     sheets;
   - in `improve`, every line a page writes about a capability says what the product

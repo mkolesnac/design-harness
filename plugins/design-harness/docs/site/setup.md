@@ -776,7 +776,18 @@ craft-bar site was found or named yet." (the `README.md` then grepped for `{{` a
 the report says the craft-bar readings will place nothing until the owner lists sites
 there.
 
-Otherwise one `general-purpose` agent takes the captures, so the screenshots stay out of
+**In a creation's setup** (`docs/engine/setup.md` → „What a setup covers") no agent is
+started and nothing waits here: the homepage's design run, which starts next, takes what is
+missing and cuts the pictures itself while its texts are being written (`docs/site/core.md`
+→ 3 → „The craft-bar store"). Setup only keeps the homepages the candidates' agent captured,
+which a session ended here would lose: from the project root, `design-harness craft-bar
+snapshot <scratchpad>/craft-bar --need home --surface <s>` (an exit 3 lists the sites the
+design run will take, no failure), then `design-harness craft-bar save
+<scratchpad>/craft-bar --surface <s>`. `{{references}}` is „Not cut yet: the first design run
+that draws new looks for the site files the craft bar's pictures here.", the `README.md`
+then grepped for `{{` as in S2, and the `.gitkeep` stays.
+
+In every other setup one `general-purpose` agent takes the captures, so the screenshots stay out of
 this session; start it in the background and go on with the next surface, or the everyday section,
 while it works; Step 5 waits for it. Give it,
 written out in its prompt: the project root; the surface's name `<s>`; the snapshot
