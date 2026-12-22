@@ -492,7 +492,8 @@ Setup (`docs/site/setup.md`) writes, for a site that has none (its templates are
 - **The product facts** (`product-facts.md`, a „Stage" line under its stamp), the persona cards
   (`audience/personas.md`), the blind readers' paragraphs (`audience/reader.md`), the
   calibration gallery (`calibration/`: its `README.md` and verdict folders with
-  `references/` holding the craft bar's cut-out pictures), each where the records layout
+  `references/` for the craft bar's cut-out pictures, which a creation's setup leaves to the
+  first design run that draws new looks: `docs/site/setup.md` → S5), each where the records layout
   puts it. No `copy-examples/` and no `image-styles/` folder: the copy examples are
   filled before the copy path's first evaluator run in the language (`docs/site/core.md`
   → 3 → „A language without examples"), and a style is added when a run earns one; then `design-harness setup`

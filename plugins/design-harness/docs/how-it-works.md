@@ -931,7 +931,8 @@ the site reaches your branch whole. Changes you ask for after that are merged th
 
 Building a whole site takes hours, and you are needed for only a few minutes of them. Setup's
 questions come in the first half hour. Claude then works alone for one to two hours before it
-asks you to pick the message and the look, and for another two to three hours until the homepage
+asks you to pick the message and the look (when it replaces a site, it asks about the pages
+before that), and for another two to three hours until the homepage
 is done. The other pages follow by themselves. It tells you at each of these points how long the next
 stretch takes. A new site's homepage has no "before" score, only a score for what was built. You don't have to sit through
 it: a question waits until you answer. If the work is cut short, type `/design-harness:create-site` again. As with any run (see "If a

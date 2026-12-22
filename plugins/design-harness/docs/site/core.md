@@ -694,8 +694,8 @@ from the layout component the page imports). A whole-site run's inventory:
    stylesheet's component layer>"`, never a hand-written script — the page's slices, its sections and
    its pictures in one call per page, each a named group (`--slices --element
    "sections=…" --element "pictures=…"`). **On a placeholder page** (3 → „Assessment
-   A"), no section and no picture is captured alone or read — Assessment A returns no section
-   verdict there, and a new site's scaffold, the usual placeholder, names no section or
+   A"), and on a site that is only its starter page (the bullet after it), no section and no
+   picture is captured alone or read — Assessment A returns no section verdict there, or does not run, and a new site's scaffold, the usual placeholder, names no section or
    picture class in its role index yet — and the capture list says so in one line; the
    page's slices are taken all the same. **A picture of the app shown only in a walked
    state** of an interactive part (a tool's result) is not on the page at rest, and no
@@ -1022,13 +1022,16 @@ from the layout component the page imports). A whole-site run's inventory:
   - **What starts beside Assessment A, or once it has returned, starts without it**: the
     material agent once the site inventory is back; the structure agent once the site map
     is back; the hooks agent once the material is; the argument agent once the inventories
-    and the material are. None of them waits for the rest of the captures: the craft bar's
+    and the material are. So the capture agent returns first with the site map, the craft-bar
+    sites' homepages and their page sets among it, and is resumed for the rest: the craft bar's
     pictures, section lists and type tables are taken meanwhile, and only what reads them
     (the directions, through the craft bar's ambition) waits for them. The structure is
     settled once the structure agent has returned.
-  - **Step 4** prints „A new site: no before score" in the before score's place. **Step 6**
+  - **Step 4** prints „A new site: no before score" in the before score's place, and nothing of
+    a design review, since none ran. **Step 6**
     runs both assessments on the built page as ever, with no before captures, no before
-    findings to check one by one and no side-by-side sheet against the starter page; A
+    findings to check one by one, no side-by-side sheet against the starter page, and no
+    before list of its sections or line of their places to print the after's beside; A
     judges the page by the spec's acceptance criteria, and any finding of B's on what the
     build changed is a miss, as on a new screen (`docs/engine/steps.md` → 6, item 2).
     **Step 7** prints the after score alone.
