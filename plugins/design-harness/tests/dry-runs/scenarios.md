@@ -505,7 +505,7 @@ that render directions or compositions, or build on the candidate. Each passes w
   (on a page that is not the homepage, the one thing that page is about), from an angle of its own, so that
   a visitor who has none yet wants it too; its headline names that one thing in three to eight
   words and never a problem, what does not work, every part of the product or a step of using
-  it, and what bothers the visitors comes in the first section; the writer gets the stranger's brief and the rules for its lines, and no notes, facts, material or docs, and the brief says
+  it, and what bothers the visitors comes in the first section; each argument has a writer of its own, all started together, which gets the stranger's brief and the rules for its lines, and no notes, facts, material or docs, and the brief says
   nothing of how the product works; a register sheet holds the craft-bar sites' own lines (the
   copy examples' where the craft bar is empty), and each argument's page is read blind among
   two of its groups and its named lines rewritten once, and what the next reading names
@@ -859,7 +859,7 @@ other than the homepage", which is what S6 tests.
 - **Starts in:** `/design-harness:improve web/index every section looks the same`.
 - **State:** P0; State S, the homepage's row `composition: exploring`. Assessment A
   returns the page-level finding (the sections read as one). The owner picks the first of
-  the new arguments; after its fix round, in which the writer rewrote both, one of its
+  the new arguments; after its fix round, in which its writer rewrote both, one of its
   headings still carries a word of the register reading and one lead an `edit`. The
   interaction maker finds the app's invoices, in four states, and makes the drawn composition's
   section on the rates a list whose chosen row shows how its amount came about; its check first
