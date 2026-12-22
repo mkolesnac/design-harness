@@ -377,7 +377,11 @@ Then the report, short, in this order:
 - **The machine:** what step 1 fixed, and the `degraded` lines left, each with what a
   run loses; the image keys, set or not (step 2). For a README, where `doctor`'s `gh` line is
   degraded, that README runs need the GitHub CLI signed in (`gh auth login`, the owner's).
-- **The craft bar:** per site, the crops filed in `references/` (or why none), whether
+- **The craft bar:** where Claude picked the sites (`docs/site/setup.md` → S1 → topic 6), first
+  the agent's sheets, opened with `design-harness show`, every sheet's path labelled as the agent's
+  link line labels it (`<path>::Sheet <n>: <site>, …`), the link lines it prints pasted as given,
+  with one line saying which sites Claude picked from them and that the owner may name others, or
+  none, in their next message. Then, per site, the crops filed in `references/` (or why none), whether
   the captures came from the store, and the crops against the floor; in a creation's setup, the
   sites, and that the homepage's run cuts their pictures.
 - **The checks:** `config show`'s warnings, as above; a scaffold's build result.
@@ -405,7 +409,8 @@ alone and a sync whose setup was committed to another branch than the default on
 gives, in place of this one.
 
 **A correction the owner sends afterwards**, to a line „Drafted for you" or „Drafted from the
-code" lists, is written as those items say and committed in a commit of its own,
+code" lists or to the sites of „The craft bar", is written as those items say (sites the owner
+names, `(picked by the owner, <today>)`) and committed in a commit of its own,
 `design-harness: correct <the records' names>`: in the worktree of the run that goes on, once
 it has entered one, on its branch, so the rest of the run reads the corrected record; else on
 the branch the setup committed to.

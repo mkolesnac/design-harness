@@ -1102,7 +1102,8 @@ flowchart LR
   collect.
 - **Setup can read about your product elsewhere.** A site often lives in its own
   repository, apart from the product it sells. When setup finds no description of the
-  product, on a site's pages or in the project's files, its first question asks where it can read about the product. You paste a
+  product, on a site's pages or in the project's files, its first question asks where it can read about the product. In an empty
+  repository, `/design-harness:create-site` asks that right away, before it does anything else. You paste a
   folder on your computer, a file, or a link to the product's repository, or answer
   "Nowhere yet". Setup reads the
   README and docs it finds there, and the files at its top a visitor opens, such as a
@@ -1152,9 +1153,9 @@ flowchart LR
   drafts but also try other angles on real pages. When you approve a homepage, the order of benefits it
   leads with is written down for later runs.
 - **Sites to match.** You don't need to know any sites: if you name none in your words,
-  Claude finds up to six well-made ones, shows you their homepages on pictures, and picks the
-  three that look most finished. They stand in the numbered list, so you can swap in others
-  or say none. Runs hold your site to their finish, and check that none of its words would embarrass a company like theirs. You are
+  Claude finds up to six well-made ones and picks the three that look most finished. It does
+  that while you check the numbered list, which has a line where you can name your own instead,
+  or say none. The end of setup shows you their homepages on pictures, and you can still swap in others. Runs hold your site to their finish, and check that none of its words would embarrass a company like theirs. You are
   never asked why you like a site, and you can add sites to the list later.
 - **For an app**, setup drafts the notes from your code and lists them for you to
   confirm or correct in one answer. The notes include where your app's e-mails are built, and which e-mails

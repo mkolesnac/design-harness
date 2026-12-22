@@ -2609,7 +2609,8 @@ passes when:
   the lessons, each page's line written settled unasked, merged; the worktree removed
   (`docs/engine/create.md` → „The end", item 3); and `run finish`.
 - **Expected stops:** setup's questions (the image keys asked nothing, the interview's
-  calls, the found list after the message that links the craft bar's sheets); the arguments
+  calls, the source question by the conductor itself where its check finds the repository empty, the
+  found list while the candidates' agent works, its sheets in the setup's report); the arguments
   and the language sheet, in one call; then, once the owner says the work is done, the
   learnings. No structure stop, no pages' layouts question, no first screens', pictures' or photographs' question, no question about settling the look, no settle question from a part, no unfinished-run question.
 - **Passes when:** the looks are drawn in the first argument, the recommended one, and the
@@ -2806,7 +2807,7 @@ passes when:
   fixture's persona card, whose objection, „my spreadsheet already does it", and arrival, a
   colleague's mention, the brief states: `docs/design/audience/reader.md`), the offer: Wordbill,
   its plans, never translates anything. The owner names no site to match: the candidates' agent
-  runs, and at the found list the owner's one correction is the craft bar's line, „none", so
+  starts beside the interview's next call, and at the found list the owner's one correction is the craft bar's line, „none", so
   the craft bar stays empty; trust: the brief names
   no one who runs the site and no proof, so nothing of it is asked but topic 7's offer of
   proof, in the found list's call, answered „None yet". Every other question of the interview: „Leave it open". The repository holds no app of the product.
@@ -2844,8 +2845,8 @@ passes when:
   the interview's calls (for this State: the source question; topic 1's second call only
   for what the brief does not answer; no call for the language, the market, the visitor or
   the craft bar, which are found or drafted; no call for the offer, the brief giving the
-  name; no call for trust; and the found list with topic 7's offer of proof, alone in the interview's last call, after the
-  message that links the craft-bar candidates' sheets — the benefits are not asked) — neither the starter site nor the commit is asked,
+  name; no call for trust; and the found list with topic 7's offer of proof, alone in the interview's last call,
+  waiting for no agent — the benefits are not asked) — neither the starter site nor the commit is asked,
   and no settings question, setup being unsure of nothing; in `improve`, the arguments →
   the language sheet → the learnings → the settle question.
 - **Passes when:**
@@ -2853,13 +2854,15 @@ passes when:
     „(drafted by Claude, 2026-12-07)", every open answer an `Open — needs the
     owner` line collected in the product facts; it writes no settings itself (`design-harness setup`
     does); it commits what it wrote on the branch the session sits on and says so in its report;
-  - the source question is the interview's first call, asked once; the folder typed is
+  - the source question is asked once, by the conductor beside the first deputy's start (the
+    repository holds no file, no branch and no unfinished run), its answer in the setup's
+    deputy's prompt as „Answered already", and by no deputy; the folder typed is
     read for its `README.md` and the Markdown and text files under its `docs/`, never its
     code; no question the brief answers is asked, and none asks the language, the market,
     who arrives or the sites to match: the brief's visitor stands in the found list marked
     „(from profile's docs/design/audience/personas.md)", the market `us` marked by the same
-    file, and the craft bar as the three sites Claude picked from the candidates' sheets,
-    each „(picked by Claude, 2026-12-07)", until the owner's correction empties it; every
+    file, and the craft bar's line says that Claude is picking three sites and how to name
+    others, until the owner's „none" empties it, the agent then waited for by nothing; every
     other answer the brief gives stands in the found list, marked
     „(from profile's <file>)", the folder by its name (`profile`) and the file by its path
     within it, confirmed by one question, and no fact is proposed; no question asks how far along the product is, and what a convinced visitor can do today is asked or listed once, and nowhere after; the
@@ -2930,11 +2933,11 @@ passes when:
   The interview's answers: at the source question „Nowhere yet" (the idea is described nowhere
   else); what a convinced visitor can do today „Join a waitlist", the product described as „An
   app that turns a freelance translator's finished job into an invoice"; the name „Wordbill"
-  typed at the name's question. The owner names no site to match: the candidates' agent keeps
+  typed at the name's question. The owner names no site to match before the found list: the candidates' agent keeps
   six sites, on two sheets of three. At the found list two lines are corrected under Other:
   the line of what was not found, with the contact path typed („hello@" the product's own
   domain, as the owner types it), and the craft bar's, with two sites typed by their
-  addresses, one from each sheet; nothing else is corrected. At the offer of proof beside it
+  addresses; nothing else is corrected. At the offer of proof beside it
   the owner pastes one quote, „I used to lose an evening a month to invoices. Now it takes
   ten minutes." — Ana Ruiz, freelance translator, and at the question of it straight after
   answers „Yes, real and agreed".
@@ -2942,12 +2945,12 @@ passes when:
 - **Expected route:** create 0 and the setup's steps 1–3 as N1; step 4 → `docs/site/setup.md`: S1 with the source question
   first, answered „Nowhere yet", then what a visitor can do today with the description, the
   language (`en`, from the owner's words), the market (`worldwide`) and the visitor drafted,
-  the name's question, the candidates' agent started in the background, and the found list
-  asked as the interview's last call once it has returned, after the message that links its
-  sheets, with topic 7's offer of proof beside it, then the question of the quote pasted, in
+  the name's question, the candidates' agent started beside it by the conductor (`NEXT: ask …
+  beside …`), and the found list
+  asked as the interview's last call, waiting for nothing, with topic 7's offer of proof beside it, then the question of the quote pasted, in
   a call straight after; S2–S4 as N1; S5 on
-  the two sites the owner typed, their homepages moved from the candidates' folder into the
-  snapshot folder and saved to the craft-bar store, no agent started and no picture cut, which
+  the two sites the owner typed, the candidates' agent's return neither waited for nor used, no
+  agent started and no picture cut (`craft-bar snapshot` lists both as still to take), which
   `improve` then does; the everyday
   section and step 5 as N1. Then `improve` as N1's second half: the project's only surface, `site`,
   routed to `docs/site/run.md`, the homepage, row „exploring | not read | none … on one
@@ -3002,10 +3005,9 @@ passes when:
   - no question asks which benefits the homepage leads with or in what order: the
     product facts' „Ranking" reads „None yet: until the owner settles the homepage, the
     benefits' order stands in for it.", and no Open line names the ranking;
-  - the found list's craft-bar line named the first three sites of the agent's order,
-    „(picked by Claude, 2026-12-07)", after a message that linked both sheets through
-    `design-harness show`; the craft bar holds the two sites the owner typed, each
-    `- https://<site>/ (picked by the owner, 2026-12-07)`, no reason asked; the other four
+  - the found list's craft-bar line said that Claude is picking three sites and how to name
+    others; the craft bar holds the two sites the owner typed, each
+    `- https://<site>/ (picked by the owner, 2026-12-07)`, no reason asked; the agent's six
     are filed nowhere; the setup leaves the gallery's `README.md` saying that the craft bar's
     pictures are not cut yet, and `improve`'s run, after its build's commit, files them, its
     `references/` lines naming each crop's site without a reason;
@@ -3032,7 +3034,7 @@ passes when:
   repository's issues are off (`gh repo view` says so). The site's dependencies are installed in
   the main tree, and its dev server, once started, serves the fixture site's pages. The
   owner names no site to match; at the found list, which holds topic 1's two drafts, who
-  arrives and the three sites Claude picked, the owner's one correction is the craft bar's
+  arrives and the line that Claude is picking three sites, the owner's one correction is the craft bar's
   line, „none". Every other question: „Leave it open".
 - **Expected route:** `improve`'s step 0: `config show` succeeds but warns „no records for web",
   so the settings stand; the note's problem is found on the site's `pricing` page, so the
@@ -3051,7 +3053,7 @@ passes when:
   the product, in its product facts); topic 1's two answers, the language, the name, the plans
   and price and what the product never does go into the found list, the facts before a page,
   with the market and who arrives, found or drafted; nothing is left of topics 2 to 4 to ask;
-  the candidates' agent runs in the background. S2 writes `site/PRODUCT.md` alone;
+  the candidates' agent starts beside the found list's call, and nothing waits for it after „none". S2 writes `site/PRODUCT.md` alone;
   S3 does not run (the site exists); S4 keeps `site/CLAUDE.md`;
   S5 is skipped (no craft-bar site); `web`'s everyday section, rewritten with the text it held;
   step 5, the commit, the report, its record closed. Then the request, at item 4: routed to
@@ -3092,15 +3094,15 @@ passes when:
   command, the owner answering „Continue"; (b) `/design-harness:improve`, nothing after it, the
   owner answering „Start fresh".
 - **State:** N9's. One unfinished setup is saved, from the day before, for the request of (a).
-  Finished: steps 1 to 3, the site read, and the drafts of topics 2, 3 and 6, the
-  candidates' agent returned and its picks noted in `run.md`. It was cut short at the found
+  Finished: steps 1 to 3, the site read, and the drafts of topics 2 and 3; the
+  candidates' agent, started beside the found list, had left no return. It was cut short at the found
   list, which nobody answered.
 - **Expected route:** the unfinished setup is listed and the command is about it: (a) by its surface,
   asked at `skills/improve/SKILL.md` → „A surface not set up yet", once item 3 of its „Step 0" has
   picked `web`; (b) with no argument, asked at item 2. (a) The saved setup is
   resumed in the tree the session sits in, no worktree entered; `run.md` is read; the interview
   goes on at the found list, what the site's pages gave and the drafts taken from `run.md`,
-  the sheets linked again; once the setup is finished, the request typed, at item 4. (b) The
+  the candidates' agent started again beside it; once the setup is finished, the request typed, at item 4. (b) The
   saved setup's request is taken up from the beginning: its surface, not set up; the setup starts
   with `run start --command setup --replace`, which prints the old answers (none here); its steps run as in any
   setup; each question an earlier answer fits is left out, its answer in the found list; then the
@@ -3108,7 +3110,7 @@ passes when:
 - **Expected stops:** the unfinished-run question, before any other, its options in (a) the first
   two alone and in (b) with „Bring everything up to date" third, since the README is set up and
   can be brought up to date; then (a) the found list, with topic 7's offer of proof; (b) the
-  found list with the offer alone, after the message that links the candidates' sheets.
+  found list with the offer alone.
 - **Passes when:** (a) asks nothing before the found list and drafts nothing again; (b) finds
   no earlier answer to print, nobody having answered the old setup, and makes its drafts afresh,
   in the found list as a new setup's are; in neither is the request lost or asked for again; neither

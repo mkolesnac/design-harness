@@ -37,6 +37,35 @@ deputy would, and this doc no further. A job a deputy asks for with `start` that
 (a page of a creation) still gets a deputy of its own. So does a session whose deputy returns `NEXT: no-agents` (below): from then on, for
 this job and every later one of the session.
 
+## The first question of a new site
+
+A new site in an empty repository needs one answer before anything else: where the product can
+be read about. A deputy reaches that question only after minutes of reading, so the conductor
+asks it at once. For `/design-harness:create-site` typed with nothing after it, it first runs,
+in one Bash call:
+
+```
+git ls-files -co --exclude-standard; git branch --list '*create-site*'; design-harness run list --command create-site
+```
+
+Where that lists no file but those whose path starts with a dot and a licence (`LICENSE`,
+`LICENSE.md`), no branch, and ends with „no unfinished run", the conductor starts the first
+deputy as below and, in the same message, calls `AskUserQuestion` with this, unchanged:
+
+```json
+{"questions": [{"header": "Your product", "multiSelect": false,
+  "question": "Where can I read about your product? Paste its repository (a folder on this computer or a link) or any file about it under Other, and I'll draft the description from it.",
+  "options": [
+    {"label": "I'll type it under Other", "description": "Picking this answers \"Nowhere yet\": paste a folder, a file or a repository link under Other instead. I read its README and docs, and the files at its top a visitor opens, never its code."},
+    {"label": "Nowhere yet", "description": "You describe it in a sentence or two next."}]}]}
+```
+
+The answer is for the setup alone. The conductor keeps it until a deputy returns `NEXT: start
+setup …`, and that deputy's prompt then ends with one more line, `Answered already: <the
+question> → <the option's label, or the owner's own words, verbatim>`. What the first deputy
+returns before that is handled as below. Anywhere else (the check lists more, a command of it
+fails, words were typed) nothing is asked here: the deputies ask it where the procedure does.
+
 ## Starting a deputy
 
 One `Agent` call, `subagent_type: general-purpose`, `run_in_background: true`, whose prompt is
@@ -73,6 +102,7 @@ after another, each answered before the next:
 |---|---|
 | `go on` | Sends the deputy „Go on." (`SendMessage` to the deputy's id). |
 | `ask <file>` | Reads the file: the JSON input of one `AskUserQuestion` call, `{"questions": [...]}`. Calls `AskUserQuestion` with it unchanged. Sends the deputy the answers, one line each: `<the question> → <the option's label>`, and the owner's own words, verbatim, where they typed under „Other" or added a note. Where the call is refused (a sheet not shown), sends the deputy the refusal, verbatim. |
+| `ask <file> beside <prompt file>` | An agent is to work while the owner answers, and on after it. One `Agent` call, `subagent_type: general-purpose`, `run_in_background: true`, its whole prompt „Read `<prompt file>` whole and do what it says: it is your whole job."; and, in the same message, what `ask <file>` says. That agent is no deputy: its completion notice is passed over, since the deputy reads what it wrote. Where it ended in an error, the deputy is sent „The agent beside the question has failed: <the error>". |
 | `enter-worktree <name>` or `enter-worktree path <path>` | `EnterWorktree` with that name, or with that `path` (a worktree that exists already, which a saved run goes back into). Sends the deputy the folder it now works in, or the tool's error, verbatim. |
 | `leave-worktree keep` or `leave-worktree remove` | `ExitWorktree` with that action, and with `remove`, `discard_changes` too: the deputy has checked that nothing on the tree is left unmerged, or the owner said yes. Where it is refused because an agent is still running in the tree, waits for that agent's completion notice and tries once more. Sends the deputy the result. |
 | `start-server <file>` | Reads the file: `{"name": …, "folder": …, "command": …, "wait": …}`. Where a server of that name is noted as running, stops it first (`TaskStop`). Then one Bash call, `cd <folder> && <command>`, with `run_in_background: true` and `timeout: 7200000`, and notes its task id under the name; then the `wait` command in the foreground, with `timeout: 150000`. Sends the deputy the wait command's output and its exit code. |
@@ -123,8 +153,9 @@ again goes on from the saved run.
 
 - Read the procedure, a record, a capture or a picture (but one the owner pasted, which it
   describes in the deputy's prompt or the message it sends on); open a sheet; run a `design-harness`
-  command, but `docs path engine/conduct` and the `wait` command a `start-server` file gives;
-  start an agent other than a deputy.
+  command, but `docs path engine/conduct`, the check of „The first question of a new site" and the
+  `wait` command a `start-server` file gives;
+  start an agent other than a deputy, or the one an `ask … beside …` names.
 - Answer a question for the owner, or take an option on their behalf.
 - Set a timed wake-up (`ScheduleWakeup`): the deputies' completion notices wake the session.
 - Stop a deputy (`TaskStop`), but where the owner, having said to stop, says it again before the
