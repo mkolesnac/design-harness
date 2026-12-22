@@ -1009,15 +1009,16 @@ from the layout component the page imports). A whole-site run's inventory:
   rework: `docs/site/maintain.md` → 3 → Assessment A. The verdicts in a rework, and
   today's page judged for a page rework's composition sheet: `docs/site/page.md` → 3 →
   Assessment A. **On a placeholder page** — one `IDENTITY.md` → „Built so far" names
-  nothing built on, as a new site's scaffold — there is no design to judge: A says so
+  nothing built on, as the old homepage of a site being replaced (`docs/engine/create.md` →
+  2b); a site that is only its starter page is the next bullet's — there is no design to judge: A says so
   in one line and returns no section verdicts, no header verdict and no page-level
   finding; its before score is printed marked as the placeholder's, and step 7 prints
   the after score beside it as not like-for-like.
 - **A site that is only its starter page is not reviewed at the diagnosis.** Where the
   one page the site serves is the placeholder its setup wrote (never on a site being
   replaced, `docs/engine/create.md` → 2b, whose old pages are read), neither
-  Assessment A nor Assessment B starts at step 3, and no before score is recorded: the
-  change is a rework, and nothing waits for a review of a page with nothing on it.
+  Assessment A nor Assessment B starts at step 3, and no before score is recorded: what the run
+  does follows from its route (`docs/site/run.md`) alone, and nothing waits for a review of a page with nothing on it.
   - **What starts beside Assessment A, or once it has returned, starts without it**: the
     material agent once the site inventory is back; the structure agent once the site map
     is back; the hooks agent once the material is; the argument agent once the inventories
@@ -1652,7 +1653,12 @@ from the layout component the page imports). A whole-site run's inventory:
   pictures (`docs/site/look.md` → 3a → „The craft bar is the measure of a direction, never
   its source"), beside the pictures this passage leaves out below. With the gallery empty — no
   picture in any verdict folder — the reading is skipped, the run says so on the sheet
-  and in the report, and the candidates go to the owner unplaced. Each sheet, and later
+  and in the report, and the candidates go to the owner unplaced. Where the gallery's
+  `README.md` says the craft bar's pictures are not cut yet (a creation's setup,
+  `docs/site/setup.md` → S5), the crops of the run's craft-bar snapshot, each
+  `<site>/crops/<nn>.png` and never its frames, stand for `references/` in every reading of
+  the run, given by their paths in the snapshot, and a gallery that lacks only them is not
+  empty. Each sheet, and later
   the built page, goes to a blind reader with the gallery's pictures and the candidates,
   who says where each sits — too quiet, right, too loud — which reference it is closest
   to in how much it carries, what kind of company made it, in a few words of the
@@ -2501,7 +2507,8 @@ from the layout component the page imports). A whole-site run's inventory:
   page, and they go in with the build when the run merges its branch. A build
   that replaces the look or builds a picked composition also rewrites the records:
   `docs/site/page.md` → 5. A build that changes the canvas token also writes its value
-  as the colour `canvas` in `DESIGN.md`'s frontmatter, in the same commit, so later runs
+  as the colour `canvas` in `DESIGN.md`'s frontmatter, in the same commit (in a build with phases side by side, in its
+  closing phase's), so later runs
   measure grounds against the canvas the page has (`surfaces.<s>.canvasHex`;
   `docs/settings.md` → „`DESIGN.md` (`design`)").
 - **A new set of photographs is the owner's to pick, whatever the route.** Even in a
@@ -2585,7 +2592,9 @@ from the layout component the page imports). A whole-site run's inventory:
   candidate, today's language or page kept at the language sheet or the first screens) it says that what the candidate's stylesheet as built does (today's, where no candidate is
   recorded, save on a site being replaced) is earned, save an
   item the project bans (3 → „The „Refuse" list on this site"). The implementer runs the
-  surface's checks, `surfaces.<s>.checks`, in order, before it reports. It measures a ground's or a gradient's
+  surface's checks, `surfaces.<s>.checks`, in order, before it reports, save one building a
+  phase side by side with others, whose checks the next phase's implementer runs
+  (`docs/engine/steps.md` → 5 → „Phases built side by side"). It measures a ground's or a gradient's
   strength with `design-harness lightest-pixel … --stats --grid N`, never a hand-written
   pixel probe.
 
@@ -2840,7 +2849,8 @@ from the layout component the page imports). A whole-site run's inventory:
   crops: every `crops/<nn>.png` of the snapshot, never its frames, into the gallery's
   `references/` as `<site>-<nn>.png` (the site's dots as dashes), that README line replaced by
   one line per file, `` `references/<file>` — `<site>` ``, with the owner's reason where „The
-  craft bar" in `PRODUCT.md` quotes one, and one line per site that gave none, saying why.
+  craft bar" in `PRODUCT.md` quotes one, and one line per site that gave none, saying why; the folder's `.gitkeep` is
+  removed.
 - **The branch and the preview link.** The report ends with the run's branch, every
   commit on it, where it was merged (`docs/engine/steps.md` → 7 → „The merge"), and the dev server's URL serving it — with, where the run started that
   server, what `docs/engine/steps.md` → 7 → „The branch and the preview link" adds to

@@ -331,8 +331,8 @@ structural tiers are built at step 5.
   site-wide tier are built through one plan (the shared step 5 → „Any structural
   proposal ticked"), so the homepage drawn for the new structure and its 301s land
   together, and the plan's brief names `docs/site/core.md` → 5 for the implementer's
-  reading and the surface's checks each phase runs (`surfaces.<s>.checks`: the shared
-  step 5); „Keep today's structure" leaves this tier empty and the site-wide tier is
+  reading and the surface's checks run after each phase, or each group of phases built side
+  by side (`surfaces.<s>.checks`: the shared step 5); „Keep today's structure" leaves this tier empty and the site-wide tier is
   built as before. A **content tier**: the homepage's argument as settled, the
   claims the product facts do not back, the filler with its replacements, the open slots
   with their questions for the owner, and the content to make across the sampled pages

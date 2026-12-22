@@ -933,7 +933,7 @@ Building a whole site takes hours, and you are needed for only a few minutes of 
 questions come in the first half hour. Claude then works alone for one to two hours before it
 asks you to pick the message and the look, and for another two to three hours until the homepage
 is done. The other pages follow by themselves. It tells you at each of these points how long the next
-stretch takes. You don't have to sit through
+stretch takes. A new site's homepage has no "before" score, only a score for what was built. You don't have to sit through
 it: a question waits until you answer. If the work is cut short, type `/design-harness:create-site` again. As with any run (see "If a
 run is cut short"), it asks whether to continue or start fresh. Continue goes on where it
 stopped, with your picks kept. Start fresh throws away the branch with everything built on

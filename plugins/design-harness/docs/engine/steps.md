@@ -1185,7 +1185,7 @@ without seeing any screenshot:
     left, nothing is marked and every phase is built in turn. The phases marked are started in
     one message, at most three at a time, once the first phase's checks pass. The prompt of
     each gives its list of files and says, in place of Route A's lines on the commit and the
-    checks: change no file off the list, and return what another file would need for this part
+    checks: leave the polish pass to the closing phase; change no file off the list, and return what another file would need for this part
     (a class, a token, a record's line) in place of adding it; commit nothing and run none of
     the surface's checks, which read a tree the others are still writing; look at the part
     with the capture tools, and read an error the dev server names in a file off the list as
@@ -1315,7 +1315,7 @@ walked, with the reason it gives, or, where it has already
 reported, with that short report. Either way the request is a step-8 candidate (8 →
 „Where each learning goes").
 
-For a structural build each phase's implementer ran the surface's checks; still run
+For a structural build the surface's checks ran after each phase or group of phases; still run
 1–4 on the surfaces the build touched.
 
 **Under `--verify`** („Spec and verify modes") the spec file and its pictures stand in

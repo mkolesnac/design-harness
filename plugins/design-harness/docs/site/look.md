@@ -243,7 +243,7 @@ pick".
     `<scratchpad>/gallery-candidates.md`, and runs `design-harness blind-read --question
     gallery --out-dir <scratchpad>/gallery "gallery=<every candidate>,<the gallery's
     pictures>"`, the gallery's pictures as that passage lists them, `references/`
-    included, passed by their paths and never opened. It returns the answers with its
+    (or the snapshot's crops that stand for it there) included, passed by their paths and never opened. It returns the answers with its
     renders. A direction either of whose renders the reader places too quiet, or calls
     unfinished (its „Finished or not" a wireframe, a generated template, a dashboard, or
     something nostalgic or analogue, this last not where the owner's words or the site's
