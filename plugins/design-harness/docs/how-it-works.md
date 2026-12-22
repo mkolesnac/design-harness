@@ -960,8 +960,8 @@ Everything is built on one branch, and it is merged into yours when the report c
 the site reaches your branch whole. Changes you ask for after that are merged the same way.
 
 Building a whole site takes hours, and you are needed for only a few minutes of them. Setup's
-questions come in the first half hour. Claude then works alone for one to two hours before it
-asks you to pick the message and the look (when it replaces a site, it asks about the pages
+questions come in the first quarter of an hour. Claude then works alone for about an hour,
+sometimes longer, before it asks you to pick the message and the look (when it replaces a site, it asks about the pages
 before that), and for another two to three hours until the homepage
 is done. The other pages follow by themselves. It tells you at each of these points how long the next
 stretch takes. A new site's homepage has no "before" score, only a score for what was built. You don't have to sit through
