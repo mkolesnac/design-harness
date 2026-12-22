@@ -872,7 +872,7 @@ other than the homepage", which is what S6 tests.
   homepage, asked by the run itself.
 - **Passes when:** the note is written down at step 0 with how the run reads it and kept
   out of the diagnosis agents' prompts; the hooks agent runs beside Assessment A; the lines
-  of the picked argument that a check still marks go to the writer once more before the
+  of the picked argument that a check still marks go to its writer once more before the
   cards are dealt, a new line taken only where its checks clear it as `docs/site/page.md` →
   3 → „The picked argument's round" says, the swaps printed and nothing asked; the
   three cards come from `concept-seed` with its seed reference, each card arranging the
@@ -2609,7 +2609,8 @@ passes when:
   homepage is built in the second, in the first look; the homepage's run starts no Assessment A
   or B at its diagnosis, its step 4 printing „A new site: no before score", and no agent of it
   waits for a craft-bar capture it does not read; the directions agent writes its cards and briefs
-  beside the picked argument's round and renders once the round is done; the gallery reading runs at the language
+  beside the recommended argument's round and renders once the round is done, and the second
+  argument, once picked, has its own round before C, which starts no directions; the gallery reading runs at the language
   sheet on the crops of the run's craft-bar snapshot; the craft bar's pictures are filed in the
   gallery's `references/` by that run, after its build's commit; of the build's phases, two share
   no file and are built side by side, neither committing, and the phase after them commits both
