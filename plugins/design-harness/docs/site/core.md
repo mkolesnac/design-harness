@@ -1180,9 +1180,9 @@ from the layout component the page imports). A whole-site run's inventory:
   arguments, the one the owner picks then gets one more (`docs/site/page.md` → 3 → „The picked
   argument's round"). **In a creation and under `auto`, several arguments have no such round:** each
   is read once, by all its readers together, and only the one the run takes is mended (`docs/site/page.md` →
-  3 → „Taken before it is picked, an argument is mended alone"), which holds wherever the
-  passages below speak of a fix round of several arguments, of a reading after it or of a reader's
-  second message. A line still marked after the first round reaches the owner with that
+  3 → „Taken before it is picked, an argument is mended alone"), which holds wherever this
+  passage, those below or the agent table („Who does what") say when a reader of several arguments
+  starts, or speak of their fix round, of a reading after it or of a reader's second message. A line still marked after the first round reaches the owner with that
   check's words, printed with the lines (step 4) — of several arguments, only the picked
   one's, after its round —, and the build uses it, or the line taken in its place once the
   owner has picked — save a line the argument agent still finds untrue to the product facts or

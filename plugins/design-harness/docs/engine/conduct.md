@@ -61,7 +61,7 @@ deputy as below and, in the same message, calls `AskUserQuestion` with this, unc
 ```
 
 The answer is for the setup alone. The conductor keeps it until a deputy returns `NEXT: start
-setup …`, and that deputy's prompt then ends with one more line, `Answered already: <the
+setup …` (or, after `no-agents`, until it does the setup itself), and that deputy's prompt then ends with one more line, `Answered already: <the
 question> → <the option's label, or the owner's own words, verbatim>`. What the first deputy
 returns before that is handled as below. Anywhere else (the check lists more, a command of it
 fails, words were typed) nothing is asked here: the deputies ask it where the procedure does.
@@ -123,7 +123,7 @@ says.
 - **While a deputy works**, a message of the owner's is sent to it, verbatim, each picture pasted into
   it described in one line where it stands („[pasted picture: …]"), opening with „The
   owner wrote:", and the conductor answers nothing itself. A word that stops the work („leave
-  the rest for now") is sent the same way: the deputy stops its agents and returns what its
+  the rest for now") is sent the same way: the deputy stops its agents, the conductor the one it started beside a question where that still works (`TaskStop`), and the deputy returns what its
   procedure says, a `stop-server` among it where a server is to stop. While a run another
   deputy started works (a part of a creation, a design run of a sync), it is that run's deputy
   that is sent the message: what is not its run's, it hands on (`docs/engine/deputy.md` → „The

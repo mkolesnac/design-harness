@@ -24,7 +24,8 @@ procedure starts that run with, and you are that run (a part: `docs/engine/creat
 part's start and end"); for a setup, the text of the file its „The owner's words" names. A line
 „Answered already: <question> → <answer>" in your prompt is a question of your job the conductor
 has asked before you started: read it as that question's answer, write it into the run's record
-once you have started saving, and never ask it again.
+once you have started saving, and do not ask it again, save where the procedure asks an answer
+that names nothing readable once more.
 
 **First, the agents.** Where the `Agent` tool is not among your tools (load it with
 `ToolSearch`, `select:Agent`, where it is deferred), return at once, having done nothing, with
@@ -107,9 +108,10 @@ An agent's or a command's that is still running holds up your return. So where t
 an agent work beside a question to the owner, and on after it (a setup's craft-bar candidates),
 the conductor starts that agent for you: write its whole prompt, its done file's line last
 („The rest" → „Waiting on your agents"), to `stops/<its description, in lowercase with
-hyphens>.md`, remove its done file, and return the question as `NEXT: ask <the question's file>
+hyphens>.md`, remove its done file, note the done file's path in `run.md`, and return the question as `NEXT: ask <the question's file>
 beside <that prompt file>`. You then go on with the answer, and wait for the agent's done file
-where the procedure needs what it returns. Told that it failed, you start it yourself, once.
+where the procedure needs what it returns. Told that it failed, you hand it over once more beside
+your next question, or, where no question is left, start it yourself, once.
 Where an agent of your own still works when a question comes (in a setup no creation started, the
 craft-bar captures), the question waits for it.
 
@@ -148,7 +150,8 @@ craft-bar captures), the question waits for it.
   else: your job comes in the next message." as its whole prompt, which returns in seconds,
   then `SendMessage` to it with its prompt as the procedure has it, which returns at once while
   the agent works. An agent you resume (`SendMessage`) works beside you the same way. Several
-  resumed in one message start together.
+  resumed in one message start together. Where one of the agents that start together is started
+  in two steps, all of them are: a „ready" call sent beside an ordinary one waits for it.
 - **Waiting on your agents.** Your context is large and its cache lives five minutes: a wait
   longer than that writes it all again when the agent returns. So an agent likely to work
   longer than four minutes (a capture agent, the directions agent, an implementer) is started

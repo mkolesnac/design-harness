@@ -555,8 +555,8 @@ finds their homepages taken. The rest are left in the scratchpad and filed nowhe
 
 Each from its template in `setup/templates/`, every `{{…}}` replaced by an
 answer or by an `Open — needs the owner: …` line; when a file is written, grep it for
-`{{` — none may remain, save `{{references}}` in the gallery's `README.md` and, while the
-candidates' agent works, `{{craftBar}}` in `PRODUCT.md`, which S5 fills (and greps again). Every record goes in the layout of `docs/settings.md` → „The
+`{{` — none may remain, save `{{references}}` in the gallery's `README.md` and, where Claude
+picks the craft bar's sites (topic 6), `{{craftBar}}` in `PRODUCT.md`, which S5 fills (and greps again). Every record goes in the layout of `docs/settings.md` → „The
 records" under the records folder, `<folder>`, unless Step 3 found it already
 elsewhere. `{{productName}}` is the product's name and `{{productParagraph}}` its
 paragraph: topic 1's description as the owner typed it, or the draft the owner picked,
@@ -771,8 +771,10 @@ one's are written after S3 (Step 3):
 
 ## S5 — The craft bar's pictures in `references/`
 
-**First the sites themselves**, where the candidates' agent picks them (topic 6): wait for it (a
-setup gone on with starts it again where it left neither a return nor sheets), put
+**First the sites themselves**, where the candidates' agent picks them (topic 6): wait for its
+return, in the done file `run.md` names where the conductor started it. A setup gone on with in
+another session, whose agent is gone, takes the order from the sheets' titles where it left
+sheets and no return, and starts it again where it left neither. Then put
 its first three into `PRODUCT.md` in place of `{{craftBar}}` as S2 says, grep the file for `{{`,
 and move their folders („The craft-bar candidates", above). Everything before S5 is done without
 them.
