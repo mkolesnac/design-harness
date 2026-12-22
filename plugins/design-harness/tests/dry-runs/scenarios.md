@@ -505,8 +505,9 @@ that render directions or compositions, or build on the candidate. Each passes w
   (on a page that is not the homepage, the one thing that page is about), from an angle of its own, so that
   a visitor who has none yet wants it too; its headline names that one thing in three to eight
   words and never a problem, what does not work, every part of the product or a step of using
-  it, and what bothers the visitors comes in the first section; the writer works from a register sheet of the craft-bar sites' own lines (the
-  copy examples' where the craft bar is empty), each argument's page is read blind among
+  it, and what bothers the visitors comes in the first section; the writer gets the stranger's brief and the rules for its lines, and no notes, facts, material or docs, and the brief says
+  nothing of how the product works; a register sheet holds the craft-bar sites' own lines (the
+  copy examples' where the craft bar is empty), and each argument's page is read blind among
   two of its groups and its named lines rewritten once, and what the next reading names
   is written again only in the argument the owner picks, and reaches the owner after that round where it still stands; each headline, read alone, says what the visitor gets; where the facts say what a visitor does today and hold no complaint about it, of the
   result or of the effort, the run drafts one before the hooks and
@@ -515,15 +516,19 @@ that render directions or compositions, or build on the candidate. Each passes w
   each a version answers that the facts mark as drafted, is given in full, as a guess, in the message that links the arguments' sheet; no new argument's hero lead is longer
   than twenty-five words; before the hooks a fresh agent reads the product's own README and docs (with the `app`
   surface, this repository's; else what „Read from" names, asked for once where the line is
-  missing), only what is written for the product's customers, and returns selling points with
-  their passages; no line of an argument carries a condition, an exception or what the product
+  missing), only what is written for the product's customers, and returns at most eight selling points with
+  their passages, each something the customer ends up with or is rid of, never a step of theirs or of the product's on the way;
+  no headline starts from something the product reads or asks for; no hero lead names a step on the way; every heading, the problem's included, makes sense read alone; below the first screen a section is a heading and one
+  sentence, two in the first two, none longer than the one above it, with at most five sections between the problem and the close, save what a picked structure or the owner's note adds; a fresh copy reader per argument, told nothing of what the visitor needs or is bothered by,
+  reads the first screen and the headings before the leads, a selling point it calls how the product works is replaced, given to another section as its fact, or taken out with its section, and only
+  reworded where the point is sound and its words hid it, while the problem's section and the close always stay; and an argument whose first screen it still cannot answer for is not recommended, real evidence or the owner's note aside; no line of an argument carries a condition, an exception or what the product
   may leave undone, and none tells a standard the product is held to as a result it reaches; no section of an argument
   but its problem and its close is without one and no two share one, and the points the facts
   lack are named in that message and written into the facts only with the build; each takes its own angle, no two differing
   only in which benefit comes first; three fresh readers compare them side by side, each in
   another order and given nothing but the words and the visitor's paragraph, and where no
-  real evidence ranks the arguments their places order them, so on a page that makes no
-  argument today the first of that order is the recommendation, while it never clears
+  real evidence ranks the arguments their places order them, those whose first screen passed before the rest, so on a page that makes no
+  argument today the first of that order is the recommendation, or none is where no first screen passed, while it never clears
   today's argument; none states a number, a customer, a capability or a
   guarantee the product facts and „Trust is content" do not hold; the owner is shown them as whole pages side by side
   on one `copy-sheet`, today's text a column where the page makes an argument today, each under its name and what
