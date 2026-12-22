@@ -503,7 +503,8 @@ settles anything.
   reader said about it. Each
   direction that moves also gets its first screen built as a working page, linked beside
   the pictures, so you can watch its motion and try what responds to the pointer before
-  you pick. Before you see a working page, it is checked for the slips that would make a
+  you pick. `/design-harness:create-site` skips that, so that you choose sooner: it shows still
+  pictures, says what will move in each look, and builds the motion only for the look you pick. Before you see a working page, it is checked for the slips that would make a
   good idea look worse than it is: a font that failed to load, text too faint to read,
   long text on a vivid colour, a screen that is cut off or scrolls sideways, and a layout
   that stretches or falls apart on a large monitor. What it finds is fixed, and anything
@@ -919,7 +920,7 @@ The pink, rounded boxes are where you answer questions.
   pages the site has, then designs and builds the homepage, and lists the other pages to
   build. On a new site it decides the pages without asking you, because nothing is public yet
   and a page is easy to add or remove later. When you replace a site, you pick them. You pick the page's message and one of three
-  looks in one set of questions: the looks are drawn with the message Claude recommends,
+  looks in one set of questions: the looks are still pictures, drawn with the message Claude recommends,
   and you can pick another message beside the look. Where the run draws a picture or a
   screen in several versions, Claude takes the one it recommends, and the report names the
   one it passed over, so you can ask for that instead. Then it builds the homepage and checks it.

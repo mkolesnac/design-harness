@@ -706,7 +706,9 @@ from the same run started by the owner only here:
     first from the files as they then stand, where the round changed a line:
     `docs/site/page.md` → 4 → „The sheet") and the language's, as `docs/engine/steps.md` → „A choice between pictures is made on one sheet"
     has a call that asks about several things link each. The language sheet's call (`docs/site/look.md` → „Where a site run stops") then holds two questions:
-    „Which look should your site have?", as that stop has it, and „Which version should
+    „Which look should your site have?", as that stop has it, its pictures still and the motion of the
+    picked look built after the pick (`docs/site/look.md` → 3 → „In a creation no live first screen is
+    built before the pick"), and „Which version should
     your <page> use?", the arguments stop's question, its options, marks and text as
     `docs/site/page.md` gives them, the capabilities and the frustrations the owner may
     leave out or strike among its text („Nothing is left out without asking"), and, in one sentence,
