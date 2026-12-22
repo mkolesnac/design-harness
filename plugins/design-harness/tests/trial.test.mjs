@@ -132,6 +132,13 @@ describe('a sample\'s session', () => {
     for (const part of ['/t/s3/project', '/t/plugin-1/bin/design-harness', '/t/input/input.md', 'THE ENTRY', 'trial-look-s3']) expect(prompt).toContain(part);
     expect(prompt).not.toContain('undefined');
   });
+  test('a sample waits on its agents with wait-files, by a passage its copy of the plugin has, and never with sleep', () => {
+    const prompt = samplePrompt({ name: 's1', label: 't', dir: '/t/s1', project: '/t/s1/project', pluginRoot: '/t/plugin-1', input: '/t/input/input.md', entry: 'E' });
+    expect(prompt).toContain('/t/plugin-1/bin/design-harness wait-files');
+    expect(prompt).toContain('Never wait with `sleep`');
+    expect(prompt).toContain('ROOT/docs/engine/deputy.md → „Waiting on your agents"');
+    expect(readFileSync(join(dirname(SCRIPT), '..', 'docs', 'engine', 'deputy.md'), 'utf8')).toContain('**Waiting on your agents.**');
+  });
   test('the session loads no settings and no MCP server, runs on the model and at the effort given, and reaches its own folders', () => {
     const args = sessionArgs({ dir: '/t/s1', pluginRoot: '/t/plugin-1', inputDir: '/t/input', model: 'm', effort: 'high' });
     expect(args[args.indexOf('--model') + 1]).toBe('m');
@@ -144,6 +151,12 @@ describe('a sample\'s session', () => {
     const json = (v) => JSON.stringify({ is_error: false, total_cost_usd: 1.5, permission_denials: [], ...v });
     expect(sessionEnd(json({ result: 'done' }), 2)).toEqual({ done: true, say: '', cost: 1.5, denials: 0 });
     expect(sessionEnd(json({ result: '„Done." Ask for less' }), 1)).toMatchObject({ done: true, say: 'Ask for less' });
+    expect(sessionEnd(json({ result: 'Yes, it returned earlier: nothing is still running.\n\n„done"' }), 1)).toMatchObject({ done: true, say: '' });
+    expect(sessionEnd(json({ result: 'It returned earlier.\n\n„done" — Changed section: Pricing' }), 1)).toMatchObject({ done: true, say: 'Changed section: Pricing' });
+    expect(sessionEnd(json({ result: 'Done with the late notice: the hero is blue.\n\ndone' }), 1)).toMatchObject({ done: true, say: '' });
+    expect(sessionEnd(json({ result: 'I could not finish.\nfailed: the render\n\ndone' }), 1).done).toBe(false);
+    expect(sessionEnd(json({ result: 'failed: the render\n\ndone' }), 1).done).toBe(false);
+    expect(sessionEnd(json({ result: 'The sheet is not done' }), 1).done).toBe(false);
     expect(sessionEnd(json({ result: 'done' }), 0)).toMatchObject({ done: false, say: 'it said done, and its sheet is empty' });
     expect(sessionEnd(json({ result: 'failed: the render' }), 3)).toMatchObject({ done: false, say: 'failed: the render' });
     expect(sessionEnd(json({ result: 'done', is_error: true }), 3).done).toBe(false);

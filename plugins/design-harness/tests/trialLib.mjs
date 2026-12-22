@@ -222,6 +222,7 @@ ${entry}
 - Read nothing under ~/.claude, nothing of any other copy of the plugin or its repository, and nothing of the trial's folder beside S, ROOT and the input's folder. Of ROOT, read nothing under \`tests/\` unless the input names it, and change nothing. Use no skill: what the stage needs of one is read from ROOT.
 - Commit nothing. Every \`playwright-cli\` session is named starting with \`${label}-${name}\`, and only those are closed.
 - Every agent you start is told these rules too.
+- Start together whatever does not wait on something else. Run a command in the foreground, but for a \`static-server\` of your own, which you stop before you end. Start every agent in the background and wait on it as ROOT/docs/engine/deputy.md → „Waiting on your agents" says, its done file under S/work/done/, with \`${pluginRoot}/bin/design-harness wait-files <done file> …\`, which returns as soon as an agent has. Never wait with \`sleep\` or a loop of your own: it runs on after the agent is back, and the owner waits for the slowest sample. This waiting rule is yours alone: an agent you start gets only the done-file line that passage gives it.
 - Stay until everything you started has ended: your last message ends this session.
 
 When the stage is done, write into S/sheet only what the entry above and the input ask for, the files named so that their sorted order is the entry's order, with nothing on them that says how they were made. A piece that moves (a motion built in the page, a clip, a video loop) goes in as a live page, never as pictures of its frames: the page the entry names for it, where it names one; else a folder, named for its place in that order, holding an \`index.html\` that plays it as the page will and every file that page loads, by paths relative to it. Write S/places.md: the craft-bar places the stage's readings gave, or that they gave none. Open each file and page of S/sheet once, to be sure that it is the right one and whole, and that a page plays.
@@ -266,6 +267,10 @@ export function sessionArgs({ dir, pluginRoot, inputDir, model, effort }) {
 
 /**
  * How a sample's session ended, from the JSON it printed and the number of files in its sheet.
+ * „done" or „failed" opens a line of the answer, not always the first: a session whose last
+ * message also answers a late notice of an agent says it further down, and a finished sample is
+ * not run again for that. Only what follows „done" is passed on: what stands before it may say
+ * what the sample made, which nobody reads before the owner has judged.
  * The JSON's duration is left alone: it counts only the last stretch where the session waited for an agent.
  */
 export function sessionEnd(json, sheetFiles) {
@@ -276,10 +281,11 @@ export function sessionEnd(json, sheetFiles) {
     return { done: false, say: 'the session ended without a result' };
   }
   const said = String(out.result ?? '').trim();
-  const finished = !out.is_error && /^\W*done\b/i.test(said);
+  const done = [...said.matchAll(/^\W*done\b\W*/gim)].at(-1);
+  const finished = !out.is_error && done !== undefined && !/^\W*failed\b/im.test(said);
   return {
     done: finished && sheetFiles > 0,
-    say: finished ? (sheetFiles ? said.replace(/^\W*done\b\W*/i, '') : 'it said done, and its sheet is empty') : said || 'the session gave no answer',
+    say: finished ? (sheetFiles ? said.slice(done.index + done[0].length) : 'it said done, and its sheet is empty') : said || 'the session gave no answer',
     cost: out.total_cost_usd ?? 0,
     denials: out.permission_denials?.length ?? 0,
   };

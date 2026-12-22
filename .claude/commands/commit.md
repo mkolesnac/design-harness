@@ -111,8 +111,10 @@ and why none of the eight applies.
 
    Write the stage's input into the trial's `input/input.md`, the files it names beside it
    (maintaining.md's bullet „One input" says what it holds for each kind), once, before any
-   sample runs. For a change to the Voice rules, write each arm's rules into its samples
-   first („The arms").
+   sample runs, narrowed to what the change can show in („No larger than its question"
+   there): for a page's screens, one to three sections and one redraw, unless the kind's
+   entry says otherwise. For a change to the Voice rules, write each arm's rules into its
+   samples first („The arms").
 3. Run the samples, never as agents of this session, which would hand them the maintainer's
    saved notes (maintaining.md → „One clean session per sample"). In one background command:
 

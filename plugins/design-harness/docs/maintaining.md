@@ -83,9 +83,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     where a sample may read, and what the kind's entry leaves to this trial (the first
     screens alone, the number of files) said in it too: stage B's argument (for a change to
     how the picked direction is built in code, that direction's card and generated pair
-    too); stage
-    C's picked language and argument; a picture's brief; for `interactive`, the homepage's
-    settled screens as one HTML mock, drawn once by a fresh agent as the base's text has C
+    too); stage C's picked language and argument, and what the `page` entry has the input
+    name; a picture's brief; for `interactive`, the homepage's settled screens as one HTML mock, drawn once by a fresh agent as the base's text has C
     draw a page, with the picked direction's card, the argument they make and where the
     product's material may be; for `sections`, the homepage's
     captures, taken once and named by their paths; for `arguments`, the homepage's site
@@ -93,6 +92,14 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     rendered order, and the run's note or that there is none; for `ui`, the rework's
     request; for `readme`, the README rework's new outline and its first screen's words
     as step 4 would print them.
+  - **No larger than its question.** A trial lasts as long as its slowest sample, and most of a
+    sample's time goes into drawing: of six samples that each drew or redrew a homepage, in
+    30 to 90 minutes, about 30% went into the first drawing, 30% into redraws and 3% into
+    the blind readers. So the input narrows the stage to what the change bears on, by the
+    kind's entry below: the few sections it can show in, everything the change leaves alone
+    made once, by a fresh agent as the base's text has it, and put in the input (the comps,
+    the pictures, the screens as first drawn), and no round after the one the entry gives. The samples stay two per arm where the kind
+    has two: they run side by side, so the second costs money and little time.
   - **One clean session per sample**, never an agent of the session that made the change:
     an agent started from this repository is given its `CLAUDE.md` and the maintainer's
     saved notes, the owner's taste among them, so both arms would follow the rule under
@@ -140,7 +147,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     craft bar"), and each sample's `places.md` is read after `reveal`. With fewer, the
     readings place nothing, and the report says so. A `look` trial stops before the coded
     pair, whose pieces those readings place, so its `places.md` gives none either way; a
-    trial of how the picked direction is built in code places them.
+    trial of how the picked direction is built in code places them. A `page` trial that draws
+    screens makes those readings only where the change is to them (its entry, below).
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
     - `look`, a change that alters what a direction must be or keep, or how a sheet is
       judged or filtered before the owner sees it, or how the picked direction is built in
@@ -175,6 +183,23 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       that stage alone, the roll's three comps of the homepage (`docs/site/page.md` → 3
       → „C"). A change to how the picked composition is comped or drawn is tried on one
       card from such a roll, its comps and then its drawn screens.
+
+      Where the change is only to how it is drawn, the card, with its pictures' briefs, and
+      its comps are in the input: they are not made again, and the `sheet/` holds the drawn
+      screens alone.
+
+      **Where the samples draw a page's screens, they draw few and redraw once,** and this
+      holds over the arm's text. The input names the one to three sections the change can
+      show in, with their lines, and no other is drawn. The whole page is drawn only where
+      the change is to what holds it together (its order, how its sections meet or differ,
+      its header), and the input says so. The readings and checks the arm's text has of a
+      drawn screen, Assessment A's review among them, are all taken of the first drawing,
+      together, and answered in one redraw; no comparison with today's page and no craft-bar
+      reading is made, and `places.md` says so. After the redraw only the measured checks
+      run again, what they find broken is mended, and the sample ends. The exception is a
+      change to a redraw or to a reading made after one: it starts from the screens as first
+      drawn, with the readings taken before that point, all in the input, which also says
+      which rounds and readings are run, and those are run in place of the above.
     - `picture`, a change to what a picture agent's candidates must be or keep: one
       picture of the homepage, its candidates with their comps (`docs/site/core.md` →
       2b, item 6).
