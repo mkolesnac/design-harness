@@ -1103,6 +1103,8 @@ from the layout component the page imports). A whole-site run's inventory:
     picture is named by what a visitor sees in it, in one sentence („today's spreadsheet row
     beside the invoice written from the same job"), which its section's note carries, so the
     owner who picks the words sees what picture each section gets.
+    A customer's quote and the customers named are placed as `docs/site/page.md` → 3 → „Proof from
+    peers always has a place" says.
     **One proof per thing shown.** Two proofs whose best carrier is the same thing of the
     app — the same screen, record or object, such as the report one click sends, a
     report for each client and what a report holds — are one proof with one section,
@@ -1316,7 +1318,7 @@ from the layout component the page imports). A whole-site run's inventory:
       gives what the section says to the section whose point it makes believable, as its fact,
       or takes the section out; only where the point is sound and its words hid it does the
       note stand and the writer word it afresh. The problem's section, the close, the one the
-      material's „expected" share, one that answers an objection, what a picked structure
+      material's „expected" share, one that answers an objection, one that holds a customer's quote alone, what a picked structure
       brings to the page and a capability the owner's note asks for are never replaced or
       taken out: a mark on one goes to the writer, and of the problem's section only that the
       reader cannot tell what goes wrong is a mark. A first screen that leaves one of its

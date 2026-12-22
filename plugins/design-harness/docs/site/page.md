@@ -301,6 +301,23 @@ stylesheet as built are what its first screens are drawn in and checked against 
     one thing, the price on a pricing page, that thing is not marked: it stands in the hero
     of every argument, under the lead.
 
+  - **Proof from peers always has a place.** Where the first slot of „Trust is content" holds a
+    named quote or customers named, every new argument for the homepage carries it, and so does one for
+    another page where a quote speaks of what that page is about. It is what a visitor believes
+    before anything the company says of itself, so it is never left out for want of room. The
+    argument agent picks **one quote**, the one in which the customer says what they now have, or
+    that ends the doubt the visitor is likeliest to bring, and places it in the section whose point
+    it backs, under the lead, with who said it and what they do; where it backs no section's point,
+    in a section of its own right before the close, its heading what that customer now has. A second
+    quote is used only where it backs another section's point, and a quote whose section is taken out
+    or given another point is placed again. **Customers named** stand in one row
+    under the hero's button, by their logos where the company holds them, else by their names; the
+    row is a line of the hero and no section, and says nothing but that they use the product. A
+    quote is given in the customer's own words, cut only at a sentence's end and never reworded,
+    and the person's photograph stands with it where the slot holds one: without one there is no
+    picture of a person, no drawn or generated face and no empty circle in its place. The
+    slot absent, nothing of this is on the page.
+
   The list goes into `<scratchpad>/material.md`; the hooks agent, the argument agent and the
   facts checks are given it beside the facts and read its points as lines of the facts. Step 4
   names the points the facts lack, and the build writes them there (5, below).
@@ -446,7 +463,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
       what someone must have before they start (what it runs in or on); and each link a
       section sends the visitor on by, with what they find there;
     - each guarantee, testimonial or record an argument uses, in its own words, copied as
-      „Trust is content" holds it: the one part of the brief that is not reworded.
+      „Trust is content" holds it, with the section it stands in, and the customers named: the one
+      part of the brief that is not reworded.
 
     Nothing in it says how the product does its work: not what it reads, checks, compares,
     scores or asks, not what it has the customer pick on the way or from how many, not who or
@@ -469,12 +487,13 @@ stylesheet as built are what its first screens are drawn in and checked against 
       the problem's and the one after it may take two. No section says more than the one above
       it, and the last ones may be a heading alone. It has no other line, but for what this
       leaves out of the count: the close's commands, a price, a link, a guarantee or
-      testimonial in its own words, the questions and answers a
-      picked structure brings, and the words that call an invented customer an example.
+      testimonial in its own words with who said it, the questions and answers a picked
+      structure brings, and the words that call an invented customer an example.
       The close is a heading and at most one sentence, whatever stands above it. A page holds
       the problem, at most five sections after it, what the material marks „expected" among
-      them, and the close; only what a picked structure brings to it from another page, or the
-      owner's note asks for, may add one. A reason that finds no place is left out: the
+      them, and the close; only what a picked structure brings to it from another page, what the
+      owner's note asks for, or a quote that backs no section's point (above, „Proof from peers
+      always has a place") may add one. A reason that finds no place is left out: the
       visitor who wants more finds it after they have started.
     - **How a line is said.** A sentence holds one idea in at most fourteen words, its subject
       first, in words a twelve-year-old uses, with nothing hung on after a comma or a full
