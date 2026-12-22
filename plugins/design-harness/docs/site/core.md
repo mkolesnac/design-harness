@@ -2830,7 +2830,13 @@ from the layout component the page imports). A whole-site run's inventory:
   copied from the scratchpad with `cp`, both paths written out, each row written with
   Edit (`docs/engine/steps.md` → „Who does what"), the commit staging each of those
   files by its path — on the run's branch before the merge (`docs/engine/steps.md` → 7 →
-  „The merge"), so it goes in with the work.
+  „The merge"), so it goes in with the work. **With them, the craft bar's
+  pictures, where the gallery's `README.md` says they are not cut yet** (a creation's setup
+  leaves them to the run, `docs/site/setup.md` → S5) and the run's craft-bar snapshot holds
+  crops: every `crops/<nn>.png` of the snapshot, never its frames, into the gallery's
+  `references/` as `<site>-<nn>.png` (the site's dots as dashes), that README line replaced by
+  one line per file, `` `references/<file>` — `<site>` ``, with the owner's reason where „The
+  craft bar" in `PRODUCT.md` quotes one, and one line per site that gave none, saying why.
 - **The branch and the preview link.** The report ends with the run's branch, every
   commit on it, where it was merged (`docs/engine/steps.md` → 7 → „The merge"), and the dev server's URL serving it — with, where the run started that
   server, what `docs/engine/steps.md` → 7 → „The branch and the preview link" adds to

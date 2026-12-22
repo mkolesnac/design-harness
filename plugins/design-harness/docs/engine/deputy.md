@@ -100,8 +100,8 @@ end (your prompt's „Started by"), under the line `FOR THE CALLER:`, what only 
 **Before you return, everything you started has ended**: every agent has sent its completion
 notice and every command you ran in the background has exited, or been stopped (`TaskStop`).
 An agent's or a command's that is still running holds up your return. So where the procedure
-asks the owner while an agent works on beside the question (a setup's craft-bar candidates, and
-its craft-bar captures), that question waits for the agent: the agent starts where the procedure
+asks the owner while an agent works on beside the question (a setup's craft-bar candidates, and,
+in a setup no creation started, its craft-bar captures), that question waits for the agent: the agent starts where the procedure
 starts it, and you hand over the question once it has returned.
 
 ## The rest
