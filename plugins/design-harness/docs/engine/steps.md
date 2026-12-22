@@ -273,7 +273,8 @@ says so: the directions need the diagnosis and are dealt as one set by one agent
 (which then hands each direction's mock to a builder of its own, as the procedure's
 step 3 → „Rework" says), and two builders in one tree would edit the same shared files,
 save the phases a structural plan marks as sharing none (step 5 → „Phases built side by
-side").
+side"). How a deputy starts agents that work at the same time, and one that works beside it:
+`docs/engine/deputy.md` → „The rest".
 
 **What the orchestrator reads itself:** the agents' returns, one side-by-side sheet
 per decision, and only the single screenshots a finding or a miss points at — at most
