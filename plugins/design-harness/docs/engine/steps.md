@@ -262,7 +262,7 @@ The agents every run has — the procedure adds its own rows and extends these:
 | Design review (Assessment A) | 3, 6 | captures and inventories are back | its return (`docs/engine/assessments.md`); in step 6, each criterion and the before/after verdict |
 | Directions | 3 | the diagnosis says „rework" | mock files, captures (the sheet the owner chooses from: 4 → „A choice between pictures is made on one sheet") |
 | Plan agent (structural only) | 5 | step 4 is printed (and the direction picked, when one is asked) | the phased spec's path and summary |
-| Implementer | 5 | step 4 is printed, or on a structural build the plan agent (then the previous phase's implementer) is back | files changed, check results, the pieces its detector run did not overlay, the detector findings it left unfixed |
+| Implementer | 5 | step 4 is printed, or on a structural build the plan agent (then the previous phase's implementer, or every one of the phases built side by side before it) is back | files changed, check results, the pieces its detector run did not overlay, the detector findings it left unfixed |
 
 **What runs together.** After step 1, the inventory, detector and first capture agents
 start at once, in one message. The capture agent is resumed with the states the
@@ -270,7 +270,9 @@ inventory adds; the design review — and beside it the agents the procedure sta
 it — starts when both are back. Nothing else runs in parallel unless the procedure
 says so: the directions need the diagnosis and are dealt as one set by one agent
 (which then hands each direction's mock to a builder of its own, as the procedure's
-step 3 → „Rework" says), and two builders in one tree would edit the same shared files.
+step 3 → „Rework" says), and two builders in one tree would edit the same shared files,
+save the phases a structural plan marks as sharing none (step 5 → „Phases built side by
+side").
 
 **What the orchestrator reads itself:** the agents' returns, one side-by-side sheet
 per decision, and only the single screenshots a finding or a miss points at — at most
@@ -1147,21 +1149,51 @@ without seeing any screenshot:
     beside it in the scratchpad (`improve-phases-<surface>.md`): consecutive phases,
     each sized as a slice above (about four sections of one page, or four pages of one
     kind), each naming its files, the brief's and spec's items it builds and its
-    acceptance criteria, the tokens and the look first; it answers every question from
+    acceptance criteria, the tokens and the look first, and the phases that can be built
+    side by side marked so (below); it answers every question from
     step 4's recommendation and the direction picked (both passed verbatim) and returns
     the phased spec's path and summary;
-  - then the build, phase by phase, **one implementer per phase**, in turn, never two
-    at once — builders share the stylesheet, the layout and the frame: each is spawned
+  - then the build, phase by phase, **one implementer per phase**, in turn, save the
+    phases the plan marks side by side — builders share the stylesheet, the layout and the
+    frame, so two at once is only for phases that touch none of them: each is spawned
     fresh with the prompt of Route A, its phase as the spec — the phased spec's path and
     the brief's (`improve-brief-<surface>.md`, the spec appended), its phase named, so
     every item the phase names is read in the brief's own words and a command the brief
     names for one runs as named — the previous implementer's notes and `git diff
     --stat`; it commits its phase and runs the surface's checks
     (`surfaces.<s>.checks`) before it reports, and the next phase starts only once
-    they pass (or their failing output is handed on, as in Route A). A decision only
+    they pass (or their failing output is handed on, as in Route A), save one built side by
+    side (below), which leaves both to the phase after it. A decision only
     the owner can make is left out and listed, as above (under `auto`, returned as a
     decision-stop item). This session reads the implementers' reports; the last one's
     is the run's result.
+  - **Phases built side by side.** Where a page's or a surface's parts stand in files of
+    their own, the plan agent arranges the phases so that the middle ones share no file:
+    - **the first phase** builds, beside the tokens, the look and the frame, everything
+      more than one later phase would otherwise edit: the shared classes and components with
+      their index, and the page with each later part's own file made, empty but whole, and
+      placed in its order;
+    - **the phases after it** are marked „side by side" where each only fills files of its
+      own. The plan lists, for each, every file it may change or create, and no file stands
+      in two lists. A part's styles go into its own file, or a stylesheet of its own the
+      first phase made and loaded. A phase that removes a file, changes a redirect or a
+      setting, or needs a file on another's list is not marked, and is built in turn;
+    - **a closing phase**, always built alone and last, holds what reads the whole: the
+      records, the polish and the detector run, with whatever is left to build.
+
+    Where the code gives the parts no files of their own, or only one middle phase would be
+    left, nothing is marked and every phase is built in turn. The phases marked are started in
+    one message, at most three at a time, once the first phase's checks pass. The prompt of
+    each gives its list of files and says, in place of Route A's lines on the commit and the
+    checks: change no file off the list, and return what another file would need for this part
+    (a class, a token, a record's line) in place of adding it; commit nothing and run none of
+    the surface's checks, which read a tree the others are still writing; look at the part
+    with the capture tools, and read an error the dev server names in a file off the list as
+    another builder's, looking again once it is gone. Once all of them are back, the
+    orchestrator checks with `git status --porcelain` that only the listed files changed, and
+    the next phase's implementer, before its own work, adds what they returned as needed,
+    commits each phase in a commit of its own, its files staged by their paths, and runs the
+    surface's checks, fixing what fails.
 
 While an agent runs, do nothing that collides with its edits — it shares this tree,
 its ports and its claims.
