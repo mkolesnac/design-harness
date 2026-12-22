@@ -476,7 +476,10 @@ settles anything.
   product or Claude has no image generator to draw them with. The sites to match, the well-made ones
   Claude picked at setup, set how much
   it must carry: how strong its colour is, how much depth it has, how finished its
-  pictures are and how much of it moves. They never set what it looks like. At most one
+  pictures are. They never set what it looks like, nor how much of it moves: each moving
+  part has to add something to the page's story, to using the page or to how the screen is
+  composed, and Claude leaves out any part the page would not miss. A design may stand
+  completely still. At most one
   of the three is the calm one. No direction spreads a strong, bright colour, such as a
   vivid blue or a lime, over the whole screen. Such a colour fills one block or band of
   at most half a screen, or picks out a few details. The rest of the screen sits on a
@@ -638,29 +641,33 @@ and no muddy in-between shades. The band is between an eighth and a quarter of t
 deep. Its shape shifts a little only while the visitor scrolls, gliding after the scroll
 instead of jumping, so it never moves on its own and needs no pause button. It stays clear
 of the words and pictures on either side, and the screen never shows two such edges at
-once. A visitor who asked for less motion sees one still shape. Claude chooses it where
-its material suits your visitors, as it does for a pattern behind the first screen. It
-films it while scrolling, to check that it holds still when the page does, and scrolls
-through it with a simulated mouse wheel, timing every frame, to check that it plays
-smoothly.
+once. A visitor who asked for less motion sees one still shape. Claude uses it only where
+it adds something a straight line can't, such as carrying the first screen's pattern on
+down the page, and makes it of a material the page already shows; otherwise the sections
+meet at a straight line. It films it while scrolling, to check that it holds still when
+the page does, and scrolls through it with a simulated mouse wheel, timing every frame, to
+check that it plays smoothly.
 
 **A first screen that opens as you scroll.** When a direction opens with a pattern the
-page draws itself, its first screen may open into the next section as the visitor scrolls.
-The first screen fills the whole window. A window in the pattern shows the next section's
-picture of your product, large enough to read. Scrolling widens that window at an even
-pace until the next section fills the screen, and the picture settles into its place
-there. The first screen's words stay until the window's edge comes near them, and the next
-section's heading appears before the window is fully open. The first screen stays in place
-for one and a half to two screens of scrolling, so one turn of the mouse wheel never
-rushes through it, and the next section can be read before that ends. The pattern is drawn
-from letters prepared once, so it keeps up with the window's edge on a large screen;
-Claude times every frame while scrolling through it to check that it never stutters (where
-the browser has no graphics processor, as in a cloud session, the frame times are not
-judged and the report says so). It plays the same way on a phone, where the window opens
-below the words so they are never hidden. Scrolling keeps its normal speed and feel. A
-visitor who asked for less motion, or whose browser runs no scripts, sees the first screen
-and the next section as two ordinary sections. On the comparison page where you pick the
-design, you scroll the working first screen to see it open.
+page draws itself, and the pattern already has a centre or a gap to open from, its first
+screen may open into the next section as the visitor scrolls. Claude does this only where
+the opening tells part of the story, such as the pattern's letters opening onto what your
+product makes of them, and never by laying a panel over the picture. The first screen
+fills the whole window. A window in the pattern shows the next section's picture of your
+product, large enough to read. Scrolling widens that window at an even pace until the next
+section fills the screen, and the picture settles into its place there. The first screen's
+words stay until the window's edge comes near them, and the next section's heading appears
+before the window is fully open. The first screen stays in place for one and a half to two
+screens of scrolling, so one turn of the mouse wheel never rushes through it, and the next
+section can be read before that ends. The pattern is drawn from letters prepared once, so
+it keeps up with the window's edge on a large screen; Claude times every frame while
+scrolling through it to check that it never stutters (where the browser has no graphics
+processor, as in a cloud session, the frame times are not judged and the report says so).
+It plays the same way on a phone, where the window opens below the words so they are never
+hidden. Scrolling keeps its normal speed and feel. A visitor who asked for less motion, or
+whose browser runs no scripts, sees the first screen and the next section as two ordinary
+sections. On the comparison page where you pick the design, you scroll the working first
+screen to see it open.
 
 "Settle the look?" offers two answers: settle it, or keep choosing. Before any of this, a whole-site run asks you to
 pick the site's structure, meaning which pages there are and how they link, from 2–3

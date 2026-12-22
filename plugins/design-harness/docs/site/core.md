@@ -1497,8 +1497,7 @@ from the layout component the page imports). A whole-site run's inventory:
   illustration, a gradient), where its colour stands and how strong it is, its type and
   its depth. A capture goes to no image generator. The directions take from that reading,
   through the craft bar's ambition alone (below), how much — how strong the sites' colour
-  is, how much depth they carry, how finished their pictures are and how much moves on them
-  — and never what the sites lead with, their materials or how their product stands
+  is, how much depth they carry, how finished their pictures are — and never what the sites lead with, their materials or how their product stands
   (`docs/site/look.md` → 3a → „The craft bar sets how much, never what"); the compositions
   take from it ambition and finish — what the sites lead with, how strong their colour is,
   their materials, how their product stands and how finished their pictures are — in the
@@ -1520,14 +1519,10 @@ from the layout component the page imports). A whole-site run's inventory:
   framed, tilted or bare, and on what ground); what moves and what
   it tells; and the range of their headline, section-heading and body sizes and of the
   steps between them, from the type tables. Last, the bar's quietest site read as a whole,
-  named by no site and in amounts alone, never what they come from, what moves or how: how
-  strong its colour is, how much depth it carries, how finished its pictures are and how
-  much moves on it — the floor of a round's quiet one and,
+  named by no site and in amounts alone, never what they come from, what moves or how: how strong its colour is, how much depth it carries and how finished its pictures are — the floor of a round's quiet one and,
   under a note that asks for less, of every direction (`docs/site/look.md` → 3a → „The
   craft bar sets how much, never what"). Every count of kinds it gives (what the heroes lead
-  with, what the colour comes from, whether the grounds are light or dark, how the
-  pictures stand, what moves) measures how much the sites carry: the directions agent
-  reads it for how much, never for what to take. With
+  with, what the colour comes from, whether the grounds are light or dark, how the pictures stand) measures how much the sites carry: the directions agent reads it for how much, never for what to take, and what moves on the sites for how well it moves, never for how much a direction must. With
   it, the capture agent copies the likeness
   reading's references (`docs/site/look.md` → 3 → „B. The language"): each site's first
   three slices, `home/index-<width>-s01.png` to `-s03.png`, or, where its `notes.md`
@@ -1582,8 +1577,7 @@ from the layout component the page imports). A whole-site run's inventory:
   agent starts with `design-harness craft-bar snapshot <scratchpad>/craft-bar --need
   <parts>`, the parts this run reads — `home` and `sections` on every run on a page,
   `crops` where it puts a picture of the app beside the craft bar or renders directions
-  (the craft bar's ambition counts how finished the sites' pictures are and what moves on
-  them), `section-crops` where
+  (the craft bar's ambition counts how finished the sites' pictures are, and what moves on them is read for how well it moves), `section-crops` where
   it puts the page's sections beside the craft bar's (2b, item 7), `type` where it
   renders directions or first screens or builds, `page:<kind>` where
   `docs/site/page.md` → 2b, item 7 takes it. That copies each site's capture under
@@ -1989,11 +1983,12 @@ from the layout component the page imports). A whole-site run's inventory:
   nothing of the product, so it is no interactive element either (`docs/site/interactive.md`
   → „It is worth what is in it").
   **A seam between two grounds.** Where two neighbouring sections stand on grounds that
-  differ in lightness (a dark one meeting a light one), a direction may join them with a
-  seam drawn in code instead of a straight edge (`docs/site/look.md` → 3a → „its grounds"):
+  differ in lightness (a dark one meeting a light one), a direction may join them with a seam drawn in code instead of a straight edge, where its
+  card names what the seam adds (`docs/site/look.md` → 3a → „its grounds", „where it
+  moves"):
   a band where the one ground dissolves into the other, drawn as a mosaic in the two
-  grounds' own colours alone. Its marks are of the material a field is made of (blocks,
-  characters, dots; the hero field's words where it has them), each one of the two
+  grounds' own colours alone. Its marks are of a material the page already shows (the characters, words, blocks or dots a picture on the page is drawn in, the hero
+  field's marks where it has one), each one of the two
   colours, opaque: no tone between the two grounds and nothing drawn translucent, which
   reads as dirt. Where the grounds meet, blocks of each run into the other in short runs,
   a word long; beyond, the one ground's marks thin out on the other's, dark marks loose on the light ground and light ones on the dark ground, each on its own
@@ -2003,9 +1998,7 @@ from the layout component the page imports). A whole-site run's inventory:
   quarter of the judging viewport's height deep all along it, its middle line wandering
   across the window, never one straight line; each seam of a page draws its own pattern,
   and the band paints both grounds' own colours at its two ends, so the sections' grounds
-  meet it with no line between. It is an
-  atmosphere, as a field is, showing no fact and claiming none, and it is built as one
-  (above): a `<canvas>` marked `aria-hidden`, plain script or WebGL with no new package, no
+  meet it with no line between. It shows no fact and claims none, as a field does, and it is built as one (above): a `<canvas>` marked `aria-hidden`, plain script or WebGL with no new package, no
   larger than its band at the device's pixel ratio capped at 2, its glyphs measured once
   the page's fonts have loaded, drawn once into a sprite sheet and placed with
   `drawImage`, never set with `fillText` frame by frame, the grounds under it set in CSS
@@ -2038,15 +2031,18 @@ from the layout component the page imports). A whole-site run's inventory:
   a machine whose browser draws without a graphics processor, as a cloud container's
   does, it prints `(not judged: …)` instead, which is no miss, and the run's report says that the piece's smoothness was not judged),
   and once more with `--reduced-motion` beside it, where it must
-  print the same and the band keeps one shape in every frame; its frames are judged as a field's are, by the
-  atmosphere its direction names and beside no craft-bar piece. A seam whose frames
+  print the same and the band keeps one shape in every frame; its frames are judged by what its card says it adds, beside no craft-bar piece. A seam whose frames
   cover a line of text or a picture, that moves at rest, that is blank in a frame where
   its band stands whole in the window, whose band there shows a straight edge, a tone
   between the two grounds, a mark drawn translucent, or a depth outside the bounds above,
   or whose line prints `(STALLS)` (its wheel pass: above), is rebuilt once in a mock, then
   dropped for the straight edge; on the built page it is a miss of the fix rounds (6).
-  **A hero that opens into the next section.** A hero led by a field drawn in code may
-  open, as the page scrolls, into the section after it. At rest the hero fills the window
+  **A hero that opens into the next section.** A hero led by a field drawn in code may open, as the page scrolls, into the section after
+  it, where the field's own shape holds the opening (a centre its marks turn round or
+  gather to, a gap they leave) and its card names what the opening tells (the field's
+  material opening onto what the product makes of it: `docs/site/look.md` → 3a → „where
+  it moves"); never through a shape cut into the field for the purpose, or a panel laid
+  over it. At rest the hero fills the window
   (its stage the window's full height) and the field covers it to every edge, with an
   opening in it, clear of the hero's words, that holds the next section's picture whole at
   a size its smallest words read (9 px or more on the screen), or, on a window too narrow
@@ -2058,8 +2054,8 @@ from the layout component the page imports). A whole-site run's inventory:
   the visitor scrolls, the field grows past the window's edges while the opening widens
   until the next section fills the window (what grows is what the window-sized canvas
   draws), its picture settling into its place in that
-  section's layout and its heading arriving before the opening completes. It tells the
-  visitor that the page's atmosphere opens onto the product, so the picture it carries is
+  section's layout and its heading arriving before the opening completes. It tells the visitor that the field's own material opens onto what the product makes of
+  it, so the picture it carries is
   the next section's picture of the product or of what the product makes, never one made
   for the opening. Its card names it in „where it moves" (`docs/site/look.md` → 3a), and a
   page has one at most, on its hero alone. **How it is built:** the hero and the next
@@ -2104,8 +2100,8 @@ from the layout component the page imports). A whole-site run's inventory:
   Motion built this way is built in the page, not deferred as a paid clip is
   (`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
   picture is built as its still"): every moving piece is filmed and judged from its
-  frames beside the craft bar's moving pieces, save a field drawn in code and a seam between
-  two grounds (above), judged by the atmosphere its direction names, and a hero's depth picture, judged by its own checks
+  frames beside the craft bar's moving pieces, save a field drawn in code, judged by the atmosphere its direction names, and a seam
+  between two grounds, judged by what its card says it adds (above), and a hero's depth picture, judged by its own checks
   (`docs/site/pictures.md` → „Depth pictures"). A direction's live first screen is an
   exception too: its builder sees nothing of the craft bar's sites until the language is set,
   so it films the screen alone, and its motion is judged beside the craft bar's only on

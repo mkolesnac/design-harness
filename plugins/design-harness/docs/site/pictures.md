@@ -397,9 +397,7 @@ function drawWithDepth(gl, section, canvas, picture, video) {
   under less motion.
 - **It is no motion of the spec's list** (`docs/site/core.md` → 5 → „The spec"), as a
   video section's loop is not, and is judged by these checks, not beside the craft bar's
-  moving pieces. A direction it leads moves, so it is never the round's quiet one, save
-  where the ambition counts nothing moving and the quiet one is told by its colour and
-  depth alone (`docs/site/look.md` → 3a → „The craft bar sets how much, never what").
+  moving pieces.
 - **It is decoration:** `aria-hidden`, and the section's words carry its meaning.
 
 ## Video sections
