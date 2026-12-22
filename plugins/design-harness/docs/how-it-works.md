@@ -446,6 +446,11 @@ never rewrites a line you dictated or said to keep. A line that doesn't match yo
 facts is left out. If you dictated that line, Claude uses it as you wrote it and warns you
 in the report.
 
+`/design-harness:create-site` does steps 4 to 6 in a shorter way, so that you wait less. The test
+readers read each version once, as it was first written. Only the version Claude recommends
+is then polished, and the looks are drawn with it. The others stand beside it as first
+written. If you pick one of those, it is polished before the page is built.
+
 **To give Claude real evidence**, export your conversations from wherever they live:
 calls, demos, interviews, support messages or sales notes, as a CSV file or as text. Leave
 out the columns with names, e-mails and phone numbers. Then run

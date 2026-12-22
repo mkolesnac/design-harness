@@ -313,7 +313,9 @@ The site's own agents:
 | Proofreader | 6 | the capture agent has written the built pages' words; a fresh one for the pages a fix changed | every certain slip of spelling, grammar or a name, with the line put right (6 → „Every built page is proofread") |
 
 **What runs together.** The argument agent starts beside the design review; on a run that
-starts a hooks agent, both it and the hooks agent wait for the material agent. The copy
+starts a hooks agent, both it and the hooks agent wait for the material agent. In a creation and
+under `auto` every reading of several arguments, the comparison included, starts in one message
+(`docs/site/page.md` → 3 → „Taken before it is picked, an argument is mended alone"). The copy
 path (writer, then the evaluator, the argument agent's check and the copy reader
 together, then one fix round; of several arguments, each page's readers once its own writer
 has returned — 3 → „The copy path") follows the argument agent and may
@@ -1176,7 +1178,11 @@ from the layout component the page imports). A whole-site run's inventory:
   anything on it is written again (of several arguments, by the register reading too, `docs/site/page.md` → 3 → „The
   register"), and every mark they leave goes back to the writer in one fix round; of several
   arguments, the one the owner picks then gets one more (`docs/site/page.md` → 3 → „The picked
-  argument's round"). A line still marked after the first round reaches the owner with that
+  argument's round"). **In a creation and under `auto`, several arguments have no such round:** each
+  is read once, by all its readers together, and only the one the run takes is mended (`docs/site/page.md` →
+  3 → „Taken before it is picked, an argument is mended alone"), which holds wherever the
+  passages below speak of a fix round of several arguments, of a reading after it or of a reader's
+  second message. A line still marked after the first round reaches the owner with that
   check's words, printed with the lines (step 4) — of several arguments, only the picked
   one's, after its round —, and the build uses it, or the line taken in its place once the
   owner has picked — save a line the argument agent still finds untrue to the product facts or
