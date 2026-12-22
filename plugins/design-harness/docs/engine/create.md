@@ -536,6 +536,8 @@ language, a link of the site's that leads nowhere. These are none:
   readings (`docs/site/interactive.md` → „On the page");
 - words that are not the site's to change: a customer's, a wording the owner fixed or dictated, a
   page of record, a label a picture shows as the app has it;
+- that a customer's quote, the person's photograph with it or the row of customers named is on the
+  page. How it is set may be a flaw, and is mended; it is never replaced or taken out;
 - what a rule of the owner's holds in place: the narrower fix the rule allows is then the fix
   (`docs/engine/steps.md` → 3 → „A P1 or P2 finding whose recommended fix a binding rule blocks");
 - a link waiting for a page of the queue („A part's start and end" → „Its links"), and another
@@ -603,12 +605,16 @@ for each page outside the site is checked") is taken after this.
 
 **What always stands**, before the build and after it: the header, the footer, the hero, the
 problem, the close, the ground the look leads with, and a section whose content is what the visitor came to use or to read
-(a form, a tool, a price table, questions and answers, a legal text). It is never taken out. Where its plain form
+(a form, a tool, a price table, questions and answers, a legal text), and a section that holds a customer's quote alone. It is never taken out. Where its plain form
 fails too, the hero, the problem and the close stand as their words alone on the look's quietest ground, and
 the others in their plain form.
 
 On a site being replaced, a carried row that stood in a part taken out or left out is given a place elsewhere
 on the page, or is returned as left out, with why, as any row that goes (2b).
+
+On any site, a customer's quote that stood in a part taken out or left out is placed again
+(`docs/site/page.md` → 3 → „Proof from peers always has a place"). The row of customers named keeps
+its place under the hero's button; in a hero of words alone it gives their names in place of their logos.
 
 One implementer builds all of it. A new picture is made and read before it is given one, by the
 agent that draws the page's screens at C (a fresh one with its brief) and the picture reader; a new
@@ -621,7 +627,7 @@ line comes from the copy path.
 | A picture | Another picture of the same claim, the thing itself whole on a quiet ground |
 | A ground, a glow, a texture or another effect | The look's quietest ground |
 | A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
-| A section | Its heading, its sentence and one picture that has passed its reader, arranged as a section of the page that passed |
+| A section | Its heading, its sentence and one picture that has passed its reader, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |
 | A form, a tool, a price table, questions and answers | The same fields, rows and answers, each asking, saying and sending what it did, in one column or one plain table on the look's quietest ground |
 | The header, the footer | The logo, every link and the one button in plain rows on the page's own ground |
 | A line of text | The point said in one shorter sentence |

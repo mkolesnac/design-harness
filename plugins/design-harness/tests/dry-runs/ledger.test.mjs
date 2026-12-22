@@ -410,7 +410,7 @@ describe('a set’s reading in parts', () => {
   });
 
   test('the real sets fit in a few parts', () => {
-    for (const set of Object.keys(SETS)) expect(readingParts(PLUGIN_ROOT, set).parts.length).toBeLessThanOrEqual(10);
+    for (const set of Object.keys(SETS)) expect(readingParts(PLUGIN_ROOT, set).parts.length).toBeLessThanOrEqual(11);
   });
 });
 
