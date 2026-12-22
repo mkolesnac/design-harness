@@ -201,7 +201,7 @@ work in this tree, on its port and (where the surface signs in) its account. Eve
 agent prompt carries these three rules verbatim — a blind agent's too (0 → „The surface's own
 rules"), save a reading run through `design-harness blind-read`, whose reader runs no
 command and whose question file is the procedure's alone: it says nothing about what
-the agent judges (a deputy's own agents' prompts also carry its done-file line, which
+the agent judges (the prompts of a deputy's agents that work beside it also carry its done-file line, which
 their own agents do not get: `docs/engine/deputy.md` → „Waiting on your agents"):
 
 - **Wait for your own commands before you return.** Run each command in the

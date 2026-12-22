@@ -724,10 +724,14 @@ stylesheet as built are what its first screens are drawn in and checked against 
     replace a point, since nobody has picked these sections yet; then every mark goes to its writer
     at once; then the new lines are read once, and a first screen that still does not pass is
     written and read once more („What a first screen must pass"). Where its first screen
-    passes only now, the argument is recommended all the same.
+    passes only now, the argument is recommended all the same. Which new line is taken, and who
+    puts it into the file, is as the next passage says; a line written for a replaced point or a
+    changed note of the hero has no earlier line to fall back on, and is left out only where it
+    FAILs or is untrue.
   - **The others reach the owner as they were written**, their places and their weak spots under
     them. The question says so (`docs/engine/create.md` → „Its stops"), and that the one they pick
-    is polished before it is built: that is its own round, before C.
+    is polished before it is built: that is its own round, before C. A new round of arguments the
+    owner asks for is read the same way, and none of it is mended before they have picked.
 - **The picked argument's round — one more, on the lines that will ship.** Every argument
   gets one fix round, since all but one are dropped (none before this one, where the run takes an argument itself: above). Once the owner has picked one (under
   `auto`, and in a creation, whose looks are drawn before the pick, once the run has taken the

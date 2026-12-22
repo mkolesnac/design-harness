@@ -217,7 +217,7 @@ creation's id>` names it) is gone on with first, whatever `config show` names
 next step's worktree starts from that commit.
 
 A correction the owner sends, at any point of the creation, to a line setup's report lists
-as „Drafted for you" or „Drafted from the code" is written as `docs/engine/setup.md` → „Step 5 — Check,
+as „Drafted for you" or „Drafted from the code", or to the sites of its „The craft bar", is written as `docs/engine/setup.md` → „Step 5 — Check,
 report and commit" says, in the creation's worktree once it exists, and committed on its branch, so the
 runs after it read the corrected records.
 
@@ -712,7 +712,7 @@ from the same run started by the owner only here:
     your <page> use?", the arguments stop's question, its options, marks and text as
     `docs/site/page.md` gives them, the capabilities and the frustrations the owner may
     leave out or strike among its text („Nothing is left out without asking"), and, in one sentence,
-    that the recommended one is polished already and another is polished once it is picked. An argument
+    that the one the looks are drawn in is polished already and another is polished once it is picked. An argument
     other than the recommended one, picked as it stands, is the run's argument from C on, once its own round is done,
     the screens drawn in its words in the picked look; the language's two screens keep the
     words they were drawn in. An „Other" answer to the message question that changes,
