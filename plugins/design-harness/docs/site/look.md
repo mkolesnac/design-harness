@@ -198,7 +198,8 @@ pick".
     numbered with it. One that still asks for a lot is below the craft bar's floor (a
     sketch too, and where no gallery reading ran): its direction is written again once
     with less to read, and replaced where that does not lift it, as the gallery passage
-    below says. So is one made again for the readings below
+    below says. A pair redrawn for the owner's change, or two combined, is neither written
+    again nor replaced for it: the reader's words go in its caption. So is one made again for the readings below
     that asks for a lot when it is read here once more; what the reader says beside these
     two goes with the return and redraws nothing. A reading that fails redraws nothing.
   - **Then the renders are read for likeness to the craft bar** (3a → „The craft bar is
@@ -257,7 +258,9 @@ pick".
     differ under a pin), and never
     towards the gallery picture the reader names closest, and both its screens are
     rendered again, once, however often a broken rule or the likeness reading had them
-    rendered before. The renders made again are read once more, alone, for likeness as above, in folders numbered on from
+    rendered before; the reading for how much a render asks to be read (above) and this
+    one share that one rewrite, so a direction written again for either that either still
+    places below the floor is replaced. The renders made again are read once more, alone, for likeness as above, in folders numbered on from
     the last, and against the same gallery, into `<scratchpad>/gallery-2/` the same way.
     One the likeness reading names only there is not written again for it: where it stays,
     it goes on the sheet with the site it reads as in its caption. **A direction still
