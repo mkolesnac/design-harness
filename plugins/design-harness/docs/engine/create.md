@@ -700,7 +700,8 @@ from the same run started by the owner only here:
     in the recommended argument and the message is picked with the look; the run goes on in
     the argument that stop would mark „(Recommended)" (today's where „Keep today's argument"
     carries the mark, else the first in their order), and the directions are drawn in it, its round
-    run first (`docs/site/page.md` → 3 → „The picked argument's round"). The
+    run first (`docs/site/page.md` → 3 → „The picked argument's round"), the others left as they
+    were written (there, „Taken before it is picked, an argument is mended alone"). The
     message before the language sheet's call links both sheets, the arguments' (drawn again
     first from the files as they then stand, where the round changed a line:
     `docs/site/page.md` → 4 → „The sheet") and the language's, as `docs/engine/steps.md` → „A choice between pictures is made on one sheet"
@@ -708,7 +709,8 @@ from the same run started by the owner only here:
     „Which look should your site have?", as that stop has it, and „Which version should
     your <page> use?", the arguments stop's question, its options, marks and text as
     `docs/site/page.md` gives them, the capabilities and the frustrations the owner may
-    leave out or strike among its text („Nothing is left out without asking"). An argument
+    leave out or strike among its text („Nothing is left out without asking"), and, in one sentence,
+    that the recommended one is polished already and another is polished once it is picked. An argument
     other than the recommended one, picked as it stands, is the run's argument from C on, once its own round is done,
     the screens drawn in its words in the picked look; the language's two screens keep the
     words they were drawn in. An „Other" answer to the message question that changes,

@@ -663,7 +663,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
     to chat.
 - **The arguments, compared — which one makes this visitor read on.** An argument read
   alone gets a polite yes; a visitor has other pages open. Once every argument's lines are
-  final (the copy path's fix round and the checks after it, the register's among them, done), three fresh agents start
+  final (the copy path's fix round and the checks after it, the register's among them, done; as
+  they were written, where only the one taken is mended: below), three fresh agents start
   together, each a **comparison reader** that has seen nothing of the run. Each gets one
   file and the site's visitor's paragraph (`surfaces.<s>.records.reader`, its
   `## understand`; with no such record, one written from `PRODUCT.md` → Users and, for what
@@ -700,8 +701,35 @@ stylesheet as built are what its first screens are drawn in and checked against 
   passage then names the recommended argument (a creation's looks drawn before the pick, a
   third answer, `auto`), it is the first in order, which the run goes on in and calls that,
   never recommended, and its report says why.
+- **Taken before it is picked, an argument is mended alone.** In a creation (its looks are drawn
+  before the owner picks: `docs/engine/create.md` → „Its stops") and under `auto`, the run goes on
+  in one argument before anybody has picked one. All but one are dropped, and each round that
+  mends them all keeps the owner waiting. So there every argument is read once, as it was
+  written, and only the one taken is mended:
+  - **All the readings start in one message**, once every writer is back and the `Picture` lines
+    are in (`docs/site/core.md` → 3 → „The writer"): the argument agent's check of every page, each
+    argument's copy reader and its register reader, and the three comparison readers, who read the
+    arguments as they were written. A copy reader gets what its messages would have given it
+    (`docs/site/core.md` → 3 → „The copy reader") as three files — the first screen and the
+    headings; every section whole; the visitor's paragraph and the door — and is told to open them
+    in that order, to write down its answers to one before it opens the next, and not to change
+    them afterwards. A register reading that names lines in both groups of the sheet is not taken again.
+  - **No argument has a fix round here**, and none of its points is replaced or taken out: its
+    marks wait in the run's files. The arguments are put in order at once, by what these readings
+    said („The order of the arguments", above), and the run goes on in the one it takes. Where
+    that is today's, none is mended.
+  - **The round of the one taken is then its first fix round** („The picked argument's round",
+    below), run as `docs/site/core.md` → 3 → „The copy path" has a fix round: a point nobody wants,
+    a no and a first screen that leaves an answer out go to the argument agent first, which may
+    replace a point, since nobody has picked these sections yet; then every mark goes to its writer
+    at once; then the new lines are read once, and a first screen that still does not pass is
+    written and read once more („What a first screen must pass"). Where its first screen
+    passes only now, the argument is recommended all the same.
+  - **The others reach the owner as they were written**, their places and their weak spots under
+    them. The question says so (`docs/engine/create.md` → „Its stops"), and that the one they pick
+    is polished before it is built: that is its own round, before C.
 - **The picked argument's round — one more, on the lines that will ship.** Every argument
-  gets one fix round, since all but one are dropped. Once the owner has picked one (under
+  gets one fix round, since all but one are dropped (none before this one, where the run takes an argument itself: above). Once the owner has picked one (under
   `auto`, and in a creation, whose looks are drawn before the pick, once the run has taken the
   recommended one; another that the owner then picks there has its own round before C), and before anything is drawn, each of
   its lines that a check still marks goes to its writer once more, with the check's words (the
@@ -711,7 +739,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   counts where it stands on the line as the owner read it, not where the first round answered
   it; a phrase the copy reader could not explain in either of its readings still counts where
   the line still holds it, and is more than an `edit`.
-  - **The owner picked these sections,** so none is given another point or taken out now: one
+  - **The owner picked these sections** (not where the run took the argument itself: above), so none is given another point or taken out now: one
     still marked as how the product works goes to the writer with the rest, and is printed
     with its mark where it stands.
   - **What is not sent:** a line the owner worded or said to keep;
