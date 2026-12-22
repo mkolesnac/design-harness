@@ -5,7 +5,8 @@ the diagnosis, what each returns, the synthesis, the score and its record, sever
 the two passes a builder makes on its own work, the craft floor and polish. The steps
 say when each runs, who runs it and what it is handed (`docs/engine/steps.md` → 3, 5
 and 6); a surface's procedure adds to a return or leaves a part out (a README runs no
-Assessment B, a new screen none before step 6). Each section is read by whoever the step
+Assessment B, a new screen none before step 6, nor a site that is only its starter page:
+`docs/site/core.md` → 3). Each section is read by whoever the step
 that uses it hands it to, and „Assessment A — design review" comes with „The score",
 „Severity", „Heuristics", „Cognitive load" and „Personas". `PRODUCT.md` and the standing
 decisions it records outrank every rule here they contradict, and a page is looked at

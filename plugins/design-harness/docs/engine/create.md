@@ -187,7 +187,7 @@ setup commits and this creation's worktree starts from the project's own branch,
 **How long it takes.** A site takes hours, most of them without a word, so the owner is told what
 to expect, in the run's own words, at three points, each as a rough length and never a promise:
 
-- **at the start** (item 3): setup's questions come in the first half hour; then Claude works
+- **at the start** (item 3): setup's questions, where step 1 runs, come in the first half hour; then Claude works
   alone for one to two hours before it asks for the message and the look; the homepage then takes
   another two to three hours; each other page comes after it, by itself. They can leave
   meanwhile: the question waits for them;

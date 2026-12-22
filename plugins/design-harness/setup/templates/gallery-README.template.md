@@ -20,7 +20,7 @@ the run's is.
 ## references/
 
 The craft bar's product pictures and designed graphics, cut out whole from each site's
-homepage by design-harness's setup on {{date}}, each with its site, and the owner's
+homepage by design-harness, each with its site, and the owner's
 reason where `PRODUCT.md` → „The craft bar" quotes one.
 
 {{references}}

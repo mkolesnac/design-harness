@@ -623,7 +623,8 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
   „B. The language") or `/design-harness:lessons` names for a reaction none of them
   names (`docs/engine/steps.md` → 8).
 - **Written by:** setup (on a `site` surface the folders, the README
-  and the craft bar's crops in `references/`; on a `ui` surface the README alone); on a `site` surface, the run at the steps `docs/site/core.md` → „What
+  and the craft bar's crops in `references/`, which in a creation the homepage's run files:
+  `docs/site/core.md` → 7; on a `ui` surface the README alone); on a `site` surface, the run at the steps `docs/site/core.md` → „What
   the site adds to the shared steps" → 5 → „The owner's reactions" names,
   `/design-harness:lessons` for the anchors that passage names (a piece into `anchors/`,
   a section into `anchors/sections/`, on the owner's yes), and
