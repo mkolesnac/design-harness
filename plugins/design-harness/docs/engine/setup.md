@@ -412,8 +412,8 @@ gives, in place of this one.
 code" lists or to the sites of „The craft bar", is written as those items say (sites the owner
 names, `(picked by the owner, <today>)`; crops already in `references/` of a site no longer
 listed go with it, their lines in the gallery's `README.md` too, which then says „Not cut yet: the
-first design run that draws new looks for the site files the craft bar's pictures here." where none
-is left) and committed in a commit of its own,
+first design run that draws new looks for the site files the craft bar's pictures here." where no
+crop is left, or, where no site is listed any more, S5's „None: …" line) and committed in a commit of its own,
 `design-harness: correct <the records' names>`: in the worktree of the run that goes on, once
 it has entered one, on its branch, so the rest of the run reads the corrected record; else on
 the branch the setup committed to.

@@ -697,13 +697,13 @@ from the same run started by the owner only here:
   - **The message and the look, in one call.** The arguments stop (`docs/site/page.md` →
     „Where a site run stops" → „The arguments, as text") is not asked on its own: its
     message is printed as that stop has it, with its sheet, saying that the looks are drawn
-    in the recommended argument and the message is picked with the look; the run goes on in
-    the argument that stop would mark „(Recommended)" (today's where „Keep today's argument"
+    in the first of them and the message is picked with the look; the run goes on in
+    the argument that passage takes (today's where „Keep today's argument"
     carries the mark, else the first in their order), and the directions are drawn in it, its round
     run first (`docs/site/page.md` → 3 → „The picked argument's round"), the others left as they
     were written (there, „Taken before it is picked, an argument is mended alone"). The
     message before the language sheet's call links both sheets, the arguments' (drawn again
-    first from the files as they then stand, where the round changed a line:
+    first from the files as they then stand, where the round changed a line or whether the first is marked:
     `docs/site/page.md` → 4 → „The sheet") and the language's, as `docs/engine/steps.md` → „A choice between pictures is made on one sheet"
     has a call that asks about several things link each. The language sheet's call (`docs/site/look.md` → „Where a site run stops") then holds two questions:
     „Which look should your site have?", as that stop has it, its pictures still and the motion of the
@@ -713,7 +713,7 @@ from the same run started by the owner only here:
     `docs/site/page.md` gives them, the capabilities and the frustrations the owner may
     leave out or strike among its text („Nothing is left out without asking"), and, in one sentence,
     that the one the looks are drawn in is polished already and another is polished once it is picked. An argument
-    other than the recommended one, picked as it stands, is the run's argument from C on, once its own round is done,
+    other than that one, picked as it stands, is the run's argument from C on, once its own round is done,
     the screens drawn in its words in the picked look; the language's two screens keep the
     words they were drawn in. An „Other" answer to the message question that changes,
     combines or turns down the arguments is answered as that stop's „Other" is, its next

@@ -111,7 +111,8 @@ the conductor starts that agent for you: write its whole prompt, its done file's
 hyphens>.md`, remove its done file, note the done file's path in `run.md`, and return the question as `NEXT: ask <the question's file>
 beside <that prompt file>`. You then go on with the answer, and wait for the agent's done file
 where the procedure needs what it returns. Told that it failed, you hand it over once more beside
-your next question, or, where no question is left, start it yourself, once.
+your next question, or, where no question is left, start it yourself, once; failing again, it counts as having found
+nothing.
 Where an agent of your own still works when a question comes (in a setup no creation started, the
 craft-bar captures), the question waits for it.
 

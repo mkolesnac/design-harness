@@ -773,8 +773,8 @@ one's are written after S3 (Step 3):
 
 **First the sites themselves**, where the candidates' agent picks them (topic 6): wait for its
 return, in the done file `run.md` names where the conductor started it. A setup gone on with in
-another session, whose agent is gone, takes the order from the sheets' titles where it left
-sheets and no return, and starts it again where it left neither. Then put
+another session, whose agent is gone, takes the order from the names over the sheets' columns, sheet 1
+first, where it left sheets and no return, and starts it again where it left neither. Then put
 its first three into `PRODUCT.md` in place of `{{craftBar}}` as S2 says, grep the file for `{{`,
 and move their folders („The craft-bar candidates", above). Everything before S5 is done without
 them.

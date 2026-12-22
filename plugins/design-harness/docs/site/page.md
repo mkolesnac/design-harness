@@ -727,20 +727,22 @@ stylesheet as built are what its first screens are drawn in and checked against 
     at once; then the new lines are read once, and a first screen that still does not pass is
     written and read once more („What a first screen must pass"). Where its first screen
     passes only now, the argument is recommended all the same. Where it does not pass even then,
-    the run still goes on in it, and the mark goes to the next in the order whose first screen
-    passed as written, or to none where none did („Only an argument whose first screen passed",
-    above). Which new line is taken, and who
+    the run still goes on in it, and the question is asked as where none passed („Only an
+    argument whose first screen passed", above), real evidence or the owner's note aside: no
+    argument is marked, and its text says what the first version's first screen still leaves
+    unsaid. So the mark is on the argument taken or on none. Which new line is taken, and who
     puts it into the file, is as the next passage says; a line written for a replaced point or a
     changed note of the hero has no earlier line to fall back on, and is left out only where it
     FAILs or is untrue.
   - **The others reach the owner as they were written**, their places and their weak spots under
     them. The question says so (`docs/engine/create.md` → „Its stops"), and that the one they pick
     is polished before it is built: that is its own round, before C. A new round of arguments the
-    owner asks for is read the same way, and none of it is mended before they have picked.
+    owner asks for is read the same way, and none of it is mended before they have picked: it is put in
+    order in the two groups, as in any other run.
 - **The picked argument's round — one more, on the lines that will ship.** Every argument
   gets one fix round, since all but one are dropped (none before this one, where the run takes an argument itself: above). Once the owner has picked one (under
-  `auto`, and in a creation, whose looks are drawn before the pick, once the run has taken the
-  recommended one; another that the owner then picks there has its own round before C), and before anything is drawn, each of
+  `auto`, and in a creation, whose looks are drawn before the pick, once the run has taken
+  one; another that the owner then picks there has its own round before C), and before anything is drawn, each of
   its lines that a check still marks goes to its writer once more, with the check's words (the
   argument agent's as a changed line of the brief): a FAIL or an `edit` of the evaluator with
   its rewrites, a flag of the copy reader, a mark of the argument agent's check, a word of the
@@ -1344,7 +1346,7 @@ what the sheet cannot:
   strikes picks no argument: every argument's lines that rest on it are written again and the
   question is asked again, as 3 → „Nothing is left out without asking" says.
 - **Under `auto`** no sheet is made and nothing is asked. Once the taken argument's round is
-  done, step 4 prints that argument's name and what it promises, why it is the recommended one,
+  done, step 4 prints that argument's name and what it promises, why it was taken,
   its lines with the marks that stand, the names of those passed over, and items 3 and 4 of
   the message, without item 3's versions that hold an untrue line; where today's argument is taken, its changed lines as `docs/site/core.md` → 4
   → „The lines with their runners-up" says.

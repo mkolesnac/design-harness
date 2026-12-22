@@ -447,8 +447,9 @@ facts is left out. If you dictated that line, Claude uses it as you wrote it and
 in the report.
 
 `/design-harness:create-site` does steps 4 to 6 in a shorter way, so that you wait less. The test
-readers read each version once, as it was first written. Only the version Claude recommends
-is then polished, and the looks are drawn with it. The others stand beside it as first
+readers read each version once, as it was first written. The version the three test visitors
+rank first is then polished, even if the first-time reader said "no" to it, and the looks are
+drawn with it. The others stand beside it as first
 written. If you pick one of those, it is polished before the page is built.
 
 **To give Claude real evidence**, export your conversations from wherever they live:
@@ -920,7 +921,7 @@ The pink, rounded boxes are where you answer questions.
   pages the site has, then designs and builds the homepage, and lists the other pages to
   build. On a new site it decides the pages without asking you, because nothing is public yet
   and a page is easy to add or remove later. When you replace a site, you pick them. You pick the page's message and one of three
-  looks in one set of questions: the looks are still pictures, drawn with the message Claude recommends,
+  looks in one set of questions: the looks are still pictures, drawn with the message the test visitors ranked first,
   and you can pick another message beside the look. Where the run draws a picture or a
   screen in several versions, Claude takes the one it recommends, and the report names the
   one it passed over, so you can ask for that instead. Then it builds the homepage and checks it.
