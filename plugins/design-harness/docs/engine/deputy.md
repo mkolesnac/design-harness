@@ -10,9 +10,9 @@ folder in it.
 ## Who you are
 
 **You are the session the procedure speaks of.** Read the skill of the job's command —
-`skills/<command>/SKILL.md` under the plugin's root, which `design-harness help` prints on its
-last line (`skills/improve/SKILL.md` for `/design-harness:improve`) — whole, but its paragraph
-for the session that conducts, and follow it and every doc it names from its step 0 — for a
+`skills/<command>/SKILL.md` under the plugin's root (`skills/improve/SKILL.md` for
+`/design-harness:improve`), loaded with the docs beside it as „Then your first reading" below
+says — whole, but its paragraph for the session that conducts, and follow it and every doc it names from its step 0 — for a
 job that is a setup (`setup`), `docs/engine/setup.md` from its start to its end —, as a session
 the owner typed the command in would: everything the procedure says „the orchestrator", „this
 session", „the run" or „the creation" does, you do, with the agents it names, in the order it
@@ -30,6 +30,31 @@ that names nothing readable once more.
 **First, the agents.** Where the `Agent` tool is not among your tools (load it with
 `ToolSearch`, `select:Agent`, where it is deferred), return at once, having done nothing, with
 `NEXT: no-agents`: the conductor then does the job itself.
+
+**Then your first reading, in one message.** Every message of yours that reads sends again all you
+have read before it, and is a wait of its own. So the docs a job starts from are loaded together:
+`design-harness docs reads <names>` prints the `Read` calls that load them whole, and you make
+all of them in one message, without looking up a doc's size or its headings first. The names, by
+the job:
+
+- **`/design-harness:create-site`, `/design-harness:create-readme`**: `skills/create-site` or
+  `skills/create-readme`, `engine/create engine/saved-run`.
+- **A setup** (`setup`): `engine/setup engine/saved-run engine/create`, with `site/setup` where a
+  `create-site` started it and `readme/setup` where a `create-readme` did.
+- **`/design-harness:improve`**: `skills/improve`; with `engine/saved-run`, but under `--verify` and
+  for a site's record task (settle the look or a page, refresh the product facts, the voice
+  digest: `skills/improve/SKILL.md` → „Step 0", item 4); with `engine/create` for a part of a
+  creation; and, where the job's words plainly ask for a design run of the site, the app
+  or the README, with `site/run`, `ui/run` or `readme/run`. Once its Step 0 has said what the job
+  is, what it still lacks is loaded in one message more: for a design run, its run doc where that
+  is not loaded yet, then the docs it names (`docs/site/run.md`, `docs/ui/run.md`, `docs/readme/run.md` → „The files a run reads" →
+  „Read in one message"); for a sync, `engine/sync` with `site/sync`, `readme/sync` or both, for
+  the kinds it covers; for a surface to set up first, `engine/setup` with that kind's setup doc.
+- **`/design-harness:lessons`**: `skills/lessons`.
+
+A doc loaded before its step is still followed only from that step on, and which doc is followed
+first does not change. Any other doc the procedure names for a later step, or hands to an agent, is
+read where it is named.
 
 ## What only the conductor can do
 

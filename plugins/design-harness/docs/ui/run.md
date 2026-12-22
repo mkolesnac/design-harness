@@ -137,6 +137,11 @@ numbers:
    a file the section names is read where it says. A `PRODUCT.md` without the section
    adds nothing.
 
+**Read in one message.** Once step 0 has the scope and, on a whole-surface run, its area,
+the docs of items 1 to 5 not read yet are loaded together: `design-harness docs reads engine/steps ui/core <those of items 3 to 5 the run
+takes>` prints the `Read` calls that load them whole, all made in one message. They are followed
+in the order above.
+
 ## Where a product-UI run stops
 
 Only at the stops `docs/ui/core.md` → „Where a product-UI run stops" lists; the run stops

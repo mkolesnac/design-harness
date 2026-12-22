@@ -122,6 +122,11 @@ numbers:
    a file the section names is read where it says. A `PRODUCT.md` without the section
    adds nothing.
 
+**Read in one message.** Once step 0 has let the run go on, the docs of items 1 and 2 not
+read yet are loaded together:
+`design-harness docs reads engine/steps readme/core` prints the `Read` calls that load them whole,
+all made in one message.
+
 A README run reads neither `docs/readme/sync.md` nor any file of `docs/site/` or
 `docs/ui/`, save what `docs/engine/setup.md` → „The everyday section" names where it writes another
 surface's section (`docs/engine/steps.md` → 5 → „The everyday sections"). Where its top picture is a

@@ -18,7 +18,7 @@ with a passage is worth nothing, and a failure you report must name the passage 
 **You change no file.** No edit, no write, no commit, no `git` command that writes, no
 browser, no network, no subagent. Bash is for reading only: `ls`, `wc`, `sed -n`,
 `git log`/`git show` on the plugin's repository, and `<plugin root>/bin/design-harness
-docs path <name>` where a run reads a doc through it.
+docs path <name>` or `docs reads <name>…` where a run reads docs through it.
 
 ## What you are given
 

@@ -40,7 +40,7 @@ this job and every later one of the session.
 ## The first question of a new site
 
 A new site in an empty repository needs one answer before anything else: where the product can
-be read about. A deputy reaches that question only after minutes of reading, so the conductor
+be read about. A deputy reaches that question only after its own reading, so the conductor
 asks it at once. For `/design-harness:create-site` typed with nothing after it, it first runs,
 in one Bash call:
 

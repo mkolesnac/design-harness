@@ -969,6 +969,8 @@ terminal. The ones every procedure uses:
   „What `config show` adds").
 - `design-harness docs path <name>` — a plugin doc's absolute path, to hand an agent
   (`engine/steps`, `site/core`, `ui/core` …).
+- `design-harness docs reads <name>…` — the `Read` calls that load the named docs whole, one a
+  line, a long doc in several ranges, to make all in one message; `skills/<name>` names a skill.
 - `design-harness login <s>` — a `ui` surface's saved sign-in („The saved sign-ins").
 - `design-harness show <file>[::<label>]…` — opens a sheet or a picture in the system's
   picture viewer, where a person is there to see it (a page it never opens), and prints its markdown link line to paste
