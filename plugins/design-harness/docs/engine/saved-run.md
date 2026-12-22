@@ -223,6 +223,9 @@ with it there: the run stops at once, with one line saying so.
    root or a record of the surface, and the worktree is a design run's or a creation's own, the run brings
    them in (a sync brings in nothing, since what it checks is the commit it started at,
    and a setup has no worktree; a creation does it before it takes up a part): `git merge --no-edit <the commit the main tree sits on>`.
+   Where the last finished step is phases built side by side whose files are not committed yet,
+   they are committed first, in one commit, by an agent, since a resume after the merge would
+   no longer put them back (`docs/engine/steps.md` → 5 → „Phases built side by side").
    A conflict is given up (`git merge --abort`): the run goes on from the commit it
    started on, and the report says the branch will conflict. After a merge, only what the
    changed files reach is done again, once items 4 and 5 have given the run its settings,
