@@ -2880,8 +2880,10 @@ passes when:
     scaffold's placeholder: `docs/site/page.md` → „Where a site run stops" → „The
     arguments, as text");
   - with no current site (the scaffold's placeholder page, no candidate in `IDENTITY.md`),
-    the language sheet, Assessment A's „today's page" and „Keep today's language" each
-    follow a stated fallback;
+    the language sheet and „Keep today's language" each follow a stated fallback, and neither
+    Assessment A nor B runs at the diagnosis (`docs/site/core.md` → 3 → „A site that is only its
+    starter page is not reviewed at the diagnosis"), step 4 printing „A new site: no before
+    score";
   - with no site in „The craft bar" (`surfaces.site.craftBar` empty), the section lists,
     crops and type tables are skipped and step 4 says so, and the craft-bar readings
     place nothing; with no anchors and an empty gallery, the readings of pieces place
