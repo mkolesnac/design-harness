@@ -465,7 +465,11 @@ two of its states and without script, beside the still (`docs/site/interactive.m
   section turned down for what it says rather than how it looks, is no anchor. Nothing
   else is filed as a reaction's picture, at the learnings neither; a criterion, a token
   or a procedural rule is still proposed there (`docs/engine/steps.md` → 8).
-- **Consecutive builders:** the first also takes the hero.
+- **Consecutive builders:** the first also takes the hero. Of phases built side by side
+  (`docs/engine/steps.md` → 5), the parts are the page's sections, each a component of its own
+  whose layout stands in its scoped style block (`docs/site/records.md` → „The code's rules");
+  the shared classes, their lines in the role index and the page that places the sections are
+  the first phase's, `DESIGN.md` and the other records the closing phase's.
 - **The implementer's skill and checks:** 5 → „The implementer".
 
 ### 6 — Verify

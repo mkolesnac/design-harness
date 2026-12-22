@@ -562,7 +562,8 @@ about the look alone nor a change inside one part of the site reads every page f
 structure and asks the structure before the arguments are written, a page or URL goes
 only on the owner's pick at that stop, and a structure the owner picks is built in the
 run through the shared step 5's Route B — a plan agent's phased spec, one implementer per
-phase in turn, the surface's `checks` after each — and never through a command of the
+phase, in turn but for phases marked side by side, the surface's `checks` after each phase or
+each such group — and never through a command of the
 project's.
 
 ### Settings and records
@@ -1209,8 +1210,9 @@ candidates and their stops.
 - **Passes when:** the note about structure is answered at the structure stop; every URL
   that goes has its 301, made as `site/CLAUDE.md` says redirects are made, and is built
   only on the owner's pick; the structural tier and the site-wide tier are built through
-  one plan, in the run (Route B: a plan agent's phased spec, one implementer per phase in
-  turn, `surfaces.web.checks` after each); the pick is the owner's word for every page it
+  one plan, in the run (Route B: a plan agent's phased spec, one implementer per phase, the
+  phases that share no file side by side, `surfaces.web.checks` after each phase or each such
+  group); the pick is the owner's word for every page it
   changes; the note is answered on the screen.
 
 ### S17 — „the pictures of the app look unfinished", the whole site
