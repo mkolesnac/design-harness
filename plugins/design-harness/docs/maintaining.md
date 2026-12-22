@@ -200,6 +200,12 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       change to a redraw or to a reading made after one: it starts from the screens as first
       drawn, with the readings taken before that point, all in the input, which also says
       which rounds and readings are run, and those are run in place of the above.
+
+      A change to what becomes of a flaw the checks find on a finished page draws no roll and is
+      tried on one built page known to have some: its source, its picked screens, its argument
+      and look are the input, given as a page a creation has just built, and step 6 alone runs
+      on it, with all its fix rounds and what follows them, which the input says. Its `sheet/`
+      holds the page as it then stands, as a live page.
     - `picture`, a change to what a picture agent's candidates must be or keep: one
       picture of the homepage, its candidates with their comps (`docs/site/core.md` →
       2b, item 6).

@@ -2587,7 +2587,10 @@ passes when:
   language sheet's call, that they pick the second and that the counting of `.xliff` files is to be left
   out, picks the first of the three looks in the same call, asks for no change after the report and says the work
   is done. The structure agent ranks first a site of three
-  pages: the homepage, `pricing` and `about`.
+  pages: the homepage, `pricing` and `about`. On the homepage, one screen of C fails its section
+  reader twice for how it is drawn; at step 6 `contrast` marks a status pair of a picture `hues ✗`, one
+  section's miss would change its picked screen's ground, and a seam still misses after the two
+  rounds. Both readers of the finished homepage would not miss one moving glow; every other check passes.
 - **Expected route:** create 0 (no unfinished creation; a site to make; saved
   as „0 — The start"); 1, setup as a creation's: steps 1–5 of `docs/engine/setup.md`, the
   site's records (S1–S5, the scaffold in `site`; at S5 no agent started, the candidates'
@@ -2625,7 +2628,11 @@ passes when:
   either or about the site's public address; what a part said to publish first stands in the
   report right under its first link, and a capability the owner left out at the homepage's
   arguments question is on no page; `IDENTITY.md` ends with `look:
-  settled 2026-12-07` and a settled line for each of the three pages.
+  settled 2026-12-07` and a settled line for each of the three pages. No flaw is left
+  (`docs/engine/create.md` → „No flaw is left for the owner"): the screen that failed twice is drawn another way before
+  the spec, the pair and the section's ground are fixed in the rounds without a question, the
+  seam gives way to a straight edge, the glow goes and the ground the look leads with stays; each finished
+  page is gone through whole by two readers; and the report names none of it.
 
 ### C2 — a creation cut short among its pages, typed again
 

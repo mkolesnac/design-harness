@@ -198,8 +198,7 @@ to expect, in the run's own words, at three points, each as a rough length and n
   returns: nothing is asked for the next one to two hours, and then the message and the look are
   (the site's structure before them on a site being replaced);
 - **once the message and the look are picked** (4), by the homepage's run: the homepage takes two
-  to three hours from here, with nothing to answer unless the last check finds something whose
-  fix would change the look they picked.
+  to three hours from here, with nothing to answer.
 
 A README's creation says none of this.
 
@@ -326,7 +325,8 @@ started by the owner only where this doc says:
 - **Two choices are asked, in one call**: the message and the look, at the language sheet
   (below, „A part's start and end" → „Its stops"). The first screens, the redrawn pictures, a new
   set of photographs and a fix a binding rule blocks take the run's recommendation, unasked,
-  each runner-up named in the report; after the build is asked as its doc says.
+  each runner-up but a blocked fix's named in the report; what the run's own checks find is asked nowhere (below, „No
+  flaw is left for the owner").
 - **Its end** (below, „A part's start and end"): no settle question and no lessons.
 
 **On a site being replaced**, besides:
@@ -342,7 +342,7 @@ started by the owner only where this doc says:
 - **A page of record stays**, at its address and with its words: no structure removes it or merges it into another. It takes
   the new look's frame and head, as every page does, and no line of it changes: what the copy path
   or the proofreader (`docs/site/core.md` → 3 → „The copy path"; 6 → „Every built page is
-  proofread") finds there is reported, not corrected, save a link the run broke, whose address alone
+  proofread") finds there is reported under „What only the owner can give" (7), not corrected, save a link the run broke, whose address alone
   is mended (there, 6 → „The site's every link is followed").
 - **Every old address still answers**: with the page that stays at it, with the 301 the picked
   structure gives it, or, for a file or a feed, as before.
@@ -354,7 +354,8 @@ When it has reported, the creation writes into its own `run.md`, under „4 — 
 homepage": the argument and the look the owner picked, each stop taken on recommendation
 with the option taken and its runner-up (below, „A part's start and end" → „Its stops"), the preview link, the structure
 taken, what the report says of the interactive element (`docs/site/interactive.md` → „On the
-page" → „The report"), what the report says to publish before the site goes live, the findings it left open and
+page" → „The report"), what the report says to publish before the site goes live, its „Content to make" and whatever else
+of it „What only the owner can give" takes at the end (below, „What the report carries"), the findings it left open and
 its detector lines (`docs/engine/steps.md` → 7: the pieces not overlaid, the findings
 left unfixed, those on an exempt item, each with its rule and page), each capability the owner
 left out at the arguments question (`docs/site/page.md` → 3 → „The material" → „Nothing is
@@ -388,9 +389,9 @@ part's. A capability the owner left out at an earlier arguments question of this
 stays out of its arguments and its pictures, and is not asked about again; for a visitor whose
 frustration they struck there, none is drafted in its place. When it has reported, the
 creation writes into its `run.md`, under „5 — Other looks <n>" (<n> counting from 1), the
-argument and the look the owner picked there, its preview link, its commits, what its report
-says of the interactive element, what it says to publish first, the findings it left open and
-its detector lines (as at step 4), which stand in for step 4's on every page this run built or
+argument and the look the owner picked there, each stop taken on recommendation (as at step 4), its preview link, its commits, what its report
+says of the interactive element, what it says to publish first, what of it „What only the owner can give" takes, the findings it left open and
+its detector lines (each as at step 4), which stand in for step 4's on every page this run built or
 changed (the homepage that stands, and the frames it carried the look to), every capability
 left out and every visitor whose frustration was struck so far, which stand in for step 4's
 from then on, and saves it by that name. Where that run built nothing, what stood before it
@@ -423,14 +424,19 @@ and the old page is never what it recommends (`docs/site/page.md` → 3 → „C
 recommendation"); a form or a tool keeps what it asks for and where it sends it. After each, the creation writes
 into its `run.md`, under „6 — Page: <page>", what the run built, what it chose at each
 stop with the runner-up it passed over, what its report says of the interactive element, its
-decision-stop items, the findings it left open and its detector lines (as at step 4; they stand in for 4's and 5's on that page, which its run diagnoses afresh, so the findings step 4 sent into its queue entry are not reported beside them), and its after-captures,
+decision-stop items, what of it „What only the owner can give" takes, the findings it left open and its detector lines (each as at step 4; they stand in for 4's and 5's on that page, which its run diagnoses afresh, so the findings step 4 sent into its queue entry are not reported beside them), and its after-captures,
 and saves the step by that name; an entry that carries a note is written and saved under a name
 of its own, „6 — Page: <page>, <the note in a few words>". One line tells the owner which page is done and which
 is next, and that the work can be stopped at any time.
 
-A page the run left unbuilt — a decision-stop item it could not settle, a check that
-failed — stays unbuilt, is named in the creation's report with the reason, and the next
-page goes on.
+A page the run left unbuilt is run once more, at once, in a fresh deputy: the creation first writes
+what stopped the first run into its `run.md`, under „6 — Page: <page>", where the second reads it, and saves
+that step only once the page is built or the second run has ended; a decision-stop item that stopped it is taken on its recommendation, save one that
+needs a fact only the owner has. One that is unbuilt after that stays so and is named in the
+creation's report with the reason, and the next page goes on. Once the last page is done, one
+implementer takes out of the site's pages every link to such a page that does not exist, commits
+it, and the creation saves „6 — Links to unbuilt pages"; on a site being replaced its old page
+still stands, and the links to it with it.
 
 **Once the last page is done, a site being replaced is checked against its carry-over list**: the
 site's dev server is checked first, and started again where it does not answer
@@ -456,7 +462,7 @@ When the last page is done, or, for a README, step 3 has reported:
   page or the README states that the published version lacks, as the parts named them.
 - **What was made**, page by page: the page, what it argues in one line, and for a page
   built without a question, what the run chose and the runner-up, and for the homepage each
-  stop its run took on recommendation, with the runner-up; what a visitor can
+  stop its run took on recommendation but a blocked fix, with the runner-up; what a visitor can
   use on it, what that shows and where it came from, or in a few words why there is nothing; or
   the README.
 - **What the old one said that the new one does not**, where something was replaced: each row of
@@ -464,11 +470,12 @@ When the last page is done, or, for a README, step 3 has reported:
   to confirm. Of a site also: each old address that now leads elsewhere, with where; the pages that
   still hold their old text; and the old pages' parts and pictures nothing uses any more, left in
   place.
-- **What the owner may want to change**: every decision-stop item, every page left
-  unbuilt with its reason; then, of each page, from the last of the runs at 4, 5 and 6 that built or changed it (a run at 6 that left its page unbuilt counts, in place of 4's and 5's on that page), every finding it left open and, apart from them, each piece
-  its detector run did not overlay, in a line of their own, each detector finding it left unfixed and each Assessment B finding
-  on an item the surface's procedure exempts, with its rule and page (`docs/engine/steps.md` → 7); the setup's open lines
-  that a page now shows as a gap (`docs/site/records.md` → „Trust is content").
+- **What only the owner can give**, under `create-site`: in plain words, the facts, proof and
+  material nobody but them has, each page left unbuilt with its reason, and of what the checks
+  found only what that section lists (below, „No flaw is left for the owner" → „What the report carries").
+- **What the owner may want to change**, under `create-readme`: every decision-stop item; every
+  finding the README's run left open and, apart from them, its detector lines, where it has any
+  (`docs/engine/steps.md` → 7).
 - **The merge.** Before the report is shown, the creation's branch is merged into the owner's
   (`docs/engine/steps.md` → 7 → „The merge", from the creation's worktree), and the report says
   „Merged `<the creation's branch>` into `<the owner's branch>`", with its commits, or why the merge did not go through,
@@ -504,6 +511,151 @@ owner says the work is done:
    `docs/engine/saved-run.md` → „A worktree to remove" says, `run discard` then taking item
    4's place.
 4. `design-harness run finish`: the creation's record goes, with any part still saved.
+
+## No flaw is left for the owner
+
+`create-site` alone, in every design run it starts (4, 5's three other looks, 6), under `auto`
+too. The owner is to get a site that is beautiful, clear and working, and to correct nothing on it. So
+whatever a run's checks find wrong on a page it builds whole, or in what it changes on another page, is prevented,
+fixed or taken out before the site is shown, and never handed over. Where a passage of those runs has such
+a flaw go on marked, stand as picked, be asked, be returned as a decision-stop item or be reported,
+this section holds in its place.
+
+**What a flaw is:** what a check finds wrong in what a visitor sees, reads or uses — a reader's
+failure, a floor or a target a tool marks missed, an acceptance criterion missed, a P0, P1 or P2
+issue or a „recompose" or „rework" verdict of Assessment A, a finding of Assessment B, a slip of
+language, a link of the site's that leads nowhere. These are none:
+
+- a comparison: a place beside the craft bar, the gallery reader's place, what a comp dared that its
+  screen did not, the type table, the scores. Where the passage that makes one asks for a redraw or
+  calls it a miss (a screen the gallery reader places below the floor, a comp's check, a piece more than three
+  places lower than at its pick), that passage's redraw or the fix rounds answer it, and what is left
+  after them stands;
+- a finding on an item the procedure exempts, a false positive (`docs/engine/steps.md` → 3 →
+  „Assessment B"), what a tool says it could not judge, and an interactive element's blind
+  readings (`docs/site/interactive.md` → „On the page");
+- words that are not the site's to change: a customer's, a wording the owner fixed or dictated, a
+  page of record, a label a picture shows as the app has it;
+- what a rule of the owner's holds in place: the narrower fix the rule allows is then the fix
+  (`docs/engine/steps.md` → 3 → „A P1 or P2 finding whose recommended fix a binding rule blocks");
+- a link waiting for a page of the queue („A part's start and end" → „Its links"), and another
+  site's page that refuses automatic visits.
+
+**1 — Before the build.** A screen of C that still fails a reader or a measured check once the
+redraw that check gives is done, or that the review of a page rework's drawn composition faults, is
+not passed on marked:
+
+- where the fault is in its words (its heading and lead ask for too much reading, its point is in
+  the lead and not in the heading, it proves something no heading says), the argument agent and the
+  writer change those lines on the copy path, or give the proof a section of its own where „How much is
+  said" has room for one and leave it out where it has none (`docs/site/page.md` → 3 → „The promise first, said plainly"),
+  and the screen is drawn again in them. In the hero the lead changes, and the headline as „The
+  hero's headline" (below) says;
+- where it is in how the screen is drawn, the agent that drew it draws it once more another way:
+  the same point in the picked look, with another picture or another arrangement, never the one that
+  failed adjusted.
+
+The checks it failed read it again. One that fails then too is drawn in its plain form (below), and
+read once more; a section whose plain form fails is left out of the page, its point with it, but
+for a part that always stands („What always stands", below).
+
+**2 — On the built page.** Every flaw step 6 finds is a miss of the fix rounds
+(`docs/engine/steps.md` → 6, item 4), whichever passage calls it reported only. A fix that would
+change a picked screen's ground, picture or staging is built like any other, neither drawn as
+variants nor asked. It keeps the look the owner picked — its palette, its type, its shape and depth,
+what it leads with — and changes only the part that is wrong. **A part changed under this section is
+judged from then on by what its fix was to do**, and no longer against its picked screen, its mock or
+the spec's line for it: that it now differs from them is no miss.
+
+**3 — The whole page, gone through as a visitor.** Each other check looks at one part, and a page can
+pass them all and still be one that people admire and leave. So each page a run builds whole is also
+read whole, beside step 6's other blind readers. The capture agent runs `design-harness page-set
+--page <the page's full after capture at the judging viewport> --out <scratchpad>/visit-<n> --key
+<scratchpad>/visit-<n>-key.json`, which cuts it into screens for two readers; the orchestrator runs
+them with `design-harness blind-read --question visit`. Each of these is a miss of the first round:
+
+- **What the product does:** a reader cannot say what it does for them, or says something the
+  product facts do not hold. The hero's lead and picture change first, then its headline (below).
+- **A section** both call `lost` or `vague`, or that either names under „Only looks": it gets words
+  or a picture that show its point, never more of an effect.
+- **A picture, a motion or an effect** both call `in the way` or `would not miss`: a motion or an
+  effect goes; a picture gives its place to one that shows the point, or goes where the heading makes
+  the point alone. The graphic a section of words alone got at C for being placed too quiet
+  (`docs/site/core.md` → 3 → „Judged against the calibration gallery, not counted") only gives its place
+  to another, and at the end (4) it stays, the first one or its replacement: without it the section is empty again. An interactive element is judged by its own check instead. The ground, the light and the texture the picked look leads with stay: they are
+  quieted where a reader calls them `in the way`, and never taken out. A page stripped to plain
+  text is not what this asks for.
+- **The next step:** a reader cannot say what the page wants them to do, or where. The button's
+  words, its place or its contrast change, in the hero and in the close.
+
+After the first round, where it changed anything these readers judged, two fresh readers go through the page
+again, and what they find is a miss of the second. Whether they would take it is no flaw: how a
+model answers as a visitor is no evidence.
+
+**4 — After the two rounds**, once, in this order: each part that still has a flaw is built in its
+plain form; the surface's checks are run and the page is captured again; the checks that failed read
+it once more, and, where anything on the page changed since the first reading, two fresh readers go through it
+whole; what still has a flaw then, or gets one from those two, is taken out, with no gap and no anchor
+or link left to it, its point left out with it; and the surface's checks are run a last time. Where
+what those two find is what the product does or the next step, nothing is taken out: the hero's
+headline gives way to its runner-up (below), or the button is put right, as this last change. The shared link's picture (`docs/site/core.md` → 6 → „What stands
+for each page outside the site is checked") is taken after this.
+
+**What always stands**, before the build and after it: the header, the footer, the hero, the
+problem, the close, the ground the look leads with, and a section whose content is what the visitor came to use or to read
+(a form, a tool, a price table, questions and answers, a legal text). It is never taken out. Where its plain form
+fails too, the hero, the problem and the close stand as their words alone on the look's quietest ground, and
+the others in their plain form.
+
+On a site being replaced, a carried row that stood in a part taken out or left out is given a place elsewhere
+on the page, or is returned as left out, with why, as any row that goes (2b).
+
+One implementer builds all of it. A new picture is made and read before it is given one, by the
+agent that draws the page's screens at C (a fresh one with its brief) and the picture reader; a new
+line comes from the copy path.
+
+| What has the flaw | Its plain form |
+|---|---|
+| A motion, a seam, an opening hero | Its still, or a straight edge between the two sections |
+| An interactive element | The still it stands in for (`docs/site/interactive.md` → „On the page") |
+| A picture | Another picture of the same claim, the thing itself whole on a quiet ground |
+| A ground, a glow, a texture or another effect | The look's quietest ground |
+| A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
+| A section | Its heading, its sentence and one picture that has passed its reader, arranged as a section of the page that passed |
+| A form, a tool, a price table, questions and answers | The same fields, rows and answers, each asking, saying and sending what it did, in one column or one plain table on the look's quietest ground |
+| The header, the footer | The logo, every link and the one button in plain rows on the page's own ground |
+| A line of text | The point said in one shorter sentence |
+
+A flaw of the page as a whole (its loading, its width on a large window, its description, one pattern in most of
+its sections) has no plain form: it is mended as its own check says, in the rounds and once more
+here, after the plain forms are built.
+
+**The hero's headline** on the homepage is the one the owner picked, so it is the last thing to change. Where
+a reader still cannot tell from the hero what the product does once its lead and its picture have
+changed, or a check fails the headline itself, the next of its runners-up in the same argument takes
+its place. On another page the run chose the headline, and it changes like any other line.
+
+**What the report carries.** What was found and what became of it stay in the runs' records and in the
+creation's `run.md`, for whoever works on the site next. The owner's report names none of it, but for what is listed here: no
+finding, no reader's words, no detector line, no list of what was fixed. „What only the owner can
+give" (7) holds, in plain words and only where there is any:
+
+- a fact, a proof or material a page would gain from and nobody else has (the parts' „Content to
+  make", the setup's open lines, `docs/site/records.md` → „Trust is content");
+- a certain slip in words that are not the site's to change (above), and what the copy path, the
+  proofreader or the link check finds on a page of record;
+- a page that could not be built;
+- a flaw that stands all the same, because everything above was tried or nothing could be made or checked in its
+  place (an image key missing, a tool that did not run), with what stopped it. It is never left out
+  to make the report look clean;
+- a link to another site's page that refused the automatic visit, for the owner to try.
+
+The report of each part of such a creation gives the owner no more than this one would: its findings, its
+readers' words and places, its detector lines and what it fixed go under `FOR THE CALLER:` („A part's start and
+end" → „Its end"), from where they reach `run.md`.
+
+A choice a run would return as a decision-stop item, but a blocked fix, is taken on its
+recommendation, and stands with its runner-up under „What was made".
 
 ## A part's start and end
 
@@ -560,14 +712,15 @@ from the same run started by the owner only here:
     a new set of photographs and a fix a binding rule blocks are not asked: each takes the
     run's recommended answer, as under `auto` (`docs/engine/steps.md` → „Unattended runs
     (`auto`)"; `docs/site/core.md` → „Where a site run stops"), the run's print saying it
-    was taken on recommendation, and a blocked fix is narrowed and its decision listed in
-    the report as a decision-stop item. The report names, for each such stop, the option
+    was taken on recommendation, and a blocked fix is narrowed, which is named in the
+    creation's `run.md` alone. The report names, for each other such stop, the option
     taken and the runner-up it passed over, so that the owner can ask for that one as a
-    correction. After the build is asked as its doc says (`docs/site/core.md` → „Where a
-    site run stops" → „After the build").
+    correction. After the build is asked only for a correction of the owner's own that judges
+    the look without naming the fix (`docs/site/core.md` → „Where a site run stops" → „After
+    the build"); a miss is never asked (above, „No flaw is left for the owner").
 - **Its end.** A design run that is a part reports as its procedure says, but for the
-  lessons line and any question the procedure asks at a run's end (the site's settle
-  question): the creation asks the lessons once, for the whole, and settles the look and
+  lessons line, any question the procedure asks at a run's end (the site's settle
+  question) and, in a creation of a site, what its checks found (above, „What the report carries"): the creation asks the lessons once, for the whole, and settles the look and
   the pages itself (5, „The end"). A part not under `auto` leaves
   its server running for the creation's next step; one under `auto` stops a
   server it started itself, as every unattended run does, and the creation starts it again

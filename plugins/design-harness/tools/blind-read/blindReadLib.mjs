@@ -5,13 +5,14 @@
  *
  * The question. The plugin ships its questions in `tools/questions/` (rank,
  * section-rank, gallery, likeness, transcribe, headline, piece, section, understand,
- * readme). Five
+ * visit, readme). Five
  * of them, headline, piece, section, understand and readme, are read by someone the
  * surface is for, and are written persona-free: `blind-read` puts the reader paragraph
  * for that question kind (the `## <kind>` section of the surface's reader paragraphs,
  * `audience/reader.md`, `surfaces.<s>.records.reader`; for readme, the README's
  * `PRODUCT.md` → „Who reads the README", `readmeReader`) in front of the body, then one
- * line naming the language (the surface's language preset). `gallery`
+ * line naming the language (the surface's language preset). A sixth, visit, is read by
+ * the `understand` reader (`READ_AS`). `gallery`
  * lists the verdict folders the surface's calibration gallery holds (its
  * subfolders, `verdictFoldersOf`); `transcribe` names the diacritics of the
  * language preset. A question file of the caller's own is used as written,
@@ -25,13 +26,16 @@ export const DEFAULT_MODEL = 'claude-opus-5-5';
 export const DEFAULT_CONCURRENCY = 6;
 
 /** The shipped questions, by name (`tools/questions/<name>.md`). */
-export const QUESTIONS = ['rank', 'section-rank', 'gallery', 'likeness', 'transcribe', 'headline', 'piece', 'section', 'understand', 'readme'];
+export const QUESTIONS = ['rank', 'section-rank', 'gallery', 'likeness', 'transcribe', 'headline', 'piece', 'section', 'understand', 'visit', 'readme'];
 
 /**
  * The question kinds read by someone the surface is for: each takes a reader paragraph,
  * from the surface's `audience/reader.md`, or for `readme` from the README's `PRODUCT.md`.
  */
 export const PERSONA_KINDS = ['headline', 'piece', 'section', 'understand', 'readme'];
+
+/** A shipped question read by another kind's reader: a visitor going through one page is the visitor who compares pages. */
+export const READ_AS = { visit: 'understand' };
 
 /** The verdict folders a gallery reading leaves out: `anchors` are `blind-set`'s pool, never placed against. */
 const NOT_GALLERY = new Set(['anchors']);
@@ -95,19 +99,19 @@ export function parseBlindReadArgs(argv) {
  * Which question `--question` names: a shipped one by its name (`section`, or
  * `section.md`) or by its path under the questions folder, else a file of the
  * caller's. Returns `{ path, kind, shipped }`; `kind` is the shipped question's
- * name, or `reader` (from `--reader`) for a file of the caller's.
+ * name (the reader's kind, where `READ_AS` gives it one), or `reader` (from `--reader`) for a file of the caller's.
  * @param {string} arg
  * @param {{ questionsDir: string, cwd?: string, reader?: string|null }} where
  */
 export function resolveQuestion(arg, { questionsDir, cwd = process.cwd(), reader = null }) {
   const bare = arg.replace(/\.md$/, '');
   if (!arg.includes('/') && QUESTIONS.includes(bare)) {
-    return { path: resolve(questionsDir, `${bare}.md`), kind: reader ?? bare, shipped: true };
+    return { path: resolve(questionsDir, `${bare}.md`), kind: reader ?? READ_AS[bare] ?? bare, shipped: true };
   }
   const path = resolve(cwd, arg);
   const name = basename(path).replace(/\.md$/, '');
   if (dirname(path) === resolve(questionsDir) && QUESTIONS.includes(name)) {
-    return { path, kind: reader ?? name, shipped: true };
+    return { path, kind: reader ?? READ_AS[name] ?? name, shipped: true };
   }
   return { path, kind: reader, shipped: false };
 }

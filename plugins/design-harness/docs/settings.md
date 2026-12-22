@@ -599,7 +599,8 @@ what each holds in full is `docs/site/records.md`, and for a `readme` surface
 - **Read by:** `design-harness blind-read`, which puts the paragraph of its question's
   kind in front of a persona question; the copy path's section reader
   (`docs/site/core.md` → 3); that reader's whole read of each argument (there, „The copy
-  reader") and the arguments' comparison readers (`docs/site/page.md` → 3), both the
+  reader"), the arguments' comparison readers (`docs/site/page.md` → 3) and the two readers of a
+  creation's finished page (`docs/engine/create.md` → „No flaw is left for the owner"), all the
   `## understand` paragraph.
 - **When absent:** a warning in `config show` on a `site` surface (a `ui` surface's
   readers take their paragraph from its instructions or `PRODUCT.md` → Users); a

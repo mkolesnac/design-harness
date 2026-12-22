@@ -134,7 +134,7 @@ export const TOOLS = [
     name: 'page-set',
     run: 'node',
     path: 'tools/page-set/page-set.mjs',
-    summary: 'the reading folders of a whole-page understanding reading: full pages cut into screens, in every order, keyed outside',
+    summary: 'the reading folders of a whole-page reading: one to three full pages cut into screens, in every order, keyed outside',
   },
   {
     name: 'option-sheet',

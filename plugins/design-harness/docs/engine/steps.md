@@ -86,7 +86,8 @@ Then:
 - **Step 6 asks nothing.** A miss whose fix would change the look the owner picked
   (6, item 4), a detector finding the surface's procedure has step 6 draw and ask
   included (6, item 2), is neither drawn nor built: it is returned as a decision-stop item with its delta
-  and the picture that shows it, as under `--verify` with `auto`.
+  and the picture that shows it, as under `--verify` with `auto` — save in a creation of a site, where it is
+  built (`docs/engine/create.md` → „No flaw is left for the owner").
 - **Step 7 reports to the caller**, not the owner: the verdict, what was built, every
   finding open and 7's detector lines (the pieces not overlaid, the findings left
   unfixed, those on an exempt item, each with its rule and page), the branch and its
@@ -1298,6 +1299,8 @@ When the build reports:
    2's whole state list and every viewport in it — a delta made for one width changes
    the others — and, after a round that fixed a detector miss, run Assessment B again
    over the pages it changed. **Two fix rounds at most**; a residual miss is reported, not looped on.
+   In a creation of a site it is replaced by a plainer form that passes, and nothing of this item is
+   asked but the owner's own correction (`docs/engine/create.md` → „No flaw is left for the owner").
 
 **An owner's request to check more.** Where the owner, after the build, asks the run to
 check what step 2's state list does not hold — a part walked again, a width, a state —

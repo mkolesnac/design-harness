@@ -1010,7 +1010,10 @@ stylesheet as built are what its first screens are drawn in and checked against 
   and the directions agent beside the comps, naming for each comped section what its comp
   dared that the drawn screen did not (`docs/engine/directions.md` → „The build path" → „The
   comp check"). The builder answers all of it in one redraw; what a reader still names after
-  it, and what the comp check still names, reaches the sheet marked with their words. Then the
+  it, and what the comp check still names, reaches the sheet marked with their words (in a
+  creation of a site what a reader or a measured check still names is drawn or written again
+  first, as is what the review below faults: `docs/engine/create.md` → „No flaw is left for
+  the owner" → „1 — Before the build"). Then the
   craft-bar readings put its pieces and graphics beside the craft bar's and the anchors
   (`docs/site/core.md` → 3 → „Beside the craft bar") and the gallery reader places the whole
   page (`docs/site/core.md` → 3 → „Judged against the calibration gallery, not counted"); both
@@ -1041,7 +1044,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   the craft bar, it looks as finished as those sites, naming exactly what makes it less
   so (the ground, the object, the type, the spacing, the amount of text, how the pieces
   are staged). Its review is printed on the sheet beside the screens. A P0 issue goes
-  back to the builder once and is read again by Assessment A; everything else is printed on
+  back to the builder once and is read again by Assessment A; everything else (in a creation of
+  a site, what is no flaw: `docs/engine/create.md` → „No flaw is left for the owner") is printed on
   the sheet for the owner, who names a screen to redo under „Other" where the
   first-screens stop is asked, and in the conversation where it is not (`docs/site/core.md`
   → „Where a site run stops" → „The first screens"). Once the review and its redraw are done, the section readings put the
