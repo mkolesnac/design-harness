@@ -390,7 +390,8 @@ reaches your branch when the run reports.
 part of it, that part),
 from a different side: how good it is, for example, or that it is done for them. The headline
 names that one thing in a few words, so it also speaks to someone who has nothing of the kind yet. What bothers
-your visitors today comes right below, in the first section. The Claude that writes the words is never told how
+your visitors today comes right below, in the first section. Each version has a writer of its own, so they
+are written at the same time. A writer is a Claude that is never told how
 your product works, only what your visitors want and what they get, because a writer who knows the
 workings explains them. It writes for someone who has never heard of your product and is
 about to leave: short sentences, everyday words. The text under the headline says what your

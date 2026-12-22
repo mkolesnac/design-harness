@@ -596,7 +596,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
 - **The register — how the craft bar's sites word theirs.** A rule about tone swings from
   flat to shouting; lines well-made sites publish do not. So on every run
   that writes several arguments:
-  - **The register sheet**, `<scratchpad>/register.md`, is made before the writer starts.
+  - **The register sheet**, `<scratchpad>/register.md`, is made before the writers start.
     For each site of „The craft bar" (`surfaces.<s>.craftBar`) the orchestrator takes the
     homepage's words (`design-harness page-text --surface <s> --base https://<site> --pages
     /`) and copies its headline, its headings and their leads as they stand, one
@@ -675,7 +675,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
 - **The picked argument's round — one more, on the lines that will ship.** Every argument
   gets one fix round, since all but one are dropped. Once the owner has picked one (under
   `auto`, once the run has taken the recommended one), and before anything is drawn, each of
-  its lines that a check still marks goes to the writer once more, with the check's words (the
+  its lines that a check still marks goes to its writer once more, with the check's words (the
   argument agent's as a changed line of the brief): a FAIL or an `edit` of the evaluator with
   its rewrites, a flag of the copy reader, a mark of the argument agent's check, a word of the
   register reading. A line is a heading, a lead or a caption, written and taken whole; a mark
@@ -722,7 +722,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
   - „Keep today's argument" has no such round. A combined or changed argument has its own
     (below).
 - **What the owner's words change.** An argument the owner combines or changes at the
-  argument stop gets its new lines through the copy path before the language sheet or
+  argument stop gets its new lines through the copy path, from the writer of the argument most
+  of it comes from, before the language sheet or
   the compositions are drawn, and the lines it keeps that a check still marks join that
   path's fix round: which of them, when a new one is taken and how it is printed is as „The
   picked argument's round" (above) says, the new lines printed with them; a runner-up swapped in afterwards is read once more beside

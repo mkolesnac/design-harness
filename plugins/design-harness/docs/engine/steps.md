@@ -346,7 +346,7 @@ The procedure reads the argument and sets the scope. Then:
   the headings of the steps the agent works in, with the files they name by path — save
   a blind agent's: an agent whose prompt the procedure lists whole, as one that „gets
   only" what it reads (the site's copy reader, `docs/site/core.md` → 3 → „The copy
-  reader"; the writer of several arguments, there, „The writer"; the agent that checks the
+  reader"; the writer of one of several arguments, there, „The writer"; the agent that checks the
   before findings, 6, item 2; every reader run through `design-harness blind-read`, the
   product UI's copy reader and screen readers among them) gets only what its passage gives it,
   since a rule it has read is what its reading must not have seen. A rule reaches a blind
