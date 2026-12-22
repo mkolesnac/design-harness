@@ -1089,7 +1089,9 @@ flowchart LR
 - **Setup offers to take customers' quotes when it finds none.** Few people keep quotes in
   the repository that holds their app, so the numbered list comes with one more question
   beside it. You can paste quotes with who said them, the customers who agreed to be named,
-  or a link to where your quotes already are, such as a review site or a case study. You
+  or a link to where your quotes already are, such as a review site or a case study. A photo of the
+  person goes with a quote if you have one. Your homepage then always shows the quote
+  that says most, and the customers you named. You
   don't need any format: Claude reads what you paste or link and writes it down the way the
   site needs it. "None yet" skips it, and the site is built without them. Setup asks one question
   only when it finds customers' quotes, on your pages or in your files, or you add some:

@@ -464,7 +464,7 @@ list says so.
      proof from peers („(your earlier answer)", absent included), the found list's call
      carries a second question after the found list's own, in no call of its own: „I found
      no quotes from people who use it, or customers to name. Do you have any? Paste quotes
-     with who said them, customers who agreed to be named, or a link to where they are (a
+     with who said them (and a photo of the person, if you have one), customers who agreed to be named, or a link to where they are (a
      review site, a case study, a page of quotes). Skipping is fine: the site is built
      without them. Paste them under Other." — „I'll paste some under Other" (its
      description: „Picking this answers „None yet": to add some, paste under Other
@@ -473,7 +473,8 @@ list says so.
      the slot absent. Claude puts what is pasted into the slot's form, and the
      owner formats nothing:
      - a quote with who said it (and their role or company where given) is a quote, in the
-       owner's words, unmarked; a quote with no one's name is never published, and the
+       owner's words, unmarked, with the file or address of the person's photograph where the
+       owner gives one, which is asked for no second time where they do not; a quote with no one's name is never published, and the
        report names it, for the owner to collect who said it;
      - a customer named (a company or a person who uses the product) is a customer named,
        with the logo's file or address where the owner gives one;
@@ -490,7 +491,7 @@ list says so.
 
      What the paste yields, quotes or customers, has its question asked in the call
      straight after the found list (with any correction's question: „What was found is listed, not asked"): „Did the people
-     quoted and the customers named in what you gave agree to be on the site?", with this
+     quoted and the customers named in what you gave agree to be on the site?" (with „, with their photo" before its question mark where a photo came with a quote), with this
      topic's options, the first, „Yes, real and agreed", without a mark, writing proof from
      peers as given, each with the mark it carries; „No, leave them off"
      writes it absent; „Leave it open" leaves it open. Whether the people agreed is never taken

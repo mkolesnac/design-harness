@@ -165,9 +165,11 @@ neither. Its sections:
 - **Trust is content** — proof a visitor can check, four slots, each present or absent
   (`docs/site/core.md` → 2b, item 3):
   1. **Proof from peers** — named, consented testimonials, specific (what it was like
-     before, what changed), and customers who agreed to be named (with their logos where
+     before, what changed), each with the person's photograph where the owner gave one, and
+     customers who agreed to be named (with their logos where
      the owner gave them), never invented (below, „Testimonials are real or
-     unpublished").
+     unpublished"). Held, it has a place in every new homepage argument (`docs/site/page.md` →
+     3 → „Proof from peers always has a place").
   2. **A public record of expertise** — things the company has demonstrably done, shown
      as a record with dates, never as a claim.
   3. **Accountability in writing** — the guarantee in the owner's wording and the price

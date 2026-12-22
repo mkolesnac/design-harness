@@ -459,7 +459,9 @@ which are no design runs, do not take these):
 - the site inventory reads the fixture's trust list as four slots with proof from peers
   and a public record absent, and who runs the site (Wordbill Ltd), which no page of the
   fixture shows, as a fact missing where a visitor looks for it, never a proof; no argument, composition or build keeps a section, a place or
-  a sample quote for a testimonial or a record the fixture lacks, and the report's
+  a sample quote for a testimonial or a record the fixture lacks, while a named quote or customers a
+  run's state holds stand in every new homepage argument, in the customer's own words and with no
+  made picture of a person, and the report's
   content to make names each as an item to collect;
 - a run that built measures each built page's loading on the site's finished build, and a
   target missed is fixed only where the run brought the cause, by how a thing is delivered
