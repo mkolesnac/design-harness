@@ -565,7 +565,10 @@ change a picked screen's ground, picture or staging is built like any other, nei
 variants nor asked. It keeps the look the owner picked — its palette, its type, its shape and depth,
 what it leads with — and changes only the part that is wrong. **A part changed under this section is
 judged from then on by what its fix was to do**, and no longer against its picked screen, its mock or
-the spec's line for it: that it now differs from them is no miss.
+the spec's line for it: that it now differs from them is no miss. A P3 issue that is
+nothing else on the list above is no flaw and opens no round. One whose finding names its fix (a line that ends in a single word, a gap a few pixels
+off) is built with the page's misses in the round that follows it, where one does and the fix changes nothing
+the owner picked. Where none follows it is left; where its fix breaks something the fix is undone and it is left. Either is named only in `run.md`.
 
 **3 — The whole page, gone through as a visitor.** Each other check looks at one part, and a page can
 pass them all and still be one that people admire and leave. So each page a run builds whole is also
