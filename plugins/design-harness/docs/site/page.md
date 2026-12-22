@@ -459,7 +459,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
       fact** about what they end up with that makes it easier to believe, where there is one
       that someone who has never heard of the product understands with no explanation;
     - which arguments use which reasons; what a picked structure or the material's „expected"
-      brings; the price where the facts state one; the door's words, and when they can start;
+      brings; the price where the facts state one; whether starting is free, and on what terms; the door's words, and when they can start;
       what someone must have before they start (what it runs in or on); and each link a
       section sends the visitor on by, with what they find there;
     - each guarantee, testimonial or record an argument uses, in its own words, copied as
@@ -528,8 +528,14 @@ stylesheet as built are what its first screens are drawn in and checked against 
       there.
     - **What someone must have before they start** (what it runs in or on) is a short note
       beside the button, eight words at most, a `Text` line of the hero, where the brief names
-      it: never a sentence of the lead. The price is not there: it stands once on the page, in
-      its own place.
+      it: never a sentence of the lead. **A free start is said there too**: where the facts' „Plans
+      and price" state a free plan, a free trial or that the product is free, and a visitor can
+      start today, a note of its own beside the button says so in the facts' terms, six words at
+      most („Free for your first three invoices"), with „no card needed" only where the facts say
+      it. A visitor who wants to try it learns at the button that trying costs nothing. Any other
+      price is not there: it stands once on the page, in its own place, and this note is no second
+      statement of it. While the product is not open yet there is no such note
+      (`docs/site/records.md` → „A product not open yet").
     - **The first section is the problem**, in things the visitor can see in what today's way
       gives them, or in what they go through to get it, and what it costs their product or their work. It may name the tool they
       use today and what comes out of it, as they see it themselves. Its heading says what

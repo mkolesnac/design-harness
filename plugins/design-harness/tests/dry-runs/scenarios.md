@@ -518,7 +518,7 @@ that render directions or compositions, or build on the candidate. Each passes w
   writes it into the facts only with its build, and it drafts none where the facts give
   one; each frustration the run drafted, and
   each a version answers that the facts mark as drafted, is given in full, as a guess, in the message that links the arguments' sheet; no new argument's hero lead is longer
-  than twenty-five words; before the hooks a fresh agent reads the product's own README and docs (with the `app`
+  than twenty-five words; where the facts state a free plan or trial and a visitor can start today, a note beside the hero's button says so, and any other price stays in its own place; before the hooks a fresh agent reads the product's own README and docs (with the `app`
   surface, this repository's; else what „Read from" names, asked for once where the line is
   missing), only what is written for the product's customers, and returns at most eight selling points with
   their passages, each something the customer ends up with or is rid of, never a step of theirs or of the product's on the way;
