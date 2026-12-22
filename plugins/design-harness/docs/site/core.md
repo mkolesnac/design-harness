@@ -1716,15 +1716,25 @@ from the layout component the page imports). A whole-site run's inventory:
   drawn again once, by the agent that drew it, keeping its copy and the language, before
   the sheet, on the same exceptions as a pair (the owner's note asking for less, „The craft
   bar" empty, a screen drawn without the picture maker called unfinished): a first screen is often never asked about,
-  and a section the run's own reader found empty reached the build that way. Every other
+  and a section the run's own reader found empty reached the build that way. **A section of
+  words alone placed so gets something to look at**, though the argument named a line as its
+  carrier, and a quoted line of the section's own is words too (a number, or a testimonial the
+  company holds, is not): a small graphic built in the page (below, „Graphics built in the
+  page, and their motion") that shows the section's point at a glance, as the visitor's own
+  doing or as what they end up with, from a fact of the product facts that bears out what the
+  section's words say. Larger type, a panel round the words or more light behind them leaves
+  the section as empty as it was. The graphic holds few words, no more than the pictures above
+  it hold, and its words go through the copy checks as a piece's do; it shows no other
+  section's example and is not the same module as a neighbour's; and the picture reader reads
+  it with the redrawn screens. The close, which holds its button and what one starts with, a
+  picked structure's questions and answers, and the footer are no such sections. Every other
   first screen reaches the owner as drawn, whatever the reader places it, its place and the
-  reader's reason printed beside it, and nothing is redrawn for them: the owner names a
-  screen to redo at the first-screens stop where it is asked, and in the
-  conversation where it is not (→ „Where a site run stops" → „The first screens"). The hero's first screen is read
-  with its headline here as on the built page („Beside the craft bar"): a picture of the
-  app the reader says shows only part of the headline's claim, or neither the problem the
-  headline names nor what ends it, is redrawn before the
-  sheet.
+  reader's reason printed beside it, and nothing is redrawn for them: the owner names a screen
+  to redo at the first-screens stop where it is asked, and in the conversation where it is not
+  (→ „Where a site run stops" → „The first screens"). The hero's first screen is read with its
+  headline here as on the built page („Beside the craft bar"): a picture of the app the reader
+  says shows only part of the headline's claim, or neither the problem the headline names nor
+  what ends it, is redrawn before the sheet.
 - **The identity's open layer** (`IDENTITY.md` → „Fixed and open"): its atmosphere,
   stagings, graphics and picture style are the candidate's examples. Once the look is
   settled, everything above the fixed core stays as open as it was while exploring: the
@@ -1877,6 +1887,10 @@ from the layout component the page imports). A whole-site run's inventory:
     one) and every state one
     the app shows, checked against the app's code (`PRODUCT.md`'s pictures' rules), or,
     where nothing of the app is at hand, against the product facts („The screen", above).
+    A customer invented for a picture (its name, its page, its document) is called an example,
+    in two or three words set beside the first picture that shows it and beside each later one
+    a visitor could take for a real customer's: the agent that draws the piece writes them, and
+    they are checked with the piece's own (below, „The words inside a designed piece are copy").
   - **The first look:** the one thing a visitor notices first, in a sentence.
   - **The staging**, on a picture agent's candidate (2b, item 6): how much of the screen
     it shows, the scale of the one object, how its words are set — a number, a grid of
@@ -2157,7 +2171,9 @@ from the layout component the page imports). A whole-site run's inventory:
   lettering: no reader's word that they cannot be read, no lettering check and no 14 px
   floor fails the piece for them, while the part that stands large answers to all three. A visitor reads less the further they scroll, so a
   screen's picture asks for no more reading than those above it. A point that no picture
-  can show without being read is carried by a number, a quote or a display line instead.
+  can show without being read is carried by a number, a quote or a display line instead (one
+  placed too quiet at C still gets its graphic, which then shows what the visitor ends up
+  with: above, „Judged against the calibration gallery, not counted").
 - **The built page is checked as a whole page, too** — the first viewport hides what
   goes wrong below it. Its full-page screenshot, shrunk to a thumbnail, must show every
   section as one (`PRODUCT.md`'s perception checks: a section is seen to be one before

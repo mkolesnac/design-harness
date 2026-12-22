@@ -492,6 +492,8 @@ that render directions or compositions, or build on the candidate. Each passes w
   drawn;
 - a run that builds on the candidate takes the page route and starts at stage C in the candidate's language (or ends at once, before the worktree, where its
   note is already met);
+- at C, a section of words alone that the gallery reader places too quiet is drawn again with a small graphic
+  that shows its point, never with larger type, a panel or more light alone; an invented customer is called an example;
 - a page rework in the settled look asks the argument as text, then deals three
   compositions with `concept-seed` and shows them as comps before anything is drawn in
   code, none of them today's page rearranged, and the picked one is comped section by
