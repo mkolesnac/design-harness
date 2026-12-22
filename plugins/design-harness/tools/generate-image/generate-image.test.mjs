@@ -272,8 +272,15 @@ describe('an API error', () => {
     expect(readdirSync(r.cwd)).toEqual([]);
   });
 
-  test('a 200 with no image, or a body past 10 MiB, is "no image in response"', async () => {
-    for (const text of ['{"data":[]}', 'not json', `{"data":[{"b64_json":"${PNG_B64}"}],"pad":"${'x'.repeat(10 * 1024 * 1024)}"}`]) {
+    test('a picture whose body passes 10 MiB is kept', async () => {
+    const text = `{"data":[{"b64_json":"${PNG_B64}"}],"pad":"${'x'.repeat(12 * 1024 * 1024)}"}`;
+    const r = await run(['--prompt', 'p', '--out', 'x.png'], { fetch: stubFetch(() => new Response(text)) });
+    expect([r.code, r.stderr]).toEqual([0, '']);
+    expect(r.stdout).toMatch(/^IMAGE: x\.png /);
+  });
+
+  test('a 200 with no image, or a body past 64 MiB, is "no image in response"', async () => {
+    for (const text of ['{"data":[]}', 'not json', `{"data":[{"b64_json":"${PNG_B64}"}],"pad":"${'x'.repeat(64 * 1024 * 1024)}"}`]) {
       const r = await run(['--prompt', 'p', '--out', 'x.png'], { fetch: stubFetch(() => new Response(text)) });
       expect([r.code, r.stdout, r.stderr]).toEqual([1, '', 'generate-image: no image in response\n']);
     }

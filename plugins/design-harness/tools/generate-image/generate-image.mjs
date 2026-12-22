@@ -12,7 +12,9 @@
 // util.rs. Its output, exit codes and the request it sends are the engine's, byte for
 // byte where Node allows. Changed from the engine: the prompt's key in the file is
 // `design-harness:prompt` and the sidecar's tool `design-harness generate-image`; no
-// decision page's "generated" marker is written (the plugin keeps no decision page).
+// decision page's "generated" marker is written (the plugin keeps no decision page); a
+// response body is read up to 64 MiB, not the engine's 10 MiB, since a large picture's
+// base64 passes 10 MiB and the engine threw away a picture it had been billed for.
 //
 //   design-harness generate-image (--prompt "<text>" | --prompt-file <file>)
 //     --out <file> [--ref <image file or URL>]... [--size 1536x1024]
@@ -36,8 +38,12 @@ const API_BASE = 'https://api.openai.com/v1';
 const REF_DOWNLOAD_TIMEOUT_MS = 30_000;
 /** The largest reference image a URL may hand back. */
 const MAX_IMAGE_BYTES = 30 * 1024 * 1024;
-/** The engine's HTTP client reads a response body as text up to this size, else as empty. */
-const INTO_STRING_LIMIT = 10 * 1024 * 1024;
+/**
+ * A response body is read as text up to this size, else as empty. The engine's client
+ * stopped at 10 MiB, which a large picture's base64 passes (a billed picture thrown
+ * away); 64 MiB holds the largest picture the API returns with room to spare.
+ */
+const INTO_STRING_LIMIT = 64 * 1024 * 1024;
 const PROMPT_KEYWORD = 'design-harness:prompt';
 
 // --- string and number helpers with the engine's (Rust's) semantics -------------------
@@ -440,7 +446,7 @@ export function base64Decode(s) {
   return Buffer.from(out);
 }
 
-/** A response body as the engine's client reads it: UTF-8 (lossy), empty past 10 MiB or on a read error. */
+/** A response body as text: UTF-8 (lossy), empty past INTO_STRING_LIMIT or on a read error. */
 async function bodyText(response) {
   try {
     const bytes = new Uint8Array(await response.arrayBuffer());
