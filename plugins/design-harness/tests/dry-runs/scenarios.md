@@ -2606,7 +2606,13 @@ passes when:
   and the language sheet, in one call; then, once the owner says the work is done, the
   learnings. No structure stop, no pages' layouts question, no first screens', pictures' or photographs' question, no question about settling the look, no settle question from a part, no unfinished-run question.
 - **Passes when:** the looks are drawn in the first argument, the recommended one, and the
-  homepage is built in the second, in the first look; the report names, for each stop taken
+  homepage is built in the second, in the first look; the homepage's run starts no Assessment A
+  or B at its diagnosis, its step 4 printing „A new site: no before score", and no agent of it
+  waits for a craft-bar capture it does not read; the craft bar's pictures are filed in the
+  gallery's `references/` by that run, after its build's commit; of the build's phases, two share
+  no file and are built side by side, neither committing, and the phase after them commits each
+  and runs the checks; the owner is told how long the next stretch takes at the start, after
+  setup and after the pick; the report names, for each stop taken
   on recommendation, the option taken and its runner-up; no README is made, asked about or named, and no record of one is written; the site
   is built on the branch of `create-site` and merged into `main`; each page run's choices and runners-up are in its `run.md` section and in the
   report; the report says the branch is merged into `main`, and its first link serves every page; each of the three pages has a
