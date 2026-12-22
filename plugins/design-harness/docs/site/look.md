@@ -103,7 +103,9 @@ pick".
     gallery, not counted"), passed to `blind-read` and never opened, and, where the
     project has a `ui` surface, its server's URL (`docs/site/app-pictures.md` → „Its
     server"). It gives what the run has settled, each where the run has it:
-    - the picked argument, the two screens' copy, and what each screen's picture claims;
+    - the picked argument, the two screens' copy, and what each screen's picture claims (while
+      the argument's round runs, as its file stands: `docs/site/page.md` → 3 → „The picked
+      argument's round" → „The looks are thought out meanwhile");
     - the header's items: after a structure pass, those of the structure picked or taken
       (`docs/site/whole-site.md` → „The structure pass"), with what it has the homepage
       carry; without one, today's, or, where the page has no header yet, as on a new site, the

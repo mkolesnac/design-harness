@@ -719,6 +719,14 @@ stylesheet as built are what its first screens are drawn in and checked against 
     untrue, and the headline's two other candidates, which no earlier print gave; with no
     round, the marks that stand, each line left out as untrue and those two. The run goes on. A line
     the owner then asks to have back is a runner-up swapped in afterwards (below).
+  - **The looks are thought out meanwhile.** On a run that renders directions (B, below) the
+    directions agent starts as this round does, with the argument's file as it stands, and is
+    told that a round is on its lines. It writes its three cards and the brief of each
+    screen's picture, then hands back, before it writes any prompt. Once the round is done it
+    is resumed with the argument's file: it reads the lines again, mends whatever in a card or
+    a brief rested on a line that changed or was left out, and only then writes the prompts
+    and renders. No prompt holds a line the round may still change. With no round it goes
+    straight through.
   - „Keep today's argument" has no such round. A combined or changed argument has its own
     (below).
 - **What the owner's words change.** An argument the owner combines or changes at the
@@ -780,7 +788,7 @@ stylesheet as built are what its first screens are drawn in and checked against 
   no argument is rendered in a look. Its hook, the belief it leaves, its proofs' carriers,
   the runners-up and the marks on single lines stay in the run's files. The owner picks
   one, combines two, or keeps today's page's. What is drawn next waits for this answer and
-  for the picked argument's round (above):
+  for the picked argument's round (above), during which the looks are only written:
   the argument sets the headline's length, which proof leads and what the hero's picture
   shows, so a direction or a composition drawn round another argument is judged on
   content that will not ship.
@@ -1265,9 +1273,10 @@ what the sheet cannot:
   → „The lines with their runners-up" says.
 
 On a run that will render directions or compositions the question is asked before
-any is drawn; the directions agent starts
-once the picked argument's round is done (3 → „The picked argument's round"; for a combined
-or changed argument, once its lines have passed the copy path).
+any is drawn; the directions agent starts beside the picked argument's round where it renders
+directions, and once that round is done where it deals compositions (3 → „The picked
+argument's round"; for a combined or changed argument, once its lines have passed the copy
+path).
 
 ## 5 — Build
 

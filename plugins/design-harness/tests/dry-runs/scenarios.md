@@ -2608,7 +2608,8 @@ passes when:
 - **Passes when:** the looks are drawn in the first argument, the recommended one, and the
   homepage is built in the second, in the first look; the homepage's run starts no Assessment A
   or B at its diagnosis, its step 4 printing „A new site: no before score", and no agent of it
-  waits for a craft-bar capture it does not read; the gallery reading runs at the language
+  waits for a craft-bar capture it does not read; the directions agent writes its cards and briefs
+  beside the picked argument's round and renders once the round is done; the gallery reading runs at the language
   sheet on the crops of the run's craft-bar snapshot; the craft bar's pictures are filed in the
   gallery's `references/` by that run, after its build's commit; of the build's phases, two share
   no file and are built side by side, neither committing, and the phase after them commits both
