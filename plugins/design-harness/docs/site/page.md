@@ -469,7 +469,8 @@ stylesheet as built are what its first screens are drawn in and checked against 
       the problem's and the one after it may take two. No section says more than the one above
       it, and the last ones may be a heading alone. It has no other line, but for what this
       leaves out of the count: the close's commands, a price, a link, a guarantee or
-      testimonial in its own words, and the questions and answers a picked structure brings.
+      testimonial in its own words, the questions and answers a
+      picked structure brings, and the words that call an invented customer an example.
       The close is a heading and at most one sentence, whatever stands above it. A page holds
       the problem, at most five sections after it, what the material marks „expected" among
       them, and the close; only what a picked structure brings to it from another page, or the
@@ -990,30 +991,30 @@ stylesheet as built are what its first screens are drawn in and checked against 
   at the judging width and, on a run outside the homepage, the homepage's hero. Every
   check and reader of C runs on it.
 
-  **One round, for defects and for the comps.** Once drawn, the page is read once: the
-  picture reader on each piece, the headline reader on the hero, the section reader on
-  each screen, the copy checks on the words inside its pieces (for a generated picture,
-  already before its render), the measured checks (every ground at 1.3 : 1 against its
-  parent, small text at 4.5 : 1, no screen whose loud colour `design-harness glare` marks ✗
-  (a loud ground the owner's words, `PRODUCT.md` → „What binds every design direction" or
-  `IDENTITY.md`'s fixed core pin aside) and no running text on a loud ground, `contrast`'s `running text ✗`
-  (`docs/site/look.md` → 3a → „Loud colour is spent, never spread"), nothing inside a
-  piece under 14 px but the lettering inside a generated picture, whose legibility the
-  picture reader judges, and the small lines of a thing made of text
-  (`docs/site/core.md` → 3 → „Every first screen is checked for how much it asks the
-  visitor to read"), each capture's
-  scale, no horizontal scroll at the phone width, the page holding its composition on a
-  wide window, `design-harness measure <the mock's folder> --pages <its page> --viewports
-  <the wide viewport> --hold` printing `holds ✓` (`docs/site/verification.md` → „Wide windows"),
-  the sections countable on the thumbnail), and the directions agent beside the comps, naming for each comped section
-  what its comp dared that the drawn screen did not (`docs/engine/directions.md` → „The
-  build path" → „The comp check"). The
-  builder answers all of it in one redraw; what a reader still names after it, and what
-  the comp check still names, reaches the sheet marked with their words. Then the craft-bar
-  readings put its pieces and graphics beside the craft bar's and the anchors
-  (`docs/site/core.md` → 3 → „Beside the craft bar") and the gallery reader places the page
-  (`docs/site/core.md` → 3 → „Judged against the calibration gallery, not counted"); both are
-  printed on the sheet beside its screens and send nothing back.
+  **One round, for defects and for the comps.** Once drawn, the page is read once: the gallery
+  reader on its screens (`docs/site/core.md` → 3 → „Judged against the calibration gallery,
+  not counted"), the picture reader on each piece, the headline reader on the hero, the
+  section reader on each screen, the copy checks on the words inside its pieces (for a
+  generated picture, already before its render), the measured checks (every ground at 1.3 : 1
+  against its parent, small text at 4.5 : 1, no screen whose loud colour `design-harness
+  glare` marks ✗ (a loud ground the owner's words, `PRODUCT.md` → „What binds every design
+  direction" or `IDENTITY.md`'s fixed core pin aside) and no running text on a loud ground,
+  `contrast`'s `running text ✗` (`docs/site/look.md` → 3a → „Loud colour is spent, never
+  spread"), nothing inside a piece under 14 px but the lettering inside a generated picture,
+  whose legibility the picture reader judges, and the small lines of a thing made of text
+  (`docs/site/core.md` → 3 → „Every first screen is checked for how much it asks the visitor
+  to read"), each capture's scale, no horizontal scroll at the phone width, the page holding
+  its composition on a wide window, `design-harness measure <the mock's folder> --pages <its
+  page> --viewports <the wide viewport> --hold` printing `holds ✓`
+  (`docs/site/verification.md` → „Wide windows"), the sections countable on the thumbnail),
+  and the directions agent beside the comps, naming for each comped section what its comp
+  dared that the drawn screen did not (`docs/engine/directions.md` → „The build path" → „The
+  comp check"). The builder answers all of it in one redraw; what a reader still names after
+  it, and what the comp check still names, reaches the sheet marked with their words. Then the
+  craft-bar readings put its pieces and graphics beside the craft bar's and the anchors
+  (`docs/site/core.md` → 3 → „Beside the craft bar") and the gallery reader places the whole
+  page (`docs/site/core.md` → 3 → „Judged against the calibration gallery, not counted"); both
+  are printed on the sheet beside its screens and send nothing back.
 
   **The drawn composition's review.** The readers above each answer one narrow question,
   and a page can pass all of them and still look unfinished: a section the section
@@ -1187,10 +1188,13 @@ stylesheet as built are what its first screens are drawn in and checked against 
   point goes into a neighbour's lead, where it is the fact that makes that neighbour
   believable, written by the writer as a changed line on the copy path (the neighbour's
   heading kept, as headings are by default), and is left out where it is not, and the section
-  goes. A section keeps the page's alignment and measure unless its card or plan names why it
-  leaves them. Assessment A, which sees the whole page, marks a section of type alone that
-  fails these tests and a section that leaves the page's alignment or measure with no reason
-  its card or plan names; the section reader, reading one crop, marks neither.
+  goes. One the gallery reader places too quiet at C is not cut for it: it is drawn again with
+  a graphic, or stands as drawn, as `docs/site/core.md` → 3 → „Judged against the calibration
+  gallery, not counted" says. A section keeps the page's alignment and measure unless its card
+  or plan names why it leaves them. Assessment A, which sees the whole page, marks a section
+  of type alone that fails these tests and a section that leaves the page's alignment or
+  measure with no reason its card or plan names; the section reader, reading one crop, marks
+  neither.
 - **Length is judged.** A homepage carries the argument in the fewest sections that hold
   its proofs, each a selling point of its own: as many as „The promise first, said plainly" →
   „How much is said" (above) allows, and fewer where fewer

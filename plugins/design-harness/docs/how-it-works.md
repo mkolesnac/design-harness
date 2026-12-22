@@ -1116,7 +1116,9 @@ flowchart LR
   results are shown wherever you have them. Where you have none yet, pictures show what
   the product makes for the visitor, such as a finished invoice, and never
   look like a screenshot of an app in use. Where such a picture would promise too much,
-  the run uses a photograph, an illustration or an abstract shape instead.
+  the run uses a photograph, an illustration or an abstract shape instead. A customer
+  invented for a picture is called an example beside it. A section with words alone that a
+  separate reader finds too empty gets a small picture of its point.
 - **Claude drafts what sells.** Some questions are judgements about selling, not
   things you should have to know: what your visitors do today instead of using your
   product, what frustrates them about it, why they might say no, how they find you,
