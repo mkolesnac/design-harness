@@ -715,16 +715,21 @@ stylesheet as built are what its first screens are drawn in and checked against 
     in that order, to write down its answers to one before it opens the next, and not to change
     them afterwards. A register reading that names lines in both groups of the sheet is not taken again.
   - **No argument has a fix round here**, and none of its points is replaced or taken out: its
-    marks wait in the run's files. The arguments are put in order at once, by what these readings
-    said („The order of the arguments", above), and the run goes on in the one it takes. Where
-    that is today's, none is mended.
+    marks wait in the run's files. The arguments are put in order at once, as „The order of the
+    arguments" (above) says but in one group, not two: a first screen not mended yet is no reason
+    to drop the argument the readers would take. The run goes on in the first of that order, or,
+    where the owner's note or today's argument decides it, in the one it names. Where that is
+    today's, none is mended.
   - **The round of the one taken is then its first fix round** („The picked argument's round",
     below), run as `docs/site/core.md` → 3 → „The copy path" has a fix round: a point nobody wants,
     a no and a first screen that leaves an answer out go to the argument agent first, which may
     replace a point, since nobody has picked these sections yet; then every mark goes to its writer
     at once; then the new lines are read once, and a first screen that still does not pass is
     written and read once more („What a first screen must pass"). Where its first screen
-    passes only now, the argument is recommended all the same. Which new line is taken, and who
+    passes only now, the argument is recommended all the same. Where it does not pass even then,
+    the run still goes on in it, and the mark goes to the next in the order whose first screen
+    passed as written, or to none where none did („Only an argument whose first screen passed",
+    above). Which new line is taken, and who
     puts it into the file, is as the next passage says; a line written for a replaced point or a
     changed note of the hero has no earlier line to fall back on, and is left out only where it
     FAILs or is untrue.

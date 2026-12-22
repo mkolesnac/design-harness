@@ -187,15 +187,15 @@ setup commits and this creation's worktree starts from the project's own branch,
 **How long it takes.** A site takes hours, most of them without a word, so the owner is told what
 to expect, in the run's own words, at three points, each as a rough length and never a promise:
 
-- **at the start** (item 3): setup's questions, where step 1 runs, come in the first half hour; then Claude works
-  alone for one to two hours before it asks for the message and the look (the site's structure
+- **at the start** (item 3): setup's questions, where step 1 runs, come in the first quarter of an hour; then Claude works
+  alone for about an hour, sometimes longer, before it asks for the message and the look (the site's structure
   before them on a site being replaced); the homepage then takes
   another two to three hours; each other page comes after it, by itself. They can leave
   meanwhile: the question waits for them. Where the project has an app that signs in and the
   session lacks its demo account or its sign-in, this line and the next two add that the run may
   ask for it when it first takes a picture of the app;
 - **once setup has reported** (1), or at once where none runs, in the first line the creation then
-  returns: nothing is asked for the next one to two hours, and then the message and the look are
+  returns: nothing is asked for about an hour, sometimes longer, and then the message and the look are
   (the site's structure before them on a site being replaced);
 - **once the message and the look are picked** (4), by the homepage's run: the homepage takes two
   to three hours from here, with nothing to answer.
