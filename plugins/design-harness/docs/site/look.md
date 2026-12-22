@@ -361,8 +361,8 @@ pick".
     passed. Then the builder renders its picture, holds its screenshot beside the hero's
     render (the comp check above), gives the page its defect check (below), films its motion as `docs/site/core.md` → 3 →
     „Graphics built in the page, and their motion" says, less the judging beside the craft
-    bar's moving pieces, which waits for the coded pair (a field drawn in code is judged by the
-    atmosphere its direction names, here too; a motion whose own films fail is
+    bar's moving pieces, which waits for the coded pair (a field drawn in code is judged by the atmosphere its direction names, here too, a seam
+    between two grounds by what its card says it adds; a motion whose own films fail is
     rebuilt once, then dropped from the page and named so in its column's caption), and
     returns the page's folder, its films, the one line that names what moves, what starts
     it and what it tells, and what the render dared that the page did not. A builder with
@@ -371,9 +371,7 @@ pick".
     pair is built in code" says of the pair (below), those passages given to its builder.
     One whose hero a painting, an illustration or a photograph of the visitor's world
     leads has it built there as a depth picture, its map and its loop made then
-    (`docs/site/pictures.md` → „Depth pictures", given to its builder), and the coded pair
-    carries both; such a direction moves, so it is never the round's quiet one, save where the ambition
-    counts nothing moving („The craft bar sets how much, never what"). A still direction gets none. A pair redrawn for
+    (`docs/site/pictures.md` → „Depth pictures", given to its builder), and the coded pair carries both. A still direction gets none. A pair redrawn for
     the owner's change, two combined, and a new round's pairs get theirs the same way
     before they are asked about.
   - **Each live first screen is checked for defects before it is filmed**: the slips that
@@ -489,8 +487,8 @@ pick".
     brief by the agent that built the pair, and one still so read is marked on the sheet
     with the reader's words. **Where the direction moves**, the motion its live first
     screen does not already hold is built here, and every motion of the pair, the live
-    first screen's included, is filmed and judged beside the craft bar's moving pieces (a field drawn in code, by
-    the atmosphere its direction names; a depth picture, as `docs/site/pictures.md` →
+    first screen's included, is filmed and judged beside the craft bar's moving pieces (a field drawn in code, by the atmosphere its direction names; a seam between two
+    grounds, by what its card says it adds; a depth picture, as `docs/site/pictures.md` →
     „Depth pictures" → „Checked" says; a
     motion that fails is rebuilt once, then dropped and named so on the coded pair's sheet) as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"
     says (`--pages /<section>/index.html` for a filmstrip of motion on load or in view),
@@ -597,24 +595,21 @@ and who it is for; two directions may share a face, one hue or what their colour
 and the palette's temperature together („Three sites at a glance").
 
 **The craft bar sets how much, never what.** The craft bar's ambition counts how strong
-its sites' colour is, how much depth they carry, how finished their pictures are and how
-much moves on them, and a direction carries as much as the sites do, read as a whole: that
+its sites' colour is, how much depth they carry and how finished their pictures are, and a direction carries as much as the sites do, read as a whole: that
 is the floor its card is written to. The kinds the ambition counts (a gradient, rendered
 light, a photograph, a live picture of the product) measure that amount and nothing else:
 a direction reaches it by the means its own idea chooses, and is never written to take a
 kind, a lead or an arrangement because the sites use it. One direction of the three at
-most stands at the bar's quiet end, less colour and little or no motion, where its own
-idea is a quiet one; it is never quieter than the bar's quietest site, and its card says
-that it is the quiet one. Quiet is an amount of colour and motion, never of finish: the
+most stands at the bar's quiet end, less colour, where its own idea is a quiet one; it is never quieter than the bar's quietest site, and its card says
+that it is the quiet one. Quiet is an amount of colour, never of finish: the
 gallery reading holds it to the same floor as the other two (3 → „Then the pairs are read
-against the calibration gallery"). Where a second direction would stand there, or stay still, it
-is rewritten before anything is rendered, save in the three cases below. Each card says in one line how its colour, its depth, its
-pictures and its motion reach that amount. Where the owner's note asks for less („too
+against the calibration gallery"). Where a second direction would stand there, it is rewritten before anything is rendered, save in the two cases below. Each card says in one line how its colour, its depth and its pictures reach that amount. Where the owner's note asks for less („too
 loud", „busy"), the floor is the bar's quietest site: any direction may stand at the quiet
-end, none quieter than that site, and none is the round's quiet one. Where the ambition counts nothing moving,
-any direction may stay still, and the one quiet one is told by its colour and depth
-alone. With „The craft bar" empty there is no ambition: the floor is the one visual world
-above, any direction may stay still, and none is the quiet one.
+end, none quieter than that site, and none is the round's quiet one. With „The craft bar" empty there is no ambition: the floor
+is the one visual world above, and none is the quiet one. Motion is no amount: what a
+direction moves follows from what each moving part adds („where it moves"), never from how
+much moves on the sites, and a direction is never rewritten, nor read as quiet, for
+standing still.
 
 **Loud colour is spent, never spread.** Loud colour is strong colour that glows, a vivid
 blue, an orange or a lime at full strength (OKLCH chroma 0.13 or more at lightness 0.40 or
@@ -643,11 +638,12 @@ A direction is written one sentence per part, and the parts hold together as one
   so;
 - **its grounds** — what the page stands on and how its sections are told apart; every
   ground clears 1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); where two
-  neighbouring sections stand on grounds that differ in lightness, whether they meet at a
-  straight edge or at a seam drawn in code, a short mosaic in the two grounds' own colours
-  that the scroll reshapes (`docs/site/core.md` →
-  3 → „Graphics built in the page, and their motion" → „A seam between two grounds"),
-  taken, like a field, where its material tells this audience's world; where a
+  neighbouring sections stand on grounds that differ in lightness, whether they meet at a straight edge, as they do unless the card names what a seam adds
+  („where it moves": it carries the hero's material on down the page, or runs two sections
+  the page's story tells as one into each other), or at a seam drawn in code, a short
+  mosaic in the two grounds' own colours that the scroll reshapes, made of a material the
+  page already shows (`docs/site/core.md` → 3 → „Graphics built in the page, and their
+  motion" → „A seam between two grounds"); where a
   ground is loud, which block, band or field it is, and which quiet ground carries the
   running text („Loud colour is spent, never spread");
 - **its texture** — the surface its pictures and grounds carry, seen close up: clean and
@@ -709,19 +705,25 @@ A direction is written one sentence per part, and the parts hold together as one
   field that opens into the next section, and a hero's depth picture shifting slightly as
   it scrolls away, and nothing else the scroll drives: `docs/site/core.md` → 3 →
   „Graphics built in the page, and their motion", `docs/site/pictures.md` → „Depth
-  pictures"), and what
-  answers the pointer or a press, each with what it
-  tells the visitor (the product at work, a result arriving, what changed; a field's drift
-  and a seam's shape tell the atmosphere its direction names), as much of it
-  as the craft bar's ambition counts moving on its sites. The pointer's answer named here
+  pictures"), and what answers the pointer or a press, each with what it adds. **Nothing moves by
+  default:** the page scrolls plainly and its sections meet at straight edges. A part is
+  named only where it adds to the story the page or its section tells (the product at work,
+  a result arriving, what changed, a hero field's marks opening onto what the product makes
+  of them),
+  to the use of the page, or to the screen's composition (a seam that carries the hero's
+  material down the page); the mood it sets is no reason on its own, nor that the craft
+  bar's sites move. A field's slow drift and a depth picture's loop, pointer's answer and slight shift as it
+  scrolls away are their lead's own life and come with it, its reason the card's for the lead. **Each grows out of the
+  scene:** it moves or opens what the picture already holds (a field's own marks, a
+  scene's own motion), never a panel or a shape laid over a picture to have something move.
+  **The removal test:** each part is weighed against the page without it; where the page
+  would tell the same, read as easily and hold together as well, the part is left out. The pointer's answer named here
   is one a resting pointer shows, never a part that follows the pointer or answers a drag,
   save the depth picture of a hero led by a painting, an illustration or a photograph of
   the visitor's world (`docs/site/pictures.md` → „Depth pictures").
   A part named here that answers the visitor is built with the direction as `docs/site/core.md` → 3 → „Graphics built in
-  the page, and their motion" says, not later as an interactive element. A direction that
-  stays still says why its idea is still, and is the round's quiet one („The craft bar
-  sets how much, never what"), save as that passage says where „The craft bar" is empty
-  or has no motion, or the owner's note asks for less. Proved in code (3 → „B. The language"); a direction that leads with footage is drawn as
+  the page, and their motion" says, not later as an interactive element. A direction that stays still needs no reason, and is never rewritten to move („The craft
+  bar sets how much, never what"). Proved in code (3 → „B. The language"); a direction that leads with footage is drawn as
   its poster frame on the pairs, and the coded pair plays the owner's footage where there
   is some, an app reel, a stock clip or a generated loop where `docs/site/pictures.md` →
   „Video sections" takes one, its still where there is none.
@@ -767,11 +769,11 @@ is judged only by how well its page sells to the audience (`PRODUCT.md` → User
 gradient, a large visualization or purposeful motion is modern design, and an art piece
 fails that test, not a rule.
 
-- **How strong the reference sites' colour is, how much depth they carry, how finished
-  their pictures are and how much moves on them** reach the directions in the craft
-  bar's ambition alone, as amounts, never as one site's colours or one site's motion, nor
-  as a kind to take; a direction's own motion (its card's „where it moves") takes from
-  it how much moves, never what moves or how.
+- **How strong the reference sites' colour is, how much depth they carry and how finished
+  their pictures are** reach the directions in the craft bar's ambition alone, as amounts,
+  never as one site's colours, nor as a kind to take; how much a direction moves is no
+  amount the sites set (its card's „where it moves"), and their motion is read only for
+  how well it moves.
 - **The run marks the direction it reads as strongest** as recommended on the language
   sheet, never one the likeness reading names, or a reading still places below
   the floor (a pair redrawn for the owner's change, or two combined, aside: 3 → „Then the pairs are read against the calibration gallery"), while another is not so (3 → „B. The language" → „One sheet"), and gives the reason in that option's description.
