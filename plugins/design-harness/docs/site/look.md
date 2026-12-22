@@ -316,7 +316,20 @@ pick".
     owner asked for its strength. A language set by the stop's last answer is not read.
     With the gallery empty, or a reading
     that fails, nothing is redrawn for it.
-  - **Then each direction that moves gets a live first screen**, before the sheet, since
+  - **In a creation no live first screen is built before the pick.** There (4 of
+    `docs/engine/create.md`, and 5's three other looks) the owner chooses from the pairs' still pictures, and
+    only the look they pick is made to move: building one for every direction kept the owner waiting a
+    quarter of an hour for pages of which all but one are dropped. Every passage below on a live first
+    screen before the sheet is passed over, a pair redrawn, two combined and a new round's pairs
+    included. The sheet's column says where the direction moves as its card says it, or
+    that it stays still, and the question's text says that the pictures are still, that each option's
+    description names what will move, and that the motion is built once a look is picked. The
+    pair is then built in code whole, its hero's motion included („Then the pair is built in
+    code", below), and is the first page that moves: its two screens get the defect check below
+    („Each live first screen is checked for defects before it is filmed") in the live first
+    screen's place, the detector's output into `<scratchpad>/pair-checks/`, and what is still wrong
+    after it is said on the coded pair's sheet.
+  - **Then each direction that moves gets a live first screen**, in every other run, before the sheet, since
     a still cannot show what moves or what answers the visitor: its hero built in code
     in `<scratchpad>/live/<n>/` (`<n>` counting on across the stop's rounds, so a page
     shown earlier stays), HTML and CSS, every file it loads linked by a path relative to

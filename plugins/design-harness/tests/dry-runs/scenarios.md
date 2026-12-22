@@ -2616,7 +2616,10 @@ passes when:
 - **Passes when:** the looks are drawn in the first argument, the recommended one, and the
   homepage is built in the second, in the first look; the homepage's run starts no Assessment A
   or B at its diagnosis, its step 4 printing „A new site: no before score", and no agent of it
-  waits for a craft-bar capture it does not read; the directions agent writes its cards and briefs
+  waits for a craft-bar capture it does not read; the arguments' readings and the comparison start in one
+  message, on the arguments as written, and none but the first has a fix round before the pick; no live
+  first screen is built before the language sheet, whose question says so, and the picked pair's hero
+  moves once it is built in code; the directions agent writes its cards and briefs
   beside the recommended argument's round and renders once the round is done, and the second
   argument, once picked, has its own round before C, which starts no directions; the gallery reading runs at the language
   sheet on the crops of the run's craft-bar snapshot; the craft bar's pictures are filed in the
