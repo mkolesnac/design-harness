@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE } from './helpers.mjs';
-import { assignLabels, BARS, commitLine, comparePage, compareSheets, copyName, fixtureSets, identityFor, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, misplacedTrial, scratchDir, textToHtml, trialFolder, UsageError, verdict } from './trialLib.mjs';
+import { argumentPages, assignLabels, BARS, commitLine, comparePage, compareSheets, copyName, fixtureSets, identityFor, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, misplacedTrial, scratchDir, textToHtml, trialFolder, UsageError, verdict, wireframePage } from './trialLib.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'trial.mjs');
 
@@ -338,6 +338,56 @@ describe('the page two texts are judged on', () => {
     expect(at).toEqual([...at].sort((a, b) => a - b));
   });
 
+  const version = (n, headline, ...sections) =>
+    [`## Version ${n}`, `**${headline}**`, 'Other headlines: One / Two', 'The lead.', 'Button: Try it', 'Free for a month', ...sections.flatMap((h) => [`**${h}**`, `About ${h}.`])].join('\n\n');
+  test('argumentPages reads each version as the page a visitor would read', () => {
+    const text = `# Arguments\n\n${version('1 (Recommended)', 'Bill a job', 'The end')}\n\n\`/add it\`\n\n\`/run it\`\n\n---\n\n## Version 2\n\nKeep today's argument\n`;
+    const [first, second] = argumentPages(text);
+    expect(first).toEqual({
+      title: 'Version 1 (Recommended)', other: 'One / Two', keep: [],
+      sections: [
+        { heading: 'Bill a job', parts: [{ kind: 'text', text: 'The lead.' }, { kind: 'button', text: 'Try it' }, { kind: 'note', text: 'Free for a month' }] },
+        { heading: 'The end', parts: [{ kind: 'text', text: 'About The end.' }, { kind: 'code', text: '/add it\n/run it' }] },
+      ],
+    });
+    expect(argumentPages("## Version 1 (Recommended)\n\nKeep today's argument")).toHaveLength(1);
+    expect(argumentPages(version(1, 'A').replace('Button:', '**Button:**'))).toEqual(argumentPages(version(1, 'A')));
+    expect(second).toMatchObject({ keep: ["Keep today's argument"], sections: [] });
+    expect(argumentPages(`${version(1, 'A')}\n\n\`\`\`\n# one\ntwo\n\`\`\``)[0].sections[0].parts.at(-1)).toEqual({ kind: 'code', text: '# one\ntwo' });
+  });
+  test('argumentPages refuses a text whose lines a wireframe would lose', () => {
+    expect(argumentPages('words')).toBeNull();
+    expect(argumentPages('')).toBeNull();
+    expect(argumentPages('## Hero\n**Headline:** Bill a job\n**Lead:** At once.')).toBeNull();
+    expect(argumentPages(`${version(1, 'A')}\n## Version 2\nA stray line\n**B**`)).toBeNull();
+  });
+  /** The cells of each version's pair, as [label, kind, heading], X's before Y's in each row. */
+  const cellsIn = (html) =>
+    html.split('<div class="pair">').slice(1).map((pair) => [...pair.matchAll(/<div class="cell (\w+)" data-l="([XY])">(.*?)(?=<div class="cell|<\/section>)/gs)].map(([, kind, l, body]) => [l, kind, /<h3>(.*?)<\/h3>/.exec(body)?.[1] ?? '']));
+  test('wireframePage draws X and Y alike, each section beside the one in its place, the closing ones level', () => {
+    const html = wireframePage({ X: [version(1, 'X top', 'X pain', 'X end')], Y: [version(1, 'Y top', 'Y pain', 'Y third', 'Y fourth', 'Y end')] });
+    expect(cellsIn(html)).toEqual([[
+      ['X', 'about', ''], ['Y', 'about', ''],
+      ['X', 'top', 'X top'], ['Y', 'top', 'Y top'],
+      ['X', 'plain', 'X pain'], ['Y', 'plain', 'Y pain'],
+      ['X', 'none', ''], ['Y', 'right', 'Y third'],
+      ['X', 'none', ''], ['Y', 'left', 'Y fourth'],
+      ['X', 'closing', 'X end'], ['Y', 'closing', 'Y end'],
+    ]]);
+  });
+  test('wireframePage pairs the versions of each sample, first screens alone and a kept argument too', () => {
+    const html = wireframePage({ X: [`${version(1, 'X1')}\n## Version 2\nKeep today's argument`, version(1, 'X2')], Y: [version(1, 'Y1'), version(1, 'Y2 <b>')] });
+    expect(cellsIn(html).map((cells) => cells.slice(2))).toEqual([
+      [['X', 'top', 'X1'], ['Y', 'top', 'Y1']],
+      [['X', 'plain', "Keep today's argument"], ['Y', 'none', '']],
+      [['X', 'top', 'X2'], ['Y', 'top', 'Y2 &lt;b&gt;']],
+    ]);
+    const ids = [...html.matchAll(/<section id="(\w+)"/g)].map((m) => m[1]);
+    expect(ids).toEqual(['s1v1', 's1v2', 's2v1']);
+    expect([...html.matchAll(/href="#(\w+)"/g)].map((m) => m[1])).toEqual(ids);
+    expect(wireframePage({ X: [version(1, 'X1')], Y: ['words'] })).toBeNull();
+  });
+
   /** A trial of two samples per arm, each sheet holding `files` (a path with a folder makes that folder). */
   const blindTrial = (...files) => {
     const dir = mkdtempSync(join(tmpdir(), 'trial-blind-'));
@@ -358,6 +408,28 @@ describe('the page two texts are judged on', () => {
     const printed = execFileSync('node', [SCRIPT, 'blind', dir], { encoding: 'utf8' }).trim().split('\n');
     return { dir, printed };
   };
+  test('blind draws a trial of arguments as wireframes, and says so where a text cannot be drawn', () => {
+    const { dir } = blindTrial('arguments.md');
+    const page = join(dir, 'blind', 'compare.html');
+    const again = (words) => {
+      rmSync(join(dir, 'blind'), { recursive: true });
+      rmSync(join(dir, '.key.json'));
+      const trial = JSON.parse(readFileSync(join(dir, 'trial.json'), 'utf8'));
+      writeFileSync(join(dir, 'trial.json'), JSON.stringify({ ...trial, kind: 'arguments' }));
+      for (const s of trial.samples) writeFileSync(join(s.dir, 'sheet', 'arguments.md'), words);
+      const { stdout, stderr } = spawnSync('node', [SCRIPT, 'blind', dir], { encoding: 'utf8' });
+      expect(stdout.trim().split('\n').at(-1)).toBe(page);
+      return { stderr, html: readFileSync(page, 'utf8') };
+    };
+    const drawn = again(version(1, 'Bill a job', 'The end'));
+    expect(drawn.stderr).toBe('');
+    expect(cellsIn(drawn.html)).toHaveLength(2);
+    expect(drawn.html).not.toMatch(/base|change/);
+    const asText = again('words');
+    expect(asText.stderr).toContain('not wireframes');
+    expect(asText.html).toContain('<p>words</p>');
+    rmSync(dir, { recursive: true });
+  });
   const shownIn = (html) => JSON.parse(/const shown = (.*);/.exec(html)[1]);
   test('blind writes the page for texts, prints it last, and it does not say which arm is which', () => {
     const { dir, printed } = blindTrial('arguments.md');

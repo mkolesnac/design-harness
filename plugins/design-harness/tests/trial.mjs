@@ -47,7 +47,10 @@
  * An entry is a file, or a live page's folder: its `index.html` and the files it loads, copied
  * whole. Where the sheets hold text files only, it also writes `<folder>/blind/compare.html`, X
  * and Y side by side with a row per sample, and prints its path last: the page the owner
- * judges on. Where any sheet holds a live page (an `.html` file or a page's folder: an
+ * judges on. For `arguments` that page draws each argument as a wireframe of the page it would
+ * be, the same wireframe for X and Y, with the sections of one place level (`wireframePage`);
+ * where any text is not in the form the kind's entry gives, the whole page shows the texts
+ * instead, and a line on stderr says so. Where any sheet holds a live page (an `.html` file or a page's folder: an
  * `interactive` page, a piece that moves), `compare.html` shows every entry of a sheet one at a
  * time, pages live and pictures as pictures, with buttons for the version, the sample, the
  * entry and the width, and is served (`design-harness static-server <folder>/blind`), never
@@ -67,7 +70,7 @@ import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mainTree, STATE_DIR } from '../lib/projectRoot.mjs';
-import { assignLabels, ARMS, commitLine, misplacedTrial, trialFolder, comparePage, compareSheets, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, ARMS, commitLine, misplacedTrial, trialFolder, comparePage, compareSheets, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict, wireframePage } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
@@ -273,7 +276,9 @@ function blind(opts) {
   const live = Object.values(shown).some((entries) => entries.some((e) => e.endsWith('.html')));
   if (textOnly || live) {
     const page = join(out, 'blind', 'compare.html');
-    writeFileSync(page, textOnly ? comparePage(texts) : compareSheets(shown));
+    const drawn = textOnly && trial.kind === 'arguments' ? wireframePage(texts) : null;
+    if (textOnly && trial.kind === 'arguments' && !drawn) console.error('trial: a text is not in the form docs/maintaining.md → `arguments` gives, so the page shows the texts, not wireframes');
+    writeFileSync(page, drawn ?? (textOnly ? comparePage(texts) : compareSheets(shown)));
     console.log(page);
   }
 }
