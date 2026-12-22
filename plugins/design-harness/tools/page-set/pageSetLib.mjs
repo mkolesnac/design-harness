@@ -24,7 +24,7 @@ export const PAGE_SIDE_WORDS = new Set([
 const LETTERS = ['a', 'b', 'c'];
 
 /**
- * `--page <full-page.png>` (two or three times), `--out <folder>`, `--key <file>`,
+ * `--page <full-page.png>` (one to three times), `--out <folder>`, `--key <file>`,
  * `--slice-height <px>` (default `sliceHeight`, the surface's judging viewport height).
  * @param {string[]} argv
  */
@@ -45,7 +45,7 @@ export function parsePageSetArgs(argv, { sliceHeight = SLICE_HEIGHT } = {}) {
       if (!Number.isInteger(height) || height < 100 || height > 10000) return { error: '--slice-height needs a whole number of pixels, 100–10000' };
     } else key = resolve(value);
   }
-  if (pages.length < 2 || pages.length > 3) return { error: 'give two or three --page captures' };
+  if (pages.length < 1 || pages.length > 3) return { error: 'give one to three --page captures' };
   if (new Set(pages).size !== pages.length) return { error: 'the same --page is given twice' };
   if (!out) return { error: '--out is required' };
   if (!key) return { error: '--key is required' };
@@ -55,16 +55,18 @@ export function parsePageSetArgs(argv, { sliceHeight = SLICE_HEIGHT } = {}) {
 
 /**
  * Every order of the pages, so each page stands first, second and last equally often:
- * six orders for three pages; for two, each of the two orders twice.
+ * six orders for three pages; for two, each of the two orders twice; one page is read
+ * alone, by two readers.
  * @param {number} count
  * @returns {number[][]}
  */
 export function readingOrders(count) {
+  if (count === 1) return [[0], [0]];
   if (count === 2) return [[0, 1], [1, 0], [0, 1], [1, 0]];
   if (count === 3) {
     return [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
   }
-  throw new Error('readingOrders takes two or three pages');
+  throw new Error('readingOrders takes one to three pages');
 }
 
 /**

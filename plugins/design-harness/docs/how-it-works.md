@@ -678,7 +678,10 @@ there Claude picks the structure itself.
 
 Every site run that changes something makes four more checks at stage 6, Check, before it
 hands the result over. The first three cover the pages the run took screenshots of. The
-fourth covers your whole site.
+fourth covers your whole site. Where this section says that a run only reports a problem,
+`/design-harness:create-site` fixes it instead on the pages it builds, unless the words are
+yours, a customer's, your app's or those of a legal page or dated article it keeps. It still lists links to other sites that refuse
+automatic visits, for you to try (see "Making a new website").
 
 - **Speed.** Claude loads each page the way a mid-range phone on a slow connection would.
   It uses two limits from Google: the largest picture or block of text should appear
@@ -924,10 +927,22 @@ The pink, rounded boxes are where you answer questions.
   picks each page's text and layout itself, following the message and the look you chose.
   After each page it tells you which is next. You can stop at any point. What is built
   stays on its branch, and typing the command again goes on from there.
+- **Claude fixes what its checks find.** You get no list of flaws to correct. A drawing of a
+  section that fails its check is changed, or drawn another way, before the section is built.
+  A flaw found on a finished page is fixed, even where the fix changes the picture or the
+  background of one section. The colours, typefaces and overall style you picked stay. If two
+  rounds of fixes don't solve it, Claude replaces that part with a simpler version that passes
+  the check, such as a still picture in place of an animation, or takes the part out. Your
+  headline changes only as a last step, if it fails a check itself or a reader can't tell from the top of the page what your product does.
+  Two fresh readers also go through each finished page from top to bottom, as a visitor would. They say what the
+  product does for them, where they got lost, what the page wants them to do next, and which
+  pictures and effects told them nothing. Claude fixes that too.
 - **At the end** you get one preview link to the whole site. The report lists, for each
   page, the text and layout Claude chose and the alternative it passed over, so you can
-  ask for that one instead. It also lists the decisions only you can make, such as a price
-  it could not find, and any page it could not finish. Ask for changes in the chat.
+  ask for that one instead. It also names what only you can give, such as a price
+  it could not find or a customer's quote, and any page it could not finish. It names a flaw
+  only if Claude couldn't fix it, for example because a key for making pictures is missing.
+  You can still ask for changes in the chat.
 - **When you say the work is done**, it asks which lessons to keep, and keeps the pages'
   layouts as they are from now on, without a question. A kept layout is improved within itself
   by later runs, as with any settled page (see "The site's look: still being chosen, or

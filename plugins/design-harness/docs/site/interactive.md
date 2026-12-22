@@ -303,7 +303,8 @@ In this order, the maker resumed at most once for the words and once for the res
   judged it. An element that
   still misses one of those two, its use or its mock, after the fix rounds does not ship: the implementer builds the still in its place as one
   last step outside the rounds, the surface's checks are run and the section is captured
-  again, and what that shows is reported, not fixed.
+  again, and what that shows is reported, not fixed (in a creation of a site, fixed:
+  `docs/engine/create.md` → „No flaw is left for the owner").
 - **The report** says in a line or two what the element is, the material it shows and where
   that came from, with the link to the page where the owner can try it (the check's pictures
   where the report carries no link), the lead it cut, where it cut one, and the weakest thing

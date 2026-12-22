@@ -22,12 +22,13 @@
  *   design-harness blind-read --question understand --print-question
  *
  * `--question` names a shipped question (rank, section-rank, gallery, likeness, transcribe,
- * headline, piece, section, understand, readme — the files in `tools/questions/`) or a question file of the
+ * headline, piece, section, understand, visit, readme — the files in `tools/questions/`) or a question file of the
  * caller's. headline, piece, section and understand are written persona-free: the reader
  * paragraph for that kind — the `## <kind>` section of the surface's `audience/reader.md`
  * (`surfaces.<s>.records.reader`; `--surface`, else the first `site` surface) — goes in
  * front of the body, then a line naming the site's language (the surface's language
- * preset). readme, the README's 30-second test (the first screen, then the whole
+ * preset). visit, one finished page gone through from top to foot, is read by the
+ * `understand` reader. readme, the README's 30-second test (the first screen, then the whole
  * README), is read on a `readme` surface (`--surface <s>`) by the reader its
  * `PRODUCT.md` → „Who reads the README" names. `gallery` lists the verdict folders the surface's calibration gallery holds
  * (`surfaces.<s>.records.calibration`'s subfolders; `defaults.calibration.verdictFolders`

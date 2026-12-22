@@ -1,20 +1,21 @@
 #!/usr/bin/env node
 /**
- * page-set — the reading folders for a whole-page understanding reading: two or
+ * page-set — the reading folders for a whole-page reading: one to
  * three full-page captures cut into screen-height slices, copied into one folder
  * per reading as page-a-01.png, page-b-01.png … in that reading's own order of
  * the pages, with the key (which letter is which page in each reading) written
  * outside the folders. A page rework's recommendation is decided by these
- * readings, read with `blind-read` and the `understand` question.
+ * readings, read with `blind-read` and the `understand` question; a creation's
+ * finished page, given alone, is read with the `visit` question.
  *
  * Usage:
- *   design-harness page-set --page <a-full.png> --page <b-full.png> [--page <c-full.png>] \
+ *   design-harness page-set --page <a-full.png> [--page <b-full.png>] [--page <c-full.png>] \
  *     --out <scratch>/understand --key <scratch>/understand-key.json \
  *     [--slice-height PX] [--surface NAME]
  *
  * A slice is as high as the surface's judging viewport (`surfaces.<s>.viewports.judging`;
  * 768 outside a project), unless `--slice-height` says otherwise. Six readings for
- * three pages (every order), four for two (each order twice). Prints each reading as
+ * three pages (every order), four for two (each order twice), two for one. Prints each reading as
  * a `blind-read` label, one per line. It refuses an --out whose path holds a word
  * that tells a page's side (today, current, composition …), a reading folder that
  * already holds files, and a key inside --out. sharp comes from the plugin's own

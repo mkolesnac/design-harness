@@ -39,7 +39,8 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   view; a ground's edge against what it sits on is „Sections and text"'s, held to its
   floor as on any build. One that only hue carries is
   reported with the view that shows it, not fixed (`docs/site/core.md` → 6, which runs
-  this check and the next two).
+  this check and the next two) — in a creation of a site a miss of the fix rounds, as are the
+  misses of the next two (`docs/engine/create.md` → „No flaw is left for the owner").
 - **Strong colours:** text and a thin line on a strong colour (OKLCH chroma 0.10 or
   more) are never a second strong hue, whose edge flickers whatever the ratio, and two
   strong fields that meet side by side clear the ground floor against each other, so

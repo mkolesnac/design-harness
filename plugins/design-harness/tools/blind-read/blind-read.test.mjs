@@ -91,6 +91,7 @@ describe('the shipped questions', () => {
     expect(resolveQuestion('rank.md', { questionsDir: QUESTIONS_DIR }).kind).toBe('rank');
     expect(resolveQuestion('section-rank', { questionsDir: QUESTIONS_DIR })).toEqual({ path: join(QUESTIONS_DIR, 'section-rank.md'), kind: 'section-rank', shipped: true });
     expect(resolveQuestion(join(QUESTIONS_DIR, 'piece.md'), { questionsDir: QUESTIONS_DIR }).shipped).toBe(true);
+    expect(resolveQuestion('visit', { questionsDir: QUESTIONS_DIR })).toEqual({ path: join(QUESTIONS_DIR, 'visit.md'), kind: 'understand', shipped: true });
     expect(resolveQuestion('mine.md', { questionsDir: QUESTIONS_DIR, cwd: '/s' })).toEqual({ path: '/s/mine.md', kind: null, shipped: false });
     expect(resolveQuestion('./section.md', { questionsDir: QUESTIONS_DIR, cwd: '/s' }).shipped).toBe(false);
     expect(resolveQuestion('mine.md', { questionsDir: QUESTIONS_DIR, cwd: '/s', reader: 'piece' }).kind).toBe('piece');
@@ -202,6 +203,14 @@ describe('the CLI against the fixture project (no call is sent)', () => {
     expect(r.status).toBe(0);
     expect(r.stdout).toMatch(/^You are a freelance translator who bills agencies per source word\.\n\nThe website is in English;/);
     expect(r.stdout).toContain('You are seeing this company\'s website for the first time.');
+  });
+
+  test("the visit question is read by the fixture's understand reader", () => {
+    const repo = makeRepo({ fixture: true });
+    const r = run(['--question', 'visit', '--print-question'], repo);
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toMatch(/^You are a freelance translator who bills four or five agencies/);
+    expect(r.stdout).toContain('**The next step**');
   });
 
   test('a persona question outside a project, or with no paragraph for its kind, is refused', () => {

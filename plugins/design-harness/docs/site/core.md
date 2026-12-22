@@ -73,6 +73,13 @@ it asks the arguments in the language sheet's call, not on their own, and takes 
 recommendation at the first screens, the redrawn pictures, a new set of photographs and a
 fix a binding rule blocks, unasked (there, „Its stops").
 
+**In a run `/design-harness:create-site` starts, under `auto` or not, no flaw is left for the owner**
+(`docs/engine/create.md` → „No flaw is left for the owner"). On each page the run builds
+whole, and in what it changes on another, a flaw a passage of the site's docs lets go on marked, stand as picked, be asked or be only reported is
+fixed or replaced instead, before the build at C and after it at step 6, and two readers go
+through each finished page whole. The orchestrator reads that section before C and gives it
+to the agents that draw the screens and build the page.
+
 Beside these, only the settings' questions at step 0 (the values setup is unsure of,
 `docs/settings.md` → „Writing the settings"; none under `auto`), the questions of a setup, where the surface is not set up yet (`docs/engine/setup.md`), the question whether to go on with an unfinished run (`docs/engine/saved-run.md` → „An unfinished run"), the surface question `/design-harness:improve` asks before routing where the project has several surfaces and no word picks one (`skills/improve/SKILL.md` → „Step 0", item 3), and the sign-in's
 (`docs/engine/steps.md` → 2 → „Signing in"; `docs/site/app-pictures.md` → „The capture
@@ -188,7 +195,8 @@ two combined, a change named, all rejected for a new round.
   or where a miss's fix would change the look the owner picked — a picked screen's or
   picture's ground, picture or staging (the shared step 6, item 4): its two or three
   variants as the options. A miss of 6 → „Every built page is seen in lightness and
-  colour vision" is never asked here: it is reported (6).
+  colour vision" is never asked here: it is reported (6). In a run of a creation of a site no
+  miss is asked: it is built (`docs/engine/create.md` → „No flaw is left for the owner").
 - **The learnings**, where the run proposes any, as `docs/engine/steps.md` → 8 asks
   them, through `/design-harness:lessons`, at the time that step names: when the
   owner says the work is done, before the settle question where the run asks one; or,
@@ -212,7 +220,8 @@ The site inventory").
 - A miss whose fix would change the look the owner picked, which step 6 draws and asks
   („Where a site run stops" → „After the build"; 5 → „The implementer"), is neither drawn
   nor asked: it is returned as a decision-stop item with its delta and the picture that
-  shows it (`docs/engine/steps.md` → „Unattended runs (`auto`)").
+  shows it (`docs/engine/steps.md` → „Unattended runs (`auto`)") — save in a creation of a site,
+  which has it built (`docs/engine/create.md` → „No flaw is left for the owner").
 
 ### The records and the context
 
@@ -2264,7 +2273,11 @@ from the layout component the page imports). A whole-site run's inventory:
     it out of its mock, and the message that links the first screens' sheet prints the cut
     beside its section, or, where that sheet is already linked or under `auto`, step 7's
     report does.
-  - **On the built page**, in step 6 only. A failing section the build departs from its
+    In a creation of a site no screen goes on marked: what still fails here is written or
+    drawn once more, then drawn plainly or left out (`docs/engine/create.md` → „No flaw is left for the owner" →
+    „1 — Before the build").
+  - **On the built page**, in step 6 only (in a creation of a site every failing section is a
+    miss, as the same section says). A failing section the build departs from its
     picked screen in is a miss, fixed within step 6's two rounds; one that matches its
     picked screen and still fails is reported marked with the reader's words, left as
     the owner picked it. A section with no picked screen is a miss only where it now
@@ -2705,7 +2718,8 @@ from the layout component the page imports). A whole-site run's inventory:
   returns each miss those three bullets name, with the view or the line that shows it.
   These misses are reported, never fixed: none is a miss of the fix rounds, none is
   drawn or asked, and the report lists each under its page with the view or the
-  `glare` or `contrast` line that shows it, for the owner to act on.
+  `glare` or `contrast` line that shows it, for the owner to act on. In a creation of a site
+  each is a miss of the fix rounds instead (`docs/engine/create.md` → „No flaw is left for the owner").
 - **Every built page is held on a wide window** (`docs/site/verification.md` → „Wide
   windows"): the capture agent, once the after captures are back, runs `design-harness
   measure --surface <s> --base <url> --pages <the after captures' pages> --hold
@@ -2812,6 +2826,9 @@ from the layout component the page imports). A whole-site run's inventory:
   `--question headline`) and 3 → „Judged against the calibration gallery, not counted"
   (its full-page capture at the judging width; the reader's place and reason printed in
   the report, nothing sent back for them), each a blind reader of this step.
+- **In a creation of a site, each finished page is gone through whole** by two blind readers
+  (`--question visit`), and what they find is a miss (`docs/engine/create.md` → „No flaw is left for the owner"
+  → „3 — The whole page, gone through as a visitor").
 - **Every section is read whole** on the after page at the judging width, a fresh
   reader per section, as part of the shared step 6 (1–2); which failure is a miss, and
   which is only reported, is 3 → „Every section is read blind, whole" → „On the built

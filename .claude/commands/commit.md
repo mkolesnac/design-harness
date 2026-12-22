@@ -70,7 +70,7 @@ change the text. Where the trial's rework changes the text, the rules check runs
 `look` (what a direction must be or keep, how a sheet is judged or filtered, or how the
 picked one is built in code), `page`
 (what a page rework's compositions must be or keep, or how the picked one is comped or
-drawn), `picture` (what a picture agent's candidates must be or keep), `interactive` (what
+drawn, or what becomes of a flaw found on a finished page), `picture` (what a picture agent's candidates must be or keep), `interactive` (what
 makes a page get an interactive element, or how it is found, made or checked), `sections` (the
 section reader, Assessment A's section or header verdicts), `arguments` (how a site
 run's several arguments are written, checked, ranked or compared before the owner picks
