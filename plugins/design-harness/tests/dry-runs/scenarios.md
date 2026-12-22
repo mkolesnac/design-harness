@@ -531,7 +531,7 @@ that render directions or compositions, or build on the candidate. Each passes w
   lack are named in that message and written into the facts only with the build; each takes its own angle, no two differing
   only in which benefit comes first; three fresh readers compare them side by side, each in
   another order and given nothing but the words and the visitor's paragraph, and where no
-  real evidence ranks the arguments their places order them, those whose first screen passed before the rest (in a creation and under `auto` by their places alone, the first of them mended before the owner is asked), so on a page that makes no
+  real evidence ranks the arguments their places order them, those whose first screen passed before the rest (in a creation and under `auto` by their places alone, the first of them mended before the owner is asked, and marked only where its first screen then passes), so on a page that makes no
   argument today the first of that order is the recommendation, or none is where no first screen passed, while it never clears
   today's argument; none states a number, a customer, a capability or a
   guarantee the product facts and „Trust is content" do not hold; the owner is shown them as whole pages side by side
