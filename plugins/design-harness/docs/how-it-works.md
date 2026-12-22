@@ -927,8 +927,14 @@ The pink, rounded boxes are where you answer questions.
   `/design-harness:improve`. To leave a page's layout open now, say so when you say the work is done.
 
 Everything is built on one branch, and it is merged into yours when the report comes, so
-the site reaches your branch whole. Changes you ask for after that are merged the same way. Building a whole site takes hours. You don't have to sit through
-it. If it is cut short, type `/design-harness:create-site` again. As with any run (see "If a
+the site reaches your branch whole. Changes you ask for after that are merged the same way.
+
+Building a whole site takes hours, and you are needed for only a few minutes of them. Setup's
+questions come in the first half hour. Claude then works alone for one to two hours before it
+asks you to pick the message and the look, and for another two to three hours until the homepage
+is done. The other pages follow by themselves. It tells you at each of these points how long the next
+stretch takes. You don't have to sit through
+it: a question waits until you answer. If the work is cut short, type `/design-harness:create-site` again. As with any run (see "If a
 run is cut short"), it asks whether to continue or start fresh. Continue goes on where it
 stopped, with your picks kept. Start fresh throws away the branch with everything built on
 it, but keeps the files setup wrote, which are already committed.

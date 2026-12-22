@@ -159,7 +159,7 @@ setup commits and this creation's worktree starts from the project's own branch,
    scratchpad> --words-file <the owner's words, written to a file>`. Its `run.md` opens
    with `## The request` and then `## 0 — The start`, which names what is made and why,
    with the answer to the question above and what was settled about a folder, and is saved as „0 — The start". One line tells the owner what will be made and in
-   what order, setup's questions first where step 1 runs, and that
+   what order, setup's questions first where step 1 runs, how long it takes where a site is made („How long it takes", below), and that
    the work can be stopped at any time and gone on with by typing the command again. Beyond the question of item 2, what
    is made is not asked: the command is the owner's word for it. A word of the owner's that
    stops it, for now or for good („leave the rest for now"), stops it where it is, at any step — given while
@@ -183,6 +183,21 @@ setup commits and this creation's worktree starts from the project's own branch,
    worktree, where it sits in one (`ExitWorktree` with `keep`): a command typed next starts from
    the project's own branch, and this command typed again enters the worktree once more
    (`docs/engine/saved-run.md` → „An unfinished run").
+
+**How long it takes.** A site takes hours, most of them without a word, so the owner is told what
+to expect, in the run's own words, at three points, each as a rough length and never a promise:
+
+- **at the start** (item 3): setup's questions come in the first half hour; then Claude works
+  alone for one to two hours before it asks for the message and the look; the homepage then takes
+  another two to three hours; each other page comes after it, by itself. They can leave
+  meanwhile: the question waits for them;
+- **once setup has reported** (1), or at once where none runs, in the first line the creation then
+  returns: nothing is asked for the next one to two hours, and then the message and the look are
+  (the site's structure before them on a site being replaced);
+- **once the message and the look are picked** (4), by the homepage's run: the homepage takes two
+  to three hours from here, with nothing to answer.
+
+A README's creation says none of this.
 
 ## 1 — Setup
 
@@ -533,7 +548,8 @@ from the same run started by the owner only here:
     combines or turns down the arguments is answered as that stop's „Other" is, its next
     round asked alone, the look picked in the same call standing; one to the look question
     is answered as the language sheet's „Other" is, the message picked in the same call
-    standing.
+    standing. Once both stand, in the homepage's run of 4, one line says how long the
+    homepage takes from here (0 → „How long it takes").
   - **Nothing else of the design run's own stops.** The first screens, the redrawn pictures,
     a new set of photographs and a fix a binding rule blocks are not asked: each takes the
     run's recommended answer, as under `auto` (`docs/engine/steps.md` → „Unattended runs

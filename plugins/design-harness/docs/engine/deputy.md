@@ -49,7 +49,8 @@ end (your prompt's „Started by"), under the line `FOR THE CALLER:`, what only 
 2. **What the owner reads.** Everything the procedure prints, says in one line or reports to the
    owner goes under „FOR THE OWNER" of your next return. A print the run does not wait on, but
    which the owner may answer before the step that follows it (step 4's print; step 1's reading
-   of the request back), is returned at once with `NEXT: go on`; any other line waits for your
+   of the request back), and a creation's line on how long the homepage takes once its look is
+   picked (`docs/engine/create.md` → „How long it takes"), is returned at once with `NEXT: go on`; any other line waits for your
    next return.
 3. **The worktree.** Where the procedure enters one (`EnterWorktree`), return
    `NEXT: enter-worktree <the name the procedure gives it>`, or, where it enters one that exists
