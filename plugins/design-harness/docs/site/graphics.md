@@ -41,14 +41,28 @@ picture, in the scratchpad:
   HTML.
 - **The claim** it proves: the section's proof from the argument and the moment in the product
   facts (`surfaces.<s>.records.facts`) it stages.
+- **What is real in it.** The picture shows the first of these that carries its claim, and the
+  brief says which it is and why none before it does:
+  1. a screen of the app, where the project has a `ui` surface;
+  2. a thing the product made that the product facts' „May be shown" line names, or that the
+     project's own files hold where the facts have no such line;
+  3. a thing the run makes with the product, where that line names „what the product makes in a
+     run": the product used as a customer would use it, on this computer, with no payment, no
+     sign-up and nothing sent to anyone; for a product that makes what the run itself is making,
+     the run's own work, as it really came out;
+  4. one drawn from the product facts, its customer invented and called an example.
+
+  A real thing is shown as it is: cropped to the part that carries the claim, on the section's
+  ground, its words and figures unchanged. It shows no person's or customer's name or data that
+  the line does not name: the crop leaves them out, or another thing is taken. Where the line says
+  no, is open or found none, 2 and 3 are passed over.
 - **The screen:** the app screen or message it is drawn from, by the name the app gives it, and
   the app's strings for it, read from the app's code. Where the project has a `ui` surface, the
   brief also carries a capture of it and whether its words pass the plain-words rule, which
   decides whether a capture can be the picture's form (`docs/site/app-pictures.md` → „The
   brief's screen"). Where nothing of the app is at hand — the project has no `ui` surface, so
   the app's code is not in the repository and no screen of it can be captured, and nothing the
-  product itself made or shows (a screen, a document, a page it built) is in the project's files
-  or given by the owner — the screen, its states and its records are those the product facts
+  product itself made or shows (a screen, a document, a page it built) may be shown (above) — the screen, its states and its records are those the product facts
   describe, named in the visitor's words rather than as the app's labels; a label or a state the
   facts do not name is not drawn. The brief then says „checked against the product facts, not
   the app", and the report lists each such piece for the owner to check against the app. Where

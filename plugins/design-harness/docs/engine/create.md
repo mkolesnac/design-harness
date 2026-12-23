@@ -154,6 +154,11 @@ and did not finish is gone on with first. Where no setup runs and the owner's wo
 about the product the records do not hold, one background agent writes it into the record that keeps
 such a thing (`docs/settings.md` → „The records"), in the worktree once there is one, and commits.
 
+**A site whose product facts hold no „May be shown" line**, no setup having run now, is asked what
+may be shown before the homepage's job starts: `docs/site/setup.md` → S1 → topic 8, its question
+alone, where something is found or possible. The answer is written into the facts as that doc's „S2
+— The records" says, in the worktree once there is one, and committed.
+
 **A site that is published by files that stayed** is then made to fit them: where something was
 discarded and a file that stayed, `.github/` and the project's root included, names a build command,
 an output folder, the site's folder or a runtime version, one background agent sets each to what the
@@ -426,7 +431,7 @@ and places, its detector lines and what it fixed go under `FOR THE CALLER:`, fro
   `--port auto` as written. It leaves the server running.
 - **Its links.** A link to a page of the queue not built yet stands, listed as waiting for its page
   (`docs/site/core.md` → 6 → „The site's every link is followed").
-- **What it asks**: the setup's questions, the homepage's one call, the README's top picture, and a
+- **What it asks**: the setup's questions (what may be shown among them: 2), the homepage's one call, the README's top picture, and a
   sign-in the session lacks (a `page` job not even that). Everything else is taken as recommended
   and named in its report, with the runner-up; a fix a binding rule blocks is narrowed and named in
   the creation's `run.md` alone.

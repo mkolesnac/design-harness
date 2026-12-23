@@ -445,6 +445,10 @@ What you are asked depends on what is set up:
   visitor can do today (start using it, ask for early access, join a waitlist or book a demo),
   and a sentence or two on what the product is, if no file says so. If you have quotes from
   customers, you can paste them.
+- **What the site may show**, once: if Claude finds real things your product made, such as a
+  finished document, or can make one with your product on this computer, it asks whether the
+  site's pictures may show them. If you say no, they show an invented customer, marked as an
+  example.
 - **An app**: who uses it and what it is for are read from the code, for you to confirm. You are
   asked which well-made apps you want yours to match, and which account Claude may sign in with.
 - **A README**: who opens it first and what they must be able to do afterwards, for you to
