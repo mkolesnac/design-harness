@@ -32,11 +32,23 @@ colour. Before anything else it fills the language's copy examples where they ar
   „Several arguments".
   - **Each proof names the carrier that proves it best** — a confident line, a number, a quote,
     a document, a picture of the app or another picture — chosen for that proof, never a picture
-    by default: a benefit the visitor believes from one sentence needs no screen of the app, and
-    the app is shown where seeing it is the proof. A picture is named by what a visitor sees in
-    it, in one sentence („today's spreadsheet row beside the invoice written from the same
-    job"), which its section's note carries. A customer's quote and the customers named are
-    placed as `docs/site/page.md` → 3 → „Proof from peers always has a place" says.
+    of the app by default: a benefit the visitor believes from one sentence needs no screen of
+    the app, and the app is shown where seeing it is the proof. A picture is named by what a
+    visitor sees in it, in one sentence („today's spreadsheet row beside the invoice written from
+    the same job"), which its section's note carries. A customer's quote and the customers named
+    are placed as `docs/site/page.md` → 3 → „Proof from peers always has a place" says.
+  - **On a page the run builds whole, what a section shows is planned with its words.** Every
+    section has a picture, a number or a quote as its carrier, and none a line alone: a page
+    whose pictures are thought of once its words stand gets decoration beside them. What the
+    picture's sentence names is **a concrete thing**, one the visitor could open, hold or point
+    at: what they end up with, what today's way leaves them with (the problem's), the one screen
+    where the point happens. An idea of the point is none: a row of labels, boxes joined by
+    lines, an outline of a page, a scene of how the product works. The sentence says what makes
+    the heading true in it, so that a visitor who sees the two together needs no third thing.
+    **Where the agent can name none, the section is not kept for its words**: its point becomes
+    the one fact of the section whose thing shows it too, or is left out. These alone may stand
+    as words: the close, the questions and answers, a section that holds a customer's quote, and
+    one the owner's words or the site's structure ask for, for which no such thing can be named.
   - **One proof per thing shown.** Two proofs whose best carrier is the same thing of the app —
     the same screen, record or object, such as the report one click sends, a report for each
     client and what a report holds — are one proof with one section, kept where the

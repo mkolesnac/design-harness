@@ -189,7 +189,8 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
 - **Pictures — what a picture may show and claim.** The rules bind truth, never style:
   - **One glance:** a picture is understood in one glance, without reading; the first screen is
     won by its picture, a confident display line, a number or a quote, never by paragraphs, and a
-    section needs no picture to be seen. Every kind of picture is open, in any style.
+    section's picture shows the concrete thing its heading speaks of (`docs/site/copy.md` → „The
+    argument agent"). Every kind of picture is open, in any style.
   - **The forms** a picture of the app may take — a designed piece, a generated picture of the
     app's output, and, where the project has a `ui` surface, a composed capture
     (`docs/site/app-pictures.md`) — and what the owner fixes about showing the app.
@@ -254,6 +255,7 @@ project's file, and tells every agent it hands the file to:
   for, then answers what bothers them today, resting on the facts' benefits;
 - in Capabilities and Constraints, „no other number" after the checkable numbers — as: and none
   the product's own docs do not state;
+- in the pictures' rules, „a section needs no picture to be seen" — as „One glance" above;
 - in the pictures' rules, „Moving pictures as stills first" without the two loops, and „Footage
   shows the real thing" without the visitors' own world — as those lines above.
 

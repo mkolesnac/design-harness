@@ -144,7 +144,9 @@ line as its carrier, and a quoted line of the section's own is words too (a numb
 testimonial the company holds, is not): a small graphic built in the page
 (`docs/site/graphics.md` → „Graphics built in the page, and their motion") that shows the
 section's point at a glance, as the visitor's own doing or as what they end up with, from a fact
-of the product facts that bears out what the section's words say. Larger type, a panel round the
+of the product facts that bears out what the section's words say: a concrete thing, as
+`docs/site/copy.md` → „The argument agent" says, and never labels, outlines or boxes standing for
+the idea of it. Larger type, a panel round the
 words or more light behind them leaves the section as empty as it was. The graphic holds few
 words, no more than the pictures above it hold, and its words go through the copy checks as a
 piece's do; it shows no other section's example and is not the same module as a neighbour's; and
