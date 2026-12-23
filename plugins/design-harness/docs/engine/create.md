@@ -340,9 +340,9 @@ them with `design-harness blind-read --question visit`. Each of these is a miss 
   or a picture that show its point, never more of an effect.
 - **A picture, a motion or an effect** both call `in the way` or `would not miss`: a motion or an
   effect goes; a picture gives its place to one that shows the point, and is never taken out
-  alone, which would leave its section empty: where at the end (4) no picture of it has passed, the
-  section goes with it, but for one that always stands (below) or may stand as words (`docs/site/copy.md` → „The argument
-  agent"). The graphic a section of words alone got at C for being placed too quiet
+  alone, which would leave its section empty: where at the end (4) no picture of it has passed, its
+  point goes where `docs/site/copy.md` → „The argument agent" says, into another section, into
+  words set large, or out, but for a section that always stands (below). The graphic a section of words alone got at C for being placed too quiet
   (`docs/site/readings.md` → „Judged against the calibration gallery, not counted") stays at the
   end, the first one or its replacement. An interactive element is judged by its own check instead. The ground, the
   light and the texture the picked look leads with stay: they are quieted where a reader calls them
@@ -376,7 +376,8 @@ A customer's quote that stood in a part taken out or left out is placed again
 its place under the hero's button; in a hero of words alone it gives their names in place of their logos.
 
 One implementer builds all of it. A new picture is made and read before it is given one, by the
-agent that draws the page's screens at C (a fresh one with its brief) and the picture reader; a new
+agent that draws the page's screens at C (a fresh one with its brief), the readers who say whether
+it is seen at once and the picture reader; a new
 line comes from the copy path.
 
 | What has the flaw | Its plain form |
@@ -386,7 +387,7 @@ line comes from the copy path.
 | A picture | Another picture of the same claim: the thing itself, with its real content, cropped large on a quiet ground |
 | A ground, a glow, a texture or another effect | The look's quietest ground |
 | A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
-| A section | Its heading, its sentence and, but for one that may stand as words, one picture that has passed its reader, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |
+| A section | Its heading, its sentence and, but for one that may stand as words, one picture that has passed its readers, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |
 | A form, a tool, a price table, questions and answers | The same fields, rows and answers, each asking, saying and sending what it did, in one column or one plain table on the look's quietest ground |
 | The header, the footer | The logo, every link and the one button in plain rows on the page's own ground |
 | A line of text | The point said in one shorter sentence |

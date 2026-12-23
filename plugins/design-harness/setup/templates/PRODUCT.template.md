@@ -190,7 +190,9 @@ The rules bind truth, never style.
 
 - **One glance:** a picture is understood in one glance, without reading; the first
   screen is won by its picture, a confident display line, a number or a quote, never by
-  paragraphs, and a section's picture shows the concrete thing its heading speaks of.
+  paragraphs, and a section's picture is one thing a visitor would name in a few words,
+  and see at once what it has to do with the heading, with nothing in it to compare,
+  follow or decode.
   Every kind of picture is open, in any style.
 - **The forms** a picture of the product may take: a designed piece, or a generated
   picture of the product's output{{captureForm}}, beside a real thing the product made, shown

@@ -91,10 +91,6 @@ the section asks it to read, the words in its pictures counted.
 - a block stands apart: the reader cannot connect it to the heading and lead or to another block
   (a second picture with nothing leading to it, a caption far from what it explains);
 - a caption set by one picture describes another, or names an example its picture does not show;
-- **its picture does not show what its heading says:** the reader answers „partly" or „no", since
-  the picture shows something else, only goes with the subject, or leaves out what would make the
-  heading true. What the heading says is then shown by another picture, never by this one with a
-  label added;
 - a picture in it looks to the reader like a placeholder, a ready-made template or something made
   by AI, and the reader names what in it does;
 - it asks for a lot of reading, the words in its pictures counted (`docs/site/graphics.md` →
@@ -102,14 +98,33 @@ the section asks it to read, the words in its pictures counted.
 
 A detail inside a picture of the app the reader cannot explain is the picture reader's, and a
 photograph used as atmosphere — a ground under a piece, a tile of mood — is the look's; neither
-is a block standing apart, and the reader's words on them are information. These do not have to show the heading: that photograph, a picture of the
-visitor's world or an atmosphere a hero leads with (the headline reader judges it), a customer's
-photograph beside their quote, and the row of customers named. Several pictures of one section
-are taken together: it fails where what would make the heading true is in none of them. The eye's
-path is evidence for these, not a test of its own: a path that turns from text to picture and
-back is how a two-column section is read. How plain or how bold a composition is stays the direction's:
+is a block standing apart, and the reader's words on them are information. The eye's path is
+evidence for these, not a test of its own: a path that turns from text to picture and back is how
+a two-column section is read. How plain or how bold a composition is stays the direction's:
 the reading judges whether each block connects, the section is understood and its words are few
 enough to be read, not how few things it holds.
+
+## Every section's picture is seen at once
+
+A reader asked what a picture means studies it and finds an answer; a visitor gives it three
+seconds and scrolls on. So each section that shows a picture is also read for that alone, before
+any other reader reads it: the section's crop (above) goes to **three readers** (`--question
+glance`, one label each for the same file), who have no product in mind and name the picture as
+they would to a friend, then say whether it fits the heading: `yes`, `after working it out` or
+`no`. It need not prove every word of the heading.
+
+**The picture fails** where two of the three say other than `yes`. No label, caption, arrow or
+second state is added to answer them, since each is one more thing to work out: the section gets
+the other thing its note names (`docs/site/copy.md` → „The argument agent"; in an improve run,
+another the agent that drew it names), and three fresh readers read that one before it goes on.
+Where that fails too, the picture goes, and the section's point goes where that passage says; in
+an improve run it is not built.
+
+Not read so: the hero, whose picture the headline reader judges; a photograph used as atmosphere;
+a customer's photograph beside their quote; the row of customers named; an interactive element,
+which has its own check (`docs/site/interactive.md` → „The check"); and a section whose content is
+what the visitor came to use or to read (a form, a tool, a price table, questions and answers, a
+legal text).
 
 ## Judged against the calibration gallery, not counted
 
@@ -165,8 +180,8 @@ pictures above it hold, and its words go through the copy checks as a piece's do
 other section's example and is not the same module as a neighbour's; and the picture reader reads
 it with the redrawn screens. The close, which holds its button and what one starts with, a hero
 the picked look leads with type alone, a section whose content is what the visitor came to use or
-to read (a form, a tool, a price table, questions and answers, a legal text), and the footer are
-no such sections.
+to read (a form, a tool, a price table, questions and answers, a legal text), one whose pictures
+were not seen at once (above), and the footer are no such sections.
 
 ## Beside the craft bar
 

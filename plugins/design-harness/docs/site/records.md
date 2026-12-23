@@ -189,8 +189,9 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
 - **Pictures — what a picture may show and claim.** The rules bind truth, never style:
   - **One glance:** a picture is understood in one glance, without reading; the first screen is
     won by its picture, a confident display line, a number or a quote, never by paragraphs, and a
-    section's picture shows the concrete thing its heading speaks of (`docs/site/copy.md` → „The
-    argument agent"). Every kind of picture is open, in any style.
+    section's picture is one thing a visitor would name in a few words, and see at once what it has
+    to do with the heading, with nothing in it to compare, follow or decode
+    (`docs/site/graphics.md` → „Every picture of the app starts as a brief"). Every kind of picture is open, in any style.
   - **The forms** a picture of the app may take — a designed piece, a generated picture of the
     app's output, and, where the project has a `ui` surface, a composed capture
     (`docs/site/app-pictures.md`), beside a real thing the product made, shown as itself where the

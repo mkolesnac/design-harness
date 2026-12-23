@@ -86,6 +86,12 @@ describe('the shipped questions', () => {
     expect(body).not.toMatch(/\{\{/);
   });
 
+  test('glance is read by anybody: it takes no reader paragraph, and its answer opens with one of three', () => {
+    expect(resolveQuestion('glance', { questionsDir: QUESTIONS_DIR })).toEqual({ path: join(QUESTIONS_DIR, 'glance.md'), kind: 'glance', shipped: true });
+    expect(PERSONA_KINDS).not.toContain('glance');
+    expect(readFileSync(join(QUESTIONS_DIR, 'glance.md'), 'utf8')).toMatch(/begin with `yes`, `after working it out` or `no`/);
+  });
+
   test('a name, a name with .md or a path into the folder is shipped; anything else is the caller\'s', () => {
     expect(resolveQuestion('section', { questionsDir: QUESTIONS_DIR })).toEqual({ path: join(QUESTIONS_DIR, 'section.md'), kind: 'section', shipped: true });
     expect(resolveQuestion('rank.md', { questionsDir: QUESTIONS_DIR }).kind).toBe('rank');
