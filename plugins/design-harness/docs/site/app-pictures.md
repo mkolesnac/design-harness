@@ -6,8 +6,7 @@ screen of the app, captured from that surface signed in as the demo account the 
 that time. Where the project has no `ui` surface no capture is taken, no brief carries one, and
 the pictures of the app are designed pieces, generated pictures and the real things the product
 made that may be shown (`docs/site/graphics.md` → „What is real in it") alone; a designed piece is then checked against what `docs/site/graphics.md` → „Every
-picture of the app starts as a brief" → „The screen" names (something the product made or shows
-that may be shown, else the product facts) rather than against a capture, and nothing below applies.
+picture of the app starts as a brief" → „The screen" names (something the product made or shows that may be shown and carries the claim, else the product facts) rather than against a capture, and nothing below applies.
 
 It is read at the places `docs/site/core.md`, `docs/site/graphics.md` and
 `docs/site/pictures.md` name it. Which form a picture of the app takes — a composed capture, a

@@ -39,7 +39,7 @@ colour. Before anything else it fills the language's copy examples where they ar
   - **On a page the run builds whole, the real things are listed first.** Before any proof is given
     a picture, the agent lists what may be shown (`docs/site/graphics.md` → „Every picture of the app
     starts as a brief" → „What is real in it"): the product's screens, what it really made. A proof
-    has a picture only where one of them shows what its words cannot; the picture's sentence names
+    has a picture only where one of them shows what its words cannot, or the owner's words ask for one; the picture's sentence names
     that thing and where it comes from. An idea of the point is none: a row of labels, boxes joined
     by lines, a scene of how the product works, a page or a brand of a company that does not exist.
     Real results the product made may have a section of their own, large, which is then the page's

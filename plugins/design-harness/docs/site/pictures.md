@@ -466,7 +466,7 @@ stays in its picture's frame and an interactive element in its frame in the page
   poster standing in the same screens; footage of its visitors' world is the second or
   the third. Where a section's card asks for the app at work and neither can be had (no
   `ui` surface, no saved sign-in, the app not running), the section takes no video ground:
-  its picture is a composed capture or a designed piece, and „Content to make" names the
+  its picture is what `docs/site/graphics.md` → „What is real in it" allows, or the section stands as words, and „Content to make" names the
   recording to make (the task, at the app's own window size), never scenery to film.
 - **Prepared with `design-harness footage <source> <outBase> [--start <s>] [--length <s>]
   [--fade <s>] [--find-loop] [--focus x,y] [--tall-focus x,y]`**: a loop of eight to twenty
