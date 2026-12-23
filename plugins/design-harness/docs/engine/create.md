@@ -353,7 +353,7 @@ how a model answers as a visitor is no evidence.
 plain form; the surface's checks are run and the page is captured again; the checks that failed read
 it once more, and, where anything on the page changed since the first reading, two fresh readers go
 through it whole; what still has a flaw then, or gets one from those two, is taken out, with no gap
-and no anchor or link left to it, its point left out with it; and the surface's checks are run a
+and no anchor or link left to it, its point left out with it, but for a section whose picture alone fails, which stands as words; and the surface's checks are run a
 last time. Where what those two find is what the product does or the next step, nothing is taken
 out: the hero's headline gives way to its runner-up (below), or the button is put right, as this
 last change. The shared link's picture (`docs/site/core.md` → 6 → „What stands for each page outside
@@ -381,7 +381,7 @@ line comes from the copy path.
 | A picture | The same real thing, cropped large on a quiet ground; where that fails, none, and the section stands as words |
 | A ground, a glow, a texture or another effect | The look's quietest ground |
 | A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
-| A section | Its heading, its sentence and, but for one that may stand as words, one picture that has passed its reader, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |
+| A section | Its heading, its sentence and, where it has one that has passed its reader, its picture, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |
 | A form, a tool, a price table, questions and answers | The same fields, rows and answers, each asking, saying and sending what it did, in one column or one plain table on the look's quietest ground |
 | The header, the footer | The logo, every link and the one button in plain rows on the page's own ground |
 | A line of text | The point said in one shorter sentence |

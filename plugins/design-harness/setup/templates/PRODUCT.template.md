@@ -190,10 +190,11 @@ The rules bind truth, never style.
 
 - **One glance:** a picture is understood in one glance, without reading; the first
   screen is won by its picture, a confident display line, a number or a quote, never by
-  paragraphs. A section has a picture only where there is something real to show: the
+  paragraphs. A picture of the product stands only where there is something real to show: the
   product in use, or what it really made, named as that. It shows what the words cannot,
   never the heading over again. No invented company's website, shop or brand is ever
-  shown; a section with nothing real to show is words.
+  shown; a section with nothing real to show is words, or stands on a picture of the visitor's
+  world.
   Every kind of picture is open, in any style.
 - **The forms** a picture of the product may take: a designed piece, or a generated
   picture of the product's output{{captureForm}}, beside a real thing the product made, shown

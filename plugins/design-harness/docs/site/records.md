@@ -188,8 +188,7 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   something shows a fact the page states.
 - **Pictures — what a picture may show and claim.** The rules bind truth, never style:
   - **One glance:** a picture is understood in one glance, without reading; the first screen is
-    won by its picture, a confident display line, a number or a quote, never by paragraphs, and a
-    section has a picture only where there is something real to show, never an invented company's
+    won by its picture, a confident display line, a number or a quote, never by paragraphs, and a picture of the product stands only where there is something real to show, never an invented company's
     website, shop or brand and never the heading over again (`docs/site/graphics.md` → „What is real
     in it"; `docs/site/copy.md` → „The argument agent"). Every kind of picture is open, in any style.
   - **The forms** a picture of the app may take — a designed piece, a generated picture of the
