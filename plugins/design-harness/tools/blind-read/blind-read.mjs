@@ -22,7 +22,7 @@
  *   design-harness blind-read --question understand --print-question
  *
  * `--question` names a shipped question (rank, section-rank, gallery, likeness, transcribe,
- * headline, piece, section, understand, visit, readme — the files in `tools/questions/`) or a question file of the
+ * headline, piece, section, glance, understand, visit, readme — the files in `tools/questions/`) or a question file of the
  * caller's. headline, piece, section and understand are written persona-free: the reader
  * paragraph for that kind — the `## <kind>` section of the surface's `audience/reader.md`
  * (`surfaces.<s>.records.reader`; `--surface`, else the first `site` surface) — goes in

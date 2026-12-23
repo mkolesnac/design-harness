@@ -338,7 +338,9 @@ screen.
 
 **No list of flaws to correct.** What Claude's checks find on a page is fixed before you see it.
 If two rounds of fixes don't solve something, that part gets a simpler version, such as a still
-picture in place of an animation, or is taken out. Two fresh test readers also go through each
+picture in place of an animation, or is taken out. Three fresh test readers look at each section's
+picture for three seconds. If they have to work out what it has to do with the heading, it is
+replaced, and if the second one fails too, the section goes without a picture. Two more test readers also go through each
 finished page and say what the product does, where they got lost and which pictures told them
 nothing, and Claude fixes that too.
 
@@ -447,8 +449,8 @@ What you are asked depends on what is set up:
   customers, you can paste them.
 - **What the site may show**, once: if Claude finds real things your product made, such as a
   finished document, or can make one with your product on this computer, it asks whether the
-  site's pictures may show them. If you say no, they show an invented customer, marked as an
-  example.
+  site's pictures may show them. If you say no, they show one invented customer, the
+  same throughout a page, marked as an example.
 - **An app**: who uses it and what it is for are read from the code, for you to confirm. You are
   asked which well-made apps you want yours to match, and which account Claude may sign in with.
 - **A README**: who opens it first and what they must be able to do afterwards, for you to

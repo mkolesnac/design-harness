@@ -4,8 +4,8 @@
  * Tested by `blind-read.test.mjs`.
  *
  * The question. The plugin ships its questions in `tools/questions/` (rank,
- * section-rank, gallery, likeness, transcribe, headline, piece, section, understand,
- * visit, readme). Five
+ * section-rank, gallery, likeness, transcribe, headline, piece, section, glance,
+ * understand, visit, readme). Five
  * of them, headline, piece, section, understand and readme, are read by someone the
  * surface is for, and are written persona-free: `blind-read` puts the reader paragraph
  * for that question kind (the `## <kind>` section of the surface's reader paragraphs,
@@ -26,7 +26,7 @@ export const DEFAULT_MODEL = 'claude-opus-5-5';
 export const DEFAULT_CONCURRENCY = 6;
 
 /** The shipped questions, by name (`tools/questions/<name>.md`). */
-export const QUESTIONS = ['rank', 'section-rank', 'gallery', 'likeness', 'transcribe', 'headline', 'piece', 'section', 'understand', 'visit', 'readme'];
+export const QUESTIONS = ['rank', 'section-rank', 'gallery', 'likeness', 'transcribe', 'headline', 'piece', 'section', 'glance', 'understand', 'visit', 'readme'];
 
 /**
  * The question kinds read by someone the surface is for: each takes a reader paragraph,

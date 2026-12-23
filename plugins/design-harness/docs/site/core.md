@@ -388,7 +388,8 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   print; one that fails again is not.
 - **The readings, and who acts on them.** The agent that captured the pictures prepares each
   reading as its section of `docs/site/readings.md` says; the orchestrator runs it, having read
-  that file's „Every picture of the app is read blind", „Every section is read blind, whole" and
+  that file's „Every picture of the app is read blind", „Every section is read blind, whole",
+  „Every section's picture is seen at once" and
   „Judged against the calibration gallery, not counted", which say what fails, and prints the
   reader's words beside the picture they are about.
 
@@ -396,6 +397,7 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   |---|---|---|
   | Pictures of the app, one by one (`--question piece`) | the diagnosis; each piece at C or from the picture agent; the built page | a failing piece is marked to redraw, is redrawn once by the agent that drew it, or is a miss (6) |
   | The hero with its headline (`--question headline`) | the hero's screen, the built page's hero | as above |
+  | A section's picture, seen at once (`--question glance`, three readers) | every section with a picture at C, before the other readers; the built page, for a section the build changed | a failing picture gives its place to another thing, read again by three; failing again, it goes, and its point where `docs/site/copy.md` → „The argument agent" says; on the built page it is a miss (6) |
   | Sections (`--question section`) | every screen at C, after the two above; every section of the built page | at C the agent that drew it recomposes it once, keeping its copy; where it fails only for what its heading does not say, or for the length of its heading and lead, the cure is the copy path's, a changed line or a heading of its own. A lead the reader's three seconds show only repeating the heading and the picture is cut before the spec, and the cut printed |
   | The gallery (`--question gallery`) | the screens at C, the whole built page | a screen below the floor is drawn again once; everything else is printed |
   | Pieces beside the craft bar (`--question rank`) | the diagnosis; each piece once its redraws are done; the built page | none: the place is printed, for the owner. On the built page a piece the build touched that ranks more than three places lower than before the build is a miss |

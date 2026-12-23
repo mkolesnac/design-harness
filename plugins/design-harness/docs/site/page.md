@@ -665,8 +665,9 @@ the card.
   resumes on the lines (past ~250k `subagent_tokens` a fresh one, handed the first one's prompt
   and passages, the card, the comps and what was drawn). Every check and reader of C runs on it.
 
-  **One round, for defects and for the comps.** Once drawn, the page is read once: the gallery
-  reader on its screens, the picture reader on each piece, the headline reader on the hero, the
+  **One round, for defects and for the comps.** Once drawn, the page is read once: three readers on
+  each section's picture, whether it is seen at once, and, that settled, the gallery reader on its
+  screens, the picture reader on each piece, the headline reader on the hero, the
   section reader on each screen (`docs/site/readings.md`), the copy checks on the words inside its
   pieces (for a generated picture, already before its render), the measured checks (every ground
   at 1.3 : 1 against its parent, small text at 4.5 : 1, no screen whose loud colour
@@ -742,7 +743,7 @@ the card.
   otherwise its point goes into a neighbour's lead, where it is the fact that makes that neighbour
   believable, written by the writer as a changed line on the copy path (the neighbour's heading
   kept), and is left out where it is not, and the section goes. One the gallery reader places too
-  quiet at C is not cut for it: it is drawn again with a graphic, as `docs/site/readings.md` →
+  quiet at C is not cut for it: it is drawn again with a graphic, but for the sections named there, as `docs/site/readings.md` →
   „Judged against the calibration gallery, not counted" says. A section keeps the page's alignment
   and measure unless its card names why it leaves them. Assessment A, which sees the whole page,
   marks a section of type alone that fails these tests and a section that leaves the page's

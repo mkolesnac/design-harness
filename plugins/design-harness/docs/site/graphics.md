@@ -15,7 +15,18 @@ content are settled together, the picture first: a visual idea opens the brief a
 fill it, and a screen never fits the app into a shape drawn without either. One short block per
 picture, in the scratchpad:
 
-- **The look at a glance**, first: what a visitor sees in one glance before reading a word — the
+- **What it is**, first, in the few words a friend would name it with: „a payment card", „an email
+  being written", „a list with every line ticked but the last". A picture is **one thing**, known
+  from the visitor's own life or work, and what it has to do with its heading is clear the moment
+  it is seen. It is never something to work out: no two states, versions or pages to compare, no
+  steps to follow, no arrow, no label that must be read to know what one is looking at, no term
+  the site's visitor does not use. Several of one kind side by side are one thing (a row of
+  finished invoices) as long as nothing has to be found between them. A heading about what never
+  happens, or what happens over time („nothing is sent without you", „it remembers"), gets no
+  scene that acts it out: the thing is one moment of it (the question asked before the invoice is
+  sent), or there is none (`docs/site/copy.md` → „The argument agent"). The hero's picture is
+  judged with its headline instead (`docs/site/readings.md`).
+- **The look at a glance:** what a visitor sees in one glance before reading a word — the
   shape the claim takes (a number, a date, a grid of marks, a wire from an answer to what it
   writes, a stack, a document, a map, an illustration with the app's object set into it), the
   piece's surface (white, tinted, deep, glass, or an illustration inside the piece's own box)
@@ -125,15 +136,22 @@ picture, in the scratchpad:
   screen's: the agent that draws the screen writes the brief's look at a glance from them and
   leaves the staging out.
 
+**One example for the whole page.** Where its pictures need a customer, they share one, invented
+once and met first in the first picture that needs it, and each shows another thing of it: a new
+company in every section is one more stranger for the visitor to place, and each takes the page for
+a moment. Only a kind of thing that customer could not have takes another. In no section is the
+example what the picture is seen as: `docs/site/look.md` → 3a → „An invented example never leads the
+page" holds for every picture of the page.
+
 **No two pictures of a page show the same thing.** The agent that draws a page's screens reads
 its pictures side by side twice: as briefs before any is drawn, and as drawn pieces, from the
 screens' crops, once every reader's redraws are done, since a redraw that answers one reader can
 carry a piece onto another's content (a hero redrawn to show the folder the next section shows).
-A picture that draws another's records or example, the hero's included, is redrawn with an
-example of its own, or, on a page the run builds whole, its section is cut where the other
+A picture that draws another's records, or the same part of the same example, the hero's included,
+is redrawn with another part of it, or, on a page the run builds whole, its section is cut where the other
 already carries that proof, the section's lines leaving with it (in an improve run the finding
-goes to the report). A piece redrawn here goes to the picture reader once more and its screen to the
-section reader once more, the hero's to the headline reader once more too
+goes to the report). A piece redrawn here goes to the three readers who say whether it is
+seen at once and to the picture reader once more, its screen to the section reader once more, the hero's to the headline reader once more too
 (`docs/site/readings.md`).
 
 ## How much a screen asks the visitor to read
