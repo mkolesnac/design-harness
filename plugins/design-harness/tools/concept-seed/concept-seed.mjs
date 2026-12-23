@@ -1,27 +1,29 @@
 #!/usr/bin/env node
 /**
  * `design-harness concept-seed --scope surface --mode persuade|experience
- *   [--from <key or seed reference>] [--reroll <n>] [--register safer|bolder] [--candidate-count 5-7]`
+ *   [--from <key or seed reference>] [--reroll <n>] [--candidate-count 5-7] [--register safer|bolder]`
  *
- * The deal (`docs/engine/directions.md` → „The deal"): dice that decide which three of
- * the agent's own candidate structures for a site's page are drawn, so a creation
- * does not always draw its favourite. It deals structures inside the site's look only:
+ * The deal (`docs/engine/directions.md` → „The deal"): a die that decides which of the
+ * agent's three best candidate structures for a site's page is drawn, so a site's pages
+ * do not all get its favourite. It deals structures inside the site's look only:
  * `--scope direction` is refused. It prints a site's own principles (SURFACE
  * RULES) from `docs/site/persuade.md`, for either mode. The deal is
  * reproducible from its key (`--from`), and a seed reference (`seed:` and 16 hex)
  * stands for the key on the machine that dealt it, through its ledger
  * (`.design-harness/questions/seeds/` in the folder it runs in) and the machine's
  * salt (`~/.cache/design-harness/seed-salt`). A reference Impeccable or a plugin
- * before 5.0 made (kept under `.impeccable/`) is not read: its key, passed with
- * `--from`, deals the same hand.
+ * before 5.0 made (kept under `.impeccable/`) is not read, and a key dealt before
+ * one structure was dealt in place of three, passed with `--from`, deals another hand.
+ * `--register safer|bolder` is accepted and does nothing: one structure is dealt, and
+ * no round of it is steered.
  *
  * Derived from Impeccable 0.1.18 (github.com/pbakaus/impeccable, Apache-2.0):
- * crates/context/src/concept_seed.rs and crates/common/src/seed.rs. The dice, the
+ * crates/context/src/concept_seed.rs and crates/common/src/seed.rs. The hash, the
  * keys, the salts, the seed references and the ledger are the engine's; the printed
  * text is the plugin's own. Changed from the engine: no direction scope, no
- * challengers, no pick or canon card, no decision page, no build path, no telemetry;
- * the safer and bolder registers steer the agent's own list; the ledger and salt live
- * in the plugin's own folders, and no notice about git tracking Impeccable's files.
+ * challengers, no pick or canon card, no decision page, no build path, no telemetry, no
+ * registers; one structure is dealt, from the agent's first three, in place of three;
+ * the ledger and salt live in the plugin's own folders, and no notice about git tracking Impeccable's files.
  *
  * Environment: DESIGN_HARNESS_CONCEPT_SEED (a key or reference, as `--from`),
  * DESIGN_HARNESS_SEED_SALT (the salt, in place of the kept one).
@@ -244,25 +246,21 @@ export class Ledger {
 
 const fill = (tpl, pairs) => Object.entries(pairs).reduce((s, [k, v]) => s.split(`@@${k}@@`).join(v), tpl);
 
-const HEADER = 'DEAL (key: @@KEY@@; mode: @@MODE@@; rerun with --scope surface --mode @@MODE@@ --from @@KEY@@@@REROLL_FLAG@@@@REGISTER_FLAG@@ --candidate-count @@CANDIDATECOUNT@@ to reproduce this deal)';
+const HEADER = 'DEAL (key: @@KEY@@; mode: @@MODE@@; rerun with --scope surface --mode @@MODE@@ --from @@KEY@@@@REROLL_FLAG@@ --candidate-count @@CANDIDATECOUNT@@ to reproduce this deal)';
 
-const REROLL_BLOCK = 'RE-ROLL ROUND @@REROLL@@@@REGISTER_TAG@@: every structure shown in an earlier round is out and does not return reworded.@@DERIVE@@\n';
-const REROLL_DERIVE = ' Derive new candidates from angles not yet tried before ranking them.';
+const REROLL_BLOCK = 'RE-ROLL ROUND @@REROLL@@: every structure dealt in an earlier round is out and does not return reworded. Derive new candidates from angles not yet tried before ranking them.\n';
 
-const SAFER_BLOCK = "SAFER (the owner's request): this round's candidates come from the familiar end of your list: the plainest structures that carry the task, each with an honest risk line. Rank them; the deal below applies to that list.\n";
-const BOLDER_BLOCK = "BOLDER (the owner's request): this round's candidates come from the least conventional end of your list, each committed all the way. Rank them; the deal below applies to that list.\n";
-
-const DEALT = "DEALT INDICES: @@DEALT_INDICES@@ (index @@LEAD@@ leads)\n  Order your own @@CANDIDATECOUNT@@ candidate structures for this page by how well each carries its task, 1 being your favourite, and draw the three dealt here, index @@LEAD@@ first. Nothing takes a dealt structure's place. The deal decides which structures are drawn, so a run does not simply draw its favourite; the run then takes one of the three, and the owner is not asked. Your ranked list stays yours. Deal again on your own only when every dealt structure fails the audience or the product on named facts; taste is never grounds. No label the owner sees carries the deal's indices, key or reference.";
+const DEALT = "DEALT: place @@LEAD@@ of your list\n  Order your own @@CANDIDATECOUNT@@ candidate structures for this page by how well each carries its task, 1 being your favourite, and draw the one at place @@LEAD@@. Nothing takes its place: the die chooses among your three best, so a site's pages do not all come out as your favourite, and the owner is not asked. Return the ranked list with the card. Deal again on your own only when the dealt structure fails the audience or the product on named facts; taste is never grounds. No label the owner sees carries the place, the key or the reference.";
 
 const AUTHORITY = "PRODUCT.md and DESIGN.md bind every candidate: the deal deals structures, never a new palette, type, material or unfamiliar control.\nA decision the owner or the brief pinned beats the deal, always.";
 
 const RULES_BLOCK = "SURFACE RULES (@@MODE@@, from @@PATH@@). They govern this surface's candidates and every mock or picture drawn of them.\nDIRECTIONS\n@@DIRECTIONS@@\nDRAWING\n@@DRAWING@@";
 const RULES_UNAVAILABLE = 'SURFACE RULES unavailable: read @@PATH@@ before writing candidates or drawing them.';
 
-const RESTATED = 'DEALT INDICES (restated for a reader whose output came back cut): @@DEALT_INDICES@@; index @@LEAD@@ leads; seed key @@KEY@@.';
+const RESTATED = 'DEALT (restated for a reader whose output came back cut): place @@LEAD@@ of your list; seed key @@KEY@@.';
 
-const SEED_REFERENCE = 'SEED REFERENCE: @@REFERENCE@@. Return it with the cards, never the key; on this machine --from accepts it in place of the key.\n';
-const SEED_REFERENCE_UNAVAILABLE = 'SEED REFERENCE: unavailable on this machine (no seed salt could be kept in ~/.cache/design-harness/ or .design-harness/questions/). Return `seed: none (unavailable)` with the cards, never the key.\n';
+const SEED_REFERENCE = 'SEED REFERENCE: @@REFERENCE@@. Return it with the card, never the key; on this machine --from accepts it in place of the key.\n';
+const SEED_REFERENCE_UNAVAILABLE = 'SEED REFERENCE: unavailable on this machine (no seed salt could be kept in ~/.cache/design-harness/ or .design-harness/questions/). Return `seed: none (unavailable)` with the card, never the key.\n';
 
 const NO_PRODUCT = "NO_PRODUCT_MD: the deal needs the surface's PRODUCT.md, which grounds every candidate: run it from the surface's root (`surfaces.<s>.root`), where the surface's setup wrote PRODUCT.md.\n";
 
@@ -299,19 +297,10 @@ export function rulesBlock(pluginRoot, mode) {
 /** The die for a scope, salt and key: a number in [0, 1]. */
 export const unit = (scope, salt, key) => sha256(`${scope}:${salt}:${key}`).readUInt32BE(0) / 4294967295;
 
-/** The deal: { buildIndex, dealt } for a key, re-roll round and candidate count; the engine's surface dice. */
-export function deal(key, reroll, candidateCount) {
-  const scope = 'surface';
-  const indexSalt = reroll === 0 ? 'index' : `index:reroll-${reroll}`;
-  const buildIndex = 3 + Math.floor(unit(scope, indexSalt, key) * (candidateCount - 2));
-  const dealt = [buildIndex];
-  const want = Math.min(3, candidateCount);
-  for (let draw = 0; dealt.length < want; draw++) {
-    const idx = 1 + Math.floor(unit(scope, `${indexSalt}:deal-${draw}`, key) * candidateCount);
-    if (!dealt.includes(idx)) dealt.push(idx);
-    if (draw > 64) for (let f = 1; dealt.length < want; f++) if (!dealt.includes(f)) dealt.push(f);
-  }
-  return { buildIndex, dealt };
+/** The deal: which of the agent's three best candidates is drawn, for a key and a re-roll round. */
+export function deal(key, reroll) {
+  const salt = reroll === 0 ? 'index' : `index:reroll-${reroll}`;
+  return 1 + Math.min(2, Math.floor(unit('surface', salt, key) * 3));
 }
 
 /** JS `Number(s)`, the engine's reading of a numeric flag. */
@@ -323,35 +312,23 @@ export function renderDeal(a, pluginRoot) {
   if (a.scope !== 'surface') return { error: 'concept-seed: --scope must be surface' };
   if (!(Number.isFinite(a.reroll) && Number.isInteger(a.reroll)) || a.reroll < 0) return { error: 'concept-seed: --reroll must be a non-negative integer' };
   const reroll = a.reroll;
-  let register = null;
-  if (a.register !== undefined) {
-    if (a.register === 'safer' || a.register === 'bolder') register = a.register;
-    else return { error: 'concept-seed: --register must be safer or bolder' };
-  }
-  if (register && reroll < 1) return { error: 'concept-seed: --register steers a re-roll round; pass --reroll <n> with it' };
   if (!SEED_MODES.includes(a.mode)) return { error: 'concept-seed: --mode must be persuade or experience' };
   const mode = a.mode;
   if (!(Number.isFinite(a.candidateCount) && Number.isInteger(a.candidateCount)) || a.candidateCount < 5 || a.candidateCount > 7) {
     return { error: 'concept-seed: --candidate-count must be an integer from 5 to 7' };
   }
   const key = a.key;
-  const { buildIndex, dealt } = deal(key, reroll, a.candidateCount);
   const common = {
     KEY: key,
     MODE: mode,
     REROLL_FLAG: reroll > 0 ? ` --reroll ${reroll}` : '',
-    REGISTER_FLAG: register ? ` --register ${register}` : '',
     CANDIDATECOUNT: String(a.candidateCount),
-    LEAD: String(buildIndex),
-    DEALT_INDICES: dealt.join(', '),
+    LEAD: String(deal(key, reroll)),
   };
-  const rerollBlock = reroll > 0
-    ? fill(REROLL_BLOCK, { REROLL: String(reroll), REGISTER_TAG: register ? ` (${register.toUpperCase()}, the owner's request)` : '', DERIVE: register ? '' : REROLL_DERIVE })
-    : '';
-  const registerBlock = register === 'safer' ? SAFER_BLOCK : register === 'bolder' ? BOLDER_BLOCK : '';
+  const rerollBlock = reroll > 0 ? fill(REROLL_BLOCK, { REROLL: String(reroll) }) : '';
   const text = [
     fill(HEADER, common),
-    `${rerollBlock}${registerBlock}${fill(DEALT, common)}`,
+    `${rerollBlock}${fill(DEALT, common)}`,
     AUTHORITY,
     rulesBlock(pluginRoot, mode),
     fill(RESTATED, common),
@@ -397,7 +374,6 @@ export async function runConceptSeed(args, io) {
       scope: scopeArg === undefined ? 'surface' : opt(scopeArg),
       key,
       reroll: num(val('--reroll')) ?? 0,
-      register: opt(val('--register')),
       mode: opt(val('--mode')),
       candidateCount: num(val('--candidate-count')) ?? 7,
     },

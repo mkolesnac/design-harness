@@ -173,9 +173,11 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       `sheet/` holds the coded hero and then the coded feature section at the judging width,
       each a live page where the direction moves.
     - `page`, a change to what the compositions of a page made in the site's look must be or
-      keep: that stage alone, the three comps of the page the input names (`docs/site/page.md` → 3
-      → „C"). A change to how the picked composition is comped or drawn is tried on one
-      card from such a roll, its comps and then its drawn screens.
+      keep: that stage alone, for the page the input names, by the arm's own way of dealing and
+      comping it (`docs/site/page.md` → 3 → „C"). Where the change is also to how such a page
+      comes by its argument, the stage starts at its arguments instead, the material and the
+      hooks in the input. A change to how a composition is comped or drawn is tried on one card,
+      its comps and then its drawn screens.
 
       Where the change is only to how it is drawn, the card, with its pictures' briefs, and
       its comps are in the input: they are not made again, and the `sheet/` holds the drawn

@@ -21,11 +21,11 @@ assets. A missing `DESIGN.md` does not erase a look the code holds: that look is
 **What it is for.** Left to itself, a run draws its favourite structure every time. So the lead
 lists its own five to seven candidate structures for the page, truly different from each other,
 each derived from the content, the task and how the site's visitors behave, ordered by how well
-each carries the task, its favourite first. The dice then pick which three are drawn.
+each carries the task, its favourite first. A die then picks which of its first three is drawn.
 
 **Running it.** From `surfaces.<s>.root`, the lead runs `design-harness concept-seed --scope
 surface --mode persuade` (`experience` where the page is there for the work itself), and follows
-what it prints: the three dealt places in its own ordered list, the lead drawn first, and the
+what it prints: the dealt place in its own ordered list, and the
 „Directions" and „Drawing" of `docs/site/persuade.md` as SURFACE RULES, which bind every candidate
 and every drawing of it. The deal brings no new palette, type, material or unfamiliar control.
 
@@ -36,13 +36,13 @@ performance the project has.
 
 **A decision the owner or the brief pinned beats the deal, always**; the rest follows the deal.
 
-**Dealing again.** The run deals again only when every dealt structure fails the audience or the
+**Dealing again.** The run deals again only when the dealt structure fails the audience or the
 product on facts it names; taste is never grounds: `--from <the seed reference> --reroll <n>`, n
 counting up from 1. Every structure dealt earlier is out of the new hand.
 
 **What comes back.** The lead returns the seed reference (`seed:` and 16 hex characters), never
-the key, with the cards; a set without one was written by hand and is redone. Nothing joins the
-dealt set, neither the run's own favourite nor the category's usual page. No rule asks a
+the key, with the card; a card without one was written by hand and is redone. Nothing takes the dealt
+structure's place, neither the run's own favourite nor the category's usual page. No rule asks a
 composition to look unlike its category, whose best products set the bar for finish.
 
 ## The comp check

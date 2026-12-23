@@ -441,7 +441,7 @@ records".
   them, which also writes under the stamp the line that says what its site was last checked
   against (`defaults.facts.sitePattern`). A creation adds two things with its builds, the second of which an improve run that adds a page adds too: the
   homepage's „Ranking" line where none is set (`docs/site/facts.md` → „The ranking of the
-  homepage"), and what a run that writes several arguments found the facts to lack
+  homepage"), and what a run that makes a page whole found the facts to lack
   (`docs/site/page.md` → 5).
 - **Read by:** the facts check (`docs/site/core.md` → 1), by which a run that is not the
   catch-up reports the facts' staleness and goes on: their stamp's commit is older than

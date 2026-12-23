@@ -317,8 +317,9 @@ can't get yet. If a guess is wrong, or a feature should stay off the site, type 
 pick.
 
 **What Claude decides without asking.** It decides which pages the site has, each other page's
-text and layout, and every picture. The report names what it chose for each page and the
-alternative it passed over, so you can ask for that one instead. If you want to decide the pages
+text and layout, and every picture. Each other page is written and drawn once, then checked and
+mended, without versions to choose from. The report says what it chose for each page and what else
+it thought of, so you can ask for that instead. If you want to decide the pages
 yourself, name them in the words after the command.
 
 **How long it takes.** These are rough lengths, not promises:
@@ -529,15 +530,15 @@ This is how the homepage of a new site gets its text, and any page made from not
 1. **Claude gathers what there is to say.** It reads your product's own guides and lists what
    your customers end up with. How the product works is left out, unless it makes a benefit
    easier to believe.
-2. **Separate writers write the versions.** A writer is told what your visitors want and what
-   they get, never how the product works, because a writer who knows that explains it. They
-   write short, everyday sentences.
+2. **Separate writers write it**, a writer for each version of the homepage and one for any other
+   page. A writer is told what your visitors want and what they get, never how the product works,
+   because a writer who knows that explains it. They write short, everyday sentences.
 3. **Test readers read them.** An editor marks lines an established company would be embarrassed
-   to publish. A first-time reader says what the product is and why they would want it. Three
-   more rank all the versions.
-4. **The first in the ranking is polished**, and the looks are drawn with its words. If you pick
-   another on the homepage, that one is polished before the page is built. On any other page the
-   first one is taken without a question.
+   to publish. A first-time reader says what the product is and why they would want it. For the
+   homepage, three more rank all the versions.
+4. **The homepage's first in the ranking is polished**, and the looks are drawn with its words.
+   If you pick another on the homepage, that one is polished before the page is built. On any other page the
+   one version is polished and used without a question.
 
 A test reader is a guess at a visitor, not evidence. The order rests on real evidence first
 where you give any.

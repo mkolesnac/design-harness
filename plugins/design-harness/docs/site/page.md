@@ -10,7 +10,7 @@ layout or line is kept or compared with, and the diagnosis reviews no page (`doc
 3 → „A page built whole is not reviewed at the diagnosis").
 
 **What each asks.** The homepage's message is the owner's, picked with the look in one call. Any
-other page asks nothing: the run takes its recommended argument and composition, and what only the
+other page asks nothing: the run writes one argument and draws one composition, and what only the
 owner can give or decide goes under what needs the owner: in a `page` job's `FOR THE CALLER:`
 part, in the improve run's report.
 
@@ -218,51 +218,55 @@ the card.
   product facts as their only evidence — a frustration, belief or objection they name — the
   persona cards still naming who each is for, and step 4 says so (4, below).
 - **Several arguments.** The argument agent (`docs/site/copy.md` → „The argument agent"), started
-  once the inventories and the material are back, writes three or four arguments that differ from
-  one another. **Every argument promises one result, wide enough for everyone who comes for it.**
-  On the homepage it is about the one thing the product is mainly for: what the first visitor of
-  `PRODUCT.md` → Users comes for, and what the first benefit gives or, where that benefit is a
-  saving or a quality, the thing it is about. On another page it is the one thing that page is
-  about, from the same angles where they fit. Everyone who wants that thing wants the promise,
-  whoever has none yet and wants a first one included, where the product gives them one, and not
-  only who has a trouble with the one they have. The headline names that one thing; the page goes
-  on to what is in the way of it today, what the product does about it and the proof. What else
-  the product does, for another visitor or with another thing, is a section further down or the
-  argument of the page that is about it. **A capability the owner's words ask the page to carry**
-  has a section of its own in every argument, high among its proofs: the orchestrator gives it to
-  the argument agent with the hooks. It does not change what the homepage is about. A headline and
-  a lead that list every part of the product, or take a word wide enough to cover them all („your
-  pages", „your product"), name nothing. **What bothers the visitors comes after the promise,
-  never before it**: each argument answers a frustration of the product facts, of the result they
-  have or of the effort it takes them, or what they settle for today, in its first section; a
-  visitor who has not met that trouble still wants what the headline gives. A doubt about the
-  product (an objection or a belief of the facts, „my spreadsheet already does it") is answered by
-  a section further down. Each leaves a different belief and takes a different angle on the one
-  finished thing (the angles below), or gives another reason to believe in it, and chooses and
-  orders its own proofs and their carriers. The promise is the finished thing, never a better way
-  to get there: a page that improves their process makes visitors understand the product and not
-  want it. How soon or how easily they have it may be part of it, where the facts say so. Two
-  arguments may lead with the same benefit where their angles differ; two whose only difference is
-  which benefit comes first, or which part of the product they show, are one argument, and the
-  second is rewritten from another angle. An argument whose headline says how the product is used
-  (what the visitor asks it, how many screens at a time, that it reviews its work, what it reads
-  to make the thing) has no angle yet: it is rewritten from the result that use gives, and the use
-  is at most the fact in the lead of the section it makes believable. Each has its own notes and
-  its part of the brief (below, „The stranger's brief"), from which the writer writes its headline
-  (three ranked candidates, `docs/site/copy.md` → „The writer"), hero lead and section headings
-  and leads, each through the copy path (`docs/site/core.md` → 3 → „The copy path"). They are
-  written from the hooks (above, „Hooks"): the agent's first prompt leaves them out, and it is
-  resumed with the hooks once its first return is in. On the homepage that resume also carries the
-  site's structure (`docs/site/structure.md`): which proofs the homepage carries, as far as „How
-  much is said" (below) holds them, and which have a page of their own to send the visitor to.
-  Each argument takes one hook, named: its frustration is answered in the first section, its
-  belief or objection in a section further down. Each also starts from the audience (`PRODUCT.md`
-  → Users, and what the product facts say the visitor has today and believes) and from everything
-  the product facts and the material say the product does. **The owner meets it by its name**, so
-  it is named by its angle, in two to six plain words that need nothing of the run to be
-  understood — for example „From job to invoice", „Professional invoices" —, with one sentence on
-  what it promises („A finished job becomes a sent invoice."). Both are in the language the run
-  speaks with the owner, and neither is a line for the page.
+  once the inventories and the material are back, writes three or four arguments for the homepage
+  that differ from one another, and **for any other page one**: nobody picks there, so what makes it
+  good is its own round, not a choice among drafts. Before it writes that one, the agent lists in a
+  line each the angles it sees (below), and takes the one real evidence backs best or, without any,
+  the one whose promise the page's visitor wants most; its return gives the list and why. What is
+  said below of several holds for one wherever it is not about how they differ. **Every argument
+  promises one result, wide enough for everyone who comes for it.** On the homepage it is about the
+  one thing the product is mainly for: what the first visitor of `PRODUCT.md` → Users comes for, and
+  what the first benefit gives or, where that benefit is a saving or a quality, the thing it is
+  about. On another page it is the one thing that page is about, from the angle that fits it best.
+  Everyone who wants that thing wants the promise, whoever has none yet and wants a first one
+  included, where the product gives them one, and not only who has a trouble with the one they have.
+  The headline names that one thing; the page goes on to what is in the way of it today, what the
+  product does about it and the proof. What else the product does, for another visitor or with
+  another thing, is a section further down or the argument of the page that is about it. **A
+  capability the owner's words ask the page to carry** has a section of its own in every argument,
+  high among its proofs: the orchestrator gives it to the argument agent with the hooks. It does not
+  change what the homepage is about. A headline and a lead that list every part of the product, or
+  take a word wide enough to cover them all („your pages", „your product"), name nothing. **What
+  bothers the visitors comes after the promise, never before it**: each argument answers a
+  frustration of the product facts, of the result they have or of the effort it takes them, or what
+  they settle for today, in its first section; a visitor who has not met that trouble still wants
+  what the headline gives. A doubt about the product (an objection or a belief of the facts, „my
+  spreadsheet already does it") is answered by a section further down. Each leaves a different
+  belief and takes a different angle on the one finished thing (the angles below), or gives another
+  reason to believe in it, and chooses and orders its own proofs and their carriers. The promise is
+  the finished thing, never a better way to get there: a page that improves their process makes
+  visitors understand the product and not want it. How soon or how easily they have it may be part
+  of it, where the facts say so. Two arguments may lead with the same benefit where their angles
+  differ; two whose only difference is which benefit comes first, or which part of the product they
+  show, are one argument, and the second is rewritten from another angle. An argument whose headline
+  says how the product is used (what the visitor asks it, how many screens at a time, that it
+  reviews its work, what it reads to make the thing) has no angle yet: it is rewritten from the
+  result that use gives, and the use is at most the fact in the lead of the section it makes
+  believable. Each has its own notes and its part of the brief (below, „The stranger's brief"), from
+  which the writer writes its headline (three ranked candidates, `docs/site/copy.md` → „The
+  writer"), hero lead and section headings and leads, each through the copy path
+  (`docs/site/core.md` → 3 → „The copy path"). They are written from the hooks (above, „Hooks"): the
+  agent's first prompt leaves them out, and it is resumed with the hooks once its first return is
+  in. On the homepage that resume also carries the site's structure (`docs/site/structure.md`):
+  which proofs the homepage carries, as far as „How much is said" (below) holds them, and which have
+  a page of their own to send the visitor to. Each argument takes one hook, named: its frustration
+  is answered in the first section, its belief or objection in a section further down. Each also
+  starts from the audience (`PRODUCT.md` → Users, and what the product facts say the visitor has
+  today and believes) and from everything the product facts and the material say the product does.
+  **The owner meets it by its name**, so it is named by its angle, in two to six plain words that
+  need nothing of the run to be understood — for example „From job to invoice", „Professional
+  invoices" —, with one sentence on what it promises („A finished job becomes a sent invoice.").
+  Both are in the language the run speaks with the owner, and neither is a line for the page.
   - **The one test of an argument is how well it sells the product (named in the product facts'
     title) to this audience.** The product facts' ranking for the page — the homepage's order, or
     its area's lead benefit — is one candidate for the order of its proofs; an argument that
@@ -485,15 +489,15 @@ the card.
     the concrete thing the line names**, the problem, the result or the object; where the writer
     can answer a mark only by saying less, the line stands and is printed with the mark. A mark of
     the evaluator or the copy reader is never answered by starting to chat.
-- **The arguments, compared — which one makes this visitor read on.** An argument read alone gets
-  a polite yes. So three fresh agents start together, each a **comparison reader** that has seen
-  nothing of the run. Each gets one file and the site's visitor's paragraph (the one
-  `docs/site/copy.md` → „The copy reader" → „Each argument read whole" gives). The file holds the
-  arguments' words alone, as a visitor would read them, under neutral labels: first every
-  argument's first screen (headline, lead, button), then every argument whole; no angle, no hook,
-  no ranking, no name. The order differs per reader: the first reads them as written, the second
-  in reverse, the third starting from the middle. Each reader, as that visitor with all of them
-  open in tabs and a minute to spare, answers:
+- **The arguments, compared — which one makes this visitor read on** (on the homepage; elsewhere
+  there is one, and nothing to compare). An argument read alone gets a polite yes. So three fresh
+  agents start together, each a **comparison reader** that has seen nothing of the run. Each gets
+  one file and the site's visitor's paragraph (the one `docs/site/copy.md` → „The copy reader" →
+  „Each argument read whole" gives). The file holds the arguments' words alone, as a visitor would
+  read them, under neutral labels: first every argument's first screen (headline, lead, button),
+  then every argument whole; no angle, no hook, no ranking, no name. The order differs per reader:
+  the first reads them as written, the second in reverse, the third starting from the middle. Each
+  reader, as that visitor with all of them open in tabs and a minute to spare, answers:
   - from the first screens alone: for each, would I read on or close it, and what made me, in a
     sentence;
   - from the whole pages: all of them ranked by how much each makes me want the product, none
@@ -510,10 +514,10 @@ the card.
   was written, and only the one taken is mended, since the others are dropped:
   - **All the readings start in one message**, once every writer is back and the `Picture` lines
     are in (`docs/site/copy.md` → „The writer"): the argument agent's check of every page, each
-    argument's copy reader (`docs/site/copy.md` → „The copy reader") and its register reader, and
-    the three comparison readers.
+    argument's copy reader (`docs/site/copy.md` → „The copy reader") and its register reader, and, on
+    the homepage, the three comparison readers.
   - **The run takes the first in the order** and goes on in it: on the homepage the looks are
-    drawn in it and the owner picks afterwards; on any other page it is the page's argument.
+    drawn in it and the owner picks afterwards. On any other page the one written is the page's.
   - **The one taken gets its round** (next). It is recommended where its first screen passes, if
     only after that round, or where real evidence puts it first, its description then saying what
     its first screen leaves unsaid. Otherwise no argument is marked: the run goes on in it, and
@@ -572,14 +576,13 @@ the card.
   a timeline, an accordion) drawn in it. What the homepage's are drawn from: `docs/site/look.md` →
   3 → „The homepage's first screens".
 
-  **On any other page, C deals three compositions of the whole page, shows them as comps, and
-  draws the one the run takes.** The directions agent starts once the taken argument's round is
-  done and runs `design-harness concept-seed` from the site's root (`surfaces.<s>.root`), as
-  `docs/engine/directions.md` → „The deal" says. Its candidates are structures that tell the taken
-  argument, each a grouping of the proofs into sections, what carries each section, the rhythm of
-  grounds down the page and how the app is staged. A dealt structure whose sections share their
-  carriers and order with another dealt one is replaced by the next of the agent's own ranked
-  candidates.
+  **On any other page, C deals one composition of the whole page, comps it, and draws it.** The
+  directions agent starts once the taken argument's round is done and runs `design-harness
+  concept-seed` from the site's root (`surfaces.<s>.root`), as `docs/engine/directions.md` → „The
+  deal" says. Its candidates are structures that tell the taken argument, each a grouping of the
+  proofs into sections, what carries each section, the rhythm of grounds down the page and how the
+  app is staged. A candidate whose sections share their carriers and order with a page the
+  site has built is replaced by another before the deal.
 
   **The argument and the structure split the page.** The argument fixes the belief, the proofs and
   their ranking, and the lines. The dealt structure sets the rest: how the proofs are grouped into
@@ -605,7 +608,7 @@ the card.
   alike on a plain panel — and pictures in different sections standing alike on alike grounds read
   as one repeated module, whatever their content.
 
-  **Each starts blank.** Its card carries the argument's proofs, ranking and lines with their
+  **It starts blank.** Its card carries the argument's proofs, ranking and lines with their
   notes, the owner's words where they are about the page as a whole, what the site's structure has
   the page carry and the navigation's items, the fixed core (`IDENTITY.md` → „Fixed and open"),
   the dealt structure with what carries each section's finish, the pictures' briefs, `PRODUCT.md`
@@ -615,25 +618,27 @@ the card.
   `DESIGN.md`'s compositions, `IDENTITY.md`'s „Built so far" and its open layer's examples stay
   out of it. The frame (header, heads, close, footer) is the site's as built.
 
-  **The comps.** Each card is shown as two comps — its hero and the body section the card names as
-  its signature — each one screen at the judging viewport at full fidelity, made with
+  **The comps.** The card is shown first as two comps — its hero and the body section the card names
+  as its signature — each one screen at the judging viewport at full fidelity, made with
   `design-harness generate-image --size 1536x864 --quality high` into the scratchpad under
-  `docs/engine/directions.md` → „Drawing a direction" and the DRAWING rules the deal printed, the
-  three cards' comps together. Each prompt carries what the product is in one paragraph (the
-  product facts → „In one paragraph"), the two screens' copy from the taken argument, the card's
-  structure and finish for those sections, each picture of the app described from its brief
-  (below, „A picture of the app on a language pair"), and the fixed core's values — its faces, the
-  canvas, its action colour — with a screenshot of a built page of the site (its head) as `--ref`,
-  the prompt saying the reference gives the faces, the colours and the finish of the photographs
-  and the type, and leaves the arrangement and each piece's surface to the card's briefs. At most
-  two renders per comp; a comp that shrinks the app to a small floating card is rendered again
-  within them.
+  `docs/engine/directions.md` → „Drawing a direction" and the DRAWING rules the deal printed. Each
+  prompt carries what the product is in one paragraph (the product facts → „In one paragraph"), the
+  two screens' copy from the taken argument, the card's structure and finish for those sections,
+  each picture of the app described from its brief (below, „A picture of the app on a language
+  pair"), and the fixed core's values — its faces, the canvas, its action colour — with a screenshot
+  of a built page of the site (its head) as `--ref`, the prompt saying the reference gives the
+  faces, the colours and the finish of the photographs and the type, and leaves the arrangement and
+  each piece's surface to the card's briefs. At most two renders per comp; a comp that shrinks the
+  app to a small floating card is rendered again within them.
 
-  **The run takes one.** The orchestrator opens the six comps, a card's two together, and takes
-  the composition it reads as strongest. Its report names it by its structure in a few words, the
-  reason, and the runner-up it passed over.
+  **The two comps are judged before the rest is drawn.** The orchestrator opens them together and
+  asks of them what the page is for: does the hero say at a glance what the page is about, and do
+  both look as finished as the homepage does. Where one does not, the card is mended with the
+  reason in words and its comps are made once more; where they fail again on a fact it can name (the
+  structure hides the argument's first proof, say), the run deals again (`docs/engine/directions.md`
+  → „The deal"), once. The report names the composition by its structure in a few words.
 
-  **The taken composition's other sections are comped before any is drawn.** Before any is
+  **Its other sections are comped before any is drawn.** Before any is
   rendered, every section of the composition whose heading or lead the argument does not hold goes
   through the copy path once, together (above). Then the directions agent comps every section its
   two comps do not show, the same way. A staging written on a card and drawn from words alone
@@ -645,13 +650,13 @@ the card.
   head, not the hero's comp: a reference image anchors its own layout, and every section would
   come back arranged as the hero.
 
-  **The taken composition is drawn.** One builder draws it as C draws a page — one screen at the
+  **The composition is drawn.** One builder draws it as C draws a page — one screen at the
   judging viewport per section in its own order, its real copy in the site's language and its
   pictures from their briefs, the whole page also at the phone width — in a scratchpad mock whose
   CSS is the site's own design tokens, without the component layer, with the card's new treatments
   written in the mock. A section whose card gives it footage has its loop placed as
   `docs/site/pictures.md` → „Video sections" says, that passage, „App reels" and „Photographs" →
-  „A stock photograph" given to the directions agent with the cards and to this builder: its comps
+  „A stock photograph" given to the directions agent with the card and to this builder: its comps
   draw the loop's poster frame; the builder places the owner's footage, else, for software where
   the card asks for its app at work, an app reel, else a stock clip, else a generated loop, each
   as those passages say, else its still. Its comps are its target: each comped section is drawn to
@@ -792,8 +797,8 @@ On the homepage the owner chooses between whole pages:
   that rest on it are written again and the question is asked again, within the stop's three.
 
 **On any other page** no sheet is made and nothing is asked. Once the taken argument's round is
-done, step 4 prints its name and what it promises, why it was taken, its lines with the marks that
-stand, the names of those passed over, and items 3 and 4 of the message, but for item 3's untrue
+done, step 4 prints its name and what it promises, why that angle was taken, its lines with the marks that
+stand, and items 3 and 4 of the message, but for item 3's untrue
 lines.
 
 ## 5 — Build
@@ -832,8 +837,8 @@ A change to the frame is built on every page.
 
 ## 7 — Report
 
-- **What was chosen**: the argument, what it promises in one line, and the runner-up; on any other
-  page the composition too, with its own.
+- **What was chosen**: the argument, what it promises in one line, and on the homepage the runner-up;
+  on any other page the composition too, and the angle it would have taken next.
 - **The built page is recorded.** Its first screens and the page itself go into the calibration
   gallery's `approved/` folder with a row each in its `README.md`, committed as
   `docs/site/core.md` → 7 → „What the run files after the build's commit" says.

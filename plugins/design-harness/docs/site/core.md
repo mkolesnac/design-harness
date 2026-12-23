@@ -86,7 +86,7 @@ The shared table's rows, extended for the site:
 | Agent | Step | Starts when | Its prompt names | Returns |
 |---|---|---|---|---|
 | Argument and copy | 3 | in an improve run, beside Assessment A; on a page built whole, once the material is back | `docs/site/copy.md` → „The argument agent" | the argument and what is wrong with how the page makes it, a note per section, the lines that change; later its check of the writer's page |
-| Writer | 3 | the argument agent's notes name a line to change; of several arguments, one each, all together | `docs/site/copy.md` → „The writer", „The copy evaluator" | the lines with their runners-up, the evaluator's JSON; then one fix round |
+| Writer | 3 | the argument agent's notes name a line to change; of an argument written new, one each, all together | `docs/site/copy.md` → „The writer", „The copy evaluator" | the lines with their runners-up, the evaluator's JSON; then one fix round |
 | Copy reader | 3 | the writer's page is back, or, when no writer ran, the argument agent's return | no doc: only its files and questions | what the first screen and each heading say alone; per section, what it understood and what it flags |
 | Picture | 3 | an improve run's synthesis marks a picture in a section no first screen is drawn for | `docs/site/graphics.md` → „A picture redrawn in an improve run", with the sections it names; `docs/site/pictures.md` | one version of each picture, in its section's mock |
 | Interaction maker | 5 | the first screens are done | `docs/site/interactive.md` | an element, or none |
@@ -289,7 +289,7 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   tests.
 - **The copy path — from notes to lines.** It runs in every run but one whose note names only
   pictures, where only the words inside the pictures are checked. Its order in an improve run;
-  of several arguments, `docs/site/page.md` → 3 („Taken before it is picked, an argument is
+  of an argument written new, `docs/site/page.md` → 3 („Taken before it is picked, an argument is
   mended alone", „The picked argument's round") says how the same agents are started:
   1. **The argument agent** returns its notes and the lines that change. Where no line changes,
      no writer starts, and the evaluator's pass on today's lines is reported only.
@@ -447,8 +447,8 @@ The print is a message, never a question, but for a stop of „Where a site run 
 before score it holds, beside the shared list:
 
 - **The page's argument:** the belief it leaves and its proofs in order, with what is wrong with
-  how the page makes it, or one line saying it holds. On a page the run wrote several arguments
-  for: `docs/site/page.md` → 4.
+  how the page makes it, or one line saying it holds. On a page the run built whole:
+  `docs/site/page.md` → 4.
 - **The lines with their runners-up.** Every changed heading and lead as the writer ranked it —
   the line the run builds, then its runners-up under it, with any mark the copy path left on it
   („not evaluated" included) and any copy-fit finding still open on its section — so the owner
