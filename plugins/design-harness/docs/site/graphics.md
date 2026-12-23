@@ -141,9 +141,10 @@ all three.
 
 A visitor reads less the further they scroll, so a screen's picture asks for no more reading
 than those above it. A point that no picture can show without being read is carried by a number,
-a quote or a display line instead (one placed too quiet at C still gets its graphic, which then
-shows what the visitor ends up with: `docs/site/readings.md` → „Judged against the calibration
-gallery, not counted").
+a quote or, in an improve run, a display line instead (on a page built whole a section carries no
+line alone: `docs/site/copy.md` → „The argument agent"; one placed too quiet at C still gets its
+graphic, which then shows what the visitor ends up with: `docs/site/readings.md` → „Judged
+against the calibration gallery, not counted").
 
 ## A picture of the app on a first screen
 

@@ -581,8 +581,9 @@ the card.
   concept-seed` from the site's root (`surfaces.<s>.root`), as `docs/engine/directions.md` → „The
   deal" says. Its candidates are structures that tell the taken argument, each a grouping of the
   proofs into sections, what carries each section, the rhythm of grounds down the page and how the
-  app is staged. A candidate whose sections share their carriers and order with a page the
-  site has built is replaced by another before the deal.
+  app is staged. A structure may give a proof another concrete thing to show, and never a line in
+  place of one (`docs/site/copy.md` → „The argument agent"). A candidate whose sections share their
+  carriers and order with a page the site has built is replaced by another before the deal.
 
   **The argument and the structure split the page.** The argument fixes the belief, the proofs and
   their ranking, and the lines. The dealt structure sets the rest: how the proofs are grouped into
@@ -733,7 +734,9 @@ the card.
   section that needs its paragraph read, its picture studied or its element watched through to be
   understood fails the section reading (`docs/site/readings.md` → „Every section is read blind,
   whole"); one that carries two points gives the second a heading of its own or moves it. A
-  section of type alone — a heading and a paragraph, no picture, number, quote or element — stands
+  section of type alone — a heading and a paragraph, no picture, number, quote or element — is
+  planned on a page built whole only where `docs/site/copy.md` → „The argument agent" lets it
+  stand as words. Wherever there is one, it stands
   only where its heading makes the point at a glance on its own, it fills the measure as the
   sections around it do, and it does not sit straight above another section's heading and lead;
   otherwise its point goes into a neighbour's lead, where it is the fact that makes that neighbour
