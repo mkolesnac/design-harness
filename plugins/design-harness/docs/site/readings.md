@@ -91,8 +91,10 @@ the section asks it to read, the words in its pictures counted.
 - a block stands apart: the reader cannot connect it to the heading and lead or to another block
   (a second picture with nothing leading to it, a caption far from what it explains);
 - a picture has a caption or a label that says what it is, whose it is or which of several: the line
-  goes, and the arrangement is changed until it needs none (`docs/site/graphics.md` → „What is real
-  in it");
+  goes, and another arrangement is taken (`docs/site/graphics.md` → „Every picture of the app starts
+  as a brief" → „The arrangement");
+- the reader cannot say what the things in a picture are to each other, or only words told them:
+  the cure is the same;
 - a picture in it shows a website, a shop, a brand or an advertisement of another company, and the section's heading or lead does not say that the product made it (the row of customers
   named aside);
 - a picture in it only says its heading again, in a bubble, a badge, a note or a scene, and the
