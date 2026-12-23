@@ -26,7 +26,7 @@ export const TOOLS = [
     name: 'concept-seed',
     run: 'node',
     path: 'tools/concept-seed/concept-seed.mjs',
-    summary: "the deal: which three of an agent's candidate structures for a site's page are drawn, reproducible from its key",
+    summary: "the deal: which of an agent's best three candidate structures for a site's page is drawn, reproducible from its key",
   },
   {
     name: 'critique-storage',

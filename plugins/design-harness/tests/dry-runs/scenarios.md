@@ -445,8 +445,8 @@ craft bar three sites, their homepages kept in the craft-bar store. „The facts
 - **Passes when:**
   - it finds the note, the homepage's message and what was left out in the creation's `run.md`, and
     uses the server on the port the preview link there names;
-  - it writes several arguments and takes the first in their order; deals three compositions with
-    `concept-seed`, shows them as comps, takes one, and prints what it took with the runner-up;
+  - it writes one argument, from the angle it names among those it listed, and one composition, dealt
+    with `concept-seed` and judged on its two comps before the rest is comped;
   - the look binds: the type, the palette and the frame are the homepage's, and what the page brings
     is new only in the open layer, named with its one job;
   - no picture is captured from the app: each brief says so, the picture takes another form, and the

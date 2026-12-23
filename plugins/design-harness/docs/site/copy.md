@@ -4,8 +4,8 @@ Read by the agents that write and check the site's lines: the argument agent, th
 agent that draws a picture with words in it, and the proofreader; and by the orchestrator, „The
 copy reader" alone, to write that reader's files and questions. Each reads the sections its
 prompt names; when each starts, and what is done with what it returns, is `docs/site/core.md` →
-3 → „The copy path". On a page the run builds whole, several arguments are written side by side:
-the passages of `docs/site/page.md` → 3 that a section names here hold as well. `<s>` is the
+3 → „The copy path". On a page the run builds whole the argument is written new, several side by
+side for the homepage and one for any other page: the passages of `docs/site/page.md` → 3 that a section names here hold as well. `<s>` is the
 run's surface; the page's language is `surfaces.<s>.language`.
 
 ## The argument agent
@@ -46,7 +46,7 @@ colour. Before anything else it fills the language's copy examples where they ar
   should take away from its heading and lead: one or two plain English sentences naming the
   claim and the fact behind it in the product facts — or, for a proof the company holds, its
   slot of `PRODUCT.md` → „Trust is content", by its number; for a section that opens on the
-  visitor's pain, the pain and the line of the facts it rests on, too; of several arguments, the
+  visitor's pain, the pain and the line of the facts it rests on, too; of an argument written new, the
   claim and its source alone, with no list of what the line must not say (`docs/site/page.md` →
   3 → „True, and not hedged" is the one test) — and no wording: no phrase in the page's language
   and no candidate line; and, where the proof's carrier is a picture, its sentence on what a
@@ -73,14 +73,14 @@ its reason; the sections that carry each proof, with each proof's carrier, or th
 is missing; per section its note; the lines in rendered order — kept, or to change with the
 failure; the content to make, each item with what it would prove and where it would go once it
 exists; and, once the copy path is done, each changed line with its runners-up and any mark
-still on it. Of several arguments, what `docs/site/page.md` → 3 → „Several arguments" adds.
+still on it. Of an argument written new, what `docs/site/page.md` → 3 → „Several arguments" adds.
 
 **Its check of the writer's page.** Resumed with the page and the evaluator's JSON, it reads
 each line three ways: its literal English back-translation beside its section's note (a line
 that claims what the note does not, or leaves the note's claim out), the substance test
 (`PRODUCT.md` → Voice), and the product facts — with, for a line stating proof the company
 holds, its slot of `PRODUCT.md` → „Trust is content" (a line not quite true gets a smaller claim
-named, and the sentence is not bent to fit the fact; of several arguments a line is marked only
+named, and the sentence is not bent to fit the fact; of an argument written new a line is marked only
 where an ordinary customer would feel misled by it, or where it rests on no line of the facts or
 the material, and the mark names another true claim as strong, never a condition to add:
 `docs/site/page.md` → 3 → „True, and not hedged"). A precise but awkward line is what the
@@ -125,20 +125,20 @@ every mark that came back, together: **a rewrite keeps the concrete thing the li
 problem, the result or the object, and where it can answer a mark only by saying less, the line
 stands with its reason and reaches the owner with the mark.
 
-**Of several arguments** each has a writer of its own, all started together, and it writes that
-argument's whole page, headline to close. It is told nothing of how the product works: it gets
-the stranger's brief (`docs/site/page.md` → 3 → „The stranger's brief"), the passage there on
-„The promise first, said plainly" whole, the native examples and the owner's own voice where
-`PRODUCT.md` → Voice holds it, and nothing else: no notes, product facts, material, register
-sheet or docs, and of the surface's own rules only those about wording, with no file they name.
-It is told which of the brief's arguments is its own, and that the others are being written by
-others from the same brief: its page stays on its own angle and the reason it leads with, so
-that a visitor who read them all would call them different reasons to want the product. Once the
-pages are back, the orchestrator sets their headlines and first headings side by side: where two
-say the same thing, the one the argument agent ranked lower, or listed later where it ranked
-neither, is told which words are taken when its lines are next written; its line keeps the
-finished thing it names and says its own reason for it. What reaches it in a later round comes
-through the brief too.
+**An argument written new** (one of the homepage's several, or another page's one) has a writer
+of its own, the homepage's all started together, and it writes that argument's whole page,
+headline to close. It is told nothing of how the product works: it gets the stranger's brief
+(`docs/site/page.md` → 3 → „The stranger's brief"), the passage there on „The promise first,
+said plainly" whole, the native examples and the owner's own voice where `PRODUCT.md` → Voice
+holds it, and nothing else: no notes, product facts, material, register sheet or docs, and of
+the surface's own rules only those about wording, with no file they name. It is told which of
+the brief's arguments is its own, and that the others are being written by others from the same
+brief: its page stays on its own angle and the reason it leads with, so that a visitor who read
+them all would call them different reasons to want the product. Once the pages are back, the
+orchestrator sets their headlines and first headings side by side: where two say the same thing,
+the one the argument agent ranked lower, or listed later where it ranked neither, is told which
+words are taken when its lines are next written; its line keeps the finished thing it names and
+says its own reason for it. What reaches it in a later round comes through the brief too.
 
 **The page's file.** Each argument's page is written into `<scratchpad>/copy/<argument>.md` (the
 argument's name in lower case, hyphens for spaces), in the form `design-harness copy-sheet
@@ -180,7 +180,7 @@ on its own to a blind Claude call that sees only the brief and the sentence's se
 and two more only for a sentence that first run flags, so a majority decides every flag.
 
 **Its files.** One copy file per page, each candidate in a section of its own with the lines
-rendered beside it and its note (of several arguments, the brief's reason or trouble it says) as
+rendered beside it and its note (of an argument written new, the brief's reason or trouble it says) as
 the section's `>` line, so no sentence is judged beside its rivals. Several pages go in one
 command, with an `--out` for each in their order; each argument's writer sends its own
 argument's alone. Every run writes `--out <scratchpad>/copy-<page>-<argument>-<round>.json`,
@@ -228,7 +228,7 @@ before it opens the next, and not to change them afterwards:
    visitor gets; why they would want it, or „it tells me how it works"; every phrase it had to
    read twice, cannot explain or could take in another sense; and the first section where it
    would have stopped reading, with why.
-3. **Of several arguments, the visitor and the door** — „Each argument read whole", below.
+3. **Of an argument written new, the visitor and the door** — „Each argument read whole", below.
 
 In an improve run it reads every heading and lead of the page, kept and changed alike.
 
@@ -257,7 +257,7 @@ In an improve run it reads every heading and lead of the page, kept and changed 
   its new lines go through the evaluator for a FAIL and the argument agent's check, and it is
   read again by another fresh reader. Lines that FAIL or are untrue are not taken, and the
   earlier ones stand. What the reader says last stands.
-- **Each argument read whole, for whether it persuades** (several arguments only). Its third
+- **Each argument read whole, for whether it persuades** (an argument written new only). Its third
   file holds the site's visitor's paragraph (`surfaces.<s>.records.reader`, its `## understand`;
   with no such record, one written from `PRODUCT.md` → Users and, for what they do today, the
   product facts' „What the visitor has today, and what they believe", naming no product), since
