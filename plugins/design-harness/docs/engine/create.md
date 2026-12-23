@@ -313,9 +313,7 @@ not passed on marked:
 
 The checks it failed read it again. One that fails then too is drawn in its plain form (below), and
 read once more; a section whose plain form fails is left out of the page, its point with it, but
-for a part that always stands („What always stands", below). A section's picture not seen at once is
-none of these: `docs/site/readings.md` → „Every section's picture is seen at once" gives it one other
-thing and then none, and no third is drawn.
+for a part that always stands („What always stands", below).
 
 **2 — On the built page.** Every flaw step 6 finds is a miss of the fix rounds
 (`docs/engine/steps.md` → 6, item 4), whichever passage calls it reported only. A fix that would
@@ -338,16 +336,10 @@ them with `design-harness blind-read --question visit`. Each of these is a miss 
 
 - **What the product does:** a reader cannot say what it does for them, or says something the
   product facts do not hold. The hero's lead and picture change first, then its headline (below).
-- **A section** both call `lost` or `vague`, or that either names under „Only looks": it gets words
-  or a picture that show its point, never more of an effect.
+- **A section** both call `lost` or `vague`, or that either names under „Only looks": it gets words that show its point, or another real thing to show, never more of an effect.
 - **A picture, a motion or an effect** both call `in the way` or `would not miss`: a motion or an
-  effect goes; a picture gives its place to one that shows the point, and is never taken out
-  alone, which would leave its section empty: where at the end (4) no picture of it has passed, the
-  section stands as words, its heading set as large as the look's display type, where the page needs
-  its point said or it always stands (below), and else goes with its point: no line is written this
-  late. The graphic a section of words alone got at C for being placed too quiet
-  (`docs/site/readings.md` → „Judged against the calibration gallery, not counted") stays at the
-  end, the first one or its replacement. An interactive element is judged by its own check instead. The ground, the
+  effect goes; a picture gives its place to another real thing, or goes, and its section stands as words
+  (`docs/site/copy.md` → „The argument agent"). An interactive element is judged by its own check instead. The ground, the
   light and the texture the picked look leads with stay: they are quieted where a reader calls them
   `in the way`, and never taken out. A page stripped to plain text is not what this asks for.
 - **The next step:** a reader cannot say what the page wants them to do, or where. The button's
@@ -361,7 +353,7 @@ how a model answers as a visitor is no evidence.
 plain form; the surface's checks are run and the page is captured again; the checks that failed read
 it once more, and, where anything on the page changed since the first reading, two fresh readers go
 through it whole; what still has a flaw then, or gets one from those two, is taken out, with no gap
-and no anchor or link left to it, its point left out with it, but for a section whose picture alone fails (3); and the surface's checks are run a
+and no anchor or link left to it, its point left out with it; and the surface's checks are run a
 last time. Where what those two find is what the product does or the next step, nothing is taken
 out: the hero's headline gives way to its runner-up (below), or the button is put right, as this
 last change. The shared link's picture (`docs/site/core.md` → 6 → „What stands for each page outside
@@ -379,18 +371,17 @@ A customer's quote that stood in a part taken out or left out is placed again
 its place under the hero's button; in a hero of words alone it gives their names in place of their logos.
 
 One implementer builds all of it. A new picture is made and read before it is given one, by the
-agent that draws the page's screens at C (a fresh one with its brief), the readers who say whether
-it is seen at once and the picture reader; a new
+agent that draws the page's screens at C (a fresh one with its brief) and the picture reader; a new
 line comes from the copy path.
 
 | What has the flaw | Its plain form |
 |---|---|
 | A motion, a seam, an opening hero | Its still, or a straight edge between the two sections |
 | An interactive element | The still it stands in for (`docs/site/interactive.md` → „On the page") |
-| A picture | Another picture of the same claim: the thing itself, with its real content, cropped large on a quiet ground |
+| A picture | The same real thing, cropped large on a quiet ground; where that fails, none, and the section stands as words |
 | A ground, a glow, a texture or another effect | The look's quietest ground |
 | A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
-| A section | Its heading, its sentence and, but for one that may stand as words, one picture that has passed its readers, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |
+| A section | Its heading, its sentence and, but for one that may stand as words, one picture that has passed its reader, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |
 | A form, a tool, a price table, questions and answers | The same fields, rows and answers, each asking, saying and sending what it did, in one column or one plain table on the look's quietest ground |
 | The header, the footer | The logo, every link and the one button in plain rows on the page's own ground |
 | A line of text | The point said in one shorter sentence |

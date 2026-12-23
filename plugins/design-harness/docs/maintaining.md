@@ -222,7 +222,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       that it changed none, and nothing else of what it made: the session gives the owner the
       headings without saying whose they are.
     - `sections`, a change to the section reader (`docs/site/readings.md` → „Every
-      section is read blind, whole"), to the readers of „Every section's picture is seen at once" or to Assessment A's section or header verdicts:
+      section is read blind, whole") or to Assessment A's section or header verdicts:
       every sample reads the input's captures, and its `sheet/` holds one text file, its
       verdicts per section and the header's. The owner judges blind which arm's verdicts
       are right.

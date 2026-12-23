@@ -189,9 +189,9 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
 - **Pictures — what a picture may show and claim.** The rules bind truth, never style:
   - **One glance:** a picture is understood in one glance, without reading; the first screen is
     won by its picture, a confident display line, a number or a quote, never by paragraphs, and a
-    section's picture is one thing a visitor would name in a few words, and see at once what it has
-    to do with the heading, with nothing in it to compare, follow or decode
-    (`docs/site/graphics.md` → „Every picture of the app starts as a brief"). Every kind of picture is open, in any style.
+    section has a picture only where there is something real to show, never an invented company's
+    website, shop or brand and never the heading over again (`docs/site/graphics.md` → „What is real
+    in it"; `docs/site/copy.md` → „The argument agent"). Every kind of picture is open, in any style.
   - **The forms** a picture of the app may take — a designed piece, a generated picture of the
     app's output, and, where the project has a `ui` surface, a composed capture
     (`docs/site/app-pictures.md`), beside a real thing the product made, shown as itself where the
@@ -199,8 +199,8 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   - **The standalone test:** a piece of the app makes sense on its own — cropped from the page
     with the section's heading and lead covered, a stranger can still say in one sentence what it
     shows and why it helps; the reading is written down by a reader who has seen neither its
-    maker's brief nor the page's words, and one that names a thing but not why it helps fails,
-    unless visitors see at once beside its heading why it is there (`docs/site/readings.md` → „Every picture of the app is read blind").
+    maker's brief nor the page's words, and one that names a thing but not why it helps fails
+    (`docs/site/readings.md` → „Every picture of the app is read blind").
   - **True to the app in what it claims, free in how it looks:** every label and state is one the
     app shows today; a designed piece may simplify, restyle and decorate in the page's palette.
     While the product is not open yet and nothing of it is at hand, every label and state is one

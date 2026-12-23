@@ -327,8 +327,7 @@ the card.
       problem's and the one after it may take two. No section says more than the one above it, and
       the last ones may be a heading alone. It has no other line, but for what this leaves out of
       the count: the close's commands, a price, a link, a guarantee or testimonial in its own
-      words with who said it, the questions and answers the site's structure brings, and the words
-      that call an invented customer an example. The close is a heading and at most one sentence,
+      words with who said it, the questions and answers the site's structure brings, and the words that say whose a real result is. The close is a heading and at most one sentence,
       whatever stands above it. A page holds the problem, at most five sections after it, what the
       material marks „expected" among them, and the close; only what the site's structure has the
       homepage carry, what the owner's words ask for, or a quote that backs no section's point
@@ -573,7 +572,7 @@ the card.
   **C. The page's first screens** (`docs/site/core.md` → 3 → „C. The page's first screens"), one
   per section, in the picked argument. **Every section is built in the one look** — its type,
   palette, shape and depth — and a section may bring a module of its own kind (a number, a quote,
-  an accordion) drawn in it. What the homepage's are drawn from: `docs/site/look.md` →
+  a timeline, an accordion) drawn in it. What the homepage's are drawn from: `docs/site/look.md` →
   3 → „The homepage's first screens".
 
   **On any other page, C deals one composition of the whole page, comps it, and draws it.** The
@@ -581,8 +580,7 @@ the card.
   concept-seed` from the site's root (`surfaces.<s>.root`), as `docs/engine/directions.md` → „The
   deal" says. Its candidates are structures that tell the taken argument, each a grouping of the
   proofs into sections, what carries each section, the rhythm of grounds down the page and how the
-  app is staged. A structure may give a proof another concrete thing to show, and never a line in
-  place of one (`docs/site/copy.md` → „The argument agent"). A candidate whose sections share their
+  app is staged. A structure may give a proof another real thing to show, and never a made-up one (`docs/site/copy.md` → „The argument agent"). A candidate whose sections share their
   carriers and order with a page the site has built is replaced by another before the deal.
 
   **The argument and the structure split the page.** The argument fixes the belief, the proofs and
@@ -665,9 +663,8 @@ the card.
   resumes on the lines (past ~250k `subagent_tokens` a fresh one, handed the first one's prompt
   and passages, the card, the comps and what was drawn). Every check and reader of C runs on it.
 
-  **One round, for defects and for the comps.** Once drawn, the page is read once: three readers on
-  each section's picture, whether it is seen at once, and, that settled, the gallery reader on its
-  screens, the picture reader on each piece, the headline reader on the hero, the
+  **One round, for defects and for the comps.** Once drawn, the page is read once: the gallery
+  reader on its screens, the picture reader on each piece, the headline reader on the hero, the
   section reader on each screen (`docs/site/readings.md`), the copy checks on the words inside its
   pieces (for a generated picture, already before its render), the measured checks (every ground
   at 1.3 : 1 against its parent, small text at 4.5 : 1, no screen whose loud colour
@@ -742,9 +739,7 @@ the card.
   sections around it do, and it does not sit straight above another section's heading and lead;
   otherwise its point goes into a neighbour's lead, where it is the fact that makes that neighbour
   believable, written by the writer as a changed line on the copy path (the neighbour's heading
-  kept), and is left out where it is not, and the section goes. One the gallery reader places too
-  quiet at C is not cut for it: it is drawn again with a graphic, but for the sections named there, as `docs/site/readings.md` →
-  „Judged against the calibration gallery, not counted" says. A section keeps the page's alignment
+  kept), and is left out where it is not, and the section goes. One the gallery reader places too quiet at C is drawn again as `docs/site/readings.md` → „Judged against the calibration gallery, not counted" says, and gets no picture made up for it. A section keeps the page's alignment
   and measure unless its card names why it leaves them. Assessment A, which sees the whole page,
   marks a section of type alone that fails these tests and a section that leaves the page's
   alignment or measure with no reason its card names; the section reader, reading one crop, marks

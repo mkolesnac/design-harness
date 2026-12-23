@@ -376,8 +376,7 @@ question waits with them, in the call after.
      quote), with this topic's options, the first, „Yes, real and agreed", without a mark, writing
      proof from peers as given, each with the mark it carries. Where the paste yields nothing, no
      question is asked.
-8. **What the site may show.** A real thing the product made convinces a visitor as no drawn
-   example does, and only the owner can say that it may be public. So the run looks for some: in
+8. **What the site may show.** A real thing the product made is the only result of it a picture may show (`docs/site/graphics.md` → „What is real in it"), and only the owner can say that it may be public. So the run looks for some: in
    the brief, the repository and the existing site's pages, the pictures and finished examples
    their README, guide and docs show or link (for this topic alone a folder's pictures are looked
    at), and whether the product can be used from this session to make one (a command or a plugin
@@ -386,12 +385,10 @@ question waits with them, in the call after.
    account the owner names for them settles it (`docs/site/app-pictures.md`).
    - **Something found or possible** is one question, in the found list's call: „May the site show
      these real things your product made, or makes while the site is built? <each in a few words,
-     with where it is>" — „Yes, show them", „No, draw examples instead" (its description: „The
-     pictures then show an invented customer, called an example"), then „Leave it open". What the
+     with where it is>" — „Yes, show them", „No" (its description: „Sections with nothing real to show are then words, without a picture"), then „Leave it open". What the
      owner types under „Other" names what may be shown and what may not.
    - **Nothing found:** no question. Where the project has no app whose screens can be shown, the
-     found list's line of what was not found names it, „real things your product made (the pictures
-     will show drawn examples)", and one the owner gives by correcting that line may be shown.
+     found list's line of what was not found names it, „real things your product made (sections with nothing real to show will be words)", and one the owner gives by correcting that line may be shown.
 
 Every open question is a line `Open — needs the owner: <what is missing, in a few words>`.
 
