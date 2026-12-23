@@ -141,8 +141,8 @@ those files under the same numbers.
     screen's point, gets a new staging of its picture for the same claim, with fewer words at
     reading size, and is rendered again in the same language, once; the settled copy is never cut
     for it, and a screen that asks for a lot only for its heading and lead is neither rendered
-    again nor below the floor: the reader's words go with the return, and so do its answers on what
-    the picture shows of the heading and what it looks like, which redraw nothing here. It is then read again, in
+    again nor below the floor: the reader's words go with the return, and so does its answer on what
+    the picture looks like, which redraws nothing here. It is then read again, in
     the next numbered folder, its key numbered with it. One that still asks for a lot is below the
     floor (next but one).
   - **Then the renders are read for likeness to the craft bar** (3a → „The craft bar is the
@@ -306,12 +306,14 @@ those files under the same numbers.
 - **The homepage's first screens** (`docs/site/page.md` → 3 → „C") are drawn next, one per
   section, by the directions agent, once the look and the argument are picked and that argument's
   round is done. Their mock is extended from the coded pair, whose CSS is the look. As soon as
-  they are drawn, before the picture, headline and section readers read them, it sets the hero's
+  they are drawn, before any reader reads them, it sets the hero's
   and the feature section's beside the pair's renders, names what each render dared that the
   screen did not and closes it once, save what the render shows wrong („Built, it differs",
   above), which is no target. Every later redraw of those two screens keeps the render's scale,
   staging and strongest move, less what the render shows wrong, and moves only what its reader's
-  or check's words name. It also draws the head of one other page of the structure in the look.
+  or check's words name. A feature section's picture not seen at once is replaced all the same
+  (`docs/site/readings.md` → „Every section's picture is seen at once"): the new thing takes the
+  render's scale and staging, and the render's own picture is no target from then on. It also draws the head of one other page of the structure in the look.
 
 ## 3a — A design language per direction
 

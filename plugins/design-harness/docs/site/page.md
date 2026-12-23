@@ -573,7 +573,7 @@ the card.
   **C. The page's first screens** (`docs/site/core.md` → 3 → „C. The page's first screens"), one
   per section, in the picked argument. **Every section is built in the one look** — its type,
   palette, shape and depth — and a section may bring a module of its own kind (a number, a quote,
-  a timeline, an accordion) drawn in it. What the homepage's are drawn from: `docs/site/look.md` →
+  an accordion) drawn in it. What the homepage's are drawn from: `docs/site/look.md` →
   3 → „The homepage's first screens".
 
   **On any other page, C deals one composition of the whole page, comps it, and draws it.** The

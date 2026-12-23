@@ -34,8 +34,8 @@ colour. Before anything else it fills the language's copy examples where they ar
     a document, a picture of the app or another picture — chosen for that proof, never a picture
     of the app by default: a benefit the visitor believes from one sentence needs no screen of
     the app, and the app is shown where seeing it is the proof. A picture is named by what a
-    visitor sees in it, in one sentence („today's spreadsheet row beside the invoice written from
-    the same job"), which its section's note carries. A customer's quote and the customers named
+    visitor sees in it, in one sentence („the finished invoice, each job a line above its
+    total"), which its section's note carries. A customer's quote and the customers named
     are placed as `docs/site/page.md` → 3 → „Proof from peers always has a place" says.
   - **On a page the run builds whole, what a section shows is planned with its words.** Every
     section has a picture, a number or a quote as its carrier, and none is planned as a line alone: a page
@@ -50,9 +50,10 @@ colour. Before anything else it fills the language's copy examples where they ar
     different thing, drawn where the first is not seen at once.
     **Where the agent can name none, or neither is seen at once**
     (`docs/site/readings.md` → „Every section's picture is seen at once"), the section shows no
-    picture: its point becomes the one fact of the section whose thing shows it too; where none
-    does and the page needs it said, it stands as words alone, its heading set as large as the
-    look's display type; else it is left out. Besides such a section, these may stand
+    picture. One that always stands (`docs/engine/create.md` → „What always stands"), or that the
+    owner's words or the site's structure ask for, stands as words alone, its heading set as large
+    as the look's display type. Of any other, its point becomes the one fact of the section whose thing shows it too; where none
+    does and the page needs it said, it stands as words in the same way; else it is left out. Besides such a section, these may stand
     as words: the hero, where the picked look leads with type alone; the close; a section whose
     content is what the visitor came to use or to read (a form, a tool, a price table, questions
     and answers, a legal text); a section that holds a customer's quote; and one the owner's words
@@ -70,7 +71,8 @@ colour. Before anything else it fills the language's copy examples where they ar
   claim and its source alone, with no list of what the line must not say (`docs/site/page.md` →
   3 → „True, and not hedged" is the one test) — and no wording: no phrase in the page's language
   and no candidate line; and, where the proof's carrier is a picture, its sentence on what a
-  visitor sees in it, a description for the owner and never a line of the page. Every later step
+  visitor sees in it, a description for the owner and never a line of the page, and, on a page built
+  whole, a second sentence, apart, naming the thing that stands behind it. Every later step
   checks a line against its note.
 - **Which lines change.** The headline, the hero's lead and each section's heading and lead are
   kept by default. A line changes only when it fails a named test — the substance test (vague,
@@ -164,8 +166,8 @@ says its own reason for it. What reaches it in a later round comes through the b
 argument's name in lower case, hyphens for spaces), in the form `design-harness copy-sheet
 --help` gives: every line a visitor would read, its runners-up under it, and nothing of the
 pictures, which the writer is not told of. The orchestrator then adds a `Picture` line to each
-section whose proof has a picture as its carrier, holding the note's sentence on what a visitor
-sees in it, copied as given, in the language the run speaks with the owner. Every later change
+section whose proof has a picture as its carrier, holding the note's first sentence on what a visitor
+sees in it, never the thing behind it, copied as given, in the language the run speaks with the owner. Every later change
 is put there by the orchestrator, and what is drawn and built takes its lines from there. It is
 not the evaluator's copy file, which has a form of its own.
 

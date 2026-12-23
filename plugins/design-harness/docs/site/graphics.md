@@ -27,12 +27,10 @@ picture, in the scratchpad:
   sent), or there is none (`docs/site/copy.md` → „The argument agent"). The hero's picture is
   judged with its headline instead (`docs/site/readings.md`).
 - **The look at a glance:** what a visitor sees in one glance before reading a word — the
-  shape the claim takes (a number, a date, a grid of marks, a wire from an answer to what it
-  writes, a stack, a document, a map, an illustration with the app's object set into it), the
+  shape the claim takes (a number, a date, a grid of marks, a stack, a document, a map, an illustration with the app's object set into it), the
   piece's surface (white, tinted, deep, glass, or an illustration inside the piece's own box)
   and the one thing that makes it this picture rather than a list. A picture's example usually
-  has a shape of its own (a month as a grid of marks, a deadline as a date, an input wired to
-  the document it produces, the one overdue item in a ledger). Rows of names and states are one
+  has a shape of its own (a month as a grid of marks, a deadline as a date, the one overdue item in a ledger). Rows of names and states are one
   shape among these, chosen where the claim is a list and named so. The records below fill this
   idea; they do not set it. What the piece stands on stays its section's.
 - **The form**, in one line with its reason, picked for this piece (`PRODUCT.md`'s pictures'
@@ -118,7 +116,7 @@ picture, in the scratchpad:
 - **The first look:** the one thing a visitor notices first, in a sentence. The blind reading is
   checked against it.
 - **The staging**, in a picture agent's brief alone: how much of the screen it shows, the scale
-  of the one object, how its words are set — a number, a grid of marks, a diagram or a few rows
+  of the one object, how its words are set — a number, a grid of marks or a few rows
   —, what stands round it (a halo ring or a glass frame, the site's own, and layering; one the
   site does not show today is marked new here and named in the report) and, on a designed piece,
   its surface and what decorates it, in the page's palette (`PRODUCT.md`'s pictures' rules: true
@@ -137,7 +135,8 @@ picture, in the scratchpad:
   leaves the staging out.
 
 **One example for the whole page.** Where its pictures need a customer, they share one, invented
-once and met first in the first picture that needs it, and each shows another thing of it: a new
+once and met first in the first picture that needs it, and each shows another thing of it (in an
+improve run, the one the page has): a new
 company in every section is one more stranger for the visitor to place, and each takes the page for
 a moment. Only a kind of thing that customer could not have takes another. In no section is the
 example what the picture is seen as: `docs/site/look.md` → 3a → „An invented example never leads the
@@ -186,8 +185,9 @@ all three.
 
 A visitor reads less the further they scroll, so a screen's picture asks for no more reading
 than those above it. A point that no picture can show without being read is carried by a number,
-a quote or, on a page that stands, a display line instead (on a page built whole a section carries no
-line alone: `docs/site/copy.md` → „The argument agent"; one placed too quiet at C still gets its
+a quote or, on a page that stands, a display line instead (on a page built whole no section is
+planned as a line alone, and one stands as words only where `docs/site/copy.md` → „The argument
+agent" says so; one placed too quiet at C still gets its
 graphic, which then shows what the visitor ends up with: `docs/site/readings.md` → „Judged
 against the calibration gallery, not counted").
 
@@ -368,12 +368,12 @@ is not redrawn, and the report says so.
 
 ## Graphics built in the page, and their motion
 
-A page may carry pictures made in its own code — a diagram, a composition of chips, icons and
-labels, a loop that moves — the way a comp's diagram or anything that must move is drawn in code
+A page may carry pictures made in its own code — a number on a field, a thing drawn from
+the tokens, a loop that moves — the way anything that must move is drawn in code
 rather than as a generated image (`docs/engine/directions.md` → „Drawing a direction" → „Code or
 picture"). Each shows a fact the page states (`PRODUCT.md` → Voice: a picture that claims
 something shows a fact) in real content („How much a screen asks the visitor to read", above),
-never as labels and arrows between empty shapes, and is true in its words: the visitor's own
+never as labels, arrows or steps to follow, and is true in its words: the visitor's own
 material and questions, or a data source the product really reads, named in text. A field drawn
 in code and a seam between two grounds (below) are atmosphere: they show no fact and claim none, and are not put beside the
 craft bar's pictures.

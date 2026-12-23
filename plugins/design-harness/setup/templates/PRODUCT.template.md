@@ -200,7 +200,7 @@ The rules bind truth, never style.
   showing the product: {{picturesOwnerFixed}}
 - **The standalone test:** a piece of the product makes sense on its own — cropped from
   the page with the section's heading and lead covered, a stranger can still say in one
-  sentence what it shows and why it helps.
+  sentence what it shows and, unless its heading makes that plain at once, why it helps.
 - **True to the product in what it claims, free in how it looks:** every label and state
   is one the product shows today; a designed piece may simplify, restyle and decorate in
   the page's palette. A real screen of the product, or a result of it that the product

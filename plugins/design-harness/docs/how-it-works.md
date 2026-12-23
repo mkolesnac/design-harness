@@ -340,7 +340,8 @@ screen.
 If two rounds of fixes don't solve something, that part gets a simpler version, such as a still
 picture in place of an animation, or is taken out. Three fresh test readers look at each section's
 picture for three seconds. If they have to work out what it has to do with the heading, it is
-replaced, and if the second one fails too, the section goes without a picture. Two more test readers also go through each
+replaced, and if the second one fails too, the picture is left out: the section's point joins
+another section, stands in large type, or goes. Two more test readers also go through each
 finished page and say what the product does, where they got lost and which pictures told them
 nothing, and Claude fixes that too.
 

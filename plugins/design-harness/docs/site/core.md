@@ -356,11 +356,13 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   1. It returns the words of its pictures; the argument agent, resumed, answers on them
      (`docs/site/copy.md` → „The words inside a designed piece are copy"); it is resumed and
      returns each piece in its section's mock, polished, captured and copied for the readers.
-  2. The orchestrator runs the picture reader on each, the two craft-bar readings on each
+  2. The orchestrator runs the three readers of „Every section's picture is seen at once"
+     (`docs/site/readings.md`) on each section but the hero, then the picture reader on each, the two craft-bar readings on each
      (today's piece in the set beside it) and, for the hero's picture, the headline reader on
      its section's screenshot; a photograph or a painting has the headline reader's question on
      its section alone.
-  3. What fails goes back to the agent once, with every reader's words, and is read again. A
+  3. What fails goes back to the agent once, with every reader's words, and is read again; a
+     picture not seen at once is replaced by another thing the agent names, not mended. A
      piece that fails again, or whose words are still untrue, is not built
      (`docs/site/improve.md` → „A picture, redrawn once"). The place beside the craft bar sends
      nothing back.
@@ -397,14 +399,15 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   |---|---|---|
   | Pictures of the app, one by one (`--question piece`) | the diagnosis; each piece at C or from the picture agent; the built page | a failing piece is marked to redraw, is redrawn once by the agent that drew it, or is a miss (6) |
   | The hero with its headline (`--question headline`) | the hero's screen, the built page's hero | as above |
-  | A section's picture, seen at once (`--question glance`, three readers) | every section with a picture at C, before the other readers; the built page, for a section the build changed | a failing picture gives its place to another thing, read again by three; failing again, it goes, and its point where `docs/site/copy.md` → „The argument agent" says; on the built page it is a miss (6) |
-  | Sections (`--question section`) | every screen at C, after the two above; every section of the built page | at C the agent that drew it recomposes it once, keeping its copy; where it fails only for what its heading does not say, or for the length of its heading and lead, the cure is the copy path's, a changed line or a heading of its own. A lead the reader's three seconds show only repeating the heading and the picture is cut before the spec, and the cut printed |
+  | A section's picture, seen at once (`--question glance`, three readers) | every section with a picture at C or from the picture agent, before the other readers; the built page, for a section the build changed | a failing picture gives its place to another thing, read again by three; failing again, it goes, and its point where `docs/site/copy.md` → „The argument agent" says; on the built page it is a miss (6) on a page made whole or where the run drew the picture, else reported |
+  | Sections (`--question section`) | every screen at C, after the three above; every section of the built page | at C the agent that drew it recomposes it once, keeping its copy; where it fails only for what its heading does not say, or for the length of its heading and lead, the cure is the copy path's, a changed line or a heading of its own. A lead the reader's three seconds show only repeating the heading and the picture is cut before the spec, and the cut printed |
   | The gallery (`--question gallery`) | the screens at C, the whole built page | a screen below the floor is drawn again once; everything else is printed |
   | Pieces beside the craft bar (`--question rank`) | the diagnosis; each piece once its redraws are done; the built page | none: the place is printed, for the owner. On the built page a piece the build touched that ranks more than three places lower than before the build is a miss |
   | Sections beside the craft bar (`--question section-rank`) | the diagnosis; the screens at C, once their redraws are done; the built page | none: the places and the page's line are printed |
 
   A reading of a picture nobody can prepare, or whose call fails twice, is named as not taken.
-  In a creation what still fails after its redraw is written or drawn once more, then drawn
+  In a creation what still fails after its redraw, but for a picture not seen at once (its row
+  above), is written or drawn once more, then drawn
   plainly or left out (`docs/engine/create.md` → „No flaw is left for the owner" → „1 — Before
   the build").
 - **The identity's open layer** (`IDENTITY.md` → „Fixed and open"): the fixed core binds every
