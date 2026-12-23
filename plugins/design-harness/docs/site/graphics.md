@@ -73,17 +73,27 @@ picture, in the scratchpad:
   laid over a thing to say the heading again, are not drawn: with those words taken off, what is left
   must still be the product's own and worth looking at.
 
-  **The composition says what a picture is, never a caption.** No picture has a line beside it that
-  says what it is, whose it is or which of several: where the arrangement needs that to be
-  understood, the arrangement is changed and the line goes. Several results of one kind stand as one
-  set, all the same size and cropped alike: one in front with the others waiting at its sides to be
-  turned to (a carousel, an ordinary control built with the screen), or a row; never one large and
-  the rest small, which reads as a difference between them.
-
   A real thing is shown as it is: cropped to the part that carries the claim, on the section's
   ground, its words and figures unchanged. It shows no person's or customer's name or data that
   the line does not name: the crop leaves them out, or another thing is taken. Where the line says
   no, is open or found none, 2 and 3 are passed over.
+- **The arrangement**, which says as much as the content does: things put into one frame tell a
+  visitor nothing until the way they stand shows what they are to each other. It is decided with
+  the content, before anything is drawn, and the brief writes:
+  1. **what must be seen without a word**: what these things are to one another and to the visitor,
+     and what the visitor does with them, in one sentence;
+  2. **three arrangements of different kinds**, never one in three spacings, each with what a visitor
+     would take it for with every word on the screen covered. One is how those who show such things
+     for a living show them. Size, order, overlap, cropping, depth, movement and the controls a
+     visitor knows from other sites all speak here, and a difference between two things is read as
+     meant: a larger one matters more;
+  3. **the one taken**: the one read, words covered, as the sentence of 1 says. Where none is, the
+     content changes, to fewer things, another thing or none.
+
+  It is found for this product and this point: this text names no kind to take, and one taken from
+  habit, or from the section above, has not been chosen. A line that says what a picture is, whose
+  it is or which of several is the mark of an arrangement that failed: another is taken, and the
+  line goes. A control or a movement it needs is built with the screen.
 - **The screen:** the app screen or message it is drawn from, by the name the app gives it, and
   the app's strings for it, read from the app's code. Where the project has a `ui` surface, the
   brief also carries a capture of it and whether its words pass the plain-words rule, which
@@ -144,7 +154,7 @@ picture, in the scratchpad:
   On a direction's or a composition's screen, and on a first screen drawn at C, how much of the
   screen the picture shows, its form and its treatment are the direction's, the card's or the
   screen's: the agent that draws the screen writes the brief's look at a glance from them and
-  leaves the staging out.
+  leaves the staging out, never the arrangement.
 
 **No two pictures of a page show the same thing.** The agent that draws a page's screens reads
 its pictures side by side twice: as briefs before any is drawn, and as drawn pieces, from the
