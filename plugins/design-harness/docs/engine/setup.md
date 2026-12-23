@@ -112,7 +112,8 @@ project needs one (`git init` and a first commit are the owner's).
 **Records already there** — a file at a path step 4 writes, a `CLAUDE.md` in the surface's
 records folder, or a record in one of the places `docs/settings.md` → „`surfaces.<s>.recordPaths`"
 lists — are kept as they are and named in the report; setup records the path of one outside the
-layout. Only a missing record is written. A surface's `<root>/CLAUDE.md`, kept so, takes the
+layout. Only a missing record is written, and only the „May be shown" line is added to product
+facts already there (`docs/site/setup.md` → „S2 — The records"). A surface's `<root>/CLAUDE.md`, kept so, takes the
 everyday section (below) and, for a new site, what `docs/site/setup.md` → „S4 — The site's own files,
 once the settings name it", item 2, writes, added after what it holds; nothing else of it changes.
 

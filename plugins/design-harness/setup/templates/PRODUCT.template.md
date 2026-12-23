@@ -201,15 +201,16 @@ The rules bind truth, never style.
   sentence what it shows and why it helps.
 - **True to the product in what it claims, free in how it looks:** every label and state
   is one the product shows today; a designed piece may simplify, restyle and decorate in
-  the page's palette. A real screen or result of the product is shown wherever there is
-  one, before the product is open to everyone too. While the product facts' „Stage" line
-  says early access or a waitlist and there is none, every label and state is one the
+  the page's palette. A real screen of the product, or a result of it that the product
+  facts' „May be shown" line names, is shown wherever there is one, before the product is
+  open to everyone too. While the product facts' „Stage" line says early access or a
+  waitlist and there is none that may be shown, every label and state is one the
   facts name, and a
   picture of the product shows the outcome the visitor gets — the finished document,
   the number, the message received — never a working screen, so nothing in it reads as
   a screenshot of a product in use. Where a picture of the product would claim more
   than the facts say, the picture is of the visitor's world or the outcome instead: a
-  photograph, an illustration, an abstract shape.
+  photograph or an illustration.
 - **No insider words:** everything a piece shows is said in words a visitor who has
   never opened the product understands at once; where the product's own label is jargon,
   a designed piece says the same thing in everyday words.

@@ -256,7 +256,10 @@ project's file, and tells every agent it hands the file to:
   for, then answers what bothers them today, resting on the facts' benefits;
 - in Capabilities and Constraints, „no other number" after the checkable numbers — as: and none
   the product's own docs do not state;
-- in the pictures' rules, „a section needs no picture to be seen" — as „One glance" above;
+- in the pictures' rules, „a section needs no picture to be seen" — as „One glance" above; „a real
+  screen or result of the product is shown wherever there is one" — as: one that may be shown
+  (`docs/site/graphics.md` → „What is real in it"); and „an abstract shape" among the pictures of
+  the visitor's world — as: a photograph or an illustration;
 - in the pictures' rules, „Moving pictures as stills first" without the two loops, and „Footage
   shows the real thing" without the visitors' own world — as those lines above.
 

@@ -510,6 +510,9 @@ clip or a generated loop is built with the screen that carries it, with no quest
     (`docs/site/pictures.md` → „Styles", „Photographs", „Records beside, never in, the served
     folder"). Where a photograph takes the place of a picture of the app, that piece's markup
     and its provenance comment go with it;
+  - **each real thing the product made**: its crop, prepared with `design-harness prepare-web` into
+    the served public folder, its `aria-label` saying what it is, and its source, its cut and the
+    facts' „May be shown" line in its kind's sources record;
   - **each video section** with the cuts its mock carries, copied as the footage tool made them
     and recorded in the footage's sources record, never prepared again or given a style
     (`docs/site/pictures.md` → „Video sections"); a field drawn in code has no asset and no
