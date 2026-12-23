@@ -35,11 +35,13 @@ pictured document or message included), or a card of text (`PRODUCT.md`'s pictur
 notices first something other than its brief's first look; names lettering in it it cannot read
 (the small lines of a thing made of text aside: `docs/site/graphics.md` → „How much a screen
 asks the visitor to read"); names something in it that stands in for content (grey bars, an empty
-card or frame, a sample picture, filler words: the same passage); calls it only a card of text; or, while the product is not open yet
-and nothing of it is at hand (`docs/site/graphics.md` → „Every picture of the app starts as a
-brief" → „The screen"), calls it a real app piece. This reading judges whether a piece is
-understood, not how much it holds: a redraw that adds to a piece to answer it is put beside the
-craft bar's pictures again.
+card or frame, a sample picture, filler words: the same passage); says that it looks like a
+placeholder, a ready-made template or something made by AI, naming what in it does; calls it only
+a card of text; or, while the product is not open yet and nothing of it is at hand
+(`docs/site/graphics.md` → „Every picture of the app starts as a brief" → „The screen"), calls it
+a real app piece. This reading judges whether a piece is understood and is the real thing, not how
+much it holds: a redraw that adds to a piece to answer it is put beside the craft bar's pictures
+again.
 
 **The hero's picture, with its headline** (`--question headline`): a separate reader gets the
 hero's first screen alone. Where its picture is a picture of the app, it says whether the
@@ -89,12 +91,19 @@ the section asks it to read, the words in its pictures counted.
 - a block stands apart: the reader cannot connect it to the heading and lead or to another block
   (a second picture with nothing leading to it, a caption far from what it explains);
 - a caption set by one picture describes another, or names an example its picture does not show;
+- **its picture does not show what its heading says:** the reader answers „partly" or „no", since
+  the picture shows something else, only goes with the subject, or leaves out what would make the
+  heading true. What the heading says is then shown by another picture, never by this one with a
+  label added;
+- a picture in it looks to the reader like a placeholder, a ready-made template or something made
+  by AI, and the reader names what in it does;
 - it asks for a lot of reading, the words in its pictures counted (`docs/site/graphics.md` →
   „How much a screen asks the visitor to read").
 
 A detail inside a picture of the app the reader cannot explain is the picture reader's, and a
 photograph used as atmosphere — a ground under a piece, a tile of mood — is the look's; neither
-is a block standing apart, and the reader's words on them are information. The eye's path is
+is a block standing apart nor a picture that has to show the heading, and the reader's words on
+them are information. The eye's path is
 evidence for these, not a test of its own: a path that turns from text to picture and back is
 how a two-column section is read. How plain or how bold a composition is stays the direction's:
 the reading judges whether each block connects, the section is understood and its words are few
