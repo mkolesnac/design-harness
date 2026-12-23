@@ -224,8 +224,9 @@ For a marked picture of the app, or a marked photograph, in a section the run do
 picture agent makes one version of it, which is read blind, mended once from the readers' words
 and read again (`docs/site/core.md` → 3 → „A picture marked to redraw"). **Passing, it is built;
 failing again, today's picture stays**, and the report shows the version not kept with the
-reader's words. Today's cannot stay where it breaks a rule of `PRODUCT.md`'s pictures or shows
-what the app no longer does: then the section stands on its words. The report shows each new
+reader's words. Today's cannot stay where it claims what is not true (`PRODUCT.md`'s
+pictures: true to the app, a person, footage) or shows what the app no longer does: then the
+section stands on its words. One that is true and only shows its heading's point weakly stays. The report shows each new
 picture beside the one it replaced.
 
 **Photographs** marked as a set are made as one set, one of each, and each is judged in its own

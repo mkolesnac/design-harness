@@ -141,7 +141,8 @@ those files under the same numbers.
     screen's point, gets a new staging of its picture for the same claim, with fewer words at
     reading size, and is rendered again in the same language, once; the settled copy is never cut
     for it, and a screen that asks for a lot only for its heading and lead is neither rendered
-    again nor below the floor: the reader's words go with the return. It is then read again, in
+    again nor below the floor: the reader's words go with the return, and so do its answers on what
+    the picture shows of the heading and what it looks like, which redraw nothing here. It is then read again, in
     the next numbered folder, its key numbered with it. One that still asks for a lot is below the
     floor (next but one).
   - **Then the renders are read for likeness to the craft bar** (3a → „The craft bar is the
@@ -246,7 +247,8 @@ those files under the same numbers.
       bar's captures (`docs/site/readings.md` → „Beside the craft bar"). While the product is not
       open yet and nothing of it is at hand (`docs/site/graphics.md` → „The screen"), each picture
       of the app is also read blind on its own (`design-harness blind-read --question piece`, one
-      call per crop): one the reader calls a real app piece is redrawn once from its brief, and
+      call per crop): one the reader calls a real app piece, or says holds a stand-in or looks
+      like a placeholder, a template or something made by AI, is redrawn once from its brief, and
       one still so read is marked.
     - **The coded pair's sheet** holds both screens at both widths, the pieces' places and what is
       still wrong; it is linked in a message and not asked, with each motion named in one line

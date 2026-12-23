@@ -193,7 +193,8 @@ The rules bind truth, never style.
   paragraphs, and a section's picture shows the concrete thing its heading speaks of.
   Every kind of picture is open, in any style.
 - **The forms** a picture of the product may take: a designed piece, or a generated
-  picture of the product's output{{captureForm}}. What the owner fixes about
+  picture of the product's output{{captureForm}}, beside a real thing the product made, shown
+  as itself where the product facts' „May be shown" line names it. What the owner fixes about
   showing the product: {{picturesOwnerFixed}}
 - **The standalone test:** a piece of the product makes sense on its own — cropped from
   the page with the section's heading and lead covered, a stranger can still say in one

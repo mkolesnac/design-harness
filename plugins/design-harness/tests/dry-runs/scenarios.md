@@ -232,19 +232,23 @@ Walked in full to where each run says; what a homepage or a page job does inside
 - **State:** no `site/` folder and none of the site's records under `docs/design/` (its audience and
   its gallery); no `README.md` and no `docs/readme/`; the settings name `app` alone, which has its
   records and shares `docs/product-facts.md`, the copy examples and the image styles, all kept.
+  `docs/sample-invoice.pdf` is an invoice Wordbill made, which `docs/product-facts.md` links; the
+  owner answers „Yes, show them".
   (b) the same, but the app has no records either: no `app/PRODUCT.md`, `app/DESIGN.md` or gallery.
 - **Route:** words were typed, so the conductor asks nothing. Create 0: no site in the settings and
   none found; one line names `/design-harness:create-readme` for the README, and the site goes on.
   Setup covers the new site in `site`; in (b) the site, then the app (`docs/ui/setup.md`). Walk to
   the end of „3 — The worktree".
-- **Stops:** the found list with the offer of proof; in (b) also U2's one call for the app.
+- **Stops:** the found list with the offer of proof and whether the invoice may be shown; in (b)
+  also U2's one call for the app.
 - **Passes when:**
   - the found list is drawn from `docs/product-facts.md` and names it: the name, the description,
     the price, what the product never does; what a visitor can do today is drafted from the price;
     the source question is not asked;
   - the shared records are kept as they are, their path written into the new surface's
     `recordPaths` by `setup`, and what the kept facts lack (the „Stage" line) is an Open line of the
-    report with the words that have it written;
+    report with the words that have it written, but for the „May be shown" line, which is added to
+    them and names the invoice by its path; the creation does not ask it again;
   - the settings keep `app` as it was and gain `site`, nothing asked;
   - (b) writes the app's records from its code, the settings already naming it, before the settings
     are checked again; both surfaces get their everyday section; one commit holds all of it.
@@ -264,6 +268,8 @@ One question decides. Each part is walked to where it says.
   - (e) the project is the site alone: its files stand at the project's root beside `README.md`,
     a `CLAUDE.md` with the site's mechanics and `netlify.toml`; the settings name `web` alone, its
     folder the root; the owner answers „Discard it and make a new one".
+
+  Nothing the product made is found in any of them, so nobody asks what the site may show.
 - **Route:** create 0, item 3 finds the site in the settings; `design-harness discard site <folder>
   --dry-run --json`. (a) one line, the end. (c) and (d) `refused`: one line, the end, no question.
   (b) and (e): saved; „1 — The discard" enters the worktree, then deletes in one commit; setup, in the
@@ -344,7 +350,8 @@ One question decides. Each part is walked to where it says.
 - **State:** the site was built by hand and added after the settings were written: they name `app` and
   `readme` alone, and `site/` holds no record of the plugin's (its `CLAUDE.md` is the owner's own
   notes on the build). It serves, and its pages are the fixture's. `setup --dry-run --json` finds
-  `site/`, its kind unsure. The owner confirms „A marketing site", „All correct" and „None yet".
+  `site/`, its kind unsure. Nothing the product made is found. The owner confirms „A marketing
+  site", „All correct" and „None yet".
 - **Route:** `docs/engine/improve.md` → „Starting", items 1 to 4: the settings pass; the folder counts
   as a site though they do not name it; it has no `PRODUCT.md`, so `docs/engine/setup.md` for this
   one surface, `docs/site/setup.md` S1, S2, S4 and S5; then item 6, `docs/site/improve.md` → „What

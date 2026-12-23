@@ -154,9 +154,9 @@ and did not finish is gone on with first. Where no setup runs and the owner's wo
 about the product the records do not hold, one background agent writes it into the record that keeps
 such a thing (`docs/settings.md` → „The records"), in the worktree once there is one, and commits.
 
-**A site whose product facts hold no „May be shown" line**, no setup having run now, is asked what
+**A site whose product facts hold no „May be shown" line** is asked what
 may be shown before the homepage's job starts: `docs/site/setup.md` → S1 → topic 8, its question
-alone, where something is found or possible. The answer is written into the facts as that doc's „S2
+alone, where something is found or possible. The answer, or that nothing was found, is written into the facts as that doc's „S2
 — The records" says, in the worktree once there is one, and committed.
 
 **A site that is published by files that stayed** is then made to fit them: where something was
@@ -341,7 +341,7 @@ them with `design-harness blind-read --question visit`. Each of these is a miss 
 - **A picture, a motion or an effect** both call `in the way` or `would not miss`: a motion or an
   effect goes; a picture gives its place to one that shows the point, and is never taken out
   alone, which would leave its section empty: where at the end (4) no picture of it has passed, the
-  section goes with it, but for one that may stand as words (`docs/site/copy.md` → „The argument
+  section goes with it, but for one that always stands (below) or may stand as words (`docs/site/copy.md` → „The argument
   agent"). The graphic a section of words alone got at C for being placed too quiet
   (`docs/site/readings.md` → „Judged against the calibration gallery, not counted") stays at the
   end, the first one or its replacement. An interactive element is judged by its own check instead. The ground, the
@@ -386,7 +386,7 @@ line comes from the copy path.
 | A picture | Another picture of the same claim: the thing itself, with its real content, cropped large on a quiet ground |
 | A ground, a glow, a texture or another effect | The look's quietest ground |
 | A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
-| A section | Its heading, its sentence and one picture that has passed its reader, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |
+| A section | Its heading, its sentence and, but for one that may stand as words, one picture that has passed its reader, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |
 | A form, a tool, a price table, questions and answers | The same fields, rows and answers, each asking, saying and sending what it did, in one column or one plain table on the look's quietest ground |
 | The header, the footer | The logo, every link and the one button in plain rows on the page's own ground |
 | A line of text | The point said in one shorter sentence |

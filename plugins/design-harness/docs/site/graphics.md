@@ -29,7 +29,10 @@ picture, in the scratchpad:
   scene; a designed piece in HTML where it carries a lot of text, shows a screen of the app or
   states words the site holds in one place, laid on a generated render where the object's
   material is its appeal; and, where the project has a `ui` surface, a composed capture where
-  the real screen says it best. A look at a glance whose appeal is rendered material — paper,
+  the real screen says it best. A real thing („What is real in it", below, 2 and 3) is shown as
+  itself: a crop of its file or of a capture of it, never redrawn. A thing made of text whose
+  small lines show is never the generated form, which garbles them: its lines are set in HTML, on
+  a generated render where the material is its appeal. A look at a glance whose appeal is rendered material — paper,
   light, depth, texture, glass — leans to the generated form or a generated render, since that
   material redrawn in CSS comes out as flat boxes and HTML words fitted onto a rendered
   surface's angles overlap its edges. In a picture drawn for a direction, on its pair and on its
@@ -48,7 +51,8 @@ picture, in the scratchpad:
      project's own files hold where the facts have no such line;
   3. a thing the run makes with the product, where that line names „what the product makes in a
      run": the product used as a customer would use it, on this computer, with no payment, no
-     sign-up and nothing sent to anyone; for a product that makes what the run itself is making,
+     sign-up and nothing sent to anyone, by the agent that writes the brief, before it, into the
+     scratchpad; for a product that makes what the run itself is making,
      the run's own work, as it really came out;
   4. one drawn from the product facts, its customer invented and called an example.
 
@@ -77,10 +81,10 @@ picture, in the scratchpad:
   (a „just now", a progress bar, a count of new items). A piece the picture reader calls a real
   app piece reads as one, and fails (`docs/site/readings.md` → „Every picture of the app is read
   blind"). Where a picture of the product would claim more than the facts say, the brief's look
-  at a glance is the visitor's world or the outcome instead — a photograph, an illustration, an
-  abstract shape — and says so. Such a picture is **no picture of the app** from then on: a
+  at a glance is the visitor's world or the outcome instead — a photograph or an
+  illustration — and says so. Such a picture is **no picture of the app** from then on: a
   photograph or a painting is made and judged as „A generated picture on the page" (below) says,
-  an illustration or an abstract shape is a graphic built in the page (below), and neither goes
+  an illustration is a graphic built in the page (below), and neither goes
   to the picture reader or the craft-bar readings; the section it stands in is still read whole.
   Its brief keeps its claim and says it shows the visitor's world. The picture carries no
   caption about the stage. The report lists each such piece for the owner to check against the
@@ -135,8 +139,8 @@ section reader once more, the hero's to the headline reader once more too
 ## How much a screen asks the visitor to read
 
 Every first screen is checked for it before it goes on: one idea per section, a short lead,
-space around it, and a picture, a number or a confident display line carrying the section rather
-than paragraphs (`PRODUCT.md`'s perception checks — not text-heavy — and its pictures' rules:
+space around it, and a picture, a number or, in a hero and in an improve run, a confident
+display line carrying the section rather than paragraphs (`PRODUCT.md`'s perception checks — not text-heavy — and its pictures' rules:
 type wins the first screen as a picture does). A prompt asks for no more copy than that; a
 viewport that reads as a wall of text is redone, its words cut, never set smaller.
 

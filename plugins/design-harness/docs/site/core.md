@@ -31,7 +31,8 @@ name a section of one, only that section is read, at the step they name.
 
 „The app" is the product the site sells (the product facts' title names it), and „a picture of
 the app" any picture of it on the site: a designed piece built in the page, a generated picture,
-or — only where the project has a `ui` surface — a composed capture of its screen
+a real thing the product made that may be shown (`docs/site/graphics.md` → „What is real in
+it"), or — only where the project has a `ui` surface — a composed capture of its screen
 (`docs/site/app-pictures.md`, which a run reads only then). „The judging viewport" is
 `surfaces.<s>.viewports.judging`, „the phone viewport" the phone-wide one of
 `surfaces.<s>.viewports.default` and „the wide viewport" the first of
