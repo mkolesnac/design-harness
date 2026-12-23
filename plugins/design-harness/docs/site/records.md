@@ -189,7 +189,7 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   something shows a fact the page states.
 - **Pictures — what a picture may show and claim.** The rules bind truth, never style:
   - **One glance:** a picture is understood in one glance, without reading; the first screen is
-    won by its picture, a confident display line, a number or a quote, never by paragraphs, and a picture of the product stands only where there is something real to show, never an invented company's
+    won by its picture, a confident display line, a number or a quote, never by paragraphs, and a picture of the product stands only where there is something real to show (or the owner asked for one drawn from the product facts, or the page has it already), never an invented company's
     website, shop or brand and never the heading over again (`docs/site/graphics.md` → „What is real
     in it"; `docs/site/copy.md` → „The argument agent"). Every kind of picture is open, in any style.
   - **The forms** a picture of the app may take — a designed piece, a generated picture of the
@@ -199,7 +199,7 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   - **The standalone test:** a piece of the app makes sense on its own — cropped from the page
     with the section's heading and lead covered (a real thing the product made is read with them), a stranger can still say in one sentence what it
     shows and why it helps; the reading is written down by a reader who has seen neither its
-    maker's brief nor the page's words, and one that names a thing but not why it helps fails
+    maker's brief nor, but for that heading and lead, the page's words, and one that names a thing but not why it helps fails
     (`docs/site/readings.md` → „Every picture of the app is read blind").
   - **True to the app in what it claims, free in how it looks:** every label and state is one the
     app shows today; a designed piece may simplify, restyle and decorate in the page's palette.
@@ -220,8 +220,7 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   - **Footage shows the real thing:** a video section's loop is the owner's own footage of the
     product's place, things or people, or, for software, the app itself at work, recorded from it
     (the owner's recording or an app reel) where „The forms" let the app be shown so; a stock or a
-    generated loop shows a general scene, or a software product's visitors' own world with the app
-    shown on the same ground, is never presented as theirs or a customer's, and never stands for
+    generated loop shows a general scene, or a software product's visitors' own world with the app, where it may be shown, on the same ground, is never presented as theirs or a customer's, and never stands for
     software.
 - **Evidence on Hand** — what proof exists today, and what is absent (real testimonials, counts),
   so no run invents it.
@@ -262,7 +261,8 @@ project's file, and tells every agent it hands the file to:
   (`docs/site/graphics.md` → „What is real in it"); and „an abstract shape" among the pictures of
   the visitor's world — as: a photograph or an illustration;
 - in the pictures' rules, „Moving pictures as stills first" without the two loops, and „Footage
-  shows the real thing" without the visitors' own world — as those lines above.
+  shows the real thing" without the visitors' own world — as those lines above; and „The standalone
+  test" without the exception for a real thing the product made — as above.
 
 A rule the owner wrote in their own words, or dated as theirs, stands as written.
 

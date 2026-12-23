@@ -191,7 +191,8 @@ The rules bind truth, never style.
 - **One glance:** a picture is understood in one glance, without reading; the first
   screen is won by its picture, a confident display line, a number or a quote, never by
   paragraphs. A picture of the product stands only where there is something real to show: the
-  product in use, or what it really made, which its section's heading or lead says once. It shows what the words cannot,
+  product in use, or what it really made, which its section's heading or lead says once; or where the owner asked for one drawn from
+  the product facts, or the page has it already. It shows what the words cannot,
   never the heading over again. No invented company's website, shop or brand is ever
   shown; a section with nothing real to show is words, or stands on a picture of the visitor's
   world.
@@ -228,7 +229,7 @@ The rules bind truth, never style.
 - **Footage shows the real thing:** a section whose ground is a looping video shows the
   owner's own footage of the product's place, things or people, or, for software, the
   app itself at work, recorded from it where „The forms" let the app be shown so; a stock or a generated loop shows a general scene,
-  or a software product's visitors' own world with the app shown on the same ground, and is
+  or a software product's visitors' own world with the app, where it may be shown, on the same ground, and is
   never presented as theirs or a customer's, and never stands for software.
 
 ## Evidence on Hand

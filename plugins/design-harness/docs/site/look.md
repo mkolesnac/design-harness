@@ -452,8 +452,7 @@ A direction is written one sentence per part, and the parts hold together as one
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill the
   window, where the product has a real place, thing or people and footage of it can be had; for a
   product that is software, its app at work, the owner's recording of the app or an app reel
-  recorded from its `ui` surface, or its visitors' own world at their work, a stock or a generated
-  loop with the app shown on the same ground, never scenery, `docs/site/pictures.md` → „Video
+  recorded from its `ui` surface, or its visitors' own world at their work, a stock or a generated loop with the app, where it may be shown, on the same ground, never scenery, `docs/site/pictures.md` → „Video
   sections", „App reels"), an illustration, a gradient or atmosphere under the type, a field the
   page draws in code under the type (a gradient set in characters, dots or a dither, or light from
   a shader, that drifts), or type alone — and how that returns down the page; where seeing the app
@@ -516,7 +515,7 @@ any.
 a newsletter), and an invented customer is a second company on the screen that the visitor cannot
 place. A direction shows such a result only as one the product really made and may be shown
 (`docs/site/graphics.md` → „Every picture of the app starts as a brief" → „What is real in it"), given
-to the image model as a reference; where there is none, it leads with the product in use, with type,
+to the image model as a reference; where there is none, it leads with the product in use where a screen of it may be shown (there, 1), with type,
 with atmosphere or with the visitor's own world, and draws no customer's page at all.
 
 Beside those two rules, which hold though `PRODUCT.md` leaves the rest of the look to the

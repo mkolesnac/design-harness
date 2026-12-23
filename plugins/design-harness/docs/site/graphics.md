@@ -44,7 +44,8 @@ picture, in the scratchpad:
   facts (`surfaces.<s>.records.facts`) it stages.
 - **What is real in it.** The picture shows the first of these that carries its claim, and the
   brief says which it is and why none before it does:
-  1. a screen of the app, where the project has a `ui` surface;
+  1. a screen of the app, or a document or a message it puts out, where the project has a `ui`
+     surface;
   2. a thing the product made that the product facts' „May be shown" line names, or that the
      project's own files hold where the facts have no such line;
   3. a thing the run makes with the product, where that line names „what the product makes in a
@@ -55,7 +56,7 @@ picture, in the scratchpad:
      the run's own work, as it really came out;
   4. the product's own screen or outcome drawn from the product facts, where it shows no company but
      the product's own, and only where the owner's words ask for such a picture or the page has it
-     already: a page built whole plans none.
+     already: a page built whole plans none unasked.
 
   **Where none of these carries the claim there is no picture of the product**, and the section stands as words
   (`docs/site/copy.md` → „The argument agent"). The brief names the file, the screen or the line of
@@ -101,12 +102,11 @@ picture, in the scratchpad:
   decides whether a capture can be the picture's form (`docs/site/app-pictures.md` → „The
   brief's screen"). Where nothing of the app is at hand — the project has no `ui` surface, so
   the app's code is not in the repository and no screen of it can be captured, and nothing the
-  product itself made or shows (a screen, a document, a page it built) may be shown (above) — the
+  product itself made or shows (a screen, a document, a page it built) may be shown and carries the claim (above) — the
   screen, its states and its records are those the product facts describe, named in the visitor's
   words rather than as the app's labels; a label or a state the facts do not name is not drawn.
   The brief then says „checked against the product facts, not the app", and the report lists each
-  such piece for the owner to check against the app. Where something the product made or shows may
-  be shown, and there is no `ui` surface, it is what the brief is drawn from and checked against, whether or not the product is open yet.
+  such piece for the owner to check against the app. Where something the product made or shows may be shown and carries the claim, and there is no `ui` surface, it is what the brief is drawn from and checked against, whether or not the product is open yet.
 
   **While the product is not open yet** (`docs/site/records.md` → „`PRODUCT.md`" → „A product
   not open yet") **and nothing of it is at hand**, there is no app to check against, and the

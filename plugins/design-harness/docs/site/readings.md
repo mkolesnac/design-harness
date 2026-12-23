@@ -91,7 +91,7 @@ the section asks it to read, the words in its pictures counted.
 - a block stands apart: the reader cannot connect it to the heading and lead or to another block
   (a second picture with nothing leading to it, a caption far from what it explains);
 - a picture has a caption or a label that says what it is, whose it is or which of several (the name of who said a quote, beside their
-  photograph, aside): the line goes, and another arrangement is taken (`docs/site/graphics.md` → „Every picture of the app starts
+  photograph, and the word that calls an interactive element's data a sample, aside): the line goes, and another arrangement is taken (`docs/site/graphics.md` → „Every picture of the app starts
   as a brief" → „The arrangement");
 - the reader cannot say what the things in a picture are to each other, or only words told them (the
   words of an app's own screen aside): the cure is the same;
