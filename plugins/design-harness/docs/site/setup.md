@@ -11,7 +11,7 @@ is a site that exists.
 
 ## S1 — The interview
 
-Seven topics, in this order. The owner may have only an idea, and is rarely a designer or a
+Eight topics, in this order. The owner may have only an idea, and is rarely a designer or a
 marketer: what they cannot be expected to know, the run drafts without asking, and what only they
 can know they say or leave open. Each topic that asks something is asked after a short printed line
 saying what it is for, in `AskUserQuestion` calls of at most four questions each. Every question has
@@ -128,7 +128,7 @@ its answer was found, since whether the people quoted agreed is the owner's to s
 the found list's call is the whole interview.
 
 **The found list** is asked once, in the interview's last call (with topic 7's offer of proof
-beside it, where it is made), as soon as its lines are written: it waits for no agent. The message
+and topic 8's question beside it, where they are made), as soon as its lines are written: it waits for no agent. The message
 before it lists, numbered:
 
 - every found answer, each with its question in a few plain words and its mark, and for topic 1's
@@ -137,7 +137,8 @@ before it lists, numbered:
   kind of visitor, each with its mark and in a few words what it rests on — and topic 6's line;
 - for a site, topic 7's lines: who runs the site where something named it, each trust slot found
   save quotes its question already answered, and one line naming what was not found (the slots, who
-  runs the site, the plans and price, what it never does), so each can be corrected by its number.
+  runs the site, the plans and price, what it never does, and topic 8's real things), so each can be
+  corrected by its number.
 
 Then one question, „Is what I found right? To correct one, type its number and the right answer
 under Other.", the numbered list repeated in the question's text, since while it is open the owner
@@ -196,7 +197,7 @@ question waits with them, in the call after.
    - **a file** is read in full;
    - **a folder** (often the product's own repository) is read for its README and the
      Markdown and text files of its docs folder and of the folders under it, never its
-     code, its data or its pictures; for who runs the site and the trust slots alone
+     code, its data or its pictures (topic 8 aside); for who runs the site and the trust slots alone
      (topic 7), also the files at its root a visitor of it opens and its package's author
      field;
    - **a link** is cloned into `<scratchpad>/brief-source` with `GIT_TERMINAL_PROMPT=0
@@ -375,6 +376,22 @@ question waits with them, in the call after.
      quote), with this topic's options, the first, „Yes, real and agreed", without a mark, writing
      proof from peers as given, each with the mark it carries. Where the paste yields nothing, no
      question is asked.
+8. **What the site may show.** A real thing the product made convinces a visitor as no drawn
+   example does, and only the owner can say that it may be public. So the run looks for some: in
+   the brief, the repository and the existing site's pages, the pictures and finished examples
+   their README, guide and docs show or link (for this topic alone a folder's pictures are looked
+   at), and whether the product can be used from this session to make one (a command or a plugin
+   that writes a document or builds a page, run on this computer, with no payment, no sign-up and
+   nothing sent to anyone). The screens of an app in this project are not asked about here: the
+   account the owner names for them settles it (`docs/site/app-pictures.md`).
+   - **Something found or possible** is one question, in the found list's call: „May the site show
+     these real things your product made, or makes while the site is built? <each in a few words,
+     with where it is>" — „Yes, show them", „No, draw examples instead" (its description: „The
+     pictures then show an invented customer, called an example"), then „Leave it open". What the
+     owner types under „Other" names what may be shown and what may not.
+   - **Nothing found:** no question; the found list's line of what was not found names it, „real
+     things your product made (the pictures will show drawn examples)", and one the owner gives by
+     correcting that line may be shown.
 
 Every open question is a line `Open — needs the owner: <what is missing, in a few words>`.
 
@@ -506,6 +523,11 @@ sold worldwide."); `{{date}}` today.
     read, „Read from: <the last source, as the owner gave it>."; left out where the repository holds
     the product's own app, whose code and docs a run reads, and where the site's own pages describe
     the product.
+  - **`{{shownLine}}`**, from topic 8: „May be shown: <each thing, with its path or address; „what
+    the product makes in a run", where that was agreed to>, on the owner's word, <today>."; for a no,
+    „May be shown: no real example, on the owner's word, <today>."; „May be shown: none found,
+    <today>."; open, „May be shown: Open — needs the owner."; left out where only an app of this
+    project could be shown.
   - **The title** names the product (`# What <name> does — …`: the product's name is read from it);
     then one paragraph, and plans and price („None yet." where none was found).
   - **„What it does"**, read from the whole source and not from the description alone: eight to

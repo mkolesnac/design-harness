@@ -123,6 +123,10 @@ and the report says so.
   „Stage: launched, <date>.", „Stage: early access, <date>. A visitor asks for access and cannot
   start alone yet." or „Stage: waitlist, <date>. A visitor leaves their address and cannot start
   alone yet."
+- **The „May be shown" line** names the real things the product made that a picture of the site may
+  show, each with its path or address, in the form `docs/site/setup.md` → „S2 — The records" gives.
+  It changes only on the owner's word. A file without one is an older one: a run then shows what
+  the project's own files hold of them, as before, and makes none with the product.
 - **A guess keeps its mark**: „(drafted by Claude, <date>)", or „(proposed, picked by the owner,
   <date>)" in an older file, stays until the owner restates the line, names it as confirmed, or a
   voice digest confirms it; then the mark goes.

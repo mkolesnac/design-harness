@@ -6,6 +6,8 @@
 
 {{sourceLine}}
 
+{{shownLine}}
+
 Every claim a page of the site makes rests on a line of this file. It is brought up to
 date by `/design-harness:improve-site`, typed with nothing after it or with what changed, together
 with the pages that state it, on a branch merged into the owner's when it reports;
@@ -23,6 +25,8 @@ The „Stage" line says what a visitor can do today: start using the product, as
 early access or join a waitlist. It is the one place the file says so. It decides what a
 page's button asks for, never how a page speaks: every page describes the product in the
 present tense.
+The „May be shown" line names the real things the product made that the site's pictures may show.
+Only the owner's word adds one.
 
 ## In one paragraph
 
