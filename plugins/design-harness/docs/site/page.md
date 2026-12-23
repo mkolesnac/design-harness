@@ -328,7 +328,7 @@ the card.
       problem's and the one after it may take two. No section says more than the one above it, and
       the last ones may be a heading alone. It has no other line, but for what this leaves out of
       the count: the close's commands, a price, a link, a guarantee or testimonial in its own
-      words with who said it, the questions and answers the site's structure brings, and the words that say whose a real result is. The close is a heading and at most one sentence,
+      words with who said it, and the questions and answers the site's structure brings. The close is a heading and at most one sentence,
       whatever stands above it. A page holds the problem, at most five sections after it, what the
       material marks „expected" among them, and the close; only what the site's structure has the
       homepage carry, what the owner's words ask for, or a quote that backs no section's point

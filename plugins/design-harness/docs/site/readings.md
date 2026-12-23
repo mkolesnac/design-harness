@@ -26,8 +26,7 @@ runs the reading, but where a passage gives it to the directions agent.
 
 ## Every picture of the app is read blind
 
-One call per crop (`--question piece`): the piece cropped alone from the screenshot, a real result with the words beside it that say the
-product made it. As if
+One call per crop (`--question piece`): the piece cropped alone from the screenshot, a real result with its section's heading and lead. As if
 looking for a few seconds, the reader writes in one sentence what it shows and why it helps the
 visitor, and whether the piece looks like a real app piece, a designed graphic of one (a
 pictured document or message included), or a card of text (`PRODUCT.md`'s pictures' rules).
@@ -91,9 +90,11 @@ the section asks it to read, the words in its pictures counted.
   second and a third proof standing under the first one's heading);
 - a block stands apart: the reader cannot connect it to the heading and lead or to another block
   (a second picture with nothing leading to it, a caption far from what it explains);
-- a caption set by one picture describes another, or names an example its picture does not show;
-- a picture in it shows a website, a shop, a brand or an advertisement of another company, and the
-  words beside it do not say that the product made it (the row of customers named aside);
+- a picture has a caption or a label that says what it is, whose it is or which of several: the line
+  goes, and the arrangement is changed until it needs none (`docs/site/graphics.md` → „What is real
+  in it");
+- a picture in it shows a website, a shop, a brand or an advertisement of another company, and the section's heading or lead does not say that the product made it (the row of customers
+  named aside);
 - a picture in it only says its heading again, in a bubble, a badge, a note or a scene, and the
   reader names nothing else in it;
 - a picture in it looks to the reader like a placeholder, a ready-made template or something made
