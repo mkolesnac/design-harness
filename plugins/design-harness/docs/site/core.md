@@ -277,8 +277,8 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   pattern, the same parts with only their placement changed. Step 4 prints that list beside the
   same list for each craft-bar site, with the page's height beside theirs. **At C** the agent
   that drew the screens writes the same list for its own before any reader reads them, and,
-  where more than half of the body's screens are one pattern, recomposes the ones whose content
-  asks for another carrier, once — in the homepage job never the hero's or the feature
+  where more than half of the body's screens are one pattern, recomposes, once, the ones that have another real carrier, and arranges its sections of words
+  differently — in the homepage job never the hero's or the feature
   section's, which the picked pair sets.
 - **Assessment B:** a picture of the app shows the app's screen, so a „card inside a card" on
   one is expected; that finding, and a detector finding that is the look as picked (below, „The

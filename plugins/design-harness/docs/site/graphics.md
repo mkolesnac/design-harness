@@ -48,22 +48,23 @@ picture, in the scratchpad:
   2. a thing the product made that the product facts' „May be shown" line names, or that the
      project's own files hold where the facts have no such line;
   3. a thing the run makes with the product, where that line names „what the product makes in a
-     run": the product used as a customer would use it, on this computer, with no payment, no
+     run": the product used as a customer would use it, for the product's own company and never an invented
+     one, on this computer, with no payment, no
      sign-up and nothing sent to anyone, by the agent that writes the brief, before it, into the
      scratchpad; for a product that makes what the run itself is making,
      the run's own work, as it really came out;
   4. the product's own screen or outcome drawn from the product facts, where it shows no company but
      the product's own.
 
-  **Where none of these carries the claim there is no picture**, and the section stands as words
+  **Where none of these carries the claim there is no picture of the product**, and the section stands as words
   (`docs/site/copy.md` → „The argument agent"). The brief names the file, the screen or the line of
-  the facts its picture comes from; a picture that has none is not drawn.
+  the facts its picture comes from; a picture of the product that has none is not drawn.
 
   **No invented company.** No picture shows a website, a shop, a brand, an advertisement or any other
   design of a company that does not exist, labelled an example or not: a visitor takes it for the
   page's own subject and cannot tell what it has to do with the product. A design the product makes
-  for its customers is shown only as one it really made (2 or 3), with a few words beside it saying
-  whose it is and that the product made it. Names and figures an app's screen or a document holds, as
+  for its customers is shown only as one it really made (2 or 3), with a few words beside it, written by the agent that draws it and checked as a piece's words are,
+  saying that the product made it and, where the „May be shown" line names them, for whom. Names and figures an app's screen or a document holds, as
   an account would hold them, are the app's data and no company; they stand small.
 
   **A picture adds, and never retells its heading.** It shows what words cannot: the product in use,
@@ -151,8 +152,7 @@ section reader once more, the hero's to the headline reader once more too
 ## How much a screen asks the visitor to read
 
 Every first screen is checked for it before it goes on: one idea per section, a short lead,
-space around it, and a picture, a number or, in a hero and on a page that stands, a confident
-display line carrying the section rather than paragraphs (`PRODUCT.md`'s perception checks — not text-heavy — and its pictures' rules:
+space around it, and a picture, a number or a confident display line carrying the section rather than paragraphs (`PRODUCT.md`'s perception checks — not text-heavy — and its pictures' rules:
 type wins the first screen as a picture does). A prompt asks for no more copy than that; a
 viewport that reads as a wall of text is redone, its words cut, never set smaller.
 
@@ -172,15 +172,14 @@ real and the part that carries the claim is large enough to read where the secti
 **A thing made of text** (a page, a document, a sheet of versions) is there to be seen: it
 stands cropped and large, so that its design shows and not its lines, and the one part that
 carries the claim stands large in it. It stands whole and small only where the claim is how it
-looks as a whole or how many there are, and several are then each a different finished design,
-never one layout in other colours. Such a thing's small lines are real words, and are its design
+looks as a whole or how many there are, and several are then each a real one. Such a thing's small lines are real words, and are its design
 and not its lettering: no reader's word that they cannot be read, no lettering
 check and no 14 px floor fails the piece for them, while the part that stands large answers to
 all three.
 
 A visitor reads less the further they scroll, so a screen's picture asks for no more reading
 than those above it. A point that no picture can show without being read is carried by a number,
-a quote or, on a page that stands, a display line instead (on a page built whole: `docs/site/copy.md` → „The argument agent").
+a quote or a display line instead.
 
 ## A picture of the app on a first screen
 
@@ -359,8 +358,7 @@ is not redrawn, and the report says so.
 
 ## Graphics built in the page, and their motion
 
-A page may carry pictures made in its own code — a diagram, a composition of chips, icons and
-labels, a loop that moves — the way a comp's diagram or anything that must move is drawn in code
+A page may carry pictures made in its own code — a number on a field, a loop that moves — the way anything that must move is drawn in code
 rather than as a generated image (`docs/engine/directions.md` → „Drawing a direction" → „Code or
 picture"). Each shows a fact the page states (`PRODUCT.md` → Voice: a picture that claims
 something shows a fact) in real content („How much a screen asks the visitor to read", above),

@@ -153,7 +153,7 @@ that builds it („What a note widens", above):
 - **A section marked „recompose"** — „A section, redrawn once" (below).
 - **The page-level finding** (more than half of the body is one pattern) — printed with the two
   lists and reported open. The sections of the pattern that Assessment A marks to recompose are
-  the ones drawn, each in a carrier the others do not use.
+  the ones drawn, each arranged as the others are not.
 - **The header** — „fix" is built where the run reviews the whole site or the note names the
   header, since every page shares it; „rework" is drawn there as a section is (below), and counts
   as one. In a run on one page both are reported.
@@ -180,7 +180,7 @@ has each drawn (`/design-harness:improve-site <page>: redraw the <section> secti
 
 One version is drawn at C (`docs/site/core.md` → 3 → „C. The page's first screens"), once the copy
 path is done, with A's words or the owner's on what is wrong. It stands in the page's order, and
-what carries it differs from what carries its neighbours. Its pictures are drawn in it. The
+its arrangement differs from its neighbours'. Its pictures are drawn in it. The
 readers read it blind, it is mended once from all their words together, and they read it once more
 („The readings, and who acts on them", there).
 
@@ -224,7 +224,7 @@ For a marked picture of the app, or a marked photograph, in a section the run do
 picture agent makes one version of it, which is read blind, mended once from the readers' words
 and read again (`docs/site/core.md` → 3 → „A picture marked to redraw"). **Passing, it is built;
 failing again, today's picture stays**, and the report shows the version not kept with the
-reader's words. Today's cannot stay where it claims what is not true (`PRODUCT.md`'s
+reader's words. Today's cannot stay where it shows an invented company, claims what is not true (`PRODUCT.md`'s
 pictures: true to the app, a person, footage) or shows what the app no longer does: then the
 section stands on its words. One that is true and only shows its heading's point weakly stays. The report shows each new
 picture beside the one it replaced.

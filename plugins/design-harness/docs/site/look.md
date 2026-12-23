@@ -32,8 +32,8 @@ those files under the same numbers.
 
 - **B. The language, on two screens.** Three design directions, each a complete language (3a),
   rendered as the same two screens at full size: the hero and one feature section, the one of the
-  argument whose picture shows its point without being read (never one whose picture is made of
-  text while another section's is not), each one screen at the judging viewport (`design-harness
+  argument whose picture shows its point without being read (never one whose picture is made of text while another section's is not; where none has a picture,
+  the first section after the problem), each one screen at the judging viewport (`design-harness
   generate-image --size 1536x864 --quality high`, into the scratchpad). All three carry the same
   copy in the site's language (`surfaces.<s>.language`) — the hero and that section of the
   argument the run took (`docs/site/page.md` → 3 → „Taken before it is picked, an argument is
@@ -43,7 +43,7 @@ those files under the same numbers.
     has sites) and the run has taken an argument, beside that argument's round
     (`docs/site/page.md` → 3 → „The picked argument's round"; a deputy starts it in two steps:
     `docs/engine/deputy.md` → „The rest"), and is told that a round is on its lines. It writes its
-    three cards and the brief of each screen's picture from the argument's file as it stands, then
+    three cards and the brief of each screen's picture, where it has one, from the argument's file as it stands, then
     hands back. Once the round is done it is resumed with the file: it reads the lines again,
     mends whatever in a card or a brief rested on a line that changed or was left out, and only
     then writes the prompts and renders, so no prompt holds a line the round may still change. It
@@ -506,9 +506,7 @@ beside it stands for an idea of the copy (a lens for a review, an empty chair fo
 opinion). A visitor gives a picture a few seconds, and one that has to be worked out says nothing
 of the product in them. It is drawn finished, as the craft bar's ambition says its sites' pictures
 are: a page, a report or a screen the product makes is a designed one, with its colours, its type
-and its pictures, never grey boxes, a wireframe or a blur standing in for it; where a picture
-holds many small ones (thumbnails, a grid of results), each is a different finished design, and
-its prompt says so in place of only saying that their words are too small to read. The rest stays
+and its pictures, never grey boxes, a wireframe or a blur standing in for it. The rest stays
 the direction's own: how large the thing is, its crop, a tilt, an overlap, a shadow, a glow or a
 reflection, the colour or the gradient it stands on. A thing that is physical may lie where such a
 thing lies, and a photograph or an illustration of the visitor's own world is as open a lead as

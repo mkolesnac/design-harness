@@ -45,8 +45,8 @@ colour. Before anything else it fills the language's copy examples where they ar
     Real results the product made may have a section of their own, large, which is then the page's
     proof.
     **A proof none of them shows gets no picture.** It stands as words, its heading and one sentence,
-    or becomes the one fact of a neighbour; two or three such proofs that belong together stand side
-    by side as one section. No picture is made up to fill a section. The problem is such a section
+    or becomes the one fact of a neighbour; two or three such proofs that belong together stand side by side
+    as one section, each under its own heading. No picture is made up to fill a section. The problem is such a section
     as a rule.
   - **One proof per thing shown.** Two proofs whose best carrier is the same thing of the app —
     the same screen, record or object, such as the report one click sends, a report for each

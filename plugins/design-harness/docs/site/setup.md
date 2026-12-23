@@ -376,7 +376,7 @@ question waits with them, in the call after.
      quote), with this topic's options, the first, „Yes, real and agreed", without a mark, writing
      proof from peers as given, each with the mark it carries. Where the paste yields nothing, no
      question is asked.
-8. **What the site may show.** A real thing the product made is the only result of it a picture may show (`docs/site/graphics.md` → „What is real in it"), and only the owner can say that it may be public. So the run looks for some: in
+8. **What the site may show.** A real thing the product made convinces a visitor as no drawing does, and only the owner can say that it may be public. So the run looks for some: in
    the brief, the repository and the existing site's pages, the pictures and finished examples
    their README, guide and docs show or link (for this topic alone a folder's pictures are looked
    at), and whether the product can be used from this session to make one (a command or a plugin

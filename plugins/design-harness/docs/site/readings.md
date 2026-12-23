@@ -26,7 +26,8 @@ runs the reading, but where a passage gives it to the directions agent.
 
 ## Every picture of the app is read blind
 
-One call per crop (`--question piece`): the piece cropped alone from the screenshot. As if
+One call per crop (`--question piece`): the piece cropped alone from the screenshot, a real result with the words beside it that say the
+product made it. As if
 looking for a few seconds, the reader writes in one sentence what it shows and why it helps the
 visitor, and whether the piece looks like a real app piece, a designed graphic of one (a
 pictured document or message included), or a card of text (`PRODUCT.md`'s pictures' rules).
@@ -92,7 +93,7 @@ the section asks it to read, the words in its pictures counted.
   (a second picture with nothing leading to it, a caption far from what it explains);
 - a caption set by one picture describes another, or names an example its picture does not show;
 - a picture in it shows a website, a shop, a brand or an advertisement of another company, and the
-  words beside it do not say that the product made it for a real one;
+  words beside it do not say that the product made it (the row of customers named aside);
 - a picture in it only says its heading again, in a bubble, a badge, a note or a scene, and the
   reader names nothing else in it;
 - a picture in it looks to the reader like a placeholder, a ready-made template or something made
@@ -101,7 +102,8 @@ the section asks it to read, the words in its pictures counted.
   „How much a screen asks the visitor to read").
 
 A detail inside a picture of the app the reader cannot explain is the picture reader's, and a
-photograph used as atmosphere — a ground under a piece, a tile of mood — is the look's; neither
+photograph used as atmosphere — a ground under a piece, a tile of mood — or a picture of the
+visitor's own world is the look's; neither
 is a block standing apart, and the reader's words on them are information. The eye's
 path is evidence for these, not a test of its own: a path that turns from text to picture and
 back is how a two-column section is read. How plain or how bold a composition is stays the direction's:

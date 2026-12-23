@@ -323,7 +323,8 @@ the card.
       bored, and gives the page a few seconds before closing it. They scroll fast, read headings
       and work nothing out. They read a line or two of a section at most, and less the further
       they are down the page. Every line has one job: they want to try the product.
-    - **How much is said.** Below the first screen a section is its heading and one sentence; the
+    - **How much is said.** Below the first screen a section, or each part of one that sets two or three points side by side,
+      is its heading and one sentence; the
       problem's and the one after it may take two. No section says more than the one above it, and
       the last ones may be a heading alone. It has no other line, but for what this leaves out of
       the count: the close's commands, a price, a link, a guarantee or testimonial in its own
@@ -381,8 +382,8 @@ the card.
       sentences: read with nothing round it, it is the visitor's trouble, and never only the name
       of what today's way produces („A page of loose totals"), which reads as something this page
       offers.
-    - **Every section after it, but one that holds a customer's quote alone, carries one selling
-      point of the material** (above, „The material"), one of the brief's reasons, and no other
+    - **Every section after it, but one that holds a customer's quote alone, carries one selling point of the material (one under each heading, where it sets two or three side
+    by side)** (above, „The material"), one of the brief's reasons, and no other
       section carries it, in their order as far as the argument allows. Its heading is what the
       visitor gains, in two to eight words, never the mechanism, and says it alone: a visitor who
       reads the page's headings and nothing else knows what they would get and has a reason to
@@ -735,8 +736,7 @@ the card.
   section of type alone — a heading and a paragraph, no picture, number, quote or element — is
   planned on a page built whole only where `docs/site/copy.md` → „The argument agent" lets it
   stand as words. Wherever there is one, it stands
-  only where its heading makes the point at a glance on its own, it fills the measure as the
-  sections around it do, and it does not sit straight above another section's heading and lead;
+  only where its heading makes the point at a glance on its own and it fills the measure as the sections around it do;
   otherwise its point goes into a neighbour's lead, where it is the fact that makes that neighbour
   believable, written by the writer as a changed line on the copy path (the neighbour's heading
   kept), and is left out where it is not, and the section goes. One the gallery reader places too quiet at C is drawn again as `docs/site/readings.md` → „Judged against the calibration gallery, not counted" says, and gets no picture made up for it. A section keeps the page's alignment
