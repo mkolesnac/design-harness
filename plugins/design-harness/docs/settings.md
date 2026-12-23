@@ -518,8 +518,9 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
 - **Read by:** the gallery reading and the craft-bar and section readings
   (`docs/site/readings.md`); the picture agent (`approved/`).
 - **When absent:** a warning in `config show`; with every verdict folder empty or
-  absent the gallery reading is skipped and said so; with no anchors the craft-bar
-  readings of pieces place nothing, and with none in `anchors/sections/` the section
+  absent the gallery reading is skipped and said so; with fewer than four
+  anchors the craft-bar readings of pieces take the rest from the pictures the plugin ships,
+  and with none in `anchors/sections/` the section
   readings are not run. A verdict folder is made when its first picture is filed.
 
 ### The copy examples, `copy-examples/<language>.md` (`copyExamples`)

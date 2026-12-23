@@ -14,6 +14,11 @@ export const DEFAULT_ANCHOR_COUNT = 4;
 /** The calibration gallery's folder of rejected pieces, and its subfolder of rejected sections. */
 export const ANCHORS_FOLDER = 'anchors';
 export const SECTION_ANCHORS_FOLDER = 'anchors/sections';
+/**
+ * The rejected pictures the plugin ships, beside this file: they make up the anchors where the
+ * project's gallery holds fewer than a reading takes. `rejected.html` there draws them.
+ */
+export const SHIPPED_FOLDER = 'rejected';
 export const DEFAULT_READINGS = ['r1', 'r2'];
 /**
  * Below this many craft-bar pictures the readings place nothing in the set: the
@@ -150,23 +155,34 @@ export function shuffle(items, rng) {
 }
 
 /**
- * Each reading's pictures in an order and under names of its own: ours, every craft-bar
- * picture and its own random draw of anchors, shuffled, named p01…, with the key.
- * `minCraft` is the floor under which the readings place nothing (`defaults.craftBar.minCrops`).
- * @param {{ ours: string[], craft: string[], anchorsPool: string[], anchorCount: number, readings: string[], rng: () => number, minCraft?: number }} input
+ * One reading's anchors: a random draw of the project's own, and, where they are fewer than
+ * asked for, a random draw of the shipped ones for the rest.
+ * @param {{ anchorsPool: string[], shippedPool?: string[], anchorCount: number, rng: () => number }} input
  */
-export function planBlindSet({ ours, craft, anchorsPool, anchorCount, readings, rng, minCraft = MIN_CRAFT_PICTURES }) {
+export function drawAnchors({ anchorsPool, shippedPool = [], anchorCount, rng }) {
+  const own = shuffle(anchorsPool, rng).slice(0, anchorCount);
+  return [...own, ...shuffle(shippedPool, rng).slice(0, anchorCount - own.length)];
+}
+
+/**
+ * Each reading's pictures in an order and under names of its own: ours, every craft-bar
+ * picture and its own draw of anchors (`drawAnchors`), shuffled, named p01…, with the key.
+ * `minCraft` is the floor under which the readings place nothing (`defaults.craftBar.minCrops`).
+ * @param {{ ours: string[], craft: string[], anchorsPool: string[], shippedPool?: string[], anchorCount: number, readings: string[], rng: () => number, minCraft?: number }} input
+ */
+export function planBlindSet({ ours, craft, anchorsPool, shippedPool = [], anchorCount, readings, rng, minCraft = MIN_CRAFT_PICTURES }) {
   const warnings = [];
   if (craft.length < minCraft) {
     warnings.push(`only ${craft.length} craft-bar picture(s): below ${minCraft} the readings place nothing in this set`);
   }
-  if (anchorCount > 0 && anchorsPool.length === 0) {
+  const available = anchorsPool.length + shippedPool.length;
+  if (anchorCount > 0 && available === 0) {
     warnings.push('no anchors filed: no reading can be trusted, so the readings place nothing in this set');
-  } else if (anchorsPool.length < anchorCount) {
-    warnings.push(`only ${anchorsPool.length} anchor(s) filed: each reading holds all of them`);
+  } else if (available < anchorCount) {
+    warnings.push(`only ${available} anchor(s) to draw from: each reading holds all of them`);
   }
   const plan = readings.map((reading) => {
-    const anchors = shuffle(anchorsPool, rng).slice(0, Math.min(anchorCount, anchorsPool.length));
+    const anchors = drawAnchors({ anchorsPool, shippedPool, anchorCount, rng });
     const entries = [
       ...ours.map((source) => ({ role: 'ours', source })),
       ...craft.map((source) => ({ role: 'craft', source })),
