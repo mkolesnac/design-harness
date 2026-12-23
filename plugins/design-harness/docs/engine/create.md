@@ -339,11 +339,12 @@ them with `design-harness blind-read --question visit`. Each of these is a miss 
 - **A section** both call `lost` or `vague`, or that either names under „Only looks": it gets words
   or a picture that show its point, never more of an effect.
 - **A picture, a motion or an effect** both call `in the way` or `would not miss`: a motion or an
-  effect goes; a picture gives its place to one that shows the point, or goes where the heading
-  makes the point alone. The graphic a section of words alone got at C for being placed too quiet
-  (`docs/site/readings.md` → „Judged against the calibration gallery, not counted") only gives its
-  place to another, and at the end (4) it stays, the first one or its replacement: without it the
-  section is empty again. An interactive element is judged by its own check instead. The ground, the
+  effect goes; a picture gives its place to one that shows the point, and is never taken out
+  alone, which would leave its section empty: where at the end (4) no picture of it has passed, the
+  section goes with it, but for one that may stand as words (`docs/site/copy.md` → „The argument
+  agent"). The graphic a section of words alone got at C for being placed too quiet
+  (`docs/site/readings.md` → „Judged against the calibration gallery, not counted") stays at the
+  end, the first one or its replacement. An interactive element is judged by its own check instead. The ground, the
   light and the texture the picked look leads with stay: they are quieted where a reader calls them
   `in the way`, and never taken out. A page stripped to plain text is not what this asks for.
 - **The next step:** a reader cannot say what the page wants them to do, or where. The button's
@@ -382,7 +383,7 @@ line comes from the copy path.
 |---|---|
 | A motion, a seam, an opening hero | Its still, or a straight edge between the two sections |
 | An interactive element | The still it stands in for (`docs/site/interactive.md` → „On the page") |
-| A picture | Another picture of the same claim, the thing itself whole on a quiet ground |
+| A picture | Another picture of the same claim: the thing itself, with its real content, cropped large on a quiet ground |
 | A ground, a glow, a texture or another effect | The look's quietest ground |
 | A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
 | A section | Its heading, its sentence and one picture that has passed its reader, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |
