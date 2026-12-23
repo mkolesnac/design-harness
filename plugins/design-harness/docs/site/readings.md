@@ -177,9 +177,10 @@ alone.
 
 - **The set.** At least `defaults.craftBar.minCrops` craft-bar crops must remain, from at least
   `defaults.craftBar.minCropSites` of the sites; where fewer do, the readings place nothing in
-  that set and the report says so. Hidden among them are the **anchors**: four pieces the owner
-  has rejected, drawn at random from the calibration gallery's `anchors/` folder; where fewer
-  are filed, all of them; with none, nothing is placed. The agent that cut our crops makes both
+  that set and the report says so. Hidden among them are the **anchors**: four rejected
+  pieces, drawn at random from the calibration gallery's `anchors/` folder, the ones the owner
+  turned down; where fewer are filed, all of them, and the pictures the plugin ships make up the
+  four, so a site's first run is placed too. The agent that cut our crops makes both
   readings' folders in one call of `design-harness blind-set`, once it has opened every crop,
   which copies, shuffles and names every picture and draws the anchors; its key stays outside
   them.

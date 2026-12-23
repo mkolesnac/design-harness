@@ -11,6 +11,7 @@ import {
   DEFAULT_ANCHOR_COUNT,
   DEFAULT_READINGS,
   distinguishingTokens,
+  drawAnchors,
   outPathLeak,
   parseBlindSetArgs,
   planBlindSet,
@@ -120,6 +121,18 @@ describe('planBlindSet', () => {
     const none = planBlindSet({ ours, craft, anchorsPool: [], anchorCount: 4, readings: ['r1'], rng: seeded(1) });
     expect(none.warnings.some((w) => /no anchors filed/.test(w))).toBe(true);
   });
+
+  test("the shipped pictures make up what the project's own anchors lack, and give way to them", () => {
+    const shipped = Array.from({ length: 6 }, (_, i) => `/p/shipped-${i}.png`);
+    const own = Array.from({ length: 5 }, (_, i) => `/a/own-${i}.png`);
+    expect(drawAnchors({ anchorsPool: [], shippedPool: shipped, anchorCount: 4, rng: seeded(2) }).every((p) => shipped.includes(p))).toBe(true);
+    const mixed = drawAnchors({ anchorsPool: own.slice(0, 1), shippedPool: shipped, anchorCount: 4, rng: seeded(2) });
+    expect(mixed).toHaveLength(4);
+    expect(mixed.filter((p) => own.includes(p))).toEqual([own[0]]);
+    expect(drawAnchors({ anchorsPool: own, shippedPool: shipped, anchorCount: 4, rng: seeded(2) }).every((p) => own.includes(p))).toBe(true);
+    const { warnings } = planBlindSet({ ours, craft, anchorsPool: [], shippedPool: shipped, anchorCount: 4, readings: ['r1'], rng: seeded(1), minCraft: 3 });
+    expect(warnings).toEqual([]);
+  });
 });
 
 describe('a set of sections', () => {
@@ -178,10 +191,10 @@ describe('the CLI against the fixture project', () => {
     expect(r.stderr).toBe('');
     expect(r.status).toBe(0);
     expect(r.stdout).toMatch(/below 6 the readings place nothing/);
-    expect(r.stdout).toMatch(/r1: .* \(3 pictures: 1 ours, 1 craft, 1 anchor\)/);
-    expect(readdirSync(join(out, 'r1')).sort()).toEqual(['p01.png', 'p02.png', 'p03.png']);
+    expect(r.stdout).toMatch(/r1: .* \(6 pictures: 1 ours, 1 craft, 4 anchor\)/);
+    expect(readdirSync(join(out, 'r1')).sort()).toHaveLength(6);
     const key = JSON.parse(readFileSync(join(scratch, 'k.json'), 'utf8'));
-    expect(key.readings[0].pictures.find((p) => p.role === 'anchor').source).toBe(join(repo, 'docs/design/site-calibration/anchors/round-1.png'));
+    expect(key.readings[0].pictures.filter((p) => p.role === 'anchor').map((p) => p.source)).toContain(join(repo, 'docs/design/site-calibration/anchors/round-1.png'));
     expect(r.stdout).toMatch(/--question rank /);
   });
 

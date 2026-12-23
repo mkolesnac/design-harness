@@ -14,7 +14,9 @@ the run's is.
   run's own in the craft-bar readings so a reading can be trusted; `anchors/sections/`
   holds the sections turned down the same way, for the readings of sections. Each is
   filed at the learnings, on the owner's yes, when the owner calls a piece or a section
-  cheap or unfinished. Until one is filed, the readings of that kind place nothing.
+  cheap or unfinished. Until four pieces are filed, design-harness's own examples of
+  rejected pictures make up the number; until a section is, the readings of sections place
+  nothing.
 
 ## references/
 

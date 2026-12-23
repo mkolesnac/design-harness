@@ -141,7 +141,7 @@ function prepare(opts) {
         mkdirSync(project);
         git(['init', '-q', '-b', 'main'], project);
         cpSync(FIXTURE, project, { recursive: true });
-        if (countFiles(TRIAL_ANCHORS) >= 4) cpSync(TRIAL_ANCHORS, join(project, 'docs', 'design', 'site-calibration', 'anchors'), { recursive: true });
+        if (countFiles(TRIAL_ANCHORS) > 0) cpSync(TRIAL_ANCHORS, join(project, 'docs', 'design', 'site-calibration', 'anchors'), { recursive: true });
         run(join(roots[arm], 'bin', 'design-harness'), ['setup', '--yes', ...fixtureSets(roots[arm])], project);
         const identity = join(project, 'site', 'IDENTITY.md');
         writeFileSync(identity, identityFor(opts.kind, readFileSync(identity, 'utf8')));
@@ -171,7 +171,7 @@ function prepare(opts) {
   console.log(`input: ${inputFile(out)}`);
   if (opts.project) console.log(store ? `craft-bar store: ${store}, copied into each project` : 'craft-bar store: the project has none, so each sample captures the craft bar itself');
   const anchors = opts.project ? null : countFiles(TRIAL_ANCHORS);
-  if (anchors !== null) console.log(`trial anchors: ${anchors} in ${TRIAL_ANCHORS}${anchors < 4 ? ' — fewer than four: the craft-bar readings give no score' : ', copied into each project\'s gallery anchors/'}`);
+  if (anchors !== null) console.log(`trial anchors: ${anchors} in ${TRIAL_ANCHORS}${anchors > 0 ? ', copied into each project\'s gallery anchors/' : ''}${anchors < 4 ? ' — fewer than four: the plugin\'s own rejected pictures make up the rest' : ''}`);
 }
 
 /** How a sample's last session ended, or null where none was started. */

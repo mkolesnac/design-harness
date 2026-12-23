@@ -13,10 +13,11 @@
  *
  * The anchors are drawn from the surface's calibration gallery, its `anchors/` folder
  * (`surfaces.<s>.records.calibration`; `--surface`, else the first `site` surface), unless
- * `--anchors-dir` names another folder; outside a project there are none unless it does.
+ * `--anchors-dir` names another folder. Where it holds fewer than asked for, or there is no
+ * project, the pictures the plugin ships in `rejected/` beside this file make up the number.
  * `--sections` makes a set of sections — ours and the craft bar's section crops — whose
- * anchors are the gallery's rejected sections, `anchors/sections/`, and whose readings
- * take `--question section-rank` (a set of pictures takes `--question rank`).
+ * anchors are the gallery's rejected sections, `anchors/sections/`, alone (none are shipped),
+ * and whose readings take `--question section-rank` (a set of pictures takes `--question rank`).
  * A reading the anchors say cannot be trusted is taken once more in a new order: run it
  * again with reading names of its own (`--readings r3`) and a key file of its own.
  *
@@ -36,6 +37,7 @@
 import { randomInt } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { loadSharp } from '../../lib/deps.mjs';
@@ -47,6 +49,7 @@ import {
   parseBlindSetArgs,
   planBlindSet,
   questionFor,
+  SHIPPED_FOLDER,
 } from './blindSetLib.mjs';
 
 async function main() {
@@ -64,12 +67,11 @@ async function main() {
   const found = await resolveSurface({ surface });
   const anchorsDir = anchorsDirFor(opts, found ? found.surface.records.calibration : null);
   const minCraft = MIN_CRAFT_PICTURES;
-  const anchorsPool =
-    anchorsDir && existsSync(anchorsDir)
-      ? readdirSync(anchorsDir).filter(isImageFile).sort().map((f) => join(anchorsDir, f))
-      : [];
+  const picturesIn = (dir) => (dir && existsSync(dir) ? readdirSync(dir).filter(isImageFile).sort().map((f) => join(dir, f)) : []);
+  const anchorsPool = picturesIn(anchorsDir);
+  const shippedPool = opts.sections ? [] : picturesIn(join(dirname(fileURLToPath(import.meta.url)), SHIPPED_FOLDER));
 
-  const leak = outPathLeak(opts.out, { ours: opts.ours, craft: opts.craft, anchors: anchorsPool });
+  const leak = outPathLeak(opts.out, { ours: opts.ours, craft: opts.craft, anchors: [...anchorsPool, ...shippedPool] });
   if (leak) return fail(`${leak} — a reader is given each picture's full path; name the folder neutrally (set-1, blind/a)`);
 
   for (const reading of opts.readings) {
@@ -83,6 +85,7 @@ async function main() {
     ours: opts.ours,
     craft: opts.craft,
     anchorsPool,
+    shippedPool,
     anchorCount: opts.anchorCount,
     readings: opts.readings,
     rng,
@@ -104,7 +107,7 @@ async function main() {
   writeFileSync(opts.key, `${JSON.stringify(key, null, 2)}\n`);
 
   for (const w of warnings) console.log(`warning: ${w}`);
-  if (!anchorsDir) console.log('warning: no settings file and no --anchors-dir: no anchors were looked for');
+  if (!anchorsDir && opts.sections) console.log('warning: no settings file and no --anchors-dir: no anchors were looked for');
   for (const { reading, folder, pictures } of key.readings) {
     const counts = ['ours', 'craft', 'anchor'].map((r) => `${pictures.filter((p) => p.role === r).length} ${r}`).join(', ');
     console.log(`${reading}: ${folder} (${pictures.length} pictures: ${counts})`);

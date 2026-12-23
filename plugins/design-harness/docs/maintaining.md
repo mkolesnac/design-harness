@@ -134,12 +134,16 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     <X|Y> --bar <good|less-bad>`, or `--pick <same|bad>` alone, records the answers, then
     prints the key, the verdict and the line the commit message carries. A piece the owner
     turns down in a trial for how finished it looks is filed into the trial anchors,
-    `~/.cache/design-harness/trial/anchors/`, never into the repository.
-  - **A score beside the pick**, once the trial anchors hold four pieces: `prepare`
-    copies them into each scratch project's gallery `anchors/`, so the stage's own
-    craft-bar readings place each arm's pieces (`docs/site/readings.md` → „Beside the
-    craft bar"), and each sample's `places.md` is read after `reveal`. With fewer, the
-    readings place nothing, and the report says so. A `look` trial stops before the coded
+    `~/.cache/design-harness/trial/anchors/`, never into the repository. The rejected
+    pictures the plugin ships are drawn for it, on the invented product, each repeating a
+    fault an owner turned down: `tools/blind-set/rejected/rejected.html`, shot one element a
+    picture at 1120 px. One is added there the same way, and only where two readings rank it
+    below the median of a craft bar's pictures.
+  - **A score beside the pick:** `prepare` copies the trial anchors into each scratch
+    project's gallery `anchors/`, the plugin's own rejected pictures
+    (`tools/blind-set/rejected/`) making up the four where there are fewer, so the stage's
+    own craft-bar readings place each arm's pieces (`docs/site/readings.md` → „Beside the
+    craft bar"), and each sample's `places.md` is read after `reveal`. A `look` trial stops before the coded
     pair, whose pieces those readings place, so its `places.md` gives none either way; a
     trial of how the picked direction is built in code places them. A `page` trial that draws
     screens makes those readings only where the change is to them (its entry, below).

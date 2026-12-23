@@ -508,7 +508,7 @@ the numbers of those to leave. Only what you approve is written, in your words.
 | A colour, a size: "the background is pure white" | `DESIGN.md` |
 | A rule for how runs go: "sign in as the demo account" | `PRODUCT.md`, "Design-run instructions" |
 | A reaction to a picture or a screen of your app: "too loud" | `calibration/`, as the picture itself |
-| A section or picture of your site you called cheap or unfinished | `calibration/anchors/`, as the picture itself. Later runs use it as an example of what is not good enough |
+| A section or picture of your site you called cheap or unfinished | `calibration/anchors/`, as the picture itself. Later runs use it as an example of what is not good enough. Until there are four, the plugin's own examples fill in |
 
 Picking one of the looks never becomes a rule about design in general. If you go on changing the
 design after the report and end the session without saying that the work is done, type

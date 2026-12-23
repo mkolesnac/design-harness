@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The rejected pictures shipped with blind-set</title>
+<!-- Drawn badly on purpose: each picture beside this file is one of these, shot at 1120 px wide.
+     Each repeats a fault an owner turned down, on the invented product of the plugin's examples. -->
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { font-family: Inter, system-ui, sans-serif; color: #1c1b22; width: 1120px }
+  .p { width: 1120px; height: 560px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 36px }
+  .bar { height: 9px; border-radius: 5px; background: #d9d8e0; margin: 9px 0 }
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px #0001; padding: 18px }
+  small { font-size: 12px; color: #77748a; display: block }
+  /* 1: four days, each the same miniature page of grey bars */
+  #days { background: linear-gradient(120deg, #ece8ff, #dcd4ff) }
+  #days .card { width: 200px; height: 270px } #days i { display: block; height: 74px; border-radius: 9px; background: #8f7cf0; margin: 12px 0 }
+  /* 2: three "different" designs, one layout in three colours */
+  #looks { background: #f6f5f9 } #looks .card { width: 290px; height: 330px; padding: 0; overflow: hidden }
+  #looks i { display: block; height: 150px } #looks div div { padding: 14px 18px } #looks b { font-size: 15px }
+  /* 3: labels, an arrow, a word, outlines of pages */
+  #flow { background: #faf9f6 } #flow span { border: 1px solid #c9c6d4; border-radius: 99px; padding: 8px 16px; font-size: 14px; display: block; margin: 12px 0 }
+  #flow b { font-size: 26px; font-weight: 500 } #flow u { display: block; width: 120px; height: 160px; border: 1.5px solid #b9b6c6; border-radius: 10px }
+  /* 4: boxes joined by lines, that name nothing */
+  #tree { background: #14131b } #tree svg { width: 900px; height: 420px }
+  /* 5: one small pale card in a wide glow */
+  #glow { background: radial-gradient(circle at 50% 50%, #b9a4ff 0, #f3efff 46%, #fff 72%) } #glow .card { width: 250px; text-align: center }
+  #glow i { display: block; width: 46px; height: 46px; border-radius: 50%; background: #7a5cf5; margin: 6px auto 14px }
+  /* 6: a dashboard of empty frames */
+  #board { background: #eef0f4 } #board .card { width: 860px; height: 420px; display: grid; grid-template-columns: 150px 1fr 1fr 1fr; gap: 16px }
+  #board u { background: #f1f1f5; border-radius: 10px; display: block } #board .side { grid-row: span 2 } #board .wide { grid-column: span 3 }
+</style>
+<div class="p" id="days">
+  <div class="card"><b>Monday</b><i></i><p class="bar"></p><p class="bar" style="width:80%"></p><p class="bar" style="width:55%"></p></div>
+  <div class="card"><b>Tuesday</b><i></i><p class="bar"></p><p class="bar" style="width:80%"></p><p class="bar" style="width:55%"></p></div>
+  <div class="card"><b>Wednesday</b><i></i><p class="bar"></p><p class="bar" style="width:80%"></p><p class="bar" style="width:55%"></p></div>
+  <div class="card"><b>Thursday</b><i></i><p class="bar"></p><p class="bar" style="width:80%"></p><p class="bar" style="width:55%"></p></div>
+</div>
+<div class="p" id="looks">
+  <div class="card"><i style="background:linear-gradient(135deg,#f3c9a5,#e58f6b)"></i><div><b>Your invoice, ready</b><p class="bar"></p><p class="bar" style="width:70%"></p><small>Invoice style one</small></div></div>
+  <div class="card"><i style="background:linear-gradient(135deg,#a9d8c4,#4fa284)"></i><div><b>Your invoice, ready</b><p class="bar"></p><p class="bar" style="width:70%"></p><small>Invoice style two</small></div></div>
+  <div class="card"><i style="background:linear-gradient(135deg,#b3c5f5,#5f79d9)"></i><div><b>Your invoice, ready</b><p class="bar"></p><p class="bar" style="width:70%"></p><small>Invoice style three</small></div></div>
+</div>
+<div class="p" id="flow">
+  <div><span>Fix the rate</span><span>Longer due date</span><span>Add the client</span></div>
+  <b>→</b><b>Saved</b><b>→</b><u></u><u></u><u></u>
+</div>
+<div class="p" id="tree"><svg viewBox="0 0 900 420" fill="none" stroke="#6f6a92" stroke-width="1.5">
+  <path d="M170 210H330M430 210C500 210 500 90 580 90M430 210H580M430 210C500 210 500 330 580 330"/>
+  <g fill="#23212e"><rect x="70" y="170" width="100" height="80" rx="12"/><rect x="330" y="170" width="100" height="80" rx="12"/><rect x="580" y="50" width="150" height="80" rx="12"/><rect x="580" y="170" width="150" height="80" rx="12"/><rect x="580" y="290" width="150" height="80" rx="12"/></g>
+  <g fill="#a9a4c8" stroke="none" font-family="Inter,system-ui,sans-serif" font-size="13"><text x="104" y="215">Job</text><text x="358" y="215">Draft</text><text x="620" y="95">Version A</text><text x="620" y="215">Version B</text><text x="620" y="335">Version C</text></g>
+</svg></div>
+<div class="p" id="glow"><div class="card"><i></i><b>All done</b><small>Everything is up to date</small></div></div>
+<div class="p" id="board"><div class="card"><u class="side"></u><u></u><u></u><u></u><u class="wide"></u></div></div>
