@@ -313,7 +313,9 @@ not passed on marked:
 
 The checks it failed read it again. One that fails then too is drawn in its plain form (below), and
 read once more; a section whose plain form fails is left out of the page, its point with it, but
-for a part that always stands („What always stands", below).
+for a part that always stands („What always stands", below). A section's picture not seen at once is
+none of these: `docs/site/readings.md` → „Every section's picture is seen at once" gives it one other
+thing and then none, and no third is drawn.
 
 **2 — On the built page.** Every flaw step 6 finds is a miss of the fix rounds
 (`docs/engine/steps.md` → 6, item 4), whichever passage calls it reported only. A fix that would
@@ -340,9 +342,10 @@ them with `design-harness blind-read --question visit`. Each of these is a miss 
   or a picture that show its point, never more of an effect.
 - **A picture, a motion or an effect** both call `in the way` or `would not miss`: a motion or an
   effect goes; a picture gives its place to one that shows the point, and is never taken out
-  alone, which would leave its section empty: where at the end (4) no picture of it has passed, its
-  point goes where `docs/site/copy.md` → „The argument agent" says, into another section, into
-  words set large, or out, but for a section that always stands (below). The graphic a section of words alone got at C for being placed too quiet
+  alone, which would leave its section empty: where at the end (4) no picture of it has passed, the
+  section stands as words, its heading set as large as the look's display type, where the page needs
+  its point said or it always stands (below), and else goes with its point: no line is written this
+  late. The graphic a section of words alone got at C for being placed too quiet
   (`docs/site/readings.md` → „Judged against the calibration gallery, not counted") stays at the
   end, the first one or its replacement. An interactive element is judged by its own check instead. The ground, the
   light and the texture the picked look leads with stay: they are quieted where a reader calls them
@@ -358,7 +361,7 @@ how a model answers as a visitor is no evidence.
 plain form; the surface's checks are run and the page is captured again; the checks that failed read
 it once more, and, where anything on the page changed since the first reading, two fresh readers go
 through it whole; what still has a flaw then, or gets one from those two, is taken out, with no gap
-and no anchor or link left to it, its point left out with it; and the surface's checks are run a
+and no anchor or link left to it, its point left out with it, but for a section whose picture alone fails (3); and the surface's checks are run a
 last time. Where what those two find is what the product does or the next step, nothing is taken
 out: the hero's headline gives way to its runner-up (below), or the button is put right, as this
 last change. The shared link's picture (`docs/site/core.md` → 6 → „What stands for each page outside

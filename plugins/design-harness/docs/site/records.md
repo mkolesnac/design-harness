@@ -199,8 +199,8 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   - **The standalone test:** a piece of the app makes sense on its own — cropped from the page
     with the section's heading and lead covered, a stranger can still say in one sentence what it
     shows and why it helps; the reading is written down by a reader who has seen neither its
-    maker's brief nor the page's words, and one that names a thing but not why it helps fails
-    (`docs/site/readings.md` → „Every picture of the app is read blind").
+    maker's brief nor the page's words, and one that names a thing but not why it helps fails,
+    unless visitors see at once beside its heading why it is there (`docs/site/readings.md` → „Every picture of the app is read blind").
   - **True to the app in what it claims, free in how it looks:** every label and state is one the
     app shows today; a designed piece may simplify, restyle and decorate in the page's palette.
     While the product is not open yet and nothing of it is at hand, every label and state is one

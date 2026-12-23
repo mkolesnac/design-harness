@@ -4,7 +4,7 @@ Read by the agent that prepares a reading — the capture agent on today's page,
 screens and the built page; the directions agent on the coded pair's pieces; the picture agent
 on its own piece — for the sections its prompt names, and by Assessment A for the section tests.
 The orchestrator reads „Every picture of the app is read blind", „Every section is read blind,
-whole" and „Judged against the calibration gallery, not counted" once, before the first reading
+whole", „Every section's picture is seen at once" and „Judged against the calibration gallery, not counted" once, before the first reading
 whose answers it acts on; when each reading runs and what follows from it is `docs/site/core.md`
 → 3 → „The readings, and who acts on them". `<s>` is the run's surface.
 
@@ -31,7 +31,8 @@ looking for a few seconds, the reader writes in one sentence what it shows and w
 visitor, and whether the piece looks like a real app piece, a designed graphic of one (a
 pictured document or message included), or a card of text (`PRODUCT.md`'s pictures' rules).
 
-**A piece fails** when the reader cannot say what it shows; names a thing but not why it helps;
+**A piece fails** when the reader cannot say what it shows; names a thing but not why it helps
+(but for a section's picture its three readers have seen at once, whose heading says why);
 notices first something other than its brief's first look; names lettering in it it cannot read
 (the small lines of a thing made of text aside: `docs/site/graphics.md` → „How much a screen
 asks the visitor to read"); names something in it that stands in for content (grey bars, an empty
@@ -116,7 +117,8 @@ they would to a friend, then say whether it fits the heading: `yes`, `after work
 **The picture fails** where two of the three say other than `yes`. No label, caption, arrow or
 second state is added to answer them, since each is one more thing to work out: the section gets
 the other thing its note names (`docs/site/copy.md` → „The argument agent"; in an improve run,
-another the agent that drew it names), and three fresh readers read that one before it goes on.
+another the agent that drew it names), and three fresh readers read that one before it goes on; so they do where a later
+redraw changes what the picture is.
 Where that fails too, the picture goes, and the section's point goes where that passage says; in
 an improve run it is not built.
 
@@ -176,9 +178,11 @@ of the product facts that bears out what the section's words say: a concrete thi
 figure, date or line of the facts the section rests on, set as a graphic; never labels, outlines
 or boxes standing for the idea of it. Larger type, a panel round the words or more light behind
 them leaves the section as empty as it was. The graphic holds few words, no more than the
-pictures above it hold, and its words go through the copy checks as a piece's do; it shows no
-other section's example and is not the same module as a neighbour's; and the picture reader reads
-it with the redrawn screens. The close, which holds its button and what one starts with, a hero
+pictures above it hold, and its words go through the copy checks as a piece's do; it shows
+another part of the page's example than any other section does and is not the same module as a
+neighbour's; and the three readers of „Every section's picture is seen at once" and then the
+picture reader read it with the redrawn screens. One not seen at once goes, and the section stands
+as its words. The close, which holds its button and what one starts with, a hero
 the picked look leads with type alone, a section whose content is what the visitor came to use or
 to read (a form, a tool, a price table, questions and answers, a legal text), one whose pictures
 were not seen at once (above), and the footer are no such sections.
