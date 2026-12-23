@@ -190,9 +190,10 @@ The rules bind truth, never style.
 
 - **One glance:** a picture is understood in one glance, without reading; the first
   screen is won by its picture, a confident display line, a number or a quote, never by
-  paragraphs, and a section's picture is one thing a visitor would name in a few words,
-  and see at once what it has to do with the heading, with nothing in it to compare,
-  follow or decode.
+  paragraphs. A section has a picture only where there is something real to show: the
+  product in use, or what it really made, named as that. It shows what the words cannot,
+  never the heading over again. No invented company's website, shop or brand is ever
+  shown; a section with nothing real to show is words.
   Every kind of picture is open, in any style.
 - **The forms** a picture of the product may take: a designed piece, or a generated
   picture of the product's output{{captureForm}}, beside a real thing the product made, shown
@@ -200,7 +201,7 @@ The rules bind truth, never style.
   showing the product: {{picturesOwnerFixed}}
 - **The standalone test:** a piece of the product makes sense on its own — cropped from
   the page with the section's heading and lead covered, a stranger can still say in one
-  sentence what it shows and, unless its heading makes that plain at once, why it helps.
+  sentence what it shows and why it helps.
 - **True to the product in what it claims, free in how it looks:** every label and state
   is one the product shows today; a designed piece may simplify, restyle and decorate in
   the page's palette. A real screen of the product, or a result of it that the product

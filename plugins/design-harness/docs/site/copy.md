@@ -34,30 +34,20 @@ colour. Before anything else it fills the language's copy examples where they ar
     a document, a picture of the app or another picture — chosen for that proof, never a picture
     of the app by default: a benefit the visitor believes from one sentence needs no screen of
     the app, and the app is shown where seeing it is the proof. A picture is named by what a
-    visitor sees in it, in one sentence („the finished invoice, each job a line above its
-    total"), which its section's note carries. A customer's quote and the customers named
+    visitor sees in it, in one sentence („the invoice sent this morning, whole, with its total"), which its section's note carries. A customer's quote and the customers named
     are placed as `docs/site/page.md` → 3 → „Proof from peers always has a place" says.
-  - **On a page the run builds whole, what a section shows is planned with its words.** Every
-    section has a picture, a number or a quote as its carrier, and none is planned as a line alone: a page
-    whose pictures are thought of once its words stand gets decoration beside them. What the
-    picture's sentence names is **a concrete thing**, one the visitor could open, hold or point
-    at: what they end up with, what today's way leaves them with (the problem's), the one screen
-    where the point happens. An idea of the point is none: a row of labels, boxes joined by
-    lines, an outline of a page, a scene of how the product works. The sentence opens
-    with the name a friend would give that thing, and it is one the visitor sees at once has to do
-    with the heading, with nothing in it to compare, follow or decode (`docs/site/graphics.md` →
-    „Every picture of the app starts as a brief" → „What it is"). Behind it stands a second,
-    different thing, drawn where the first is not seen at once.
-    **Where the agent can name none, or neither is seen at once**
-    (`docs/site/readings.md` → „Every section's picture is seen at once"), the section shows no
-    picture. One that always stands (`docs/engine/create.md` → „What always stands"), or that the
-    owner's words or the site's structure ask for, stands as words alone, its heading set as large
-    as the look's display type. Of any other, its point becomes the one fact of the section whose thing shows it too; where none
-    does and the page needs it said, it stands as words in the same way; else it is left out. Besides such a section, these may stand
-    as words: the hero, where the picked look leads with type alone; the close; a section whose
-    content is what the visitor came to use or to read (a form, a tool, a price table, questions
-    and answers, a legal text); a section that holds a customer's quote; and one the owner's words
-    or the site's structure ask for, for which no such thing can be named.
+  - **On a page the run builds whole, the real things are listed first.** Before any proof is given
+    a picture, the agent lists what may be shown (`docs/site/graphics.md` → „Every picture of the app
+    starts as a brief" → „What is real in it"): the product's screens, what it really made. A proof
+    has a picture only where one of them shows what its words cannot; the picture's sentence names
+    that thing and where it comes from. An idea of the point is none: a row of labels, boxes joined
+    by lines, a scene of how the product works, a page or a brand of a company that does not exist.
+    Real results the product made may have a section of their own, large, which is then the page's
+    proof.
+    **A proof none of them shows gets no picture.** It stands as words, its heading and one sentence,
+    or becomes the one fact of a neighbour; two or three such proofs that belong together stand side
+    by side as one section. No picture is made up to fill a section. The problem is such a section
+    as a rule.
   - **One proof per thing shown.** Two proofs whose best carrier is the same thing of the app —
     the same screen, record or object, such as the report one click sends, a report for each
     client and what a report holds — are one proof with one section, kept where the
@@ -71,8 +61,7 @@ colour. Before anything else it fills the language's copy examples where they ar
   claim and its source alone, with no list of what the line must not say (`docs/site/page.md` →
   3 → „True, and not hedged" is the one test) — and no wording: no phrase in the page's language
   and no candidate line; and, where the proof's carrier is a picture, its sentence on what a
-  visitor sees in it, a description for the owner and never a line of the page, and, on a page built
-  whole, a second sentence, apart, naming the thing that stands behind it. Every later step
+  visitor sees in it, a description for the owner and never a line of the page. Every later step
   checks a line against its note.
 - **Which lines change.** The headline, the hero's lead and each section's heading and lead are
   kept by default. A line changes only when it fails a named test — the substance test (vague,
@@ -166,8 +155,8 @@ says its own reason for it. What reaches it in a later round comes through the b
 argument's name in lower case, hyphens for spaces), in the form `design-harness copy-sheet
 --help` gives: every line a visitor would read, its runners-up under it, and nothing of the
 pictures, which the writer is not told of. The orchestrator then adds a `Picture` line to each
-section whose proof has a picture as its carrier, holding the note's first sentence on what a visitor
-sees in it, never the thing behind it, copied as given, in the language the run speaks with the owner. Every later change
+section whose proof has a picture as its carrier, holding the note's sentence on what a visitor
+sees in it, copied as given, in the language the run speaks with the owner. Every later change
 is put there by the orchestrator, and what is drawn and built takes its lines from there. It is
 not the evaluator's copy file, which has a form of its own.
 

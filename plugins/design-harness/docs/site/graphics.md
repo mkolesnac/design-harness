@@ -15,18 +15,7 @@ content are settled together, the picture first: a visual idea opens the brief a
 fill it, and a screen never fits the app into a shape drawn without either. One short block per
 picture, in the scratchpad:
 
-- **What it is**, first, in the few words a friend would name it with: „a payment card", „an email
-  being written", „a list with every line ticked but the last". A picture is **one thing**, known
-  from the visitor's own life or work, and what it has to do with its heading is clear the moment
-  it is seen. It is never something to work out: no two states, versions or pages to compare, no
-  steps to follow, no arrow, no label that must be read to know what one is looking at, no term
-  the site's visitor does not use. Several of one kind side by side are one thing (a row of
-  finished invoices) as long as nothing has to be found between them. A heading about what never
-  happens, or what happens over time („nothing is sent without you", „it remembers"), gets no
-  scene that acts it out: the thing is one moment of it (the question asked before the invoice is
-  sent), or there is none (`docs/site/copy.md` → „The argument agent"). The hero's picture is
-  judged with its headline instead (`docs/site/readings.md`).
-- **The look at a glance:** what a visitor sees in one glance before reading a word — the
+- **The look at a glance**, first: what a visitor sees in one glance before reading a word — the
   shape the claim takes (a number, a date, a grid of marks, a stack, a document, a map, an illustration with the app's object set into it), the
   piece's surface (white, tinted, deep, glass, or an illustration inside the piece's own box)
   and the one thing that makes it this picture rather than a list. A picture's example usually
@@ -63,7 +52,24 @@ picture, in the scratchpad:
      sign-up and nothing sent to anyone, by the agent that writes the brief, before it, into the
      scratchpad; for a product that makes what the run itself is making,
      the run's own work, as it really came out;
-  4. one drawn from the product facts, its customer invented and called an example.
+  4. the product's own screen or outcome drawn from the product facts, where it shows no company but
+     the product's own.
+
+  **Where none of these carries the claim there is no picture**, and the section stands as words
+  (`docs/site/copy.md` → „The argument agent"). The brief names the file, the screen or the line of
+  the facts its picture comes from; a picture that has none is not drawn.
+
+  **No invented company.** No picture shows a website, a shop, a brand, an advertisement or any other
+  design of a company that does not exist, labelled an example or not: a visitor takes it for the
+  page's own subject and cannot tell what it has to do with the product. A design the product makes
+  for its customers is shown only as one it really made (2 or 3), with a few words beside it saying
+  whose it is and that the product made it. Names and figures an app's screen or a document holds, as
+  an account would hold them, are the app's data and no company; they stand small.
+
+  **A picture adds, and never retells its heading.** It shows what words cannot: the product in use,
+  or what came out of it. A scene that acts the heading out, and a bubble, a badge, a note or a label
+  laid over a thing to say the heading again, are not drawn: with those words taken off, what is left
+  must still be the product's own and worth looking at.
 
   A real thing is shown as it is: cropped to the part that carries the claim, on the section's
   ground, its words and figures unchanged. It shows no person's or customer's name or data that
@@ -109,10 +115,7 @@ picture, in the scratchpad:
   dates and states — each one an account of the app could hold (the demo account the owner names
   when the `ui` surface's sign-in is saved, where there is one) and every state one the app
   shows, checked against the app's code (`PRODUCT.md`'s pictures' rules), or, where nothing of
-  the app is at hand, against the product facts. A customer invented for a picture (its name,
-  its page, its document) is called an example, in two or three words set beside the first
-  picture that shows it and beside each later one a visitor could take for a real customer's:
-  the agent that draws the piece writes them, and they are checked with the piece's own words.
+  the app is at hand, against the product facts. No customer company is invented for a picture („What is real in it", above).
 - **The first look:** the one thing a visitor notices first, in a sentence. The blind reading is
   checked against it.
 - **The staging**, in a picture agent's brief alone: how much of the screen it shows, the scale
@@ -134,23 +137,15 @@ picture, in the scratchpad:
   screen's: the agent that draws the screen writes the brief's look at a glance from them and
   leaves the staging out.
 
-**One example for the whole page.** Where its pictures need a customer, they share one, invented
-once and met first in the first picture that needs it, and each shows another thing of it (in an
-improve run, the one the page has): a new
-company in every section is one more stranger for the visitor to place, and each takes the page for
-a moment. Only a kind of thing that customer could not have takes another. In no section is the
-example what the picture is seen as: `docs/site/look.md` → 3a → „An invented example never leads the
-page" holds for every picture of the page.
-
 **No two pictures of a page show the same thing.** The agent that draws a page's screens reads
 its pictures side by side twice: as briefs before any is drawn, and as drawn pieces, from the
 screens' crops, once every reader's redraws are done, since a redraw that answers one reader can
 carry a piece onto another's content (a hero redrawn to show the folder the next section shows).
-A picture that draws another's records, or the same part of the same example, the hero's included,
-is redrawn with another part of it, or, on a page the run builds whole, its section is cut where the other
-already carries that proof, the section's lines leaving with it (in an improve run the finding
-goes to the report). A piece redrawn here goes to the three readers who say whether it is
-seen at once and to the picture reader once more, its screen to the section reader once more, the hero's to the headline reader once more too
+A picture that draws another's records or the same real thing, the hero's included, is redrawn with
+another real thing or another part of it, or goes, its section standing as words; on a page the run
+builds whole the section is cut where the other already carries that proof, its lines leaving with it
+(in an improve run the finding goes to the report). A piece redrawn here goes to the picture reader once more and its screen to the
+section reader once more, the hero's to the headline reader once more too
 (`docs/site/readings.md`).
 
 ## How much a screen asks the visitor to read
@@ -185,11 +180,7 @@ all three.
 
 A visitor reads less the further they scroll, so a screen's picture asks for no more reading
 than those above it. A point that no picture can show without being read is carried by a number,
-a quote or, on a page that stands, a display line instead (on a page built whole no section is
-planned as a line alone, and one stands as words only where `docs/site/copy.md` → „The argument
-agent" says so; one placed too quiet at C still gets its
-graphic, which then shows what the visitor ends up with: `docs/site/readings.md` → „Judged
-against the calibration gallery, not counted").
+a quote or, on a page that stands, a display line instead (on a page built whole: `docs/site/copy.md` → „The argument agent").
 
 ## A picture of the app on a first screen
 
@@ -368,12 +359,12 @@ is not redrawn, and the report says so.
 
 ## Graphics built in the page, and their motion
 
-A page may carry pictures made in its own code — a number on a field, a thing drawn from
-the tokens, a loop that moves — the way anything that must move is drawn in code
+A page may carry pictures made in its own code — a diagram, a composition of chips, icons and
+labels, a loop that moves — the way a comp's diagram or anything that must move is drawn in code
 rather than as a generated image (`docs/engine/directions.md` → „Drawing a direction" → „Code or
 picture"). Each shows a fact the page states (`PRODUCT.md` → Voice: a picture that claims
 something shows a fact) in real content („How much a screen asks the visitor to read", above),
-never as labels, arrows or steps to follow, and is true in its words: the visitor's own
+never as labels and arrows between empty shapes, and is true in its words: the visitor's own
 material and questions, or a data source the product really reads, named in text. A field drawn
 in code and a seam between two grounds (below) are atmosphere: they show no fact and claim none, and are not put beside the
 craft bar's pictures.
