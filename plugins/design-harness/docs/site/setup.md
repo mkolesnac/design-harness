@@ -389,9 +389,9 @@ question waits with them, in the call after.
      with where it is>" — „Yes, show them", „No, draw examples instead" (its description: „The
      pictures then show an invented customer, called an example"), then „Leave it open". What the
      owner types under „Other" names what may be shown and what may not.
-   - **Nothing found:** no question; the found list's line of what was not found names it, „real
-     things your product made (the pictures will show drawn examples)", and one the owner gives by
-     correcting that line may be shown.
+   - **Nothing found:** no question. Where the project has no app whose screens can be shown, the
+     found list's line of what was not found names it, „real things your product made (the pictures
+     will show drawn examples)", and one the owner gives by correcting that line may be shown.
 
 Every open question is a line `Open — needs the owner: <what is missing, in a few words>`.
 
@@ -555,7 +555,8 @@ sold worldwide."); `{{date}}` today.
   Where the kept facts' „Stage" line is missing or says otherwise than topic 1's answer („being
   built" and „an idea" both say what early access says), that line is one of the report's Open
   lines, in full, with `/design-harness:improve-site the stage: <launched | early access |
-  waitlist>`, which writes it there.
+  waitlist>`, which writes it there. One line is added all the same: where the kept facts hold no
+  „May be shown" line, topic 8's, under their „Stage" line, or under the stamp where they have none.
 - **`<folder>/audience/personas.md`** from `personas.template.md`: one card per visitor
   named in topic 3 — `## <the visitor, in a few words>`, then `Market: <market>.`
   (`Market: worldwide.` for a product sold worldwide), then who they are; what they do today

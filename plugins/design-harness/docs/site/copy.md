@@ -47,8 +47,10 @@ colour. Before anything else it fills the language's copy examples where they ar
     the heading true in it, so that a visitor who sees the two together needs no third thing.
     **Where the agent can name none, the section is not kept for its words**: its point becomes
     the one fact of the section whose thing shows it too, or is left out. These alone may stand
-    as words: the close, the questions and answers, a section that holds a customer's quote, and
-    one the owner's words or the site's structure ask for, for which no such thing can be named.
+    as words: the hero, where the picked look leads with type alone; the close; a section whose
+    content is what the visitor came to use or to read (a form, a tool, a price table, questions
+    and answers, a legal text); a section that holds a customer's quote; and one the owner's words
+    or the site's structure ask for, for which no such thing can be named.
   - **One proof per thing shown.** Two proofs whose best carrier is the same thing of the app —
     the same screen, record or object, such as the report one click sends, a report for each
     client and what a report holds — are one proof with one section, kept where the
@@ -312,7 +314,8 @@ what it claims, free in how it looks). A title lettered on a document is not rew
 fails, the piece shows another of the account's documents whose title passes. A string still
 failing is printed beside its picture with the check's words; when the `claude` CLI cannot run
 the strings are marked „not evaluated". A composed capture is neither reworded nor sent through
-these checks (`docs/site/app-pictures.md` → „Its words").
+these checks (`docs/site/app-pictures.md` → „Its words"). Nor is a real thing the product made: words in it a
+visitor would not understand are cropped out, or another thing is taken.
 
 ## The proofreader
 

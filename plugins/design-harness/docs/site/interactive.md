@@ -251,7 +251,9 @@ In this order, the maker resumed at most once for the words and once for the res
    the app is read blind"), by three readers. It fails where two cannot say what it shows or why
    it helps, or, while the product is not open yet and nothing of it is at hand
    (`docs/site/graphics.md` → „Every picture of the app starts as a brief" → „The screen"),
-   where one calls it a real app piece. The readers say whether it is understood, never whether
+   where one calls it a real app piece. What a reader says stands in for content, or looks like a
+   placeholder, a template or something made by AI, goes to the maker with the rest and fails
+   nothing here. The readers say whether it is understood, never whether
    it is worth having.
 
    What 2 missed, why 3 failed and what all three stumbled over go to the maker together, once.

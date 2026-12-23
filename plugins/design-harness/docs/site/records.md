@@ -193,7 +193,8 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
     argument agent"). Every kind of picture is open, in any style.
   - **The forms** a picture of the app may take — a designed piece, a generated picture of the
     app's output, and, where the project has a `ui` surface, a composed capture
-    (`docs/site/app-pictures.md`) — and what the owner fixes about showing the app.
+    (`docs/site/app-pictures.md`), beside a real thing the product made, shown as itself where the
+    product facts' „May be shown" line names it — and what the owner fixes about showing the app.
   - **The standalone test:** a piece of the app makes sense on its own — cropped from the page
     with the section's heading and lead covered, a stranger can still say in one sentence what it
     shows and why it helps; the reading is written down by a reader who has seen neither its

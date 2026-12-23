@@ -4,8 +4,8 @@ Read only where the project has a `ui` surface (`surfaces.<u>.kind` `ui` in the 
 a picture of the app may also be a **composed capture**, a tightly cropped detail of a real
 screen of the app, captured from that surface signed in as the demo account the owner names at
 that time. Where the project has no `ui` surface no capture is taken, no brief carries one, and
-the pictures of the app are designed pieces and generated pictures alone (`docs/site/core.md` →
-its opening); a designed piece is then checked against what `docs/site/graphics.md` → „Every
+the pictures of the app are designed pieces, generated pictures and the real things the product
+made that may be shown (`docs/site/graphics.md` → „What is real in it") alone; a designed piece is then checked against what `docs/site/graphics.md` → „Every
 picture of the app starts as a brief" → „The screen" names (something the product made or shows,
 else the product facts) rather than against a capture, and nothing below applies.
 
