@@ -34,7 +34,8 @@ pictured document or message included), or a card of text (`PRODUCT.md`'s pictur
 **A piece fails** when the reader cannot say what it shows; names a thing but not why it helps;
 notices first something other than its brief's first look; names lettering in it it cannot read
 (the small lines of a thing made of text aside: `docs/site/graphics.md` → „How much a screen
-asks the visitor to read"); calls it only a card of text; or, while the product is not open yet
+asks the visitor to read"); names something in it that stands in for content (grey bars, an empty
+card or frame, a sample picture, filler words: the same passage); calls it only a card of text; or, while the product is not open yet
 and nothing of it is at hand (`docs/site/graphics.md` → „Every picture of the app starts as a
 brief" → „The screen"), calls it a real app piece. This reading judges whether a piece is
 understood, not how much it holds: a redraw that adds to a piece to answer it is put beside the

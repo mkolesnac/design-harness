@@ -132,10 +132,19 @@ size its picture holds only the few words that carry the point (a name, a number
 line), about fifteen at most, which its brief names; an app's rows, names and figures, seen as a
 screen and not read line by line, are not counted, while sentences and lists of phrases are.
 
+**Everything a picture shows is real content.** Each line, card, field and picture in it holds
+what it would hold in use: its words, its figures, its finished picture. Nothing stands in for
+content that is not there: no grey bars for lines of text, no empty card, box or frame, no
+sample picture, no filler words, no outline or blur of a page. Where there is more of the thing
+than can be filled so, the picture shows less of it: the crop goes closer, until all it shows is
+real and the part that carries the claim is large enough to read where the section stands.
+
 **A thing made of text** (a page, a document, a sheet of versions) is there to be seen: it
-stands whole and small, or cropped, so that its design shows and not its lines, drawn finished
-all the same, and the one part that carries the claim stands large. Such a thing's small lines
-are its design and not its lettering: no reader's word that they cannot be read, no lettering
+stands cropped and large, so that its design shows and not its lines, and the one part that
+carries the claim stands large in it. It stands whole and small only where the claim is how it
+looks as a whole or how many there are, and several are then each a different finished design,
+never one layout in other colours. Such a thing's small lines are real words, and are its design
+and not its lettering: no reader's word that they cannot be read, no lettering
 check and no 14 px floor fails the piece for them, while the part that stands large answers to
 all three.
 
@@ -325,9 +334,10 @@ A page may carry pictures made in its own code — a diagram, a composition of c
 labels, a loop that moves — the way a comp's diagram or anything that must move is drawn in code
 rather than as a generated image (`docs/engine/directions.md` → „Drawing a direction" → „Code or
 picture"). Each shows a fact the page states (`PRODUCT.md` → Voice: a picture that claims
-something shows a fact) and is true in its words: the visitor's own material and questions, or a
-data source the product really reads, named in text. A field drawn in code and a seam between
-two grounds (below) are atmosphere: they show no fact and claim none, and are not put beside the
+something shows a fact) in real content („How much a screen asks the visitor to read", above),
+never as labels and arrows between empty shapes, and is true in its words: the visitor's own
+material and questions, or a data source the product really reads, named in text. A field drawn
+in code and a seam between two grounds (below) are atmosphere: they show no fact and claim none, and are not put beside the
 craft bar's pictures.
 
 A direction's or a composition's card names no part that follows the pointer or answers a drag:
