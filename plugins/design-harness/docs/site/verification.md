@@ -77,9 +77,9 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   alone, the piece still makes sense; every picture of the app on the page — new, redrawn,
   reframed or untouched — has its place beside the craft-bar sites' product pictures read and
   reported, and one the build touched that ranks more than three places lower than before the
-  build is a miss (`docs/site/readings.md` → „Beside the craft bar"); a document shown is as
-  `PRODUCT.md`'s pictures' rules say a document shown is — its template's text with the demo
-  account's data, no placeholder, no row invented. Composed captures at their band:
+  build is a miss (`docs/site/readings.md` → „Beside the craft bar"); a document drawn is
+  its template's text with the demo account's data, no placeholder, no row invented, and a real one
+  stands unchanged. Composed captures at their band:
   `docs/site/app-pictures.md` → „The scale, measured".
 - **Generated pictures:** no lettering but the short words lying in the scene that the picture's
   sources record lists, each read letter by letter on the render (`docs/site/graphics.md` → „A

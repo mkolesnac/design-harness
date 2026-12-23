@@ -34,7 +34,7 @@ colour. Before anything else it fills the language's copy examples where they ar
     a document, a picture of the app or another picture — chosen for that proof, never a picture
     of the app by default: a benefit the visitor believes from one sentence needs no screen of
     the app, and the app is shown where seeing it is the proof. A picture is named by what a
-    visitor sees in it, in one sentence („the invoice sent this morning, whole, with its total"), which its section's note carries. A customer's quote and the customers named
+    visitor sees in it, in one sentence („the invoice sent this morning, its total large"), which its section's note carries. A customer's quote and the customers named
     are placed as `docs/site/page.md` → 3 → „Proof from peers always has a place" says.
   - **On a page the run builds whole, the real things are listed first.** Before any proof is given
     a picture, the agent lists what may be shown (`docs/site/graphics.md` → „Every picture of the app
@@ -44,7 +44,8 @@ colour. Before anything else it fills the language's copy examples where they ar
     by lines, a scene of how the product works, a page or a brand of a company that does not exist.
     Real results the product made may have a section of their own, large, which is then the page's
     proof; its heading or lead says once that the product made them.
-    **A proof none of them shows gets no picture.** It stands as words, its heading and one sentence,
+    **A proof none of them shows gets no picture of the product.** It stands as words, its heading and
+    one sentence, on a picture of the visitor's world where the look uses them,
     or becomes the one fact of a neighbour; two or three such proofs that belong together stand side by side
     as one section, each under its own heading. No picture is made up to fill a section. The problem is such a section
     as a rule.
@@ -294,7 +295,7 @@ heading inside it, a message's subject and lines, a title lettered on a sheet �
 copy checks before the piece is built, placed on a first screen, or built into a coded language
 pair. A document drawn in a piece is the exception: its body keeps its template's wording, and
 only what a visitor reads of it at a glance — its title, the name it is made out to, the date, a
-heading lettered on it — is checked (`PRODUCT.md`'s pictures' rules on a document shown); a
+heading lettered on it — is checked; a
 title lettered on a document is its template's title, or the app's own name for the document
 where the printed one carries no title line, declared in the brief.
 

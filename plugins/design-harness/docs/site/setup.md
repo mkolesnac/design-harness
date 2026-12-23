@@ -385,7 +385,7 @@ question waits with them, in the call after.
    account the owner names for them settles it (`docs/site/app-pictures.md`).
    - **Something found or possible** is one question, in the found list's call: „May the site show
      these real things your product made, or makes while the site is built? <each in a few words,
-     with where it is>" — „Yes, show them", „No" (its description: „Sections with nothing real to show are then words, without a picture"), then „Leave it open". What the
+     with where it is>" — „Yes, show them", „No" (its description: „Sections with nothing real to show are then words, without a picture of the product"), then „Leave it open". What the
      owner types under „Other" names what may be shown and what may not.
    - **Nothing found:** no question. Where the project has no app whose screens can be shown, the
      found list's line of what was not found names it, „real things your product made (sections with nothing real to show will be words)", and one the owner gives by correcting that line may be shown.

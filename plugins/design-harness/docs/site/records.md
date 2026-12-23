@@ -106,7 +106,8 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
     asking for access.
   - **What stays true:** the page claims only what the facts name as a capability, and never a
     customer, a testimonial or a number the product does not have.
-  - **Its pictures** show a real screen or result of the product wherever there is one.
+  - **Its pictures** show a real screen or result of the product wherever there is one that
+    may be shown (`docs/site/graphics.md` → „What is real in it").
 - **Brand Commitments** — three words the visitor must come away believing; what the owner has
   fixed about the look itself, dated; and the subsections below.
 - **Perception checks** any composition passes — what the visitor must be able to see, never how a
@@ -196,7 +197,7 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
     (`docs/site/app-pictures.md`), beside a real thing the product made, shown as itself where the
     product facts' „May be shown" line names it — and what the owner fixes about showing the app.
   - **The standalone test:** a piece of the app makes sense on its own — cropped from the page
-    with the section's heading and lead covered, a stranger can still say in one sentence what it
+    with the section's heading and lead covered (a real thing the product made is read with them), a stranger can still say in one sentence what it
     shows and why it helps; the reading is written down by a reader who has seen neither its
     maker's brief nor the page's words, and one that names a thing but not why it helps fails
     (`docs/site/readings.md` → „Every picture of the app is read blind").

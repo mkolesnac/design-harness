@@ -191,7 +191,7 @@ The rules bind truth, never style.
 - **One glance:** a picture is understood in one glance, without reading; the first
   screen is won by its picture, a confident display line, a number or a quote, never by
   paragraphs. A picture of the product stands only where there is something real to show: the
-  product in use, or what it really made, named as that. It shows what the words cannot,
+  product in use, or what it really made, which its section's heading or lead says once. It shows what the words cannot,
   never the heading over again. No invented company's website, shop or brand is ever
   shown; a section with nothing real to show is words, or stands on a picture of the visitor's
   world.
@@ -201,7 +201,7 @@ The rules bind truth, never style.
   as itself where the product facts' „May be shown" line names it. What the owner fixes about
   showing the product: {{picturesOwnerFixed}}
 - **The standalone test:** a piece of the product makes sense on its own — cropped from
-  the page with the section's heading and lead covered, a stranger can still say in one
+  the page with the section's heading and lead covered (a real thing the product made is read with them), a stranger can still say in one
   sentence what it shows and why it helps.
 - **True to the product in what it claims, free in how it looks:** every label and state
   is one the product shows today; a designed piece may simplify, restyle and decorate in

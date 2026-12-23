@@ -13,8 +13,8 @@ whose answers it acts on; when each reading runs and what follows from it is `do
 A blind reader judges what a visitor sees, because a reviewer who has read a brief or a spec
 fills in what a visitor cannot. Each is a separate call of `design-harness blind-read --question
 <name>`, which reads no CLAUDE.md and no file but its pictures: it has not seen the brief, the
-first screens, the spec, a component's header comment, the product facts, the page's words or
-another reader's answer. The agent that captured the pictures prepares them; the orchestrator
+first screens, the spec, a component's header comment, the product facts, the page's words (but a real result's heading and
+lead, where a reading below names them) or another reader's answer. The agent that captured the pictures prepares them; the orchestrator
 runs the reading, but where a passage gives it to the directions agent.
 
 - **Each picture reaches the reader as its own file at its own size**, never shrunk onto a
@@ -90,11 +90,11 @@ the section asks it to read, the words in its pictures counted.
   second and a third proof standing under the first one's heading);
 - a block stands apart: the reader cannot connect it to the heading and lead or to another block
   (a second picture with nothing leading to it, a caption far from what it explains);
-- a picture has a caption or a label that says what it is, whose it is or which of several: the line
-  goes, and another arrangement is taken (`docs/site/graphics.md` → „Every picture of the app starts
+- a picture has a caption or a label that says what it is, whose it is or which of several (the name of who said a quote, beside their
+  photograph, aside): the line goes, and another arrangement is taken (`docs/site/graphics.md` → „Every picture of the app starts
   as a brief" → „The arrangement");
-- the reader cannot say what the things in a picture are to each other, or only words told them:
-  the cure is the same;
+- the reader cannot say what the things in a picture are to each other, or only words told them (the
+  words of an app's own screen aside): the cure is the same;
 - a picture in it shows a website, a shop, a brand or an advertisement of another company, and the section's heading or lead does not say that the product made it (the row of customers
   named aside);
 - a picture in it only says its heading again, in a bubble, a badge, a note or a scene, and the
@@ -160,7 +160,7 @@ neighbour (`docs/site/copy.md` → „The argument agent").
 ## Beside the craft bar
 
 How finished our pictures look, and only that. Every picture of the app and every graphic built
-in the page — a number on a field, a set of chips, a timeline, a diagram; a field drawn in code,
+in the page — a number on a field, a loop that moves; a field drawn in code,
 a seam and a picture of the visitor's world aside — is cropped at the judging viewport (a moving
 one as its filmstrip's frames), whole, with the ground it stands on and whatever of it lies past
 that ground's edge, and clear of the words beside it, since a crop of one element's box cuts a

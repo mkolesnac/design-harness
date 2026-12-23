@@ -75,7 +75,7 @@ repository's README, docs, examples and saved output where they are of the produ
 
 It lists what the product REALLY has to show: its own screens and what it puts out (a report, a
 message, a file, a result), real inputs, the states of one thing over time, the many things it
-handles. It opens the files and the pictures, and notes of each what a buyer learns from it, how
+handles. A real thing the product made is material only where it may be shown (`docs/site/graphics.md` → „What is real in it"). It opens the files and the pictures, and notes of each what a buyer learns from it, how
 many real items it holds and how it looks.
 
 It keeps the one a buyer would lean in to read. That holds at least five real items, or two or

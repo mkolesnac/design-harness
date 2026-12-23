@@ -54,7 +54,8 @@ picture, in the scratchpad:
      scratchpad; for a product that makes what the run itself is making,
      the run's own work, as it really came out;
   4. the product's own screen or outcome drawn from the product facts, where it shows no company but
-     the product's own.
+     the product's own, and only where the owner's words ask for such a picture or the page has it
+     already: a page built whole plans none.
 
   **Where none of these carries the claim there is no picture of the product**, and the section stands as words
   (`docs/site/copy.md` → „The argument agent"). The brief names the file, the screen or the line of
@@ -238,8 +239,7 @@ from its letter, as some serif faces draw it) is put to a second blind call on a
 word alone, enlarged, and its reading decides; a doubt it raises again counts as a mismatch. A
 call that errors or returns no transcript is taken once more and then treated, for that picture,
 as the blind call not running. The agent also opens each render for a stamp, a signature, a
-seal, a logo or a person's name. A misspelt, unreadable or extra word (the small lines of a
-thing made of text aside: above), or one of those marks, means a new render, at most two renders
+seal, a logo or a person's name. A misspelt, unreadable or extra word, or one of those marks, means a new render, at most two renders
 per picture in a round; one still failing after them is drawn in HTML instead, to the same
 brief, the reason printed beside it. A round is the picture's first draw, a redraw after its
 readers, or the owner's correction. Where the blind call cannot run, no lettering is verified,
