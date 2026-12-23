@@ -2,8 +2,8 @@
 
 The marketing site of {{productName}}, in `{{folder}}/`: {{stackShort}}. It is a
 design-harness surface (`{{surface}}` in the settings file `design-harness.json` at the
-project root, which `design-harness setup` writes), designed with
-`/design-harness:improve`, whose runs read this
+project root, which `design-harness setup` writes), made or designed with
+`/design-harness:create-site` and `/design-harness:improve-site`, whose runs read this
 file because `PRODUCT.md` → „Design-run instructions" names it. A plugin doc named here
 is read at the path `design-harness docs path <name>` prints.
 

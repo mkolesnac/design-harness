@@ -3,7 +3,7 @@
  * unit-tested (`page-text.test.mjs`): the argument parsing and the HTML-to-text
  * outline.
  *
- * The CLI exists because every whole-site design run had its inventory and its
+ * The CLI exists because every design run on a site had its inventory and its
  * argument-and-copy agent write an HTML stripper by hand to read a page's words
  * in rendered order, each a few turns and one call per page.
  *

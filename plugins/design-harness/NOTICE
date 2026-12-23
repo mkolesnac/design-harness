@@ -22,8 +22,8 @@ Derived works, changed: the guides the plugin's runs used were rewritten as the
 plugin's own text, under the same license, each naming the guides it was
 derived from and what it left out: docs/engine/assessments.md and
 docs/engine/refuse.md (critique, polish, craft floor), docs/engine/directions.md
-with docs/ui/operate.md, docs/site/persuade.md and docs/readme/read.md
-(new-work, shape, visualize, the three mode guides), docs/engine/fixes.md (the
+with docs/site/persuade.md and docs/ui/core.md -> "An app's screens"
+(new-work, shape, visualize, two mode guides), docs/engine/fixes.md (the
 fix playbooks clarify, layout, typeset, distill, quieter, bolder, colorize,
 adapt, harden, onboard, animate, delight, optimize) and docs/engine/setup.md ->
 "DESIGN.md" (document). The code of tools/context/, tools/concept-seed/,

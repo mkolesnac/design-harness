@@ -29,7 +29,7 @@ import { basename, join, resolve, sep } from 'node:path';
 
 import { PLUGIN_ROOT } from '../../lib/config.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
-import { NOTES_FILE, REPORTED_MAX_DAYS, holderOf, isReported, isTextFile, mergeBlockers, movePaths, newId, notesHoldStep, otherPluginRoots, porcelainPaths, withStep } from './runLib.mjs';
+import { COMMANDS, NOTES_FILE, REPORTED_MAX_DAYS, holderOf, isReported, isTextFile, mergeBlockers, movePaths, newId, notesHoldStep, otherPluginRoots, porcelainPaths, withStep } from './runLib.mjs';
 
 const RUNS = 'runs';
 /** Folders never copied: installed packages and clones are fetched again, not saved. */
@@ -353,7 +353,7 @@ function heldRun(stateDir, id, me) {
   return run;
 }
 
-export function startRun(ctx, { command, surface, scope, words, auto, scratch, replace, 'part-of': partOf }, me, now = new Date()) {
+export function startRun(ctx, { command, surface, scope, words, scratch, replace, 'part-of': partOf }, me, now = new Date()) {
   if (partOf && !readRun(ctx.stateDir, partOf)) throw new HarnessError(`no saved run ${partOf} to be part of`, { exitCode: 2 });
   const earlier = replace ? readAnswers(ctx.stateDir, replace) : [];
   if (replace) discardRun(ctx, replace, me);
@@ -363,7 +363,7 @@ export function startRun(ctx, { command, surface, scope, words, auto, scratch, r
   const folder = join(resolve(scratch), id);
   mkdirSync(folder, { recursive: true });
   const run = {
-    version: 1, id, command, surface: surface ?? null, scope: scope ?? null, words: words ?? '', auto: Boolean(auto),
+    version: 1, id, command, surface: surface ?? null, scope: scope ?? null, words: words ?? '',
     partOf: partOf ?? null,
     created: now.toISOString(), taken: now.toISOString(),
     session: me.session, pid: me.pid, pidStart: me.pidStart,
@@ -392,7 +392,7 @@ export function saveRun(ctx, { id, step, enteredTree }, me) {
       branch: tryGit(['symbolic-ref', '--short', '-q', 'HEAD'], ctx.projectRoot),
       own: Boolean(enteredTree) || (same && run.tree.own),
       head: step || !same ? git(['rev-parse', 'HEAD'], ctx.projectRoot) : run.tree.head,
-      // Where the run's commits begin: a sync's worktree starts at another commit than its session's.
+      // Where the run's commits begin: a creation's worktree starts after its record does.
       start: same ? run.tree.start : git(['rev-parse', 'HEAD'], ctx.projectRoot),
     };
     if (step && run.tree.own) keepTree(ctx.projectRoot, stepRef(run.id), `design-harness: run ${run.id} after ${step}`);
@@ -409,15 +409,20 @@ export function saveRun(ctx, { id, step, enteredTree }, me) {
   return { run, copied };
 }
 
+/** Whether this version saves runs of the kind: a creation, or a part of one. */
+const isKept = (run) => Boolean(run.partOf) || COMMANDS.includes(run.command);
+
 /**
  * A reported run whose branch is merged or gone, or that nobody came back to, is over: its
  * record goes, its branch stays. A branch `run merge` merged is the run's own doing, at its
  * report, while the owner may still ask for changes: that run is over once its branch is gone
- * (or `run finish` drops it), or nobody came back to it.
+ * (or `run finish` drops it), or nobody came back to it. A run of a kind that is not saved
+ * (an earlier version of the plugin's) cannot be gone on with, and goes after the same days.
  */
 function isOver(ctx, run, now) {
-  if (!isReported(run)) return false;
+  if (!isReported(run) && isKept(run)) return false;
   if (now - savedAt(ctx.stateDir, run) > REPORTED_MAX_DAYS * 86400000) return true;
+  if (!isKept(run)) return false;
   if (!run.tree?.branch) return false;
   const head = branchHead(ctx.mainTree, run.tree.branch);
   if (head === null) return true;
@@ -434,7 +439,7 @@ function markMerged(ctx, branch) {
 
 /**
  * The unfinished runs, the last saved first. A run that is part of another (a creation's
- * setup, its design runs) is listed only with `partOf`, its whole's id: it is gone on with
+ * jobs) is listed only with `partOf`, its whole's id: it is gone on with
  * through that run, never alone. A part whose whole is gone is dropped.
  */
 export function listRuns(ctx, { command, all, 'part-of': partOf }, me, now = Date.now()) {
@@ -447,10 +452,8 @@ export function listRuns(ctx, { command, all, 'part-of': partOf }, me, now = Dat
       drop(ctx, run);
       continue;
     }
-    if ((run.partOf ?? null) !== (partOf ?? null)) continue;
-    // A setup saved by a plugin older than 4.0.0 was started by its own command, `init`.
-    const kind = run.command === 'init' ? 'setup' : run.command;
-    if ((command && kind !== command) || (!all && isReported(run))) continue;
+    if (!isKept(run) || (run.partOf ?? null) !== (partOf ?? null)) continue;
+    if ((command && run.command !== command) || (!all && isReported(run))) continue;
     rows.push({ run, holder, saved: savedAt(ctx.stateDir, run), answers: readAnswers(ctx.stateDir, run.id) });
   }
   return rows;

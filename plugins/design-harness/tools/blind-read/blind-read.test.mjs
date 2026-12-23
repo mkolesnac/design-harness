@@ -29,7 +29,7 @@ import {
 afterAll(cleanup);
 
 const QUESTIONS_DIR = join(PLUGIN_ROOT, 'tools', 'questions');
-const DEFAULT_FOLDERS = ['approved', 'liked', 'references', 'too-quiet', 'too-loud', 'too-analogue', 'wireframe-like', 'anchors'];
+const DEFAULT_FOLDERS = ['approved', 'references', 'too-quiet', 'too-loud', 'too-analogue', 'wireframe-like', 'anchors'];
 
 describe('parseBlindReadArgs', () => {
   test('reads the question, the options and each labelled group', () => {
@@ -108,7 +108,7 @@ describe('assembling the question', () => {
   });
 
   test('another kind is the body alone, its placeholders filled', () => {
-    expect(assembleQuestion({ body: 'Folders:\n{{verdictFolders}}', kind: 'gallery', preset: en, values })).toMatch(/^Folders:\n- `approved` and `liked`/);
+    expect(assembleQuestion({ body: 'Folders:\n{{verdictFolders}}', kind: 'gallery', preset: en, values })).toMatch(/^Folders:\n- `approved` — pages/);
     expect(assembleQuestion({ body: 'Plain.', kind: null, preset: en, values })).toBe('Plain.');
   });
 
@@ -127,19 +127,20 @@ describe('assembling the question', () => {
   });
 
   test("the verdict folders are the gallery's subfolders, the usual ones first, else the usual ones", () => {
-    expect(verdictFoldersOf(['too-busy', 'anchors', 'liked', '.git', 'approved'])).toEqual(['approved', 'liked', 'anchors', 'too-busy']);
+    expect(verdictFoldersOf(['too-busy', 'anchors', 'liked', '.git', 'approved'])).toEqual(['approved', 'anchors', 'liked', 'too-busy']);
     expect(verdictFoldersOf([])).toEqual(DEFAULT_FOLDERS);
     expect(verdictFoldersOf(null)).toEqual(DEFAULT_FOLDERS);
   });
 
   test('the gallery lists the verdict folders it is given, never the anchors', () => {
     expect(galleryFolderLines(DEFAULT_FOLDERS).split('\n')).toEqual([
-      "- `approved` and `liked` — pages the site's owner kept;",
+      "- `approved` — pages the site's owner kept;",
       "- `references` — sections of other companies' websites the owner pointed at for their finish;",
       '- `too-quiet`, `too-loud`, `too-analogue` and `wireframe-like` — pages the owner turned down for that reason (too analogue: read as stationery or a brand from the past rather than software; wireframe-like: read as a wireframe, a generated template or a dashboard rather than a finished site);',
     ]);
-    expect(galleryFolderLines(['liked', 'too-busy', 'kept-for-later']).split('\n')).toEqual([
-      "- `liked` — pages the site's owner kept;",
+    // `liked` is an earlier version's second folder of kept pages: read as `approved` is.
+    expect(galleryFolderLines(['approved', 'liked', 'too-busy', 'kept-for-later']).split('\n')).toEqual([
+      "- `approved` and `liked` — pages the site's owner kept;",
       '- `too-busy` — pages the owner turned down for that reason;',
       "- `kept-for-later` — pages the owner filed under that name, which is the owner's verdict on them;",
     ]);
@@ -227,13 +228,13 @@ describe('the CLI against the fixture project (no call is sent)', () => {
   test('the gallery question outside a project lists the default folders', () => {
     const r = run(['--question', 'gallery', '--print-question'], tempDir());
     expect(r.status).toBe(0);
-    expect(r.stdout).toContain('- `approved` and `liked` — pages');
+    expect(r.stdout).toContain('- `approved` — pages');
     expect(r.stdout).not.toContain('{{');
   });
 
   test("the gallery question lists the folders the surface's gallery holds", () => {
     const repo = makeRepo({ fixture: true });
-    execFileSync('sh', ['-c', 'mkdir -p docs/design/site-calibration/too-busy && rm -r docs/design/site-calibration/too-analogue docs/design/site-calibration/liked'], { cwd: repo });
+    execFileSync('sh', ['-c', 'mkdir -p docs/design/site-calibration/too-busy && rm -r docs/design/site-calibration/too-analogue'], { cwd: repo });
     const r = run(['--question', 'gallery', '--print-question'], repo);
     expect(r.status).toBe(0);
     expect(r.stdout).toContain('- `approved` — pages');
@@ -260,6 +261,6 @@ describe('the CLI against the fixture project (no call is sent)', () => {
     expect(r.status).toBe(0);
     expect(r.stdout).not.toMatch(/^You are a freelance translator who bills agencies per source word\./);
     const gallery = run(['--question', 'gallery', '--print-question', '--surface', 'app'], repo);
-    expect(gallery.stdout).toContain('- `approved` and `liked` — pages');
+    expect(gallery.stdout).toContain('- `approved` — pages');
   });
 });

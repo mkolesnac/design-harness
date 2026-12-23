@@ -50,8 +50,16 @@ export const idOf = (out) => /^run: (\S+)$/m.exec(out)[1];
 export const folderOf = (out) => /^folder: (.+)$/m.exec(out)[1];
 export const record = (repo, id) => join(repo, '.design-harness', 'runs', id);
 
+/** A creation saved by session `s`. */
 export function start(s, repo, ...args) {
-  const r = s.run(repo, 'start', '--command', 'improve', '--scratch', s.scratch, '--surface', 'web', '--scope', 'web/pricing', '--words', "the price doesn't convince", ...args);
+  const r = s.run(repo, 'start', '--command', 'create-site', '--scratch', s.scratch, '--surface', 'web', '--words', 'invoicing for freelance translators', ...args);
+  expect(r.err).toBe('');
+  return { id: idOf(r.out), folder: folderOf(r.out), out: r.out };
+}
+
+/** One page's job of the creation `whole`, saved by session `s`. */
+export function startPart(s, cwd, whole) {
+  const r = s.run(cwd, 'start', '--command', 'page', '--scratch', s.scratch, '--surface', 'web', '--scope', 'pricing', '--part-of', whole);
   expect(r.err).toBe('');
   return { id: idOf(r.out), folder: folderOf(r.out), out: r.out };
 }
@@ -68,7 +76,7 @@ export function interrupted() {
   git(['commit', '-q', '-m', 'page'], repo);
   const one = session('one');
   const { id, folder } = start(one, repo);
-  const tree = addWorktree(repo, 'pricing');
+  const tree = addWorktree(repo, 'create-site');
   note(folder, '1 — Worktree', '5 — Build, phase 1');
   expect(one.run(tree, 'save', '--step', '1 — Worktree', '--entered-tree').code).toBe(0);
   writeFileSync(join(tree, 'page.html'), 'phase 1\n');

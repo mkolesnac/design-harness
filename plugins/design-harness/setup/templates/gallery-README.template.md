@@ -2,12 +2,11 @@
 
 Pictures, one folder per verdict (the folders below), each with a line here
 on why it is there. A design run reads them for how much a page carries, never as a
-layout to describe. Only a sheet the owner supplies or names, what the owner keeps, and the
+layout to describe. Only a sheet the owner supplies or names, the look as built, and the
 anchors the owner turns down (below, filed at the learnings) are filed; no other draft of
 the run's is.
 
-- `approved/` — what the owner settled on.
-- `liked/` — what the owner kept as a candidate; moves to `approved/` when settled.
+- `approved/` — the site's look as it was built.
 - `references/` — sections of other sites the owner pointed at.
 - `too-quiet/`, `too-loud/`, `too-analogue/`, `wireframe-like/` — pages the owner
   rejected, by the reaction.

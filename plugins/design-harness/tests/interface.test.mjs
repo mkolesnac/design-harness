@@ -83,7 +83,7 @@ describe('docs/settings.md → „What a project may rely on"', () => {
 
   test("gives each skill's arguments as its argument-hint", () => {
     const pairs = [...bullets['The skills'].matchAll(/`\/design-harness:([a-z-]+)` `([^`\n]+)`/g)];
-    expect(pairs.map((m) => m[1]).sort()).toEqual(['create-readme', 'create-site', 'improve', 'lessons']);
+    expect(pairs.map((m) => m[1]).sort()).toEqual(['create-readme', 'create-site', 'improve-app', 'improve-readme', 'improve-site', 'lessons']);
     for (const [, skill, args] of pairs) {
       const hint = /^argument-hint: "(.*)"$/m.exec(read(`skills/${skill}/SKILL.md`))?.[1];
       expect(args, skill).toBe(hint);
@@ -115,7 +115,8 @@ describe('docs/settings.md → „What a project may rely on"', () => {
   test('what a run gives back is what the engine writes', () => {
     const steps = read('docs/engine/steps.md');
     for (const name of quoted(bullets['What a run gives back'])) expect(steps, name).toContain(`„${name}"`);
-    expect(steps).toContain('`-assets`');
+    expect(bullets['What a run gives back']).toContain('`FOR THE CALLER:`');
+    expect(steps).toContain('`FOR THE CALLER:`');
   });
 
   test("every heading a record's template writes is the one the section promises", () => {
@@ -133,8 +134,10 @@ describe('docs/settings.md → „What a project may rely on"', () => {
       expect(quoted(records)).toContain(heading);
       expect(product).toMatch(new RegExp(`^## ${heading}$`, 'm'));
     }
-    expect(records).toContain('`look: …`');
-    expect(read('tests/fixtures/profile/site/IDENTITY.md')).toMatch(/^look: /);
+    // The „Pages" table of IDENTITY.md: the page, its path, what it argues.
+    const pagesRow = '| Page | Path | What it argues |';
+    expect(records).toContain(`\`${pagesRow}\``);
+    for (const identity of ['setup/templates/IDENTITY.template.md', 'tests/fixtures/profile/site/IDENTITY.md']) expect(read(identity).split('\n'), identity).toContain(pagesRow);
     expect(records).toContain('<!-- design-harness:product-schema 1 -->');
     expect(records).toContain('<!-- impeccable:product-schema 1 -->');
     expect(product).toContain('<!-- design-harness:product-schema 1 -->');
@@ -146,9 +149,6 @@ describe('docs/settings.md → „What a project may rely on"', () => {
     expect(read('setup/templates/product-facts.template.md')).toContain('{{stageLine}}');
     expect(quoted(records)).toContain('Read from');
     expect(read('setup/templates/product-facts.template.md')).toContain('{{sourceLine}}');
-    expect(records).toContain('`composition: …`');
-    expect(read('tests/fixtures/profile/site/IDENTITY.md')).toMatch(/\| composition: /);
-    expect(read('docs/site/run.md')).toContain('composition:');
     expect(records).toContain('`# What <product> does …`');
     expect(read('setup/templates/product-facts.template.md')).toMatch(/^# What \{\{productName\}\} does /);
     expect(productName(read('tests/fixtures/profile/docs/product-facts.md'))).toBe('Wordbill');

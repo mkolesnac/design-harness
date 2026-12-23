@@ -1,8 +1,8 @@
 # The README of the Wordbill repository
 
 What the repository's `README.md` is for, who reads it and what they must be able to do
-after reading it. A README run (`/design-harness:improve readme` with a
-request) judges and rewrites the README against this file.
+after reading it. A README run (`/design-harness:improve-readme`)
+judges and rewrites the README against this file.
 
 ## Who reads the README
 

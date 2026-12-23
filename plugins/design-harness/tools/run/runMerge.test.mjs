@@ -1,6 +1,6 @@
 /**
  * run merge: a run's branch merged into the branch the main tree has checked out, and what
- * stops it. The pure half (`porcelainPaths`, `mergeBlockers`) first, then the command on
+ * stops it. `project()` saves no run: an improve run merges its branch without one. The pure half (`porcelainPaths`, `mergeBlockers`) first, then the command on
  * throwaway repositories.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

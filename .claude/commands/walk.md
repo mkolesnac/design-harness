@@ -57,7 +57,7 @@ node plugins/design-harness/tests/dry-runs/ledger.mjs status
 It names each set to walk, or the runs of a set, with its stamp. The base of the week is the last commit on `main` that changed the ledger:
 `git log -1 --format=%H origin/main -- plugins/design-harness/tests/dry-runs/passed.json`.
 Where the week's diff (`git diff <base> origin/main`) changes what `docs/settings.md` says a
-setting, a record's absence or a default means, add the sets of 1–4 and 6 whose runs have it
+setting, a record's absence or a default means, add the sets of 2–6 whose runs have it
 so (`maintaining.md` → „Which sets the week's walk walks is computed"): only those runs walk
 (`--runs <ids>` below), recorded with the stamp `status` printed for the set.
 

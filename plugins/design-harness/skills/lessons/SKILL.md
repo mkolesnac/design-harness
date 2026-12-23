@@ -1,7 +1,7 @@
 ---
 name: lessons
 description: "Use to file the design lessons of a session (design-harness): what the owner picked, rejected or corrected in every design run of the session, and every change they asked for afterwards on a surface's files or records (make the hero quieter, the empty state should say X) — each routed to its record by the design-run steps' step 8 and written only on the owner's yes. Started by a design run's step 8 when the owner says the work is done; by the owner, when a reply that corrected a design offers it, or before ending a session in which they went on changing one; or by a project's own end-of-session command."
-argument-hint: "[<surface>] [auto]"
+argument-hint: "[surface]"
 ---
 
 # /design-harness:lessons
@@ -35,51 +35,46 @@ setting and record is named by its path in the output of `design-harness config 
 
 ## Arguments
 
-`[<surface>] [auto]`
+`[surface]`
 
 - **None** — the lessons of every surface, over the whole session.
-- **`<surface>`** — a key of the settings' `surfaces`: only the lessons on that surface.
+- **A surface** — a key of the settings' `surfaces`: only the lessons on that surface.
   A design run's step 8 passes its own surface.
-- **`auto`**, as the last word — an unattended caller: nothing is asked and nothing is
-  written; each lesson is returned as a decision-stop item (below, „Step 3").
 
-A first word that is neither a surface nor `auto` ends the skill, after Step 0, item 2,
-with one line naming the settings' surfaces.
+A first word that is no surface ends the skill, after Step 0, item 2, with one line naming the
+settings' surfaces.
 
 ## Step 0 — the settings
 
 From the project root of the tree the session sits in now — a run's worktree, where the
 session is in one:
 
-1. **Check the settings** as `skills/improve/SKILL.md` → „Step 0 — the settings, the
-   surface and the route", item 1, says: `design-harness config show`; where it says
-   the settings file is missing, version 1 or out of date, `docs/settings.md` →
-   „Writing the settings" (only what setup is unsure of is asked; under `auto`,
-   nothing). A settings file setup writes here is named in the report and committed with
-   the lessons (Step 4); under `auto` it is the one file the skill may leave, uncommitted.
-2. **The surfaces**, from item 1's `design-harness config show` output, run without
-   `--surface` — each surface's `kind`, `root` and records. Once Step 2 has found the surfaces the lessons are on,
-   `design-harness config show --surface <s>` for each (with `--port auto` where Step 4
-   captures a page of it); every path below comes from it.
+1. **Check the settings** as `docs/engine/steps.md` → 0 → „The settings file is current" says:
+   `design-harness config show`; where it says the settings file is missing, version 1 or out of
+   date, `docs/settings.md` → „Writing the settings" (only what setup is unsure of is asked). A
+   settings file setup writes here is named in the report and committed with the lessons (Step 4).
+2. **The surfaces**, from item 1's `design-harness config show` output, run without `--surface` —
+   each surface's `kind`, `root` and records. Once Step 2 has found the surfaces the lessons are on,
+   `design-harness config show --surface <s>` for each (with `--port auto` where Step 4 captures a
+   page of it); every path below comes from it.
 
 ## The files a run reads
 
 1. **This skill**, at step 0.
-2. **`docs/engine/steps.md` → 8** — „How the learnings are asked" and „Where each learning goes" — before Step 2; under `auto`, also → „Unattended runs (`auto`)".
+2. **`docs/engine/steps.md` → 8** — „How the learnings are asked" and „Where each learning goes" — before
+   Step 2.
 3. **`docs/settings.md` → „The records"**, for the record each destination names.
-4. **On a marketing site**, `docs/site/core.md` → „What the site adds to the shared
-   steps" → 5 → „The owner's reactions", the passage step 8 hands the site's reactions
-   to.
+4. **On a marketing site**, `docs/site/core.md` → 5 → „The owner's reactions", the passage step 8
+   hands the site's reactions to.
 
 ## Step 1 — Walk the session
 
 From the session's first message to this one, in order:
 
-- **Every design run of the session** — a `/design-harness:improve` run, on a site, a
-  product UI or a README: its surface and
-  scope, its branch, and everything the owner said or chose in it — the notes, with how
-  the run read each; each pick and each rejection at a stop (a direction, an argument, a
-  composition, a language sheet, a picture), with any words typed under „Other"; every
+- **Every design run of the session** — an improve run, or a creation with its jobs: its
+  surface and scope, its branch, and everything the owner said or chose in it — the notes, with how
+  the run read each; each pick and each rejection at a stop (a message, a look, a
+  README's top picture), with any words typed under „Other"; every
   finding the owner rejected or corrected; every correction to the build; and the
   answers to the learnings step 8 proposed in it.
 - **Every change the owner asked for after a run** — or in a session with no run — on a
@@ -96,24 +91,21 @@ rewrote (`docs/engine/steps.md` → 5 → „Named deviations") — is not the o
 lesson, nor is a record an earlier `/design-harness:lessons` of the session
 wrote (it is listed under that skill's run, above).
 
-**Where the session's start is no longer in the context** (the conversation was
-summarised), or a run of the session was resumed from an earlier one
-(`docs/engine/saved-run.md`), the skill also reads what the session's runs left: the notes
-of each saved run, `run.md` in its folder, which hold the owner's words, and the owner's
-answers, which `design-harness run resume` printed with them, those to an earlier session's
-lessons included; each run's spec in the
-scratchpad (`improve-spec-<surface>.md`, which records the owner's reactions,
-`docs/engine/steps.md` → 5 → „The owner's reactions stay in the run"), a `--spec` run's
-spec file, and the commits on the current branch (`git log`), and the report says it
-walked the session from what remains.
+**Where the session's start is no longer in the context** (the conversation was summarised), or a
+run of the session was resumed from an earlier one (`docs/engine/saved-run.md`), the skill also
+reads what the session's runs left: the notes of each saved run, `run.md` in its folder, which hold
+the owner's words, and the owner's answers, which `design-harness run resume` printed with them,
+those to an earlier session's lessons included; each run's spec in the session's scratchpad
+(`improve-*/improve-spec-<surface>.md`, which records the owner's reactions, `docs/engine/steps.md`
+→ 5 → „The owner's reactions stay in the run"), and the commits on the current branch (`git log`),
+and the report says it walked the session from what remains.
 
 **In a deputy** (`docs/engine/deputy.md`), the session is no one conversation: each job of the
 command was done by a deputy of its own. So the skill walks, with its own conversation, every
 file `words-*.md` in the `stops/` folder of the session's scratchpad, one per deputy, in which
 each kept the owner's words of its job verbatim and in order (there, „The owner's words,
 kept"), and, as above, the notes of each saved run and the commits on the current branch. A
-creation's `run.md` also holds what each part returned of the owner's words at its stops
-(`docs/engine/create.md` → „A part's start and end" → „Its end").
+creation's `run.md` also holds what each job returned of the owner's words at its questions.
 
 ## Step 2 — The candidates
 
@@ -149,37 +141,27 @@ Then each candidate has one standing:
   was the recommended option;
 - **not filable** — a reaction to a picture that no longer exists. A reaction is filed
   as pictures only where the picture it was about is still at hand: a capture in the
-  run's scratch folder (`docs/engine/saved-run.md` → „Saving as the run goes"; a `--spec`
-  run's assets folder), a screenshot this session took of it before the change, where its
+  run's scratch folder, a screenshot this session took of it before the change, where its
   file is still there (for an anchor, only one at the judging viewport's width that holds
   the section or the piece whole), or the page as built where the reaction is to what is
-  built now (a picked direction, as built, where the run built it whole; one a whole-surface run
-  built only as its surface-wide tier is filed from its mocks). Otherwise it is named in
+  built now. Otherwise it is named in
   the report as not filable, with what is missing;
 - **answered earlier** — listed at an earlier `/design-harness:lessons` of this
   session (a run's step 8 included) and answered „Write it" or „Leave it" there: never
   proposed again, and counted in the report — one written then is reported as answered
-  earlier and held, with where. A decision-stop item returned under `auto` was not
-  answered: it is proposed again.
+  earlier and held, with where.
 
 A candidate that fits more than one standing takes the first of these that holds:
 answered earlier, held, not filable, named only, proposed.
 
-## Step 3 — Ask, or return under `auto`
+## Step 3 — Ask
 
-One message first lists every candidate as „The report" (below) lists it — its
-surface, the lesson in the owner's words, its kind, its destination and its standing
-from Step 2 — with no answer yet, so the owner sees the held, the named and the
-not-filable beside what is asked. Then the proposed candidates are asked as `docs/engine/steps.md` → 8 → „How the
-learnings are asked" says: numbered in that list, in one question. With none proposed, nothing is asked: that message
-is then the report itself, ending „Nothing written", and the list is not printed twice. Started by a run's step 8, the skill asks before the question the run asks at
-its end, where it asks one.
-
-**Under `auto`** no `AskUserQuestion` is made. Each proposed candidate is returned as a
-decision-stop item (`docs/engine/steps.md` → „Unattended runs (`auto`)"): the decision —
-write this lesson, in the owner's words, to this destination, or leave it —, the
-recommendation, and the item of step 8's routing it turns on. Nothing is written and
-nothing is committed.
+One message first lists every candidate as „The report" (below) lists it — its surface, the lesson
+in the owner's words, its kind, its destination and its standing from Step 2 — with no answer yet,
+so the owner sees the held, the named and the not-filable beside what is asked. Then the proposed
+candidates are asked as `docs/engine/steps.md` → 8 → „How the learnings are asked" says: numbered in
+that list, in one question. With none proposed, nothing is asked: that message is then the report
+itself, ending „Nothing written", and the list is not printed twice.
 
 ## Step 4 — Write what the owner approves
 
@@ -198,23 +180,14 @@ a „Leave it" writes nothing:
 - every other lesson is written as its item of step 8 says, in the owner's words where
   that item asks for them.
 
-A lesson of a `--spec` run is written into that run's spec, under „Records the build
-writes" (`docs/engine/steps.md` → 5 → „Under `--spec`"), not into the tree, and is not
-committed; a reaction's pictures are named there by their paths relative to the spec,
-copied first into its `-assets` folder where they lie only in the scratchpad, which
-is not kept once the run is over.
-
-Then, where the skill wrote a file in the tree other than a `--spec` run's spec and its
-`-assets` folder, one commit on the current branch (in a
-worktree, that worktree's branch), staging
-only the files the skill wrote, each by its path — never `git add -A` or `git add .`, so
-nothing else the tree holds is committed —, with a message naming each record changed
-(`Design lessons: app/PRODUCT.md („Design-run instructions"), app/calibration/README.md,
-app/calibration/too-wordy/`). The skill never pushes. Its commit on a run's branch is merged into the owner's branch once
-it is made, from that worktree, as `docs/engine/steps.md` → 7 → „The merge" says (not under
-`auto`, `--spec` or `--verify`, on a creation's part, or where the run worked in a worktree the
-owner's session already sat in); outside a run's worktree it is on the branch the
-owner works on already.
+Then, where the skill wrote a file in the tree, one commit on the current branch (in a worktree,
+that worktree's branch), staging only the files the skill wrote, each by its path — never `git add
+-A` or `git add .`, so nothing else the tree holds is committed —, with a message naming each record
+changed (`Design lessons: app/PRODUCT.md („Design-run instructions"), app/calibration/README.md,
+app/calibration/too-wordy/`). The skill never pushes. Its commit on a run's branch is merged into
+the owner's branch once it is made, from that worktree, as `docs/engine/steps.md` → 7 → „The merge"
+says (not where the run worked in a worktree the owner's session already sat in); outside a run's
+worktree it is on the branch the owner works on already.
 
 ## The report
 
@@ -223,12 +196,6 @@ owner works on already.
   the context.
 - **Every candidate**, one line each: its surface, the lesson in the owner's words, its
   kind, its destination, and its outcome — written, left, held (where), named only
-  (why), not filable (what is missing), answered earlier, or, under `auto`, a
-  decision-stop item.
+  (why), not filable (what is missing) or answered earlier.
 - The candidates dropped for another surface, counted.
-- **The commit** — its hash, branch and message —, the spec it wrote into (its path),
-  or „Nothing written".
-- Under `auto`, the decision-stop items, in the form the caller asks for.
-
-Started by a run's step 8, the run then goes on to the question it asks at its end,
-where it asks one.
+- **The commit** — its hash, branch and message —, or „Nothing written".

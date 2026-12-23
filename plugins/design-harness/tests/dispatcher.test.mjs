@@ -87,7 +87,7 @@ describe('a tool\'s help', () => {
   test('toolHeader reads a /** */ block, // lines or # lines after the shebang', () => {
     expect(toolHeader('#!/usr/bin/env node\n/**\n * crop — cut.\n *\n *   design-harness crop <in>\n */\nimport x;')).toBe('crop — cut.\n\n  design-harness crop <in>');
     expect(toolHeader('#!/usr/bin/env node\n// image — makes.\n//   design-harness image styles\n\nimport x;')).toBe('image — makes.\n  design-harness image styles');
-    expect(toolHeader('#!/bin/sh\n# pw-walk — drive.\n#\n# Usage: x\nset -e\n')).toBe('pw-walk — drive.\n\nUsage: x');
+    expect(toolHeader('#!/bin/sh\n# walk — drive.\n#\n# Usage: x\nset -e\n')).toBe('walk — drive.\n\nUsage: x');
   });
 
   test('every shipped tool prints a header naming it, exit 0', async () => {
@@ -236,11 +236,11 @@ describe('main', () => {
     expect(otherSurface.err).not.toContain('no records');
     const whole = await run(['config', 'show'], { cwd: repo });
     expect(whole.code).toBe(0);
-    expect(whole.err).toMatch(/warning: surfaces\.app: no records for app \(.*PRODUCT\.md does not exist\); `\/design-harness:improve` on it writes them first/);
+    expect(whole.err).toMatch(/warning: surfaces\.app: no records for app \(.*PRODUCT\.md does not exist\); `\/design-harness:improve-app` writes them first/);
     expect(whole.out).toContain('surfaces.app.kind: ui');
     const noRecords = await run(['config', 'show', '--surface', 'app'], { cwd: repo });
     expect(noRecords.code).toBe(1);
-    expect(noRecords.err).toMatch(/^design-harness: no records for app: a surface without PRODUCT\.md has nothing to judge against; `\/design-harness:improve` on it writes its records first:/);
+    expect(noRecords.err).toMatch(/^design-harness: no records for app: a surface without PRODUCT\.md has nothing to judge against; `\/design-harness:improve-app` writes its records first:/);
     expect(noRecords.out).toBe('');
     rmSync(join(repo, 'app'), { recursive: true });
     const stale = await run(['config', 'show'], { cwd: repo });

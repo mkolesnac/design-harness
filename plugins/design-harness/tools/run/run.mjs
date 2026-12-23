@@ -1,22 +1,24 @@
 #!/usr/bin/env node
 /**
- * run — saves a run's work as it goes, so a later session can go on with it.
+ * run — saves a creation's work as it goes, so a later session can go on with it, and merges
+ * any run's branch.
  *
- *   design-harness run start --command create-site|create-readme|improve|setup|sync
+ *   design-harness run start --command create-site|create-readme
  *       --scratch <the session's scratchpad>
- *       [--surface <s>] [--scope <surface/page>] [--words "<the owner's words>" | --words-file <file>]
- *       [--auto] [--replace <id>] [--part-of <id>]
- *       starts a run's record and makes its folder in the scratchpad, which it prints;
- *       --replace throws that run away first (as `discard`) and prints its answers;
- *       --part-of makes it a part of that run (a creation's setup or design run): it is
- *       listed only with that run's id, and goes when that run is finished or thrown away
+ *       [--surface <s>] [--words "<the owner's words>" | --words-file <file>] [--replace <id>]
+ *       starts a creation's record and makes its folder in the scratchpad, which it prints;
+ *       --replace throws that run away first (as `discard`) and prints its answers
+ *   design-harness run start --command setup|homepage|page|readme --part-of <id>
+ *       --scratch <the session's scratchpad> [--surface <s>] [--scope <page>] [--words … ] [--replace <id>]
+ *       the same for one job of the creation <id>: it is listed only with that run's id, and
+ *       goes when that run is finished or thrown away
  *   design-harness run save [--step "<step>"] [--entered-tree] [--id <id>]
  *       saves the run's folder; with --step, records the step as finished, once run.md in
  *       that folder has a section headed with the step's name; --entered-tree says that
  *       the worktree this runs in was made by the run
  *   design-harness run list [--command <c>] [--all] [--part-of <id>]
- *       the unfinished runs, the last saved first (--all: the reported ones too), but
- *       those that are part of another; with --part-of, only that run's parts
+ *       the unfinished creations, the last saved first (--all: the reported ones too): each
+ *       one's request, finished steps, answers and branch; with --part-of, that one's jobs
  *   design-harness run resume <id> --scratch <the session's scratchpad> [--take-over]
  *       puts the run's folder into this session's scratchpad, its worktree back to what
  *       the last finished step left, stops a server still running from that worktree,
@@ -28,7 +30,7 @@
  *       throws the run away, with the worktree and the branch it made and any server still
  *       running from it, and its parts with theirs
  *   design-harness run merge
- *       run in a run's worktree: merges its branch into the branch the main tree has checked
+ *       run in a run's worktree, whether the run is a saved one or not: merges its branch into the branch the main tree has checked
  *       out, a fast-forward where that branch has not moved since, else one merge commit; a
  *       file the main tree holds changed or new that is already what the branch makes of it
  *       (the settings file a run wrote there and committed in its worktree) is put aside
@@ -65,7 +67,7 @@ const answerLines = (answers) => answers.flatMap((a) => [`- ${a.question}`, `  �
 function printResumed({ run, aside, commits, treeNote, stopped, changed, repointed, answers, earlier }) {
   const lines = [
     `run: ${run.id}`,
-    `command: ${run.command}${run.auto ? ' auto' : ''}`,
+    `command: ${run.command}`,
     `surface: ${run.surface ?? '(none)'}`,
     `scope: ${run.scope ?? '(none)'}`,
     ...(run.partOf ? [`part of: ${run.partOf}`] : []),

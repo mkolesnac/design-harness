@@ -35,21 +35,24 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   tools/context/ … tools/generate-image/   context, concept-seed, critique-storage, generate-image: ported from Impeccable's engine 0.1.18 (each header says what changed); lib/target/ the project resolution they share
   tools/detect-overlay/detect.js    Impeccable's in-page detector, carried unchanged (docs/maintaining.md → „Impeccable's detector")
   hooks/                            the hooks that guard Claude's own tool use
-  skills/improve/                   the one way into a sync and a design run: picks the surface, routes by its kind
+  skills/improve-site/, improve-app/, improve-readme/   what a project has, made better in the look it has: one skill per kind of surface
   skills/lessons/                   files a session's design lessons by step 8's routing
-  skills/create-site/, skills/create-readme/   make a new site, a new README, in one go (both: docs/engine/create.md)
+  skills/create-site/, skills/create-readme/   make a new site, a new README, in one go, always from nothing: one that exists is discarded first or left (both: docs/engine/create.md)
   setup/templates/, setup/scaffold/ what a setup writes: the records' templates, the starter site
   agents/                           the dry-run walker
   docs/engine/conduct.md, deputy.md   the session a command is typed in, which conducts; the background agent that does each job, its deputy
-  docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; directions.md, how a run proposes directions (each surface's principles: docs/ui/operate.md, docs/site/persuade.md, docs/readme/read.md); fixes.md, how a builder makes each kind of fix; methods.md, the methods its assessments use; saved-run.md, create.md; sync.md, what exists brought back in step with the product
-  docs/engine/setup.md              a surface made ready, by improve or a create skill, and the DESIGN.md format; its parts in docs/{site,ui,readme}/setup.md
-  docs/site/, docs/ui/              the marketing-site procedure; the product-UI procedure
-  docs/readme/                      the README procedure; sync.md, the README's part of a sync
+  docs/engine/create.md, improve.md   how a creation goes, job by job; how an improve run starts and what it may ask
+  docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; directions.md, how a new site's looks and pages are proposed; fixes.md, how a builder makes each kind of fix; methods.md, the methods its assessments use; saved-run.md, how a creation is saved and gone on with
+  docs/engine/setup.md              a surface made ready, by an improve or a create skill, and the DESIGN.md format; its parts in docs/{site,ui,readme}/setup.md
+  docs/site/                        the marketing-site procedure: core.md, what every run takes; improve.md and sync.md, a site made better and brought back in step; structure.md, look.md, page.md, a new one; the rest, each one agent's own rules (copy, graphics, readings, pictures …)
+  docs/ui/                          the product-UI procedure
+  docs/readme/                      the README procedure
   docs/settings.md                  the settings file, the records layout, the plugin's defaults
   docs/maintaining.md               changing the procedure, the dry runs, updating Impeccable's detector
   docs/how-it-works.md              the plain-language guide for a project's owner (CLAUDE.md → "Writing docs for people")
   tests/                            plugin-wide tests; tests/dry-runs/scenarios.md, the dry runs
   tests/dry-runs/ledger.mjs         which sets the week's walk walks (sets.mjs: each set's reading; passed.json: the ledger)
+  tests/load.test.mjs               how much text each job may load at its start, and all the procedure together
   tests/reader-docs.test.mjs        the docs for people and their mechanical rules
   tests/render-mermaid.mjs          renders a doc's Mermaid diagrams in both themes, for a maintainer to look at
   tests/trial.mjs                   a change to what a run draws, run against its base on the same input, judged blind (trialLib.mjs, its test)

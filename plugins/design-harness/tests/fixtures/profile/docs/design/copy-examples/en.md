@@ -5,7 +5,7 @@ copy evaluator passed it, with its URL and the date it was read. The writer read
 for the ear of the language; the evaluator is calibrated by them.
 
 In the fixture the sites are invented (`.example` domains) and stand for real ones: a
-project's own file quotes real sites, as `docs/site/core.md` → 3 → „A language without
+project's own file quotes real sites, as `docs/site/copy.md` → „A language without
 examples" says.
 
 ## ledgerline.example — bookkeeping for small studios (read 2026-11-28)

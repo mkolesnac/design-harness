@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * page-mock — a static mock of a page a site's dev server serves, with elements
- * swapped for candidate fragments: what a picture agent puts each candidate
- * into before capturing it with `mock-shots`.
+ * swapped for fragments: what a picture agent puts its redrawn piece into before
+ * capturing it with `mock-shots`.
  *
  *   design-harness page-mock --base http://localhost:4321 --page / \
  *     --out <scratch>/mocks/cand-a.html \

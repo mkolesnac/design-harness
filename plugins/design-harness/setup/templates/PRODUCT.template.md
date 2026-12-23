@@ -21,8 +21,7 @@ and pictures stay honest. It holds no rule about composition — layout, kinds o
 grounds, palette, type or kinds of picture: the look is `DESIGN.md`'s and
 `IDENTITY.md`'s. The owner's reactions to a design never become rules here; a new
 standing rule enters this file only when the owner asks for one, in the owner's words.
-It does not fix the site's pages either: which pages exist is today's site, which a
-whole-site run's structure pass may change.
+It does not fix the site's pages either: which pages exist is today's site.
 
 ## What binds every design direction
 
@@ -35,8 +34,8 @@ The one list every other record points to, copied whole into each direction's br
   does".
 - **The perception checks** — below.
 - **The item of the „Refuse" list no brief earns back** — {{refuseItem}}
-- **The identity's fixed core** — none while the look is exploring (`IDENTITY.md`, line
-  1); once the owner settles the look, `IDENTITY.md` → „Fixed and open".
+- **The identity's fixed core** — `IDENTITY.md` → „Fixed and open"; nothing until the
+  site's look is built.
 
 Everything else about the look is a direction's to choose.
 

@@ -50,7 +50,7 @@ const singleSite = () =>
   write(makeRepo(), {
     'package.json': { name: 'site', scripts: { dev: 'astro dev', build: 'astro build', test: 'node --test', lint: 'eslint .' }, dependencies: { astro: '^5' } },
     'PRODUCT.md': `# Product\n\n${ENGLISH}\n`,
-    'IDENTITY.md': 'look: exploring\n',
+    'IDENTITY.md': '# The site\'s identity\n',
     'src/layouts/Base.astro': '---\n---\n<html lang="cs-CZ"><body><slot /></body></html>\n',
     'src/pages/index.astro': '<h1>x</h1>\n',
   });
@@ -62,7 +62,7 @@ const monorepo = () =>
     'docs/product-facts.md': '# What Wordbill does — the facts\n',
     'packages/web/package.json': { scripts: { dev: 'astro dev', check: 'astro check', build: 'astro build' }, dependencies: { astro: '^5' } },
     'packages/web/PRODUCT.md': `# Product\n\n${ENGLISH}\n`,
-    'packages/web/IDENTITY.md': 'look: exploring\n',
+    'packages/web/IDENTITY.md': '# The site\'s identity\n',
     'packages/web/src/pages/index.astro': '<h1>x</h1>\n',
     'packages/web/src/layouts/Base.astro': '<html lang="en"><slot /></html>\n',
     'packages/app/package.json': { scripts: { dev: 'vite dev', typecheck: 'svelte-check', test: 'vitest run', build: 'vite build' }, devDependencies: { '@sveltejs/kit': '^2', vite: '^7' } },
@@ -323,7 +323,7 @@ describe('setup writes the settings file', () => {
   test('a language that cannot be detected: --yes refuses and writes nothing; --set supplies it', async () => {
     const repo = write(makeRepo(), {
       'site/package.json': { scripts: { dev: 'astro dev' }, dependencies: { astro: '^5' } },
-      'site/IDENTITY.md': 'look: exploring\n',
+      'site/IDENTITY.md': '# The site\'s identity\n',
     });
     const r = await setup(repo, ['--yes']);
     expect(r.code).toBe(1);
@@ -362,7 +362,7 @@ describe('setup writes the settings file', () => {
     const repo = write(makeRepo(), {
       'site/package.json': { scripts: { dev: 'astro dev', build: 'astro build' }, dependencies: { astro: '^5' } },
       'site/PRODUCT.md': `# Product\n\n${ENGLISH}\n`,
-      'site/IDENTITY.md': 'look: exploring\n',
+      'site/IDENTITY.md': 'look: exploring\n', // as an earlier version wrote it
       'site/src/layouts/Base.astro': '<html lang="en"></html>\n',
       'notes/facts.md': '# What Wordbill does\n',
       'docs/design/audience/personas.md': '# Personas\n',

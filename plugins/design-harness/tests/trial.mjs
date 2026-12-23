@@ -5,7 +5,7 @@
  * `/commit` step 4 → „The trial"). A maintainer's script, not a `design-harness` tool: the
  * plugin's runs never try the plugin.
  *
- *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|interactive|sections|arguments|ui|readme> \
+ *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|interactive|sections|arguments|readme> \
  *        --base <commit> --intent <improves|no-harm> [--out <new folder>] [--samples N] [--project <path>]
  *   node plugins/design-harness/tests/trial.mjs run <folder> --model <the model this session runs on> --effort <the effort it runs at>
  *   node plugins/design-harness/tests/trial.mjs blind <folder>
@@ -22,9 +22,9 @@
  * numbers, and neither copy holds its history: a sample must not learn which arm it is. A
  * scratch project is a git repository holding a copy of `tests/fixtures/profile/`, set up
  * by its arm's own `bin/design-harness setup --yes` with the web and the app surface served
- * by its arm's `static-server` over `tests/fixtures/site/`, `site/IDENTITY.md` in the mode
- * the kind's stage needs (and for `readme` the README's „Pictures" naming no top picture,
- * so its rework renders two directions), the trial anchors (`~/.cache/design-harness/trial/anchors/`, the
+ * by its arm's `static-server` over `tests/fixtures/site/`, for `look` and `arguments` with no
+ * look built (`site/IDENTITY.md` empty, no `site/DESIGN.md`), as a creation's stage finds it (and for `readme` the README's „Pictures" naming no top picture,
+ * so the stage renders two directions), the trial anchors (`~/.cache/design-harness/trial/anchors/`, the
  * pieces the owner turned down in trials) copied into its gallery's `anchors/`, and the
  * product facts' stamp at the project's commit. With
  * `--project`, it is a clone of that project as committed, and nothing in it is changed but
@@ -70,7 +70,7 @@ import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mainTree, STATE_DIR } from '../lib/projectRoot.mjs';
-import { assignLabels, ARMS, commitLine, misplacedTrial, trialFolder, comparePage, compareSheets, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict, wireframePage } from './trialLib.mjs';
+import { assignLabels, ARMS, commitLine, misplacedTrial, trialFolder, comparePage, compareSheets, copyName, fixtureSets, identityFor, kindEntry, NEW_SITE_KINDS, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict, wireframePage } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
@@ -144,7 +144,8 @@ function prepare(opts) {
         if (countFiles(TRIAL_ANCHORS) >= 4) cpSync(TRIAL_ANCHORS, join(project, 'docs', 'design', 'site-calibration', 'anchors'), { recursive: true });
         run(join(roots[arm], 'bin', 'design-harness'), ['setup', '--yes', ...fixtureSets(roots[arm])], project);
         const identity = join(project, 'site', 'IDENTITY.md');
-        writeFileSync(identity, identityFor(opts.kind, readFileSync(identity, 'utf8'), today()));
+        writeFileSync(identity, identityFor(opts.kind, readFileSync(identity, 'utf8')));
+        if (NEW_SITE_KINDS.includes(opts.kind)) rmSync(join(project, 'site', 'DESIGN.md'));
         if (opts.kind === 'readme') {
           const readme = join(project, 'docs', 'readme', 'PRODUCT.md');
           writeFileSync(readme, readmeProductForTrial(readFileSync(readme, 'utf8')));

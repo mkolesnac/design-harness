@@ -66,18 +66,17 @@ the owner judges the two blind before the change is committed:
 before it is called done" says how. It is tried after „The rules check" (below), whose fixes
 change the text. Where the trial's rework changes the text, the rules check runs again on it.
 
-**Which changes need a trial.** Read the staged diff against that passage's eight kinds:
+**Which changes need a trial.** Read the staged diff against that passage's seven kinds:
 `look` (what a direction must be or keep, how a sheet is judged or filtered, or how the
 picked one is built in code), `page`
-(what a page rework's compositions must be or keep, or how the picked one is comped or
-drawn, or what becomes of a flaw found on a finished page), `picture` (what a picture agent's candidates must be or keep), `interactive` (what
+(what a new page's compositions must be or keep, or how one is comped or
+drawn, or what becomes of a flaw found on a finished page), `picture` (what a picture drawn alone must be or keep), `interactive` (what
 makes a page get an interactive element, or how it is found, made or checked), `sections` (the
 section reader, Assessment A's section or header verdicts), `arguments` (how a site
 run's several arguments are written, checked, ranked or compared before the owner picks
-one, or the Voice rules a page's lines answer to), `ui` (what a product-UI
-run's directions must be or keep, or how the set is compared) and `readme` (what a
-README rework's directions of the first screen or its pictures must be or keep, or how
-the recommended direction is picked). Read every hunk against them where the diff
+one, or the Voice rules a page's lines answer to) and `readme` (what the two first screens
+of a README written whole or its pictures must be or keep, or how the recommended one is
+picked). Read every hunk against them where the diff
 touches `docs/site/`, `docs/ui/`, `docs/readme/`, `docs/engine/steps.md`,
 `tools/questions/`, `setup/templates/PRODUCT.template.md` (its Voice binds a page's
 lines), or a tool a run draws or reads with (`blind-read`, `blind-set`, `image`,
@@ -85,7 +84,7 @@ lines), or a tool a run draws or reads with (`blind-read`, `blind-set`, `image`,
 `readme-pictures`, `doc-rules`). A change that only
 deletes a superseded passage, repairs a reference or moves text needs no trial. Name in the
 report which kinds the change is. Where it is none, name the files of that list it touches
-and why none of the eight applies.
+and why none of the seven applies.
 
 **For each kind the change is:**
 

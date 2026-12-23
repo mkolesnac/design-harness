@@ -410,7 +410,7 @@ export function notCarriedOver(v1, { surfaceRecords = {} } = {}) {
   }
   for (const [hook, value] of Object.entries(v1.hooks ?? {})) {
     if (value !== null && value !== undefined && !(hook === 'isolation' && value === 'worktree')) {
-      lines.push(`hooks.${hook} (${JSON.stringify(value)}) → dropped: the plugin's built-in behaviour replaces it (docs/settings.md → „What 1.0.0's extension points became")`);
+      lines.push(`hooks.${hook} (${JSON.stringify(value)}) → dropped: a run does this itself; a rule of the project's own goes into PRODUCT.md → „Design-run instructions"`);
     }
   }
   if (v1.pictures?.appCapture) lines.push('pictures.appCapture → dropped: pictures of the product are captured from a ui surface with a saved sign-in');
