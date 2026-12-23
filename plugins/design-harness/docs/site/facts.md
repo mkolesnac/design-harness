@@ -192,6 +192,8 @@ from it:
   they say no, the benefits — is taken as `PRODUCT.md`, a card or the owner states it, with the
   mark it carries there or none. Only what none of them states is drafted, as setup drafts it, and
   marked „(drafted by Claude, <date>)".
+- **The „May be shown" line** is left out, unless the owner said what may be shown: a creation asks
+  for it where it is missing (`docs/engine/create.md` → „2 — Setup").
 - **A fact none of these holds is left open, never asked and never guessed**: the price, what a
   visitor can do today (the „Stage" line), what the product never does, each a line under „Open —
   needs the owner".

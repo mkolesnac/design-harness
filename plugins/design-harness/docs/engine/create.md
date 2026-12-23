@@ -140,8 +140,8 @@ back, and each file that stayed. From here on nothing reads the old one, and no 
 layout is taken from it.
 
 **What stayed is made ready for the new one** by one background agent, which commits: out of product
-facts the app shares go the order of the site's pages („Ranking") and the site's own line of what it
-was checked against; out of a `CLAUDE.md` that stayed at the site's folder goes what describes the
+facts the app shares go the order of the site's pages („Ranking"), the site's own line of what it
+was checked against and, of the „May be shown" line, each thing the discard deleted; out of a `CLAUDE.md` that stayed at the site's folder goes what describes the
 discarded site, its everyday section included.
 
 ## 2 — Setup

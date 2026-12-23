@@ -66,12 +66,12 @@ picture, in the scratchpad:
   decides whether a capture can be the picture's form (`docs/site/app-pictures.md` → „The
   brief's screen"). Where nothing of the app is at hand — the project has no `ui` surface, so
   the app's code is not in the repository and no screen of it can be captured, and nothing the
-  product itself made or shows (a screen, a document, a page it built) may be shown (above) — the screen, its states and its records are those the product facts
-  describe, named in the visitor's words rather than as the app's labels; a label or a state the
-  facts do not name is not drawn. The brief then says „checked against the product facts, not
-  the app", and the report lists each such piece for the owner to check against the app. Where
-  there is something the product made or shows, and no `ui` surface, it is what the brief is
-  drawn from and checked against, whether or not the product is open yet.
+  product itself made or shows (a screen, a document, a page it built) may be shown (above) — the
+  screen, its states and its records are those the product facts describe, named in the visitor's
+  words rather than as the app's labels; a label or a state the facts do not name is not drawn.
+  The brief then says „checked against the product facts, not the app", and the report lists each
+  such piece for the owner to check against the app. Where something the product made or shows may
+  be shown, and there is no `ui` surface, it is what the brief is drawn from and checked against, whether or not the product is open yet.
 
   **While the product is not open yet** (`docs/site/records.md` → „`PRODUCT.md`" → „A product
   not open yet") **and nothing of it is at hand**, there is no app to check against, and the
@@ -139,7 +139,7 @@ section reader once more, the hero's to the headline reader once more too
 ## How much a screen asks the visitor to read
 
 Every first screen is checked for it before it goes on: one idea per section, a short lead,
-space around it, and a picture, a number or, in a hero and in an improve run, a confident
+space around it, and a picture, a number or, in a hero and on a page that stands, a confident
 display line carrying the section rather than paragraphs (`PRODUCT.md`'s perception checks — not text-heavy — and its pictures' rules:
 type wins the first screen as a picture does). A prompt asks for no more copy than that; a
 viewport that reads as a wall of text is redone, its words cut, never set smaller.
@@ -168,7 +168,7 @@ all three.
 
 A visitor reads less the further they scroll, so a screen's picture asks for no more reading
 than those above it. A point that no picture can show without being read is carried by a number,
-a quote or, in an improve run, a display line instead (on a page built whole a section carries no
+a quote or, on a page that stands, a display line instead (on a page built whole a section carries no
 line alone: `docs/site/copy.md` → „The argument agent"; one placed too quiet at C still gets its
 graphic, which then shows what the visitor ends up with: `docs/site/readings.md` → „Judged
 against the calibration gallery, not counted").
@@ -177,7 +177,8 @@ against the calibration gallery, not counted").
 
 In the coded language pair and on a first screen the picture is built from its brief in its
 form: a designed piece in HTML; a generated picture of the app's output, that render the asset
-(next section); or, where the project has a `ui` surface, a composed capture. Its words and
+(next section); a real thing the product made, cropped from its file or a capture of it; or,
+where the project has a `ui` surface, a composed capture. Its words and
 states are the brief's, checked against the app (`PRODUCT.md`'s pictures' rules). A generated
 image of a whole section draws its interface as small, approximate fragments, so no comp's piece
 is ever cut out and placed. On a generated language pair, or in a comp of a whole screen:
@@ -310,15 +311,16 @@ and a picture adds nothing, its version is the words alone.
    the brief — the prompt saying the reference gives the section's ground, its words and the
    page's faces and colours, not the piece, and that the comp's lettering is the reference's
    rather than the mock's. At most two renders; a comp that shrinks the piece to a small card of
-   text is rendered again within them, its lettering not read as copy. A composed capture takes
-   no comp, since it shows its screen as captured, and nor does a photograph or a painting,
-   which is made as „A generated picture on the page" says.
+   text is rendered again within them, its lettering not read as copy. A composed capture and a
+   real thing the product made take no comp, since each is shown as it is, and nor does a
+   photograph or a painting, which is made as „A generated picture on the page" says.
 3. **The words** go through `design-harness evaluate-copy` (`docs/site/copy.md` → „The words
    inside a designed piece are copy"), and the agent returns them before it renders a generated
    piece or a photograph, so a reworded string costs no render.
 4. **The piece**, resumed on the answer: made in its brief's form to match its comp — an HTML
    piece built in the page; a generated one made as „A generated picture of the app" says; a
-   combined one both, its render first and its HTML laid on it. It is put into a scratchpad mock
+   combined one both, its render first and its HTML laid on it; a real thing cropped from its file
+   or a capture of it, its words unchanged. It is put into a scratchpad mock
    of its section — the page's own markup and stylesheet, the section's heading and lead as the
    copy path returned them, built with `design-harness page-mock` — and captured at the judging
    and the phone viewport with `design-harness mock-shots`, so nothing enters the repo before

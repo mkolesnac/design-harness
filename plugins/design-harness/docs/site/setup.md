@@ -526,8 +526,8 @@ sold worldwide."); `{{date}}` today.
   - **`{{shownLine}}`**, from topic 8: „May be shown: <each thing, with its path or address; „what
     the product makes in a run", where that was agreed to>, on the owner's word, <today>."; for a no,
     „May be shown: no real example, on the owner's word, <today>."; „May be shown: none found,
-    <today>."; open, „May be shown: Open — needs the owner."; left out where only an app of this
-    project could be shown.
+    <today>.", also where only an app of this project could be shown; open, „May be shown: Open —
+    needs the owner."
   - **The title** names the product (`# What <name> does — …`: the product's name is read from it);
     then one paragraph, and plans and price („None yet." where none was found).
   - **„What it does"**, read from the whole source and not from the description alone: eight to

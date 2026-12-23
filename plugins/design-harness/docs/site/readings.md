@@ -102,12 +102,12 @@ the section asks it to read, the words in its pictures counted.
 
 A detail inside a picture of the app the reader cannot explain is the picture reader's, and a
 photograph used as atmosphere — a ground under a piece, a tile of mood — is the look's; neither
-is a block standing apart, and the reader's words on them are information. No picture that has to
-show the heading are that photograph, the picture of the visitor's world or the atmosphere a hero
-leads with (the headline reader judges it), a customer's photograph beside their quote and the
-row of customers named. Several pictures of one section are taken together: it fails where what
-would make the heading true is in none of them. The eye's path is evidence for these, not a test of its own: a path that turns from text to picture and back is
-how a two-column section is read. How plain or how bold a composition is stays the direction's:
+is a block standing apart, and the reader's words on them are information. These do not have to show the heading: that photograph, a picture of the
+visitor's world or an atmosphere a hero leads with (the headline reader judges it), a customer's
+photograph beside their quote, and the row of customers named. Several pictures of one section
+are taken together: it fails where what would make the heading true is in none of them. The eye's
+path is evidence for these, not a test of its own: a path that turns from text to picture and
+back is how a two-column section is read. How plain or how bold a composition is stays the direction's:
 the reading judges whether each block connects, the section is understood and its words are few
 enough to be read, not how few things it holds.
 
@@ -160,10 +160,13 @@ of the product facts that bears out what the section's words say: a concrete thi
 `docs/site/copy.md` → „The argument agent" says, or, where the argument agent could name none, the
 figure, date or line of the facts the section rests on, set as a graphic; never labels, outlines
 or boxes standing for the idea of it. Larger type, a panel round the words or more light behind
-them leaves the section as empty as it was. The graphic holds few words, no more than the pictures above it hold, and its words go through the copy checks as a
-piece's do; it shows no other section's example and is not the same module as a neighbour's; and
-the picture reader reads it with the redrawn screens. The close, which holds its button and what
-one starts with, a structure's questions and answers, and the footer are no such sections.
+them leaves the section as empty as it was. The graphic holds few words, no more than the
+pictures above it hold, and its words go through the copy checks as a piece's do; it shows no
+other section's example and is not the same module as a neighbour's; and the picture reader reads
+it with the redrawn screens. The close, which holds its button and what one starts with, a hero
+the picked look leads with type alone, a section whose content is what the visitor came to use or
+to read (a form, a tool, a price table, questions and answers, a legal text), and the footer are
+no such sections.
 
 ## Beside the craft bar
 
