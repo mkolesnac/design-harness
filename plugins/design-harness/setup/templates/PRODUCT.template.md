@@ -215,6 +215,8 @@ The rules bind truth, never style.
   a screenshot of a product in use. Where a picture of the product would claim more
   than the facts say, the picture is of the visitor's world or the outcome instead: a
   photograph or an illustration.
+- **No caption explains a picture:** what a picture is shows in how the section is
+  composed; one that needs a line to be understood is arranged another way.
 - **No insider words:** everything a piece shows is said in words a visitor who has
   never opened the product understands at once; where the product's own label is jargon,
   a designed piece says the same thing in everyday words.

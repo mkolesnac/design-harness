@@ -63,14 +63,22 @@ picture, in the scratchpad:
   **No invented company.** No picture shows a website, a shop, a brand, an advertisement or any other
   design of a company that does not exist, labelled an example or not: a visitor takes it for the
   page's own subject and cannot tell what it has to do with the product. A design the product makes
-  for its customers is shown only as one it really made (2 or 3), with a few words beside it, written by the agent that draws it and checked as a piece's words are,
-  saying that the product made it and, where the „May be shown" line names them, for whom. Names and figures an app's screen or a document holds, as
+  for its customers is shown only as one it really made (2 or 3), and
+  the section's heading or lead says once that the product made it and, where the „May be shown"
+  line names them, for whom. Names and figures an app's screen or a document holds, as
   an account would hold them, are the app's data and no company; they stand small.
 
   **A picture adds, and never retells its heading.** It shows what words cannot: the product in use,
   or what came out of it. A scene that acts the heading out, and a bubble, a badge, a note or a label
   laid over a thing to say the heading again, are not drawn: with those words taken off, what is left
   must still be the product's own and worth looking at.
+
+  **The composition says what a picture is, never a caption.** No picture has a line beside it that
+  says what it is, whose it is or which of several: where the arrangement needs that to be
+  understood, the arrangement is changed and the line goes. Several results of one kind stand as one
+  set, all the same size and cropped alike: one in front with the others waiting at its sides to be
+  turned to (a carousel, an ordinary control built with the screen), or a row; never one large and
+  the rest small, which reads as a difference between them.
 
   A real thing is shown as it is: cropped to the part that carries the claim, on the section's
   ground, its words and figures unchanged. It shows no person's or customer's name or data that
