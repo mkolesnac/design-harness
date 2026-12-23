@@ -254,7 +254,7 @@ const BOLDER_BLOCK = "BOLDER (the owner's request): this round's candidates come
 
 const DEALT = "DEALT INDICES: @@DEALT_INDICES@@ (index @@LEAD@@ leads)\n  Order your own @@CANDIDATECOUNT@@ candidate structures for this page by how well each carries its task, 1 being your favourite, and draw the three dealt here, index @@LEAD@@ first. Nothing takes a dealt structure's place. The deal decides which structures are drawn, so a run does not simply draw its favourite; the run then takes one of the three, and the owner is not asked. Your ranked list stays yours. Deal again on your own only when every dealt structure fails the audience or the product on named facts; taste is never grounds. No label the owner sees carries the deal's indices, key or reference.";
 
-const AUTHORITY = "PRODUCT.md and DESIGN.md bind every candidate: the deal deals structures, never a new palette, type, material or unfamiliar control .\nA decision the owner or the brief pinned beats the deal, always.";
+const AUTHORITY = "PRODUCT.md and DESIGN.md bind every candidate: the deal deals structures, never a new palette, type, material or unfamiliar control.\nA decision the owner or the brief pinned beats the deal, always.";
 
 const RULES_BLOCK = "SURFACE RULES (@@MODE@@, from @@PATH@@). They govern this surface's candidates and every mock or picture drawn of them.\nDIRECTIONS\n@@DIRECTIONS@@\nDRAWING\n@@DRAWING@@";
 const RULES_UNAVAILABLE = 'SURFACE RULES unavailable: read @@PATH@@ before writing candidates or drawing them.';
