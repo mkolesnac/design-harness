@@ -256,8 +256,7 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
     size a visitor reads it: a full-page capture shrinks a section to a strip in which a block
     standing apart looks tidy. A „fix" is a page-local finding; the „recompose" marks come
     ordered worst first, and are built as „C" (below) says. A section marked only for its words
-    — what it tells, or a caption describing another picture — whose heading, lead or caption
-    the copy path changed is a copy finding instead, which the copy-fit pass re-judges.
+    — what it tells — whose heading or lead the copy path changed is a copy finding instead, which the copy-fit pass re-judges.
   - **one line for the header**, the frame every page shares, judged the same way beside the
     craft bar's: keep, fix or rework. What is built of it: `docs/site/improve.md` → „What the
     diagnosis has built".
