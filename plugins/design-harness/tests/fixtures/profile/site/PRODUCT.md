@@ -90,7 +90,7 @@ Rules every design run on this site follows, beyond the plugin's procedure.
 ### 2 — Capture
 
 - Visitors reach the site from the app's sign-in page (`app/src/routes/login.html`) and
-  from the support replies (`docs/support-replies.md`): a whole-site run's site map
+  from the support replies (`docs/support-replies.md`): a new site's structure
   searches both for links to each page.
 
 ### 3 — Diagnose

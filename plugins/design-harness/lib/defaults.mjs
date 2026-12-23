@@ -42,6 +42,9 @@ export const RECORD_PATH_KEYS = [...Object.keys(RECORDS), ...Object.keys(RECORD_
 /** The kinds of surface: a marketing site, any other web surface, a repository's README. */
 export const KINDS = ['site', 'ui', 'readme'];
 
+/** The command that works on a surface of each kind, and sets one up that has no records yet. */
+export const IMPROVE_COMMANDS = { site: '/design-harness:improve-site', ui: '/design-harness:improve-app', readme: '/design-harness:improve-readme' };
+
 export const DEFAULTS = {
   /** A surface's URL when the settings file gives none; {port} is the run's free port. */
   url: 'http://localhost:{port}',
@@ -55,13 +58,13 @@ export const DEFAULTS = {
   canvasHex: '#ffffff',
   /** The DESIGN.md frontmatter colour tokens read as the canvas, first found wins. */
   canvasTokens: ['canvas', 'background', 'surface', 'paper', 'ground'],
-  /** The homepage's page name, and a whole-site run's capture sample. */
+  /** The homepage's page name, and the capture sample of a review of the whole site. */
   indexPage: 'index',
   samplePages: ['index'],
   facts: {
     /** The product facts' stamp line; named groups `date` and, where a commit is named, `sha`. */
     stampPattern: 'Verified (?:against the code|by the owner): (?<date>\\d{4}-\\d{2}-\\d{2})(?:, at commit (?<sha>[0-9a-f]+))?',
-    /** The line a sync writes for its site: what the site's pages were last checked against. */
+    /** The line a catch-up writes for its site: what the site's pages were last checked against. */
     sitePattern: 'Site (?<site>\\S+) checked against these facts: (?<date>\\d{4}-\\d{2}-\\d{2})(?:, at commit (?<sha>[0-9a-f]+))?',
     /** The section of the facts the product's one paragraph is read from. */
     paragraphSection: '## In one paragraph',
@@ -70,7 +73,7 @@ export const DEFAULTS = {
   },
   voice: { maxAgeMonths: 2 },
   calibration: {
-    verdictFolders: ['approved', 'liked', 'references', 'too-quiet', 'too-loud', 'too-analogue', 'wireframe-like', 'anchors'],
+    verdictFolders: ['approved', 'references', 'too-quiet', 'too-loud', 'too-analogue', 'wireframe-like', 'anchors'],
   },
   craftBar: {
     /** The heading PRODUCT.md lists the craft bar under (matched by its start). */
@@ -106,7 +109,7 @@ export const DEFAULTS = {
    * The detector's rules switched off (`design-harness detect-overlay`): `off` on
    * every surface's pages, a taste check that calls a page's colours AI-made
    * (purple, violet or cyan gradients and accents, neon on a dark ground), which
-   * a picked look may well hold; `offOnUi` besides on a `ui` surface's pages, taste
+   * a site's look may well hold; `offOnUi` besides on a `ui` surface's pages, taste
    * checks for marketing pages that called an app's plain, consistent screens defects.
    */
   detector: { off: ['ai-color-palette'], offOnUi: ['overused-font', 'monotonous-spacing'] },

@@ -44,7 +44,7 @@ describe('what the plugin names', () => {
       rel.endsWith('.test.mjs') ||
       /^plugins\/design-harness\/tests\/dry-runs\/(passed\.json|walks\/)/.test(rel) ||
       (['plugins/design-harness/docs/settings.md', 'plugins/design-harness/docs/site/records.md'].includes(rel) &&
-        para.includes('<!-- design-harness:product-schema 1 -->') &&
+        para.replace(/\s+/g, ' ').includes('<!-- design-harness:product-schema 1 -->') &&
         /earlier\s+version/.test(para));
     expect(namingGone(old, allowed)).toEqual([]);
   });
@@ -79,8 +79,8 @@ describe('what the plugin names', () => {
   });
 
   test('no tracked file names the direction guides the plugin rewrote as its own (new-work, shape, visualize, the three mode guides)', () => {
-    // Rewritten as docs/engine/directions.md and the surfaces' principles (docs/ui/operate.md,
-    // docs/site/persuade.md, docs/readme/read.md). Only the source notes name the originals.
+    // Rewritten as docs/engine/directions.md and the site's principles (docs/site/persuade.md).
+    // Only the source notes name the originals.
     const SOURCE_NOTE = new Set(['plugins/design-harness/docs/engine/directions.md', 'plugins/design-harness/docs/maintaining.md']);
     const allowed = (rel, para) => SOURCE_NOTE.has(rel) && /github\.com\/pbakaus\/impeccable|no longer vendored/.test(para);
     expect(namingGone(/\b(new-work|shape|visualize|mode-operate|mode-persuade|mode-read)\.md\b/, allowed)).toEqual([]);

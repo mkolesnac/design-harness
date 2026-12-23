@@ -3,7 +3,7 @@
 The general method behind every picture a marketing site carries: the code and records
 behind each kind, and the steps that make one. The implementer reads it on a build that
 makes or places a picture (`docs/site/core.md` → 5 → „The implementer"), and a picture
-agent reads it before it makes a candidate. Paths written `docs/…` are under the plugin
+agent reads it before it makes one. Paths written `docs/…` are under the plugin
 root; the site's own paths — where its pieces, its served public folder and its sources
 records live — are what the site's `PRODUCT.md` → „Design-run instructions" say, or a
 file they name; where they say nothing, the served public folder is the framework's
@@ -23,7 +23,7 @@ A picture of the app is a designed piece built in the page's own code — CSS an
 with no image file but the composed captures (`docs/site/app-pictures.md`), the
 photographs and the generated pictures of the app's output. Each piece is composed from
 the classes the stylesheet's role index names for pieces, and each is drawn from a
-written brief (`docs/site/core.md` → 3 → „Every picture of the app starts as a brief"),
+written brief (`docs/site/graphics.md` → „Every picture of the app starts as a brief"),
 kept as its provenance comment (below). The stagings' classes — a photograph panel or
 tile, an inset ground, a halo, a lit panel, whatever the look stages pieces with — stand
 on their lines of the role index. A new piece comes through a design run and is looked
@@ -32,28 +32,26 @@ at on a scratch page at every width before it is placed (`docs/site/records.md` 
 
 ## Styles
 
-Every generated picture belongs to a **style**: a file `<style>.json` in the image
-styles (`surfaces.<s>.records.imageStyles`) — the style prompt, its rules, its palette, the default engine and
-aspect — with its reference images in `<style>/refs/` beside it. `design-harness image
-styles` lists them; `design-harness image generate <style> "<subject>"` makes a picture
-in one. One style serves every generated picture of one kind on the site, so a later
-picture matches the first.
+Every generated picture belongs to a **style**: a file `<style>.json` in the image styles
+(`surfaces.<s>.records.imageStyles`) — the style prompt, its rules, its palette, the default
+engine and aspect — with its reference images in `<style>/refs/` beside it. `design-harness
+image styles` lists them; `design-harness image generate <style> "<subject>"` makes a picture in
+one. One style serves every generated picture of one kind on the site, so a later picture
+matches the first.
 
-- **A new kind of picture starts its own style** — a painting, an illustration, a kind
-  of photograph, a generated picture of the app's output — when a candidate round earns
-  it. A direction may bring a style of its own through a design run.
-- **A scratch style** is a style file outside the image styles, given to any command by
-  its path instead of a name (`design-harness image generate /abs/scratch/<name>.json
-  "…"`), its reference images in a folder of the same name beside it
-  (`/abs/scratch/<name>/refs/`), the layout the styles folder uses, so `adopt` and
-  `train` work on it too. A run keeps it in its scratchpad until the owner picks what it
-  made; committing it is copying its file and its folder of reference images into the
-  image styles with `cp` (`cp -R` for the folder), both paths written out (`docs/engine/steps.md` → „Who does
-  what"). A run
-  falls back to one when a direction proposes paintings and has no comp to make them
-  from (no image generation for comps), or when a picture agent makes the site's first
-  photograph (`docs/site/core.md` → 3 → „A generated picture on the page"); without the image tool's key it makes none
-  (both: `docs/site/core.md` → „Build paths" → „Without image generation").
+- **A new kind of picture starts its own style** — a painting, an illustration, a kind of
+  photograph, a generated picture of the app's output — when a page earns it. A direction may
+  bring a style of its own.
+- **A scratch style** is a style file outside the image styles, given to any command by its path
+  instead of a name (`design-harness image generate /abs/scratch/<name>.json "…"`), its
+  reference images in a folder of the same name beside it (`/abs/scratch/<name>/refs/`), the
+  layout the styles folder uses, so `adopt` and `train` work on it too. A run keeps it in its
+  scratchpad until what it made is built; committing it is copying its file and its folder of
+  reference images into the image styles with `cp` (`cp -R` for the folder), both paths written
+  out (`docs/engine/steps.md` → „Who does what"). A run falls back to one when a direction
+  proposes paintings and has no comp to make them from (no image generation for comps), or when
+  a picture agent makes the site's first photograph (`docs/site/graphics.md` → „A generated
+  picture on the page", „Without image generation").
 - **A style recorded from finished pictures.** A direction's pictures are usually made
   from its comp with the picture maker (`design-harness generate-image`), not with the
   image tool. When such a direction ships, its style is
@@ -61,19 +59,14 @@ picture matches the first.
   pictures rule, with the approved pictures as its reference images (PNG, through
   `design-harness image adopt <style> <picture.png>`). From then on later pictures in
   that style, and their motion, are made with `design-harness image` and match them.
-- **A consistent set.** Generate three or four candidates for the first subject; judge
-  each on the page where it will stand — dropped into its slot and screenshot at the
-  judging viewport, never as a bare file — against the style's rules and palette and
-  for every detail of the subject being plausible; a person approves before anything is
-  committed under the served folder; then `adopt` the approved picture and `train` the
-  style, so later subjects match it. A set made without that drifts: every prompt gets a
-  different illustrator. A picture agent's photograph in a section whose first screen
-  the run does not draw is made as `docs/site/core.md` → 3 → „A generated picture on the
-  page" says — at most two renders, the site's first photograph in a scratch style
-  included — and is not such a set: the picture the owner picks at „A new set of
-  photographs" is adopted into the style when the build writes it into the image styles
-  (`docs/site/core.md` → 5 → „The spec"), and the style is trained by the run that makes
-  its next subject.
+- **A consistent set.** The first subject is made and judged on the page where it will stand —
+  dropped into its slot and screenshot at the judging viewport, never as a bare file — against
+  the style's rules and palette and for every detail of the subject being plausible; then
+  `adopt` the picture that passed and `train` the style, so later subjects match it. A set made
+  without that drifts: every prompt gets a different illustrator. A picture agent's single
+  photograph (`docs/site/graphics.md` → „A generated picture on the page") is adopted into the
+  style when the build writes it into the image styles, and the style is trained by the run that
+  makes its next subject.
 - **A style out of use** stays in the image styles with its reference images, so it
   can be read or taken up again; its pictures' records stay in the history of the
   sources record.
@@ -82,7 +75,7 @@ picture matches the first.
 lamp or a glow in the reference comes back in every scene until the reference is
 replaced, so when a set is regenerated for a fault, the reference is regenerated and
 swapped first. A capture of another site never goes to an image generator as a
-reference (`docs/site/core.md` → 3 → „Before the directions or the compositions").
+reference (`docs/site/readings.md` → „The craft bar, looked at").
 
 **Never embed a prompt in a file under the served folder:** the prompt and the
 provenance live in the sources record, and anything embedded in a served file ships at a
@@ -104,16 +97,15 @@ rules), with the same caution.
 
 ## Provenance
 
-A comment above each piece's markup names the app screen it abstracts and what it was
-checked against — the capture's shot, or the app's source strings, or, where nothing of
-the app is at hand, the product facts (`docs/site/core.md` → 3 → „Every picture of the
-app starts as a brief" → „The screen"). Whenever that screen
-changes, every name, description and state in the piece is checked again against a new
-capture or the strings: a piece never updates itself. Decoration and staging take no
-entry; a mark laid on any form that carries a state or a label the app does not draw (a
-wash across rows, a ring and a tag on one row) is named there. A generated picture's
-provenance comment, on the component that places it, starts from its brief and points
-to its sources record.
+A comment above each piece's markup names the app screen it abstracts and what it was checked
+against — the capture's shot, or the app's source strings, or, where nothing of the app is at
+hand, the product facts (`docs/site/graphics.md` → „Every picture of the app starts as a brief"
+→ „The screen"). Whenever that screen changes, every name, description and state in the piece is
+checked again against a new capture or the strings: a piece never updates itself. Decoration and
+staging take no entry; a mark laid on any form that carries a state or a label the app does not
+draw (a wash across rows, a ring and a tag on one row) is named there. A generated picture's
+provenance comment, on the component that places it, starts from its brief and points to its
+sources record.
 
 ## Clips
 
@@ -144,60 +136,55 @@ The poster and the reduced-motion still are the same picture prepared with
 600 KB. A clip is decoration, so it is `aria-hidden` and the page's words carry the
 meaning.
 
-Motion built in the page's own code (a CSS or SVG animation) is not a clip: it ships with
-the page, reads as its final frame under reduced motion (an interactive element on its item chosen at
-rest: `docs/site/interactive.md` → „The maker" → „4. How it behaves"), and is judged from its frames,
-filmed as `docs/site/core.md` → 3 → „Graphics built in the page, and their motion" says.
+Motion built in the page's own code (a CSS or SVG animation) is not a clip: it ships with the
+page, reads as its final frame under reduced motion (an interactive element on its item chosen
+at rest: `docs/site/interactive.md` → „The maker" → „4. How it behaves"), and is judged from its
+frames, filmed as `docs/site/graphics.md` → „How a motion is filmed" says.
 
 ## Depth pictures
 
-A generated picture of the visitor's world — a painting, an illustration or a photograph —
-that leads a hero on a first screen the run draws (`docs/site/core.md` → 3 → „A generated
-picture on the page") is drawn with depth: the page draws it in a `<canvas>`, each part
-shifted by how near it is, so that as the pointer crosses the hero its near parts move more
-than its far ones, as a view does when the head moves; and it plays its scene's own motion,
-a loop the run makes. It is the lead itself seen in depth, not an effect laid over the page,
-which is why it alone may follow the pointer. A picture of the app, or of what the product
-makes, is never one: its words and states stay sharp and still (`docs/site/look.md` → 3a →
-„A direction's pictures show the thing itself"). Nor is a picture further down the page,
-which stays a still or a clip in its frame (above, „Clips") save where a hero that opens
-into the next section carries it into its place there (`docs/site/core.md` → 3 →
-„Graphics built in the page, and their motion"), nor the hero's picture in a
-run that draws no first screen, which keeps it as it stands. Both its map and its loop need
-`imageKeys.FAL_KEY`: without it the hero carries its picture as a still
-(`docs/site/core.md` → „Build paths" → „Without image generation"), and the report says
-what the key would add.
+A generated picture of the visitor's world — a painting, an illustration or a photograph — that
+leads a hero on a first screen the run draws (`docs/site/graphics.md` → „A generated picture on
+the page") is drawn with depth: the page draws it in a `<canvas>`, each part shifted by how near
+it is, so that as the pointer crosses the hero its near parts move more than its far ones, as a
+view does when the head moves; and it plays its scene's own motion, a loop the run makes. It is
+the lead itself seen in depth, not an effect laid over the page, which is why it alone may
+follow the pointer. A picture of the app, or of what the product makes, is never one: its words
+and states stay sharp and still (`docs/site/look.md` → 3a → „A direction's pictures show the
+thing itself"). Nor is a picture further down the page, which stays a still or a clip in its
+frame (above, „Clips") save where a hero that opens into the next section carries it into its
+place there (`docs/site/graphics.md` → „A hero that opens into the next section"), nor the
+hero's picture in a run that draws no first screen, which keeps it as it stands. Both its map
+and its loop need `imageKeys.FAL_KEY`: without it the hero carries its picture as a still
+(`docs/site/graphics.md` → „Without image generation"), and the report says what the key would
+add.
 
-- **Its loop** is made in the run, the owner's word not asked: one of the two generated
-  moving pictures `docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated
-  moving picture is built as its still" leaves to the run (the other a video section's
-  generated loop, below, „Video sections"), at about US$1.12 a clip.
-  `design-harness image animate <style> <still.png> "<what moves>" --brief <brief.json>
-  --natural-pace --model kling-pro --duration 10 --out <the run's folder>/<name>.loop`, in
-  the picture's style, or a scratch style written from its brief where it has none (above,
-  „Styles"); the brief's `approved` names where the still was taken (the stop, the
-  recommendation, or a direction's live first screen before the pick). The tool keeps the
-  camera still and adds nothing, and the loop ends on its still; `--natural-pace` lets what
-  moves keep its own pace, where a clip in a picture's frame moves only enough to be noticed
-  on a second look. „<what moves>" names only what moves in that scene by itself: water
-  flowing, mist or cloud drifting, smoke rising, leaves stirring, a light flickering, a
-  moored boat rocking on the water. Nothing crosses the picture or appears in it; nothing
-  moves that looks right only where a model gets its physics right (a figure walking or
-  rowing, a bird in flight, a vehicle on its way); and the loop tells no story and shows no
-  symbol (a light travelling from one place to another, a thing carried across), which a
-  visitor reads as motion for its own sake. The loop is judged from the frame sheet
-  `animate` writes: the picture's style kept, nothing melting, morphing or added, the calm
-  stretch under the words still calm. One that fails is made once more, within
-  `defaults.images.clipCap`; a second failure leaves the hero drawn with depth on its still
-  alone, and the report says so, with nothing taken back to the owner. The loop is then cut
-  whole with `design-harness footage <the run's folder>/<name>.loop/01.mp4 <outBase> --fade 0`
-  (the second clip's `02.mp4` where the first failed), a wide and a tall cut under their budgets, like a video
-  section's (below, „Video sections" → „Prepared with"),
-  and the words over it are measured on its frames (below, „Words over the loop are
-  measured on every frame"). It is made once for each picture, where the picture is first
-  built in code (a direction's live first screen, else the coded pair, else the built page),
-  and carried from there; a picture redrawn after that (a new round, a combined pair, the
-  owner's change) is drawn with depth on its still, and gets its loop only once it is picked.
+- **Its loop** is made in the run, the owner's word not asked: one of the two generated moving
+  pictures `docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
+  picture is built as its still" leaves to the run (the other a video section's generated loop,
+  below, „Video sections"), at about US$1.12 a clip. `design-harness image animate <style>
+  <still.png> "<what moves>" --brief <brief.json> --natural-pace --model kling-pro --duration 10
+  --out <the run's folder>/<name>.loop`, in the picture's style, or a scratch style written from
+  its brief where it has none (above, „Styles"); the brief's `approved` names where the still
+  was taken (the look the owner picked, or the screen the run drew). The tool keeps the camera
+  still and adds nothing, and the loop ends on its still; `--natural-pace` lets what moves keep
+  its own pace, where a clip in a picture's frame moves only enough to be noticed on a second
+  look. „<what moves>" names only what moves in that scene by itself: water flowing, mist or
+  cloud drifting, smoke rising, leaves stirring, a light flickering, a moored boat rocking on
+  the water. Nothing crosses the picture or appears in it; nothing moves that looks right only
+  where a model gets its physics right (a figure walking or rowing, a bird in flight, a vehicle
+  on its way); and the loop tells no story and shows no symbol (a light travelling from one
+  place to another, a thing carried across), which a visitor reads as motion for its own sake.
+  The loop is judged from the frame sheet `animate` writes: the picture's style kept, nothing
+  melting, morphing or added, the calm stretch under the words still calm. One that fails is
+  made once more, within `defaults.images.clipCap`; a second failure leaves the hero drawn with
+  depth on its still alone, and the report says so, with nothing taken back to the owner. The
+  loop is then cut whole with `design-harness footage <the run's folder>/<name>.loop/01.mp4
+  <outBase> --fade 0` (the second clip's `02.mp4` where the first failed), a wide and a tall cut
+  under their budgets, like a video section's (below, „Video sections" → „Prepared with"), and
+  the words over it are measured on its frames (below, „Words over the loop are measured on
+  every frame"). It is made once for each picture, where the picture is first built in code (the
+  coded pair, else its first screen, else the built page), and carried from there.
 - **Its depth map** is made from what the canvas draws: the wide cut's poster
   (`<outBase>.wide.poster.webp`), whose frame the loop's wide cut keeps pixel for pixel, or,
   with no loop, the still prepared with `design-harness prepare-web`. `design-harness depth
@@ -207,18 +194,18 @@ what the key would add.
   near and far wrongly (the sky near, a figure far), the hero carries its picture with no
   depth (the loop as a video section's ground, else the still), and the report says so.
 - **The pointer's answer** is the one answer of a direction that follows the pointer
-  (`docs/site/look.md` → 3a → „where it moves, and what answers the visitor"): the nearest
-  part shifts about 1.4% of the picture's width across the pointer's whole range (20 px
-  at 1440 where the picture spans the hero's width), the farthest hardly at all; it follows the hand with a soft lag, settling within
-  about 0.7 s, and comes back to the centre when the pointer leaves the window; scrolling
-  the hero away adds a slight shift. Only the picture moves: the words, the buttons and the
-  header stand still on it. A visitor without a hovering pointer (a phone, a tablet), or on
-  a window taller than it is wide, sees the loop as a video section's ground, with no
-  answer to a touch; one who asked for less motion or to save data sees the still, and no
-  loop is downloaded. It draws only while the hero is in view and the tab is shown: each new
-  frame of the loop, and every display frame while it eases. The loop moves for longer than
-  five seconds beside the page's words, so it keeps the pause button (below, „The pause
-  button is always there").
+  (`docs/site/look.md` → 3a → „where it moves, and what answers the visitor"): the nearest part
+  shifts about 1.4% of the picture's width across the pointer's whole range (20 px at 1440 where
+  the picture spans the hero's width), the farthest hardly at all; it follows the hand with a
+  soft lag, settling within about 0.7 s, and comes back to the centre when the pointer leaves
+  the window; scrolling the hero away adds a slight shift. Only the picture moves: the words,
+  the buttons and the header stand still on it. A visitor without a hovering pointer (a phone, a
+  tablet), or on a window taller than it is wide, sees the loop as a video section's ground,
+  with no answer to a touch; one who asked for less motion or to save data sees the still, and
+  no loop is downloaded. It draws only while the hero is in view and the tab is shown: each new
+  frame of the loop, and every display frame while it eases. The loop moves for longer than five
+  seconds beside the page's words, so it keeps the pause button (below, „The pause button is
+  always there").
 - **Placed** so, the loop's cuts, their wide poster and the map copied into the served
   folder (a hero with no loop leaves the `<source>` lines and the button out, its `<img>`
   the still prepared with `prepare-web`):
@@ -402,13 +389,13 @@ function drawWithDepth(gl, section, canvas, picture, video) {
 
 ## Video sections
 
-A video section is a section whose ground is a muted loop of footage, its words laid over
-it or beside it: a hero, or a band further down the page. It and a hero's depth picture
-(above, „Depth pictures") are the moving pictures on a site that may fill the window's full
-width, beside what is drawn in code across it (a hero's field and its opening into the
-next section, a seam between two grounds: `docs/site/core.md` → 3 → „Graphics built in the
-page, and their motion"); a clip stays in its picture's frame and an
-interactive element in its frame in the page's column (`docs/site/interactive.md`).
+A video section is a section whose ground is a muted loop of footage, its words laid over it or
+beside it: a hero, or a band further down the page. It and a hero's depth picture (above, „Depth
+pictures") are the moving pictures on a site that may fill the window's full width, beside what
+is drawn in code across it (a hero's field and its opening into the next section, a seam between
+two grounds: `docs/site/graphics.md` → „Graphics built in the page, and their motion"); a clip
+stays in its picture's frame and an interactive element in its frame in the page's column
+(`docs/site/interactive.md`).
 
 - **When a run proposes one.** Where the product has a real place, thing or people a
   visitor would want to see moving — where it is made, grown, served or used, the
@@ -436,48 +423,42 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
      instructions" name. It is the real thing and costs nothing, so a run uses it without
      asking.
   2. **A stock clip of a general scene** — water, a street, a kitchen, a field, or, for
-     software, its visitors' world — under the
-     stock photograph's rule (below, „Photographs" → „A stock photograph"): a candidate that
-     earned its place on a rendered screenshot, fetched under its licence, its source,
-     author and licence recorded, credited where the licence asks. It is found and
-     fetched so, and cut with the footage tool, when a direction's live first screen, the coded pair or the first screen that carries it is
-     built, its poster standing in that screen, so the owner sees the clip on that screen's
-     sheet and it is picked with the first screen that carries it, as a photograph a first
-     screen carries is (`docs/site/core.md` → 5 → „A new set of photographs"). A video
-     section is proposed only on a screen the run draws, so a section the run does not draw
-     keeps the ground it has: what it stands on is layout, left to a run that draws it
-     (`docs/site/core.md` → 2b, item 6).
-  3. **A generated loop of a general scene**, or, for software, of its visitors' world —
-     its still made first, as a photograph in the site's photograph style (below,
-     „Photographs"), and its loop made in the run, the owner's word not asked, as a depth
-     picture's is (above, „Depth pictures"; `docs/engine/steps.md` → 4 → „What the run
-     decides itself" → „A generated moving picture is built as its still"), when the screen
-     that carries it is built: `design-harness image animate <style> <still.png> "<what
-     moves>" --brief <brief.json> --natural-pace --no-loop --model kling-pro --duration 15
-     --out <the run's folder>/<name>.loop`, the better render, since the loop fills the
-     window, the brief's `approved` naming where the still was taken, as for a depth
-     picture. It is made with no end frame: a video section's calm scene told to end on its still
-     came back frozen in trials, where one left to end freely moved at a glance. It is made once for each still, where the screen
-     that carries it is first built in code, and carried from there; the owner sees it
-     on that screen's sheet and picks it with that screen, as item 2 says of a
-     stock clip. „<what moves>" names only what moves in that scene by itself, as „Depth pictures"
-     → „Its loop" says (steam rising, a curtain stirring, light and leaf shadows shifting,
-     rain running down a window), so a visitor sees it move at first glance and nothing in
-     it is made up. The footage tool closes the clip `animate` wrote (its `NN.mp4`) into a
-     loop with `--find-loop --length 9` (below, „Prepared with"), since a scene may change
-     once and stay changed (a curtain blown in). Where the cut's frame sheet shows the
-     clip melting, morphing or adding a thing, or the tool calls the cut a still, the clip
-     is made once more within
-     `defaults.images.clipCap`; a second failure leaves the section on its still, and the
-     report says so, with nothing taken back to the owner.
+     software, its visitors' world — under the stock photograph's rule (below, „Photographs" →
+     „A stock photograph"): one that earned its place on a rendered screenshot, fetched under
+     its licence, its source, author and licence recorded, credited where the licence asks. It
+     is found and fetched so, and cut with the footage tool, when the coded pair or the first
+     screen that carries it is built, its poster standing in that screen. A video section is
+     proposed only on a screen the run draws, so a section the run does not draw keeps the
+     ground it has: what it stands on is layout.
+  3. **A generated loop of a general scene**, or, for software, of its visitors' world — its
+     still made first, as a photograph in the site's photograph style (below, „Photographs"),
+     and its loop made in the run, the owner's word not asked, as a depth picture's is (above,
+     „Depth pictures"; `docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated
+     moving picture is built as its still"), when the screen that carries it is built:
+     `design-harness image animate <style> <still.png> "<what moves>" --brief <brief.json>
+     --natural-pace --no-loop --model kling-pro --duration 15 --out <the run's
+     folder>/<name>.loop`, the better render, since the loop fills the window, the brief's
+     `approved` naming where the still was taken, as for a depth picture. It is made with no end
+     frame: a video section's calm scene told to end on its still came back frozen in trials,
+     where one left to end freely moved at a glance. It is made once for each still, where the
+     screen that carries it is first built in code, and carried from there. „<what moves>" names
+     only what moves in that scene by itself, as „Depth pictures" → „Its loop" says (steam
+     rising, a curtain stirring, light and leaf shadows shifting, rain running down a window),
+     so a visitor sees it move at first glance and nothing in it is made up. The footage tool
+     closes the clip `animate` wrote (its `NN.mp4`) into a loop with `--find-loop --length 9`
+     (below, „Prepared with"), since a scene may change once and stay changed (a curtain blown
+     in). Where the cut's frame sheet shows the clip melting, morphing or adding a thing, or the
+     tool calls the cut a still, the clip is made once more within `defaults.images.clipCap`; a
+     second failure leaves the section on its still, and the report says so, with nothing taken
+     back to the owner.
 
-  A stock or a generated loop shows a general scene, or a software product's visitors'
-  world, and is never presented as the product's own place, things or people, nor as a
-  customer's: no line, caption or heading beside it says it is theirs. Where the product has a real subject and none of these is at hand, the section
-  is built with a photograph as its ground (without the image key, on the ground
-  `docs/site/core.md` → „Build paths" names), and the report's „Content to make"
-  (`docs/site/core.md` → 7) names the footage to film: what it shows, held still and level,
-  in landscape, ten to thirty seconds with nothing cut in it.
+  A stock or a generated loop shows a general scene, or a software product's visitors' world,
+  and is never presented as the product's own place, things or people, nor as a customer's: no
+  line, caption or heading beside it says it is theirs. Where the product has a real subject and
+  none of these is at hand, the section is built with a photograph as its ground (without the
+  image key, on the ground `docs/site/graphics.md` → „Without image generation" names), and the
+  report's „Content to make" (`docs/site/core.md` → 7) names the footage to film: what it shows,
+  held still and level, in landscape, ten to thirty seconds with nothing cut in it.
 
   For a product that is software, footage of the app is the owner's own recording of the
   app, else an app reel (below, „App reels"), made where a stock clip would be found, its
@@ -487,25 +468,26 @@ interactive element in its frame in the page's column (`docs/site/interactive.md
   its picture is a composed capture or a designed piece, and „Content to make" names the
   recording to make (the task, at the app's own window size), never scenery to film.
 - **Prepared with `design-harness footage <source> <outBase> [--start <s>] [--length <s>]
-  [--fade <s>] [--find-loop] [--focus x,y] [--tall-focus x,y]`**: a loop of eight to
-  twenty seconds from a stretch with no cut in it, calm enough under the section's words, closed into a
-  loop with no jump (for footage that does not loop by itself, a stock clip, the
-  owner's or a generated clip, `--find-loop --length 9` takes the stretch whose end blends into its start most
-  cleanly, a loop of eight to twenty seconds once the one-second fade is laid over it), as a wide cut for a desktop window and a tall cut for a phone held upright, each a
-  silent WebM and MP4 under its budget (`defaults.video.wideKB`, `defaults.video.tallKB`),
-  each with its first frame as its poster and reduced-motion still. The run judges each cut
-  by the frame sheet and the numbers the tool prints; a warning is answered with another
-  stretch or a smaller cut, never passed over, and the tool's exit 2 (a file over its
-  budget) with a shorter `--length` or a smaller cut (after `--find-loop`, its found
-  `--start` with a shorter `--length`, no less than nine seconds, and no `--find-loop`;
-  where the stretch found is nine already, a smaller cut). `<outBase>` lies in the run's
-  folder in the scratchpad (the one `design-harness run resume` restores), where the cut is made when a direction's live first screen, the coded pair or the first screen that carries it
-  is built, and where the frame sheet, the frames and the tool's JSON stay for step 6
-  (`docs/site/core.md` → 6); the build copies each cut's WebM, MP4 and poster into the
-  served folder with `cp`, both paths written out (`docs/engine/steps.md` → „Who does
-  what"), and nothing else of it. The source, the stretch, the command and, for stock, the licence go into the sources
-  record of the site's footage, a record of its own kind (below, „Records beside, never in,
-  the served folder"). The source itself is not committed.
+  [--fade <s>] [--find-loop] [--focus x,y] [--tall-focus x,y]`**: a loop of eight to twenty
+  seconds from a stretch with no cut in it, calm enough under the section's words, closed into a
+  loop with no jump (for footage that does not loop by itself, a stock clip, the owner's or a
+  generated clip, `--find-loop --length 9` takes the stretch whose end blends into its start
+  most cleanly, a loop of eight to twenty seconds once the one-second fade is laid over it), as
+  a wide cut for a desktop window and a tall cut for a phone held upright, each a silent WebM
+  and MP4 under its budget (`defaults.video.wideKB`, `defaults.video.tallKB`), each with its
+  first frame as its poster and reduced-motion still. The run judges each cut by the frame sheet
+  and the numbers the tool prints; a warning is answered with another stretch or a smaller cut,
+  never passed over, and the tool's exit 2 (a file over its budget) with a shorter `--length` or
+  a smaller cut (after `--find-loop`, its found `--start` with a shorter `--length`, no less
+  than nine seconds, and no `--find-loop`; where the stretch found is nine already, a smaller
+  cut). `<outBase>` lies in the run's folder in the scratchpad, where the cut is made when the
+  coded pair or the first screen that carries it is built, and where the frame sheet, the frames
+  and the tool's JSON stay for step 6 (`docs/site/core.md` → 6); the build copies each cut's
+  WebM, MP4 and poster into the served folder with `cp`, both paths written out
+  (`docs/engine/steps.md` → „Who does what"), and nothing else of it. The source, the stretch,
+  the command and, for stock, the licence go into the sources record of the site's footage, a
+  record of its own kind (below, „Records beside, never in, the served folder"). The source
+  itself is not committed.
 - **Placed with no autoplay attribute**, so a visitor who asked for less motion, or to save
   data, downloads no more than its posters:
 
@@ -626,26 +608,24 @@ sections" says.
   every word on the screens becomes a smudge of its own colour, so the screen reads as the
   app and only the section's words are read.
 - **Made in three commands**, in the run's folder in the scratchpad, where the footage tool
-  would make a stock clip's cut: `design-harness app-reel record <script> --out <dir>
-  --surface <u>`, `design-harness app-reel compose <script> --out <dir>`, the two frame
-  sheets it writes looked at (a shot that shows the wrong screen or an empty state is
-  scripted again), then `design-harness footage <dir>/reel.wide.mp4 <outBase>
-  --tall-source <dir>/reel.tall.mp4 --fade 1`, its cuts judged and placed as „Video
-  sections" says; cut again under a budget, it takes `--tall-source` again. The script, the
-  commands and the demo account's name (never its sign-in) go into the sources record of
-  the site's footage; the script is kept beside it, so a later run records it again when
-  the app changes. A run saved to be picked up later keeps the script and the reel's
-  `reel.*.mp4`, `reel.*.frames.jpg` and `reel.json` with the cuts.
+  would make a stock clip's cut: `design-harness app-reel record <script> --out <dir> --surface
+  <u>`, `design-harness app-reel compose <script> --out <dir>`, the two frame sheets it writes
+  looked at (a shot that shows the wrong screen or an empty state is scripted again), then
+  `design-harness footage <dir>/reel.wide.mp4 <outBase> --tall-source <dir>/reel.tall.mp4 --fade
+  1`, its cuts judged and placed as „Video sections" says; cut again under a budget, it takes
+  `--tall-source` again. The script, the commands and the demo account's name (never its
+  sign-in) go into the sources record of the site's footage; the script is kept beside it, so a
+  later run records it again when the app changes. A creation's job, which is saved to be picked
+  up later, keeps the script and the reel's `reel.*.mp4`, `reel.*.frames.jpg` and `reel.json`
+  with the cuts.
 
 ## Photographs
 
-A generated photograph — a ground, a tile, a panel's picture — is made in the site's
-photograph style (a style of the image styles, its approved pictures its reference
-images) and recorded in the sources record of the site's photographs with its prompt,
-engine and cut. A new photograph in the style takes the style's reference images, is
-judged on a screenshot of the page that shows it, and is approved on that screenshot;
-a new set is the owner's to pick (`docs/site/core.md` → 5 → „A new set of
-photographs").
+A generated photograph — a ground, a tile, a panel's picture — is made in the site's photograph
+style (a style of the image styles, its approved pictures its reference images) and recorded in
+the sources record of the site's photographs with its prompt, engine and cut. A new photograph
+in the style takes the style's reference images, and is judged on a screenshot of the page that
+shows it.
 
 - **Prepared from the whole render, never cropped:** the page frames it (CSS
   `object-position`), so one render serves every crop a page asks of it. It is prepared
@@ -662,31 +642,31 @@ photographs").
   re-cropped one is checked on the built page as `docs/site/verification.md` → „Grounds
   and text, measured" says.
 
-**A generated picture of the app's output** — a document on paper, a message on a phone,
-made as `docs/site/core.md` → „Build paths" says — is a cutout prepared from its picked
-render, never rendered again: `design-harness prepare-web <render.png> <out.webp>
---no-whiten --width <twice its CSS width on the page> --alpha-quality 80 --alpha-floor
-<N>`, under 120 KB. Lossless alpha is most of a soft-edged cutout's bytes, and 80 keeps
-its edges clean; `--alpha-floor` clears every pixel fainter than N, the faint haze or the
-painted transparency checkerboard a generated cutout can carry round its object, which
-shows on a dark ground (raise it until the haze is gone on the built page; 160 is a
-common value). It is recorded in the same sources record as the photographs, with its
-lettering's list and its check, and its words laid over it in HTML stay HTML.
+**A generated picture of the app's output** — a document on paper, a message on a phone, made as
+`docs/site/graphics.md` → „A generated picture of the app" says — is a cutout prepared from its
+render, never rendered again: `design-harness prepare-web <render.png> <out.webp> --no-whiten
+--width <twice its CSS width on the page> --alpha-quality 80 --alpha-floor <N>`, under 120 KB.
+Lossless alpha is most of a soft-edged cutout's bytes, and 80 keeps its edges clean;
+`--alpha-floor` clears every pixel fainter than N, the faint haze or the painted transparency
+checkerboard a generated cutout can carry round its object, which shows on a dark ground (raise
+it until the haze is gone on the built page; 160 is a common value). It is recorded in the same
+sources record as the photographs, with its lettering's list and its check, and its words laid
+over it in HTML stay HTML.
 
-**A stock photograph** goes in only under the same rule — a candidate that earned its
-slot on a rendered screenshot. It is found and fetched under the licence's terms and the
-project's own editorial rules („Design-run instructions" name its tooling, where it has
-one); a kept photograph's original, at least 2000 px wide, is downloaded from its
-photo page. It is committed under the served folder as WebP under 300 KB with a JPEG
-fallback, credited where the licence requires, with its source, author and licence
-recorded in the photographs' sources record beside the generated ones. A testimonial's
-consented photograph is the one place a recognisable customer's face may appear.
+**A stock photograph** goes in only under the same rule — one that earned its slot on a rendered
+screenshot. It is found and fetched under the licence's terms and the project's own editorial
+rules („Design-run instructions" name its tooling, where it has one); a kept photograph's
+original, at least 2000 px wide, is downloaded from its photo page. It is committed under the
+served folder as WebP under 300 KB with a JPEG fallback, credited where the licence requires,
+with its source, author and licence recorded in the photographs' sources record beside the
+generated ones. A testimonial's consented photograph is the one place a recognisable customer's
+face may appear.
 
 ## Records beside, never in, the served folder
 
-The site's served public folder is served verbatim, a `README` included. A note about an
-asset — its source render, its prompt, its licence, its lettering's check, a capture's
-shot and cut — goes in a sources record (`SOURCES.md`) in a folder per kind of asset
-outside the served folder, where the site's „Design-run instructions" say those records
-live (else `sources/<kind>/` in the surface's root), never in a file beside the asset. A record per kind: the generated pictures and
+The site's served public folder is served verbatim, a `README` included. A note about an asset —
+its source render, its prompt, its licence, its lettering's check, a capture's shot and cut —
+goes in a sources record (`SOURCES.md`) in a folder per kind of asset outside the served folder,
+where the site's „Design-run instructions" say those records live (else `sources/<kind>/` in the
+surface's root), never in a file beside the asset. A record per kind: the generated pictures and
 photographs, the captures, the footage of video sections, an illustration's own kind.

@@ -22,9 +22,9 @@ const laneOf = (kind) => readFileSync(join(PLUGIN_ROOT, `setup/templates/everyda
 const SURFACES = {
   web: {
     folder: 'site',
+    improve: 'improve-site',
     kindNoun: 'a marketing site',
     unit: 'page',
-    scopeWord: 'page',
     tokens: 'a value the code already defines as a token',
     tokenFile: "the file that defines the code's tokens",
     classRule: "; a new class goes on its role's line in the role index at the head of the stylesheet's component layer",
@@ -33,9 +33,9 @@ const SURFACES = {
   },
   app: {
     folder: 'app',
+    improve: 'improve-app',
     kindNoun: 'a product UI',
     unit: 'screen',
-    scopeWord: 'route',
     tokens: 'a token of `app/src/tokens.css`',
     tokenFile: '`app/src/tokens.css`',
     classRule: '',

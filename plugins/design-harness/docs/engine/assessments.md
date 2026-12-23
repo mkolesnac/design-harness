@@ -5,7 +5,7 @@ the diagnosis, what each returns, the synthesis, the score and its record, sever
 the two passes a builder makes on its own work, the craft floor and polish. The steps
 say when each runs, who runs it and what it is handed (`docs/engine/steps.md` → 3, 5
 and 6); a surface's procedure adds to a return or leaves a part out (a README runs no
-Assessment B, a new screen none before step 6, nor a site that is only its starter page:
+Assessment B, and a site's page built whole neither before step 6:
 `docs/site/core.md` → 3). Each section is read by whoever the step
 that uses it hands it to, and „Assessment A — design review" comes with „The score",
 „Severity", „Heuristics", „Cognitive load" and „Personas". `PRODUCT.md` and the standing
@@ -23,8 +23,7 @@ ignore file) is left out. Its „Refuse" list is `docs/engine/refuse.md`.
 
 - **Both run, each an isolated background agent.** Neither sees the other's output or
   the owner's notes; B may start first, and A never sees what B found. No finding
-  reaches the owner before the synthesis, save at a stop the procedure asks before it (a
-  whole-site run's structure stop, `docs/site/whole-site.md` → „Where a site run stops").
+  reaches the owner before the synthesis.
 - **A skipped detector fails the diagnosis**, unless the detector fails to load or
   crashes after a real attempt: then B reports it unavailable and the run goes on.
 
@@ -75,13 +74,13 @@ softened.
 
 ## Assessment B — detector and browser evidence
 
-- **The detector:** `design-harness detect-overlay` as `docs/engine/steps.md` → 3 runs it,
-  on three to five representative pages of a target that has several. It loads the
-  plugin's copy of Impeccable's in-page detector into each rendered page and reads its
-  findings, then draws them as an overlay for its screenshots. Its screenshots are the
-  evidence, linked by path; nothing is presented in a browser, and no tab is said to be
-  open for the owner. The rules `defaults.detector.off` names are off, and on a `ui`
-  surface those `defaults.detector.offOnUi` names too (`docs/settings.md`). A detector that fails to load is reported as „detector
+- **The detector:** `design-harness detect-overlay` as `docs/engine/steps.md` → 3 runs it, on three
+  to five representative pages of a target that has several. It loads the plugin's copy of
+  Impeccable's in-page detector into each rendered page and reads its findings, then draws them as
+  an overlay for its screenshots. Its screenshots are the evidence, linked by path; nothing is
+  presented in a browser, and no tab is said to be open for the owner. The rules
+  `defaults.detector.off` names are off, and on a `ui` surface those `defaults.detector.offOnUi`
+  names too (`docs/settings.md`). A detector that fails to load is reported as „detector
   unavailable".
 - **Its return:** the findings with their counts, rule names and the elements they sit
   on (page and viewport); the contrast reads that did not pass; the false positives it
@@ -112,10 +111,10 @@ question is listed for step 4's print. Each finding is mapped to its fix by
 
 ## The score
 
-The score is the design health score, Assessment A's alone. **The heuristic table** carries the ten heuristics of „Heuristics", each scored 0–4 with
-its key issue, and the total over the applicable maximum: four times the number of
-heuristics scored, /40 when all ten apply, /32 when two are n/a; never /40 over a partial
-set. A 4 means genuinely excellent; most real interfaces score 20–32 of 40.
+The score is the design health score, Assessment A's alone. **The heuristic table** carries the ten
+heuristics of „Heuristics", each scored 0–4 with its key issue, and the total over the applicable
+maximum: four times the number of heuristics scored, /40 when all ten apply, /32 when two are n/a;
+never /40 over a partial set. A 4 means genuinely excellent; most real interfaces score 20–32 of 40.
 
 ### What may be n/a
 
@@ -138,13 +137,12 @@ Under a maximum below 40 the band is read from the share: 24/32 is 75 %, Good.
 
 ### Its record
 
-The orchestrator stores the before score at step 3 and the after score at step 6 (under
-`--verify` the after score alone: the before is the spec's, `docs/engine/steps.md` → 6 →
-„Under `--verify`"), under one target string at both: the scoped page's path on the dev server (`/pricing/`; the
-homepage as `index`); where the run scoped the whole surface, or a part with no path of its own
-(a drawer, a modal), the surface's name (`surfaces.<s>`: `web`, `app`); on a product UI's
-second area, its start route (`/team`); for a README, its
-path. A slug is never written by hand.
+The orchestrator stores the before score at step 3 and the after score at step 6, under one
+target string at both: the scoped page's path on the dev server (`/pricing/`; the homepage
+as `index`); where the run scoped the whole surface, or a part with no path of its own (a
+drawer, a modal), the surface's name (`surfaces.<s>`: `web`, `app`); on a product UI's
+second area, its start route (`/team`); for a README, its path. A slug is never written by
+hand.
 
 1. `design-harness critique-storage slug "<target>"` checks the target; where
    it exits non-zero, nothing is stored or read this run, and the run goes on.
@@ -163,12 +161,12 @@ path. A slug is never written by hand.
 4. The temporary file is deleted whether the write succeeded or not; a failed deletion
    is one line in the report.
 
-A failure here never stops the run: the error is noted and the run goes on, and the
-helper's JSON is never shown to the owner. The records live in the tree the run works in (its worktree, where it entered one), so
-the before → after a report prints comes from this run's own two scores (under
-`--verify`, the spec's before beside this run's after), never from
-`critique-storage trend`. Where `trend "<target>" 5` is read, a record without
-`max_score` counts as 40. No step reads a record back into a build or closes one.
+A failure here never stops the run: the error is noted and the run goes on, and the helper's
+JSON is never shown to the owner. The records live in the tree the run works in (its
+worktree, where it entered one), so the before → after a report prints comes from this run's
+own two scores, never from `critique-storage trend`. Where `trend "<target>" 5` is read, a
+record without `max_score` counts as 40. No step reads a record back into a build or closes
+one.
 
 ## Severity
 
@@ -437,11 +435,11 @@ attention and patience, types as little as possible and prefers taps and selecti
 
 ## The craft floor
 
-The checks the builder of a `site` or `ui` surface runs on what it built
-(`docs/engine/steps.md` → 5), beside `docs/engine/refuse.md` and its „Craft habits"; a
-README's builder runs neither. Each is a check on the built result, not an intention, and all run together in
-each batched look at a render, never one screenshot trip each. The spec's direction and
-its named deviations outrank a check; the builder's own habit does not.
+The checks the builder of a `site` or `ui` surface runs on what it built (`docs/engine/steps.md` →
+5), beside `docs/engine/refuse.md` and its „Craft habits"; a README's builder runs neither. Each is
+a check on the built result, not an intention, and all run together in each batched look at a
+render, never one screenshot trip each. The spec's direction and its named deviations outrank a
+check; the builder's own habit does not.
 
 - **Contrast** — body and placeholder text at least 4.5:1, large text 3:1.
 - **Spacing** — tight within a group, generous between groups, more space above a
@@ -456,17 +454,18 @@ its named deviations outrank a check; the builder's own habit does not.
 
 ## Polish
 
-The spec's last reference (`docs/engine/steps.md` → 5): the builder's closing pass over
-what it built. Where a procedure narrows it (a piece alone, a README), the procedure's
-words hold; on a piece alone (`docs/site/core.md` → 2b, item 6 (5)) its brief, with the
-readers' words on that candidate, stands for the spec wherever this section names the spec.
+The spec's last reference (`docs/engine/steps.md` → 5): the builder's closing pass over what
+it built. Where a procedure narrows it (a piece alone, a README), the procedure's words
+hold; on a piece alone (`docs/site/graphics.md` → „A picture redrawn in an improve run") its
+brief, with the readers' words on that piece, stands for the spec wherever this section
+names the spec.
 
 - **Refinement, never a hidden redesign.** It keeps the incumbent look, content,
   behaviour and everything outside the spec's scope. The incumbent is the surface's
   `DESIGN.md`, or the design record the procedure names in its place
   (`docs/site/core.md` → 5 → „The implementer"). Where the concept itself is wrong, the
   builder names it in its return as an open finding and changes nothing else for it.
-- **Its backlog is the spec**, the findings as step 4 and the owner's answers left them.
+- **Its backlog is the spec**, the findings as step 4 left them.
   It makes no `critique-storage` call and reads no stored record, which still holds what
   the owner declined or the run narrowed.
 - **It asks nothing.** The spec is its quality bar and holds its constraints. The spec's
@@ -492,7 +491,7 @@ coherent conventions. Each drift is classed before it is fixed:
 The cause is fixed at the narrowest correct level the spec's scope reaches. Where the
 spec's scope does not reach what every screen or page shares (the token source, a rule
 every screen follows, the stylesheet's base rules), or the procedure keeps it out of the
-run (a product UI's screen run and new screen, `docs/ui/core.md` → 4 → „A surface-wide
+run (a product UI's screen run, `docs/ui/core.md` → 4 → „A surface-wide
 change found on a screen run"), a fix that would change it is built neither there nor
 locally: the builder names it in its return as a proposal, which the orchestrator reports
 as that passage says, or, where the procedure names none, among the findings left open in
@@ -561,20 +560,17 @@ No corner is perfected while the rest stays below the same bar.
 
 ### Verify and finish
 
-Walk the whole path again, with mouse, keyboard and touch where they apply, and check:
-the surface's viewports (`surfaces.<s>.viewports`: the judging and the phone viewport, and
-`wide` and `owner` where they hold any), and every width between them for sideways scroll
-(`design-harness measure --surface <s> --overflow --sweep 320-1920:8`); loading, empty, error, success, disabled, long and
-missing content; zoom, contrast, focus, semantics and screen-reader names; console
-errors, read in its own named `playwright-cli` session (on a signed-in screen, the one
-`app-shots` left open, as `docs/engine/steps.md` → 2 says), and image loading and what shifts as
-a page loads, seen on its captures (measured only where the procedure measures them, never
-by a script of the builder's own);
-agreement with the
-incumbent record, neighbouring features and the spec's scope. The builder runs the
-detector once, over the changed pages, as its prompt says, never as a second pass of its
-own; step 6's Assessment B is the verify's. Real
-defects are fixed and only narrow, deliberate exceptions documented; a clean run does
-not replace looking. The diff is read last, and accidental churn, orphaned code,
-redundant values and temporary files go. The work is done when the path is functionally
-complete and finished to one standard throughout.
+Walk the whole path again, with mouse, keyboard and touch where they apply, and check: the surface's
+viewports (`surfaces.<s>.viewports`: the judging and the phone viewport, and `wide` and `owner`
+where they hold any), and every width between them for sideways scroll (`design-harness measure
+--surface <s> --overflow --sweep 320-1920:8`); loading, empty, error, success, disabled, long and
+missing content; zoom, contrast, focus, semantics and screen-reader names; console errors, read in
+its own named `playwright-cli` session (on a signed-in screen, the one `app-shots` left open, as
+`docs/engine/steps.md` → 2 says), and image loading and what shifts as a page loads, seen on its
+captures (measured only where the procedure measures them, never by a script of the builder's own);
+agreement with the incumbent record, neighbouring features and the spec's scope. The builder runs
+the detector once, over the changed pages, as its prompt says, never as a second pass of its own;
+step 6's Assessment B is the verify's. Real defects are fixed and only narrow, deliberate exceptions
+documented; a clean run does not replace looking. The diff is read last, and accidental churn,
+orphaned code, redundant values and temporary files go. The work is done when the path is
+functionally complete and finished to one standard throughout.

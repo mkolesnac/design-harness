@@ -7,7 +7,7 @@
  *
  *   - the product facts on the project's default branch: the line a sync writes for
  *     its site (`DEFAULTS.facts.sitePattern`), which arrives there when the sync's
- *     branch is merged (the sync merges it when it reports, unless under `auto` or the
+ *     branch is merged (the sync merges it when it reports, unless the
  *     merge did not go through); where no sync has run yet, the facts' own stamp;
  *   - the project state (`<main tree>/.design-harness/sync.json`), which records a
  *     sync that found nothing to change (so there is no branch to merge) and the

@@ -11,82 +11,80 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
 
 **Read the picture for, on any design** — these hold whatever the composition:
 
-- **The standing rules:** every item of the site's `PRODUCT.md` → „What binds every
-  design direction" that a picture can show, read on the picture — what the owner fixed
-  about the look, the item of the „Refuse" list that „What binds every design direction" carries as no
-  brief's to earn, where it carries one (`docs/engine/refuse.md` → „Earning an item"), the identity's fixed core once the look is settled;
-  and every item of the „Refuse" list the site's „Design-run instructions" ban, which no
-  brief earns either (the same passage).
-- **Sections and text:** the sections countable on the whole page shrunk to a
-  thumbnail, the count matching the page's header comment — checked in the state
-  `docs/site/core.md` → 1 → „The dev server" names; every ground and every text at its floor, measured (below, „Grounds and text,
-  measured"); no horizontal scroll at any width from 320 to 1920 (`design-harness
-  measure --overflow --sweep 320-1920:8`).
-- **Wide windows:** every page holds its composition on a wide window: `design-harness
-  measure --surface <s> --base <url> --pages <the pages> --hold --viewports <the
-  viewports of surfaces.<s>.viewports.wide>` prints `holds ✓` for each, the content on one
-  centred measure that a wider window only sets more ground beside (`docs/site/records.md`
-  → „One measure"). A ground, a band, a field, a colour block or a picture bled to the
-  edges stands outside it. A page marked `✗` where the build changed what it names is a
-  miss of the fix rounds (`docs/engine/steps.md` → 6, item 4), the elements it names put
-  on the measure, a fix of how the page is laid out and not a change to what the owner
-  picked; one already `✗` before the build is reported. With
-  `surfaces.<s>.viewports.wide` empty the check is skipped, and the report says so.
-- **Lightness and colour vision:** the page's captures at the judging viewport seen
-  through `design-harness vision <png>...` (in lightness alone, and as the two
-  red–green deficiencies see them): what leads, the button and each state a piece shows
-  (a selected tab, a status, a chart's series) still read and are told apart in every
-  view; a ground's edge against what it sits on is „Sections and text"'s, held to its
-  floor as on any build. One that only hue carries is
-  reported with the view that shows it, not fixed (`docs/site/core.md` → 6, which runs
-  this check and the next two) — in a creation of a site a miss of the fix rounds, as are the
-  misses of the next two (`docs/engine/create.md` → „No flaw is left for the owner").
-- **Strong colours:** text and a thin line on a strong colour (OKLCH chroma 0.10 or
-  more) are never a second strong hue, whose edge flickers whatever the ratio, and two
-  strong fields that meet side by side clear the ground floor against each other, so
-  they differ in lightness and not in hue alone — the colour pairs the build added or
-  set on a new ground measured with `design-harness contrast` (`docs/site/core.md` → 6). A text or thin-line pair marked `hues ✗`, and two strong
-  fields side by side under the floor, are reported with the line `contrast` printed,
-  as above. A field that sits on another is not this bullet's: „Sections and text"
+- **The standing rules:** every item of the site's `PRODUCT.md` → „What binds every design
+  direction" that a picture can show, read on the picture — what the owner fixed about the look,
+  the item of the „Refuse" list that „What binds every design direction" carries as no brief's
+  to earn, where it carries one (`docs/engine/refuse.md` → „Earning an item"), the identity's
+  fixed core; and every item of the „Refuse" list the site's „Design-run instructions" ban,
+  which no brief earns either (the same passage).
+- **Sections and text:** the sections countable on the whole page shrunk to a thumbnail, the
+  count matching the page's header comment — checked in the state `docs/site/core.md` → 1 → „The
+  dev server" names; every ground and every text at its floor, measured (below, „Grounds and
+  text, measured"); no horizontal scroll at any width from 320 to 1920 (`design-harness measure
+  --overflow --sweep 320-1920:8`).
+- **Wide windows:** every page holds its composition on a wide window: `design-harness measure
+  --surface <s> --base <url> --pages <the pages> --hold --viewports <the viewports of
+  surfaces.<s>.viewports.wide>` prints `holds ✓` for each, the content on one centred measure
+  that a wider window only sets more ground beside (`docs/site/records.md` → „One measure"). A
+  ground, a band, a field, a colour block or a picture bled to the edges stands outside it. A
+  page marked `✗` where the build changed what it names is a miss of the fix rounds
+  (`docs/engine/steps.md` → 6, item 4), the elements it names put on the measure, a fix of how
+  the page is laid out and not a change to its look; one already `✗` before the build is
+  reported. With `surfaces.<s>.viewports.wide` empty the check is skipped, and the report says
+  so.
+- **Lightness and colour vision:** the page's captures at the judging viewport seen through
+  `design-harness vision <png>...` (in lightness alone, and as the two red–green deficiencies see
+  them): what leads, the button and each state a piece shows (a selected tab, a status, a chart's
+  series) still read and are told apart in every view; a ground's edge against what it sits on is
+  „Sections and text"'s, held to its floor as on any build. One that only hue carries is fixed where
+  the run itself drew the thing, and otherwise reported with the view that shows it
+  (`docs/site/core.md` → 6, which runs this check and the next two) — on a page made whole a miss of
+  the fix rounds, as are the misses of the next two (`docs/engine/create.md` → „No flaw is left for
+  the owner").
+- **Strong colours:** text and a thin line on a strong colour (OKLCH chroma 0.10 or more) are
+  never a second strong hue, whose edge flickers whatever the ratio, and two strong fields that
+  meet side by side clear the ground floor against each other, so they differ in lightness and
+  not in hue alone — the colour pairs the build added or set on a new ground measured with
+  `design-harness contrast` (`docs/site/core.md` → 6). A text or thin-line pair marked `hues ✗`,
+  and two strong fields side by side under the floor, are reported with the line `contrast`
+  printed, as above. A field that sits on another is not this bullet's: „Sections and text"
   holds every ground to its floor against what it sits on, as on any build.
-- **Loud colour:** on each screen of each capture at the judging viewport, loud colour
-  covers at most half of it, and no running text (more than two lines) sits on a loud ground
-  (`docs/site/look.md` → 3a → „Loud colour is spent, never spread") — the captures read
-  with `design-harness glare`, the text pairs with `design-harness contrast`'s `running
-  text` mark (`docs/site/core.md` → 6). A screen marked ✗, and a text pair of running
-  text marked `running text ✗`, are reported with the line the tool printed, as above. A
-  loud ground the owner's words or `PRODUCT.md` pin, or the identity's fixed core holds once
-  the look is settled, is not this bullet's miss; running text on it is.
+- **Loud colour:** on each screen of each capture at the judging viewport, loud colour covers at
+  most half of it, and no running text (more than two lines) sits on a loud ground
+  (`docs/site/look.md` → 3a → „Loud colour is spent, never spread") — the captures read with
+  `design-harness glare`, the text pairs with `design-harness contrast`'s `running text` mark
+  (`docs/site/core.md` → 6). A screen marked ✗, and a text pair of running text marked `running
+  text ✗`, are reported with the line the tool printed, as above. A loud ground the owner's
+  words or `PRODUCT.md` pin, or the identity's fixed core holds, is not this bullet's miss;
+  running text on it is.
 - **Parts the scroll drives:** each seam between two grounds filmed with `design-harness
-  mock-shots --scroll-frames 6` prints `still at rest` and no `(STALLS)` (a `(not
-  judged: …)` in its place is no miss, and is named in the report), with and without
-  `--reduced-motion`, and its frames leave every line of text and every picture whole,
-  its band, where it stands whole in the window, a mosaic in the two grounds' own colours
-  alone, opaque, of the depth that passage bounds, with no straight edge, and no window
-  showing two seams (`docs/site/core.md` → 3 → „Graphics built in the page, and their
-  motion" → „A seam between two grounds"); a hero that opens into the next section, its
-  stage filmed with `--scroll-frames 8` at each of the surface's viewports, prints a hold
-  of between `1.50` and `2.00 screens` and no `(STALLS)` (a `(not judged: …)` likewise), and `held for 0 px` and `still
-  at rest` with `--reduced-motion`, its first frame at every width the hero filling the
-  window with the field to every edge round a readable picture and its words whole, its
-  opening widening by similar steps from frame to frame and never across the hero's
-  words, the picture readable in the opening in every frame, its next section whole in
-  every frame taken between 0.85 of the hold and its end (the same passage → „A hero that
-  opens into the next section"). One that misses where the build made it is a miss of the
-  fix rounds (`docs/engine/steps.md` → 6, item 4).
-- **Pictures of the app:** labels readable at every width, no ellipsis or clipped text;
-  cropped alone, the piece still makes sense; every picture of the app on the page —
-  new, redrawn, reframed or untouched — has its place beside the craft-bar sites'
-  product pictures read and reported, and one the build touched that ranks more than
-  three places lower than at its pick is a miss (`docs/site/core.md` → 3 → „Beside the
-  craft bar", and 6); a document shown is as `PRODUCT.md`'s pictures' rules say a
-  document shown is — its template's text with the demo account's data, no placeholder,
-  no row invented. Composed captures at their band: `docs/site/app-pictures.md` → „The
-  scale, measured".
-- **Generated pictures:** no lettering but the short words lying in the scene that the
-  picture's sources record lists, each read letter by letter on the render
-  (`docs/site/core.md` → „Build paths"); no person presented as a customer, a colleague
-  or a real customer's business.
+  mock-shots --scroll-frames 6` prints `still at rest` and no `(STALLS)` (a `(not judged: …)` in
+  its place is no miss, and is named in the report), with and without `--reduced-motion`, and
+  its frames leave every line of text and every picture whole, its band, where it stands whole
+  in the window, a mosaic in the two grounds' own colours alone, opaque, of the depth that
+  passage bounds, with no straight edge, and no window showing two seams
+  (`docs/site/graphics.md` → „A seam between two grounds"); a hero that opens into the next
+  section, its stage filmed with `--scroll-frames 8` at each of the surface's viewports, prints
+  a hold of between `1.50` and `2.00 screens` and no `(STALLS)` (a `(not judged: …)` likewise),
+  and `held for 0 px` and `still at rest` with `--reduced-motion`, its first frame at every
+  width the hero filling the window with the field to every edge round a readable picture and
+  its words whole, its opening widening by similar steps from frame to frame and never across
+  the hero's words, the picture readable in the opening in every frame, its next section whole
+  in every frame taken between 0.85 of the hold and its end (there, „A hero that opens into the
+  next section"). One that misses where the build made it is a miss of the fix rounds
+  (`docs/engine/steps.md` → 6, item 4).
+- **Pictures of the app:** labels readable at every width, no ellipsis or clipped text; cropped
+  alone, the piece still makes sense; every picture of the app on the page — new, redrawn,
+  reframed or untouched — has its place beside the craft-bar sites' product pictures read and
+  reported, and one the build touched that ranks more than three places lower than before the
+  build is a miss (`docs/site/readings.md` → „Beside the craft bar"); a document shown is as
+  `PRODUCT.md`'s pictures' rules say a document shown is — its template's text with the demo
+  account's data, no placeholder, no row invented. Composed captures at their band:
+  `docs/site/app-pictures.md` → „The scale, measured".
+- **Generated pictures:** no lettering but the short words lying in the scene that the picture's
+  sources record lists, each read letter by letter on the render (`docs/site/graphics.md` → „A
+  generated picture of the app"); no person presented as a customer, a colleague or a real
+  customer's business.
 - **A depth picture** (`docs/site/pictures.md` → „Depth pictures"): its three shots as the
   pointer crosses it and its film under reduced motion, judged as that section's
   „Checked" says.
@@ -100,9 +98,9 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   checks of the project's own (a tool's result inside the first screen, a build check of
   its own) — read with the rest.
 
-**Read the picture for today's look** — these describe the site as built; a build that
-changes the look rewrites them with it, and a design direction or a redrawn picture is
-not held to them:
+**Read the picture for today's look** — these describe the site as built; a build that changes
+one rewrites its record with it, and a page's composition or a redrawn picture is not held to
+them:
 
 - **Each page and block against its header comment** — the page's, its layout's and
   each block's component: what it holds, in which order, its sizes, insets, gaps and
@@ -122,22 +120,21 @@ not held to them:
 
 ## Grounds and text, measured
 
-Every ground — a panel, a band, a field, a photograph — holds its floor against what it
-sits on at its lightest point, and every text its floor at the lightest pixel under it
-(the floors are `PRODUCT.md`'s perception checks, its accessibility floor for small
-text): measured, never judged by eye, with `design-harness lightest-pixel --surface <s>
-<png> <x> <y> <w> <h> [refHex] --stats --grid N` on the ground's region — the objects
-on it hidden through `design-harness mock-shots --css`, a panel's rounded corners left
-out of the region — and `design-harness contrast` on the colour pairs. A photograph's exposure
-(`docs/site/pictures.md` → „Photographs") is checked so on the built page, and the white
-text laid over it at the lightest pixel under that text. Words laid over a video section's
-loop are measured so on the built page, once for each of the eight whole frames
-`design-harness footage` wrote for each cut (`<outBase>.<cut>.frames/`): the section
-captured with its loop hidden and that frame shown as its still (`design-harness mock-shots
---css`, the still's image pointed at the frame, which is copied beside the poster for the
-capture and deleted after it), so the stylesheet's exposure and any scrim lie over it as a visitor sees them; the
-lightest of the eight is the reading (`docs/site/pictures.md` → „Video
-sections").
+Every ground — a panel, a band, a field, a photograph — holds its floor against what it sits on
+at its lightest point, and every text its floor at the lightest pixel under it (the floors are
+`PRODUCT.md`'s perception checks, its accessibility floor for small text): measured, never
+judged by eye, with `design-harness lightest-pixel --surface <s> <png> <x> <y> <w> <h> [refHex]
+--stats --grid N` on the ground's region — the objects on it hidden through `design-harness
+mock-shots --css`, a panel's rounded corners left out of the region — and `design-harness
+contrast` on the colour pairs. A photograph's exposure (`docs/site/pictures.md` → „Photographs")
+is checked so on the built page, and the white text laid over it at the lightest pixel under
+that text. Words laid over a video section's loop are measured so on the built page, once for
+each of the eight whole frames `design-harness footage` wrote for each cut
+(`<outBase>.<cut>.frames/`): the section captured with its loop hidden and that frame shown as
+its still (`design-harness mock-shots --css`, the still's image pointed at the frame, which is
+copied beside the poster for the capture and deleted after it), so the stylesheet's exposure and
+any scrim lie over it as a visitor sees them; the lightest of the eight is the reading
+(`docs/site/pictures.md` → „Video sections").
 
 ## How to take the screenshots
 

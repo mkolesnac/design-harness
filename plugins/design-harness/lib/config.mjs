@@ -22,7 +22,7 @@ import { homedir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { DEFAULTS, frameworkOf, RECORDS, ROUTE_FOLDERS, SETTINGS_VERSION } from './defaults.mjs';
+import { DEFAULTS, frameworkOf, IMPROVE_COMMANDS, RECORDS, ROUTE_FOLDERS, SETTINGS_VERSION } from './defaults.mjs';
 import { HarnessError, UsageError } from './errors.mjs';
 import { projectContext } from './projectRoot.mjs';
 import { recordFiles, recordValues } from './records.mjs';
@@ -57,7 +57,7 @@ export function readSettings(settingsPath, projectRoot = dirname(settingsPath)) 
   if (!existsSync(settingsPath)) {
     throw new HarnessError(
       `no settings file: ${settingsPath} does not exist. The settings file is design-harness.json at the project root (${projectRoot}); ` +
-        'write it as docs/settings.md → „Writing the settings" says (every run\'s step 0 does).',
+        'write it as docs/settings.md → „Writing the settings" says (every run does, at its start).',
     );
   }
   const text = readFileSync(settingsPath, 'utf8');
@@ -376,7 +376,7 @@ function everydayWarning(name, root, stamp) {
 
 /**
  * `config show`'s check: the file against the schema, then every referenced path.
- * Returns { settingsPath, errors: [string], warnings: [string], checked: n }.
+ * Returns { settingsPath, errors: [string], warnings: [string], checked: n, kinds: { surface: kind } }.
  * Throws only when there is no file to check (or it is not JSON).
  */
 export async function checkSettings({ cwd = process.cwd(), pluginRoot = PLUGIN_ROOT } = {}) {
@@ -385,7 +385,7 @@ export async function checkSettings({ cwd = process.cwd(), pluginRoot = PLUGIN_R
   const schema = loadSchema(pluginRoot);
   const invalidKeys = validateSettings(raw, { schema, pluginRoot });
   if (invalidKeys.length) {
-    return { settingsPath: ctx.settingsPath, errors: invalidKeys.map((e) => `${e.path}: ${e.message}`), warnings: [], checked: 0 };
+    return { settingsPath: ctx.settingsPath, errors: invalidKeys.map((e) => `${e.path}: ${e.message}`), warnings: [], checked: 0, kinds: {} };
   }
   const { config } = await resolveSettings(applyDefaults(raw, schema), ctx, { runUrl: false, pluginRoot });
   const errors = [];
@@ -402,14 +402,16 @@ export async function checkSettings({ cwd = process.cwd(), pluginRoot = PLUGIN_R
     const w = everydayWarning(name, s.root, everydayStamp(s.kind, pluginRoot));
     if (w) warnings.push(w);
   }
-  return { settingsPath: ctx.settingsPath, errors, warnings, checked: refs.length };
+  const kinds = Object.fromEntries(Object.entries(config.surfaces).map(([name, s]) => [name, s.kind]));
+  return { settingsPath: ctx.settingsPath, errors, warnings, checked: refs.length, kinds };
 }
 
 /**
  * The settings file's state for `doctor`:
  * { state: 'none' | 'old' | 'invalid' | 'stale' | 'records' | 'ok', path, detail }.
  * `stale` means a path the file records is gone; `old`, a version-1 file;
- * `records`, a current file with a surface that has no PRODUCT.md yet.
+ * `records`, a current file with a surface that has no PRODUCT.md yet, with `commands`,
+ * those that set such surfaces up.
  * Null outside a git repository.
  */
 export async function settingsStatus({ cwd = process.cwd(), pluginRoot = PLUGIN_ROOT } = {}) {
@@ -433,7 +435,9 @@ export async function settingsStatus({ cwd = process.cwd(), pluginRoot = PLUGIN_
   if (r.checked === 0 && r.errors.length) return { state: 'invalid', path, detail: `${path}: ${r.errors[0]}${r.errors.length > 1 ? ` (and ${r.errors.length - 1} more)` : ''}` };
   const noRecords = r.errors.filter((e) => /^surfaces\.[^.]+\.records → product: /.test(e));
   if (r.errors.length && noRecords.length === r.errors.length) {
-    return { state: 'records', path, detail: `${path}: no records for ${noRecords.map((e) => e.split('.')[1]).join(', ')} (no PRODUCT.md)` };
+    const names = noRecords.map((e) => e.split('.')[1]);
+    const commands = [...new Set(names.map((n) => IMPROVE_COMMANDS[r.kinds[n]]))];
+    return { state: 'records', path, detail: `${path}: no records for ${names.join(', ')} (no PRODUCT.md)`, commands };
   }
   if (r.errors.length) return { state: 'stale', path, detail: `${path}: ${r.errors[0]}${r.errors.length > 1 ? ` (and ${r.errors.length - 1} more)` : ''}` };
   const list = Object.entries(raw.surfaces)

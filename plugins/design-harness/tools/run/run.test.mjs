@@ -4,7 +4,7 @@
  * and resumed, finished or thrown away by another. The run's own worktree is in
  * `runTree.test.mjs` and `runTreeKept.test.mjs`, its server in `runServer.test.mjs`.
  */
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
@@ -13,23 +13,28 @@ import { addWorktree, git, makeRepo, tempDir } from '../../tests/helpers.mjs';
 import { PLUGIN_ROOT } from '../../lib/config.mjs';
 import { WITHHELD, ago, answersOf, formatRun, holderOf, isPick, isReported, mayHoldSecret, movePaths, newId, notesHoldStep, otherPluginRoots, parseArgs, withStep } from './runLib.mjs';
 import { copyFolder, processStart } from './runStore.mjs';
-import { GONE, endAll, folderOf, idOf, note, record, session, start, windowProcess } from './runTestHelpers.mjs';
+import { GONE, endAll, folderOf, idOf, note, record, session, start, startPart, windowProcess } from './runTestHelpers.mjs';
 
 afterAll(endAll);
 
 describe('the arguments', () => {
   test('each command takes its own options', () => {
-    expect(parseArgs(['start', '--command', 'improve', '--scratch', '/s', '--auto'])).toEqual({ verb: 'start', command: 'improve', scratch: '/s', auto: true });
+    expect(parseArgs(['start', '--command', 'create-site', '--scratch', '/s', '--surface', 'web'])).toEqual({ verb: 'start', command: 'create-site', scratch: '/s', surface: 'web' });
     expect(parseArgs(['resume', '20261214-7f3a', '--scratch', '/s', '--take-over'])).toEqual({ verb: 'resume', id: '20261214-7f3a', scratch: '/s', 'take-over': true });
     expect(parseArgs(['finish'])).toEqual({ verb: 'finish' });
-    expect(parseArgs(['start', '--command', 'create-site', '--scratch', '/s', '--part-of', '20261214-7f3a']).command).toBe('create-site');
+    for (const part of ['setup', 'homepage', 'page', 'readme']) {
+      expect(parseArgs(['start', '--command', part, '--scratch', '/s', '--part-of', '20261214-7f3a'])).toEqual({ verb: 'start', command: part, scratch: '/s', 'part-of': '20261214-7f3a' });
+    }
     expect(parseArgs(['list', '--part-of', '20261214-7f3a'])).toEqual({ verb: 'list', 'part-of': '20261214-7f3a' });
   });
 
   test.each([
     [[], 'no command'], [['begin'], 'unknown command'], [['start', '--scratch', '/s'], '--command'], [['start', '--command', 'lessons', '--scratch', '/s'], '--command'],
-    [['start', '--command', 'setup'], '--scratch'], [['resume', '--scratch', '/s'], 'id'], [['resume', '../x', '--scratch', '/s'], 'not a run'], [['discard'], 'id'],
-    [['save', '--step', ' '], 'name'], [['save', '--all'], 'unknown option'], [['start', '--command', 'setup', '--scratch', '/s', '--replace', '..'], 'not a run'],
+    [['start', '--command', 'improve', '--scratch', '/s'], '--command'], [['start', '--command', 'sync', '--scratch', '/s'], '--command'],
+    [['start', '--command', 'create-site', '--scratch', '/s', '--auto'], 'unknown option'],
+    [['start', '--command', 'homepage', '--scratch', '/s'], 'needs --part-of'], [['start', '--command', 'create-site', '--scratch', '/s', '--part-of', '20261214-7f3a'], 'part of no other run'],
+    [['start', '--command', 'create-site'], '--scratch'], [['resume', '--scratch', '/s'], 'id'], [['resume', '../x', '--scratch', '/s'], 'not a run'], [['discard'], 'id'],
+    [['save', '--step', ' '], 'name'], [['save', '--all'], 'unknown option'], [['start', '--command', 'create-readme', '--scratch', '/s', '--replace', '..'], 'not a run'],
     [['list', '--part-of', 'x'], 'not a run'],
   ])('%j is refused', (argv, message) => {
     expect(parseArgs(argv).error).toContain(message);
@@ -53,7 +58,7 @@ describe('what is never saved', () => {
 
   test('a design choice is saved', () => {
     for (const q of ['Which argument?', 'Which design language?', 'Which of the sites on sheet 1 look well made to you? Tick any.', 'What can a convinced visitor do today?']) {
-      expect(mayHoldSecret(ask(q, ['Start using it', 'Keep exploring']), 'the second, quieter'), q).toBe(false);
+      expect(mayHoldSecret(ask(q, ['Start using it', 'None of them']), 'the second, quieter'), q).toBe(false);
     }
   });
 
@@ -93,7 +98,7 @@ describe('a pick', () => {
 
 describe('the pure rest', () => {
   test('a listed run names its surface, so a setup cut short is matched to what it was setting up', () => {
-    const run = { id: 'r1', command: 'setup', surface: 'web', scope: null, words: '', auto: false, created: '2026-12-15T10:00:00Z', steps: [], tree: null };
+    const run = { id: 'r1', command: 'setup', surface: 'web', scope: null, words: '', created: '2026-12-15T10:00:00Z', steps: [], tree: null };
     const rest = { holder: 'free', saved: Date.parse(run.created), now: Date.parse(run.created), answers: [] };
     expect(formatRun(run, rest)).toContain('\n  surface: web\n  request: (none)\n');
     expect(formatRun({ ...run, surface: null }, rest)).not.toContain('surface:');
@@ -176,9 +181,9 @@ describe('a run saved by one session and resumed by another', () => {
     rmSync(one.scratch, { recursive: true });
 
     const two = session('two');
-    const listed = two.run(repo, 'list', '--command', 'improve').out;
+    const listed = two.run(repo, 'list', '--command', 'create-site').out;
     expect(listed).toContain(id);
-    expect(listed).toContain("the price doesn't convince");
+    expect(listed).toContain('invoicing for freelance translators');
     expect(listed).toContain('free to resume');
 
     const r = two.run(repo, 'resume', id, '--scratch', two.scratch);
@@ -324,7 +329,7 @@ describe('the end of a run', () => {
     const wholeId = idOf(whole.out);
     const setup = one.run(repo, 'start', '--command', 'setup', '--scratch', one.scratch, '--part-of', wholeId);
     const setupId = idOf(setup.out);
-    const page = start(one, repo, '--part-of', wholeId);
+    const page = startPart(one, repo, wholeId);
     expect(one.run(repo, 'start', '--command', 'setup', '--scratch', one.scratch, '--part-of', '20200101-0000').code).toBe(2);
 
     const two = session('two');
@@ -332,7 +337,7 @@ describe('the end of a run', () => {
     expect(listed).toContain(wholeId);
     expect(listed).not.toContain(setupId);
     expect(listed).not.toContain(page.id);
-    expect(two.run(repo, 'list', '--command', 'improve').out).toContain('no unfinished run');
+    expect(two.run(repo, 'list', '--command', 'page').out).toContain('no unfinished run');
     const parts = two.run(repo, 'list', '--part-of', wholeId).out;
     expect(parts).toContain(`part of: ${wholeId}`);
     expect(parts).toContain(setupId);
@@ -354,6 +359,21 @@ describe('the end of a run', () => {
     const part = idOf(one.run(repo, 'start', '--command', 'setup', '--scratch', one.scratch, '--part-of', again).out);
     expect(one.run(repo, 'finish', again).code).toBe(0);
     expect(existsSync(record(repo, part))).toBe(false);
+  });
+
+  test('a run an earlier version saved and this one does not is never listed, stays two weeks, then goes', () => {
+    const repo = makeRepo();
+    const one = session('one');
+    const { id } = start(one, repo);
+    const file = join(record(repo, id), 'run.json');
+    writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, 'utf8')), command: 'improve', scope: 'web/pricing', auto: false }));
+    const two = session('two');
+    expect(two.run(repo, 'list', '--all').out).toContain('no unfinished run');
+    expect(existsSync(record(repo, id))).toBe(true);
+    const old = new Date(Date.now() - 15 * 86400000);
+    utimesSync(join(record(repo, id), 'saved'), old, old);
+    expect(two.run(repo, 'list').out).toContain('no unfinished run');
+    expect(existsSync(record(repo, id))).toBe(false);
   });
 
   test('a session on no run is told so', () => {

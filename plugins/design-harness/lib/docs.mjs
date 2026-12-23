@@ -47,7 +47,7 @@ export function docPath(pluginRoot, name) {
 /** The most characters one Read call takes of a doc: the tool refuses a range over 25,000 tokens, and the docs run at about 2.8 characters a token, line numbers included. */
 export const READ_CHARS = 55_000;
 
-/** The absolute path of a doc or a skill: `engine/steps`, or `skills/improve` for `skills/improve/SKILL.md`. */
+/** The absolute path of a doc or a skill: `engine/steps`, or `skills/improve-site` for `skills/improve-site/SKILL.md`. */
 function readPath(pluginRoot, name) {
   const skill = /^\/?skills\/([a-z][a-z0-9-]*)(?:\/SKILL(?:\.md)?)?$/.exec(name);
   if (!skill) return docPath(pluginRoot, name);

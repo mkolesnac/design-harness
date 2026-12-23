@@ -1,9 +1,9 @@
 # Persuade
 
-The principles of the site's pages, where the design is what the visitor judges;
-Experience shares them. The site's look is settled when the deal runs, and the deal
-prints the two sections below as its SURFACE RULES (`docs/engine/directions.md` → „The
-deal").
+The principles of the site's pages, where the design is what the visitor judges; Experience shares
+them. A page's composition is dealt in the look the site has, and the deal prints the two sections
+below as its SURFACE RULES (`docs/engine/directions.md` → „The deal"). Derived from Impeccable's
+guide to such pages (`NOTICE`).
 
 ## Directions
 

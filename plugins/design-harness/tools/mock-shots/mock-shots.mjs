@@ -82,7 +82,7 @@
  *      processor, as a cloud container's does, whose frame times judge the machine),
  *      and the scroll position of each frame: what a part the
  *      scroll drives does, for a session that cannot scroll (a hero that opens into
- *      the next section, a seam between two grounds: `docs/site/core.md` → 3 →
+ *      the next section, a seam between two grounds: `docs/site/graphics.md` →
  *      „Graphics built in the page, and their motion"); --reduced-motion
  *      without --frames opens every page as a visitor who asks for reduced
  *      motion sees it, for all its captures, and says nothing of what moved

@@ -15,7 +15,7 @@
  *
  * Inside a project, a last line reports its settings file (design-harness.json):
  * ok when it is version 2 and every path it records is there; degraded when it is
- * missing, version 1, invalid or stale (a recorded path gone): a run's step 0 writes it
+ * missing, version 1, invalid or stale (a recorded path gone): a run writes it at its start
  * where it finds it so.
  *
  * `projectRoot`, when doctor runs inside a git repository, is where a project-level
@@ -128,7 +128,7 @@ export async function runDoctor({
   onPath('git', { status: 'missing', without: 'no project root, main tree or worktree state; every command that reads the settings fails', versionArgs: ['--version'] });
   const playwrightCli = onPath('playwright-cli', {
     status: 'missing',
-    without: 'no browser captures or measurements (mock-shots, app-shots, measure, page-mock, page-set, detect-overlay, site-walks, find-path, craft-bar, pw-walk)',
+    without: 'no browser captures or measurements (mock-shots, app-shots, measure, page-mock, page-set, detect-overlay, site-walks, find-path, craft-bar)',
     versionArgs: ['--version'],
   });
   // The skill playwright-cli ships, installed where Claude Code finds skills: the
@@ -212,7 +212,7 @@ export async function runDoctor({
   const where = (name) => (keysFrom[name] === 'keys file' ? `set in ${keysPath}` : 'set in the environment');
   const fill = (name) => `not set: paste it after \`${name}=\` in ${keysPath}`;
   if ((env.OPENAI_API_KEY || '').trim() !== '') add('OPENAI_API_KEY', 'ok', where('OPENAI_API_KEY'));
-  else add('OPENAI_API_KEY', 'degraded', fill('OPENAI_API_KEY'), 'no Impeccable image generation: comps are skipped or drawn as HTML sketches, generated pieces drawn in HTML (docs/site/core.md → „Build paths" → „Without image generation")');
+  else add('OPENAI_API_KEY', 'degraded', fill('OPENAI_API_KEY'), 'no Impeccable image generation: comps are skipped or drawn as HTML sketches, generated pieces drawn in HTML (docs/site/graphics.md → „Without image generation")');
 
   // fal's own key file (~/.config/fal/key) still counts, after the environment and ours.
   const falFile = join(home, '.config', 'fal', 'key');
@@ -220,15 +220,15 @@ export async function runDoctor({
   if ((env.FAL_KEY || '').trim() !== '') fal = where('FAL_KEY');
   else if (probe.exists(falFile) && probe.readFile(falFile).trim() !== '') fal = `set in fal's key file ${falFile}`;
   if (fal) add('FAL_KEY', 'ok', fal);
-  else add('FAL_KEY', 'degraded', fill('FAL_KEY'), 'no `design-harness image` (generate, adopt, train, animate): what it would make falls back as docs/site/core.md → „Build paths" → „Without image generation" says');
+  else add('FAL_KEY', 'degraded', fill('FAL_KEY'), 'no `design-harness image` (generate, adopt, train, animate): what it would make falls back as docs/site/graphics.md → „Without image generation" says');
 
   if (settings) {
-    const fix = 'no surface is known to a run until it is written: a run\'s step 0 writes it';
+    const fix = 'no surface is known to a run until it is written: every run writes it at its start';
     if (settings.state === 'ok') add('settings', 'ok', settings.detail);
     else if (settings.state === 'none') add('settings', 'degraded', `${settings.detail}: the project has no settings file yet`, fix);
     else if (settings.state === 'old') add('settings', 'degraded', `${settings.detail}`, fix);
     else if (settings.state === 'stale') add('settings', 'degraded', `stale — ${settings.detail}`, fix);
-    else if (settings.state === 'records') add('settings', 'degraded', settings.detail, 'a surface without PRODUCT.md has nothing to judge against: `/design-harness:improve` on it writes its records first');
+    else if (settings.state === 'records') add('settings', 'degraded', settings.detail, `a surface without PRODUCT.md has nothing to judge against: ${settings.commands.map((c) => `\`${c}\``).join(' or ')} writes its records first`);
     else add('settings', 'degraded', `invalid — ${settings.detail}`, fix);
   }
   return checks;

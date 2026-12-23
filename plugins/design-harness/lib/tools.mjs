@@ -5,7 +5,7 @@
  *   name     the command name (today's script name: mock-shots, crop, …)
  *   run      how the program is started:
  *              'node' — `node <path> [args]` with the dispatcher's own Node
- *              'sh'   — `sh <path> [args]` (a shell script, e.g. pw-walk)
+ *              'sh'   — `sh <path> [args]` (a shell script)
  *              'exec' — the file itself, which must be executable
  *   path     the program, relative to the plugin root
  *   summary  one line for `design-harness help`
@@ -26,7 +26,7 @@ export const TOOLS = [
     name: 'concept-seed',
     run: 'node',
     path: 'tools/concept-seed/concept-seed.mjs',
-    summary: "the deal: which three of an agent's candidate structures reach the owner, reproducible from its key",
+    summary: "the deal: which three of an agent's candidate structures for a site's page are drawn, reproducible from its key",
   },
   {
     name: 'critique-storage',
@@ -197,12 +197,6 @@ export const TOOLS = [
     summary: "find and walk each page's forms, step-by-step flows, header menus and disclosures, shooting every screen; never sends",
   },
   {
-    name: 'pw-walk',
-    run: 'sh',
-    path: 'tools/pw-walk/pw-walk.sh',
-    summary: 'click a button in a playwright-cli session until the page text matches',
-  },
-  {
     name: 'blind-read',
     run: 'node',
     path: 'tools/blind-read/blind-read.mjs',
@@ -263,12 +257,6 @@ export const TOOLS = [
     summary: 'put clips back into their still, let through only where the animated thing moves (needs ffmpeg)',
   },
   {
-    name: 'composite-edit',
-    run: 'node',
-    path: 'tools/composite-edit/composite-edit.mjs',
-    summary: "put a generated edit's region back onto the picture it was made from, the rest the picture's own pixels",
-  },
-  {
     name: 'nbsp-diff',
     run: 'node',
     path: 'tools/nbsp-diff/nbsp-diff.mjs',
@@ -278,13 +266,19 @@ export const TOOLS = [
     name: 'sync-check',
     run: 'node',
     path: 'tools/sync-check/sync-check.mjs',
-    summary: 'whether the app changed since each marketing site was last checked against it, and the repository since its README was; and the record a sync leaves',
+    summary: 'whether the app changed since each marketing site was last checked against it, and the repository since its README was; and the record a catch-up leaves',
   },
   {
     name: 'run',
     run: 'node',
     path: 'tools/run/run.mjs',
-    summary: "save a run's work after each step, so a later session can go on with it: start, save, list, resume, finish, discard; and merge a run's branch into the main tree's",
+    summary: "save a creation's work after each step, so a later session can go on with it: start, save, list, resume, finish, discard; and merge any run's branch into the main tree's",
+  },
+  {
+    name: 'discard',
+    run: 'node',
+    path: 'tools/discard/discard.mjs',
+    summary: "take a site or a README away for a new one in its place: its tracked files, its own records and its settings entry deleted in one commit, the files that publish it kept (--dry-run lists what goes)",
   },
   {
     name: 'wait-files',

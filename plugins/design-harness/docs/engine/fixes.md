@@ -10,10 +10,9 @@ deviations and the surface's procedure outrank every rule here they contradict.
 
 Each fix gives its method, then, where the kind of surface changes it, what it means **on
 app screens** (an app's working screens, where the user came to get a job done:
-`docs/ui/operate.md`) and **on marketing pages** (a site's pages, which persuade:
-`docs/site/persuade.md`). A README takes the app screens' line where a fix gives one
-(`docs/readme/read.md`). „Bolder" is the site's alone; step 3 never maps an app's or a
-README's finding to it.
+`docs/ui/core.md` → „An app's screens") and **on marketing pages** (a site's pages, which
+persuade: `docs/site/persuade.md`). A README takes the app screens' line where a fix gives
+one. „Bolder" is the site's alone; step 3 never maps an app's or a README's finding to it.
 
 **The builder asks nothing.** The run's diagnosis found the problem and the spec names it,
 with the surface's purpose, its audience and what stays: the builder starts from there, and
@@ -29,15 +28,15 @@ line, never a bare yes; the evidence comes through the tools „Who does what" n
 network state (offline, slow) is read from the code, never reached by cutting or slowing
 the network, and is named untested (`docs/engine/assessments.md` → „The craft floor").
 
-Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): its
-playbooks `clarify.md`, `layout.md`, `typeset.md`, `distill.md`, `quieter.md`,
-`bolder.md`, `colorize.md`, `adapt.md`, `harden.md`, `onboard.md`, `animate.md`,
-`delight.md` and `optimize.md`, rewritten as the plugin's own text, one section each under
-the same name. Left out: their questions to the user, their own diagnosis passes and
-detector runs (the run's step 3 diagnosed, and the builder runs the detector once over
-the pages the build changed where its procedure has it run, the last one alone where builders follow each other: step 5), native platforms, live mode, the hand-over to a polish command, and
-tutorial code a builder already knows. A project's „Design-run instructions" that cite one
-of those files mean the section here of the same name.
+Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): its playbooks
+`clarify.md`, `layout.md`, `typeset.md`, `distill.md`, `quieter.md`, `bolder.md`, `colorize.md`,
+`adapt.md`, `harden.md`, `onboard.md`, `animate.md`, `delight.md` and `optimize.md`, rewritten as
+the plugin's own text, one section each under the same name. Left out: their questions to the user,
+their own diagnosis passes and detector runs (the run's step 3 diagnosed, and the builder runs the
+detector once over the pages the build changed where its procedure has it run, the last one alone
+where builders follow each other: step 5), native platforms, live mode, the hand-over to a polish
+command, and tutorial code a builder already knows. A project's „Design-run instructions" that cite
+one of those files mean the section here of the same name.
 
 ## Clarify
 
@@ -118,7 +117,7 @@ inside the look the surface has.
 
 **On app screens:** a predictable structure, stable density and a navigable order are
 themselves the affordance. **On marketing pages:** a composition may be asymmetric, fluid
-or deliberately disruptive where the page's direction earns it.
+or deliberately disruptive where the page's look earns it.
 
 **Check:** the blurred screen still shows primary, secondary and groups in order; the path
 is clear at every size; related things group and unrelated ones do not blur together;
@@ -247,8 +246,7 @@ the point of view survived the cuts.
 
 **Marketing pages only.** Raises one named part of a page to the conviction the rest of the
 page already has, without rebuilding anything else. The reflex answer, more effects, is the
-opposite of bold. A „bolder" said while a page's directions are being chosen is the
-directions' bolder register (`docs/engine/directions.md`), not this fix.
+opposite of bold.
 
 - **The scope is the named part.** Its neighbours, the page's idea and the system stay as
   they are.
@@ -291,12 +289,12 @@ surface has confirmed: never a new look under the name of colour.
   following the domain's and platform's conventions; dark mode composed, its elevation and
   contrast designed, never an inversion; semantic tokens over primitives where the project
   has tokens, so a theme remaps roles.
-- **Contrast:** computed pairs at WCAG AA, body text 4.5:1, large text 3:1, controls, icons
-  and focus rings 3:1, in every state, over images, in both themes, with colour-vision
-  deficiencies simulated. Colour is never the only code: text, a shape, an icon, a position
-  or a lightness step carries it too, and in data a label, a pattern or a change of chroma. Ramps vary lightness and drop chroma near white and
-  black; explicit colours over stacked translucent ones, whose contrast depends on what lies
-  below.
+- **Contrast:** computed pairs at WCAG AA, body text 4.5:1, large text 3:1, controls, icons and
+  focus rings 3:1, in every state, over images, in both themes, with colour-vision deficiencies
+  simulated. Colour is never the only code: text, a shape, an icon, a position or a lightness step
+  carries it too, and in data a label, a pattern or a change of chroma. Ramps vary lightness and
+  drop chroma near white and black; explicit colours over stacked translucent ones, whose contrast
+  depends on what lies below.
 
 **On app screens:** colour encodes action, selection, status, wayfinding and reading
 hierarchy, and an accent's force comes from its rarity. **On marketing pages:** colour may
@@ -464,34 +462,33 @@ surface has earned. Motion that only decorates is left out.
 - **Plan it first:** the focal moment, if any, from this product (a generic fade-and-rise,
   hover lift, parallax or scroll reveal is no plan); the changes that need continuity; the
   controls that need feedback; which effects are expensive and how often they run.
-- **Material by meaning:** shared-element, FLIP and view transitions for continuity; bounded
-  blur, light or shadow for focus and depth; masks and clips for reveals; colour, gradient,
-  texture, distortion or a shader where the look and the runtime support it (transform and
-  opacity are the reliable base, not the whole palette); the smallest change that makes cause and result clear
-  for feedback. One strong idea, not stacked techniques. A list may stagger in as a list, its
-  total delay capped; scrolled sections are not lists.
+- **Material by meaning:** shared-element, FLIP and view transitions for continuity; bounded blur,
+  light or shadow for focus and depth; masks and clips for reveals; colour, gradient, texture,
+  distortion or a shader where the look and the runtime support it (transform and opacity are the
+  reliable base, not the whole palette); the smallest change that makes cause and result clear for
+  feedback. One strong idea, not stacked techniques. A list may stagger in as a list, its total
+  delay capped; scrolled sections are not lists.
 - **Timing:** 100–150ms for feedback, 150–300ms for a state change, 300–500ms for a layout,
   overlay or view change, 500–800ms only for an authored focal entrance. Exits faster than
   entrances; a natural deceleration such as `cubic-bezier(0.16, 1, 0.3, 1)`, never bounce or
   elastic by reflex. Long feedback reads as lag.
 - **Build:** CSS transitions and keyframes for state and bounded sequences; the Web
-  Animations API (or the project's motion library where it runs on CSS or the Web
-  Animations API) for interruption and sequencing; view
-  transitions where continuity is the point; scroll-driven motion only where the scroll
-  relationship means something, with a fallback (on a site, only what `docs/site/core.md`
-  → 3 → „Graphics built in the page, and their motion" names: a seam between two grounds,
-  and a hero that opens into the next section, held for one and a half to two screens of
-  scroll, both drawing what eases toward the scroll position; and
-  the slight shift of a hero's depth picture as it scrolls away, `docs/site/pictures.md` →
-  „Depth pictures"),
-  the page always scrolling at the visitor's own pace, never taken over by a script or a
-  smooth-scrolling package; no new dependency for what the stack can
-  do. Content is visible in its default state, so a failed script hides nothing; layout
-  properties are not animated casually (transforms instead); expensive effects bounded to
-  small regions (on a site, a hero's field drawn in code with its opening into the next
-  section, or its depth picture, and a seam between two grounds excepted:
-  `docs/site/core.md` → 3 → „Graphics built in the page, and their motion"; and a video
-  section's loop, `docs/site/pictures.md` → „Video sections"); `will-change` only during a known animation; measured, not assumed fast.
+  Animations API (or the project's motion library where it runs on CSS or the Web Animations
+  API) for interruption and sequencing; view transitions where continuity is the point;
+  scroll-driven motion only where the scroll relationship means something, with a fallback
+  (on a site, only what `docs/site/graphics.md` → „Graphics built in the page, and their
+  motion" names: a seam between two grounds, and a hero that opens into the next section,
+  held for one and a half to two screens of scroll, both drawing what eases toward the
+  scroll position; and the slight shift of a hero's depth picture as it scrolls away,
+  `docs/site/pictures.md` → „Depth pictures"), the page always scrolling at the visitor's
+  own pace, never taken over by a script or a smooth-scrolling package; no new dependency
+  for what the stack can do. Content is visible in its default state, so a failed script
+  hides nothing; layout properties are not animated casually (transforms instead); expensive
+  effects bounded to small regions (on a site, a hero's field drawn in code with its opening
+  into the next section, or its depth picture, and a seam between two grounds excepted:
+  `docs/site/graphics.md` → „Graphics built in the page, and their motion"; and a video
+  section's loop, `docs/site/pictures.md` → „Video sections"); `will-change` only during a
+  known animation; measured, not assumed fast.
 - **Control:** autoplay and sound follow the user's settings; a loop that is not essential
   stops when it is off screen or hidden. **Under reduced motion nothing animates:** every
   motion shows its end state at once, the state it tells still shown
@@ -522,12 +519,12 @@ layer of generic whimsy.
   a response to a meaningful action, product language that clarifies and carries the voice,
   a recognisable transition, an illustration or detail from the product's world, a discovery
   that reveals real use.
-- **By moment:** success matched to effort and consequence (a major milestone may expand, a
-  routine save simply feels certain); waiting shows true progress, never fake work or a delay staged for a flourish;
-  empty and first use make the next action clear before adding personality; an error leads
-  with the problem and the recovery, with no joke about money, privacy, loss or blocked work;
-  a repeated interaction still satisfies the hundredth time, any variation coherent and
-  predictable enough to trust; discovery never hides what is required.
+- **By moment:** success matched to effort and consequence (a major milestone may expand, a routine
+  save simply feels certain); waiting shows true progress, never fake work or a delay staged for a
+  flourish; empty and first use make the next action clear before adding personality; an error leads
+  with the problem and the recovery, with no joke about money, privacy, loss or blocked work; a
+  repeated interaction still satisfies the hundredth time, any variation coherent and predictable
+  enough to trust; discovery never hides what is required.
 - **Never:** delaying or hiding the task, overriding conventions or accessibility, an
   unrequested claim, sound without consent, something mandatory or tiring on repeat, an asset
   or a dependency out of proportion. Motion follows „Animate"; loops stop when hidden; screen

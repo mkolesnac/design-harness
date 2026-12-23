@@ -4,10 +4,10 @@
  * viewport list, the capture file names, the comparison sheet's HTML and the
  * Playwright code the CLI hands to `playwright-cli run-code`.
  *
- * The CLI exists because a design rework builds two or three direction mocks as
- * standalone HTML pages and must show them to the owner as screenshots beside
- * the current page and a reference; written by hand, that is a capture script
- * and a comparison sheet per pass.
+ * The CLI exists because a design run draws its screens as standalone HTML pages
+ * and must capture them at the surface's viewports, some beside the current page or
+ * a reference; written by hand, that is a capture script and a comparison sheet per
+ * pass.
  */
 
 import { hideCssLines } from '../../lib/browser/devStrip.mjs';

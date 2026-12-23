@@ -4,9 +4,8 @@
  * three full-page captures cut into screen-height slices, copied into one folder
  * per reading as page-a-01.png, page-b-01.png … in that reading's own order of
  * the pages, with the key (which letter is which page in each reading) written
- * outside the folders. A page rework's recommendation is decided by these
- * readings, read with `blind-read` and the `understand` question; a creation's
- * finished page, given alone, is read with the `visit` question.
+ * outside the folders. A page made whole, given alone, is read from them with
+ * `blind-read` and the `visit` question.
  *
  * Usage:
  *   design-harness page-set --page <a-full.png> [--page <b-full.png>] [--page <c-full.png>] \

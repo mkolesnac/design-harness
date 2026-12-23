@@ -153,7 +153,7 @@ export function readmeReader(productText) {
   return `The README you are about to read is written for this reader, and you are that reader:\n\n${text}`;
 }
 
-/** What a gallery reading says each verdict folder holds (folders not named here read by their name). */
+/** What a gallery reading says each verdict folder holds (folders not named here read by their name); `liked` is an earlier version's second folder of kept pages. */
 const KEPT = ['approved', 'liked'];
 const TURNED_DOWN_WHY = {
   'too-analogue': 'too analogue: read as stationery or a brand from the past rather than software',

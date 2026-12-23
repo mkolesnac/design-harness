@@ -10,7 +10,7 @@ its own.
 
 - **What a method finds goes into the return the passage that hands it asks for**:
   Assessment A's as a finding in its return like any other; the structure agent's as
-  its site maps and ranked structures (`docs/site/whole-site.md` → „The structure pass");
+  its site maps and ranked structures (`docs/site/structure.md` → „The structure pass");
   the state catalogue's as states the orchestrator writes onto the capture list
   (`docs/engine/steps.md` → 2). The design health score stays the before → after measure. No method here
   writes a file into the project or gives a severity of its own: the walkthrough's
@@ -101,11 +101,11 @@ step it takes, and ask four questions of each:
    say what will happen, or could it reasonably be taken for something else?
 4. **Once they act, will they see that it worked?** Does the screen confirm what happened?
 
-A „no" is a finding, located at its step. A „no" to the first question means the
-user will not even try; a „no" to the fourth, that they act without knowing whether it
-worked: what each costs the user is what severity weighs. Each step is rated: **passes** (four „yes"), **hesitates** (one „no", likely
-recovered from) or **fails** (two or more, the user likely gives up or errs). Every step
-that hesitates or fails is a finding.
+A „no" is a finding, located at its step. A „no" to the first question means the user will not even
+try; a „no" to the fourth, that they act without knowing whether it worked: what each costs the user
+is what severity weighs. Each step is rated: **passes** (four „yes"), **hesitates** (one „no",
+likely recovered from) or **fails** (two or more, the user likely gives up or errs). Every step that
+hesitates or fails is a finding.
 
 ## A task across surfaces
 

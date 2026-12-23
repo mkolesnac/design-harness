@@ -179,7 +179,7 @@ export async function runContext(args, io) {
   if (ctx.hasProduct) parts.doc('# PRODUCT.md', ctx.productPath ?? '', ctx.product ?? '');
   else {
     parts.push(NO_PRODUCT);
-    if (ctx.hasVisualImplementation) parts.push('EXISTING_VISUAL_SYSTEM: The code and assets here are the look as built; a missing DESIGN.md is a documentation gap, not a missing look (docs/engine/directions.md).');
+    if (ctx.hasVisualImplementation) parts.push('EXISTING_VISUAL_SYSTEM: The code and assets here are the look as built; a missing DESIGN.md is a documentation gap, not a missing look.');
   }
   if (ctx.hasDesign) parts.doc('# DESIGN.md', ctx.designPath ?? '', ctx.design ?? '');
   appendResolvedContext(parts, ctx, options, targetExists);
@@ -187,8 +187,8 @@ export async function runContext(args, io) {
   if (shouldWarnMissingTarget(ctx, targetProvided, targetExists)) parts.push(missingTargetDirective());
   if (ctx.hasProduct && !ctx.hasDesign) {
     parts.push(ctx.hasVisualImplementation
-      ? 'LOOK_UNDOCUMENTED: PRODUCT.md exists and DESIGN.md is missing, but the code holds the look as built: a change inherits it, and the missing DESIGN.md is a documentation gap (docs/engine/directions.md).'
-      : 'NO_LOOK_YET: PRODUCT.md exists, but there is no DESIGN.md and no look in code yet: a look is made only where the surface\'s procedure opens one (docs/engine/directions.md).');
+      ? 'LOOK_UNDOCUMENTED: PRODUCT.md exists and DESIGN.md is missing, but the code holds the look as built: a change inherits it, and the missing DESIGN.md is a documentation gap.'
+      : 'NO_LOOK_YET: PRODUCT.md exists, but there is no DESIGN.md and no look in code yet: only a creation makes a look; no other run invents one.');
   }
   appendImageTools(parts, env, probe);
   if (ctx.hasProduct && ctx.platform === null) {

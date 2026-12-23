@@ -4,7 +4,9 @@
  */
 
 /** The kinds of change a trial is for (docs/maintaining.md → „A change to what a run draws"). */
-export const KINDS = ['look', 'page', 'picture', 'interactive', 'sections', 'arguments', 'ui', 'readme'];
+export const KINDS = ['look', 'page', 'picture', 'interactive', 'sections', 'arguments', 'readme'];
+/** The kinds whose stage is a creation's before its site has a look: the scratch project then holds none. */
+export const NEW_SITE_KINDS = ['look', 'arguments'];
 export const INTENTS = ['improves', 'no-harm'];
 export const PICKS = ['X', 'Y', 'same', 'bad'];
 /** Whether the side the owner picked is good enough to use as it is, or only the less bad of the two. */
@@ -107,18 +109,27 @@ export function restamp(text, date, sha) {
   return text.replace(re, (_, by) => `Verified ${by}: ${date}, at commit ${sha}`);
 }
 
-/** `IDENTITY.md` in the mode the kind's stage needs: settled for a page rework, exploring otherwise. */
-export function identityFor(kind, text, date) {
-  const look = kind === 'page' ? `look: settled ${date}` : 'look: exploring';
-  if (!/^look: .*$/m.test(text)) throw new Error('IDENTITY.md holds no „look:" line');
-  let out = text.replace(/^look: .*$/m, look);
-  if (kind === 'page') out = out.replace(/^(\| Homepage \| `\/` \| )composition: \w+.*\|$/m, '$1composition: exploring |');
-  return out;
+/**
+ * `IDENTITY.md` as the kind's stage finds it: with no page and no look built for a stage that
+ * comes before the look (`NEW_SITE_KINDS`), and as the fixture holds it otherwise.
+ */
+export function identityFor(kind, text) {
+  if (!NEW_SITE_KINDS.includes(kind)) return text;
+  const body = {
+    Pages: '| Page | Path | What it argues |\n|---|---|---|',
+    'Fixed and open': '- **Fixed** — nothing yet.\n- **Open** — everything.',
+    'Built so far': 'Nothing built in a look yet.',
+  };
+  return Object.entries(body).reduce((out, [heading, now]) => {
+    const section = new RegExp(`(^## ${heading}\\n)[\\s\\S]*?(?=^## |(?![\\s\\S]))`, 'm');
+    if (!section.test(out)) throw new Error(`IDENTITY.md holds no „${heading}" section`);
+    return out.replace(section, (_, head) => `${head}\n${now}\n\n`);
+  }, text).trimEnd() + '\n';
 }
 
 /**
- * The README's `PRODUCT.md` with its „Pictures" naming no top picture, so a rework renders
- * its two directions of the first screen (`docs/readme/core.md` → 3 → „Rework"): every
+ * The README's `PRODUCT.md` with its „Pictures" naming no top picture, so the stage draws
+ * its two directions of the first screen (`docs/readme/core.md` → 3): every
  * bullet of the section that names the top picture is dropped, the others kept.
  */
 export function readmeProductForTrial(text) {
@@ -218,7 +229,7 @@ ${entry}
 - Follow ROOT's text for the stage, and no other copy's. Read the passages it names before you start anything. Where it gives a piece of work to an agent, start that agent with a self-contained brief, and resume it where the text resumes it.
 - Run that stage alone: no stage before it, whose outcome the input holds, and none after it.
 - Call every \`design-harness\` command as \`${pluginRoot}/bin/design-harness <command>\`, from PROJECT, never a bare \`design-harness\`.
-- Take the recommended option wherever the stage would ask the owner, as \`auto\` does. Ask nobody anything.
+- Take the recommended option wherever the stage would ask the owner. Ask nobody anything.
 - Read nothing under ~/.claude, nothing of any other copy of the plugin or its repository, and nothing of the trial's folder beside S, ROOT and the input's folder. Of ROOT, read nothing under \`tests/\` unless the input names it, and change nothing. Use no skill: what the stage needs of one is read from ROOT.
 - Commit nothing. Every \`playwright-cli\` session is named starting with \`${label}-${name}\`, and only those are closed.
 - Every agent you start is told these rules too.

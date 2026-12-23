@@ -48,7 +48,7 @@
  * `reading` writes all a set's walker reads, whole, into numbered parts of at most
  * 150,000 characters in <dir>, each file under its path, `scenarios.md` as the set's
  * walker reads it, and prints the set's stamp and the parts. A walker then reads a set in
- * five to eight calls instead of one per file: every call reads its whole context again.
+ * three to five calls instead of one per file: every call reads its whole context again.
  * With --base, it adds `change.diff`: what changed in those files since the branch left
  * that commit, the working tree included. Beside them it writes `brief.md`, the walker's
  * whole brief: `agents/dry-run-walker.md` of this tree below its front matter, then the

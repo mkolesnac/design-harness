@@ -11,22 +11,21 @@ then confirmed: the owner is asked only what the code cannot say.
 
 ## U1 — Read the app
 
-From `<root>` and the project root, read: the README and any `CLAUDE.md` or `AGENTS.md`
-(the app's own, then the project's); the routes (the framework's routes folder — the
-fixture's is `src/routes/` — one entry per screen, and the navigation that links them);
-the sign-in page (`surfaces.<u>.signIn`) and the roles or permissions the code checks,
-and whether one role is given a navigation of its own in place of the main one, under a
-route of its own (a second area, `docs/ui/second-area.md`: a team owner's view, an
-administrator's console); the token source and the global stylesheet (custom properties, a Tailwind theme, a
-tokens file); the component library (its button, input, table, card, dialog and
-navigation); the project's own design or writing guides where the README or the
-`CLAUDE.md` names one; and where the app's e-mails are built (`docs/ui/core.md` → „The
-surface's e-mails"): what the README or a `CLAUDE.md` says of them, else the folders,
-templates and functions that build a message, found by searching `<root>` and the rest
-of the project for where the code calls the service that sends mail — and each e-mail
-whose text the repository does not hold (kept in a mail provider's dashboard, or in a
-database table a screen edits), with where it is kept. Take notes, each with the file it
-came from; never run the app's own commands beyond reading.
+From `<root>` and the project root, read: the README and any `CLAUDE.md` or `AGENTS.md` (the app's
+own, then the project's); the routes (the framework's routes folder — the fixture's is `src/routes/`
+— one entry per screen, and the navigation that links them); the sign-in page
+(`surfaces.<u>.signIn`) and the roles or permissions the code checks, and whether one role is given
+a navigation of its own in place of the main one, under a route of its own (a second area,
+`docs/ui/second-area.md`: a team owner's view, an administrator's console); the token source and the
+global stylesheet (custom properties, a Tailwind theme, a tokens file); the component library (its
+button, input, table, card, dialog and navigation); the project's own design or writing guides where
+the README or the `CLAUDE.md` names one; and where the app's e-mails are built (`docs/ui/core.md` →
+„The surface's e-mails"): what the README or a `CLAUDE.md` says of them, else the folders, templates
+and functions that build a message, found by searching `<root>` and the rest of the project for
+where the code calls the service that sends mail — and each e-mail whose text the repository does
+not hold (kept in a mail provider's dashboard, or in a database table a screen edits), with where it
+is kept. Take notes, each with the file it came from; never run the app's own commands beyond
+reading.
 
 ## U2 — Ask what the code cannot say
 
@@ -106,10 +105,10 @@ reading and no other option offers „I'll type it under Other" before „Leave 
   `docs/engine/setup.md` → „`DESIGN.md`" (the absolute path of the doc and that section
   named), given `<root>`, the path to write (`surfaces.<u>.records.design`) and U1's
   notes on the token source, the stylesheet and the components; it writes `DESIGN.md`
-  and nothing else and returns its assumptions. The setup waits for it: a surface's everyday section is filled once
-  its `DESIGN.md` is written, so `{{designAbsent}}` finds it, and the report's „Drafted from
-  the code" lists the assumptions it returned. Where the app has no look built yet, no
-  `DESIGN.md`: the first run's build writes it.
+  and nothing else and returns its assumptions. The setup waits for it: a surface's everyday
+  section is filled once its `DESIGN.md` is written, so `{{designAbsent}}` finds it, and the
+  report's „Drafted from the code" lists the assumptions it returned. Where the app has no
+  look built yet, no `DESIGN.md` is written.
 - **The calibration gallery**, at `surfaces.<u>.records.calibration`: its `README.md`
   only — „# Calibration gallery", then one line saying the owner's reactions are filed
   here as pictures, one folder per verdict, made when the first picture is filed
@@ -118,5 +117,4 @@ reading and no other option offers „I'll type it under Other" before „Leave 
   of the app that states a fact of the product's domain rests on the source „Design-run
   instructions" name, else on the code (`docs/ui/core.md` → 4).
 - **No interface examples**: `copy-examples/interface/` stays absent — the first
-  product-UI run in the language fills it beside its Assessment A (`docs/ui/core.md` → 3
-  → „A language without interface examples").
+  product-UI run in the language fills it.

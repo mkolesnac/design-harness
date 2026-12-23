@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { addWorktree, git, makeRepo } from '../../tests/helpers.mjs';
-import { endAll, idOf, interrupted, note, record, session, start, windowProcess } from './runTestHelpers.mjs';
+import { endAll, idOf, interrupted, note, record, session, startPart, windowProcess } from './runTestHelpers.mjs';
 
 afterAll(endAll);
 
@@ -20,7 +20,7 @@ describe("the run's own worktree", () => {
     const wholeFolder = join(one.scratch, whole);
     note(wholeFolder, '2 — The worktree');
     expect(one.run(tree, 'save', '--step', '2 — The worktree', '--entered-tree').code).toBe(0);
-    const part = start(one, tree, '--part-of', whole);
+    const part = startPart(one, tree, whole);
     note(part.folder, '3 — Diagnose');
     writeFileSync(join(tree, 'copy-examples.md'), 'written by the part\n');
     expect(one.run(tree, 'save', '--step', '3 — Diagnose').code).toBe(0);
@@ -37,8 +37,8 @@ describe("the run's own worktree", () => {
     const repo = makeRepo();
     const one = session('one', { pid: windowProcess() });
     const whole = idOf(one.run(repo, 'start', '--command', 'create-site', '--scratch', one.scratch).out);
-    const page = start(one, repo, '--part-of', whole);
-    const other = start(one, repo, '--part-of', whole);
+    const page = startPart(one, repo, whole);
+    const other = startPart(one, repo, whole);
     const two = session('two');
     expect(two.run(repo, 'resume', page.id, '--scratch', two.scratch).code).toBe(3);
     expect(two.run(repo, 'discard', other.id).code).toBe(3);
@@ -74,7 +74,7 @@ describe("the run's own worktree", () => {
     const tree = addWorktree(repo, 'create-site-2');
     note(join(one.scratch, whole), '2 — The worktree');
     expect(one.run(tree, 'save', '--step', '2 — The worktree', '--entered-tree').code).toBe(0);
-    const part = start(one, tree, '--part-of', whole);
+    const part = startPart(one, tree, whole);
     note(part.folder, '3 — Diagnose');
     expect(one.run(tree, 'save', '--step', '3 — Diagnose').code).toBe(0);
     writeFileSync(join(tree, 'page.html'), 'phase 1\n');

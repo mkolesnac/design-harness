@@ -2,11 +2,11 @@
 
 ## Changing the procedure
 
-The procedure is the skill every run starts in (`skills/improve/SKILL.md`), the engine
-(`docs/engine/steps.md`), the site docs (`docs/site/*.md`), the product-UI docs
-(`docs/ui/*.md`), the lessons skill (`skills/lessons/SKILL.md`), the sync
-(`docs/engine/sync.md`, `docs/site/sync.md`, `docs/readme/sync.md`), the two create skills
-(`skills/create-site/SKILL.md` and `skills/create-readme/SKILL.md`, with `docs/engine/create.md`), the setup (`docs/engine/setup.md`, with `docs/site/setup.md`,
+The procedure is the skills a run starts in (`skills/improve-site/`, `improve-app/`,
+`improve-readme/`, `create-site/`, `create-readme/`, `lessons/`), the engine's docs
+(`docs/engine/*.md`: `improve.md` and `create.md` for the two kinds of command, `steps.md` for the
+steps both take), the site's (`docs/site/*.md`), the app's (`docs/ui/*.md`), the README's
+(`docs/readme/*.md`), the setup (`docs/engine/setup.md`, with `docs/site/setup.md`,
 `docs/ui/setup.md` and `docs/readme/setup.md`) and what it
 writes (`setup/templates/`, `setup/scaffold/`); a consuming project adds
 its records (`PRODUCT.md` with its „Design-run instructions", `IDENTITY.md`, `DESIGN.md`
@@ -20,10 +20,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   project's calibration gallery (the record `calibration`,
   `surfaces.<s>.records.calibration`), under the verdict folder that names the reaction (too quiet, too loud, too
   analogue, wireframe-like …), with the owner's words in the gallery's `README.md`
-  (`docs/site/look.md` → 3 → „B. The language"); what the owner kept to see goes into
-  `liked/` (`docs/site/look.md` → 3a → „Recorded when the owner has a candidate built"),
-  and a settled look's pictures into `approved/` (`docs/site/settle.md` → „What
-  „Settle" writes"). A standing rule is written only when the owner asks for one in so
+  (`docs/site/look.md` → 3 → „B. The language"); the pictures of what was
+  built in the look the owner picked go into `approved/` (`docs/site/look.md` → 3a → „Recorded when
+  the homepage is built"). A standing rule is written only when the owner asks for one in so
   many words — or answers „Write it" to one `/design-harness:lessons` proposes
   (`docs/engine/steps.md` → 8) —, and then into that project's records — its `PRODUCT.md`, in the owner's
   words and credited, or its „Design-run instructions" under the step it binds — never
@@ -41,8 +40,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   the trial by the rules agent that alters what a run draws sends the change back to the
   trial. The week's walk runs with no owner to judge a trial, so a fix it makes that alters
   what a run draws lands untried, and its pull request names it as such. A change made for a consuming project's owner is tried on a clone of
-  that project (`--project`), used as committed: its `IDENTITY.md` is already in the mode
-  the stage needs, or the trial waits until it is. That owner judges it. A change of the
+  that project (`--project`), used as committed. That owner judges it. A change of the
   plugin's own, made because of what a run wrote or drew for one real project, may be
   tried the same way.
   - **The arms.** `node tests/trial.mjs prepare --kind <kind> --base <commit> --intent
@@ -59,10 +57,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     Copies and samples have numbers for names, and no history beside them: the name of a
     worktree or a folder can tell a sample the rule under trial. Each sample is a scratch
     git repository holding a copy of `tests/fixtures/profile/`, set up by its arm's own `bin/design-harness setup`, with the web and the app surface
-    served by its arm's `static-server` over `tests/fixtures/site/`, `IDENTITY.md` in the
-    mode the stage needs (`look: exploring` for stage B and the arguments;
-    `look: settled <date>` with the homepage's line `composition: exploring` for a page
-    rework), and the product facts' stamp at the scratch commit. Both arms' projects hold
+    served by its arm's `static-server` over `tests/fixtures/site/`, for `look` and `arguments` with
+    no look built yet (an empty `IDENTITY.md`, no `DESIGN.md`), and the product facts' stamp at the scratch commit. Both arms' projects hold
     the same `PRODUCT.md`, so a change to the Voice rules reaches no sample by itself:
     before any sample runs, the rules in „Voice" of each sample's `PRODUCT.md`
     (`site/PRODUCT.md` in the fixture) are written as its own arm's
@@ -70,7 +66,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     kept, and committed in the scratch project. With `--project`, the project's craft-bar
     store (`<main tree>/.design-harness/craft-bar/`, which no clone carries) is copied into
     each sample's project, so a sample captures only what the store lacks or holds too old
-    (`docs/site/core.md` → 3 → „The craft-bar store") and spends its time on the stage.
+    (`docs/site/readings.md` → „The craft-bar store") and spends its time on the stage.
   - **The intent** is stated before anything runs. A change meant to improve the output
     (`improves`) passes only when the owner picks its arm and calls it good enough to use
     as it is: the better of two bad arms has not solved the problem the change was for. A
@@ -84,14 +80,13 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     screens alone, the number of files) said in it too: stage B's argument (for a change to
     how the picked direction is built in code, that direction's card and generated pair
     too); stage C's picked language and argument, and what the `page` entry has the input
-    name; a picture's brief; for `interactive`, the homepage's settled screens as one HTML mock, drawn once by a fresh agent as the base's text has C
+    name; a picture's brief; for `interactive`, the homepage's screens as one HTML mock, drawn once by a fresh agent as the base's text has C
     draw a page, with the picked direction's card, the argument they make and where the
     product's material may be; for `sections`, the homepage's
     captures, taken once and named by their paths; for `arguments`, the homepage's site
     inventory and captures, taken once and named by their paths, the page's strings in
-    rendered order, and the run's note or that there is none; for `ui`, the rework's
-    request; for `readme`, the README rework's new outline and its first screen's words
-    as step 4 would print them.
+    rendered order, and the run's note or that there is none; for `readme`, the README's
+    new outline and its first screen's words as step 4 would print them.
   - **No larger than its question.** A trial lasts as long as its slowest sample, and most of a
     sample's time goes into drawing: of six samples that each drew or redrew a homepage, in
     30 to 90 minutes, about 30% went into the first drawing, 30% into redraws and 3% into
@@ -110,8 +105,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     would otherwise take the model's default effort, not the owner's), given its copy of the plugin,
     the input and its kind's entry below, with the rules every sample keeps
     (`tests/trialLib.mjs` → `samplePrompt`). It follows that copy's text for the stage, and
-    takes the recommended option wherever the stage would ask the owner (as `auto`
-    does). It writes what the owner is to judge into the sample's `sheet/` folder, its
+    takes the recommended option wherever the stage would ask the owner. It writes what the owner is to judge into the sample's `sheet/` folder, its
     files named so that their sorted order is the order of its kind's entry, and the
     craft-bar places the stage's readings gave, or that they gave none, into the
     sample's `places.md`, beside `sheet/`. It returns „done" and nothing about what it
@@ -143,7 +137,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     `~/.cache/design-harness/trial/anchors/`, never into the repository.
   - **A score beside the pick**, once the trial anchors hold four pieces: `prepare`
     copies them into each scratch project's gallery `anchors/`, so the stage's own
-    craft-bar readings place each arm's pieces (`docs/site/core.md` → 3 → „Beside the
+    craft-bar readings place each arm's pieces (`docs/site/readings.md` → „Beside the
     craft bar"), and each sample's `places.md` is read after `reveal`. With fewer, the
     readings place nothing, and the report says so. A `look` trial stops before the coded
     pair, whose pieces those readings place, so its `places.md` gives none either way; a
@@ -161,8 +155,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       gallery reading where it has one) reads the heroes alone. Its `sheet/` holds one entry
       per direction, the recommended one first: the live first screen the arm's text builds
       for that direction before the sheet, where it builds one (the coded pair is not one),
-      else its generated hero, never both, and no column of today's page or the candidate, no
-      feature section, coded screen or sheet of them combined. The question tells the
+      else its generated hero, never both, and no feature section, coded screen or sheet of them combined. The question tells the
       owner which entries move. A change to what becomes of a direction the readings fault
       before the sheet is tried from a round already drawn and read, since a fresh round
       may hold no such direction: the input holds that round's three cards, its pairs with
@@ -179,8 +172,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       sheet, its readings and measures made as the arm's text says and no message sent. Its
       `sheet/` holds the coded hero and then the coded feature section at the judging width,
       each a live page where the direction moves.
-    - `page`, a change to what a settled page rework's compositions must be or keep:
-      that stage alone, the roll's three comps of the homepage (`docs/site/page.md` → 3
+    - `page`, a change to what the compositions of a page made in the site's look must be or
+      keep: that stage alone, the three comps of the page the input names (`docs/site/page.md` → 3
       → „C"). A change to how the picked composition is comped or drawn is tried on one
       card from such a roll, its comps and then its drawn screens.
 
@@ -206,9 +199,8 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       and look are the input, given as a page a creation has just built, and step 6 alone runs
       on it, with all its fix rounds and what follows them, which the input says. Its `sheet/`
       holds the page as it then stands, as a live page.
-    - `picture`, a change to what a picture agent's candidates must be or keep: one
-      picture of the homepage, its candidates with their comps (`docs/site/core.md` →
-      2b, item 6).
+    - `picture`, a change to what a picture drawn alone must be or keep: one picture of the
+      homepage, redrawn from its brief (`docs/site/graphics.md`).
     - `interactive`, a change to what makes a page get an interactive element, or to how it
       is found, made or checked (`docs/site/interactive.md`, `design-harness
       interaction-check`): that step alone, on the input's screens, from the still to the
@@ -223,15 +215,15 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       image key. Each sample returns, beside „done", the heading of the section it changed or
       that it changed none, and nothing else of what it made: the session gives the owner the
       headings without saying whose they are.
-    - `sections`, a change to the section reader (`docs/site/core.md` → 3 → „Every
+    - `sections`, a change to the section reader (`docs/site/readings.md` → „Every
       section is read blind, whole") or to Assessment A's section or header verdicts:
       every sample reads the input's captures, and its `sheet/` holds one text file, its
       verdicts per section and the header's. The owner judges blind which arm's verdicts
       are right.
     - `arguments`, a change to how a site run's several arguments are written, checked,
       ranked or compared before the owner picks one (`docs/site/page.md` → 3 → „Hooks",
-      „Several arguments on a rework", „A. The argument, as text"; `docs/site/core.md` →
-      3 → „Argument and copy", „The copy path"), or to the rules a page's lines answer to
+      „Several arguments"; `docs/site/copy.md` → „The argument agent"; `docs/site/core.md` →
+      3 → „The copy path"), or to the rules a page's lines answer to
       (`PRODUCT.md` → Voice, as `docs/site/records.md` and
       `setup/templates/PRODUCT.template.md` state it): that stage alone, from the
       hooks to the arguments step 4 would show the owner, stopping before the argument
@@ -248,8 +240,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       hero's its headline) alone on a line in bold, `**…**`; under the hero's comes
       `Other headlines: <one> / <other>`; every other line a visitor reads stands under its
       own section's heading, in the page's order, as a paragraph of its own, unwrapped, a button's as `Button: <its words>`, a command to copy in backticks.
-      „Keep today's argument", where the arm would offer it, stands in its place as that
-      one line under its own `## Version <n>`, that heading marked where it is the recommended one. No argument's name or what it promises, no hook,
+      No argument's name or what it promises, no hook,
       no evidence, no reader's answer, no reason for the ranking and no line about the
       run: any of them could tell the owner which arm wrote it. The owner judges blind
       which arm's arguments would sell the product better. No sample draws a picture, so the trial
@@ -260,24 +251,13 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       reader and no check. The owner judges it blind like any other. Only where the change
       passes it, by the same rule („The intent" above), are the whole pages written and tried;
       the first screens' verdict never stands in for that trial's.
-    - `ui`, a change to what a product-UI run's directions must be or keep, or to how
-      the set is compared before the owner sees it (`docs/ui/core.md` → 3 → „Rework"):
-      the fixture's invoice list (`/invoices/`, signed in through `/login/`) alone, as
-      far as the comparison sheet (`option-sheet`), that sheet alone, as a run's owner
-      is shown it, and, where the change is to where a direction moves or what its motion
-      must be, after it each moving direction's mock as a live page, playing as the page will („The owner judges blind" above). The directions' captures and mock pages stay in the sample's `work/`, for a
-      maintainer to open where the owner asks. A change to `docs/ui/new-screen.md`'s directions is
-      tried the same way, on one new screen briefed beside the invoice list. A run's
-      built screens are code, which the build's checks and the run's own assessment of
-      them already judge, so they take no trial.
-    - `readme`, a change to what a README run draws: the rework's directions of the
-      first screen and how the recommended one is picked (`docs/readme/core.md` → 3 →
-      „Rework"), or what its pictures must be or keep (→ 5 → „The pictures";
-      `design-harness readme-pictures`): the fixture's README, its `PRODUCT.md` →
-      „Pictures" naming no top picture (`prepare` drops that bullet, so the rework
-      renders two directions), as far as the direction question, that question's sheet
-      first (the two first screens and today's at the judging viewport, light and dark) and each
-      direction's top picture, light then dark, after it. The README's built text is
+    - `readme`, a change to what a README run draws: the two first screens of a README written
+      whole and how the recommended one is picked (`docs/readme/core.md` → 3 → „The top
+      picture"), or what its pictures must be or keep (→ 5 → „The pictures"; `design-harness
+      readme-pictures`): the fixture's README, its `PRODUCT.md` → „Pictures" naming no top
+      picture (`prepare` drops that bullet, so two are drawn), as far as the question which of
+      them, that question's sheet first (both at the judging viewport, light and dark) and each
+      one's top picture, light then dark, after it. The README's built text is
       checked by `doc-rules`, the facts check and the 30-second reader at the run's step
       6, so it takes no trial.
 
@@ -327,7 +307,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   1. **The rules a change touches are checked when it is committed.** Name each rule
      of the procedure the change adds to or alters — where a run may stop, what it reads
      of another surface's records, how a question is asked and which option it marks,
-     what counts as a note, what `auto`, `--spec` and `--verify` do, what the report
+     what counts as a note, what a creation decides unasked, what the report
      holds — and search `docs/` and `skills/` for every passage that states it
      (`grep -rn`); a rule stated in several places is edited in all of them, in the same
      pass. Then one fresh `general-purpose` agent (Opus at medium effort) is given the diff and only the files
@@ -373,7 +353,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
 
   A set's stamp is taken from `status` when its walker starts and given to `pass` when it
   reports every run passing; `pass` refuses a stamp the set's reading has moved from
-  since, and the set is walked again. One judgement stays the walker's caller's: sets 1–4 and 6
+  since, and the set is walked again. One judgement stays the walker's caller's: sets 2–6
   consult `docs/settings.md` without reading it whole, so a week whose changes alter what a setting, a
   record's absence or a default means also walks those of them whose runs have it so
   (each run's state says which), though `status` does not name them until those runs have
@@ -403,13 +383,13 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   of the set's reading and its stamp. Each walk is a file of its own under
   `tests/dry-runs/walks/`, committed with `passed.json` by the week's walk, so two walks
   never touch the same file. No set reads the folder: a walk's file walks
-  nothing. `usage` sums the files per set and per day. A change meant to make the walks cheaper (a set's reading cut, runs moved between
+  nothing. `usage` sums the files per set and per day. The sets were renumbered
+  on 2026-12-23, so a set's figures are read with `--since 2026-12-24`. A change meant to make the walks cheaper (a set's reading cut, runs moved between
   sets, finer passages) is judged by these figures, before and after, not by estimate.
 
-  A consuming project that changes, outside a run, the lines its records give the
-  routing — `IDENTITY.md`'s look and page lines and „Fixed and open", the look in
-  `PRODUCT.md`, its „Design-run instructions" — walks the sets of its surfaces' kinds
-  (1–4 and 7 for a `site` surface, 5 for a `ui` surface, 6 for a `readme` surface) against its own settings and
+  A consuming project that changes, outside a run, what its records tell a run
+  (`IDENTITY.md` → „Fixed and open", its „Design-run instructions") walks the sets of its
+  surfaces' kinds (1–4 for a `site` surface, 5 for a `ui` surface, 6 for a `readme` surface) against its own settings and
   records: the walker is given the project root in place of the fixture's, and reads
   each scenario's pages and screens as that project's of the same kind.
 - **Parallel sessions.** Every change reaches `main` through a pull request on GitHub,
@@ -509,9 +489,8 @@ the plugin's to change like any other procedure text.
 
 **Impeccable's new-work, shape, visualize and the three mode guides are no longer
 vendored.** On 2026-12-18 the parts the runs read were rewritten as the plugin's own
-text, `docs/engine/directions.md` and the surfaces' principles (`docs/ui/operate.md`,
-`docs/site/persuade.md`, `docs/readme/read.md`), the rest left out, and the copies
-removed. `directions.md` names its source.
+text, `docs/engine/directions.md`, `docs/site/persuade.md` and `docs/ui/core.md` → „An app's
+screens", the rest left out, and the copies removed. `directions.md` names its source.
 
 **Impeccable's fix playbooks and its DESIGN.md guide are no longer vendored.** On
 2026-12-18 the thirteen playbooks the builder followed (`clarify`, `layout`, `typeset`,

@@ -27,6 +27,7 @@ import { constants, homedir } from 'node:os';
 import { join } from 'node:path';
 
 import { checkSettings, flatten, loadConfig, settingsStatus } from './config.mjs';
+import { IMPROVE_COMMANDS } from './defaults.mjs';
 import { docPath, docReads } from './docs.mjs';
 import { formatDoctor, runDoctor } from './doctor.mjs';
 import { HarnessError, UsageError } from './errors.mjs';
@@ -47,7 +48,7 @@ export function usage(pluginRoot, tools = TOOLS) {
     '  config show [--surface <name>] [--json] [--port <n>|auto] [--wait <seconds>]',
     '                       check the settings and every record they point to, then print them resolved',
     '  docs path <name>     the absolute path of a plugin doc (engine/steps, site/core, …)',
-    '  docs reads <name>…   the Read calls that load those docs whole, to make in one message (skills/improve names a skill)',
+    '  docs reads <name>…   the Read calls that load those docs whole, to make in one message (skills/improve-site names a skill)',
     '  doctor               check the prerequisites and say what is degraded without each',
     '  help                 this text',
     '',
@@ -148,23 +149,24 @@ export async function waitForUrl({ load, surface, seconds, probe = answers, paus
  * `config show`'s check, before anything is printed: the file against the schema and
  * every path it records. An out-of-date file throws a HarnessError saying to write the
  * settings again. A surface with no PRODUCT.md throws only where `--surface` names it
- * (a run of `/design-harness:improve` on it writes its records first); any other is a warning, so a run on
+ * (the improve command of its kind writes its records first); any other is a warning, so a run on
  * one surface is not stopped by another's missing records. Returns the warnings,
  * those of `surface` alone where one is named.
  */
 export async function checkBeforeShow({ cwd, pluginRoot, surface }) {
-  const { settingsPath, errors, warnings } = await checkSettings({ cwd, pluginRoot });
+  const { settingsPath, errors, warnings, kinds } = await checkSettings({ cwd, pluginRoot });
   const isNoRecords = (e) => /^surfaces\.[^.]+\.records → product: /.test(e);
   const stale = errors.filter((e) => !isNoRecords(e));
   if (stale.length) {
     throw new HarnessError(`${settingsPath} is out of date (${stale.length} problem${stale.length === 1 ? '' : 's'}); write it again as docs/settings.md → „Writing the settings" says:`, { details: errors });
   }
   const noRecords = errors.filter(isNoRecords);
+  const command = (e) => `\`${IMPROVE_COMMANDS[kinds[e.split('.')[1]]]}\``;
   const named = noRecords.filter((e) => e.split('.')[1] === surface);
   if (named.length) {
-    throw new HarnessError(`no records for ${surface}: a surface without PRODUCT.md has nothing to judge against; \`/design-harness:improve\` on it writes its records first:`, { details: named });
+    throw new HarnessError(`no records for ${surface}: a surface without PRODUCT.md has nothing to judge against; ${command(named[0])} writes its records first:`, { details: named });
   }
-  const all = [...noRecords.map((e) => `surfaces.${e.split('.')[1]}: no records for ${e.split('.')[1]} (${e.slice(e.indexOf(': ') + 2)}); \`/design-harness:improve\` on it writes them first`), ...warnings];
+  const all = [...noRecords.map((e) => `surfaces.${e.split('.')[1]}: no records for ${e.split('.')[1]} (${e.slice(e.indexOf(': ') + 2)}); ${command(e)} writes them first`), ...warnings];
   return surface === undefined ? all : all.filter((w) => w.startsWith(`surfaces.${surface}.`) || w.startsWith(`surfaces.${surface}:`));
 }
 

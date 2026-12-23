@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 
-import { deal, extractSection, Ledger, reference, rulesFile, runConceptSeed, tag, unit } from './concept-seed.mjs';
+import { deal, extractSection, Ledger, reference, RULES_FILE, runConceptSeed, tag, unit } from './concept-seed.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -41,26 +41,23 @@ describe('the dice', () => {
 
 describe('a deal', () => {
   test('in each mode: the dealt three, the surface\'s own rules from the plugin\'s doc, the seed reference, and nothing of Impeccable\'s decision round', async () => {
-    for (const mode of ['persuade', 'operate', 'read', 'experience']) {
+    for (const mode of ['persuade', 'experience']) {
       const r = await seed(proj(), ['--scope', 'surface', '--mode', mode, '--from', 'k1']);
       expect(r.code).toBe(0);
       expect(r.out).toMatch(new RegExp(`^DEAL \\(key: k1; mode: ${mode}; rerun with --scope surface --mode ${mode} --from k1 --candidate-count 7 to reproduce this deal\\)\\nDEALT INDICES: 4, 2, 7 \\(index 4 leads\\)\\n`));
-      expect(r.out).toContain('Order your own 7 candidate structures for this page or screen');
-      expect(r.out).toContain(`SURFACE RULES (${mode}, from ${join(PLUGIN_ROOT, rulesFile(mode))}).`);
+      expect(r.out).toContain('Order your own 7 candidate structures for this page by');
+      expect(r.out).toContain(`SURFACE RULES (${mode}, from ${join(PLUGIN_ROOT, RULES_FILE)}).`);
       expect(r.out).toMatch(/\nDIRECTIONS\n[\s\S]+\nDRAWING\n/);
       expect(r.out).toContain('DEALT INDICES (restated for a reader whose output came back cut): 4, 2, 7; index 4 leads; seed key k1.');
       expect(r.out).toMatch(/SEED REFERENCE: seed:[0-9a-f]{16}\. Return it with the cards/);
       expect(r.out).not.toMatch(/serve-question|buildPath|PRESENTATION|CHALLENGER|PICK|canon|mocks\/decision|sidecar|MODE RULES|COMPS/i);
     }
-    expect(rulesFile('operate')).toBe('docs/ui/operate.md');
-    expect(rulesFile('read')).toBe('docs/readme/read.md');
-    expect(rulesFile('experience')).toBe('docs/site/persuade.md');
   });
 
   test('the scope defaults to surface; direction scope is refused', async () => {
-    expect((await seed(proj(), ['--mode', 'operate', '--from', 'k1'])).out).toMatch(/^DEAL \(key: k1; mode: operate;/);
-    const r = await seed(proj(), ['--scope', 'direction', '--mode', 'operate', '--from', 'k1']);
-    expect(r).toEqual({ code: 1, out: '', err: 'concept-seed: --scope direction is not dealt: the plugin deals structures inside a settled look only (docs/engine/directions.md)\n' });
+    expect((await seed(proj(), ['--mode', 'persuade', '--from', 'k1'])).out).toMatch(/^DEAL \(key: k1; mode: persuade;/);
+    const r = await seed(proj(), ['--scope', 'direction', '--mode', 'persuade', '--from', 'k1']);
+    expect(r).toEqual({ code: 1, out: '', err: 'concept-seed: --scope direction is not dealt: the plugin deals structures inside the site\'s look only (docs/engine/directions.md)\n' });
   });
 
   test('a re-roll rules out what was shown; a register steers the agent\'s own list and the dealt three still apply', async () => {
@@ -78,19 +75,20 @@ describe('a deal', () => {
 
   test('its errors', async () => {
     const cases = [
-      [['--scope', 'world', '--mode', 'operate'], 'concept-seed: --scope must be surface\n'],
-      [['--mode', 'operate', '--reroll', '-1'], 'concept-seed: --reroll must be a non-negative integer\n'],
-      [['--mode', 'operate', '--register', 'safer'], 'concept-seed: --register steers a re-roll round; pass --reroll <n> with it\n'],
-      [['--mode', 'loud'], 'concept-seed: --mode must be persuade, operate, read, or experience\n'],
-      [[], 'concept-seed: --mode must be persuade, operate, read, or experience\n'],
-      [['--mode', 'operate', '--candidate-count', '9'], 'concept-seed: --candidate-count must be an integer from 5 to 7\n'],
+      [['--scope', 'world', '--mode', 'persuade'], 'concept-seed: --scope must be surface\n'],
+      [['--mode', 'persuade', '--reroll', '-1'], 'concept-seed: --reroll must be a non-negative integer\n'],
+      [['--mode', 'persuade', '--register', 'safer'], 'concept-seed: --register steers a re-roll round; pass --reroll <n> with it\n'],
+      [['--mode', 'loud'], 'concept-seed: --mode must be persuade or experience\n'],
+      [['--mode', 'operate'], 'concept-seed: --mode must be persuade or experience\n'],
+      [[], 'concept-seed: --mode must be persuade or experience\n'],
+      [['--mode', 'persuade', '--candidate-count', '9'], 'concept-seed: --candidate-count must be an integer from 5 to 7\n'],
     ];
     for (const [args, err] of cases) expect(await seed(proj(), [...args, '--from', 'k1'])).toEqual({ code: 1, out: '', err });
   });
 
   test('no PRODUCT.md, no deal', async () => {
     const empty = { root: mkdtempSync(join(tmpdir(), 'seed-')), home: mkdtempSync(join(tmpdir(), 'h-')) };
-    const r = await seed(empty, ['--mode', 'operate']);
+    const r = await seed(empty, ['--mode', 'persuade']);
     expect(r.code).toBe(1);
     expect(r.out).toMatch(/^NO_PRODUCT_MD: the deal needs the surface's PRODUCT.md/);
   });
@@ -101,14 +99,14 @@ describe('the seed ledger', () => {
     const p = proj();
     mkdirSync(join(p.home, '.cache', 'design-harness'), { recursive: true });
     writeFileSync(join(p.home, '.cache', 'design-harness', 'seed-salt'), `${'ab'.repeat(16)}\n`);
-    const r = await seed(p, ['--mode', 'operate', '--from', 'mykey']);
+    const r = await seed(p, ['--mode', 'persuade', '--from', 'mykey']);
     const ref = reference('ab'.repeat(16), 'mykey');
     expect(r.out).toContain(`SEED REFERENCE: ${ref}.`);
     expect(JSON.parse(readFileSync(join(p.root, '.design-harness/questions/seeds', `${tag('ab'.repeat(16), 'mykey')}.json`), 'utf8'))).toEqual({ key: 'mykey' });
     expect(readFileSync(join(p.root, '.design-harness/questions/.gitignore'), 'utf8')).toBe('# Written by design-harness: local runtime state, never committed.\n*\n');
-    const again = await seed(p, ['--mode', 'operate', '--from', ref]);
+    const again = await seed(p, ['--mode', 'persuade', '--from', ref]);
     expect(again.out).toBe(r.out);
-    const unknown = await seed(p, ['--mode', 'operate', '--from', 'seed:0123456789abcdef']);
+    const unknown = await seed(p, ['--mode', 'persuade', '--from', 'seed:0123456789abcdef']);
     expect(unknown.code).toBe(1);
     expect(unknown.err).toMatch(/is a seed reference this machine has no record of/);
   });
@@ -119,14 +117,14 @@ describe('the seed ledger', () => {
     writeFileSync(join(p.home, '.impeccable', 'seed-salt'), `${'cd'.repeat(16)}\n`);
     mkdirSync(join(p.root, '.impeccable/questions/seeds'), { recursive: true });
     writeFileSync(join(p.root, '.impeccable/questions/seeds', `${tag('cd'.repeat(16), 'old')}.json`), '{"key":"old"}');
-    const r = await seed(p, ['--mode', 'operate', '--from', reference('cd'.repeat(16), 'old')]);
+    const r = await seed(p, ['--mode', 'persuade', '--from', reference('cd'.repeat(16), 'old')]);
     expect(r.code).toBe(1);
     expect(existsSync(join(p.home, '.cache', 'design-harness', 'seed-salt'))).toBe(true);
   });
 
   test('with no salt in the home, one is made there once; a fresh key gets a 32-hex key', async () => {
     const p = proj();
-    const r = await seed(p, ['--mode', 'operate']);
+    const r = await seed(p, ['--mode', 'persuade']);
     const salt = readFileSync(join(p.home, '.cache', 'design-harness', 'seed-salt'), 'utf8').trim();
     expect(salt).toMatch(/^[0-9a-f]{32}$/);
     const key = r.out.match(/key: ([0-9a-f]{32});/)[1];
@@ -140,7 +138,7 @@ describe('the seed ledger', () => {
     writeFileSync(join(p.home, '.cache'), 'not a folder');
     mkdirSync(join(p.root, '.design-harness', 'questions'), { recursive: true });
     writeFileSync(join(p.root, '.design-harness', 'questions', 'seed-salt'), 'corrupt\n');
-    const r = await seed(p, ['--mode', 'operate', '--from', 'k1']);
+    const r = await seed(p, ['--mode', 'persuade', '--from', 'k1']);
     expect(r.out).toContain('SEED REFERENCE: unavailable on this machine');
     expect(existsSync(join(p.root, '.design-harness/questions/seeds'))).toBe(true);
   });
@@ -153,11 +151,9 @@ describe('the SURFACE RULES sections', () => {
     expect(extractSection(text, 'Drawing')).toBe('- Show.\n### Sub');
     expect(extractSection(text.replace(/\n/g, '\r\n'), 'Drawing')).toBe('- Show.\n### Sub');
     expect(extractSection('## Directions\n\n## Drawing\nx', 'Directions')).toBe(null);
-    for (const m of ['persuade', 'operate', 'read']) {
-      const doc = readFileSync(join(PLUGIN_ROOT, rulesFile(m)), 'utf8');
-      expect(extractSection(doc, 'Directions'), m).toBeTruthy();
-      expect(extractSection(doc, 'Drawing'), m).toBeTruthy();
-      expect(doc.match(/^## /gm), m).toHaveLength(2);
-    }
+    const doc = readFileSync(join(PLUGIN_ROOT, RULES_FILE), 'utf8');
+    expect(extractSection(doc, 'Directions')).toBeTruthy();
+    expect(extractSection(doc, 'Drawing')).toBeTruthy();
+    expect(doc.match(/^## /gm)).toHaveLength(2);
   });
 });

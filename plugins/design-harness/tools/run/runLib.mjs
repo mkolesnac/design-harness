@@ -5,14 +5,18 @@
  */
 import { dirname } from 'node:path';
 
-export const COMMANDS = ['create-site', 'create-readme', 'improve', 'setup', 'sync'];
+/** The two creations, the runs that are saved. */
+export const CREATIONS = ['create-site', 'create-readme'];
+/** A creation's jobs, each saved as a part of it. */
+export const PARTS = ['setup', 'homepage', 'page', 'readme'];
+export const COMMANDS = [...CREATIONS, ...PARTS];
 
 /** The file of the run's folder that tells a later session what each step found. */
 export const NOTES_FILE = 'run.md';
 
 /**
- * The step whose save marks a run as reported, by its name (a design run's „7 — Report", a
- * sync's „8 — Report"): nothing of it is left to do but the owner's changes.
+ * The step whose save marks a run as reported, by its name („7 — Report"): nothing of it is
+ * left to do but the owner's changes.
  */
 export const REPORT_STEP = /— Report$/;
 
@@ -28,7 +32,7 @@ const VALUE_OPTIONS = {
   discard: [],
   merge: [],
 };
-const FLAGS = { start: ['--auto'], save: ['--entered-tree'], list: ['--all'], resume: ['--take-over'], finish: [], discard: [], merge: [] };
+const FLAGS = { start: [], save: ['--entered-tree'], list: ['--all'], resume: ['--take-over'], finish: [], discard: [], merge: [] };
 const TAKES_ID = { resume: true, finish: false, discard: true };
 
 /** `{ verb, id, … }` with each option under its name without dashes, or `{ error }`. */
@@ -59,6 +63,8 @@ export function parseArgs(argv) {
   }
   if ((verb === 'start' || verb === 'resume') && !opts.scratch) return { error: `${verb} needs --scratch <the session's scratchpad>` };
   if (verb === 'start' && !COMMANDS.includes(opts.command)) return { error: `start needs --command ${COMMANDS.join('|')}` };
+  if (verb === 'start' && PARTS.includes(opts.command) && !opts['part-of']) return { error: `--command ${opts.command} is a part of a creation: it needs --part-of <the creation's id>` };
+  if (verb === 'start' && CREATIONS.includes(opts.command) && opts['part-of']) return { error: `--command ${opts.command} is a creation, and part of no other run` };
   if (verb === 'start' && opts.words !== undefined && opts['words-file'] !== undefined) return { error: '--words and --words-file are given together' };
   if (opts.step !== undefined && !opts.step.trim()) return { error: '--step needs the step\'s name' };
   return opts;
@@ -229,7 +235,7 @@ const HOLDER = {
 export function formatRun(run, { holder, saved, now, answers }) {
   const last = run.steps.at(-1);
   return [
-    `${run.id}  ${run.command}${run.scope ? ` ${run.scope}` : ''}${run.auto ? ' (auto)' : ''} — ${HOLDER[holder]}`,
+    `${run.id}  ${run.command}${run.scope ? ` ${run.scope}` : ''} — ${HOLDER[holder]}`,
     ...(run.partOf ? [`  part of: ${run.partOf}`] : []),
     ...(run.surface ? [`  surface: ${run.surface}`] : []),
     `  request: ${run.words || '(none)'}`,

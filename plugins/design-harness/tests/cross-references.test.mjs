@@ -27,14 +27,16 @@ const SCANNED = [
   'docs',
   'skills/create-readme',
   'skills/create-site',
-  'skills/improve',
+  'skills/improve-app',
+  'skills/improve-readme',
+  'skills/improve-site',
   'skills/lessons',
   'agents/dry-run-walker.md',
   'tests/dry-runs',
 ];
 
 /** A path in the plugin's own tree; one that does not exist is a broken reference. */
-const PLUGIN_PATH = /^(docs\/(engine|site|ui)\/|docs\/readme\/(core|run|setup|sync)\.md$|docs\/(settings|maintaining)\.md$|skills\/|agents\/|tests\/dry-runs\/)/;
+const PLUGIN_PATH = /^(docs\/(engine|site|ui)\/|docs\/readme\/(core|run|setup)\.md$|docs\/(settings|maintaining)\.md$|skills\/|agents\/|tests\/dry-runs\/)/;
 
 const norm = (s) => s.replace(/\s+/g, ' ').replace(/’/g, "'").trim();
 
@@ -104,7 +106,7 @@ export function unresolved(text, chain) {
 
 /**
  * A quoted name at `at` (its „), read to its matching ": a name may quote another
- * („What „Keep exploring" leaves"). Returns the name and the index after it, or null.
+ * („What „Built so far" holds"). Returns the name and the index after it, or null.
  */
 function quoted(text, at) {
   let depth = 0;
@@ -189,14 +191,14 @@ describe('resolving a reference', () => {
   });
 
   test('a name that quotes another is read whole', () => {
-    const text = '(`docs/site/settle.md` → „What „Keep exploring" leaves"; `docs/site/run.md` → „The owner\'s „new design language"" → 2)';
+    const text = '(`docs/site/records.md` → „What „Built so far" holds"; `docs/site/improve.md` → „The owner\'s „one changed version"" → 2)';
     expect(references(text).map((r) => r.chain)).toEqual([
-      ['What „Keep exploring" leaves'],
-      ["The owner's „new design language\"", '2'],
+      ['What „Built so far" holds'],
+      ["The owner's „one changed version\"", '2'],
     ]);
-    const doc = '# Settle\n## What „Keep exploring" leaves\nx\n## What „Settle" writes';
-    expect(unresolved(doc, ['What „Keep exploring" leaves'])).toBe(null);
-    expect(unresolved(doc, ['What „Keep going" leaves'])).toBe('What „Keep going" leaves');
+    const doc = '# Records\n## What „Built so far" holds\nx\n## What „Pages" holds';
+    expect(unresolved(doc, ['What „Built so far" holds'])).toBe(null);
+    expect(unresolved(doc, ['What „Built since" holds'])).toBe('What „Built since" holds');
   });
 });
 

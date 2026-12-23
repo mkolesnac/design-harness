@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 /**
- * `design-harness concept-seed --scope surface --mode persuade|operate|read|experience
+ * `design-harness concept-seed --scope surface --mode persuade|experience
  *   [--from <key or seed reference>] [--reroll <n>] [--register safer|bolder] [--candidate-count 5-7]`
  *
  * The deal (`docs/engine/directions.md` → „The deal"): dice that decide which three of
- * the agent's own candidate structures for a page or screen reach the owner, so a run
- * does not always draw its favourite. It deals structures inside a settled look only:
- * `--scope direction` is refused. It prints the surface's own principles (SURFACE
- * RULES) from the plugin's file for the mode: `docs/ui/operate.md`,
- * `docs/site/persuade.md` (experience too) or `docs/readme/read.md`. The deal is
+ * the agent's own candidate structures for a site's page are drawn, so a creation
+ * does not always draw its favourite. It deals structures inside the site's look only:
+ * `--scope direction` is refused. It prints a site's own principles (SURFACE
+ * RULES) from `docs/site/persuade.md`, for either mode. The deal is
  * reproducible from its key (`--from`), and a seed reference (`seed:` and 16 hex)
  * stands for the key on the machine that dealt it, through its ledger
  * (`.design-harness/questions/seeds/` in the folder it runs in) and the machine's
@@ -34,7 +33,7 @@ import { fileURLToPath } from 'node:url';
 
 import { homedir, loadContext, safeRead } from '../../lib/target/project.mjs';
 
-export const SEED_MODES = ['persuade', 'operate', 'read', 'experience'];
+export const SEED_MODES = ['persuade', 'experience'];
 
 // ─── seed keys, salts, references and the ledger (crates/common/src/seed.rs, telemetry.rs) ─
 
@@ -253,9 +252,9 @@ const REROLL_DERIVE = ' Derive new candidates from angles not yet tried before r
 const SAFER_BLOCK = "SAFER (the owner's request): this round's candidates come from the familiar end of your list: the plainest structures that carry the task, each with an honest risk line. Rank them; the deal below applies to that list.\n";
 const BOLDER_BLOCK = "BOLDER (the owner's request): this round's candidates come from the least conventional end of your list, each committed all the way. Rank them; the deal below applies to that list.\n";
 
-const DEALT = "DEALT INDICES: @@DEALT_INDICES@@ (index @@LEAD@@ leads)\n  Order your own @@CANDIDATECOUNT@@ candidate structures for this page or screen by how well each carries its task, 1 being your favourite, and draw the three dealt here, index @@LEAD@@ first; where the surface's procedure puts a direction of its own in a dealt structure's place, it takes that place and never the lead's. The deal decides which structures reach the owner, so a run does not simply draw its favourite, and the owner still chooses; your ranked list stays yours. Deal again on your own only when every dealt structure fails the audience or the product on named facts; taste is never grounds. No label the owner sees carries the deal's indices, key or reference.";
+const DEALT = "DEALT INDICES: @@DEALT_INDICES@@ (index @@LEAD@@ leads)\n  Order your own @@CANDIDATECOUNT@@ candidate structures for this page by how well each carries its task, 1 being your favourite, and draw the three dealt here, index @@LEAD@@ first. Nothing takes a dealt structure's place. The deal decides which structures are drawn, so a run does not simply draw its favourite; the run then takes one of the three, and the owner is not asked. Your ranked list stays yours. Deal again on your own only when every dealt structure fails the audience or the product on named facts; taste is never grounds. No label the owner sees carries the deal's indices, key or reference.";
 
-const AUTHORITY = "PRODUCT.md and DESIGN.md bind every candidate: the deal deals structures, never a new palette, type, material or unfamiliar control (a new palette or type comes only where the surface's procedure opens one).\nA decision the owner or the brief pinned beats the deal, always.";
+const AUTHORITY = "PRODUCT.md and DESIGN.md bind every candidate: the deal deals structures, never a new palette, type, material or unfamiliar control .\nA decision the owner or the brief pinned beats the deal, always.";
 
 const RULES_BLOCK = "SURFACE RULES (@@MODE@@, from @@PATH@@). They govern this surface's candidates and every mock or picture drawn of them.\nDIRECTIONS\n@@DIRECTIONS@@\nDRAWING\n@@DRAWING@@";
 const RULES_UNAVAILABLE = 'SURFACE RULES unavailable: read @@PATH@@ before writing candidates or drawing them.';
@@ -267,8 +266,8 @@ const SEED_REFERENCE_UNAVAILABLE = 'SEED REFERENCE: unavailable on this machine 
 
 const NO_PRODUCT = "NO_PRODUCT_MD: the deal needs the surface's PRODUCT.md, which grounds every candidate: run it from the surface's root (`surfaces.<s>.root`), where the surface's setup wrote PRODUCT.md.\n";
 
-/** The plugin doc that carries a mode's rules: experience shares persuade's. */
-export const rulesFile = (mode) => (mode === 'operate' ? 'docs/ui/operate.md' : mode === 'read' ? 'docs/readme/read.md' : 'docs/site/persuade.md');
+/** The plugin doc that carries the rules of both modes. */
+export const RULES_FILE = 'docs/site/persuade.md';
 
 /** A level-2 section's body, verbatim and trimmed of blank lines at both ends; null when absent or empty. */
 export function extractSection(text, name) {
@@ -289,7 +288,7 @@ export function extractSection(text, name) {
 
 /** The SURFACE RULES block for a mode, read from the plugin's doc, or the one-line fallback. */
 export function rulesBlock(pluginRoot, mode) {
-  const path = join(pluginRoot, rulesFile(mode));
+  const path = join(pluginRoot, RULES_FILE);
   const text = safeRead(path);
   const directions = text === null ? null : extractSection(text, 'Directions');
   const drawing = text === null ? null : extractSection(text, 'Drawing');
@@ -320,7 +319,7 @@ const jsNumber = (s) => Number(s);
 
 /** The deal's text, or { error }. */
 export function renderDeal(a, pluginRoot) {
-  if (a.scope === 'direction') return { error: 'concept-seed: --scope direction is not dealt: the plugin deals structures inside a settled look only (docs/engine/directions.md)' };
+  if (a.scope === 'direction') return { error: "concept-seed: --scope direction is not dealt: the plugin deals structures inside the site's look only (docs/engine/directions.md)" };
   if (a.scope !== 'surface') return { error: 'concept-seed: --scope must be surface' };
   if (!(Number.isFinite(a.reroll) && Number.isInteger(a.reroll)) || a.reroll < 0) return { error: 'concept-seed: --reroll must be a non-negative integer' };
   const reroll = a.reroll;
@@ -330,7 +329,7 @@ export function renderDeal(a, pluginRoot) {
     else return { error: 'concept-seed: --register must be safer or bolder' };
   }
   if (register && reroll < 1) return { error: 'concept-seed: --register steers a re-roll round; pass --reroll <n> with it' };
-  if (!SEED_MODES.includes(a.mode)) return { error: 'concept-seed: --mode must be persuade, operate, read, or experience' };
+  if (!SEED_MODES.includes(a.mode)) return { error: 'concept-seed: --mode must be persuade or experience' };
   const mode = a.mode;
   if (!(Number.isFinite(a.candidateCount) && Number.isInteger(a.candidateCount)) || a.candidateCount < 5 || a.candidateCount > 7) {
     return { error: 'concept-seed: --candidate-count must be an integer from 5 to 7' };
