@@ -388,7 +388,7 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   | Reading | Read when | What follows |
   |---|---|---|
   | Pictures of the app, one by one (`--question piece`) | the diagnosis; each piece at C or from the picture agent; the built page | a failing piece is marked to redraw, is redrawn once by the agent that drew it, or is a miss (6) |
-  | Sections (`--question section`) | every screen at C, after its pictures' reading; every section of the built page; the section of a photograph the picture agent made | at C the agent that drew it recomposes it once, keeping its copy; where it fails only for what its heading does not say, or for the length of its heading and lead, the cure is the copy path's, a changed line or a heading of its own. A lead the reader's three seconds show only repeating the heading and the picture is cut before the spec, and the cut printed. A photograph its section fails for is made once more |
+  | Sections (`--question section`) | every screen at C, after its pictures' reading; every section of the built page; the section of a photograph the picture agent made | at C the agent that drew it recomposes it once, keeping its copy, with another picture or none (one of the app first drawn again from its brief) where its picture has a stock idea or misses the heading (`docs/site/readings.md` → „A section fails"); where it fails only for what its heading does not say, for a heading that says something else than a picture with an idea of its own shows, or for the length of its heading and lead, the cure is the copy path's, a changed line or a heading of its own. A lead the reader's three seconds show only repeating the heading and the picture is cut before the spec, and the cut printed. A photograph its section fails for is made once more, of another thing where its idea is stock or it misses the heading |
   | The gallery (`--question gallery`) | the screens at C | a screen below the floor is drawn again once; everything else is printed |
 
   A reading of a picture nobody can prepare, or whose call fails twice, is named as not taken.
@@ -427,7 +427,7 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   colour, a gradient, a glow, a blur, a face, a ground) where what it faults is that treatment
   being there and not a reading it fails (contrast, in every state the element can stand in and
   not only at rest; size; overflow). That look's treatments are those of the build's design
-  record: a picked direction's card and coded pair, a composition's card, comps and drawn
+  record: a picked direction's card and coded pair, the homepage's plan and first screens, a composition's card, comps and drawn
   screens, a redrawn piece's brief, comp and mock, and what `IDENTITY.md` records. Such a
   finding is left unfixed and named in the report, and is never a miss. A finding on an item the
   project bans is a defect.
@@ -482,6 +482,7 @@ built with the screen that carries it, with no question of its own.
   other section of an improve run is today's, with its fixes. The spec holds:
   - **the lines** as they last stood: step 4's, or, of an argument taken from several, as its
     file holds it after its round, less any left out since;
+  - **each fade** between two sections, with its colours and depth, as one part of the page's own;
   - **each motion** those screens carry, by the line the agent that built it returned, standing
     at its final frame under reduced motion;
   - **each picture of the app** in the form its screen or mock shows, with its brief, from which
@@ -542,8 +543,7 @@ built with the screen that carries it, with no question of its own.
 - **The implementer** reads the site's „Design-run instructions" and the files they name for the
   mechanics and `docs/site/records.md`, on every build; `docs/site/pictures.md` on a build that
   makes or places a picture (with `docs/site/app-pictures.md` where it places a composed
-  capture); `docs/site/graphics.md` → „Graphics built in the page, and their motion" where the
-  spec lists a motion; and `docs/site/interactive.md` → „On the page" where it places an
+  capture); `docs/site/graphics.md` → „Graphics built in the page, and their motion" where the spec lists a motion or a fade; and `docs/site/interactive.md` → „On the page" where it places an
   element, which has it return that element's `states.json`. In an improve run it also reads
   `DESIGN.md` and `IDENTITY.md` as the surface's implementation skill; on a page built whole,
   `docs/site/page.md` → 5 → „The implementer".

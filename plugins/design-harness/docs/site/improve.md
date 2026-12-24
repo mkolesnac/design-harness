@@ -180,7 +180,8 @@ has each drawn (`/design-harness:improve-site <page>: redraw the <section> secti
 One version is drawn at C (`docs/site/core.md` → 3 → „C. The page's first screens"), once the copy
 path is done, with A's words or the owner's on what is wrong. It stands in the page's order, and
 its arrangement differs from its neighbours'. Its pictures are drawn in it. The
-readers read it blind, it is mended once from all their words together, and they read it once more
+readers read it blind, it is mended once from all their words together (a picture with a stock idea, or one that misses its heading, replaced or dropped, one of the app first drawn again from its brief: `docs/site/readings.md` → „A section fails"), and
+they read it once more
 („The readings, and who acts on them", there).
 
 **It is built where they pass it; where one still fails it, today's section stays**, its
@@ -221,7 +222,8 @@ argument rests on goes only where it is untrue. The report names each with the r
 
 For a marked picture of the app, or a marked photograph, in a section the run does not draw. The
 picture agent makes one version of it, which is read blind, mended once from the readers' words
-and read again (`docs/site/core.md` → 3 → „A picture marked to redraw"). **Passing, it is built;
+(a photograph with a stock idea, or one that misses its heading, made of another thing, a picture of the app drawn again from its brief:
+`docs/site/readings.md` → „A section fails") and read again (`docs/site/core.md` → 3 → „A picture marked to redraw"). **Passing, it is built;
 failing again, today's picture stays**, and the report shows the version not kept with the
 reader's words. Today's cannot stay where it shows an invented company, claims what is not true (`PRODUCT.md`'s
 pictures: true to the app, a person, footage) or shows what the app no longer does: then the

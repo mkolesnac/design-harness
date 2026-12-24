@@ -57,6 +57,8 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   text ✗`, are reported with the line the tool printed, as above. A loud ground the owner's
   words or `PRODUCT.md` pin, or the identity's fixed core holds, is not this bullet's miss;
   running text on it is.
+- **Fades between two grounds:** each, in captures at its start, its middle and its end, shows no step, no muddy tone, no outline and no line of text in it, and no window shows two (`docs/site/graphics.md` → „A fade
+  between two grounds").
 - **Parts the scroll drives or the visitor moves:** each seam between two grounds filmed with `design-harness
   mock-shots --scroll-frames 6` prints `still at rest` and no `(STALLS)` (a `(not judged: …)` in
   its place is no miss, and is named in the report), with and without `--reduced-motion`, and
