@@ -70,9 +70,9 @@ says must hold for every look, holds.
 
 It writes three looks in a paragraph each, as different as the product allows, then takes one: the
 one that suits the product and the people who use it all day, and that would fit another product
-least. **With the name covered, a look any app could wear is the category's default**, and is not
-taken. Nor is one that is bold and would make the people who pay for it doubt the product. The other
-two are named in the report, a line each.
+least. **With the name covered, a look any app could wear is the category's default**, and is taken
+only where neither of the others serves its users better. One that is bold and would make the people
+who pay for it doubt the product is not taken. The other two are named in the report, a line each.
 
 The one taken is written out as values, so that no builder has to choose:
 
@@ -119,13 +119,13 @@ that is right in every part goes wrong. So the look is written quiet, whatever
 could have, and ornament spread over them gets in the way. So the look is searched for one thing
 that makes it this product's. The agent sets down **three of different kinds**, a line each, drops
 any that would suit another product as well, and takes the one that does most for the people at
-work, or none where each would only be in their way: the look's type, colour and spacing carry it
-then. It says why. The kinds are open: the main record drawn as the thing it is in the trade; a
-small drawing made of the user's own records (in an invoicing app for translators, a row of short
-strokes, one for every hundred words counted); a voice in the type or the figures; a material or a
-shape the navigation or the head of a screen is made of; what happens at the moment the job is done;
-a picture where nothing is there yet; or something nobody has listed. None is the usual one. Where
-one is taken, the look says where it stands and where it never does, and:
+work, or none where none helps them: the look's type, colour and spacing carry it then. It says why.
+The kinds are open: the main record drawn as the thing it is in the trade; a small drawing made of
+the user's own records (in an invoicing app for translators, a row of short strokes, one for every
+hundred words counted); a voice in the type or the figures; a material or a shape the navigation or
+the head of a screen is made of; what happens at the moment the job is done; a picture where nothing
+is there yet; or something nobody has listed. None is the usual one. Where one is taken, the look
+says where it stands and where it never does, and:
 
 - **It comes from what the product works with**, not from a shelf of patterns.
 - **It never outshouts what the user came to read.** With the eyes half shut, the user's data and
@@ -222,10 +222,11 @@ the same, with what stopped it (`docs/engine/create.md` → „What the report c
 step, and put right after a fix round that changed what it says. It is written from the code as
 `docs/engine/setup.md` → „`DESIGN.md`" says. It holds what the next screen needs to belong: what
 each colour, bold type, a frame and a fill are for, how depth is told, and, among its named rules,
-what the look's thing of its own is, where it stands and where it never does. `PRODUCT.md` →
-„Design-run instructions" takes one bullet under step 2: the screens run on sample records, the
-module they stand in, and the word in the address that loads each set. The everyday section is
-filled again (`docs/engine/setup.md` → „The everyday section"), now that `DESIGN.md` is there.
+what the look's thing of its own is, if it has one, where it stands and where it never does.
+`PRODUCT.md` → „Design-run instructions" takes one bullet under step 2: the screens run on sample
+records, the module they stand in, and the word in the address that loads each set. The everyday
+section is filled again (`docs/engine/setup.md` → „The everyday section"), now that `DESIGN.md` is
+there.
 
 The plan and the look are copied into the creation's folder, for a look made again later. The job
 returns, under `FOR THE CALLER:`: the preview link; each screen with its one thing in a line; the
