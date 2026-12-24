@@ -135,8 +135,8 @@ Limits, which the check measures where it can:
   neighbour. Where the form is one whose use moves the thing itself (a row pulled along, a viewer
   turned), the frame may run the window's full width and off both edges, and a use changes as much
   of it as the form does: it is made and checked as `docs/site/graphics.md` → „Motion of any other
-  kind" says, with `interaction-check --moves`, and the two limits on how much a use changes and
-  how far it slides (below) are not for it.
+  kind" says, with `interaction-check --moves`, and the limits on how much a use or a step of its
+  loop changes, how far it slides and in what time (below) are not for it.
 - **Finished at rest.** One item is already chosen, lit or labelled, so it reads as a whole
   picture before anyone touches it and shows that it answers, and so does every moment of its
   loop, where it plays. It needs no instruction.
@@ -243,10 +243,10 @@ In this order, the maker resumed at most once for the words and once for the res
    designed piece's; the maker rewords what fails, once. A string still failing is printed in
    the report beside the element.
 2. **Use and calm.** The capture agent, resumed, serves the mock and runs `design-harness
-   interaction-check --surface <s> --url <the mock> --section <its section's selector> --frame
-   <its frame's> --states <its states.json> --out
-   <scratchpad>/interactive/<page>-<section>-check`, with `--pause <its pause control's>` where
-   it plays and `--moves` where its use moves the thing itself. Exit 3 is a miss. Where its steps are drawn in a canvas, it also films one step and
+   interaction-check --surface <s> --url <the mock> --section <its section's selector> --frame <its
+   frame's> --states <its states.json> --out <scratchpad>/interactive/<page>-<section>-check`, with
+   `--pause <its pause control's>` where it plays and `--moves` where its use moves the thing
+   itself. Exit 3 is a miss. Where its steps are drawn in a canvas, it also films one step and
    times it, as „4. How it behaves" says.
 3. **The glance.** The element on its item chosen at rest (the check's picture without script,
    `noscript-0-rest.png`, or a capture with `--reduced-motion`), cropped by the capture agent to

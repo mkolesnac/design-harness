@@ -595,20 +595,20 @@ the card.
   strong its colour is, its materials, how its product stands and how finished its pictures are,
   and takes no site's section list as its own.
 
-  **What carries each section's finish is on the card.** A section looks finished because of how
-  it is staged far more than because of its order. For each section the card names its ground (a
+  **What carries each section's finish is on the card.** A section looks finished because of how it
+  is staged far more than because of its order. For each section the card names its ground (a
   photograph, footage — a video section, only where `docs/site/pictures.md` → „Video sections" →
-  „When a run proposes one" lets a run propose one, for a product that is software its app at work
-  or its visitors' own world —, an art picture, a texture, a light field, a colour
-  field), how its product or graphic stands on that ground (framed, tilted, overlapping, at what
-  size against it), what of it moves or answers the visitor and what that adds, where anything does
-  (`docs/site/graphics.md` → „Graphics built in the page, and their motion": no form is ruled out)
-  and how much each picture holds — in the site's look, or as a new treatment with its one job
-  (`docs/site/core.md` → 3 → „The identity's open layer"). An arrangement drawn without what
-  carries its finish reads unfinished — three numbers on a grainy art picture drawn as one number
-  on a bare gradient, product windows framed in a photograph drawn as cards centred alike on a
-  plain panel — and pictures in different sections standing alike on alike grounds read as one
-  repeated module, whatever their content.
+  „When a run proposes one" lets a run propose one, for a product that is software its app at work,
+  its visitors' own world, or scenery whose card names what it tells this audience —, an art
+  picture, a texture, a light field, a colour field), how its product or graphic stands on that
+  ground (framed, tilted, overlapping, at what size against it), what of it moves or answers the
+  visitor and what that adds, where anything does (`docs/site/graphics.md` → „Graphics built in the
+  page, and their motion": no form is ruled out) and how much each picture holds — in the site's
+  look, or as a new treatment with its one job (`docs/site/core.md` → 3 → „The identity's open
+  layer"). An arrangement drawn without what carries its finish reads unfinished — three numbers on
+  a grainy art picture drawn as one number on a bare gradient, product windows framed in a
+  photograph drawn as cards centred alike on a plain panel — and pictures in different sections
+  standing alike on alike grounds read as one repeated module, whatever their content.
 
   **It starts blank.** Its card carries the argument's proofs, ranking and lines with their
   notes, the owner's words where they are about the page as a whole, what the site's structure has

@@ -111,16 +111,15 @@ sources record.
 ## Clips
 
 A clip is a generated picture's own motion loop, inside the picture's frame — made with
-`design-harness image animate <style> <still.png> "<what moves>" --brief <brief.json>`
-and finished with `design-harness image finish`, then a masked clip composited back onto
-the picture with `design-harness composite-masked`, so only what moves changes and the
-rest stays the still's own pixels. The picture's file is its poster and its
-reduced-motion still. It reaches a page only in the design run's order: the still
-approved first, then the clip, made only on the owner's word, since a clip is paid for (a
-hero's depth picture's loop and a video section's generated loop excepted: below, „Depth
-pictures", „Video sections")
-(`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
-picture is built as its still"; `defaults.images.clipCap` clips per brief at most).
+`design-harness image animate <style> <still.png> "<what moves>" --brief <brief.json>` and finished
+with `design-harness image finish`, then a masked clip composited back onto the picture with
+`design-harness composite-masked`, so only what moves changes and the rest stays the still's own
+pixels. The picture's file is its poster and its reduced-motion still. It reaches a page only in
+the design run's order: the still approved first, then the clip, made only on the owner's word,
+since a clip is paid for (a depth picture's loop and a video section's generated loop excepted:
+below, „Depth pictures", „Video sections") (`docs/engine/steps.md` → 4 → „What the run decides
+itself" → „A generated moving picture is built as its still"; `defaults.images.clipCap` clips per
+brief at most).
 
 It is placed as a video section's loop is (below, „Video sections" → „Placed with no
 autoplay attribute"), inside the picture's own frame: the same markup, the frame as its
@@ -419,14 +418,14 @@ their motion".
      folder, the sources record of the site's footage), or one the site's „Design-run
      instructions" name. It is the real thing and costs nothing, so a run uses it without
      asking.
-  2. **A stock clip of a general scene** — water, a street, a kitchen, a field, or, for
-     software, its visitors' world — under the stock photograph's rule (below, „Photographs" →
-     „A stock photograph"): one that earned its place on a rendered screenshot, fetched under
-     its licence, its source, author and licence recorded, credited where the licence asks. It
-     is found and fetched so, and cut with the footage tool, when the coded pair or the first
-     screen that carries it is built, its poster standing in that screen. A video section is
-     proposed only on a screen the run draws, so a section the run does not draw keeps the
-     ground it has: what it stands on is layout.
+  2. **A stock clip of a general scene** — water, a street, a kitchen, a field, or, for software,
+     its visitors' world or the scenery its card names — under the stock photograph's rule (below,
+     „Photographs" → „A stock photograph"): one that earned its place on a rendered screenshot,
+     fetched under its licence, its source, author and licence recorded, credited where the licence
+     asks. It is found and fetched so, and cut with the footage tool, when the coded pair or the
+     first screen that carries it is built, its poster standing in that screen. A video section is
+     proposed only on a screen the run draws, so a section the run does not draw keeps the ground
+     it has: what it stands on is layout.
   3. **A generated loop of a general scene**, or, for software, of its visitors' world — its
      still made first, as a photograph in the site's photograph style (below, „Photographs"),
      and its loop made in the run, the owner's word not asked, as a depth picture's is (above,

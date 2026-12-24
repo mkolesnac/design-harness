@@ -272,7 +272,7 @@ those files under the same numbers.
       shows against the fill it sits on; the detector's contrast reads name the pairs), deepened
       as 3a → „Measured before it is built" says;
     - a page that scrolls sideways, and anything the screen holds that the judging viewport cuts
-      off;
+      off, save the things of a row its card runs past the window's edges;
     - loud colour past 3a → „Loud colour is spent, never spread": the ground under running text
       taken to a quiet step of its own hue, deeper or paler, or a quiet panel set under it (the
       one element the check adds), and a loud fill drawn back to at most half the screen, to the
@@ -448,27 +448,29 @@ A direction is written one sentence per part, and the parts hold together as one
   screen stands on one measure, centred (`docs/site/verification.md` → „Wide windows"): a window
   wider than the judging one adds only ground at each side. A ground, a band, a field, a colour
   block, a picture or a row bled to the edges may run to the window's edges; what is read on it
-  keeps to the measure, so a split drawn at half the window, or words pinned to the window's edge,
-  does not come apart on a large monitor. The hero is one composed block: its words and its picture
-  stand on one ground (the field, the footage or the canvas behind both, or one panel under both),
-  never on a scrim or a panel under the words alone that fades out before a picture set beside them
-  and leaves the field showing between the two;
+  keeps to the measure, but for the things of a row, which keep their size, so a split drawn at
+  half the window, or words pinned to the window's edge, does not come apart on a large monitor.
+  The hero is one composed block: its words and its picture stand on one ground (the field, the
+  footage or the canvas behind both, or one panel under both), never on a scrim or a panel under
+  the words alone that fades out before a picture set beside them and leaves the field showing
+  between the two;
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill the
   window, where the product has a real place, thing or people and footage of it can be had; for a
   product that is software, its app at work, the owner's recording of the app or an app reel
-  recorded from its `ui` surface, or its visitors' own world at their work, a stock or a generated loop with the app, where it may be shown, on the same ground, `docs/site/pictures.md` → „Video
-  sections", „App reels"), an illustration, a gradient or atmosphere under the type, a field the
-  page draws in code under the type (a gradient set in characters, dots or a dither, or light from
-  a shader, that drifts), or type alone — and how that returns down the page; where seeing the app
-  is the proof, how the app is shown. Like every lead it is taken for the direction's own idea of
-  this audience, never because it is listed here: a field's material (characters, dots, light)
-  tells the visitor which world the page belongs to, so it suits a direction whose visitors would
-  take that world as their own (`PRODUCT.md` → Users). A field of characters is a picture made of
-  glyphs, never the type's voice nor gradient text; where its glyphs are monospace, the why its
-  card gives earns it on the „Refuse" list's monospace item (`docs/site/core.md` → 3 → „The
-  „Refuse" list on this site"). A painting, an illustration or a photograph of the visitor's world
-  that leads the hero is drawn with depth and plays its scene's own loop (`docs/site/pictures.md`
-  → „Depth pictures");
+  recorded from its `ui` surface, or its visitors' own world at their work, or scenery whose card
+  names what it tells this audience, a stock or a generated loop with the app, where it may be
+  shown, on the same ground, `docs/site/pictures.md` → „Video sections", „App reels"), an
+  illustration, a gradient or atmosphere under the type, a field the page draws in code under the
+  type (a gradient set in characters, dots or a dither, or light from a shader, that drifts), or
+  type alone — and how that returns down the page; where seeing the app is the proof, how the app
+  is shown. Like every lead it is taken for the direction's own idea of this audience, never
+  because it is listed here: a field's material (characters, dots, light) tells the visitor which
+  world the page belongs to, so it suits a direction whose visitors would take that world as their
+  own (`PRODUCT.md` → Users). A field of characters is a picture made of glyphs, never the type's
+  voice nor gradient text; where its glyphs are monospace, the why its card gives earns it on the
+  „Refuse" list's monospace item (`docs/site/core.md` → 3 → „The „Refuse" list on this site"). A
+  painting, an illustration or a photograph of the visitor's world that leads the hero is drawn
+  with depth and plays its scene's own loop (`docs/site/pictures.md` → „Depth pictures");
 - **its header** — the one frame every page shares and the first thing on every screen, so each
   direction arranges it from its own idea of the page: what the bar is (its surface on the canvas
   and how it meets the hero), which doors it holds and where, the main door among them, the way

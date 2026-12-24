@@ -472,11 +472,11 @@ asked. What such a run left in its tree — the copy examples — is committed a
 and merged.
 
 **Moving pictures.** The site's pictures may move, so the shared step 4 → „A generated moving
-picture is built as its still" applies, its clip paid for only on the owner's word, save the
-loop of a hero's depth picture and a video section's generated loop, made in the run
-(`docs/site/pictures.md` → „Depth pictures", „Video sections"). How the app itself may be shown
-is `PRODUCT.md`'s pictures' rules. A video section of the owner's footage, an app reel, a stock
-clip or a generated loop is built with the screen that carries it, with no question of its own.
+picture is built as its still" applies, its clip paid for only on the owner's word, save the loop
+of a depth picture and a video section's generated loop, made in the run (`docs/site/pictures.md` →
+„Depth pictures", „Video sections"). How the app itself may be shown is `PRODUCT.md`'s pictures'
+rules. A video section of the owner's footage, an app reel, a stock clip or a generated loop is
+built with the screen that carries it, with no question of its own.
 
 ## 5 — Build
 
@@ -664,11 +664,11 @@ Assessment A:
   difference is a miss. It lists the built page's sections again as at the diagnosis, printed
   beside the before list and the craft bar's; a drawn body that comes back as one pattern in
   more than half its sections is a miss where it departs from its screens.
-- **Each motion the spec lists is filmed on the built page**, as `docs/site/graphics.md` → „How
-  a motion is filmed" says; A gets the frames beside each motion's line, and returns whether
-  they show what the line says it tells, and whether under reduced motion the piece stands still
-  and whole. One that fails either is a miss, as is one its own section there names (a seam, an
-  opening hero).
+- **Each motion the spec lists is filmed on the built page**, as `docs/site/graphics.md` → „How a
+  motion is filmed" says; A gets the frames beside each motion's line, and returns whether they
+  show what the line says it tells, and whether under reduced motion the piece stands still and
+  whole. One that fails either is a miss, as is one its own section there names (a seam, an opening
+  hero, a motion of any other kind).
 - **An interactive element is used on the built page** as its mock was, by the mouse, by touch,
   by the keyboard and with less motion asked for; what does not answer or is not calm is a miss
   (`docs/site/interactive.md` → „On the page").

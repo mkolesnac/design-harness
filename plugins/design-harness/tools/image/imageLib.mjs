@@ -408,7 +408,7 @@ export function resolveAnimateOptions(flags) {
 
 // A clip is the expensive half of a moving picture, so `animate` runs only
 // against a brief, the still and one sentence of motion: one the owner approved,
-// or, for a hero's depth picture or a video section's generated loop, the one a
+// or, for a depth picture or a video section's generated loop, the one a
 // site run writes itself (docs/site/pictures.md → „Depth pictures", „Video
 // sections"). A brief gets a capped number of clips, the plugin's
 // `defaults.images.clipCap`. A miss at the cap goes back to the owner with the
