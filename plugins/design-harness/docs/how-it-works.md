@@ -613,8 +613,9 @@ months a report tells you it is too old.
 ### What a page can hold
 
 Claude uses the things below only where they help the page's point, and a page may stand completely
-still. When a new site is made, Claude decides on them itself. An improve run adds one only where it
-draws a section or you ask for it.
+still. One is always there: on a new homepage, at least one section flows into the next. When a new
+site is made, Claude decides on them itself. An improve run adds one only where it draws a section
+or you ask for it.
 
 | Element | What it is |
 |---|---|
@@ -622,7 +623,7 @@ draws a section or you ask for it.
 | A video section | A silent loop behind or beside the words. Your own footage comes first, then a stock clip or a generated one. For software it can be a short film of your real app at work |
 | A picture you are drawn into | The first screen's photograph or painting and its words made into one scene. Its near parts may move more than the far ones as the mouse moves, or the words may stand behind something in it |
 | Something to pull or scroll through | Things in a row that visitors drag along, or a picture that changes as they scroll. Claude can also invent a form of its own |
-| Sections that flow into each other | One section giving way to the next without a hard edge, in a form that suits your product: a soft change of light, a pattern running on, an edge that answers the scroll. A new homepage has at least one |
+| Sections that flow into each other | One section giving way to the next without a hard edge, in a form that suits your product: a soft change of light, a pattern running on, an edge that answers the scroll. |
 | A drawn pattern | A slow pattern behind the first screen |
 | A first screen that opens up | As you scroll, something in it grows until you stand in the next section |
 

@@ -300,7 +300,7 @@ those files under the same numbers.
     ground from the hero to the close is a plan only where its row says what holding it tells this
     visitor that a turn would not, or where the owner's words or `PRODUCT.md` pin the ground.
   - **Each meeting of two sections is chosen**, one of them a seam at least
-    (`docs/site/graphics.md` → „Where two sections meet"); the three plans try three kinds.
+    (`docs/site/graphics.md` → „Where two sections meet"), in the look's kind, where it has one.
   - **What the visitor can do** is looked for in every section whose material, examples counted, holds more than a
     still shows; a part named here is built with its screen, as one a card names is (3a → „where it
     moves"), and has passed the removal test.

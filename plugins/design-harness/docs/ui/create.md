@@ -128,7 +128,7 @@ listed. None is the usual one. Whatever it is, the look says where it stands and
 does, and:
 
 - **It comes from what the product works with**, not from a shelf of patterns.
-- **It is quieter than anything the user came to read.** With the eyes half shut, the user's data and
+- **It never outshouts what the user came to read.** With the eyes half shut, the user's data and
   the main action are seen first. It never lies behind text that is read, and where it stands on
   every row it is the row's own form, never something added to it.
 - **It holds with one record and with a hundred**, and on a phone: where drawing every record would
@@ -182,11 +182,11 @@ pictures and one sentence on who uses the app, each say:
 - what does not line up, and which spaces, sizes or tones are off;
 - what other product this could be, and what gives it its own face.
 
-The orchestrator looks at the pictures itself, and the implementer builds what was found,
-in at most two rounds. Where the eye does not meet the one thing first, or two things call as loud,
-that is mended before all else: the others are made quieter or moved behind a press, and the one
-thing is not made louder. A thing of its own that is too loud is halved rather than removed. What is bare
-is given better type, spacing or a truer record before it is given ornament.
+The orchestrator looks at the pictures itself, and the implementer builds what was found, in at most
+two rounds. Where the eye does not meet the one thing first, or two things call as loud, that is
+mended before all else: the others are made quieter or moved behind a press, and the one thing is
+not made louder. A thing of its own that is too loud is halved rather than removed. What is bare is
+given better type, spacing or a truer record before it is given ornament.
 
 ## 6 — Verify
 
@@ -210,11 +210,11 @@ screen's ordinary day at 1920x1080 too. Then, side by side:
 **No flaw is left for the owner**, by these rules in place of `docs/engine/create.md`'s, which are a
 site's, and of what `docs/ui/core.md` → 6 reports open: a colour's value may still change. Every P0
 to P2 finding, failed reading, missed floor and detector finding that is no false positive is a miss
-of the fix rounds, at most two. What still fails then takes its plain form: the look's thing of its own or a
-motion goes; a part goes back to the standard control; a secondary control or panel is taken out,
-with every way to it. The job's own way always stands. The checks that failed read it once more. No
-finding is handed to the owner but a flaw that stands all the same, with what stopped it
-(`docs/engine/create.md` → „What the report carries").
+of the fix rounds, at most two. What still fails then takes its plain form: the look's thing of its
+own gives way to the standard form, a motion goes; a part goes back to the standard control; a
+secondary control or panel is taken out, with every way to it. The job's own way always stands. The
+checks that failed read it once more. No finding is handed to the owner but a flaw that stands all
+the same, with what stopped it (`docs/engine/create.md` → „What the report carries").
 
 ## 7 — Records and report
 
@@ -222,10 +222,10 @@ finding is handed to the owner but a flaw that stands all the same, with what st
 step, and put right after a fix round that changed what it says. It is written from the code as
 `docs/engine/setup.md` → „`DESIGN.md`" says. It holds what the next screen needs to belong: what
 each colour, bold type, a frame and a fill are for, how depth is told, and, among its named rules,
-what the look's thing of its own is, where it stands and where it never does. `PRODUCT.md` → „Design-run
-instructions" takes one bullet under step 2: the screens run on sample records, the module they
-stand in, and the word in the address that loads each set. The everyday section is filled again
-(`docs/engine/setup.md` → „The everyday section"), now that `DESIGN.md` is there.
+what the look's thing of its own is, where it stands and where it never does. `PRODUCT.md` →
+„Design-run instructions" takes one bullet under step 2: the screens run on sample records, the
+module they stand in, and the word in the address that loads each set. The everyday section is
+filled again (`docs/engine/setup.md` → „The everyday section"), now that `DESIGN.md` is there.
 
 The plan and the look are copied into the creation's folder, for a look made again later. The job
 returns, under `FOR THE CALLER:`: the preview link; each screen with its one thing in a line; the

@@ -110,11 +110,11 @@ The last row is the safe one, and the commonest mistake: taken for material of a
 turns a thousand things into five rows. The table is no closed list. Before it decides, the maker
 sketches **three forms of different kinds** at real size with the real material, one of them on no
 row of the table, drops any that would suit another product as well, and keeps the one that makes
-the buyer grasp its sentence with the words covered; its return says why it fits here. It then reads
-the craft bar's slices for how well-made sites draw such a thing: line, size, dimness, label,
-spacing. A mark in a field is one server, one file, one order, drawn as such, never a dot standing
-for an idea. The drawing may be handsome — depth, an angle, fine lines, light on the one thing in
-use — and it is still the product's things under the product's names.
+the buyer grasp its sentence with the words covered. It then reads the craft bar's slices for how
+well-made sites draw such a thing: line, size, dimness, label, spacing. A mark in a field is one
+server, one file, one order, drawn as such, never a dot standing for an idea. The drawing may be
+handsome — depth, an angle, fine lines, light on the one thing in use — and it is still the
+product's things under the product's names.
 
 ### 3. The place
 
@@ -135,7 +135,7 @@ Limits, which the check measures where it can:
   turned), the frame may run the window's full width and off both edges, and a use changes as much
   of it as the form does: it is made and checked as `docs/site/graphics.md` → „Motion of any other
   kind" says, with `interaction-check --moves`, and the limits on how much a use or a step of its
-  loop changes, how far it slides and in what time (below) are not for it.
+  loop changes and in what time (below) are not for it.
 - **Finished at rest.** One item is already chosen, lit or labelled, so it reads as a whole
   picture before anyone touches it and shows that it answers, and so does every moment of its
   loop, where it plays. It needs no instruction.
@@ -169,9 +169,9 @@ Limits, which the check measures where it can:
   the element is drawn in a canvas: then a step is filmed by the capture agent at „The check" item 2
   (`design-harness mock-shots <a folder in the scratchpad> --surface <s> --base <the mock's URL; on
   the built page, the dev server's> --pages <the page's path: / on the mock> --element <its frame's
-  selector> --frames 18 --frame-interval 100`, which covers its first 1.7 s, long enough for a first
-  step that begins half a second in and travels a second) and timed off its frames, 100 ms apart,
-  the step counted from the first frame in which it has begun to the first in which the next state
+  selector> --frames 24 --frame-interval 100`, which covers its first 2.3 s, long enough for a first
+  step that begins half a second in and takes 1.6 s) and timed off its frames, 100 ms apart, the
+  step counted from the first frame in which it has begun to the first in which the next state
   rests; where no frame shows that at rest, the step is named not timed in the capture agent's
   return and the report says so.
 - **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
@@ -226,7 +226,7 @@ it? Does it hold beside the craft bar's, where there are any? What is the one we
 That is mended. If after that the maker would not put it on its own product's page, it says so,
 and the still stays.
 
-**It returns** the material it listed and the one it kept, the shape in its one sentence, the two
+**It returns** the material it listed and the one it kept, the shape in its one sentence, the three
 sketches and why one won, the mock with `states.json`, **the section's and the frame's CSS
 selectors**, and its pause control's where it plays, whether it is checked with `--moves`, the copy
 file with the evaluator's answer, the lead it cut under „3. The place", word for word, where it cut

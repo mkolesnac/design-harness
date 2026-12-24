@@ -418,17 +418,17 @@ a depth picture, say, never lie over each other.
 
 ### How a form is chosen
 
-Left to itself a run draws what most generated sites have: flat blocks of colour one under
-another, a picture beside the words, tabs over a panel. A passage that asks for a form names that
-safe one, and it is not taken for being safe. So for each place such a passage names (how sections
-meet, a hero's picture, how a hero gives way, an interactive element), whoever writes the card,
+Left to itself a run draws what most generated sites have: flat blocks of colour one under another,
+a picture beside the words, tabs over a panel. A passage that asks for a form names that safe one,
+and it is not taken for being safe. So for each place such a passage names (how sections meet, a
+hero's picture, how a hero opens, where it does, an interactive element), whoever writes the card,
 the plan or the brief sets down **three forms of different kinds**, a line each, or a small sketch
 in code where a line cannot tell, each grown out of this product, its visitors or what the page
 already shows. One that would suit any other product as well is dropped. Of the rest the one that
-does most for this page is taken, a quiet one as readily as a loud one, and the line beside it
-says why it fits here and what the others were. Where none is left, three more are set down. The
-forms a passage lists are examples, none of them the usual one, and one on no list is as good;
-where it tells how to build a form, that holds only once the form is chosen.
+does most for this page is taken, a quiet one as readily as a loud one, and the line beside it says
+why it fits here and what the others were. Where none is left, three more are set down. The forms a
+passage lists are examples, none of them the usual one, and one on no list is as good; where it
+tells how to build a form, that holds only once the form is chosen.
 
 ### A field drawn in code
 
@@ -468,11 +468,10 @@ adds something.
 
 **The form is open** („How a form is chosen", above). One ground may melt into the other as light
 does; a picture, a texture or a pattern of the one may run on into the other and thin out there; a
-blur may clear; an edge may be cut in a shape the page already uses and answer the scroll; one
-section may slide over the other; a thing may stand across both; marks may dissolve; or something
-nobody has listed. It may be soft, clouded, wavy, torn or textured. The seams of a page belong to
-one family, made of what the look already shows, and a page in a look that has a seam keeps to its
-kind.
+blur may clear; an edge may be cut in a shape the page already uses and answer the scroll; a thing
+may stand across both; marks may dissolve; or something nobody has listed. It may be soft, clouded,
+wavy, torn or textured. The seams of a page belong to one family, made of what the look already
+shows, and a page in a look that has a seam keeps to its kind.
 
 **Whatever its form:**
 
@@ -497,9 +496,9 @@ kind.
   processor, as a cloud container's does, `(not judged: …)` stands there instead, which is no miss
   and is named in the report), and once more with `--reduced-motion`, where it keeps one shape in
   every frame. Its pictures are judged by what its card or plan says it adds, beside no craft-bar
-  piece. One that breaks a line of this list, or is blank where it should stand, is built once
-  more in a mock, then becomes its plain form, a deep gradient between the two grounds; on the
-  built page it is a miss of the fix rounds.
+  piece. One that breaks a line of this list, or is blank where it should stand, is built once more
+  in a mock, then becomes its plain form, a deep gradient between the two grounds (through a palette
+  colour where they are one); on the built page it is a miss of the fix rounds.
 
 **Where it is a gradient:** half a judging viewport's height or more, in the two sections' padding,
 in CSS. It runs from the one ground to the other straight or through one strong colour of the
