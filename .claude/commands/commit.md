@@ -63,8 +63,9 @@ tools at the end of this step.
 A change to what a run draws is run against the text it replaces, on the same input, and
 the owner judges the two blind before the change is committed:
 `plugins/design-harness/docs/maintaining.md` → „A change to what a run draws is tried
-before it is called done" says how. It is tried after „The rules check" (below), whose fixes
-change the text. Where the trial's rework changes the text, the rules check runs again on it.
+before it is called done" says how. It is tried after „The rules check" and „The
+design-rule test" (both below), whose fixes change the text. Where the trial's rework changes the
+text, both run again on it.
 
 **Which changes need a trial.** Read the staged diff against that passage's seven kinds:
 `look` (what a direction must be or keep, how a sheet is judged or filtered, or how the
@@ -212,9 +213,9 @@ returns, for each such rule, one of three:
 
 A rule called too narrow or too loose is mended as that passage says, and both checks run again on
 the mended text, at most twice. What still fails then is put to the owner, both readings in plain
-words. A rule the plugin's owner asked for in so many words stands however narrow it is, its commit message
-quoting them; it is still named in the report. In a worktree the test waits for the landing, as the
-rules check does, and `/land` and `/walk` run it wherever they run that check.
+words. A rule the plugin's owner asked for in so many words stands however narrow it is, its commit
+message quoting them; it is still named in the report. In a worktree the test waits for the landing,
+as the rules check does, and `/land` and `/walk` run it wherever they run that check.
 
 The dry runs are not walked here, and `tests/dry-runs/passed.json` and
 `tests/dry-runs/walks/` are not changed: the week's walk on `main` walks every set the
