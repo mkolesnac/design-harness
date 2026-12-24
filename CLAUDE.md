@@ -219,6 +219,13 @@ Changing a step, a stop or a fallback of the procedure (`docs/engine/`, `docs/si
 `docs/ui/`, the skills), running the dry runs, and updating Impeccable's detector follow
 `plugins/design-harness/docs/maintaining.md`.
 
+**The owner's feedback is not copied into a rule.** An example they name stays an example, a sample
+they approve is one way to do it, and a flaw in a sample is no verdict on its kind. Nor does a rule
+get so loose that the page any model draws unasked would follow it. How feedback is sorted, and how
+a design rule is tested both ways before it lands, is in `maintaining.md` → „What the owner says
+about a design", „A design rule is tested both ways". The same holds for a session's saved notes:
+they record what the owner said about what, not a rule drawn from it.
+
 Every change reaches `main` through a pull request on GitHub, whoever makes it and from
 wherever: a cloud session, or a maintainer's own clone in a local editor. Nobody pushes
 `main`, and nobody merges by hand. `/land` brings a branch up to date with GitHub's
