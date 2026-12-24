@@ -502,7 +502,7 @@ export function formatCensus(census, { tokens = null } = {}) {
  * control, or an element that paints a fill, a border or a shadow) or `text`
  * (the element's own text, its glyphs' extent), `l` a label, `x0`/`x1` its left
  * and right edge in page pixels, `row: true` on what stands in a row wider than
- * the window (three things or more side by side in one element, their tops level). Hidden elements, and the inside of an svg, are
+ * the window (three things or more side by side in one element). Hidden elements, and the inside of an svg, are
  * skipped. Returns `{ vw, items }`, `vw` the viewport's width without a scrollbar.
  */
 export function holdInPage({ maxElements }) {
@@ -540,7 +540,12 @@ export function holdInPage({ maxElements }) {
   const isRow = (el) => {
     const kids = [...el.children].map((c) => c.getBoundingClientRect()).filter((k) => k.width >= 1 && k.height >= 1).sort((a, b) => a.left - b.left);
     if (kids.length < 3 || kids.at(-1).right - kids[0].left <= vw) return false;
-    return kids.every((k, i) => i === 0 || (Math.abs(k.top - kids[0].top) <= 2 && k.left >= kids[i - 1].right - 2));
+    // Side by side, though a row may curve or its things lap: each shares half its height with the one before and starts past its middle.
+    return kids.every((k, i) => {
+      if (i === 0) return true;
+      const b = kids[i - 1];
+      return Math.min(k.bottom, b.bottom) - Math.max(k.top, b.top) >= Math.min(k.height, b.height) / 2 && k.left >= (b.left + b.right) / 2;
+    });
   };
   const rows = new Set();
   const inRow = (el) => {

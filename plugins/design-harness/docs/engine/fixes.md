@@ -559,9 +559,10 @@ not slow is not optimised.
   `content-visibility` for independent regions and long lists; a smaller, flatter DOM;
   virtual scrolling for very long lists; re-renders reduced and expensive values memoised
   where the framework calls for it.
-- **Motion:** CSS animation where it can, transforms and opacity first, blur, filters and
-  shadows bounded to small areas; `requestAnimationFrame` for script animation; scroll
-  handlers throttled, or an IntersectionObserver; no long script while something animates.
+- **Motion:** CSS animation where it can, transforms and opacity first, blur, filters and shadows
+  bounded to small areas (on a site, as „Animate" says); `requestAnimationFrame` for script
+  animation; scroll handlers throttled, or an IntersectionObserver; no long script while something
+  animates.
 - **Network:** fewer requests (sprites, small critical assets inlined, unused third-party
   scripts removed); paginated APIs that send only what is needed; compression and caching;
   lighter loading on a slow connection where the product adapts to it.

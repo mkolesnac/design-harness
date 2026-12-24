@@ -252,7 +252,7 @@ const REROLL_BLOCK = 'RE-ROLL ROUND @@REROLL@@: every structure dealt in an earl
 
 const DEALT = "DEALT: place @@LEAD@@ of your list\n  Order your own @@CANDIDATECOUNT@@ candidate structures for this page by how well each carries its task, 1 being your favourite, and draw the one at place @@LEAD@@. Nothing takes its place: the die chooses among your three best, so a site's pages do not all come out as your favourite, and the owner is not asked. Return the ranked list with the card. Deal again on your own only when the dealt structure fails the audience or the product on named facts; taste is never grounds. No label the owner sees carries the place, the key or the reference.";
 
-const AUTHORITY = "PRODUCT.md and DESIGN.md bind every candidate: the deal deals structures, never a new palette, type, material or unfamiliar control.\nA decision the owner or the brief pinned beats the deal, always.";
+const AUTHORITY = "PRODUCT.md and DESIGN.md bind every candidate: the deal deals structures, never a new palette, type or material, nor a control its visitors would have to learn.\nA decision the owner or the brief pinned beats the deal, always.";
 
 const RULES_BLOCK = "SURFACE RULES (@@MODE@@, from @@PATH@@). They govern this surface's candidates and every mock or picture drawn of them.\nDIRECTIONS\n@@DIRECTIONS@@\nDRAWING\n@@DRAWING@@";
 const RULES_UNAVAILABLE = 'SURFACE RULES unavailable: read @@PATH@@ before writing candidates or drawing them.';

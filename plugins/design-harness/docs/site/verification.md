@@ -74,13 +74,15 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   next section"); any other part the scroll changes, and a part the visitor moves, as „Motion of
   any other kind" there checks it. One that misses where the build made it is a miss of the fix
   rounds (`docs/engine/steps.md` → 6, item 4).
-- **Pictures of the app:** labels readable at every width, no ellipsis or clipped text; cropped alone (a real thing the product made, with its section's heading and lead), the piece still makes sense; every picture of the app on the page — new, redrawn,
-  reframed or untouched — has its place beside the craft-bar sites' product pictures read and
-  reported, and one the build touched that ranks more than three places lower than before the
-  build is a miss (`docs/site/readings.md` → „Beside the craft bar"); a document drawn is
-  its template's text with the demo account's data, no placeholder, no row invented, and a real one
-  stands unchanged. Composed captures at their band:
-  `docs/site/app-pictures.md` → „The scale, measured".
+- **Pictures of the app:** labels readable at every width, no ellipsis or clipped text (a row's
+  neighbour cut by the window's edge aside); cropped alone (a real thing the product made, with its
+  section's heading and lead), the piece still makes sense; every picture of the app on the page —
+  new, redrawn, reframed or untouched — has its place beside the craft-bar sites' product pictures
+  read and reported, and one the build touched that ranks more than three places lower than before
+  the build is a miss (`docs/site/readings.md` → „Beside the craft bar"); a document drawn is its
+  template's text with the demo account's data, no placeholder, no row invented, and a real one
+  stands unchanged. Composed captures at their band: `docs/site/app-pictures.md` → „The scale,
+  measured".
 - **Generated pictures:** no lettering but the short words lying in the scene that the picture's
   sources record lists, each read letter by letter on the render (`docs/site/graphics.md` → „A
   generated picture of the app"); no person presented as a customer, a colleague or a real
@@ -160,11 +162,10 @@ any scrim lie over it as a visitor sees them; the lightest of the eight is the r
   called with `--surface <s>` (`docs/engine/steps.md` → 2), hide it on every capture
   with the framework preset's `devToolbarCss`; a `playwright-cli` session of your own
   still shows it, and it is not judged there.
-- **Scroll through a page before a full-page capture** (`docs/site/core.md` → 2): a
-  piece that animates into view shows its rewound start until it has been in view, and
-  a capture taken before it plays is not a bug. A page with a seam between two grounds or
-  a hero that opens into the next section is captured whole with `--reduced-motion` (the
-  same passage).
+- **Scroll through a page before a full-page capture** (`docs/site/core.md` → 2): a piece that
+  animates into view shows its rewound start until it has been in view, and a capture taken before
+  it plays is not a bug. A page with a part the scroll drives is captured whole with
+  `--reduced-motion` (the same passage).
 - **A component's edited style that does not reach the page** (the browser's injected
   style still shows the old rules while a direct fetch of the stylesheet is current):
   `touch` the component to re-trigger hot reload before judging the screenshot; a new

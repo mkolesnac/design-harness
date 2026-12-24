@@ -376,14 +376,15 @@ is not redrawn, and the report says so.
 
 ## Graphics built in the page, and their motion
 
-A page may carry pictures made in its own code — a number on a field, a loop that moves — the way anything that must move is drawn in code
-rather than as a generated image (`docs/engine/directions.md` → „Drawing a direction" → „Code or
-picture"). Each shows a fact the page states (`PRODUCT.md` → Voice: a picture that claims
-something shows a fact) in real content („How much a screen asks the visitor to read", above),
-never as labels and arrows between empty shapes, and is true in its words: the visitor's own
-material and questions, or a data source the product really reads, named in text. A field drawn
-in code and a seam between two grounds (below) are atmosphere: they show no fact and claim none, and are not put beside the
-craft bar's pictures.
+A page may carry pictures made in its own code — a number on a field, a loop that moves — the way
+anything that must move is drawn in code rather than as a generated image
+(`docs/engine/directions.md` → „Drawing a direction" → „Code or picture"). Each shows a fact the
+page states (`PRODUCT.md` → Voice: a picture that claims something shows a fact) in real content
+(„How much a screen asks the visitor to read", above), never as labels and arrows between empty
+shapes, and is true in its words: the visitor's own material and questions, or a data source the
+product really reads, named in text. A field drawn in code and a seam between two grounds (below)
+are atmosphere, and so is a motion its card names for the screen's composition alone: they show no
+fact and claim none, and are not put beside the craft bar's pictures.
 
 **No form of motion is ruled out.** A field, a seam and an opening hero (below), a depth picture
 and a video section (`docs/site/pictures.md`) are the forms whose making is written down, and
@@ -552,7 +553,9 @@ from then on it is judged by how it works, never for the kind of thing it is.
 
 - **It is whole before it moves.** Its first frame is a finished picture, and so is what stands
   without its script and under reduced motion: a row is a row that scrolls sideways by itself, a
-  part the scroll changes shows its most telling state and is not held, a bend is flat.
+  part the scroll changes shows its most telling state, its final frame for the spec and the films,
+  and is not held, a bend is flat. Under reduced motion a drag, a button and a key still answer, at
+  once and with no travel.
 - **What the visitor is looking at is sharp.** A bend, a blur or a distortion lies on what is
   arriving, leaving or standing at the side; the thing in the lead comes to rest plain, its words
   readable, though it shows the product.
@@ -573,26 +576,32 @@ from then on it is judged by how it works, never for the kind of thing it is.
   page's measure.
 - **It stays smooth.** It is moved by transforms, or drawn in a `<canvas>` at the device's pixel
   ratio capped at 2, with no new package, and draws only while it moves and is in view.
-- **On a phone** a finger does what the hand does, or it stands in its plain form.
-- **It is checked** beside being filmed (below). One the visitor moves: `design-harness
+- **On a phone** a finger does what the hand does and the buttons stay, though what bends or turns
+  may stand flat.
+- **It is checked** beside being filmed (below). One the visitor pulls or turns: `design-harness
   interaction-check --moves`, its states file holding a drag and a button's press, each with its
-  keyboard way, must print no miss. One the scroll changes: `design-harness mock-shots
-  --scroll-frames 12` at each of the surface's viewports prints a hold of between 0.75 and 1.00
-  screens for each of its states, or none where the page does not hold it, `still at rest` and no
-  `(STALLS)` (a `(not judged: …)` line is no miss and is named in the report), and with
-  `--reduced-motion` `held for 0 px`. A miss is mended once in the mock, then the part is built in
-  its plain form, as it stands without its script; on the built page it is a miss of the fix rounds.
+  keyboard way, and `--pause <its pause control's selector>` where it plays by itself, must print
+  no miss. One that follows the pointer, a field that answers it included: `design-harness
+  mock-shots --element <its selector> --sweep` shows in its three shots what its card says it adds,
+  and `--frames 4 --reduced-motion` in place of `--sweep` prints `stands still`. One the scroll
+  changes: `design-harness mock-shots --scroll-frames 12` at each of the surface's viewports prints
+  a hold of between 0.75 and 1.00 screens for each of its states, or none where the page does not
+  hold it, `still at rest` and no `(STALLS)` (a `(not judged: …)` line is no miss and is named in
+  the report), and with `--reduced-motion` `held for 0 px`. A miss is mended once in the mock, then
+  the part is built in its plain form, as it stands without its script; on the built page it is a
+  miss of the fix rounds. The agent that builds it hands on what the check takes: its selectors,
+  its states file where it has one, and how many states the scroll goes through.
 
 ### How a motion is filmed
 
-Motion built this way is built in the page, not deferred as a paid clip is
-(`docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving picture is
-built as its still"). The agent that builds a motion in a mock films it and returns it in one
-line: what moves, what starts it (the page's load, its coming into view, the page's scroll, the
-pointer resting on a part, or the press) and what it tells the visitor. Every one is filmed and
-judged from its frames beside the craft bar's moving pieces, save a field, judged by the
-atmosphere its direction names, a seam, by what its card says it adds, and a hero's depth
-picture, by its own checks (`docs/site/pictures.md` → „Depth pictures").
+Motion built this way is built in the page, not deferred as a paid clip is (`docs/engine/steps.md`
+→ 4 → „What the run decides itself" → „A generated moving picture is built as its still"). The
+agent that builds a motion in a mock films it and returns it in one line: what moves, what starts
+it (the page's load, its coming into view, the page's scroll, the pointer resting on a part, or the
+press) and what it tells the visitor. Every one is filmed and judged from its frames beside the
+craft bar's moving pieces, save a field, judged by the atmosphere its direction names, a seam, by
+what its card says it adds, and a depth picture, by its own checks (`docs/site/pictures.md` →
+„Depth pictures").
 
 - **One that plays as the page loads or comes into view** is captured as a filmstrip
   (`design-harness mock-shots <dir> --surface <s> --base <url> --pages / --element <selector>
@@ -603,19 +612,21 @@ picture, by its own checks (`docs/site/pictures.md` → „Depth pictures").
 - **One the pointer starts by resting on a part** is shot at rest and after a `hover` step on
   it, by the same command, and judged from the two shots and its CSS, its transition under
   `prefers-reduced-motion` none.
-- **One the visitor moves** (a drag, a part that follows the pointer) is judged from the pictures
-  `interaction-check` takes at rest and after each of its states („Motion of any other kind", above).
+- **One the visitor moves** is judged from the pictures its check takes („Motion of any other
+  kind", above): a part they pull or turn from `interaction-check`'s, one that follows the pointer
+  from `--sweep`'s.
 - **One the page's scroll drives** with `--scroll-frames`, as its section above gives.
 
-Each is filmed once more by the same command with `--reduced-motion`, into `<dir>/film-reduced`,
-where it must stand still and whole, read as its final frame: `mock-shots` says of each piece
-„stands still" or „MOVES" (with `--scroll-frames`, „still at rest" or „MOVES at rest"), and
-`app-shots` counts in its `films` line the animations the press started, none where it stands
-still. On a scratchpad mock `<url>` is the URL `design-harness static-server <the mock's
-folder>` prints, started in the background by the agent that films and stopped before it
-returns; on the built page it is this tree's dev server's.
+Each, but one judged by `interaction-check`, which makes its own pass with less motion, is filmed
+once more by the same command with `--reduced-motion`, into `<dir>/film-reduced`, where it must
+stand still and whole, read as its final frame: `mock-shots` says of each piece „stands still" or
+„MOVES" (with `--scroll-frames`, „still at rest" or „MOVES at rest"), and `app-shots` counts in its
+`films` line the animations the press started, none where it stands still. On a scratchpad mock
+`<url>` is the URL `design-harness static-server <the mock's folder>` prints, started in the
+background by the agent that films and stopped before it returns; on the built page it is this
+tree's dev server's.
 
-In a mock, a motion whose frames do not show what its line says it tells, or whose
-reduced-motion film moves or leaves the piece hidden or half drawn, is rebuilt once, then
-dropped; on the built page it is a miss of the fix rounds. Each motion built is named in the
-report by its line, with a link to the page so the owner can watch it.
+In a mock, a motion whose frames do not show what its line says it tells, or whose reduced-motion
+film moves or leaves the piece hidden or half drawn, is rebuilt once, then dropped, or built as its
+own section above says; on the built page it is a miss of the fix rounds. Each motion built is
+named in the report by its line, with a link to the page so the owner can watch it.
