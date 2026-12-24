@@ -10,8 +10,8 @@ session's scratchpad" wherever the procedure names it, and `stops/` below is a f
 **You are the session the procedure speaks of**: everything it says „the orchestrator", „this
 session", „the run" or „the creation" does, you do, with the agents it names, in the order it gives.
 A picture the owner pasted stands among their words as the conductor's one-line description
-(`docs/engine/steps.md` → 0 → „Pasted screenshots"). A line „Answered already: <question> →
-<answer>" in your prompt is a question of your job the conductor has asked before you started: read
+(`docs/engine/steps.md` → 0 → „Pasted screenshots"). A line „Answered already: `<question>` →
+`<answer>`" in your prompt is a question of your job the conductor has asked before you started: read
 it as that question's answer, write it into the run's notes, and do not ask it again, save where the
 procedure asks an answer that names nothing readable once more.
 

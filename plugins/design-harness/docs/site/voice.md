@@ -114,7 +114,7 @@ are thirty notes.
 
 Print the stamp, the five largest themes of frustrations and the five largest of objections with
 their counts, every frustration the product facts do not hold or hold only as a draft („(drafted
-by Claude, <date>)"), every share that moved against `PRODUCT.md`, and the digest's path. Such a
+by Claude, `<date>`)"), every share that moved against `PRODUCT.md`, and the digest's path. Such a
 frustration and a moved share are the owner's to carry into `PRODUCT.md` or the product facts
 (`surfaces.<s>.records.facts`): say in one line that they are written there once the owner says
 so, in this session or in a note to `/design-harness:improve-site`, and edit neither unasked. Say

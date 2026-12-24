@@ -168,7 +168,7 @@ add.
   was taken (the look the owner picked, or the screen the run drew). The tool keeps the camera
   still and adds nothing, and the loop ends on its still; `--natural-pace` lets what moves keep
   its own pace, where a clip in a picture's frame moves only enough to be noticed on a second
-  look. „<what moves>" names only what moves in that scene by itself: water flowing, mist or
+  look. „`<what moves>`" names only what moves in that scene by itself: water flowing, mist or
   cloud drifting, smoke rising, leaves stirring, a light flickering, a moored boat rocking on
   the water. Nothing crosses the picture or appears in it; nothing moves that looks right only
   where a model gets its physics right (a figure walking or rowing, a bird in flight, a vehicle
@@ -437,7 +437,7 @@ their motion".
      `approved` naming where the still was taken, as for a depth picture. It is made with no end
      frame: a video section's calm scene told to end on its still came back frozen in trials, where
      one left to end freely moved at a glance. It is made once for each still, where the screen
-     that carries it is first built in code, and carried from there. „<what moves>" names only what
+     that carries it is first built in code, and carried from there. „`<what moves>`" names only what
      moves in that scene by itself, as „Depth pictures" → „Its loop" says (steam rising, a curtain
      stirring, light and leaf shadows shifting, rain running down a window), so a visitor sees it
      move at first glance and nothing in it is made up. The footage tool closes the clip `animate`

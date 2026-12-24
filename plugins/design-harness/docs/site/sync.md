@@ -163,7 +163,7 @@ a page that drops a true selling point costs the owner more than one that is a w
 fresh background agent, which has seen neither table, is given the app's roots to start from and
 one list: every row marked new, gone, changed or in doubt, and two capabilities no change touched,
 whose answer is known to be yes, in no order and with no mark. Each is a plain question: „Can a
-customer of this product <do this> today?", or, for a changed row, „<How does this work> today?",
+customer of this product `<do this>` today?", or, for a changed row, „`<How does this work>` today?",
 naming neither the old way nor the new, and saying that „today" is the code as it stands in this
 tree, released yet or not. It searches the repository but for what would tell it the answer
 expected: the sites' roots, the product facts, the records and the git history. It answers each
@@ -227,8 +227,8 @@ capability is worth. It is drawn once Step 7 is done.
 
 **The two questions**, in one call, only where a row above calls for one:
 
-1. **A page whose subject is gone** — „<What the page was about> is no longer in the product. Take
-   <page> down?": „Take it down, and send its visitors to <the nearest page>" first and marked
+1. **A page whose subject is gone** — „`<What the page was about>` is no longer in the product. Take
+   `<page>` down?": „Take it down, and send its visitors to `<the nearest page>`" first and marked
    „(Recommended)", then „Keep it as it is for now", whose description says that the page goes on
    stating what is untrue. Several such pages are one question that lists them.
 2. **A customer's quote that is no longer true** — the quote, its page and what changed in the

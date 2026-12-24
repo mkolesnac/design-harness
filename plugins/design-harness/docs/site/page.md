@@ -68,7 +68,7 @@ the card.
   visitor is known, none: the arguments then answer, in their first section, what the facts'
   benefits put an end to. So too for a visitor whose frustration the owner struck at this
   creation's message question: none is drafted in its place. The drafts go into
-  `<scratchpad>/frustrations.md`, one per visitor, each marked „(drafted by Claude, <date>)". The
+  `<scratchpad>/frustrations.md`, one per visitor, each marked „(drafted by Claude, `<date>`)". The
   hooks agent and the argument agent are given them beside the facts and read them as lines of the
   facts. Nothing stops for them: step 4 prints them, and the build writes them into the facts (5,
   below).
@@ -117,12 +117,12 @@ the card.
     published (behind a switch that is off by default, for the company's own staff, a placeholder
     in its place) stays off the page, unless the product facts state it. The material agent
     returns it with the unreleased ones, marked so, and it is named as left out where the next
-    bullet names the others: „<Capability> is switched off for your customers, so the page does
+    bullet names the others: „`<Capability>` is switched off for your customers, so the page does
     not use it."
   - **Nothing is left out without asking.** A capability of the facts or a point that the run
     would keep off the page for a doubt of its own (too new, not checked) stays in too. Each
     capability that is not published yet, or that the run doubts, is named to the owner. On the
-    homepage the message question names it in its own text, with what they can do: „<Capability>
+    homepage the message question names it in its own text, with what they can do: „`<Capability>`
     is not in the published version yet: publish that before the site goes live, or type under
     Other which version you pick and that it is to be left out." One that no argument carries,
     because others sell better, is named there as left out for that reason, to be asked for. An
@@ -777,7 +777,7 @@ On the homepage the owner chooses between whole pages:
      choice between pictures is made on one sheet");
   3. what the owner may have to correct, only where there is any: each frustration the run drafted
      (3 → „A visitor with no frustration in the facts is given one first"), and each one a version
-     answers that the product facts mark „(drafted by Claude, <date>)", in full and called a
+     answers that the product facts mark „(drafted by Claude, `<date>`)", in full and called a
      guess; in one sentence, the selling points of the material the product facts lack, used by an
      argument or not (3 → „The material"), each in a few words, with the doc they were read in and
      that the build adds them to the facts; and, by its number, each version with a line the

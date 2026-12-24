@@ -7,7 +7,7 @@ A candidate is a copy when someone who knows a reference site would say at a gla
 
 Answer in English, for each candidate by its file name:
 
-1. **Copy or its own** — „copy of <reference file name>", or „its own".
+1. **Copy or its own** — „copy of `<reference file name>`", or „its own".
 2. **What it shares** — for a copy, exactly what it takes from that reference (the colours, the type, the lead, the move), in one line; for its own, the reference it is nearest to and the one thing they share, or „none".
 
 Answer only from the pictures. Do not search for or open any other file.

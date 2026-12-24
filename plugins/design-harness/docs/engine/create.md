@@ -209,7 +209,7 @@ entry its page and its note.
 
 One `page` job per entry of the queue, in its order, none asked anything. Each finds in the
 creation's `run.md` the entry's note, the homepage's message, and what the owner left out or struck
-at the homepage, which stays out of these pages too. Its section, „6 — Page: <page>", holds what it
+at the homepage, which stays out of these pages too. Its section, „6 — Page: `<page>`", holds what it
 built, what it chose at each choice with the runner-up, the interactive element, what needs the
 owner, the findings left open and the detector's lines, and is saved by that name. One line tells
 the owner which page is done and which is next. A word of theirs about the pages to come changes the

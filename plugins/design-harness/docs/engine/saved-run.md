@@ -19,14 +19,14 @@ another window. With none, it goes on and says nothing of it. Where the owner as
 to go on with one that has already reported, `run list --all` names it.
 
 **The question.** Where there is one, one `AskUserQuestion` call, one question, asked before any
-other, written for an owner who may have forgotten it: „You have unfinished work: <what, in plain
-words>, from <when>. <What is done, and what the owner picked>. <What is left>. Go on with it?" — no
+other, written for an owner who may have forgotten it: „You have unfinished work: `<what, in
+plain words>`, from `<when>`. `<What is done, and what the owner picked>`. `<What is left>`. Go on with it?" — no
 step numbers, no file names. Its options:
 
 - „Continue (Recommended)" — its description names the step it goes on at, in plain words →
   „Going on with a run", below;
 - „Start fresh" — its description says what goes: „Throws away its drawings" and, where it has a
-  branch of its own (`run list` says where it is not), „and its unfinished branch <branch>, with
+  branch of its own (`run list` says where it is not), „and its unfinished branch `<branch>`, with
   what is built on it", then „and starts this from the beginning." → `design-harness run discard
   <id>`, then the creation starts from its beginning, with the words typed now, or, with none, the
   saved request;

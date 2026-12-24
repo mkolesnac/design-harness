@@ -438,7 +438,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
   rely on" lists, and that section says what may change when. A change that renames,
   removes or changes the meaning of anything on it is avoided where an addition does the
   job; where it cannot be, it waits for a release whose tag's first number moves, which
-  the README's „Upgrading from <N>.x" section describes, each old name beside its new
+  the README's „Upgrading from `<N>`.x" section describes, each old name beside its new
   one. An addition joins the list in its own commit. `tests/interface.test.mjs` fails
   until the section says what the plugin now is.
 - **The owner's guide follows the procedure.** `docs/how-it-works.md` describes the
