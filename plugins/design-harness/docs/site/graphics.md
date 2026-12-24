@@ -315,7 +315,7 @@ repo before step 5.
   card, screen or word in it. Where it first appeared on a generated language pair, that region
   of the pair goes in as `--ref`, the way a comp's picture region is made into a picture
   (`docs/engine/directions.md` → „Drawing a direction" → „Code or picture"). One of the
-  visitor's world that leads the hero is then drawn with depth, with its own loop
+  visitor's world that leads the hero then takes the form its card names
   (`docs/site/pictures.md` → „Depth pictures").
 - **In a section whose first screen the run does not draw,** the picture agent makes it after
   the synthesis with `design-harness image generate`, in the style the site's photographs are

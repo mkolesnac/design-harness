@@ -143,20 +143,22 @@ frames, filmed as `docs/site/graphics.md` → „How a motion is filmed" says.
 
 ## Depth pictures
 
-A generated picture of the visitor's world — a painting, an illustration or a photograph — that
-leads a hero on a first screen the run draws (`docs/site/graphics.md` → „A generated picture on
-the page") is drawn with depth: the page draws it in a `<canvas>`, each part shifted by how near
-it is, so that as the pointer crosses the hero its near parts move more than its far ones, as a
-view does when the head moves; and it plays its scene's own motion, a loop the run makes. It is
-the lead itself seen in depth, not an effect laid over the page. A picture of the app, or of what
-the product makes, is not one: its words would swim. A picture further down the page is a still
-or a clip in its frame (above, „Clips") unless its card names it a depth picture and what the
-depth adds there, or a hero that opens into the next section carries it into its place
-(`docs/site/graphics.md` → „A hero that opens into the next section"); the hero's picture in a
-run that draws no first screen stays as it stands. Both its map
-and its loop need `imageKeys.FAL_KEY`: without it the hero carries its picture as a still
-(`docs/site/graphics.md` → „Without image generation"), and the report says what the key would
-add.
+**A hero led by a picture is one scene with its words.** A painting, an illustration or a
+photograph lying flat behind the headline, or in a box beside it, is the safe hero, and is not
+taken. How picture and page become one thing is open, and chosen as `docs/site/graphics.md` → „How
+a form is chosen" says: the scene seen in depth, or playing its own motion; the words standing in
+it, behind something in the foreground or on a surface of it; its light changing through the day
+or with the pointer; a part of it leaving its frame; a picture the scroll goes into or alters; a
+still composed round the words so that neither stands without the other; or something nobody has
+listed. The hero's picture in a run that draws no first screen stays as it stands.
+
+**A depth picture** is one of these: the page draws the picture in a `<canvas>`, each part shifted
+by how near it is, so that as the pointer crosses the hero its near parts move more than its far
+ones, as a view does when the head moves; and it plays its scene's own motion, a loop the run makes.
+A picture of the app, or of what the product makes, is not one: its words would swim. A picture
+further down the page is one only where its card says what the depth adds there. Both its map and
+its loop need `imageKeys.FAL_KEY`: without it the hero carries its picture as a still
+(`docs/site/graphics.md` → „Without image generation"), and the report says what the key would add.
 
 - **Its loop** is made in the run, the owner's word not asked: one of the two generated moving
   pictures `docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
