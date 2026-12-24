@@ -299,8 +299,8 @@ those files under the same numbers.
     staged as well. A ground is never swapped by turns for its own sake. A page that keeps one
     ground from the hero to the close is a plan only where its row says what holding it tells this
     visitor that a turn would not, or where the owner's words or `PRODUCT.md` pin the ground.
-  - **Each meeting of two sections is chosen**, one of them a seam at least
-    (`docs/site/graphics.md` → „Where two sections meet"), in the look's kind, where it has one.
+  - **Each meeting of two sections is chosen**, an edge or a seam
+    (`docs/site/graphics.md` → „Where two sections meet"), a seam in the look's kind, where it has one.
   - **What the visitor can do** is looked for in every section whose material, examples counted, holds more than a
     still shows; a part named here is built with its screen, as one a card names is (3a → „where it
     moves"), and has passed the removal test.
@@ -427,11 +427,10 @@ A direction is written one sentence per part, and the parts hold together as one
   is the default, and a direction that departs from it says so;
 - **its grounds** — what the page stands on and how its sections are told apart; every ground clears
   1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); how one section gives way to the
-  next (`docs/site/graphics.md` → „Where two sections meet"), flat blocks cut off at straight edges
-  all down the page being no direction's answer; the kind it takes, chosen as „How a form is chosen"
-  there says, and what that adds, the three directions taking three kinds; where a ground is loud,
-  which block, band or field it is, and which quiet ground carries the running text („Loud colour is
-  spent, never spread");
+  next (`docs/site/graphics.md` → „Where two sections meet"): at an edge, or in a seam, its kind
+  chosen as „How a form is chosen" there says, and why; where a ground is loud, which block, band or
+  field it is, and which quiet ground carries the running text („Loud colour is spent, never
+  spread");
 - **its texture** — the surface its pictures and grounds carry, seen close up: clean and flat, a
   film grain or noise over a gradient or a photograph, soft focus, paper, gloss or glass, or
   another its idea asks for; chosen, like every part, for the direction's own idea of this
@@ -477,8 +476,8 @@ A direction is written one sentence per part, and the parts hold together as one
   own (`PRODUCT.md` → Users). A field of characters is a picture made of glyphs, never the type's
   voice nor gradient text; where its glyphs are monospace, the why its card gives earns it on the
   „Refuse" list's monospace item (`docs/site/core.md` → 3 → „The „Refuse" list on this site"). A
-  painting, an illustration or a photograph of the visitor's world that leads the hero is
-  one scene with its words, in a form chosen for it (`docs/site/pictures.md` → „Depth pictures");
+  painting, an illustration or a photograph of the visitor's world that leads the hero takes
+  a form chosen for it (`docs/site/pictures.md` → „Depth pictures");
 - **its header** — the one frame every page shares and the first thing on every screen, so each
   direction arranges it from its own idea of the page: what the bar is (its surface on the canvas
   and how it meets the hero), which doors it holds and where, the main door among them, the way

@@ -143,14 +143,14 @@ frames, filmed as `docs/site/graphics.md` → „How a motion is filmed" says.
 
 ## Depth pictures
 
-**A hero led by a picture is one scene with its words.** A painting, an illustration or a
-photograph lying flat behind the headline, or in a box beside it, is the safe hero, and is not
-taken. How picture and page become one thing is open, and chosen as `docs/site/graphics.md` → „How
-a form is chosen" says: the scene seen in depth, or playing its own motion; the words standing in
-it, behind something in the foreground or on a surface of it; its light changing through the day
-or with the pointer; a part of it leaving its frame; a picture the scroll goes into or alters; a
-still composed round the words so that neither stands without the other; or something nobody has
-listed. The hero's picture in a run that draws no first screen stays as it stands.
+**How a picture leads a hero is chosen**, as `docs/site/graphics.md` → „How a form is chosen" says.
+A painting, an illustration or a photograph lying flat behind the headline, or in a frame beside it,
+is the plain form. Others make picture and words one scene: the scene seen in depth, or playing its
+own motion; the words standing in it, behind something in the foreground or on a surface of it; its
+light changing through the day or with the pointer; a part of it leaving its frame; a picture the
+scroll goes into or alters; a still composed round the words so that neither stands without the
+other; or something nobody has listed. The hero's picture in a run that draws no first screen stays
+as it stands.
 
 **A depth picture** is one of these: the page draws the picture in a `<canvas>`, each part shifted
 by how near it is, so that as the pointer crosses the hero its near parts move more than its far

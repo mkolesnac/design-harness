@@ -116,16 +116,16 @@ that is right in every part goes wrong. So the look is written quiet, whatever
 - **Room before lines:** groups are told apart by space, then a thin line, and only then by a box.
 
 **One thing of its own.** Lists and forms in a component kit's usual dress are the app any product
-could have, and that is not taken; ornament spread over it gets in the way. So the look has one
-thing that makes it this product's. The agent sets down **three of different kinds**, a line
-each, drops any that would suit another product as well, takes the one that does most for the
-people at work, and says why it fits here. The kinds are open: the main record drawn as the thing
-it is in the trade; a small drawing made of the user's own records (in an invoicing app for
-translators, a row of short strokes, one for every hundred words counted); a voice in the type or
-the figures; a material or a shape the navigation or the head of a screen is made of; what happens
-at the moment the job is done; a picture where nothing is there yet; or something nobody has
-listed. None is the usual one. Whatever it is, the look says where it stands and where it never
-does, and:
+could have, and ornament spread over them gets in the way. So the look is searched for one thing
+that makes it this product's. The agent sets down **three of different kinds**, a line each, drops
+any that would suit another product as well, and takes the one that does most for the people at
+work, or none where each would only be in their way: the look's type, colour and spacing carry it
+then. It says why. The kinds are open: the main record drawn as the thing it is in the trade; a
+small drawing made of the user's own records (in an invoicing app for translators, a row of short
+strokes, one for every hundred words counted); a voice in the type or the figures; a material or a
+shape the navigation or the head of a screen is made of; what happens at the moment the job is done;
+a picture where nothing is there yet; or something nobody has listed. None is the usual one. Where
+one is taken, the look says where it stands and where it never does, and:
 
 - **It comes from what the product works with**, not from a shelf of patterns.
 - **It never outshouts what the user came to read.** With the eyes half shut, the user's data and
@@ -177,7 +177,7 @@ pictures and one sentence on who uses the app, each say:
 
 - what the eye meets first, second and third, and whether that is the screen's one thing; then
   everything else that calls for attention, and which of it could be quiet;
-- whether the thing of its own gets in the way, goes unnoticed or belongs;
+- whether the thing of its own, where it has one, gets in the way, goes unnoticed or belongs;
 - whether anything looks unfinished, taken from a starter, or bare;
 - what does not line up, and which spaces, sizes or tones are off;
 - what other product this could be, and what gives it its own face.
