@@ -84,7 +84,7 @@ with its `DESIGN.md` as the look.
     rows" says, a link to a screen outside the sample named not judged. A finding that
     changes how a thing is named on the screens and in the e-mails alike joins the
     surface-wide tier; every other e-mail finding joins the screen queue;
-  - and it names a one thing for each sampled screen, which step 6's screen readers —
+  - and it names a one thing for each sampled screen, which step 6's first-time readers —
     one per sampled screen, in the state it was captured in — are compared against.
 - **The journeys: the path reader's tasks** (`docs/ui/core.md` → 3 → „The path reader") are
   the main things the area's users come to do at the moments that passage names, two or

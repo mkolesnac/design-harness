@@ -130,22 +130,19 @@ Then each candidate has one standing:
 - **proposed** — its destination a record, the records not holding it yet;
 - **held** — named with where, and not proposed (step 8);
 - **named only** — a destination of step 8 that writes no record (its last two items,
-  and its passage on a procedure that files the owner's reactions at steps of its own,
-  but for the anchors that passage hands to this skill, which are proposed; and a
-  reaction on a surface that keeps no gallery, a README), with that
-  passage; and a choice that fits no item of step 8's routing (an argument
-  picked as text; a recommended option taken at a stop whose options are not pictures
-  or compositions, such as a blocked finding's narrower fix where the rule it kept is no record's — a
-  ruling in a comment), with that reason. A
-  direction or a picture picked is a reaction (step 8's first item) whether or not it
-  was the recommended option;
+  and its passage on a procedure that files the owner's reactions at steps of its own, but for
+  what that passage hands to this skill, which is proposed; and a reaction on a surface that
+  keeps no gallery, a README), with that passage; and a choice that fits no item of step 8's
+  routing (an argument picked as text; a recommended option taken at a stop whose options are
+  not pictures or compositions, such as a blocked finding's narrower fix where the rule it
+  kept is no record's — a ruling in a comment), with that reason. A direction or a picture
+  picked is a reaction (step 8's first item) whether or not it was the recommended option;
 - **not filable** — a reaction to a picture that no longer exists. A reaction is filed
   as pictures only where the picture it was about is still at hand: a capture in the
-  run's scratch folder, a screenshot this session took of it before the change, where its
-  file is still there (for an anchor, only one at the judging viewport's width that holds
-  the section or the piece whole), or the page as built where the reaction is to what is
-  built now. Otherwise it is named in
-  the report as not filable, with what is missing;
+  run's scratch folder, a screenshot this session took of it before the change, where its file
+  is still there (of a section or a piece, only one that holds it whole), or the page as built
+  where the reaction is to what is built now. Otherwise it is named in the report as not
+  filable, with what is missing;
 - **answered earlier** — listed at an earlier `/design-harness:lessons` of this
   session (a run's step 8 included) and answered „Write it" or „Leave it" there: never
   proposed again, and counted in the report — one written then is reported as answered
@@ -171,12 +168,10 @@ a „Leave it" writes nothing:
 - a reaction's pictures are copied from where Step 2 found them (the page as
   built captured anew, with the capture tool the procedure's step 2 uses for the surface, from
   a dev server started as `docs/engine/steps.md` → 1 → „The surface's dev server" says
-  and stopped after) into the verdict folder — an anchor's into the folder the site's
-  passage names, `anchors/sections/` for a section and `anchors/` for a piece, cropped
-  as that passage says — made first where it is not there
-  (`mkdir -p`), each picture copied with `cp`, every path written out
-  (`docs/engine/steps.md` → „Who does what") — with a line in the gallery's `README.md`:
-  the picture, the reaction in the owner's words, the date;
+  and stopped after) into the verdict folder, a section or a piece cropped whole, the folder
+  made first where it is not there (`mkdir -p`), each picture copied with `cp`, every path
+  written out (`docs/engine/steps.md` → „Who does what") — with a line in the gallery's
+  `README.md`: the picture, the reaction in the owner's words, the date;
 - every other lesson is written as its item of step 8 says, in the owner's words where
   that item asks for them.
 

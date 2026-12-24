@@ -32,8 +32,8 @@
 export const DEFAULT_MAX_AGE_DAYS = 30;
 
 /**
- * Below this many product crops, or from fewer sites, the craft-bar readings place
- * nothing: the plugin's `defaults.craftBar.minCrops` and `defaults.craftBar.minCropSites`.
+ * Below this many product crops, or from fewer sites, a site's pictures from the store are
+ * cut again: the plugin's `defaults.craftBar.minCrops` and `defaults.craftBar.minCropSites`.
  * The same floor holds for the section crops, over their own count.
  */
 export const MIN_CRAFT_CROPS = 6;
@@ -185,7 +185,7 @@ export function missingParts(parts, need) {
 }
 
 /**
- * The craft bar's product crops against the readings' floor (`minCrops` from
+ * The craft bar's product crops against the floor (`minCrops` from
  * `minSites` sites), over every site whose crops are done: `{ crops, sites, met }`.
  * `sections: true` counts the section crops instead, against the same floor.
  */

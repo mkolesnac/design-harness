@@ -1,21 +1,23 @@
 # The site's blind readings and the craft bar
 
 Read by the agent that prepares a reading — the capture agent on today's page, a page's first
-screens and the built page; the directions agent on the coded pair's pieces; the picture agent
-on its own piece — for the sections its prompt names, and by Assessment A for the section tests.
-The orchestrator reads „Every picture of the app is read blind", „Every section is read blind,
-whole" and „Judged against the calibration gallery, not counted" once, before the first reading
-whose answers it acts on; when each reading runs and what follows from it is `docs/site/core.md`
-→ 3 → „The readings, and who acts on them". `<s>` is the run's surface.
+screens and the built page; the picture agent on its own piece; the directions agent on the
+looks' renders and the coded pair's pictures — for the sections its prompt names, and by
+Assessment A for the section tests. The orchestrator reads „Every picture of the app is read
+blind", „Every section is read blind, whole" and „Judged against the calibration gallery, not
+counted" once, before the first reading whose answers it acts on; when each reading runs and
+what follows from it is `docs/site/core.md` → 3 → „The readings, and who acts on them". `<s>` is
+the run's surface.
 
 ## How a reading is made
 
 A blind reader judges what a visitor sees, because a reviewer who has read a brief or a spec
 fills in what a visitor cannot. Each is a separate call of `design-harness blind-read --question
 <name>`, which reads no CLAUDE.md and no file but its pictures: it has not seen the brief, the
-first screens, the spec, a component's header comment, the product facts, the page's words (but a real result's heading and
-lead, where a reading below names them) or another reader's answer. The agent that captured the pictures prepares them; the orchestrator
-runs the reading, but where a passage gives it to the directions agent.
+first screens, the spec, a component's header comment, the product facts, the page's words (but
+a real result's heading and lead, where a reading below names them) or another reader's answer.
+The agent that captured the pictures prepares them; the orchestrator runs the reading, but where
+a passage gives it to the directions agent.
 
 - **Each picture reaches the reader as its own file at its own size**, never shrunk onto a
   sheet, where a reader judges the shrinking and the cut edges instead of the finish.
@@ -39,17 +41,8 @@ card or frame, a sample picture, filler words: the same passage); says that it l
 placeholder, a ready-made template or something made by AI, naming what in it does; calls it only
 a card of text; or, while the product is not open yet and nothing of it is at hand
 (`docs/site/graphics.md` → „Every picture of the app starts as a brief" → „The screen"), calls it
-a real app piece. This reading judges whether a piece is understood and is the real thing, not how
-much it holds: a redraw that adds to a piece to answer it is put beside the craft bar's pictures
-again.
-
-**The hero's picture, with its headline** (`--question headline`): a separate reader gets the
-hero's first screen alone. Where its picture is a picture of the app, it says whether the
-picture shows the headline's claim happening or, where the headline names the visitor's problem,
-that problem or what ends it; a piece that reads on its own but shows another claim (a list of
-clients beside a headline about getting paid), or only part of it, fails. A hero led by a
-photograph, an illustration or an atmosphere claims nothing about the product; the reader says,
-in its own words, whether it suits the headline and the site's visitor (`PRODUCT.md`'s Users).
+a real app piece. This reading judges whether a piece is understood and is the real thing, not
+how much it holds.
 
 An interactive element's readings are information (`docs/site/interactive.md` → „On the page").
 A picture of the visitor's world, a field drawn in code and a seam between two grounds are no
@@ -157,75 +150,13 @@ the calibration gallery".)
 space and ground alone, larger or drawn together with the section beside it, or its point goes to a
 neighbour (`docs/site/copy.md` → „The argument agent").
 
-## Beside the craft bar
-
-How finished our pictures look, and only that. Every picture of the app and every graphic built in
-the page — a number on a field, a loop that moves; a field drawn in code, a seam, a motion its card
-names for the screen's composition alone and a picture of the visitor's world aside — is cropped at
-the judging viewport (a moving one as its filmstrip's frames), whole, with the ground it stands on
-and whatever of it lies past that ground's edge, and clear of the words beside it, since a crop of
-one element's box cuts a piece laid across its ground and the reader names the cut. It is ranked
-among the craft bar's product pictures and graphics (the snapshot's crops: „The craft bar, looked
-at"), each of which is a picture of a product or a designed graphic rather than a company's
-customer photographs alone.
-
-- **The set.** At least `defaults.craftBar.minCrops` craft-bar crops must remain, from at least
-  `defaults.craftBar.minCropSites` of the sites; where fewer do, the readings place nothing in
-  that set and the report says so. Hidden among them are the **anchors**: four rejected
-  pieces, drawn at random from the calibration gallery's `anchors/` folder, the ones the owner
-  turned down; where fewer are filed, all of them, and the pictures the plugin ships make up the
-  four, so a site's first run is placed too. The agent that cut our crops makes both
-  readings' folders in one call of `design-harness blind-set`, once it has opened every crop,
-  which copies, shuffles and names every picture and draws the anchors; its key stays outside
-  them.
-- **Two readings** (`--question rank`), each in an order and under names of its own: every
-  picture from the most finished to the least with one line of reason each, any that looks cheap
-  or unfinished beside the rest with exactly what makes it so (the ground, the object on it, the
-  type, the spacing, the amount of text) or that none does, and for each the single change that
-  would most raise it.
-- **Trusted or not.** A reading is trusted when every anchor ranks below the median of the craft
-  bar's pictures in it. One that is not is taken once more in a new order. Places come from the
-  trusted readings alone; where none ends trusted, no place is given, and the print says the
-  readers could not be trusted there, naming where the anchors landed. Readings agree with one
-  another and with the owner on how the craft bar ranks above the owner's rejected pieces far
-  more than on which pieces they name cheap or unfinished.
-- **The place, printed.** Each piece of ours gets its place averaged over the trusted readings,
-  beside the median of the craft bar's pictures averaged over the same readings: above the
-  median it stands among the craft bar's better half, below it, under. It is printed with each
-  reading's own place, since the readings disagree by several, the single change each named, the
-  reasons for the pictures ranked above it and any cheap-or-unfinished names.
-
-## Each section beside the craft bar
-
-A picture ranked alone says nothing of what lies between the pieces — the section's ground, its
-spacing and alignment, its type and the steps between its sizes, how much text it holds — and a
-section carried by type, a number or a quote holds no piece at all. So every section of a page
-is also put beside the craft bar's sections for how finished it looks, and only for that.
-
-- **The set,** one per page at each point: every section of ours on that page (the section crops
-  the section reader reads at that point, whole at the judging width), every craft-bar section
-  crop (the snapshot's `section-crops/`, their floor the crops'), and four sections the owner
-  has turned down for how finished they look, drawn at random from `anchors/sections/`, or all
-  of them where fewer are filed. **With none filed, the readings are not run**, and the print
-  says so in one line, naming how a section becomes an anchor. Made with `design-harness
-  blind-set --sections`.
-- **Two readings** (`--question section-rank`), trusted, taken again or left out as „Beside the
-  craft bar" says.
-- **The place, printed** as a piece's is. The page gets one line: how many of its sections stand
-  above the craft bar's median, of how many. What is compared between two points is above or
-  below the median, not the rank. At step 6 a built section's place stands beside its first
-  screen's at C, where the run drew it, and beside its own at the diagnosis only where it
-  carries exactly the proofs one section of the earlier page carried, under the same heading or
-  the one a fix rewrote it to; every other built section — new, joined, split, narrowed — is
-  named so, in those words, its places not like-for-like.
-
 ## The craft bar, looked at
 
 The craft bar is the reference sites of `PRODUCT.md` → „The craft bar" (`config show` prints
 them as `surfaces.<s>.craftBar`). The capture agent takes them into the run's craft-bar snapshot
 (below, „The craft-bar store"), only the parts the run reads and the store lacks. A capture of a
 site goes to no image generator. With „The craft bar" absent or empty the run looks at none:
-every part below is skipped, step 4 says so, and the craft-bar readings place nothing.
+every part below is skipped, and step 4 says so.
 
 - **The homepage** (`home/`), top to bottom: `design-harness mock-shots --surface <s> --base
   <site> --pages / --viewports <the judging viewport> --slices --dismiss-consent` (a site whose
@@ -255,11 +186,6 @@ every part below is skipped, step 4 says so, and the craft-bar readings place no
   once as it enters the view shows finished in its slice and is not filmed. `crops/done.md` is
   written once every one is cut, saying how many were cut and how many filmed — none, for a site
   that shows none.
-- **Its sections, cut whole** (`section-crops/`), where the gallery's `anchors/sections/` holds
-  a section: every section its list names, from its heading to its last element, its box read
-  with `design-harness measure --surface <s> --base <site> --pages / --select <the section's
-  selector, read from the site's markup>` at the judging width, cut with `design-harness crop`
-  from the homepage's full-page capture; then `section-crops/done.md`.
 - **Its type and density** (`type.md`), measured, not judged by eye: on its homepage at the
   judging viewport and at the owner's width (the first of `surfaces.<s>.viewports.owner`; the
   judging one alone where that list is empty), `design-harness measure --surface <s> --base
@@ -300,13 +226,6 @@ floor of a round's quiet one and, under a note that asks for less, of every dire
 measures how much the sites carry: the directions agent reads it for how much, never for what to
 take, and what moves on the sites for how well it moves, never for how much a direction must.
 
-With it, the capture agent copies the likeness reading's references (`docs/site/look.md` → 3 →
-„B. The language"): each site's first three slices, `home/index-<width>-s01.png` to `-s03.png`,
-or, where its `notes.md` names one of them covered, the first three it does not, into
-`<scratchpad>/likeness/references/` as `r1.png`, `r2.png` …, the folder made first with `mkdir
--p`, every path written out, and the site of each into `<scratchpad>/likeness-key.md`, outside
-it.
-
 ## The craft-bar store
 
 The captures are kept between runs, since the sites change far more slowly than runs come:
@@ -315,24 +234,24 @@ The captures are kept between runs, since the sites change far more slowly than 
 tables, and no run's reading of them.
 
 - **Start with** `design-harness craft-bar snapshot <scratchpad>/craft-bar --need <parts>`, the
-  parts this run reads: `home` and `sections` on every run that reviews or draws a page; `crops`
-  where it puts a picture of the app beside the craft bar or renders directions; `section-crops`
-  where it puts the page's sections beside the craft bar's; `type` where it renders directions
-  or first screens or builds; `page:<kind>` where `docs/site/page.md` → 2b, item 7 takes it.
-  That copies each site's capture under `defaults.craftBar.maxAgeDays` days old into a folder
-  per site and prints what each still lacks, exiting 3 while anything is (a list to take, not a
-  failure).
+  parts this run reads: `home` and `sections` on every run that reviews or draws a page;
+  `crops` where it renders directions, or where the gallery's `README.md` says the craft bar's
+  pictures are not cut yet, or where it builds a motion judged beside the craft bar's moving
+  pieces (`docs/site/graphics.md` → „How a motion is filmed"); `type` where it renders
+  directions or first screens or builds; `page:<kind>` where `docs/site/page.md` → 2b, item 7
+  takes it. That copies each site's capture under `defaults.craftBar.maxAgeDays` days old into
+  a folder per site and prints what each still lacks, exiting 3 while anything is (a list to
+  take, not a failure).
 - **Take only that,** into those folders as the section above says (`--dismiss-consent`, and any
   consent `--css` the printed notes give, reused), then run `design-harness craft-bar save` on
   the same folder, which writes what was taken back to the store.
 - **A later step that needs a part the snapshot lacks** calls `snapshot` again with that part
   and `save` after. Every step reads the craft bar from the snapshot alone, so what the
   diagnosis read is what step 6 reads whatever another run saves meanwhile.
-- **Crops under the floor** once no site has crops left to take: `snapshot` lists each site
-  whose crops came from the store to cut every product picture its slices show again, once per
-  capture, its `crops/frames` emptied first and each graphic caught in motion filmed again;
-  where they stay under it, the readings place nothing. A crop left out as cut is deleted from
-  the snapshot, and `save` drops it from the store. The section crops are held to the same
-  floor.
+- **Too few crops** (`defaults.craftBar.minCrops` from `defaults.craftBar.minCropSites` sites), once
+  no site has crops left to take: `snapshot` lists each site whose crops came from the store to cut
+  every product picture its slices show again, once per capture, its `crops/frames` emptied first
+  and each graphic caught in motion filmed again. A crop left out as cut is deleted from the
+  snapshot, and `save` drops it from the store.
 - **Where the user's notes say a craft-bar site has changed,** its first `snapshot` takes it
   afresh (`--refresh <site>`).

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * blind-set — the picture sets for the craft-bar readings of a site design run: ours,
+ * blind-set — no design run uses it any more: it is kept until the next major release for
+ * projects that call it. It makes the picture sets for a blind ranking of ours,
  * the craft bar's crops and a random draw of the owner's rejected anchors, each picture
  * at its own size, re-encoded as PNG so no format tells a side, under neutral names
  * (p01.png …) in a shuffled order of each reading's own — one folder per reading, the

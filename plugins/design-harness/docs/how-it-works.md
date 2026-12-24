@@ -509,7 +509,7 @@ the numbers of those to leave. Only what you approve is written, in your words.
 | A colour, a size: "the background is pure white" | `DESIGN.md` |
 | A rule for how runs go: "sign in as the demo account" | `PRODUCT.md`, "Design-run instructions" |
 | A reaction to a picture or a screen of your app: "too loud" | `calibration/`, as the picture itself |
-| A section or picture of your site you called cheap or unfinished | `calibration/anchors/`, as the picture itself. Later runs use it as an example of what is not good enough. Until there are four, the plugin's own examples fill in |
+| A section or picture of your site you called cheap or unfinished | `calibration/wireframe-like/`, as the picture itself. Later runs use it as an example of what is not good enough |
 
 Picking one of the looks never becomes a rule about design in general. If you go on changing the
 design after the report and end the session without saying that the work is done, type
@@ -539,12 +539,12 @@ This is how the homepage of a new site gets its text, and any page made from not
 2. **Separate writers write it**, a writer for each version of the homepage and one for any other
    page. A writer is told what your visitors want and what they get, never how the product works,
    because a writer who knows that explains it. They write short, everyday sentences.
-3. **Test readers read them.** An editor marks lines an established company would be embarrassed
-   to publish. A first-time reader says what the product is and why they would want it. For the
-   homepage, three more rank all the versions.
-4. **The homepage's first in the ranking is polished**, and the looks are drawn with its words.
-   If you pick another on the homepage, that one is polished before the page is built. On any other page the
-   one version is polished and used without a question.
+3. **Test readers read them.** A first-time reader says what the product is and why they would want
+   it. For the homepage, two more rank all the versions.
+4. **The homepage's first in the ranking is polished**, and the looks are drawn with its
+   words. The finished text gets one last check, which marks sentences that sound translated
+   or written by an AI. If you pick another on the homepage, that one is polished before the
+   page is built. On any other page the one version is polished and used without a question.
 
 A test reader is a guess at a visitor, not evidence. The order rests on real evidence first
 where you give any.

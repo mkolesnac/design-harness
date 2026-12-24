@@ -9,6 +9,5 @@ Answer in English, quoting headings exactly as written:
 3. **Pictures and effects** — for each picture, glow, pattern, texture or other effect you noticed, named by its section's heading, one word and one line on why: `helped` (you understood or believed something because of it, or it led your eye to what matters), `would not miss` (the page would tell you the same without it) or `in the way` (it pulled you from the words or the picture that matter, or made them hard to read).
 4. **Only looks** — each section that has something to look at and nothing you could repeat to a friend. If there is none, say „none".
 5. **The next step** — what the page wants you to do next, and where you would do it. If you cannot tell, say so.
-6. **Would you take it?** — yes or no, and the one thing on the page that decided it.
 
 Judge what the page tells you, not how beautiful it is. Answer only from the pictures. Do not open any other file.

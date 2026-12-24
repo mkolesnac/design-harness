@@ -79,12 +79,11 @@ of a README written whole or its pictures must be or keep, or how the recommende
 picked). Read every hunk against them where the diff
 touches `docs/site/`, `docs/ui/`, `docs/readme/`, `docs/engine/steps.md`,
 `tools/questions/`, `setup/templates/PRODUCT.template.md` (its Voice binds a page's
-lines), or a tool a run draws or reads with (`blind-read`, `blind-set`, `image`,
-`interaction-check`, `page-mock`, `mock-shots`, `option-sheet`, `copy-sheet`, `evaluate-copy`, `md-preview`,
-`readme-pictures`, `doc-rules`). A change that only
-deletes a superseded passage, repairs a reference or moves text needs no trial. Name in the
-report which kinds the change is. Where it is none, name the files of that list it touches
-and why none of the seven applies.
+lines), or a tool a run draws or reads with (`blind-read`, `image`, `interaction-check`,
+`page-mock`, `mock-shots`, `option-sheet`, `copy-sheet`, `evaluate-copy`, `md-preview`,
+`readme-pictures`, `doc-rules`). A change that only deletes a superseded passage, repairs a
+reference or moves text needs no trial. Name in the report which kinds the change is. Where it
+is none, name the files of that list it touches and why none of the seven applies.
 
 **For each kind the change is:**
 
@@ -171,21 +170,18 @@ and why none of the seven applies.
      versions. Its options are „Good enough" and „Only less bad". It says that after „No
      difference" or „Both are bad" either answer will do, since it is then not used.
 
-   Where the owner names a piece turned down for how finished it looks, file it into
-   `~/.cache/design-harness/trial/anchors/`.
 5. Run `trial.mjs reveal <folder> --pick <X|Y> --bar <good|less-bad>`, or after „No
    difference" or „Both are bad" `trial.mjs reveal <folder> --pick <same|bad>` with no
-   `--bar`. Read each sample's `places.md`, and tell the owner the key, the
-   verdict, and each arm's places beside the craft bar, or that the readings gave none. A
-   change that fails is reworked and tried again in a new folder, or dropped. So is an
-   `improves` change that won and was called only less bad: the problem it was for is not
-   solved. That one alone may land all the same, as the better text, where the owner says so.
+   `--bar`. Tell the owner the key and the verdict (of an `interactive` trial, each sample's
+   `notes.md` too). A change that fails is reworked and tried again in a new folder, or
+   dropped. So is an `improves` change that won and was called only less bad: the problem it
+   was for is not solved. That one alone may land all the same, as the better text, where the
+   owner says so.
 
-The commit's message carries the line `reveal` printed (the kind, the intent, the samples,
-the owner's answers and the verdict) and, beside it, each arm's places or that none were
-given. Where an `improves` change called only less bad lands on the owner's word, the message
-says that the problem it was for is still open. If the owner chose to skip at item 1, the
-message says which trial was not made, on the owner's word.
+The commit's message carries the line `reveal` printed (the kind, the intent, the samples, the
+owner's answers and the verdict). Where an `improves` change called only less bad lands on the
+owner's word, the message says that the problem it was for is still open. If the owner chose
+to skip at item 1, the message says which trial was not made, on the owner's word.
 
 ### The rules check
 

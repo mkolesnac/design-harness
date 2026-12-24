@@ -23,8 +23,7 @@
  * It fetches the HTML (no browser), so it reads what the page ships, not what
  * CSS hides; the framework preset's dev-only pieces (a dev toolbar) are
  * stripped first, as `page-mock` strips them. Use it on this worktree's own dev server,
- * never the project's deployed site; it also reads another site's words (a craft-bar
- * site's, for the register of a run's arguments).
+ * never the project's deployed site; it also reads another site's words.
  *
  * Exit codes: 0 every page read · 1 bad arguments or an invalid settings file · 2 a
  * page answered 4xx/5xx or could not be fetched (the others are still read and

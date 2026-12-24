@@ -76,13 +76,9 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   rounds (`docs/engine/steps.md` → 6, item 4).
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text (a row's
   neighbour cut by the window's edge aside); cropped alone (a real thing the product made, with its
-  section's heading and lead), the piece still makes sense; every picture of the app on the page —
-  new, redrawn, reframed or untouched — has its place beside the craft-bar sites' product pictures
-  read and reported, and one the build touched that ranks more than three places lower than before
-  the build is a miss (`docs/site/readings.md` → „Beside the craft bar"); a document drawn is its
-  template's text with the demo account's data, no placeholder, no row invented, and a real one
-  stands unchanged. Composed captures at their band: `docs/site/app-pictures.md` → „The scale,
-  measured".
+  section's heading and lead), the piece still makes sense; a document drawn is its template's text
+  with the demo account's data, no placeholder, no row invented, and a real one stands unchanged.
+  Composed captures at their band: `docs/site/app-pictures.md` → „The scale, measured".
 - **Generated pictures:** no lettering but the short words lying in the scene that the picture's
   sources record lists, each read letter by letter on the render (`docs/site/graphics.md` → „A
   generated picture of the app"); no person presented as a customer, a colleague or a real

@@ -11,7 +11,7 @@
  *        [--note "Colours, pictures and layout are chosen in the next step."] \
  *        --option "From job to invoice" copy/a.md --recommended \
  *             --for "A finished job becomes a sent invoice." \
- *             --readers "Ranked 1st, 1st and 3rd" --weak "No customer's word for it yet" \
+ *             --readers "Ranked 1st and 2nd" --weak "No customer's word for it yet" \
  *        --option "Today's text" copy/today.md
  *
  * --recommended, --for (what the version promises), --readers (what the readers who

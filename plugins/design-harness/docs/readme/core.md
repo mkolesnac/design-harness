@@ -412,16 +412,15 @@ The engine's step 6, with these:
    beside after, in each mode at the judging viewport (`design-harness option-sheet`). A
    README written whole has no before: its sheets are its first screen in each mode.
 2. **Assessment A**, as the engine says and as step 3 prompts it (on a README written whole,
-   for the first time); **in place of Assessment B**, `doc-rules` again (it must report
-   nothing) and one fresh agent, given the README as it now is, the lines that changed, each
-   that rests on the owner's word marked so, and the repository, which names every other
-   changed line the code contradicts, every command or path in one that is not there, and
-   every line left standing that a cut made wrong („both packages", „the third step", „as
-   above"); and **the 30-second reader again**, a fresh reading of the after
-   captures, copied under a neutral name of their own. FIRST-SCREEN below 4, or FIRST-STEP no,
-   is a miss of the build, its delta the reader's words; a reading lower than the before on
-   either line is a miss however the rest reads. A run held to a note counts as a miss only
-   what it was to change, and a reading that fell.
+   for the first time); **`doc-rules` again** (it must report nothing) and one fresh agent,
+   given the README as it now is, the lines that changed, each that rests on the owner's word
+   marked so, and the repository, which names every other changed line the code contradicts,
+   every command or path in one that is not there, and every line left standing that a cut
+   made wrong („both packages", „the third step", „as above"); and **the 30-second reader
+   again**, a fresh reading of the after captures, copied under a neutral name of their own.
+   FIRST-SCREEN below 4, or FIRST-STEP no, is a miss of the build, its delta the reader's
+   words; a reading lower than the before on either line is a miss however the rest reads. A
+   run held to a note counts as a miss only what it was to change, and a reading that fell.
 3. **Each picture** is looked at in both modes on the after captures; one that does not
    read in a mode is a miss, fixed by its source, its files made again together. A
    moving picture stands there as the still its `<picture>` gives, whole, since

@@ -5,12 +5,12 @@ the diagnosis, what each returns, the synthesis, the score and its record, sever
 the two passes a builder makes on its own work, the craft floor and polish. The steps
 say when each runs, who runs it and what it is handed (`docs/engine/steps.md` → 3, 5
 and 6); a surface's procedure adds to a return or leaves a part out (a README runs no
-Assessment B, and a site's page built whole neither before step 6:
-`docs/site/core.md` → 3). Each section is read by whoever the step
-that uses it hands it to, and „Assessment A — design review" comes with „The score",
-„Severity", „Heuristics", „Cognitive load" and „Personas". `PRODUCT.md` and the standing
-decisions it records outrank every rule here they contradict, and a page is looked at
-only as „Who does what" says (`docs/engine/steps.md` → „Who does what").
+Assessment B, and a site's page built whole gets Assessment A alone, at step 6:
+`docs/site/core.md` → 3). Each section is read by whoever the step that uses it hands it to,
+and „Assessment A — design review" comes with „The score", „Severity", „Heuristics",
+„Cognitive load" and „Personas". `PRODUCT.md` and the standing decisions it records outrank
+every rule here they contradict, and a page is looked at only as „Who does what" says
+(`docs/engine/steps.md` → „Who does what").
 
 Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): its
 guides `critique.md`, `polish.md` and the „Verify" half of `craft-floor.md`, rewritten as
@@ -21,9 +21,9 @@ ignore file) is left out. Its „Refuse" list is `docs/engine/refuse.md`.
 
 ## The two assessments
 
-- **Both run, each an isolated background agent.** Neither sees the other's output or
-  the owner's notes; B may start first, and A never sees what B found. No finding
-  reaches the owner before the synthesis.
+- **Both run at the diagnosis, each an isolated background agent**; step 6 runs A alone.
+  Neither sees the other's output or the owner's notes; B may start first, and A never sees
+  what B found. No finding reaches the owner before the synthesis.
 - **A skipped detector fails the diagnosis**, unless the detector fails to load or
   crashes after a real attempt: then B reports it unavailable and the run goes on.
 
@@ -569,8 +569,9 @@ its own named `playwright-cli` session (on a signed-in screen, the one `app-shot
 `docs/engine/steps.md` → 2 says), and image loading and what shifts as a page loads, seen on its
 captures (measured only where the procedure measures them, never by a script of the builder's own);
 agreement with the incumbent record, neighbouring features and the spec's scope. The builder runs
-the detector once, over the changed pages, as its prompt says, never as a second pass of its own;
-step 6's Assessment B is the verify's. Real defects are fixed and only narrow, deliberate exceptions
-documented; a clean run does not replace looking. The diff is read last, and accidental churn,
-orphaned code, redundant values and temporary files go. The work is done when the path is
-functionally complete and finished to one standard throughout.
+the detector once, over the changed pages, as its prompt says, never as a second pass of its own; no
+other run of it follows, but a fix round's (`docs/engine/steps.md` → 6, item 4), so what it leaves
+unfixed it names with why. Real defects are fixed and only narrow, deliberate exceptions documented;
+a clean run does not replace looking. The diff is read last, and accidental churn, orphaned code,
+redundant values and temporary files go. The work is done when the path is functionally complete and
+finished to one standard throughout.

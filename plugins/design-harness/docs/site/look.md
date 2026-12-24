@@ -12,12 +12,12 @@ those files under the same numbers.
 - **The language sheet** (3 → „B. The language"): „Which look should your site have?", asked in
   one call with the page's message (`docs/site/page.md` → „Where a site run stops"), the
   directions drawn in the argument the run took. One option per direction, the one the run reads
-  as strongest first and marked „(Recommended)", never one the likeness reading names, or a
-  reading still places below the floor, while another is not so (a pair redrawn for the owner's
-  change, or two combined, is never passed over for a reading). There is no look of today to keep.
-  The question's text says that the pictures are still, that each option's description names what
-  will move, and that the motion is built once a look is picked. Picking a direction as it stands
-  ends this stop, and it is the site's look from then on.
+  as strongest first and marked „(Recommended)", never one a reading still places below the floor,
+  while another is not so (a pair redrawn for the owner's change, or two combined, is never passed
+  over for a reading). There is no look of today to keep. The question's text says that the
+  pictures are still, that each option's description names what will move, and that the motion is
+  built once a look is picked. Picking a direction as it stands ends this stop, and it is the
+  site's look from then on.
 
   Under „Other" the owner combines two, names what to change, or turns all three down. A direction
   picked with a change, or two combined, comes back as its pair redrawn to their words, at a
@@ -58,11 +58,10 @@ those files under the same numbers.
     check", `docs/site/persuade.md` → „Drawing", `docs/site/page.md`'s and the graphics' passages
     for this stage (`docs/site/graphics.md`), the site's records, the calibration gallery as
     `docs/site/readings.md` → „Judged against the calibration gallery, not counted" has it read,
-    less its `references/`, the craft bar's ambition (3a; until the look is picked, never the
-    craft bar's captures or crops), the folder of the likeness reading's references the capture
-    agent prepared and, where they stand for `references/`, the paths of the craft-bar snapshot's
-    crops, both passed to `blind-read` and never opened, the snapshot's folder, opened only once
-    the look is picked, and, where the project has a `ui` surface, its server's URL
+    less its `references/`, the craft bar's ambition (3a; until the look is picked, never the craft
+    bar's captures or crops), where they stand for `references/`, the paths of the craft-bar
+    snapshot's crops, passed to `blind-read` and never opened, the snapshot's folder, opened only
+    once the look is picked, and, where the project has a `ui` surface, its server's URL
     (`docs/site/app-pictures.md` → „Its server"). It gives what the run has settled:
     - the taken argument, the two screens' copy, and what each screen's picture claims (while the
       argument's round runs, as its file stands);
@@ -131,7 +130,7 @@ those files under the same numbers.
     is picked, it is put right when the pair is built in code, and what the render shows wrong is
     from then on neither the reference a picture is made from (`--ref`) nor the target a screen is
     checked against, unless the owner's words ask to keep it.
-  - **Then each render is read for how much it asks the visitor to read**, before the two readings
+  - **Then each render is read for how much it asks the visitor to read**, before the reading
     below, since a screen may be handsome and still be a page of text. The directions agent runs
     `design-harness blind-read --question section --out-dir <scratchpad>/reading "a=<a render>"
     "b=<a render>" …`, one label per render, the labels' key in `<scratchpad>/reading-key.md`. A
@@ -140,29 +139,13 @@ those files under the same numbers.
     reading size, and is rendered again in the same language, once; the settled copy is never cut
     for it, and a screen that asks for a lot only for its heading and lead is neither rendered
     again nor below the floor: the reader's words go with the return, and so do its answers on what
-    the picture shows of the heading and what it looks like, which redraw nothing here. It is then read again, in
-    the next numbered folder, its key numbered with it. One that still asks for a lot is below the
-    floor (next but one).
-  - **Then the renders are read for likeness to the craft bar** (3a → „The craft bar is the
-    measure of a direction, never its source"), where `<scratchpad>/likeness/references/` holds
-    any picture, by a blind reader the directions agent starts without opening the craft bar's
-    pictures itself. The capture agent copied the references there at the diagnosis, their key in
-    `<scratchpad>/likeness-key.md`. The directions agent copies with `cp`, every path written out,
-    each direction's hero and feature render into `<scratchpad>/likeness/candidates/` as `c1.png`,
-    `c2.png` …, the folder made first with `mkdir -p` and its key written to
-    `<scratchpad>/likeness-candidates.md`; then runs `design-harness blind-read --question
-    likeness --out-dir <scratchpad>/likeness "likeness=<every candidate>,<every reference>"`. A
-    direction either of whose renders the reader names a copy of a reference is written again as a
-    language of its own, changed in what the reader says it shares and still differing from the
-    other two as 3a says, and both its screens are rendered again with any other fault of theirs
-    put right, once. The renders made again are read once more, alone, in folders and keys of the
-    next number, beside the same references. One still named goes on the sheet with the site or
-    sites it reads as in its caption (`<scratchpad>/likeness-key.md`). With „The craft bar" empty
-    there is no reading.
-  - **Then the pairs are read against the calibration gallery**, once the likeness readings are
-    back, by the reader `docs/site/readings.md` → „Judged against the calibration gallery, not
-    counted" gives, which the directions agent starts the same way: each direction's hero and
-    feature render copied into `<scratchpad>/gallery/candidates/`, the key in
+    the picture shows of the heading and what it looks like, which redraw nothing here. It is then
+    read again, in the next numbered folder, its key numbered with it. One that still asks for a
+    lot is below the floor (next).
+  - **Then the pairs are read against the calibration gallery** by the reader
+    `docs/site/readings.md` → „Judged against the calibration gallery, not counted" gives,
+    which the directions agent starts the same way: each direction's hero and feature render
+    copied into `<scratchpad>/gallery/candidates/`, the key in
     `<scratchpad>/gallery-candidates.md`, and `design-harness blind-read --question gallery
     --out-dir <scratchpad>/gallery "gallery=<every candidate>,<the gallery's pictures>"`, the
     gallery's pictures as that passage lists them, `references/` (or the snapshot's crops that
@@ -178,8 +161,7 @@ those files under the same numbers.
       spent as 3a → „Loud colour is spent, never spread" says, still a visual world of its own
       beside the other two (3a → „Three sites at a glance"), and never towards the gallery picture
       the reader names closest; and both its screens are rendered again. The renders made again
-      are read once more, alone, for reading, for likeness and against the same gallery, in
-      folders numbered on.
+      are read once more, alone, for reading and against the same gallery, in folders numbered on.
     - **A direction still below the floor is replaced, not shown:** the directions agent writes a
       new one from another idea of how this page sells to this audience, still a visual world of
       its own beside the other two, and not the failed one with a part changed; its card and both
@@ -191,7 +173,7 @@ those files under the same numbers.
     - **What it does not redraw.** One placed right or too loud, and not called unfinished, goes
       on the sheet as drawn. Where the owner's words ask for less („too loud", „busy"), or „The
       craft bar" is empty, a pair placed too quiet is not below the floor.
-  - **What holds for the three readings.** A reading that fails, or a gallery with nothing in it,
+  - **What holds for both readings.** A reading that fails, or a gallery with nothing in it,
     redraws nothing, and the sheet says so. A new round's pairs are read like the first three. A
     pair redrawn for the owner's change, or two combined, is read too, but neither written again
     nor replaced for it, since the owner asked for it: the readers' words go in its caption. A
@@ -241,19 +223,17 @@ those files under the same numbers.
     - **The defect check**, before anything is filmed (below).
     - **Its type is measured** at the judging width and at the owner's (the first of
       `surfaces.<s>.viewports.owner`; the judging width alone where that list is empty) as the
-      craft bar's was, and every picture of the app and graphic in it is put beside the craft
-      bar's captures (`docs/site/readings.md` → „Beside the craft bar"). While the product is not
-      open yet and nothing of it is at hand (`docs/site/graphics.md` → „The screen"), each picture
-      of the app is also read blind on its own (`design-harness blind-read --question piece`, one
-      call per crop): one the reader calls a real app piece, or says holds a stand-in or looks
-      like a placeholder, a template or something made by AI, is redrawn once from its brief, and
-      one still so read is marked.
-    - **The coded pair's sheet** holds both screens at both widths, the pieces' places and what is
-      still wrong; it is linked in a message and not asked, with each motion named in one line
-      (what moves, what starts it and what it tells the visitor) beside a link the owner can open
-      where it plays, and the headline's and the body's size at the owner's width beside the craft
-      bar's: a wide capture shrunk onto a sheet hides how large the page is. The run goes on to C
-      without a stop, and C's first screens carry the same files.
+      craft bar's was. While the product is not open yet and nothing of it is at hand
+      (`docs/site/graphics.md` → „The screen"), each picture of the app is also read blind on its
+      own (`design-harness blind-read --question piece`, one call per crop): one the reader calls
+      a real app piece, or says holds a stand-in or looks like a placeholder, a template or
+      something made by AI, is redrawn once from its brief, and one still so read is marked.
+    - **The coded pair's sheet** holds both screens at both widths and what is still wrong; it is
+      linked in a message and not asked, with each motion named in one line (what moves, what
+      starts it and what it tells the visitor) beside a link the owner can open where it plays,
+      and the headline's and the body's size at the owner's width beside the craft bar's: a wide
+      capture shrunk onto a sheet hides how large the page is. The run goes on to C without a
+      stop, and C's first screens carry the same files.
   - **The defect check — the coded pair is checked before it is filmed**, and a sketch before it
     is read: the slips that sink a direction for its build and not its idea. Its sizes, colours
     and spacing are not set to the card's: the builder's reading of its render stands. The builder
@@ -304,12 +284,12 @@ those files under the same numbers.
 - **The homepage's first screens** (`docs/site/page.md` → 3 → „C") are drawn next, one per
   section, by the directions agent, once the look and the argument are picked and that argument's
   round is done. Their mock is extended from the coded pair, whose CSS is the look. As soon as
-  they are drawn, before the picture, headline and section readers read them, it sets the hero's
-  and the feature section's beside the pair's renders, names what each render dared that the
-  screen did not and closes it once, save what the render shows wrong („Built, it differs",
-  above), which is no target. Every later redraw of those two screens keeps the render's scale,
-  staging and strongest move, less what the render shows wrong, and moves only what its reader's
-  or check's words name. It also draws the head of one other page of the structure in the look.
+  they are drawn, before the picture and section readers read them, it sets the hero's and the
+  feature section's beside the pair's renders, names what each render dared that the screen did
+  not and closes it once, save what the render shows wrong („Built, it differs", above), which is
+  no target. Every later redraw of those two screens keeps the render's scale, staging and
+  strongest move, less what the render shows wrong, and moves only what its reader's or check's
+  words name. It also draws the head of one other page of the structure in the look.
 
 ## 3a — A design language per direction
 
@@ -358,17 +338,15 @@ the set taken together that makes a copy. So while the directions are written an
 the language is set at the sheet (a direction picked as it stands, or the stop's last answer, once
 drawn), the directions agent sees no picture of the craft bar's sites: it may read which sites
 they are and the owner's reasons for them in `PRODUCT.md`, the craft bar's ambition
-(`docs/site/readings.md` → „The craft bar's ambition"), which names no site, colour or face, and,
-for one of its own directions the likeness reading names, what the reader says it shares with a
-site (3 → „B. The language"), but never their captures, their crops or the gallery's
-`references/`; and its renders are read for likeness to the craft bar before the sheet (3 → „B.
-The language"). Once the language is set, the coded pair and C read the craft bar as their own
-passages say. Each direction is as committed as those sites are — one visual world carried through
-its two screens, more than an accent on a neutral template — and what makes it a language is that
-its parts are visually compatible and read as one polished site. Type and palette follow from each
-direction's own idea of how this page sells to this audience, drawn from the product, what it
-makes and who it is for; two directions may share a face, one hue or what their colour comes from,
-never the ground's tone and the palette's temperature together („Three sites at a glance").
+(`docs/site/readings.md` → „The craft bar's ambition"), which names no site, colour or face, but
+never their captures, their crops or the gallery's `references/`. Once the language is set, the
+coded pair and C read the craft bar as their own passages say. Each direction is as committed as
+those sites are — one visual world carried through its two screens, more than an accent on a
+neutral template — and what makes it a language is that its parts are visually compatible and read
+as one polished site. Type and palette follow from each direction's own idea of how this page
+sells to this audience, drawn from the product, what it makes and who it is for; two directions
+may share a face, one hue or what their colour comes from, never the ground's tone and the
+palette's temperature together („Three sites at a glance").
 
 **The craft bar sets how much, never what.** The craft bar's ambition counts how strong its sites'
 colour is, how much depth they carry and how finished their pictures are, and a direction carries

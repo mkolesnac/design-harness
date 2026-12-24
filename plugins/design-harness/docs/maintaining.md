@@ -106,14 +106,11 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     the input and its kind's entry below, with the rules every sample keeps
     (`tests/trialLib.mjs` → `samplePrompt`). It follows that copy's text for the stage, and
     takes the recommended option wherever the stage would ask the owner. It writes what the owner is to judge into the sample's `sheet/` folder, its
-    files named so that their sorted order is the order of its kind's entry, and the
-    craft-bar places the stage's readings gave, or that they gave none, into the
-    sample's `places.md`, beside `sheet/`. It returns „done" and nothing about what it
-    made. The session that made the change reads no sample's output before the owner has
-    judged: `run` prints how each one ended, its minutes and its cost. Run again, it starts
-    only those that did not finish, each in a fresh session and a cleared folder, what the
-    first left kept under `failed/`; one that fails twice ends the trial, and the owner is
-    told why.
+    files named so that their sorted order is the order of its kind's entry. It returns „done" and
+    nothing about what it made. The session that made the change reads no sample's output before the
+    owner has judged: `run` prints how each one ended, its minutes and its cost. Run again, it
+    starts only those that did not finish, each in a fresh session and a cleared folder, what the
+    first left kept under `failed/`; one that fails twice ends the trial, and the owner is told why.
   - **The owner judges blind.** `trial.mjs blind <folder>` copies the arms' `sheet/`
     folders under the labels X and Y in a random order and keeps the key in a file. Texts
     it also sets side by side on one page, `blind/compare.html`, which is what the owner is
@@ -132,21 +129,7 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
     difference" or „Both are bad"), and whether the better one is „Good enough" or „Only less
     bad", an answer used only where they picked a side. `trial.mjs reveal <folder> --pick
     <X|Y> --bar <good|less-bad>`, or `--pick <same|bad>` alone, records the answers, then
-    prints the key, the verdict and the line the commit message carries. A piece the owner
-    turns down in a trial for how finished it looks is filed into the trial anchors,
-    `~/.cache/design-harness/trial/anchors/`, never into the repository. The rejected
-    pictures the plugin ships are drawn for it, on the invented product, each repeating a
-    fault an owner turned down: `tools/blind-set/rejected/rejected.html`, shot one element a
-    picture at 1120 px. One is added there the same way, and only where two readings rank it
-    below the median of a craft bar's pictures.
-  - **A score beside the pick:** `prepare` copies the trial anchors into each scratch
-    project's gallery `anchors/`, the plugin's own rejected pictures
-    (`tools/blind-set/rejected/`) making up the four where there are fewer, so the stage's
-    own craft-bar readings place each arm's pieces (`docs/site/readings.md` → „Beside the
-    craft bar"), and each sample's `places.md` is read after `reveal`. A `look` trial stops before the coded
-    pair, whose pieces those readings place, so its `places.md` gives none either way; a
-    trial of how the picked direction is built in code places them. A `page` trial that draws
-    screens makes those readings only where the change is to them (its entry, below).
+    prints the key, the verdict and the line the commit message carries.
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
     - `look`, a change that alters what a direction must be or keep, or how a sheet is
       judged or filtered before the owner sees it, or how the picked direction is built in
@@ -155,27 +138,27 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       pick, no second round, no coded pair. Where this entry narrows the stage, it holds over
       the arm's text. What the owner judges is what they would pick from, so each direction
       is drawn on its hero alone, its feature section neither written nor rendered, and every
-      reading of the renders the arm's text makes before the sheet (the likeness reading, a
-      gallery reading where it has one) reads the heroes alone. Its `sheet/` holds one entry
-      per direction, the recommended one first: the live first screen the arm's text builds
-      for that direction before the sheet, where it builds one (the coded pair is not one),
-      else its generated hero, never both, and no feature section, coded screen or sheet of them combined. The question tells the
-      owner which entries move. A change to what becomes of a direction the readings fault
-      before the sheet is tried from a round already drawn and read, since a fresh round
-      may hold no such direction: the input holds that round's three cards, its pairs with
-      how often each screen was rendered and why, and its readings, and the stage runs
-      from those readings to the sheet, its feature screens included and no live first
-      screen built. A change to what a direction's feature screen must be, or to how much
-      its screens ask to be read, is tried on a fresh round with its feature screens
-      included, again with no live first screen. For both, the `sheet/` holds each direction's hero and then its feature screen,
-      as pictures, the recommended direction first. A change to how the picked direction is built in code (`docs/site/look.md`
-      → 3 → „Then the pair is built in code"), or to where a direction moves or what its
-      motion must be where the base's text first builds the motion there, is tried on one
-      direction instead: its card and its generated pair, drawn once by a fresh agent as the
-      base's text has B draw them, in the input, and that build alone, up to the coded pair's
-      sheet, its readings and measures made as the arm's text says and no message sent. Its
-      `sheet/` holds the coded hero and then the coded feature section at the judging width,
-      each a live page where the direction moves.
+      reading of the renders the arm's text makes before the sheet reads the heroes alone. Its
+      `sheet/` holds one entry per direction, the recommended one first: the live first screen
+      the arm's text builds for that direction before the sheet, where it builds one (the
+      coded pair is not one), else its generated hero, never both, and no feature section,
+      coded screen or sheet of them combined. The question tells the owner which entries move.
+      A change to what becomes of a direction the readings fault before the sheet is tried
+      from a round already drawn and read, since a fresh round may hold no such direction: the
+      input holds that round's three cards, its pairs with how often each screen was rendered
+      and why, and its readings, and the stage runs from those readings to the sheet, its
+      feature screens included and no live first screen built. A change to what a direction's
+      feature screen must be, or to how much its screens ask to be read, is tried on a fresh
+      round with its feature screens included, again with no live first screen. For both, the
+      `sheet/` holds each direction's hero and then its feature screen, as pictures, the
+      recommended direction first. A change to how the picked direction is built in code
+      (`docs/site/look.md` → 3 → „Then the pair is built in code"), or to where a direction
+      moves or what its motion must be where the base's text first builds the motion there, is
+      tried on one direction instead: its card and its generated pair, drawn once by a fresh
+      agent as the base's text has B draw them, in the input, and that build alone, up to the
+      coded pair's sheet, its readings and measures made as the arm's text says and no message
+      sent. Its `sheet/` holds the coded hero and then the coded feature section at the
+      judging width, each a live page where the direction moves.
     - `page`, a change to what the compositions of a page made in the site's look must be or
       keep: that stage alone, for the page the input names, by the arm's own way of dealing and
       comping it (`docs/site/page.md` → 3 → „C"). Where the change is also to how such a page
@@ -192,13 +175,12 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       show in, with their lines, and no other is drawn. The whole page is drawn only where
       the change is to what holds it together (its order, how its sections meet or differ,
       its header), and the input says so. The readings and checks the arm's text has of a
-      drawn screen, Assessment A's review among them, are all taken of the first drawing,
-      together, and answered in one redraw; no comparison with today's page and no craft-bar
-      reading is made, and `places.md` says so. After the redraw only the measured checks
-      run again, what they find broken is mended, and the sample ends. The exception is a
-      change to a redraw or to a reading made after one: it starts from the screens as first
-      drawn, with the readings taken before that point, all in the input, which also says
-      which rounds and readings are run, and those are run in place of the above.
+      drawn screen are all taken of the first drawing, together, and answered in one redraw;
+      no comparison with today's page is made. After the redraw only the measured checks run
+      again, what they find broken is mended, and the sample ends. The exception is a change
+      to a redraw or to a reading made after one: it starts from the screens as first drawn,
+      with the readings taken before that point, all in the input, which also says which
+      rounds and readings are run, and those are run in place of the above.
 
       A change to what becomes of a flaw the checks find on a finished page draws no roll and is
       tried on one built page known to have some: its source, its picked screens, its argument
@@ -213,14 +195,14 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       orchestrator's look. Its `sheet/` holds one file, `page.html`, the whole page with its
       styles, scripts and pictures inside it, its live page where the element moves too: the element in its section, every other as the
       input has it, and the input's page unchanged where there is none or the arm's text has no
-      such step. Its `places.md` holds the material listed, the form and why, and what the check
-      printed. The owner uses the pages live, and the question names the section that differs and
-      says it may answer the pointer or a press and may play by itself: one changed section in a long page is passed
-      over otherwise. It is tried on a product with something to show, the fixture or another
-      whose facts are written for it, since the right answer elsewhere is none. It needs no
-      image key. Each sample returns, beside „done", the heading of the section it changed or
-      that it changed none, and nothing else of what it made: the session gives the owner the
-      headings without saying whose they are.
+      such step. Its `notes.md`, beside `sheet/`, holds the material listed, the form and why,
+      and what the check printed. The owner uses the pages live, and the question names the
+      section that differs and says it may answer the pointer or a press and may play by itself:
+      one changed section in a long page is passed over otherwise. It is tried on a product with
+      something to show, the fixture or another whose facts are written for it, since the right
+      answer elsewhere is none. It needs no image key. Each sample returns, beside „done", the
+      heading of the section it changed or that it changed none, and nothing else of what it
+      made: the session gives the owner the headings without saying whose they are.
     - `sections`, a change to the section reader (`docs/site/readings.md` → „Every
       section is read blind, whole") or to Assessment A's section or header verdicts:
       every sample reads the input's captures, and its `sheet/` holds one text file, its
@@ -250,13 +232,12 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       no evidence, no reader's answer, no reason for the ranking and no line about the
       run: any of them could tell the owner which arm wrote it. The owner judges blind
       which arm's arguments would sell the product better. No sample draws a picture, so the trial
-      needs no image key, and its `places.md` says that no readings were given.
-      **Where the change is to what a headline or the hero's lead says, first screens come
-      first:** a trial in a folder of its own, prepared the same way, whose samples write only
-      each argument's headline, runners-up, lead and button, by their arm's text, with no
-      reader and no check. The owner judges it blind like any other. Only where the change
-      passes it, by the same rule („The intent" above), are the whole pages written and tried;
-      the first screens' verdict never stands in for that trial's.
+      needs no image key. **Where the change is to what a headline or the hero's lead says, first
+      screens come first:** a trial in a folder of its own, prepared the same way, whose samples
+      write only each argument's headline, runners-up, lead and button, by their arm's text, with
+      no reader and no check. The owner judges it blind like any other. Only where the change
+      passes it, by the same rule („The intent" above), are the whole pages written and tried; the
+      first screens' verdict never stands in for that trial's.
     - `readme`, a change to what a README run draws: the two first screens of a README written
       whole and how the recommended one is picked (`docs/readme/core.md` → 3 → „The top
       picture"), or what its pictures must be or keep (→ 5 → „The pictures"; `design-harness
@@ -267,10 +248,9 @@ produce a loud one, and rules written against a loud set produce a dull one. So:
       checked by `doc-rules`, the facts check and the 30-second reader at the run's step
       6, so it takes no trial.
 
-  The commit message carries the line `reveal` prints (the kind, the intent, the
-  samples, the owner's answers and the verdict) and, beside it, each arm's places or that
-  none were given. A change that only deletes a superseded passage, repairs a reference
-  or moves text needs no trial.
+  The commit message carries the line `reveal` prints (the kind, the intent, the samples, the
+  owner's answers and the verdict). A change that only deletes a superseded passage, repairs a
+  reference or moves text needs no trial.
 - **The dry runs are walked once a week, on main.** No change is walked when it is
   committed or landed: `/commit` and `/land` run the tests, the rules check (1 below) and
   the trial of a change to what a run draws, and leave `tests/dry-runs/passed.json` and

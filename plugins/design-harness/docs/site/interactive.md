@@ -287,14 +287,14 @@ In this order, the maker resumed at most once for the words and once for the res
   page with what the implementer returned, and where its steps are drawn in a canvas, films one
   step on the built page and times it, as „4. How it behaves" says; a miss is a miss of the fix
   rounds (`docs/engine/steps.md` → 6, item 4). The after-run of Assessment A gets its pictures
-  beside the mock's, and what the page lost of the mock is one too. The blind readings of the
-  element, as a piece and, in the hero, with its headline (`docs/site/readings.md` → „Every
-  picture of the app is read blind"), are information, printed in the report, and redraw
-  nothing: its mock's glance has judged it. An element that still misses one of those two, its
-  use or its mock, after the fix rounds does not ship: the implementer builds the still in its
-  place as one last step outside the rounds, the surface's checks are run and the section is
-  captured again, and what that shows is reported, not fixed (on a page made whole, fixed:
-  `docs/engine/create.md` → „No flaw is left for the owner").
+  beside the mock's, and what the page lost of the mock is one too. The blind reading of the
+  element as a piece (`docs/site/readings.md` → „Every picture of the app is read blind") is
+  information, printed in the report, and redraws nothing: its mock's glance has judged it. An
+  element that still misses one of those two, its use or its mock, after the fix rounds does
+  not ship: the implementer builds the still in its place as one last step outside the rounds,
+  the surface's checks are run and the section is captured again, and what that shows is
+  reported, not fixed (on a page made whole, fixed: `docs/engine/create.md` → „No flaw is left
+  for the owner").
 - **The report** says in a line or two what the element is, the material it shows and where that
   came from, with the link to the page where the owner can try it (the check's pictures where
   the report carries no link), the lead it cut, where it cut one, and the weakest thing left;

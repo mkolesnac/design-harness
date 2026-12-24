@@ -83,11 +83,11 @@ The plan's brief names `docs/site/core.md` → 5 for the implementer's reading, 
 checks (`surfaces.<s>.checks`) run after each phase, or each group of phases built side by side.
 
 **At step 6** the state list holds each of these pages whole, at the judging and the phone
-viewport, so the checks of every built page read it too, and Assessment B's run takes its path in
-`--pages`, as the implementer's detector run does. Of what they find there, this run mends a
-certain slip of language, a link that leads nowhere, a loading target missed, and whatever stands
-in the frame, which every page shares. A finding that is only the body still to come is no miss:
-its own job builds the page and judges it.
+viewport, so the checks of every built page read it too, and the implementer's detector run takes
+its path in `--pages`. Of what they find there, this run mends a certain slip of language, a link
+that leads nowhere, a loading target missed, and whatever stands in the frame, which every page
+shares. A finding that is only the body still to come is no miss: its own job builds the page and
+judges it.
 
 ## 7 — The page queue
 

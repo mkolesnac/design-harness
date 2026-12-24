@@ -277,14 +277,13 @@ marked, stand as picked, be asked or be reported, this section holds in its plac
 
 **What a flaw is:** what a check finds wrong in what a visitor sees, reads or uses — a reader's
 failure, a floor or a target a tool marks missed, an acceptance criterion missed, a P0, P1 or P2
-issue or a „recompose" or „rework" verdict of Assessment A, a finding of Assessment B, a slip of
-language, a link of the site's that leads nowhere. These are none:
+issue or a „recompose" or „rework" verdict of Assessment A, a detector finding left unfixed, a
+slip of language, a link of the site's that leads nowhere. These are none:
 
-- a comparison: a place beside the craft bar, the gallery reader's place, what a comp dared that its
-  screen did not, the type table, the scores. Where the passage that makes one asks for a redraw or
-  calls it a miss (a screen the gallery reader places below the floor, a comp's check, a piece more
-  than three places lower than before the build), that passage's redraw or the fix rounds answer it,
-  and what is left after them stands;
+- a comparison: the gallery reader's place, what a comp dared that its screen did not, the type
+  table, the scores. Where the passage that makes one asks for a redraw or calls it a miss (a
+  screen the gallery reader places below the floor, a comp's check), that passage's redraw or
+  the fix rounds answer it, and what is left after them stands;
 - a finding on an item the procedure exempts, a false positive (`docs/engine/steps.md` → 3 →
   „Assessment B"), what a tool says it could not judge, and an interactive element's blind
   readings (`docs/site/interactive.md` → „On the page");
@@ -298,8 +297,7 @@ language, a link of the site's that leads nowhere. These are none:
   site's page that refuses automatic visits.
 
 **1 — Before the build.** A screen of C that still fails a reader or a measured check once the
-redraw that check gives is done, or that the review of the drawn composition faults, is
-not passed on marked:
+redraw that check gives is done is not passed on marked:
 
 - where the fault is in its words (its heading and lead ask for too much reading, its point is in
   the lead and not in the heading, it proves something no heading says), the argument agent and the
@@ -345,19 +343,16 @@ them with `design-harness blind-read --question visit`. Each of these is a miss 
 - **The next step:** a reader cannot say what the page wants them to do, or where. The button's
   words, its place or its contrast change, in the hero and in the close.
 
-After the first round, where it changed anything these readers judged, two fresh readers go through
-the page again, and what they find is a miss of the second. Whether they would take it is no flaw:
-how a model answers as a visitor is no evidence.
-
-**4 — After the two rounds**, once, in this order: each part that still has a flaw is built in its
-plain form; the surface's checks are run and the page is captured again; the checks that failed read
-it once more, and, where anything on the page changed since the first reading, two fresh readers go
-through it whole; what still has a flaw then, or gets one from those two, is taken out, with no gap
-and no anchor or link left to it, its point left out with it, but for a section whose picture alone fails, which stands as words; and the surface's checks are run a
-last time. Where what those two find is what the product does or the next step, nothing is taken
-out: the hero's headline gives way to its runner-up (below), or the button is put right, as this
-last change. The shared link's picture (`docs/site/core.md` → 6 → „What stands for each page outside
-the site is checked") is taken after this.
+**4 — After the rounds**, once, also where the first left no flaw, in this order: each part that
+still has a flaw is built in its plain form; the surface's checks are run and the page is captured
+again; the checks that failed read it once more, and, where anything on the page changed since the
+first reading, two fresh visitor readers go through it whole; what still has a flaw then, or gets
+one from those two, is taken out, with no gap and no anchor or link left to it, its point left out
+with it, but for a section whose picture alone fails, which stands as words; and the surface's
+checks are run a last time. Where what those two find is what the product does or the next step,
+nothing is taken out: the hero's headline gives way to its runner-up (below), or the button is put
+right, as this last change. The shared link's picture (`docs/site/core.md` → 6 → „What stands for
+each page outside the site is checked") is taken after this.
 
 **What always stands**, before the build and after it: the header, the footer, the hero, the
 problem, the close, the ground the look leads with, and a section whose content is what the visitor

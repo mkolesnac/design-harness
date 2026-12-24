@@ -24,9 +24,7 @@
  * by its arm's own `bin/design-harness setup --yes` with the web and the app surface served
  * by its arm's `static-server` over `tests/fixtures/site/`, for `look` and `arguments` with no
  * look built (`site/IDENTITY.md` empty, no `site/DESIGN.md`), as a creation's stage finds it (and for `readme` the README's „Pictures" naming no top picture,
- * so the stage renders two directions), the trial anchors (`~/.cache/design-harness/trial/anchors/`, the
- * pieces the owner turned down in trials) copied into its gallery's `anchors/`, and the
- * product facts' stamp at the project's commit. With
+ * so the stage renders two directions), and the product facts' stamp at the project's commit. With
  * `--project`, it is a clone of that project as committed, and nothing in it is changed but
  * that the project's craft-bar store (`<main tree>/.design-harness/craft-bar/`, which no clone
  * carries) is copied into it, so a sample captures only what the store lacks or holds too old.
@@ -74,9 +72,6 @@ import { assignLabels, ARMS, commitLine, misplacedTrial, trialFolder, comparePag
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
-/** The pieces the owner turned down in trials: the trials' stand-in for a gallery's anchors, kept out of the repository. */
-const TRIAL_ANCHORS = join(homedir(), '.cache', 'design-harness', 'trial', 'anchors');
-const countFiles = (dir) => (existsSync(dir) ? readdirSync(dir, { recursive: true }).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).length : 0);
 const USAGE = 'usage: trial.mjs prepare --kind K --base COMMIT --intent improves|no-harm [--out DIR] [--samples N] [--project PATH] | run DIR --model ID --effort LEVEL | blind DIR | reveal DIR --pick X|Y --bar good|less-bad | reveal DIR --pick same|bad';
 
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -141,7 +136,6 @@ function prepare(opts) {
         mkdirSync(project);
         git(['init', '-q', '-b', 'main'], project);
         cpSync(FIXTURE, project, { recursive: true });
-        if (countFiles(TRIAL_ANCHORS) > 0) cpSync(TRIAL_ANCHORS, join(project, 'docs', 'design', 'site-calibration', 'anchors'), { recursive: true });
         run(join(roots[arm], 'bin', 'design-harness'), ['setup', '--yes', ...fixtureSets(roots[arm])], project);
         const identity = join(project, 'site', 'IDENTITY.md');
         writeFileSync(identity, identityFor(opts.kind, readFileSync(identity, 'utf8')));
@@ -170,8 +164,6 @@ function prepare(opts) {
   for (const s of samples) console.log(`${s.name}\t${s.arm} ${s.n}\tplugin root ${s.pluginRoot}\tproject ${s.project}`);
   console.log(`input: ${inputFile(out)}`);
   if (opts.project) console.log(store ? `craft-bar store: ${store}, copied into each project` : 'craft-bar store: the project has none, so each sample captures the craft bar itself');
-  const anchors = opts.project ? null : countFiles(TRIAL_ANCHORS);
-  if (anchors !== null) console.log(`trial anchors: ${anchors} in ${TRIAL_ANCHORS}${anchors > 0 ? ', copied into each project\'s gallery anchors/' : ''}${anchors < 4 ? ' — fewer than four: the plugin\'s own rejected pictures make up the rest' : ''}`);
 }
 
 /** How a sample's last session ended, or null where none was started. */

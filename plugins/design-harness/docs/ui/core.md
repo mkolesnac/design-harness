@@ -124,20 +124,18 @@ The procedure's own rows of the agent table (`docs/engine/steps.md` → „Who d
 
 | Agent | Step | Starts when | Returns |
 |---|---|---|---|
-| Copy reader | 3, 4 | beside Assessment A; again in step 4 on the run's new lines | per screen, what it tells the user and what they would do first, and every phrase it flags (3 → „The copy reader") |
+| First-time reader | 3, 4, 6 | beside Assessment A, one over all the captures; again in step 4 on the run's new lines; at 6, once the after captures are back, one per state | per screen, what it is for, what the reader would do first, where its eye landed first, every element it could not place, every phrase it flags (3 → „The first-time reader"; 6 → „A first-time reader per state") |
 | Path reader | 3, 6 | beside Assessment A, a walk that finishes a task on another account before A starts; again once the after captures are back | per task, the way it took, where it ended, each step it found very confusing, and, finishing, what it could not answer (3 → „The path reader") |
-| Screen readers | 6 | the after captures are back | per state, what the screen is for, what the reader would do first, where its eye landed first, every element it could not place (6 → „A blind screen reader per state") |
 | E-mail reader | 2, 6 | a whole-surface run: with the first capture batch (`docs/ui/whole-surface.md` → 2); any run whose build changed an e-mail: at step 6, item 1 | one row per e-mail of the surface or the area, or per changed e-mail |
 | Interface examples | 3 | beside Assessment A, where the surface's language has no interface examples; step 4's lines are written only after it returns | the file it filled and the products it quotes (3 → „A language without interface examples") |
 
-The copy reader and the screen readers are blind readings with `design-harness
-blind-read` rather than agents: each reader sees only its pictures and the question the
-orchestrator writes, nothing of the run, the records or the code. The path reader is a
-blind reading too, with `design-harness find-path`, which shows it one picture at a time
-and makes the presses it names; the orchestrator runs it in the background (Bash
-`run_in_background`, its `timeout` set to two hours, `7200000`: a background command is
-stopped when its timeout runs out, and a walk stopped halfway leaves its account half
-changed) and reads the walk once its completion notice comes.
+The first-time reader is a blind reading with `design-harness blind-read` rather than an agent: it
+sees only its pictures and the question the orchestrator writes, nothing of the run, the
+records or the code. The path reader is a blind reading too, with `design-harness find-path`,
+which shows it one picture at a time and makes the presses it names; the orchestrator runs it
+in the background (Bash `run_in_background`, its `timeout` set to two hours, `7200000`: a
+background command is stopped when its timeout runs out, and a walk stopped halfway leaves its
+account half changed) and reads the walk once its completion notice comes.
 
 ## 0 — Scope and the user's notes
 
@@ -256,8 +254,8 @@ overlay and tab the screen can open, and the siblings.
   data is a finding about what the source surface asks the account for and what it fills
   in from data the account already gave, never a reason to invent text on the page. It
   also returns:
-  - a one thing for each in-scope overlay and each step of a sequence, which the screen
-    readers are compared against (6);
+  - a one thing for each in-scope overlay and each step of a sequence, which the first-time readers
+    are compared against (6);
   - per in-scope screen, overlay and tab, its labels as rendered — buttons, field labels,
     column headings, tabs, menu entries, status tags, its title — one list each, for step
     4's `--labels` reading;
@@ -283,26 +281,26 @@ overlay and tab the screen can open, and the siblings.
   screen that carries what the e-mail asks for; is it written for its reader — the
   surface's user, or, for someone else (a client the user writes to), that reader. Its
   findings on an e-mail are grouped under the e-mail, as an overlay's are.
-- **The copy reader.** Beside Assessment A, one blind reading of the captures of the
+- **The first-time reader.** Beside Assessment A, one blind reading of the captures of the
   surface's states (step 2's list, the overlays included), in the list's order:
-  `design-harness blind-read --surface <s> --question <scratchpad>/copy-reader.md
-  --out-dir <scratchpad>/copy-reader "screens=<every capture>"`, the captures copied
-  under neutral names first (`blind-read`'s usage says why). The orchestrator writes the
-  question file: first the reader paragraph — as „Design-run instructions" give it,
-  else written in the second person from `PRODUCT.md` → Users: the surface's user
-  meeting these screens for the first time, the least experienced of its users (where
-  the screens differ by role, the role the scope serves), who knows their own work but
-  neither the product nor its vocabulary, naming no product (step 4's print says in one
-  line that the paragraph was written from Users, where the instructions give none) — then
-  a line naming the language of the screens (`surfaces.<s>.language`), then the question:
-  per screen, in one sentence, what the screen tells them and what they would do first;
-  every phrase they had to read twice or cannot explain; every term they take for jargon;
-  answered in English, the screen's words quoted as written. Each flag is a finding in the
-  synthesis on the same footing as A's, whatever A found, and a flagged string the run
-  keeps gets one line in step 4 on why. It is a reading of its own because A has read the
-  records and the code, and a reviewer who knows what a label means reads past the place
-  this audience stumbles. A generated surface has no copy reader: its words are the
-  account's.
+  `design-harness blind-read --surface <s> --question <scratchpad>/first-time-reader.md --out-dir
+  <scratchpad>/first-time-reader "screens=<every capture>"`, the captures copied under neutral
+  names first (`blind-read`'s usage says why). The orchestrator writes the question file, the
+  one steps 4 and 6 use too: first the reader paragraph — as „Design-run instructions" give
+  it, else written in the second person from `PRODUCT.md` → Users: the surface's user meeting
+  these screens for the first time, the least experienced of its users (where the screens
+  differ by role, the role the scope serves), who knows their own work but neither the product
+  nor its vocabulary, naming no product (step 4's print says in one line that the paragraph
+  was written from Users, where the instructions give none) — then a line naming the language
+  of the screens (`surfaces.<s>.language`), then the question: per screen, in one sentence,
+  what the screen is for and what they would do first; where their eye landed first; every
+  element they cannot place; every phrase they had to read twice or cannot explain; every term
+  they take for jargon; answered in English, the screen's words quoted as written. Each flag
+  is a finding in the synthesis on the same footing as A's, whatever A found, and a flagged
+  string the run keeps gets one line in step 4 on why. It is a reading of its own because A
+  has read the records and the code, and a reviewer who knows what a label means reads past
+  the place this audience stumbles. A generated surface has no first-time reader: its words are
+  the account's.
 - **The path reader.** The other readers judge the screens they are handed; none can
   notice that a user would never reach one. Beside Assessment A, one blind reader gets a
   task and the app's first screen, names what it would press, gets the next picture, and
@@ -357,10 +355,10 @@ overlay and tab the screen can open, and the siblings.
     for a task that enters several things, every way the surface offers to enter them,
     one at a time or several at once (a form of lines, an import).
   - **The reader** is told as little as a reader of `blind-read`: neither the rules every
-    agent prompt carries nor the surface's go into its two files. Its file is the copy
-    reader's paragraph alone, without its language line and question, which the tool adds.
-    It says what the records say of the user, and never an invented age or character,
-    which adds no finding.
+    agent prompt carries nor the surface's go into its two files. Its file is the first-time
+    reader's paragraph alone, without its language line and question, which the tool adds. It
+    says what the records say of the user, and never an invented age or character, which adds
+    no finding.
   - **Nothing a walk that only finds presses is saved:** the tool stops every request after
     a press that is not a read, so a press on a button that sends or saves changes nothing,
     and what lies behind it stays unjudged. Two ways of saving it cannot stop: over a
@@ -394,8 +392,8 @@ overlay and tab the screen can open, and the siblings.
     done. Such a reader finds its way more easily than a person does, so a task
     it did is named with the number of its steps and the words that this says little,
     never as a strength, and never as the answer to a note that says the user could not.
-  - A generated surface has none, as it has no copy reader; nor has a run whose scope is
-    a screen of the signed-out app.
+  - A generated surface has none, as it has no first-time reader; nor has a run whose scope is a
+    screen of the signed-out app.
 - **A language without interface examples.** Whoever writes the run's lines
   first reads `<surfaces.<s>.records.copyExamples>/interface/<language>.md`, `<language>`
   being `surfaces.<s>.language`: real labels and short interface sentences from products
@@ -467,10 +465,10 @@ overlay and tab the screen can open, and the siblings.
 
 ## 4 — Print the recommendation
 
-- **New lines are read before they are printed.** The copy reader reads the run's new
-  lines first, with the same question file: the before capture of each screen a line goes
-  on, the question listing its new lines beside the words they replace. A line it flags is
-  reworded once, then printed with the reason it stands. Then:
+- **New lines are read before they are printed.** The first-time reader reads the run's new lines
+  first, with the same question file: the before capture of each screen a line goes on, the
+  question listing its new lines beside the words they replace. A line it flags is reworded
+  once, then printed with the reason it stands. Then:
   - **each new or changed sentence** — a lead, an empty state, a message — goes through
     `design-harness evaluate-copy --surface <s>`, which judges it by `PRODUCT.md` → Users
     and Voice; where the surface's `PRODUCT.md` has no Voice section, it is judged as
@@ -488,14 +486,14 @@ overlay and tab the screen can open, and the siblings.
     lists, which the reader sees and does not judge.
 
   A FAIL — most runs read the sentence or the label as carried over from another language,
-  or as written by a language model, naming the words — is reworded, twice at most, or
-  printed with the reason it stands; the patterns are the evaluator's, and whoever writes
-  the lines is never handed them or asked to sound human, rewording for them only a line a
-  FAIL names. An `edit` naming words is reworded once from those words, or printed beside
-  its line with the reason it stands. A label that clashes with another of its screen (one
-  thing named two ways, two forms of address) comes back as an `edit` naming that label,
-  and the rewording makes the screen agree. Where the `claude` CLI cannot run, the
-  sentences and labels are printed unread and the print says so.
+  or as written by a language model, naming the words — is reworded once, or printed with the
+  reason it stands; the patterns are the evaluator's, and whoever writes the lines is never
+  handed them or asked to sound human, rewording for them only a line a FAIL names. An `edit`
+  naming words is reworded once from those words, or printed beside its line with the reason
+  it stands. A label that clashes with another of its screen (one thing named two ways, two
+  forms of address) comes back as an `edit` naming that label, and the rewording makes the
+  screen agree. Where the `claude` CLI cannot run, the sentences and labels are printed unread
+  and the print says so.
 - **The path reader's tasks** are printed with the diagnosis, one line each: the task,
   whether it was finished or only found, how it ended, and its findings, findings that
   say the same thing once.
@@ -504,8 +502,8 @@ overlay and tab the screen can open, and the siblings.
   changed link with the route it now opens. Its sentences and its subject go through
   `evaluate-copy` as above, with `--context` naming the e-mail, what sends it and who
   reads it, judged for that reader; the words of its links and buttons through `--labels`,
-  one section per e-mail, its other link and button words as `~` lines. The copy reader
-  does not read them.
+  one section per e-mail, its other link and button words as `~` lines. The first-time reader does
+  not read them.
 - **Copy on a generated surface.** The run writes only the surface's own fixed words
   (section headings, labels), which go through `evaluate-copy --labels` as the labels
   above do; an account's text is the account's, and the run's answer
@@ -534,16 +532,15 @@ overlay and tab the screen can open, and the siblings.
   (above), the surface's `DESIGN.md` and the implementation skill and files „Design-run
   instructions" name under step 5, in full; with none named, `DESIGN.md` is its skill.
 - **Its checks** are `surfaces.<s>.checks`, as the engine runs them.
-- **The look as kept.** A detector finding (step 3's Assessment B, the implementer's
-  run, step 6's) is the look as kept where it is on a treatment `DESIGN.md` states and
-  the screens show as built (a colour, a gradient, a glow, a blur, a face, a ground) and
-  what it faults is that treatment being there, not a reading it fails (contrast, in every
-  state the element can stand in and not only at rest; size; overflow; a state told
-  apart). It is no defect at step 3, is left unfixed and is named in the report as a finding
-  on an exempt item (`docs/engine/steps.md` → 3 → „Assessment B"). No finding on an item of
-  the „Refuse" list the project bans (`docs/engine/refuse.md` → „Earning an item") is the
-  look as kept: that one is a defect. The implementer's prompt carries this bullet whole on
-  every build.
+- **The look as kept.** A detector finding (step 3's Assessment B, the implementer's run) is
+  the look as kept where it is on a treatment `DESIGN.md` states and the screens show as built
+  (a colour, a gradient, a glow, a blur, a face, a ground) and what it faults is that
+  treatment being there, not a reading it fails (contrast, in every state the element can
+  stand in and not only at rest; size; overflow; a state told apart). It is no defect at step
+  3, is left unfixed and is named in the report as a finding on an exempt item
+  (`docs/engine/steps.md` → 3 → „Assessment B"). No finding on an item of the „Refuse" list
+  the project bans (`docs/engine/refuse.md` → „Earning an item") is the look as kept: that one
+  is a defect. The implementer's prompt carries this bullet whole on every build.
 - **An e-mail the spec changes** is edited where its row says the code builds it: the
   spec names the file, the e-mail's lines verbatim, each as it last stood, and the route
   each link opens, and the builder never sends it to check it. A change that removes,
@@ -568,27 +565,25 @@ overlay and tab the screen can open, and the siblings.
 A miss any check below finds is fixed within the engine's fix rounds
 (`docs/engine/steps.md` → 6).
 
-- **A blind screen reader per state** — the everyday state, the zero state and each
-  in-scope overlay's first state; for a sequence, each step and the completion screen
-  where it was walked — beside step 6's assessments: `design-harness blind-read
-  --surface <s> --question <scratchpad>/screen-reader.md --out-dir
-  <scratchpad>/screen-readers "s01=<its after capture>" "s02=…"`, one label per state
-  under a neutral name (the key kept in the scratchpad), so each reader sees one
-  screenshot and none of the spec, the acceptance criteria, the code, the records or the
-  before captures. The question file opens with the copy reader's paragraph and its
-  language line, then asks what the screen is for, what the reader would do first,
-  where their eye landed first, and every element they cannot place. A state fails when
-  the reader cannot say what the screen is for; when what they would do first is not
-  that screen's one thing (step 3's return names one for the screen, each in-scope
-  overlay and each step of a sequence; the orchestrator compares, and the reader is not
-  told it); or when they leave an element unplaced that is not a row of the user's own
-  data or a standard control. A failing state is a miss whatever the acceptance criteria
-  say. The readers are blind because Assessment A judges the build holding a spec that
-  describes it, and a reviewer who knows what a screen is meant to show fills in what a
-  user cannot. A generated surface has no screen readers, as it has no copy reader.
+- **A first-time reader per state** — the everyday state, the zero state and each in-scope
+  overlay's first state; for a sequence, each step and the completion screen where it was
+  walked — beside step 6's Assessment A: `design-harness blind-read --surface <s> --question
+  <scratchpad>/first-time-reader.md --out-dir <scratchpad>/first-time-readers "s01=<its after
+  capture>" "s02=…"`, one label per state under a neutral name (the key kept in the
+  scratchpad), so each reader sees one screenshot and none of the spec, the acceptance
+  criteria, the code, the records or the before captures. The question file is step 3's. A
+  state fails when the reader cannot say what the screen is for; when what they would do first
+  is not that screen's one thing (step 3's return names one for the screen, each in-scope
+  overlay and each step of a sequence; the orchestrator compares, and the reader is not told
+  it); or when they leave an element unplaced that is not a row of the user's own data or a
+  standard control. A phrase they flag is information, the run's own lines having been read at
+  step 4. A failing state is a miss whatever the acceptance criteria say. The readers are
+  blind because Assessment A judges the build holding a spec that describes it, and a reviewer
+  who knows what a screen is meant to show fills in what a user cannot. A generated surface
+  has none (3).
 - **Lightness and colour vision.** The capture agent, once the after captures are back
   (step 6, item 1), runs `design-harness vision <png>...` on the after capture at the
-  judging viewport of every state the screen readers read (on a generated surface,
+  judging viewport of every state the first-time readers read (on a generated surface,
   which has none, the states they would have read, on each account it is captured on),
   in lightness alone and as the two red–green deficiencies see it, and sets each state's
   capture with its views on one sheet (`design-harness option-sheet`, one per state); it
@@ -607,21 +602,20 @@ A miss any check below finds is fixed within the engine's fix rounds
   A miss on a colour `DESIGN.md` states takes a label or a shape where one tells the thing
   apart, and is otherwise reported open, with the view that shows it: a token's value
   changes only in a whole-surface run.
-- **The path reader walks again** beside step 6's assessments, where it walked before the
-  build: the same tasks, start and reader, into a folder of its own, one walk per task. A
-  task finished before the build whose findings the build was to answer is finished
-  again, in the „after" throwaway account (3 → „Finishing a task"), the tasks finished
-  before it finished again first, each in a call of its own and in the order they were
-  finished before, so each meets what it met before — once the after captures are back
-  and before step 6's assessments start where it is another account, the run then
-  signing in again as before. A task only found before is found again, as before; a task
-  finished before and not finished again is not walked again — its words name records
-  of the throwaway account, which the everyday state's account lacks — and its findings,
-  the build not being to answer them, are reported open as its walk before the build
-  left them. A finding the build was to answer that is still there is a miss, and so is one
-  on a screen the build changed that the before walk did not have; any other is reported
-  open. A fix round walks again only the tasks it was to mend, a finished one only found,
-  in the „after" account, which holds the records its words name.
+- **The path reader walks again** beside step 6's Assessment A, where it walked before the
+  build: the same tasks, start and reader, into a folder of its own, one walk per task. A task
+  finished before the build whose findings the build was to answer is finished again, in the
+  „after" throwaway account (3 → „Finishing a task"), the tasks finished before it finished
+  again first, each in a call of its own and in the order they were finished before, so each
+  meets what it met before — once the after captures are back and before step 6's Assessment A
+  starts where it is another account, the run then signing in again as before. A task only
+  found before is found again, as before; a task finished before and not finished again is not
+  walked again — its words name records of the throwaway account, which the everyday state's
+  account lacks — and its findings, the build not being to answer them, are reported open as
+  its walk before the build left them. A finding the build was to answer that is still there
+  is a miss, and so is one on a screen the build changed that the before walk did not have;
+  any other is reported open. A fix round walks again only the tasks it was to mend, a
+  finished one only found, in the „after" account, which holds the records its words name.
 - **What a form and an overlay do is pressed**, since no picture shows it: each finding of
   step 3 on when an error appears and goes or where the focus goes (3 → „Assessment A's
   reading"), and each form and each overlay that takes over the screen the build added or
