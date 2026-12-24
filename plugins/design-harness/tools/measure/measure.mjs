@@ -60,7 +60,9 @@
  *              centred line, or reach an edge at one width only. Elements at
  *              the window's edges at both widths (a ground, a band, a picture
  *              bled off the page) are counted, not held; one whose box moves
- *              between two reads 250 ms apart is left out as moving.
+ *              between two reads 250 ms apart is left out as moving. Things in
+ *              a row wider than the window (three or more side by side) keep their
+ *              width alone: the wider window shows more of them, none larger.
  *   --css      CSS rules added to every page after it loads, before anything is
  *              measured (repeatable; `--css-file PATH` for a stylesheet).
  *   --help     print the usage line and exit.

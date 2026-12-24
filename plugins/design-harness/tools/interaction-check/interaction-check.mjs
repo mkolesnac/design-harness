@@ -8,7 +8,7 @@
  * Usage:
  *   design-harness interaction-check --url http://localhost:4321/ --section "#pick" \
  *     --frame "#pick .piece" --states <states.json> --out <scratch>/pick \
- *     [--pause "#pick .pause"] [--surface NAME] [--viewport 1366x768] [--phone 390x844] [--session NAME]
+ *     [--pause "#pick .pause"] [--moves] [--surface NAME] [--viewport 1366x768] [--phone 390x844] [--session NAME]
  *
  * The states file is a JSON array, each state one thing the visitor does, after the one
  * before it:
@@ -57,6 +57,11 @@
  * than 8 % of the window, a faint tint counted by its strength (aim under 4), or moves the
  * section's mean lightness by more than 6 of 255.
  *
+ * `--moves` is for a piece whose use moves the piece itself: a row of things dragged along, a
+ * viewer turned (`docs/site/graphics.md` → „Motion of any other kind"). A frame as wide as the
+ * window, the share of the window a use changes and the lightness it shifts are then no miss;
+ * everything else is judged as above.
+ *
  * Every picture is the whole section, what floats over the page hidden:
  * `<out>/<pass>-<n>-<state>.png`, `mouse-…-left.png` after the pointer left, `arrive-…-arrived`, `-held` and
  * `-focus-again` the second pictures of an element that plays,
@@ -81,7 +86,7 @@ import { parseViewport } from '../mock-shots/mockShotsLib.mjs';
 import { buildRunCode, compare, comparisons, DEFAULT_JUDGING, DEFAULT_PHONE, judge, parseArgs, validateStates } from './interactionCheckLib.mjs';
 
 const USAGE = `usage: design-harness interaction-check --url URL --section CSS --frame CSS --states FILE --out DIR
-         [--pause CSS] [--surface NAME] [--viewport 1366x768] [--phone 390x844] [--session NAME]
+         [--pause CSS] [--moves] [--surface NAME] [--viewport 1366x768] [--phone 390x844] [--session NAME]
 states file: [{ "label", hover | click | drag: CSS, "by"? [x, y] (drag), "at"? [0-1, 0-1], "wait"? ms,
                 "keyboard": { "tabTo": CSS, "press"? [keys] } | "why none is needed" }]`;
 
@@ -144,7 +149,7 @@ async function main() {
   const between = new Map();
   for (const [a, b] of comparisons(passes)) if (!between.has(`${a}|${b}`)) between.set(`${a}|${b}`, compare(await raw(a), await raw(b)));
   const { width, height } = parseViewport(opts.viewport);
-  const { misses, notes, passed } = judge(passes, (a, b) => between.get(`${a}|${b}`) ?? between.get(`${b}|${a}`), width * height);
+  const { misses, notes, passed } = judge(passes, (a, b) => between.get(`${a}|${b}`) ?? between.get(`${b}|${a}`), width * height, { moves: opts.moves });
   for (const line of passed) console.log(`ok    ${line}`);
   for (const line of notes) console.log(`note  ${line}`);
   for (const line of misses) console.log(`MISS  ${line}`);

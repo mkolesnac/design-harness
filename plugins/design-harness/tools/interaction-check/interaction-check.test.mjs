@@ -18,6 +18,8 @@ describe('parseArgs', () => {
     expect(parseArgs([...ARGS, '--viewport', '1280x720'])).toMatchObject({ viewport: '1280x720' });
     expect(parseArgs(ARGS).pause).toBe(null);
     expect(parseArgs([...ARGS, '--pause', '#pick .pause']).pause).toBe('#pick .pause');
+    expect(parseArgs(ARGS).moves).toBe(false);
+    expect(parseArgs([...ARGS, '--moves', '--phone', '360x800'])).toMatchObject({ moves: true, phone: '360x800' });
   });
   test('refuses a missing option, an address that is none, a bad viewport and an unknown option', () => {
     expect(parseArgs(ARGS.slice(2)).error).toMatch(/--url is required/);
@@ -144,6 +146,16 @@ describe('judge', () => {
     expect(judged(facts(), ALIKE, { weight: 5000 }).passed).toContain('calm · picked: one use changes 5.0 % of the window, more than the 4 to aim under');
     expect(judged(facts(), ALIKE, { box: { x0: 200, y0: 100, x1: 400, y1: 350 } }).misses).toEqual(['calm · picked: something changes outside its frame']);
     expect(judged(facts(), ALIKE, { resized: true }).misses).toEqual(['calm · picked: the section changes its height']);
+  });
+  test('--moves: a piece its use moves may span the window and change much of it, and nothing else is let off', () => {
+    const wide = facts();
+    Object.assign(wide.mouse.shots[0].frame, { x: 0, width: 1000 });
+    const moved = (passes, change) => judge(passes, (a, b) => (ALIKE.includes(`${a}|${b}`) ? { ...CHANGE, pixels: 0, weight: 0, box: null } : { ...CHANGE, ...change }), 100000, { moves: true });
+    const r = moved(wide, { weight: 40000, step: 20 });
+    expect(r.misses).toEqual([]);
+    expect(r.passed).toContain('calm · picked: one use changes 40.0 % of the window');
+    expect(moved(wide, { box: { x0: 200, y0: 100, x1: 400, y1: 350 } }).misses).toEqual(['calm · picked: something changes outside its frame']);
+    expect(moved(facts({ swipe: 0 }), {}).misses).toEqual(['touch: a swipe begun on it does not scroll the page']);
   });
   test('a target too small for a finger on a phone is a miss', () => {
     const passes = facts();
