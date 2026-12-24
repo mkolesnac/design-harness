@@ -65,12 +65,16 @@ export const CHANGED_PIXELS = 40;
 const ACTIONS = ['hover', 'click', 'drag'];
 const STATE_KEYS = ['label', ...ACTIONS, 'by', 'at', 'wait', 'keyboard'];
 
-/** `--url U --section CSS --frame CSS --states FILE --out DIR [--pause CSS] [--viewport WxH] [--phone WxH] [--session NAME]`. */
+/** `--url U --section CSS --frame CSS --states FILE --out DIR [--pause CSS] [--moves] [--viewport WxH] [--phone WxH] [--session NAME]`. */
 export function parseArgs(argv, { judging = DEFAULT_JUDGING, phone = DEFAULT_PHONE, pid = process.pid } = {}) {
-  const opts = { url: null, section: null, frame: null, states: null, out: null, pause: null, viewport: judging, phone, session: `interaction-check-${pid}` };
+  const opts = { url: null, section: null, frame: null, states: null, out: null, pause: null, moves: false, viewport: judging, phone, session: `interaction-check-${pid}` };
   for (let i = 0; i < argv.length; i += 1) {
     const name = /^--([a-z]+)$/.exec(argv[i])?.[1];
     if (!name || !(name in opts)) return { error: `unknown argument ${argv[i]}` };
+    if (name === 'moves') {
+      opts.moves = true;
+      continue;
+    }
     i += 1;
     if (argv[i] === undefined || argv[i].startsWith('--')) return { error: `--${name} needs a value` };
     opts[name] = argv[i];
@@ -468,8 +472,10 @@ export function comparisons(passes) {
 /**
  * The findings: `{ misses, notes, passed }`, each line naming its pass and its state.
  * `between(a, b)` is `compare` of two pictures; `area` the judging window's, in pixels.
+ * `moves`: its use moves the piece itself (a row dragged along), so neither the share of the
+ * window a use changes, the lightness it shifts nor a frame as wide as the window is a miss.
  */
-export function judge(passes, between, area) {
+export function judge(passes, between, area, { moves = false } = {}) {
   const changed = (a, b) => between(a, b).resized || between(a, b).pixels > CHANGED_PIXELS;
   const misses = [];
   const notes = [];
@@ -486,8 +492,8 @@ export function judge(passes, between, area) {
     const found = [];
     if (c.resized) found.push('the section changes its height');
     else {
-      if (share > MAX_SHARE) found.push(`${said}, over ${MAX_SHARE}`);
-      if (c.step > MAX_LIGHTNESS_STEP) found.push(`the section's lightness jumps by ${c.step.toFixed(0)} of 255, over ${MAX_LIGHTNESS_STEP}`);
+      if (!moves && share > MAX_SHARE) found.push(`${said}, over ${MAX_SHARE}`);
+      if (!moves && c.step > MAX_LIGHTNESS_STEP) found.push(`the section's lightness jumps by ${c.step.toFixed(0)} of 255, over ${MAX_LIGHTNESS_STEP}`);
       const f = firstFrame;
       if (c.box && (c.box.x0 < f.x - 2 || c.box.y0 < f.y - 2 || c.box.x1 > f.x + f.width + 2 || c.box.y1 > f.y + f.height + 2)) found.push('something changes outside its frame');
     }
@@ -563,13 +569,13 @@ export function judge(passes, between, area) {
       else passed.push('pause · it stays still once its pause control is pressed');
     }
   }
-  if (firstFrame.x <= 1 && firstFrame.x + firstFrame.width >= mouse.shots[0].window - 1) misses.push("calm · the frame: it runs the window's full width, so a pointer meets it by accident");
+  if (!moves && firstFrame.x <= 1 && firstFrame.x + firstFrame.width >= mouse.shots[0].window - 1) misses.push("calm · the frame: it runs the window's full width, so a pointer meets it by accident");
   for (const s of mouse.states) {
     if (!s.file) continue;
     const { found, share, said } = calm(between(s.before ?? mouse.rest, s.file), (x) => `one use changes ${x} % of the window`);
     const at = `calm · ${s.label}`;
     if (found.length) misses.push(`${at}: ${found.join('; ')}`);
-    else passed.push(`${at}: ${said}${share > SAY_SHARE ? `, more than the ${SAY_SHARE} to aim under` : ''}`);
+    else passed.push(`${at}: ${said}${!moves && share > SAY_SHARE ? `, more than the ${SAY_SHARE} to aim under` : ''}`);
   }
   for (const s of passes.touch.states) {
     if (s.target && Math.min(s.target.width, s.target.height) < MIN_TARGET) misses.push(`touch · ${s.label}: its target is ${Math.round(s.target.width)} × ${Math.round(s.target.height)} px on a phone, under ${MIN_TARGET}`);

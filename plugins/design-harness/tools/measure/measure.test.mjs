@@ -451,6 +451,15 @@ describe('--hold: the composition on a wider window', () => {
     expect(r.spans).toEqual([{ x0: 360, x1: 1560, left: 360, right: 360 }, { x0: 680, x1: 1880, left: 680, right: 680 }]);
   });
 
+  test('things in a row wider than the window keep their width alone', () => {
+    const row = { row: true };
+    const narrow = read(1366, [['1', 200, 1166], ['2.1', -293, 347, row], ['2.2', 363, 1003, row]]);
+    const holds = holdReport({ narrow, wide: read(2006, [['1', 520, 1486], ['2.1', 27, 667, row], ['2.2', 683, 1323, row]]) });
+    expect(holds.holds).toBe(true);
+    expect(holds.spans[1]).toEqual({ x0: 520, x1: 1486, left: 520, right: 520 });
+    expect(holdReport({ narrow, wide: read(2006, [['1', 520, 1486], ['2.1', -400, 540, row], ['2.2', 556, 1496, row]]) }).drifts.map((d) => d.p)).toEqual(['2.2']);
+  });
+
   test('a block that stretches with the window drifts, and only the outermost is listed', () => {
     const r = holdReport({
       narrow: read(1920, [['2', 20, 1900], ['2.1', 40, 400], ['2.2', 1500, 1880]]),

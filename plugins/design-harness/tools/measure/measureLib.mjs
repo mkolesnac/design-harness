@@ -501,7 +501,8 @@ export function formatCensus(census, { tokens = null } = {}) {
  * the body down, the same on every load of the page), `k` `box` (a picture, a
  * control, or an element that paints a fill, a border or a shadow) or `text`
  * (the element's own text, its glyphs' extent), `l` a label, `x0`/`x1` its left
- * and right edge in page pixels. Hidden elements, and the inside of an svg, are
+ * and right edge in page pixels, `row: true` on what stands in a row wider than
+ * the window (three things or more side by side in one element, their tops level). Hidden elements, and the inside of an svg, are
  * skipped. Returns `{ vw, items }`, `vw` the viewport's width without a scrollbar.
  */
 export function holdInPage({ maxElements }) {
@@ -536,6 +537,16 @@ export function holdInPage({ maxElements }) {
     }
     return parts.reverse().join('.');
   };
+  const isRow = (el) => {
+    const kids = [...el.children].map((c) => c.getBoundingClientRect()).filter((k) => k.width >= 1 && k.height >= 1).sort((a, b) => a.left - b.left);
+    if (kids.length < 3 || kids.at(-1).right - kids[0].left <= vw) return false;
+    return kids.every((k, i) => i === 0 || (Math.abs(k.top - kids[0].top) <= 2 && k.left >= kids[i - 1].right - 2));
+  };
+  const rows = new Set();
+  const inRow = (el) => {
+    for (let e = el.parentElement; e; e = e.parentElement) if (rows.has(e)) return true;
+    return false;
+  };
   const labelOf = (el) => {
     const id = el.id ? '#' + el.id : '';
     const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '';
@@ -554,8 +565,10 @@ export function holdInPage({ maxElements }) {
     read += 1;
     const cs = getComputedStyle(el);
     const p = placeOf(el);
+    if (isRow(el)) rows.add(el);
+    const row = inRow(el) ? { row: true } : {};
     if (replaced.has(el.localName) || paints(cs)) {
-      items.push({ p, k: 'box', l: labelOf(el), x0: Math.round(r.left + sx), x1: Math.round(r.right + sx) });
+      items.push({ p, k: 'box', l: labelOf(el), x0: Math.round(r.left + sx), x1: Math.round(r.right + sx), ...row });
     }
     let x0 = Infinity;
     let x1 = -Infinity;
@@ -568,7 +581,7 @@ export function holdInPage({ maxElements }) {
         x1 = Math.max(x1, q.right + sx);
       }
     }
-    if (x1 > x0) items.push({ p, k: 'text', l: labelOf(el), x0: Math.round(x0), x1: Math.round(x1) });
+    if (x1 > x0) items.push({ p, k: 'text', l: labelOf(el), x0: Math.round(x0), x1: Math.round(x1), ...row });
   }
   return { vw, items };
 }
@@ -854,12 +867,14 @@ function atEdge(item, vw) {
  * widths (grounds and bleeds, not held), `moving` those left out for moving,
  * `drifts` every element that widened, moved off the centred line, or reached
  * an edge at one width and not the other, `listed` the outermost of them
- * (none inside another listed), the largest first.
+ * (none inside another listed), the largest first. In a row wider than the
+ * window a wider one shows more things and none larger: they keep their width, and
+ * where along the row they stand is not held.
  */
 export function holdReport({ narrow, wide }, { tolerance = HOLD_TOLERANCE_PX, list = HOLD_LIST } = {}) {
   const added = wide.vw - narrow.vw;
   const span = (read) => {
-    const content = read.items.filter((i) => !i.moving && !atEdge(i, read.vw));
+    const content = read.items.filter((i) => !i.moving && !i.row && !atEdge(i, read.vw));
     if (content.length === 0) return null;
     const x0 = Math.min(...content.map((i) => i.x0));
     const x1 = Math.max(...content.map((i) => i.x1));
@@ -885,6 +900,7 @@ export function holdReport({ narrow, wide }, { tolerance = HOLD_TOLERANCE_PX, li
     const widens = (w.x1 - w.x0) - (n.x1 - n.x0);
     const moves = w.x0 - n.x0;
     const off = moves - added / 2;
+    if (n.row && w.row && Math.abs(widens) <= tolerance) continue;
     if (nEdge !== wEdge || Math.abs(widens) > tolerance || Math.abs(off) > tolerance) {
       drifts.push({ p: w.p, k: w.k, label: w.l, widens, moves, off, from: [n.x0, n.x1], to: [w.x0, w.x1], edge: wEdge ? 'wide' : nEdge ? 'narrow' : null });
     }
