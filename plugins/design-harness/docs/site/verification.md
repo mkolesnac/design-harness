@@ -59,17 +59,16 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   running text on it is.
 - **Where two sections meet:** each seam is checked as `docs/site/graphics.md` → „Where two sections
   meet" says, from its three captures or its film, and a homepage the run drew has one at least.
-- **Parts the scroll drives or the visitor moves:** a hero that opens into the next
-  section, its stage filmed with `--scroll-frames 8` at each of the surface's viewports, prints
-  a hold of between `1.50` and `2.00 screens` and no `(STALLS)` (a `(not judged: …)` in its place is no miss, and is named in the report),
-  and `held for 0 px` and `still at rest` with `--reduced-motion`, its first frame at every
-  width the hero filling the window with the field to every edge round a readable picture and
-  its words whole, its opening widening by similar steps from frame to frame and never across
-  the hero's words, the picture readable in the opening in every frame, its next section whole
-  in every frame taken between 0.85 of the hold and its end (`docs/site/graphics.md` → „A hero that opens into the
-  next section"); any other part the scroll changes, and a part the visitor moves, as „Motion of
-  any other kind" there checks it. One that misses where the build made it is a miss of the fix
-  rounds (`docs/engine/steps.md` → 6, item 4).
+- **Parts the scroll drives or the visitor moves:** a hero that opens into the next section, its
+  stage filmed with `--scroll-frames 8` at each of the surface's viewports, prints a hold of between
+  `1.50` and `3.00 screens` and no `(STALLS)` (a `(not judged: …)` in its place is no miss, and is
+  named in the report), and `held for 0 px` and `still at rest` with `--reduced-motion`, its first
+  frame at every width the hero filling the window, its words whole, any picture in an opening
+  readable, its opening widening by similar steps from frame to frame and never across hero words it
+  is not made of, its next section whole in every frame taken between 0.85 of the hold and its end
+  (`docs/site/graphics.md` → „A hero that opens into the next section"); any other part the scroll
+  changes, and a part the visitor moves, as „Motion of any other kind" there checks it. One that
+  misses where the build made it is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4).
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text (a row's
   neighbour cut by the window's edge aside); cropped alone (a result of the product, with its
   section's heading and lead), the piece still makes sense; a document drawn is its template's text

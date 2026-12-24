@@ -516,63 +516,64 @@ one at a time; within a pixel of the scroll position it snaps there and stops dr
 
 ### A hero that opens into the next section
 
-A hero led by a field drawn in code may open, as the page scrolls, into the section after it,
-where the field's own shape holds the opening (a centre its marks turn round or gather to, a gap
-they leave) and its card names in „where it moves" what the opening tells (the field's material
-opening onto what the product makes of it: `docs/site/look.md` → 3a); never through a shape cut
-into the field for the purpose, or a panel laid over it. A page has one at most, on its hero
-alone, and the picture it carries is the next section's picture of the product or of what the
-product makes, never one made for the opening.
+A hero that scrolls off as one block, the next section following it, is the safe ending. Whatever
+leads a hero (a picture, footage, the product, type, a field drawn in code) may instead open, as
+the page scrolls, into the section after it, in a form chosen as „How a form is chosen" (above)
+says: the scroll goes into a place or a screen the scene holds; a thing in the hero grows into the
+next section's picture; the headline parts, or its letters become windows; a field's marks leave a
+gap; or something nobody has listed. It is taken where the card names in „where it moves" what the
+opening tells (`docs/site/look.md` → 3a), and grows out of what the hero already holds, never a
+shape or a panel laid over it for the purpose. A page has one at most, on its hero alone, and the
+picture it carries is the next section's own, never one made for the opening. What follows holds
+for every form; „the field" is whatever leads the hero.
 
-- **At rest** the hero fills the window (its stage the window's full height) and the field
-  covers it to every edge, with an opening in it, clear of the hero's words, that holds the next
-  section's picture whole at a size its smallest words read (9 px or more on the screen), or, on
-  a window too narrow for that, a crop of the picture's middle at that size: never a hero
-  shorter than the window, a field cut off inside it, an empty opening or a picture too small to
-  read. The opening is clear of the words at rest at every width the page is captured at, a
-  phone's included: where the window is too narrow for the two side by side, it stands below the
-  words, so the words are whole in the first frame at every width.
-- **As the visitor scrolls,** the field grows past the window's edges while the opening widens
-  until the next section fills the window (what grows is what the window-sized canvas draws),
-  its picture settling into its place in that section's layout and its heading arriving before
-  the opening completes. The hero and the next section stand in one stage held by the scroll (a
-  `position: sticky` stage in a wrapper taller than the window by the hold), held for **between
-  one and a half and two screens of scroll**, so no wheel notch or two carries the visitor
-  through it. The opening widens over nearly the whole hold at an even pace: each equal stretch
-  of scroll widens it by about the same share (a steady zoom), easing in and out only over its
-  first and last tenth, and what it draws eases toward the scroll position as a seam's does. It
-  is complete, the next section's heading, lead and picture whole and still, by 0.85 of the
-  hold, so a visitor who scrolls on reads the section at once.
-- **How it is built:** the next section is laid over the hero and shown through a `clip-path` or
-  a mask that grows, the field drawn in its `<canvas>` as above (from its sprite sheet, in the
-  same display frame as the opening's edge, so the two never part), the picture moved by
-  transforms alone and never larger than the opening holds. The page scrolls at the visitor's
-  own pace: no script or package takes the scroll over or smooths it (`docs/engine/fixes.md` →
-  „Animate").
-- **No frame of the hold is empty:** the hero's words stand still and whole until the opening's
-  edge comes near them, and are gone before it reaches them, so the opening widens round them,
-  never across them; the picture stands readable in the opening in every frame; the field stays
-  round the opening until the opening covers the window. A frame with only the field's remains
-  round a plain opening is the opening read as broken.
+- **At rest** the hero fills the window (its stage the window's full height) and what leads it
+  stands whole, the next section's picture seen in the opening, where one shows at rest, clear of
+  the hero's words and whole at a size its smallest words read (9 px or more on the screen), or, on
+  a window too narrow for that, a crop of the picture's middle at that size: never an empty opening
+  or a picture too small to read. The opening is clear of the words at rest, unless it is made of
+  them, at every width the page is captured at, a phone's included: where the window is too narrow
+  for the two side by side, it stands below the words, so the words are whole in the first frame at
+  every width.
+- **As the visitor scrolls,** what leads the hero gives way past the window's edges while the
+  opening widens until the next section fills the window, its picture settling into its place in
+  that section's layout and its heading arriving before the opening completes. The hero and the next
+  section stand in one stage held by the scroll (a `position: sticky` stage in a wrapper taller than
+  the window by the hold), held for **between one and a half and three screens of scroll**, so no
+  wheel notch or two carries the visitor through it. The opening widens over nearly the whole hold
+  at an even pace: each equal stretch of scroll widens it by about the same share (a steady zoom),
+  easing in and out only over its first and last tenth, and what it draws eases toward the scroll
+  position as a seam's does. It is complete, the next section's heading, lead and picture whole and
+  still, by 0.85 of the hold, so a visitor who scrolls on reads the section at once.
+- **How it is built:** as its form asks, by transforms, a `clip-path` or a mask that grows, or a
+  `<canvas>` (a field's drawn from its sprite sheet in the same display frame as the opening's edge,
+  so the two never part), the picture never larger than the opening holds. The page scrolls at the
+  visitor's own pace: no script or package takes the scroll over or smooths it
+  (`docs/engine/fixes.md` → „Animate").
+- **No frame of the hold is empty:** the hero's words stand still and whole until the opening's edge
+  comes near them, and are gone before it reaches them, so the opening widens round them, never
+  across them (where the words are what opens, they part whole letters at a time); the picture
+  stands readable in the opening from the moment it opens; the field stays round it until it covers
+  the window. A frame with only the field's remains round a plain opening is the opening read as
+  broken.
 - **Without its script, and under reduced motion,** nothing is held: the hero and the next
   section stand as two sections, the field drawn once and the picture in its place in the
   section, which is what the section reader and the full-page capture read and its final frame
   for the spec and the films. On a phone it plays as on a wider window.
 - **It is filmed** at each of the surface's viewports with `design-harness mock-shots <dir>
   --surface <s> --base <url> --pages <page> --element <the stage's selector> --scroll-frames 8`,
-  which must print a hold of between `1.50` and `2.00 screens` and no `(STALLS)` (a `(not
+  which must print a hold of between `1.50` and `3.00 screens` and no `(STALLS)` (a `(not
   judged: …)` line is no miss and is named in the report), and once more with
   `--reduced-motion`, where it must print `held for 0 px` and `still at rest`; its frames are
   judged beside the craft bar's moving pieces.
 - **It misses** where it is held for less or more; where its frames show the opening's growth
-  bunched into one or two steps of the walk; where its first frame at any width shows the hero
-  short of the window, the field cut off inside it, the opening empty or the hero's words not
-  whole; where a frame has the opening cross the hero's words, or a picture in it too small to
-  read; where its next section is not whole in every frame taken between 0.85 of the hold and
-  its end (the hold's span and each frame's scroll position are in the line `mock-shots`
-  prints); or where its reduced-motion film holds it. It is then rebuilt once in a mock, then
-  built still: the field and the two sections as reduced motion shows them; on the built page it
-  is a miss of the fix rounds.
+  bunched into one or two steps of the walk; where its first frame at any width shows the hero short
+  of the window, an opening empty or the hero's words not whole; where a frame has the opening cross
+  hero words it is not made of, or a picture in it too small to read; where its next section is not
+  whole in every frame taken between 0.85 of the hold and its end (the hold's span and each frame's
+  scroll position are in the line `mock-shots` prints); or where its reduced-motion film holds it.
+  It is then rebuilt once in a mock, then built still: the field and the two sections as reduced
+  motion shows them; on the built page it is a miss of the fix rounds.
 
 ### Motion of any other kind
 
