@@ -43,6 +43,13 @@ the code that says what the product keeps (a schema, an API, a data model), and 
   starts from: the list of what waits for them, or an overview only where they start by deciding
   between several kinds of thing. A screen that only fills the navigation (settings, reports, a
   profile) is not planned.
+- **What a screen shows at rest, and what it keeps for a press.** Its one thing takes most of the
+  room. Records the user only looks up (what waits for someone else, what is done) stand behind a
+  tab, a filter or a closed group that says how many there are, so that one list is open at a time,
+  or two where the work goes back and forth between them; a short list may stand in groups. A record
+  about to go wrong (a part that comes after the day its bike is promised) is never put away. A row
+  says what is needed to choose it and no more, mostly a name and two facts; the record it opens
+  holds the rest.
 - **The states of each screen:** an ordinary day; nothing yet; a crowded one; a failure it can have;
   the moment after its main action.
 - **The sample records:** as many as real use leaves, uneven as real ones are (long names and short,
@@ -73,17 +80,17 @@ The one taken is written out as values, so that no builder has to choose:
   look's hue. Depth is told one way everywhere: a thin line, a step in tone, or one soft shadow.
   Light or dark comes from where and when the app is used.
 - **One action colour**, for the main action, the selection, links and the focus ring; it carries its
-  label at 4.5:1. A screen shows one filled button at a time: where it has a main action of its own,
-  the navigation's steps back.
+  label at 4.5:1. A screen shows one filled button at a time, and none where its presses are equal:
+  where it has a main action of its own, the navigation's steps back.
 - **State colours are few**: one that stands out, for what waits for the user or is late, and quiet
-  ones for the rest. What is done is the quietest. Each state has its word beside its colour.
+  ones for the rest. What is done is the quietest. A state is a word in its colour, once: not a
+  heading, a ground, a border and a pill that all say it.
 - **Tints that tell things apart** (whose, which kind) where the records need them: pale, of one
   lightness and strength, on small areas such as a tile with initials, so that none calls louder
   than another.
 - **Type:** one family with character that stays easy to read small, self-hosted, a second only
-  where it has a job. Four or five sizes; rank is told by size and tone before weight, since a
-  screen on which every name and button is bold leads nowhere. Figures line up in
-  columns, and only there are they of equal width.
+  where it has a job. Four or five sizes. Figures line up in columns, and only there are they of
+  equal width.
 - **Form:** one scale of spacing, one of corners, one icon set in one stroke. The density is the
   work's: many records a day want rows, a few want room.
 - **Each component with its states:** the navigation, buttons, fields, rows, tags, tiles, menus,
@@ -91,6 +98,22 @@ The one taken is written out as values, so that no builder has to choose:
 - **Motion** only where it explains a change of state (`docs/engine/fixes.md` → „Animate").
 
 Every text and line pair is measured with `design-harness contrast` before the look is handed over.
+
+**One place to look.** Each thing that calls (bold type, a frame, a fill, a colour) takes from the
+others, and where all of them do the user does not know where to look: the most common way a screen
+that is right in every part goes wrong. So the look is written quiet, and says what each call is
+spent on:
+
+- **The head of a screen says its one thing in words**, for this day and these records
+  (`Marta's invoice is overdue`, not `Dashboard`), with the main action beside it. It is the largest
+  text there, and the rest of the screen is plain beside it.
+- **Weight:** names, labels, headings and buttons stand at the text's weight or a step above it. Rank
+  is told by size, tone and room. Bold is for the one or two things a screen is about.
+- **What repeats is quiet.** Whatever stands on every row is multiplied by the rows: there an action
+  is plain text or an icon with no frame, or waits in the record the row opens. A framed button
+  stands on a row only where the row waits for the user, and on no more than the first few.
+- **One coloured mark to a row**, small: the tile or the state, not both.
+- **Room before lines:** groups are told apart by space, then a thin line, and only then by a box.
 
 **One quiet decoration of its own.** An app made of lists and forms alone looks like every other, and
 one with ornament spread over it gets in the way. So the look has one decorative element, and says
@@ -103,8 +126,9 @@ where it stands:
 - **It stands in two to four places that would be bare without it**: beside the summary of a list, in
   an empty state, at the head of a screen, while something is worked on. Never behind text that is
   read, nor on every row of a list, where it adds up to noise.
-- **It is quieter than anything the user came to read.** With the eyes half shut, what is seen first
-  is the user's data and the main action. Where it is not, the decoration gives way.
+- **It is quieter than anything the user came to read:** in the neutrals, of one tone and thin, with
+  colour at most on the one part that matters now, and smaller than the head of the screen. With the
+  eyes half shut, the user's data and the main action are seen first.
 - **It holds with one record and with a hundred**, and on a phone: where drawing every record would
   crowd it into a tangle, it shows the few that matter now, or a share.
 - **With it covered, nothing is missing** that the user needs: what it shows is said in words or
@@ -143,19 +167,22 @@ what happened, and what can be undone offers it.
 ### The first look
 
 Everything after copies the main screen, so it is judged now. The capture agent takes its ordinary
-day at the judging viewport, at 1920x1080 and at the phone viewport. The look agent, which has not
-seen the code, and one fresh reader, who gets the pictures and one sentence on who uses the app, each
-say:
+day at the judging viewport, at 1920x1080 and at the phone viewport, and the crowded one at the
+judging viewport. The look agent, which has not seen the code, and one fresh reader, who gets the
+pictures and one sentence on who uses the app, each say:
 
-- what the eye meets first, second and third, and whether that is the screen's one thing;
+- what the eye meets first, second and third, and whether that is the screen's one thing; then
+  everything else that calls for attention, and which of it could be quiet;
 - whether the decoration gets in the way, goes unnoticed or belongs;
 - whether anything looks unfinished, taken from a starter, or bare;
 - what does not line up, and which spaces, sizes or tones are off;
 - what other product this could be, and what gives it its own face.
 
-The orchestrator looks at the three pictures itself, and the implementer builds what the three found,
-in at most two rounds: what is too loud is halved rather than removed, what is bare is given better
-type, spacing or a truer record before it is given ornament.
+The orchestrator looks at the pictures itself, and the implementer builds what was found,
+in at most two rounds. Where the eye does not meet the one thing first, or two things call as loud,
+that is mended before all else: the others are made quieter or moved behind a press, and the one
+thing is not made louder. A decoration that is too loud is halved rather than removed. What is bare
+is given better type, spacing or a truer record before it is given ornament.
 
 ## 6 — Verify
 
