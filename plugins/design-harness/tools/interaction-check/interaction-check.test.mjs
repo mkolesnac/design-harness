@@ -216,7 +216,7 @@ describe('judge, an element that plays by itself', () => {
     expect(judged(playing(), HELD).passed).toContain("calm · its loop's step: it moves over 950 ms");
     const quick = playing();
     quick.mouse.loopStep = 220;
-    expect(judged(quick, HELD).misses).toEqual(["calm · its loop's step: it switches in 220 ms; a step it plays by itself travels over 600 to 1000 ms, eased in and out"]);
+    expect(judged(quick, HELD).misses).toEqual(["calm · its loop's step: it switches in 220 ms; a step it plays by itself is told over 500 to 1600 ms, eased in and out"]);
     const dragging = playing();
     dragging.mouse.loopStep = 2400;
     expect(judged(dragging, HELD).notes).toEqual(["calm · its loop's step: it moves over 2400 ms, past the 1600 a step takes at most; watch that it does not drag"]);

@@ -44,12 +44,12 @@ export const RESUME_MS = 3000;
 export const REST_APART_MS = 2500;
 
 /**
- * A step an element plays by itself is told over 600 to 1000 ms (`docs/site/interactive.md` →
+ * A step an element plays by itself is told over 500 to 1600 ms (`docs/site/interactive.md` →
  * „A step it plays by itself is told, not switched"); its longest motion under `MIN_LOOP_STEP_MS`
  * is a switch, a miss. A step is waited for `STEP_WATCH_MS` at most.
  */
 export const MIN_LOOP_STEP_MS = 500;
-/** Past this a step drags: a note, not a miss (the travel is 600 to 1000 ms, the lighting and cross-fade after it). */
+/** Past this a step drags: a note, not a miss (a step takes 500 to 1600 ms). */
 export const MAX_LOOP_STEP_MS = 1600;
 /** A visitor scrolling past gives it a second or two: its first step starts within this of its arrival. */
 export const MAX_FIRST_STEP_MS = 1200;
@@ -543,7 +543,7 @@ export function judge(passes, between, area, { moves = false } = {}) {
     if (loop.found.length) misses.push(`calm · playing by itself: ${loop.found.join('; ')}`);
     else passed.push(`calm · playing by itself: ${loop.said}`);
     if (mouse.loopStep === 0) notes.push(`calm · its loop's step: no CSS or Web Animations motion was seen in ${STEP_WATCH_MS / 1000} s; a step that only switches looks cheap, so watch one`);
-    else if (mouse.loopStep > 0 && mouse.loopStep < MIN_LOOP_STEP_MS) misses.push(`calm · its loop's step: it switches in ${mouse.loopStep} ms; a step it plays by itself travels over 600 to 1000 ms, eased in and out`);
+    else if (mouse.loopStep > 0 && mouse.loopStep < MIN_LOOP_STEP_MS) misses.push(`calm · its loop's step: it switches in ${mouse.loopStep} ms; a step it plays by itself is told over 500 to 1600 ms, eased in and out`);
     else if (mouse.loopStep > MAX_LOOP_STEP_MS) notes.push(`calm · its loop's step: it moves over ${mouse.loopStep} ms, past the ${MAX_LOOP_STEP_MS} a step takes at most; watch that it does not drag`);
     else if (mouse.loopStep > 0) passed.push(`calm · its loop's step: it moves over ${mouse.loopStep} ms`);
     if (!mouse.held) misses.push('mouse · resting: the pointer was not brought to rest on it');

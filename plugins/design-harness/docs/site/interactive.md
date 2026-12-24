@@ -107,13 +107,14 @@ form that hides the shape is wrong, however tidy it is.
 | a few items, each needing its own line | what exactly each one says, in a line | a list whose chosen row shows its detail; tabs over one panel |
 
 The last row is the safe one, and the commonest mistake: taken for material of another shape, it
-turns a thousand things into five rows. The table is no closed list. Before it decides, the
-maker sketches **two forms of different kinds** at real size with the real material, and keeps
-the one that makes the buyer grasp its sentence with the words covered. It then reads the craft
-bar's slices for how well-made sites draw such a thing: line, size, dimness, label, spacing. A
-mark in a field is one server, one file, one order, drawn as such, never a dot standing for an
-idea. The drawing may be handsome — depth, an angle, fine lines, light on the one thing in use —
-and it is still the product's things under the product's names.
+turns a thousand things into five rows. The table is no closed list. Before it decides, the maker
+sketches **three forms of different kinds** at real size with the real material, one of them on no
+row of the table, drops any that would suit another product as well, and keeps the one that makes
+the buyer grasp its sentence with the words covered; its return says why it fits here. It then reads
+the craft bar's slices for how well-made sites draw such a thing: line, size, dimness, label,
+spacing. A mark in a field is one server, one file, one order, drawn as such, never a dot standing
+for an idea. The drawing may be handsome — depth, an angle, fine lines, light on the one thing in
+use — and it is still the product's things under the product's names.
 
 ### 3. The place
 
@@ -159,30 +160,29 @@ Limits, which the check measures where it can:
   button that Tab reaches, stops it until pressed again. Under reduced motion, with data saving
   asked for or with no script it stands still and whole, on the item chosen at rest (above), not
   at the start.
-- **A step it plays by itself is told, not switched.** A use answers quickly (below), but a step
-  of its loop that only switches, the next item lit and the last one dark in a fifth of a
-  second, reads as a slideshow and looks cheap. What carries the step travels: the line, the
-  marker or the highlight moves from the last item to the next over 600 to 1000 ms, eased in and
-  out; the item it reaches lights as it arrives, the one it leaves dims as it sets off; the
-  detail cross-fades, the old one out before the new one in, so the whole step is over in about
-  1.2 s. A loop that comes back to its start draws back or fades, never jumps. Its step is built
-  in CSS or the Web Animations API, so the check can time it, save where the element is drawn in
-  a canvas: then a step is filmed by the capture agent at „The check" item 2 (`design-harness
-  mock-shots <a folder in the scratchpad> --surface <s> --base <the mock's URL; on the built
-  page, the dev server's> --pages <the page's path: / on the mock> --element <its frame's
-  selector> --frames 18 --frame-interval 100`, which covers its first 1.7 s, long enough for a
-  first step that begins half a second in and travels a second) and timed off its frames, 100 ms
-  apart, the step counted from the first frame in which the marker has left its item to the
-  first in which it rests on the next; where no frame shows it at rest on the next, the step is
-  named not timed in the capture agent's return and the report says so.
+- **A step it plays by itself is told, not switched.** A use answers quickly (below), but a step of
+  its loop that only switches, the next item lit and the last one dark in a fifth of a second, reads
+  as a slideshow and looks cheap. The eye is led from the one state to the next, in the way the form
+  asks: a marker travels, a part fills, turns or is drawn, one thing becomes the other. It takes 500
+  to 1600 ms, eased in and out. A loop that comes back to its start draws back or fades, never
+  jumps. Its step is built in CSS or the Web Animations API, so the check can time it, save where
+  the element is drawn in a canvas: then a step is filmed by the capture agent at „The check" item 2
+  (`design-harness mock-shots <a folder in the scratchpad> --surface <s> --base <the mock's URL; on
+  the built page, the dev server's> --pages <the page's path: / on the mock> --element <its frame's
+  selector> --frames 18 --frame-interval 100`, which covers its first 1.7 s, long enough for a first
+  step that begins half a second in and travels a second) and timed off its frames, 100 ms apart,
+  the step counted from the first frame in which it has begun to the first in which the next state
+  rests; where no frame shows that at rest, the step is named not timed in the capture agent's
+  return and the report says so.
 - **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
   mark beneath it, or reads off the point beside it. What changes the content is a press, a
   drag, or the arrow keys.
-- **What a use changes is the detail, in place,** in 120 to 220 ms, a fade or a slide of at most
-  8 px. One use changes a few per cent of the window, and so does a step of its loop.
+- **What a use changes is the detail, in place,** answering at once and at rest within about 0.3 s,
+  a hand still holding it aside. One use changes a few per cent of the window, and so does a step of
+  its loop.
 - **Quiet.** It is never the brightest or most contrasted thing on the page: a light screenshot
-  on a dark page is toned to it or redrawn in its colours. One accent, on the chosen item and
-  what it points at.
+  on a dark page is toned to it or redrawn in its colours. Its strongest colour lies on the
+  chosen item and what it points at.
 - **A label stands in room kept free for it,** beside or above the marks, joined by a fine line
   where it is not next to its mark; it covers no neighbour.
 - **A finger can use it.** On a phone each target is at least 24 px each way: fewer marks a row,
@@ -202,13 +202,14 @@ lights and a label of a word or three, its detail one short line, never a paragr
 column of text per state. The whole loop is over in about ten seconds.
 
 The material is cut down until every word earns its place: the few items a buyer cares about, in
-plain words, a finding reworded only to lose jargon, never to claim more. Of a screen, the part
-that matters, large enough to read; no text under 14 px, none faked as bars. **Where the
-material has an outcome — a fault and its repair, a before and an after — the outcome is shown,
-not only told.** One grid, two sizes of type, three greys, one accent. Its new words go through
-the copy checks as a designed piece's do (`docs/site/copy.md` → „The words inside a designed
-piece are copy"): the maker writes their file, the words of every state in it and those only a
-screen reader says, and runs the evaluator before its last round.
+plain words, a finding reworded only to lose jargon, never to claim more. Of a screen, the part that
+matters, large enough to read; no text under 14 px, none faked as bars. **Where the material has an
+outcome — a fault and its repair, a before and an after — the outcome is shown, not only told.** Its
+type, colours, lines and corners are the page's look, not a widget's: a panel in neutral greys that
+would sit in any site is the safe one, and is not taken. Its new words go through the copy checks as
+a designed piece's do (`docs/site/copy.md` → „The words inside a designed piece are copy"): the
+maker writes their file, the words of every state in it and those only a screen reader says, and
+runs the evaluator before its last round.
 
 ### 6. Made, and looked at hard
 
