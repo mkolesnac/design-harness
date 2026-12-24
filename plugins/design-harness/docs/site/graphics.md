@@ -292,7 +292,7 @@ fallback; every step that makes a comp or a generated picture follows it.
   its brief names stands in its place, drawn in CSS, flat where the card names a texture
   (`docs/site/look.md` → 3a → „its texture"), and a section the run does not draw keeps today's
   picture; and no clip and no depth map is made, so a hero's painting, illustration or
-  photograph the picture maker made stands as a still (`docs/site/pictures.md` → „Depth
+  photograph the picture maker made takes a form that needs neither (`docs/site/pictures.md` → „Depth
   pictures"). A field drawn in code needs no key, and is built all the same, its texture with
   it. A video section of the owner's footage, an app reel or a stock clip needs no key either;
   one whose loop would be generated stands still on the ground above, and the report's „Content
