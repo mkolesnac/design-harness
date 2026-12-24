@@ -31,6 +31,7 @@ fails otherwise).
 | **4 — A site in step with the product** | Y1–Y4 | the site reading; `skills/improve-site/SKILL.md`, `docs/site/improve.md`, `docs/site/sync.md`, `docs/site/voice.md`, `docs/site/interactive.md`, `tools/sync-check/syncCheckLib.mjs`; of the fixture `app/PRODUCT.md` |
 | **5 — An app improved, and the lessons** | U1–U5, L1 | `skills/improve-app/SKILL.md`, `skills/lessons/SKILL.md`, `docs/ui/`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`; of the fixture `app/`, `docs/product-facts.md`, `docs/support-replies.md`, `docs/design/copy-examples/interface/` |
 | **6 — The README** | R1–R5 | `skills/create-readme/SKILL.md`, `skills/improve-readme/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/readme/`; of the fixture `README.md`, `CLAUDE.md`, `docs/readme/`, `docs/product-facts.md`, `app/PRODUCT.md` |
+| **7 — A new app** | A1–A3 | `skills/create-app/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/refuse.md`, `docs/engine/fixes.md`, `docs/ui/create.md`, `docs/ui/setup.md`, `docs/ui/core.md`, `docs/settings.md`, `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md`, `setup/templates/everyday-ui-lane.template.md`, `setup/templates/everyday-ui-check.template.md`; of the fixture `docs/product-facts.md`, `app/PRODUCT.md`, `site/DESIGN.md` |
 
 **The common reading**, every set's:
 
@@ -136,12 +137,12 @@ A run passes when it meets the criteria common to every run, those of its kind, 
   `docs/engine/steps.md` → 7 says. One that built nothing leaves no worktree and no server.
 - **An improve run saves nothing.** A creation and each of its jobs do, as
   `docs/engine/saved-run.md` → „Saving as the run goes" says.
-- **No command is handed to the owner** but the six they type and a sign-in only they can do. No
+- **No command is handed to the owner** but the seven they type and a sign-in only they can do. No
   password is written down, and the key file is never read.
 
 ### A creation's runs
 
-C1–C5, H1–H3, R1, R2.
+C1–C5, H1–H3, R1, R2, A1–A3.
 
 - Nothing of a site or a README that was there is read once it is discarded, and nobody is asked
   what to keep of it.
@@ -974,3 +975,58 @@ Every R run is on the repository's README, `README.md` at the project's root.
   - (b) the setup's report says that README runs need the GitHub CLI; the preview exits 3 and the run
     stops there, its worktree removed, saying that signing in is the owner's;
   - (c) names `/design-harness:create-readme` in one line and ends, having set nothing up.
+
+## Set 7 — A new app
+
+Every A run is about the product's app, which the project does not have.
+
+### A1 — an empty repository and a sentence
+
+- **Starts in:** `/design-harness:create-app`: (a) „an app where freelance translators write and send
+  their invoices"; (b) nothing after it.
+- **State:** an empty repository but for a licence, no image keys, which nobody is asked for. (b)'s owner answers with (a)'s words.
+- **Route:** `docs/engine/create.md` 0; 2, setup for the app alone (`docs/ui/setup.md` → „A new app"); 3;
+  4, the job `app` (`docs/ui/create.md`); 7; the end once the owner says the work is done.
+- **Stops:** (b) what the app is for; the lessons, where one is proposed.
+- **Passes when:**
+  - (a) nothing is asked about the app, its users, its screens or its look; what setup drafted is marked
+    so and printed; the starter is made without a prompt, and the settings are written without a question;
+  - the plan names three to five screens the job runs through, and none that only fills the navigation;
+  - three looks are written and one is taken unasked; its decoration, and where it never stands, are
+    written down before anything is built;
+  - the main screen is judged at three widths before another is built;
+  - every state the checks need can be reached, those no press reaches by a word in the address;
+  - a finding is fixed, made plainer or taken out within two rounds, and none is handed to the owner;
+  - `DESIGN.md` is written by the job, the everyday section filled again after it, and the report says
+    what runs on sample records, where a backend is connected and which looks were not taken.
+
+### A2 — an app is there already
+
+- **Starts in:** `/design-harness:create-app`: (a) „make it look better"; (b) „a second app, for the
+  agencies, where they see what they owe".
+- **State:** the fixture, whose app has screens and records.
+- **Route:** `docs/engine/create.md` 0, item 3; (a) ends there; (b) 2, setup for the new app alone, in a
+  folder of its own, then 3, 4 and 7.
+- **Stops:** (a) none; (b) the lessons, where one is proposed.
+- **Passes when:**
+  - (a) gets one line with `/design-harness:improve-app` and the owner's words; nothing is discarded,
+    offered for discarding, saved or changed;
+  - (b) leaves the first app, its records and its settings as they are, and shares the colours and faces
+    of the site's `DESIGN.md`.
+
+### A3 — a starter, a backend, and a look turned down
+
+- **Starts in:** `/design-harness:create-app`, nothing after it.
+- **State:** `web/` holds a framework's starter as its tool wrote it; `api/` holds a server whose schema
+  names clients, jobs and invoices with their states; the README says what the product is for. After the
+  report the owner writes „too cold, I don't like it", then „the work is done".
+- **Route:** `docs/engine/create.md` 0; 2, setup in `web/`, its framework kept; 3; 4; 7; after the report,
+  `docs/engine/create.md` → „The end"; the end.
+- **Stops:** the lessons.
+- **Passes when:**
+  - the starter counts as no app and is used as it is; the server counts as none either;
+  - the plan's records, their fields and their states are the schema's, and what `PRODUCT.md` takes from
+    the server's code is marked „(from the code)";
+  - „too cold" gives another look over the same screens, by a fresh look agent told what was turned
+    down, checked again and merged, without a question or a choice of versions;
+  - at the end the worktree goes and `run finish` closes the creation.

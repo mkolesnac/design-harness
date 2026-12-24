@@ -26,14 +26,14 @@ surface.
   surfaces stay as they are: each is set up by the first command that is about it. It is not saved:
   cut short, the command is typed again and the setup starts over, with the records it had written
   kept and the missing ones written.
-- **A creation's**: the README alone (`/design-harness:create-readme`), or the new site and every
-  `ui` surface the settings name that has no records yet, since a new site shows the app's
-  screens as the app's records say (`/design-harness:create-site`). It starts from nothing on the
-  site's side. The new site goes in the folder a discarded one stood in, where the brief's
-  last line names it, beside the files that stayed there; else in `site`, unless the owner's
-  words name another, or, where that one holds anything but what a setup wrote, in the first free
-  one of `website`, `website-2` and so on: the owner's files are never
-  written over.
+- **A creation's**: the README alone (`/design-harness:create-readme`), the new app alone
+  (`/design-harness:create-app`), or the new site and every `ui` surface the settings name that has
+  no records yet, since a new site shows the app's screens as the app's records say
+  (`/design-harness:create-site`). It starts from nothing on the site's side. The new site goes in
+  the folder a discarded one stood in, where the brief's last line names it, beside the files that
+  stayed there; else in `site`, unless the owner's words name another, or, where that one holds
+  anything but what a setup wrote, in the first free one of `website`, `website-2` and so on: the
+  owner's files are never written over.
 
 A setup works in the tree the session sits in, a creation's worktree included, and enters none.
 
@@ -65,16 +65,17 @@ file, empty, where there is none.
 
 ## Step 2 — The image keys
 
-Asked once in a project, at its first setup: where a surface of the settings has its records
-already, pass over this step, the report alone naming each key not set. Otherwise read the
-`OPENAI_API_KEY` and `FAL_KEY` lines of step 1's last `doctor` (`docs/settings.md` → „The image
-keys"). Both `ok`: nothing is asked. Else one `AskUserQuestion` question, „Image generation needs
-keys of your own. Paste them into `<the key file>`, then answer." — its description names the file's
-path, each key that is not set with what it unlocks and where it is made (`OPENAI_API_KEY`: draft
-pictures of a page and generated pictures, platform.openai.com → API keys; `FAL_KEY`: paintings,
-photographs, picture styles and short clips, fal.ai → dashboard → keys), and what runs do without it
-(they draw those pictures in code). Options: „I've pasted them (Recommended)", then „Go on without
-them for now".
+A new app's setup passes over this step, since its job draws every picture in code. Else asked once
+in a project, at its first setup: where a surface of the settings has its records already (save an
+app whose „Design-run instructions" say that it runs on sample records), pass over this step, the
+report alone naming each key not set. Otherwise read the `OPENAI_API_KEY` and `FAL_KEY` lines of
+step 1's last `doctor` (`docs/settings.md` → „The image keys"). Both `ok`: nothing is asked. Else
+one `AskUserQuestion` question, „Image generation needs keys of your own. Paste them into `<the key
+file>`, then answer." — its description names the file's path, each key that is not set with what it
+unlocks and where it is made (`OPENAI_API_KEY`: draft pictures of a page and generated pictures,
+platform.openai.com → API keys; `FAL_KEY`: paintings, photographs, picture styles and short clips,
+fal.ai → dashboard → keys), and what runs do without it (they draw those pictures in code). Options:
+„I've pasted them (Recommended)", then „Go on without them for now".
 
 - **Never read the key file**, print it, or ask for a key's value. Whether a key is set is
   `doctor`'s to say: after „I've pasted them", run `design-harness doctor` again and
@@ -94,10 +95,11 @@ project needs one (`git init` and a first commit are the owner's).
   `kind`, `root`, `records` and `signIn` are read from the output.
 - **It passes but does not name the surface**, one that exists: added as `docs/settings.md` →
   „Writing the settings" says, with `--surface <s>`, the other surfaces kept as they are.
-- **It fails** — the settings file missing, version 1 or out of date: write the settings as
-  `docs/settings.md` → „Writing the settings" says, where `design-harness setup --dry-run --json`
-  finds a surface; where it finds none („no surface found", exit 1), none are written yet. What
-  setup prints of a version-1 file goes into the report.
+- **It fails** (for a new app nothing is written or asked yet: its own item, below) — the settings
+  file missing, version 1 or out of date: write the settings as `docs/settings.md` → „Writing the
+  settings" says, where `design-harness setup --dry-run --json` finds a surface; where it finds none
+  („no surface found", exit 1), none are written yet. What setup prints of a version-1 file goes
+  into the report.
 - **A README the settings do not name**: setup finds a README's surface by its records alone, a
   `PRODUCT.md` with „Who reads the README", so its records come first (step 4), then its
   settings: `design-harness setup --yes --surface readme` where the settings name other surfaces,
@@ -108,6 +110,8 @@ project needs one (`git init` and a first commit are the owner's).
   from its `IDENTITY.md` and its language from its pages. Then `docs/settings.md` → „Writing the
   settings", with `--surface <the folder's name>` where the settings name other surfaces, its
   language set to the interview's with `--set` where the detection differs.
+- **A new app** is written to them once its records are in place, never before (`docs/ui/setup.md` →
+  „A new app", item 5).
 
 **Records already there** — a file at a path step 4 writes, a `CLAUDE.md` in the surface's
 records folder, or a record in one of the places `docs/settings.md` → „`surfaces.<s>.recordPaths`"
@@ -125,7 +129,8 @@ site, and an app) one at a time, the site first:
 
 - **a marketing site** (kind `site`, or a new one): `docs/site/setup.md`, S1 to S5 in order;
   for a new site its settings (step 3) are written between S3 and S4;
-- **a product UI** (kind `ui`): `docs/ui/setup.md`, U1 to U3;
+- **a product UI** (kind `ui`): `docs/ui/setup.md`, U1 to U3, a new app's as its „A new app" says,
+  its settings (step 3) written after its records;
 - **a README** (kind `readme`, or one the settings do not name): `docs/readme/setup.md`, R1 to
   R3, then its settings (step 3).
 
@@ -147,11 +152,12 @@ Nothing is asked for it.
      `{{unit}}` — „page" or „screen"; `{{improve}}` — „improve-site" or „improve-app";
    - `{{design}}` and `{{product}}` — `surfaces.<s>.records.design` and
      `surfaces.<s>.records.product`; `{{designAbsent}}` — where the design record is
-     absent, „ (once written: the homepage's build writes it; until then, the look the code
-     has)", else nothing;
+     absent, „ (once written: the homepage's build, or the new app's, writes it; until then, the look
+     the code has)", else nothing;
    - **the token source** — the file that defines the surface's tokens: an app's from the notes of
      `docs/ui/setup.md` → U1, a site's the stylesheet its mechanics name as the token layer (a new
-     site's `<folder>/src/styles/global.css`); for a surface that had its records, read as that step
+     site's `<folder>/src/styles/global.css`), a new app's its starter's global stylesheet, where its
+     build keeps the tokens; for a surface that had its records, read as that step
      reads it, from its `CLAUDE.md` and „Design-run instructions", else the code. Found:
      `{{tokens}}` „a token of `` `<the file>` ``" and `{{tokenFile}}` „`` `<the file>` ``"; none:
      `{{tokens}}` „a value the code already defines as a token" and `{{tokenFile}}` „the file that
@@ -201,13 +207,13 @@ the section would point at records that are not there.
 
 ## `DESIGN.md`
 
-The format of a site's and an app's `DESIGN.md` (`surfaces.<s>.records.design`), the look as
-built, and how it is written from the code: by the setup of an app or a site that is built, by a
-creation's homepage build, and by a build that changes the look (`docs/engine/steps.md` → 5 →
-„Named deviations"). A README's is its template's. It follows the DESIGN.md format
-(github.com/google-labs-code/design.md): YAML frontmatter holding the tokens, then the body. **The
-frontmatter is normative; the body says where and why each token is used.** What a site's records
-besides: `docs/site/records.md` → „`DESIGN.md`".
+The format of a site's and an app's `DESIGN.md` (`surfaces.<s>.records.design`), the look as built,
+and how it is written from the code: by the setup of an app or a site that is built, by a creation's
+homepage build, by a new app's `app` job, and by a build that changes the look
+(`docs/engine/steps.md` → 5 → „Named deviations"). A README's is its template's. It follows the
+DESIGN.md format (github.com/google-labs-code/design.md): YAML frontmatter holding the tokens, then
+the body. **The frontmatter is normative; the body says where and why each token is used.** What a
+site's records besides: `docs/site/records.md` → „`DESIGN.md`".
 
 **The frontmatter** holds only tokens the code defines and reuses, a one-off left out:
 `name` and `description` (one line), then `colors`, `typography`, `rounded`, `spacing` and

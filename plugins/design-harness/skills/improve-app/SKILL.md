@@ -1,6 +1,6 @@
 ---
 name: improve-app
-description: "Improves the screens of the product's own app, in the look it has (design-harness): fixes what is confusing, broken or hard to read, and fills in what is missing. Use when the owner asks how a screen of the app looks, reads or works, how easy it is to use, or reports a design problem with one („the invoice list is heavy\", „the new-invoice flow is confusing\"). Typed alone, it reviews the whole app. Not for building a feature, a component or a new screen, nor a token fix, which are built directly, nor for the marketing site (/design-harness:improve-site)."
+description: "Improves the screens of the product's own app, in the look it has (design-harness): fixes what is confusing, broken or hard to read, and fills in what is missing. Use when the owner asks how a screen of the app looks, reads or works, how easy it is to use, or reports a design problem with one („the invoice list is heavy\", „the new-invoice flow is confusing\"). Typed alone, it reviews the whole app. Not for an app that has no screens yet (/design-harness:create-app), for building a feature, a component or a new screen, nor a token fix, which are built directly, nor for the marketing site (/design-harness:improve-site)."
 argument-hint: "[note…]"
 ---
 

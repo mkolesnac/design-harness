@@ -22,7 +22,7 @@ describe('the arguments', () => {
     expect(parseArgs(['start', '--command', 'create-site', '--scratch', '/s', '--surface', 'web'])).toEqual({ verb: 'start', command: 'create-site', scratch: '/s', surface: 'web' });
     expect(parseArgs(['resume', '20261214-7f3a', '--scratch', '/s', '--take-over'])).toEqual({ verb: 'resume', id: '20261214-7f3a', scratch: '/s', 'take-over': true });
     expect(parseArgs(['finish'])).toEqual({ verb: 'finish' });
-    for (const part of ['setup', 'homepage', 'page', 'readme']) {
+    for (const part of ['setup', 'homepage', 'page', 'app', 'readme']) {
       expect(parseArgs(['start', '--command', part, '--scratch', '/s', '--part-of', '20261214-7f3a'])).toEqual({ verb: 'start', command: part, scratch: '/s', 'part-of': '20261214-7f3a' });
     }
     expect(parseArgs(['list', '--part-of', '20261214-7f3a'])).toEqual({ verb: 'list', 'part-of': '20261214-7f3a' });

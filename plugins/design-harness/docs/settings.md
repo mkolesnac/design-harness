@@ -94,11 +94,11 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
   trial, a sign-up, a demo, a purchase, pricing); `ui` otherwise. With no records in
   the surface's folder the kind is a guess, and **unsure** („Writing the settings").
 - **Read by:** the commands, each working on one kind: `/design-harness:create-site` and
-  `/design-harness:improve-site` on a `site`, `/design-harness:improve-app` on a `ui`
-  surface, `/design-harness:create-readme` and `/design-harness:improve-readme` on a
-  `readme` (the repository's README as GitHub shows it, its text and its pictures). A site
-  for end users that sells nothing — a documentation site, a help centre — is `ui`. The
-  kind also picks the viewports
+  `/design-harness:improve-site` on a `site`, `/design-harness:create-app` and
+  `/design-harness:improve-app` on a `ui` surface, `/design-harness:create-readme` and
+  `/design-harness:improve-readme` on a `readme` (the repository's README as GitHub
+  shows it, its text and its pictures). A site for end users that sells nothing — a
+  documentation site, a help centre — is `ui`. The kind also picks the viewports
   (`defaults.viewports.site`, `defaults.viewports.ui`, `defaults.viewports.readme`) and
   which records the surface has (`IDENTITY.md` a site's alone; below, „The records").
 
@@ -386,9 +386,10 @@ records".
     leaves a choice to the project's rules, its default applies.
 - **Written by:** setup — on a `site` surface from the owner's interview (open slots as
   `Open — needs the owner`), on a `ui` surface drafted from the app's code and what the
-  owner answers; then the owner; `/design-harness:lessons`, only on the owner's „Write it",
-  in the owner's words; and on a site the catch-up, where a customer's quote goes or the
-  product's stage changed (`docs/site/sync.md` → „Step 6 — Build").
+  owner answers (a new app's from the owner's words); then the owner;
+  `/design-harness:lessons`, only on the owner's „Write it", in the owner's words; and
+  on a site the catch-up, where a customer's quote goes or the product's stage changed
+  (`docs/site/sync.md` → „Step 6 — Build").
 - **Read by:** every run of the surface (the user or visitor, the honesty rules, the
   craft bar, the instructions); `design-harness evaluate-copy`, which judges copy by „Users"
   and „Voice" (`defaults.copy.readerSection`, `defaults.copy.voiceSection`), or as interface
@@ -402,10 +403,11 @@ records".
   tokens, then the look as built (a site) or the app's design rules (a `ui` surface),
   naming no code. The frontmatter colour `canvas` (else `background`, `surface`, `paper`
   or `ground`, `defaults.canvasTokens`) is the page's ground, `surfaces.<s>.canvasHex`.
-- **Written by:** on a `ui` surface, and on a site that exists before the plugin comes to
-  it, its setup, from what is built; on a site the plugin makes, the homepage's build; then
-  every build that changes it (`docs/site/records.md` → „`DESIGN.md`");
-  `/design-harness:lessons`, a token the owner approves.
+- **Written by:** on a `ui` surface, and on a site that exists before the plugin comes
+  to it, its setup, from what is built; on a site the plugin makes, the homepage's
+  build, and of an app it makes, that app's; then every build that changes it
+  (`docs/site/records.md` → „`DESIGN.md`"); `/design-harness:lessons`, a token the owner
+  approves.
 - **Read by:** the implementer and every fix within the look; Assessment A, as the design
   to keep; `design-harness lightest-pixel` (the canvas). On a `ui` surface it is also the
   implementer's skill where „Design-run instructions" name no implementation skill, and a
@@ -777,14 +779,16 @@ list here and the plugin disagree.
 - **The skills, with their arguments** as each skill's `argument-hint` gives them:
   - `/design-harness:create-site` `[note…]` and `/design-harness:create-readme` `[note…]`:
     a new one from nothing; where one exists, it is discarded first, on the owner's yes
+  - `/design-harness:create-app` `[note…]`: a new app's main screens and look; an app
+    that exists is left as it is
   - `/design-harness:improve-site` `[note…]`, `/design-harness:improve-app` `[note…]` and
     `/design-harness:improve-readme` `[note…]`: with a note, what it asks; without one, the
     whole of it reviewed, a site and a README also brought back in step with the product
   - `/design-harness:lessons` `[surface]`: files the session's design lessons
 
-  These six are all the commands there are. A note is in the owner's words; it may name a
-  page or a screen, and, where the project has several surfaces of the command's kind, the
-  surface by its name in the settings.
+  These seven are all the commands there are. A note is in the owner's words; it may
+  name a page or a screen, and, where the project has several surfaces of the command's
+  kind, the surface by its name in the settings.
 - **What a run gives back.** A run that built ends with its work committed on its
   worktree's branch, merges that branch into the one the main tree has checked out, and
   reports: what it built, the branch, that it merged or why it could not, a preview link,
@@ -807,16 +811,17 @@ list here and the plugin disagree.
   the next major release: the command `blind-set`, the questions `rank`, `section-rank`,
   `likeness` and `headline` of `blind-read` with the paragraph `## headline` of `reader.md`,
   the part `section-crops` of `craft-bar`, and the gallery's `anchors/`.
-- **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent whole:
-  `engine/assessments`, `engine/conduct`, `engine/create`, `engine/deputy`,
-  `engine/directions`, `engine/fixes`, `engine/improve`, `engine/methods`, `engine/refuse`,
-  `engine/saved-run`, `engine/setup`, `engine/steps`, `how-it-works`, `maintaining`,
-  `readme/core`, `readme/run`, `readme/setup`, `settings`, `site/app-pictures`, `site/copy`,
-  `site/core`, `site/facts`, `site/graphics`, `site/improve`, `site/interactive`, `site/look`,
-  `site/page`, `site/persuade`, `site/pictures`, `site/readings`, `site/records`,
-  `site/setup`, `site/structure`, `site/sync`, `site/verification`, `site/voice`, `ui/core`,
-  `ui/run`, `ui/second-area`, `ui/setup`, `ui/whole-surface`. The name is stable; a heading or
-  a step number inside the doc is not.
+- **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
+  whole: `engine/assessments`, `engine/conduct`, `engine/create`, `engine/deputy`,
+  `engine/directions`, `engine/fixes`, `engine/improve`, `engine/methods`,
+  `engine/refuse`, `engine/saved-run`, `engine/setup`, `engine/steps`, `how-it-works`,
+  `maintaining`, `readme/core`, `readme/run`, `readme/setup`, `settings`,
+  `site/app-pictures`, `site/copy`, `site/core`, `site/facts`, `site/graphics`,
+  `site/improve`, `site/interactive`, `site/look`, `site/page`, `site/persuade`,
+  `site/pictures`, `site/readings`, `site/records`, `site/setup`, `site/structure`,
+  `site/sync`, `site/verification`, `site/voice`, `ui/core`, `ui/create`, `ui/run`,
+  `ui/second-area`, `ui/setup`, `ui/whole-surface`. The name is stable; a heading or a
+  step number inside the doc is not.
 - **The settings file**, `design-harness.json`, version 2, written by `setup` alone;
   a project reads it through `design-harness config show`, whose output this doc
   describes („What `config show` adds").

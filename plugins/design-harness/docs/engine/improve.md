@@ -31,7 +31,7 @@ says so.
      `/design-harness:create-site` makes one.";
    - no README, or one that holds nothing yet (`docs/engine/create.md` → „What a creation makes"):
      the same with `/design-harness:create-readme`;
-   - no app: the screens are to be built first, then improved.
+   - no app, or only a framework's starter: the same with `/design-harness:create-app`.
 4. **A request the command does not take** gets one line, and the run goes on with whatever else
    the note asks, or ends: a new look, a new message or a redesign of the whole site or README →
    `/design-harness:create-site` or `/design-harness:create-readme` makes a new one in place of this

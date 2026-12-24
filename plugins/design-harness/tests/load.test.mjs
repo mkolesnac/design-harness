@@ -24,7 +24,7 @@ const size = (names) => names.reduce((sum, name) => sum + doc(name).length, 0);
 const DEPUTY = 'engine/deputy';
 
 /** A creation's jobs, the docs each loads read from `docs/engine/create.md` → „The jobs". */
-const JOBS = { setup: 140_000, homepage: 340_000, page: 280_000, readme: 180_000 };
+const JOBS = { setup: 140_000, homepage: 340_000, page: 280_000, app: 155_000, readme: 180_000 };
 
 /** The improve runs on one page, one area or the README; each doc is one its skill or its `run` doc lists. */
 const IMPROVE = {

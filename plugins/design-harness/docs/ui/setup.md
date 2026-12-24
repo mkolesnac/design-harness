@@ -1,7 +1,8 @@
 # Setup — a product UI's records
 
-Read by a setup at its step 4 (`docs/engine/setup.md` → „Step 4 — The records") for a surface
-of kind `ui`: U1 to U3, in order. „The brief" below is that doc's.
+Read by a setup at its step 4 (`docs/engine/setup.md` → „Step 4 — The records") for a surface of
+kind `ui`: U1 to U3, in order, or for the new app a creation makes „A new app", at the end. „The
+brief" below is that doc's.
 
 The surface's root, `<root>`, is `surfaces.<u>.root` (`<u>` the surface's name) in
 `config show`'s output; each record below is written at its path there
@@ -118,3 +119,42 @@ reading and no other option offers „I'll type it under Other" before „Leave 
   instructions" name, else on the code (`docs/ui/core.md` → 4).
 - **No interface examples**: `copy-examples/interface/` stays absent — the first
   product-UI run in the language fills it.
+
+## A new app
+
+For `/design-harness:create-app`, in place of U1 and U2. There is no code to read a user from, so the
+app is understood from the owner's words, and what they leave out is drafted, never asked.
+
+1. **What it is for** is read in the brief, the README, the product facts, the marketing site's
+   `PRODUCT.md`, and the code of a backend the project has (its schema, its API). Only where none of
+   them says it, one question: „What should the app do, and for whom? One or two sentences are enough,
+   or the path of a file that describes it. Type it under Other." — „I'll type it under Other", then
+   „Stop here for now": the job then returns that under `FOR THE CALLER:`, and the creation throws its
+   record away (`design-harness run discard <its id>`) and ends with one line. „I'll type it under
+   Other" picked with nothing typed is asked once more, then read as that.
+2. **Drafted from that**, each line marked „(drafted by Claude, `<today>`)" where nothing states it:
+   who uses it and in which roles, the one job its main screen does, where and how often it is used,
+   on which screens, and its language (the site's, else that of the owner's words; where the plugin
+   has no preset for it, `en` in the settings alone, the report saying that a preset is missing). No
+   figure, price, customer or feature is drafted that no source names.
+3. **The folder.** The framework's starter where the project holds one, used as it is. Else a new
+   folder, `app` unless the owner's words name another (where it is taken, `web-app`, `web-app-2` and
+   so on), made from the project root with the package manager the project uses:
+   `npm create --yes vite@latest <folder> -- --template react-ts --no-interactive`; the project's own
+   framework in place of React and Vite where its README, its workspace or the owner's words name one.
+   The package's `name` and the page's `lang` and title are set, its packages installed and its build
+   run once; a failing build is fixed before going on.
+4. **The records** as U3 says, at the default paths in the app's folder, with these differences:
+   „(from the code)" stands only on what a backend's code says; the craft bar is the apps the owner
+   names, else empty; `{{capture}}` is „Every screen is public: runs capture signed out.";
+   `{{stepRules}}` is nothing; no `DESIGN.md` is written, since the `app` job writes it with the
+   look it builds.
+5. **The settings**, then the everyday section: `docs/settings.md` → „Writing the settings", for the
+   app alone (`--surface <s>`; any other surface is left to the command that is about it), with
+   `--set <s>.kind=ui`, `--set <s>.signIn=null`, where the package has no `dev` script `--set
+   <s>.start=<its own serve command, with {port}>`, and the language of item 2 where the detection
+   differs, so nothing is asked.
+
+The report prints what was drafted under „Drafted for you", in three or four lines, for the owner to
+correct while the work goes on; a correction reaches the job as `docs/engine/create.md` → „2 —
+Setup" says.

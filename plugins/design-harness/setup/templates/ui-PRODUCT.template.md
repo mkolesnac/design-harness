@@ -5,8 +5,9 @@
 The product truth every design run on {{productName}}'s {{surfaceNoun}} (`{{root}}/`) is
 judged against. `DESIGN.md` beside it holds the look and the design rules as built; this
 file holds who uses it, what it is for, how much they enter and what binds every design. Drafted by
-design-harness's setup on {{date}} from the code and the owner's answers; a line marked
-„(from the code)" is the code's reading, for the owner to correct.
+design-harness's setup on {{date}} from the code and the owner's words; a line marked
+„(from the code)" is the code's reading, one marked „(drafted by Claude" its guess, for the owner
+to correct.
 
 ## Users
 
