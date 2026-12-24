@@ -136,7 +136,7 @@ one line each with the reason.
 
 Run `/land` (Skill tool). Its rules check reads the branch's diff without
 `tests/dry-runs/passed.json` and `tests/dry-runs/walks/`, which hold no rule. Its pull
-request's title is „The week's dry-run walk, <date>"; its description says:
+request's title is „The week's dry-run walk, `<date>`"; its description says:
 
 - the sets walked (or their runs), each passed or failed;
 - each failure, the passage at fault and how it was fixed, and any fix that lands untried;

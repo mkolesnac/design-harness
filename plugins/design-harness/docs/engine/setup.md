@@ -333,7 +333,7 @@ Then the report, short, in this order:
 - **Open — needs the owner:** every Open line, each with the record it stands in. The runs
   treat each as an open slot, never filled with a stand-in.
 - **Drafted for you:** for a site, every line written with the mark „(drafted by
-  Claude, <today>)", grouped by record, each in full, with one sentence saying these
+  Claude, `<today>`)", grouped by record, each in full, with one sentence saying these
   are Claude's guesses at what sells, which design runs test on real pages, and that
   the owner corrects any of them in their next message; a corrected line is written as
   the owner's words, unmarked.

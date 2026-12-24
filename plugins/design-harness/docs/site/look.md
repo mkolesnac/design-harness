@@ -547,7 +547,7 @@ and an art piece fails that test, not a rule.
   site's: the faces, the canvas and the action colour as its fixed core, the rest of the palette
   with each colour's job and measured ratios, the shape and depth, the grounds, the texture, the
   motion, the stagings and the picture style as examples of what stays open („Fixed and open"),
-  under one line saying that the owner picked it at `/design-harness:create-site`, <today>, with
+  under one line saying that the owner picked it at `/design-harness:create-site`, `<today>`, with
   any words they typed with the pick; and the pages that carry it in „Built so far". The generated
   pictures' style, where the look carries any, goes into the image styles
   (`surfaces.<s>.records.imageStyles`; `docs/site/pictures.md` → „Styles"), and the first screens

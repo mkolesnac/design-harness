@@ -57,14 +57,14 @@ readings:
 ## R3 — Write the records
 
 - **`PRODUCT.md`**, at `docs/readme/PRODUCT.md`, from `setup/templates/readme-PRODUCT.template.md`,
-  every `{{…}}` replaced; grep it for `{{`: none may remain. `{{projectTitle}}` is „the <name>
+  every `{{…}}` replaced; grep it for `{{`: none may remain. `{{projectTitle}}` is „the `<name>`
   repository" (the name the README gives, else the project root's package, else the product facts'
   title, else the brief or the docs, else the root `CLAUDE.md`'s heading, else the project root
   folder's name; never the package of one folder inside the project); `{{readme}}` the README's path
   from the project root; `{{surface}}` `readme`.
   - `{{reader}}` — R2's first answer as a paragraph: who they are, where they come from
     (a search, a link, the site), what they know already and what they do not.
-  - `{{outcomes}}` — a numbered list: first, „Say in a sentence what <name> is"; then R2's
+  - `{{outcomes}}` — a numbered list: first, „Say in a sentence what `<name>` is"; then R2's
     second answer (left open, an `Open — needs the owner` line); then where to look next, where
     the project has docs beyond the README. Where the owner confirmed the project's reading in
     R2's found list, the paragraph or the outcome it gave is written with its mark, „(from the

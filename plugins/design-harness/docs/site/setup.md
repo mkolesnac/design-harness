@@ -42,10 +42,10 @@ options:
   stand in it; the sites are picked while the owner answers it; the rest is written once the
   interview's answers are in, before S2. Where the brief states one, it is written as the brief
   says, unmarked (what the product is sold as is stated where the brief names, in a few words, the
-  kind of product it is — „<name> is invoicing for freelance translators"); else it is drafted from
+  kind of product it is — „`<name>` is invoicing for freelance translators"); else it is drafted from
   the description (topic 1), the brief, the repository and the owner's answers, each line carrying
-  the mark „(drafted by Claude, <today>)" in every record (the language and the market are codes,
-  written without a mark; the craft bar's sites carry „(picked by Claude, <today>)"). A draft states
+  the mark „(drafted by Claude, `<today>`)" in every record (the language and the market are codes,
+  written without a mark; the craft bar's sites carry „(picked by Claude, `<today>`)"). A draft states
   no fact: no number, price, customer or proof, and no capability the description and the brief do
   not name. „All correct" at the found list checks that nothing was misread; it confirms no draft,
   whose mark goes only where the owner names, restates or confirms its line. An argument that leads
@@ -74,7 +74,7 @@ options:
   „I'll type it under Other" beside that one: before it where it is a closing option („Leave it
   open", „Nowhere yet", „None yet"), else after it. It carries no text (picking an option and
   typing under „Other" exclude each other), so its description says what picking it answers and
-  where to type, „Picking this <leaves it open | answers „<that one option>">: to answer, type
+  where to type, „Picking this `<leaves it open | answers „<that one option>">`: to answer, type
   under Other instead."; picked, it is answered as that one option.
 - **A question with set answers** offers the ones its topic names, and nothing else.
 - **Every question offers „Leave it open" as its last option**, which writes the
@@ -155,7 +155,7 @@ craft bar's sites, written `(picked by the owner, <today>)`:
 - a corrected description has who arrives (topic 3) drafted again from it; a corrected language,
   market or craft bar is written as topics 2 and 6 say;
 - one that makes a trust slot or who runs the site real without saying what it is („we do have a
-  guarantee") has its question asked straight after the found list, „What is <it>, in your own
+  guarantee") has its question asked straight after the found list, „What is `<it>`, in your own
   words? Type it under Other.", with the options „A fact" gives it (above). One that says what it
   is (the address, the guarantee's wording) is its answer;
 - one that makes proof from peers real has topic 7's question of the quotes asked once the quotes
@@ -166,7 +166,7 @@ craft bar's sites, written `(picked by the owner, <today>)`:
 
 The questions straight after the found list go in one call, the question of what was pasted at
 topic 7's offer of proof among them; quotes both corrected in and pasted are asked about in one
-question, the offer's, and where a correction's quotes wait for its „What is <it>" answer, that one
+question, the offer's, and where a correction's quotes wait for its „What is `<it>`" answer, that one
 question waits with them, in the call after.
 
 **No gap is filled** with a plausible guess, a typical value or an example, save a draft and topic
@@ -225,7 +225,7 @@ question waits with them, in the call after.
    **Drafted from the source.** Where a brief, the repository or, with neither, the existing
    site's pages say what the product is (the project's own repository read as a folder brief is,
    every surface's records aside but the product facts already there, which say it in „In one
-   paragraph"), the run drafts both answers from it, marked „(written from <where>)" as the marks
+   paragraph"), the run drafts both answers from it, marked „(written from `<where>`)" as the marks
    above name it, and each goes into the found list with a few words on what it rests on:
    - **what a visitor can do today**: what the source's README and docs say a stranger
      can do now. Where they give a way to start — install instructions a stranger can
@@ -244,7 +244,7 @@ question waits with them, in the call after.
      line „who it is for: not said".
 
    A drafted answer the owner lets stand is written unmarked; but where its audience was inferred,
-   topic 3's visitor drawn from it is a draft, marked „(drafted by Claude, <today>)".
+   topic 3's visitor drawn from it is a draft, marked „(drafted by Claude, `<today>`)".
 2. **Language and market.** Not asked: drafts, made once topic 1's answers are in, each a line of
    the found list.
    - **The site's language** is the language preset (the files of `lib/languages/`, without `.test`)
@@ -306,7 +306,7 @@ question waits with them, in the call after.
      well-made ones now. To use your own instead, type their addresses, or „none"". Corrected there,
      the owner's sites are the craft bar and the agent is not waited for. Left as it stands, the
      craft bar is the first three sites of the agent's kept order (all of them where fewer passed),
-     each marked „(picked by Claude, <today>)", written at S5; the owner may name others after the
+     each marked „(picked by Claude, `<today>`)", written at S5; the owner may name others after the
      setup's report. Where no site passed, the craft bar is empty, and the report says so.
 7. **Trust.** Who runs the site (a fact, not proof) and the four trust slots
    (`docs/site/records.md` → „`PRODUCT.md`": proof from peers, a public record of expertise,
@@ -364,7 +364,7 @@ question waits with them, in the call after.
        with the logo's file or address where the owner gives one;
      - a link is read once with `design-harness page-text --base <its origin> --pages <its path>`,
        and each quote with a person's name and each customer it names as using the product is taken
-       in the page's words, marked „(from <its host and path>)"; one that cannot be read, or ships
+       in the page's words, marked „(from `<its host and path>`)"; one that cannot be read, or ships
        no named quote, gives nothing, no question asks of it, and the report names it, for the owner
        to paste its quotes in their words to a run;
      - a file or a folder on the owner's computer is read as topic 1 reads a brief file,
@@ -455,7 +455,7 @@ sold worldwide."); `{{date}}` today.
   statement of what the product is sold as, else topic 4's draft, open where neither is; today's
   homepage argument (`{{positioning.today}}`), for a new site „none yet —
   `/design-harness:create-site` writes it with the homepage it builds.", for a site that exists its
-  homepage's own: „„<its headline>" — <what its lead says, in one sentence>."; the parts a visitor
+  homepage's own: „„`<its headline>`" — `<what its lead says, in one sentence>`."; the parts a visitor
   works in (`{{workedIn}}`), „none yet.", but for a site that exists each tool or form its pages
   hold, by its page's path and what it is for; who runs the site (`{{operator}}`) and the trust
   slots from topic 7; Evidence on Hand lists what proof exists and names every absent kind
@@ -467,7 +467,7 @@ sold worldwide."); `{{date}}` today.
   present tense whatever that line says, never mentions that the product is still being built, and
   never says a visitor can start today where they can only ask for access or join a waitlist."
   `{{stack}}` is „Astro with Tailwind CSS v4, scaffolded by `/design-harness:create-site` on
-  <today>." for the scaffold, else the site's own. `{{standingRules}}` and `{{refuseItem}}` are the
+  `<today>`." for the scaffold, else the site's own. `{{standingRules}}` and `{{refuseItem}}` are the
   owner's own standing rules, dated and in the owner's words, or „none yet". `{{captureForm}}` is „,
   or a composed capture of its screen, still or in motion as an app reel" where the repository holds
   the product's own app (a folder other than `<folder>` whose `package.json` depends on a web
@@ -497,7 +497,7 @@ sold worldwide."); `{{date}}` today.
     job and the canvas, the header and the footer, the buttons; `{{open}}` „how a page is laid out,
     its sections and their grounds, its pictures and their style, its motion."; `{{builtSoFar}}`
     „The pages in „Pages", each built whole, its body as well as its frame and head, as the site
-    stood on <today>, before its first design run."
+    stood on `<today>`, before its first design run."
 - **`<folder>/DESIGN.md`**, for a site that exists: one `general-purpose` agent writes it by
   `docs/engine/setup.md` → „`DESIGN.md`" (the doc's absolute path and that section named), given
   `<folder>`, the path to write and the stylesheet that defines its tokens; it writes that
@@ -508,22 +508,22 @@ sold worldwide."); `{{date}}` today.
     holds the product's own app, `Verified against the code: <today>, at commit <git
     rev-parse --short HEAD>.`): it must match `defaults.facts.stampPattern`.
   - **`{{stageLine}}`**, from topic 1's first answer: for „Ask for early access", „Stage: early
-    access, <today>. A visitor asks for access and cannot start alone yet."; for „Join a waitlist",
-    and what topic 1 counts as one, „Stage: waitlist, <today>. A visitor leaves their address and
-    cannot start alone yet."; for any other answer, „Stage: launched, <today>."; open, „Stage:
+    access, `<today>`. A visitor asks for access and cannot start alone yet."; for „Join a waitlist",
+    and what topic 1 counts as one, „Stage: waitlist, `<today>`. A visitor leaves their address and
+    cannot start alone yet."; for any other answer, „Stage: launched, `<today>`."; open, „Stage:
     Open — needs the owner."
-  - **`{{sourceLine}}`**: „Read from: <the source or the brief that describes the product>." — a
+  - **`{{sourceLine}}`**: „Read from: `<the source or the brief that describes the product>`." — a
     link as given; a folder that is a git repository with a remote, by that remote's web address;
     any other folder or file by its path, from the project root where it is in this repository —, so
     later runs read the product's own words there; where the owner answered „Nowhere yet", or typed
     a description in place of a source, „Read from: nowhere else."; where no source typed could be
-    read, „Read from: <the last source, as the owner gave it>."; left out where the repository holds
+    read, „Read from: `<the last source, as the owner gave it>`."; left out where the repository holds
     the product's own app, whose code and docs a run reads, and where the site's own pages describe
     the product.
-  - **`{{shownLine}}`**, from topic 8: „May be shown: <each thing, with its path or address; „what
-    the product makes in a run", where that was agreed to>, on the owner's word, <today>."; for a no,
-    „May be shown: no real example, on the owner's word, <today>."; „May be shown: none found,
-    <today>.", also where only an app of this project could be shown; open, „May be shown: Open —
+  - **`{{shownLine}}`**, from topic 8: „May be shown: `<each thing, with its path or address; „what
+    the product makes in a run", where that was agreed to>`, on the owner's word, `<today>`."; for a no,
+    „May be shown: no real example, on the owner's word, `<today>`."; „May be shown: none found,
+    `<today>`.", also where only an app of this project could be shown; open, „May be shown: Open —
     needs the owner."
   - **The title** names the product (`# What <name> does — …`: the product's name is read from it);
     then one paragraph, and plans and price („None yet." where none was found).

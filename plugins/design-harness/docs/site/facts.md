@@ -120,15 +120,15 @@ and the report says so.
   flag or in testing, so no page can repeat it.
 - **The „Stage" line** under the stamp says what a visitor can do today, for the whole product
   (`docs/site/records.md` → „A product not open yet"). It is written only on the owner's word:
-  „Stage: launched, <date>.", „Stage: early access, <date>. A visitor asks for access and cannot
-  start alone yet." or „Stage: waitlist, <date>. A visitor leaves their address and cannot start
+  „Stage: launched, `<date>`.", „Stage: early access, `<date>`. A visitor asks for access and cannot
+  start alone yet." or „Stage: waitlist, `<date>`. A visitor leaves their address and cannot start
   alone yet."
 - **The „May be shown" line** names the real things the product made that a picture of the site may
   show, each with its path or address, in the form `docs/site/setup.md` → „S2 — The records" gives.
   A thing is added to it only on the owner's word. A file without one is an older one: a run then shows what
   the project's own files hold of them, as before, and makes none with the product.
-- **A guess keeps its mark**: „(drafted by Claude, <date>)", or „(proposed, picked by the owner,
-  <date>)" in an older file, stays until the owner restates the line, names it as confirmed, or a
+- **A guess keeps its mark**: „(drafted by Claude, `<date>`)", or „(proposed, picked by the owner,
+  `<date>`)" in an older file, stays until the owner restates the line, names it as confirmed, or a
   voice digest confirms it; then the mark goes.
 - **Benefits and their ranking change only with the owner's word**, save a benefit left with
   nothing behind it, which goes, and one that would be untrue, which is corrected. A new benefit
@@ -149,12 +149,12 @@ what is wrong), given after it where today's way plainly costs it. What the visi
 without a complaint, is today's way and no frustration: a file that says only that they go round
 after round and settle has none yet, and one that says they are tired of the rounds has one. It is
 said as they would say it to a colleague, never a judgement of another product's quality and no
-number the file does not hold, ending „(drafted by Claude, <date>)".
+number the file does not hold, ending „(drafted by Claude, `<date>`)".
 
 It goes after what the visitor does today, in the form the section's other lines take, or in the
 place of an Open line there, which leaves the „Open" list with nothing in its place but „None."
 where it was the last. The file's opening is brought in line with it: what it says of the mark
-„(drafted by Claude, <date>)", or, in a file that says nothing of it, a sentence added there,
+„(drafted by Claude, `<date>`)", or, in a file that says nothing of it, a sentence added there,
 reads that the line is a guess of Claude's, drafted by setup or a later run, which a page builds
 on and which is not the owner's word. A frustration the file gives, in whatever words, is left as
 it is; and where the section does not say what a visitor does today, nothing is drafted for them.
@@ -171,7 +171,7 @@ Once the changed lines are in the file:
   none, the owner's dated word (`Verified by the owner: <date>.`), and only where the owner has
   said what holds. Check that the new line matches the pattern and carries the `sha` group where
   there is a `ui` surface.
-- **The line of each site** under the stamp („Site <s> checked against these facts: …") says what
+- **The line of each site** under the stamp („Site `<s>` checked against these facts: …") says what
   that site's pages were checked against: only the catch-up of that site moves it.
 - **The labels, paths and numbers are checked once more** (above); every checkable number must
   hold.
@@ -191,7 +191,7 @@ from it:
 - **What is a judgement about selling** — what a visitor does today, what frustrates them, why
   they say no, the benefits — is taken as `PRODUCT.md`, a card or the owner states it, with the
   mark it carries there or none. Only what none of them states is drafted, as setup drafts it, and
-  marked „(drafted by Claude, <date>)".
+  marked „(drafted by Claude, `<date>`)".
 - **The „May be shown" line** is left out, unless the owner said what may be shown: a creation asks
   for it where it is missing (`docs/engine/create.md` → „2 — Setup").
 - **A fact none of these holds is left open, never asked and never guessed**: the price, what a

@@ -106,8 +106,8 @@ new commit, or with a reworded message where it is in one.
 
 ## Step 4 — The rules check and the trial, on the combined text
 
-First, the rules check: `/commit` step 4 → „The rules check", given `git diff
-<main>...HEAD`, its fixes committed. Its fixes change the text, so it runs before the trial,
+First, the rules check: `/commit` step 4 → „The rules check", given
+`git diff <main>...HEAD`, its fixes committed. Its fixes change the text, so it runs before the trial,
 and the trial tries the text it settled; where the trial's rework changes the text, it
 runs again. Then the trial. Read the branch's diff (`git diff <main>...HEAD`) as `/commit` step 4 →
 „The trial" says. Where the diff is a change to what a run draws, try it as that step

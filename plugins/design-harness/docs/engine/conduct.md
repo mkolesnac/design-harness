@@ -89,7 +89,7 @@ several things to hand over returns them one after another, each answered before
 |---|---|
 | `go on` | Sends the deputy „Go on." (`SendMessage` to the deputy's id). |
 | `ask <file>` | Reads the file: the JSON input of one `AskUserQuestion` call, `{"questions": [...]}`. Calls `AskUserQuestion` with it unchanged. Sends the deputy the answers, one line each: `<the question> → <the option's label>`, and the owner's own words, verbatim, where they typed under „Other" or added a note. Where the call is refused (a sheet not shown), sends the deputy the refusal, verbatim. |
-| `ask <file> beside <prompt file>` | An agent is to work while the owner answers, and on after it. One `Agent` call, `subagent_type: general-purpose`, `run_in_background: true`, its whole prompt „Read `<prompt file>` whole and do what it says: it is your whole job."; and, in the same message, what `ask <file>` says. That agent is no deputy: its completion notice is passed over, since the deputy reads what it wrote. Where it ended in an error, the deputy is sent „The agent beside the question has failed: <the error>". |
+| `ask <file> beside <prompt file>` | An agent is to work while the owner answers, and on after it. One `Agent` call, `subagent_type: general-purpose`, `run_in_background: true`, its whole prompt „Read `<prompt file>` whole and do what it says: it is your whole job."; and, in the same message, what `ask <file>` says. That agent is no deputy: its completion notice is passed over, since the deputy reads what it wrote. Where it ended in an error, the deputy is sent „The agent beside the question has failed: `<the error>`". |
 | `enter-worktree <name>` or `enter-worktree path <path>` | `EnterWorktree` with that name, or with that `path` (a worktree that exists already). Sends the deputy the folder it now works in, or the tool's error, verbatim. |
 | `leave-worktree keep` or `leave-worktree remove` | `ExitWorktree` with that action, and with `remove`, `discard_changes` too: the deputy has checked that nothing on the tree is left unmerged. Where it is refused because an agent is still running in the tree, waits for that agent's completion notice and tries once more. Sends the deputy the result. |
 | `start-server <file>` | Reads the file: `{"name": …, "folder": …, "command": …, "wait": …}`. Where a server of that name is noted as running, stops it first (`TaskStop`). Then one Bash call, `cd <folder> && <command>`, with `run_in_background: true` and `timeout: 7200000`, and notes its task id under the name; then the `wait` command in the foreground, with `timeout: 150000`. Sends the deputy the wait command's output and its exit code. |
@@ -99,7 +99,7 @@ several things to hand over returns them one after another, each answered before
 | `no-agents` | The deputy could not start agents of its own (a cloud session can withhold the `Agent` tool from an agent). It is always the first deputy that says so, since every deputy of a session is the same kind of agent: „Where the conductor conducts nothing", above. |
 
 A deputy's own completion notice is its return. The completion notice of a server the conductor
-started, and did not stop itself, is sent as „The server <name> has stopped." to the deputy whose
+started, and did not stop itself, is sent as „The server `<name>` has stopped." to the deputy whose
 job is open (its last return was not `done`, and it waits on no job it started), or, where none is,
 to the last deputy that returned `done`; that deputy answers it as its procedure says.
 

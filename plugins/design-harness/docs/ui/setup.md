@@ -83,10 +83,10 @@ reading and no other option offers „I'll type it under Other" before „Leave 
     installed, served and checked: its `CLAUDE.md` or README) at step 0, its writing
     guide at step 4 (by its section, where it is a section of a larger file); then, where
     U1 found the app's e-mails, one bullet, „**The e-mails** the app sends are built in
-    `<each folder or file>`. <Each e-mail whose text the repository does not hold, and
-    where its text is kept.> (from the code)"; then one
-    bullet per second area U1 found, „**A second area: <its name>** (`<start route>`).
-    <The role> works in it, in place of <the main navigation>. (from the code)", its
+    `<each folder or file>`. `<Each e-mail whose text the repository does not hold, and
+    where its text is kept.>` (from the code)"; then one
+    bullet per second area U1 found, „**A second area: `<its name>`** (`<start route>`).
+    `<The role>` works in it, in place of `<the main navigation>`. (from the code)", its
     name the one its own screens or navigation give it; „None yet." where there is
     none.
   - `{{stepRules}}` — where U1 found the component library's rules or an implementation

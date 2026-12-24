@@ -294,7 +294,7 @@ root:
      (`start=null`), then „I'll type it under Other".
    „I'll type it under Other" is there only because the tool takes no question with one
    option. It carries no text (picking an option and typing under „Other" exclude each
-   other), so its description says „Picking this answers „<the first option>": to
+   other), so its description says „Picking this answers „`<the first option>`": to
    answer, type under Other instead."; picked, it is answered as the first option
    (`null`). A question whose answer may be typed says so in its own text, and no other
    option points to „Other". These questions mark no option „(Recommended)" (save the
@@ -766,7 +766,7 @@ A project's own files — its commands, skills, agents and hooks, and its `CLAUD
 files outside the everyday section — may name what this section lists, and nothing
 else of the plugin. Nothing on the list is renamed, removed or given another meaning
 except in a release whose tag's first number moves, with a section of the README,
-„Upgrading from <N>.x", that names each old name and its new one; a project that pins a tag
+„Upgrading from `<N>`.x", that names each old name and its new one; a project that pins a tag
 (README → „Pin a version") meets such a change only when it moves the pin. An addition is
 made in any release and joins the list in the same commit. Everything else changes in any
 release: what happens inside a step, the numbering and headings below a step, the order of a

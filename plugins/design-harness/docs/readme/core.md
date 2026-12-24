@@ -160,7 +160,7 @@ publish before the README is pushed, and the report repeats it (7).
 built another way looks like one that was removed. So before a row that calls a feature gone,
 changed or new changes the README, a fresh background agent, which has not seen the rows, is
 given the project root and plain questions in no order: „Can someone who uses this project
-<do this> today?", or, for a changed one, „<How does this work> today?", naming neither the
+`<do this>` today?", or, for a changed one, „`<How does this work>` today?", naming neither the
 old way nor the new, with two features no row touches among them, whose answer is known to be yes
 („today" is the code in this tree, released or not). It searches the repository but for the README,
 the sites' pages, the product facts, the records and the git history, and answers each from the
