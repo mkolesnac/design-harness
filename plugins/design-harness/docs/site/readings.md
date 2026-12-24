@@ -45,7 +45,7 @@ a real app piece. This reading judges whether a piece is understood and is the r
 how much it holds.
 
 An interactive element's readings are information (`docs/site/interactive.md` → „On the page").
-A picture of the visitor's world, a field drawn in code, a fade and a seam between two grounds are no
+A picture of the visitor's world, a field drawn in code and a seam between two sections are no
 pictures of the app and get none.
 
 ## Every section is read blind, whole
@@ -56,7 +56,7 @@ each section is also read as one, whatever the spec or a header comment says its
 should be: a layout described in a record is no evidence that it reads.
 
 **The crop:** the section alone at the judging width (on a page with a part the scroll drives,
-with `--reduced-motion`), from its heading to its last element, any fade into its neighbour left
+with `--reduced-motion`), from its heading to its last element, any seam with its neighbour left
 out (cut with `design-harness crop`), its words, pictures, captions and links together, at the size a visitor reads it
 (`design-harness mock-shots --element` on the section selector the stylesheet's role index names; on a mock, the mock's own section element,
 named in its file), whole rather than as a strip of the full-page capture or a judging-viewport

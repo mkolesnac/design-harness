@@ -621,8 +621,8 @@ draws a section or you ask for it.
 | A video section | A silent loop behind or beside the words. Your own footage comes first, then a stock clip or a generated one. For software it can be a short film of your real app at work |
 | A painting with depth | A picture whose near parts move a little more than the far ones as the mouse moves |
 | Something to pull or scroll through | Things in a row that visitors drag along, or a picture that changes as they scroll. Claude can also invent a form of its own |
-| A soft fade | One section's background melting into the next one's |
-| A drawn pattern | A slow pattern behind the first screen, an edge where two sections dissolve into each other, or a first screen that opens into the next as you scroll |
+| Sections that flow into each other | One section giving way to the next without a hard edge, in a form that suits your product: a soft change of light, a pattern running on, an edge that answers the scroll. A new homepage has at least one |
+| A drawn pattern | A slow pattern behind the first screen |
 
 Everything that plays by itself can be paused. Visitors who asked their computer for less motion
 see a still. A generated film never claims to show your place or your customers.
