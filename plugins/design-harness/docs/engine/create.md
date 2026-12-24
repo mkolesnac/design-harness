@@ -399,7 +399,7 @@ line comes from the copy path.
 
 | What has the flaw | Its plain form |
 |---|---|
-| A motion, a fade, a seam, an opening hero | Its still, its plain form where `docs/site/graphics.md` gives it one, or a straight edge between the two sections |
+| A motion, a seam, an opening hero | Its plain form where `docs/site/graphics.md` gives it one, else its still; a straight edge where a seam's plain form fails too |
 | An interactive element | The still it stands in for (`docs/site/interactive.md` → „On the page") |
 | A picture | The same thing, cropped large on a quiet ground; where that fails, or where its fault is a stock idea or a missed heading, none, and the section stands as words |
 | A ground, a glow, a texture or another effect | The look's quietest ground |

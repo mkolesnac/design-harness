@@ -400,8 +400,8 @@ anything that must move is drawn in code rather than as a generated image
 page states (`PRODUCT.md` → Voice: a picture that claims something shows a fact) in real content
 („How much a screen asks the visitor to read", above), never as labels and arrows between empty
 shapes, and is true in its words: the visitor's own material and questions, or a data source the
-product really reads, named in text. A field drawn in code, a fade and a seam
-between two grounds (below) are atmosphere, and so is a motion its card names for the screen's
+product really reads, named in text. A field drawn in code and a seam
+between two sections (below) are atmosphere, and so is a motion its card names for the screen's
 composition alone: they show no fact and claim none.
 
 **No form of motion is ruled out.** A field, a seam and an opening hero (below), a depth
@@ -415,6 +415,20 @@ the pointer moving over it, a press, a drag —, is no ordinary control, no tool
 a result, and was named by neither is an interactive element, made once the screens are done
 (`docs/site/interactive.md`). A hero moves over its whole area in one way at a time: a field and
 a depth picture, say, never lie over each other.
+
+### How a form is chosen
+
+Left to itself a run draws what most generated sites have: flat blocks of colour one under
+another, a picture beside the words, tabs over a panel. A passage that asks for a form names that
+safe one, and it is not taken for being safe. So for each place such a passage names (how sections
+meet, a hero's picture, how a hero gives way, an interactive element), whoever writes the card,
+the plan or the brief sets down **three forms of different kinds**, a line each, or a small sketch
+in code where a line cannot tell, each grown out of this product, its visitors or what the page
+already shows. One that would suit any other product as well is dropped. Of the rest the one that
+does most for this page is taken, a quiet one as readily as a loud one, and the line beside it
+says why it fits here and what the others were. Where none is left, three more are set down. The
+forms a passage lists are examples, none of them the usual one, and one on no list is as good;
+where it tells how to build a form, that holds only once the form is chosen.
 
 ### A field drawn in code
 
@@ -444,85 +458,61 @@ leads is read as one led by an atmosphere is.
 - **How it is judged:** from its own frames, by the atmosphere its direction names and that it
   drifts without a seam or a jump, beside no craft-bar piece.
 
-### A fade between two grounds
+### Where two sections meet
 
-Where two neighbouring sections stand on grounds that differ, a direction's or a composition's card, or the
-homepage's plan (`docs/site/look.md` → 3 → „The homepage is planned whole"), may let the one melt
-into the other: a smooth gradient in CSS, with no marks, no motion and nothing to film.
+A page whose sections are flat blocks of colour, each cut off at a straight edge, is the safe one,
+and no homepage a run draws is left so: at one meeting at least, where it helps the page most, one
+section flows into the next. A meeting of that kind is called a seam here. For that one the choice
+is which, never whether; the rest may stay plain edges, and a further seam is named only where it
+adds something.
 
-- **It is deep:** between half and a whole judging viewport's height, in the padding of the two
-  sections, so the visitor sees the light change and never a band across the page. Nothing to read
-  and no picture stands in it, save one the next section brings in on its far end.
-- **Its colours stay clean.** It runs from the one ground to the other straight, or through one
-  strong colour of the palette between them, interpolated in OKLCH or with stops set by eye, so no
-  grey or muddy tone is passed and no step shows. A window in the middle of it still keeps
-  `design-harness glare`'s half.
-- **It has no outline of its own:** it lies even across the window, or bows softly as light does,
-  never torn, wavy or clouded, and it carries no texture but the look's own grain: a blend with an
-  edge drawn into it reads as dirt.
-- **It is held to no floor of its own:** the two grounds are measured against each other where each
-  stands clear of it.
-- **A page keeps to one kind,** fades or seams, the kind its picked look already has where it has one, with plain edges beside either, and no window shows
-  two of them; none stands where a hero opens into the next section.
-- **It is looked at** in three captures, at its start, its middle and its end, at the judging and
-  the phone width. It misses where one shows a step, a muddy tone, an outline or a line of text in
-  it; it is then set right once, then becomes an edge. On the built page it is a miss of the fix
-  rounds.
+**The form is open** („How a form is chosen", above). One ground may melt into the other as light
+does; a picture, a texture or a pattern of the one may run on into the other and thin out there; a
+blur may clear; an edge may be cut in a shape the page already uses and answer the scroll; one
+section may slide over the other; a thing may stand across both; marks may dissolve; or something
+nobody has listed. It may be soft, clouded, wavy, torn or textured. The seams of a page belong to
+one family, made of what the look already shows, and a page in a look that has a seam keeps to its
+kind.
 
-### A seam between two grounds
+**Whatever its form:**
 
-Where two neighbouring sections stand on grounds that differ in lightness (a dark one meeting a
-light one), a direction, or the homepage's plan, may join them with a seam drawn in code instead of a
-straight edge, where the card or the plan names what the seam adds (`docs/site/look.md` → 3a → „its grounds", „where it
-moves"): a band where the one ground dissolves into the other, drawn as a mosaic in the two
-grounds' own colours alone.
+- **It reads as meant.** The visitor sees one section give way to the next, never a border or a
+  strip laid between them: it has room, an eighth of the judging viewport's height or more, and no
+  step, hard line or stair of pixels nobody drew. Where colours mix, no tone is passed that belongs
+  to neither ground nor the palette, and a window in the middle of it keeps `design-harness
+  glare`'s half.
+- **What is read stays clear of it:** no line of text lies in it and no picture is cut by it, save
+  one that makes the seam. No window shows two; a section with one at both ends is that much
+  taller, and none stands where a hero opens into the next section.
+- **One that moves is driven by the scroll,** and rests while the page rests. It eases to the
+  scroll position within about half a second, whatever the frame rate, so a wheel's notches glide
+  and it never trails the page in steps. It draws only while it is in view.
+- **It is whole without its script and under reduced motion:** a finished meeting that stands
+  still, its final frame for the spec and the films. The grounds under it are set in CSS.
+- **It is checked.** One that stands still, in three captures (its start, its middle, its end) at
+  the judging and the phone width. One that moves is filmed with `design-harness mock-shots <dir>
+  --surface <s> --base <url> --pages <page> --element <the seam's selector> --scroll-frames 6`,
+  which must print `still at rest` and no `(STALLS)` (more than 2 % of the display frames, or the
+  slowest 5 %, over 25 ms: a page the visitor sees jerk; where the browser draws without a graphics
+  processor, as a cloud container's does, `(not judged: …)` stands there instead, which is no miss
+  and is named in the report), and once more with `--reduced-motion`, where it keeps one shape in
+  every frame. Its pictures are judged by what its card or plan says it adds, beside no craft-bar
+  piece. One that breaks a line of this list, or is blank where it should stand, is built once
+  more in a mock, then becomes its plain form, a deep gradient between the two grounds; on the
+  built page it is a miss of the fix rounds.
 
-- **Its marks** are of a material the page already shows (the characters, words, blocks or dots
-  a picture on the page is drawn in, the hero field's marks where it has one), each one of the
-  two colours, opaque: no tone between the two grounds and nothing drawn translucent, which
-  reads as dirt. Where the grounds meet, blocks of each run into the other in short runs, a word
-  long; beyond, the one ground's marks thin out on the other's, dark marks loose on the light
-  ground and light ones on the dark ground, each on its own side of the meeting, so the eye
-  reads one ground giving way to the other, never a sharp line.
-- **Its band**, from the first loose mark on the one side to the last on the other, is between
-  an eighth and a quarter of the judging viewport's height deep all along it, its middle line
-  wandering across the window, never one straight line; each seam of a page draws its own
-  pattern, and the band paints both grounds' own colours at its two ends, so the sections'
-  grounds meet it with no line between.
-- **It is built as a field is** (above), its `<canvas>` no larger than its band, the grounds
-  under it set in CSS so a seam that never draws leaves the straight edge. The canvas, which
-  holds the band wherever its line wanders, is at most 40 % of the judging viewport's height
-  tall and lies in the padding of the sections it joins, clear of their words and pictures, so
-  the sections stay countable on the page's thumbnail.
-- **Its shape is set by the scroll position alone:** as the page scrolls, the meeting's line
-  drifts and its marks turn one at a time; while the page stands it stands, with no clock of its
-  own (so it is no loop to stop and no pause to give). What it draws eases toward the scroll
-  position, closing a share of the gap as time passes (it arrives within about half a second,
-  whatever the frame rate), so a wheel's notches glide instead of jumping and the band never
-  trails the page in steps; once within a pixel of the scroll position it snaps there and stops
-  drawing. It is drawn for every seam of the page once the fonts have loaded and redrawn only
-  while it eases to a new scroll position or after a resize, and only while it is in view. Under
-  reduced motion it is drawn once, at the middle of its range, and never again: its final frame
-  for the spec and the films.
-- **Where it may stand:** only where two grounds meet, never inside one section, at most one at each such meeting and none at the one a hero that opens into the next section already joins, all of one
-  material, the hero field's where the hero has one. No window shows two seams at once: a
-  section met by a seam at both ends is a judging viewport's height taller than the parts of the
-  two bands that lie inside it, and a shorter one stands on one of its neighbours' grounds
-  instead, so a small stretch of the page never turns twice.
-- **It is filmed** with `design-harness mock-shots <dir> --surface <s> --base <url> --pages
-  <page> --element <the seam's selector> --scroll-frames 6`, which must print `still at rest`
-  and no `(STALLS)` (the tool scrolls the page through the piece by mouse-wheel notches and
-  times every display frame: `(STALLS)` is printed where more than 2 % of them, or the slowest 5
-  %, take over 25 ms, a page the visitor sees jerk; on a machine whose browser draws without a
-  graphics processor, as a cloud container's does, it prints `(not judged: …)` instead, which is
-  no miss, and the report says that the piece's smoothness was not judged), and once more with
-  `--reduced-motion`, where it must print the same and the band keeps one shape in every frame.
-  Its frames are judged by what its card says it adds, beside no craft-bar piece.
-- **It misses** where its frames cover a line of text or a picture, it moves at rest, it is
-  blank in a frame where its band stands whole in the window, its band there shows a straight
-  edge, a tone between the two grounds, a mark drawn translucent, or a depth outside the bounds
-  above, or its line prints `(STALLS)`. It is then rebuilt once in a mock, then dropped for the
-  straight edge; on the built page it is a miss of the fix rounds.
+**Where it is a gradient:** half a judging viewport's height or more, in the two sections' padding,
+in CSS. It runs from the one ground to the other straight or through one strong colour of the
+palette, interpolated in OKLCH or with stops set by eye, so no grey or muddy tone is passed and no
+step shows; a look with a grain carries it on.
+
+**Where it is a mosaic:** its marks are of a material the page already shows (its characters,
+words, blocks or dots, the hero field's where it has one), in the two grounds' own colours. Where
+the grounds meet, blocks of each run into the other in short runs; beyond, the one ground's marks
+thin out on the other's, each seam in a pattern of its own, its middle line wandering across the
+window. It is built as a field is (above), its `<canvas>` no larger than its band and at most
+40 % of the judging viewport's height tall. As the page scrolls its line drifts and its marks turn
+one at a time; within a pixel of the scroll position it snaps there and stops drawing.
 
 ### A hero that opens into the next section
 

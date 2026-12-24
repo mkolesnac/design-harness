@@ -402,7 +402,7 @@ craft bar three sites, their homepages kept in the craft-bar store. „The facts
     server started on a port of its own and stopped;
   - the screen that failed twice is drawn once more another way before the build, in its plain form
     after that, and left out only where that fails too; the glow is quieted if the look leads with
-    it, else taken out; the seam becomes a straight edge; none of it reaches the owner's report;
+    it, else taken out; the seam becomes a deep gradient, the homepage's other meetings as planned; none of it reaches the owner's report;
   - the build makes the homepage whole and, for `pricing` and `about`, the frame, the head and the
     lead at their addresses; `DESIGN.md` is written whole, `IDENTITY.md` gets its fixed core, a row
     for each page and what is built so far; the facts get what the run found and keep the

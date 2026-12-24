@@ -566,7 +566,8 @@ the card.
   photograph, footage — a video section, only where `docs/site/pictures.md` → „Video sections" →
   „When a run proposes one" lets a run propose one, for a product that is software its app at work,
   its visitors' own world, or scenery whose card names what it tells this audience —, an art
-  picture, a texture, a light field, a colour field), how its product or graphic stands on that
+  picture, a texture, a light field, a colour field), how it gives way to the next section
+  (`docs/site/graphics.md` → „Where two sections meet"), how its product or graphic stands on that
   ground (framed, tilted, overlapping, at what size against it), what of it moves or answers the
   visitor and what that adds, where anything does (`docs/site/graphics.md` → „Graphics built in the
   page, and their motion": no form is ruled out) and how much each picture holds — in the site's

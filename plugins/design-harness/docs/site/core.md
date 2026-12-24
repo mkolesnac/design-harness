@@ -166,7 +166,7 @@ out — is built only where the run is a creation, whose structure is taken unas
   walker's reason, in the capture list and the report, and is not judged.
 - **Scroll through a page before a full-page capture** — a picture that animates into view shows
   its rewound start until it has been in view. A page with a part the scroll drives (a seam between
-  two grounds, a hero that opens into the next section, a part whose state it changes) is captured
+  two sections, a hero that opens into the next section, a part whose state it changes) is captured
   whole with `--reduced-motion` beside the capture's other options, where each such part is drawn
   once and holds nothing; how it moves is judged from its film (`docs/site/graphics.md` → „Graphics
   built in the page, and their motion").
@@ -482,7 +482,7 @@ built with the screen that carries it, with no question of its own.
   other section of an improve run is today's, with its fixes. The spec holds:
   - **the lines** as they last stood: step 4's, or, of an argument taken from several, as its
     file holds it after its round, less any left out since;
-  - **each fade** between two sections, with its colours and depth, as one part of the page's own;
+  - **each seam** between two sections, with its form, colours and depth, as one part of the page's own;
   - **each motion** those screens carry, by the line the agent that built it returned, standing
     at its final frame under reduced motion;
   - **each picture of the app** in the form its screen or mock shows, with its brief, from which
@@ -544,7 +544,7 @@ built with the screen that carries it, with no question of its own.
 - **The implementer** reads the site's „Design-run instructions" and the files they name for the
   mechanics and `docs/site/records.md`, on every build; `docs/site/pictures.md` on a build that
   makes or places a picture (with `docs/site/app-pictures.md` where it places a composed
-  capture); `docs/site/graphics.md` → „Graphics built in the page, and their motion" where the spec lists a motion or a fade; and `docs/site/interactive.md` → „On the page" where it places an
+  capture); `docs/site/graphics.md` → „Graphics built in the page, and their motion" where the spec lists a motion or a seam; and `docs/site/interactive.md` → „On the page" where it places an
   element, which has it return that element's `states.json`. In an improve run it also reads
   `DESIGN.md` and `IDENTITY.md` as the surface's implementation skill; on a page built whole,
   `docs/site/page.md` → 5 → „The implementer".

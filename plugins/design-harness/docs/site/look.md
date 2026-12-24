@@ -217,7 +217,7 @@ those files under the same numbers.
       where the footage is its app at work, an app reel recorded and composed there, else a stock
       clip, else a loop generated there, cut with `design-harness footage`, else its still. Every
       motion is filmed and judged as `docs/site/graphics.md` → „Graphics built in the page, and
-      their motion" says, a field by the atmosphere its direction names, a seam between two grounds
+      their motion" says, a field by the atmosphere its direction names, a seam between two sections
       by what its card says it adds; one that fails is rebuilt once, then dropped, or built plain
       where its section there says so, and named so on the pair's sheet.
     - **The defect check**, before anything is filmed (below).
@@ -299,8 +299,8 @@ those files under the same numbers.
     staged as well. A ground is never swapped by turns for its own sake. A page that keeps one
     ground from the hero to the close is a plan only where its row says what holding it tells this
     visitor that a turn would not, or where the owner's words or `PRODUCT.md` pin the ground.
-  - **Each meeting of two grounds is chosen**: an edge, a fade or a seam
-    (`docs/site/graphics.md` → „A fade between two grounds", „A seam between two grounds").
+  - **Each meeting of two sections is chosen**, one of them a seam at least
+    (`docs/site/graphics.md` → „Where two sections meet"); the three plans try three kinds.
   - **What the visitor can do** is looked for in every section whose material, examples counted, holds more than a
     still shows; a part named here is built with its screen, as one a card names is (3a → „where it
     moves"), and has passed the removal test.
@@ -308,11 +308,11 @@ those files under the same numbers.
     page those visitors would take for another kind of product's is no plan.
   - **The one taken** is the one that carries the argument best to a visitor who only scrolls, never
     the plainest for being safest. The return names it, and in a line each what the other two did.
-    The whole page as drawn is then set, as one thumbnail, beside its plan: a turn, a fade or a part
+    The whole page as drawn is then set, as one thumbnail, beside its plan: a turn, a seam or a part
     the plan names and the page lacks is put in before the readers read it.
 - **The homepage's first screens** (`docs/site/page.md` → 3 → „C") are drawn next, one per
-  section, by the same agent, from the plan, in one page from top to bottom, a section with a fade
-  or a seam taller than its screen by that padding. Their mock is extended from the coded pair,
+  section, by the same agent, from the plan, in one page from top to bottom, a section with
+  a seam taller than its screen by its room. Their mock is extended from the coded pair,
   whose CSS is the look. As soon as they are drawn, before the picture and section readers read
   them, it sets the hero's and the feature section's beside the pair's renders, names what each render dared that the screen did
   not and closes it once, save what the render shows wrong („Built, it differs", above), which is
@@ -425,15 +425,13 @@ A direction is written one sentence per part, and the parts hold together as one
 - **its palette** — the colours the direction chooses, each with its job named on the card; where
   `PRODUCT.md` → Brand Commitments names an action colour the owner has fixed for the product, it
   is the default, and a direction that departs from it says so;
-- **its grounds** — what the page stands on and how its sections are told apart; every ground
-  clears 1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); where two neighbouring
-  sections stand on grounds that differ in lightness, how they meet: at an edge; in a fade, the one
-  ground melting into the other (`docs/site/graphics.md` → „A fade between two grounds"); or at a
-  seam drawn in code, a short mosaic in the two grounds' own colours that the scroll reshapes, made
-  of a material the page already shows, where the card names what it adds („where it moves": it
-  carries the hero's material on down the page, or runs two sections the page's story tells as one
-  into each other; there, „A seam between two grounds"); where a ground is loud, which block, band
-  or field it is, and which quiet ground carries the running text („Loud colour is spent, never spread");
+- **its grounds** — what the page stands on and how its sections are told apart; every ground clears
+  1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); how one section gives way to the
+  next (`docs/site/graphics.md` → „Where two sections meet"), flat blocks cut off at straight edges
+  all down the page being no direction's answer; the kind it takes, chosen as „How a form is chosen"
+  there says, and what that adds, the three directions taking three kinds; where a ground is loud,
+  which block, band or field it is, and which quiet ground carries the running text („Loud colour is
+  spent, never spread");
 - **its texture** — the surface its pictures and grounds carry, seen close up: clean and flat, a
   film grain or noise over a gradient or a photograph, soft focus, paper, gloss or glass, or
   another its idea asks for; chosen, like every part, for the direction's own idea of this
@@ -441,7 +439,7 @@ A direction is written one sentence per part, and the parts hold together as one
   card names, so the page reads as one material. A named texture ships as a picture
   (`docs/engine/directions.md` → „Drawing a direction" → „Code or picture"), never as a filter
   laid over the built page; drawn in code, it lives in a field (its dots or dither,
-  `docs/site/graphics.md` → „A field drawn in code") and in a seam between two grounds, and any
+  `docs/site/graphics.md` → „A field drawn in code") and in a seam between two sections, and any
   other ground the card names carries it as a picture. It
   is the texture of the direction's atmosphere and of its photographs' style, and a piece's own
   surface and motion's filters are no part of it: a picture of the product, or of what the product
