@@ -312,6 +312,35 @@ export function planCaptures(states, { viewports, kinds, outDir, base }) {
   return plan;
 }
 
+/** The run's returned JSON as its list of entries; empty where it cannot be read. */
+function resultsOf(resultJson) {
+  try {
+    let results = JSON.parse(resultJson);
+    if (typeof results === 'string') results = JSON.parse(results);
+    return Array.isArray(results) ? results : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * The warning lines of the captures whose page broke: one that stood blank at the
+ * capture's end, and one that threw an error no code caught (an app that crashes while
+ * it draws often leaves both), whose pictures are written all the same.
+ */
+export function brokenPageWarnings(resultJson) {
+  const lines = [];
+  for (const r of resultsOf(resultJson)) {
+    const at = `app-shots: warning: ${r?.name} at ${r?.width}:`;
+    if (r?.blank) lines.push(`${at} the page is blank: no text, picture or control on it`);
+    if (r?.errors?.length) {
+      const more = r.errors.length - 1;
+      lines.push(`${at} the page threw an error no code caught: ${r.errors[0]}${more ? ` (and ${more} more, under „errors" in its line)` : ''}`);
+    }
+  }
+  return lines;
+}
+
 /**
  * One warning line per capture whose page ended on another path than the
  * route asked for (the server redirected: a sign-in page, a canonical path),
@@ -320,16 +349,8 @@ export function planCaptures(states, { viewports, kinds, outDir, base }) {
  * order); an entry it cannot read is skipped.
  */
 export function redirectWarnings(plan, resultJson) {
-  let results;
-  try {
-    results = JSON.parse(resultJson);
-    if (typeof results === 'string') results = JSON.parse(results);
-  } catch {
-    return [];
-  }
-  if (!Array.isArray(results)) return [];
   const lines = [];
-  results.forEach((r, i) => {
+  resultsOf(resultJson).forEach((r, i) => {
     const asked = plan[i] ? pathOfUrl(plan[i].url) : null;
     const got = r && r.url ? pathOfUrl(r.url) : null;
     if (asked === null || got === null || asked === got) return;
@@ -402,11 +423,16 @@ export function buildRunCode({ hideCss = '', plan, reducedMotion = false }) {
     '  const fieldOf = (f) => (f.placeholder',
     '    ? page.getByPlaceholder(f.placeholder, { exact: true })',
     '    : f.role ? page.getByRole(f.role, { name: f.name, exact: true }) : page.getByLabel(f.label, { exact: true })).nth(f.nth ?? 0);',
+    // What the page throws and nothing catches, each message once per capture.
+    '  let thrown = new Set();',
+    `  const onThrown = (err) => { if (thrown.size < ${REPORT_LIST_CAP}) thrown.add(String((err && err.message) || err).split('\\n')[0].slice(0, ${REPORT_TEXT_CAP})); };`,
+    "  page.on('pageerror', onThrown);",
     '  const results = [];',
     '  for (const c of plan) {',
     '    const measured = [];',
     '    const reports = [];',
     '    const films = [];',
+    '    thrown = new Set();',
     '    await page.setViewportSize({ width: c.viewport.width, height: c.viewport.height });',
     "    await page.goto(c.url, { waitUntil: 'load' });",
     "    await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});",
@@ -490,7 +516,8 @@ export function buildRunCode({ hideCss = '', plan, reducedMotion = false }) {
     "          return { dialogs: pick('[role=dialog] h2,.mantine-Modal-title,.mantine-Drawer-title'), buttons: pick('button,[role=button]'), links: pick('a[href]'), fields: pick('input:not([type=hidden]),textarea') };",
     `        }, ${ON_SCREEN_LIST_CAP}).catch(() => null);`,
     "        const first = String((err && err.message) || err).split('\\n')[0];",
-    "        throw new Error(first + '\\nOn screen at step ' + JSON.stringify(step) + ': ' + JSON.stringify(onScreen));",
+    "        throw new Error(first + '\\nOn screen at step ' + JSON.stringify(step) + ': ' + JSON.stringify(onScreen)",
+    "          + (thrown.size > 0 ? '\\nThe page threw: ' + [...thrown].join(' · ') : ''));",
     '      }',
     '    }',
     '    await page.waitForTimeout(300);',
@@ -501,8 +528,16 @@ export function buildRunCode({ hideCss = '', plan, reducedMotion = false }) {
     '    if (measured.length > 0) entry.measured = measured;',
     '    if (reports.length > 0) entry.reports = reports;',
     '    if (films.length > 0) entry.films = films;',
+    '    if (await page.evaluate(() => {',
+    '      const seen = (n) => { const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0; };',
+    // A web component keeps its words in its shadow root, where innerText does not read them.
+    "      return document.body.innerText.trim() === '' && ![...document.body.querySelectorAll('*')]",
+    "        .some((n) => (n.shadowRoot || n.matches('img,svg,canvas,video,iframe,object,embed,input:not([type=hidden]),textarea,select,button')) && seen(n));",
+    '    })) entry.blank = true;',
+    '    if (thrown.size > 0) entry.errors = [...thrown];',
     '    results.push(entry);',
     '  }',
+    "  page.off('pageerror', onThrown);",
     '  return JSON.stringify(results);',
     '}',
   ].join('\n');

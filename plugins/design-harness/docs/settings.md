@@ -451,8 +451,9 @@ records".
   `defaults.facts.maxAgeDays`; Assessment A, the writer and the hooks agent; `design-harness
   evaluate-copy` (the paragraph); on a `ui` surface, a line that states a fact of the
   product's domain, where „Design-run instructions" name no other source.
-- **When absent:** a warning in `config show`; the catch-up writes the file; any other run
-  says so at step 4 and writes no claim it cannot rest on a fact.
+- **When absent:** a warning in `config show` on a `site` surface (setup writes no facts for a
+  `ui` surface); the catch-up writes the file; any other run on a site says so at step 4 and
+  writes no claim it cannot rest on a fact.
 
 ### The persona cards, `audience/personas.md` (`personas`)
 

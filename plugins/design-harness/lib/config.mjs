@@ -314,6 +314,7 @@ export function referencedFiles(config) {
     for (const [rec, def] of Object.entries(RECORDS)) {
       if (rec in s.recordPaths || def.absent === 'none') continue;
       if (def.kinds && !def.kinds.includes(s.kind)) continue;
+      if (def.warnKinds && !def.warnKinds.includes(s.kind)) continue;
       refs.push({ key: `${at}.records → ${rec}`, path: s.records[rec], want: def.want, absent: def.absent });
     }
   }

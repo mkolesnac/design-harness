@@ -6,6 +6,7 @@ import {
   FILM_FRAMES_MAX,
   REPORT_LIST_CAP,
   REPORT_TEXT_CAP,
+  brokenPageWarnings,
   buildRunCode,
   captureName,
   filmFrameName,
@@ -196,6 +197,30 @@ describe('redirectWarnings', () => {
   });
 });
 
+describe('brokenPageWarnings', () => {
+  const at = { width: 1366, url: 'http://h/' };
+
+  test('names a blank page and what a page threw, and no page that stands', () => {
+    const json = JSON.stringify([
+      { name: 'invoices', ...at, blank: true, errors: ['rows is undefined', 'draw failed'] },
+      { name: 'team', ...at, errors: ['late'] },
+      { name: 'home', ...at },
+    ]);
+    const lines = [
+      'app-shots: warning: invoices at 1366: the page is blank: no text, picture or control on it',
+      'app-shots: warning: invoices at 1366: the page threw an error no code caught: rows is undefined (and 1 more, under „errors" in its line)',
+      'app-shots: warning: team at 1366: the page threw an error no code caught: late',
+    ];
+    expect(brokenPageWarnings(json)).toEqual(lines);
+    expect(brokenPageWarnings(JSON.stringify(json))).toEqual(lines);
+  });
+
+  test('unreadable output is no warning', () => {
+    expect(brokenPageWarnings('not json')).toEqual([]);
+    expect(brokenPageWarnings('{}')).toEqual([]);
+  });
+});
+
 describe('buildRunCode', () => {
   const plan = planCaptures([{ name: 'team', route: '/team', steps: [] }], {
     viewports: ['1366x768'], kinds: ['first'], outDir: '/o', base: 'http://h',
@@ -230,6 +255,14 @@ describe('buildRunCode', () => {
     expect(code).toContain("'\\nOn screen at step '");
     expect(code).toContain("buttons: pick('button,[role=button]')");
     expect(code).toContain('throw new Error(first');
+  });
+
+  test('listens for what the page throws, and looks at the end whether it is blank', () => {
+    const code = buildRunCode({ plan });
+    expect(code).toContain("page.on('pageerror', onThrown)");
+    expect(code).toContain("'\\nThe page threw: '");
+    expect(code).toContain('entry.blank = true');
+    expect(code).toContain('entry.errors = [...thrown]');
   });
 
   test('the generated code is valid JavaScript', () => {

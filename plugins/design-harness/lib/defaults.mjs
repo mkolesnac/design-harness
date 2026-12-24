@@ -15,14 +15,15 @@ export const SETTINGS_VERSION = 2;
  * whether it is a file or a folder, and how `config show` treats its absence:
  * `error` (the run cannot judge without it), `warn` (a fallback applies, named in
  * docs/settings.md), `none` (absent is normal until a run fills it). `kinds` limits
- * a record to surfaces of those kinds. `group` names the folder override that
+ * a record to surfaces of those kinds, `warnKinds` its warning to some of them.
+ * `group` names the folder override that
  * moves a group of records together (`recordPaths.audience`).
  */
 export const RECORDS = {
   product: { path: 'PRODUCT.md', want: 'file', absent: 'error' },
   design: { path: 'DESIGN.md', want: 'file', absent: 'warn' },
   identity: { path: 'IDENTITY.md', want: 'file', absent: 'warn', kinds: ['site'] },
-  facts: { path: 'product-facts.md', want: 'file', absent: 'warn', kinds: ['site', 'ui'] },
+  facts: { path: 'product-facts.md', want: 'file', absent: 'warn', kinds: ['site', 'ui'], warnKinds: ['site'] },
   personas: { path: 'audience/personas.md', want: 'file', absent: 'warn', group: 'audience', kinds: ['site'] },
   voice: { path: 'audience/voice.md', want: 'file', absent: 'none', group: 'audience', kinds: ['site', 'ui'] },
   reader: { path: 'audience/reader.md', want: 'file', absent: 'warn', group: 'audience', kinds: ['site'] },
