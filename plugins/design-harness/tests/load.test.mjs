@@ -34,7 +34,7 @@ const IMPROVE = {
 };
 
 /** Every doc of the procedure and every skill, together. */
-const WHOLE = 1_045_000;
+const WHOLE = 1_055_000;
 
 /** The docs for people and for maintainers, which no run reads. */
 const NOT_PROCEDURE = ['how-it-works', 'maintaining'];
