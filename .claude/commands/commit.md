@@ -212,11 +212,9 @@ returns, for each such rule, one of three:
 
 A rule called too narrow or too loose is mended as that passage says, and both checks run again on
 the mended text, at most twice. What still fails then is put to the owner, both readings in plain
-words. A rule the owner asked for in so many words stands however narrow it is, its commit message
+words. A rule the plugin's owner asked for in so many words stands however narrow it is, its commit message
 quoting them; it is still named in the report. In a worktree the test waits for the landing, as the
-rules check does, and `/land` and `/walk` run it wherever they run that check (in the week's walk,
-with nobody to ask, a rule that still fails is left as it was before the fix, and the pull request
-says so).
+rules check does, and `/land` and `/walk` run it wherever they run that check.
 
 The dry runs are not walked here, and `tests/dry-runs/passed.json` and
 `tests/dry-runs/walks/` are not changed: the week's walk on `main` walks every set the

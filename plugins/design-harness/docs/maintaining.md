@@ -28,12 +28,13 @@ against a loud set produce a dull one. So:
   into the plugin. The plugin changes for a gap in the method that holds for any product's site
   (the rule „No project content in the plugin" of the repository's `CLAUDE.md`), never
   for one owner's taste.
-- **What the owner says about a design is sorted before any of it becomes text.** It is about the
-  idea (what the page should do for its visitor), about how one sample was made (an edge that
-  looked dirty, a motion that stuttered), or about that product alone. Only the idea becomes a
-  rule, in terms wide enough for forms nobody has shown yet. What was wrong with a sample becomes a
-  limit on how such a thing is made, never a verdict on its kind; what fits one product stays with
-  that product. Then:
+- **What the owner says about a design is sorted before any of it becomes text.** This is the
+  plugin's own owner, while the plugin is being changed; a project's owner's reaction to a run goes
+  where the bullet above says. It is about the idea (what the page should do for its visitor), about
+  how one sample was made (an edge that looked dirty, a motion that stuttered), or about that
+  product alone. Only the idea becomes a rule, in terms wide enough for forms nobody has shown yet.
+  What was wrong with a sample becomes a limit on how such a thing is made, never a verdict on its
+  kind; what fits one product stays with that product. Then:
   - **An example stays an example.** A form the owner names, or a sample they approve, shows what
     the idea can look like. It is written as one of several, and its measures and colours as how to
     build that form once it is chosen.
