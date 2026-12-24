@@ -1,12 +1,12 @@
 # The site's words — what the copy agents follow
 
-Read by the agents that write and check the site's lines: the argument agent, the writer, an
-agent that draws a picture with words in it, and the proofreader; and by the orchestrator, „The
-copy reader" alone, to write that reader's files and questions. Each reads the sections its
-prompt names; when each starts, and what is done with what it returns, is `docs/site/core.md` →
-3 → „The copy path". On a page the run builds whole the argument is written new, several side by
-side for the homepage and one for any other page: the passages of `docs/site/page.md` → 3 that a section names here hold as well. `<s>` is the
-run's surface; the page's language is `surfaces.<s>.language`.
+Read by the agents that write and check the site's lines: the argument agent, the writer, and an
+agent that draws a picture with words in it; and by the orchestrator, „The copy reader" alone,
+to write that reader's files and questions. Each reads the sections its prompt names; when each
+starts, and what is done with what it returns, is `docs/site/core.md` → 3 → „The copy path". On
+a page the run builds whole the argument is written new, several side by side for the homepage
+and one for any other page: the passages of `docs/site/page.md` → 3 that a section names here
+hold as well. `<s>` is the run's surface; the page's language is `surfaces.<s>.language`.
 
 ## The argument agent
 
@@ -67,14 +67,14 @@ colour. Before anything else it fills the language's copy examples where they ar
 - **Which lines change.** The headline, the hero's lead and each section's heading and lead are
   kept by default. A line changes only when it fails a named test — the substance test (vague,
   unbacked, nothing new, swappable, a repeat, inside), a Voice rule of `PRODUCT.md` for its
-  kind, the cold read below, a FAIL of the copy evaluator (today's lines are run through it
-  first), a flag of the copy reader, a proof of the argument it should carry and does not, or a
-  lead that only repeats what its heading and its section's picture or element already show
-  (`docs/site/page.md` → 3 → „Each section makes its point to a visitor who skims"), read from
-  the captures here and by the section reader at C, which is cut and not rewritten — and its
-  note names the failure. „Flat" or „could be stronger" is not a failure, and nor is the form of
-  today's headline (a problem named, what does not work, more than eight words): that rule of
-  Voice is for a headline the run writes. A kept line needs no reason.
+  kind, the cold read below, a FAIL of the copy evaluator (which reads the final text, once
+  every other check is done), a flag of the copy reader, a proof of the argument it should carry
+  and does not, or a lead that only repeats what its heading and its section's picture or
+  element already show (`docs/site/page.md` → 3 → „Each section makes its point to a visitor who
+  skims"), read from the captures here and by the section reader at C, which is cut and not
+  rewritten — and its note names the failure. „Flat" or „could be stronger" is not a failure,
+  and nor is the form of today's headline (a problem named, what does not work, more than eight
+  words): that rule of Voice is for a headline the run writes. A kept line needs no reason.
 - **The cold read.** It reads each section as each visitor source would, with only what that
   arrival already knows (the inventory's visitor sources), and names every term, step or
   reference that visitor would not follow, and every section that says how before it says what
@@ -87,19 +87,18 @@ failure; the content to make, each item with what it would prove and where it wo
 exists; and, once the copy path is done, each changed line with its runners-up and any mark
 still on it. Of an argument written new, what `docs/site/page.md` → 3 → „Several arguments" adds.
 
-**Its check of the writer's page.** Resumed with the page and the evaluator's JSON, it reads
-each line three ways: its literal English back-translation beside its section's note (a line
-that claims what the note does not, or leaves the note's claim out), the substance test
-(`PRODUCT.md` → Voice), and the product facts — with, for a line stating proof the company
-holds, its slot of `PRODUCT.md` → „Trust is content" (a line not quite true gets a smaller claim
-named, and the sentence is not bent to fit the fact; of an argument written new a line is marked only
-where an ordinary customer would feel misled by it, or where it rests on no line of the facts or
-the material, and the mark names another true claim as strong, never a condition to add:
-`docs/site/page.md` → 3 → „True, and not hedged"). A precise but awkward line is what the
-evaluator is there to catch. After the fix round it checks only the lines that round changed,
-against the product facts and the trust slots alone, a pain or a result read as just said — save
-a line written from a note it changed (below, „The copy reader"), which it reads three ways
-again.
+**Its check of the writer's page.** Resumed with the page, it reads each line three ways: its
+literal English back-translation beside its section's note (a line that claims what the note
+does not, or leaves the note's claim out), the substance test (`PRODUCT.md` → Voice), and the
+product facts — with, for a line stating proof the company holds, its slot of `PRODUCT.md` →
+„Trust is content" (a line not quite true gets a smaller claim named, and the sentence is not
+bent to fit the fact; of an argument written new a line is marked only where an ordinary
+customer would feel misled by it, or where it rests on no line of the facts or the material, and
+the mark names another true claim as strong, never a condition to add: `docs/site/page.md` → 3 →
+„True, and not hedged"). A precise but awkward line is what the evaluator is there to catch.
+After the fix round it checks only the lines that round changed, against the product facts and
+the trust slots alone, a pain or a result read as just said — save a line written from a note it
+changed (below, „The copy reader"), which it reads three ways again.
 
 ## A language without examples
 
@@ -131,26 +130,27 @@ is not opened by it.
 For the hero headline and every changed heading it writes three candidates, each passing Voice,
 ranks them and returns the best first with one line on why it beats the others; leads, captions
 and buttons once. It reads the page through once more in place, every line beside the lines
-rendered next to it (a heading with its lead); a repeat or a contradiction it makes there is its
-own failure. Then it runs the evaluator on its page (below). In its one fix round it answers
-every mark that came back, together: **a rewrite keeps the concrete thing the line names**, the
-problem, the result or the object, and where it can answer a mark only by saying less, the line
-stands with its reason and reaches the owner with the mark.
+rendered next to it (a heading with its lead); a repeat or a contradiction it makes there is
+its own failure. In its one fix round it answers every mark that came back, together: **a
+rewrite keeps the concrete thing the line names**, the problem, the result or the object, and
+where it can answer a mark only by saying less, the line stands with its reason and reaches the
+owner with the mark. Once that round is done and checked it runs the evaluator on the final
+text (below).
 
 **An argument written new** (one of the homepage's several, or another page's one) has a writer
 of its own, the homepage's all started together, and it writes that argument's whole page,
 headline to close. It is told nothing of how the product works: it gets the stranger's brief
 (`docs/site/page.md` → 3 → „The stranger's brief"), the passage there on „The promise first,
 said plainly" whole, the native examples and the owner's own voice where `PRODUCT.md` → Voice
-holds it, and nothing else: no notes, product facts, material, register sheet or docs, and of
-the surface's own rules only those about wording, with no file they name. It is told which of
-the brief's arguments is its own, and that the others are being written by others from the same
-brief: its page stays on its own angle and the reason it leads with, so that a visitor who read
-them all would call them different reasons to want the product. Once the pages are back, the
-orchestrator sets their headlines and first headings side by side: where two say the same thing,
-the one the argument agent ranked lower, or listed later where it ranked neither, is told which
-words are taken when its lines are next written; its line keeps the finished thing it names and
-says its own reason for it. What reaches it in a later round comes through the brief too.
+holds it, and nothing else: no notes, product facts, material or docs, and of the surface's own
+rules only those about wording, with no file they name. It is told which of the brief's
+arguments is its own, and that the others are being written by others from the same brief: its
+page stays on its own angle and the reason it leads with, so that a visitor who read them all
+would call them different reasons to want the product. Once the pages are back, the orchestrator
+sets their headlines and first headings side by side: where two say the same thing, the one the
+argument agent ranked lower, or listed later where it ranked neither, is told which words are
+taken when its lines are next written; its line keeps the finished thing it names and says its
+own reason for it. What reaches it in a later round comes through the brief too.
 
 **The page's file.** Each argument's page is written into `<scratchpad>/copy/<argument>.md` (the
 argument's name in lower case, hyphens for spaces), in the form `design-harness copy-sheet
@@ -162,10 +162,10 @@ is put there by the orchestrator, and what is drawn and built takes its lines fr
 not the evaluator's copy file, which has a form of its own.
 
 **What the owner's words change.** A wording the owner dictates is used as given: it goes
-through the evaluator and the checks for marks in the report only, and no check rewrites it. The
+through the checks and the evaluator for marks in the report only, and none rewrites it. The
 orchestrator puts a dictated line in place after the argument agent returns, drops any writer
-round spent on that line, and resumes the argument agent once to run the evaluator and its check
-on it; the reader reads it with the rest. An argument the owner combines or changes:
+round spent on that line, and resumes the argument agent once for its check on it; the reader
+and the evaluator read it with the rest. An argument the owner combines or changes:
 `docs/site/page.md` → 3 → „What the owner's words change".
 
 ## A page's description
@@ -183,34 +183,42 @@ still true of the page.
 The writer and the agents that judge it read each line beside the page, the notes and the run,
 and a reader in that position passes a sentence carried over from another language word for
 word, and one whose turns a language model reaches for (a contrast nobody asked for, a run of
-three for its rhythm, a stock word of generated copy) as readily as it wrote them. So the writer
-runs `design-harness evaluate-copy --surface <s>` (`--lang` names another language than the
-surface's) on the lines that would ship — for each heading the candidate it ranks first, and
-each lead and caption — and on a runner-up only when the candidate ranked above it FAILs; the
-argument agent runs it on today's lines before it decides which change. It sends each sentence
-on its own to a blind Claude call that sees only the brief and the sentence's section: one run,
-and two more only for a sentence that first run flags, so a majority decides every flag.
+three for its rhythm, a stock word of generated copy) as readily as it wrote them. So the final
+text goes through `design-harness evaluate-copy --surface <s>` (`--lang` names another language
+than the surface's) **once, when every other check and its fix round are done**, since a line
+another check still changes would be read for nothing. The writer runs it (where a review of a
+page started none, the argument agent, and a writer is started only for what it marks) on the
+lines that would ship — each heading, lead and caption the step names — and on a heading's next
+runner-up only where the one above it FAILs. It sends each sentence on its own to a blind
+Claude call that sees only the brief and the sentence's section: one run, and two more only for
+a sentence that first run flags, so a majority decides every flag.
 
-**Its files.** One copy file per page, each candidate in a section of its own with the lines
-rendered beside it and its note (of an argument written new, the brief's reason or trouble it says) as
+**Its files.** One copy file per page, each line in a section of its own with the lines rendered
+beside it and its note (of an argument written new, the brief's reason or trouble it says) as
 the section's `>` line, so no sentence is judged beside its rivals. Several pages go in one
-command, with an `--out` for each in their order; each argument's writer sends its own
-argument's alone. Every run writes `--out <scratchpad>/copy-<page>-<argument>-<round>.json`,
-which is the handoff. A file whose worst case would pass the request cap
-(`defaults.copy.maxRequests`, counted per file) stops the command before anything is sent; it is
-split rather than the cap raised (its parts' `--out` names ending `-a`, `-b`), and the command
-is sent again.
+command, with an `--out` for each in their order:
+`<scratchpad>/copy-<page>-<argument>-<round>.json`, which is the handoff. A file whose worst
+case would pass the request cap (`defaults.copy.maxRequests`, counted per file) stops the
+command before anything is sent; it is split rather than the cap raised (its parts' `--out`
+names ending `-a`, `-b`), and the command is sent again.
 
 - **A FAIL** — most runs read the sentence as carried over from another language, or most read
-  it as written by a language model, and name the words that give it away. Of a heading's three
-  candidates, the best-ranked one that does not FAIL is the line; when all three fail, or a
-  single line fails, the writer writes it again from the evaluator's words in the fix round, and
-  the rewritten line is run through the evaluator once for a FAIL. The patterns are the
+  it as written by a language model, and name the words that give it away. Of a heading's
+  three candidates, the best-ranked one that does not FAIL is the line; when all three fail,
+  or a single line fails, the writer writes it again from the evaluator's words, once, and the
+  rewritten line is run through the evaluator once for a FAIL. The patterns are the
   evaluator's: the writer is never handed them or asked to sound human, which writes the
   opposite caricature, and rewords for them only a line a FAIL names.
 - **An `edit`** — a native editor would change these words, though neither question fails the
-  sentence — goes to the fix round with the words it names; a line the writer keeps reaches the
-  owner with one line on why it stands. It fails nothing.
+  sentence — is made by the writer in the same go, with the words it names, on a line the run
+  wrote; on a line the page had it is only printed. A line the writer keeps reaches the owner
+  with one line on why it stands. It fails nothing.
+- **What it changed is checked for truth:** the argument agent, resumed, reads the lines
+  changed here against the product facts and the trust slots. One it finds untrue, or that
+  FAILs again, is not taken: the line before it stands, printed with its mark, and one left
+  with no true line is left out. A new headline or hero's lead of an argument written new is
+  also read once as a first screen (below, „What a first screen must pass"); where it does not
+  pass and the earlier one did, the earlier stands, with its mark.
 - **When it cannot run** — no `claude` CLI, exit 1 (but for a file over the cap) or exit 2 — the
   lines (at 2, those its report marks ERROR) are marked „not evaluated" and a heading's line is
   its best-ranked candidate without a FAIL.
@@ -266,9 +274,9 @@ In an improve run it reads every heading and lead of the page, kept and changed 
   words and are true of the product. On a page the run builds whole, a fresh reader reads the
   taken argument's first screen and headings after its fix round; one that does not pass goes to
   the argument agent and the writer once more, its first screen alone, with the reader's words;
-  its new lines go through the evaluator for a FAIL and the argument agent's check, and it is
-  read again by another fresh reader. Lines that FAIL or are untrue are not taken, and the
-  earlier ones stand. What the reader says last stands.
+  its new lines go through the argument agent's check, and it is read again by another fresh
+  reader. Lines that are untrue are not taken, and the earlier ones stand. What the reader says
+  last stands.
 - **Each argument read whole, for whether it persuades** (an argument written new only). Its third
   file holds the site's visitor's paragraph (`surfaces.<s>.records.reader`, its `## understand`;
   with no such record, one written from `PRODUCT.md` → Users and, for what they do today, the
@@ -283,8 +291,7 @@ In an improve run it reads every heading and lead of the page, kept and changed 
   argument's fix round: it answers the reason once, in that argument's notes (a proof added or
   moved, a section that answers it in the place of the weakest, a claim the facts back more
   plainly), keeping the argument's angle, the hook it takes and the belief it leaves, and what
-  it changes goes to the writer, through the brief, with every other mark. A heading or a lead
-  written from a changed note goes through the evaluator once for a FAIL. Whether it would take
+  it changes goes to the writer, through the brief, with every other mark. Whether it would take
   the door, and what held it back, rank nothing: how a model reading as a visitor answers is not
   evidence.
 
@@ -314,13 +321,3 @@ failing is printed beside its picture with the check's words; when the `claude` 
 the strings are marked „not evaluated". A composed capture is neither reworded nor sent through
 these checks (`docs/site/app-pictures.md` → „Its words"). Nor is a real thing the product made: words in it a
 visitor would not understand are cropped out, or another thing is taken.
-
-## The proofreader
-
-One fresh agent. It gets only the files `page-text` wrote of the built pages, the after captures
-of the same pages (whole, and the later screens of their interactive parts), the page's language
-and the product's name (the product facts' title). A wording it would merely put differently is
-no mistake, and a word the file splits or joins where the capture shows it whole is the file's
-slip and none of the page's. It returns only what is certainly wrong: a misspelt word, a word
-missing or doubled, grammar or punctuation the language leaves no choice about, one name written
-in two ways; each with its page, the line as it stands and the line put right.

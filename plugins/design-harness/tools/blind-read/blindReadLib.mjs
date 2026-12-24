@@ -37,7 +37,7 @@ export const PERSONA_KINDS = ['headline', 'piece', 'section', 'understand', 'rea
 /** A shipped question read by another kind's reader: a visitor going through one page is the visitor who compares pages. */
 export const READ_AS = { visit: 'understand' };
 
-/** The verdict folders a gallery reading leaves out: `anchors` are `blind-set`'s pool, never placed against. */
+/** The verdict folders a gallery reading leaves out: `anchors`, filed by an earlier version, are `blind-set`'s pool. */
 const NOT_GALLERY = new Set(['anchors']);
 
 /**

@@ -119,11 +119,10 @@ picture, in the scratchpad:
   at a glance is the visitor's world or the outcome instead — a photograph or an
   illustration — and says so. Such a picture is **no picture of the app** from then on: a
   photograph or a painting is made and judged as „A generated picture on the page" (below) says,
-  an illustration is a graphic built in the page (below), and neither goes
-  to the picture reader or the craft-bar readings; the section it stands in is still read whole.
-  Its brief keeps its claim and says it shows the visitor's world. The picture carries no
-  caption about the stage. The report lists each such piece for the owner to check against the
-  product once it is built.
+  an illustration is a graphic built in the page (below), and neither goes to the picture
+  reader; the section it stands in is still read whole. Its brief keeps its claim and says it
+  shows the visitor's world. The picture carries no caption about the stage. The report lists
+  each such piece for the owner to check against the product once it is built.
 - **The chrome:** none — no sidebar, app header or the app's window frame, whatever the
   picture's form — unless the claim is the product's breadth, and then the list is in a
   visitor's words (`PRODUCT.md`'s pictures' rules). A first screen that draws the app's chrome
@@ -164,9 +163,8 @@ carry a piece onto another's content (a hero redrawn to show the folder the next
 A picture that draws another's records or the same real thing, the hero's included, is redrawn with
 another real thing or another part of it, or goes, its section standing as words; on a page the run
 builds whole the section is cut where the other already carries that proof, its lines leaving with it
-(in an improve run the finding goes to the report). A piece redrawn here goes to the picture reader once more and its screen to the
-section reader once more, the hero's to the headline reader once more too
-(`docs/site/readings.md`).
+(in an improve run the finding goes to the report). A piece redrawn here goes to the picture reader
+once more and its screen to the section reader once more (`docs/site/readings.md`).
 
 ## How much a screen asks the visitor to read
 
@@ -305,13 +303,11 @@ repo before step 5.
   scratch style written from the brief's subject and the page's palette, kept in the scratchpad
   and written into the image styles with the build — and puts it into a scratchpad mock of its
   section — the page's own markup and stylesheet, the copy path's lines in place — captured at
-  the judging and the phone viewport with `design-harness mock-shots`. A blind reader says there
-  whether it suits the section's words and the site's visitor, as a hero's photograph is read
-  (`docs/site/readings.md` → „Every picture of the app is read blind" → „The hero's picture,
-  with its headline"); one that does not is made once more from the settled words of its section
-  and the room they need, never re-rendered from itself, and one that fails again is not used. A
-  photograph gets no words check and no craft-bar reading, which are for pictures of the app;
-  its section is read whole by the section readings.
+  the judging and the phone viewport with `design-harness mock-shots`. The section is read blind
+  there, whole (`docs/site/readings.md` → „Every section is read blind, whole"); a photograph it
+  fails for is made once more from the settled words of its section and the room they need,
+  never re-rendered from itself, and one that fails again is not used. A photograph gets no
+  words check, which is for pictures of the app.
 
 ## A picture redrawn in an improve run
 
@@ -357,8 +353,8 @@ and a picture adds nothing, its version is the words alone.
    only, on the HTML of a piece alone (a generated render is finished as rendered), changing no
    word and nothing of the site's look, its brief and comp being the design record the pass
    keeps in place of what `DESIGN.md` says of today's pieces, and running no detector; what it
-   changed is one line of the return. Then it captures and crops the piece as it stands, and
-   copies it for the craft-bar readings (`docs/site/readings.md` → „Beside the craft bar").
+   changed is one line of the return. Then it captures and crops the piece as it stands, for its
+   reader (`docs/site/readings.md` → „Every picture of the app is read blind").
 6. **Mended once**, resumed with every reader's words together: the comp stands unless the words
    change the brief's look at a glance, a new render is one of the round's two, reworded strings
    go through 3 again, and the piece is captured and copied as in 5.
@@ -383,8 +379,8 @@ page states (`PRODUCT.md` → Voice: a picture that claims something shows a fac
 („How much a screen asks the visitor to read", above), never as labels and arrows between empty
 shapes, and is true in its words: the visitor's own material and questions, or a data source the
 product really reads, named in text. A field drawn in code and a seam between two grounds (below)
-are atmosphere, and so is a motion its card names for the screen's composition alone: they show no
-fact and claim none, and are not put beside the craft bar's pictures.
+are atmosphere, and so is a motion its card names for the screen's composition alone: they show
+no fact and claim none.
 
 **No form of motion is ruled out.** A field, a seam and an opening hero (below), a depth picture
 and a video section (`docs/site/pictures.md`) are the forms whose making is written down, and

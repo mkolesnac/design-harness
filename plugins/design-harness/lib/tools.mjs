@@ -212,7 +212,7 @@ export const TOOLS = [
     name: 'blind-set',
     run: 'node',
     path: 'tools/blind-set/blind-set.mjs',
-    summary: "the picture sets of the craft-bar readings: ours, the craft bar's crops and drawn anchors, shuffled under neutral names, keyed outside",
+    summary: "sets of pictures to rank blind: ours, the craft bar's crops and drawn anchors, shuffled under neutral names, keyed outside (no design run uses it any more)",
   },
   {
     name: 'evaluate-copy',

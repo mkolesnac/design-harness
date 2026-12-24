@@ -252,14 +252,15 @@ sentences naming the claim and the line of the new facts behind it. A line that 
 note. From the notes the lines go through the copy path (`docs/site/core.md` → 3 → „The copy
 path"), with these agents in place of its own:
 
-- **the writer** (`docs/site/copy.md`), given the changed sections' kept lines with the notes: on
-  a heading its three candidates, on every other line one, each through the copy evaluator, the
-  language's examples filled first where it has none (there, „A language without examples");
+- **the writer** (`docs/site/copy.md`), given the changed sections' kept lines with the notes: on a
+  heading its three candidates, on every other line one, the language's examples filled first where
+  it has none (there, „A language without examples");
 - **the facts check**: one fresh agent reads each new line against its note and the new facts, the
   product's „never does" included, and the lines left standing round a cut for a reference to what
   went („both", „the third step", „as above");
-- one fix round for every mark, after which the facts check reads the lines it changed once more;
-  a line still untrue is left out, and the old line goes all the same where it was untrue.
+- one fix round for every mark, then the evaluator once on the new lines (`docs/site/copy.md` → „The
+  copy evaluator"), after which the facts check reads the lines either changed once more; a line
+  still untrue is left out, and the old line goes all the same where it was untrue.
 
 ## Step 6 — Build
 

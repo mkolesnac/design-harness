@@ -23,11 +23,11 @@
  * what it read at the diagnosis is what it reads later whatever another run saves
  * meanwhile. Calling it again with more parts adds them; it never overwrites a file
  * already in the snapshot, adds to a part the snapshot already holds, or brings back one
- * the run removed. With `crops` it also prints the crops against the readings' floor,
+ * the run removed. With `crops` it also prints the crops against the floor,
  * counted over sites whose `crops/done.md` says every product picture their slices show
  * is cut; while it is not met and no site has crops left to take, each site whose crops
  * came from the store is listed to cut again, once per capture (`crops/recut.md`, carried
- * into the store by `save`). With `section-crops` it prints the homepage's section crops
+ * into the store by `save`). With `section-crops`, which no design run needs any more, it prints the homepage's section crops
  * against the same floor, counted over sites whose `section-crops/done.md` says every
  * section their `sections.md` lists is cut. `--refresh` takes the sites named afresh whatever the store
  * holds (a site the run has reason to think has changed), unless the snapshot already
@@ -136,7 +136,7 @@ function printFloor(partsList, floorOf, { sections = false } = {}) {
   const floor = cropFloor(partsList, { ...floorOf, sections });
   const status = floor.met
     ? 'met'
-    : `NOT met — the craft-bar readings of ${sections ? 'sections' : 'pictures'} place nothing until it is`;
+    : 'NOT met';
   const what = sections ? 'Section crops (sites whose section crops are done)' : 'Crops (sites whose crops are done)';
   console.log(`${what}: ${floor.crops} from ${floor.sites} site(s); floor ${floorOf.minCrops} from ${floorOf.minSites}: ${status}`);
 }

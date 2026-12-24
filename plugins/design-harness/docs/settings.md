@@ -370,10 +370,9 @@ records".
     each with who picked it and when, and the owner's reason where the owner gave one
     (`- https://example.com/ (picked by the owner, <date>)`). The one list of them:
     `config show` prints its sites as `surfaces.<s>.craftBar`, a host with its path
-    where it has one. Read by `design-harness craft-bar` (what it snapshots and saves) and
-    by every step that looks at the craft bar or sets a piece beside it. **Absent or
-    empty:** the run looks at no craft bar, its lists, crops and type tables are skipped,
-    which step 4 says, and the craft-bar readings place nothing.
+    where it has one. Read by `design-harness craft-bar` (what it snapshots and saves) and by
+    every step that looks at the craft bar. **Absent or empty:** the run looks at no craft
+    bar, its lists, crops and type tables are skipped, which step 4 says.
   - **„Design-run instructions"** — the project's own rules every design run of the
     surface follows, beyond the plugin's procedure: a rule that binds the whole run as a
     bullet, a rule that binds one step under a `###` heading naming the step (`### 3 —
@@ -506,22 +505,18 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
 
 - **Holds:** `README.md` (a line per picture on why it is there, grouped by verdict) and one folder
   per verdict, `defaults.calibration.verdictFolders`: `approved/`, the site's look as it was built;
-  `references/`, crops of the craft bar's sites; `anchors/`, pieces the owner turned down for how
-  finished they look, and `anchors/sections/`, sections; one folder per other reaction that turned a
-  page down; and any folder a run or `/design-harness:lessons` names for a reaction none of them
-  names (`docs/engine/steps.md` → 8). A `liked/` folder an earlier version made is read as
-  `approved/`.
+  `references/`, crops of the craft bar's sites; one folder per reaction that turned a page, a
+  section or a picture down; `anchors/`, which an earlier version filed and no run reads; and any
+  folder a run or `/design-harness:lessons` names for a reaction none of them names
+  (`docs/engine/steps.md` → 8). A `liked/` folder an earlier version made is read as `approved/`.
 - **Written by:** setup (on a `site` surface the folders, the README and the craft bar's
   crops, which in a creation the homepage's build files; on a `ui` surface the README
   alone); a site run, as `docs/site/core.md` → 5 → „The owner's reactions" says;
   `/design-harness:lessons`, on the owner's yes.
-- **Read by:** the gallery reading and the craft-bar and section readings
-  (`docs/site/readings.md`); the picture agent (`approved/`).
+- **Read by:** the gallery reading (`docs/site/readings.md`); the picture agent (`approved/`).
 - **When absent:** a warning in `config show`; with every verdict folder empty or
-  absent the gallery reading is skipped and said so; with fewer than four
-  anchors the craft-bar readings of pieces take the rest from the pictures the plugin ships,
-  and with none in `anchors/sections/` the section
-  readings are not run. A verdict folder is made when its first picture is filed.
+  absent the gallery reading is skipped and said so. A verdict folder is made when its first
+  picture is filed.
 
 ### The copy examples, `copy-examples/<language>.md` (`copyExamples`)
 
@@ -614,8 +609,8 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   the sites are read from.
 - **`defaults.craftBar.maxAgeDays`** — `30`: a capture this old is taken again;
   **`defaults.craftBar.minCrops`** — `6`, and **`defaults.craftBar.minCropSites`** — `3`:
-  the crops' floor, that many crops from at least that many sites, under which the
-  craft-bar readings place nothing — the section crops' floor too, over their own count.
+  the crops' floor, that many crops from at least that many sites, under which `design-harness
+  craft-bar` has a site's pictures cut again.
 - **`defaults.copy.model`** — `claude-opus-5-5`; **`defaults.copy.maxRequests`** — `150`,
   the cap over which a copy file is refused before anything is sent;
   **`defaults.copy.readerSection`** — `## Users` and **`defaults.copy.voiceSection`** —
@@ -808,16 +803,20 @@ list here and the plugin disagree.
   `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `footage`, `depth`, `composite-masked`, `nbsp-diff`, `sync-check`, `run`, `discard`,
   `wait-files`.
-- **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
-  whole: `engine/assessments`, `engine/conduct`, `engine/create`, `engine/deputy`,
+- **Kept, and used by no run of the plugin any more**, for a project that calls them, until
+  the next major release: the command `blind-set`, the questions `rank`, `section-rank`,
+  `likeness` and `headline` of `blind-read` with the paragraph `## headline` of `reader.md`,
+  the part `section-crops` of `craft-bar`, and the gallery's `anchors/`.
+- **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent whole:
+  `engine/assessments`, `engine/conduct`, `engine/create`, `engine/deputy`,
   `engine/directions`, `engine/fixes`, `engine/improve`, `engine/methods`, `engine/refuse`,
   `engine/saved-run`, `engine/setup`, `engine/steps`, `how-it-works`, `maintaining`,
   `readme/core`, `readme/run`, `readme/setup`, `settings`, `site/app-pictures`, `site/copy`,
-  `site/core`, `site/facts`, `site/graphics`, `site/improve`, `site/interactive`,
-  `site/look`, `site/page`, `site/persuade`, `site/pictures`, `site/readings`,
-  `site/records`, `site/setup`, `site/structure`, `site/sync`, `site/verification`,
-  `site/voice`, `ui/core`, `ui/run`, `ui/second-area`, `ui/setup`, `ui/whole-surface`. The
-  name is stable; a heading or a step number inside the doc is not.
+  `site/core`, `site/facts`, `site/graphics`, `site/improve`, `site/interactive`, `site/look`,
+  `site/page`, `site/persuade`, `site/pictures`, `site/readings`, `site/records`,
+  `site/setup`, `site/structure`, `site/sync`, `site/verification`, `site/voice`, `ui/core`,
+  `ui/run`, `ui/second-area`, `ui/setup`, `ui/whole-surface`. The name is stable; a heading or
+  a step number inside the doc is not.
 - **The settings file**, `design-harness.json`, version 2, written by `setup` alone;
   a project reads it through `design-harness config show`, whose output this doc
   describes („What `config show` adds").

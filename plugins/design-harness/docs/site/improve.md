@@ -56,9 +56,9 @@ parts, new pages.
 
 **What a note widens.** A note that names a part of a page has the page diagnosed whole, so that
 the part is judged in its place, and builds what it asks and nothing beside it, save a certain
-slip the proofreader finds and what the run itself broke. Every other finding is printed and
-reported open. A page reviewed, with or without a note that judges it, gets every fix its
-diagnosis finds, within „What may change" (above).
+slip of language and what the run itself broke. Every other finding is printed and reported
+open. A page reviewed, with or without a note that judges it, gets every fix its diagnosis
+finds, within „What may change" (above).
 
 ## Typed alone: the catch-up, then the review
 
@@ -81,7 +81,9 @@ Step 8), then what needs the owner, in one list.
   catch-up names.
 
 On the catch-up alone these are its only drawing: `docs/site/core.md` is read for them, and its
-steps 3 to 6 are taken for these sections alone, with no review of the page and no score.
+steps 3 to 6 are taken for these sections alone, with no review of the page and no score: step
+6's Assessment A judges the drawn sections alone and reads the page's words for slips of
+language.
 
 ## The whole site, reviewed
 
@@ -109,9 +111,7 @@ judgement of the tool behind it. `design-harness site-walks --surface <s> --base
 --out <scratchpad>/walks --pages <the sample's pages>` walks each question flow from its first
 question to the result and each form to the point of sending, each twice, at the judging and the
 phone viewport. The walk's first screen stands for the page's first screen; its screens at the
-judging viewport are the page's section crops, and since they are states of one part and no
-sections, they get no place beside the craft bar's sections and the page's line leaves them out,
-the print and the report naming them so. Its states are checked against the state catalogue
+judging viewport are the page's section crops. Its states are checked against the state catalogue
 (`docs/engine/methods.md` → „The state catalogue"), and Assessment A runs the cognitive
 walkthrough (there) on its job, as `PRODUCT.md` → Operating Context gives it. What the walker
 could not get through is named not walked.
@@ -163,9 +163,8 @@ that builds it („What a note widens", above):
   heading or lead: what the copy path finds against the page's lines is reported.
 - **A marked picture** — „A picture, redrawn once" (below). A note that names a kind of picture
   („the pictures of the app") names each picture of that kind on the pages it names, or on every
-  page the run reads where it names none, and marks to redraw those the diagnosis fails (a reader,
-  or a finding of Assessment A against the piece) and, where it compares them with the craft bar,
-  those placed below the craft bar's median; the report names the others with their places. A note
+  page the run reads where it names none, and marks to redraw those the diagnosis fails (a
+  reader, or a finding of Assessment A against the piece); the report names the others. A note
   that asks for all of them in so many words, or names the photographs as a kind, marks them all.
 - **A section that no longer earns its place** — „What goes" (below).
 

@@ -570,8 +570,8 @@ sold worldwide."); `{{date}}` today.
 - **No voice digest**: `audience/voice.md` stays absent until the owner gives
   `/design-harness:improve-site` exports of what customers said.
 - **The calibration gallery**, `<folder>/calibration/`: a folder per verdict
-  (`defaults.calibration.verdictFolders`), each holding a `.gitkeep` until it holds a picture, and
-  its `README.md` from `gallery-README.template.md`.
+  (`defaults.calibration.verdictFolders`, but for `anchors`), each holding a `.gitkeep` until
+  it holds a picture, and its `README.md` from `gallery-README.template.md`.
 - **No copy examples and no image styles**: the first run that needs them writes them.
 
 ## S3 — The scaffold
@@ -632,9 +632,9 @@ viewport (`surfaces.<s>.viewports.judging`) is the one they were taken at: the s
 finds their homepages taken. The rest are filed nowhere.
 
 With no site in `PRODUCT.md` → „The craft bar", skip the rest: `references/` stays empty,
-`{{references}}` is „None: no craft-bar site was found or named yet.", and the report says the
-craft-bar readings will place nothing until the owner lists sites there. Whatever `{{references}}`
-is filled with, grep the `README.md` for `{{` as in S2.
+`{{references}}` is „None: no craft-bar site was found or named yet.", and the report says
+that runs look at no craft bar until the owner lists sites there. Whatever `{{references}}` is
+filled with, grep the `README.md` for `{{` as in S2.
 
 **In a creation's setup** no agent is started and nothing waits here: the homepage's job takes what
 is missing and cuts the pictures itself while its texts are being written. Setup only keeps the
@@ -664,9 +664,9 @@ above, and of `docs/site/readings.md`; and these steps:
    mousemove` to the page's centre, then, until the page's end, `… screenshot --filename=<absolute
    home folder>/index-<width>-sNN.png` and `… mousewheel 0 <height>`, a dialog closed first, and
    `… close`; the notes say it was taken so.
-3. The snapshot command once more: it prints the crops against the floor and, where it lists sites
-   to cut again, cut them again. Then `design-harness craft-bar save <snapshot folder> --surface
-   <s>`.
+3. The snapshot command once more: it prints the crops against the floor and, where it lists
+   sites to cut again, cut them again. Then `design-harness craft-bar save <snapshot folder>
+   --surface <s>`.
 4. Copy every crop, `crops/<nn>.png` (never its frames), to `references/` as
    `<site>-<nn>.png` (the site's dots as dashes), never into any other gallery folder.
 5. Report: per site the slices taken (or from the store), the crops cut, whether a dialog covered

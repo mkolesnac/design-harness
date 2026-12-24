@@ -4,11 +4,11 @@
  * own `claude -p` call whose whole system prompt is the reader's question, with the Read
  * tool alone — no CLAUDE.md, no settings, no memory, no MCP server, no other file — so a
  * reader has seen nothing of the brief, the spec or the run. This is how a design run reads a picture of
- * the app or a section alone, ranks a whole set of pictures or of sections beside the
- * craft bar's (the set as one label, made by `blind-set`), and places a page or a
+ * the app or a section alone, and places a page or a
  * section against the calibration gallery (the gallery's pictures in place and a folder named candidates as
- * one label, `--out-dir` in the scratchpad), and reads a direction's renders for likeness
- * to the craft bar's homepages (`likeness`: folders named candidates and references). The reader is given each picture's full
+ * one label, `--out-dir` in the scratchpad). The questions rank, section-rank (a set made by
+ * `blind-set`), likeness (folders named candidates and references) and headline are used by no
+ * design run any more, and kept until the next major release. The reader is given each picture's full
  * path, so the caller keeps folder and file names neutral — no site, no side, no verdict
  * in them, but for the gallery's own folders, whose names are the verdicts a gallery
  * reading places against — at a fraction of a subagent's cost: a subagent carries the

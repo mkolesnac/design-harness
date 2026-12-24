@@ -314,9 +314,9 @@ the card.
     writer, later too.** Where the argument agent's own mark, an argument's changed notes, a
     combined or changed argument, a point the owner struck or asked for, or a section a
     composition creates asks for new lines, the argument agent changes that part of the brief
-    first, and the writer gets the part as it now reads, never the note. The marks of the
-    evaluator, the copy reader and the register reader, and the words another argument's headline
-    has taken, go to it as they are.
+    first, and the writer gets the part as it now reads, never the note. The marks of the copy
+    reader and the evaluator, and the words another argument's headline has taken, go to it as
+    they are.
   - **The promise first, said plainly.** The writer is given this passage whole, its example
     included. The promise is the one finished thing the page's visitors come for.
     - **Who reads it.** Someone who has never heard of the product, is not technical, is a little
@@ -441,13 +441,12 @@ the card.
       the content to make (step 4).
     - **True, and not hedged.** A line is true where an ordinary customer who reads it and then
       uses the product for what it is for gets what it says. A case it does not cover, a setting
-      it needs, a step that can fail or be repeated is no part of the page, as it is none of the
-      pages on the register sheet: the docs say it. Nor is a line untrue because the version that
-      has the capability is not published yet (above, „The material"). So no line carries a
-      qualifier („when there is a real choice to make") or reports what the product may leave
-      undone („any that still fail are listed"). Where an ordinary customer would feel misled, the
-      line makes another claim that is true and as strong, or goes; it is never mended with a
-      condition.
+      it needs, a step that can fail or be repeated is no part of the page: the docs say it. Nor
+      is a line untrue because the version that has the capability is not published yet (above,
+      „The material"). So no line carries a qualifier („when there is a real choice to make") or
+      reports what the product may leave undone („any that still fail are listed"). Where an
+      ordinary customer would feel misled, the line makes another claim that is true and as
+      strong, or goes; it is never mended with a condition.
     - **What a visitor could check** — a capability, a number, a price, a customer, a testimonial,
       a guarantee, a date, when they can start — rests on the product facts, the material or
       „Trust is content"; a number the product's own docs state is one a visitor could check.
@@ -456,48 +455,15 @@ the card.
     sign-ups"), a standard told as a result reached (a product that checks its count against the
     agency's says „checked against the agency's own count", never „always the agency's count"), a
     claim that a named product is bad or worse than this one, or a threat.
-- **The register — how the craft bar's sites word theirs.** A rule about tone swings from flat to
-  shouting; lines well-made sites publish do not. So:
-  - **The register sheet**, `<scratchpad>/register.md`, is made before the writers start. For each
-    site of „The craft bar" (`surfaces.<s>.craftBar`) the orchestrator takes the homepage's words
-    (`design-harness page-text --surface <s> --base https://<site> --pages /`) and copies its
-    headline, its headings and their leads as they stand, one group per site, without the words
-    inside its pictures of the product, its menus and its footer. Lines the owner has said they
-    would publish (`PRODUCT.md` → Voice, the owner's own voice) head the sheet. A site whose words
-    that does not give is read from its slices in the run's craft-bar snapshot. With the craft bar
-    empty, or no site readable, the copy examples (`surfaces.<s>.records.copyExamples`) stand in,
-    one group per site. The sheet is the reading's alone: the writer does not get it, since
-    established sites write for visitors who know them.
-  - **The register reading** judges each argument's page as its copy reader does, once its writer
-    has returned: one fresh agent per argument that has seen nothing of the run gets one file, the
-    argument's words and two groups of the register sheet (the one there is, where it holds one)
-    as separate pages under neutral labels, the argument's in a place that differs per argument.
-    It is told that it edits homepages for established companies of the site's kind, that these
-    speak directly to the visitor, name a problem bluntly and use imperatives and short quoted
-    complaints, none of which is a fault, and that a line it would merely word differently is no
-    finding. It names only a line such a company would be embarrassed to publish, with one word
-    and a reason:
-    - *chatty*: a friend talking, a joke, a shrug;
-    - *sentimental*: about the visitor's evenings, moods, pride or embarrassment;
-    - *pushy*: pleading, or a salesman's urging;
-    - *vague*: the headline read alone, or a heading read with its lead, does not tell what the
-      visitor gets (a heading: or which problem is solved), and would fit a product of another
-      kind.
-  - **What it changes.** The lines it names in the argument taken, a customer's quote aside, go to
-    that argument's round with the other marks („The picked argument's round", below). A line
-    rewritten until nobody objects says nothing: **a rewrite, for this mark or any other, keeps
-    the concrete thing the line names**, the problem, the result or the object; where the writer
-    can answer a mark only by saying less, the line stands and is printed with the mark. A mark of
-    the evaluator or the copy reader is never answered by starting to chat.
 - **The arguments, compared — which one makes this visitor read on** (on the homepage; elsewhere
-  there is one, and nothing to compare). An argument read alone gets a polite yes. So three fresh
+  there is one, and nothing to compare). An argument read alone gets a polite yes. So two fresh
   agents start together, each a **comparison reader** that has seen nothing of the run. Each gets
   one file and the site's visitor's paragraph (the one `docs/site/copy.md` → „The copy reader" →
   „Each argument read whole" gives). The file holds the arguments' words alone, as a visitor would
   read them, under neutral labels: first every argument's first screen (headline, lead, button),
-  then every argument whole; no angle, no hook, no ranking, no name. The order differs per reader:
-  the first reads them as written, the second in reverse, the third starting from the middle. Each
-  reader, as that visitor with all of them open in tabs and a minute to spare, answers:
+  then every argument whole; no angle, no hook, no ranking, no name. The first reads them in the
+  order they were written, the second in reverse. Each reader, as that visitor with all of them
+  open in tabs and a minute to spare, answers:
   - from the first screens alone: for each, would I read on or close it, and what made me, in a
     sentence;
   - from the whole pages: all of them ranked by how much each makes me want the product, none
@@ -505,7 +471,7 @@ the card.
     that describes my trouble well has given me nothing yet: what counts is what I would have.
 
   **The order of the arguments** is real evidence's where there is any („Several arguments",
-  above); those it does not separate stand by the sum of their places with the three readers, a
+  above); those it does not separate stand by the sum of their places with the two readers, a
   tie by the first places, then by how many would read on, then by the argument agent's own
   reading. The product facts' ranking and the benefits' order decide nothing here. Nothing is
   rewritten for the readers' places, which stand under each argument on the sheet, with its weak
@@ -514,8 +480,8 @@ the card.
   was written, and only the one taken is mended, since the others are dropped:
   - **All the readings start in one message**, once every writer is back and the `Picture` lines
     are in (`docs/site/copy.md` → „The writer"): the argument agent's check of every page, each
-    argument's copy reader (`docs/site/copy.md` → „The copy reader") and its register reader, and, on
-    the homepage, the three comparison readers.
+    argument's copy reader (`docs/site/copy.md` → „The copy reader"), and, on the homepage, the
+    two comparison readers.
   - **The run takes the first in the order** and goes on in it: on the homepage the looks are
     drawn in it and the owner picks afterwards. On any other page the one written is the page's.
   - **The one taken gets its round** (next). It is recommended where its first screen passes, if
@@ -533,28 +499,27 @@ the card.
     owner picked it changes no point, since they picked these sections: a section still marked as
     how the product works goes to the writer with the rest, and is printed with its mark where it
     stands.
-  - **Every line a check marks goes to its writer**, with the check's words: a FAIL or an `edit`
-    of the evaluator with its rewrites, a flag of the copy reader, a mark of the argument agent's
-    check (as a changed line of the brief), a word of the register reading. A line is a heading, a
-    lead or a caption, written and taken whole. A phrase the copy reader could not explain is more
-    than an `edit`. **What is not sent:** a line the owner worded or said to keep; and a mark no
-    wording can answer — a doubt that asks for proof nobody has made yet, which is an item of the
-    content to make (step 4), or an `edit` the product facts or their „Stage" line rule out. The
-    writer answers as „The register" → „What it changes" says.
-  - **The new lines are read once,** by all the copy path's checks together: the evaluator, the
-    argument agent's check, the copy reader on their sections and a fresh register reader on the
-    page. The comparison is not made again. A new headline or hero's lead is read as a first
-    screen too (`docs/site/copy.md` → „The copy reader" → „What a first screen must pass").
+  - **Every line a check marks goes to its writer**, with the check's words: a flag of the copy
+    reader, a mark of the argument agent's check (as a changed line of the brief). A line is a
+    heading, a lead or a caption, written and taken whole. **What is not sent:** a line the owner
+    worded or said to keep; and a mark no wording can answer — a doubt that asks for proof nobody
+    has made yet, which is an item of the content to make (step 4). The writer answers as
+    `docs/site/copy.md` → „The writer" says, and never by starting to chat.
+  - **The new lines are read once,** by the argument agent's check and the copy reader on
+    their sections, together. The comparison is not made again. A new headline or hero's lead
+    is read as a first screen too (`docs/site/copy.md` → „The copy reader" → „What a first
+    screen must pass").
   - **A new line is taken only where no check marks what it changed.** A mark on words, or for a
     reason, the two lines share speaks against neither: the new line is taken and the mark
-    printed. Where the line it replaces carried more than an `edit`, an `edit` on the new one does
-    not keep it out. A new headline or lead is taken only where the first screen passes with it,
-    or did not pass without it. Otherwise, and where the evaluator could not read the new line,
-    the line it was to replace stands, with its mark. A line written for a replaced point or a
-    changed note of the hero has no earlier line to fall back on, and is left out only where it
-    FAILs or is untrue. An untrue line does not stand on its mark: a new one the argument agent
-    finds untrue is not taken, and an earlier one it finds untrue, with no new line to take its
-    place, is left out. A wording the owner dictated is used as given, its mark in the report.
+    printed. A new headline or lead is taken only where the first screen passes with it, or did
+    not pass without it. Otherwise the line it was to replace stands, with its mark. A line
+    written for a replaced point or a changed note of the hero has no earlier line to fall back
+    on, and is left out only where it is untrue. An untrue line does not stand on its mark: a
+    new one the argument agent finds untrue is not taken, and an earlier one it finds untrue,
+    with no new line to take its place, is left out. A wording the owner dictated is used as
+    given, its mark in the report.
+  - **Then the final text goes through the evaluator once** (`docs/site/copy.md` → „The copy
+    evaluator"), run by the writer on every heading, lead and caption as it would ship.
   - **The argument's file changes once a new line is taken**: the orchestrator puts it there, the
     line it replaced first among its runners-up, and takes out one left out. A combined or changed
     argument gets a file of its own.
@@ -667,44 +632,27 @@ the card.
   and passages, the card, the comps and what was drawn). Every check and reader of C runs on it.
 
   **One round, for defects and for the comps.** Once drawn, the page is read once: the gallery
-  reader on its screens, the picture reader on each piece, the headline reader on the hero, the
-  section reader on each screen (`docs/site/readings.md`), the copy checks on the words inside its
-  pieces (for a generated picture, already before its render), the measured checks (every ground
-  at 1.3 : 1 against its parent, small text at 4.5 : 1, no screen whose loud colour
-  `design-harness glare` marks ✗ (a loud ground the owner's words, `PRODUCT.md` → „What binds
-  every design direction" or `IDENTITY.md`'s fixed core pin aside) and no running text on a loud
-  ground, `contrast`'s `running text ✗` (`docs/site/look.md` → 3a → „Loud colour is spent, never
-  spread"), nothing inside a piece under 14 px but the lettering inside a generated picture, whose
-  legibility the picture reader judges, and the small lines of a thing made of text
-  (`docs/site/graphics.md` → „How much a screen asks the visitor to read"), each capture's scale,
-  no horizontal scroll at the phone width, the page holding its composition on a wide window,
-  `design-harness measure <the mock's folder> --pages <its page> --viewports <the wide viewport>
-  --hold` printing `holds ✓` (`docs/site/verification.md` → „Wide windows"), the sections
-  countable on the thumbnail), and the directions agent beside the comps, naming for each comped
-  section what its comp dared that the drawn screen did not (`docs/engine/directions.md` → „The
-  comp check"). The builder answers all of it in one redraw. Then the pieces, the sections and the
-  whole page are put beside the craft bar and the gallery (`docs/site/readings.md`), which send
-  nothing back.
+  reader on its screens, the picture reader on each piece, the section reader on each screen
+  (`docs/site/readings.md`), the copy checks on the words inside its pieces (for a generated
+  picture, already before its render), the measured checks (every ground at 1.3 : 1 against its
+  parent, small text at 4.5 : 1, no screen whose loud colour `design-harness glare` marks ✗ (a
+  loud ground the owner's words, `PRODUCT.md` → „What binds every design direction" or
+  `IDENTITY.md`'s fixed core pin aside) and no running text on a loud ground, `contrast`'s
+  `running text ✗` (`docs/site/look.md` → 3a → „Loud colour is spent, never spread"), nothing
+  inside a piece under 14 px but the lettering inside a generated picture, whose legibility the
+  picture reader judges, and the small lines of a thing made of text (`docs/site/graphics.md` →
+  „How much a screen asks the visitor to read"), each capture's scale, no horizontal scroll at the
+  phone width, the page holding its composition on a wide window, `design-harness measure <the
+  mock's folder> --pages <its page> --viewports <the wide viewport> --hold` printing `holds ✓`
+  (`docs/site/verification.md` → „Wide windows"), the sections countable on the thumbnail), and
+  the directions agent beside the comps, naming for each comped section what its comp dared that
+  the drawn screen did not (`docs/engine/directions.md` → „The comp check"). The builder answers
+  all of it in one redraw.
 
-  **The drawn composition's review.** The readers above each answer one narrow question, and a
-  page can pass all of them and still look unfinished. So once the round is done, a fresh
-  Assessment A reviews the drawn composition as it reviews a page (`docs/site/core.md` → 3 →
-  „Assessment A"). It reads the fixed core (`IDENTITY.md` → „Fixed and open"; „Built so far" and
-  the open layer's examples stay out of it as they stay out of the card), the craft bar's slices
-  and cut-out pictures, the composition's comps, and the composition's own captures, which the
-  capture agent makes — its first screens and whole page at the judging and the phone width, each
-  section and each picture cropped alone, its first screen once more with the logo hidden — with
-  its words in rendered order, markup and comments stripped, so no note of the card's or the
-  builder's reaches it. The argument is settled: what it would change in it, it lists apart,
-  marking nothing. Beside its return (`docs/engine/assessments.md`) and its section verdicts it
-  says, with the logo covered, whether the page reads as an established company, and whether, held
-  beside the craft bar, it looks as finished as those sites, naming exactly what makes it less so
-  (the ground, the object, the type, the spacing, the amount of text, how the pieces are staged).
-
-  **What a check still finds** after the redraw, and what the review faults, is drawn or written
-  again before the build, never passed on marked, on every page (`docs/engine/create.md` → „No
-  flaw is left for the owner" → „1 — Before the build"); a place beside the craft bar or in the
-  gallery is no fault. The page is then built from its screens, the build's targets.
+  **What a check still finds** after the redraw is drawn or written again before the build,
+  never passed on marked, on every page (`docs/engine/create.md` → „No flaw is left for the
+  owner" → „1 — Before the build"); a place in the gallery is no fault. The page is then built
+  from its screens, the build's targets.
 - **Pages may cut.** Its argument ranks the proofs; the page carries the belief and the leading
   proofs, and which of the rest get a section of their own, become the one fact of a neighbour
   they make believable, or move to the page that is about that part of the product: its card names
@@ -759,16 +707,16 @@ On the homepage the owner chooses between whole pages:
   homepage use?" --note "Colours, pictures and layout are chosen apart from this."`. One
   `--option` per version, in the order the question names them, the recommended one with
   `--recommended`: each argument by its name and its file (`docs/site/copy.md` → „The writer"),
-  with `--for`, its sentence on what it promises; `--readers`, its three places with the
-  comparison readers and whether the copy reader would take the door („Ranked 1st, 1st and 3rd; a
-  fourth would try it"); and `--weak`, in a few plain words, what its first screen left unsaid to
-  the copy reader, where it did not pass; else what held that reader back; where nothing did, the
-  doubt left with a comparison reader who ranked it first; where none did, what made one close it;
-  with none of these, the flag is left out. Look at the picture before it is linked: a line cut
-  off or a word of the run's own in it is mended in its file (a picture box's sentence aside,
-  which is the run's). Before each time the question is asked it is drawn again from the files as
-  they then stand, as `messages-2.png`, then `messages-3.png`; a new round's arguments get files
-  of new names.
+  with `--for`, its sentence on what it promises; `--readers`, its two places with the comparison
+  readers and whether the copy reader would take the door („Ranked 1st and 2nd; a third would try
+  it"); and `--weak`, in a few plain words, what its first screen left unsaid to the copy reader,
+  where it did not pass; else what held that reader back; where nothing did, the doubt left with a
+  comparison reader who ranked it first; where none did, what made one close it; with none of
+  these, the flag is left out. Look at the picture before it is linked: a line cut off or a word
+  of the run's own in it is mended in its file (a picture box's sentence aside, which is the
+  run's). Before each time the question is asked it is drawn again from the files as they then
+  stand, as `messages-2.png`, then `messages-3.png`; a new round's arguments get files of new
+  names.
 - **The message** goes out as soon as the arguments are in their order, and asks nothing: it says
   that the looks are drawn in the first of them and that the message is picked with the look. It
   holds, in a line or two each and in this order:

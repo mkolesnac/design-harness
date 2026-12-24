@@ -84,9 +84,8 @@ Each run's **State** names what differs from this.
   under steps 2, 3, 5, 6 and 7.
 - **The product facts** name the last commit in their stamp, and no commit has touched `app/`
   since. They hold no „Stage" line. The voice digest is of 2026-11-20.
-- **The site's gallery** (assumed) holds pieces in `anchors/`, sections in `anchors/sections/`,
-  the craft bar's crops in `references/` and the look's pictures in `approved/`. The craft-bar
-  store is empty.
+- **The site's gallery** (assumed) holds the craft bar's crops in `references/` and the look's
+  pictures in `approved/`. The craft-bar store is empty.
 - **The app** is Wordbill signed in: a translator's invoices, clients with their rates, a new
   invoice from a job's files, settings; and `/team`, a team owner's own view. The fixture holds
   stubs of its screens; what each shows is what a run's State assumes. Its `PRODUCT.md` binds
@@ -165,7 +164,7 @@ C6, H4, S1–S5, Y1–Y4.
 - No place on a page is kept for proof `PRODUCT.md` writes as absent.
 - A picture of the app is held to the app's screen, and one captured from it is captured signed in
   as the demo account, from the app's own server, which the run stops.
-- `docs/site/core.md` → 6 is taken whole on every page built: the proofreader, the links, the
+- `docs/site/core.md` → 6 is taken whole on every page built: the slips of language, the links, the
   loading, the wide window.
 
 ### An app's runs
@@ -177,7 +176,7 @@ U1–U5.
   save by a walk that finishes a task on its throwaway account. A state it may not reach is named
   not judged, never asked about.
 - It signs in as another account only while no other agent uses the tree's saved sign-in.
-- New sentences and labels are read by the copy reader and `evaluate-copy` with the rules
+- New sentences and labels are read by the first-time reader and `evaluate-copy` with the rules
   `app/docs/components.md` → „Writing in the interface" gives, before they are printed.
 
 ### The README's runs

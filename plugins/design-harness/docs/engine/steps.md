@@ -129,7 +129,7 @@ The agents every run has — the procedure adds its own rows and extends these:
 | Agent | Step | Starts when | Returns |
 |---|---|---|---|
 | Inventory | 2b–2d | step 1 is done | the written inventories |
-| Detector (Assessment B) | 3, and again at 6 | step 1 is done; at 6, with Assessment A (6, item 2) | the detector's findings and overlay screenshots |
+| Detector (Assessment B) | 3 | step 1 is done | the detector's findings and overlay screenshots |
 | Capture | 2, 3, 6 | step 1 is done (the surface's own states); again with the inventory's states; again after the build | capture paths, one line each |
 | Design review (Assessment A) | 3, 6 | captures and inventories are back | its return (`docs/engine/assessments.md`); in step 6, each criterion and the before/after verdict |
 | Plan agent (structural only) | 5 | step 4 is printed | the phased spec's path and summary |
@@ -799,22 +799,23 @@ When the build reports:
 1. Resume the capture agent with the same state list on the same tree: the after state, the same
    states and viewports as the before, plus one side-by-side sheet per surface (`design-harness
    option-sheet`, before beside after).
-2. Run step 3's two assessments again on the after state, both at once (fresh agents, same prompts),
-   with the blind readers the procedure names beside them. Assessment A also gets the before and the
-   after captures, the sheets and the spec's acceptance criteria, and returns each criterion pass or
-   miss with the picture that shows it; the before beside the after — **is this better, or merely
-   spec-compliant?** (less to read counts as better; a block that aligns now but carries more text
-   is not); on a full-page capture, whether consecutive sections share one left edge; and a concrete
-   delta for every miss. **Beside them, every P1 and P2 finding of the before diagnosis is checked
-   on its own** by a fresh agent that gets only those findings' words (no fix, no spec, no before
-   captures) and the after captures, and says of each: gone, or still standing, with the picture
-   that shows it. „Better than before" describes the change, not the surface. A finding still
-   standing that the spec's acceptance criteria covered in full is a miss, fixed in the rounds
-   below; a finding narrowed or left at step 3 is never a miss and stays open; any other is reported
-   open with A's words. Assessment B's after findings are read against the builder's report: one it
-   named left unfixed, and one on an exempt item, go to the report as step 7 says; any other on what
-   the build changed that the before's B did not report is a miss; the rest stand as the before's
-   findings do. Record the after score (`docs/engine/assessments.md` → „The score" → „Its record").
+2. Run Assessment A again on the after state (a fresh agent, step 3's prompt), with the blind
+   readers the procedure names beside it. It also gets the before and the after captures, the sheets
+   and the spec's acceptance criteria, and returns each criterion pass or miss with the picture that
+   shows it; the before beside the after — **is this better, or merely spec-compliant?** (less to
+   read counts as better; a block that aligns now but carries more text is not); on a full-page
+   capture, whether consecutive sections share one left edge; and a concrete delta for every miss.
+   **Beside them, every P1 and P2 finding of the before diagnosis is checked on its own** by a fresh
+   agent that gets only those findings' words (no fix, no spec, no before captures) and the after
+   captures, and says of each: gone, or still standing, with the picture that shows it. „Better than
+   before" describes the change, not the surface. A finding still standing that the spec's
+   acceptance criteria covered in full is a miss, fixed in the rounds below; a finding narrowed or
+   left at step 3 is never a miss and stays open; any other is reported open with A's words.
+   The detector is not run a second time, since the builder ran it over what it changed (5): of the
+   findings it left unfixed, the orchestrator reads its reasons, and one on what the build changed
+   that is no false positive, no exempt item and none the before's B reported is a miss; the rest go
+   to the report as step 7 says. Record the after score (`docs/engine/assessments.md` → „The score"
+   → „Its record").
 3. Confirm the verdict yourself from the side-by-side sheets and from each picture a miss points at
    — never every after-screenshot. Where you disagree with A, your reading wins and the report says
    so.
@@ -822,12 +823,12 @@ When the build reports:
    last completion notification reports under ~250k `subagent_tokens`; past that, spawn a fresh
    agent with the spec, `git diff --stat` of the build, the file and line range and the delta.
    Re-verify on step 2's whole state list and every viewport in it — a delta made for one width
-   changes the others — and, after a round that fixed a detector miss, run Assessment B again over
-   the pages it changed. **Two fix rounds at most**; a residual miss, and one whose fix would change
-   the surface's look itself, is reported, not looped on; where the run itself drew or rewrote what
-   still fails and today's was sound, today's is put back. On a site's page made whole it is
-   replaced by a plainer form that passes, and a fix that changes a drawn screen is built
-   (`docs/engine/create.md` → „No flaw is left for the owner").
+   changes the others — and after a round that changed markup or styles the builder runs the
+   detector again over the pages it changed. **Two fix rounds at most**; a residual miss, and one
+   whose fix would change the surface's look itself, is reported, not looped on; where the run
+   itself drew or rewrote what still fails and today's was sound, today's is put back. On a site's
+   page made whole it is replaced by a plainer form that passes, and a fix that changes a drawn
+   screen is built (`docs/engine/create.md` → „No flaw is left for the owner").
 
 **A correction the owner makes**, once the result is before them, is a new dated section of the
 spec, built by a fresh agent from that section (split into consecutive builders, one per area, when
@@ -863,8 +864,8 @@ A structural build is verified on every surface it touched.
 - **The detector's lines**, apart from the open findings: the pieces the builder's run did not
   overlay, each judged where step 6 looks at it again (an after capture, a check on that piece, a
   walk the „Design-run instructions" have it take), and named „not judged", with why, where nothing
-  does; each finding the builder left unfixed, with why; and each Assessment B finding on an exempt
-  item, with its rule and page.
+  does; each finding the builder left unfixed, with why; and each finding on an exempt item, the
+  diagnosis's too, with its rule and page.
 - What the procedure adds to the report, and every record the run found behind, with what makes it
   so (the facts' commits or the stamp's age; the digest's export day) and the command for it: for
   the product facts `/design-harness:improve-site` typed alone; for the voice digest
