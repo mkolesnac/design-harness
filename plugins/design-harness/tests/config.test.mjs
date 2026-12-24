@@ -457,6 +457,18 @@ describe('checkSettings', () => {
     ]);
   });
 
+  test('product facts nobody wrote are a warning on a site, none on an app', async () => {
+    const repo = makeRepo({ fixture: true });
+    const file = join(repo, 'design-harness.json');
+    const settings = JSON.parse(readFileSync(file, 'utf8'));
+    delete settings.surfaces.web.recordPaths.facts;
+    delete settings.surfaces.app.recordPaths.facts;
+    writeFileSync(file, JSON.stringify(settings));
+    const r = await checkSettings({ cwd: repo });
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([`surfaces.web.records → facts: ${join(repo, 'site/product-facts.md')} does not exist`]);
+  });
+
   test('a surface whose CLAUDE.md lacks its everyday section is a warning', async () => {
     const repo = makeRepo({ fixture: true });
     rmSync(join(repo, 'app/CLAUDE.md'));

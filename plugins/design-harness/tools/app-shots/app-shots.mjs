@@ -20,7 +20,9 @@
  * `urlCommand` run) — as `login` takes it — so `--surface NAME` alone suffices;
  * outside a project it is required. A route the server redirects elsewhere is
  * still saved under the route's name: the run prints a warning line naming the
- * requested and the final path.
+ * requested and the final path. A page that stands blank at the capture's end, or
+ * that threw an error no code caught (an app that crashed), is saved too and warned
+ * about; its JSON line carries `blank` and `errors`.
  *
  * It hides the dev chrome of the surface's framework preset on every page it
  * opens. For a `ui` surface it loads the surface's saved sign-in for this tree
@@ -86,10 +88,11 @@ import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
 import { pwSync as pw } from '../../lib/browser/playwright.mjs';
 import { checkSignedIn, loadSignIn, savedSignIn, takeSignedOutOption, wrapForSignIn } from '../../lib/browser/signIn.mjs';
 import { judgingViewport, resolveSurface, runMain, takeSurfaceOption, withSurfaceBase } from '../../lib/browser/surface.mjs';
-import { buildRunCode, DEFAULT_VIEWPORTS, parseArgs, planCaptures, redirectWarnings, statesFromRoutes, validateStates } from './appShotsLib.mjs';
+import { brokenPageWarnings, buildRunCode, DEFAULT_VIEWPORTS, parseArgs, planCaptures, redirectWarnings, statesFromRoutes, validateStates } from './appShotsLib.mjs';
 
 const USAGE = `usage: design-harness app-shots [--base <url>] --out <dir> [--surface <name>] [--signed-out]
-  --base defaults to the surface's URL (surfaces.<s>.url); a route that redirects is warned about.
+  --base defaults to the surface's URL (surfaces.<s>.url); a route that redirects is warned about,
+  as is a page that is blank or threw an error no code caught.
   The framework's dev chrome is hidden on every page. A ui surface is captured with its saved
   sign-in (design-harness login <surface>); --signed-out captures it as an anonymous visitor.
   [--viewports 1366x768,…] [--kinds first,full] [--session <name>]
@@ -168,7 +171,7 @@ async function main() {
       const result = /### Result\s*\n([\s\S]*?)(?:\n###|$)/.exec(run.stdout || '');
       if (result) {
         console.log(result[1].trim());
-        for (const line of redirectWarnings(plan, result[1].trim())) console.error(line);
+        for (const line of [...redirectWarnings(plan, result[1].trim()), ...brokenPageWarnings(result[1].trim())]) console.error(line);
       }
     }
   } catch (err) {
