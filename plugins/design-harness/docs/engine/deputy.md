@@ -14,6 +14,9 @@ A picture the owner pasted stands among their words as the conductor's one-line 
 `<answer>`" in your prompt is a question of your job the conductor has asked before you started: read
 it as that question's answer, write it into the run's notes, and do not ask it again, save where the
 procedure asks an answer that names nothing readable once more.
+A placeholder's backticks (`<date>`) are there so that the file shows it: what you write or ask in
+its place takes them only where it is a thing written in backticks anyway, as a path, a command, a
+branch or a variable is; a date, a name or a sentence never.
 
 **First, the agents.** Where the `Agent` tool is not among your tools (load it with `ToolSearch`,
 `select:Agent`, where it is deferred), return at once, having done nothing, with `NEXT: no-agents`:
