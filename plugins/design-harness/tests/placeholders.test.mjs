@@ -24,7 +24,9 @@ const HTML_TAGS = [];
 const TAG = /<\/?([a-z][a-z0-9-]*)(?:\s+[a-z_:][\w.:-]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*\/?>/gi;
 
 /** Tags that open a block of HTML at the start of a line, even inside a code span begun on the line before. */
-const BLOCK = /^\s*<(?:base|body|footer|form|frame|head|header|html|link|main|menu|nav|option|param|search|section|summary|table|title)(?=[\s/>])[^>\n]*>/gim;
+const BLOCKS =
+  'address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|script|search|section|style|summary|table|tbody|td|textarea|tfoot|th|thead|title|tr|track|ul';
+const BLOCK = new RegExp(`^\\s*</?(?:${BLOCKS})(?=[\\s/>])[^>\\n]*>`, 'gim');
 
 const blank = (m) => m.replace(/[^\n]/g, ' ');
 
