@@ -120,12 +120,12 @@ could have, and ornament spread over them gets in the way. So the look is search
 that makes it this product's. The agent sets down **three of different kinds**, a line each, drops
 any that would suit another product as well, and takes the one that does most for the people at
 work, or none where none helps them: the look's type, colour and spacing carry it then. The look's
-file says why. The kinds are open: the main record drawn as the thing it is in the trade; a small
-drawing made of the user's own records (in an invoicing app for translators, a row of short strokes,
-one for every hundred words counted); a voice in the type or the figures; a material or a shape the
-navigation or the head of a screen is made of; what happens at the moment the job is done; a picture
-where nothing is there yet; or something nobody has listed. None is the usual one. Where one is
-taken, the look says where it stands and where it never does, and:
+file names the others and says why. The kinds are open: the main record drawn as the thing it is in
+the trade; a small drawing made of the user's own records (in an invoicing app for translators, a
+row of short strokes, one for every hundred words counted); a voice in the type or the figures; a
+material or a shape the navigation or the head of a screen is made of; what happens at the moment
+the job is done; a picture where nothing is there yet; or something nobody has listed. None is the
+usual one. Where one is taken, the look says where it stands and where it never does, and:
 
 - **It comes from what the product works with**, not from a shelf of patterns.
 - **It never outshouts what the user came to read.** With the eyes half shut, the user's data and
