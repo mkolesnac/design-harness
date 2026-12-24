@@ -106,10 +106,10 @@ new commit, or with a reworded message where it is in one.
 
 ## Step 4 — The rules check and the trial, on the combined text
 
-First, the rules check: `/commit` step 4 → „The rules check", given
-`git diff <main>...HEAD`, its fixes committed. Its fixes change the text, so it runs before the trial,
-and the trial tries the text it settled; where the trial's rework changes the text, it
-runs again. Then the trial. Read the branch's diff (`git diff <main>...HEAD`) as `/commit` step 4 →
+First, the rules check, and beside it, where the diff changes a design rule, the design-rule test:
+`/commit` step 4 → „The rules check", „The design-rule test", given `git diff <main>...HEAD`, their
+fixes committed. The fixes change the text, so both run before the trial, and the trial tries the
+text they settled; where the trial's rework changes the text, they run again. Then the trial. Read the branch's diff (`git diff <main>...HEAD`) as `/commit` step 4 →
 „The trial" says. Where the diff is a change to what a run draws, try it as that step
 says, with `--base <main>`, from this branch's plugin root
 (`<tree root>/plugins/design-harness`), never another tree's. The owner judges the

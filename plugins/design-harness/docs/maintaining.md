@@ -28,6 +28,35 @@ against a loud set produce a dull one. So:
   into the plugin. The plugin changes for a gap in the method that holds for any product's site
   (the rule „No project content in the plugin" of the repository's `CLAUDE.md`), never
   for one owner's taste.
+- **What the owner says about a design is sorted before any of it becomes text.** It is about the
+  idea (what the page should do for its visitor), about how one sample was made (an edge that
+  looked dirty, a motion that stuttered), or about that product alone. Only the idea becomes a
+  rule, in terms wide enough for forms nobody has shown yet. What was wrong with a sample becomes a
+  limit on how such a thing is made, never a verdict on its kind; what fits one product stays with
+  that product. Then:
+  - **An example stays an example.** A form the owner names, or a sample they approve, shows what
+    the idea can look like. It is written as one of several, and its measures and colours as how to
+    build that form once it is chosen.
+  - **A kind of design is required or banned only in the owner's own words**, which the commit
+    message quotes. „I like this" and „this one is ugly" are no such words, and neither is a wish
+    for more choice: that asks for other forms to be weighed, not for one of them on every page.
+  - **A lost trial drops its text, not the idea.** The report names what on the page the owner
+    turned down, and that is what is mended.
+- **A design rule is tested both ways** before it lands: a text that says what a page, a picture, a
+  screen or a motion must be, may be or may not be.
+  - **Too narrow?** Name three products with little in common, and for each a good design, the three
+    unlike one another. The rule passes where all three can follow it. It fails where it forces one
+    form on them, names one as the usual one, or shuts out a good design for its kind.
+  - **Too loose?** Picture the page a model draws when it is told nothing: the plain, tidy one that
+    would suit any product. The rule fails where that page follows it without a thought spent. A
+    rule may let a plain design win, but not unweighed: it says what is looked at first, what makes
+    a choice wrong, and where the reason is written.
+
+  A rule that fails the first is widened to its idea, with what it held kept as an example; one
+  that fails the second is given what makes that page fail, never a form to use instead. A limit
+  that holds for any design (a text's contrast, a page that stutters, a claim that is untrue) is
+  narrow on purpose, and passes. Who runs the test: `.claude/commands/commit.md` → step 4 → „The
+  design-rule test".
 - **A change to what a run draws is tried before it is called done**, against the text
   it replaces, so a swing, or a change that gains nothing, is caught in minutes rather
   than after a full run. One sheet of the new text shows only that nothing looks broken:

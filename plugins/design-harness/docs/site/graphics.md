@@ -476,10 +476,10 @@ seam keeps to its kind.
 **Whatever its form:**
 
 - **It reads as meant.** The visitor sees one section give way to the next, never a border or a
-  strip laid between them: it has room, an eighth of the judging viewport's height or more, and no
-  step, hard line or stair of pixels nobody drew. Where colours mix, no tone is passed that belongs
-  to neither ground nor the palette, and a window in the middle of it keeps `design-harness
-  glare`'s half.
+  strip laid between them. One that mixes or dissolves has room, an eighth of the judging viewport's
+  height or more; a cut edge is as deep as its shape asks. There is no step, hard line or stair of
+  pixels nobody drew. Where colours mix, no tone is passed that belongs to neither ground nor the
+  palette, and a window in the middle of it keeps `design-harness glare`'s half.
 - **What is read stays clear of it:** no line of text lies in it and no picture is cut by it, save
   one that makes the seam. No window shows two; a section with one at both ends is that much
   taller, and none stands where a hero opens into the next section.

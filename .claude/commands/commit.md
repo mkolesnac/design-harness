@@ -196,6 +196,28 @@ note. The notes are judged now by step 7's agent and bar, and the owner is asked
 of the kept ones this change takes, each as a commit of its own; what is taken is checked as
 the change was.
 
+### The design-rule test
+
+Where the staged diff adds or changes a rule on what a design must be, may be or may not be, one
+more fresh `general-purpose` agent (`model: opus`, `effort: medium`) tests it, beside the rules
+check. It is given the diff, the passages it changed as they now stand, and
+`plugins/design-harness/docs/maintaining.md` → „A design rule is tested both ways" with the bullet
+before it; never what the owner said, the samples, or what this session thinks of the rule. It
+returns, for each such rule, one of three:
+
+- **Fine**, with the three unlike designs that can all follow it, and what makes the page drawn
+  without a thought fail it;
+- **Too narrow**, with a good design it shuts out or the one form it forces, quoted;
+- **Too loose**, with the generic page that follows it, and what the text lacks.
+
+A rule called too narrow or too loose is mended as that passage says, and both checks run again on
+the mended text, at most twice. What still fails then is put to the owner, both readings in plain
+words. A rule the owner asked for in so many words stands however narrow it is, its commit message
+quoting them; it is still named in the report. In a worktree the test waits for the landing, as the
+rules check does, and `/land` and `/walk` run it wherever they run that check (in the week's walk,
+with nobody to ask, a rule that still fails is left as it was before the fix, and the pull request
+says so).
+
 The dry runs are not walked here, and `tests/dry-runs/passed.json` and
 `tests/dry-runs/walks/` are not changed: the week's walk on `main` walks every set the
 week's changes moved (`.claude/commands/walk.md`).
