@@ -159,15 +159,15 @@ neighbour (`docs/site/copy.md` → „The argument agent").
 
 ## Beside the craft bar
 
-How finished our pictures look, and only that. Every picture of the app and every graphic built
-in the page — a number on a field, a loop that moves; a field drawn in code,
-a seam and a picture of the visitor's world aside — is cropped at the judging viewport (a moving
-one as its filmstrip's frames), whole, with the ground it stands on and whatever of it lies past
-that ground's edge, and clear of the words beside it, since a crop of one element's box cuts a
-piece laid across its ground and the reader names the cut. It is ranked among the craft bar's
-product pictures and graphics (the snapshot's crops: „The craft bar, looked at"), each of which
-is a picture of a product or a designed graphic rather than a company's customer photographs
-alone.
+How finished our pictures look, and only that. Every picture of the app and every graphic built in
+the page — a number on a field, a loop that moves; a field drawn in code, a seam, a motion its card
+names for the screen's composition alone and a picture of the visitor's world aside — is cropped at
+the judging viewport (a moving one as its filmstrip's frames), whole, with the ground it stands on
+and whatever of it lies past that ground's edge, and clear of the words beside it, since a crop of
+one element's box cuts a piece laid across its ground and the reader names the cut. It is ranked
+among the craft bar's product pictures and graphics (the snapshot's crops: „The craft bar, looked
+at"), each of which is a picture of a product or a designed graphic rather than a company's
+customer photographs alone.
 
 - **The set.** At least `defaults.craftBar.minCrops` craft-bar crops must remain, from at least
   `defaults.craftBar.minCropSites` of the sites; where fewer do, the readings place nothing in

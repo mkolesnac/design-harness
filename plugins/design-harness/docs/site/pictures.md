@@ -426,27 +426,26 @@ their motion".
      first screen that carries it is built, its poster standing in that screen. A video section is
      proposed only on a screen the run draws, so a section the run does not draw keeps the ground
      it has: what it stands on is layout.
-  3. **A generated loop of a general scene**, or, for software, of its visitors' world — its
-     still made first, as a photograph in the site's photograph style (below, „Photographs"),
-     and its loop made in the run, the owner's word not asked, as a depth picture's is (above,
-     „Depth pictures"; `docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated
-     moving picture is built as its still"), when the screen that carries it is built:
-     `design-harness image animate <style> <still.png> "<what moves>" --brief <brief.json>
-     --natural-pace --no-loop --model kling-pro --duration 15 --out <the run's
+  3. **A generated loop of a general scene**, or, for software, of its visitors' world or the
+     scenery its card names — its still made first, as a photograph in the site's photograph style
+     (below, „Photographs"), and its loop made in the run, the owner's word not asked, as a depth
+     picture's is (above, „Depth pictures"; `docs/engine/steps.md` → 4 → „What the run decides
+     itself" → „A generated moving picture is built as its still"), when the screen that carries it
+     is built: `design-harness image animate <style> <still.png> "<what moves>" --brief
+     <brief.json> --natural-pace --no-loop --model kling-pro --duration 15 --out <the run's
      folder>/<name>.loop`, the better render, since the loop fills the window, the brief's
      `approved` naming where the still was taken, as for a depth picture. It is made with no end
-     frame: a video section's calm scene told to end on its still came back frozen in trials,
-     where one left to end freely moved at a glance. It is made once for each still, where the
-     screen that carries it is first built in code, and carried from there. „<what moves>" names
-     only what moves in that scene by itself, as „Depth pictures" → „Its loop" says (steam
-     rising, a curtain stirring, light and leaf shadows shifting, rain running down a window),
-     so a visitor sees it move at first glance and nothing in it is made up. The footage tool
-     closes the clip `animate` wrote (its `NN.mp4`) into a loop with `--find-loop --length 9`
-     (below, „Prepared with"), since a scene may change once and stay changed (a curtain blown
-     in). Where the cut's frame sheet shows the clip melting, morphing or adding a thing, or the
-     tool calls the cut a still, the clip is made once more within `defaults.images.clipCap`; a
-     second failure leaves the section on its still, and the report says so, with nothing taken
-     back to the owner.
+     frame: a video section's calm scene told to end on its still came back frozen in trials, where
+     one left to end freely moved at a glance. It is made once for each still, where the screen
+     that carries it is first built in code, and carried from there. „<what moves>" names only what
+     moves in that scene by itself, as „Depth pictures" → „Its loop" says (steam rising, a curtain
+     stirring, light and leaf shadows shifting, rain running down a window), so a visitor sees it
+     move at first glance and nothing in it is made up. The footage tool closes the clip `animate`
+     wrote (its `NN.mp4`) into a loop with `--find-loop --length 9` (below, „Prepared with"), since
+     a scene may change once and stay changed (a curtain blown in). Where the cut's frame sheet
+     shows the clip melting, morphing or adding a thing, or the tool calls the cut a still, the
+     clip is made once more within `defaults.images.clipCap`; a second failure leaves the section
+     on its still, and the report says so, with nothing taken back to the owner.
 
   A stock or a generated loop shows a general scene, or a software product's visitors' world,
   and is never presented as the product's own place, things or people, nor as a customer's: no
