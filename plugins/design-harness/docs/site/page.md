@@ -547,7 +547,7 @@ the card.
   concept-seed` from the site's root (`surfaces.<s>.root`), as `docs/engine/directions.md` → „The
   deal" says. Its candidates are structures that tell the taken argument, each a grouping of the
   proofs into sections, what carries each section, the rhythm of grounds down the page and how the
-  app is staged. A structure may give a proof another real thing to show, and never a made-up one (`docs/site/copy.md` → „The argument agent"). A candidate whose sections share their
+  app is staged. A structure may give a proof another thing to show, of those the argument agent listed (`docs/site/copy.md` → „The argument agent"). A candidate whose sections share their
   carriers and order with a page the site has built is replaced by another before the deal.
 
   **The argument and the structure split the page.** The argument fixes the belief, the proofs and

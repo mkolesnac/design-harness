@@ -225,7 +225,7 @@ picture agent makes one version of it, which is read blind, mended once from the
 (a photograph with a stock idea, or one that misses its heading, made of another thing, a picture of the app drawn again from its brief:
 `docs/site/readings.md` → „A section fails") and read again (`docs/site/core.md` → 3 → „A picture marked to redraw"). **Passing, it is built;
 failing again, today's picture stays**, and the report shows the version not kept with the
-reader's words. Today's cannot stay where it shows an invented company, claims what is not true (`PRODUCT.md`'s
+reader's words. Today's cannot stay where it claims what is not true (`PRODUCT.md`'s
 pictures: true to the app, a person, footage) or shows what the app no longer does: then the
 section stands on its words. One that is true and only shows its heading's point weakly stays. The report shows each new
 picture beside the one it replaced.

@@ -190,19 +190,18 @@ The rules bind truth, never style.
 
 - **One glance:** a picture is understood in one glance, without reading; the first
   screen is won by its picture, a confident display line, a number or a quote, never by
-  paragraphs. A picture of the product stands only where there is something real to show: the
-  product in use, or what it really made, which its section's heading or lead says once; or where the owner asked for one drawn from
-  the product facts, or the page has it already. It shows what the words cannot,
-  never the heading over again. No invented company's website, shop or brand is ever
-  shown; a section with nothing real to show is words, or stands on a picture of the visitor's
-  world.
+  paragraphs. A picture of the product shows the product in use or what it makes: something
+  real that may be shown, else an example made for the site, true to the product facts and never
+  presented as a customer's. A heading or lead says once that a result shown is what the product
+  makes. It shows what the words cannot, never the
+  heading over again.
   Every kind of picture is open, in any style.
 - **The forms** a picture of the product may take: a designed piece, or a generated
   picture of the product's output{{captureForm}}, beside a real thing the product made, shown
-  as itself where the product facts' „May be shown" line names it. What the owner fixes about
+  as itself where the product facts' „May be shown" line names it, and an example where there is none. What the owner fixes about
   showing the product: {{picturesOwnerFixed}}
 - **The standalone test:** a piece of the product makes sense on its own — cropped from
-  the page with the section's heading and lead covered (a real thing the product made is read with them), a stranger can still say in one
+  the page with the section's heading and lead covered (a result of the product is read with them), a stranger can still say in one
   sentence what it shows and why it helps.
 - **True to the product in what it claims, free in how it looks:** every label and state
   is one the product shows today; a designed piece may simplify, restyle and decorate in

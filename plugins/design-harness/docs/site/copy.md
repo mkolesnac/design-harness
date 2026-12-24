@@ -21,7 +21,7 @@ colour. Before anything else it fills the language's copy examples where they ar
 - **The argument.** It starts from the argument the page makes today: the question each visitor
   source arrives with, the one belief the page leaves, the proofs that create it in the order
   the page gives them — each resting on the product facts or on proof the company holds; a proof
-  that needs material nobody has made yet is no proof of the argument but an item of the content
+  that needs evidence nobody has yet (a customer's words, a measured result) is no proof of the argument but an item of the content
   to make — and the door it ends on. **That argument stays:** its belief, what leads and its
   angle are not the run's to change. It names what is wrong with how the page makes it: a proof
   that is missing, rests on no fact, stands in an order that loses the visitor, or shares its
@@ -36,18 +36,17 @@ colour. Before anything else it fills the language's copy examples where they ar
     the app, and the app is shown where seeing it is the proof. A picture is named by what a
     visitor sees in it, in one sentence („the invoice sent this morning, its total large"), which its section's note carries. A customer's quote and the customers named
     are placed as `docs/site/page.md` → 3 → „Proof from peers always has a place" says.
-  - **On a page the run builds whole, the real things are listed first.** Before any proof is given
-    a picture, the agent lists what may be shown (`docs/site/graphics.md` → „Every picture of the app
-    starts as a brief" → „What is real in it"): the product's screens, what it really made. A proof
+  - **On a page the run builds whole, what can be shown is listed first**, before any proof is given
+    a picture (`docs/site/graphics.md` → „Every picture of the app starts as a brief" → „What is real
+    in it"): the product's screens, and what it makes, the same list whether or not
+    the owner has it at hand, since the run makes examples of what is missing. A proof
     has a picture only where one of them shows what its words cannot, or the owner's words ask for one; the picture's sentence names
     that thing and where it comes from. An idea of the point is none: a row of labels, boxes joined
-    by lines, a scene of how the product works, a page or a brand of a company that does not exist.
-    Real results the product made may have a section of their own, large, which is then the page's
-    proof; its heading or lead says once that the product made them.
+    by lines, a scene of how the product works.
     **A proof none of them shows gets no picture of the product.** It stands as words, its heading and
     one sentence, on a picture of the visitor's world where the look uses them,
     or becomes the one fact of a neighbour; two or three such proofs that belong together stand side by side
-    as one section, each under its own heading. No picture is made up to fill a section. The problem is such a section
+    as one section, each under its own heading. No picture is added only to fill a section. The problem is such a section
     as a rule.
   - **One proof per thing shown.** Two proofs whose best carrier is the same thing of the app —
     the same screen, record or object, such as the report one click sends, a report for each

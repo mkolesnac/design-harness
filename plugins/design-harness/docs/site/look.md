@@ -96,7 +96,7 @@ those files under the same numbers.
     direction described from a kept arrangement returns that arrangement. A third-party capture
     never goes to an image generator.
   - **Each render is opened and held to these rules** by the directions agent:
-    - 3a → „A direction's pictures show the thing itself" and „No invented company": an image model stages a thing its prompt did not, and draws a company of its own making into an empty page;
+    - 3a → „A direction's pictures show the thing itself": an image model stages a thing its prompt did not;
     - 3a → „Three sites at a glance", the three heroes set side by side: an image model drifts
       towards one ground and one palette, and a hero that reads as another direction's page is
       made again with its ground, palette and texture named in its prompt;
@@ -301,7 +301,7 @@ those files under the same numbers.
     visitor that a turn would not, or where the owner's words or `PRODUCT.md` pin the ground.
   - **Each meeting of two grounds is chosen**: an edge, a fade or a seam
     (`docs/site/graphics.md` → „A fade between two grounds", „A seam between two grounds").
-  - **What the visitor can do** is looked for in every section whose real material holds more than a
+  - **What the visitor can do** is looked for in every section whose material, examples counted, holds more than a
     still shows; a part named here is built with its screen, as one a card names is (3a → „where it
     moves"), and has passed the removal test.
   - **It still suits who buys.** Each plan is held against `PRODUCT.md` → Users and Positioning: a
@@ -523,12 +523,11 @@ reflection, the colour or the gradient it stands on. A thing that is physical ma
 thing lies, and a photograph or an illustration of the visitor's own world is as open a lead as
 any.
 
-**No invented company.** What the product makes often belongs to its customer (a site, a shop's page,
-a newsletter), and an invented customer is a second company on the screen that the visitor cannot
-place. A direction shows such a result only as one the product really made and may be shown
-(`docs/site/graphics.md` → „Every picture of the app starts as a brief" → „What is real in it"), given
-to the image model as a reference; where there is none, it leads with the product in use where a screen of it may be shown (there, 1), with type,
-with atmosphere or with the visitor's own world, and draws no customer's page at all.
+**The design never waits for material.** A direction leads with whatever serves it best, whether or
+not the owner has it at hand: something real that may be shown goes to the image model as a
+reference, and an example is described in the prompt as the finished thing it is
+(`docs/site/graphics.md` → „Every picture of the app starts as a brief" → „What is real in it"). None
+is plainer, or passes a lead over, for want of material.
 
 Beside those two rules, which hold though `PRODUCT.md` leaves the rest of the look to the
 direction, what every direction keeps is listed once, in `PRODUCT.md` → „What binds every design
