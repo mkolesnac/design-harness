@@ -623,6 +623,7 @@ draws a section or you ask for it.
 | Something to pull or scroll through | Things in a row that visitors drag along, or a picture that changes as they scroll. Claude can also invent a form of its own |
 | Sections that flow into each other | One section giving way to the next without a hard edge, in a form that suits your product: a soft change of light, a pattern running on, an edge that answers the scroll. A new homepage has at least one |
 | A drawn pattern | A slow pattern behind the first screen |
+| A first screen that opens up | As you scroll, something in it grows until you stand in the next section |
 
 Everything that plays by itself can be paused. Visitors who asked their computer for less motion
 see a still. A generated film never claims to show your place or your customers.
