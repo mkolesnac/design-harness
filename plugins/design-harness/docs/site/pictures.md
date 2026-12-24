@@ -157,7 +157,7 @@ by how near it is, so that as the pointer crosses the hero its near parts move m
 ones, as a view does when the head moves; and it plays its scene's own motion, a loop the run makes.
 A picture of the app, or of what the product makes, is not one: its words would swim. A picture
 further down the page is one only where its card says what the depth adds there. Both its map and
-its loop need `imageKeys.FAL_KEY`: without it the hero carries its picture as a still
+its loop need `imageKeys.FAL_KEY`: without it the hero takes a form that needs neither
 (`docs/site/graphics.md` → „Without image generation"), and the report says what the key would add.
 
 - **Its loop** is made in the run, the owner's word not asked: one of the two generated moving
