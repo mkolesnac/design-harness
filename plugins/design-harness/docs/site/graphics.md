@@ -43,7 +43,7 @@ picture, in the scratchpad:
 - **The claim** it proves: the section's proof from the argument and the moment in the product
   facts (`surfaces.<s>.records.facts`) it stages.
 - **What is real in it.** The picture shows the first of these that carries its claim, and the
-  brief says which it is and why none before it does:
+  brief says which it is, from which file, screen or line of the facts, and why none before it does:
   1. a screen of the app, or a document or a message it puts out, where the project has a `ui`
      surface;
   2. a thing the product made that the product facts' „May be shown" line names, or that the
@@ -57,20 +57,16 @@ picture, in the scratchpad:
   4. an **example**, made by the run, wherever 1 to 3 hold nothing that carries the claim, or less than
      the arrangement shows („The design never waits for material", below).
 
-  The brief names the file, the screen or the line of the facts its picture comes from.
-
   **The design never waits for material.** What a page shows, how much of it and in what arrangement
   is decided by what convinces its visitor, as if the owner had handed over everything the product
   could show. Material that is missing, too little or not to be shown changes no section, layout or
-  movement, only what fills it: what is real first, examples in every place left (footage: `docs/site/pictures.md` → „Video
-  sections"). Only the owner's own words against made-up examples rule them out; the section then
+  movement, only what fills it: what is real first, examples in every place left (footage: `docs/site/pictures.md`). Only the owner's own words against made-up examples rule them out; the section then
   stands as words. An example is:
   - **finished, and true to the product facts:** what the picture would hold if the material were at
     hand, of the quality the facts claim, showing nothing they do not give the product; whoever it
     is for is invented, under a name no known company or person carries; several differ as
     real ones would, and none looks like the page round it;
-  - **made** in the form that suits it („The form", above): with `design-harness generate-image`, or, where
-    its small lines come out garbled or the picture maker cannot run, built in HTML; only the part shown;
+  - **made** in the form that suits it („The form", above), only the part shown;
   - **never called what it is not**: no line says a customer has it, counts it, dates it, gives a
     result or a quote it brought, or links to it as live. The page's own facts, customers, quotes
     and numbers are no material: none is ever made up;
@@ -86,8 +82,6 @@ picture, in the scratchpad:
   **What it is must be plain:** a visitor can take a website, a shop or an advertisement in a picture
   for the page's own subject, so the section's heading or lead says once that this is what the
   product makes, or, of a real one, made, and for whom where the „May be shown" line names them.
-  Names and figures an app's screen or a document holds, as an account would hold them, are the
-  app's data and no company; they stand small.
 
   **A picture adds, and never retells its heading.** It shows what words cannot: the product in use,
   or what came out of it. A scene that acts the heading out, and a bubble, a badge, a note or a label
@@ -112,8 +106,15 @@ picture, in the scratchpad:
   3. **the one taken**: the one read, words covered, as the sentence of 1 says. Where none is, the
      content changes, to fewer things, another thing or none.
 
-  It is found for this product and this point: this text names no kind to take, and one taken from
-  habit, or from the section above, has not been chosen. A line that says what a picture is, whose
+  **It is seen, never worked out.** The point lies in the first thing the eye lands on, and what the
+  visitor knows from their own life is enough to get it. A point found only by comparing things
+  that look alike, or only by someone who knows the steps the product works in, is not in the
+  picture yet: one thing is shown large with the change happening to it, or something else carries
+  the point. A claim that is itself such a step is first said, where the copy path runs, as what
+  the visitor ends up with. A blind reader works out what a visitor scrolls past: whoever draws it answers.
+
+  The arrangement is found for this product and this point: one taken from habit, or from the
+  section above, has not been chosen. A line that says what a picture is, whose
   it is or which of several is the mark of an arrangement that failed: another is taken, and the
   line goes. A control or a movement it needs is built with the screen.
 - **The screen:** the app screen or message it is drawn from, by the name the app gives it, and
@@ -589,8 +590,8 @@ A card may name a form no passage describes, the hero's included: a row of thing
 visitor pulls along, a picture that bends, blurs or turns as it moves, a thing that stays in the
 window while the page's scroll changes what it shows, a part that follows the pointer, a field
 further down the page, a depth picture outside the hero, or one nobody has listed. These are
-examples of how far a card may go, never forms to reach for: one taken because it stands here,
-or because the craft bar's sites have it, has not been chosen. Its card says what it adds, and it
+examples, never forms to reach for. Its card says what it adds, and of one the visitor uses what
+they know after a press that they came to find out, never how the product works; it
 passes the removal test, as every motion does (`docs/site/look.md` → 3a → „where it moves");
 from then on it is judged by how it works, never for the kind of thing it is.
 

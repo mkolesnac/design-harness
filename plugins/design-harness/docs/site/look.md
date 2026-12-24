@@ -286,7 +286,7 @@ those files under the same numbers.
   one ground and one layout repeated. So once the look and the argument are picked and that
   argument's round is done, the directions agent writes three plans of the whole page into
   `<scratchpad>/page-plan.md`. Each has a row per section, in the argument's order: its ground, what
-  carries it and how large that stands, how it gives way to the next section, and what of it moves
+  carries it, what is seen in that before a word is read, how large it stands, how it gives way to the next section, and what of it moves
   or answers the visitor, with what that adds. All three keep the look (its type, palette, material
   and components) and the pair's two screens as picked; they differ in where the page turns and in
   how it is staged.
